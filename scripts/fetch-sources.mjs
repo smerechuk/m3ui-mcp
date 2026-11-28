@@ -1,0 +1,258 @@
+#!/usr/bin/env node
+// Pobiera źródła P2 do tools/m3ui-mcp/.cache/ (poza gitem) i zapisuje je w SOURCES.lock.json.
+//
+// Użycie (z katalogu tools/m3ui-mcp):
+//   node scripts/fetch-sources.mjs            odtwarza stan z SOURCES.lock.json (repozytoria przy przypiętym SHA);
+//                                             pliki z sieci (llms*.txt, ikony) porównuje z sha256 z locka
+//   node scripts/fetch-sources.mjs --update   przypina nowe SHA (tag zgodny z zainstalowaną wersją pakietu,
+//                                             dla docs: HEAD) i zapisuje nowe sha256 pobranych plików
+//   --skip-issues                             nie pobiera issues przez `gh` (np. bez logowania)
+//
+// Sieć jest używana wyłącznie tutaj (zasada jakości 8). Pobrane pliki to dane: niczego z nich nie uruchamiamy.
+// Kopia m3ui-vue-docs nie ma licencji: zostaje w .cache/ i nie trafia do data/ ani do gita.
+
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const TOOL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const PROJECT_ROOT = path.basename(path.dirname(TOOL_ROOT)) === 'tools' ? path.resolve(TOOL_ROOT, '..', '..') : TOOL_ROOT
+const CACHE = path.join(TOOL_ROOT, '.cache')
+const LOCK_PATH = path.join(TOOL_ROOT, 'SOURCES.lock.json')
+
+const args = new Set(process.argv.slice(2))
+const UPDATE = args.has('--update')
+const SKIP_ISSUES = args.has('--skip-issues')
+
+const REPOS = [
+  { id: 'm3ui-vue-docs', url: 'https://github.com/SrWither/m3ui-vue-docs.git', pin: 'head', license: 'none' },
+  { id: 'm3ui-vue', url: 'https://github.com/SrWither/m3ui-vue.git', pin: { pkg: '@m3ui-vue/m3ui-vue' }, license: 'MIT' },
+  { id: 'm3ui-vue-nuxt', url: 'https://github.com/SrWither/m3ui-vue-nuxt.git', pin: { pkg: '@m3ui-vue/nuxt' }, license: 'MIT' },
+]
+
+const DOWNLOADS = [
+  { id: 'llms.txt', url: 'https://m3ui.dev/llms.txt', file: 'downloads/llms.txt', license: 'none (m3ui-vue-docs)' },
+  { id: 'llms-full.txt', url: 'https://m3ui.dev/llms-full.txt', file: 'downloads/llms-full.txt', license: 'none (m3ui-vue-docs)' },
+  {
+    id: 'material-symbols-metadata',
+    url: 'https://fonts.google.com/metadata/icons?key=material_symbols&incomplete=true',
+    file: 'downloads/material-symbols-metadata.json',
+    license: 'Apache-2.0 (Google Fonts / Material Symbols)',
+    // Odpowiedź zaczyna się od zabezpieczenia XSSI `)]}'`; zapisujemy czysty JSON.
+    transform: (buf) => {
+      const text = buf.toString('utf8').replace(/^\)\]\}'\s*/, '')
+      JSON.parse(text)
+      return Buffer.from(text, 'utf8')
+    },
+  },
+]
+
+const ISSUE_REPOS = ['SrWither/m3ui-vue', 'SrWither/m3ui-vue-nuxt']
+
+// Pliki P1 z node_modules, których sha256 trafia do locka (diff-api i build-index wykrywają zmianę).
+const PACKAGE_FILES = {
+  '@m3ui-vue/m3ui-vue': ['package.json', 'dist/api.json', 'dist/API.md', 'dist/index.d.ts', 'LICENSE'],
+  '@m3ui-vue/nuxt': ['package.json', 'README.md', 'dist/module.mjs', 'dist/module.d.mts', 'dist/runtime/plugin.js', 'LICENSE'],
+}
+
+function sha256(buf) {
+  return createHash('sha256').update(buf).digest('hex')
+}
+
+function git(cwd, ...gitArgs) {
+  return execFileSync('git', gitArgs, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+}
+
+function readLock() {
+  if (!existsSync(LOCK_PATH)) return null
+  return JSON.parse(readFileSync(LOCK_PATH, 'utf8'))
+}
+
+// Najpierw własne zależności narzędzia (przypięte wersje), potem aplikacja.
+function pkgDir(name) {
+  const own = path.join(TOOL_ROOT, 'node_modules', ...name.split('/'))
+  return existsSync(own) ? own : path.join(PROJECT_ROOT, 'node_modules', ...name.split('/'))
+}
+
+function installedVersion(name) {
+  return JSON.parse(readFileSync(path.join(pkgDir(name), 'package.json'), 'utf8')).version
+}
+
+function resolveRemote(repo) {
+  if (repo.pin === 'head') {
+    const out = execFileSync('git', ['ls-remote', repo.url, 'HEAD'], { encoding: 'utf8' })
+    return { ref: 'HEAD', sha: out.split(/\s+/)[0] }
+  }
+  const version = installedVersion(repo.pin.pkg)
+  const tag = `v${version}`
+  const out = execFileSync('git', ['ls-remote', repo.url, `refs/tags/${tag}`, `refs/tags/${tag}^{}`], { encoding: 'utf8' })
+  const lines = out.trim().split('\n').filter(Boolean).map((l) => l.split(/\s+/))
+  // Tag z adnotacją: bierzemy commit (^{}), inaczej sam tag.
+  const peeled = lines.find(([, ref]) => ref.endsWith('^{}')) ?? lines[0]
+  if (!peeled) throw new Error(`${repo.id}: brak tagu ${tag} (zainstalowana wersja ${repo.pin.pkg}@${version})`)
+  return { ref: `refs/tags/${tag}`, sha: peeled[0], version }
+}
+
+function checkoutAt(repo, sha) {
+  const dir = path.join(CACHE, repo.id)
+  if (existsSync(path.join(dir, '.git'))) {
+    try {
+      if (git(dir, 'rev-parse', 'HEAD') === sha) {
+        console.log(`  ${repo.id}: już przy ${sha.slice(0, 12)}`)
+        return dir
+      }
+    } catch {
+      // Uszkodzona kopia: klonujemy od nowa.
+    }
+    rmSync(dir, { recursive: true, force: true })
+  }
+  mkdirSync(dir, { recursive: true })
+  git(dir, 'init', '--quiet')
+  git(dir, 'config', 'core.autocrlf', 'false')
+  git(dir, 'remote', 'add', 'origin', repo.url)
+  git(dir, 'fetch', '--quiet', '--depth', '1', 'origin', sha)
+  git(dir, 'checkout', '--quiet', '--detach', 'FETCH_HEAD')
+  console.log(`  ${repo.id}: pobrano ${sha.slice(0, 12)}`)
+  return dir
+}
+
+async function download(entry) {
+  const res = await fetch(entry.url, { headers: { 'user-agent': 'm3ui-mcp-fetch-sources' } })
+  if (!res.ok) throw new Error(`${entry.id}: HTTP ${res.status} dla ${entry.url}`)
+  let buf = Buffer.from(await res.arrayBuffer())
+  if (entry.transform) buf = entry.transform(buf)
+  return buf
+}
+
+function fetchIssues(repo) {
+  const out = execFileSync(
+    'gh',
+    ['issue', 'list', '--repo', repo, '--state', 'all', '--limit', '1000', '--json', 'number,title,state,labels,createdAt,closedAt,url,body'],
+    { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+  )
+  const issues = JSON.parse(out)
+    .map((i) => ({ ...i, labels: i.labels.map((l) => l.name).sort() }))
+    .sort((a, b) => a.number - b.number)
+  return Buffer.from(`${JSON.stringify(issues, null, 2)}\n`, 'utf8')
+}
+
+async function main() {
+  const prev = readLock()
+  if (!prev && !UPDATE) console.log('Brak SOURCES.lock.json: tworzę go (jak przy --update).')
+  const update = UPDATE || !prev
+  const today = new Date().toISOString().slice(0, 10)
+  mkdirSync(path.join(CACHE, 'downloads'), { recursive: true })
+  mkdirSync(path.join(CACHE, 'issues'), { recursive: true })
+
+  const lock = {
+    $comment: 'Generowane przez scripts/fetch-sources.mjs. Ręcznie zmieniaj tylko przez --update.',
+    lockVersion: 1,
+    packages: {},
+    repositories: {},
+    downloads: {},
+    issues: {},
+  }
+  let drift = false
+
+  console.log('Pakiety (P1, node_modules):')
+  for (const [name, files] of Object.entries(PACKAGE_FILES)) {
+    const dir = pkgDir(name)
+    const entry = { version: installedVersion(name), license: 'MIT', files: {} }
+    for (const f of files) {
+      const p = path.join(dir, ...f.split('/'))
+      if (existsSync(p)) entry.files[f] = sha256(readFileSync(p))
+    }
+    lock.packages[name] = entry
+    console.log(`  ${name}@${entry.version}`)
+  }
+
+  console.log('Repozytoria (P2, .cache/):')
+  for (const repo of REPOS) {
+    const old = prev?.repositories?.[repo.id]
+    let pin
+    if (update || !old) pin = resolveRemote(repo)
+    else pin = { ref: old.ref, sha: old.sha, version: old.version }
+    if (!update && old && repo.pin !== 'head') {
+      const v = installedVersion(repo.pin.pkg)
+      if (old.version !== v) {
+        console.warn(`  UWAGA ${repo.id}: lock przypina ${old.version}, zainstalowano ${v}. Uruchom z --update.`)
+        drift = true
+      }
+    }
+    const dir = checkoutAt(repo, pin.sha)
+    const commitDate = git(dir, 'show', '-s', '--format=%cI', 'HEAD')
+    lock.repositories[repo.id] = {
+      url: repo.url,
+      ref: pin.ref,
+      sha: pin.sha,
+      ...(pin.version ? { version: pin.version } : {}),
+      commitDate,
+      fetchedAt: update || !old ? today : old.fetchedAt,
+      license: repo.license,
+      cachePath: `.cache/${repo.id}`,
+    }
+  }
+
+  console.log('Pliki z sieci (.cache/downloads/):')
+  for (const d of DOWNLOADS) {
+    const buf = await download(d)
+    const hash = sha256(buf)
+    const old = prev?.downloads?.[d.id]
+    const target = path.join(CACHE, ...d.file.split('/'))
+    if (!update && old && old.sha256 !== hash) {
+      console.warn(`  UWAGA ${d.id}: treść zmieniła się od ${old.fetchedAt} (lock ${old.sha256.slice(0, 12)}, teraz ${hash.slice(0, 12)}).`)
+      console.warn('    Nowa wersja zapisana obok jako *.new; przyjmij ją przez --update.')
+      writeFileSync(`${target}.new`, buf)
+      lock.downloads[d.id] = old
+      drift = true
+      continue
+    }
+    const tmp = `${target}.tmp`
+    writeFileSync(tmp, buf)
+    renameSync(tmp, target)
+    lock.downloads[d.id] = {
+      url: d.url,
+      sha256: hash,
+      bytes: buf.length,
+      fetchedAt: update || !old ? today : old.fetchedAt,
+      license: d.license,
+      cachePath: `.cache/${d.file}`,
+    }
+    console.log(`  ${d.id}: ${buf.length} B, sha256 ${hash.slice(0, 12)}`)
+  }
+
+  if (SKIP_ISSUES) {
+    lock.issues = prev?.issues ?? {}
+    console.log('Issues: pominięte (--skip-issues).')
+  } else {
+    console.log('Issues (gh, .cache/issues/):')
+    for (const repo of ISSUE_REPOS) {
+      const file = `issues/${repo.split('/')[1]}.json`
+      try {
+        const buf = fetchIssues(repo)
+        writeFileSync(path.join(CACHE, ...file.split('/')), buf)
+        const count = JSON.parse(buf.toString('utf8')).length
+        // Issues zmieniają się stale: zapisujemy stan, ale nie traktujemy zmiany jako rozjazdu.
+        lock.issues[repo] = { count, sha256: sha256(buf), fetchedAt: today, cachePath: `.cache/${file}` }
+        console.log(`  ${repo}: ${count}`)
+      } catch (err) {
+        console.warn(`  UWAGA ${repo}: nie pobrano issues (${err.message.split('\n')[0]}).`)
+        if (prev?.issues?.[repo]) lock.issues[repo] = prev.issues[repo]
+      }
+    }
+  }
+
+  writeFileSync(LOCK_PATH, `${JSON.stringify(lock, null, 2)}\n`)
+  console.log(`Zapisano ${path.relative(PROJECT_ROOT, LOCK_PATH)}`)
+  if (drift) {
+    console.error('Źródła rozjechały się z lockiem (szczegóły wyżej).')
+    process.exitCode = 2
+  }
+}
+
+main().catch((err) => {
+  console.error(err)
+  process.exitCode = 1
+})

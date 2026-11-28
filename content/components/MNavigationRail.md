@@ -1,0 +1,234 @@
+---
+name: MNavigationRail
+category: navigation
+entry: "@m3ui-vue/m3ui-vue"
+m3: { component: "Navigation rail", url: "https://m3.material.io/components/navigation-rail/overview", expressive: true }
+since: null
+ssr: caveats
+peerDependencies: []
+nuxt: { autoImport: true, name: MNavigationRail }
+related: [MNavigationBar, MShortNavigationBar, MNavigationDrawer, MNavigationSuite, MFab, MFabMenu, MBadge, MTopAppBar]
+keywords: [navigation rail, side navigation, vertical navigation, wide navigation rail, expanded rail, modal rail, sidebar, tablet navigation, desktop navigation, rail with fab, boczna nawigacja, pasek boczny, nawigacja pionowa, szyna nawigacyjna, rozwijana nawigacja, panel boczny, tablet, nawigacja modalna]
+sources:
+  - "pkg:src/components/MNavigationRail.vue:1-633"
+  - "pkg:src/composables/_useItemLink.ts:1-19"
+  - "pkg:src/components/MBadge.vue:35"
+  - "pkg:dist/api.json"
+  - "lib@9a05736:CHANGELOG.md:377"
+  - "lib@9a05736:CHANGELOG.md:485"
+  - "lib@9a05736:CHANGELOG.md:500"
+  - "lib@9a05736:CHANGELOG.md:608"
+  - "lib@9a05736:CHANGELOG.md:618"
+  - "lib@9a05736:CHANGELOG.md:640"
+  - "lib@9a05736:CHANGELOG.md:690"
+  - "lib@9a05736:CHANGELOG.md:818"
+  - "docs@51b7fdc:src/pages/components/navigation/MNavigationRail.vue"
+  - "docs@51b7fdc:src/examples/registry.ts"
+  - "https://m3.material.io/components/navigation-rail/overview"
+verified: { by: "B4", at: "2026-11-26", method: "source-read" }
+---
+
+## Summary
+
+Compact vertical navigation for tablets and desktops: an 80px rail of icon-over-label items with a pill indicator, an
+optional wide state with the label beside the icon, and a modal (flyout) variant that opens the wide rail over the app
+with a scrim, optionally sliding in from off-screen and swipeable (source: pkg:src/components/MNavigationRail.vue:2-10).
+
+## Usage
+
+### When to use
+
+- The top-level navigation of medium and wider windows: tablets and the desktop `/admin` interface, three to seven destinations.
+- With a FAB or a menu button in the header area above the items (the `#fab` slot).
+- Modal mode when the rail must not change the layout grid, or `hideOnCollapse` when there should be no rail on screen until you open it (source: pkg:src/components/MNavigationRail.vue:45-59).
+
+### When not to use
+
+- Phones in portrait: `MShortNavigationBar` or `MNavigationBar`.
+- Many destinations, nested items or section headings: `MNavigationDrawer`.
+- A single component that swaps bar and rail as the window changes: `MNavigationSuite`.
+
+## Anatomy and variants
+
+- Inline rail: `<nav>` with `h-full`, `w-20` (80px) collapsed, `bg-surface`, a right `border-outline-variant` border; a header area for `#fab`, then a column of 64px item rows (source: pkg:src/components/MNavigationRail.vue:376-384; pkg:src/components/MNavigationRail.vue:394-410).
+- Item (`NavRailItem`): `value`, `label`, `icon`, optional `badge` (count) and badgeDot, `disabled`, and `to` (a router location or URL string) (source: pkg:src/components/MNavigationRail.vue:19-28).
+- Collapsed: a 56x32 pill around the icon with the label under it (`label-medium`). Expanded: the pill grows to 56px high, hugs icon and label side by side (`label-large`) with 16px padding, and the row height stays 64px so siblings never reflow (source: pkg:src/components/MNavigationRail.vue:448-455; pkg:src/components/MNavigationRail.vue:497-506; lib@9a05736:CHANGELOG.md:818).
+- `expanded` (a model): widens the rail in place to fit the longest label, clamped between 220 and 360px; longer labels end in an ellipsis (source: pkg:src/components/MNavigationRail.vue:106-114; lib@9a05736:CHANGELOG.md:377).
+- `alignment`: `top` (default), `center` or `bottom` places the items along the rail (source: pkg:src/components/MNavigationRail.vue:401-408).
+- `modal`: the inline rail stays collapsed (`expanded` no longer widens it) and `expanded` opens a teleported panel: `bg-scrim/32` scrim, a `surface-container` panel with `shadow-elevation-2`, flush with the left edge, rounded on its right side only (source: pkg:src/components/MNavigationRail.vue:68; pkg:src/components/MNavigationRail.vue:523-541).
+- `hideOnCollapse` (with `modal`): no inline rail at all; the wide panel slides in from off-screen (items already expanded) and can be swiped away (source: pkg:src/components/MNavigationRail.vue:377; pkg:src/components/MNavigationRail.vue:313-322; lib@9a05736:CHANGELOG.md:500).
+- `#fab`: a FAB or `MFabMenu`, or your menu toggle button, in the header above the items, in the inline rail and in the panel (source: pkg:src/components/MNavigationRail.vue:394-400; pkg:src/components/MNavigationRail.vue:539-543; lib@9a05736:CHANGELOG.md:618).
+
+## Behavior
+
+- `v-model` holds the selected `value`; a click on an enabled item emits `update:modelValue`. A disabled item emits nothing (source: pkg:src/components/MNavigationRail.vue:416; pkg:src/components/MNavigationRail.vue:88-92).
+- The inline rail never emits `update:expanded`; you toggle `expanded` yourself, typically from a menu button in `#fab`. The event exists for the modal panel, where it reports a close (source: pkg:src/components/MNavigationRail.vue:62-65; pkg:src/components/MNavigationRail.vue:85-87).
+- Modal panel: closes on a scrim click, on Escape (through the library's Escape stack, so a dialog or menu opened over it takes the key first) and when an item is picked, which emits `update:modelValue` and then `update:expanded` with `false` (source: pkg:src/components/MNavigationRail.vue:85-92; pkg:src/components/MNavigationRail.vue:359; pkg:src/components/MNavigationRail.vue:526; lib@9a05736:CHANGELOG.md:352).
+- While the modal panel is open the page scroll is locked (source: pkg:src/components/MNavigationRail.vue:365; lib@9a05736:CHANGELOG.md:436).
+- Opening animates the panel's width on a spring (damping 0.9, stiffness 1400); the items play their collapsed-to-expanded transition a couple of frames after mount, together with the scrim fade. `hideOnCollapse` slides the panel with a Web Animation, with the scrim following it (source: pkg:src/components/MNavigationRail.vue:128-142; pkg:src/components/MNavigationRail.vue:313-343; lib@9a05736:CHANGELOG.md:485).
+- Swiping (`hideOnCollapse` only): horizontal drags past 8px move the panel; released past half its width, or faster than 125px/s, it closes (in the direction of the fling), otherwise it springs back. Vertical drags scroll the items, and a drag that began on an item does not select it (source: pkg:src/components/MNavigationRail.vue:252-307; lib@9a05736:CHANGELOG.md:500).
+- With reduced motion the `hideOnCollapse` slide jumps instead of animating (source: pkg:src/components/MNavigationRail.vue:235).
+- The wide width is measured after mount from the labels' natural widths and again when fonts finish loading or the labels change (source: pkg:src/components/MNavigationRail.vue:116-127).
+- Items with `to` render as links (`RouterLink` with vue-router, otherwise `<a href>` for a string); clicking still updates `v-model` (source: pkg:src/composables/_useItemLink.ts:6-18; lib@9a05736:CHANGELOG.md:640).
+
+## Styling
+
+- Colours are fixed roles: rail `surface`, panel `surface-container`, selected pill `secondary-container` with `on-secondary-container` icon and a `secondary` label (source: pkg:src/components/MNavigationRail.vue:379-384; pkg:src/components/MNavigationRail.vue:451-455; pkg:src/components/MNavigationRail.vue:528-541).
+- `class`, `style` and other attributes land on the inline rail's `<nav>`; in modal mode with `hideOnCollapse` that element does not exist, so they have nowhere to go (source: pkg:src/components/MNavigationRail.vue:30; pkg:src/components/MNavigationRail.vue:376-379; lib@9a05736:CHANGELOG.md:608) (inferred from source: pkg:src/components/MNavigationRail.vue:377).
+- The rail is `h-full`: its parent must have a height (a flex row in a `h-dvh` layout, for instance) (source: pkg:src/components/MNavigationRail.vue:380).
+- Do not set `width` on the rail: expanded width is written inline from the measured labels (source: pkg:src/components/MNavigationRail.vue:381-383).
+- Disabled items are dimmed to 38% opacity with `cursor-not-allowed` (source: pkg:src/components/MNavigationRail.vue:415).
+
+## Accessibility
+
+- Landmark `<nav>`, without a name: pass `aria-label` through attributes (it reaches the inline rail only) (source: pkg:src/components/MNavigationRail.vue:376-379). The modal panel is also a `<nav>` and gets no attributes (source: pkg:src/components/MNavigationRail.vue:528).
+- Items are buttons, or links with `to` (then vue-router adds `aria-current` for the active route); there is no selected state otherwise, and no arrow-key handling (searched the template: no `aria-` or `role` attribute) (inferred from source: pkg:src/components/MNavigationRail.vue:409-417).
+- Both the collapsed label and the expanded label are in the DOM of each item (one fades out, the other is clipped), so a screen reader may read a label twice; check with a screen reader before relying on it (inferred from source: pkg:src/components/MNavigationRail.vue:481-506).
+- Items set `focus-visible:outline-none` and no replacement ring is added: keyboard focus is not drawn unless your CSS adds it (inferred from source: pkg:src/components/MNavigationRail.vue:414).
+- The modal panel has no `role="dialog"`, no `aria-modal` and no focus trap, only Escape and the scrim; focus is not moved into it (inferred from source: pkg:src/components/MNavigationRail.vue:523-541).
+- Name the menu button you put in `#fab` (`MIconButton.label`) and mirror its state with `aria-expanded` yourself.
+
+## SSR / Nuxt
+
+The inline rail renders on the server. The expanded width cannot be measured there, so the server renders the 220px minimum and the real width is set after mount (inferred from source: pkg:src/components/MNavigationRail.vue:113-114; pkg:src/components/MNavigationRail.vue:122-127). A modal rail whose `expanded` is `true` on first render puts its panel in a `<Teleport to="body">`, which a Nuxt server render does not place; open it after mount (inferred from source: pkg:src/components/MNavigationRail.vue:523-526). Auto-imported as `<MNavigationRail>`.
+
+## Examples
+
+### Minimal
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MNavigationRail } from '@m3ui-vue/m3ui-vue'
+
+const items = [
+  { value: 'home', label: 'Start', icon: 'home' },
+  { value: 'orders', label: 'Zamówienia', icon: 'receipt_long' },
+  { value: 'settings', label: 'Ustawienia', icon: 'settings' },
+]
+const active = ref('home')
+</script>
+
+<template>
+  <div class="h-dvh">
+    <MNavigationRail v-model="active" :items="items" aria-label="Główna nawigacja" />
+  </div>
+</template>
+```
+
+### Typical: expandable rail with a menu button and a badge
+
+```vue
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { MIconButton, MNavigationRail } from '@m3ui-vue/m3ui-vue'
+
+const props = defineProps<{ openOrders: number }>()
+
+const active = ref('orders')
+const wide = ref(false)
+const items = computed(() => [
+  { value: 'orders', label: 'Zamówienia', icon: 'receipt_long', badge: props.openOrders || undefined },
+  { value: 'products', label: 'Produkty', icon: 'inventory_2' },
+  { value: 'locations', label: 'Lokalizacje', icon: 'warehouse' },
+  { value: 'reports', label: 'Raporty', icon: 'monitoring', disabled: true },
+])
+</script>
+
+<template>
+  <div class="flex h-dvh">
+    <MNavigationRail v-model="active" v-model:expanded="wide" :items="items" aria-label="Panel kierownika">
+      <template #fab>
+        <MIconButton icon="menu" :label="wide ? 'Zwiń menu' : 'Rozwiń menu'" @click="wide = !wide" />
+      </template>
+    </MNavigationRail>
+    <main class="min-w-0 flex-1 overflow-y-auto p-6 text-body-large text-on-surface">{{ active }}</main>
+  </div>
+</template>
+```
+
+### Advanced: modal rail that slides in over the content
+
+```vue
+<script setup lang="ts">
+import { MFab, MNavigationRail, MTopAppBar } from '@m3ui-vue/m3ui-vue'
+import { ref } from 'vue'
+
+const open = ref(false)
+const active = ref('picking')
+const items = [
+  { value: 'picking', label: 'Zbieranie', icon: 'shopping_basket' },
+  { value: 'packing', label: 'Pakowanie', icon: 'package_2' },
+  { value: 'tasks', label: 'Zadania', icon: 'task_alt' },
+]
+</script>
+
+<template>
+  <!-- no rail on screen; the top bar's menu button opens it, a scrim click, Escape, a swipe or a pick closes it -->
+  <MTopAppBar title="Magazyn" navigation-icon="menu" navigation-label="Otwórz menu" @navigation="open = true" />
+  <MNavigationRail
+    v-model="active"
+    v-model:expanded="open"
+    modal
+    hide-on-collapse
+    :items="items"
+  >
+    <template #fab>
+      <MFab icon="add" label="Nowe zadanie" />
+    </template>
+  </MNavigationRail>
+</template>
+```
+
+### Packio: admin layout, rail on wide windows (Nuxt)
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const route = useRoute()
+const { widthClass } = useM3WindowSizeClass()
+const wide = ref(false)
+
+const items = [
+  { value: '/admin/orders', label: 'Zamówienia', icon: 'receipt_long', to: '/admin/orders' },
+  { value: '/admin/products', label: 'Produkty', icon: 'inventory_2', to: '/admin/products' },
+  { value: '/admin/locations', label: 'Lokalizacje', icon: 'warehouse', to: '/admin/locations' },
+]
+const active = computed(() => items.find((i) => route.path.startsWith(i.value))?.value ?? '')
+</script>
+
+<template>
+  <div class="flex h-dvh">
+    <MNavigationRail
+      v-if="widthClass !== 'compact'"
+      :model-value="active"
+      v-model:expanded="wide"
+      :items="items"
+      aria-label="Panel kierownika"
+    >
+      <template #fab>
+        <MIconButton icon="menu" :label="wide ? 'Zwiń menu' : 'Rozwiń menu'" @click="wide = !wide" />
+      </template>
+    </MNavigationRail>
+    <main class="min-w-0 flex-1 overflow-y-auto"><slot /></main>
+  </div>
+</template>
+```
+
+## Pitfalls
+
+- `v-model:expanded` on a non-modal rail does not toggle by itself; flip the model from your own button (source: pkg:src/components/MNavigationRail.vue:62-65; pkg:src/components/MNavigationRail.vue:85-87).
+- In `modal` mode `expanded` never widens the inline rail; it opens the panel (source: pkg:src/components/MNavigationRail.vue:68).
+- `hideOnCollapse` removes the inline rail, so there is nothing to click until you open it from your own button (source: pkg:src/components/MNavigationRail.vue:377; pkg:src/components/MNavigationRail.vue:56-58).
+- Closing the modal panel by picking an item emits two events, `update:modelValue` and `update:expanded`; a link item also navigates (source: pkg:src/components/MNavigationRail.vue:88-92).
+- Without a height on the parent the rail collapses to its content height (source: pkg:src/components/MNavigationRail.vue:380).
+- Item `badge: 0` hides the badge and any badgeDot on that item: `badge` is checked first (source: pkg:src/components/MNavigationRail.vue:458-463; pkg:src/components/MBadge.vue:35).
+- Labels longer than the 360px rail minus the item chrome (272px of text) are cut with an ellipsis; keep labels short (source: pkg:src/components/MNavigationRail.vue:106-114).
+- `class` or `aria-label` on a `modal` plus `hideOnCollapse` rail is dropped, since the inline `<nav>` is not rendered (inferred from source: pkg:src/components/MNavigationRail.vue:377-379).
+- The pill and label markup exists twice, for the inline rail and for the modal panel; custom CSS selectors that depend on its structure must cover both (source: pkg:src/components/MNavigationRail.vue:563-616).
+
+## Demo
+
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/navigation/MNavigationRail.vue
+- Site: https://m3ui.dev/components/navigation/mnavigationrail (Markdown: https://m3ui.dev/components/navigation/mnavigationrail.md)
+- Example apps that use it: recipes, travel (docs@51b7fdc:src/examples/registry.ts).

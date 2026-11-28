@@ -1,0 +1,166 @@
+// Fabryka serwera MCP: narzędzia, zasoby m3ui://component/{name} i m3ui://guideline/{topic}, prompt m3ui_build_screen.
+// Dane czytane leniwie przy pierwszym wywołaniu, więc start serwera nie zależy od rozmiaru data/*.json.
+import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js'
+import { z } from 'zod'
+import type { StoreOptions } from './data.ts'
+import { DataError, Store } from './data.ts'
+import { SearchEngine } from './search.ts'
+import type { Context } from './tool.ts'
+import { findComponent, runTool } from './tool.ts'
+import getComponent from './tools/get-component.ts'
+import getGuideline, { findGuideline } from './tools/get-guideline.ts'
+import { allTools } from './tools/index.ts'
+
+export const SERVER_NAME = 'm3ui-mcp'
+export const SERVER_VERSION = '0.1.0'
+
+export const SERVER_INSTRUCTIONS = [
+  'Knowledge base for the @m3ui-vue/m3ui-vue component library (Material 3 / Expressive for Vue 3 + Tailwind 4) and its Nuxt module @m3ui-vue/nuxt, used to build the Packio WMS UI from scratch. Offline: everything comes from local data.',
+  'Workflow: `search` (Polish or English) → `get_guideline` (Material 3 rules) → `get_component` / `get_composable` (real API) → `get_recipe` (screen pattern) → write the code → `check_template` (validates components, props, events, slots, union values and imports) → fix and repeat.',
+  'Never invent a prop, slot or event: read it from get_component. Colors, type and shape come from tokens (get_tokens, find_token), not from hex values. Setup and module options: get_setup. Texts in Polish: get_locale_keys.',
+  'The upstream demo source (get_demo_source) has no license: read it, never copy it.'
+].join('\n')
+
+export interface CreateServerOptions extends StoreOptions {
+  store?: Store
+}
+
+export function createContext(options: CreateServerOptions = {}): Context {
+  const store = options.store ?? new Store(options)
+  return { store, engine: new SearchEngine(store) }
+}
+
+const READ_ONLY = { readOnlyHint: true, idempotentHint: true, destructiveHint: false, openWorldHint: false } as const
+
+function resourceText(uri: URL, markdown: string) {
+  return { contents: [{ uri: uri.href, mimeType: 'text/markdown', text: markdown }] }
+}
+
+function firstText(result: { content: { text: string }[], isError?: boolean }): string {
+  return result.content.map(c => c.text).join('\n')
+}
+
+function asString(value: string | string[] | undefined): string {
+  const v = Array.isArray(value) ? value[0] : value
+  return decodeURIComponent(v ?? '')
+}
+
+function deviceAdvice(device: string | undefined): string {
+  switch (device) {
+    case 'phone':
+      return 'Device: phone (compact window class). One column, one primary action per screen, touch targets of at least 48dp, content reachable with one hand, bottom navigation or a bottom sheet instead of side panels. Check recipes with `phone` sections (scanning screen, bottom sheet, adaptive navigation).'
+    case 'tablet':
+      return 'Device: tablet (medium window class). Navigation rail instead of a bottom bar, list-detail or two panes where it fits, touch targets still at least 48dp. Check the adaptive recipes (list-detail, adaptive navigation).'
+    case 'desktop':
+      return 'Device: desktop (expanded window class). Navigation drawer or rail, list-detail and dense tables are fine, keyboard focus and hover states matter. Check the adaptive recipes and the data-table recipe.'
+    default:
+      return 'Device: not given. Design the compact (phone) layout first, then say how it adapts to medium and expanded windows (get_guideline adaptive layout).'
+  }
+}
+
+export function buildScreenPrompt(description: string, device?: string): string {
+  return [
+    `Build this screen with M3UI: ${description}`,
+    '',
+    deviceAdvice(device),
+    '',
+    'Follow these steps in order, using the m3ui-mcp tools (do not rely on memory for names, props or tokens):',
+    '1. Rules first: get_guideline for the topics that apply (e.g. "color", "typography", "shape", "elevation", "motion", "adaptive layout", "accessibility"; list_guidelines shows all). Note the M3 principles and the M3UI mechanism for each.',
+    '2. Pattern: list_recipes, then get_recipe for the closest screen pattern (form, list with search, data table, adaptive navigation, bottom sheet, scanning screen, …). If a pattern matches, start from its code.',
+    '3. Components: search for each part of the screen, then get_component for every component you will use. Read its props (types, union values, defaults), events, slots and pitfalls. Use `get_composable` for composables (the Nuxt name is useM3*).',
+    '4. Style: only theme tokens as Tailwind utilities (get_tokens, find_token); no hex colors, no palette names, no ad-hoc shadows. User-facing text in Polish; identifiers in English.',
+    '5. Write the complete Vue SFC (`<script setup lang="ts">`; Nuxt auto-imports components and useM3* composables, plain Vue needs imports from the right entry point).',
+    '6. Validate: check_template on the finished code. Fix every error and re-run until there are none; read the warnings and justify or fix each one.',
+    '7. Report which tools and sources you used, anything the library cannot do (a gap) and how you worked around it.'
+  ].join('\n')
+}
+
+export function createServer(options: CreateServerOptions = {}): { server: McpServer, ctx: Context } {
+  const ctx = createContext(options)
+  const server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION }, { instructions: SERVER_INSTRUCTIONS })
+
+  for (const def of allTools) {
+    server.registerTool(
+      def.name,
+      { title: def.title, description: def.description, inputSchema: def.shape, annotations: { title: def.title, ...READ_ONLY } },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (args: any) => runTool(def, args, ctx)
+    )
+  }
+
+  server.registerResource(
+    'component',
+    new ResourceTemplate('m3ui://component/{name}', {
+      list: () => {
+        try {
+          return { resources: ctx.store.components().map(c => ({ uri: `m3ui://component/${c.name}`, name: c.name, title: c.name, description: c.description, mimeType: 'text/markdown' })) }
+        } catch {
+          return { resources: [] }
+        }
+      },
+      complete: { name: (value: string) => safeNames(() => ctx.store.components().map(c => c.name), value) }
+    }),
+    { title: 'M3UI component card', description: 'Full card of one component: generated API plus the curated guide.', mimeType: 'text/markdown' },
+    (uri, variables) => {
+      const name = asString(variables.name)
+      const c = findComponent(ctx.store, name)
+      if (!c) throw new McpError(ErrorCode.InvalidParams, `Unknown component: ${name}`)
+      return resourceText(uri, firstText(runTool(getComponent, { name: c.name, maxChars: 30000 }, ctx)))
+    }
+  )
+
+  server.registerResource(
+    'guideline',
+    new ResourceTemplate('m3ui://guideline/{topic}', {
+      list: () => {
+        try {
+          return { resources: ctx.store.guidelines().map(g => ({ uri: `m3ui://guideline/${g.id}`, name: g.id, title: g.title, description: g.summary ?? undefined, mimeType: 'text/markdown' })) }
+        } catch {
+          return { resources: [] }
+        }
+      },
+      complete: { topic: (value: string) => safeNames(() => ctx.store.guidelines().map(g => g.id), value) }
+    }),
+    { title: 'Material 3 / Expressive guideline', description: 'One guideline (or Material Web reference card): principles, the M3UI mechanism, source links.', mimeType: 'text/markdown' },
+    (uri, variables) => {
+      const topic = asString(variables.topic)
+      let id: string | undefined
+      try {
+        id = findGuideline(ctx, topic)?.id
+      } catch (error) {
+        if (error instanceof DataError) throw new McpError(ErrorCode.InternalError, error.message)
+        throw error
+      }
+      if (!id) throw new McpError(ErrorCode.InvalidParams, `Unknown guideline: ${topic}`)
+      return resourceText(uri, firstText(runTool(getGuideline, { topic: id, maxChars: 30000 }, ctx)))
+    }
+  )
+
+  server.registerPrompt(
+    'm3ui_build_screen',
+    {
+      title: 'Build a screen with M3UI',
+      description: 'Guides you through designing a screen: Material 3 rules → components → recipe → code → check_template.',
+      argsSchema: {
+        description: z.string().min(1).describe('What the screen is for and what it shows or does.'),
+        device: z.enum(['phone', 'tablet', 'desktop']).optional().describe('Target device (default: phone first).')
+      }
+    },
+    ({ description, device }) => ({
+      description: `Build a screen with M3UI${device ? ` (${device})` : ''}`,
+      messages: [{ role: 'user', content: { type: 'text', text: buildScreenPrompt(description, device) } }]
+    })
+  )
+
+  return { server, ctx }
+}
+
+function safeNames(source: () => string[], value: string): string[] {
+  try {
+    const v = value.toLowerCase()
+    return source().filter(n => n.toLowerCase().includes(v)).slice(0, 50)
+  } catch {
+    return []
+  }
+}

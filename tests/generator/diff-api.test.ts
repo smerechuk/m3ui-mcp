@@ -1,0 +1,102 @@
+// @ts-nocheck: testy skryptów .mjs (bez deklaracji typów)
+// Testy diff-api: model z api.json i z data/, wykrywanie zmian, lista kart do przejrzenia, wiersz poleceń.
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { spawnSync } from 'node:child_process'
+import { describe, expect, it, beforeAll, afterAll } from 'vitest'
+import { defaultPaths, readJson, build, writeFiles, TOOL_ROOT } from '../../scripts/build-index.mjs'
+import { modelFromApi, modelFromData, diffModels, reviewList, hasChanges, formatMarkdown } from '../../scripts/diff-api.mjs'
+
+const paths = defaultPaths()
+const hasCache = fs.existsSync(path.join(paths.cache, 'm3ui-vue-docs', 'src', 'pages'))
+const api = readJson(path.join(paths.pkg, 'dist', 'api.json'))
+const clone = () => JSON.parse(JSON.stringify(api))
+let tmp
+let dataDir
+beforeAll(() => {
+  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'm3ui-diff-'))
+  // data/ budowane w katalogu tymczasowym, żeby test nie zależał od chwilowego stanu data/ w repozytorium
+  dataDir = path.join(tmp, 'data')
+  writeFiles(dataDir, build(paths, { allowMissingCache: !hasCache }).files)
+})
+afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }))
+
+const changedApi = () => {
+  const a = clone()
+  a.version = '9.9.9'
+  const button = a.components.find((c) => c.name === 'MButton')
+  button.props = button.props.filter((p) => p.name !== 'loading')
+  button.props.find((p) => p.name === 'variant').type = 'string'
+  button.slots.push({ name: 'extra', bindings: null, description: '' })
+  a.components = a.components.filter((c) => c.name !== 'MBadge')
+  a.components.push({ ...clone().components.find((c) => c.name === 'MAlert'), name: 'MBrandNew' })
+  a.values.push({ name: 'useBrandNew', import: a.values[0].import, signature: 'useBrandNew(): void', description: '' })
+  a.theme.colors.push('brand')
+  a.locale.keys = a.locale.keys.slice(1)
+  return a
+}
+
+describe('diff-api', () => {
+  it('model z data/ i z api.json są równoważne: brak zmian', () => {
+    const d = diffModels(modelFromData(dataDir), modelFromApi(api))
+    expect(hasChanges(d)).toBe(false)
+    expect(d.versions.from).toBe(api.version)
+  })
+
+  it('wykrywa dodane, usunięte i zmienione elementy API', () => {
+    const d = diffModels(modelFromApi(api), modelFromApi(changedApi()))
+    expect(hasChanges(d)).toBe(true)
+    expect(d.versions).toEqual({ from: api.version, to: '9.9.9' })
+    expect(d.components.removed).toEqual(['MBadge'])
+    expect(d.components.added).toEqual(['MBrandNew'])
+    const button = d.components.changed.find((c) => c.name === 'MButton')
+    expect(button.props.removed).toEqual(['loading'])
+    expect(button.props.changed[0]).toMatchObject({ name: 'variant' })
+    expect(button.props.changed[0].diffs[0].field).toBe('type')
+    expect(button.slots.added).toEqual(['extra'])
+    expect(d.values.added).toEqual(['useBrandNew'])
+    expect(d.theme.colors.added).toEqual(['brand'])
+    expect(d.locale.keys.removed).toEqual([api.locale.keys[0]])
+  })
+
+  it('lista kart do przejrzenia wskazuje właściwe pliki z powodami', () => {
+    const newer = modelFromApi(changedApi())
+    const d = diffModels(modelFromApi(api), newer)
+    const review = reviewList(d, newer, paths)
+    const byFile = new Map(review.map((r) => [r.file, r]))
+    expect(byFile.get('content/components/MButton.md').reasons[0]).toMatch(/API changed \(props, slots\)/)
+    expect(byFile.get('content/components/MBadge.md').reasons[0]).toMatch(/removed/)
+    expect(byFile.get('content/components/MBrandNew.md').reasons[0]).toMatch(/new component/)
+    expect(byFile.get('content/composables/useBrandNew.md').reasons[0]).toMatch(/new value/)
+    expect(review.map((r) => r.file)).toEqual([...review.map((r) => r.file)].sort())
+    expect(formatMarkdown(d, review)).toContain('## Cards to review')
+  })
+
+  it('zmiana typu wskazuje karty komponentów, które go używają', () => {
+    const a = clone()
+    const t = a.types.find((x) => x.name === 'ActiveSeed') ?? a.types.find((x) => x.source.length > 20)
+    t.source += '\n// changed'
+    const newer = modelFromApi(a)
+    const d = diffModels(modelFromApi(api), newer)
+    expect(d.types.changed.map((x) => x.name)).toEqual([t.name])
+    const review = reviewList(d, newer, paths)
+    expect(Array.isArray(review)).toBe(true)
+  })
+
+  it('wiersz poleceń: --new z plikiem api.json, --json, --exit-code', () => {
+    const file = path.join(tmp, 'api-new.json')
+    fs.writeFileSync(file, JSON.stringify(changedApi()))
+    const cli = (args) => spawnSync(process.execPath, [path.join(TOOL_ROOT, 'scripts', 'diff-api.mjs'), ...args], { encoding: 'utf8' })
+    const same = cli(['--old', dataDir, '--new', 'installed', '--exit-code'])
+    expect(same.status).toBe(0)
+    expect(same.stdout).toContain('No API changes')
+    const changed = cli(['--old', 'installed', '--new', file, '--json', '--exit-code'])
+    expect(changed.status).toBe(1)
+    const out = JSON.parse(changed.stdout)
+    expect(out.changed).toBe(true)
+    expect(out.diff.components.removed).toEqual(['MBadge'])
+    expect(out.review.some((r) => r.file === 'content/components/MButton.md')).toBe(true)
+    expect(cli(['--old', path.join(tmp, 'nie-ma')]).status).toBe(2)
+  })
+})

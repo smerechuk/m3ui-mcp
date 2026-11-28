@@ -1,0 +1,348 @@
+// Wyszukiwanie po data/search-index.json: MiniSearch (BM25 z prefiksami i dopasowaniem rozmytym), synonimy PL↔EN,
+// dokładna nazwa zawsze na pierwszym miejscu. Indeks budujemy z `documents` przy pierwszym zapytaniu (własny tokenizer
+// i normalizacja diakrytyków, niezależne od opcji generatora), więc start serwera nie czyta indeksu.
+import MiniSearch from 'minisearch'
+import type { Store } from './data.ts'
+import type { NextCall } from './format.ts'
+import { firstSentence } from './format.ts'
+import { normalize } from './text.ts'
+import type { SearchDocument, SearchKind } from './types.ts'
+
+export const SEARCH_KINDS: SearchKind[] = [
+  'component',
+  'composable',
+  'directive',
+  'type',
+  'token',
+  'guideline',
+  'recipe',
+  'example',
+  'icon',
+  'nuxt',
+  'spec',
+]
+
+const KIND_PRIORITY: Record<SearchKind, number> = {
+  component: 0,
+  composable: 1,
+  directive: 2,
+  type: 3,
+  guideline: 4,
+  spec: 4.5,
+  recipe: 5,
+  example: 6,
+  nuxt: 7,
+  token: 8,
+  icon: 9,
+}
+
+/** Mnożnik dla rodzajów, które bez filtra `kind` zalewałyby wyniki (tysiące ikon, setki tokenów). */
+const KIND_WEIGHT: Partial<Record<SearchKind, number>> = { icon: 0.3, token: 0.7, type: 0.8, spec: 0.65 }
+
+const RANK = { exact: 2, alias: 1, text: 0 } as const
+
+const STOP_WORDS = new Set([
+  // EN
+  'a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'for', 'from', 'how', 'i', 'in', 'is', 'it', 'of', 'on', 'or',
+  'the', 'to', 'use', 'what', 'when', 'which', 'with',
+  // PL
+  'aby', 'albo', 'co', 'czy', 'czym', 'do', 'dla', 'jak', 'jaki', 'jaka', 'jakie', 'jest', 'lub', 'na', 'nie', 'od',
+  'po', 'przy', 'sie', 'to', 'w', 'we', 'z', 'za', 'ze',
+])
+
+// Lekkie ucinanie końcówek (PL fleksja, EN liczba mnoga). Stosowane tak samo do indeksu i zapytań, obok formy pełnej.
+const ENDINGS = ['owania', 'owanie', 'ami', 'ach', 'ego', 'emu', 'ych', 'ymi', 'owi', 'iem', 'ow', 'om', 'ie', 'ia', 'es', 'a', 'e', 'i', 'o', 'u', 'y', 's']
+
+function stem(term: string): string | null {
+  if (term.length < 5 || /\d/.test(term)) return null
+  for (const end of ENDINGS) {
+    if (term.endsWith(end) && term.length - end.length >= 4) {
+      if (end === 's' && term.endsWith('ss')) return null
+      return term.slice(0, -end.length)
+    }
+  }
+  return null
+}
+
+/** Słowa + części nazw camelCase i snake_case (`MTextField` → mtextfield, text, field). */
+export function tokenize(value: string): string[] {
+  const out: string[] = []
+  for (const word of value.split(/[^\p{L}\p{N}_]+/u)) {
+    if (!word) continue
+    out.push(word)
+    const parts = word
+      .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+      .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+      .split(/[\s_]+/)
+      .filter(Boolean)
+    if (parts.length > 1) for (const p of parts) out.push(p)
+  }
+  return out
+}
+
+export function processTerm(term: string): string[] | null {
+  const t = normalize(term)
+  if (!t || STOP_WORDS.has(t)) return null
+  if (t.length < 2 && !/\d/.test(t)) return null
+  const s = stem(t)
+  return s ? [t, s] : [t]
+}
+
+export interface SearchOptions {
+  kind?: SearchKind
+  category?: string
+  limit?: number
+}
+
+export interface SearchHit {
+  id: string
+  kind: SearchKind
+  name: string
+  title: string | null
+  summary: string
+  score: number
+  entry: string | null
+  category: string | null
+  next: NextCall
+  match: 'exact' | 'alias' | 'text'
+}
+
+export function nextFor(doc: SearchDocument): NextCall {
+  switch (doc.kind) {
+    case 'component':
+      return { tool: 'get_component', args: { name: doc.name } }
+    case 'composable':
+      return { tool: 'get_composable', args: { name: doc.name } }
+    case 'directive':
+      return { tool: 'get_directive', args: { name: doc.name } }
+    case 'type':
+      return { tool: 'get_type', args: { name: doc.name } }
+    case 'token': {
+      const group = /^token:([^/]+)\//.exec(doc.id)?.[1]
+      return { tool: 'get_tokens', args: group ? { group } : {} }
+    }
+    case 'guideline':
+    case 'spec':
+      return { tool: 'get_guideline', args: { topic: doc.name } }
+    case 'recipe':
+      return { tool: 'get_recipe', args: { id: doc.name } }
+    case 'example':
+      return { tool: 'get_example', args: { id: doc.name } }
+    case 'icon':
+      return { tool: 'search_icons', args: { query: doc.name } }
+    case 'nuxt':
+      return { tool: 'get_setup', args: { target: 'nuxt', topic: doc.name } }
+  }
+}
+
+interface Prepared {
+  mini: MiniSearch<SearchDocument>
+  docs: Map<string, SearchDocument>
+  byLowerName: Map<string, SearchDocument[]>
+  synonyms: { phrases: string[]; norm: string[] }[]
+}
+
+function push<K, V>(map: Map<K, V[]>, key: K, value: V) {
+  const list = map.get(key)
+  if (list) list.push(value)
+  else map.set(key, [value])
+}
+
+/** Fraza `phrase` występuje w `text` jako całe słowa (oba po normalize); dopuszcza końcówkę fleksyjną do 3 liter. */
+export function containsPhrase(textNorm: string, phraseNorm: string): boolean {
+  if (!phraseNorm) return false
+  const isWordChar = (c: string | undefined) => c !== undefined && /[\p{L}\p{N}]/u.test(c)
+  let i = textNorm.indexOf(phraseNorm)
+  while (i >= 0) {
+    const end = i + phraseNorm.length
+    if (!isWordChar(textNorm[i - 1])) {
+      if (!isWordChar(textNorm[end])) return true
+      if (phraseNorm.length > 4 && /^\p{L}{1,3}(?![\p{L}\p{N}])/u.test(textNorm.slice(end))) return true
+    }
+    i = textNorm.indexOf(phraseNorm, i + 1)
+  }
+  return false
+}
+
+export class SearchEngine {
+  private readonly store: Store
+  private prepared: Prepared | null = null
+
+  constructor(store: Store) {
+    this.store = store
+  }
+
+  private prepare(): Prepared {
+    if (this.prepared) return this.prepared
+    const file = this.store.searchIndex()
+    const documents = file.documents ?? []
+    const mini = new MiniSearch<SearchDocument>({
+      idField: 'id',
+      fields: ['name', 'title', 'keywords', 'summary', 'text'],
+      storeFields: [],
+      extractField: (doc, field) => {
+        const value = (doc as unknown as Record<string, unknown>)[field]
+        if (Array.isArray(value)) return value.join(' ')
+        return value === null || value === undefined ? '' : String(value)
+      },
+      tokenize,
+      processTerm,
+    })
+    const docs = new Map<string, SearchDocument>()
+    const unique: SearchDocument[] = []
+    for (const doc of documents) {
+      if (!doc || !doc.id || docs.has(doc.id)) continue
+      docs.set(doc.id, doc)
+      unique.push(doc)
+    }
+    mini.addAll(unique)
+
+    const byLowerName = new Map<string, SearchDocument[]>()
+    for (const doc of unique) {
+      push(byLowerName, doc.name.toLowerCase(), doc)
+      if (doc.title && doc.title.toLowerCase() !== doc.name.toLowerCase()) push(byLowerName, doc.title.toLowerCase(), doc)
+    }
+    const synonyms = this.store.synonymGroups().map((group) => ({ phrases: group, norm: group.map(normalize) }))
+    this.prepared = { mini, docs, byLowerName, synonyms }
+    return this.prepared
+  }
+
+  /** Dokument po id (`component:MButton`). */
+  document(id: string): SearchDocument | undefined {
+    return this.prepare().docs.get(id)
+  }
+
+  /** Rozszerzenia zapytania z grup synonimów (frazy z grup, które występują w zapytaniu). */
+  expansions(query: string): string[] {
+    const q = normalize(query)
+    const out = new Set<string>()
+    for (const group of this.prepare().synonyms) {
+      if (group.norm.some((p) => containsPhrase(q, p))) {
+        for (let i = 0; i < group.phrases.length; i++) if (!containsPhrase(q, group.norm[i])) out.add(group.phrases[i])
+      }
+    }
+    return [...out]
+  }
+
+  search(query: string, options: SearchOptions = {}): SearchHit[] {
+    const p = this.prepare()
+    const limit = Math.max(1, Math.min(50, options.limit ?? 10))
+    const accept = (doc: SearchDocument) =>
+      (!options.kind || doc.kind === options.kind) && (!options.category || doc.category === options.category)
+    const scores = new Map<string, { score: number; match: SearchHit['match'] }>()
+    const bump = (doc: SearchDocument, score: number, match: SearchHit['match']) => {
+      if (!accept(doc)) return
+      const prev = scores.get(doc.id)
+      if (!prev) scores.set(doc.id, { score, match })
+      else {
+        prev.score += score
+        if (RANK[match] > RANK[prev.match]) prev.match = match
+      }
+    }
+
+    const raw = query.trim()
+    const cleaned = raw.replace(/^<\/?|\/?>$/g, '').trim()
+    const lower = cleaned.toLowerCase()
+    const iconsVisible = options.kind === 'icon'
+
+    // 1. Dokładna nazwa (wielkość liter bez znaczenia). Ikony i tokeny tylko jako drugi wybór, chyba że kind je wskazuje.
+    for (const doc of p.byLowerName.get(lower) ?? []) {
+      const strong = doc.kind !== 'icon' || iconsVisible
+      bump(doc, (strong ? 10000 : 2000) - KIND_PRIORITY[doc.kind] * 10, 'exact')
+    }
+
+    // 2. Aliasy: <m-button>, button → MButton, toast → useToast, v-ripple → vRipple, useM3Theme → useTheme.
+    const aliasKeys = new Set<string>()
+    const compact = lower.replace(/\s+/g, '')
+    if (compact) {
+      aliasKeys.add(compact.replace(/-/g, ''))
+      aliasKeys.add('m' + compact.replace(/-/g, ''))
+      aliasKeys.add('use' + compact.replace(/-/g, ''))
+      if (/^v-/.test(compact)) aliasKeys.add('v' + compact.slice(2).replace(/-/g, ''))
+      const m3 = /^usem3(\w+)$/.exec(compact)
+      if (m3) aliasKeys.add('use' + m3[1])
+    }
+    aliasKeys.delete(lower)
+    for (const key of aliasKeys) {
+      for (const doc of p.byLowerName.get(key) ?? []) {
+        if (doc.kind === 'icon' || doc.kind === 'token') continue
+        bump(doc, 5000 - KIND_PRIORITY[doc.kind] * 10, 'alias')
+      }
+    }
+    // Nazwy komponentów wewnątrz dłuższego zapytania („MDialog z formularzem”).
+    const words = raw.split(/[^\p{L}\p{N}_:-]+/u).filter(Boolean)
+    for (const w of words) {
+      const wl = w.toLowerCase()
+      if (words.length > 1 && /^(M|use|v)[A-Z]/.test(w)) {
+        for (const doc of p.byLowerName.get(wl) ?? []) if (doc.kind !== 'icon') bump(doc, 2500, 'alias')
+      }
+    }
+
+    // 3. Pełny tekst + 4. synonimy.
+    const searchOpts = {
+      boost: { name: 5, title: 3, keywords: 3, summary: 1.5, text: 1 },
+      prefix: (term: string) => term.length >= 3,
+      fuzzy: (term: string) => (term.length >= 6 ? 0.2 : term.length >= 4 ? 0.12 : false),
+      combineWith: 'OR' as const,
+      filter: (r: { id: string }) => {
+        const doc = p.docs.get(r.id)
+        return doc ? accept(doc) : false
+      },
+    }
+    const weigh = (doc: SearchDocument, s: number) => (options.kind ? s : s * (KIND_WEIGHT[doc.kind] ?? 1))
+    if (cleaned) {
+      for (const r of p.mini.search(cleaned, searchOpts)) {
+        const doc = p.docs.get(String(r.id))
+        if (doc) bump(doc, weigh(doc, r.score), 'text')
+      }
+    }
+    const extra = this.expansions(cleaned)
+    if (extra.length) {
+      for (const phrase of extra) {
+        for (const r of p.mini.search(phrase, { ...searchOpts, combineWith: 'AND' as const })) {
+          const doc = p.docs.get(String(r.id))
+          if (doc) bump(doc, weigh(doc, r.score) * 0.8, 'text')
+        }
+        // Fraza synonimu równa nazwie (dialog → MDialog) też podbija dokument.
+        const key = phrase.toLowerCase().replace(/\s+/g, '')
+        for (const k of [key, 'm' + key, 'use' + key]) {
+          for (const doc of p.byLowerName.get(k) ?? []) if (doc.kind !== 'icon' && doc.kind !== 'token') bump(doc, 40, 'text')
+        }
+      }
+    }
+
+    const hits: SearchHit[] = []
+    for (const [id, s] of scores) {
+      const doc = p.docs.get(id)
+      if (!doc) continue
+      hits.push({
+        id,
+        kind: doc.kind,
+        name: doc.name,
+        title: doc.title,
+        summary: firstSentence(doc.summary),
+        score: Math.round(s.score * 1000) / 1000,
+        entry: doc.entry,
+        category: doc.category,
+        next: nextFor(doc),
+        match: s.match,
+      })
+    }
+    hits.sort(
+      (a, b) =>
+        b.score - a.score ||
+        KIND_PRIORITY[a.kind] - KIND_PRIORITY[b.kind] ||
+        a.name.length - b.name.length ||
+        (a.id < b.id ? -1 : 1),
+    )
+    return hits.slice(0, limit)
+  }
+
+  /** Nazwy (do podpowiedzi), opcjonalnie jednego rodzaju. */
+  names(kind?: SearchKind): string[] {
+    const out: string[] = []
+    for (const doc of this.prepare().docs.values()) if (!kind || doc.kind === kind) out.push(doc.name)
+    return out
+  }
+}
+

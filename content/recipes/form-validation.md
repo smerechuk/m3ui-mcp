@@ -1,0 +1,223 @@
+---
+id: form-validation
+title: "Form with validation and field errors"
+titlePl: "Formularz z walidacją i błędami pól"
+devices: [phone, tablet, desktop]
+components: [MTextField, MSelect, MCheckbox, MButton, MAlert]
+composables: [useToast, useWindowSizeClass]
+guidelines: [accessibility, interaction-states]
+packio: true
+keywords: [form, validation, error, field error, required, submit, zod, input, formularz, walidacja, błąd pola, wymagane, wysyłanie, logowanie, rejestracja]
+sources:
+  - "https://m3.material.io/components/text-fields/overview"
+  - "https://m3.material.io/foundations/usability/overview"
+  - "pkg:src/components/MTextField.vue:28-35"
+  - "pkg:src/components/MTextField.vue:151-163"
+  - "pkg:src/components/MTextField.vue:192-210"
+  - "pkg:src/components/MTextField.vue:234-235"
+  - "pkg:src/components/MSelect.vue:258-264"
+  - "pkg:src/components/MButton.vue:194-197"
+  - "pkg:src/components/MAlert.vue:79"
+  - "pkg:src/components/MCheckbox.vue:76"
+verified:
+  by: "B8"
+  at: "2026-11-26"
+  method: source-read
+---
+
+## When
+
+Use it for every screen that collects typed input and can reject it: login, registration, company data, a quantity or a note in a work dialog. M3UI has no form component (no `UForm`/`UFormField` equivalent): each field has its own `error` flag and `errorLabel` text, and the form logic is yours (see gaps.md, section "Walidacja formularzy"). The recipe shows the smallest honest version: a plain `validate()` function, errors shown after the first blur or after the first submit, a summary for assistive technology, focus moved to the first invalid field, and server errors mapped back to fields.
+
+Do not use it for a single search box or a one-field filter (no submit, no errors): a bare `MTextField` or `MSearchField` is enough.
+
+## Components
+
+- `MTextField`: `label`, `type`, `required`, `hint`, `error` (red state), `errorLabel` (the message, shown only while `error` is true), `autocomplete`. It exposes `focus()` and `inputEl` (source: pkg:src/components/MTextField.vue:28-35; pkg:src/components/MTextField.vue:151-163).
+- `MSelect`: same `error`/`errorLabel`/`hint`/`required` props; it also sets `aria-invalid` and `aria-required` on its combobox (source: pkg:src/components/MSelect.vue:258-264). `mode="modal"` opens the options as a dialog, which suits a phone.
+- `MCheckbox`: has no error or hint of its own, so its message is a separate paragraph under it (inferred from source: pkg:src/components/MCheckbox.vue:76).
+- `MButton`: `type="submit"` plus `loading`; while `loading` the native button is disabled, so a double tap cannot submit twice (source: pkg:src/components/MButton.vue:194-197).
+- `MAlert`: the error summary. It renders no `role="alert"` itself, so the wrapper adds it (inferred from source: pkg:src/components/MAlert.vue:79).
+- `useToast`: confirmation of the saved form (Nuxt name `useM3Toast`).
+
+## M3 guideline
+
+Show an error as close to the field as possible, say what is wrong and how to fix it, and do not rely on color alone: the red label and border are paired with text (source: https://m3.material.io/components/text-fields/overview; https://m3.material.io/foundations/usability/overview). M3UI covers the pairing with `error` plus `errorLabel`. It does not announce the message: the `errorLabel` paragraph is plain text with no `aria-describedby` link or live region (inferred from source: pkg:src/components/MTextField.vue:234-235), which is why the recipe adds a summary with `role="alert"` and moves focus. Required fields carry a trailing asterisk added by `required` (source: pkg:src/components/MTextField.vue:192-210).
+
+## Code
+
+### Registration form: validate on blur and on submit (Nuxt)
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+interface Values { name: string, email: string, role: string | null, accept: boolean }
+type Field = keyof Values
+
+const values = reactive<Values>({ name: '', email: '', role: null, accept: false })
+const touched = reactive<Record<Field, boolean>>({ name: false, email: false, role: false, accept: false })
+const serverErrors = ref<Partial<Record<Field, string>>>({})
+const submitted = ref(false)
+const saving = ref(false)
+const toast = useM3Toast()
+
+const roles = [
+  { label: 'Magazynier', value: 'picker' },
+  { label: 'Kierownik', value: 'manager' }
+]
+
+// Jedna funkcja zasad: zwraca pierwszy komunikat każdego pola. W Packio to samo robi schemat Zod (safeParse).
+function validate(v: Values): Partial<Record<Field, string>> {
+  const out: Partial<Record<Field, string>> = {}
+  if (v.name.trim().length < 2) out.name = 'Wpisz imię i nazwisko (min. 2 znaki)'
+  if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) out.email = 'Wpisz poprawny adres e-mail'
+  if (!v.role) out.role = 'Wybierz rolę'
+  if (!v.accept) out.accept = 'Zaakceptuj regulamin, aby kontynuować'
+  return out
+}
+
+const errors = computed(() => ({ ...validate(values), ...serverErrors.value }))
+// Błąd widać po opuszczeniu pola albo po pierwszym wysłaniu; edycja pola kasuje błąd z serwera.
+function shown(field: Field): string | undefined {
+  return touched[field] || submitted.value ? errors.value[field] : undefined
+}
+watch(values, () => { serverErrors.value = {} })
+
+const summary = computed(() => (submitted.value ? Object.values(errors.value) : []))
+const nameField = useTemplateRef<{ focus: () => void }>('nameField')
+const emailField = useTemplateRef<{ focus: () => void }>('emailField')
+
+async function submit() {
+  submitted.value = true
+  const first = (Object.keys(errors.value) as Field[])[0]
+  if (first) {
+    // MSelect i MCheckbox nie udostępniają focus(): fokus dostają tylko pola tekstowe.
+    if (first === 'name') nameField.value?.focus()
+    if (first === 'email') emailField.value?.focus()
+    return
+  }
+  saving.value = true
+  try {
+    await $fetch('/api/register', { method: 'POST', body: { ...values } })
+    toast.success('Konto zostało utworzone')
+  }
+  catch (e) {
+    // Serwer odpowiada np. { data: { field: 'email', message: '...' } }: błąd wraca do właściwego pola.
+    const data = (e as { data?: { field?: Field, message?: string } }).data
+    if (data?.field && data.message) serverErrors.value = { [data.field]: data.message }
+    else toast.error('Nie udało się zapisać. Spróbuj ponownie.')
+  }
+  finally {
+    saving.value = false
+  }
+}
+</script>
+
+<template>
+  <!-- novalidate: `required` ustawia natywny atrybut, więc bez tego przeglądarka pokazuje własne dymki. -->
+  <form class="mx-auto flex w-full max-w-md flex-col gap-4 p-4" novalidate @submit.prevent="submit">
+    <div v-if="summary.length" role="alert">
+      <MAlert type="error" title="Popraw zaznaczone pola">
+        <ul class="list-disc pl-5">
+          <li v-for="message in summary" :key="message">{{ message }}</li>
+        </ul>
+      </MAlert>
+    </div>
+
+    <MTextField
+      ref="nameField"
+      v-model="values.name"
+      label="Imię i nazwisko"
+      autocomplete="name"
+      required
+      :error="!!shown('name')"
+      :error-label="shown('name')"
+      @focusout="touched.name = true"
+    />
+    <MTextField
+      ref="emailField"
+      v-model="values.email"
+      label="Adres e-mail"
+      type="email"
+      autocomplete="email"
+      required
+      hint="Na ten adres wyślemy potwierdzenie"
+      :error="!!shown('email')"
+      :error-label="shown('email')"
+      @focusout="touched.email = true"
+    />
+    <MSelect
+      v-model="values.role"
+      label="Rola"
+      :options="roles"
+      mode="modal"
+      required
+      :error="!!shown('role')"
+      :error-label="shown('role')"
+      @update:model-value="touched.role = true"
+    />
+
+    <div>
+      <MCheckbox v-model="values.accept" label="Akceptuję regulamin" @update:model-value="touched.accept = true" />
+      <p v-if="shown('accept')" class="px-4 text-body-small text-error">{{ shown('accept') }}</p>
+    </div>
+
+    <MButton type="submit" size="md" :loading="saving">Utwórz konto</MButton>
+  </form>
+</template>
+```
+
+### Plain Vue: the same field wiring with explicit imports
+
+```vue
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { MButton, MTextField, useToast } from '@m3ui-vue/m3ui-vue'
+
+const email = ref('')
+const touched = ref(false)
+const toast = useToast()
+const error = computed(() => (/^\S+@\S+\.\S+$/.test(email.value.trim()) ? '' : 'Wpisz poprawny adres e-mail'))
+
+function submit() {
+  touched.value = true
+  if (error.value) return
+  toast.success('Zapisano')
+}
+</script>
+
+<template>
+  <form class="flex flex-col gap-4 p-4" novalidate @submit.prevent="submit">
+    <MTextField
+      v-model="email"
+      label="Adres e-mail"
+      type="email"
+      :error="touched && !!error"
+      :error-label="error"
+      @focusout="touched = true"
+    />
+    <MButton type="submit">Zapisz</MButton>
+  </form>
+</template>
+```
+
+## Phone
+
+- One column, fields at full width, the submit button last. `size="md"` gives a 56 px button, above the 44 px Packio minimum for gloves (see gaps.md, section "Cele dotyku i rozmiary kontrolek").
+- Use `mode="modal"` on `MSelect` so the options open as a dialog instead of a dropdown under the on-screen keyboard.
+- The field height is fixed at 56 px and the `type`/`autocomplete` attributes reach the `<input>`, but `inputmode`, `enterkeyhint`, `maxlength` and `aria-label` do not (see gaps.md, section "Atrybuty pola tekstowego nie trafiają do inputu"). For a numeric field use `MNumberField`, or set the attribute on `inputEl` after mount.
+- Keep the error summary short: three or four lines push the form below the keyboard.
+
+## Wide window
+
+Keep the form in a column no wider than about 28 rem (`max-w-md`) inside a `MCard` or a dialog, and put two short fields in one row with `grid grid-cols-2 gap-4`. Do not stretch a field across a 1200 px window. Tab order follows the DOM, so keep the DOM order equal to the visual order.
+
+## Pitfalls
+
+- `required` sets the native `required` attribute (source: pkg:src/components/MTextField.vue:196). Without `novalidate` on the `<form>` the browser shows its own bubble before your `submit` handler runs.
+- `errorLabel` is hidden while `error` is false, and `hint` is hidden while an `errorLabel` shows (source: pkg:src/components/MTextField.vue:234-235): do not put information in the hint that the user needs while fixing the error.
+- `blur` does not bubble, so `@blur` on `MTextField` never fires from the inner input; use `@focusout` (it falls through to the root `div`, inferred from source: pkg:src/components/MTextField.vue:165-168).
+- `MCheckbox`, `MSwitch` and `MRadioGroup` have no error state: render the message yourself and keep the colors to `text-error`.
+- Nothing announces a changed `errorLabel`. Keep the `role="alert"` summary, or the screen reader user learns about the error only by tabbing back to the field.
+- `MTextField` always needs a `label` and has no `placeholder` prop (see gaps.md, section "Atrybuty pola tekstowego nie trafiają do inputu").
+- Do not clear `serverErrors` in a `watch` that also runs on first render, or a server error disappears the moment it appears; the example clears it on user edits only because `values` changes only through input.

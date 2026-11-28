@@ -1,0 +1,108 @@
+// Karta wartości z api.json `values` (composable, funkcja, stała, dyrektywa).
+import type { Context } from './tool.ts'
+import { sectionBody, sectionTitle } from './tool.ts'
+import type { Part, ToolResult } from './format.ts'
+import { code, fitParts, jsonResult, sourcesLine, text, truncationFooter } from './format.ts'
+import type { Format } from './format.ts'
+import type { ValueRecord } from './types.ts'
+
+export const VALUE_SECTIONS = ['api', 'summary', 'usage', 'returns', 'lifecycle', 'behavior', 'a11y', 'ssr', 'examples', 'pitfalls', 'demo'] as const
+
+function header(v: ValueRecord, card: ValueRecord): string {
+  const title = v.kind === 'directive' && v.directive ? `# ${v.directive} (${v.name})` : `# ${v.name}`
+  const bits = [code(v.entry), v.kind]
+  if (v.kind === 'directive') bits.push(v.globallyRegistered ? 'registered globally by createM3UI()' : `import ${v.name} to use it`)
+  else if (v.nuxt?.autoImport && v.nuxt.name) bits.push(`Nuxt: ${v.nuxt.name}() (auto-import)`)
+  else bits.push('Nuxt: not auto-imported (import it)')
+  const ssr = v.ssr ?? card.ssr
+  if (ssr) bits.push(`SSR: ${ssr}`)
+  const lines = [title, bits.join(' · ')]
+  const related = v.related?.length ? v.related : card.related
+  const extra: string[] = []
+  if (related?.length) extra.push(`Related: ${related.join(', ')}`)
+  if (v.since ?? card.since) extra.push(`Since: ${v.since ?? card.since}`)
+  if (card !== v) extra.push(`Described together with ${card.name}`)
+  if (extra.length) lines.push(extra.join(' · '))
+  if (!card.curated) lines.push('', '_No curated card yet: only the generated signature (from api.json) is available._')
+  return lines.join('\n')
+}
+
+function demo(v: ValueRecord, card: ValueRecord): string | null {
+  const lines: string[] = []
+  if (card.sections?.demo) lines.push(sectionBody(card.sections.demo))
+  const d = v.demo ?? card.demo
+  if (d && (d.site || d.page)) {
+    const links = [d.site && `[m3ui.dev](${d.site})`, d.llmsMd && `[.md](${d.llmsMd})`].filter(Boolean)
+    lines.push(`- Demo page: ${links.join(' · ') || d.page}${d.page ? ` — local: get_demo_source({"component":"${v.name}"})` : ''}`)
+  }
+  return lines.length ? lines.join('\n') : null
+}
+
+export function renderValue(
+  v: ValueRecord,
+  ctx: Context,
+  format: Format,
+  max: number,
+  tool: string,
+  requested?: readonly string[],
+): ToolResult {
+  const card = (v.coveredBy && v.coveredBy !== v.name ? ctx.store.valueMap().get(v.coveredBy) : undefined) ?? v
+  const keys = requested && requested.length ? VALUE_SECTIONS.filter((k) => requested.includes(k)) : [...VALUE_SECTIONS]
+  const parts: Part[] = []
+  for (const key of keys) {
+    if (key === 'api') {
+      parts.push({
+        key,
+        markdown: `## Signature\n\n\`\`\`ts\n${v.signature}\n\`\`\`\n\n${v.description}`,
+        json: { signature: v.signature, description: v.description },
+      })
+      continue
+    }
+    let body: string | null = null
+    if (key === 'demo') body = demo(v, card)
+    else if (key === 'examples') {
+      body = card.sections?.examples ? sectionBody(card.sections.examples) : null
+      if (!body && card.examples?.length) body = card.examples.map((e) => `### ${e.title}\n\n\`\`\`${e.lang}\n${e.code.trimEnd()}\n\`\`\``).join('\n\n')
+    } else body = card.sections?.[key] ? sectionBody(card.sections[key] as string) : null
+    if (body) parts.push({ key, markdown: `## ${sectionTitle(key)}\n\n${body}`, json: body })
+  }
+
+  if (format === 'json') {
+    const base = {
+      name: v.name,
+      entry: v.entry,
+      kind: v.kind,
+      nuxt: v.nuxt,
+      directive: v.directive,
+      globallyRegistered: v.globallyRegistered,
+      coveredBy: v.coveredBy,
+      ssr: v.ssr ?? card.ssr,
+      since: v.since ?? card.since,
+      related: v.related?.length ? v.related : card.related,
+      keywords: v.keywords,
+      curated: card.curated,
+      verified: card.verified,
+      sources: card.sources,
+    }
+    const fit = fitParts(parts, max - JSON.stringify(base).length - 200, (p) => JSON.stringify(p.json).length)
+    const sections: Record<string, unknown> = {}
+    const data: Record<string, unknown> = { ...base }
+    for (const p of fit.included) {
+      if (p.key === 'api') Object.assign(data, p.json as object)
+      else sections[p.key] = p.json
+    }
+    data.sections = sections
+    const omitted = fit.partial ? [fit.partial, ...fit.omitted] : fit.omitted
+    return jsonResult(v.kind, data, omitted.length ? { omitted, next: { tool, args: { name: v.name, sections: omitted, format: 'json' } } } : null)
+  }
+
+  const head = header(v, card)
+  const sources = sourcesLine(card.sources)
+  const fit = fitParts(parts, max - head.length - sources.length - 260, (p) => p.markdown.length)
+  let out = [head, ...fit.included.map((p) => p.markdown)].join('\n\n')
+  if (sources && !fit.omitted.length && !fit.partial) out += `\n\n${sources}`
+  if (fit.omitted.length || fit.partial) {
+    out += truncationFooter(fit.omittedChars, fit.omitted.length ? { tool, args: { name: v.name, sections: fit.omitted } } : null, fit.partial ? `Section "${fit.partial}" was cut; raise maxChars.` : undefined)
+  }
+  return text(out)
+}

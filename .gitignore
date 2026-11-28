@@ -1,0 +1,7 @@
+# Kopie robocze źródeł P2 (m3ui-vue-docs bez licencji: nigdy do gita), pobrane pliki, pliki tymczasowe walidacji
+.cache/
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store

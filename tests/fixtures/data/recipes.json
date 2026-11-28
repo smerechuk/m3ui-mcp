@@ -1,0 +1,57 @@
+{
+ "schemaVersion": 1,
+ "items": [
+  {
+   "id": "confirm-destructive-action",
+   "title": "Confirm a destructive action",
+   "titlePl": "Potwierdzenie destrukcyjnej akcji",
+   "devices": [
+    "phone",
+    "desktop"
+   ],
+   "components": [
+    "MDialog",
+    "MButton"
+   ],
+   "composables": [],
+   "guidelines": [
+    "color"
+   ],
+   "packio": true,
+   "keywords": [
+    "confirm",
+    "delete",
+    "potwierdzenie",
+    "usuń"
+   ],
+   "sections": {
+    "when": "Fixture when.",
+    "components": "MDialog, MButton",
+    "guideline": "Fixture guideline.",
+    "code": "### Dialog\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDialog, MButton } from '@m3ui-vue/m3ui-vue'\nconst open = ref(false)\n</script>\n\n<template>\n  <MButton @click=\"open = true\">Usuń</MButton>\n  <MDialog v-model=\"open\" />\n</template>\n```",
+    "phone": "Fixture phone.",
+    "wide": null,
+    "pitfalls": null
+   },
+   "examples": [
+    {
+     "title": "Dialog",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<template><MDialog /></template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MDialog.vue:1",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "fixture",
+    "at": "2026-11-26",
+    "method": "source-read"
+   }
+  }
+ ]
+}

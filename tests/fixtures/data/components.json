@@ -1,0 +1,4151 @@
+{
+ "schemaVersion": 1,
+ "items": [
+  {
+   "name": "MAbsolute",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "layout",
+   "categorySource": "own",
+   "description": "Declarative absolute positioning without Tailwind classes. Supports manual offsets, placement shortcuts, and per-axis control. Pair it with `MRelative` as the positioning parent.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MAbsolute"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "placement",
+      "type": "Placement",
+      "required": false,
+      "default": null,
+      "description": "Preset corner/edge placement",
+      "model": false
+     },
+     {
+      "name": "offset",
+      "type": "string | number",
+      "required": false,
+      "default": "0",
+      "description": "Distance from edges when using placement (applies to both axes)",
+      "model": false
+     },
+     {
+      "name": "offsetX",
+      "type": "string | number",
+      "required": false,
+      "default": null,
+      "description": "Horizontal offset — overrides offset for the X axis",
+      "model": false
+     },
+     {
+      "name": "offsetY",
+      "type": "string | number",
+      "required": false,
+      "default": null,
+      "description": "Vertical offset — overrides offset for the Y axis",
+      "model": false
+     },
+     {
+      "name": "top",
+      "type": "string | number",
+      "required": false,
+      "default": null,
+      "description": "Top offset (number = px). Defaults to 8px when neither placement nor any of top/right/bottom/left is set",
+      "model": false
+     },
+     {
+      "name": "right",
+      "type": "string | number",
+      "required": false,
+      "default": null,
+      "description": "Right offset",
+      "model": false
+     },
+     {
+      "name": "bottom",
+      "type": "string | number",
+      "required": false,
+      "default": null,
+      "description": "Bottom offset",
+      "model": false
+     },
+     {
+      "name": "left",
+      "type": "string | number",
+      "required": false,
+      "default": null,
+      "description": "Left offset. Defaults to 8px when neither placement nor any of top/right/bottom/left is set",
+      "model": false
+     },
+     {
+      "name": "inset",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Set all sides to 0",
+      "model": false
+     },
+     {
+      "name": "zIndex",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Z-index value",
+      "model": false
+     }
+    ],
+    "events": [],
+    "slots": [
+     {
+      "name": "default",
+      "bindings": null,
+      "description": "Content."
+     }
+    ],
+    "exposed": [],
+    "types": [
+     {
+      "name": "Placement",
+      "source": "export type Placement =\n  | 'top-left' | 'top-center' | 'top-right'\n  | 'center-left' | 'center' | 'center-right'\n  | 'bottom-left' | 'bottom-center' | 'bottom-right'"
+     }
+    ],
+    "models": []
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/layout/MAbsolute.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MAbsolute.vue",
+    "site": "https://m3ui.dev/components/layout/mabsolute",
+    "llmsMd": "https://m3ui.dev/components/layout/mabsolute.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MButton",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "buttons",
+   "categorySource": "own",
+   "description": "The standard M3 button — five variants, five expressive size tiers, and either color.",
+   "m3": {
+    "component": "Buttons",
+    "url": "https://m3.material.io/components/buttons/overview",
+    "expressive": true
+   },
+   "since": "1.0.0",
+   "ssr": "ok",
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MButton"
+   },
+   "related": [
+    "MIconButton",
+    "MFab",
+    "MButtonGroup"
+   ],
+   "keywords": [
+    "button",
+    "action",
+    "cta",
+    "przycisk",
+    "akcja",
+    "zatwierdź"
+   ],
+   "api": {
+    "props": [
+     {
+      "name": "variant",
+      "type": "\"elevated\" | \"filled\" | \"outlined\" | \"tonal\" | \"text\"",
+      "required": false,
+      "default": "\"filled\"",
+      "description": "Visual style of the button",
+      "model": false
+     },
+     {
+      "name": "color",
+      "type": "string",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Named semantic color ('primary' | 'error') OR any CSS color string ('red', '#e91e63', 'oklch(0.6 0.2 0)', …). When a CSS color is passed, --color-primary is overridden for this button.",
+      "model": false
+     },
+     {
+      "name": "type",
+      "type": "\"button\" | \"submit\" | \"reset\"",
+      "required": false,
+      "default": "\"button\"",
+      "description": "HTML button type",
+      "model": false
+     },
+     {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables interaction",
+      "model": false
+     },
+     {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Shows a spinner and disables the button",
+      "model": false
+     },
+     {
+      "name": "icon",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Material Symbol icon name shown next to the label",
+      "model": false
+     },
+     {
+      "name": "iconFilled",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Draw the icon filled (Material Symbols' FILL axis), e.g. a starred star or a play icon",
+      "model": false
+     },
+     {
+      "name": "iconPos",
+      "type": "\"leading\" | \"trailing\"",
+      "required": false,
+      "default": "\"leading\"",
+      "description": "Which side of the label the icon renders on",
+      "model": false
+     },
+     {
+      "name": "size",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "required": false,
+      "default": "\"sm\"",
+      "description": "M3's 5-tier expressive button sizing (xs: 32px, sm: 40px, md: 56px, lg: 96px, xl: 136px) — lg/xl are meant for hero-style prominent buttons, not everyday UI",
+      "model": false
+     },
+     {
+      "name": "shape",
+      "type": "\"rounded\" | \"squared\"",
+      "required": false,
+      "default": "\"rounded\"",
+      "description": "Button shape — rounded (pill, always) or squared (corner radius scales with size: 12px xs/sm, 16px md, 28px lg/xl)",
+      "model": false
+     },
+     {
+      "name": "to",
+      "type": "string | Record<string, any>",
+      "required": false,
+      "default": null,
+      "description": "Vue Router destination — renders as RouterLink instead of button",
+      "model": false
+     },
+     {
+      "name": "rippleColor",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Any CSS color for the press ripple; defaults to the button's content color",
+      "model": false
+     },
+     {
+      "name": "contentColor",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Label and icon color, over what the variant and `color` give: an M3 role (`on-surface` for a neutral text button, `on-primary-container`…) or any CSS color (`#000` on a white filled button). Disabled buttons keep their own",
+      "model": false
+     }
+    ],
+    "events": [],
+    "slots": [
+     {
+      "name": "default",
+      "bindings": null,
+      "description": "The button's label."
+     }
+    ],
+    "exposed": [],
+    "types": [],
+    "models": []
+   },
+   "sections": {
+    "summary": "Fixture summary for MButton.",
+    "usage": "### When to use\n\nFixture usage text for MButton.\n\n### When not to use\n\nFixture alternative text.",
+    "anatomy": null,
+    "behavior": "Fixture behavior for MButton (source: pkg:src/components/MButton.vue:1).",
+    "styling": null,
+    "a11y": "Fixture accessibility notes.",
+    "ssr": "Renders on the server.",
+    "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { MButton } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MButton />\n</template>\n```",
+    "pitfalls": "Fixture pitfall.",
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": "Minimal",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { MButton } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MButton />\n</template>\n"
+    }
+   ],
+   "demo": {
+    "page": "src/pages/components/buttons/MButton.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MButton.vue",
+    "site": "https://m3ui.dev/components/buttons/mbutton",
+    "llmsMd": "https://m3ui.dev/components/buttons/mbutton.md",
+    "usedByExamples": [
+     "dashboard"
+    ]
+   },
+   "sources": [
+    {
+     "ref": "pkg:src/components/MButton.vue:1",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MButton.vue#L1"
+    }
+   ],
+   "verified": {
+    "by": "fixture",
+    "at": "2026-11-26",
+    "method": "source-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "MButtonGroup",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "buttons",
+   "categorySource": "own",
+   "description": "A set of buttons that share selection state — standard (separated) or connected (joined into one pill), single or multi select, any value type.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MButtonGroup"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "modelValue",
+      "type": "M",
+      "required": true,
+      "default": null,
+      "description": "Selected value (null when none), or values with `multiSelect` (v-model) — any type, typed after the options' values",
+      "model": true
+     },
+     {
+      "name": "options",
+      "type": "ButtonGroupOption<T>[]",
+      "required": true,
+      "default": null,
+      "description": "The options to choose from; see `ButtonGroupOption`.",
+      "model": false
+     },
+     {
+      "name": "variant",
+      "type": "\"standard\" | \"connected\"",
+      "required": false,
+      "default": "\"standard\"",
+      "description": "Standard (separated) or connected (joined)",
+      "model": false
+     },
+     {
+      "name": "size",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "required": false,
+      "default": "\"sm\"",
+      "description": "Button size",
+      "model": false
+     },
+     {
+      "name": "multiSelect",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Allow multiple selections",
+      "model": false
+     },
+     {
+      "name": "selectionRequired",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "At least one must be selected",
+      "model": false
+     },
+     {
+      "name": "color",
+      "type": "\"primary\" | \"secondary\" | \"tertiary\"",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Selected button color",
+      "model": false
+     },
+     {
+      "name": "rippleColor",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Any CSS color for the press ripple; defaults to the button's content color",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "update:modelValue",
+      "args": "M",
+      "description": "Emitted on selection change — powers v-model"
+     }
+    ],
+    "slots": [],
+    "exposed": [],
+    "types": [
+     {
+      "name": "ButtonGroupOption",
+      "source": "export interface ButtonGroupOption<T = unknown> {\n  value: T\n  label?: string\n  icon?: string\n  disabled?: boolean\n}"
+     }
+    ],
+    "models": [
+     "modelValue"
+    ]
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/buttons/MButtonGroup.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MButtonGroup.vue",
+    "site": "https://m3ui.dev/components/buttons/mbuttongroup",
+    "llmsMd": "https://m3ui.dev/components/buttons/mbuttongroup.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MCard",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "data-display",
+   "categorySource": "own",
+   "description": "A flexible surface for grouping related content — three variants following the M3 elevation system, with optional header image, structured title/subtitle, and action buttons.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MCard"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "variant",
+      "type": "\"elevated\" | \"filled\" | \"outlined\"",
+      "required": false,
+      "default": "\"elevated\"",
+      "description": "Card surface style",
+      "model": false
+     },
+     {
+      "name": "clickable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Makes the card an interactive element — hover/press elevation (varies by variant per M3), a focus ring/border on keyboard focus, and reachable/activatable via Tab + Enter/Space, not just mouse",
+      "model": false
+     },
+     {
+      "name": "elevated",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Shortcut that forces the elevated variant regardless of variant — true is equivalent to variant='elevated'",
+      "model": false
+     },
+     {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disabled visual state (own per-variant color, not just a dimmed one) and, when combined with clickable, blocks interaction entirely",
+      "model": false
+     },
+     {
+      "name": "image",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "src URL for a full-bleed header image",
+      "model": false
+     },
+     {
+      "name": "imageAlt",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Alt text for the header image",
+      "model": false
+     },
+     {
+      "name": "imageHeight",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Tailwind height class for the image",
+      "model": false
+     },
+     {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Card title text",
+      "model": false
+     },
+     {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Supporting text below the title",
+      "model": false
+     }
+    ],
+    "events": [],
+    "slots": [
+     {
+      "name": "media",
+      "bindings": null,
+      "description": "Custom media content (alternative to the image prop)"
+     },
+     {
+      "name": "header",
+      "bindings": null,
+      "description": "Custom header content (overrides title/subtitle props)"
+     },
+     {
+      "name": "default",
+      "bindings": null,
+      "description": "Main content area (raw, no wrapper)"
+     },
+     {
+      "name": "actions",
+      "bindings": null,
+      "description": "Bottom action buttons (flex row, right-aligned)"
+     }
+    ],
+    "exposed": [],
+    "types": [],
+    "models": []
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/data-display/MCard.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MCard.vue",
+    "site": "https://m3ui.dev/components/data-display/mcard",
+    "llmsMd": "https://m3ui.dev/components/data-display/mcard.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MChart",
+   "entry": "@m3ui-vue/m3ui-vue/chart",
+   "category": "advanced",
+   "categorySource": "own",
+   "description": "A thin Chart.js wrapper — line, bar, pie, doughnut, and radar types, with legend/tooltip/axis colors that automatically track the active M3 theme (light/dark, palette, contrast). Datasets without colors of their own get the theme's too, one per series (one per slice in a pie or doughnut). Available from the `/chart` entry point.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [
+    "echarts"
+   ],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MChart"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "type",
+      "type": "ChartType",
+      "required": true,
+      "default": null,
+      "description": "Chart type. Required — there is no default.",
+      "model": false
+     },
+     {
+      "name": "data",
+      "type": "Record<string, any>",
+      "required": true,
+      "default": null,
+      "description": "Chart.js data object with labels and datasets. Required — there is no default.",
+      "model": false
+     },
+     {
+      "name": "options",
+      "type": "Record<string, any>",
+      "required": false,
+      "default": null,
+      "description": "Chart.js options, deep-merged on top of MChart's own M3-themed defaults (legend/tooltip/axis colors that track the active theme automatically)",
+      "model": false
+     },
+     {
+      "name": "height",
+      "type": "string",
+      "required": false,
+      "default": "\"300px\"",
+      "description": "Chart height",
+      "model": false
+     },
+     {
+      "name": "colors",
+      "type": "string[]",
+      "required": false,
+      "default": null,
+      "description": "Colors for datasets that don't set their own, in order (one per series; per slice in a pie or doughnut): M3 role names (`primary`, `tertiary-container`…) or any CSS colors. Default primary, tertiary, secondary, success, error, outline",
+      "model": false
+     }
+    ],
+    "events": [],
+    "slots": [],
+    "exposed": [],
+    "types": [
+     {
+      "name": "ChartType",
+      "source": "type ChartType = 'line' | 'bar' | 'pie' | 'doughnut' | 'radar'"
+     }
+    ],
+    "models": []
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/advanced/MChart.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/advanced/MChart.vue",
+    "site": "https://m3ui.dev/components/advanced/mchart",
+    "llmsMd": "https://m3ui.dev/components/advanced/mchart.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MChip",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "data-display",
+   "categorySource": "own",
+   "description": "Compact elements for filters, input, or actions — named semantic tones or any CSS color, with optional icon, click, selection, and removal support. With `type` it's one of M3's four chips instead (assist, filter, input, suggestion), styled by the spec and always interactive; `tone` then doesn't apply.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MChip"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "tone",
+      "type": "string",
+      "required": false,
+      "default": "\"neutral\"",
+      "description": "Color tone or any CSS color string",
+      "model": false
+     },
+     {
+      "name": "selected",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Selected/active state — the chip's shape morphs from a rounded rect to a full pill when selected",
+      "model": true
+     },
+     {
+      "name": "removable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show a remove (X) button",
+      "model": false
+     },
+     {
+      "name": "clickable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Makes the chip an interactive `<button>` with hover/press/focus feedback (otherwise renders as a plain `<span>`)",
+      "model": false
+     },
+     {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables interaction",
+      "model": false
+     },
+     {
+      "name": "icon",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Leading Material Symbol icon",
+      "model": false
+     },
+     {
+      "name": "type",
+      "type": "\"filter\" | \"assist\" | \"input\" | \"suggestion\"",
+      "required": false,
+      "default": null,
+      "description": "One of M3's chips: `assist` (an action), `filter` (on/off, v-model:selected; a check slides in while selected), `input` (a piece of user input, with an optional #avatar and `removable`), `suggestion`. Leave unset for the generic tone-colored chip",
+      "model": false
+     },
+     {
+      "name": "elevated",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Typed assist, filter and suggestion chips: surface-container-low with elevation 1 instead of an outline",
+      "model": false
+     },
+     {
+      "name": "trailingIcon",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Typed chips: a trailing Material Symbol icon (e.g. arrow_drop_down on a filter chip that opens a menu)",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "click",
+      "args": "",
+      "description": "Emitted when a clickable (or typed), non-disabled chip is clicked"
+     },
+     {
+      "name": "remove",
+      "args": "",
+      "description": "Emitted when the remove (X) button is clicked (removable only)"
+     },
+     {
+      "name": "update:selected",
+      "args": "boolean",
+      "description": "Filter and input chips: emitted on click with the new selected state — powers v-model:selected"
+     }
+    ],
+    "slots": [
+     {
+      "name": "avatar",
+      "bindings": null,
+      "description": "Input chips only: a 24px round avatar before the label (e.g. an MAvatar or an img)"
+     },
+     {
+      "name": "default",
+      "bindings": null,
+      "description": "The chip's label."
+     }
+    ],
+    "exposed": [],
+    "types": [],
+    "models": [
+     "selected"
+    ]
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/data-display/MChip.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MChip.vue",
+    "site": "https://m3ui.dev/components/data-display/mchip",
+    "llmsMd": "https://m3ui.dev/components/data-display/mchip.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MConfirmDialog",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "feedback",
+   "categorySource": "own",
+   "description": "A pre-built confirmation dialog on top of MDialog — title, message, cancel/confirm buttons, a danger color mode, and a loading state, so you don't have to hand-roll one for every \"are you sure?\" prompt.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MConfirmDialog"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "modelValue",
+      "type": "boolean",
+      "required": true,
+      "default": null,
+      "description": "Open/closed state (v-model)",
+      "model": true
+     },
+     {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Dialog title",
+      "model": false
+     },
+     {
+      "name": "message",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Confirmation message body",
+      "model": false
+     },
+     {
+      "name": "confirmLabel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Confirm button label — falls back to the locale string when omitted",
+      "model": false
+     },
+     {
+      "name": "cancelLabel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Cancel button label — falls back to the locale string when omitted",
+      "model": false
+     },
+     {
+      "name": "danger",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Error color on the confirm button, for destructive actions",
+      "model": false
+     },
+     {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Shows a spinner on the confirm button and disables cancel",
+      "model": false
+     },
+     {
+      "name": "closable",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Passed straight through to MDialog's `closable` — show/hide the header close (X) button.",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "update:modelValue",
+      "args": "boolean",
+      "description": "Emitted when the dialog should open/close — powers v-model"
+     },
+     {
+      "name": "confirm",
+      "args": "",
+      "description": "Emitted when the confirm button is clicked — the dialog stays open until the caller sets modelValue to false (or clears loading)"
+     }
+    ],
+    "slots": [],
+    "exposed": [],
+    "types": [],
+    "models": [
+     "modelValue"
+    ]
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/feedback/MConfirmDialog.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/feedback/MConfirmDialog.vue",
+    "site": "https://m3ui.dev/components/feedback/mconfirmdialog",
+    "llmsMd": "https://m3ui.dev/components/feedback/mconfirmdialog.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MDataTable",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "tables",
+   "categorySource": "own",
+   "description": "A feature-rich data table — everything MTable has, plus column resize/pin/toggle, row grouping, striped/dense density, sticky header, expandable rows, and CSV export.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MDataTable"
+   },
+   "related": [],
+   "keywords": [
+    "table",
+    "data table",
+    "tabela",
+    "sortowanie",
+    "paginacja"
+   ],
+   "api": {
+    "props": [
+     {
+      "name": "columns",
+      "type": "DataTableColumn[]",
+      "required": true,
+      "default": null,
+      "description": "Column definitions; see `DataTableColumn`",
+      "model": false
+     },
+     {
+      "name": "rows",
+      "type": "Record<string, any>[]",
+      "required": true,
+      "default": null,
+      "description": "Table data rows",
+      "model": false
+     },
+     {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show skeleton loading state",
+      "model": false
+     },
+     {
+      "name": "emptyText",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Text when no rows (defaults to the locale string)",
+      "model": false
+     },
+     {
+      "name": "rowKey",
+      "type": "string",
+      "required": false,
+      "default": "\"id\"",
+      "description": "Unique key field in each row",
+      "model": false
+     },
+     {
+      "name": "selectable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Enable row selection with checkboxes (by default only the checkbox toggles a row; clicking the row itself still emits row-click)",
+      "model": false
+     },
+     {
+      "name": "selectOnRowClick",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "With selectable, clicking anywhere on a row toggles its selection instead of emitting row-click",
+      "model": false
+     },
+     {
+      "name": "modelValue",
+      "type": "Record<string, any>[]",
+      "required": false,
+      "default": "[]",
+      "description": "Selected rows (v-model)",
+      "model": true
+     },
+     {
+      "name": "perPage",
+      "type": "number",
+      "required": false,
+      "default": "10",
+      "description": "Rows per page",
+      "model": false
+     },
+     {
+      "name": "searchable",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show search input",
+      "model": false
+     },
+     {
+      "name": "expandable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Enable row expansion (requires the row-expand slot)",
+      "model": false
+     },
+     {
+      "name": "striped",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Alternate row colors",
+      "model": false
+     },
+     {
+      "name": "dense",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Compact row height",
+      "model": false
+     },
+     {
+      "name": "stickyHeader",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Sticky table header",
+      "model": false
+     },
+     {
+      "name": "groupBy",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Group rows by this column key",
+      "model": false
+     },
+     {
+      "name": "columnToggle",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Allow hiding/showing columns from a menu",
+      "model": false
+     },
+     {
+      "name": "exportable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show an export-to-CSV button",
+      "model": false
+     },
+     {
+      "name": "serverSide",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Emit fetch instead of local filtering. Requires :total.",
+      "model": false
+     },
+     {
+      "name": "total",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Total rows (for server-side pagination)",
+      "model": false
+     },
+     {
+      "name": "page",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Current page (v-model via update:page)",
+      "model": true
+     },
+     {
+      "name": "searchPlaceholder",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Placeholder for search input (defaults to the locale string)",
+      "model": false
+     },
+     {
+      "name": "selectedText",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Text for selected count badge (defaults to the locale string)",
+      "model": false
+     },
+     {
+      "name": "recordsText",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Text for total records count (defaults to the locale string)",
+      "model": false
+     },
+     {
+      "name": "expandLabel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Aria label for the expand button (defaults to the locale string)",
+      "model": false
+     },
+     {
+      "name": "columnsLabel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Label for the column-toggle button (defaults to the locale string)",
+      "model": false
+     },
+     {
+      "name": "exportLabel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Label for the export button (defaults to the locale string)",
+      "model": false
+     },
+     {
+      "name": "noGroupText",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Text for the ungrouped-rows bucket (defaults to the locale string)",
+      "model": false
+     },
+     {
+      "name": "minHeight",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Reserves a fixed min-height for the table area (any valid CSS min-height value) so switching between loading/empty/loaded doesn't visibly resize the table. Off by default.",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "update:modelValue",
+      "args": "Record<string, any>[]",
+      "description": "Emitted when the selection changes — powers v-model"
+     },
+     {
+      "name": "update:page",
+      "args": "number",
+      "description": "Emitted when the page changes — powers v-model:page"
+     },
+     {
+      "name": "rowClick",
+      "args": "Record<string, any>",
+      "description": "Emitted with the row's data when you click a row (unless `selectOnRowClick` makes the click select it)."
+     },
+     {
+      "name": "fetch",
+      "args": "DataTableFetchParams",
+      "description": "Emitted instead of filtering locally when serverSide is true"
+     }
+    ],
+    "slots": [
+     {
+      "name": "toolbar",
+      "bindings": null,
+      "description": "Extra content in the toolbar next to the search input (filters, buttons, etc.)"
+     },
+     {
+      "name": "empty",
+      "bindings": null,
+      "description": "Custom empty-state content, replaces the default icon + text"
+     },
+     {
+      "name": "row-actions",
+      "bindings": "{ row: Record<string, any>; }",
+      "description": "Per-row action buttons — rendering this slot adds a trailing actions column"
+     },
+     {
+      "name": "row-expand",
+      "bindings": "{ row: Record<string, any>; }",
+      "description": "Expanded-row detail content, shown when expandable is true and the row is toggled open"
+     }
+    ],
+    "exposed": [],
+    "types": [
+     {
+      "name": "DataTableColumn",
+      "source": "export interface DataTableColumn {\n  key: string\n  label: string\n  sortable?: boolean\n  filterable?: boolean\n  resizable?: boolean\n  width?: string\n  minWidth?: string\n  align?: 'left' | 'center' | 'right'\n  pinned?: 'left' | 'right'\n  hidden?: boolean\n}"
+     },
+     {
+      "name": "DataTableFetchParams",
+      "source": "export interface DataTableFetchParams {\n  page: number\n  perPage: number\n  search: string\n  sortKey: string\n  sortDir: 'asc' | 'desc' | ''\n}"
+     }
+    ],
+    "models": [
+     "modelValue",
+     "page"
+    ]
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/tables/MDataTable.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/tables/MDataTable.vue",
+    "site": "https://m3ui.dev/components/tables/mdatatable",
+    "llmsMd": "https://m3ui.dev/components/tables/mdatatable.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MDialog",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "feedback",
+   "categorySource": "own",
+   "description": "The generic M3 modal shell — Escape, scroll lock, and Teleport are handled internally. Supports a centered card, a full-screen variant, and an optional icon that centers the title per spec.",
+   "m3": {
+    "component": "Dialogs",
+    "url": "https://m3.material.io/components/dialogs/overview",
+    "expressive": false
+   },
+   "since": "1.0.0",
+   "ssr": "ok",
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MDialog"
+   },
+   "related": [],
+   "keywords": [
+    "dialog",
+    "modal",
+    "okno dialogowe",
+    "okno",
+    "potwierdzenie"
+   ],
+   "api": {
+    "props": [
+     {
+      "name": "modelValue",
+      "type": "boolean",
+      "required": true,
+      "default": null,
+      "description": "Open/closed state (v-model)",
+      "model": true
+     },
+     {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Dialog title (overridable via the #title slot)",
+      "model": false
+     },
+     {
+      "name": "maxWidth",
+      "type": "string",
+      "required": false,
+      "default": "\"max-w-[560px]\"",
+      "description": "A Tailwind class (`max-w-sm`) or a CSS value (`420px`, `min(90vw, 40rem)`).",
+      "model": false
+     },
+     {
+      "name": "maxHeight",
+      "type": "string",
+      "required": false,
+      "default": "\"max-h-[90vh]\"",
+      "description": "Maximum height: a Tailwind class (`max-h-[60vh]`) or a CSS value (`480px`, `calc(100dvh - 4rem)`). When the content is taller, the body scrolls and a divider appears above the actions.",
+      "model": false
+     },
+     {
+      "name": "persistent",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Prevent closing by clicking the scrim, pressing Escape, or the X button",
+      "model": false
+     },
+     {
+      "name": "fullscreen",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Full-screen variant — slides up from the bottom, covers the entire viewport",
+      "model": false
+     },
+     {
+      "name": "closeLabel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Aria label for the close (X) button — falls back to the locale string when omitted",
+      "model": false
+     },
+     {
+      "name": "closable",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Show the header close (X) button — a library addition, not part of the M3 AlertDialog spec, so it can be turned off",
+      "model": false
+     },
+     {
+      "name": "bare",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Just the dialog's box (surface, shape, elevation), scrim, Escape, scroll lock and animation, with the default slot filling it: no title row, padding, close button or actions. For dialogs that draw everything themselves (the date and time pickers). With `fullscreen`, the slot fills the screen and draws its own top bar. `title` then only names it for assistive technology",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "update:modelValue",
+      "args": "boolean",
+      "description": "Emitted when the dialog should open/close — powers v-model"
+     }
+    ],
+    "slots": [
+     {
+      "name": "default",
+      "bindings": null,
+      "description": "Dialog body content — scrolls independently when taller than maxHeight. With `bare`, the whole dialog: it fills the box (no title, padding, close button or actions row)"
+     },
+     {
+      "name": "icon",
+      "bindings": null,
+      "description": "M3 AlertDialog's optional icon (Secondary color, 24dp expected). Its presence also centers the title, per spec."
+     },
+     {
+      "name": "title",
+      "bindings": null,
+      "description": "Overrides the title prop with custom markup"
+     },
+     {
+      "name": "actions",
+      "bindings": null,
+      "description": "Row of action buttons — wraps to a new line instead of overflowing when labels are long"
+     }
+    ],
+    "exposed": [],
+    "types": [],
+    "models": [
+     "modelValue"
+    ]
+   },
+   "sections": {
+    "summary": "Fixture summary for MDialog.",
+    "usage": "### When to use\n\nFixture usage text for MDialog.\n\n### When not to use\n\nFixture alternative text.",
+    "anatomy": null,
+    "behavior": "Fixture behavior for MDialog (source: pkg:src/components/MDialog.vue:1).",
+    "styling": null,
+    "a11y": "Fixture accessibility notes.",
+    "ssr": "Renders on the server.",
+    "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { MDialog } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MDialog />\n</template>\n```",
+    "pitfalls": "Fixture pitfall.",
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": "Minimal",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { MDialog } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MDialog />\n</template>\n"
+    }
+   ],
+   "demo": {
+    "page": "src/pages/components/feedback/MDialog.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/feedback/MDialog.vue",
+    "site": "https://m3ui.dev/components/feedback/mdialog",
+    "llmsMd": "https://m3ui.dev/components/feedback/mdialog.md",
+    "usedByExamples": []
+   },
+   "sources": [
+    {
+     "ref": "pkg:src/components/MDialog.vue:1",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MDialog.vue#L1"
+    }
+   ],
+   "verified": {
+    "by": "fixture",
+    "at": "2026-11-26",
+    "method": "source-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "MFab",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "buttons",
+   "categorySource": "own",
+   "description": "A Floating Action Button for the primary action of a screen. Supports extended (icon+label), a speed-dial of small items, or a fully custom expanding panel via the `#content` slot.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MFab"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "icon",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Material Symbol icon name",
+      "model": false
+     },
+     {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Extended FAB label text",
+      "model": false
+     },
+     {
+      "name": "expanded",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Extended FAB only: false collapses it to a plain FAB (the label fades out and the width shrinks to a square), e.g. while the content scrolls. Compose's `expanded`",
+      "model": false
+     },
+     {
+      "name": "color",
+      "type": "\"surface\" | \"primary\" | \"secondary\" | \"tertiary\"",
+      "required": false,
+      "default": null,
+      "description": "Color scheme; defaults to primary, or secondary inside an MBottomAppBar",
+      "model": false
+     },
+     {
+      "name": "size",
+      "type": "\"small\" | \"medium\" | \"large\" | \"regular\"",
+      "required": false,
+      "default": "\"regular\"",
+      "description": "FAB size. With a `label`, small/medium/large are M3 Expressive's extended FABs (56/80/96px, title-medium, title-large and headline-small labels); regular is the baseline extended FAB",
+      "model": false
+     },
+     {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables interaction",
+      "model": false
+     },
+     {
+      "name": "items",
+      "type": "SpeedDialItem[]",
+      "required": false,
+      "default": null,
+      "description": "Speed-dial child items (see `SpeedDialItem`)",
+      "model": false
+     },
+     {
+      "name": "direction",
+      "type": "\"right\" | \"left\" | \"up\" | \"down\" | \"radial\"",
+      "required": false,
+      "default": "\"up\"",
+      "description": "Speed-dial expand direction",
+      "model": false
+     },
+     {
+      "name": "to",
+      "type": "string | Record<string, any>",
+      "required": false,
+      "default": null,
+      "description": "Vue Router destination — renders as RouterLink instead of button",
+      "model": false
+     },
+     {
+      "name": "persistent",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Keep speed-dial open after clicking an item or clicking outside",
+      "model": false
+     },
+     {
+      "name": "align",
+      "type": "\"start\" | \"end\"",
+      "required": false,
+      "default": "\"start\"",
+      "description": "For the `up`/`down` #content panel only: which edge it anchors to when it's wider than the FAB itself. 'start' (default) keeps its left edge aligned with the FAB's left edge (existing behavior); 'end' aligns the right edges instead, which keeps a wide panel from running off-screen when the FAB sits in the bottom-right corner, a common placement.",
+      "model": false
+     },
+     {
+      "name": "scrim",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Dims the rest of the screen behind the #content panel while open (has no effect on the `items` speed dial). A plain sibling with its own fade transition, independent of the panel's enter/leave transform, so it doesn't visually shrink/lag along with it.",
+      "model": false
+     },
+     {
+      "name": "contentTransition",
+      "type": "\"none\" | \"scale\" | \"fade\"",
+      "required": false,
+      "default": "\"scale\"",
+      "description": "How the #content panel itself animates open/closed. 'scale' (default) is the original fade+scale. 'fade' drops the scale — use this when the slot content already animates its own entrance (e.g. a staggered per-item reveal), so the panel doesn't *also* scale as a group on top of that; it still gives Vue a real transition to wait for on close, so the content's own leave animation has time to play instead of just vanishing. 'none' skips any panel-level transition entirely.",
+      "model": false
+     },
+     {
+      "name": "rippleColor",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Any CSS color for the press ripple; defaults to the FAB's content color",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "click",
+      "args": "MouseEvent",
+      "description": "Emitted when the FAB itself is clicked (not a speed-dial item)"
+     }
+    ],
+    "slots": [
+     {
+      "name": "content",
+      "bindings": "{ close: () => boolean; }",
+      "description": "A panel anchored to the FAB that opens when you press it, instead of the `items` speed dial. `close()` closes it."
+     }
+    ],
+    "exposed": [],
+    "types": [
+     {
+      "name": "SpeedDialItem",
+      "source": "export interface SpeedDialItem {\n  icon: string\n  label?: string\n  to?: string | Record<string, any>\n  onClick?: () => void\n}"
+     }
+    ],
+    "models": []
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/buttons/MFab.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MFab.vue",
+    "site": "https://m3ui.dev/components/buttons/mfab",
+    "llmsMd": "https://m3ui.dev/components/buttons/mfab.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MFabMenu",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "buttons",
+   "categorySource": "own",
+   "description": "The M3 \"FAB Menu\" — a thin wrapper around `MFab`'s `#content` slot, so opening/closing, the icon's 45° morph, outside-click, and scroll-away are all inherited from `MFab` — this component only supplies the row list. Unlike the small circular buttons of a speed dial (`MFab`'s `items` prop), each row is a full icon+label pill, revealed one at a time starting from the item closest to the FAB.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MFabMenu"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "icon",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Trigger FAB's Material Symbol icon — use a symmetric one like 'add', since MFab rotates it 45° on open (turning a + into a ×)",
+      "model": false
+     },
+     {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Shows the trigger as an extended FAB (icon + text) instead of icon-only.",
+      "model": false
+     },
+     {
+      "name": "items",
+      "type": "FabMenuItem[]",
+      "required": true,
+      "default": null,
+      "description": "The menu's items; see `FabMenuItem`. An item's own color overrides the menu's color for just that row.",
+      "model": false
+     },
+     {
+      "name": "color",
+      "type": "\"surface\" | \"primary\" | \"secondary\" | \"tertiary\"",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Color scheme applied to both the trigger FAB and every menu item row",
+      "model": false
+     },
+     {
+      "name": "size",
+      "type": "\"small\" | \"large\" | \"regular\"",
+      "required": false,
+      "default": "\"regular\"",
+      "description": "Trigger FAB size — independent from `itemSize` below.",
+      "model": false
+     },
+     {
+      "name": "itemSize",
+      "type": "\"small\" | \"large\" | \"regular\"",
+      "required": false,
+      "default": "\"large\"",
+      "description": "Menu item row size — independent from the trigger FAB's own `size`.",
+      "model": false
+     },
+     {
+      "name": "direction",
+      "type": "\"up\" | \"down\"",
+      "required": false,
+      "default": "\"up\"",
+      "description": "Which side of the FAB the menu list opens toward",
+      "model": false
+     },
+     {
+      "name": "align",
+      "type": "\"start\" | \"end\"",
+      "required": false,
+      "default": "\"end\"",
+      "description": "Which edge the (usually wider-than-the-FAB) menu list anchors to — 'end' keeps it from running off-screen when the FAB sits in a bottom-right corner",
+      "model": false
+     },
+     {
+      "name": "scrim",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Dim the rest of the screen while the menu is open",
+      "model": false
+     },
+     {
+      "name": "persistent",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Keep the menu open after clicking an item or clicking outside",
+      "model": false
+     },
+     {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables the trigger FAB",
+      "model": false
+     }
+    ],
+    "events": [],
+    "slots": [],
+    "exposed": [],
+    "types": [
+     {
+      "name": "FabMenuItem",
+      "source": "export interface FabMenuItem {\n  icon: string\n  label: string\n  to?: string | Record<string, any>\n  onClick?: () => void\n  disabled?: boolean\n  /** Overrides the menu's own `color` for just this row. */\n  color?: 'primary' | 'secondary' | 'tertiary' | 'surface'\n}"
+     }
+    ],
+    "models": []
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/buttons/MFabMenu.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MFabMenu.vue",
+    "site": "https://m3ui.dev/components/buttons/mfabmenu",
+    "llmsMd": "https://m3ui.dev/components/buttons/mfabmenu.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MFloorPlan",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "floorplan",
+   "categorySource": "own",
+   "description": "A floor plan of tables: to arrange them (`editable`: drag one or several, snapped to a grid, arrows nudge) and to run service (each table colored by its status, with a badge, a click to open it). Merged tables are drawn as one group. Positions are plan units scaled to the component's width, so the same plan fits a phone and a wall screen. Not an M3 spec component. Editing: drag tables (Shift-click picks several), zones (resize by any corner), walls (drag a corner once picked; double-click a wall for a new corner) and decor (resize by its corner); rotate the picked table or decor by the handle above it (15° steps, Shift for free). Arrows nudge, Delete removes what's picked (a wall's picked corner, or the selected tables), Ctrl+D duplicates, Ctrl+Z / Ctrl+Shift+Z undo and redo. `v-model:picked` says which zone, wall or decor is picked, for an inspector of your own.",
+   "m3": null,
+   "since": "1.0.0",
+   "ssr": "client-only",
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MFloorPlan"
+   },
+   "related": [],
+   "keywords": [
+    "floor plan",
+    "plan pomieszczeń",
+    "magazyn"
+   ],
+   "api": {
+    "props": [
+     {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "default": "1000",
+      "description": "The plan's size in plan units",
+      "model": false
+     },
+     {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "default": "600",
+      "description": "",
+      "model": false
+     },
+     {
+      "name": "statuses",
+      "type": "Record<string, FloorStatus>",
+      "required": false,
+      "default": "{\n    free: { label: \"Free\", color: \"surface\" },\n    occupied: { label: \"Occupied\", color: \"primary\", icon: \"restaurant\" },\n    bill: { label: \"Bill requested\", color: \"tertiary\", icon: \"receipt_long\" },\n    reserved: { label: \"Reserved\", color: \"secondary\", icon: \"event\" },\n}",
+      "description": "Status keys to their look",
+      "model": false
+     },
+     {
+      "name": "editable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Drag tables around; otherwise a click opens one",
+      "model": false
+     },
+     {
+      "name": "grid",
+      "type": "number",
+      "required": false,
+      "default": "10",
+      "description": "Grid step in plan units (0: no snapping)",
+      "model": false
+     },
+     {
+      "name": "showGrid",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Draw the grid while editing",
+      "model": false
+     },
+     {
+      "name": "tableSnap",
+      "type": "\"cell\" | \"point\"",
+      "required": false,
+      "default": "\"point\"",
+      "description": "Where a table's middle snaps: `point` a grid point (default), `cell` the middle of a grid square, so tables sit in the squares between the points while walls, zones and decor snap to the points (a plan of cells)",
+      "model": false
+     },
+     {
+      "name": "subgrid",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Snapping steps per grid square for walls, zones and decor: 2 puts them on the points and halfway between them (tables keep to the grid). Drawn as smaller dots",
+      "model": false
+     },
+     {
+      "name": "chairs",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Draw chairs from `seats`",
+      "model": false
+     },
+     {
+      "name": "measure",
+      "type": "FloorMeasure",
+      "required": false,
+      "default": null,
+      "description": "Real lengths: while editing, the picked wall's or zone's sides, the wall being drawn, and the picked table's or decor's size are labeled in your unit (the inspector's sizes too)",
+      "model": false
+     },
+     {
+      "name": "seatNumbers",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Number the chairs (1 from the top-left, clockwise); in service a click on one emits `seat-click`",
+      "model": false
+     },
+     {
+      "name": "decorKinds",
+      "type": "Record<string, FloorDecorKind>",
+      "required": false,
+      "default": null,
+      "description": "Decor kinds of yours, or the built-in ones restyled (merged over them by name)",
+      "model": false
+     },
+     {
+      "name": "rotatable",
+      "type": "boolean | (\"table\" | \"decor\")[]",
+      "required": false,
+      "default": "true",
+      "description": "What the turning handle turns: everything (`true`), nothing, or only these kinds (`['decor']` when your app keeps no tables' angles)",
+      "model": false
+     },
+     {
+      "name": "cellSize",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Tables placed by cell: their `x` / `y` are a column and a row (whole numbers from 0), each cell this many plan units wide. A table's middle sits in the middle of its cell and steps a cell at a time, and every table you get back (`update:tables`, `move`, events, slots) is in columns and rows. Zones, walls and decor stay in plan units",
+      "model": false
+     },
+     {
+      "name": "zoomable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Zoom and pan: Ctrl + wheel or a pinch zooms (from the plan's own size up to `maxZoom`), the wheel, two fingers, a middle-button drag or (outside editing, or with a finger) a drag on empty floor pans, with + / − / fit buttons",
+      "model": false
+     },
+     {
+      "name": "maxZoom",
+      "type": "number",
+      "required": false,
+      "default": "4",
+      "description": "",
+      "model": false
+     },
+     {
+      "name": "zoomControls",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "The zoom buttons, when zoomable",
+      "model": false
+     },
+     {
+      "name": "backgroundImage",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "An image under everything (a scanned floor plan to trace over), placed in plan units (default: the whole plan)",
+      "model": false
+     },
+     {
+      "name": "backgroundBox",
+      "type": "{ x: number; y: number; width: number; height: number; }",
+      "required": false,
+      "default": null,
+      "description": "",
+      "model": false
+     },
+     {
+      "name": "backgroundOpacity",
+      "type": "number",
+      "required": false,
+      "default": "0.5",
+      "description": "Its opacity",
+      "model": false
+     },
+     {
+      "name": "tableOrigin",
+      "type": "\"center\" | \"corner\"",
+      "required": false,
+      "default": "\"center\"",
+      "description": "Which point of a table `x` / `y` name: its middle (default) or its top-left corner (unturned), as your data keeps it",
+      "model": false
+     },
+     {
+      "name": "overlap",
+      "type": "\"warn\" | \"allow\" | \"prevent\"",
+      "required": false,
+      "default": "\"warn\"",
+      "description": "Tables that overlap while editing: `warn` outlines them (default), `prevent` also undoes a move or a resize that would make one overlap another, `allow` says nothing",
+      "model": false
+     },
+     {
+      "name": "resizeSnap",
+      "type": "\"grid\" | \"subgrid\" | \"free\"",
+      "required": false,
+      "default": "\"free\"",
+      "description": "How a resize handle steps (tables and decor): `grid` whole grid squares, `subgrid` the snapping step of walls and zones (`subgrid`), `free` not at all. The change steps, not the size: a table drawn a little smaller than its square keeps that margin and grows by whole squares",
+      "model": false
+     },
+     {
+      "name": "resizable",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "The handle that resizes the selected table (off when your tables keep one size)",
+      "model": false
+     },
+     {
+      "name": "dragMerged",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Dragging (or nudging) a merged table moves its whole merge with it",
+      "model": false
+     },
+     {
+      "name": "selectable",
+      "type": "\"none\" | \"multiple\" | \"single\"",
+      "required": false,
+      "default": "\"none\"",
+      "description": "What a click on a table selects outside editing: nothing, one, or several (toggling; to merge them). While editing, `multiple` keeps clicks toggling tables in and out of the selection, and a drag moves the table pressed on its own (to bring the ones being merged together)",
+      "model": false
+     },
+     {
+      "name": "transferable",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "In service, a table carried onto another one emits `transfer` (to move its party, its bill): a mouse drags it, a finger holds it down first. The table itself doesn't move",
+      "model": false
+     },
+     {
+      "name": "canTransfer",
+      "type": "((from: FloorTable, to: FloorTable) => string | boolean)",
+      "required": false,
+      "default": null,
+      "description": "Whether a table's party may go to another table: `true`, or `false` / a reason (`transfer-refused` carries it)",
+      "model": false
+     },
+     {
+      "name": "canMerge",
+      "type": "((ids: (string | number)[]) => string | boolean)",
+      "required": false,
+      "default": null,
+      "description": "Whether these tables may be merged: `true`, or `false` / a reason to refuse (shown by `merge-refused`)",
+      "model": false
+     },
+     {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Accessible name",
+      "model": false
+     },
+     {
+      "name": "tables",
+      "type": "FloorTable[]",
+      "required": false,
+      "default": "[]",
+      "description": "The tables as you keep them: plan units, or cells (`cellSize`), by their middle or corner (`tableOrigin`)",
+      "model": true
+     },
+     {
+      "name": "merges",
+      "type": "FloorMerge[]",
+      "required": false,
+      "default": "[]",
+      "description": "",
+      "model": true
+     },
+     {
+      "name": "selection",
+      "type": "(string | number)[]",
+      "required": false,
+      "default": "[]",
+      "description": "",
+      "model": true
+     },
+     {
+      "name": "areas",
+      "type": "FloorArea[]",
+      "required": false,
+      "default": "[]",
+      "description": "",
+      "model": true
+     },
+     {
+      "name": "walls",
+      "type": "FloorWall[]",
+      "required": false,
+      "default": "[]",
+      "description": "",
+      "model": true
+     },
+     {
+      "name": "decor",
+      "type": "FloorDecor[]",
+      "required": false,
+      "default": "[]",
+      "description": "",
+      "model": true
+     },
+     {
+      "name": "tool",
+      "type": "\"select\" | \"area\" | \"polygon\" | \"wall\"",
+      "required": false,
+      "default": "\"select\"",
+      "description": "While editing: `select` moves things, `wall` draws a wall (click each corner, double-click or Enter to end), `area` drags out a rectangular zone, `polygon` draws a zone of any shape corner by corner (click the first corner, double-click or Enter to close it)",
+      "model": true
+     },
+     {
+      "name": "picked",
+      "type": "FloorPick",
+      "required": false,
+      "default": "null",
+      "description": "While editing: the zone, wall (and corner) or decor item picked, for an inspector of your own",
+      "model": true
+     },
+     {
+      "name": "zoom",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Zoom (1: the whole plan; up to `maxZoom`), with `zoomable`",
+      "model": true
+     }
+    ],
+    "events": [
+     {
+      "name": "split",
+      "args": "merge: FloorMerge",
+      "description": ""
+     },
+     {
+      "name": "update:tool",
+      "args": "value: \"select\" | \"area\" | \"polygon\" | \"wall\"",
+      "description": ""
+     },
+     {
+      "name": "update:selection",
+      "args": "value: (string | number)[]",
+      "description": ""
+     },
+     {
+      "name": "update:tables",
+      "args": "value: FloorTable[]",
+      "description": ""
+     },
+     {
+      "name": "update:merges",
+      "args": "value: FloorMerge[]",
+      "description": ""
+     },
+     {
+      "name": "update:areas",
+      "args": "value: FloorArea[]",
+      "description": ""
+     },
+     {
+      "name": "update:walls",
+      "args": "value: FloorWall[]",
+      "description": ""
+     },
+     {
+      "name": "update:decor",
+      "args": "value: FloorDecor[]",
+      "description": ""
+     },
+     {
+      "name": "update:picked",
+      "args": "value: FloorPick",
+      "description": ""
+     },
+     {
+      "name": "update:zoom",
+      "args": "value: number",
+      "description": ""
+     },
+     {
+      "name": "merge",
+      "args": "merge: FloorMerge",
+      "description": ""
+     },
+     {
+      "name": "merge-refused",
+      "args": "ids: (string | number)[], reason: string",
+      "description": ""
+     },
+     {
+      "name": "transfer",
+      "args": "from: FloorTable, to: FloorTable",
+      "description": ""
+     },
+     {
+      "name": "seat-click",
+      "args": "table: FloorTable, seat: number, event: MouseEvent",
+      "description": ""
+     },
+     {
+      "name": "transfer-refused",
+      "args": "from: FloorTable, to: FloorTable, reason: string",
+      "description": ""
+     },
+     {
+      "name": "table-click",
+      "args": "table: FloorTable, event: MouseEvent | KeyboardEvent",
+      "description": "A table was clicked or opened with Enter (not after a drag)"
+     },
+     {
+      "name": "move",
+      "args": "moved: { id: string | number; x: number; y: number; }[]",
+      "description": "Tables moved by a drag or the arrows, with their new positions (`{ id, x, y }[]`), to save them"
+     }
+    ],
+    "slots": [
+     {
+      "name": "area",
+      "bindings": "{ area: FloorArea; picked: boolean; scale: number; }",
+      "description": ""
+     },
+     {
+      "name": "decor",
+      "bindings": "{ item: FloorDecor; kind: FloorDecorKind; picked: boolean; scale: number; }",
+      "description": ""
+     },
+     {
+      "name": "merge",
+      "bindings": "{ merge: FloorMerge; tables: (string | number)[]; }",
+      "description": ""
+     },
+     {
+      "name": "table",
+      "bindings": "{ table: FloorTable; status: FloorStatus | undefined; selected: boolean; }",
+      "description": "The inside of a table: `{ table, status, selected }`"
+     },
+     {
+      "name": "overlay",
+      "bindings": "{ scale: number; toPx: (v: number) => number; }",
+      "description": ""
+     }
+    ],
+    "exposed": [
+     {
+      "name": "context",
+      "type": "FloorPlanContext",
+      "description": "Everything above and more, for MFloorPlanToolbar / MFloorPlanInspector outside the plan (`:plan=\"plan\"`)"
+     },
+     {
+      "name": "addTable",
+      "type": "(t?: Partial<FloorTable>) => FloorTable",
+      "description": ""
+     },
+     {
+      "name": "addDecor",
+      "type": "(kind: string, d?: Partial<FloorDecor>) => FloorDecor",
+      "description": ""
+     },
+     {
+      "name": "update",
+      "type": "(kind: FloorItemKind, id: string | number, patch: Record<string, unknown>) => void",
+      "description": ""
+     },
+     {
+      "name": "removeSelected",
+      "type": "() => void",
+      "description": ""
+     },
+     {
+      "name": "merge",
+      "type": "(ids?: (string | number)[], label?: string | undefined) => FloorMerge | null",
+      "description": "Merge tables (default: the selection) / split a merge (by its id or a table's)"
+     },
+     {
+      "name": "split",
+      "type": "(idOrTable: string | number) => void",
+      "description": ""
+     },
+     {
+      "name": "undo",
+      "type": "() => void",
+      "description": "Undo / redo the plan's own edits (also Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y)"
+     },
+     {
+      "name": "redo",
+      "type": "() => void",
+      "description": ""
+     },
+     {
+      "name": "canUndo",
+      "type": "boolean",
+      "description": ""
+     },
+     {
+      "name": "canRedo",
+      "type": "boolean",
+      "description": ""
+     },
+     {
+      "name": "duplicate",
+      "type": "() => void",
+      "description": "Copy the selected tables, or the picked zone or decor (also Ctrl+D)"
+     },
+     {
+      "name": "removeTables",
+      "type": "(ids: (string | number)[]) => void",
+      "description": "Remove tables, taking them out of their merges (Delete does it for the selection)"
+     },
+     {
+      "name": "zoomTo",
+      "type": "(z: number, px?: number | undefined, py?: number | undefined) => void",
+      "description": "Zoom (with `zoomable`): to a level, keeping the plan point under (px, py) in place; and centering on a plan point"
+     },
+     {
+      "name": "centerOn",
+      "type": "(x: number, y: number, z?: number) => void",
+      "description": ""
+     },
+     {
+      "name": "toSVG",
+      "type": "() => string",
+      "description": "The plan as a standalone SVG string, or a PNG Blob (`pixelRatio` px per plan unit)"
+     },
+     {
+      "name": "toPNG",
+      "type": "(pixelRatio?: number) => Promise<Blob>",
+      "description": ""
+     }
+    ],
+    "types": [
+     {
+      "name": "FloorTable",
+      "source": "/** A table on the plan, in plan units (not pixels) */\nexport interface FloorTable {\n  id: string | number\n  label: string\n  x: number\n  y: number\n  shape?: 'round' | 'square' | 'rect'\n  seats?: number\n  /** Size in plan units (default: from the shape and the seats) */\n  width?: number\n  height?: number\n  /** Degrees */\n  rotation?: number\n  /** A key of `statuses` */\n  status?: string\n  /** A small badge: minutes seated, the total, a count… */\n  badge?: string | number\n  /** Seats taken (numbered from 1, clockwise from the top-left), drawn in the status color */\n  activeSeats?: number[]\n  data?: Record<string, unknown>\n}"
+     },
+     {
+      "name": "FloorMerge",
+      "source": "/** Tables joined together (drawn as one group) */\nexport interface FloorMerge {\n  id: string | number\n  tables: (string | number)[]\n  label?: string\n}"
+     },
+     {
+      "name": "FloorStatus",
+      "source": "/** How a status looks: an M3 color role ('primary', 'tertiary', 'error'…) or any CSS color, an icon, a name */\nexport interface FloorStatus {\n  label: string\n  color: string\n  icon?: string\n}"
+     },
+     {
+      "name": "FloorArea",
+      "source": "/** A zone of the room (terrace, main hall, VIP): a rectangle behind the tables */\nexport interface FloorArea {\n  id: string | number\n  label?: string\n  x: number\n  y: number\n  width: number\n  height: number\n  /** An M3 color role or any CSS color */\n  color?: string\n  /**\n   * A zone of any shape (an L-shaped room): its corners. x / y / width / height are then the box around them, kept up\n   * to date. Double-click a rectangular zone's edge to give it corners\n   */\n  points?: [number, number][]\n}"
+     },
+     {
+      "name": "FloorWall",
+      "source": "/** A wall: a line through its points */\nexport interface FloorWall {\n  id: string | number\n  points: [number, number][]\n  thickness?: number\n}"
+     },
+     {
+      "name": "FloorDecor",
+      "source": "/** Something on the plan that isn't a table: a door, a window, a plant, a column, the register, a text label… */\nexport interface FloorDecor {\n  id: string | number\n  /** A built-in kind, or one of yours from `decorKinds` */\n  kind: FloorDecorBuiltin | (string & {})\n  x: number\n  y: number\n  width?: number\n  height?: number\n  rotation?: number\n  /** Mirrored across its length: a door hinged on the other side */\n  flip?: boolean\n  /** The text of a label (or a caption under the others) */\n  label?: string\n}"
+     },
+     {
+      "name": "FloorPick",
+      "source": "/** What's picked on the plan besides tables: a zone, a wall (and one of its corners, as a zone of any shape) or a decor item */\nexport type FloorPick = { kind: 'area' | 'wall' | 'decor'; id: string | number; vertex?: number } | null"
+     },
+     {
+      "name": "FloorDecorKind",
+      "source": "/** How a decor kind looks: its default size, an icon, a shape and fill; yours or a built-in one restyled */\nexport interface FloorDecorKind {\n  /** Name, for the accessible label */\n  label?: string\n  icon?: string\n  width: number\n  height: number\n  /**\n   * `box` a rounded rectangle, `round` a circle, `bar` a thin slab, `door` an opening with its leaf and swing (as on an\n   * architect's plan), `window` a framed pane, `text` the item's label only. A door or window cuts the wall it sits on\n   */\n  shape?: 'box' | 'round' | 'bar' | 'door' | 'window' | 'text'\n  /** Fill: an M3 color role (`surface`, `primary`…) or any CSS color */\n  color?: string\n}"
+     },
+     {
+      "name": "FloorDecorBuiltin",
+      "source": "export type FloorDecorBuiltin = 'door' | 'window' | 'plant' | 'column' | 'restroom' | 'kitchen' | 'register' | 'stairs' | 'label'"
+     },
+     {
+      "name": "FloorMeasure",
+      "source": "/** Real lengths for the plan: `per` plan units make one `unit` (100 and 'm': a plan unit is a centimeter) */\nexport interface FloorMeasure {\n  unit: string\n  per: number\n  /** Decimals shown (default 2) */\n  decimals?: number\n}"
+     }
+    ],
+    "models": [
+     "tables",
+     "merges",
+     "selection",
+     "areas",
+     "walls",
+     "decor",
+     "tool",
+     "picked",
+     "zoom"
+    ]
+   },
+   "sections": {
+    "summary": "Fixture summary for MFloorPlan.",
+    "usage": "### When to use\n\nFixture usage text for MFloorPlan.\n\n### When not to use\n\nFixture alternative text.",
+    "anatomy": null,
+    "behavior": "Fixture behavior for MFloorPlan (source: pkg:src/components/MFloorPlan.vue:1).",
+    "styling": null,
+    "a11y": "Fixture accessibility notes.",
+    "ssr": "Renders on the server.",
+    "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { MFloorPlan } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MFloorPlan />\n</template>\n```",
+    "pitfalls": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": "Minimal",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { MFloorPlan } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MFloorPlan />\n</template>\n"
+    }
+   ],
+   "demo": {
+    "page": "src/pages/components/floorplan/MFloorPlan.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/floorplan/MFloorPlan.vue",
+    "site": "https://m3ui.dev/components/floorplan/mfloorplan",
+    "llmsMd": "https://m3ui.dev/components/floorplan/mfloorplan.md",
+    "usedByExamples": []
+   },
+   "sources": [
+    {
+     "ref": "pkg:src/components/MFloorPlan.vue:1",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MFloorPlan.vue#L1"
+    }
+   ],
+   "verified": {
+    "by": "fixture",
+    "at": "2026-11-26",
+    "method": "source-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "MIconButton",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "buttons",
+   "categorySource": "own",
+   "description": "A button that shows only an icon — four visual styles, the same 5-tier expressive sizing as MButton. Give it `checked` (v-model:checked) and it becomes M3's icon toggle button.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MIconButton"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "icon",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Material Symbol icon name",
+      "model": false
+     },
+     {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Accessible label (its aria-label; no visible tooltip: wrap it in MTooltip for one)",
+      "model": false
+     },
+     {
+      "name": "variant",
+      "type": "\"standard\" | \"filled\" | \"outlined\" | \"tonal\"",
+      "required": false,
+      "default": "\"standard\"",
+      "description": "Visual style",
+      "model": false
+     },
+     {
+      "name": "color",
+      "type": "\"error\" | \"primary\" | \"secondary\" | \"tertiary\" | (string & {})",
+      "required": false,
+      "default": null,
+      "description": "An M3 role or any CSS color (`#fff` over a photo, `rgb(0 0 0 / 0.3)` for a scrim-like filled button, `currentColor` to follow the surrounding text). Standard and outlined use it for the icon; filled for the container with white (or the role's on-color) on it; tonal for a 20% container with the color on it. Disabled buttons and toggles keep their own colors",
+      "model": false
+     },
+     {
+      "name": "contentColor",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Icon color over what the variant and `color` give: an M3 role (`on-surface`…) or any CSS color (`#000` on a white filled button). Disabled buttons and toggles keep their own",
+      "model": false
+     },
+     {
+      "name": "shape",
+      "type": "\"rounded\" | \"squared\"",
+      "required": false,
+      "default": "\"rounded\"",
+      "description": "Button shape — rounded (pill, always) or squared (corner radius scales with size: 12px xs/sm, 16px md, 28px lg/xl)",
+      "model": false
+     },
+     {
+      "name": "size",
+      "type": "number | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "required": false,
+      "default": "\"sm\"",
+      "description": "M3's 5-tier icon button sizing (xs:32, sm:40, md:56, lg:96, xl:136), or a custom pixel value",
+      "model": false
+     },
+     {
+      "name": "iconSize",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "Icon size in px. Default the size tier's (or 55% of a custom pixel `size`)",
+      "model": false
+     },
+     {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables interaction",
+      "model": false
+     },
+     {
+      "name": "to",
+      "type": "string | Record<string, any>",
+      "required": false,
+      "default": null,
+      "description": "Vue Router destination — renders as RouterLink instead of button",
+      "model": false
+     },
+     {
+      "name": "rippleColor",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Any CSS color for the press ripple; defaults to the button's content color",
+      "model": false
+     },
+     {
+      "name": "checked",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Makes it a toggle button (v-model:checked): selected colors, a filled icon, and a shape that morphs when pressed and when checked. Leave it unset for a plain icon button",
+      "model": true
+     },
+     {
+      "name": "checkedIcon",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Icon shown while checked, when it differs from `icon` (e.g. 'pause' for 'play_arrow')",
+      "model": false
+     },
+     {
+      "name": "iconFilled",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Draw the icon filled (Material Symbols' FILL axis) without making it a toggle, e.g. media controls",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "update:checked",
+      "args": "boolean",
+      "description": "Emitted on click when `checked` is set — powers v-model:checked"
+     }
+    ],
+    "slots": [],
+    "exposed": [],
+    "types": [],
+    "models": [
+     "checked"
+    ]
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/buttons/MIconButton.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MIconButton.vue",
+    "site": "https://m3ui.dev/components/buttons/miconbutton",
+    "llmsMd": "https://m3ui.dev/components/buttons/miconbutton.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MList",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "data-display",
+   "categorySource": "own",
+   "description": "A vertical list container (MList) with rich, flexible rows (MListItem) and optional section headers (MListSubheader) — one-line to three-line items, leading/trailing elements, selection, navigation, segmented, and expandable variants. MListGroup splits a list into groups (separate rounded runs in a segmented list).",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MList"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "dense",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Compact vertical padding on child items",
+      "model": false
+     },
+     {
+      "name": "dividers",
+      "type": "boolean | \"inset\"",
+      "required": false,
+      "default": "false",
+      "description": "Show separators between items — 'inset' aligns the line past a leading icon/avatar",
+      "model": false
+     },
+     {
+      "name": "nav",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Navigation variant with rounded (pill) active items, ideal for drawers",
+      "model": false
+     },
+     {
+      "name": "segmented",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Segmented style — items each get an individual rounded background instead of a flat list",
+      "model": false
+     },
+     {
+      "name": "selectable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Enable single-item selection — items compare their value prop against selected",
+      "model": false
+     },
+     {
+      "name": "selected",
+      "type": "string | number | null",
+      "required": false,
+      "default": null,
+      "description": "Currently selected item value (v-model:selected)",
+      "model": true
+     },
+     {
+      "name": "lines",
+      "type": "1 | 2 | 3",
+      "required": false,
+      "default": null,
+      "description": "Default line count for child items that don't set their own lines prop",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "update:selected",
+      "args": "value: string | number | null",
+      "description": "Fires when a selectable item is clicked (via v-model:selected)"
+     }
+    ],
+    "slots": [
+     {
+      "name": "default",
+      "bindings": null,
+      "description": "MListItem / MListSubheader / MListGroup children"
+     }
+    ],
+    "exposed": [],
+    "types": [],
+    "models": [
+     "selected"
+    ]
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/data-display/MList.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MList.vue",
+    "site": "https://m3ui.dev/components/data-display/mlist",
+    "llmsMd": "https://m3ui.dev/components/data-display/mlist.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MListItem",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "data-display",
+   "categorySource": "host",
+   "description": "A row of an MList: headline with optional overline, supporting text, a leading icon, avatar or image, and trailing text, icon, checkbox or switch. It can be a link, be clickable or expand to show nested items.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MListItem"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Primary text (headline)",
+      "model": false
+     },
+     {
+      "name": "overline",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Small label above the title",
+      "model": false
+     },
+     {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Secondary text (line 2)",
+      "model": false
+     },
+     {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Tertiary text (line 3)",
+      "model": false
+     },
+     {
+      "name": "lines",
+      "type": "1 | 2 | 3",
+      "required": false,
+      "default": null,
+      "description": "Number of text lines — auto-detected from which text props/parent MList lines are set when omitted",
+      "model": false
+     },
+     {
+      "name": "icon",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Leading Material Symbol icon",
+      "model": false
+     },
+     {
+      "name": "leading",
+      "type": "ListItemLeading",
+      "required": false,
+      "default": null,
+      "description": "Leading element type — auto-resolves to 'icon'/'avatar'/'image' from icon/avatarName/image when omitted",
+      "model": false
+     },
+     {
+      "name": "avatarName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Name for the avatar (when leading='avatar')",
+      "model": false
+     },
+     {
+      "name": "image",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Image URL (when leading='image')",
+      "model": false
+     },
+     {
+      "name": "iconContainerColor",
+      "type": "\"success\" | \"error\" | \"primary\" | \"secondary\" | \"tertiary\"",
+      "required": false,
+      "default": null,
+      "description": "Icon container background color (when leading='icon-container')",
+      "model": false
+     },
+     {
+      "name": "trailingIcon",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Trailing icon name",
+      "model": false
+     },
+     {
+      "name": "trailingText",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Trailing text label",
+      "model": false
+     },
+     {
+      "name": "trailing",
+      "type": "ListItemTrailing",
+      "required": false,
+      "default": null,
+      "description": "Trailing element type — auto-resolves from trailingIcon/trailingText when omitted",
+      "model": false
+     },
+     {
+      "name": "trailingValue",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Value for a trailing switch/checkbox (v-model:trailingValue)",
+      "model": true
+     },
+     {
+      "name": "value",
+      "type": "string | number",
+      "required": false,
+      "default": null,
+      "description": "Selection value — compared against the parent MList selected prop",
+      "model": false
+     },
+     {
+      "name": "active",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Force the active/highlighted state regardless of parent list selection",
+      "model": false
+     },
+     {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disabled state (38% opacity, blocks interaction)",
+      "model": false
+     },
+     {
+      "name": "clickable",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Force interactive styling/behavior (auto-true when href, to, @click, selectable, or expandable apply)",
+      "model": false
+     },
+     {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Link URL — renders the item as an `<a>`",
+      "model": false
+     },
+     {
+      "name": "to",
+      "type": "string | object",
+      "required": false,
+      "default": null,
+      "description": "Vue Router destination — renders the item as a router-link",
+      "model": false
+     },
+     {
+      "name": "expandable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show an expand/collapse chevron revealing the #children slot",
+      "model": false
+     },
+     {
+      "name": "expanded",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Control the expanded state (v-model:expanded) — otherwise managed internally",
+      "model": true
+     },
+     {
+      "name": "indent",
+      "type": "string | number",
+      "required": false,
+      "default": null,
+      "description": "Indent of the expanded #children: px, or any CSS length. Narrow it on small screens",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "update:expanded",
+      "args": "value: boolean",
+      "description": "Fires when an expandable item is toggled open/closed"
+     },
+     {
+      "name": "click",
+      "args": "e: MouseEvent",
+      "description": "Fires on any click, including on an expandable item (right before it toggles)"
+     },
+     {
+      "name": "update:trailingValue",
+      "args": "value: boolean",
+      "description": "Fires when a trailing switch/checkbox is toggled (trailing='switch' | 'checkbox')"
+     }
+    ],
+    "slots": [
+     {
+      "name": "leading",
+      "bindings": null,
+      "description": "Custom leading element, replacing the icon/avatar/image/icon-container"
+     },
+     {
+      "name": "overline",
+      "bindings": null,
+      "description": "Custom overline content, replacing the overline prop"
+     },
+     {
+      "name": "default",
+      "bindings": null,
+      "description": "Custom content replacing the title/subtitle/description text block"
+     },
+     {
+      "name": "trailing",
+      "bindings": null,
+      "description": "Custom trailing element, replacing the icon/text/switch/checkbox. On an expandable item it sits before the expand icon, and its controls (a switch, a button) don't open or close the item"
+     },
+     {
+      "name": "children",
+      "bindings": null,
+      "description": "Nested content revealed when expandable is set and the item is expanded"
+     }
+    ],
+    "exposed": [],
+    "types": [
+     {
+      "name": "ListItemLeading",
+      "source": "export type ListItemLeading = 'icon' | 'avatar' | 'checkbox' | 'radio' | 'image' | 'icon-container'"
+     },
+     {
+      "name": "ListItemTrailing",
+      "source": "export type ListItemTrailing = 'icon' | 'text' | 'switch' | 'checkbox'"
+     }
+    ],
+    "models": [
+     "trailingValue",
+     "expanded"
+    ]
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/data-display/MList.vue",
+    "host": "MList",
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MList.vue",
+    "site": "https://m3ui.dev/components/data-display/mlist",
+    "llmsMd": "https://m3ui.dev/components/data-display/mlist.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MMaskField",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "inputs",
+   "categorySource": "own",
+   "description": "A text field with a formatting mask — built-in presets or a custom pattern where `#` stands for a digit.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MMaskField"
+   },
+   "related": [],
+   "keywords": [
+    "mask",
+    "phone mask",
+    "maska",
+    "pole z maską"
+   ],
+   "api": {
+    "props": [
+     {
+      "name": "modelValue",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Masked value (v-model)",
+      "model": true
+     },
+     {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Field label",
+      "model": false
+     },
+     {
+      "name": "mask",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Mask pattern (# = digit) or a built-in preset name (see `MaskPreset`)",
+      "model": false
+     },
+     {
+      "name": "variant",
+      "type": "\"filled\" | \"outlined\"",
+      "required": false,
+      "default": "\"filled\"",
+      "description": "Visual style",
+      "model": false
+     },
+     {
+      "name": "error",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Error state",
+      "model": false
+     },
+     {
+      "name": "errorLabel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Error message shown when error is true",
+      "model": false
+     },
+     {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Hint text",
+      "model": false
+     },
+     {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Disables the field",
+      "model": false
+     },
+     {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Marks as required — adds a red asterisk after the label",
+      "model": false
+     },
+     {
+      "name": "leadingIcon",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Material Symbol icon",
+      "model": false
+     },
+     {
+      "name": "clearable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show clear button",
+      "model": false
+     },
+     {
+      "name": "fieldBg",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Overrides the auto-detected background color used to cut the floating label out of the outlined border",
+      "model": false
+     },
+     {
+      "name": "debounce",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Delay (ms) before firing the @debounced event",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "update:modelValue",
+      "args": "string",
+      "description": "Emitted on every keystroke — powers v-model"
+     },
+     {
+      "name": "debounced",
+      "args": "string",
+      "description": "Emitted debounce ms after the user stops typing (only when debounce > 0)"
+     }
+    ],
+    "slots": [],
+    "exposed": [
+     {
+      "name": "inputEl",
+      "type": "HTMLInputElement | null",
+      "description": "The `<input>` (or `<textarea>`) element"
+     },
+     {
+      "name": "focus",
+      "type": "(options?: FocusOptions | undefined) => void | undefined",
+      "description": "Focuses the field"
+     },
+     {
+      "name": "blur",
+      "type": "() => void | undefined",
+      "description": "Takes focus away from the field"
+     },
+     {
+      "name": "select",
+      "type": "() => void | undefined",
+      "description": "Selects all its text"
+     },
+     {
+      "name": "setSelectionRange",
+      "type": "(start: number, end: number, direction?: \"none\" | \"forward\" | \"backward\" | undefined) => void | undefined",
+      "description": "Selects part of its text (e.g. a file name without its extension)"
+     }
+    ],
+    "types": [
+     {
+      "name": "MaskPreset",
+      "source": "export type MaskPreset = 'credit-card' | 'phone' | 'date' | 'time' | 'cpf' | 'cnpj' | 'zip'"
+     }
+    ],
+    "models": [
+     "modelValue"
+    ]
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/inputs/MMaskField.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MMaskField.vue",
+    "site": "https://m3ui.dev/components/inputs/mmaskfield",
+    "llmsMd": "https://m3ui.dev/components/inputs/mmaskfield.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MNavigationBar",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "navigation",
+   "categorySource": "own",
+   "description": "A mobile bottom navigation bar with a pill indicator and badge support.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MNavigationBar"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "modelValue",
+      "type": "string | number",
+      "required": true,
+      "default": null,
+      "description": "Active item value, v-model",
+      "model": true
+     },
+     {
+      "name": "items",
+      "type": "NavBarItem[]",
+      "required": true,
+      "default": null,
+      "description": "Array of nav bar items (see `NavBarItem`)",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "update:modelValue",
+      "args": "string | number",
+      "description": "Emitted when an item is clicked — powers v-model"
+     }
+    ],
+    "slots": [],
+    "exposed": [],
+    "types": [
+     {
+      "name": "NavBarItem",
+      "source": "export interface NavBarItem {\n  value: string | number\n  label: string\n  icon: string\n  badge?: number\n  badgeDot?: boolean\n}"
+     }
+    ],
+    "models": [
+     "modelValue"
+    ]
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/navigation/MNavigationBar.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/navigation/MNavigationBar.vue",
+    "site": "https://m3ui.dev/components/navigation/mnavigationbar",
+    "llmsMd": "https://m3ui.dev/components/navigation/mnavigationbar.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MRadio",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "inputs",
+   "categorySource": "host",
+   "description": "A single radio button, for when you lay out the options yourself. It's selected when `modelValue` equals its `value`; for a plain list of options, MRadioGroup is simpler.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MRadio"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "modelValue",
+      "type": "unknown",
+      "required": true,
+      "default": null,
+      "description": "The group's current value (v-model); share one ref between the radios of a group.",
+      "model": true
+     },
+     {
+      "name": "value",
+      "type": "unknown",
+      "required": true,
+      "default": null,
+      "description": "The value this radio stands for; selecting it sets the v-model to it.",
+      "model": false
+     },
+     {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Text next to the radio. Clicking it selects the radio too.",
+      "model": false
+     },
+     {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Grays the radio out and ignores clicks.",
+      "model": false
+     },
+     {
+      "name": "color",
+      "type": "\"error\" | \"primary\" | \"secondary\" | \"tertiary\"",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Color role of the selected radio.",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "update:modelValue",
+      "args": "unknown",
+      "description": "Emitted with `value` when the radio is selected."
+     }
+    ],
+    "slots": [],
+    "exposed": [],
+    "types": [],
+    "models": [
+     "modelValue"
+    ]
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/inputs/MRadioGroup.vue",
+    "host": "MRadioGroup",
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MRadioGroup.vue",
+    "site": "https://m3ui.dev/components/inputs/mradiogroup",
+    "llmsMd": "https://m3ui.dev/components/inputs/mradiogroup.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MRadioGroup",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "inputs",
+   "categorySource": "own",
+   "description": "A group of radio buttons sharing a single selection, column or row layout.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MRadioGroup"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "modelValue",
+      "type": "unknown",
+      "required": true,
+      "default": null,
+      "description": "Selected value (v-model)",
+      "model": true
+     },
+     {
+      "name": "options",
+      "type": "Option[]",
+      "required": true,
+      "default": null,
+      "description": "Radio options",
+      "model": false
+     },
+     {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Group label",
+      "model": false
+     },
+     {
+      "name": "direction",
+      "type": "\"row\" | \"column\"",
+      "required": false,
+      "default": "\"column\"",
+      "description": "Layout direction",
+      "model": false
+     },
+     {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables all radios",
+      "model": false
+     },
+     {
+      "name": "color",
+      "type": "\"error\" | \"primary\" | \"secondary\" | \"tertiary\"",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Radio color",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "update:modelValue",
+      "args": "unknown",
+      "description": "Emitted with the selected option's value."
+     }
+    ],
+    "slots": [],
+    "exposed": [],
+    "types": [
+     {
+      "name": "Option",
+      "source": "interface Option {\n  label: string\n  value: unknown\n  disabled?: boolean\n}"
+     }
+    ],
+    "models": [
+     "modelValue"
+    ]
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/inputs/MRadioGroup.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MRadioGroup.vue",
+    "site": "https://m3ui.dev/components/inputs/mradiogroup",
+    "llmsMd": "https://m3ui.dev/components/inputs/mradiogroup.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MSelect",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "inputs",
+   "categorySource": "own",
+   "description": "A single-value dropdown select, docked or as a modal dialog on smaller screens.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MSelect"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "modelValue",
+      "type": "unknown",
+      "required": true,
+      "default": null,
+      "description": "Selected value (any type — v-model)",
+      "model": true
+     },
+     {
+      "name": "options",
+      "type": "SelectOption[]",
+      "required": true,
+      "default": null,
+      "description": "The options to choose from; see `SelectOption`.",
+      "model": false
+     },
+     {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Field label",
+      "model": false
+     },
+     {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Placeholder when no value selected",
+      "model": false
+     },
+     {
+      "name": "variant",
+      "type": "\"filled\" | \"outlined\"",
+      "required": false,
+      "default": "\"filled\"",
+      "description": "Visual style",
+      "model": false
+     },
+     {
+      "name": "mode",
+      "type": "\"docked\" | \"modal\"",
+      "required": false,
+      "default": "\"docked\"",
+      "description": "Dropdown mode: docked (inline) or modal (dialog)",
+      "model": false
+     },
+     {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables the select",
+      "model": false
+     },
+     {
+      "name": "error",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Error state",
+      "model": false
+     },
+     {
+      "name": "errorLabel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Error message shown when error is true",
+      "model": false
+     },
+     {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Hint text below the field",
+      "model": false
+     },
+     {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Marks as required — adds a red asterisk after the label",
+      "model": false
+     },
+     {
+      "name": "leadingIcon",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Material Symbol shown before the trigger",
+      "model": false
+     },
+     {
+      "name": "clearable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show a clear button to reset the selection",
+      "model": false
+     },
+     {
+      "name": "fieldBg",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Overrides the auto-detected background color used to cut the floating label out of the outlined border",
+      "model": false
+     },
+     {
+      "name": "noResultsText",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Text shown when options is empty — defaults to the current locale's string",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "update:modelValue",
+      "args": "unknown",
+      "description": "Emitted with the selected option's value (`null` when the clear button empties it)."
+     }
+    ],
+    "slots": [],
+    "exposed": [],
+    "types": [
+     {
+      "name": "SelectOption",
+      "source": "export interface SelectOption {\n  label: string\n  value: unknown\n  disabled?: boolean\n}"
+     }
+    ],
+    "models": [
+     "modelValue"
+    ]
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/inputs/MSelect.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MSelect.vue",
+    "site": "https://m3ui.dev/components/inputs/mselect",
+    "llmsMd": "https://m3ui.dev/components/inputs/mselect.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MSnackbar",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "feedback",
+   "categorySource": "leader",
+   "description": "Renders the toasts shown with `useToast()`. It's mounted for you the first time `useToast()` is called, so you don't place it yourself; its position comes from `useToast().position`.",
+   "m3": {
+    "component": "Snackbar",
+    "url": "https://m3.material.io/components/snackbar/overview",
+    "expressive": false
+   },
+   "since": "1.0.0",
+   "ssr": "ok",
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MSnackbar"
+   },
+   "related": [],
+   "keywords": [
+    "snackbar",
+    "toast",
+    "powiadomienie",
+    "komunikat"
+   ],
+   "api": {
+    "props": [
+     {
+      "name": "closeAriaLabel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Accessible label of each toast's close button. Defaults to the locale's \"Close\".",
+      "model": false
+     }
+    ],
+    "events": [],
+    "slots": [],
+    "exposed": [],
+    "types": [],
+    "models": []
+   },
+   "sections": {
+    "summary": "Fixture summary for MSnackbar.",
+    "usage": "### When to use\n\nFixture usage text for MSnackbar.\n\n### When not to use\n\nFixture alternative text.",
+    "anatomy": null,
+    "behavior": "Fixture behavior for MSnackbar (source: pkg:src/components/MSnackbar.vue:1).",
+    "styling": null,
+    "a11y": "Fixture accessibility notes.",
+    "ssr": "Renders on the server.",
+    "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { MSnackbar } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MSnackbar />\n</template>\n```",
+    "pitfalls": "Fixture pitfall.",
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": "Minimal",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { MSnackbar } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MSnackbar />\n</template>\n"
+    }
+   ],
+   "demo": {
+    "page": "src/pages/composables/useToast.vue",
+    "host": "useToast",
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useToast.vue",
+    "site": "https://m3ui.dev/composables/usetoast",
+    "llmsMd": "https://m3ui.dev/composables/msnackbar.md",
+    "usedByExamples": []
+   },
+   "sources": [
+    {
+     "ref": "pkg:src/components/MSnackbar.vue:1",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSnackbar.vue#L1"
+    }
+   ],
+   "verified": {
+    "by": "fixture",
+    "at": "2026-11-26",
+    "method": "source-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "MTabs",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "navigation",
+   "categorySource": "own",
+   "description": "Switches between different views or content sections. The indicator animates via two independent springs (offset and width), not a CSS transition — see the component source for details.",
+   "m3": null,
+   "since": null,
+   "ssr": null,
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MTabs"
+   },
+   "related": [],
+   "keywords": [],
+   "api": {
+    "props": [
+     {
+      "name": "modelValue",
+      "type": "string | number",
+      "required": true,
+      "default": null,
+      "description": "Active tab value (v-model)",
+      "model": true
+     },
+     {
+      "name": "tabs",
+      "type": "Tab[]",
+      "required": true,
+      "default": null,
+      "description": "Tab definitions",
+      "model": false
+     },
+     {
+      "name": "variant",
+      "type": "\"primary\" | \"secondary\"",
+      "required": false,
+      "default": "\"primary\"",
+      "description": "Primary: short sliding underline shorter than the tab with a stretch animation. Secondary: full-width underline spanning the entire tab, text-only.",
+      "model": false
+     },
+     {
+      "name": "scrollable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Fixed (default, M3 `TabRow`): tabs evenly share the available width, no scrolling — use for 2-5 tabs. Scrollable (M3 `ScrollableTabRow`): tabs keep their natural width and the row scrolls horizontally when they overflow — use for many tabs.",
+      "model": false
+     },
+     {
+      "name": "iconPosition",
+      "type": "\"top\" | \"leading\"",
+      "required": false,
+      "default": null,
+      "description": "Where a tab's icon goes: `top`, stacked above the label in a 64px tab (Compose's `Tab`), or `leading`, beside the label in a 48px tab (Compose's `LeadingIconTab`). Defaults to `top` for primary tabs and `leading` for secondary ones.",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "update:modelValue",
+      "args": "string | number",
+      "description": "Emitted with the value of the tab you picked."
+     }
+    ],
+    "slots": [],
+    "exposed": [],
+    "types": [
+     {
+      "name": "Tab",
+      "source": "interface Tab {\n  value: string | number\n  label: string\n  icon?: string\n  disabled?: boolean\n}"
+     }
+    ],
+    "models": [
+     "modelValue"
+    ]
+   },
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "anatomy": null,
+    "behavior": null,
+    "styling": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/components/navigation/MTabs.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/navigation/MTabs.vue",
+    "site": "https://m3ui.dev/components/navigation/mtabs",
+    "llmsMd": "https://m3ui.dev/components/navigation/mtabs.md",
+    "usedByExamples": []
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "MTextField",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "category": "inputs",
+   "categorySource": "own",
+   "description": "The standard single- or multi-line text input, filled or outlined, with floating label.",
+   "m3": {
+    "component": "Text fields",
+    "url": "https://m3.material.io/components/text-fields/overview",
+    "expressive": false
+   },
+   "since": "1.0.0",
+   "ssr": "ok",
+   "peerDependencies": [],
+   "nuxt": {
+    "autoImport": true,
+    "name": "MTextField"
+   },
+   "related": [],
+   "keywords": [
+    "input",
+    "text field",
+    "pole tekstowe",
+    "pole",
+    "formularz"
+   ],
+   "api": {
+    "props": [
+     {
+      "name": "modelValue",
+      "type": "string | number",
+      "required": true,
+      "default": null,
+      "description": "Bound value (v-model)",
+      "model": true
+     },
+     {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": "Field label",
+      "model": false
+     },
+     {
+      "name": "type",
+      "type": "string",
+      "required": false,
+      "default": "\"text\"",
+      "description": "HTML input type",
+      "model": false
+     },
+     {
+      "name": "variant",
+      "type": "\"filled\" | \"outlined\"",
+      "required": false,
+      "default": "\"filled\"",
+      "description": "Visual style",
+      "model": false
+     },
+     {
+      "name": "error",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Puts the field in error state (red border and label)",
+      "model": false
+     },
+     {
+      "name": "errorLabel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Error message shown below the field (only visible when error is true)",
+      "model": false
+     },
+     {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Hint text shown below the field",
+      "model": false
+     },
+     {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Disables the field",
+      "model": false
+     },
+     {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Marks as required — adds a red asterisk after the label",
+      "model": false
+     },
+     {
+      "name": "multiline",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Renders a textarea instead of an input",
+      "model": false
+     },
+     {
+      "name": "rows",
+      "type": "number",
+      "required": false,
+      "default": "3",
+      "description": "Textarea rows (when multiline); with autoGrow, the fewest it shrinks to",
+      "model": false
+     },
+     {
+      "name": "autoGrow",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Multiline only: grows with the text from `rows` up to `maxRows`, instead of a fixed height with a drag handle",
+      "model": false
+     },
+     {
+      "name": "maxRows",
+      "type": "number",
+      "required": false,
+      "default": null,
+      "description": "With autoGrow, the most rows it grows to before scrolling. Unset grows without limit",
+      "model": false
+     },
+     {
+      "name": "autocomplete",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Passed through to the native autocomplete attribute",
+      "model": false
+     },
+     {
+      "name": "leadingIcon",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Material Symbol shown before the input",
+      "model": false
+     },
+     {
+      "name": "clearable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show a clear button when the field has a value",
+      "model": false
+     },
+     {
+      "name": "fieldBg",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Overrides the auto-detected background color used to cut the floating label out of the outlined border",
+      "model": false
+     },
+     {
+      "name": "debounce",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Delay (ms) before firing the @debounced event. v-model always updates immediately",
+      "model": false
+     }
+    ],
+    "events": [
+     {
+      "name": "update:modelValue",
+      "args": "string",
+      "description": "Emitted on every keystroke — powers v-model"
+     },
+     {
+      "name": "debounced",
+      "args": "string",
+      "description": "Emitted debounce ms after the user stops typing (only when debounce > 0)"
+     }
+    ],
+    "slots": [
+     {
+      "name": "trailing",
+      "bindings": null,
+      "description": "Custom trailing content (e.g. an icon button) — replaces the built-in clear button when present"
+     }
+    ],
+    "exposed": [
+     {
+      "name": "inputEl",
+      "type": "HTMLTextAreaElement | HTMLInputElement | null",
+      "description": "The `<input>` (or `<textarea>`) element"
+     },
+     {
+      "name": "focus",
+      "type": "(options?: FocusOptions | undefined) => void | undefined",
+      "description": "Focuses the field"
+     },
+     {
+      "name": "blur",
+      "type": "() => void | undefined",
+      "description": "Takes focus away from the field"
+     },
+     {
+      "name": "select",
+      "type": "() => void | undefined",
+      "description": "Selects all its text"
+     },
+     {
+      "name": "setSelectionRange",
+      "type": "(start: number, end: number, direction?: \"none\" | \"forward\" | \"backward\" | undefined) => void | undefined",
+      "description": "Selects part of its text (e.g. a file name without its extension)"
+     }
+    ],
+    "types": [],
+    "models": [
+     "modelValue"
+    ]
+   },
+   "sections": {
+    "summary": "Fixture summary for MTextField.",
+    "usage": "### When to use\n\nFixture usage text for MTextField.\n\n### When not to use\n\nFixture alternative text.",
+    "anatomy": null,
+    "behavior": "Fixture behavior for MTextField (source: pkg:src/components/MTextField.vue:1).",
+    "styling": null,
+    "a11y": "Fixture accessibility notes.",
+    "ssr": "Renders on the server.",
+    "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { MTextField } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MTextField />\n</template>\n```",
+    "pitfalls": "Fixture pitfall.",
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": "Minimal",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { MTextField } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MTextField />\n</template>\n"
+    }
+   ],
+   "demo": {
+    "page": "src/pages/components/inputs/MTextField.vue",
+    "host": null,
+    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MTextField.vue",
+    "site": "https://m3ui.dev/components/inputs/mtextfield",
+    "llmsMd": "https://m3ui.dev/components/inputs/mtextfield.md",
+    "usedByExamples": []
+   },
+   "sources": [
+    {
+     "ref": "pkg:src/components/MTextField.vue:1",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MTextField.vue#L1"
+    }
+   ],
+   "verified": {
+    "by": "fixture",
+    "at": "2026-11-26",
+    "method": "source-read"
+   },
+   "curated": true
+  }
+ ]
+}

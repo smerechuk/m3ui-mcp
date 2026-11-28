@@ -1,0 +1,100 @@
+{
+  "$comment": "Generowane przez scripts/fetch-sources.mjs. Ręcznie zmieniaj tylko przez --update.",
+  "lockVersion": 1,
+  "packages": {
+    "@m3ui-vue/m3ui-vue": {
+      "version": "1.6.0",
+      "license": "MIT",
+      "files": {
+        "package.json": "0136543349bcfb6be2b88505dc8fd29cf386bb54715961a54f872b3e60b53668",
+        "dist/api.json": "ec24cdc8f2bc33d5d2ddcc1dc62571365c6741abdb0498620fd11c6bd3ed0357",
+        "dist/API.md": "944f68a03dd03bdd7cc517d111599f263281f0f94480d2342e768bef26676b22",
+        "dist/index.d.ts": "6d6cb2cb5fa785a0b5c398391379e74edf8c563ede8fca23c255003c54cc4e3d",
+        "LICENSE": "9b51f45807ea6616603f19f3d08b12310b5c0598c53ca24709ffec58a662832a"
+      }
+    },
+    "@m3ui-vue/nuxt": {
+      "version": "0.5.0",
+      "license": "MIT",
+      "files": {
+        "package.json": "50ae64dbc79b7508ea572ee3d07be743112f6acfafa901602548d535f0a2b321",
+        "README.md": "82b60b0071f675cd056d26da079e16b5aa2a0d311a3cf7df092b1dfa7b2791dd",
+        "dist/module.mjs": "4f9e6fcb7388f05f2476561897c54b3e60cb1fa107acd723888d16c66cb0aded",
+        "dist/module.d.mts": "acbfcf93153322d16ff9f1aee2a20e4d92b042667f6993df0c2b65e21d593544",
+        "dist/runtime/plugin.js": "209243a23ca7ce4c031fb02ef830ac00b414e8551c0a82d7b31615be0a213251",
+        "LICENSE": "9b51f45807ea6616603f19f3d08b12310b5c0598c53ca24709ffec58a662832a"
+      }
+    }
+  },
+  "repositories": {
+    "m3ui-vue-docs": {
+      "url": "https://github.com/SrWither/m3ui-vue-docs.git",
+      "ref": "HEAD",
+      "sha": "51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc",
+      "commitDate": "2026-11-23T14:28:05-03:00",
+      "fetchedAt": "2026-11-26",
+      "license": "none",
+      "cachePath": ".cache/m3ui-vue-docs"
+    },
+    "m3ui-vue": {
+      "url": "https://github.com/SrWither/m3ui-vue.git",
+      "ref": "refs/tags/v1.6.0",
+      "sha": "9a057369e74402f758145f953dd203827ff29a20",
+      "version": "1.6.0",
+      "commitDate": "2026-11-23T14:16:31-03:00",
+      "fetchedAt": "2026-11-26",
+      "license": "MIT",
+      "cachePath": ".cache/m3ui-vue"
+    },
+    "m3ui-vue-nuxt": {
+      "url": "https://github.com/SrWither/m3ui-vue-nuxt.git",
+      "ref": "refs/tags/v0.5.0",
+      "sha": "df2bc63d1b78fd5f9cf9d353265301eceaf3f1a5",
+      "version": "0.5.0",
+      "commitDate": "2026-11-23T14:27:46-03:00",
+      "fetchedAt": "2026-11-26",
+      "license": "MIT",
+      "cachePath": ".cache/m3ui-vue-nuxt"
+    }
+  },
+  "downloads": {
+    "llms.txt": {
+      "url": "https://m3ui.dev/llms.txt",
+      "sha256": "76a5453c08a2d00fdd02b296d4a111799e26a2531927008d36e1817988ecb2b4",
+      "bytes": 53073,
+      "fetchedAt": "2026-11-26",
+      "license": "none (m3ui-vue-docs)",
+      "cachePath": ".cache/downloads/llms.txt"
+    },
+    "llms-full.txt": {
+      "url": "https://m3ui.dev/llms-full.txt",
+      "sha256": "9973716b8138d7edb13cde634dc0449676f074566ba90bca02c716b24ab192cd",
+      "bytes": 694722,
+      "fetchedAt": "2026-11-26",
+      "license": "none (m3ui-vue-docs)",
+      "cachePath": ".cache/downloads/llms-full.txt"
+    },
+    "material-symbols-metadata": {
+      "url": "https://fonts.google.com/metadata/icons?key=material_symbols&incomplete=true",
+      "sha256": "f0ae05651eb7dab37ad68efe4c68ac9dc9a86b20d062a0d846ec395b45fdccb4",
+      "bytes": 5834527,
+      "fetchedAt": "2026-11-26",
+      "license": "Apache-2.0 (Google Fonts / Material Symbols)",
+      "cachePath": ".cache/downloads/material-symbols-metadata.json"
+    }
+  },
+  "issues": {
+    "SrWither/m3ui-vue": {
+      "count": 1,
+      "sha256": "171211eb1981ad473bf29f2885a3c95f2850ea32c1bb7b7e74dc59bd38ddf72f",
+      "fetchedAt": "2026-11-26",
+      "cachePath": ".cache/issues/m3ui-vue.json"
+    },
+    "SrWither/m3ui-vue-nuxt": {
+      "count": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "fetchedAt": "2026-11-26",
+      "cachePath": ".cache/issues/m3ui-vue-nuxt.json"
+    }
+  }
+}

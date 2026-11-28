@@ -1,0 +1,1915 @@
+{
+ "schemaVersion": 1,
+ "icons": {
+  "account_balance": [
+   "bank",
+   "finanse",
+   "konto bankowe",
+   "instytucja"
+  ],
+  "account_circle": [
+   "konto",
+   "profil",
+   "awatar",
+   "moje konto"
+  ],
+  "account_tree": [
+   "struktura drzewa",
+   "hierarchia",
+   "organizacja",
+   "drzewo"
+  ],
+  "add": [
+   "dodaj",
+   "plus",
+   "nowy",
+   "utwórz"
+  ],
+  "add_a_photo": [
+   "dodaj zdjęcie",
+   "nowe zdjęcie",
+   "dołącz zdjęcie"
+  ],
+  "add_box": [
+   "dodaj pudełko",
+   "nowy pakiet",
+   "dodaj element",
+   "nowa pozycja kwadrat"
+  ],
+  "add_circle": [
+   "dodaj w kółku",
+   "plus w kółku",
+   "nowa pozycja"
+  ],
+  "add_shopping_cart": [
+   "dodaj do koszyka",
+   "nowa pozycja w koszyku"
+  ],
+  "admin_panel_settings": [
+   "panel administratora",
+   "ustawienia administratora",
+   "uprawnienia"
+  ],
+  "alarm": [
+   "budzik",
+   "alarm",
+   "przypomnienie",
+   "dzwonek czasu"
+  ],
+  "alt_route": [
+   "trasa alternatywna",
+   "inna droga",
+   "objazd"
+  ],
+  "analytics": [
+   "analityka",
+   "statystyki",
+   "wykresy",
+   "raport"
+  ],
+  "apartment": [
+   "mieszkanie",
+   "bloki",
+   "budynek mieszkalny"
+  ],
+  "apps": [
+   "aplikacje",
+   "wszystkie aplikacje",
+   "dziewięć kwadratów",
+   "menu aplikacji"
+  ],
+  "archive": [
+   "archiwizuj",
+   "przenieś do archiwum",
+   "archiwum"
+  ],
+  "arrow_back": [
+   "wstecz",
+   "strzałka w lewo",
+   "powrót",
+   "cofnij"
+  ],
+  "arrow_downward": [
+   "w dół",
+   "strzałka w dół",
+   "na dół"
+  ],
+  "arrow_forward": [
+   "dalej",
+   "strzałka w prawo",
+   "naprzód"
+  ],
+  "arrow_upward": [
+   "w górę",
+   "strzałka w górę",
+   "do góry"
+  ],
+  "article": [
+   "artykuł",
+   "dokument",
+   "tekst",
+   "wpis"
+  ],
+  "assignment": [
+   "zlecenie",
+   "zadanie",
+   "przydział",
+   "dokument zlecenia"
+  ],
+  "assignment_turned_in": [
+   "zlecenie wykonane",
+   "przydział zakończony"
+  ],
+  "attach_file": [
+   "załącznik",
+   "dołącz plik",
+   "spinacz"
+  ],
+  "attach_money": [
+   "pieniądze",
+   "dolar",
+   "kwota",
+   "cena w dolarach"
+  ],
+  "autorenew": [
+   "odnów",
+   "automatyczne odświeżanie",
+   "cykl"
+  ],
+  "badge": [
+   "identyfikator",
+   "plakietka",
+   "karta pracownika",
+   "odznaka"
+  ],
+  "bar_chart": [
+   "wykres słupkowy",
+   "słupki",
+   "statystyka"
+  ],
+  "barcode": [
+   "kod kreskowy",
+   "kreski",
+   "ean",
+   "kod produktu"
+  ],
+  "barcode_reader": [
+   "czytnik kodów",
+   "odczyt kodu",
+   "skanowanie kodów"
+  ],
+  "barcode_scanner": [
+   "skaner kodów kreskowych",
+   "czytnik kodów",
+   "skanuj kod kreskowy"
+  ],
+  "battery_alert": [
+   "niski poziom baterii",
+   "bateria słaba",
+   "rozładowana"
+  ],
+  "battery_full": [
+   "bateria pełna",
+   "naładowana",
+   "poziom baterii"
+  ],
+  "block": [
+   "zablokuj",
+   "zakaz",
+   "blokada",
+   "niedozwolone"
+  ],
+  "bluetooth": [
+   "bluetooth",
+   "łączność bezprzewodowa"
+  ],
+  "bolt": [
+   "błyskawica",
+   "szybko",
+   "energia",
+   "piorun"
+  ],
+  "bookmark": [
+   "zakładka",
+   "zapisane",
+   "zapamiętaj"
+  ],
+  "bookmark_add": [
+   "dodaj zakładkę",
+   "zapisz na później"
+  ],
+  "box": [
+   "pudło",
+   "karton",
+   "skrzynka"
+  ],
+  "brush": [
+   "pędzel",
+   "malowanie",
+   "rysowanie"
+  ],
+  "bug_report": [
+   "błąd w programie",
+   "robak",
+   "zgłoś błąd",
+   "debugowanie"
+  ],
+  "build": [
+   "narzędzia",
+   "klucz",
+   "naprawa",
+   "serwis"
+  ],
+  "cached": [
+   "pamięć podręczna",
+   "odświeżanie cache",
+   "cykl dwóch strzałek"
+  ],
+  "calculate": [
+   "kalkulator",
+   "oblicz",
+   "rachunki",
+   "liczenie"
+  ],
+  "calendar_month": [
+   "kalendarz miesięczny",
+   "miesiąc",
+   "planer miesiąca"
+  ],
+  "calendar_today": [
+   "kalendarz",
+   "dzisiaj",
+   "data",
+   "termin"
+  ],
+  "call": [
+   "zadzwoń",
+   "telefon",
+   "słuchawka"
+  ],
+  "call_made": [
+   "wychodzące",
+   "połączenie wychodzące",
+   "wysłane"
+  ],
+  "call_received": [
+   "przychodzące",
+   "połączenie przychodzące",
+   "odebrane"
+  ],
+  "call_split": [
+   "rozdziel",
+   "podziel",
+   "rozgałęzienie"
+  ],
+  "camera": [
+   "aparat",
+   "kamera",
+   "zdjęcie"
+  ],
+  "cancel": [
+   "anuluj",
+   "przerwij",
+   "odrzuć",
+   "krzyżyk w kółku"
+  ],
+  "category": [
+   "kategoria",
+   "rodzaj",
+   "grupa produktów",
+   "typ"
+  ],
+  "celebration": [
+   "świętowanie",
+   "konfetti",
+   "impreza",
+   "gratulacje"
+  ],
+  "chat": [
+   "czat",
+   "rozmowa",
+   "dymek",
+   "wiadomości"
+  ],
+  "check": [
+   "zatwierdź",
+   "ptaszek",
+   "ok",
+   "zaznaczone"
+  ],
+  "check_box": [
+   "zaznaczone pole",
+   "pole wyboru zaznaczone",
+   "checkbox włączony"
+  ],
+  "check_box_outline_blank": [
+   "puste pole wyboru",
+   "niezaznaczone pole",
+   "checkbox pusty"
+  ],
+  "check_circle": [
+   "zatwierdzone",
+   "sukces",
+   "gotowe",
+   "ptaszek w kółku"
+  ],
+  "checklist": [
+   "lista kontrolna",
+   "checklista",
+   "lista zadań",
+   "odhaczanie"
+  ],
+  "checklist_rtl": [
+   "lista kontrolna od prawej",
+   "odhaczanie rtl"
+  ],
+  "chevron_left": [
+   "w lewo",
+   "poprzedni",
+   "szewron w lewo"
+  ],
+  "chevron_right": [
+   "w prawo",
+   "następny",
+   "szewron w prawo"
+  ],
+  "cleaning_services": [
+   "sprzątanie",
+   "czyszczenie",
+   "porządki"
+  ],
+  "close": [
+   "zamknij",
+   "krzyżyk",
+   "x",
+   "zamknięcie"
+  ],
+  "cloud": [
+   "chmura",
+   "pogoda",
+   "serwer"
+  ],
+  "cloud_download": [
+   "pobierz z chmury",
+   "odtwórz z chmury"
+  ],
+  "cloud_off": [
+   "brak chmury",
+   "bez połączenia",
+   "offline"
+  ],
+  "cloud_upload": [
+   "wyślij do chmury",
+   "kopia zapasowa",
+   "synchronizuj do chmury"
+  ],
+  "code": [
+   "kod",
+   "programowanie",
+   "nawiasy ostre",
+   "źródło"
+  ],
+  "comment": [
+   "komentarz",
+   "uwaga",
+   "dymek z tekstem"
+  ],
+  "compare_arrows": [
+   "porównaj",
+   "przenieś między",
+   "wymiana"
+  ],
+  "construction": [
+   "prace",
+   "budowa",
+   "konserwacja",
+   "roboty"
+  ],
+  "contact_page": [
+   "karta kontaktu",
+   "dane kontaktowe",
+   "wizytówka"
+  ],
+  "contacts": [
+   "kontakty",
+   "książka adresowa",
+   "ludzie"
+  ],
+  "content_copy": [
+   "kopiuj",
+   "duplikuj",
+   "skopiuj"
+  ],
+  "content_cut": [
+   "wytnij",
+   "nożyczki"
+  ],
+  "content_paste": [
+   "wklej",
+   "schowek"
+  ],
+  "contrast": [
+   "kontrast",
+   "wysoki kontrast",
+   "dostępność wzrokowa"
+  ],
+  "conveyor_belt": [
+   "taśmociąg",
+   "przenośnik",
+   "taśma"
+  ],
+  "credit_card": [
+   "karta płatnicza",
+   "karta kredytowa",
+   "płatność kartą"
+  ],
+  "crop": [
+   "przytnij",
+   "kadruj",
+   "wytnij fragment"
+  ],
+  "dark_mode": [
+   "tryb ciemny",
+   "noc",
+   "ciemny motyw",
+   "księżyc"
+  ],
+  "dashboard": [
+   "pulpit",
+   "kokpit",
+   "panel",
+   "przegląd"
+  ],
+  "data_object": [
+   "dane",
+   "obiekt json",
+   "nawiasy klamrowe"
+  ],
+  "database": [
+   "baza danych",
+   "dane",
+   "magazyn danych"
+  ],
+  "dataset": [
+   "zbiór danych",
+   "dane",
+   "kolekcja"
+  ],
+  "date_range": [
+   "zakres dat",
+   "przedział dat",
+   "okres"
+  ],
+  "delete": [
+   "usuń",
+   "kosz",
+   "śmietnik",
+   "skasuj"
+  ],
+  "delete_forever": [
+   "usuń trwale",
+   "usuń na zawsze",
+   "kosz trwały"
+  ],
+  "deployed_code": [
+   "pudełko 3d",
+   "paczka z kodem",
+   "wdrożony pakiet",
+   "moduł"
+  ],
+  "description": [
+   "opis",
+   "dokument",
+   "plik tekstowy",
+   "kartka"
+  ],
+  "deselect": [
+   "odznacz",
+   "usuń zaznaczenie",
+   "bez zaznaczenia"
+  ],
+  "desktop_windows": [
+   "komputer",
+   "pulpit",
+   "monitor",
+   "stacjonarny"
+  ],
+  "devices": [
+   "urządzenia",
+   "wiele urządzeń",
+   "ekrany"
+  ],
+  "directions": [
+   "wskazówki dojazdu",
+   "trasa",
+   "kierunek"
+  ],
+  "directions_bus": [
+   "autobus",
+   "komunikacja miejska",
+   "bus"
+  ],
+  "directions_car": [
+   "samochód",
+   "auto",
+   "dojazd autem"
+  ],
+  "directions_walk": [
+   "pieszo",
+   "spacer",
+   "przejście piesze"
+  ],
+  "do_not_disturb_on": [
+   "nie przeszkadzać",
+   "zakaz wstępu",
+   "bez zakłóceń"
+  ],
+  "document_scanner": [
+   "skaner dokumentów",
+   "skanuj dokument",
+   "ramka dokumentu"
+  ],
+  "domain": [
+   "domena",
+   "budynek",
+   "siedziba",
+   "organizacja"
+  ],
+  "done_all": [
+   "wszystko gotowe",
+   "przeczytane",
+   "podwójny ptaszek"
+  ],
+  "download": [
+   "pobierz",
+   "ściągnij",
+   "zapisz na dysk"
+  ],
+  "drafts": [
+   "wersje robocze",
+   "szkice",
+   "otwarta koperta"
+  ],
+  "drag_handle": [
+   "uchwyt do przeciągania",
+   "dwie kreski"
+  ],
+  "drag_indicator": [
+   "uchwyt",
+   "przeciągnij",
+   "sześć kropek"
+  ],
+  "draw": [
+   "rysuj",
+   "pióro",
+   "odręcznie",
+   "szkic"
+  ],
+  "edit": [
+   "edytuj",
+   "ołówek",
+   "zmień",
+   "popraw"
+  ],
+  "edit_note": [
+   "edytuj notatkę",
+   "notatka z ołówkiem",
+   "zmień opis"
+  ],
+  "engineering": [
+   "inżynieria",
+   "technik",
+   "koło zębate z osobą"
+  ],
+  "error": [
+   "błąd",
+   "usterka",
+   "wykrzyknik w kółku",
+   "problem"
+  ],
+  "euro": [
+   "euro",
+   "waluta euro",
+   "kwota w euro"
+  ],
+  "event": [
+   "wydarzenie",
+   "termin",
+   "spotkanie",
+   "data wydarzenia"
+  ],
+  "event_available": [
+   "termin dostępny",
+   "wolny termin",
+   "potwierdzone spotkanie"
+  ],
+  "exit_to_app": [
+   "wyjdź",
+   "opuść",
+   "wyjście z aplikacji"
+  ],
+  "explore": [
+   "odkrywaj",
+   "kompas",
+   "eksploruj"
+  ],
+  "extension": [
+   "rozszerzenie",
+   "wtyczka",
+   "klocek",
+   "dodatek"
+  ],
+  "face": [
+   "twarz",
+   "rozpoznawanie twarzy",
+   "osoba"
+  ],
+  "fact_check": [
+   "weryfikacja",
+   "sprawdzone",
+   "kontrola faktów",
+   "kontrola"
+  ],
+  "fast_forward": [
+   "przewiń do przodu",
+   "szybko naprzód"
+  ],
+  "fast_rewind": [
+   "przewiń do tyłu",
+   "szybko wstecz"
+  ],
+  "favorite": [
+   "ulubione",
+   "serce",
+   "polub"
+  ],
+  "fiber_new": [
+   "nowe",
+   "nowość",
+   "oznaczenie nowości"
+  ],
+  "filter_alt": [
+   "filtr",
+   "lejek",
+   "filtrowanie"
+  ],
+  "filter_list": [
+   "filtruj",
+   "filtry",
+   "lejek",
+   "zawęź"
+  ],
+  "find_replace": [
+   "znajdź i zamień",
+   "wyszukaj i podmień",
+   "zamiana tekstu"
+  ],
+  "fingerprint": [
+   "odcisk palca",
+   "biometria",
+   "logowanie palcem"
+  ],
+  "first_page": [
+   "pierwsza strona",
+   "na początek",
+   "początek listy"
+  ],
+  "flag": [
+   "flaga",
+   "oznacz",
+   "zgłoś",
+   "chorągiewka"
+  ],
+  "flash_off": [
+   "wyłącz flash",
+   "bez błysku"
+  ],
+  "flash_on": [
+   "lampa błyskowa",
+   "flash włączony",
+   "błysk"
+  ],
+  "flashlight_off": [
+   "latarka wyłączona",
+   "wyłącz latarkę",
+   "brak światła"
+  ],
+  "flashlight_on": [
+   "latarka włączona",
+   "włącz latarkę",
+   "światło"
+  ],
+  "flight": [
+   "lot",
+   "samolot",
+   "podróż lotnicza"
+  ],
+  "flip_camera_android": [
+   "odwróć kamerę",
+   "przednia kamera",
+   "zmień aparat"
+  ],
+  "folder": [
+   "folder",
+   "katalog",
+   "teczka"
+  ],
+  "folder_open": [
+   "otwarty folder",
+   "otwórz katalog"
+  ],
+  "forklift": [
+   "wózek widłowy",
+   "widlak",
+   "transport wewnętrzny"
+  ],
+  "format_align_center": [
+   "wyśrodkuj",
+   "na środek",
+   "tekst na środku"
+  ],
+  "format_align_left": [
+   "do lewej",
+   "wyrównaj do lewej",
+   "tekst do lewej"
+  ],
+  "format_align_right": [
+   "do prawej",
+   "wyrównaj do prawej",
+   "tekst do prawej"
+  ],
+  "format_bold": [
+   "pogrubienie",
+   "pogrubiony",
+   "bold"
+  ],
+  "format_italic": [
+   "kursywa",
+   "pochylenie",
+   "italic"
+  ],
+  "format_list_bulleted": [
+   "lista punktowana",
+   "wypunktowanie",
+   "punkty"
+  ],
+  "format_list_numbered": [
+   "lista numerowana",
+   "numerowanie",
+   "kolejność"
+  ],
+  "format_paint": [
+   "wałek",
+   "malowanie",
+   "kopiuj formatowanie"
+  ],
+  "format_underlined": [
+   "podkreślenie",
+   "podkreślony",
+   "underline"
+  ],
+  "forum": [
+   "forum",
+   "dyskusja",
+   "rozmowy"
+  ],
+  "fullscreen": [
+   "pełny ekran",
+   "na cały ekran",
+   "rozwiń ekran"
+  ],
+  "fullscreen_exit": [
+   "wyjdź z pełnego ekranu",
+   "zmniejsz okno"
+  ],
+  "gavel": [
+   "młotek",
+   "wyrok",
+   "przepisy",
+   "regulamin"
+  ],
+  "grid_on": [
+   "siatka",
+   "linie pomocnicze",
+   "kratka"
+  ],
+  "grid_view": [
+   "widok siatki",
+   "kafelki",
+   "siatka",
+   "miniatury"
+  ],
+  "group": [
+   "grupa",
+   "zespół",
+   "ludzie",
+   "użytkownicy"
+  ],
+  "groups": [
+   "zespoły",
+   "duża grupa",
+   "ludzie razem"
+  ],
+  "handshake": [
+   "uzgodnienie",
+   "współpraca",
+   "umowa",
+   "partner"
+  ],
+  "handyman": [
+   "złota rączka",
+   "serwisant",
+   "naprawy"
+  ],
+  "headphones": [
+   "słuchawki",
+   "audio",
+   "słuchanie"
+  ],
+  "help": [
+   "pomoc",
+   "znak zapytania",
+   "wsparcie"
+  ],
+  "history": [
+   "historia",
+   "ostatnie",
+   "dziennik",
+   "poprzednie"
+  ],
+  "history_toggle_off": [
+   "brak historii",
+   "historia wyłączona",
+   "zegar przerywany"
+  ],
+  "home": [
+   "dom",
+   "strona główna",
+   "start",
+   "ekran główny"
+  ],
+  "hourglass_empty": [
+   "oczekiwanie",
+   "klepsydra",
+   "trwa"
+  ],
+  "hourglass_top": [
+   "trwa przetwarzanie",
+   "klepsydra w toku"
+  ],
+  "hub": [
+   "centrum",
+   "węzeł",
+   "koncentrator"
+  ],
+  "image": [
+   "obraz",
+   "zdjęcie",
+   "grafika",
+   "ilustracja"
+  ],
+  "inbox": [
+   "skrzynka odbiorcza",
+   "przychodzące",
+   "odebrane"
+  ],
+  "indeterminate_check_box": [
+   "częściowo zaznaczone",
+   "zaznaczenie częściowe",
+   "pole pośrednie"
+  ],
+  "indeterminate_question_box": [
+   "nieznany stan",
+   "pytanie w kwadracie"
+  ],
+  "info": [
+   "informacja",
+   "info",
+   "szczegóły"
+  ],
+  "inventory": [
+   "stan magazynowy",
+   "inwentarz",
+   "spis",
+   "zapasy",
+   "spis z natury",
+   "stocktake",
+   "liczenie towaru"
+  ],
+  "inventory_2": [
+   "magazyn",
+   "pudełka na półce",
+   "zapasy w pudełkach",
+   "stany"
+  ],
+  "key": [
+   "klucz",
+   "dostęp",
+   "hasło"
+  ],
+  "keyboard": [
+   "klawiatura",
+   "pisanie",
+   "klawisze"
+  ],
+  "label": [
+   "etykieta",
+   "metka",
+   "oznaczenie",
+   "tag"
+  ],
+  "lan": [
+   "sieć lokalna",
+   "połączenia",
+   "struktura sieci"
+  ],
+  "language": [
+   "język",
+   "globus",
+   "strona www"
+  ],
+  "last_page": [
+   "ostatnia strona",
+   "na koniec",
+   "koniec listy"
+  ],
+  "layers": [
+   "warstwy",
+   "poziomy",
+   "nakładki"
+  ],
+  "light_mode": [
+   "tryb jasny",
+   "dzień",
+   "jasny motyw",
+   "słońce"
+  ],
+  "lightbulb": [
+   "pomysł",
+   "żarówka",
+   "wskazówka",
+   "podpowiedź"
+  ],
+  "link": [
+   "link",
+   "odnośnik",
+   "łącze",
+   "adres"
+  ],
+  "link_off": [
+   "rozłącz",
+   "usuń link",
+   "bez odnośnika"
+  ],
+  "list": [
+   "lista",
+   "spis",
+   "wykaz",
+   "wiersze"
+  ],
+  "local_mall": [
+   "centrum handlowe",
+   "torba z uchwytami",
+   "zakupy mall"
+  ],
+  "local_shipping": [
+   "dostawa",
+   "ciężarówka",
+   "wysyłka",
+   "transport"
+  ],
+  "location_off": [
+   "brak lokalizacji",
+   "wyłącz lokalizację"
+  ],
+  "location_on": [
+   "lokalizacja",
+   "pinezka",
+   "miejsce",
+   "adres"
+  ],
+  "lock": [
+   "zablokuj",
+   "kłódka",
+   "zamknięte",
+   "zamek"
+  ],
+  "lock_open": [
+   "odblokuj",
+   "otwarta kłódka",
+   "odemknięte"
+  ],
+  "login": [
+   "zaloguj",
+   "logowanie",
+   "wejście"
+  ],
+  "logout": [
+   "wyloguj",
+   "wylogowanie",
+   "wyjście"
+  ],
+  "low_priority": [
+   "niski priorytet",
+   "mało ważne",
+   "na później"
+  ],
+  "mail": [
+   "poczta",
+   "e-mail",
+   "wiadomość",
+   "koperta"
+  ],
+  "manage_accounts": [
+   "zarządzanie kontami",
+   "konta użytkowników",
+   "uprawnienia kont"
+  ],
+  "manage_history": [
+   "zarządzaj historią",
+   "historia ustawienia"
+  ],
+  "manage_search": [
+   "zarządzaj wyszukiwaniem",
+   "zaawansowane szukanie",
+   "lupa z listą"
+  ],
+  "map": [
+   "mapa",
+   "plan",
+   "nawigacja"
+  ],
+  "mark_email_read": [
+   "oznacz jako przeczytane",
+   "przeczytana wiadomość"
+  ],
+  "memory": [
+   "pamięć operacyjna",
+   "układ",
+   "moduł pamięci"
+  ],
+  "menu": [
+   "menu",
+   "hamburger",
+   "trzy kreski",
+   "rozwiń menu"
+  ],
+  "menu_open": [
+   "otwarte menu",
+   "zwiń menu",
+   "menu boczne otwarte"
+  ],
+  "merge": [
+   "połącz",
+   "scal",
+   "złącz"
+  ],
+  "mic": [
+   "mikrofon",
+   "nagrywanie głosu",
+   "dyktowanie"
+  ],
+  "mic_off": [
+   "wyłącz mikrofon",
+   "wyciszenie",
+   "bez mikrofonu"
+  ],
+  "mood": [
+   "uśmiech",
+   "dobry nastrój",
+   "buźka"
+  ],
+  "more_horiz": [
+   "więcej poziomo",
+   "trzy kropki",
+   "dodatkowe akcje"
+  ],
+  "more_vert": [
+   "więcej",
+   "trzy kropki pionowo",
+   "menu kontekstowe",
+   "opcje"
+  ],
+  "mouse": [
+   "mysz",
+   "kursor",
+   "wskaźnik"
+  ],
+  "move_to_inbox": [
+   "przenieś do skrzynki",
+   "przyjęcie towaru",
+   "odłóż do skrzynki"
+  ],
+  "moving": [
+   "ruch",
+   "przemieszczanie",
+   "przeniesienie"
+  ],
+  "music_note": [
+   "nuta",
+   "muzyka",
+   "dźwięk",
+   "utwór"
+  ],
+  "my_location": [
+   "moja lokalizacja",
+   "gdzie jestem",
+   "celownik"
+  ],
+  "navigation": [
+   "nawigacja",
+   "prowadź",
+   "strzałka nawigacji"
+  ],
+  "near_me": [
+   "w pobliżu",
+   "blisko mnie",
+   "strzałka lokalizacji"
+  ],
+  "new_label": [
+   "nowa etykieta",
+   "dodaj etykietę"
+  ],
+  "nfc": [
+   "nfc",
+   "zbliżeniowe",
+   "komunikacja bliskiego zasięgu"
+  ],
+  "notifications": [
+   "powiadomienia",
+   "dzwonek",
+   "alerty"
+  ],
+  "notifications_off": [
+   "wyłącz powiadomienia",
+   "wyciszony dzwonek"
+  ],
+  "open_in_new": [
+   "otwórz w nowym oknie",
+   "nowa karta",
+   "zewnętrzny link"
+  ],
+  "open_with": [
+   "przesuń we wszystkich kierunkach",
+   "przenieś",
+   "cztery strzałki"
+  ],
+  "outbox": [
+   "wychodzące",
+   "do wysłania",
+   "skrzynka nadawcza"
+  ],
+  "package": [
+   "paczka",
+   "pakunek",
+   "przesyłka",
+   "opakowanie"
+  ],
+  "package_2": [
+   "paczka",
+   "pudełko",
+   "przesyłka",
+   "karton"
+  ],
+  "pageview": [
+   "podgląd strony",
+   "przeglądarka dokumentu",
+   "stronicowanie"
+  ],
+  "palette": [
+   "paleta",
+   "kolory",
+   "motyw kolorystyczny",
+   "barwy"
+  ],
+  "pan_tool": [
+   "dłoń",
+   "przesuwanie",
+   "chwyć"
+  ],
+  "password": [
+   "hasło",
+   "ukryte hasło",
+   "gwiazdki"
+  ],
+  "pause": [
+   "pauza",
+   "wstrzymaj",
+   "zatrzymaj tymczasowo"
+  ],
+  "payments": [
+   "płatności",
+   "zapłać",
+   "pieniądze",
+   "gotówka"
+  ],
+  "pedal_bike": [
+   "rower",
+   "jazda rowerem",
+   "rower miejski"
+  ],
+  "pending": [
+   "w toku",
+   "oczekuje",
+   "trzy kropki w kółku"
+  ],
+  "percent": [
+   "procent",
+   "rabat",
+   "zniżka",
+   "udział"
+  ],
+  "person": [
+   "osoba",
+   "użytkownik",
+   "człowiek",
+   "profil"
+  ],
+  "person_add": [
+   "dodaj osobę",
+   "nowy użytkownik",
+   "zaproś"
+  ],
+  "person_search": [
+   "szukaj osoby",
+   "wyszukaj użytkownika",
+   "znajdź pracownika"
+  ],
+  "photo": [
+   "fotografia",
+   "zdjęcie",
+   "obrazek"
+  ],
+  "photo_camera": [
+   "aparat",
+   "zrób zdjęcie",
+   "fotografia",
+   "kamera"
+  ],
+  "photo_library": [
+   "galeria zdjęć",
+   "biblioteka zdjęć",
+   "album"
+  ],
+  "picture_as_pdf": [
+   "pdf",
+   "plik pdf",
+   "dokument pdf"
+  ],
+  "pie_chart": [
+   "wykres kołowy",
+   "kołowy",
+   "udziały"
+  ],
+  "play_arrow": [
+   "odtwórz",
+   "start",
+   "graj",
+   "uruchom"
+  ],
+  "policy": [
+   "polityka",
+   "regulamin",
+   "zasady ochrony"
+  ],
+  "polyline": [
+   "linia łamana",
+   "trasa łamana",
+   "wykres punktowy"
+  ],
+  "power_settings_new": [
+   "zasilanie",
+   "wyłącz",
+   "włącz",
+   "wyłącznik"
+  ],
+  "price_check": [
+   "sprawdź cenę",
+   "zatwierdzona cena",
+   "cena ok"
+  ],
+  "print": [
+   "drukuj",
+   "drukarka",
+   "wydruk"
+  ],
+  "print_disabled": [
+   "drukarka niedostępna",
+   "brak drukowania"
+  ],
+  "priority": [
+   "priorytet",
+   "ważność",
+   "kolejność ważności"
+  ],
+  "priority_high": [
+   "wysoki priorytet",
+   "pilne",
+   "ważne",
+   "wykrzyknik"
+  ],
+  "privacy_tip": [
+   "prywatność",
+   "wskazówka prywatności",
+   "rodo"
+  ],
+  "public": [
+   "świat",
+   "internet",
+   "globus",
+   "publiczne"
+  ],
+  "qr_code": [
+   "kod qr",
+   "qr",
+   "kod dwuwymiarowy"
+  ],
+  "qr_code_2": [
+   "kod qr 2",
+   "kwadratowy kod",
+   "qr"
+  ],
+  "qr_code_scanner": [
+   "skaner kodów qr",
+   "skanuj qr",
+   "czytnik qr",
+   "skanowanie kodu"
+  ],
+  "radio_button_checked": [
+   "wybrane",
+   "opcja zaznaczona",
+   "radio wybrane"
+  ],
+  "radio_button_unchecked": [
+   "niewybrane",
+   "opcja niezaznaczona",
+   "puste kółko"
+  ],
+  "real_estate_agent": [
+   "agent",
+   "pośrednik",
+   "sprzedawca"
+  ],
+  "receipt": [
+   "paragon",
+   "rachunek",
+   "dowód zakupu"
+  ],
+  "receipt_long": [
+   "długi paragon",
+   "faktura",
+   "zestawienie rachunków"
+  ],
+  "recycling": [
+   "recykling",
+   "odzysk",
+   "segregacja",
+   "zwroty"
+  ],
+  "redo": [
+   "ponów",
+   "do przodu",
+   "przywróć zmianę"
+  ],
+  "refresh": [
+   "odśwież",
+   "załaduj ponownie",
+   "od nowa"
+  ],
+  "remove": [
+   "odejmij",
+   "minus",
+   "usuń z listy",
+   "zmniejsz"
+  ],
+  "remove_shopping_cart": [
+   "usuń z koszyka",
+   "opróżnij koszyk"
+  ],
+  "repeat": [
+   "powtarzaj",
+   "zapętl",
+   "ponownie"
+  ],
+  "report": [
+   "zgłoszenie",
+   "zgłoś problem",
+   "raport błędu",
+   "znak stop"
+  ],
+  "restore_from_trash": [
+   "przywróć z kosza",
+   "odzyskaj",
+   "cofnij usunięcie"
+  ],
+  "rocket_launch": [
+   "start",
+   "rakieta",
+   "wdrożenie",
+   "uruchomienie"
+  ],
+  "rotate_left": [
+   "obróć w lewo",
+   "obrót przeciwnie do zegara"
+  ],
+  "rotate_right": [
+   "obróć w prawo",
+   "obrót zgodnie z zegarem"
+  ],
+  "route": [
+   "trasa",
+   "droga",
+   "ścieżka",
+   "przebieg"
+  ],
+  "rule": [
+   "reguła",
+   "zasada",
+   "warunek",
+   "zgodność"
+  ],
+  "save": [
+   "zapisz",
+   "dyskietka",
+   "zachowaj"
+  ],
+  "saved_search": [
+   "zapisane wyszukiwanie",
+   "zapamiętane szukanie",
+   "lupa z gwiazdką"
+  ],
+  "savings": [
+   "oszczędności",
+   "skarbonka",
+   "odkładanie"
+  ],
+  "scanner": [
+   "skaner",
+   "skanowanie",
+   "digitalizacja dokumentów"
+  ],
+  "schedule": [
+   "harmonogram",
+   "zegar",
+   "godzina",
+   "czas"
+  ],
+  "schema": [
+   "schemat",
+   "diagram",
+   "struktura danych"
+  ],
+  "search": [
+   "szukaj",
+   "wyszukaj",
+   "lupa",
+   "szukanie"
+  ],
+  "security": [
+   "zabezpieczenia",
+   "bezpieczeństwo",
+   "tarcza z kłódką"
+  ],
+  "select_all": [
+   "zaznacz wszystko",
+   "wybierz wszystkie",
+   "zaznaczenie"
+  ],
+  "sell": [
+   "sprzedaż",
+   "metka",
+   "cena",
+   "oznacz do sprzedaży",
+   "przecena",
+   "cena sprzedaży",
+   "oferta"
+  ],
+  "send": [
+   "wyślij",
+   "samolocik",
+   "wysłanie"
+  ],
+  "send_and_archive": [
+   "wyślij i zarchiwizuj",
+   "archiwizacja po wysłaniu"
+  ],
+  "sentiment_dissatisfied": [
+   "niezadowolony",
+   "smutny",
+   "zła ocena"
+  ],
+  "sentiment_satisfied": [
+   "zadowolony",
+   "uśmiechnięty",
+   "dobra ocena"
+  ],
+  "settings": [
+   "ustawienia",
+   "koło zębate",
+   "konfiguracja",
+   "opcje"
+  ],
+  "share": [
+   "udostępnij",
+   "wyślij dalej",
+   "podziel się"
+  ],
+  "shelves": [
+   "regały",
+   "półki",
+   "regał magazynowy"
+  ],
+  "shield": [
+   "tarcza",
+   "ochrona",
+   "bezpieczeństwo"
+  ],
+  "shopping_bag": [
+   "torba zakupowa",
+   "zakupy",
+   "torba"
+  ],
+  "shopping_basket": [
+   "koszyk zakupowy",
+   "kosz sklepowy",
+   "koszyk na zakupy"
+  ],
+  "shopping_cart": [
+   "koszyk",
+   "zakupy",
+   "wózek",
+   "koszyk zakupowy"
+  ],
+  "show_chart": [
+   "wykres liniowy",
+   "linia trendu",
+   "przebieg"
+  ],
+  "shuffle": [
+   "losowo",
+   "mieszaj",
+   "kolejność losowa"
+  ],
+  "signal_cellular_alt": [
+   "zasięg",
+   "sieć komórkowa",
+   "sygnał"
+  ],
+  "skip_next": [
+   "następny",
+   "dalej",
+   "pomiń"
+  ],
+  "skip_previous": [
+   "poprzedni",
+   "wstecz",
+   "poprzedni utwór"
+  ],
+  "snooze": [
+   "drzemka",
+   "odłóż na później",
+   "przypomnij później"
+  ],
+  "sort": [
+   "sortuj",
+   "porządkuj",
+   "kolejność"
+  ],
+  "splitscreen": [
+   "podział ekranu",
+   "dwa panele",
+   "połowa ekranu"
+  ],
+  "stacks": [
+   "stosy",
+   "sterta",
+   "kolejka",
+   "warstwy kartonów"
+  ],
+  "star": [
+   "gwiazdka",
+   "wyróżnione",
+   "oznacz",
+   "ocena"
+  ],
+  "stop": [
+   "stop",
+   "zatrzymaj",
+   "zakończ odtwarzanie"
+  ],
+  "storage": [
+   "pamięć",
+   "dysk",
+   "przechowywanie",
+   "magazyn danych"
+  ],
+  "store": [
+   "sklep",
+   "punkt sprzedaży",
+   "magazyn sprzedaży"
+  ],
+  "storefront": [
+   "witryna sklepu",
+   "sklep internetowy",
+   "e-sklep"
+  ],
+  "supervisor_account": [
+   "przełożony",
+   "kierownik",
+   "nadzorca",
+   "zarządzanie ludźmi"
+  ],
+  "support_agent": [
+   "wsparcie",
+   "obsługa klienta",
+   "pomoc techniczna"
+  ],
+  "swap_horiz": [
+   "zamień poziomo",
+   "przełącz strony",
+   "wymień"
+  ],
+  "swap_vert": [
+   "zamień miejscami",
+   "przestaw",
+   "odwróć kolejność"
+  ],
+  "swipe": [
+   "przesuń",
+   "gest",
+   "przeciągnięcie palcem"
+  ],
+  "sync": [
+   "synchronizuj",
+   "odśwież",
+   "zsynchronizuj"
+  ],
+  "sync_alt": [
+   "dwukierunkowa wymiana",
+   "strzałki w obie strony",
+   "synchronizacja strzałki"
+  ],
+  "sync_problem": [
+   "problem z synchronizacją",
+   "błąd synchronizacji"
+  ],
+  "table_chart": [
+   "tabela",
+   "tabela danych",
+   "arkusz"
+  ],
+  "tablet": [
+   "tablet",
+   "urządzenie dotykowe"
+  ],
+  "task": [
+   "zadanie",
+   "plik z zadaniem",
+   "do zrobienia"
+  ],
+  "task_alt": [
+   "zadanie wykonane",
+   "zadanie gotowe",
+   "zrealizowane"
+  ],
+  "terminal": [
+   "terminal",
+   "konsola",
+   "wiersz poleceń"
+  ],
+  "text_fields": [
+   "pole tekstowe",
+   "tekst",
+   "litery",
+   "etykieta tekstowa"
+  ],
+  "thumb_down": [
+   "kciuk w dół",
+   "nie lubię",
+   "źle"
+  ],
+  "thumb_up": [
+   "kciuk w górę",
+   "lubię to",
+   "dobrze",
+   "polecam"
+  ],
+  "timeline": [
+   "oś czasu",
+   "chronologia",
+   "przebieg zdarzeń"
+  ],
+  "timer": [
+   "minutnik",
+   "stoper",
+   "odliczanie",
+   "czas pracy"
+  ],
+  "title": [
+   "tytuł",
+   "nagłówek",
+   "duże litery"
+  ],
+  "toggle_off": [
+   "przełącznik wyłączony",
+   "wyłączone",
+   "wył"
+  ],
+  "toggle_on": [
+   "przełącznik włączony",
+   "włączone",
+   "wł"
+  ],
+  "touch_app": [
+   "dotknij",
+   "dotyk",
+   "kliknij",
+   "palec"
+  ],
+  "train": [
+   "pociąg",
+   "kolej",
+   "dojazd koleją"
+  ],
+  "translate": [
+   "tłumacz",
+   "tłumaczenie",
+   "zmiana języka"
+  ],
+  "travel_explore": [
+   "zwiedzaj",
+   "planowanie podróży",
+   "odkrywanie świata"
+  ],
+  "trending_down": [
+   "spadek",
+   "trend malejący",
+   "maleje",
+   "zniżka"
+  ],
+  "trending_flat": [
+   "bez zmian",
+   "trend płaski",
+   "stabilnie"
+  ],
+  "trending_up": [
+   "wzrost",
+   "trend rosnący",
+   "rośnie",
+   "zwyżka"
+  ],
+  "tune": [
+   "dostosuj",
+   "suwaki",
+   "ustawienia filtrów",
+   "regulacja"
+  ],
+  "two_wheeler": [
+   "motocykl",
+   "skuter",
+   "jednoślad"
+  ],
+  "unarchive": [
+   "przywróć z archiwum",
+   "wyjmij z archiwum"
+  ],
+  "undo": [
+   "cofnij",
+   "wstecz",
+   "anuluj zmianę"
+  ],
+  "unfold_more": [
+   "rozwiń wszystko",
+   "więcej opcji",
+   "rozwijanie"
+  ],
+  "update": [
+   "aktualizacja",
+   "zaktualizuj",
+   "nowsza wersja"
+  ],
+  "upload": [
+   "wyślij plik",
+   "prześlij",
+   "wgraj"
+  ],
+  "usb": [
+   "usb",
+   "port usb",
+   "podłączenie"
+  ],
+  "verified": [
+   "zweryfikowane",
+   "zatwierdzone",
+   "odznaka",
+   "potwierdzone"
+  ],
+  "verified_user": [
+   "zweryfikowany użytkownik",
+   "bezpieczny",
+   "tarcza z ptaszkiem"
+  ],
+  "vertical_split": [
+   "podział pionowy",
+   "dwie kolumny"
+  ],
+  "videocam": [
+   "kamera wideo",
+   "nagrywanie",
+   "film"
+  ],
+  "view_agenda": [
+   "agenda",
+   "karty pod sobą",
+   "widok kart"
+  ],
+  "view_column": [
+   "kolumny",
+   "widok kolumn",
+   "układ kolumnowy"
+  ],
+  "view_list": [
+   "widok listy",
+   "lista wierszy",
+   "układ listy"
+  ],
+  "view_module": [
+   "moduły",
+   "siatka modułów",
+   "kafelki"
+  ],
+  "view_sidebar": [
+   "panel boczny",
+   "układ z panelem",
+   "pasek boczny"
+  ],
+  "visibility": [
+   "pokaż",
+   "oko",
+   "widoczne",
+   "podgląd"
+  ],
+  "visibility_lock": [
+   "ukryte",
+   "prywatność widoku",
+   "zablokowany podgląd"
+  ],
+  "visibility_off": [
+   "ukryj",
+   "przekreślone oko",
+   "niewidoczne"
+  ],
+  "volume_off": [
+   "wyłącz dźwięk",
+   "wycisz",
+   "cisza"
+  ],
+  "volume_up": [
+   "głośniej",
+   "dźwięk włączony",
+   "głośnik"
+  ],
+  "warehouse": [
+   "magazyn",
+   "hala",
+   "budynek magazynowy",
+   "skład"
+  ],
+  "warning": [
+   "ostrzeżenie",
+   "uwaga",
+   "trójkąt ostrzegawczy"
+  ],
+  "widgets": [
+   "widżety",
+   "elementy",
+   "moduły"
+  ],
+  "wifi": [
+   "wi-fi",
+   "sieć bezprzewodowa",
+   "internet"
+  ],
+  "wifi_off": [
+   "brak wi-fi",
+   "bez sieci",
+   "offline"
+  ],
+  "work": [
+   "praca",
+   "teczka",
+   "walizka",
+   "służbowe"
+  ],
+  "zoom_in": [
+   "powiększ",
+   "przybliż",
+   "lupa plus"
+  ],
+  "zoom_out": [
+   "pomniejsz",
+   "oddal",
+   "lupa minus"
+  ]
+ }
+}

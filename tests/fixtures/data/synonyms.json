@@ -1,0 +1,35 @@
+{
+ "schemaVersion": 1,
+ "groups": [
+  [
+   "kafelek",
+   "card",
+   "karta"
+  ],
+  [
+   "lista rozwijana",
+   "select",
+   "menu",
+   "dropdown"
+  ],
+  [
+   "okno dialogowe",
+   "dialog",
+   "modal"
+  ],
+  [
+   "powiadomienie",
+   "snackbar",
+   "toast"
+  ],
+  [
+   "przycisk",
+   "button"
+  ],
+  [
+   "tabela",
+   "table",
+   "data table"
+  ]
+ ]
+}

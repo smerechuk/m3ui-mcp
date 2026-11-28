@@ -1,0 +1,749 @@
+[
+  {
+    "mdComponent": "md-elevated-button",
+    "m3ui": [
+      "MButton"
+    ],
+    "specUrl": "https://m3.material.io/components/buttons",
+    "notes": "MButton variant=\"elevated\". Card: components/button.md.",
+    "differences": [
+      "One element per variant in MW, one `variant` prop in M3UI",
+      "MButton defaults to type=\"button\" (MW: submit)",
+      "No `href`/`target`: only `to` (RouterLink)",
+      "No pressed shape morph; `size` xs–xl matches the gb sizes"
+    ]
+  },
+  {
+    "mdComponent": "md-filled-button",
+    "m3ui": [
+      "MButton"
+    ],
+    "specUrl": "https://m3.material.io/components/buttons",
+    "notes": "MButton variant=\"filled\" (default). Card: components/button.md.",
+    "differences": [
+      "`variant` prop instead of element",
+      "Default `type` is `button`",
+      "No `name`/`value`/`form` props"
+    ]
+  },
+  {
+    "mdComponent": "md-filled-tonal-button",
+    "m3ui": [
+      "MButton"
+    ],
+    "specUrl": "https://m3.material.io/components/buttons",
+    "notes": "MButton variant=\"tonal\". Card: components/button.md.",
+    "differences": [
+      "`variant` prop instead of element",
+      "Default `type` is `button`"
+    ]
+  },
+  {
+    "mdComponent": "md-outlined-button",
+    "m3ui": [
+      "MButton"
+    ],
+    "specUrl": "https://m3.material.io/components/buttons",
+    "notes": "MButton variant=\"outlined\". Card: components/button.md.",
+    "differences": [
+      "`variant` prop instead of element",
+      "Default `type` is `button`"
+    ]
+  },
+  {
+    "mdComponent": "md-text-button",
+    "m3ui": [
+      "MButton"
+    ],
+    "specUrl": "https://m3.material.io/components/buttons",
+    "notes": "MButton variant=\"text\". Card: components/button.md.",
+    "differences": [
+      "`variant` prop instead of element",
+      "Default `type` is `button`"
+    ]
+  },
+  {
+    "mdComponent": "md-gb-button",
+    "m3ui": [
+      "MButton",
+      "MToggleButton"
+    ],
+    "specUrl": "https://m3.material.io/components/buttons",
+    "notes": "Expressive button (sizes xs–xl, toggle). Card: components/button.md.",
+    "differences": [
+      "Toggle is a separate component (MToggleButton)",
+      "Pressed shape morph not in MButton"
+    ]
+  },
+  {
+    "mdComponent": "md-icon-button",
+    "m3ui": [
+      "MIconButton"
+    ],
+    "specUrl": "https://m3.material.io/components/icon-buttons",
+    "notes": "Also md-filled-icon-button, md-filled-tonal-icon-button, md-outlined-icon-button, md-gb-icon-button. Card: components/icon-button.md.",
+    "differences": [
+      "`icon` prop (Material Symbols name), not a slotted element",
+      "`label` prop becomes aria-label",
+      "Always type=\"button\"; no `href`",
+      "Toggle via v-model:checked + checkedIcon; one label for both states"
+    ]
+  },
+  {
+    "mdComponent": "md-fab",
+    "m3ui": [
+      "MFab",
+      "MFabMenu"
+    ],
+    "specUrl": "https://m3.material.io/components/floating-action-button",
+    "notes": "Also md-branded-fab, md-gb-fab. Card: components/fab.md.",
+    "differences": [
+      "Default colour primary-container (MW: surface)",
+      "Sizes small 40 / regular 56 / medium 80 / large 96",
+      "No `lowered`",
+      "MFabMenu adds a speed dial MW does not have"
+    ]
+  },
+  {
+    "mdComponent": "md-checkbox",
+    "m3ui": [
+      "MCheckbox"
+    ],
+    "specUrl": "https://m3.material.io/components/checkbox",
+    "notes": "Also md-gb-checkbox. Card: components/checkbox.md.",
+    "differences": [
+      "Indeterminate is visual only (no native `indeterminate` / aria-checked=mixed)",
+      "No `name`, `value`, `required`: v-model only",
+      "40px target vs 48px",
+      "Wrapping label works; `ariaLabel` for label-less use"
+    ]
+  },
+  {
+    "mdComponent": "md-radio",
+    "m3ui": [
+      "MRadio",
+      "MRadioGroup"
+    ],
+    "specUrl": "https://m3.material.io/components/radio-button",
+    "notes": "Also md-gb-radio. Card: components/radio.md.",
+    "differences": [
+      "Native radios have no shared `name`: each radio is a Tab stop and arrows do not move selection",
+      "MRadioGroup has no role=radiogroup",
+      "v-model values may be any type"
+    ]
+  },
+  {
+    "mdComponent": "md-switch",
+    "m3ui": [
+      "MSwitch"
+    ],
+    "specUrl": "https://m3.material.io/components/switch",
+    "notes": "Also md-gb-switch. Card: components/switch.md.",
+    "differences": [
+      "No role=\"switch\" (plain checkbox)",
+      "Check icon on by default, no off icon",
+      "Form props missing (`name`, `value`, `required`)"
+    ]
+  },
+  {
+    "mdComponent": "md-slider",
+    "m3ui": [
+      "MSlider",
+      "MSeekBar"
+    ],
+    "specUrl": "https://m3.material.io/components/sliders",
+    "notes": "Also md-gb-slider. Card: components/slider.md.",
+    "differences": [
+      "Custom ARIA slider, not native range inputs",
+      "Size tokens differ from MW latest except xs and xl tracks",
+      "Keyboard: arrows and Home/End, no Page Up/Down",
+      "No form `name`"
+    ]
+  },
+  {
+    "mdComponent": "md-filled-text-field",
+    "m3ui": [
+      "MTextField",
+      "MNumberField",
+      "MMaskField",
+      "MSearchField"
+    ],
+    "specUrl": "https://m3.material.io/components/text-fields",
+    "notes": "Card: components/text-field.md; shared chrome in components/field.md.",
+    "differences": [
+      "Only type, autocomplete, required, disabled reach the input",
+      "Error text is a plain <p>, no role=alert or aria-invalid/describedby wiring",
+      "No built-in counter, prefix/suffix, constraint validation",
+      "No form association"
+    ]
+  },
+  {
+    "mdComponent": "md-outlined-text-field",
+    "m3ui": [
+      "MTextField",
+      "MNumberField",
+      "MMaskField",
+      "MSearchField"
+    ],
+    "specUrl": "https://m3.material.io/components/text-fields",
+    "notes": "Card: components/text-field.md.",
+    "differences": [
+      "Floating-label notch is emulated with a background patch (`fieldBg`)",
+      "Same ARIA and validation gaps as the filled variant"
+    ]
+  },
+  {
+    "mdComponent": "md-filled-field",
+    "m3ui": [
+      "MTextField",
+      "MSelect"
+    ],
+    "specUrl": "https://m3.material.io/components/text-fields",
+    "notes": "Internal MW building block; no public M3UI equivalent. Card: components/field.md.",
+    "differences": [
+      "No MField component: MTextField and MSelect implement the chrome",
+      "`hint` / `errorLabel` replace supporting-text / error-text"
+    ]
+  },
+  {
+    "mdComponent": "md-outlined-field",
+    "m3ui": [
+      "MTextField",
+      "MSelect"
+    ],
+    "specUrl": "https://m3.material.io/components/text-fields",
+    "notes": "Internal MW building block; no public M3UI equivalent. Card: components/field.md.",
+    "differences": [
+      "Notch emulated by `fieldBg`",
+      "`hint` / `errorLabel` replace supporting-text / error-text"
+    ]
+  },
+  {
+    "mdComponent": "md-filled-select",
+    "m3ui": [
+      "MSelect",
+      "MMultiSelect",
+      "MAutocomplete"
+    ],
+    "specUrl": "https://m3.material.io/components/menus",
+    "notes": "Card: components/select.md.",
+    "differences": [
+      "`options` array instead of md-select-option children",
+      "Arrow keys change the value immediately; no Home/End or typeahead",
+      "No form name/validity; `mode=\"modal\"` for phones",
+      "`clearable` button"
+    ]
+  },
+  {
+    "mdComponent": "md-outlined-select",
+    "m3ui": [
+      "MSelect",
+      "MMultiSelect",
+      "MAutocomplete"
+    ],
+    "specUrl": "https://m3.material.io/components/menus",
+    "notes": "Card: components/select.md.",
+    "differences": [
+      "Same as the filled select; `variant=\"outlined\"`"
+    ]
+  },
+  {
+    "mdComponent": "md-select-option",
+    "m3ui": [
+      "MSelect"
+    ],
+    "specUrl": "https://m3.material.io/components/menus",
+    "notes": "Options are items of `MSelect.options` ({ label, value, disabled }). Card: components/select.md.",
+    "differences": [
+      "No option slots (headline, supporting-text, start, end)",
+      "`value` may be any type"
+    ]
+  },
+  {
+    "mdComponent": "md-chip-set",
+    "m3ui": [
+      "MChip"
+    ],
+    "specUrl": "https://m3.material.io/components/chips",
+    "notes": "No chip-set in M3UI. Card: components/chips.md.",
+    "differences": [
+      "No roving tabindex or arrow navigation: every chip is a Tab stop",
+      "Layout is up to you (flex)"
+    ]
+  },
+  {
+    "mdComponent": "md-assist-chip",
+    "m3ui": [
+      "MChip"
+    ],
+    "specUrl": "https://m3.material.io/components/chips",
+    "notes": "Card: components/chips.md.",
+    "differences": [
+      "Interactive only with `clickable`/type; otherwise a <span>"
+    ]
+  },
+  {
+    "mdComponent": "md-filter-chip",
+    "m3ui": [
+      "MChip"
+    ],
+    "specUrl": "https://m3.material.io/components/chips",
+    "notes": "`selected` v-model on MChip. Card: components/chips.md.",
+    "differences": [
+      "aria-pressed when selectable",
+      "Remove button name is generic (locale `remove`)"
+    ]
+  },
+  {
+    "mdComponent": "md-input-chip",
+    "m3ui": [
+      "MChip",
+      "MTagInput"
+    ],
+    "specUrl": "https://m3.material.io/components/chips",
+    "notes": "Removable chips; MTagInput for typed entry. Card: components/chips.md.",
+    "differences": [
+      "No soft-disabled",
+      "Remove is a trailing button; no keyboard deletion handler is documented in the chip card"
+    ]
+  },
+  {
+    "mdComponent": "md-suggestion-chip",
+    "m3ui": [
+      "MChip"
+    ],
+    "specUrl": "https://m3.material.io/components/chips",
+    "notes": "Card: components/chips.md.",
+    "differences": [
+      "Same as assist chip"
+    ]
+  },
+  {
+    "mdComponent": "md-gb-chip",
+    "m3ui": [
+      "MChip"
+    ],
+    "specUrl": "https://m3.material.io/components/chips",
+    "notes": "Expressive chip in labs gb. Card: components/chips.md.",
+    "differences": [
+      "MChip morphs shape when selected"
+    ]
+  },
+  {
+    "mdComponent": "md-dialog",
+    "m3ui": [
+      "MDialog",
+      "MConfirmDialog"
+    ],
+    "specUrl": "https://m3.material.io/components/dialogs",
+    "notes": "Card: components/dialog.md.",
+    "differences": [
+      "No focus trap, initial focus or focus return in MDialog",
+      "Teleport + role=dialog aria-modal instead of native <dialog>",
+      "No `returnValue`: use v-model and button handlers",
+      "Escape through a shared stack; counted scroll lock",
+      "`persistent` blocks Escape, scrim click and the close button"
+    ]
+  },
+  {
+    "mdComponent": "md-menu",
+    "m3ui": [
+      "MMenu",
+      "MContextMenu"
+    ],
+    "specUrl": "https://m3.material.io/components/menus",
+    "notes": "Card: components/menu.md.",
+    "differences": [
+      "No role=menu/menuitem on panel and plain items",
+      "No typeahead, Home/End, or focus return",
+      "Up/Down wrap via document-level keydown",
+      "`submenuMode` flyout/push and `variant` standard/expressive"
+    ]
+  },
+  {
+    "mdComponent": "md-menu-item",
+    "m3ui": [
+      "MMenuItem",
+      "MMenuDivider"
+    ],
+    "specUrl": "https://m3.material.io/components/menus",
+    "notes": "Card: components/menu.md.",
+    "differences": [
+      "`to` instead of href/target",
+      "Selectable items use menuitemradio/menuitemcheckbox",
+      "Selected colour is tertiary-container"
+    ]
+  },
+  {
+    "mdComponent": "md-sub-menu",
+    "m3ui": [
+      "MMenuItem"
+    ],
+    "specUrl": "https://m3.material.io/components/menus",
+    "notes": "Nested items go in MMenuItem's `children` slot. Card: components/menu.md.",
+    "differences": [
+      "No ArrowRight/Left opening found",
+      "Push mode replaces the panel with a back header"
+    ]
+  },
+  {
+    "mdComponent": "md-gb-menu",
+    "m3ui": [
+      "MMenu"
+    ],
+    "specUrl": "https://m3.material.io/components/menus",
+    "notes": "Expressive menu (variant=\"expressive\"). Card: components/menu.md.",
+    "differences": [
+      "Groups via MMenuDivider `gap`"
+    ]
+  },
+  {
+    "mdComponent": "md-list",
+    "m3ui": [
+      "MList",
+      "MListGroup",
+      "MListSubheader"
+    ],
+    "specUrl": "https://m3.material.io/components/lists",
+    "notes": "Also md-gb-list. Card: components/list.md.",
+    "differences": [
+      "Arrow navigation only in `selectable` (listbox) lists",
+      "`dividers`, `segmented`, `dense`, `nav` props",
+      "Subheaders and groups built in"
+    ]
+  },
+  {
+    "mdComponent": "md-list-item",
+    "m3ui": [
+      "MListItem"
+    ],
+    "specUrl": "https://m3.material.io/components/lists",
+    "notes": "Also md-gb-list-item. Card: components/list.md.",
+    "differences": [
+      "Props title/subtitle/description instead of slots headline/supporting-text",
+      "`expandable`, `trailing` checkbox/switch, `leading` variants",
+      "Row role is option, button, link or listitem as needed"
+    ]
+  },
+  {
+    "mdComponent": "md-divider",
+    "m3ui": [
+      "MDivider",
+      "MMenuDivider"
+    ],
+    "specUrl": "https://m3.material.io/components/divider",
+    "notes": "Also md-gb-divider. Card: components/divider.md.",
+    "differences": [
+      "role=separator always",
+      "`vertical` and `label` extras",
+      "Inset is 64px left, not 16px both sides"
+    ]
+  },
+  {
+    "mdComponent": "md-linear-progress",
+    "m3ui": [
+      "MProgressBar",
+      "MPageProgress"
+    ],
+    "specUrl": "https://m3.material.io/components/progress-indicators",
+    "notes": "Card: components/progress.md.",
+    "differences": [
+      "Value is 0–100, no `max`",
+      "`variant=\"wavy\"` and `color` props",
+      "`label` is visible text, not the accessible name",
+      "No four-colour mode"
+    ]
+  },
+  {
+    "mdComponent": "md-circular-progress",
+    "m3ui": [
+      "MCircleProgressBar",
+      "MLoadingIndicator"
+    ],
+    "specUrl": "https://m3.material.io/components/progress-indicators",
+    "notes": "Card: components/progress.md.",
+    "differences": [
+      "Default variant is wavy (MW: plain arc)",
+      "MLoadingIndicator is the Expressive morphing spinner (role=status)"
+    ]
+  },
+  {
+    "mdComponent": "md-tabs",
+    "m3ui": [
+      "MTabs"
+    ],
+    "specUrl": "https://m3.material.io/components/tabs",
+    "notes": "Also md-gb-tabs. Card: components/tabs.md.",
+    "differences": [
+      "`tabs` array, `variant` primary/secondary",
+      "No role=tablist/tab, no arrow keys: every tab is a Tab stop",
+      "Spring-animated indicator; `scrollable` row"
+    ]
+  },
+  {
+    "mdComponent": "md-primary-tab",
+    "m3ui": [
+      "MTabs"
+    ],
+    "specUrl": "https://m3.material.io/components/tabs",
+    "notes": "MTabs variant=\"primary\". Card: components/tabs.md.",
+    "differences": [
+      "`icon` is a Material Symbol name",
+      "`iconPosition` top/leading"
+    ]
+  },
+  {
+    "mdComponent": "md-secondary-tab",
+    "m3ui": [
+      "MTabs"
+    ],
+    "specUrl": "https://m3.material.io/components/tabs",
+    "notes": "MTabs variant=\"secondary\". Card: components/tabs.md.",
+    "differences": [
+      "Indicator is 3px (MW 2px)"
+    ]
+  },
+  {
+    "mdComponent": "md-icon",
+    "m3ui": [
+      "MIcon"
+    ],
+    "specUrl": "https://m3.material.io/styles/icons/overview",
+    "notes": "Card: components/icon.md.",
+    "differences": [
+      "Ligature names only (no SVG, no code points)",
+      "`label` makes it role=img, otherwise aria-hidden",
+      "`filled` prop for FILL 1"
+    ]
+  },
+  {
+    "mdComponent": "md-focus-ring",
+    "m3ui": [
+      "vFocusRing"
+    ],
+    "specUrl": "https://m3.material.io/foundations/designing/focus-indicators",
+    "notes": "Directive v-focus-ring plus component-specific rings. Card: components/focus-ring.md; a11y-patterns.md section 1.",
+    "differences": [
+      "Static 3px outline, no animation",
+      "`inset` and `within` options"
+    ]
+  },
+  {
+    "mdComponent": "md-ripple",
+    "m3ui": [
+      "vRipple",
+      "vStateLayer"
+    ],
+    "specUrl": "https://m3.material.io/foundations/interaction/states/overview",
+    "notes": "State layer and ripple are two directives. Card: components/ripple.md.",
+    "differences": [
+      "State layer 8% hover / 10% focus and press (MW v0_192: 8 / 12 / 12)",
+      "No 150ms touch delay"
+    ]
+  },
+  {
+    "mdComponent": "md-elevation",
+    "m3ui": [],
+    "specUrl": "https://m3.material.io/styles/elevation",
+    "notes": "No component: Tailwind utilities shadow-elevation-1..5. Card: components/elevation.md.",
+    "differences": [
+      "No numeric --md-elevation-level",
+      "Shadow colour is fixed black"
+    ]
+  },
+  {
+    "mdComponent": "md-badge",
+    "m3ui": [
+      "MBadge"
+    ],
+    "specUrl": "https://m3.material.io/components/badges",
+    "notes": "Labs. Also md-gb-badge. Card: components/badge.md.",
+    "differences": [
+      "`count`/`dot` instead of a string `value`",
+      "MBadge wraps the target and positions itself",
+      "No ARIA text"
+    ]
+  },
+  {
+    "mdComponent": "md-elevated-card",
+    "m3ui": [
+      "MCard",
+      "MStatCard"
+    ],
+    "specUrl": "https://m3.material.io/components/cards",
+    "notes": "Labs (md-filled-card, md-outlined-card, md-gb-card). Card: components/card.md.",
+    "differences": [
+      "`variant` prop",
+      "`clickable` gives role=button",
+      "Structured title/subtitle/image/actions"
+    ]
+  },
+  {
+    "mdComponent": "md-navigation-bar",
+    "m3ui": [
+      "MNavigationBar",
+      "MShortNavigationBar"
+    ],
+    "specUrl": "https://m3.material.io/components/navigation-bar",
+    "notes": "Labs, with md-navigation-tab; gb: md-gb-nav-bar. Card: components/navigation-bar.md.",
+    "differences": [
+      "No tablist/tab roles, no aria-current",
+      "No arrow keys; all items are Tab stops",
+      "`items` array with badge/badgeDot"
+    ]
+  },
+  {
+    "mdComponent": "md-navigation-drawer",
+    "m3ui": [
+      "MNavigationDrawer"
+    ],
+    "specUrl": "https://m3.material.io/components/navigation-drawer",
+    "notes": "Labs, with md-navigation-drawer-modal. Card: components/navigation-drawer.md.",
+    "differences": [
+      "No Escape handler or dialog role found in MNavigationDrawer",
+      "`sections` data, collapsed mode, four sides, swipe to close"
+    ]
+  },
+  {
+    "mdComponent": "md-outlined-segmented-button",
+    "m3ui": [
+      "MSegmentedButton"
+    ],
+    "specUrl": "https://m3.material.io/components/segmented-buttons",
+    "notes": "Labs, with md-outlined-segmented-button-set. Card: components/segmented-button.md.",
+    "differences": [
+      "`options` array, `multiSelect`, `density`",
+      "Selected colour primary-container by default",
+      "Check icon cannot be turned off"
+    ]
+  },
+  {
+    "mdComponent": "md-gb-app-bar",
+    "m3ui": [
+      "MTopAppBar",
+      "MAppBar",
+      "MAppBarWithSearch"
+    ],
+    "specUrl": "https://m3.material.io/components/app-bars",
+    "notes": "Labs gb. Card: components/app-bar.md.",
+    "differences": [
+      "Scroll behaviours built in",
+      "`navigation` event and `navigationLabel`"
+    ]
+  },
+  {
+    "mdComponent": "md-gb-button-group",
+    "m3ui": [
+      "MButtonGroup",
+      "MSegmentedButton"
+    ],
+    "specUrl": "https://m3.material.io/components/button-groups",
+    "notes": "Labs gb. Card: components/button-group.md.",
+    "differences": [
+      "`options` array, `size` on the group",
+      "role=group + aria-pressed"
+    ]
+  },
+  {
+    "mdComponent": "md-gb-split-button",
+    "m3ui": [
+      "MSplitButton"
+    ],
+    "specUrl": "https://m3.material.io/components/split-button",
+    "notes": "Labs gb. Card: components/split-button.md.",
+    "differences": [
+      "`label`/`icon` + `items`",
+      "Toggle button has aria-haspopup and aria-expanded built in",
+      "Default variant is tonal"
+    ]
+  },
+  {
+    "mdComponent": "md-gb-toolbar",
+    "m3ui": [
+      "MToolbar"
+    ],
+    "specUrl": "https://m3.material.io/components/toolbars",
+    "notes": "Labs gb. Card: components/toolbar.md.",
+    "differences": [
+      "`variant` docked/floating, `fabPosition`, `collapseOnScroll`",
+      "Colours surface/primary/secondary/tertiary"
+    ]
+  },
+  {
+    "mdComponent": "md-gb-nav-rail",
+    "m3ui": [
+      "MNavigationRail"
+    ],
+    "specUrl": "https://m3.material.io/components/navigation-rail",
+    "notes": "Labs gb, with md-gb-nav-rail-item. Card: components/nav-rail.md.",
+    "differences": [
+      "`items` array; 80dp collapsed (MW 96px)",
+      "Modal rail closes on Escape through the stack"
+    ]
+  },
+  {
+    "mdComponent": "md-gb-snackbar",
+    "m3ui": [
+      "MSnackbar",
+      "useToast"
+    ],
+    "specUrl": "https://m3.material.io/components/snackbar",
+    "notes": "Labs gb. Card: components/snackbar.md.",
+    "differences": [
+      "Imperative `useToast()` instead of an element",
+      "No role=status / aria-live found",
+      "No pause on hover or focus, no Escape"
+    ]
+  },
+  {
+    "mdComponent": "md-filled-icon-button",
+    "m3ui": [
+      "MIconButton"
+    ],
+    "specUrl": "https://m3.material.io/components/icon-buttons",
+    "notes": "MIconButton variant=\"filled\". Card: components/icon-button.md.",
+    "differences": [
+      "`icon` prop instead of a slotted element",
+      "`label` prop becomes aria-label",
+      "Always type=\"button\""
+    ]
+  },
+  {
+    "mdComponent": "md-filled-tonal-icon-button",
+    "m3ui": [
+      "MIconButton"
+    ],
+    "specUrl": "https://m3.material.io/components/icon-buttons",
+    "notes": "MIconButton variant=\"tonal\". Card: components/icon-button.md.",
+    "differences": [
+      "`icon` prop instead of a slotted element",
+      "`label` prop becomes aria-label",
+      "Always type=\"button\""
+    ]
+  },
+  {
+    "mdComponent": "md-outlined-icon-button",
+    "m3ui": [
+      "MIconButton"
+    ],
+    "specUrl": "https://m3.material.io/components/icon-buttons",
+    "notes": "MIconButton variant=\"outlined\". Card: components/icon-button.md.",
+    "differences": [
+      "`icon` prop instead of a slotted element",
+      "`label` prop becomes aria-label",
+      "Always type=\"button\""
+    ]
+  },
+  {
+    "mdComponent": "md-branded-fab",
+    "m3ui": [
+      "MFab"
+    ],
+    "specUrl": "https://m3.material.io/components/floating-action-button",
+    "notes": "Branded (Google logo) FAB has no M3UI counterpart; use MFab with a custom icon. Card: components/fab.md.",
+    "differences": [
+      "No branded variant or Google logo asset in M3UI",
+      "Default colour primary-container"
+    ]
+  }
+]

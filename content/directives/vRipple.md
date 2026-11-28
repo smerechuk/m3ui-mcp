@@ -1,0 +1,180 @@
+---
+name: vRipple
+directive: v-ripple
+entry: "@m3ui-vue/m3ui-vue"
+globallyRegistered: true
+ssr: ok
+related: [vStateLayer, vFocusRing, MButton, MIconButton, MFab, useTheme]
+keywords: [ripple, press ripple, touch feedback, press effect, tap feedback, material ripple, custom button, clickable card, efekt fali, ripple na elemencie, dotyk, naciśnięcie, klikalna karta, własny przycisk, v-ripple]
+sources:
+  - "pkg:src/directives/vRipple.ts:1-73"
+  - "pkg:src/styles/theme.css:352-372"
+  - "pkg:src/plugin.ts:127"
+  - "pkg:src/directives/vStateLayer.ts:1-83"
+  - "pkg:src/directives/vFocusRing.ts:1-60"
+  - "pkg:src/__tests__/vRipple.test.ts:20-92"
+  - "nuxt:dist/runtime/plugin.js:40"
+  - "lib@9a05736:CHANGELOG.md:521-522"
+  - "docs@51b7fdc:src/pages/directives/v-ripple.vue"
+  - "https://m3.material.io/foundations/interaction/states/overview"
+verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
+---
+
+## Summary
+
+`v-ripple` adds the M3 press ripple (a circle growing from the pointer position) to any element of your own. It is the same mechanism the library's buttons use; their ripple is drawn with this directive (source: lib@9a05736:CHANGELOG.md:534). It was added in 0.9.3 (source: lib@9a05736:CHANGELOG.md:521).
+
+## Usage
+
+### When to use
+
+- A custom tappable surface that is not an M3UI button: a card, a list row, a tile, an `<a>` or `<div role="button">`.
+- Combine with `v-state-layer` (hover / focus / press tint) and `v-focus-ring` (keyboard focus) to get all three M3 interaction layers (source: pkg:src/directives/vStateLayer.ts:37-43; pkg:src/directives/vFocusRing.ts:35-41).
+
+### When not to use
+
+- On `MButton`, `MIconButton`, `MFab`, `MSplitButton`, `MToggleButton`, `MButtonGroup`: they already ripple. Recolor with their `rippleColor` prop instead (source: lib@9a05736:CHANGELOG.md:522; pkg:src/__tests__/vRipple.test.ts:83-92).
+- On elements that cannot have child elements (`<input>`, `<img>`): the ripple is appended to the host as a child `<span>` (inferred from source: pkg:src/directives/vRipple.ts:33).
+
+### Value
+
+`v-ripple` or `v-ripple="true"` = on; `false` = off; a string = ripple color; `{ disabled?, color? }` (source: pkg:src/directives/vRipple.ts:3-19). Default color is the element's text color (`currentColor`) (source: pkg:src/directives/vRipple.ts:7; pkg:src/styles/theme.css:365-368).
+
+## Behavior
+
+- Listens to `pointerdown` only; a press with a non-primary button (`button !== 0`) does nothing (source: pkg:src/directives/vRipple.ts:53-54; pkg:src/__tests__/vRipple.test.ts:52-56).
+- Each press adds a `.m3-ripple-layer` span (absolute, `inset: 0`, `overflow: hidden`, `border-radius: inherit`) with a `.m3-ripple` circle of diameter `2 * max(width, height)` centred on the pointer; the layer removes itself on `animationend` (source: pkg:src/directives/vRipple.ts:21-35; pkg:src/styles/theme.css:357-371). The host therefore needs no `overflow: hidden`.
+- The animation is 450 ms, from `scale(0)` at 15% opacity to 0% opacity (source: pkg:src/styles/theme.css:352-371).
+- A host with `position: static` gets `position: relative` on the first press (checked then, not on mount); other positions are left alone (source: pkg:src/directives/vRipple.ts:55-57; pkg:src/__tests__/vRipple.test.ts:35-42).
+- Changing the bound value later takes effect on the next press without re-attaching the listener (source: pkg:src/directives/vRipple.ts:64-67; pkg:src/__tests__/vRipple.test.ts:66-80).
+- Keyboard activation (Enter / Space) starts no ripple, because only `pointerdown` is handled (inferred from source: pkg:src/directives/vRipple.ts:62).
+
+## Accessibility
+
+- The ripple is pure decoration and adds no ARIA; the host still needs a role, a name and `tabindex="0"` if it is not a native button or link (inferred from source: pkg:src/directives/vRipple.ts:23-35).
+- No JS or CSS rule turns the ripple off under `prefers-reduced-motion`: the reduced-motion block of `theme.css` covers only the skeleton (inferred from source: pkg:src/styles/theme.css:432-434). It is a short, non-looping animation; if your design requires it off, bind `v-ripple="!reducedMotion"` using your own media query.
+
+## SSR / Nuxt
+
+- Server render is untouched: the directive acts only in `mounted` (source: pkg:src/directives/vRipple.ts:50-63).
+- In Nuxt the module installs `createM3UI()`, which registers `v-ripple` globally, so no import is needed (source: nuxt:dist/runtime/plugin.js:40; pkg:src/plugin.ts:127). In plain Vue register it with the plugin or import `vRipple` in `<script setup>`.
+
+## Examples
+
+### Minimal
+
+```vue
+<script setup lang="ts">
+import { vRipple } from '@m3ui-vue/m3ui-vue'
+</script>
+
+<template>
+  <div v-ripple class="cursor-pointer rounded-xl bg-surface-container p-4 text-on-surface">
+    Dotknij mnie
+  </div>
+</template>
+```
+
+### Typical: tappable card with all three interaction layers
+
+```vue
+<script setup lang="ts">
+import { vFocusRing, vRipple, vStateLayer } from '@m3ui-vue/m3ui-vue'
+
+defineProps<{ title: string, supporting?: string }>()
+const emit = defineEmits<{ open: [] }>()
+</script>
+
+<template>
+  <div
+    v-ripple
+    v-state-layer
+    v-focus-ring
+    role="button"
+    tabindex="0"
+    class="cursor-pointer rounded-xl bg-surface-container-high p-4 text-on-surface"
+    @click="emit('open')"
+    @keydown.enter="emit('open')"
+    @keydown.space.prevent="emit('open')"
+  >
+    <p class="text-title-medium">{{ title }}</p>
+    <p v-if="supporting" class="text-body-medium text-on-surface-variant">{{ supporting }}</p>
+  </div>
+</template>
+```
+
+### Advanced: colour and disabled state from props
+
+```vue
+<script setup lang="ts">
+import { computed } from 'vue'
+import { vRipple } from '@m3ui-vue/m3ui-vue'
+
+const props = defineProps<{ busy?: boolean, tone?: string }>()
+
+// Object value: an inline literal is fine, the directive re-reads it on every update.
+const ripple = computed(() => ({ disabled: props.busy, color: props.tone }))
+</script>
+
+<template>
+  <button
+    v-ripple="ripple"
+    type="button"
+    :aria-disabled="busy || undefined"
+    class="rounded-full bg-secondary-container px-6 py-3 text-label-large text-on-secondary-container"
+  >
+    <slot />
+  </button>
+</template>
+```
+
+### Nuxt
+
+```vue
+<!-- nuxt -->
+<template>
+  <NuxtLink v-ripple to="/zamowienia" class="block rounded-xl bg-surface-container p-4 text-on-surface">
+    Zamówienia
+  </NuxtLink>
+</template>
+```
+
+### Packio: row of the picking list (phone)
+
+Packio guideline (see the `interaction-states` foundation): ripples on tappable rows and buttons only; a scan confirmation is an immediate colour or icon change, not a ripple.
+
+```vue
+<script setup lang="ts">
+import { vFocusRing, vRipple, vStateLayer } from '@m3ui-vue/m3ui-vue'
+
+defineProps<{ sku: string, name: string, quantity: number }>()
+defineEmits<{ select: [] }>()
+</script>
+
+<template>
+  <div
+    v-ripple
+    v-state-layer
+    v-focus-ring
+    role="button"
+    tabindex="0"
+    class="flex min-h-14 items-center justify-between gap-3 rounded-lg bg-surface-container px-4 text-on-surface"
+    @click="$emit('select')"
+    @keydown.enter="$emit('select')"
+  >
+    <span class="min-w-0 truncate text-body-large" :title="name">{{ name }}</span>
+    <span class="text-label-large text-on-surface-variant">{{ quantity }} szt.</span>
+  </div>
+</template>
+```
+
+## Pitfalls
+
+- Using it on a component: the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@51b7fdc:src/pages/directives/v-ripple.vue).
+- `aria-disabled="true"` does not stop the ripple (unlike `v-state-layer`); pass `v-ripple="{ disabled }"` yourself (inferred from source: pkg:src/directives/vRipple.ts:54; pkg:src/directives/vStateLayer.ts:5; pkg:src/styles/theme.css:390).
+- The ripple span is appended as the host's last child: a `:last-child` selector or `children.length` logic on the host sees it for a moment (inferred from source: pkg:src/directives/vRipple.ts:33-34).
+- The host is made `position: relative` inline on first press; a stylesheet that later sets another position will not be overridden (inferred from source: pkg:src/directives/vRipple.ts:56-57).
+
+## Demo
+
+https://m3ui.dev/directives/v-ripple (source: docs@51b7fdc:src/pages/directives/v-ripple.vue)

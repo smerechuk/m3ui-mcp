@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "items": [
+  {
+   "id": "color",
+   "group": "foundations",
+   "title": "Color roles",
+   "titlePl": "Role kolorów",
+   "summary": "Fixture color summary.",
+   "summaryPl": "Fixture podsumowanie koloru.",
+   "keywords": [
+    "color",
+    "kolor",
+    "surface",
+    "tło"
+   ],
+   "principles": [
+    {
+     "id": "surface-hierarchy",
+     "statement": "Fixture: use surface container roles for depth.",
+     "statementPl": "Fixture: używaj ról surface container.",
+     "url": "https://m3.material.io/styles/color/roles",
+     "mechanisms": [
+      {
+       "kind": "token",
+       "ref": "bg-surface-container",
+       "note": "Fixture note."
+      }
+     ],
+     "gap": null
+    }
+   ],
+   "tokens": [
+    {
+     "token": "surface-container",
+     "group": "color",
+     "use": "Card or sheet background on a surface",
+     "usePl": "Tło karty lub arkusza na powierzchni"
+    }
+   ],
+   "sections": {
+    "summary": "Fixture color guideline summary.",
+    "principles": "### surface-hierarchy\n\nFixture principle.",
+    "m3ui": "Fixture in M3UI.",
+    "packio": null,
+    "pitfalls": null
+   },
+   "sources": [
+    {
+     "ref": "https://m3.material.io/styles/color/roles",
+     "url": "https://m3.material.io/styles/color/roles"
+    }
+   ],
+   "verified": {
+    "by": "fixture",
+    "at": "2026-11-26",
+    "method": "m3-docs"
+   }
+  },
+  {
+   "id": "springs",
+   "group": "expressive",
+   "title": "Spring motion",
+   "titlePl": "Ruch sprężynowy",
+   "summary": "Fixture springs summary.",
+   "summaryPl": "Fixture sprężyny.",
+   "keywords": [
+    "motion",
+    "spring",
+    "ruch",
+    "animacja",
+    "sprężyna"
+   ],
+   "principles": [
+    {
+     "id": "spatial-vs-effects",
+     "statement": "Fixture: spatial springs move, effects springs fade.",
+     "statementPl": "Fixture.",
+     "url": "https://m3.material.io/styles/motion/overview",
+     "mechanisms": [
+      {
+       "kind": "composable",
+       "ref": "useSpring",
+       "note": ""
+      }
+     ],
+     "gap": null
+    }
+   ],
+   "tokens": [],
+   "sections": {
+    "summary": "Fixture springs.",
+    "principles": "Fixture.",
+    "m3ui": null,
+    "packio": null,
+    "pitfalls": null
+   },
+   "sources": [
+    {
+     "ref": "https://m3.material.io/styles/motion/overview",
+     "url": "https://m3.material.io/styles/motion/overview"
+    }
+   ],
+   "verified": {
+    "by": "fixture",
+    "at": "2026-11-26",
+    "method": "m3-docs"
+   }
+  }
+ ]
+}

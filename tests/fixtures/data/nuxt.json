@@ -1,0 +1,78 @@
+{
+ "schemaVersion": 1,
+ "module": {
+  "name": "@m3ui-vue/nuxt",
+  "version": "0.5.0",
+  "configKey": "m3ui"
+ },
+ "options": [
+  {
+   "name": "locale",
+   "type": "LocalePreset | 'auto' | Partial<M3Locale>",
+   "default": "'en'",
+   "description": "Built-in text: a preset language code, own strings or auto.",
+   "source": "nuxt:dist/module.d.mts:16"
+  },
+  {
+   "name": "cookies",
+   "type": "boolean",
+   "default": "true",
+   "description": "Remember the theme, palette and contrast in cookies.",
+   "source": "nuxt:dist/module.d.mts:45"
+  },
+  {
+   "name": "themeScript",
+   "type": "boolean",
+   "default": "true",
+   "description": "Inline themeInitScript() in <head>.",
+   "source": "nuxt:dist/module.d.mts:60"
+  }
+ ],
+ "localePresets": {
+  "es": "esLocale",
+  "fr": "frLocale"
+ },
+ "autoImports": {
+  "components": "all api.json components (same name)",
+  "composables": [
+   {
+    "name": "useTheme",
+    "as": "useM3Theme",
+    "from": "@m3ui-vue/m3ui-vue"
+   },
+   {
+    "name": "useToast",
+    "as": "useM3Toast",
+    "from": "@m3ui-vue/m3ui-vue"
+   }
+  ]
+ },
+ "optionalEntries": {
+  "@m3ui-vue/m3ui-vue/chart": "echarts",
+  "@m3ui-vue/m3ui-vue/map": "maplibre-gl"
+ },
+ "docs": [
+  {
+   "id": "module-options",
+   "title": "Module options",
+   "titlePl": "Opcje modułu",
+   "summary": "Fixture summary of module options.",
+   "options": [
+    "cookies",
+    "themeScript"
+   ],
+   "sections": {
+    "summary": "Fixture module options summary.",
+    "details": "Fixture details.",
+    "examples": null,
+    "pitfalls": null
+   },
+   "sources": [
+    {
+     "ref": "nuxt:dist/module.d.mts:1",
+     "url": null
+    }
+   ]
+  }
+ ]
+}

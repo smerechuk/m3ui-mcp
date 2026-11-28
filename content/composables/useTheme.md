@@ -1,0 +1,169 @@
+---
+name: useTheme
+kind: composable
+entry: "@m3ui-vue/m3ui-vue"
+nuxt: { autoImport: true, name: useM3Theme }
+ssr: caveats
+since: "0.1.0"
+related: [useColorPalette, createM3UI, themeInitScript, useThemeTokens, MIconButton, MSegmentedButton]
+keywords: [theme, dark mode, light mode, system theme, color scheme, toggle, cycle, prefers-color-scheme, tryb ciemny, tryb jasny, motyw, przełącznik motywu, ciemny motyw, tryb systemowy]
+sources:
+  - "pkg:src/composables/useTheme.ts"
+  - "pkg:src/composables/_storageKeys.ts"
+  - "pkg:src/composables/_ssrState.ts"
+  - "pkg:src/composables/_themeTransition.ts"
+  - "nuxt:dist/module.mjs"
+  - "nuxt:dist/runtime/plugin.js"
+  - "pkg:src/styles/theme.css"
+  - "pkg:src/__tests__/useTheme.test.ts"
+  - "pkg:src/__tests__/ssr.test.ts"
+  - "lib@9a05736:CHANGELOG.md"
+  - "docs@51b7fdc:src/pages/composables/useTheme.vue"
+  - "https://m3ui.dev/composables/usetheme.md"
+verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
+---
+
+## Summary
+
+Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'dark' | 'system'`, and the library applies it as the `dark` class on `<html>`; `cycle()` steps through the three values (source: pkg:src/composables/useTheme.ts:6; pkg:src/composables/useTheme.ts:26-36; pkg:src/composables/useTheme.ts:67-71).
+
+## Usage
+
+- Use it for the one control that lets the user pick the colour scheme (switch, segmented button, menu item). Palette and contrast are separate: see `useColorPalette`.
+- Dark mode is the `dark` class on `<html>`, and Tailwind's `dark:` variant is wired to it (`.dark` or any descendant of it) (source: pkg:src/styles/theme.css:5).
+- Read the token values for a canvas or chart with `useThemeTokens`, not by checking `theme`, because `system` resolves through the OS preference (inferred from source: pkg:src/composables/useTheme.ts:26-28).
+
+## Returns
+
+| Field | Meaning |
+|---|---|
+| `theme` | `Ref<'light' \| 'dark' \| 'system'>`. Assign to it to switch; the change is applied, stored and animated (source: pkg:src/composables/useTheme.ts:56-62) |
+| `cycle()` | `light` → `dark` → `system` → `light` (source: pkg:src/composables/useTheme.ts:67-71; pkg:src/__tests__/useTheme.test.ts:43-53) |
+
+## Lifecycle and SSR
+
+- The ref is module-level, so every caller shares one value. It is read from `localStorage` (key `m3-theme`, or `<storagePrefix>-m3-theme`), falling back to the cookie `createM3UI({ cookies })` keeps, then `'system'` (source: pkg:src/composables/useTheme.ts:14-22; pkg:src/composables/_storageKeys.ts:17-19).
+- In the browser the stored theme is applied as soon as the module loads, before any component mounts and without animation (source: pkg:src/composables/useTheme.ts:38-39).
+- Each `useTheme()` call registers a `watchEffect` that writes the value to `localStorage` and to the cookie (the cookie only when `cookies` is enabled), and applies it; later changes that flip light/dark go through the theme transition (source: pkg:src/composables/useTheme.ts:30-32; pkg:src/composables/useTheme.ts:56-62; pkg:src/composables/_ssrState.ts:75-80).
+- While `theme` is `system`, a `prefers-color-scheme` listener re-applies it on OS changes. The listener is added in `onMounted` and removed in `onUnmounted`, so call the composable from a component's `setup` (source: pkg:src/composables/useTheme.ts:50-65).
+- On the server nothing is read or applied: with no `initialState` the returned ref is the shared module ref (`'system'`); with `createM3UI({ initialState: { theme } })` the server returns that theme, and during hydration the first render uses it too, then switches to the live value once mounted (source: pkg:src/composables/useTheme.ts:10-15; pkg:src/composables/useTheme.ts:73-74; pkg:src/composables/_ssrState.ts:26-41; pkg:src/__tests__/ssr.test.ts:130-134).
+- In Nuxt, `themeInitScript` (module option `themeScript`, default on) puts the `dark` class on `<html>` before the first paint, so the page does not flash light (source: nuxt:dist/module.mjs:30; nuxt:dist/runtime/plugin.js:41-49).
+
+## Behavior
+
+- Changing `theme` to a value that flips light/dark runs the colour transition (250 ms). The first application and a switch that keeps the same result (`system` while the OS is already dark, for example) are applied without it (source: pkg:src/composables/useTheme.ts:30-36; pkg:src/composables/_themeTransition.ts:21-23).
+- With `prefers-reduced-motion: reduce` the transition is skipped and the class changes at once (source: pkg:src/composables/_themeTransition.ts:44-45).
+- `createM3UI({ storagePrefix })` makes the module re-read its stored value under the new key and re-apply it without animation (source: pkg:src/composables/useTheme.ts:41-47).
+- Blocked storage does not throw: reads and writes are wrapped in `try`/`catch` (source: pkg:src/composables/useTheme.ts:18; pkg:src/composables/useTheme.ts:59).
+
+## Examples
+
+### Minimal
+
+```vue
+<script setup lang="ts">
+import { MButton, useTheme } from '@m3ui-vue/m3ui-vue'
+
+const { theme, cycle } = useTheme()
+</script>
+
+<template>
+  <MButton variant="tonal" @click="cycle">Motyw: {{ theme }}</MButton>
+</template>
+```
+
+### Typical: three-way choice with a segmented button
+
+```vue
+<script setup lang="ts">
+import { MSegmentedButton, useTheme } from '@m3ui-vue/m3ui-vue'
+
+const { theme } = useTheme()
+
+const options: { value: 'light' | 'dark' | 'system'; label: string; icon: string }[] = [
+  { value: 'light', label: 'Jasny', icon: 'light_mode' },
+  { value: 'dark', label: 'Ciemny', icon: 'dark_mode' },
+  { value: 'system', label: 'System', icon: 'brightness_auto' },
+]
+</script>
+
+<template>
+  <MSegmentedButton v-model="theme" :options="options" />
+</template>
+```
+
+### Advanced: icon that follows the effective mode
+
+`theme` can be `system`, so the effective mode is read from the `dark` class the library maintains on `<html>` and tracked with a `MutationObserver` (this also follows OS changes while `system` is chosen). This is an app-level helper, not a library feature (inferred from source: pkg:src/composables/useTheme.ts:26-36).
+
+```vue
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { MIconButton, useTheme } from '@m3ui-vue/m3ui-vue'
+
+const { theme, cycle } = useTheme()
+const isDark = ref(false)
+let observer: MutationObserver | undefined
+
+onMounted(() => {
+  const root = document.documentElement
+  const sync = () => { isDark.value = root.classList.contains('dark') }
+  sync()
+  observer = new MutationObserver(sync)
+  observer.observe(root, { attributes: true, attributeFilter: ['class'] })
+})
+onBeforeUnmount(() => observer?.disconnect())
+
+const icon = computed(() => (theme.value === 'system' ? 'brightness_auto' : isDark.value ? 'dark_mode' : 'light_mode'))
+const label = computed(() => `Motyw: ${theme.value}${isDark.value ? ' (ciemny)' : ' (jasny)'}`)
+</script>
+
+<template>
+  <MIconButton :icon="icon" :label="label" @click="cycle" />
+</template>
+```
+
+### Nuxt
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const { theme, cycle } = useM3Theme()
+</script>
+
+<template>
+  <MButton variant="text" @click="cycle">Motyw: {{ theme }}</MButton>
+</template>
+```
+
+### Packio: theme switch in the manager panel header
+
+Packio is one Nuxt app (the worker UI and `/admin` share one code base, one plugin config and one `storagePrefix`), so one switch changes the theme for both. A separate `storagePrefix` only helps when different apps share an origin (see `createM3UI`; source: pkg:src/composables/_storageKeys.ts:9-11).
+
+```vue
+<script setup lang="ts">
+import { MIconButton, useTheme } from '@m3ui-vue/m3ui-vue'
+
+const { theme, cycle } = useTheme()
+</script>
+
+<template>
+  <MIconButton
+    :icon="theme === 'dark' ? 'dark_mode' : theme === 'light' ? 'light_mode' : 'brightness_auto'"
+    :label="`Motyw: ${theme}`"
+    @click="cycle"
+  />
+</template>
+```
+
+## Pitfalls
+
+- The value is global: two components that call `useTheme()` always agree, and a second call does not reset anything (source: pkg:src/composables/useTheme.ts:22).
+- `theme` is the user's choice, not the effective mode. Checking `theme.value === 'dark'` is wrong for a user on `system` with a dark OS (source: pkg:src/composables/useTheme.ts:26-28).
+- On the server `theme` is `'system'` unless `initialState.theme` is given (Nuxt does that when `cookies` is on, which is its default), so markup that depends on the exact value can mismatch if cookies are off (source: pkg:src/composables/useTheme.ts:15; nuxt:dist/module.mjs:28; nuxt:dist/runtime/plugin.js:29-34).
+- Calling `useTheme()` outside a component adds the `onMounted` and `onUnmounted` hooks with no active instance (inferred from source: pkg:src/composables/useTheme.ts:64-65).
+
+## Demo
+
+- Docs page: https://m3ui.dev/composables/usetheme.md
+- Source: docs@51b7fdc:src/pages/composables/useTheme.vue

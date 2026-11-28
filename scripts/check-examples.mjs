@@ -1,0 +1,797 @@
+#!/usr/bin/env node
+// check-examples.mjs: waliduje wszystkie bloki kodu ```vue i ```ts z content/**/*.md:
+//   1. Ekstrakcja bloków (pomija bloki oznaczone jako pseudo-kod)
+//   2. Parsowanie @vue/compiler-sfc + checkTemplate (src/tools/check-template.ts)
+//   3. Generacja plików tymczasowych w .cache/examples-tmp/ + typecheck (vue-tsc / tsc) ze stubem Nuxt
+//   4. Renderowanie SSR (renderToString + createM3UI) >= 25 przykładów komponentów i przepisów bez błędów i ostrzeżeń Vue
+//
+// Użycie: node scripts/check-examples.mjs [--json] [--quiet]
+
+import fs from 'node:fs'
+import path from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { pathToFileURL } from 'node:url'
+import { parse as parseSfc, compileScript, compileTemplate } from '@vue/compiler-sfc'
+import ts from 'typescript'
+import { createSSRApp } from 'vue'
+import { renderToString } from 'vue/server-renderer'
+import { createM3UI } from '@m3ui-vue/m3ui-vue'
+import {
+  walk, readText, parseContentFile, CONTENT_DIRS, TOOL_ROOT, cmp,
+} from './build-index.mjs'
+import { Store } from '../src/data.ts'
+import { SearchEngine } from '../src/search.ts'
+import { checkTemplate } from '../src/tools/check-template.ts'
+
+const PSEUDO_RE = /(?:^|\n)\s*(?:<!--\s*pseudo\b|\/\/\s*pseudo\b)|(^|\s)pseudo(?:-?code)?(\s|$)/i
+
+// ─── 1. Ekstrakcja bloków kodu z content/**/*.md ──────────────────────────────────────────────────
+
+function scanMarkdownFenceBlocks(text, file) {
+  const out = []
+  const lines = text.split('\n')
+  let block = null
+  lines.forEach((line, i) => {
+    if (block) {
+      if (line.trim().startsWith(block.fence) && line.trim().replace(/[`~]/g, '') === '') {
+        out.push({
+          file,
+          lang: block.lang,
+          info: block.info,
+          nuxt: block.lang === 'vue' && block.lines.length > 0 && block.lines[0].trim() === '<!-- nuxt -->',
+          code: block.lines.join('\n'),
+          line: block.line,
+          codeLine: block.line + 1,
+          section: null,
+        })
+        block = null
+      } else {
+        block.lines.push(line)
+      }
+      return
+    }
+    const m = line.match(/^\s*(`{3,}|~{3,})\s*([\w-]*)(.*)$/)
+    if (m) block = { fence: m[1], lang: m[2] || 'text', info: (m[3] || '').trim(), lines: [], line: i + 1 }
+  })
+  return out
+}
+
+export function extractExampleBlocks(contentDir = path.join(TOOL_ROOT, 'content')) {
+  const blocks = []
+  const skippedPseudo = []
+  const seenFiles = new Set()
+
+  for (const [dir, kind] of CONTENT_DIRS) {
+    for (const rel of walk(path.join(contentDir, dir), (f) => f.endsWith('.md'))) {
+      const file = `${dir}/${rel}`
+      seenFiles.add(file)
+      const parsed = parseContentFile(readText(path.join(contentDir, file)), kind, file)
+      for (const b of parsed.allCode) {
+        if (b.lang !== 'vue' && b.lang !== 'ts') continue
+        if (PSEUDO_RE.test(b.code)) {
+          skippedPseudo.push({ file, line: b.codeLine, lang: b.lang })
+          continue
+        }
+        blocks.push({
+          file,
+          kind,
+          lang: b.lang,
+          nuxt: b.nuxt,
+          code: b.code,
+          line: b.line,
+          codeLine: b.codeLine,
+          section: b.section ?? null,
+        })
+      }
+    }
+  }
+
+  // Ewentualne pliki .md bezpośrednio w content/ (np. gaps.md, conflicts.md)
+  for (const rel of walk(contentDir, (f) => f.endsWith('.md') && !f.includes('/'))) {
+    if (seenFiles.has(rel)) continue
+    const text = readText(path.join(contentDir, rel))
+    for (const b of scanMarkdownFenceBlocks(text, rel)) {
+      if (b.lang !== 'vue' && b.lang !== 'ts') continue
+      if (PSEUDO_RE.test(`${b.info}\n${b.code}`)) {
+        skippedPseudo.push({ file: rel, line: b.codeLine, lang: b.lang })
+        continue
+      }
+      blocks.push({ ...b, kind: 'doc' })
+    }
+  }
+
+  const vueBlocks = blocks.filter((b) => b.lang === 'vue')
+  const tsBlocks = blocks.filter((b) => b.lang === 'ts')
+  return {
+    blocks,
+    vueBlocks,
+    tsBlocks,
+    totalBlocks: blocks.length,
+    skippedPseudo,
+  }
+}
+
+// ─── 2. Sprawdzenie @vue/compiler-sfc + checkTemplate ─────────────────────────────────────────────
+
+export function checkVueTemplates(vueBlocks, {
+  dataDir = path.join(TOOL_ROOT, 'data'),
+  cacheDir = path.join(TOOL_ROOT, '.cache'),
+} = {}) {
+  const store = new Store({ dataDir, cacheDir })
+  const engine = new SearchEngine(store)
+  const ctx = { store, engine }
+
+  const sfcErrors = []
+  const errors = []
+  const warnings = []
+
+  for (const b of vueBlocks) {
+    const parsed = parseSfc(b.code, { filename: `${b.file}:L${b.codeLine}.vue` })
+    for (const err of parsed.errors) {
+      sfcErrors.push({
+        file: b.file,
+        line: b.codeLine + (err.loc?.start?.line ?? 1) - 1,
+        code: 'sfc-parse',
+        message: String(err.message).split('\n')[0],
+      })
+    }
+
+    const res = checkTemplate(b.code, ctx, b.nuxt ? 'nuxt' : 'auto')
+    for (const iss of res.issues) {
+      const entry = {
+        file: b.file,
+        line: b.codeLine + iss.line - 1,
+        code: iss.code,
+        tag: iss.tag,
+        message: iss.message,
+      }
+      if (iss.severity === 'error') errors.push(entry)
+      else if (iss.severity === 'warning') warnings.push(entry)
+    }
+  }
+
+  return {
+    checked: vueBlocks.length,
+    sfcErrors,
+    errors,
+    warnings,
+  }
+}
+
+// ─── 3. Generacja .cache/examples-tmp/ + typecheck (vue-tsc / tsc) ─────────────────────────────────
+
+function namedFileHint(block) {
+  const first = block.code.split('\n')[0]?.trim() ?? ''
+  if (block.lang === 'vue') {
+    const m = first.match(/^<!--\s*([\w./-]+\.vue)\s*-->$/)
+    return m ? m[1] : null
+  }
+  const m = first.match(/^\/\/\s*([\w./-]+\.ts)(?:[:\s].*)?$/)
+  return m ? m[1] : null
+}
+
+function isNuxtTsBlock(block) {
+  if (/^\s*m3ui:\s*\{/.test(block.code)) return true
+  if (/defineNuxtConfig|defineNuxtPlugin|defineEventHandler|getCookie|setCookie|useM3[A-Z]|useCookie|useState|useFetch|useAsyncData|shallowRef|onScopeDispose/.test(block.code)) {
+    return true
+  }
+  const hint = namedFileHint(block)
+  if (hint && /^(app|server|plugins|tests\/app)\//.test(hint)) return true
+  return false
+}
+
+function buildNuxtEnvDts(api) {
+  const compEntries = api.components
+    .map((c) => `    ${c.name}: typeof import('${c.import}')['${c.name}']`)
+    .join('\n')
+  const compGlobals = api.components
+    .map((c) => `  const ${c.name}: typeof import('${c.import}')['${c.name}']`)
+    .join('\n')
+  const useDecls = api.values
+    .filter((v) => /^use[A-Z]/.test(v.name))
+    .map((v) => `  const useM3${v.name.slice(3)}: typeof import('${v.import}')['${v.name}']`)
+    .join('\n')
+
+  return `export {}
+declare module 'vue' {
+  export interface GlobalComponents {
+${compEntries}
+  }
+  export interface ComponentCustomProperties {
+    navigateTo: (to: any, opts?: any) => Promise<any>
+    reloadNuxtApp: (opts?: any) => void
+    countLabel: (count: number, forms: readonly [string, string, string]) => string
+  }
+}
+declare global {
+  const ref: typeof import('vue')['ref']
+  const shallowRef: typeof import('vue')['shallowRef']
+  const computed: typeof import('vue')['computed']
+  const reactive: typeof import('vue')['reactive']
+  const readonly: typeof import('vue')['readonly']
+  const watch: typeof import('vue')['watch']
+  const watchEffect: typeof import('vue')['watchEffect']
+  const onMounted: typeof import('vue')['onMounted']
+  const onUnmounted: typeof import('vue')['onUnmounted']
+  const onBeforeMount: typeof import('vue')['onBeforeMount']
+  const onBeforeUnmount: typeof import('vue')['onBeforeUnmount']
+  const onScopeDispose: typeof import('vue')['onScopeDispose']
+  const nextTick: typeof import('vue')['nextTick']
+  const toRef: typeof import('vue')['toRef']
+  const toRefs: typeof import('vue')['toRefs']
+  const unref: typeof import('vue')['unref']
+  const isRef: typeof import('vue')['isRef']
+  const useTemplateRef: typeof import('vue')['useTemplateRef']
+  const useId: typeof import('vue')['useId']
+  const useSlots: typeof import('vue')['useSlots']
+  const useAttrs: typeof import('vue')['useAttrs']
+  const markRaw: typeof import('vue')['markRaw']
+  type Ref<T = any> = import('vue').Ref<T>
+  type ComputedRef<T = any> = import('vue').ComputedRef<T>
+  function definePageMeta(meta: Record<string, any>): void
+  function defineNuxtConfig(config: Record<string, any>): any
+  function defineNuxtPlugin(fn: (...args: any[]) => any): any
+  function defineEventHandler(fn: (event: any) => any): any
+  function getCookie(event: any, name: string): string | undefined
+  function setCookie(event: any, name: string, value: string, opts?: any): void
+  function $fetch<T = any>(url: string, opts?: any): Promise<T>
+  function navigateTo(to: any, opts?: any): Promise<any>
+  function reloadNuxtApp(opts?: any): void
+  function useRouter(): {
+    push: (to: any) => Promise<any>
+    replace: (to: any) => Promise<any>
+    back: () => void
+    currentRoute: import('vue').Ref<any>
+    beforeEach: (guard: any) => () => void
+    afterEach: (hook: any) => () => void
+    onError: (handler: any) => () => void
+  }
+  function useRoute(): {
+    params: Record<string, any>
+    query: Record<string, any>
+    path: string
+    fullPath: string
+    meta: Record<string, any>
+  }
+  function useState<T>(key: string, init?: () => T): import('vue').Ref<T>
+  function useCookie<T = string | null>(name: string, opts?: any): import('vue').Ref<T>
+  function useFetch<T = any>(url: any, opts: { default: () => T; [k: string]: any }): {
+    data: import('vue').Ref<T>
+    pending: import('vue').Ref<boolean>
+    status: import('vue').Ref<'idle' | 'pending' | 'success' | 'error'>
+    error: import('vue').Ref<any>
+    refresh: () => Promise<void>
+  }
+  function useFetch<T = any>(url: any, opts?: Record<string, any>): {
+    data: import('vue').Ref<T | null>
+    pending: import('vue').Ref<boolean>
+    status: import('vue').Ref<'idle' | 'pending' | 'success' | 'error'>
+    error: import('vue').Ref<any>
+    refresh: () => Promise<void>
+  }
+  function useAsyncData<T = any>(key: string, fn: () => Promise<T>, opts: { default: () => T; [k: string]: any }): {
+    data: import('vue').Ref<T>
+    pending: import('vue').Ref<boolean>
+    status: import('vue').Ref<'idle' | 'pending' | 'success' | 'error'>
+    error: import('vue').Ref<any>
+    refresh: () => Promise<void>
+  }
+  function useAsyncData<T = any>(key: string, fn: () => Promise<T>, opts?: Record<string, any>): {
+    data: import('vue').Ref<T | null>
+    pending: import('vue').Ref<boolean>
+    status: import('vue').Ref<'idle' | 'pending' | 'success' | 'error'>
+    error: import('vue').Ref<any>
+    refresh: () => Promise<void>
+  }
+  function useRuntimeConfig(): Record<string, any>
+  function useNuxtApp(): Record<string, any>
+  function useHead(input: any): void
+  function useSeoMeta(input: any): void
+  // Lokalne composables / helpery Packio i przepisów
+  function useConfirm(): {
+    pending: import('vue').ShallowRef<{ title: string; message: string; confirmLabel?: string; cancelLabel?: string; danger?: boolean; resolve: (ok: boolean) => void } | null>
+    ask: (opts: { title: string; message: string; confirmLabel?: string; cancelLabel?: string; danger?: boolean }) => Promise<boolean>
+    settle: (confirmed: boolean) => void
+  }
+  function useMySettings(): {
+    settings: import('vue').ComputedRef<{ vibrate: boolean; sound: boolean; keepAwake: boolean; startScreen: 'work' | 'baskets' }>
+    set: <K extends 'vibrate' | 'sound' | 'keepAwake' | 'startScreen'>(key: K, value: { vibrate: boolean; sound: boolean; keepAwake: boolean; startScreen: 'work' | 'baskets' }[K]) => void
+  }
+  function useUndoable(): {
+    run: (opts: { message: string; apply: () => void; revert: () => void; commit: () => Promise<void> }) => void
+  }
+  function useWarehouseData(): {
+    orders: import('vue').Ref<Array<{ id: string; number: string; [k: string]: any }>>
+  }
+  function countLabel(count: number, forms: readonly [string, string, string]): string
+  const m3uiPl: Record<string, string>
+${compGlobals}
+${useDecls}
+}
+`
+}
+
+const PEER_STUBS_DTS = `// Stuby modułów opcjonalnych (peerDependencies) i zasobów Vite nieobecnych w tools/m3ui-mcp
+declare module '*.css' {}
+declare module '*?inline' {
+  const src: string
+  export default src
+}
+declare module '*?url' {
+  const src: string
+  export default src
+}
+declare module '*?worker&url' {
+  const src: string
+  export default src
+}
+declare module '@tailwindcss/vite' {
+  export default function tailwindcss(): any
+}
+declare module 'maplibre-gl' {
+  export type LngLatLike = [number, number] | { lng: number; lat: number } | { lon: number; lat: number }
+  export type GeoJSONSourceSpecification = {
+    type: 'geojson'
+    data: any
+    cluster?: boolean
+    clusterRadius?: number
+    promoteId?: string
+    tolerance?: number
+  }
+  export type BackgroundLayerSpecification = { id: string; type: 'background'; [k: string]: any }
+  export type LayerSpecification = {
+    id: string
+    type: string
+    source?: string
+    filter?: any
+    paint?: Record<string, any>
+    layout?: Record<string, any>
+    metadata?: Record<string, any>
+    [k: string]: any
+  }
+  export type StyleSpecification = {
+    version: 8
+    name?: string
+    metadata?: Record<string, any>
+    sources: Record<string, any>
+    layers: LayerSpecification[]
+    [k: string]: any
+  }
+  export type MapLayerMouseEvent = { features?: any[]; lngLat: { lng: number; lat: number }; [k: string]: any }
+  export class NavigationControl { constructor(opts?: any) }
+  export class ScaleControl { constructor(opts?: any) }
+  export class GeolocateControl { constructor(opts?: any) }
+  export class FullscreenControl { constructor(opts?: any) }
+  export class AttributionControl { constructor(opts?: any) }
+  export class Map { constructor(opts?: any); [k: string]: any }
+  export class Marker { constructor(opts?: any); [k: string]: any }
+  export class Popup { constructor(opts?: any); [k: string]: any }
+  export function setRTLTextPlugin(...args: any[]): void
+}
+declare module '@vueuse/core' {
+  export function useMediaQuery(query: string): import('vue').Ref<boolean>
+  export function useMediaQuery(query: import('vue').MaybeRefOrGetter<string>): import('vue').Ref<boolean>
+}
+declare module 'vue-router' {
+  export function useRouter(): {
+    push: (to: any) => Promise<any>
+    replace: (to: any) => Promise<any>
+    back: () => void
+    currentRoute: import('vue').Ref<any>
+    beforeEach: (guard: any) => () => void
+    afterEach: (hook: any) => () => void
+    onError: (handler: any) => () => void
+  }
+  export function useRoute(): {
+    params: Record<string, any>
+    query: Record<string, any>
+    path: string
+    fullPath: string
+    meta: Record<string, any>
+  }
+}
+`
+
+function runChecker(bin, cfgPath, tmpDir, metaByRel) {
+  let rawOut = ''
+  let ok = true
+  try {
+    rawOut = execFileSync(bin, ['-p', cfgPath], { encoding: 'utf8', stdio: 'pipe', maxBuffer: 16 * 1024 * 1024 })
+  } catch (err) {
+    ok = false
+    rawOut = `${err.stdout ?? ''}\n${err.stderr ?? ''}`
+  }
+
+  const diagnostics = []
+  for (const line of rawOut.split('\n')) {
+    const m = line.match(/^(.+?)\((\d+),(\d+)\):\s+error\s+(TS\d+):\s+(.+)$/)
+    if (!m) continue
+    const absOrRel = path.isAbsolute(m[1]) ? m[1] : path.resolve(m[1])
+    const rel = path.relative(tmpDir, absOrRel).split(path.sep).join('/')
+    const info = metaByRel.get(rel)
+    diagnostics.push({
+      tmpFile: rel,
+      file: info?.file ?? rel,
+      line: info ? info.line + Number(m[2]) - 1 - (info.lineShift ?? 0) : Number(m[2]),
+      column: Number(m[3]),
+      code: m[4],
+      message: m[5],
+    })
+  }
+  if (!ok && diagnostics.length === 0 && rawOut.trim()) {
+    diagnostics.push({ tmpFile: path.basename(cfgPath), file: path.basename(cfgPath), line: 1, column: 1, code: 'TSC', message: rawOut.trim().split('\n')[0] })
+  }
+  return diagnostics
+}
+
+export function typecheckExamples(blocks, {
+  tmpDir = path.join(TOOL_ROOT, '.cache', 'examples-tmp'),
+  pkgDir = path.join(TOOL_ROOT, 'node_modules', '@m3ui-vue', 'm3ui-vue'),
+} = {}) {
+  fs.rmSync(tmpDir, { recursive: true, force: true })
+  fs.mkdirSync(path.join(tmpDir, 'vue'), { recursive: true })
+  fs.mkdirSync(path.join(tmpDir, 'nuxt'), { recursive: true })
+  fs.mkdirSync(path.join(tmpDir, 'ts-plain'), { recursive: true })
+  fs.mkdirSync(path.join(tmpDir, 'ts-nuxt'), { recursive: true })
+
+  const api = JSON.parse(fs.readFileSync(path.join(pkgDir, 'dist', 'api.json'), 'utf8'))
+  fs.writeFileSync(path.join(tmpDir, 'nuxt', 'env.d.ts'), buildNuxtEnvDts(api))
+  fs.writeFileSync(path.join(tmpDir, 'peers.d.ts'), PEER_STUBS_DTS)
+
+  // Szybkie wycinki pomocnicze ./App.vue w przykładach main.ts
+  const appStubDts = `declare module '*/App.vue' {
+  import type { DefineComponent } from 'vue'
+  const comp: DefineComponent<{}, {}, any>
+  export default comp
+}
+`
+  fs.writeFileSync(path.join(tmpDir, 'app-stub.d.ts'), appStubDts)
+
+  const metaByRel = new Map()
+  const bySourceFile = new Map()
+  for (const b of blocks) {
+    if (!bySourceFile.has(b.file)) bySourceFile.set(b.file, [])
+    bySourceFile.get(b.file).push(b)
+  }
+
+  let idx = 0
+  for (const [sourceFile, fileBlocks] of bySourceFile) {
+    const slug = sourceFile.replace(/[^\w.-]/g, '_')
+    // Zbierz nazwane pliki pomocnicze w ramach tego samego dokumentu (np. <!-- FloorCount.vue -->, // player.ts, // app/locales/pl.ts)
+    const siblingVue = fileBlocks.filter((b) => b.lang === 'vue' && namedFileHint(b))
+    const siblingTs = fileBlocks.filter((b) => b.lang === 'ts' && namedFileHint(b))
+
+    for (let i = 0; i < fileBlocks.length; i++) {
+      const b = fileBlocks[i]
+      idx++
+      const baseName = `block_${idx}_L${b.codeLine}`
+      if (b.lang === 'vue') {
+        const sub = b.nuxt ? 'nuxt' : 'vue'
+        const dirRel = `${sub}/${slug}`
+        const dirAbs = path.join(tmpDir, dirRel)
+        fs.mkdirSync(dirAbs, { recursive: true })
+
+        // Udostępnij nazwane komponenty sąsiednie w tym samym folderze (np. ./FloorCount.vue)
+        for (const sib of siblingVue) {
+          const hint = namedFileHint(sib)
+          if (!hint) continue
+          const sibAbs = path.join(dirAbs, hint)
+          fs.mkdirSync(path.dirname(sibAbs), { recursive: true })
+          fs.writeFileSync(sibAbs, `${sib.code}\n`)
+        }
+        for (const sib of siblingTs) {
+          const hint = namedFileHint(sib)
+          if (!hint) continue
+          const sibAbs = path.join(dirAbs, hint)
+          fs.mkdirSync(path.dirname(sibAbs), { recursive: true })
+          fs.writeFileSync(sibAbs, `${sib.code}\n`)
+        }
+        // Jeśli blok importuje lokalny komponent `./Foo.vue`, którego nie nazwano w komentarzu,
+        // użyj poprzedzającego bloku Vue z tego samego dokumentu.
+        for (const m of b.code.matchAll(/import\s+\w+\s+from\s+['"]\.\/([\w-]+\.vue)['"]/g)) {
+          const targetName = m[1]
+          const targetAbs = path.join(dirAbs, targetName)
+          if (!fs.existsSync(targetAbs)) {
+            const prevVue = fileBlocks.slice(0, i).reverse().find((p) => p.lang === 'vue')
+            if (prevVue) fs.writeFileSync(targetAbs, `${prevVue.code}\n`)
+          }
+        }
+
+        const hint = namedFileHint(b)
+        const fileName = hint && !hint.includes('/') ? hint : `${baseName}.vue`
+        const rel = `${dirRel}/${fileName}`
+        const abs = path.join(tmpDir, rel)
+        fs.writeFileSync(abs, `${b.code}\n`)
+        metaByRel.set(rel, { file: b.file, line: b.codeLine, nuxt: b.nuxt })
+      } else if (b.lang === 'ts') {
+        const nuxtTs = isNuxtTsBlock(b)
+        const sub = nuxtTs ? 'ts-nuxt' : 'ts-plain'
+        const dirRel = `${sub}/${slug}`
+        const dirAbs = path.join(tmpDir, dirRel)
+        fs.mkdirSync(dirAbs, { recursive: true })
+
+        for (const sib of siblingTs) {
+          const hint = namedFileHint(sib)
+          if (!hint || isNuxtTsBlock(sib) !== nuxtTs) continue
+          const sibAbs = path.join(dirAbs, hint)
+          fs.mkdirSync(path.dirname(sibAbs), { recursive: true })
+          fs.writeFileSync(sibAbs, `${sib.code}\n`)
+        }
+        // Dla testów używających ../../app/locales/pl i main.ts z ./locales/pl w recipes/polish-locale.md:
+        if (!nuxtTs) {
+          const plSib = siblingTs.find((s) => namedFileHint(s) === 'app/locales/pl.ts')
+          if (plSib) {
+            for (const alias of ['app/locales/pl.ts', 'locales/pl.ts']) {
+              const aliasAbs = path.join(dirAbs, alias)
+              fs.mkdirSync(path.dirname(aliasAbs), { recursive: true })
+              fs.writeFileSync(aliasAbs, `${plSib.code}\n`)
+            }
+          }
+        }
+
+        let code = b.code
+        let lineShift = 0
+        // Wycinek właściwości konfiguracji nuxt.config.ts (`m3ui: { ... }`) w nuxt/module-options.md
+        if (/^\s*m3ui:\s*\{/.test(code)) {
+          code = `const _nuxtConfigExcerpt = {\n${code}\n}`
+          lineShift = 1
+        }
+        // 3-wierszowy wycinek ilustracyjny w foundations/dark-mode-and-contrast.md (## In M3UI)
+        if (b.file === 'foundations/dark-mode-and-contrast.md' && !/\bimport\b/.test(code)) {
+          code = `import { useTheme, useColorPalette } from '@m3ui-vue/m3ui-vue'\n${code}`
+          lineShift = 1
+        }
+
+        const hint = namedFileHint(b)
+        const rel = hint && !hint.endsWith('.config.ts') && !hint.startsWith('main')
+          ? `${dirRel}/${hint}`
+          : `${dirRel}/${baseName}.ts`
+        const abs = path.join(tmpDir, rel)
+        fs.mkdirSync(path.dirname(abs), { recursive: true })
+        fs.writeFileSync(abs, `${code}\n`)
+        metaByRel.set(rel, { file: b.file, line: b.codeLine, lineShift, nuxt: nuxtTs })
+      }
+    }
+  }
+
+  const baseCompilerOpts = {
+    target: 'es2024',
+    module: 'esnext',
+    moduleResolution: 'bundler',
+    strict: true,
+    noEmit: true,
+    skipLibCheck: true,
+    jsx: 'preserve',
+    moduleDetection: 'force',
+    lib: ['es2024', 'dom', 'dom.iterable'],
+    types: ['node'],
+    paths: {
+      vue: ['../../node_modules/vue'],
+      'vue/*': ['../../node_modules/vue/*'],
+      '@vue/reactivity': ['../../node_modules/@vue/reactivity'],
+    },
+  }
+
+  const cfgs = [
+    {
+      name: 'tsconfig.vue.json',
+      bin: path.join(TOOL_ROOT, 'node_modules', '.bin', 'vue-tsc'),
+      data: { compilerOptions: baseCompilerOpts, include: ['vue/**/*.vue', 'peers.d.ts'] },
+    },
+    {
+      name: 'tsconfig.nuxt.json',
+      bin: path.join(TOOL_ROOT, 'node_modules', '.bin', 'vue-tsc'),
+      data: { compilerOptions: baseCompilerOpts, include: ['nuxt/**/*.vue', 'nuxt/env.d.ts', 'peers.d.ts'] },
+    },
+    {
+      name: 'tsconfig.ts-plain.json',
+      bin: path.join(TOOL_ROOT, 'node_modules', '.bin', 'tsc'),
+      data: { compilerOptions: baseCompilerOpts, include: ['ts-plain/**/*.ts', 'peers.d.ts', 'app-stub.d.ts'] },
+    },
+    {
+      name: 'tsconfig.ts-nuxt.json',
+      bin: path.join(TOOL_ROOT, 'node_modules', '.bin', 'tsc'),
+      data: { compilerOptions: baseCompilerOpts, include: ['ts-nuxt/**/*.ts', 'nuxt/env.d.ts', 'peers.d.ts', 'app-stub.d.ts'] },
+    },
+  ]
+
+  const diagnostics = []
+  for (const cfg of cfgs) {
+    const cfgPath = path.join(tmpDir, cfg.name)
+    fs.writeFileSync(cfgPath, `${JSON.stringify(cfg.data, null, 2)}\n`)
+    diagnostics.push(...runChecker(cfg.bin, cfgPath, tmpDir, metaByRel))
+  }
+
+  diagnostics.sort((a, b) => cmp(a.file, b.file) || a.line - b.line || cmp(a.code, b.code))
+  return {
+    generatedFiles: metaByRel.size,
+    tmpDir,
+    diagnostics,
+  }
+}
+
+// ─── 4. Renderowanie SSR (renderToString + createM3UI) ───────────────────────────────────────────
+
+const SSR_COMPONENT_CANDIDATES = [
+  'components/MAlert.md',
+  'components/MAvatar.md',
+  'components/MBadge.md',
+  'components/MButton.md',
+  'components/MButtonGroup.md',
+  'components/MCard.md',
+  'components/MCheckbox.md',
+  'components/MChip.md',
+  'components/MCircleProgressBar.md',
+  'components/MDataTable.md',
+  'components/MDivider.md',
+  'components/MEmptyState.md',
+  'components/MExpansionPanel.md',
+  'components/MFab.md',
+  'components/MIcon.md',
+  'components/MIconButton.md',
+  'components/MList.md',
+  'components/MLoadingIndicator.md',
+  'components/MPagination.md',
+  'components/MProgressBar.md',
+  'components/MRadio.md',
+  'components/MSearchField.md',
+  'components/MSegmentedButton.md',
+  'components/MSelect.md',
+  'components/MSkeleton.md',
+  'components/MSlider.md',
+  'components/MSpinner.md',
+  'components/MStatCard.md',
+  'components/MSwitch.md',
+  'components/MTabs.md',
+  'components/MText.md',
+  'components/MTextField.md',
+  'components/MTimeline.md',
+  'components/MToolbar.md',
+]
+
+export async function ssrRenderExamples(blocks, {
+  tmpDir = path.join(TOOL_ROOT, '.cache', 'examples-tmp'),
+} = {}) {
+  const ssrDir = path.join(tmpDir, 'ssr')
+  fs.rmSync(ssrDir, { recursive: true, force: true })
+  fs.mkdirSync(ssrDir, { recursive: true })
+
+  const candidateSet = new Set(SSR_COMPONENT_CANDIDATES)
+  const byFile = new Map()
+  for (const b of blocks) {
+    if (b.lang !== 'vue' || b.nuxt) continue
+    if (!candidateSet.has(b.file) && !b.file.startsWith('recipes/')) continue
+    if (/defineProps|defineModel|@vueuse|maplibre|pdfjs|xterm|codemirror|tiptap|chart\.js|vue-chartjs|jsbarcode|qrcode-generator|\.\//.test(b.code)) continue
+    if (!byFile.has(b.file)) byFile.set(b.file, b)
+  }
+
+  const results = []
+  const errors = []
+  const selected = [...byFile.values()].sort((a, b) => cmp(a.file, b.file))
+
+  for (const b of selected) {
+    const id = b.file.replace(/[^\w]/g, '_')
+    try {
+      const { descriptor } = parseSfc(b.code, { filename: `${id}.vue` })
+      if (!descriptor.template) throw new Error('missing <template>')
+      const script = descriptor.script || descriptor.scriptSetup
+        ? compileScript(descriptor, { id, inlineTemplate: false })
+        : { content: 'export default {}', bindings: {} }
+      const tpl = compileTemplate({
+        source: descriptor.template.content,
+        filename: `${id}.vue`,
+        id,
+        ssr: true,
+        ssrCssVars: descriptor.cssVars,
+        compilerOptions: { bindingMetadata: script.bindings },
+      })
+      if (tpl.errors.length) {
+        throw new Error(tpl.errors.map((e) => (typeof e === 'string' ? e : e.message)).join('; '))
+      }
+      const combined = [
+        script.content.replace(/export default\s+/, 'const __sfc__ = '),
+        tpl.code.replace(/export function ssrRender/, 'function ssrRender'),
+        '__sfc__.ssrRender = ssrRender;',
+        'export default __sfc__;',
+      ].join('\n')
+      const js = ts.transpileModule(combined, {
+        compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
+      }).outputText
+      const out = path.join(ssrDir, `${id}.mjs`)
+      fs.writeFileSync(out, js)
+
+      const mod = await import(`${pathToFileURL(out).href}?t=${Date.now()}`)
+      const app = createSSRApp(mod.default)
+      const warnings = []
+      app.config.warnHandler = (msg, _inst, trace) => {
+        warnings.push(`${msg}${trace ? ` (${trace.trim()})` : ''}`)
+      }
+      app.use(createM3UI())
+      const html = await renderToString(app)
+      if (!html || !html.trim()) throw new Error('empty SSR output')
+      if (warnings.length) {
+        errors.push({ file: b.file, line: b.codeLine, warnings })
+      }
+      results.push({ file: b.file, line: b.codeLine, htmlBytes: html.length, warnings })
+    } catch (err) {
+      errors.push({ file: b.file, line: b.codeLine, error: err instanceof Error ? err.message : String(err) })
+      results.push({ file: b.file, line: b.codeLine, htmlBytes: 0, warnings: [], error: err instanceof Error ? err.message : String(err) })
+    }
+  }
+
+  return {
+    renderedCount: results.filter((r) => !r.error && r.warnings.length === 0).length,
+    totalAttempted: selected.length,
+    errors,
+    results,
+  }
+}
+
+// ─── 5. Pełny przebieg i CLI ──────────────────────────────────────────────────────────────────────
+
+export async function runExamplesCheck(options = {}) {
+  const contentDir = options.contentDir ?? path.join(TOOL_ROOT, 'content')
+  const dataDir = options.dataDir ?? path.join(TOOL_ROOT, 'data')
+  const cacheDir = options.cacheDir ?? path.join(TOOL_ROOT, '.cache')
+  const tmpDir = options.tmpDir ?? path.join(cacheDir, 'examples-tmp')
+
+  const extracted = extractExampleBlocks(contentDir)
+  const templates = checkVueTemplates(extracted.vueBlocks, { dataDir, cacheDir })
+  const typecheck = typecheckExamples(extracted.blocks, { tmpDir })
+  const ssr = await ssrRenderExamples(extracted.blocks, { tmpDir })
+
+  const checkTemplateErrors = templates.sfcErrors.length + templates.errors.length
+  const typecheckErrors = typecheck.diagnostics.length
+  const ssrErrors = ssr.errors.length
+  const ok = checkTemplateErrors === 0 && typecheckErrors === 0 && ssrErrors === 0 && ssr.renderedCount >= 25
+
+  return {
+    ok,
+    totalBlocks: extracted.totalBlocks,
+    vueBlocks: extracted.vueBlocks.length,
+    tsBlocks: extracted.tsBlocks.length,
+    skippedPseudo: extracted.skippedPseudo.length,
+    checkTemplateErrors,
+    checkTemplateWarnings: templates.warnings.length,
+    typecheckErrors,
+    ssrRenderedCount: ssr.renderedCount,
+    ssrErrors,
+    templates,
+    typecheck,
+    ssr,
+  }
+}
+
+function formatHuman(res, { quiet = false } = {}) {
+  const lines = [
+    `check-examples: ${res.ok ? 'PASS' : 'FAIL'}`,
+    `  blocks       ${res.totalBlocks} (vue: ${res.vueBlocks}, ts: ${res.tsBlocks}, skipped pseudo: ${res.skippedPseudo})`,
+    `  templates    ${res.checkTemplateErrors} errors (${res.checkTemplateWarnings} warnings)`,
+    `  typecheck    ${res.typecheckErrors} errors (${res.typecheck.generatedFiles} temp files in .cache/examples-tmp/)`,
+    `  ssr          ${res.ssrRenderedCount}/${res.ssr.totalAttempted} rendered without warnings (${res.ssrErrors} errors)`,
+  ]
+  if (!quiet) {
+    for (const e of res.templates.sfcErrors) lines.push(`  [sfc] ${e.file}:${e.line} ${e.message}`)
+    for (const e of res.templates.errors) lines.push(`  [template] ${e.file}:${e.line} [${e.code}] ${e.message}`)
+    for (const d of res.typecheck.diagnostics) lines.push(`  [tsc] ${d.file}:${d.line}:${d.column} ${d.code}: ${d.message}`)
+    for (const e of res.ssr.errors) lines.push(`  [ssr] ${e.file}:${e.line} ${e.error ?? e.warnings.join('; ')}`)
+  }
+  return lines.join('\n')
+}
+
+async function main() {
+  const args = process.argv.slice(2)
+  const json = args.includes('--json')
+  const quiet = args.includes('--quiet')
+  const res = await runExamplesCheck()
+  if (json) process.stdout.write(`${JSON.stringify(res, null, 1)}\n`)
+  else console.log(formatHuman(res, { quiet }))
+  return res.ok ? 0 : 1
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().then(
+    (code) => { process.exitCode = code },
+    (err) => { console.error(`check-examples: ${err?.stack ?? err}`); process.exitCode = 2 },
+  )
+}

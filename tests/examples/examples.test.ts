@@ -1,0 +1,42 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { describe, expect, it } from 'vitest'
+// @ts-expect-error scripts/check-examples.mjs is an ESM JS script without .d.ts
+import { extractExampleBlocks, checkVueTemplates, typecheckExamples, ssrRenderExamples } from '../../scripts/check-examples.mjs'
+import { TOOL_ROOT } from '../../src/data.ts'
+
+describe('C3: weryfikacja przykładów z content/**/*.md', () => {
+  const extracted = extractExampleBlocks(path.join(TOOL_ROOT, 'content'))
+
+  it('wyciąga wszystkie bloki vue i ts z content/**/*.md', () => {
+    expect(extracted.vueBlocks.length).toBeGreaterThan(1000)
+    expect(extracted.tsBlocks.length).toBeGreaterThan(50)
+    expect(extracted.totalBlocks).toBe(extracted.vueBlocks.length + extracted.tsBlocks.length)
+  })
+
+  it('wszystkie bloki vue parsują się w @vue/compiler-sfc i przechodzą checkTemplate bez błędów', () => {
+    const res = checkVueTemplates(extracted.vueBlocks, {
+      dataDir: path.join(TOOL_ROOT, 'data'),
+      cacheDir: path.join(TOOL_ROOT, '.cache'),
+    })
+    expect(res.checked).toBe(extracted.vueBlocks.length)
+    expect(res.sfcErrors).toEqual([])
+    expect(res.errors).toEqual([])
+  })
+
+  it('wszystkie bloki vue i ts przechodzą typecheck (vue-tsc / tsc) w .cache/examples-tmp/', { timeout: 60000 }, () => {
+    const tmpDir = path.join(TOOL_ROOT, '.cache', 'examples-tmp')
+    const res = typecheckExamples(extracted.blocks, { tmpDir })
+    expect(fs.existsSync(path.join(tmpDir, 'tsconfig.vue.json'))).toBe(true)
+    expect(fs.existsSync(path.join(tmpDir, 'tsconfig.nuxt.json'))).toBe(true)
+    expect(res.generatedFiles).toBe(extracted.totalBlocks)
+    expect(res.diagnostics).toEqual([])
+  })
+
+  it('renderuje SSR (renderToString + createM3UI) >= 25 przykładów komponentów/przepisów bez błędów i ostrzeżeń Vue', { timeout: 30000 }, async () => {
+    const tmpDir = path.join(TOOL_ROOT, '.cache', 'examples-tmp')
+    const res = await ssrRenderExamples(extracted.blocks, { tmpDir })
+    expect(res.renderedCount).toBeGreaterThanOrEqual(25)
+    expect(res.errors).toEqual([])
+  })
+})

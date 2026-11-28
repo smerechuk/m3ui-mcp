@@ -1,0 +1,164 @@
+{
+ "schemaVersion": 1,
+ "keys": [
+  {
+   "key": "lang",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "search",
+   "en": "Search",
+   "pl": null,
+   "usedBy": [
+    "MDataTable"
+   ]
+  },
+  {
+   "key": "noResults",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "close",
+   "en": "Close",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "cancel",
+   "en": "Cancel",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "confirm",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "loading",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "menu",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "previous",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "next",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "today",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "more",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "selectedCount",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "recordCount",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "expand",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "collapse",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "clear",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "columns",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "exportCsv",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "noGroup",
+   "en": null,
+   "pl": null,
+   "usedBy": []
+  }
+ ],
+ "presets": [
+  {
+   "name": "esLocale",
+   "lang": "es",
+   "entry": "@m3ui-vue/m3ui-vue/locales"
+  },
+  {
+   "name": "frLocale",
+   "lang": "fr",
+   "entry": "@m3ui-vue/m3ui-vue/locales"
+  },
+  {
+   "name": "ptLocale",
+   "lang": "pt",
+   "entry": "@m3ui-vue/m3ui-vue/locales"
+  },
+  {
+   "name": "deLocale",
+   "lang": "de",
+   "entry": "@m3ui-vue/m3ui-vue/locales"
+  },
+  {
+   "name": "jaLocale",
+   "lang": "ja",
+   "entry": "@m3ui-vue/m3ui-vue/locales"
+  },
+  {
+   "name": "zhLocale",
+   "lang": "zh",
+   "entry": "@m3ui-vue/m3ui-vue/locales"
+  },
+  {
+   "name": "koLocale",
+   "lang": "ko",
+   "entry": "@m3ui-vue/m3ui-vue/locales"
+  }
+ ]
+}

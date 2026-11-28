@@ -1,0 +1,461 @@
+{
+ "schemaVersion": 1,
+ "items": [
+  {
+   "name": "createM3UI",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "createM3UI(options: M3UIOptions = {}): {\n  install: (app: App<any>) => void\n}",
+   "description": "",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": null,
+   "ssr": null,
+   "since": null,
+   "related": [],
+   "keywords": [],
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/composables/createM3UI.vue",
+    "site": "https://m3ui.dev/composables/createm3ui",
+    "llmsMd": null
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "fireConfetti",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "fireConfetti(origin?: ConfettiOrigin, options: ConfettiOptions = {}): StopConfetti",
+   "description": "Fires confetti: one burst, or with `duration` a rain or fountain that keeps going (stop it early with the returned function). Browser only; does nothing under reduced motion.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "useConfetti",
+   "ssr": "ok",
+   "since": null,
+   "related": [],
+   "keywords": [],
+   "sections": {
+    "summary": "Fixture summary for fireConfetti.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "### Minimal\n\n```ts\n// fixture\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/composables/fireConfetti.vue",
+    "site": "https://m3ui.dev/composables/fireconfetti",
+    "llmsMd": null
+   },
+   "sources": [],
+   "verified": {
+    "by": "fixture",
+    "at": "2026-11-26",
+    "method": "source-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "formatPhone",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "formatPhone(e164: string, prefer?: string): string",
+   "description": "A stored E.164 number for display: `+54 11 2345-6789`; the input back when it isn't one",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": null,
+   "ssr": null,
+   "since": null,
+   "related": [],
+   "keywords": [],
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/composables/formatPhone.vue",
+    "site": "https://m3ui.dev/composables/formatphone",
+    "llmsMd": null
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "motionSprings",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "constant",
+   "signature": "motionSprings: { readonly standard: { readonly fastSpatial: { readonly dampingRatio: 0.9; readonly stiffness: 1400; }; readonly defaultSpatial: { readonly dampingRatio: 0.9; readonly stiffness: 700; }; readonly slowSpatial: { readonly dampingRatio: 0.9; readonly stiffness: 300; }; readonly fastEffects: { readonly dampingRatio: 1; readonly stiffness: 3800; }; readonly defaultEffects: { readonly dampingRatio: 1; readonly stiffness: 1600; }; readonly slowEffects: { readonly dampingRatio: 1; readonly stiffness: 800; }; }; readonly expressive: { readonly fastSpatial: { readonly dampingRatio: 0.6; readonly stiffness: 800; }; readonly defaultSpatial: { readonly dampingRatio: 0.8; readonly stiffness: 380; }; readonly slowSpatial: { readonly dampingRatio: 0.8; readonly stiffness: 200; }; readonly fastEffects: { readonly dampingRatio: 1; readonly stiffness: 3800; }; readonly defaultEffects: { readonly dampingRatio: 1; readonly stiffness: 1600; }; readonly slowEffects: { readonly dampingRatio: 1; readonly stiffness: 800; }; }; }",
+   "description": "Spring specs of the two motion schemes. Spatial springs move things (position, size, shape); effects springs change color and opacity and never overshoot. Standard is the default scheme; Expressive is bouncier, for Expressive components and moments that should feel lively.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": null,
+   "ssr": null,
+   "since": null,
+   "related": [],
+   "keywords": [],
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/composables/motionSprings.vue",
+    "site": "https://m3ui.dev/composables/motionsprings",
+    "llmsMd": null
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "useColorPalette",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "composable",
+   "signature": "useColorPalette(): {\n  palette: Ref<string>\n  palettes: Palette[]\n  set: (id: PaletteId | (string & {})) => void\n  seed: Readonly<Ref<{ readonly seed: string; readonly variant?: SchemeVariant; readonly contrast?: number; } | null>>\n  setSeed: (seed: string, options?: SeedOptions) => Promise<void>\n  contrast: Readonly<Ref<ContrastLevel>>\n  activeContrast: Ref<\"standard\" | \"medium\" | \"high\">\n  setContrast: (level: ContrastLevel) => void\n  persistPalette: Ref<boolean>\n  setPersistPalette: (enabled: boolean) => void\n}",
+   "description": "",
+   "nuxt": {
+    "autoImport": true,
+    "name": "useM3ColorPalette"
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": null,
+   "ssr": null,
+   "since": null,
+   "related": [],
+   "keywords": [],
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/composables/useColorPalette.vue",
+    "site": "https://m3ui.dev/composables/usecolorpalette",
+    "llmsMd": null
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "useConfetti",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "composable",
+   "signature": "useConfetti(): {\n  fire: (origin?: ConfettiOrigin | ConfettiOptions, options?: ConfettiOptions) => StopConfetti\n}",
+   "description": "Confetti for a component: `fire(event)` from the pointer, `fire(el)` from an element, `fire({ from: 'top' })`, `fire({ from: 'top', duration: 5000 })` for a rain that lasts. Returns a function that stops it early.",
+   "nuxt": {
+    "autoImport": true,
+    "name": "useM3Confetti"
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "useConfetti",
+   "ssr": "ok",
+   "since": null,
+   "related": [],
+   "keywords": [],
+   "sections": {
+    "summary": "Fixture summary for useConfetti.",
+    "usage": null,
+    "returns": "Fixture returns.",
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "### Minimal\n\n```ts\n// fixture\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/composables/useConfetti.vue",
+    "site": "https://m3ui.dev/composables/useconfetti",
+    "llmsMd": null
+   },
+   "sources": [],
+   "verified": {
+    "by": "fixture",
+    "at": "2026-11-26",
+    "method": "source-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "useTheme",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "composable",
+   "signature": "useTheme(): {\n  theme: Ref<Theme>\n  cycle: () => void\n}",
+   "description": "",
+   "nuxt": {
+    "autoImport": true,
+    "name": "useM3Theme"
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "useTheme",
+   "ssr": "ok",
+   "since": null,
+   "related": [],
+   "keywords": [],
+   "sections": {
+    "summary": "Fixture summary for useTheme.",
+    "usage": null,
+    "returns": "Fixture returns.",
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "### Minimal\n\n```ts\n// fixture\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/composables/useTheme.vue",
+    "site": "https://m3ui.dev/composables/usetheme",
+    "llmsMd": null
+   },
+   "sources": [],
+   "verified": {
+    "by": "fixture",
+    "at": "2026-11-26",
+    "method": "source-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "useToast",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "composable",
+   "signature": "useToast(): {\n  toasts: Ref<Toast[]>\n  position: Ref<ToastPosition>\n  show: (message: string, variant: ToastVariant = 'info', options: number | ToastOptions = {}) => number\n  success: (msg: string, opts?: ToastOptions) => number\n  error: (msg: string, opts?: ToastOptions) => number\n  warning: (msg: string, opts?: ToastOptions) => number\n  info: (msg: string, opts?: ToastOptions) => number\n  loading: (msg: string, opts?: Omit<ToastOptions, 'loading'>) => number\n  update: (id: number, patch: Partial<Omit<Toast, 'id'>>) => void\n  dismiss: (id: number) => void\n}",
+   "description": "",
+   "nuxt": {
+    "autoImport": true,
+    "name": "useM3Toast"
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "useToast",
+   "ssr": "ok",
+   "since": null,
+   "related": [],
+   "keywords": [
+    "toast",
+    "snackbar",
+    "powiadomienie"
+   ],
+   "sections": {
+    "summary": "Fixture summary for useToast.",
+    "usage": null,
+    "returns": "Fixture returns.",
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "### Minimal\n\n```ts\n// fixture\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/composables/useToast.vue",
+    "site": "https://m3ui.dev/composables/usetoast",
+    "llmsMd": null
+   },
+   "sources": [],
+   "verified": {
+    "by": "fixture",
+    "at": "2026-11-26",
+    "method": "source-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "useWindowSizeClass",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "composable",
+   "signature": "useWindowSizeClass(target?: MaybeRefOrGetter<HTMLElement | null | undefined>): WindowSizeClassInfo",
+   "description": "The M3 width/height size classes, reactive. With no argument it tracks the browser window. Pass an element (ref or getter) to classify that element's own size instead, which is what the adaptive layout components do, so they adapt to the space they actually get (a column, a dialog, a resizable panel).",
+   "nuxt": {
+    "autoImport": true,
+    "name": "useM3WindowSizeClass"
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": null,
+   "ssr": null,
+   "since": null,
+   "related": [],
+   "keywords": [],
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/composables/useWindowSizeClass.vue",
+    "site": "https://m3ui.dev/composables/usewindowsizeclass",
+    "llmsMd": null
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  },
+  {
+   "name": "vRipple",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "directive",
+   "signature": "vRipple: Directive<HTMLElement, RippleValue>",
+   "description": "The M3 press ripple for any element: `<div v-ripple>`, `v-ripple=\"false\"`, `v-ripple=\"'#e91e63'\"` or `v-ripple=\"{ disabled, color }\"`. A statically positioned element is made `position: relative`. Registered globally as `v-ripple` by `createM3UI()`; import `vRipple` to use it without the plugin.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": "v-ripple",
+   "globallyRegistered": true,
+   "coveredBy": "vRipple",
+   "ssr": "ok",
+   "since": null,
+   "related": [],
+   "keywords": [
+    "ripple",
+    "fala"
+   ],
+   "sections": {
+    "summary": "Fixture summary for vRipple.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "### Minimal\n\n```ts\n// fixture\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/directives/vRipple.vue",
+    "site": "https://m3ui.dev/directives/vripple",
+    "llmsMd": null
+   },
+   "sources": [],
+   "verified": {
+    "by": "fixture",
+    "at": "2026-11-26",
+    "method": "source-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "vTooltip",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "directive",
+   "signature": "vTooltip: Directive<HTMLElement, TooltipValue>",
+   "description": "MTooltip's plain tooltip on any element, without wrapping it: `v-tooltip=\"'Save'\"` or `v-tooltip=\"{ text, placement, delay, disabled }\"`. Shows after a delay on mouse hover, on keyboard focus, and on a long press on touch (swallowing that press's click, hiding 1.5s after the finger lifts); Escape and scrolling hide it. Registered globally as `v-tooltip` by `createM3UI()`; import `vTooltip` to use it without the plugin.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": "v-tooltip",
+   "globallyRegistered": false,
+   "coveredBy": null,
+   "ssr": null,
+   "since": null,
+   "related": [],
+   "keywords": [],
+   "sections": {
+    "summary": null,
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": null,
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [],
+   "demo": {
+    "page": "src/pages/directives/vTooltip.vue",
+    "site": "https://m3ui.dev/directives/vtooltip",
+    "llmsMd": null
+   },
+   "sources": [],
+   "verified": null,
+   "curated": false
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+---
+name: MList
+category: data-display
+entry: "@m3ui-vue/m3ui-vue"
+m3:
+  component: "Lists"
+  url: "https://m3.material.io/components/lists"
+  expressive: true
+since: null
+ssr: caveats
+peerDependencies: []
+nuxt: { autoImport: true, name: MList }
+related: [MListItem, MListGroup, MListSubheader, MDivider, MNavigationDrawer, MSelect, MDataTable]
+keywords: [list, list container, listbox, selectable list, segmented list, navigation list, dense list, dividers, settings list, lista, kontener listy, lista wyboru, lista segmentowana, lista nawigacji, wiersze, rozdzielacze, ustawienia]
+sources:
+  - "pkg:src/components/MList.vue"
+  - "pkg:src/components/MListItem.vue"
+  - "pkg:src/composables/_useSegmentRuns.ts"
+  - "pkg:src/__tests__/MListKeyboard.test.ts"
+  - "pkg:src/__tests__/MListItemShape.test.ts"
+  - "pkg:dist/api.json"
+  - "nuxt:dist/module.mjs"
+  - "lib@9a05736:CHANGELOG.md:376"
+  - "lib@9a05736:CHANGELOG.md:562-563"
+  - "docs@51b7fdc:src/pages/components/data-display/MList.vue"
+  - "https://m3.material.io/components/lists"
+verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "test-read" }
+---
+
+## Summary
+
+`MList` is the vertical container of a list: it renders a `ul`, shares its look settings (dense, dividers, nav pill, segmented, line count) with the `MListItem` rows inside it, and with `selectable` turns into a single-choice listbox bound with `v-model:selected` (source: pkg:src/components/MList.vue:42-52; pkg:src/components/MList.vue:87-89). The rows, headings and groups are separate components: `MListItem`, `MListSubheader`, `MListGroup`.
+
+## Usage
+
+### When to use
+
+- Any vertical run of rows with a headline, optional supporting text and leading or trailing parts: order lists, basket lists, settings, a drawer's destinations.
+- A pick-one list with real keyboard behaviour: `selectable` + `v-model:selected` makes a listbox (source: pkg:src/__tests__/MListKeyboard.test.ts:22-54).
+- Settings screens in the Expressive style: `segmented` with one `MListGroup` per card of rows (source: pkg:src/__tests__/MListItemShape.test.ts:70-86).
+
+### When not to use
+
+- Tabular data with sorting, columns and selection of many rows: `MDataTable` / `MTable`.
+- A dropdown of options on a field: `MSelect`, `MAutocomplete`; a floating list of actions: `MMenu`.
+- The permanent navigation of an app: `MNavigationDrawer`, `MNavigationRail`, `MNavigationBar` (a `nav` list is only the visual language of a drawer item).
+- Long lists that need virtualization: `MList` renders every child; there is no windowing (inferred from source: pkg:src/components/MList.vue:86-90).
+- M3 describes lists as rows of 56, 72 or 88 dp; the library follows these heights (source: pkg:src/components/MListItem.vue:181-186; https://m3.material.io/components/lists).
+
+## Anatomy and variants
+
+| Prop | Effect on the list and its rows | Source |
+|---|---|---|
+| (none) | `ul role="list"`, vertical padding `py-2` | pkg:src/components/MList.vue:78-87 |
+| `dense` | rows lose the 56/72/88 dp minimum height and use `py-1` | pkg:src/components/MListItem.vue:181-194 |
+| `dividers` | a 1 px `outline-variant` line at the top of each row; `'inset'` starts 64 px (`left-16`) from the left, past a leading icon | pkg:src/components/MListItem.vue:425-431 |
+| `nav` | rows are full pills (`rounded-full`), list gets `gap-0.5 px-3`; no shape morph | pkg:src/components/MList.vue:82; pkg:src/components/MListItem.vue:230-232 |
+| `segmented` | rows are separate `surface-container` blocks, 2 px apart, list gets `p-2`; first and last row of each run get 16 px outer corners, the rest 4 px | pkg:src/components/MList.vue:81; pkg:src/__tests__/MListItemShape.test.ts:46-68 |
+| `selectable` + `selected` | `role="listbox"`; rows with a `value` are options, the one equal to `selected` is highlighted | pkg:src/components/MList.vue:87; pkg:src/components/MListItem.vue:142-146 |
+| `lines` | default line count (1, 2 or 3) for rows that do not set their own | pkg:src/components/MListItem.vue:110-116 |
+
+- Two-line rows are 72 dp and three-line rows 88 dp high at minimum (`min-h-18`, `min-h-22`) (source: pkg:src/components/MListItem.vue:183-186).
+- In a `segmented` list a run is a series of consecutive direct children with `role="listitem"`; a subheader, an `MListGroup` or anything else that is not a list item ends the run (source: pkg:src/composables/_useSegmentRuns.ts:1-26).
+- `nav` and `segmented` together is not a useful mix: the list takes the segmented gap and padding and the rows the segmented `surface-container` background, but `nav` also switches the row's corner spring off, so the rows stay square (source: pkg:src/components/MList.vue:81-82; pkg:src/components/MListItem.vue:191; pkg:src/components/MListItem.vue:230-232). Use one or the other.
+
+## Behavior
+
+- **Selection.** `selected` is a `string | number | null` v-model; an `MListItem` with a `value` equal to it is active. Clicking or pressing Enter/Space on an option emits `update:selected` with that item's `value` (source: pkg:src/components/MList.vue:51; pkg:src/components/MListItem.vue:310-322; pkg:src/__tests__/MListKeyboard.test.ts:48-53).
+- **Re-selecting.** Clicking the already selected option emits the same `value` again; it does not emit `null`, so a list cannot be cleared by clicking (inferred from source: pkg:src/components/MListItem.vue:318-320).
+- **Keyboard (selectable only).** The selected option, or the first one when nothing matches, is the single Tab stop. ArrowDown/ArrowUp move focus to the next or previous option, Home/End to the first or last; disabled options are skipped; the movement does not wrap at the ends (source: pkg:src/components/MList.vue:54-76; pkg:src/__tests__/MListKeyboard.test.ts:22-54). Left/Right arrows do nothing.
+- **Non-selectable lists** have no roving focus: each clickable row is its own Tab stop (source: pkg:src/__tests__/MListKeyboard.test.ts:56-68).
+- **Shared settings.** `dense`, `dividers`, `nav`, `segmented`, `selectable`, `selected` and `lines` reach rows through `provide('m-list')`, also rows nested in `MListGroup` and in an expandable row's `MListItem.children` slot (source: pkg:src/components/MList.vue:42-52; pkg:src/__tests__/MListItemShape.test.ts:88-102).
+- **Segment positions** are measured when the list is mounted and again on every change of its direct children (a MutationObserver watching child additions and removals only) (source: pkg:src/composables/_useSegmentRuns.ts:28-36).
+
+## Styling
+
+- Row look is driven by M3 list tokens in the template: selected row `bg-secondary-container`, text `on-surface`, supporting text `on-surface-variant`, state layers 8% hover and 12% pressed (source: pkg:src/components/MListItem.vue:177-179; pkg:src/components/MListItem.vue:268-273).
+- Row corners are animated inline (`style.borderRadius`) on a spring: 4 px at rest, 8 px hovered, 16 px pressed, focused or selected (source: pkg:src/components/MListItem.vue:203-249). A `rounded-*` class on a row will lose against this inline style (inferred from source: pkg:src/components/MListItem.vue:245-249).
+- `class` on `MList` goes to the `ul` (single root) (inferred from source: pkg:src/components/MList.vue:87). Use it for width, margin and a container background; the list itself is transparent.
+- A flat list has no background of its own: place it on `surface` or inside an `MCard`; a segmented list brings its own `surface-container` row backgrounds (source: pkg:src/components/MListItem.vue:191).
+- Do not draw separators with `MDivider` between rows: a `div` is not a valid child of a `ul`, and it ends a segmented run. Use `dividers` (source: pkg:src/composables/_useSegmentRuns.ts:20-23).
+
+## Accessibility
+
+- `role="list"`, or `role="listbox"` when `selectable` (source: pkg:src/components/MList.vue:87).
+- In a listbox each row with a `value` is `role="option"` with `aria-selected`, and `aria-disabled="true"` when disabled (source: pkg:src/components/MListItem.vue:405-406; pkg:src/__tests__/MListKeyboard.test.ts:22-30). Rows without a `value` stay plain list items inside the listbox (inferred from source: pkg:src/components/MListItem.vue:125).
+- The listbox has no accessible name of its own: give the list `aria-label` (falls through to the `ul`) (inferred from source: pkg:src/components/MList.vue:87).
+- `nav` and `active` change only the look: no `aria-current` is set. For the current page pass `aria-current="page"` on the row (attributes land on the row or the link) (inferred from source: pkg:src/components/MListItem.vue:89; pkg:src/components/MListItem.vue:402).
+- Row heights (minimum 56 dp) meet the 48 px touch target; `dense` rows do not (source: pkg:src/components/MListItem.vue:181-194). Do not use `dense` on the warehouse worker's phone screens.
+
+## SSR / Nuxt
+
+- Renders on the server as a plain `ul` with rows. Row corner radii (inline, from a spring) and the segmented run positions are set only after the component mounts, so on the server a segmented list has square, un-grouped corners until hydration (inferred from source: pkg:src/composables/_useSegmentRuns.ts:29-31; pkg:src/components/MListItem.vue:245-251).
+- The listbox Tab stop is also set on the client after mount; on the server the first option has no `tabindex=0` until then (inferred from source: pkg:src/components/MList.vue:68-76).
+- Auto-imported as `<MList>`; no composable (source: nuxt:dist/module.mjs).
+
+## Examples
+
+### Minimal
+
+```vue
+<script setup lang="ts">
+import { MList, MListItem } from '@m3ui-vue/m3ui-vue'
+</script>
+
+<template>
+  <MList aria-label="Skróty">
+    <MListItem title="Zamówienia" icon="receipt_long" trailing-text="12" />
+    <MListItem title="Zbiórki" icon="shopping_basket" />
+    <MListItem title="Pakowanie" icon="package_2" />
+  </MList>
+</template>
+```
+
+### Typical: pick-one list (listbox) bound with v-model
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MList, MListItem } from '@m3ui-vue/m3ui-vue'
+
+const stations = [
+  { id: 'pack-1', name: 'Stanowisko 1', note: 'Drukarka etykiet A' },
+  { id: 'pack-2', name: 'Stanowisko 2', note: 'Drukarka etykiet B' },
+  { id: 'pack-3', name: 'Stanowisko 3', note: 'Zajęte', busy: true },
+]
+const selected = ref<string | null>('pack-1')
+</script>
+
+<template>
+  <MList v-model:selected="selected" selectable :lines="2" aria-label="Wybór stanowiska">
+    <MListItem
+      v-for="s in stations"
+      :key="s.id"
+      :value="s.id"
+      :title="s.name"
+      :subtitle="s.note"
+      icon="desk"
+      :disabled="s.busy"
+    />
+  </MList>
+</template>
+```
+
+### Advanced: segmented settings with groups, a switch and an expandable row
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MList, MListGroup, MListItem } from '@m3ui-vue/m3ui-vue'
+
+const sound = ref(true)
+const vibration = ref(false)
+const expanded = ref(false)
+</script>
+
+<template>
+  <MList segmented aria-label="Ustawienia skanera">
+    <MListGroup title="Informacja zwrotna">
+      <MListItem
+        title="Dźwięk po skanie"
+        icon="volume_up"
+        trailing="switch"
+        :trailing-value="sound"
+        @update:trailing-value="sound = $event"
+      />
+      <MListItem
+        title="Wibracja"
+        icon="vibration"
+        trailing="switch"
+        :trailing-value="vibration"
+        @update:trailing-value="vibration = $event"
+      />
+    </MListGroup>
+    <MListGroup title="Skaner">
+      <MListItem v-model:expanded="expanded" title="Zaawansowane" icon="tune" expandable :indent="12">
+        <template #children>
+          <MListItem title="Czułość" subtitle="Średnia" clickable />
+          <MListItem title="Latarka" subtitle="Automatyczna" clickable />
+        </template>
+      </MListItem>
+    </MListGroup>
+  </MList>
+</template>
+```
+
+### Packio: order rows on the picker's phone (two lines, full-width tap targets)
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+type OrderRow = { id: string; number: string; statusName: string; lines: number }
+
+defineProps<{ orders: OrderRow[] }>()
+const emit = defineEmits<{ open: [id: string] }>()
+</script>
+
+<template>
+  <MList :lines="2" dividers="inset" aria-label="Zamówienia do zebrania">
+    <MListItem
+      v-for="order in orders"
+      :key="order.id"
+      icon="receipt_long"
+      :title="order.number"
+      :subtitle="order.statusName"
+      :trailing-text="`${order.lines} poz.`"
+      @click="emit('open', order.id)"
+    />
+  </MList>
+</template>
+```
+
+`@click` alone makes each row a focusable `button` inside its `li` (source: pkg:src/components/MListItem.vue:118-129; pkg:src/__tests__/MListKeyboard.test.ts:56-68). `subtitle` is truncated in two-line rows, so a long Base status name ends with an ellipsis. Packio shows such names verbatim, with the full name in a tooltip: use `lines="3"` (the subtitle then wraps) or a custom default slot when the full text must stay visible (source: pkg:src/components/MListItem.vue:463).
+
+## Pitfalls
+
+- A `selectable` list only reacts to rows with `MListItem.value`. A row without it still looks clickable (pointer cursor, hover layer) but selects nothing (inferred from source: pkg:src/components/MListItem.vue:118-120; pkg:src/components/MListItem.vue:318-320).
+- `selected` compares with `===`: a row with the string "1" as `MListItem.value` does not match a `selected` of the number 1 (source: pkg:src/components/MListItem.vue:144).
+- Arrow keys work only in a `selectable` list; in a plain list with clickable rows users move with Tab (source: pkg:src/components/MList.vue:59).
+- Putting `MDivider` or other non-item elements between rows breaks segmented runs and is invalid HTML (`ul > div`); use `dividers` or `MListSubheader` / `MListGroup` (source: pkg:src/composables/_useSegmentRuns.ts:20-23).
+- Segmented corners come from run measuring after mount: when the list is only rendered to a string (SSR, no mount) it looks flat (inferred from source: pkg:src/composables/_useSegmentRuns.ts:29).
+- Before 1.1.4 `@click` alone did not make a row interactive; it also needed `clickable` (source: lib@9a05736:CHANGELOG.md:376).
+
+## Demo
+
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MList.vue; site: https://m3ui.dev/components/data-display/mlist (the page also hosts `MListItem`, `MListGroup`, `MListSubheader`).
+- Example applications using `MList`: flick, music, org, photo, recipes, travel (upstream `src/examples`; summaries in the examples section of the knowledge base).

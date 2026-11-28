@@ -1,0 +1,3217 @@
+{
+ "schemaVersion": 1,
+ "items": [
+  {
+   "name": "ActiveSeed",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface ActiveSeed extends SeedOptions {\n  seed: string\n}",
+   "usedBy": []
+  },
+  {
+   "name": "Amortization",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface Amortization {\n  payments: AmortizationPayment[]\n  firstPayment: number\n  lastPayment: number\n  totalInterest: number\n  totalPaid: number\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MMortgageCalculator",
+     "where": "exposed:schedule"
+    },
+    {
+     "kind": "component",
+     "name": "MMortgageCalculator",
+     "where": "slot:summary"
+    },
+    {
+     "kind": "value",
+     "name": "amortize",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "AmortizationOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface AmortizationOptions {\n  /** Amount borrowed */\n  principal: number\n  /** Yearly nominal interest rate, in percent (e.g. 6.5) */\n  rate: number\n  /** Term in years */\n  years: number\n  /**\n   * `french`: the same payment every period (most of the world's mortgages).\n   * `german`: the same principal every period, so payments start higher and fall.\n   */\n  system?: 'french' | 'german'\n  /** Payments per year */\n  periodsPerYear?: number\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "amortize",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "AmortizationPayment",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** One payment of an amortization schedule. */\nexport interface AmortizationPayment {\n  /** 1-based payment number */\n  n: number\n  payment: number\n  principal: number\n  interest: number\n  /** Balance left after this payment */\n  balance: number\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "Amortization",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "AutoGrowOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface AutoGrowOptions {\n  /** Fewest rows it shrinks to (default 1) */\n  minRows?: MaybeRefOrGetter<number | undefined>\n  /** Most rows it grows to; past them it scrolls. Unset grows without limit */\n  maxRows?: MaybeRefOrGetter<number | undefined>\n  /**\n   * The text, when it can change without typing (cleared after sending, an emoji inserted…): a ref or getter, so the\n   * height follows. Typing is followed on its own\n   */\n  value?: WatchSource<unknown>\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "useAutoGrow",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "CardBrand",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Card networks recognized by `detectCardBrand()` and `MCreditCardInput`. */\nexport type CardBrand =\n  | 'visa'\n  | 'mastercard'\n  | 'amex'\n  | 'discover'\n  | 'diners'\n  | 'jcb'\n  | 'unionpay'\n  | 'maestro'\n  | 'naranja'\n  | 'cabal'\n  | 'unknown'",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MCreditCardInput",
+     "where": "event:brand"
+    },
+    {
+     "kind": "component",
+     "name": "MCreditCardInput",
+     "where": "exposed:brand"
+    },
+    {
+     "kind": "component",
+     "name": "MCreditCardInput",
+     "where": "slot:brand"
+    },
+    {
+     "kind": "type",
+     "name": "CardBrandInfo",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "CardBrandInfo",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface CardBrandInfo {\n  brand: CardBrand\n  /** Display name, e.g. \"Mastercard\" */\n  name: string\n  /** Valid lengths of the number, in digits */\n  lengths: number[]\n  /** Digit counts after which a space is shown, e.g. [4, 8, 12] → `4242 4242 4242 4242` */\n  gaps: number[]\n  /** Length of the security code */\n  cvcLength: number\n  /** Whether the number has to pass the Luhn checksum */\n  luhn: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "detectCardBrand",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ClickOutsideOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Options for `v-click-outside`. */\nexport interface ClickOutsideOptions {\n  /** Called with the event that landed outside the element. */\n  handler?: (event: PointerEvent | MouseEvent) => void\n  /**\n   * Elements that count as inside too: elements or CSS selectors (the button that toggles a panel, or a panel's\n   * own popup teleported to `<body>`).\n   */\n  exclude?: Array<HTMLElement | string | null | undefined>\n  /** `'pointerdown'` (default) reacts as the press starts, like menus; `'click'` once it ends, so a drag out doesn't count. */\n  event?: 'pointerdown' | 'click'\n  /** Off while true. */\n  disabled?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "ClickOutsideValue",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "ClickOutsideValue",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** `v-click-outside` value: the handler, or an options object. */\nexport type ClickOutsideValue = ((event: PointerEvent | MouseEvent) => void) | ClickOutsideOptions | null | undefined",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "vClickOutside",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ConfettiOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface ConfettiOptions {\n  /** How many pieces (default 80; 160 for `from: 'top'`) */\n  count?: number\n  /** Shapes to pick from (MShape's names) */\n  shapes?: ShapeName[]\n  /** Any CSS colors. Default: the theme's primary, secondary and tertiary roles and their containers, read at the origin */\n  colors?: string[]\n  /** Burst from a point (default) or rain from the top of the screen */\n  from?: 'point' | 'top'\n  /** Burst angle in degrees, 0 = up (default 0) */\n  angle?: number\n  /** Cone the pieces leave in, in degrees (default 70) */\n  spread?: number\n  /** Launch speed in px/s (default 950) */\n  velocity?: number\n  /** Piece size in px (default 14) */\n  size?: number\n  /**\n   * Keep it going for this long, in ms: a rain that keeps falling (`from: 'top'`) or a fountain from the point,\n   * `count` then being pieces per second. `Infinity` runs until the returned `stop()`. Unset: one burst\n   */\n  duration?: number\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "fireConfetti",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "useConfetti",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ConfettiOrigin",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Where a burst starts: the pointer of an event, an element's center, or a point in viewport pixels */\nexport type ConfettiOrigin = EffectOrigin",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "fireConfetti",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "useConfetti",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ContainerTransformController",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** The state MContainerTransform plays, shared between the elements that open it and the panel they open */\nexport interface ContainerTransformController<T = unknown> {\n  /** Whether the expanded view is open (or opening) */\n  isOpen: Ref<boolean>\n  /** What `open` was given, for the expanded view to show */\n  item: Ref<T | undefined>\n  /** The element it grows from and shrinks back into */\n  source: ShallowRef<HTMLElement | null>\n  /** Opens from `origin` (a click's element, an element or a component), with an optional `item` */\n  open: (origin?: ContainerTransformOrigin, item?: T) => void\n  /** Shrinks the expanded view back into the element it opened from */\n  close: () => void\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MContainerTransform",
+     "where": "prop:controller"
+    },
+    {
+     "kind": "value",
+     "name": "useContainerTransform",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ContainerTransformOrigin",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** What a container transform opens from: a click (its element), an element, or a component */\nexport type ContainerTransformOrigin = Event | Element | ComponentPublicInstance | null | undefined",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "ContainerTransformController",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "ContrastLevel",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "// ── Contrast ─────────────────────────────────────────────────────────────────────────────────────\n/**\n * M3's contrast levels. `system` follows the OS (`prefers-contrast: more` → high). Built-in palettes need\n * `@m3ui-vue/m3ui-vue/palettes-contrast` imported for medium and high; seed palettes are regenerated.\n */\nexport type ContrastLevel = 'standard' | 'medium' | 'high' | 'system'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "M3InitialState",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "M3UIOptions",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "ThemeInitOptions",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "useColorPalette",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "DrawBox",
+   "entry": "@m3ui-vue/m3ui-vue/draw",
+   "source": "export interface DrawBox { x: number; y: number; width: number; height: number }",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MDrawCanvas",
+     "where": "prop:backgroundImageBox"
+    },
+    {
+     "kind": "type",
+     "name": "DrawSvgOptions",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "itemBox",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "textBox",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "unionBox",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "DrawContext",
+   "entry": "@m3ui-vue/m3ui-vue/draw",
+   "source": "/** What an MDrawCanvas shares with MDrawToolbar, MDrawLayers and anything built with useDrawing() inside it */\nexport interface DrawContext {\n  tool: Ref<DrawTool>\n  color: Ref<string>\n  size: Ref<number>\n  /** New rects and ellipses are filled with the color */\n  fill: Ref<boolean>\n  items: ComputedRef<DrawItem[]>\n  selection: Ref<string[]>\n  layers: ComputedRef<DrawLayer[]>\n  setLayers(layers: DrawLayer[]): void\n  /** The layer new items go on */\n  layer: Ref<string | undefined>\n  mode: ComputedRef<'infinite' | 'pages'>\n  pages: Ref<number>\n  addPage(): void\n  zoom: ComputedRef<number>\n  zoomIn(): void\n  zoomOut(): void\n  fitView(): void\n  canUndo: ComputedRef<boolean>\n  canRedo: ComputedRef<boolean>\n  undo(): void\n  redo(): void\n  clear(): void\n  deleteSelection(): void\n  exportSvg(opts?: DrawExportOptions): string\n  exportPng(opts?: DrawExportOptions): Promise<Blob>\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "useDrawing",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "DrawExportOptions",
+   "entry": "@m3ui-vue/m3ui-vue/draw",
+   "source": "export interface DrawExportOptions {\n  /** In `mode=\"pages\"`: the page to export (default 0) */\n  page?: number\n  /** PNG: pixels per drawing unit (default 2) */\n  scale?: number\n  /** Paint the paper color behind the drawing (default true) */\n  background?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MDrawCanvas",
+     "where": "exposed:exportPng"
+    },
+    {
+     "kind": "component",
+     "name": "MDrawCanvas",
+     "where": "exposed:exportSvg"
+    },
+    {
+     "kind": "type",
+     "name": "DrawContext",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "DrawItem",
+   "entry": "@m3ui-vue/m3ui-vue/draw",
+   "source": "export type DrawItem = DrawStroke | DrawShape | DrawText",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MDrawCanvas",
+     "where": "event:change"
+    },
+    {
+     "kind": "component",
+     "name": "MDrawCanvas",
+     "where": "event:update:modelValue"
+    },
+    {
+     "kind": "component",
+     "name": "MDrawCanvas",
+     "where": "prop:modelValue"
+    },
+    {
+     "kind": "type",
+     "name": "DrawContext",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "eraseAt",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "hitItem",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "inLasso",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "itemBox",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "itemSvg",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "sortByLayer",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "toDrawSvg",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "transformItem",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "DrawLayer",
+   "entry": "@m3ui-vue/m3ui-vue/draw",
+   "source": "export interface DrawLayer {\n  id: string\n  name: string\n  visible?: boolean\n  locked?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MDrawCanvas",
+     "where": "event:update:layers"
+    },
+    {
+     "kind": "component",
+     "name": "MDrawCanvas",
+     "where": "prop:layers"
+    },
+    {
+     "kind": "type",
+     "name": "DrawContext",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "DrawPen",
+   "entry": "@m3ui-vue/m3ui-vue/draw",
+   "source": "export type DrawPen = 'pen' | 'brush' | 'marker' | 'highlighter'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "DrawStroke",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "DrawTool",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "DrawPoint",
+   "entry": "@m3ui-vue/m3ui-vue/draw",
+   "source": "// The Drawing family's data and geometry: strokes with pressure turned into filled outlines, shapes, text, hit tests,\n// the stroke-cutting eraser, moving and scaling, and SVG export. Pure functions, no Vue, so they work on the server\n// and in tests, and an app can render or process a drawing without the canvas.\n\n/** A point of a stroke: x, y, and the pressure (0–1) */\nexport type DrawPoint = [x: number, y: number, pressure: number]",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "DrawStroke",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "simulatePressure",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "smoothPoints",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "DrawShape",
+   "entry": "@m3ui-vue/m3ui-vue/draw",
+   "source": "export interface DrawShape extends DrawItemBase {\n  type: 'shape'\n  shape: DrawShapeKind\n  from: [number, number]\n  to: [number, number]\n  size: number\n  /** Fill of a rect or an ellipse (`null`/absent: none) */\n  fill?: string | null\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "DrawItem",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "shapePath",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "DrawShapeKind",
+   "entry": "@m3ui-vue/m3ui-vue/draw",
+   "source": "export type DrawShapeKind = 'line' | 'arrow' | 'rect' | 'ellipse'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "DrawShape",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "DrawTool",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "constrain",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "DrawStroke",
+   "entry": "@m3ui-vue/m3ui-vue/draw",
+   "source": "export interface DrawStroke extends DrawItemBase {\n  type: 'stroke'\n  pen: DrawPen\n  /** Width at full pressure, in drawing units */\n  size: number\n  points: DrawPoint[]\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "DrawItem",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "strokePath",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "DrawSvgOptions",
+   "entry": "@m3ui-vue/m3ui-vue/draw",
+   "source": "export interface DrawSvgOptions {\n  /** The area to export (default: the items' bounds plus `padding`) */\n  box?: DrawBox\n  padding?: number\n  /** A background fill (default: none, transparent) */\n  background?: string\n  /** Only the items of this page */\n  page?: number\n  /** Leave out these layers (hidden ones, say) */\n  hiddenLayers?: string[]\n  /** The layers' order, bottom first (items of other layers go first) */\n  layers?: string[]\n  fontFamily?: string\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "toDrawSvg",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "DrawText",
+   "entry": "@m3ui-vue/m3ui-vue/draw",
+   "source": "export interface DrawText extends DrawItemBase {\n  type: 'text'\n  /** Top-left corner */\n  at: [number, number]\n  text: string\n  /** Font size */\n  size: number\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "DrawItem",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "textBox",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "DrawTool",
+   "entry": "@m3ui-vue/m3ui-vue/draw",
+   "source": "/** What a pointer does on an MDrawCanvas */\nexport type DrawTool = DrawPen | 'eraser' | 'stroke-eraser' | DrawShapeKind | 'text' | 'select' | 'pan'",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MDrawCanvas",
+     "where": "event:update:tool"
+    },
+    {
+     "kind": "component",
+     "name": "MDrawCanvas",
+     "where": "prop:tool"
+    },
+    {
+     "kind": "component",
+     "name": "MDrawToolbar",
+     "where": "prop:tools"
+    },
+    {
+     "kind": "type",
+     "name": "DrawContext",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "EmojiCategory",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "// Generated by scripts/generate-emoji-data.mjs from Unicode emoji-test.txt (Emoji 15). Don't edit by hand.\n// Emoji data © Unicode, Inc., under the Unicode License v3 (dist/THIRD_PARTY_LICENSES.md, scripts/licenses/unicode-license-v3.txt).\n\nexport interface EmojiCategory {\n  id: string\n  /** English name; MEmojiSelector shows the locale's (emojiCategory* keys). */\n  label: string\n  icon: string\n  emojis: string[]\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "emojiCategories",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FireworkShape",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** A burst's look: `'classic'`, or an MShape's name its sparks are laid out along. */\nexport type FireworkShape = 'classic' | ShapeName",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "FireworksOptions",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "FireworksOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface FireworksOptions {\n  /** How many rockets (default 6, launched over about a second and a half); with `duration`, rockets per second */\n  count?: number\n  /**\n   * What the bursts look like, one picked per burst: `'classic'` (sparks thrown out from the center that fall as they\n   * fade) or an MShape's name the sparks are laid out along (`'Circle'` is a ring). Default: mostly classic, with a\n   * ring, a heart, a flower… now and then\n   */\n  shapes?: FireworkShape[]\n  /** Any CSS colors. Default: the theme's primary, secondary and tertiary roles and their containers */\n  colors?: string[]\n  /** Burst radius in px. Default: a sixth of the screen's smaller side, between 70 and 180 */\n  size?: number\n  /** Keep launching for this long, in ms (`count` then being rockets per second); `Infinity` runs until `stop()` */\n  duration?: number\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "launchFireworks",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "useFireworks",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FloorItemKind",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export type FloorItemKind = 'table' | 'area' | 'wall' | 'decor'",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFloorPlan",
+     "where": "exposed:update"
+    }
+   ]
+  },
+  {
+   "name": "FloorPlanContext",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/**\n * An MFloorPlan's state and actions. MFloorPlanToolbar and MFloorPlanInspector are built on it, and so can controls\n * of your own: inside the plan's slots with `useFloorPlan()`, or anywhere from its template ref (`plan.context`).\n * Every edit made through it is a step of the plan's undo history.\n */\nexport interface FloorPlanContext {\n  tables: Ref<FloorTable[]>\n  areas: Ref<FloorArea[]>\n  walls: Ref<FloorWall[]>\n  decor: Ref<FloorDecor[]>\n  merges: Ref<FloorMerge[]>\n  selection: Ref<(string | number)[]>\n  picked: Ref<FloorPick>\n  tool: Ref<FloorTool>\n  editable: ComputedRef<boolean>\n  /** A wall (tool `wall`) or a zone of any shape (tool `polygon`) is being drawn: finish it (also double-click / Enter) or cancel it (Escape) */\n  drawingWall: ComputedRef<boolean>\n  finishWall(): void\n  cancelWall(): void\n  /** A table's size in plan units (its own, or the default for its shape and seats) */\n  tableSize(table: FloorTable): { w: number; h: number }\n  /** The plan's real lengths (`measure`), if it has them */\n  measure: ComputedRef<FloorMeasure | undefined>\n  /** The decor kinds: built-in ones merged with `decorKinds` */\n  kinds: ComputedRef<Record<string, FloorDecorKind>>\n  statuses: ComputedRef<Record<string, FloorStatus>>\n  /** The plan's size in plan units */\n  size: ComputedRef<{ width: number; height: number }>\n  canUndo: ComputedRef<boolean>\n  canRedo: ComputedRef<boolean>\n  undo(): void\n  redo(): void\n  /** Adds a table (at the plan's middle unless placed; numbered after the highest numbered one) and selects it */\n  addTable(table?: Partial<FloorTable>): FloorTable\n  /** Adds a decor item of a kind and picks it */\n  addDecor(kind: string, item?: Partial<FloorDecor>): FloorDecor\n  /** Changes one item (consecutive changes to the same item within a moment are one undo step) */\n  update(kind: 'table', id: string | number, patch: Partial<FloorTable>): void\n  update(kind: 'area', id: string | number, patch: Partial<FloorArea>): void\n  update(kind: 'wall', id: string | number, patch: Partial<FloorWall>): void\n  update(kind: 'decor', id: string | number, patch: Partial<FloorDecor>): void\n  /** Removes what's picked (a wall's picked corner, or the whole item), or else the selected tables */\n  removeSelected(): void\n  removeTables(ids: (string | number)[]): void\n  /** Copies the selected tables, or the picked zone or decor */\n  duplicate(): void\n  merge(ids?: (string | number)[], label?: string): FloorMerge | null\n  split(idOrTable: string | number): void\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFloorPlan",
+     "where": "exposed:context"
+    },
+    {
+     "kind": "component",
+     "name": "MFloorPlanInspector",
+     "where": "prop:plan"
+    },
+    {
+     "kind": "component",
+     "name": "MFloorPlanToolbar",
+     "where": "prop:plan"
+    },
+    {
+     "kind": "value",
+     "name": "useFloorPlan",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FloorTool",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export type FloorTool = 'select' | 'wall' | 'area' | 'polygon'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "FloorPlanContext",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "FlowCircleData",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "/** What a `circle` node shows */\nexport interface FlowCircleData {\n  label?: string\n  /** Its fill: a container role (default a neutral surface) */\n  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'neutral' | 'inverse'\n  /** A small count or tag on its top right (a level, an excess) */\n  badge?: string | number\n  /** A soft halo around it, in a role's color */\n  ring?: 'primary' | 'secondary' | 'tertiary' | 'error'\n  /** Diameter in px (default 56) */\n  size?: number\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "FlowNode",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "FlowConnection",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "/** A connection being made or checked */\nexport interface FlowConnection {\n  source: string\n  sourceHandle: string | null\n  target: string\n  targetHandle: string | null\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:branch"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:connect"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:connect-end"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:insert"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:reconnect"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "prop:isValidConnection"
+    }
+   ]
+  },
+  {
+   "name": "FlowContext",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "/** What MFlow provides to everything inside it, and `useFlow()` returns */\nexport interface FlowContext {\n  nodes: ComputedRef<FlowNode[]>\n  edges: ComputedRef<FlowEdge[]>\n  viewport: Readonly<Ref<FlowViewport>>\n  selection: ComputedRef<FlowSelection>\n  minZoom: ComputedRef<number>\n  maxZoom: ComputedRef<number>\n  /** Canvas size in px */\n  size: Readonly<Ref<{ width: number; height: number }>>\n  /** Interaction switched off by the lock button (or MFlow's `locked`) */\n  locked: Ref<boolean>\n  getNode(id: string): FlowNode | undefined\n  /** A node's top left corner in flow coordinates, its parents added, where it's drawn right now */\n  getAbsolutePosition(id: string): FlowXY\n  /** A node's measured (or set) size */\n  getSize(id: string): { width: number; height: number }\n  /** Nodes overlapping this one (or a rectangle in flow coordinates), groups and its own family left out */\n  getIntersectingNodes(node: string | { x: number; y: number; width: number; height: number }): FlowNode[]\n  /**\n   * The edge passing within `radius` (flow units, default 8) of a flow point, nearest first, skipping the ones\n   * `ignore` returns true for: where on it the point falls (on the grid along it with snapToGrid), the way it runs\n   * there toward its target, and for an edge with its own route, the routes that keep each half's shape if it's split\n   * there (as the `branch` event gives). For dropping something onto an edge, e.g. a junction\n   */\n  getEdgeAt(p: FlowXY, opts?: { radius?: number; ignore?: (e: FlowEdge) => boolean }): FlowEdgeHit | null\n  /** The SVG path (`d`, flow coordinates) an edge is drawn along right now, its own route and edgeSpacing included: to draw it elsewhere, e.g. an exported image */\n  getEdgePath(id: string): string | null\n  /** Page (client) coordinates → flow coordinates */\n  screenToFlow(p: { x: number; y: number }): FlowXY\n  flowToScreen(p: FlowXY): { x: number; y: number }\n  setViewport(v: Partial<FlowViewport>, opts?: { animate?: boolean }): void\n  fitView(opts?: FlowFitOptions): void\n  /** Centers the view on a flow point, at `zoom` or the current zoom */\n  setCenter(x: number, y: number, opts?: { zoom?: number; animate?: boolean }): void\n  zoomIn(): void\n  zoomOut(): void\n  zoomTo(zoom: number, opts?: { animate?: boolean }): void\n  addNodes(nodes: FlowNode | FlowNode[]): void\n  addEdges(edges: FlowEdge | FlowEdge[]): void\n  /** Several changes as one undoable step (nodes and edges added, changed or removed together): each list given replaces the current one */\n  change(next: { nodes?: FlowNode[]; edges?: FlowEdge[] }): void\n  updateNode(id: string, patch: Partial<FlowNode> | ((n: FlowNode) => FlowNode)): void\n  updateEdge(id: string, patch: Partial<FlowEdge> | ((e: FlowEdge) => FlowEdge)): void\n  /** Deletes nodes (with their edges and children) and edges by id */\n  remove(ids: { nodes?: string[]; edges?: string[] }): void\n  setSelection(sel: Partial<FlowSelection>): void\n  /** Runs a layout over the nodes' measured sizes; default MFlow's `layout` (or the tree layout). Animated and undoable */\n  layout(fn?: 'tree' | 'layered' | FlowLayout, options?: FlowLayoutOptions): Promise<void>\n  undo(): void\n  redo(): void\n  canUndo: ComputedRef<boolean>\n  canRedo: ComputedRef<boolean>\n  copy(): void\n  cut(): void\n  /** Pastes what was copied, at a flow point (default a step from the originals) */\n  paste(at?: FlowXY): void\n  /** Copies of the selection (with the edges between them) a step away, selected; the clipboard stays as it was */\n  duplicate(): void\n  /**\n   * Drags a node with a pointer that's already down, e.g. one just added from a palette outside the canvas: it\n   * follows the pointer from there (guides, splicing into an edge) until it's let go. With a finger, the page\n   * doesn't scroll under it meanwhile (start the drag from a long press, so a swipe still scrolls your palette)\n   */\n  startDrag(id: string, e: PointerEvent): void\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:init"
+    },
+    {
+     "kind": "value",
+     "name": "useFlow",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FlowDotExportOptions",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "export interface FlowDotExportOptions extends FlowExportOptions {\n  /** The graph's name */\n  name?: string\n  /** `digraph` (default) or `graph`, whose edges have no direction */\n  directed?: boolean\n  /** Writes each node's place as `pos` (in points, y up), for `neato -n` */\n  positions?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "toDot",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FlowEdge",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "export interface FlowEdge<D = any> {\n  id: string\n  source: string\n  target: string\n  /** The handle's `id` when its node has several */\n  sourceHandle?: string | null\n  targetHandle?: string | null\n  /** `bezier` (default), `smoothstep`, `step`, `straight`, or a `#edge-<type>` slot */\n  type?: string\n  /**\n   * For a `#edge-<type>` slot: how it's routed, which is the `path` the slot gets and where the edge is hit\n   * (default `bezier`)\n   */\n  pathType?: 'bezier' | 'smoothstep' | 'step' | 'straight'\n  label?: string\n  /** The label chip's color (default a neutral chip) */\n  labelTone?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'neutral'\n  /** Dashes that flow from source to target (`'reverse'`: from target to source) */\n  animated?: boolean | 'reverse'\n  /** The line's (and arrowhead's) color: an M3 role (`primary`, `tertiary`, `error`, `outline`…) or any CSS color. Changes animate */\n  color?: string\n  /** The line's width in px (default 2). Changes animate */\n  width?: number\n  /** A dashed line, standing still */\n  dashed?: boolean\n  /** Default `arrow-closed` */\n  markerEnd?: FlowMarker\n  markerStart?: FlowMarker\n  data?: D\n  hidden?: boolean\n  selectable?: boolean\n  deletable?: boolean\n  /** Its ends can be dragged to other handles once selected; default MFlow's `edgesReconnectable` */\n  reconnectable?: boolean\n  /**\n   * A `smoothstep`/`step` edge's own route: where its segments after the first run, alternately x and y (see\n   * `routePoints`). Dragging a selected edge's segments writes it (MFlow's `edgesReroutable`); without one it's\n   * routed automatically\n   */\n  route?: number[]\n  /** Its segments can be dragged once selected; default MFlow's `edgesReroutable` */\n  reroutable?: boolean\n  /** The side it leaves an `'auto'` handle by (default the side facing its other end) */\n  sourcePosition?: FlowPosition\n  /** The side it arrives at an `'auto'` handle by (default the side facing its other end) */\n  targetPosition?: FlowPosition\n  class?: string\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:branch"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:delete"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:edge-click"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:edge-contextmenu"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:edge-dblclick"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:insert"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:reconnect"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:reroute"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:update:edges"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:addEdges"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:change"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:getEdgeAt"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:updateEdge"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "prop:beforeDelete"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "prop:defaultEdgeOptions"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "prop:edges"
+    },
+    {
+     "kind": "type",
+     "name": "FlowContext",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowEdgeHit",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowGraph",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowLayout",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "layoutLayered",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "layoutTree",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "toDot",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "toMermaid",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FlowEdgeHit",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "/** An edge found under a point (`getEdgeAt`) */\nexport interface FlowEdgeHit {\n  edge: FlowEdge\n  position: FlowXY\n  direction: FlowPosition\n  routes?: { before: number[]; after: number[] }\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:getEdgeAt"
+    },
+    {
+     "kind": "type",
+     "name": "FlowContext",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "FlowEdgePath",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "export interface FlowEdgePath {\n  /** The SVG path (`d`) */\n  path: string\n  /** Where the label goes: the path's middle */\n  labelX: number\n  labelY: number\n  /** The direction the path leaves the source in, in radians (0 = right, π/2 = down) */\n  sourceAngle: number\n  /** The direction the path arrives at the target in, in radians: the way an arrowhead points */\n  targetAngle: number\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "getBezierPath",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "getRoutedPath",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "getSmoothStepPath",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "getStepPath",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "getStraightPath",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FlowEdgePathParams",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "export interface FlowEdgePathParams {\n  sourceX: number\n  sourceY: number\n  /** Default 'bottom' */\n  sourcePosition?: FlowPosition\n  targetX: number\n  targetY: number\n  /** Default 'top' */\n  targetPosition?: FlowPosition\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "getBezierPath",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "getRoutedPath",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "getSmoothStepPath",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "getStepPath",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "getStraightPath",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "routePoints",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "smoothStepPoints",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FlowExportOptions",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "export interface FlowExportOptions {\n  /** The direction written (`rankdir` / `flowchart XX`): a layout direction or MFlow's `direction` (default TB) */\n  direction?: FlowLayoutDirection | 'horizontal' | 'vertical'\n  /** Node sizes, for `positions` (default each node's `width`/`height`, else 180 × 60) */\n  sizes?: Map<string, { width: number; height: number }> | Record<string, { width: number; height: number }>\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "FlowDotExportOptions",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "toMermaid",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FlowFitOptions",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "export interface FlowFitOptions {\n  /** Room around the nodes, a fraction of the view (default 0.1) */\n  padding?: number\n  /** Only these nodes */\n  nodes?: string[]\n  maxZoom?: number\n  minZoom?: number\n  /** Default true */\n  animate?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "FlowContext",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "FlowGraph",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "/** A graph read from text */\nexport interface FlowGraph {\n  nodes: FlowNode[]\n  edges: FlowEdge[]\n  /** The graph's own direction (DOT `rankdir`, Mermaid `flowchart LR`) */\n  rankdir: FlowLayoutDirection\n  /** The same, as MFlow's `direction` prop */\n  direction: 'horizontal' | 'vertical'\n  /** False for a DOT `graph` (edges without arrows) */\n  directed: boolean\n  /** The DOT graph's name */\n  name?: string\n  /** The DOT graph's `label` */\n  label?: string\n  /** Every graph-level DOT attribute, as written */\n  attrs: Record<string, string>\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "parseDot",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "parseMermaid",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FlowHandleBounds",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "/** A handle as measured: its center relative to its node's corner, in flow units */\nexport interface FlowHandleBounds {\n  id: string | null\n  type: 'source' | 'target'\n  /** 'auto': each edge leaves or arrives on the side that faces its other end */\n  position: FlowPosition | 'auto'\n  x: number\n  y: number\n  connectable: boolean\n}",
+   "usedBy": []
+  },
+  {
+   "name": "FlowImportOptions",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "export interface FlowImportOptions {\n  /** How to place the nodes: `'layered'` (default), `'tree'`, or `false` to leave them at 0,0 (for MFlow's `layout` prop, which measures them first) */\n  layout?: 'layered' | 'tree' | false\n  /** Gaps, sizes and direction for the layout (the direction defaults to the graph's own) */\n  layoutOptions?: FlowLayoutOptions\n  /** The type given to plain nodes (default none: MFlow's default node) */\n  nodeType?: string\n  /** The type given to every edge (e.g. `'smoothstep'`; default none: a bezier) */\n  edgeType?: string\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "parseDot",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "parseMermaid",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FlowLayout",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "/** A layout: MFlow's `layout` prop and `layout()` take one */\nexport type FlowLayout = (\n  nodes: FlowNode[],\n  edges: FlowEdge[],\n  options: FlowLayoutOptions & { sizes: Map<string, { width: number; height: number }>; direction: FlowLayoutDirection },\n) => FlowLayoutResult | Promise<FlowLayoutResult>",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "prop:layout"
+    },
+    {
+     "kind": "type",
+     "name": "FlowContext",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "FlowLayoutDirection",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "export type FlowLayoutDirection = 'TB' | 'BT' | 'LR' | 'RL'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "FlowExportOptions",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowGraph",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowLayout",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowLayoutOptions",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "FlowLayoutOptions",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "export interface FlowLayoutOptions {\n  /** TB (top to bottom, the default for a vertical MFlow), BT, LR (default for a horizontal one) or RL */\n  direction?: FlowLayoutDirection\n  /** Space between neighbors in a level, px (default 40) */\n  gap?: number\n  /** Space between levels, px (default 80) */\n  levelGap?: number\n  /** Node sizes; MFlow passes the measured ones */\n  sizes?: Map<string, { width: number; height: number }> | Record<string, { width: number; height: number }>\n  /** Size of a node missing from `sizes` (default 180 × 60) */\n  defaultSize?: { width: number; height: number }\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "prop:layoutOptions"
+    },
+    {
+     "kind": "type",
+     "name": "FlowContext",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowImportOptions",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowLayout",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "layoutLayered",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "layoutTree",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FlowLayoutResult",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "/** Top left corners by node id */\nexport type FlowLayoutResult = Record<string, FlowXY>",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "FlowLayout",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "layoutLayered",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "layoutTree",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FlowMarker",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "export type FlowMarker = 'arrow' | 'arrow-closed' | 'none'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "FlowEdge",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "FlowNode",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "/**\n * A node. Treat nodes as immutable: MFlow emits new arrays with new objects for whatever changed (`v-model:nodes`),\n * and the history (undo) keeps the old ones.\n */\nexport interface FlowNode<D = any> {\n  id: string\n  /**\n   * How it's drawn: `default` (an MFlowNode with a handle each side), `input` (only a source), `output` (only a\n   * target), `circle` (a round vertex, see `FlowCircleData`), `group` (a container for nodes whose `parentId` is this\n   * one), or any name you give a `#node-<type>` slot\n   */\n  type?: string\n  /** Its top left corner, in flow coordinates (relative to the parent's corner when it has a `parentId`) */\n  position: FlowXY\n  /** Anything; the default node shows `label`, `subtitle` and `icon` */\n  data?: D\n  /** A fixed size; otherwise it's measured. A `group` without one wraps its children */\n  width?: number\n  height?: number\n  /** The group this node sits in: it moves with it */\n  parentId?: string\n  /** `'parent'` keeps it inside its group */\n  extent?: 'parent'\n  /** Where the default node's handles go; default from MFlow's `direction` */\n  sourcePosition?: FlowPosition\n  targetPosition?: FlowPosition\n  hidden?: boolean\n  draggable?: boolean\n  selectable?: boolean\n  connectable?: boolean\n  deletable?: boolean\n  /** `false` keeps it from splicing into an edge when dropped onto one */\n  insertable?: boolean\n  /**\n   * With snapToGrid, what lands on the grid is its position plus this (default its corner): `{ x: w / 2, y: h / 2 }`\n   * puts its middle on the grid, e.g. a junction dot whose wires run along the grid lines\n   */\n  gridOffset?: FlowXY\n  class?: string\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:delete"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:insert"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:node-click"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:node-contextmenu"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:node-dblclick"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:node-drag"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:node-drag-start"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:node-drag-stop"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:update:nodes"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:addNodes"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:change"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:getIntersectingNodes"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:getNode"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:updateNode"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "prop:beforeDelete"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "prop:nodes"
+    },
+    {
+     "kind": "component",
+     "name": "MFlowMinimap",
+     "where": "prop:nodeColor"
+    },
+    {
+     "kind": "type",
+     "name": "FlowContext",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowGraph",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowLayout",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "layoutLayered",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "layoutTree",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "toDot",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "toMermaid",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FlowPanelPosition",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "// Where MFlowControls / MFlowMinimap (or a panel of yours) sit over MFlow's canvas\nexport type FlowPanelPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'center-left' | 'center-right'",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFlowControls",
+     "where": "prop:position"
+    },
+    {
+     "kind": "component",
+     "name": "MFlowMinimap",
+     "where": "prop:position"
+    }
+   ]
+  },
+  {
+   "name": "FlowPosition",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "// Edge paths for MFlow, also exported for edges of your own (`#edge-<type>` slots). Every function takes the two\n// ends in flow coordinates plus the side of its node each end leaves from, and returns an SVG path, the point\n// where a label sits and the direction the path arrives in (for an arrowhead).\n\n/** A side of a node: where a handle sits and the direction an edge leaves it in */\nexport type FlowPosition = 'top' | 'right' | 'bottom' | 'left'",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:branch"
+    },
+    {
+     "kind": "component",
+     "name": "MFlowHandle",
+     "where": "prop:position"
+    },
+    {
+     "kind": "component",
+     "name": "MFlowNode",
+     "where": "prop:sourcePosition"
+    },
+    {
+     "kind": "component",
+     "name": "MFlowNode",
+     "where": "prop:targetPosition"
+    },
+    {
+     "kind": "type",
+     "name": "FlowEdge",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowEdgeHit",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowEdgePathParams",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowHandleBounds",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowNode",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "pointsToRoute",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FlowSelection",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "export interface FlowSelection { nodes: string[]; edges: string[] }",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:update:selection"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:setSelection"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "prop:selection"
+    },
+    {
+     "kind": "type",
+     "name": "FlowContext",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "FlowStepCenter",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "/** The corners of an orthogonal route between the ends, leaving and arriving square to the sides */\n/**\n * Where a step edge from `sourcePosition` to `targetPosition` turns. `centerX` / `centerY` move its middle run (the\n * one halfway between the ends) off the halfway point, e.g. to keep it off another edge's\n */\nexport interface FlowStepCenter {\n  centerX?: number\n  centerY?: number\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "getSmoothStepPath",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "getStepPath",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "smoothStepPoints",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FlowViewport",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "/** The view: `x`/`y` in px, where the flow's origin is on the canvas, and the zoom */\nexport interface FlowViewport { x: number; y: number; zoom: number }",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:update:viewport"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:setViewport"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "prop:viewport"
+    },
+    {
+     "kind": "type",
+     "name": "FlowContext",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "FlowXY",
+   "entry": "@m3ui-vue/m3ui-vue/flow",
+   "source": "/** A point in flow coordinates */\nexport interface FlowXY { x: number; y: number }",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:branch"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:connect-end"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:pane-click"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:pane-contextmenu"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "event:pane-dblclick"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:flowToScreen"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:getAbsolutePosition"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:getEdgeAt"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:paste"
+    },
+    {
+     "kind": "component",
+     "name": "MFlow",
+     "where": "exposed:screenToFlow"
+    },
+    {
+     "kind": "type",
+     "name": "FlowContext",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowEdgeHit",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowLayoutResult",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FlowNode",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "FocusRingOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Options for `v-focus-ring`. */\nexport interface FocusRingOptions {\n  /** No ring while true. */\n  disabled?: boolean\n  /** Any CSS color or token for the ring; defaults to `var(--color-secondary)`, as M3's focus indicator. */\n  color?: string\n  /** Draws the ring inside the element's edge instead of 2px outside it, for elements clipped by a parent. */\n  inset?: boolean\n  /** Also shows while an element inside it has keyboard focus (a card holding a link or a field). */\n  within?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "FocusRingValue",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "FocusRingValue",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** `v-focus-ring` value: nothing or `true` (on), `false` (off), a CSS color, or an options object. */\nexport type FocusRingValue = boolean | string | FocusRingOptions | null | undefined",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "vFocusRing",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "GanttCalendar",
+   "entry": "@m3ui-vue/m3ui-vue/gantt",
+   "source": "/** Which days are worked: weekdays (0 Sunday … 6 Saturday, default Monday to Friday) and holidays (`YYYY-MM-DD`) */\nexport interface GanttCalendar {\n  workingDays?: number[]\n  holidays?: string[]\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "prop:calendar"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "prop:calendar"
+    },
+    {
+     "kind": "type",
+     "name": "GanttScheduleOptions",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "addWorkingDays",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "criticalPath",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "workingDays",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "GanttColumn",
+   "entry": "@m3ui-vue/m3ui-vue/gantt",
+   "source": "/** A column of MGantt's task list */\nexport interface GanttColumn {\n  /** `name`, `start`, `end`, `duration` and `progress` are built in; anything else reads `task.data[key]` (or the slot `#cell-<key>`) */\n  key: string\n  label?: string\n  /** px; the `name` column takes what's left when it has none */\n  width?: number\n  align?: 'start' | 'center' | 'end'\n  /** Text for a cell */\n  format?: (task: GanttTask) => string\n  /** Hidden while the chart (its own width, not the window's) is narrower than this, px */\n  hideBelow?: number\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "prop:columns"
+    }
+   ]
+  },
+  {
+   "name": "GanttContext",
+   "entry": "@m3ui-vue/m3ui-vue/gantt",
+   "source": "/** What MGantt provides to everything inside it (MGanttControls, panels of yours), and its template ref exposes */\nexport interface GanttContext {\n  /** The tasks as drawn: summaries rolled up from their children */\n  tasks: ComputedRef<GanttTask[]>\n  selection: ComputedRef<string[]>\n  /** The closest named scale to the zoom */\n  scale: ComputedRef<GanttScale>\n  /** The zoom, in px per day */\n  pxPerDay: Readonly<Ref<number>>\n  readonly: ComputedRef<boolean>\n  canUndo: ComputedRef<boolean>\n  canRedo: ComputedRef<boolean>\n  /** Every task id whose children are hidden */\n  collapsed: ComputedRef<string[]>\n  undo(): void\n  redo(): void\n  zoomIn(): void\n  zoomOut(): void\n  setScale(scale: GanttScale): void\n  /** Scrolls so a date (default now) sits at the view's `align` (default center) */\n  scrollToDate(date?: string, opts?: { align?: 'start' | 'center'; animate?: boolean }): void\n  /** Scrolls a task into view, its row and its bar */\n  scrollToTask(id: string): void\n  toggle(id: string, expanded?: boolean): void\n  expandAll(): void\n  collapseAll(): void\n  setSelection(ids: string[]): void\n  /** Adds tasks (after `after`, or at the end); undoable */\n  addTasks(tasks: GanttTask | GanttTask[], opts?: { after?: string }): void\n  updateTask(id: string, patch: Partial<GanttTask> | ((t: GanttTask) => GanttTask)): void\n  /** Deletes tasks with their children and the dependencies on them */\n  removeTasks(ids: string[]): void\n  /** Makes `to` depend on `from` */\n  link(from: string, to: string, type?: GanttDependency['type'], lag?: number): void\n  unlink(from: string, to: string): void\n  /** Runs `scheduleTasks` over the tasks with MGantt's calendar; undoable */\n  schedule(options?: GanttScheduleOptions): void\n  criticalPath: ComputedRef<GanttCriticalPath>\n  /** The date (snapped) under a page x */\n  dateAt(clientX: number): string\n  /** Whether the task list is hidden (`v-model:grid-collapsed`) */\n  gridCollapsed: ComputedRef<boolean>\n  setGridCollapsed(collapsed: boolean): void\n  /** Zooms and scrolls so every task fits the timeline's width */\n  fit(): void\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "slot:default"
+    },
+    {
+     "kind": "value",
+     "name": "useGantt",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "GanttCriticalPath",
+   "entry": "@m3ui-vue/m3ui-vue/gantt",
+   "source": "export interface GanttCriticalPath {\n  /** Tasks with no slack (and summaries holding one) */\n  tasks: string[]\n  /** Dependencies on the path, as `'<predecessor>><successor>'` */\n  dependencies: string[]\n  /** Each task's total slack in days: how late it can finish without delaying the end */\n  slack: Record<string, number>\n  /** When the last task ends */\n  finish: string\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "GanttContext",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "criticalPath",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "GanttCsvOptions",
+   "entry": "@m3ui-vue/m3ui-vue/gantt",
+   "source": "// ── CSV ───────────────────────────────────────────────────────────────────────────────────────────────────\n\nexport interface GanttCsvOptions {\n  /** Field separator (default `,`; reading, `;` and tabs are detected) */\n  separator?: string\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "parseGanttCsv",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "toGanttCsv",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "GanttDependency",
+   "entry": "@m3ui-vue/m3ui-vue/gantt",
+   "source": "/** A predecessor of a task: finish-to-start (default), start-to-start, finish-to-finish or start-to-finish */\nexport interface GanttDependency {\n  /** The predecessor's id */\n  id: string\n  type?: 'FS' | 'SS' | 'FF' | 'SF'\n  /** Days between them (negative overlaps them); working days with a calendar */\n  lag?: number\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "GanttContext",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "GanttTask",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "GanttScale",
+   "entry": "@m3ui-vue/m3ui-vue/gantt",
+   "source": "/** MGantt's named zoom levels */\nexport type GanttScale = TimeUnit",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "GanttContext",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "ResourceTimelineContext",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "TimelineControls",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "GanttScheduleOptions",
+   "entry": "@m3ui-vue/m3ui-vue/gantt",
+   "source": "export interface GanttScheduleOptions {\n  /** `'push'` (default) moves tasks only as late as their dependencies need; `'asap'` also pulls them back to the earliest they can start */\n  mode?: 'push' | 'asap'\n  /** Count durations and lags in working days (date-only tasks), starting on working days */\n  calendar?: GanttCalendar\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "GanttContext",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "scheduleTasks",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "GanttTask",
+   "entry": "@m3ui-vue/m3ui-vue/gantt",
+   "source": "/** A task. MGantt emits new arrays with new objects for whatever changed (`v-model:tasks`) */\nexport interface GanttTask<D = any> {\n  id: string\n  name: string\n  /** `YYYY-MM-DD` (whole days) or a datetime (`YYYY-MM-DDTHH:mm`, local, or ISO with a zone) */\n  start: string\n  /** A date is the last day (inclusive); a datetime is when it ends. A milestone needs none */\n  end?: string\n  /** 0 to 100 */\n  progress?: number\n  /** `summary` is implied for a task with children (its dates and progress roll up from them) */\n  type?: 'task' | 'milestone' | 'summary'\n  /** The summary task it belongs to */\n  parentId?: string\n  /** Its predecessors: ids (finish-to-start) or `GanttDependency` */\n  dependencies?: (string | GanttDependency)[]\n  /** An M3 role (default `primary`; `summary` defaults to `neutral`) */\n  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'neutral'\n  /** The plan it's compared with (MGantt's `baselines`) */\n  baselineStart?: string\n  baselineEnd?: string\n  /** `false` keeps it from being moved, resized, linked, deleted or selected */\n  draggable?: boolean\n  resizable?: boolean\n  linkable?: boolean\n  deletable?: boolean\n  selectable?: boolean\n  class?: string\n  data?: D\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "event:change"
+    },
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "event:delete"
+    },
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "event:task-click"
+    },
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "event:task-contextmenu"
+    },
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "event:task-dblclick"
+    },
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "event:update:tasks"
+    },
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "exposed:addTasks"
+    },
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "exposed:updateTask"
+    },
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "prop:beforeDelete"
+    },
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "prop:tasks"
+    },
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "slot:bar"
+    },
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "slot:cell-name"
+    },
+    {
+     "kind": "component",
+     "name": "MGantt",
+     "where": "slot:tooltip"
+    },
+    {
+     "kind": "type",
+     "name": "GanttColumn",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "GanttContext",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "criticalPath",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "parseGanttCsv",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "parseGanttJson",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "parseMsProjectXml",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "taskSpan",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "toGanttCsv",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "toGanttJson",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "toMsProjectXml",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "GanttXmlOptions",
+   "entry": "@m3ui-vue/m3ui-vue/gantt",
+   "source": "export interface GanttXmlOptions {\n  /** The project's name */\n  name?: string\n  /** Working hours a date-only task's days run, for Project's datetimes (default 8 to 17) */\n  dayStart?: number\n  dayEnd?: number\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "toMsProjectXml",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "GeneratedScheme",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Token name (as in `--color-<name>`) → hex, for each scheme. */\nexport interface GeneratedScheme {\n  light: Record<string, string>\n  dark: Record<string, string>\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "generateScheme",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "schemeToCss",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "HeightSizeClass",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export type HeightSizeClass = 'compact' | 'medium' | 'expanded'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "WindowSizeClassInfo",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "heightSizeClass",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "LongPressOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Options for `v-long-press`. */\nexport interface LongPressOptions {\n  /** Called once the press has been held for `duration`, with the pointerdown that started it. */\n  handler?: (event: PointerEvent) => void\n  /** How long to hold, in ms (default 500, as MTooltip's long press). */\n  duration?: number\n  /** How far (px) the pointer may move before it's a scroll or a drag, not a press (default 10). */\n  tolerance?: number\n  /** A short vibration when it fires, where the device supports it (default true). */\n  haptic?: boolean\n  /** Also with a mouse (default true); false leaves the mouse alone, for touch and pen only. */\n  mouse?: boolean\n  /** Off while true. */\n  disabled?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "LongPressValue",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "LongPressValue",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** `v-long-press` value: the handler, or an options object. */\nexport type LongPressValue = ((event: PointerEvent) => void) | LongPressOptions | null | undefined",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "vLongPress",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "M3InitialState",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** The user's theme choices as a server knows them (from cookies), for server-side rendering. */\nexport interface M3InitialState {\n  theme?: Theme\n  palette?: string\n  contrast?: ContrastLevel\n  /** The browser window's size: the adaptive layouts and `useWindowSizeClass()` render for it instead of compact. */\n  viewport?: { width: number; height: number }\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "M3UIOptions",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "M3Locale",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface M3Locale {\n  /** BCP-47 language tag (e.g. 'en', 'es', 'pt') — read by locale-aware components (MRelativeTime) that use Intl formatting. */\n  lang: string\n\n  // Common\n  search: string\n  noResults: string\n  close: string\n  cancel: string\n  confirm: string\n  loading: string\n  menu: string\n\n  // Navigation\n  previous: string\n  next: string\n  today: string\n  more: string\n\n  // Tables\n  selectedCount: string\n  recordCount: string\n  expand: string\n  /** Collapses an expanded item (the opposite of `expand`) */\n  collapse: string\n  /** Clears a field's value (the × at its end) */\n  clear: string\n  columns: string\n  exportCsv: string\n  noGroup: string\n\n  // Tour\n  finish: string\n\n  // File upload\n  dropText: string\n  selectText: string\n  maxSizePrefix: string\n  remove: string\n\n  // Pickers\n  selectDate: string\n  ok: string\n  dateToggleInput: string\n  dateToggleCalendar: string\n  /** The date pickers' month/year button: opens the year grid */\n  dateSwitchToYear: string\n  /** The same button while the year grid is open: back to the days */\n  dateSwitchToDay: string\n  /** Calendar heatmap legend, low end */\n  heatmapLess: string\n  /** Calendar heatmap legend, high end */\n  heatmapMore: string\n  /** Meter group: what's left of max */\n  meterRemaining: string\n  /** Meter group header; {used} and {max} are replaced */\n  meterUsedOf: string\n  /** Phone input: the country selector */\n  phoneCountry: string\n  /** Phone input: the country search field */\n  phoneSearchCountry: string\n  /** Phone input: the number doesn't fit its country's length */\n  phoneInvalid: string\n  dateInputLabel: string\n  selectTime: string\n  timeHourSelection: string\n  timeMinuteSelection: string\n  timePeriodToggle: string\n  timeToggleKeyboard: string\n  timeToggleDial: string\n  timeToggleScroll: string\n  sheetExpand: string\n  sheetCollapse: string\n  sheetDismiss: string\n  seekBar: string\n  seekBarValue: string\n  seekBarShowRemaining: string\n  seekBarShowDuration: string\n  selectRange: string\n  pickStart: string\n  pickEnd: string\n  previousMonth: string\n  nextMonth: string\n\n  // Color picker\n  selectColor: string\n  colorHue: string\n  colorSaturation: string\n  colorBrightness: string\n  colorAlpha: string\n  colorEyedropper: string\n  colorOriginal: string\n  colorFormat: string\n  colorRecent: string\n  colorPresets: string\n\n  // Scheduler\n  dayView: string\n  weekView: string\n  allDay: string\n  emojiSearch: string\n  emojiNoResults: string\n  emojiRecent: string\n  emojiSkinTone: string\n  emojiSkinTones: string\n  emojiCategorySmileys: string\n  emojiCategoryGestures: string\n  emojiCategoryPeople: string\n  emojiCategoryAnimals: string\n  emojiCategoryNature: string\n  emojiCategoryFood: string\n  emojiCategoryActivities: string\n  emojiCategoryTravel: string\n  emojiCategoryObjects: string\n  emojiCategorySymbols: string\n  emojiCategoryFlags: string\n\n  // Transfer list\n  available: string\n  selected: string\n  noItems: string\n  moveAllRight: string\n  moveRight: string\n  moveLeft: string\n  moveAllLeft: string\n\n  // Command palette / Spotlight\n  searchCommand: string\n  navigateHint: string\n  selectHint: string\n  openHint: string\n  closeHint: string\n\n  // Infinite scroll\n  loadingMore: string\n  noMoreItems: string\n\n  // Rich text editor\n  bold: string\n  italic: string\n  underline: string\n  strikethrough: string\n  highlight: string\n  bulletList: string\n  orderedList: string\n  blockquote: string\n  code: string\n  alignLeft: string\n  alignCenter: string\n  alignRight: string\n  undo: string\n  redo: string\n  link: string\n  image: string\n  paragraph: string\n  heading1: string\n  heading2: string\n  heading3: string\n  insertLink: string\n  insertImage: string\n  imageUrlLabel: string\n  insert: string\n\n  // JSON editor\n  jsonValid: string\n  jsonInvalid: string\n  jsonFormat: string\n  jsonMinify: string\n\n  // JSON viewer\n  jsonElements: string\n  jsonFields: string\n\n  // Result\n  resultSuccessTitle: string\n  resultSuccessDesc: string\n  resultErrorTitle: string\n  resultErrorDesc: string\n  resultWarningTitle: string\n  resultWarningDesc: string\n  resultInfoTitle: string\n  resultInfoDesc: string\n  result404Title: string\n  result404Desc: string\n  result403Title: string\n  result403Desc: string\n  result500Title: string\n  result500Desc: string\n\n  // Chat bubble\n  chatTyping: string\n  chatRecordingAudio: string\n\n  // Drag & drop list ({pos}/{total} are replaced at runtime)\n  reorderHandle: string\n  reorderGrabbed: string\n  reorderMoved: string\n  reorderDropped: string\n  reorderCancelled: string\n\n  // Transfer list (panes)\n  selectAll: string\n  clearSearch: string\n\n  // Kanban ({column}/{pos}/{total} are replaced at runtime)\n  kanbanMoved: string\n  // MWindow title bar buttons\n  windowMinimize: string\n  windowMaximize: string\n  windowRestore: string\n  // MPagination ({from}/{to}/{total} and {page}/{pages} are replaced at runtime)\n  paginationRange: string\n  paginationPage: string\n  previousPage: string\n  nextPage: string\n  carousel: string\n  carouselItem: string\n  /** MSparkline's summary for screen readers: {first}, {last}, {min}, {max} */\n  sparklineSummary: string\n  /** MSlider range: its two thumbs */\n  sliderRangeStart: string\n  sliderRangeEnd: string\n  // MMap (maplibre controls)\n  mapTitle: string\n  mapMarker: string\n  mapZoomIn: string\n  mapZoomOut: string\n  mapResetBearing: string\n  mapFindMyLocation: string\n  mapLocationNotAvailable: string\n  mapEnterFullscreen: string\n  mapExitFullscreen: string\n  mapToggleAttribution: string\n  mapFeedback: string\n  mapCtrlScroll: string\n  mapCmdScroll: string\n  mapTwoFingers: string\n  mapLayers: string\n  mapSearchLayers: string\n  mapNoLayers: string\n  mapShowLayer: string\n  mapHideLayer: string\n  mapOpacity: string\n  mapDownload: string\n  mapNoBaseLayer: string\n  mapHoverInfo: string\n  mapNoValue: string\n  mapMeasureDistance: string\n  mapMeasureArea: string\n  mapClearMeasurements: string\n  mapDeleteMeasurement: string\n  mapTotal: string\n  mapSearchPlaces: string\n  /** MTimeline's button past `limit`; `{count}` is how many entries are hidden */\n  timelineShowMore: string\n  timelineShowLess: string\n  // Media players (MVideoPlayer, MAudioPlayer); `{seconds}` is the skip length\n  mediaPlayer: string\n  mediaPlay: string\n  mediaPause: string\n  mediaReplay: string\n  mediaSeekBack: string\n  mediaSeekForward: string\n  mediaSeconds: string\n  mediaMute: string\n  mediaUnmute: string\n  mediaVolume: string\n  mediaFullscreen: string\n  mediaExitFullscreen: string\n  mediaPictureInPicture: string\n  mediaSettings: string\n  mediaSpeed: string\n  mediaSpeedNormal: string\n  mediaSubtitles: string\n  mediaSubtitlesOff: string\n  mediaQuality: string\n  mediaQualityAuto: string\n  mediaLive: string\n  mediaError: string\n  mediaRepeat: string\n  mediaRepeatOne: string\n  mediaShuffle: string\n  // MPdfViewer; `{current}`/`{total}` count search matches\n  pdfViewer: string\n  pdfThumbnails: string\n  pdfOutline: string\n  pdfPage: string\n  pdfZoom: string\n  pdfZoomIn: string\n  pdfZoomOut: string\n  pdfFitWidth: string\n  pdfFitPage: string\n  pdfSearch: string\n  pdfSearchPrevious: string\n  pdfSearchNext: string\n  pdfMatchCount: string\n  pdfNoMatches: string\n  pdfMore: string\n  pdfRotate: string\n  pdfDownload: string\n  pdfPrint: string\n  pdfFullscreen: string\n  pdfExitFullscreen: string\n  pdfPassword: string\n  pdfPasswordLabel: string\n  pdfWrongPassword: string\n  pdfOpen: string\n  pdfError: string\n  pdfLoading: string\n  pdfAnnotate: string\n  pdfSelect: string\n  pdfHighlight: string\n  pdfNote: string\n  pdfDraw: string\n  pdfEraser: string\n  pdfInkWidth: string\n  pdfColor: string\n  pdfUndo: string\n  pdfCopy: string\n  pdfDelete: string\n  pdfNotePlaceholder: string\n  pdfAddComment: string\n  flowCanvas: string\n  flowNode: string\n  flowEdge: string\n  flowZoomIn: string\n  flowZoomOut: string\n  flowFitView: string\n  flowLock: string\n  flowUnlock: string\n  flowUndo: string\n  flowRedo: string\n  flowMinimap: string\n  flowMoved: string\n  flowConnected: string\n  flowDeleted: string\n  flowDeleteEdge: string\n  flowDelete: string\n  ganttChart: string\n  ganttTask: string\n  ganttStart: string\n  ganttEnd: string\n  ganttDuration: string\n  ganttProgress: string\n  ganttDays: string\n  ganttHours: string\n  ganttMilestone: string\n  ganttQuarter: string\n  ganttToday: string\n  ganttZoomIn: string\n  ganttZoomOut: string\n  ganttExpandAll: string\n  ganttCollapseAll: string\n  ganttExpand: string\n  ganttCollapse: string\n  ganttUndo: string\n  ganttRedo: string\n  ganttScaleHour: string\n  ganttScaleDay: string\n  ganttScaleWeek: string\n  ganttScaleMonth: string\n  ganttScaleQuarter: string\n  ganttScaleYear: string\n  ganttMoved: string\n  ganttProgressSet: string\n  ganttLinked: string\n  ganttUnlink: string\n  ganttDeleted: string\n  ganttDelete: string\n  ganttReordered: string\n  ganttSlack: string\n  ganttCritical: string\n  ganttBaseline: string\n  ganttEmpty: string\n  ganttResize: string\n  ganttFit: string\n  ganttShowList: string\n  ganttHideList: string\n  timelineResource: string\n  timelineConflict: string\n  timelineMoved: string\n  timelineEmpty: string\n  cropArea: string\n  cropRotateLeft: string\n  cropRotateRight: string\n  cropFlip: string\n  cropReset: string\n  cropFree: string\n  drawCanvas: string\n  drawTools: string\n  drawMore: string\n  drawSelect: string\n  drawPan: string\n  drawPen: string\n  drawBrush: string\n  drawMarker: string\n  drawHighlighter: string\n  drawEraser: string\n  drawStrokeEraser: string\n  drawLine: string\n  drawArrow: string\n  drawRect: string\n  drawEllipse: string\n  drawText: string\n  drawFill: string\n  drawColor: string\n  floorPlan: string\n  floorSeats: string\n  floorRotate: string\n  floorTools: string\n  floorMove: string\n  floorDrawWall: string\n  floorDrawZone: string\n  floorAddTable: string\n  floorAddDecor: string\n  floorDuplicate: string\n  floorDelete: string\n  floorUndo: string\n  floorRedo: string\n  floorLabel: string\n  floorSeatsField: string\n  floorShape: string\n  floorRound: string\n  floorSquare: string\n  floorLong: string\n  floorAngle: string\n  /** A door's button: hinge it on the other side */\n  floorFlip: string\n  floorZoomIn: string\n  floorZoomOut: string\n  floorZoomFit: string\n  floorOverlaps: string\n  floorSeatN: string\n  floorDrawShape: string\n  floorShapeHint: string\n  floorColor: string\n  floorThickness: string\n  floorWidth: string\n  floorHeight: string\n  floorMerge: string\n  floorSplit: string\n  floorNothingPicked: string\n  floorTablesPicked: string\n  floorTableN: string\n  floorZone: string\n  floorWall: string\n  floorDeleteCorner: string\n  floorFinishWall: string\n  floorCancel: string\n  floorDecorDoor: string\n  floorDecorWindow: string\n  floorDecorPlant: string\n  floorDecorColumn: string\n  floorDecorRestroom: string\n  floorDecorKitchen: string\n  floorDecorRegister: string\n  floorDecorStairs: string\n  floorDecorLabel: string\n  drawCustomColor: string\n  drawSize: string\n  drawUndo: string\n  drawRedo: string\n  drawDelete: string\n  drawLayers: string\n  drawLayer: string\n  drawLayerName: string\n  drawAddLayer: string\n  drawDeleteLayer: string\n  drawShowLayer: string\n  drawHideLayer: string\n  drawLockLayer: string\n  drawUnlockLayer: string\n  drawLayerUp: string\n  drawLayerDown: string\n  // MBeforeAfter\n  compareBefore: string\n  compareAfter: string\n  compareSlider: string\n  // MCreditCardInput\n  cardNumber: string\n  cardExpiry: string\n  cardCvc: string\n  cardName: string\n  cardInvalidNumber: string\n  cardInvalidExpiry: string\n  cardInvalidCvc: string\n  // MPosKeypad\n  keypadDelete: string\n  keypadClear: string\n  keypadChange: string\n  keypadRemaining: string\n  // MSeatMap ({seat} is replaced at runtime)\n  seatStage: string\n  seatAvailable: string\n  seatSelected: string\n  seatOccupied: string\n  seatLabel: string\n  // MReceipt\n  receiptSubtotal: string\n  receiptTotal: string\n  receiptPaid: string\n  receiptChange: string\n  // MProductConfigurator ({n} is replaced at runtime)\n  configRequired: string\n  configOptional: string\n  configChooseUpTo: string\n  configChooseAtLeast: string\n  configChooseExactly: string\n  configUnavailable: string\n  configQuantity: string\n  configIncrease: string\n  configDecrease: string\n  // MAvailabilityCalendar ({n} is replaced at runtime)\n  availNight: string\n  availNights: string\n  availMinNights: string\n  availCheckIn: string\n  availCheckOut: string\n  availSelectCheckIn: string\n  availSelectCheckOut: string\n  availUnavailable: string\n  // MCandlestickChart\n  chartOpen: string\n  chartHigh: string\n  chartLow: string\n  chartClose: string\n  chartVolume: string\n  // MOrderBook\n  bookPrice: string\n  bookSize: string\n  bookTotal: string\n  bookSpread: string\n  // MMortgageCalculator ({n} is replaced at runtime)\n  mortgagePrice: string\n  mortgageDown: string\n  mortgageRate: string\n  mortgageTerm: string\n  mortgageYears: string\n  mortgageLoan: string\n  mortgageMonthly: string\n  mortgageFirstPayment: string\n  mortgageLastPayment: string\n  mortgagePrincipal: string\n  mortgageInterest: string\n  mortgageTotal: string\n  mortgageSchedule: string\n  mortgageYear: string\n  mortgageBalance: string\n  // MBodyMap ({part} is replaced at runtime)\n  bodyFront: string\n  bodyBack: string\n  bodyRight: string\n  bodyLeft: string\n  bodyRear: string\n  bodyHead: string\n  bodyNeck: string\n  bodyChest: string\n  bodyAbdomen: string\n  bodyPelvis: string\n  bodyShoulder: string\n  bodyUpperArm: string\n  bodyForearm: string\n  bodyHand: string\n  bodyThigh: string\n  bodyKnee: string\n  bodyLeg: string\n  bodyFoot: string\n  bodyUpperBack: string\n  bodyLowerBack: string\n  bodyGlute: string\n  bodyCalf: string\n  // MOdontogram ({n} is replaced at runtime)\n  odontoTooth: string\n  odontoUpper: string\n  odontoLower: string\n  odontoMesial: string\n  odontoDistal: string\n  odontoBuccal: string\n  odontoLingual: string\n  odontoOcclusal: string\n  odontoCaries: string\n  odontoFilling: string\n  odontoSealant: string\n  odontoCrown: string\n  odontoRootCanal: string\n  odontoImplant: string\n  odontoMissing: string\n  odontoExtraction: string\n  odontoEraser: string\n  // MVitalsChart\n  vitalsNormal: string\n  vitalsHigh: string\n  vitalsLow: string\n  vitalsNoData: string\n  // MQuiz ({n}, {total}, {score}, {answer} are replaced at runtime)\n  quizCheck: string\n  quizNext: string\n  quizFinish: string\n  quizCorrect: string\n  quizIncorrect: string\n  quizCorrectAnswer: string\n  quizQuestionOf: string\n  quizScore: string\n  quizPassed: string\n  quizFailed: string\n  quizRetry: string\n  quizTrue: string\n  quizFalse: string\n  quizSelectAll: string\n  quizOrderHint: string\n  quizMoveUp: string\n  quizMoveDown: string\n  quizTypeAnswer: string\n  quizTimeLeft: string\n  quizReview: string\n  // MCertificate\n  certTitle: string\n  certPresentedTo: string\n  certDate: string\n  certId: string\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "M3UIOptions",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "defaultLocale",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "floorDecorName",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "useLocale",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "M3UIOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface M3UIOptions {\n  palette?: PaletteId | (string & {})\n  /**\n   * Set to `false` to make `palette` a hard default that always wins on boot, ignoring\n   * whatever is already stored in localStorage, and to stop future `useColorPalette().set()`\n   * calls from persisting either. Palette switching still works live within the session\n   * (`set()` still applies immediately) — only the \"remember it for next time\" part is disabled.\n   * Defaults to `true`, matching prior behavior (`palette` only seeds the very first visit,\n   * and any later choice persists and wins over it).\n   */\n  persistPalette?: boolean\n  /**\n   * Palettes of your own, added to `useColorPalette().palettes` so palette pickers built from\n   * that list show them. An entry whose `id` matches a built-in palette replaces it. Each one\n   * still needs its CSS: `[data-palette='<id>'] { --color-primary: ...; }` plus a\n   * `[data-palette='<id>'].dark { ... }` block, overriding the same tokens as `palettes.css`.\n   */\n  customPalettes?: Palette[]\n  /**\n   * Generate the whole color scheme (light and dark) from one color instead of using a named palette: Google's\n   * dynamic color, the way Android builds a theme from a wallpaper. `palette` wins when both are given, and like\n   * `palette` it's only the first-visit default unless `persistPalette` is `false`.\n   */\n  seed?: string\n  /** How `seed` becomes a scheme: `variant` (`'tonal-spot'` by default) and `contrast` (0 standard, 0.5 medium, 1 high). */\n  seedOptions?: SeedOptions\n  /**\n   * M3's contrast level: `'standard'`, `'medium'`, `'high'`, or `'system'` (follows the OS's `prefers-contrast`).\n   * Like `palette`, only the first-visit default unless `persistPalette` is `false`. Built-in palettes need\n   * `@m3ui-vue/m3ui-vue/palettes-contrast` imported for medium and high; seed palettes are regenerated.\n   */\n  contrast?: ContrastLevel\n  locale?: MaybeRef<Partial<M3Locale>>\n  /**\n   * Keep `<meta name=\"theme-color\">` (the color phones give the browser bar and status bar) in sync with a color\n   * role of the active palette, following palette, seed and dark mode changes. `'surface'` matches a top app\n   * bar, as Material apps on Android do; any role name works (`'primary'`, `'surface-container'`…). Off by default:\n   * when set, the library owns that meta (it's created if missing, and a light/dark `media` pair becomes one).\n   * Note that Chrome and Samsung Internet on Android ignore it in a regular tab while the system is in dark\n   * mode (they keep their own dark bar); installed apps (PWA) still get it.\n   */\n  themeColor?: 'surface' | 'surface-container' | 'primary' | (string & {})\n  /**\n   * Server-side rendering: tells the components whether the app is still hydrating the server's HTML (Nuxt's\n   * `() => nuxtApp.isHydrating`, which `@m3ui-vue/nuxt` passes). The adaptive layouts (`MNavigationSuite`,\n   * `MListDetail`, `MSupportingPane`) and `useWindowSizeClass()` then render their first frame at the server's size\n   * (compact: it has no window) so it matches the HTML, and adapt once mounted.\n   */\n  isHydrating?: () => boolean\n  /**\n   * Also keep the theme, the palette and the contrast level in cookies (`m3-theme`, `m3-palette`, `m3-contrast`,\n   * a year, `SameSite=Lax`), and the window's size (`m3-viewport`, `<width>x<height>`), so a server can read them\n   * and render with the user's choice and for their screen through `initialState`.\n   */\n  cookies?: boolean\n  /**\n   * A prefix for every key the library stores in localStorage and cookies (`'admin'` → `admin-m3-theme`,\n   * `admin-m3-palette`…), so apps served from the same origin under different paths (`example.com/admin`,\n   * `example.com/shop`) each keep their own theme, palette, contrast and recent colors/emoji instead of sharing them.\n   * Letters, digits, `-` and `_` (it's also part of the cookie names). Pass the same one to `themeInitScript()` and\n   * `viewportFromHeaders()` when you use them.\n   */\n  storagePrefix?: string\n  /**\n   * Server-side rendering: the user's theme, palette and contrast as the server knows them (from the cookies that\n   * `cookies` writes), on the server and on the client alike. `useTheme()` and `useColorPalette()` report them on\n   * the server, and on the client while hydrating (with `isHydrating`), so what's rendered from them matches the\n   * server's HTML. What's missing falls back to this plugin's defaults, like a first visit. With `viewport`, the\n   * adaptive layouts (`MNavigationSuite`, `MListDetail`, `MSupportingPane`) and `useWindowSizeClass()` render for\n   * that window size instead of compact.\n   */\n  initialState?: M3InitialState\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "createM3UI",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "MapAdapter",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/** Reads a style's conventions (usually its `metadata`) into the model the map's UI components use. */\nexport type MapAdapter = (style: Maplibre.StyleSpecification, context: MapAdapterContext) => MapLayerModel",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MMap",
+     "where": "prop:adapter"
+    },
+    {
+     "kind": "value",
+     "name": "orvianAdapter",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "MapAdapterContext",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/** What an adapter gets besides the style. */\nexport interface MapAdapterContext {\n  /** The style's URL, when `MMap`'s `mapStyle` is one */\n  styleUrl?: string\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "MapAdapter",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "genericAdapter",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "MapContext",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/** What `MMap` provides to everything inside it. */\nexport interface MapContext {\n  /** The MapLibre map, once created (never on the server) */\n  map: ShallowRef<Maplibre.Map | undefined>\n  /** The `maplibre-gl` module, loaded with the map (so nothing imports it on the server) */\n  maplibre: ShallowRef<MaplibreModule | undefined>\n  /** Bumped on every `style.load`: sources and layers added by components are re-added after a style change */\n  styleVersion: Ref<number>\n  /** The style as `MMap`'s `adapter` reads it (undefined without one) */\n  model: ShallowRef<MapLayerModel | undefined>\n  /** Visibility and opacity of the model's layers */\n  layerState: MapLayerState\n  /**\n   * The tool that owns the map's clicks right now (`'measure'` while measuring), or null: `MMapIdentify` stays quiet\n   * meanwhile. Set it from tools of your own the same way\n   */\n  activeTool: Ref<string | null>\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MMap",
+     "where": "exposed:context"
+    },
+    {
+     "kind": "type",
+     "name": "MapSource",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "MapFieldFormat",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/** How to show one property of a feature. */\nexport interface MapFieldFormat {\n  /** The label (the key, capitalized, by default) */\n  label?: string\n  /** Text before the value */\n  prefix?: string\n  /** Text after the value */\n  suffix?: string\n  /** A number mask: its decimals set the fraction digits (`#.00` → 2) and a comma turns on grouping (`#,###`) */\n  mask?: string\n  /** Leave it out */\n  hidden?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "MapLayerInfo",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "fieldLabel",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "formatFieldValue",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "MapIdentifyResult",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/** What `MMapIdentify` found on one layer at a point. */\nexport interface MapIdentifyResult {\n  layer: MapLayerInfo\n  feature: Maplibre.MapGeoJSONFeature\n  /** Its properties as the layer's `identify` shows them, formatted */\n  fields: { key: string; label: string; value: string }[]\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MMapFeatureInfo",
+     "where": "prop:results"
+    },
+    {
+     "kind": "component",
+     "name": "MMapFeatureInfo",
+     "where": "slot:value"
+    },
+    {
+     "kind": "component",
+     "name": "MMapIdentify",
+     "where": "event:identify"
+    },
+    {
+     "kind": "component",
+     "name": "MMapIdentify",
+     "where": "slot:default"
+    },
+    {
+     "kind": "value",
+     "name": "identifyFeatures",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "MapLayerInfo",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/** One layer of the style, as the map's UI components see it. */\nexport interface MapLayerInfo {\n  /** The style layer's id */\n  id: string\n  /** Its name in the UI */\n  title: string\n  description?: string\n  /** The `name` of its group in `MapLayerModel.groups` */\n  group?: string\n  /** Shown in `MMapLayers` */\n  listed: boolean\n  /** A base layer: `MMapBaseLayers` shows one of them at a time, with this thumbnail */\n  base?: { image?: string }\n  /** Layer ids shown, hidden and faded along with it */\n  children: string[]\n  /** Listed by `MMapIdentify` on click: every property, formatted by `format`, minus `exclude` */\n  identify: false | { format: Record<string, MapFieldFormat>; exclude: string[] }\n  /** Shown by `MMapHover` under the pointer: these properties, in order */\n  hover: false | { fields: (MapFieldFormat & { key: string })[] }\n  /** A legend image URL (an SVG, typically) */\n  legend?: string\n  /** A download URL for its data */\n  download?: string\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MMapLayers",
+     "where": "slot:actions"
+    },
+    {
+     "kind": "type",
+     "name": "MapIdentifyResult",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "MapLayerModel",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "useMapLayers",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "MapLayerModel",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/** The style as the map's UI components see it: layers with names, groups, base layers, what to identify. */\nexport interface MapLayerModel {\n  /** The style's name */\n  title?: string\n  /** Groups, in order */\n  groups: { name: string; title: string }[]\n  /** Layers, in the style's order (bottom to top) */\n  layers: MapLayerInfo[]\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "MapAdapter",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "MapContext",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "MapLayerInfo",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "genericAdapter",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "identifyFeatures",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "useMapLayers",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "MapLayerState",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/** Visibility and opacity of the model's layers, shared by everything inside one `MMap`. */\nexport interface MapLayerState {\n  visible: Record<string, boolean>\n  opacity: Record<string, number>\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "MapContext",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "MapSearchProvider",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/** Finds places for `MMapSearch`: the text in, results out. `signal` aborts a search the user replaced. */\nexport type MapSearchProvider = (query: string, signal: AbortSignal) => Promise<MapSearchResult[]>",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MMapSearch",
+     "where": "prop:provider"
+    },
+    {
+     "kind": "type",
+     "name": "MapSearchResult",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "nominatimProvider",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "MapSearchResult",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/** A place found by a `MapSearchProvider`. */\nexport interface MapSearchResult {\n  /** What to show */\n  label: string\n  /** Where it is */\n  lngLat: [number, number]\n  /** Its extent, `[west, south, east, north]`: the map fits it instead of zooming to the point */\n  bbox?: [number, number, number, number]\n  /** Its kind (`city`, `road`, `park`, `restaurant`…), for the icon */\n  type?: string\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MMapSearch",
+     "where": "event:select"
+    },
+    {
+     "kind": "type",
+     "name": "MapSearchProvider",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "MapSource",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/**\n * A map to use from outside `<MMap>`: the `MMap` itself (a template ref: `<MMap ref=\"map\">` → `:map=\"map\"`) or its\n * `context`. Null or undefined until it mounts.\n */\nexport type MapSource = { context: MapContext } | MapContext | null | undefined",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MMapBaseLayers",
+     "where": "prop:map"
+    },
+    {
+     "kind": "component",
+     "name": "MMapFilter",
+     "where": "prop:map"
+    },
+    {
+     "kind": "component",
+     "name": "MMapLayers",
+     "where": "prop:map"
+    },
+    {
+     "kind": "value",
+     "name": "useMap",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "useMapFilter",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "useMapLayers",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "MaplibreModule",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/** The `maplibre-gl` module (its classes: `Map`, `Marker`, `Popup`…) */\nexport type MaplibreModule = typeof import('maplibre-gl')",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "MapContext",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "useMap",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "MediaPlayer",
+   "entry": "@m3ui-vue/m3ui-vue/media",
+   "source": "export interface MediaPlayer {\n  /** The media element being driven, or null (clock, or not mounted yet) */\n  media: Readonly<Ref<HTMLMediaElement | null>>\n  /** Playing or paused; writing it plays or pauses */\n  playing: WritableComputedRef<boolean>\n  /** Position in seconds; writing it seeks */\n  currentTime: WritableComputedRef<number>\n  /** Length in seconds: 0 until known, Infinity for a live stream */\n  duration: Readonly<Ref<number>>\n  /** Loaded time ranges, `[[start, end], …]` (the clock reports all of it) */\n  buffered: Readonly<Ref<[number, number][]>>\n  /** Playback speed; writing it changes it */\n  rate: WritableComputedRef<number>\n  /** Volume, 0 to 1; writing it changes it */\n  volume: WritableComputedRef<number>\n  /** Muted; writing it mutes or unmutes */\n  muted: WritableComputedRef<boolean>\n  /** Stalled for data (a spinner's moment). Writable for the clock, to simulate buffering: it stops advancing meanwhile */\n  waiting: Ref<boolean>\n  /** Reached the end; `play()` or `toggle()` start over */\n  ended: Readonly<Ref<boolean>>\n  /** A live stream (infinite duration): no seeking */\n  live: Readonly<Ref<boolean>>\n  /** The media element's error, if loading or decoding failed */\n  error: Readonly<Ref<MediaError | null>>\n  /** The browser refused to start playing (autoplay with sound before any user gesture) */\n  blocked: Readonly<Ref<boolean>>\n  /** Whether there is a previous / next item (see the options of the same names) */\n  hasPrevious: Readonly<Ref<boolean>>\n  hasNext: Readonly<Ref<boolean>>\n  play: () => Promise<void>\n  pause: () => void\n  toggle: () => Promise<void>\n  /** Seeks to a time in seconds (clamped to the media) */\n  seek: (time: number) => void\n  /** Seeks by an offset in seconds, `seekStep` by default (negative goes back) */\n  skip: (seconds?: number) => void\n  /** Pauses and goes back to the start */\n  stop: () => void\n  previous: () => void\n  next: () => void\n  /**\n   * Drives this element instead of the `media` option (null: the clock; undefined: back to `media`). What\n   * `MVideoPlayer`/`MAudioPlayer` call with their own element when given a `player`: rate, volume and mute carry over\n   */\n  attach: (el: HTMLMediaElement | null | undefined) => void\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MAudioPlayer",
+     "where": "prop:player"
+    },
+    {
+     "kind": "component",
+     "name": "MAudioPlayer",
+     "where": "slot:actions"
+    },
+    {
+     "kind": "component",
+     "name": "MAudioPlayer",
+     "where": "slot:artwork"
+    },
+    {
+     "kind": "component",
+     "name": "MVideoPlayer",
+     "where": "prop:player"
+    },
+    {
+     "kind": "component",
+     "name": "MVideoPlayer",
+     "where": "slot:bottom"
+    },
+    {
+     "kind": "component",
+     "name": "MVideoPlayer",
+     "where": "slot:center"
+    },
+    {
+     "kind": "component",
+     "name": "MVideoPlayer",
+     "where": "slot:end"
+    },
+    {
+     "kind": "component",
+     "name": "MVideoPlayer",
+     "where": "slot:settings"
+    },
+    {
+     "kind": "component",
+     "name": "MVideoPlayer",
+     "where": "slot:top"
+    },
+    {
+     "kind": "value",
+     "name": "useMediaPlayer",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "MediaPlayerMetadata",
+   "entry": "@m3ui-vue/m3ui-vue/media",
+   "source": "/** What the lock screen and the system's media notification show (the Media Session API's metadata) */\nexport interface MediaPlayerMetadata {\n  title?: string\n  artist?: string\n  album?: string\n  /** Cover images, largest last is fine: `[{ src, sizes: '512x512', type: 'image/png' }]` or plain URLs */\n  artwork?: (string | { src: string; sizes?: string; type?: string })[]\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "MediaPlayerOptions",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "MediaPlayerOptions",
+   "entry": "@m3ui-vue/m3ui-vue/media",
+   "source": "export interface MediaPlayerOptions {\n  /**\n   * The `<audio>` or `<video>` element to drive (a ref or a getter; it may come and go). Without one the player\n   * runs its own clock over `duration`: for anything that isn't a media file (a canvas, a shader, generated audio)\n   * that should still play, pause, seek and change speed like one.\n   */\n  media?: MaybeRefOrGetter<HTMLMediaElement | null | undefined>\n  /** The length in seconds, for the clock (without `media`) */\n  duration?: MaybeRefOrGetter<number | undefined>\n  /** Shown on the lock screen and the system's media notification while this player plays (Media Session API) */\n  metadata?: MaybeRefOrGetter<MediaPlayerMetadata | null | undefined>\n  /** The previous button (and the lock screen's); without it there is none */\n  onPrevious?: () => void\n  /** The next button (and the lock screen's); without it there is none */\n  onNext?: () => void\n  /** Whether there is a previous item right now (the first of a playlist has none). Default: `onPrevious` was given */\n  hasPrevious?: MaybeRefOrGetter<boolean>\n  /** Whether there is a next item right now. Default: `onNext` was given */\n  hasNext?: MaybeRefOrGetter<boolean>\n  /** Seconds `skip()` and the lock screen's seek buttons move by default. Default 10 */\n  seekStep?: number\n  /** The clock starts over at the end instead of stopping (with `media`, set the element's `loop`) */\n  loop?: MaybeRefOrGetter<boolean | undefined>\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "useMediaPlayer",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "NominatimOptions",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "export interface NominatimOptions {\n  /** The Nominatim server (`https://nominatim.openstreetmap.org` by default; mind its usage policy, or run your own) */\n  url?: string\n  /** How many results (6) */\n  limit?: number\n  /** The results' language (`es`, `en`…); by default the page's (`<html lang>`) */\n  language?: string\n  /** Only these countries (ISO codes: `['ar']`) */\n  countryCodes?: string[]\n  /** Prefer (or with `bounded`, only) this area: `[west, south, east, north]` */\n  viewbox?: [number, number, number, number]\n  bounded?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "nominatimProvider",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "Notification",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface Notification {\n  id: number\n  message: string\n  variant: NotificationVariant\n  duration: number\n  loading?: boolean\n  icon?: string | null  // null = suppress icon entirely\n  closable?: boolean\n  action?: NotificationAction\n  count: number         // ≥ 2 → show badge\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "useNotification",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "NotificationOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface NotificationOptions {\n  duration?: number\n  loading?: boolean\n  icon?: string | null\n  closable?: boolean\n  action?: NotificationAction\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "useNotification",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "NotificationPosition",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export type NotificationPosition =\n  | 'top-left' | 'top-center' | 'top-right'\n  | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "useNotification",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "NotificationVariant",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export type NotificationVariant = 'info' | 'success' | 'warning' | 'error'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "Notification",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "useNotification",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "OrvianAdapterOptions",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "export interface OrvianAdapterOptions {\n  /**\n   * A layer's legend image. By default, for a style served by mvt-rs (`…/services/styles/<style>`), its legend service\n   * (`…/services/legends/<style>?layer_id=<id>`), unless the layer's `metadata.legend.show` is false;\n   * `metadata.legend.wmslegend` overrides it\n   */\n  legend?: (layer: Maplibre.LayerSpecification, styleUrl?: string) => string | undefined\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "orvianAdapter",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "Palette",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface Palette {\n  id: string\n  label: string\n  /**\n   * The palette's key color. A custom palette (`createM3UI({ customPalettes })`) with no CSS of its own gets its\n   * scheme generated from it; one with `[data-palette='<id>']` rules keeps them.\n   */\n  seed: string\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "M3UIOptions",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "palettes",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "useColorPalette",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "PaletteId",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** The id of a palette that ships with the library (`palettes.css`, plus the `purple` baseline). */\nexport type PaletteId = (typeof builtInPalettes)[number]['id']",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "M3UIOptions",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "ThemeInitOptions",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "useColorPalette",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ParsedPhone",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface ParsedPhone {\n  country: PhoneCountry\n  /** National significant number: digits only, no trunk 0 */\n  national: string\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "parsePhone",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "PdfDocument",
+   "entry": "@m3ui-vue/m3ui-vue/pdf",
+   "source": "export type PdfDocument = Pdfjs.PDFDocumentProxy",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "PdfState",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "PdfMetadata",
+   "entry": "@m3ui-vue/m3ui-vue/pdf",
+   "source": "export interface PdfMetadata {\n  title?: string\n  author?: string\n  subject?: string\n  creator?: string\n  producer?: string\n  creationDate?: Date\n  modificationDate?: Date\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "PdfState",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "PdfOptions",
+   "entry": "@m3ui-vue/m3ui-vue/pdf",
+   "source": "export interface PdfOptions {\n  /** A password to try first (the `needsPassword` flow handles the rest) */\n  password?: MaybeRefOrGetter<string | undefined>\n  /** Send cookies with a cross-origin URL */\n  withCredentials?: boolean\n  /**\n   * The pdf.js worker's URL (with Vite: `import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'`), or\n   * set it once for the app with `setPdfWorker()`. Without one, pdf.js runs on the main thread: it works, but\n   * parsing a big file blocks the page meanwhile\n   */\n  workerSrc?: string\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "usePdf",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "PdfOutlineItem",
+   "entry": "@m3ui-vue/m3ui-vue/pdf",
+   "source": "export interface PdfOutlineItem {\n  title: string\n  /** 1-based page it points to (undefined for an external link or a destination that can't be resolved) */\n  page?: number\n  /** Where on that page, in PDF points from the bottom, when the destination says */\n  top?: number\n  /** An external link */\n  url?: string\n  children: PdfOutlineItem[]\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "PdfState",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "PdfPage",
+   "entry": "@m3ui-vue/m3ui-vue/pdf",
+   "source": "export type PdfPage = Pdfjs.PDFPageProxy",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "PdfState",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "PdfPageText",
+   "entry": "@m3ui-vue/m3ui-vue/pdf",
+   "source": "/** A page's text as `usePdf` indexes it: its text items joined, and where each item starts */\nexport interface PdfPageText {\n  text: string\n  /** Start offset of each text item (the text layer's spans, in order) */\n  starts: number[]\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "PdfState",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "PdfSearchMatch",
+   "entry": "@m3ui-vue/m3ui-vue/pdf",
+   "source": "export interface PdfSearchMatch {\n  /** 1-based page */\n  page: number\n  /** Index of the match on its page */\n  index: number\n  /** Character offsets in the page's text (see `pageText`) */\n  start: number\n  end: number\n  /** The text around it, for a results list */\n  context: string\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "PdfState",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "PdfSource",
+   "entry": "@m3ui-vue/m3ui-vue/pdf",
+   "source": "/** What `usePdf` loads: a URL, the file's bytes, or a `File`/`Blob` (an upload) */\nexport type PdfSource = string | URL | Uint8Array | ArrayBuffer | Blob",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MPdfViewer",
+     "where": "prop:src"
+    },
+    {
+     "kind": "value",
+     "name": "usePdf",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "PdfState",
+   "entry": "@m3ui-vue/m3ui-vue/pdf",
+   "source": "export interface PdfState {\n  /** The pdf.js document, once loaded */\n  doc: ShallowRef<PdfDocument | null>\n  /** The `pdfjs-dist` module, loaded with the first document */\n  pdfjs: ShallowRef<PdfjsModule | null>\n  loading: Readonly<Ref<boolean>>\n  /** Download progress, 0 to 1 (0 while the size is unknown) */\n  progress: Readonly<Ref<number>>\n  error: Readonly<Ref<Error | null>>\n  /** The file is encrypted: call `submitPassword()` */\n  needsPassword: Readonly<Ref<boolean>>\n  /** The last password was wrong */\n  wrongPassword: Readonly<Ref<boolean>>\n  submitPassword: (password: string) => void\n  numPages: Readonly<Ref<number>>\n  /**\n   * Each page's size in PDF points at zoom 1, with its own rotation (index 0 = page 1). Every page starts as the\n   * first one's size and gets its own as the pages are read, in the background\n   */\n  pageSizes: Readonly<Ref<{ width: number; height: number }[]>>\n  outline: Readonly<Ref<PdfOutlineItem[]>>\n  metadata: Readonly<Ref<PdfMetadata>>\n  getPage: (page: number) => Promise<PdfPage>\n  /** A page's text (cached) */\n  pageText: (page: number) => Promise<PdfPageText>\n  /** Finds text in every page (case and accent insensitive unless `caseSensitive`) */\n  search: (query: string, options?: { caseSensitive?: boolean; signal?: AbortSignal }) => Promise<PdfSearchMatch[]>\n  /** A picture of a page `width` CSS pixels wide, as an object URL (cached; revoked when the document changes) */\n  thumbnail: (page: number, width?: number) => Promise<string>\n  /** Resolves a link destination (a name or an explicit array) to a page and a position */\n  resolveDest: (dest: unknown) => Promise<{ page: number; top?: number } | null>\n  /** The file's bytes */\n  getData: () => Promise<Uint8Array>\n  /** Saves the file */\n  download: (fileName?: string) => Promise<void>\n  /** Opens the browser's print dialog for the file */\n  print: () => Promise<void>\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MPdfViewer",
+     "where": "exposed:pdf"
+    },
+    {
+     "kind": "component",
+     "name": "MPdfViewer",
+     "where": "slot:actions"
+    },
+    {
+     "kind": "value",
+     "name": "usePdf",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "PdfjsModule",
+   "entry": "@m3ui-vue/m3ui-vue/pdf",
+   "source": "/** The `pdfjs-dist` module */\nexport type PdfjsModule = typeof import('pdfjs-dist')",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "PdfState",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "PhoneCountry",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/*\n * Phone numbers for MPhoneInput, also exported to show a stored number elsewhere. Not libphonenumber: masks for the\n * countries most used and E.164 rules (a calling code, then at most 15 digits in all) for the rest. A number is\n * \"valid\" when its length fits one of its country's masks, or any 4 to 14 national digits for a country without\n * masks.\n */\n\nexport interface PhoneCountry {\n  /** ISO 3166-1 alpha-2 */\n  iso2: string\n  /** Calling code, without the + */\n  dial: string\n  /** National number masks, `#` a digit */\n  masks: readonly string[]\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "ParsedPhone",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "phoneCountries",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ReactionContent",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** What floats up: any text (an emoji, `'+1'`), or a Material Symbol (`{ icon: 'favorite' }`, filled by default). */\nexport type ReactionContent = string | { icon: string; filled?: boolean; color?: string }",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "fireReaction",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "useReactions",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ReactionOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface ReactionOptions {\n  /** How many float up together, a little apart (default 1) */\n  count?: number\n  /** Size in px (default 32) */\n  size?: number\n  /** How far it rises, in px (default 260) */\n  distance?: number\n  /** How long it floats, in ms (default 2200) */\n  duration?: number\n  /** How far it sways to each side, in px (default 20) */\n  sway?: number\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "fireReaction",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "useReactions",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ReactionOrigin",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Where a reaction starts: the pointer of an event, an element's center, or a point in viewport pixels */\nexport type ReactionOrigin = EffectOrigin",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "fireReaction",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "useReactions",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "RequestHeaders",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** A request's headers as server frameworks hand them over: a `Headers`, or a plain object (Node's, h3's). */\nexport type RequestHeaders = Headers | Record<string, string | string[] | undefined>",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "viewportFromHeaders",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ResourceTimelineContext",
+   "entry": "@m3ui-vue/m3ui-vue/gantt",
+   "source": "/** What MResourceTimeline provides to components in its default slot, and its template ref exposes */\nexport interface ResourceTimelineContext {\n  events: ComputedRef<TimelineEvent[]>\n  selection: ComputedRef<string[]>\n  /** Ids of events that overlap more than their resource's capacity */\n  conflicts: ComputedRef<Set<string>>\n  scale: ComputedRef<GanttScale>\n  pxPerDay: Readonly<Ref<number>>\n  canUndo: ComputedRef<boolean>\n  canRedo: ComputedRef<boolean>\n  undo(): void\n  redo(): void\n  zoomIn(): void\n  zoomOut(): void\n  setScale(scale: GanttScale): void\n  scrollToDate(date?: string, opts?: { align?: 'start' | 'center'; animate?: boolean }): void\n  scrollToEvent(id: string): void\n  setSelection(ids: string[]): void\n  addEvents(events: TimelineEvent | TimelineEvent[]): void\n  updateEvent(id: string, patch: Partial<TimelineEvent> | ((e: TimelineEvent) => TimelineEvent)): void\n  removeEvents(ids: string[]): void\n  /** The time (snapped, as a datetime) under a page x */\n  dateAt(clientX: number): string\n  /** The resource whose row is under a page y */\n  resourceAt(clientY: number): TimelineResource | undefined\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "slot:default"
+    },
+    {
+     "kind": "value",
+     "name": "useResourceTimeline",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "RevealEffect",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** How an element enters: from below, from a side, growing, or only fading. */\nexport type RevealEffect = 'fade-up' | 'fade' | 'scale' | 'slide-left' | 'slide-right'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "RevealValue",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "ScrollRevealOptions",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "RevealValue",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** `v-reveal` value: nothing or `true` (fade up), `false` (off), an effect name, or options. */\nexport type RevealValue = boolean | RevealEffect | ScrollRevealOptions | null | undefined",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "vReveal",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "RippleOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Options for `v-ripple`. */\nexport interface RippleOptions {\n  /** No ripple while true (e.g. bound to the element's disabled state). */\n  disabled?: boolean\n  /** Any CSS color for the ripple; defaults to the element's text color (`currentColor`). */\n  color?: string\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "RippleValue",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "RippleValue",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** `v-ripple` value: nothing or `true` (on), `false` (off), a CSS color, or an options object. */\nexport type RippleValue = boolean | string | RippleOptions | null | undefined",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "vRipple",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "SchemeVariant",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "// Dynamic color: a full M3 color scheme (light and dark) generated from one seed color with Google's\n// material-color-utilities (HCT, DynamicScheme). The package is loaded with a dynamic import, so apps that\n// never use a seed don't download it; it's bundled into the library (its 0.4.0 ESM build has an extensionless\n// import that Node can't resolve, which would break SSR and tests if it were left external).\n\nexport type SchemeVariant =\n  | 'tonal-spot'\n  | 'expressive'\n  | 'vibrant'\n  | 'fidelity'\n  | 'content'\n  | 'neutral'\n  | 'monochrome'\n  | 'rainbow'\n  | 'fruit-salad'",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MScheme",
+     "where": "prop:variant"
+    },
+    {
+     "kind": "type",
+     "name": "SeedOptions",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "useColorPalette",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ScrollElevationOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Options for `v-scroll-elevation`. */\nexport interface ScrollElevationOptions {\n  /**\n   * What scrolls: an element, a CSS selector for it, or the window (when left out). A template ref that's still\n   * empty (`target: list` before the list mounts) waits for it instead of following the window.\n   */\n  target?: HTMLElement | Window | string | null\n  /** How far (px) the content has to scroll before the element counts as scrolled (default 0: any scroll). */\n  threshold?: number\n  /**\n   * The background while scrolled, any CSS color or token; default `var(--color-surface-container)`, M3's\n   * scrolled container color for a top app bar. `false` changes no color: style `[data-scrolled]` yourself.\n   */\n  color?: string | false\n  /** Called when the scrolled state changes. */\n  onChange?: (scrolled: boolean) => void\n  /** Stops following the scroll while true (and clears the scrolled state). */\n  disabled?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "ScrollElevationValue",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "ScrollElevationValue",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** `v-scroll-elevation` value: nothing or `true` (the window), `false` (off), a selector, or an options object. */\nexport type ScrollElevationValue = boolean | string | ScrollElevationOptions | null | undefined",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "vScrollElevation",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ScrollRevealOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface ScrollRevealOptions {\n  /** How it enters (default `'fade-up'`) */\n  effect?: RevealEffect\n  /** Distance in px for the slide effects (default 24) */\n  distance?: number\n  /** Delay in ms before it starts (default 0) */\n  delay?: number\n  /** Extra delay in ms for each next element revealed at the same time, so a list cascades in (default 60) */\n  stagger?: number\n  /** Reveal only the first time (default `true`); with `false` it hides again once it leaves the screen */\n  once?: boolean\n  /** How much of the element has to be visible, 0 to 1 (default 0.15) */\n  threshold?: number\n  /** Grows or shrinks the area that counts as visible, like IntersectionObserver's `rootMargin` (default `'0px'`) */\n  rootMargin?: string\n  /** Motion scheme of the springs: `'standard'` (default) or `'expressive'` (a little bounce) */\n  scheme?: 'standard' | 'expressive'\n  /** Pace: M3's fast, default or slow springs (default `'default'`); slow suits large, calm entrances */\n  speed?: 'fast' | 'default' | 'slow'\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "RevealValue",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "useScrollReveal",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "SeedOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface SeedOptions {\n  /** How the seed spreads into the scheme. `tonal-spot` is Android's default (calm, seed-led). */\n  variant?: SchemeVariant\n  /** Contrast level: 0 standard, 0.5 medium, 1 high (-1 reduced). */\n  contrast?: number\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "ActiveSeed",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "M3UIOptions",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "generateScheme",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "useColorPalette",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "SkeletonOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Options for `v-skeleton`. */\nexport interface SkeletonOptions {\n  /** Shows the placeholder while true. */\n  loading?: boolean\n  /** MSkeleton's animations (default `'pulse'`). */\n  animation?: 'pulse' | 'wave' | 'none'\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "SkeletonValue",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "SkeletonValue",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** `v-skeleton` value: whether it's loading, or an options object. */\nexport type SkeletonValue = boolean | SkeletonOptions | null | undefined",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "vSkeleton",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "SparkleOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Options for `v-sparkle`. */\nexport interface SparkleOptions {\n  /** No sparkles while true */\n  disabled?: boolean\n  /** `'always'` (default) sparkles all the time; `'hover'` only while the pointer is over it or focus is in it */\n  trigger?: 'always' | 'hover'\n  /** Any CSS colors, one picked per sparkle. Default: the theme's primary and tertiary where the element is */\n  color?: string | string[]\n  /** Sparkle size in px, each one a bit bigger or smaller (default 14) */\n  size?: number\n  /** Sparkles per second (default 3) */\n  rate?: number\n  /** MShape's shapes instead of the four-pointed star */\n  shapes?: ShapeName[]\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "SparkleValue",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "SparkleValue",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** `v-sparkle` value: nothing or `true` (on), `false` (off), `'hover'`, a CSS color, or an options object. */\nexport type SparkleValue = boolean | string | SparkleOptions | null | undefined",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "vSparkle",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "SpringSpec",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "// Material 3's motion tokens for your own animations, from androidx's MotionTokens, StandardMotionTokens and\n// ExpressiveMotionTokens. The same easings and durations are CSS variables in theme.css (`--ease-*`, which\n// Tailwind turns into `ease-*` utilities, and `--duration-*`); the springs only make sense in JS, with\n// `useSpring` (exported next to these) or your own loop. No imports here: _useSpring builds on this file.\n\n/** A spring: dampingRatio 1 settles without overshoot, lower bounces; higher stiffness is faster */\nexport interface SpringSpec { dampingRatio: number; stiffness: number }",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MAnimatedNumber",
+     "where": "prop:spring"
+    },
+    {
+     "kind": "value",
+     "name": "useSpring",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "StateLayerOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Options for `v-state-layer`. */\nexport interface StateLayerOptions {\n  /** No state layer while true (e.g. bound to the element's disabled state). `disabled` / `aria-disabled=\"true\"` hosts get none either way. */\n  disabled?: boolean\n  /** Any CSS color for the layer; defaults to the element's text color (`currentColor`). */\n  color?: string\n  /** Holds the dragged state (16%) while true, e.g. while the element is being dragged. */\n  dragged?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "StateLayerValue",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "StateLayerValue",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** `v-state-layer` value: nothing or `true` (on), `false` (off), a CSS color, or an options object. */\nexport type StateLayerValue = boolean | string | StateLayerOptions | null | undefined",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "vStateLayer",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "StopConfetti",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Stops a running confetti before its `duration` ends; the pieces already out finish falling. */\nexport type StopConfetti = () => void",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "fireConfetti",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "useConfetti",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "StopFireworks",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Stops launching before `duration` ends; what's already in the air finishes. */\nexport type StopFireworks = () => void",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "launchFireworks",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "useFireworks",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "SwipeDirection",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export type SwipeDirection = 'left' | 'right' | 'up' | 'down'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "SwipeInfo",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "SwipeInfo",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** What a swipe handler gets. */\nexport interface SwipeInfo {\n  direction: SwipeDirection\n  /** Distance from where the press started, px (x grows rightwards, y downwards). */\n  dx: number\n  dy: number\n  /** Speed along the swipe's axis when the finger lifted, px/ms. */\n  velocity: number\n  /** The pointerup that ended it. */\n  event: PointerEvent\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "SwipeOptions",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "SwipeValue",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "SwipeOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Options for `v-swipe`. */\nexport interface SwipeOptions {\n  left?: (info: SwipeInfo) => void\n  right?: (info: SwipeInfo) => void\n  up?: (info: SwipeInfo) => void\n  down?: (info: SwipeInfo) => void\n  /** Called for a swipe in any direction that has no handler of its own. Listens on both axes. */\n  handler?: (info: SwipeInfo) => void\n  /** How far (px) the finger has to travel for a slow swipe to count (default 50). */\n  threshold?: number\n  /** A swipe at least this fast (px/ms) counts whatever its length (default 0.5, a flick). */\n  velocity?: number\n  /** Called while the finger moves along a listened axis, for feedback (follow the finger, fade a hint). */\n  onMove?: (dx: number, dy: number, event: PointerEvent) => void\n  /** Called when the press ends, swiped or not (spring a moved element back). */\n  onEnd?: (swiped: boolean) => void\n  /** Also with a mouse drag (default false: swipes are for touch and pen). */\n  mouse?: boolean\n  /** Off while true. */\n  disabled?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "SwipeValue",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "SwipeValue",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** `v-swipe` value: a handler for any direction, or an options object. */\nexport type SwipeValue = ((info: SwipeInfo) => void) | SwipeOptions | null | undefined",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "vSwipe",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "Theme",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export type Theme = 'light' | 'dark' | 'system'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "M3InitialState",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "useTheme",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ThemeInitOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface ThemeInitOptions {\n  /** `createM3UI`'s `palette`: the first-visit default, or forced with `persistPalette: false`. */\n  palette?: PaletteId | (string & {})\n  /** `createM3UI`'s `contrast`, with the same rules as `palette`. */\n  contrast?: ContrastLevel\n  /** `createM3UI`'s `persistPalette`. */\n  persistPalette?: boolean\n  /** `createM3UI`'s `storagePrefix`. */\n  storagePrefix?: string\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "themeInitScript",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ThemeTokensOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface ThemeTokensOptions {\n  /**\n   * Updates every animation frame while the theme switch's colors fade, so a canvas redrawn on change fades with\n   * the page instead of jumping to the new colors. Off by default: what animates color changes itself (Chart.js,\n   * MChart, maps) only needs the final values, and would otherwise redraw ~15 times per switch.\n   */\n  live?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "useThemeTokens",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "TimelineControls",
+   "entry": "@m3ui-vue/m3ui-vue/gantt",
+   "source": "/** What MGanttControls drives, in an MGantt or an MResourceTimeline */\nexport interface TimelineControls {\n  scale: ComputedRef<GanttScale>\n  readonly: ComputedRef<boolean>\n  canUndo: ComputedRef<boolean>\n  canRedo: ComputedRef<boolean>\n  /** Whether anything can fold (summaries, resource groups) and whether something is folded */\n  foldable: ComputedRef<boolean>\n  folded: ComputedRef<boolean>\n  undo(): void\n  redo(): void\n  zoomIn(): void\n  zoomOut(): void\n  setScale(scale: GanttScale): void\n  scrollToDate(date?: string): void\n  expandAll(): void\n  collapseAll(): void\n  /** Zooms and scrolls so everything fits the timeline's width */\n  fit(): void\n  /** Hosts with a list that can hide (MGantt) */\n  hasList?: ComputedRef<boolean>\n  gridCollapsed?: ComputedRef<boolean>\n  setGridCollapsed?(collapsed: boolean): void\n}",
+   "usedBy": []
+  },
+  {
+   "name": "TimelineEvent",
+   "entry": "@m3ui-vue/m3ui-vue/gantt",
+   "source": "/** A booking on a resource's row: a shift, a reservation, a job */\nexport interface TimelineEvent<D = any> {\n  id: string\n  /** The resource (row) it's on */\n  resourceId: string\n  /** A datetime (`YYYY-MM-DDTHH:mm`, local, or ISO with a zone), or `YYYY-MM-DD` for whole days */\n  start: string\n  /** A datetime is when it ends; a date is the last day (inclusive) */\n  end: string\n  title: string\n  subtitle?: string\n  /** An M3 role (default the resource's, else `primary`) */\n  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'neutral'\n  /** `false` keeps it from being moved (in time or to another resource), resized, deleted or selected */\n  draggable?: boolean\n  resizable?: boolean\n  deletable?: boolean\n  selectable?: boolean\n  class?: string\n  data?: D\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "event:change"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "event:conflict"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "event:delete"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "event:event-click"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "event:event-contextmenu"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "event:event-dblclick"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "event:update:events"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "exposed:addEvents"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "exposed:updateEvent"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "prop:beforeDelete"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "prop:events"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "slot:event"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "slot:resource"
+    },
+    {
+     "kind": "type",
+     "name": "ResourceTimelineContext",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "TimelineResource",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "TimelineResource",
+   "entry": "@m3ui-vue/m3ui-vue/gantt",
+   "source": "/** A row: a person, a table, a room, a machine */\nexport interface TimelineResource<D = any> {\n  id: string\n  name: string\n  subtitle?: string\n  /** Rows with the same group sit under a header that folds */\n  group?: string\n  /** A picture; else `icon`, else initials */\n  avatar?: string\n  icon?: string\n  color?: TimelineEvent['color']\n  /** Bookings it can hold at once before they conflict (default 1) */\n  capacity?: number\n  data?: D\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "exposed:resourceAt"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "prop:resources"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "slot:event"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "slot:group"
+    },
+    {
+     "kind": "component",
+     "name": "MResourceTimeline",
+     "where": "slot:resource"
+    },
+    {
+     "kind": "type",
+     "name": "ResourceTimelineContext",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "Toast",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface Toast {\n  id: number\n  message: string\n  variant: ToastVariant\n  duration: number\n  loading?: boolean\n  action?: ToastAction\n  icon?: string | null  // null = suppress icon entirely\n  color?: string\n  count: number         // ≥ 2 → show badge\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "useToast",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ToastAction",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface ToastAction { label: string; onClick: () => void }",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "Toast",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "ToastOptions",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "ToastOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface ToastOptions {\n  duration?: number\n  loading?: boolean\n  action?: ToastAction\n  icon?: string | null\n  color?: string\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "useToast",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ToastPosition",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export type ToastPosition =\n  | 'top-left' | 'top-center' | 'top-right'\n  | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "useToast",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ToastVariant",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export type ToastVariant = 'info' | 'success' | 'warning' | 'error'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "Toast",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "useToast",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "TooltipOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Options for `v-tooltip`. */\nexport interface TooltipOptions {\n  /** The tooltip's text; nothing shows while it's empty. */\n  text?: string\n  /** Side of the element it shows on (default `'top'`); it stays inside the window. */\n  placement?: TooltipPlacement\n  /** Delay before it shows on hover or keyboard focus, in ms (default 600, like MTooltip). */\n  delay?: number\n  /** Never shows while true. */\n  disabled?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "TooltipValue",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "TooltipValue",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** `v-tooltip` value: the text, or an options object. */\nexport type TooltipValue = string | TooltipOptions | null | undefined",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "vTooltip",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ViewportSize",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** A window size, for `createM3UI({ initialState: { viewport } })` */\nexport interface ViewportSize {\n  width: number\n  height: number\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "viewportFromHeaders",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "WidthSizeClass",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/*\n * M3 window size classes, with the breakpoints from androidx `WindowSizeClass`\n * (window-core: WIDTH_DP_MEDIUM_LOWER_BOUND 600, EXPANDED 840, LARGE 1200, EXTRA_LARGE 1600;\n * HEIGHT_DP_MEDIUM_LOWER_BOUND 480, EXPANDED 900). CSS px stand in for dp.\n */\nexport type WidthSizeClass = 'compact' | 'medium' | 'expanded' | 'large' | 'extra-large'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "WindowSizeClassInfo",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "widthSizeClass",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "WindowSizeClassInfo",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface WindowSizeClassInfo {\n  width: Ref<number>\n  height: Ref<number>\n  widthClass: Ref<WidthSizeClass>\n  heightClass: Ref<HeightSizeClass>\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "useWindowSizeClass",
+     "where": "signature"
+    }
+   ]
+  }
+ ]
+}

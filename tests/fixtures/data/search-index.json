@@ -1,0 +1,2409 @@
+{
+ "schemaVersion": 1,
+ "engine": "minisearch@7.2.0",
+ "options": {
+  "fields": [
+   "name",
+   "title",
+   "summary",
+   "keywords",
+   "text"
+  ],
+  "storeFields": [
+   "kind",
+   "name"
+  ]
+ },
+ "documents": [
+  {
+   "id": "component:MAbsolute",
+   "kind": "component",
+   "name": "MAbsolute",
+   "title": "MAbsolute",
+   "summary": "Declarative absolute positioning without Tailwind classes. Supports manual offsets, placement shortcuts, and per-axis control. Pair it with `MRelative` as the positioning parent.",
+   "category": "layout",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "placement offset offsetX offsetY top right bottom left inset zIndex"
+  },
+  {
+   "id": "component:MButton",
+   "kind": "component",
+   "name": "MButton",
+   "title": "MButton",
+   "summary": "The standard M3 button — five variants, five expressive size tiers, and either color.",
+   "category": "buttons",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "button",
+    "action",
+    "cta",
+    "przycisk",
+    "akcja",
+    "zatwierdź"
+   ],
+   "text": "variant color type disabled loading icon iconFilled iconPos size shape to rippleColor contentColor"
+  },
+  {
+   "id": "component:MButtonGroup",
+   "kind": "component",
+   "name": "MButtonGroup",
+   "title": "MButtonGroup",
+   "summary": "A set of buttons that share selection state — standard (separated) or connected (joined into one pill), single or multi select, any value type.",
+   "category": "buttons",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "modelValue options variant size multiSelect selectionRequired color rippleColor"
+  },
+  {
+   "id": "component:MCard",
+   "kind": "component",
+   "name": "MCard",
+   "title": "MCard",
+   "summary": "A flexible surface for grouping related content — three variants following the M3 elevation system, with optional header image, structured title/subtitle, and action buttons.",
+   "category": "data-display",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "variant clickable elevated disabled image imageAlt imageHeight title subtitle"
+  },
+  {
+   "id": "component:MChart",
+   "kind": "component",
+   "name": "MChart",
+   "title": "MChart",
+   "summary": "A thin Chart.js wrapper — line, bar, pie, doughnut, and radar types, with legend/tooltip/axis colors that automatically track the active M3 theme (light/dark, palette, contrast). Datasets without colors of their own get the theme's too, one per series (one per slice in a pie or doughnut). Available from the `/chart` entry point.",
+   "category": "advanced",
+   "entry": "@m3ui-vue/m3ui-vue/chart",
+   "keywords": [],
+   "text": "type data options height colors"
+  },
+  {
+   "id": "component:MChip",
+   "kind": "component",
+   "name": "MChip",
+   "title": "MChip",
+   "summary": "Compact elements for filters, input, or actions — named semantic tones or any CSS color, with optional icon, click, selection, and removal support. With `type` it's one of M3's four chips instead (assist, filter, input, suggestion), styled by the spec and always interactive; `tone` then doesn't apply.",
+   "category": "data-display",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "tone selected removable clickable disabled icon type elevated trailingIcon"
+  },
+  {
+   "id": "component:MConfirmDialog",
+   "kind": "component",
+   "name": "MConfirmDialog",
+   "title": "MConfirmDialog",
+   "summary": "A pre-built confirmation dialog on top of MDialog — title, message, cancel/confirm buttons, a danger color mode, and a loading state, so you don't have to hand-roll one for every \"are you sure?\" prompt.",
+   "category": "feedback",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "modelValue title message confirmLabel cancelLabel danger loading closable"
+  },
+  {
+   "id": "component:MDataTable",
+   "kind": "component",
+   "name": "MDataTable",
+   "title": "MDataTable",
+   "summary": "A feature-rich data table — everything MTable has, plus column resize/pin/toggle, row grouping, striped/dense density, sticky header, expandable rows, and CSV export.",
+   "category": "tables",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "table",
+    "data table",
+    "tabela",
+    "sortowanie",
+    "paginacja"
+   ],
+   "text": "columns rows loading emptyText rowKey selectable selectOnRowClick modelValue perPage searchable expandable striped dense stickyHeader groupBy columnToggle exportable serverSide total page searchPlaceholder selectedText recordsText expandLabel columnsLabel exportLabel noGroupText minHeight"
+  },
+  {
+   "id": "component:MDialog",
+   "kind": "component",
+   "name": "MDialog",
+   "title": "MDialog",
+   "summary": "The generic M3 modal shell — Escape, scroll lock, and Teleport are handled internally. Supports a centered card, a full-screen variant, and an optional icon that centers the title per spec.",
+   "category": "feedback",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "dialog",
+    "modal",
+    "okno dialogowe",
+    "okno",
+    "potwierdzenie"
+   ],
+   "text": "modelValue title maxWidth maxHeight persistent fullscreen closeLabel closable bare"
+  },
+  {
+   "id": "component:MFab",
+   "kind": "component",
+   "name": "MFab",
+   "title": "MFab",
+   "summary": "A Floating Action Button for the primary action of a screen. Supports extended (icon+label), a speed-dial of small items, or a fully custom expanding panel via the `#content` slot.",
+   "category": "buttons",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "icon label expanded color size disabled items direction to persistent align scrim contentTransition rippleColor"
+  },
+  {
+   "id": "component:MFabMenu",
+   "kind": "component",
+   "name": "MFabMenu",
+   "title": "MFabMenu",
+   "summary": "The M3 \"FAB Menu\" — a thin wrapper around `MFab`'s `#content` slot, so opening/closing, the icon's 45° morph, outside-click, and scroll-away are all inherited from `MFab` — this component only supplies the row list. Unlike the small circular buttons of a speed dial (`MFab`'s `items` prop), each row is a full icon+label pill, revealed one at a time starting from the item closest to the FAB.",
+   "category": "buttons",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "icon label items color size itemSize direction align scrim persistent disabled"
+  },
+  {
+   "id": "component:MFloorPlan",
+   "kind": "component",
+   "name": "MFloorPlan",
+   "title": "MFloorPlan",
+   "summary": "A floor plan of tables: to arrange them (`editable`: drag one or several, snapped to a grid, arrows nudge) and to run service (each table colored by its status, with a badge, a click to open it). Merged tables are drawn as one group. Positions are plan units scaled to the component's width, so the same plan fits a phone and a wall screen. Not an M3 spec component. Editing: drag tables (Shift-click picks several), zones (resize by any corner), walls (drag a corner once picked; double-click a wall for a new corner) and decor (resize by its corner); rotate the picked table or decor by the handle above it (15° steps, Shift for free). Arrows nudge, Delete removes what's picked (a wall's picked corner, or the selected tables), Ctrl+D duplicates, Ctrl+Z / Ctrl+Shift+Z undo and redo. `v-model:picked` says which zone, wall or decor is picked, for an inspector of your own.",
+   "category": "floorplan",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "floor plan",
+    "plan pomieszczeń",
+    "magazyn"
+   ],
+   "text": "width height statuses editable grid showGrid tableSnap subgrid chairs measure seatNumbers decorKinds rotatable cellSize zoomable maxZoom zoomControls backgroundImage backgroundBox backgroundOpacity tableOrigin overlap resizeSnap resizable dragMerged selectable transferable canTransfer canMerge label tables merges selection areas walls decor tool picked zoom"
+  },
+  {
+   "id": "component:MIconButton",
+   "kind": "component",
+   "name": "MIconButton",
+   "title": "MIconButton",
+   "summary": "A button that shows only an icon — four visual styles, the same 5-tier expressive sizing as MButton. Give it `checked` (v-model:checked) and it becomes M3's icon toggle button.",
+   "category": "buttons",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "icon label variant color contentColor shape size iconSize disabled to rippleColor checked checkedIcon iconFilled"
+  },
+  {
+   "id": "component:MList",
+   "kind": "component",
+   "name": "MList",
+   "title": "MList",
+   "summary": "A vertical list container (MList) with rich, flexible rows (MListItem) and optional section headers (MListSubheader) — one-line to three-line items, leading/trailing elements, selection, navigation, segmented, and expandable variants. MListGroup splits a list into groups (separate rounded runs in a segmented list).",
+   "category": "data-display",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "dense dividers nav segmented selectable selected lines"
+  },
+  {
+   "id": "component:MListItem",
+   "kind": "component",
+   "name": "MListItem",
+   "title": "MListItem",
+   "summary": "A row of an MList: headline with optional overline, supporting text, a leading icon, avatar or image, and trailing text, icon, checkbox or switch. It can be a link, be clickable or expand to show nested items.",
+   "category": "data-display",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "title overline subtitle description lines icon leading avatarName image iconContainerColor trailingIcon trailingText trailing trailingValue value active disabled clickable href to expandable expanded indent"
+  },
+  {
+   "id": "component:MMaskField",
+   "kind": "component",
+   "name": "MMaskField",
+   "title": "MMaskField",
+   "summary": "A text field with a formatting mask — built-in presets or a custom pattern where `#` stands for a digit.",
+   "category": "inputs",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "mask",
+    "phone mask",
+    "maska",
+    "pole z maską"
+   ],
+   "text": "modelValue label mask variant error errorLabel hint disabled required leadingIcon clearable fieldBg debounce"
+  },
+  {
+   "id": "component:MNavigationBar",
+   "kind": "component",
+   "name": "MNavigationBar",
+   "title": "MNavigationBar",
+   "summary": "A mobile bottom navigation bar with a pill indicator and badge support.",
+   "category": "navigation",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "modelValue items"
+  },
+  {
+   "id": "component:MRadio",
+   "kind": "component",
+   "name": "MRadio",
+   "title": "MRadio",
+   "summary": "A single radio button, for when you lay out the options yourself. It's selected when `modelValue` equals its `value`; for a plain list of options, MRadioGroup is simpler.",
+   "category": "inputs",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "modelValue value label disabled color"
+  },
+  {
+   "id": "component:MRadioGroup",
+   "kind": "component",
+   "name": "MRadioGroup",
+   "title": "MRadioGroup",
+   "summary": "A group of radio buttons sharing a single selection, column or row layout.",
+   "category": "inputs",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "modelValue options label direction disabled color"
+  },
+  {
+   "id": "component:MSelect",
+   "kind": "component",
+   "name": "MSelect",
+   "title": "MSelect",
+   "summary": "A single-value dropdown select, docked or as a modal dialog on smaller screens.",
+   "category": "inputs",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "modelValue options label placeholder variant mode disabled error errorLabel hint required leadingIcon clearable fieldBg noResultsText"
+  },
+  {
+   "id": "component:MSnackbar",
+   "kind": "component",
+   "name": "MSnackbar",
+   "title": "MSnackbar",
+   "summary": "Renders the toasts shown with `useToast()`. It's mounted for you the first time `useToast()` is called, so you don't place it yourself; its position comes from `useToast().position`.",
+   "category": "feedback",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "snackbar",
+    "toast",
+    "powiadomienie",
+    "komunikat"
+   ],
+   "text": "closeAriaLabel"
+  },
+  {
+   "id": "component:MTabs",
+   "kind": "component",
+   "name": "MTabs",
+   "title": "MTabs",
+   "summary": "Switches between different views or content sections. The indicator animates via two independent springs (offset and width), not a CSS transition — see the component source for details.",
+   "category": "navigation",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "modelValue tabs variant scrollable iconPosition"
+  },
+  {
+   "id": "component:MTextField",
+   "kind": "component",
+   "name": "MTextField",
+   "title": "MTextField",
+   "summary": "The standard single- or multi-line text input, filled or outlined, with floating label.",
+   "category": "inputs",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "input",
+    "text field",
+    "pole tekstowe",
+    "pole",
+    "formularz"
+   ],
+   "text": "modelValue label type variant error errorLabel hint disabled required multiline rows autoGrow maxRows autocomplete leadingIcon clearable fieldBg debounce"
+  },
+  {
+   "id": "composable:createM3UI",
+   "kind": "composable",
+   "name": "createM3UI",
+   "title": "createM3UI",
+   "summary": "",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": ""
+  },
+  {
+   "id": "composable:fireConfetti",
+   "kind": "composable",
+   "name": "fireConfetti",
+   "title": "fireConfetti",
+   "summary": "Fires confetti: one burst, or with `duration` a rain or fountain that keeps going (stop it early with the returned function). Browser only; does nothing under reduced motion.",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": ""
+  },
+  {
+   "id": "composable:formatPhone",
+   "kind": "composable",
+   "name": "formatPhone",
+   "title": "formatPhone",
+   "summary": "A stored E.164 number for display: `+54 11 2345-6789`; the input back when it isn't one",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": ""
+  },
+  {
+   "id": "composable:motionSprings",
+   "kind": "composable",
+   "name": "motionSprings",
+   "title": "motionSprings",
+   "summary": "Spring specs of the two motion schemes. Spatial springs move things (position, size, shape); effects springs change color and opacity and never overshoot. Standard is the default scheme; Expressive is bouncier, for Expressive components and moments that should feel lively.",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": ""
+  },
+  {
+   "id": "composable:useColorPalette",
+   "kind": "composable",
+   "name": "useColorPalette",
+   "title": "useM3ColorPalette",
+   "summary": "",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": ""
+  },
+  {
+   "id": "composable:useConfetti",
+   "kind": "composable",
+   "name": "useConfetti",
+   "title": "useM3Confetti",
+   "summary": "Confetti for a component: `fire(event)` from the pointer, `fire(el)` from an element, `fire({ from: 'top' })`, `fire({ from: 'top', duration: 5000 })` for a rain that lasts. Returns a function that stops it early.",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": ""
+  },
+  {
+   "id": "composable:useTheme",
+   "kind": "composable",
+   "name": "useTheme",
+   "title": "useM3Theme",
+   "summary": "",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": ""
+  },
+  {
+   "id": "composable:useToast",
+   "kind": "composable",
+   "name": "useToast",
+   "title": "useM3Toast",
+   "summary": "",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "toast",
+    "snackbar",
+    "powiadomienie"
+   ],
+   "text": ""
+  },
+  {
+   "id": "composable:useWindowSizeClass",
+   "kind": "composable",
+   "name": "useWindowSizeClass",
+   "title": "useM3WindowSizeClass",
+   "summary": "The M3 width/height size classes, reactive. With no argument it tracks the browser window. Pass an element (ref or getter) to classify that element's own size instead, which is what the adaptive layout components do, so they adapt to the space they actually get (a column, a dialog, a resizable panel).",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": ""
+  },
+  {
+   "id": "directive:vRipple",
+   "kind": "directive",
+   "name": "vRipple",
+   "title": "v-ripple",
+   "summary": "The M3 press ripple for any element: `<div v-ripple>`, `v-ripple=\"false\"`, `v-ripple=\"'#e91e63'\"` or `v-ripple=\"{ disabled, color }\"`. A statically positioned element is made `position: relative`. Registered globally as `v-ripple` by `createM3UI()`; import `vRipple` to use it without the plugin.",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "ripple",
+    "fala"
+   ],
+   "text": ""
+  },
+  {
+   "id": "directive:vTooltip",
+   "kind": "directive",
+   "name": "vTooltip",
+   "title": "v-tooltip",
+   "summary": "MTooltip's plain tooltip on any element, without wrapping it: `v-tooltip=\"'Save'\"` or `v-tooltip=\"{ text, placement, delay, disabled }\"`. Shows after a delay on mouse hover, on keyboard focus, and on a long press on touch (swallowing that press's click, hiding 1.5s after the finger lifts); Escape and scrolling hide it. Registered globally as `v-tooltip` by `createM3UI()`; import `vTooltip` to use it without the plugin.",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": ""
+  },
+  {
+   "id": "example:dashboard",
+   "kind": "example",
+   "name": "dashboard",
+   "title": "Dashboard",
+   "summary": "Fixture dashboard summary.",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "dashboard",
+    "panel",
+    "statystyki"
+   ],
+   "text": "MButton MCard"
+  },
+  {
+   "id": "guideline:color",
+   "kind": "guideline",
+   "name": "color",
+   "title": "Color roles",
+   "summary": "Fixture color summary.",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color",
+    "kolor",
+    "surface",
+    "tło",
+    "Role kolorów"
+   ],
+   "text": "Fixture: use surface container roles for depth."
+  },
+  {
+   "id": "guideline:springs",
+   "kind": "guideline",
+   "name": "springs",
+   "title": "Spring motion",
+   "summary": "Fixture springs summary.",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "motion",
+    "spring",
+    "ruch",
+    "animacja",
+    "sprężyna",
+    "Ruch sprężynowy"
+   ],
+   "text": "Fixture: spatial springs move, effects springs fade."
+  },
+  {
+   "id": "icon:add",
+   "kind": "icon",
+   "name": "add",
+   "title": "add",
+   "summary": "UI actions",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "+",
+    "add",
+    "addition",
+    "append",
+    "arithmetic",
+    "attach",
+    "combine",
+    "create",
+    "cross",
+    "expand",
+    "grow",
+    "increase",
+    "insert",
+    "join",
+    "mathematical symbol",
+    "merge",
+    "more",
+    "new",
+    "plus",
+    "positive",
+    "sum",
+    "symbol",
+    "total",
+    "two lines"
+   ],
+   "text": ""
+  },
+  {
+   "id": "icon:close",
+   "kind": "icon",
+   "name": "close",
+   "title": "close",
+   "summary": "UI actions",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "abort",
+    "action",
+    "alert",
+    "cancel",
+    "cancel button",
+    "clear",
+    "close",
+    "confirmation",
+    "cross",
+    "delete",
+    "delete button",
+    "dialog close",
+    "dismiss",
+    "error",
+    "exit",
+    "exit button",
+    "interface control",
+    "modal close",
+    "multiply",
+    "notification",
+    "remove",
+    "remove item",
+    "stop",
+    "times",
+    "warning",
+    "window close",
+    "x",
+    "x mark"
+   ],
+   "text": ""
+  },
+  {
+   "id": "icon:delete",
+   "kind": "icon",
+   "name": "delete",
+   "title": "delete",
+   "summary": "UI actions",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "action",
+    "basket",
+    "bin",
+    "can",
+    "cancel",
+    "clean up",
+    "clear",
+    "control",
+    "delete",
+    "delete content",
+    "delete file",
+    "destroy",
+    "discard",
+    "dispose",
+    "dustbin",
+    "edit",
+    "eliminate",
+    "empty",
+    "erase",
+    "garbage",
+    "get rid of",
+    "junk",
+    "management",
+    "obliterate",
+    "outline",
+    "recycle",
+    "remove",
+    "remove item",
+    "trash",
+    "waste",
+    "usuń",
+    "kosz"
+   ],
+   "text": ""
+  },
+  {
+   "id": "icon:home",
+   "kind": "icon",
+   "name": "home",
+   "title": "home",
+   "summary": "UI actions",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "abode",
+    "address",
+    "app",
+    "application--house",
+    "architecture",
+    "beginning",
+    "building",
+    "button",
+    "components",
+    "dashboard",
+    "design",
+    "domicile",
+    "dwelling",
+    "estate",
+    "filled",
+    "geometry",
+    "home",
+    "homepage",
+    "house",
+    "interface",
+    "layout",
+    "link",
+    "lodging",
+    "main",
+    "menu",
+    "navigation",
+    "outline",
+    "place",
+    "property",
+    "real",
+    "real estate",
+    "residence",
+    "residential",
+    "screen",
+    "shape",
+    "shelter",
+    "site",
+    "solid",
+    "start",
+    "startup",
+    "stroke",
+    "structure",
+    "tab",
+    "ui",
+    "unit",
+    "ux",
+    "web",
+    "website",
+    "window"
+   ],
+   "text": ""
+  },
+  {
+   "id": "icon:inventory_2",
+   "kind": "icon",
+   "name": "inventory_2",
+   "title": "inventory_2",
+   "summary": "Communicate",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "archive",
+    "assets",
+    "box",
+    "boxes",
+    "collection",
+    "container",
+    "count",
+    "crate",
+    "delivery",
+    "file",
+    "goods",
+    "inventory",
+    "items",
+    "items.",
+    "logistics",
+    "management",
+    "objects",
+    "organize",
+    "package",
+    "packages",
+    "product",
+    "quantity",
+    "resources",
+    "shipping",
+    "square",
+    "stack",
+    "stock",
+    "storage",
+    "supply",
+    "three dimensional",
+    "warehouse",
+    "magazyn",
+    "paczka",
+    "karton"
+   ],
+   "text": ""
+  },
+  {
+   "id": "icon:qr_code_scanner",
+   "kind": "icon",
+   "name": "qr_code_scanner",
+   "title": "qr_code_scanner",
+   "summary": "Business",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "access",
+    "app",
+    "application",
+    "authentication",
+    "barcode",
+    "bars",
+    "camera",
+    "code",
+    "corners",
+    "data matrix",
+    "digital",
+    "information",
+    "lines",
+    "link",
+    "matrix code",
+    "media",
+    "mobile",
+    "optical code",
+    "pattern",
+    "payment",
+    "phone",
+    "product",
+    "qr",
+    "qr code",
+    "quick",
+    "quick response code",
+    "reader",
+    "rectangular",
+    "response",
+    "scan",
+    "scanner",
+    "smartphone",
+    "square",
+    "technology",
+    "url",
+    "urls",
+    "website",
+    "skaner",
+    "skanuj",
+    "kod kreskowy"
+   ],
+   "text": ""
+  },
+  {
+   "id": "icon:search",
+   "kind": "icon",
+   "name": "search",
+   "title": "search",
+   "summary": "UI actions",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "browse",
+    "circle",
+    "discover",
+    "discover icon",
+    "explore",
+    "explore icon",
+    "filter",
+    "find",
+    "find icon",
+    "glass",
+    "handle",
+    "inspect",
+    "investigate",
+    "locate",
+    "locate icon",
+    "look",
+    "magnifier",
+    "magnify",
+    "magnifying",
+    "mode",
+    "options",
+    "query",
+    "query icon",
+    "scope",
+    "search",
+    "search bar",
+    "search button",
+    "see",
+    "stick",
+    "tool",
+    "view",
+    "zoom",
+    "szukaj",
+    "wyszukaj"
+   ],
+   "text": ""
+  },
+  {
+   "id": "icon:settings",
+   "kind": "icon",
+   "name": "settings",
+   "title": "settings",
+   "summary": "UI actions",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "adjustments",
+    "administration",
+    "administration panel",
+    "application",
+    "change",
+    "cog",
+    "cogwheel",
+    "configuration",
+    "control",
+    "control panel",
+    "customization settings",
+    "customize",
+    "details",
+    "fine tune",
+    "gear",
+    "gear wheel",
+    "info",
+    "information",
+    "machinery",
+    "manage",
+    "management",
+    "management tools",
+    "mechanism",
+    "modify",
+    "options",
+    "options button",
+    "panel",
+    "parameter",
+    "personal",
+    "preference settings",
+    "preferences",
+    "service",
+    "settings",
+    "setup",
+    "system",
+    "tools"
+   ],
+   "text": ""
+  },
+  {
+   "id": "nuxt:module-options",
+   "kind": "nuxt",
+   "name": "module-options",
+   "title": "Module options",
+   "summary": "Fixture summary of module options.",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "Opcje modułu"
+   ],
+   "text": "cookies themeScript"
+  },
+  {
+   "id": "recipe:confirm-destructive-action",
+   "kind": "recipe",
+   "name": "confirm-destructive-action",
+   "title": "Confirm a destructive action",
+   "summary": "Potwierdzenie destrukcyjnej akcji",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "confirm",
+    "delete",
+    "potwierdzenie",
+    "usuń"
+   ],
+   "text": "MDialog MButton"
+  },
+  {
+   "id": "token:color/background",
+   "kind": "token",
+   "name": "background",
+   "title": "background",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-background text-background border-background"
+  },
+  {
+   "id": "token:color/error",
+   "kind": "token",
+   "name": "error",
+   "title": "error",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-error text-error border-error"
+  },
+  {
+   "id": "token:color/error-container",
+   "kind": "token",
+   "name": "error-container",
+   "title": "error-container",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-error-container text-error-container border-error-container"
+  },
+  {
+   "id": "token:color/inverse-on-surface",
+   "kind": "token",
+   "name": "inverse-on-surface",
+   "title": "inverse-on-surface",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-inverse-on-surface text-inverse-on-surface border-inverse-on-surface"
+  },
+  {
+   "id": "token:color/inverse-primary",
+   "kind": "token",
+   "name": "inverse-primary",
+   "title": "inverse-primary",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-inverse-primary text-inverse-primary border-inverse-primary"
+  },
+  {
+   "id": "token:color/inverse-surface",
+   "kind": "token",
+   "name": "inverse-surface",
+   "title": "inverse-surface",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-inverse-surface text-inverse-surface border-inverse-surface"
+  },
+  {
+   "id": "token:color/on-background",
+   "kind": "token",
+   "name": "on-background",
+   "title": "on-background",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-background text-on-background border-on-background"
+  },
+  {
+   "id": "token:color/on-error",
+   "kind": "token",
+   "name": "on-error",
+   "title": "on-error",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-error text-on-error border-on-error"
+  },
+  {
+   "id": "token:color/on-error-container",
+   "kind": "token",
+   "name": "on-error-container",
+   "title": "on-error-container",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-error-container text-on-error-container border-on-error-container"
+  },
+  {
+   "id": "token:color/on-primary",
+   "kind": "token",
+   "name": "on-primary",
+   "title": "on-primary",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-primary text-on-primary border-on-primary"
+  },
+  {
+   "id": "token:color/on-primary-container",
+   "kind": "token",
+   "name": "on-primary-container",
+   "title": "on-primary-container",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-primary-container text-on-primary-container border-on-primary-container"
+  },
+  {
+   "id": "token:color/on-primary-fixed",
+   "kind": "token",
+   "name": "on-primary-fixed",
+   "title": "on-primary-fixed",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-primary-fixed text-on-primary-fixed border-on-primary-fixed"
+  },
+  {
+   "id": "token:color/on-primary-fixed-variant",
+   "kind": "token",
+   "name": "on-primary-fixed-variant",
+   "title": "on-primary-fixed-variant",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-primary-fixed-variant text-on-primary-fixed-variant border-on-primary-fixed-variant"
+  },
+  {
+   "id": "token:color/on-secondary",
+   "kind": "token",
+   "name": "on-secondary",
+   "title": "on-secondary",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-secondary text-on-secondary border-on-secondary"
+  },
+  {
+   "id": "token:color/on-secondary-container",
+   "kind": "token",
+   "name": "on-secondary-container",
+   "title": "on-secondary-container",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-secondary-container text-on-secondary-container border-on-secondary-container"
+  },
+  {
+   "id": "token:color/on-secondary-fixed",
+   "kind": "token",
+   "name": "on-secondary-fixed",
+   "title": "on-secondary-fixed",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-secondary-fixed text-on-secondary-fixed border-on-secondary-fixed"
+  },
+  {
+   "id": "token:color/on-secondary-fixed-variant",
+   "kind": "token",
+   "name": "on-secondary-fixed-variant",
+   "title": "on-secondary-fixed-variant",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-secondary-fixed-variant text-on-secondary-fixed-variant border-on-secondary-fixed-variant"
+  },
+  {
+   "id": "token:color/on-success",
+   "kind": "token",
+   "name": "on-success",
+   "title": "on-success",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-success text-on-success border-on-success"
+  },
+  {
+   "id": "token:color/on-success-container",
+   "kind": "token",
+   "name": "on-success-container",
+   "title": "on-success-container",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-success-container text-on-success-container border-on-success-container"
+  },
+  {
+   "id": "token:color/on-surface",
+   "kind": "token",
+   "name": "on-surface",
+   "title": "on-surface",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-surface text-on-surface border-on-surface"
+  },
+  {
+   "id": "token:color/on-surface-variant",
+   "kind": "token",
+   "name": "on-surface-variant",
+   "title": "on-surface-variant",
+   "summary": "Secondary text, helper text",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color",
+    "Tekst pomocniczy, drugorzędny"
+   ],
+   "text": "bg-on-surface-variant text-on-surface-variant border-on-surface-variant"
+  },
+  {
+   "id": "token:color/on-tertiary",
+   "kind": "token",
+   "name": "on-tertiary",
+   "title": "on-tertiary",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-tertiary text-on-tertiary border-on-tertiary"
+  },
+  {
+   "id": "token:color/on-tertiary-container",
+   "kind": "token",
+   "name": "on-tertiary-container",
+   "title": "on-tertiary-container",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-tertiary-container text-on-tertiary-container border-on-tertiary-container"
+  },
+  {
+   "id": "token:color/on-tertiary-fixed",
+   "kind": "token",
+   "name": "on-tertiary-fixed",
+   "title": "on-tertiary-fixed",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-tertiary-fixed text-on-tertiary-fixed border-on-tertiary-fixed"
+  },
+  {
+   "id": "token:color/on-tertiary-fixed-variant",
+   "kind": "token",
+   "name": "on-tertiary-fixed-variant",
+   "title": "on-tertiary-fixed-variant",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-on-tertiary-fixed-variant text-on-tertiary-fixed-variant border-on-tertiary-fixed-variant"
+  },
+  {
+   "id": "token:color/outline",
+   "kind": "token",
+   "name": "outline",
+   "title": "outline",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-outline text-outline border-outline"
+  },
+  {
+   "id": "token:color/outline-variant",
+   "kind": "token",
+   "name": "outline-variant",
+   "title": "outline-variant",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-outline-variant text-outline-variant border-outline-variant"
+  },
+  {
+   "id": "token:color/primary",
+   "kind": "token",
+   "name": "primary",
+   "title": "primary",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-primary text-primary border-primary"
+  },
+  {
+   "id": "token:color/primary-container",
+   "kind": "token",
+   "name": "primary-container",
+   "title": "primary-container",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-primary-container text-primary-container border-primary-container"
+  },
+  {
+   "id": "token:color/primary-fixed",
+   "kind": "token",
+   "name": "primary-fixed",
+   "title": "primary-fixed",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-primary-fixed text-primary-fixed border-primary-fixed"
+  },
+  {
+   "id": "token:color/primary-fixed-dim",
+   "kind": "token",
+   "name": "primary-fixed-dim",
+   "title": "primary-fixed-dim",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-primary-fixed-dim text-primary-fixed-dim border-primary-fixed-dim"
+  },
+  {
+   "id": "token:color/scrim",
+   "kind": "token",
+   "name": "scrim",
+   "title": "scrim",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-scrim text-scrim border-scrim"
+  },
+  {
+   "id": "token:color/secondary",
+   "kind": "token",
+   "name": "secondary",
+   "title": "secondary",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-secondary text-secondary border-secondary"
+  },
+  {
+   "id": "token:color/secondary-container",
+   "kind": "token",
+   "name": "secondary-container",
+   "title": "secondary-container",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-secondary-container text-secondary-container border-secondary-container"
+  },
+  {
+   "id": "token:color/secondary-fixed",
+   "kind": "token",
+   "name": "secondary-fixed",
+   "title": "secondary-fixed",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-secondary-fixed text-secondary-fixed border-secondary-fixed"
+  },
+  {
+   "id": "token:color/secondary-fixed-dim",
+   "kind": "token",
+   "name": "secondary-fixed-dim",
+   "title": "secondary-fixed-dim",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-secondary-fixed-dim text-secondary-fixed-dim border-secondary-fixed-dim"
+  },
+  {
+   "id": "token:color/shadow",
+   "kind": "token",
+   "name": "shadow",
+   "title": "shadow",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-shadow text-shadow border-shadow"
+  },
+  {
+   "id": "token:color/success",
+   "kind": "token",
+   "name": "success",
+   "title": "success",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-success text-success border-success"
+  },
+  {
+   "id": "token:color/success-container",
+   "kind": "token",
+   "name": "success-container",
+   "title": "success-container",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-success-container text-success-container border-success-container"
+  },
+  {
+   "id": "token:color/surface",
+   "kind": "token",
+   "name": "surface",
+   "title": "surface",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-surface text-surface border-surface"
+  },
+  {
+   "id": "token:color/surface-bright",
+   "kind": "token",
+   "name": "surface-bright",
+   "title": "surface-bright",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-surface-bright text-surface-bright border-surface-bright"
+  },
+  {
+   "id": "token:color/surface-container",
+   "kind": "token",
+   "name": "surface-container",
+   "title": "surface-container",
+   "summary": "Card or sheet background on a surface",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color",
+    "Tło karty lub arkusza na powierzchni"
+   ],
+   "text": "bg-surface-container text-surface-container border-surface-container"
+  },
+  {
+   "id": "token:color/surface-container-high",
+   "kind": "token",
+   "name": "surface-container-high",
+   "title": "surface-container-high",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-surface-container-high text-surface-container-high border-surface-container-high"
+  },
+  {
+   "id": "token:color/surface-container-highest",
+   "kind": "token",
+   "name": "surface-container-highest",
+   "title": "surface-container-highest",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-surface-container-highest text-surface-container-highest border-surface-container-highest"
+  },
+  {
+   "id": "token:color/surface-container-low",
+   "kind": "token",
+   "name": "surface-container-low",
+   "title": "surface-container-low",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-surface-container-low text-surface-container-low border-surface-container-low"
+  },
+  {
+   "id": "token:color/surface-container-lowest",
+   "kind": "token",
+   "name": "surface-container-lowest",
+   "title": "surface-container-lowest",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-surface-container-lowest text-surface-container-lowest border-surface-container-lowest"
+  },
+  {
+   "id": "token:color/surface-dim",
+   "kind": "token",
+   "name": "surface-dim",
+   "title": "surface-dim",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-surface-dim text-surface-dim border-surface-dim"
+  },
+  {
+   "id": "token:color/surface-variant",
+   "kind": "token",
+   "name": "surface-variant",
+   "title": "surface-variant",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-surface-variant text-surface-variant border-surface-variant"
+  },
+  {
+   "id": "token:color/tertiary",
+   "kind": "token",
+   "name": "tertiary",
+   "title": "tertiary",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-tertiary text-tertiary border-tertiary"
+  },
+  {
+   "id": "token:color/tertiary-container",
+   "kind": "token",
+   "name": "tertiary-container",
+   "title": "tertiary-container",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-tertiary-container text-tertiary-container border-tertiary-container"
+  },
+  {
+   "id": "token:color/tertiary-fixed",
+   "kind": "token",
+   "name": "tertiary-fixed",
+   "title": "tertiary-fixed",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-tertiary-fixed text-tertiary-fixed border-tertiary-fixed"
+  },
+  {
+   "id": "token:color/tertiary-fixed-dim",
+   "kind": "token",
+   "name": "tertiary-fixed-dim",
+   "title": "tertiary-fixed-dim",
+   "summary": "color token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "color"
+   ],
+   "text": "bg-tertiary-fixed-dim text-tertiary-fixed-dim border-tertiary-fixed-dim"
+  },
+  {
+   "id": "token:duration/short-1",
+   "kind": "token",
+   "name": "short-1",
+   "title": "short-1",
+   "summary": "duration token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "duration"
+   ],
+   "text": "duration-short-1"
+  },
+  {
+   "id": "token:duration/short-2",
+   "kind": "token",
+   "name": "short-2",
+   "title": "short-2",
+   "summary": "duration token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "duration"
+   ],
+   "text": "duration-short-2"
+  },
+  {
+   "id": "token:duration/short-3",
+   "kind": "token",
+   "name": "short-3",
+   "title": "short-3",
+   "summary": "duration token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "duration"
+   ],
+   "text": "duration-short-3"
+  },
+  {
+   "id": "token:duration/short-4",
+   "kind": "token",
+   "name": "short-4",
+   "title": "short-4",
+   "summary": "duration token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "duration"
+   ],
+   "text": "duration-short-4"
+  },
+  {
+   "id": "token:easing/emphasized",
+   "kind": "token",
+   "name": "emphasized",
+   "title": "emphasized",
+   "summary": "easing token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "easing"
+   ],
+   "text": "ease-emphasized"
+  },
+  {
+   "id": "token:easing/emphasized-accelerate",
+   "kind": "token",
+   "name": "emphasized-accelerate",
+   "title": "emphasized-accelerate",
+   "summary": "easing token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "easing"
+   ],
+   "text": "ease-emphasized-accelerate"
+  },
+  {
+   "id": "token:easing/emphasized-decelerate",
+   "kind": "token",
+   "name": "emphasized-decelerate",
+   "title": "emphasized-decelerate",
+   "summary": "easing token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "easing"
+   ],
+   "text": "ease-emphasized-decelerate"
+  },
+  {
+   "id": "token:easing/legacy",
+   "kind": "token",
+   "name": "legacy",
+   "title": "legacy",
+   "summary": "easing token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "easing"
+   ],
+   "text": "ease-legacy"
+  },
+  {
+   "id": "token:easing/legacy-accelerate",
+   "kind": "token",
+   "name": "legacy-accelerate",
+   "title": "legacy-accelerate",
+   "summary": "easing token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "easing"
+   ],
+   "text": "ease-legacy-accelerate"
+  },
+  {
+   "id": "token:easing/legacy-decelerate",
+   "kind": "token",
+   "name": "legacy-decelerate",
+   "title": "legacy-decelerate",
+   "summary": "easing token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "easing"
+   ],
+   "text": "ease-legacy-decelerate"
+  },
+  {
+   "id": "token:easing/standard",
+   "kind": "token",
+   "name": "standard",
+   "title": "standard",
+   "summary": "easing token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "easing"
+   ],
+   "text": "ease-standard"
+  },
+  {
+   "id": "token:easing/standard-accelerate",
+   "kind": "token",
+   "name": "standard-accelerate",
+   "title": "standard-accelerate",
+   "summary": "easing token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "easing"
+   ],
+   "text": "ease-standard-accelerate"
+  },
+  {
+   "id": "token:easing/standard-decelerate",
+   "kind": "token",
+   "name": "standard-decelerate",
+   "title": "standard-decelerate",
+   "summary": "easing token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "easing"
+   ],
+   "text": "ease-standard-decelerate"
+  },
+  {
+   "id": "token:elevation/elevation-1",
+   "kind": "token",
+   "name": "elevation-1",
+   "title": "elevation-1",
+   "summary": "elevation token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "elevation"
+   ],
+   "text": "shadow-elevation-1"
+  },
+  {
+   "id": "token:elevation/elevation-2",
+   "kind": "token",
+   "name": "elevation-2",
+   "title": "elevation-2",
+   "summary": "elevation token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "elevation"
+   ],
+   "text": "shadow-elevation-2"
+  },
+  {
+   "id": "token:elevation/elevation-3",
+   "kind": "token",
+   "name": "elevation-3",
+   "title": "elevation-3",
+   "summary": "elevation token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "elevation"
+   ],
+   "text": "shadow-elevation-3"
+  },
+  {
+   "id": "token:elevation/elevation-4",
+   "kind": "token",
+   "name": "elevation-4",
+   "title": "elevation-4",
+   "summary": "elevation token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "elevation"
+   ],
+   "text": "shadow-elevation-4"
+  },
+  {
+   "id": "token:elevation/elevation-5",
+   "kind": "token",
+   "name": "elevation-5",
+   "title": "elevation-5",
+   "summary": "elevation token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "elevation"
+   ],
+   "text": "shadow-elevation-5"
+  },
+  {
+   "id": "token:palettes/blue",
+   "kind": "token",
+   "name": "blue",
+   "title": "blue",
+   "summary": "palettes token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "palettes"
+   ],
+   "text": ""
+  },
+  {
+   "id": "token:palettes/cyan",
+   "kind": "token",
+   "name": "cyan",
+   "title": "cyan",
+   "summary": "palettes token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "palettes"
+   ],
+   "text": ""
+  },
+  {
+   "id": "token:palettes/indigo",
+   "kind": "token",
+   "name": "indigo",
+   "title": "indigo",
+   "summary": "palettes token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "palettes"
+   ],
+   "text": ""
+  },
+  {
+   "id": "token:palettes/navy",
+   "kind": "token",
+   "name": "navy",
+   "title": "navy",
+   "summary": "palettes token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "palettes"
+   ],
+   "text": ""
+  },
+  {
+   "id": "token:palettes/purple",
+   "kind": "token",
+   "name": "purple",
+   "title": "purple",
+   "summary": "palettes token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "palettes"
+   ],
+   "text": ""
+  },
+  {
+   "id": "token:radius/lg",
+   "kind": "token",
+   "name": "lg",
+   "title": "lg",
+   "summary": "radius token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "radius"
+   ],
+   "text": "rounded-lg"
+  },
+  {
+   "id": "token:radius/lg-increased",
+   "kind": "token",
+   "name": "lg-increased",
+   "title": "lg-increased",
+   "summary": "radius token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "radius"
+   ],
+   "text": "rounded-lg-increased"
+  },
+  {
+   "id": "token:radius/md",
+   "kind": "token",
+   "name": "md",
+   "title": "md",
+   "summary": "radius token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "radius"
+   ],
+   "text": "rounded-md"
+  },
+  {
+   "id": "token:radius/sm",
+   "kind": "token",
+   "name": "sm",
+   "title": "sm",
+   "summary": "radius token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "radius"
+   ],
+   "text": "rounded-sm"
+  },
+  {
+   "id": "token:radius/xl",
+   "kind": "token",
+   "name": "xl",
+   "title": "xl",
+   "summary": "radius token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "radius"
+   ],
+   "text": "rounded-xl"
+  },
+  {
+   "id": "token:radius/xl-increased",
+   "kind": "token",
+   "name": "xl-increased",
+   "title": "xl-increased",
+   "summary": "radius token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "radius"
+   ],
+   "text": "rounded-xl-increased"
+  },
+  {
+   "id": "token:radius/xs",
+   "kind": "token",
+   "name": "xs",
+   "title": "xs",
+   "summary": "radius token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "radius"
+   ],
+   "text": "rounded-xs"
+  },
+  {
+   "id": "token:radius/xxl",
+   "kind": "token",
+   "name": "xxl",
+   "title": "xxl",
+   "summary": "radius token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "radius"
+   ],
+   "text": "rounded-xxl"
+  },
+  {
+   "id": "token:typescale/body-large",
+   "kind": "token",
+   "name": "body-large",
+   "title": "body-large",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-body-large"
+  },
+  {
+   "id": "token:typescale/body-large-emphasized",
+   "kind": "token",
+   "name": "body-large-emphasized",
+   "title": "body-large-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-body-large-emphasized"
+  },
+  {
+   "id": "token:typescale/body-medium",
+   "kind": "token",
+   "name": "body-medium",
+   "title": "body-medium",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-body-medium"
+  },
+  {
+   "id": "token:typescale/body-medium-emphasized",
+   "kind": "token",
+   "name": "body-medium-emphasized",
+   "title": "body-medium-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-body-medium-emphasized"
+  },
+  {
+   "id": "token:typescale/body-small",
+   "kind": "token",
+   "name": "body-small",
+   "title": "body-small",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-body-small"
+  },
+  {
+   "id": "token:typescale/body-small-emphasized",
+   "kind": "token",
+   "name": "body-small-emphasized",
+   "title": "body-small-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-body-small-emphasized"
+  },
+  {
+   "id": "token:typescale/display-large",
+   "kind": "token",
+   "name": "display-large",
+   "title": "display-large",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-display-large"
+  },
+  {
+   "id": "token:typescale/display-large-emphasized",
+   "kind": "token",
+   "name": "display-large-emphasized",
+   "title": "display-large-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-display-large-emphasized"
+  },
+  {
+   "id": "token:typescale/display-medium",
+   "kind": "token",
+   "name": "display-medium",
+   "title": "display-medium",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-display-medium"
+  },
+  {
+   "id": "token:typescale/display-medium-emphasized",
+   "kind": "token",
+   "name": "display-medium-emphasized",
+   "title": "display-medium-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-display-medium-emphasized"
+  },
+  {
+   "id": "token:typescale/display-small",
+   "kind": "token",
+   "name": "display-small",
+   "title": "display-small",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-display-small"
+  },
+  {
+   "id": "token:typescale/display-small-emphasized",
+   "kind": "token",
+   "name": "display-small-emphasized",
+   "title": "display-small-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-display-small-emphasized"
+  },
+  {
+   "id": "token:typescale/headline-large",
+   "kind": "token",
+   "name": "headline-large",
+   "title": "headline-large",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-headline-large"
+  },
+  {
+   "id": "token:typescale/headline-large-emphasized",
+   "kind": "token",
+   "name": "headline-large-emphasized",
+   "title": "headline-large-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-headline-large-emphasized"
+  },
+  {
+   "id": "token:typescale/headline-medium",
+   "kind": "token",
+   "name": "headline-medium",
+   "title": "headline-medium",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-headline-medium"
+  },
+  {
+   "id": "token:typescale/headline-medium-emphasized",
+   "kind": "token",
+   "name": "headline-medium-emphasized",
+   "title": "headline-medium-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-headline-medium-emphasized"
+  },
+  {
+   "id": "token:typescale/headline-small",
+   "kind": "token",
+   "name": "headline-small",
+   "title": "headline-small",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-headline-small"
+  },
+  {
+   "id": "token:typescale/headline-small-emphasized",
+   "kind": "token",
+   "name": "headline-small-emphasized",
+   "title": "headline-small-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-headline-small-emphasized"
+  },
+  {
+   "id": "token:typescale/label-large",
+   "kind": "token",
+   "name": "label-large",
+   "title": "label-large",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-label-large"
+  },
+  {
+   "id": "token:typescale/label-large-emphasized",
+   "kind": "token",
+   "name": "label-large-emphasized",
+   "title": "label-large-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-label-large-emphasized"
+  },
+  {
+   "id": "token:typescale/label-medium",
+   "kind": "token",
+   "name": "label-medium",
+   "title": "label-medium",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-label-medium"
+  },
+  {
+   "id": "token:typescale/label-medium-emphasized",
+   "kind": "token",
+   "name": "label-medium-emphasized",
+   "title": "label-medium-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-label-medium-emphasized"
+  },
+  {
+   "id": "token:typescale/label-small",
+   "kind": "token",
+   "name": "label-small",
+   "title": "label-small",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-label-small"
+  },
+  {
+   "id": "token:typescale/label-small-emphasized",
+   "kind": "token",
+   "name": "label-small-emphasized",
+   "title": "label-small-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-label-small-emphasized"
+  },
+  {
+   "id": "token:typescale/title-large",
+   "kind": "token",
+   "name": "title-large",
+   "title": "title-large",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-title-large"
+  },
+  {
+   "id": "token:typescale/title-large-emphasized",
+   "kind": "token",
+   "name": "title-large-emphasized",
+   "title": "title-large-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-title-large-emphasized"
+  },
+  {
+   "id": "token:typescale/title-medium",
+   "kind": "token",
+   "name": "title-medium",
+   "title": "title-medium",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-title-medium"
+  },
+  {
+   "id": "token:typescale/title-medium-emphasized",
+   "kind": "token",
+   "name": "title-medium-emphasized",
+   "title": "title-medium-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-title-medium-emphasized"
+  },
+  {
+   "id": "token:typescale/title-small",
+   "kind": "token",
+   "name": "title-small",
+   "title": "title-small",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-title-small"
+  },
+  {
+   "id": "token:typescale/title-small-emphasized",
+   "kind": "token",
+   "name": "title-small-emphasized",
+   "title": "title-small-emphasized",
+   "summary": "typescale token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "typescale"
+   ],
+   "text": "text-title-small-emphasized"
+  },
+  {
+   "id": "token:utilities/scrollbar-none",
+   "kind": "token",
+   "name": "scrollbar-none",
+   "title": "scrollbar-none",
+   "summary": "utilities token",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "utilities"
+   ],
+   "text": ""
+  },
+  {
+   "id": "type:MapContext",
+   "kind": "type",
+   "name": "MapContext",
+   "title": "MapContext",
+   "summary": "/** What `MMap` provides to everything inside it. */",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "keywords": [],
+   "text": ""
+  },
+  {
+   "id": "type:Placement",
+   "kind": "type",
+   "name": "Placement",
+   "title": "Placement",
+   "summary": "export type Placement =",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": ""
+  },
+  {
+   "id": "type:SelectOption",
+   "kind": "type",
+   "name": "SelectOption",
+   "title": "SelectOption",
+   "summary": "export interface SelectOption {",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": ""
+  }
+ ],
+ "index": null
+}

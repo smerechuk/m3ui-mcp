@@ -1,0 +1,52 @@
+{
+ "schemaVersion": 1,
+ "items": [
+  {
+   "id": "dashboard",
+   "title": "Dashboard",
+   "uses": [
+    "MCard",
+    "MButton"
+   ],
+   "components": [
+    "MButton",
+    "MCard"
+   ],
+   "composables": [
+    "useTheme"
+   ],
+   "patterns": [
+    "stat-cards"
+   ],
+   "packioRelevance": "high",
+   "source": {
+    "path": "src/examples/dashboard",
+    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/dashboard",
+    "site": "https://m3ui.dev/examples/dashboard"
+   },
+   "keywords": [
+    "dashboard",
+    "panel",
+    "statystyki"
+   ],
+   "sections": {
+    "summary": "Fixture dashboard summary.",
+    "shows": "Fixture.",
+    "patterns": null,
+    "packio": "Fixture relevance.",
+    "links": null
+   },
+   "sources": [
+    {
+     "ref": "docs@51b7fdc:src/examples/dashboard/README.md",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "fixture",
+    "at": "2026-11-26",
+    "method": "demo-read"
+   }
+  }
+ ]
+}

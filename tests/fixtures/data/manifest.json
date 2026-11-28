@@ -1,0 +1,25 @@
+{
+ "schemaVersion": 1,
+ "packages": {
+  "@m3ui-vue/m3ui-vue": "1.6.0",
+  "@m3ui-vue/nuxt": "0.5.0"
+ },
+ "repositories": {
+  "m3ui-vue-docs": "51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc"
+ },
+ "counts": {
+  "components": 23,
+  "componentsCurated": 5,
+  "values": 11,
+  "valuesCurated": 5,
+  "directives": 2,
+  "types": 3,
+  "tokens": 114,
+  "localeKeys": 20,
+  "guidelines": 2,
+  "recipes": 1,
+  "examples": 1,
+  "icons": 8
+ },
+ "files": {}
+}

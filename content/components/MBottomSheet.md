@@ -1,0 +1,206 @@
+---
+name: MBottomSheet
+category: overlays
+entry: "@m3ui-vue/m3ui-vue"
+m3:
+  component: "Bottom sheets"
+  url: "https://m3.material.io/components/bottom-sheets/overview"
+  expressive: false
+since: null
+ssr: caveats
+peerDependencies: []
+nuxt: { autoImport: true, name: MBottomSheet }
+related: [MBottomSheetScaffold, MSideSheet, MDialog, MConfirmDialog, MMenu, MNavigationDrawer]
+keywords: [bottom sheet, modal sheet, drawer, action sheet, slide up panel, drag handle, partial expanded, half screen, mobile panel, arkusz dolny, panel wysuwany z dołu, szuflada, okno modalne, akcje na telefonie, przeciągnij aby zamknąć, uchwyt]
+sources:
+  - "pkg:src/components/MBottomSheet.vue"
+  - "pkg:src/composables/_useSheetMotion.ts"
+  - "pkg:src/composables/_useEscapeStack.ts"
+  - "nuxt:dist/module.d.mts"
+  - "lib@9a05736:CHANGELOG.md"
+  - "docs@51b7fdc:src/pages/components/overlays/MBottomSheet.vue"
+  - "https://m3.material.io/components/bottom-sheets/overview"
+verified: { by: "B4", at: "2026-11-26", method: "source-read" }
+---
+
+## Summary
+
+A modal sheet that slides up from the bottom over a scrim, with a drag handle, an optional title row, a scrolling body and an optional actions strip. It can open partially expanded and be dragged to full height (source: pkg:src/components/MBottomSheet.vue:2-14).
+
+## Usage
+
+### When to use
+
+- Secondary content or actions on a phone that should not leave the current screen: a result of a scan, a list of options, filters, a short form.
+- Details that start half-open and expand on demand (`partial`), as Compose's `ModalBottomSheet` does (source: pkg:src/components/MBottomSheet.vue:3-6).
+
+### When not to use
+
+- A sheet that stays visible and lets the page behind it work: `MBottomSheetScaffold` (the standard, non-modal sheet).
+- A short yes/no decision: `MConfirmDialog` or `MDialog`. A short list of commands anchored to a button: `MMenu`.
+- A side panel on a wide window: `MSideSheet`.
+- Spec page: https://m3.material.io/components/bottom-sheets/overview (modal bottom sheet guidance).
+
+## Anatomy and variants
+
+- Root: teleported to `<body>`, `fixed inset-0 z-200`, a `bg-scrim/32` scrim and a panel at most 640px wide, centred, `surface-container-low`, elevation 1, top corners 28px (source: pkg:src/components/MBottomSheet.vue:212-223; lib@9a05736:CHANGELOG.md:808).
+- Parts top to bottom: a 48px handle with a 32 by 4px bar; the header (only with `title`): an `h2` in `text-title-large` and a close button; the content (`flex-1 overflow-y-auto`, `px-6 pb-6`); the actions strip (only with the `#actions` slot) separated by a top border (source: pkg:src/components/MBottomSheet.vue:231-277).
+- Height: `maxHeight` is any CSS length. Default `60vh`; with `partial` the default is the whole screen minus the top safe-area inset. The deprecated `fullHeight` means `92vh` (source: pkg:src/components/MBottomSheet.vue:27-31; pkg:src/components/MBottomSheet.vue:51-55).
+- `partial`: `true` is half the screen, a number from 0 to 1 is that share (clamped). It only matters when the panel is taller than that share; a shorter sheet has a single anchor and opens fully (source: pkg:src/components/MBottomSheet.vue:52-64).
+- `squareCornersWhenFull` squares the top corners while the expanded sheet fills the screen (source: pkg:src/components/MBottomSheet.vue:40-41; pkg:src/components/MBottomSheet.vue:208).
+
+## Behavior
+
+- State: `v-model` is open or closed. The sheet never opens itself; it emits `update:modelValue(false)` on a scrim click, on the close button, on Escape and on a drag-dismiss (source: pkg:src/components/MBottomSheet.vue:44-47; pkg:src/components/MBottomSheet.vue:216).
+- Escape goes through the library's Escape stack, so a dialog or menu opened over the sheet takes it first (source: pkg:src/components/MBottomSheet.vue:46-47; lib@9a05736:CHANGELOG.md:318).
+- Motion: enter is a spring from fully off-screen, exit a fast spring, the scrim fades with its own spring; they play as Web Animations on the compositor. A drag release carries its velocity; a drag past 100px or faster than 1000 px/s leaves the current anchor, and the last anchor dismisses (source: pkg:src/composables/_useSheetMotion.ts:1-33; pkg:src/composables/_useSheetMotion.ts:47-49; pkg:src/composables/_useSheetMotion.ts:25-33).
+- With `partial`, `v-model:expanded` mirrors full (true) or partial (false); set it to move the sheet. It is emitted only when `partial` is on (source: pkg:src/components/MBottomSheet.vue:89-100).
+- With `partial` the body also drags the sheet: dragging up expands before the content scrolls; dragging down with the content scrolled to its top collapses or dismisses; a mouse wheel scrolling down on a partial sheet expands it first (source: pkg:src/components/MBottomSheet.vue:145-206).
+- Tapping the handle toggles partial and full when a partial state exists (with `partial` only); without `partial` the handle only drags (source: pkg:src/components/MBottomSheet.vue:135-143).
+- The sheet re-anchors on content or window resize through a `ResizeObserver` and the `resize` event (source: pkg:src/components/MBottomSheet.vue:106-127).
+
+## Styling
+
+- Surface and shape come from roles and tokens: `bg-surface-container-low`, `shadow-elevation-1`, `rounded-t-[28px]`, the scrim `bg-scrim/32`. The handle bar is `bg-on-surface-variant` (source: pkg:src/components/MBottomSheet.vue:216-247).
+- Change the height with `maxHeight`, not with a class on the panel: the panel's `max-height` is an inline style. The 640px width is fixed in the panel's classes (source: pkg:src/components/MBottomSheet.vue:222-224).
+- Do not bind your own `transform` on the panel: motion writes it directly (source: pkg:src/composables/_useSheetMotion.ts:19-21).
+
+## Accessibility
+
+- Without `partial` the handle is not focusable and has no role. With a partial state it becomes `role="button"`, `tabindex="0"`, `aria-expanded` and an `aria-label` from `M3Locale` (`sheetExpand` or `sheetCollapse`); Enter and Space toggle (source: pkg:src/components/MBottomSheet.vue:232-246).
+- The close button (only with `title`) is labelled by the `close` locale key and is 36px, below the 48px touch target (source: pkg:src/components/MBottomSheet.vue:253-260).
+- The panel has no `role="dialog"`, `aria-modal` or label, and there is no focus trap or focus return (searched `role=`, `aria-` and focus handling in the file); give the body a visible heading and a button to close (inferred from source: pkg:src/components/MBottomSheet.vue:219-230).
+- The title is an `h2`; do not repeat a heading with the same level inside the body without need (source: pkg:src/components/MBottomSheet.vue:252).
+
+## SSR / Nuxt
+
+- Auto-imported as `<MBottomSheet>`. It is Teleported to `<body>` and uses `window`, `ResizeObserver` and Web Animations only in hooks or handlers; with `modelValue` initially true the server emits it into Vue's teleport buffer, so open it after mount (in an event handler) (inferred from source: pkg:src/components/MBottomSheet.vue:123-127; pkg:src/components/MBottomSheet.vue:212-214).
+- Locale strings (`close`, `sheetExpand`, `sheetCollapse`) come from `useLocale`; there is no bundled Polish preset (only English by default, plus de, es, fr, ja, ko, pt, zh), so pass your own Polish `Partial<M3Locale>` object in the module's `locale` option (see the `polish-locale` recipe) (source: nuxt:dist/module.d.mts:14-21).
+
+## Examples
+
+### Minimal
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MBottomSheet, MButton } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)
+</script>
+
+<template>
+  <MButton @click="open = true">Szczegóły</MButton>
+  <MBottomSheet v-model="open" title="Szczegóły pozycji">
+    <p class="text-body-large text-on-surface">Treść arkusza.</p>
+  </MBottomSheet>
+</template>
+```
+
+### Typical: content with an actions strip
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MBottomSheet, MButton } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)
+const reason = ref('')
+</script>
+
+<template>
+  <MButton variant="tonal" @click="open = true">Zgłoś brak</MButton>
+  <MBottomSheet v-model="open" title="Zgłoś brak towaru" max-height="70dvh">
+    <label class="block text-label-large text-on-surface-variant" for="reason">Powód</label>
+    <textarea id="reason" v-model="reason" class="mt-2 w-full rounded-lg border border-outline bg-surface p-3 text-body-large" rows="3" />
+    <template #actions>
+      <div class="flex justify-end gap-2">
+        <MButton variant="text" @click="open = false">Anuluj</MButton>
+        <MButton :disabled="!reason" @click="open = false">Zgłoś</MButton>
+      </div>
+    </template>
+  </MBottomSheet>
+</template>
+```
+
+### Advanced: partially expanded sheet with a long list
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MBottomSheet, MList, MListItem } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(true)
+const expanded = ref(false)
+const lines = Array.from({ length: 30 }, (_, i) => ({ id: i, name: `Pozycja ${i + 1}` }))
+</script>
+
+<template>
+  <MBottomSheet v-model="open" v-model:expanded="expanded" title="Do zebrania" :partial="0.4" square-corners-when-full>
+    <MList>
+      <MListItem v-for="line in lines" :key="line.id" :title="line.name" />
+    </MList>
+  </MBottomSheet>
+</template>
+```
+
+### Packio: scan result on the picker's phone
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MBottomSheet, MButton } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)
+const scanned = ref<{ sku: string; name: string; qty: number } | null>(null)
+
+function onScan(sku: string) {
+  scanned.value = { sku, name: '', qty: 1 }
+  open.value = true
+}
+defineExpose({ onScan })
+</script>
+
+<template>
+  <MBottomSheet v-model="open" title="Zeskanowano" max-height="50dvh">
+    <p class="text-headline-small text-on-surface">{{ scanned?.sku }}</p>
+    <template #actions>
+      <div class="flex gap-3">
+        <MButton class="flex-1" size="lg" @click="open = false">Zbierz</MButton>
+        <MButton class="flex-1" size="lg" variant="outlined" @click="open = false">Pomiń</MButton>
+      </div>
+    </template>
+  </MBottomSheet>
+</template>
+```
+
+### Nuxt
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const open = ref(false)
+</script>
+
+<template>
+  <MButton @click="open = true">Filtry</MButton>
+  <MBottomSheet v-model="open" title="Filtry" partial>
+    <MChip type="filter" v-for="s in ['Nowe', 'Pilne']" :key="s">{{ s }}</MChip>
+  </MBottomSheet>
+</template>
+```
+
+## Pitfalls
+
+- Forgetting `v-model`: without it the sheet cannot close, since all closing paths only emit `update:modelValue(false)` (source: pkg:src/components/MBottomSheet.vue:44-45).
+- `partial` is ignored for a sheet shorter than the partial share, and `update:expanded` only fires when `partial` is set (source: pkg:src/components/MBottomSheet.vue:59-64; pkg:src/components/MBottomSheet.vue:92).
+- With `partial` the panel gets `touch-none` and the body `overscroll-y-contain`: nested horizontally scrolling content works (`pan-x`), but your own vertical drag gestures inside the body compete with the sheet (source: pkg:src/components/MBottomSheet.vue:152-159; pkg:src/components/MBottomSheet.vue:223).
+- `fullHeight` is deprecated; use `max-height="92vh"` (source: pkg:src/components/MBottomSheet.vue:31; lib@9a05736:CHANGELOG.md:432).
+- Use `dvh` units in `maxHeight` on phones, so the browser address bar does not hide the bottom of the sheet (the default `60vh` uses `vh`) (inferred from source: pkg:src/components/MBottomSheet.vue:55).
+- Opening several sheets at once stacks them at the same `z-200`; open one at a time (inferred from source: pkg:src/components/MBottomSheet.vue:214).
+- The component follows Compose's `BottomSheet` motion and shape rather than the web spec; behaviour such as the Escape key and the partial state are library choices, not M3 web rules.
+
+## Demo
+
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/overlays/MBottomSheet.vue; site: https://m3ui.dev/components/overlays/mbottomsheet.
+- Example apps that use it: `automations`, `flick`, `floor`, `music`, `photo`, `recipes`, `shifts` (https://m3ui.dev/examples).

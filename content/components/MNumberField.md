@@ -1,0 +1,219 @@
+---
+name: MNumberField
+category: inputs
+entry: "@m3ui-vue/m3ui-vue"
+m3: null
+since: null
+ssr: ok
+peerDependencies: []
+nuxt: { autoImport: true, name: MNumberField }
+related: [MTextField, MSlider, MMaskField, MPinInput, MSeekBar]
+keywords: [number field, numeric input, stepper, spinner, increment, decrement, quantity, min max, clamp, pole liczbowe, liczba, ilość, krok, plus minus, stepper ilości, sztuki]
+sources:
+  - "pkg:src/components/MNumberField.vue:16-110"
+  - "pkg:src/components/MNumberField.vue:155-227"
+  - "pkg:dist/api.json"
+  - "lib@9a05736:CHANGELOG.md:80"
+  - "lib@9a05736:CHANGELOG.md:278"
+  - "lib@9a05736:CHANGELOG.md:1059"
+  - "docs@51b7fdc:src/pages/components/inputs/MNumberField.vue"
+verified: { by: "c01-inputs-fields", at: "2026-11-26", method: "source-read" }
+---
+
+## Summary
+
+A numeric text field (filled or outlined) with minus and plus buttons, `min` and `max` clamping and ArrowUp / ArrowDown
+stepping. The bound value is a number, or `null` when the field is empty.
+
+## Usage
+
+### When to use
+
+- Quantities, counts, prices, thresholds: any single number where precise entry matters and steps are small.
+- Phone or tablet entry of a quantity: the two 32px buttons let a user correct by one without opening the keyboard
+  (source: pkg:src/components/MNumberField.vue:207-210).
+
+### When not to use
+
+- An approximate value on a continuous scale: `MSlider`. A wheel for a small bounded set (hours, minutes): `MScrollField`.
+- Digits that are an identifier, not a quantity (postcode, phone, card): `MMaskField`, `MTextField`; leading zeros are
+  lost in a number (inferred from source: pkg:src/components/MNumberField.vue:84).
+- Free text that may be a number: `MTextField`.
+- Material 3 has no number-field component; this one follows the text-field style (https://m3.material.io/components/text-fields/overview).
+
+## Anatomy and variants
+
+- Same field chrome as `MTextField`: `variant` filled or outlined, floating label, `leadingIcon`, `hint` or `errorLabel`
+  below (source: pkg:src/components/MNumberField.vue:114-140; pkg:src/components/MNumberField.vue:213-214).
+- A native `<input type="number">` with its browser spin buttons hidden; the library's own two icon buttons (`remove`,
+  `add`) sit at the right when `stepper` is true (the default) (source: pkg:src/components/MNumberField.vue:186-210;
+  pkg:src/components/MNumberField.vue:218-227).
+- `min`, `max` and `step` are also written to the native input (source: pkg:src/components/MNumberField.vue:193-195).
+
+## Behavior
+
+- **Empty means `null`**: clearing the text emits `null`, not `0` (source: pkg:src/components/MNumberField.vue:77-83).
+  Text that does not parse as a number is ignored (source: pkg:src/components/MNumberField.vue:84-90).
+- **Clamping on every input**: each typed value is clamped to `[min, max]` before it is emitted, so with `min` of 10 the
+  first digit typed "1" is emitted as 10 immediately (inferred from source: pkg:src/components/MNumberField.vue:71-75;
+  pkg:src/components/MNumberField.vue:84-89).
+- **Stepping**: the buttons and ArrowUp / ArrowDown add or subtract `step` (default 1) to the current value, treating
+  `null` as 0, then clamp; the arrow keys prevent the browser default (source: pkg:src/components/MNumberField.vue:92-109).
+  There is no PageUp / PageDown or Shift multiplier.
+- **Disabled buttons at the limits**: the minus button is disabled when the value is at or below `min`, the plus button
+  at or above `max`; both when the field is `disabled` (source: pkg:src/components/MNumberField.vue:208-209).
+- **debounce**: `debounced` fires `debounce` ms after typing stops, and also after stepper clicks and arrow keys; v-model
+  itself is never delayed (source: pkg:src/components/MNumberField.vue:67; pkg:src/components/MNumberField.vue:81-103).
+- **Exposed**: `inputEl`, `focus()`, `blur()`, `select()`; there is no `setSelectionRange()` on this field
+  (source: pkg:src/components/MNumberField.vue:155-164; lib@9a05736:CHANGELOG.md:278).
+- **Attributes**: the root is a `<div>`; `class`, `style` and other attributes land on it, not on the input
+  (inferred from source: pkg:src/components/MNumberField.vue:167-168).
+
+## Styling
+
+- Same tokens as `MTextField`: `surface-container-highest`, `outline`, `primary`, `error`, corner `rounded-xs`
+  (source: pkg:src/components/MNumberField.vue:114-140).
+- The input reserves the right 96px for the stepper buttons (the label stops there too); with `stepper` false it reserves
+  16px (source: pkg:src/components/MNumberField.vue:111-112).
+- Use `fieldBg` for the outlined label cut-out on non-standard backgrounds (source: pkg:src/components/MNumberField.vue:44-47).
+
+## Accessibility
+
+- The label is tied to the input with `for`; a native number input is exposed as a spinbutton, with `min`, `max` and `step`
+  (inferred from source: pkg:src/components/MNumberField.vue:186-203).
+- The two buttons are `MIconButton`s with fixed English names "Decrease" and "Increase": they are not taken from
+  `M3Locale`, so a Polish interface announces them in English (source: pkg:src/components/MNumberField.vue:208-209).
+  Replace them with the `stepper` set to false and your own labelled buttons when the names matter.
+- Error text is a plain `<p>` without `aria-invalid` or `aria-describedby` (inferred from source:
+  pkg:src/components/MNumberField.vue:186-203; pkg:src/components/MNumberField.vue:213).
+
+## SSR / Nuxt
+
+Renders the same HTML on the server (source: pkg:src/components/MNumberField.vue:167-216). In Nuxt it is auto-imported
+as `<MNumberField>`.
+
+## Examples
+
+### Minimal
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MNumberField } from '@m3ui-vue/m3ui-vue'
+
+const quantity = ref<number | null>(1)
+</script>
+
+<template>
+  <MNumberField v-model="quantity" label="Ilość" :min="0" />
+</template>
+```
+
+### Typical: limits, decimal step and validation
+
+```vue
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { MNumberField } from '@m3ui-vue/m3ui-vue'
+
+const weight = ref<number | null>(null)
+const missing = computed(() => weight.value === null)
+</script>
+
+<template>
+  <MNumberField
+    v-model="weight"
+    label="Waga (kg)"
+    variant="outlined"
+    leading-icon="scale"
+    :min="0"
+    :max="1000"
+    :step="0.5"
+    required
+    hint="Od 0 do 1000 kg"
+    :error="missing"
+    error-label="Podaj wagę"
+  />
+</template>
+```
+
+### Advanced: autosave after a pause, custom buttons
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MIconButton, MNumberField } from '@m3ui-vue/m3ui-vue'
+
+const emit = defineEmits<{ commit: [value: number | null] }>()
+
+const level = ref<number | null>(0)
+
+function bump(delta: number) {
+  level.value = Math.max(0, (level.value ?? 0) + delta)
+}
+</script>
+
+<template>
+  <div class="flex items-center gap-2">
+    <MIconButton icon="keyboard_double_arrow_down" label="Minus 10" @click="bump(-10)" />
+    <MNumberField
+      v-model="level"
+      label="Stan minimalny"
+      :min="0"
+      :debounce="500"
+      @debounced="emit('commit', $event)"
+    />
+    <MIconButton icon="keyboard_double_arrow_up" label="Plus 10" @click="bump(10)" />
+  </div>
+</template>
+```
+
+### Packio: quantity picked on a phone
+
+The bound value stays `null` until the picker enters or confirms a number, so "not counted yet" is distinguishable from 0.
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const props = defineProps<{ expected: number }>()
+const picked = defineModel<number | null>({ default: null })
+
+const short = computed(() => picked.value !== null && picked.value < props.expected)
+</script>
+
+<template>
+  <MNumberField
+    v-model="picked"
+    label="Zebrano (szt.)"
+    variant="outlined"
+    :min="0"
+    :hint="`Do zebrania: ${expected}`"
+    :error="short"
+    error-label="Mniej niż zamówiono"
+  />
+</template>
+```
+
+## Pitfalls
+
+- Clamping happens while typing: a range like 100 to 500 cannot be typed digit by digit without the value jumping to
+  100 on the first digit. Validate on blur and keep `min` loose when users type long numbers
+  (inferred from source: pkg:src/components/MNumberField.vue:84-89).
+- Decimal steps are plain floating-point additions without rounding: `0.1 + 0.2` becomes `0.30000000000000004`. Round
+  in your handler, or use whole units (grams instead of kilograms) (inferred from source: pkg:src/components/MNumberField.vue:94;
+  pkg:src/components/MNumberField.vue:101).
+- Stepping from an empty field starts at 0, then clamps: with `min` of 5 the first plus click gives 5
+  (source: pkg:src/components/MNumberField.vue:94).
+- `null` is a real value: a `required` field still emits `null` when emptied; check it yourself. The `required` prop
+  only adds the asterisk and the native attribute (source: pkg:src/components/MNumberField.vue:192; pkg:src/components/MNumberField.vue:204).
+- Emptying the field gives `null`, not `undefined`, so a JSON body keeps the key; `MSelect` and `MAutocomplete` were
+  aligned to the same rule (source: lib@9a05736:CHANGELOG.md:80).
+- `error` is a boolean; put the message in `errorLabel` (source: lib@9a05736:CHANGELOG.md:1059).
+- Locale and browser quirks of `<input type="number">` apply, such as a decimal comma versus point depending on the
+  browser's language (inferred from source: pkg:src/components/MNumberField.vue:189).
+
+## Demo
+
+- m3ui.dev: https://m3ui.dev/components/inputs/mnumberfield
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MNumberField.vue
+- Used by example apps: circuits, floor, maxflow, store, travel.

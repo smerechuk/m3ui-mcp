@@ -1,0 +1,69 @@
+import { z } from 'zod'
+import { categoryLabel, categoryOrder } from '../categories.ts'
+import { callString, code, commonShape, errorResult, firstSentence, formatOf, jsonList, limitMarkdown, limitOf, text } from '../format.ts'
+import { closest } from '../text.ts'
+import { defineTool } from '../tool.ts'
+import type { ComponentRecord } from '../types.ts'
+
+const MAIN_ENTRY = '@m3ui-vue/m3ui-vue'
+
+function summaryOf(c: ComponentRecord): string {
+  return firstSentence(c.sections?.summary ?? c.description, 140)
+}
+
+export default defineTool({
+  name: 'list_components',
+  title: 'List M3UI components by category',
+  description:
+    'All 213 M3UI components grouped by category (buttons, inputs, feedback, data-display, navigation, layout, overlays, tables, …) with one sentence each and the import entry point. Filter by `category`, by `entry` (e.g. "@m3ui-vue/m3ui-vue/chart") or `m3Only` (components with a Material 3 spec counterpart). Without filters the list is compact (names only).',
+  shape: {
+    category: z.string().optional().describe('Category id, e.g. "inputs".'),
+    entry: z.string().optional().describe('Import entry point, e.g. "@m3ui-vue/m3ui-vue" or "@m3ui-vue/m3ui-vue/map" (or just "map").'),
+    m3Only: z.boolean().optional().describe('Only components that map to a Material 3 spec component.'),
+    ...commonShape,
+  },
+  handler(args, { store }) {
+    const format = formatOf(args)
+    const max = limitOf(args)
+    const all = store.components()
+    const categories = [...new Set(all.map((c) => c.category))]
+    if (args.category && !categories.includes(args.category)) {
+      return errorResult(format, 'invalid_input', `Unknown category "${args.category}". Known: ${categories.sort((a, b) => categoryOrder(a) - categoryOrder(b)).join(', ')}.`, closest(args.category, categories, 3))
+    }
+    let entry = args.entry?.trim()
+    if (entry && !entry.startsWith('@')) entry = `${MAIN_ENTRY}/${entry.replace(/^\/+/, '')}`
+    const items = all
+      .filter((c) => (!args.category || c.category === args.category) && (!entry || c.entry === entry) && (!args.m3Only || c.m3 !== null))
+      .sort((a, b) => categoryOrder(a.category) - categoryOrder(b.category) || (a.name < b.name ? -1 : 1))
+
+    if (format === 'json') {
+      const rows = items.map((c) => ({ name: c.name, category: c.category, entry: c.entry, summary: summaryOf(c), m3: c.m3?.component ?? null, curated: c.curated }))
+      return jsonList('component-list', { filters: { category: args.category ?? null, entry: entry ?? null, m3Only: args.m3Only ?? false } }, 'items', rows, max, () =>
+        args.category ? null : { tool: 'list_components', args: { category: rows[0]?.category ?? 'buttons', format: 'json' } },
+      )
+    }
+    if (!items.length) return text('No components match these filters.')
+
+    const groups = new Map<string, ComponentRecord[]>()
+    for (const c of items) groups.set(c.category, [...(groups.get(c.category) ?? []), c])
+
+    const full: string[] = [`# Components (${items.length})`]
+    for (const [cat, list] of groups) {
+      full.push('', `## ${categoryLabel(cat)} — ${cat} (${list.length})`)
+      for (const c of list) {
+        const entryNote = c.entry !== MAIN_ENTRY ? ` · ${code(c.entry)}` : ''
+        full.push(`- **${c.name}**${entryNote}: ${summaryOf(c)}`)
+      }
+    }
+    const fullText = full.join('\n')
+    if (fullText.length <= max) return text(fullText)
+
+    const compact: string[] = [`# Components (${items.length}) — compact; use \`category\` for one-line descriptions`]
+    for (const [cat, list] of groups) {
+      compact.push('', `**${categoryLabel(cat)}** — \`${cat}\` (${list.length}): ${list.map((c) => (c.entry !== MAIN_ENTRY ? `${c.name} (${c.entry.slice(MAIN_ENTRY.length + 1)})` : c.name)).join(', ')}`)
+    }
+    const first = [...groups.keys()][0]
+    compact.push('', `Next: ${callString({ tool: 'list_components', args: { category: first } })} or get_component({"name":"…"})`)
+    return text(limitMarkdown(compact.join('\n'), max, { tool: 'list_components', args: { category: first } }))
+  },
+})

@@ -1,0 +1,35 @@
+{
+ "schemaVersion": 1,
+ "items": [
+  {
+   "name": "MapContext",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/** What `MMap` provides to everything inside it. */\nexport interface MapContext {\n  /** The MapLibre map, once created (never on the server) */\n  map: ShallowRef<Maplibre.Map | undefined>\n  /** The `maplibre-gl` module, loaded with the map (so nothing imports it on the server) */\n  maplibre: ShallowRef<MaplibreModule | undefined>\n  /** Bumped on every `style.load`: sources and layers added by components are re-added after a style change */\n  styleVersion: Ref<number>\n  /** The style as `MMap`'s `adapter` reads it (undefined without one) */\n  model: ShallowRef<MapLayerModel | undefined>\n  /** Visibility and opacity of the model's layers */\n  layerState: MapLayerState\n  /**\n   * The tool that owns the map's clicks right now (`'measure'` while measuring), or null: `MMapIdentify` stays quiet\n   * meanwhile. Set it from tools of your own the same way\n   */\n  activeTool: Ref<string | null>\n}",
+   "usedBy": []
+  },
+  {
+   "name": "Placement",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export type Placement =\n  | 'top-left' | 'top-center' | 'top-right'\n  | 'center-left' | 'center' | 'center-right'\n  | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MAbsolute",
+     "where": "prop:placement"
+    }
+   ]
+  },
+  {
+   "name": "SelectOption",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface SelectOption {\n  label: string\n  value: unknown\n  disabled?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MSelect",
+     "where": "prop:options"
+    }
+   ]
+  }
+ ]
+}
