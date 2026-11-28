@@ -167,7 +167,7 @@ const summary = computed(() => (days.value.length ? `${days.value.length} days` 
 </template>
 ```
 
-### Packio: order list filter
+### Scenario: order list filter
 
 ```vue
 <!-- nuxt -->

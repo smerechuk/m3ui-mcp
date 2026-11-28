@@ -150,7 +150,7 @@ const accent = ref('#00897b')
 </template>
 ```
 
-### Packio: courier tag color in Nuxt
+### Scenario: courier tag color in Nuxt
 
 ```vue
 <!-- nuxt -->

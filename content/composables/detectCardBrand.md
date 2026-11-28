@@ -132,7 +132,7 @@ const complete = computed(() => isValidCardNumber(props.number))
 </template>
 ```
 
-### Packio
+### Scenario: practical usage
 
 Packio takes no card payments, so there is no screen for these helpers today. If one is ever added, let a payment provider's hosted fields handle the card data instead of keeping numbers in app state or logs (guidance, not from the library).
 

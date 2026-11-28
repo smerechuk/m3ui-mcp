@@ -61,7 +61,7 @@ itself; M3UI renders native radios and leaves grouping to the browser, but witho
 | Touch target | 48px | 40px (`h-10 w-10`, pkg:src/components/MRadio.vue:75) plus the clickable label |
 | Focus | md-focus-ring | state layer at 8% on keyboard focus, no ring (pkg:src/components/MRadio.vue:69-73,93) |
 
-## For Packio
+## Practical notes
 
 For choices such as packaging type or carrier, wrap `MRadioGroup` in an element with `role="radiogroup"` and
 `aria-labelledby` pointing at a visible heading. With more than 5 options or little space use `MSelect` or

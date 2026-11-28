@@ -165,7 +165,7 @@ function pick(code: string) {
 </template>
 ```
 
-### Packio: row actions in the admin table
+### Scenario: row actions in the admin table
 
 ```vue
 <!-- nuxt -->

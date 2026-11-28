@@ -184,7 +184,7 @@ const expanded = ref(false)
 </template>
 ```
 
-### Packio: order rows on the picker's phone (two lines, full-width tap targets)
+### Scenario: order rows on the picker's phone (two lines, full-width tap targets)
 
 ```vue
 <!-- nuxt -->

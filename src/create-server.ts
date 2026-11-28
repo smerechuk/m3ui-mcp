@@ -16,9 +16,10 @@ export const SERVER_NAME = 'm3ui-mcp'
 export const SERVER_VERSION = '0.1.0'
 
 export const SERVER_INSTRUCTIONS = [
-  'Knowledge base for the @m3ui-vue/m3ui-vue component library (Material 3 / Expressive for Vue 3 + Tailwind 4) and its Nuxt module @m3ui-vue/nuxt, used to build the Packio WMS UI from scratch. Offline: everything comes from local data.',
-  'Workflow: `search` (Polish or English) → `get_guideline` (Material 3 rules) → `get_component` / `get_composable` (real API) → `get_recipe` (screen pattern) → write the code → `check_template` (validates components, props, events, slots, union values and imports) → fix and repeat.',
-  'Never invent a prop, slot or event: read it from get_component. Colors, type and shape come from tokens (get_tokens, find_token), not from hex values. Setup and module options: get_setup. Texts in Polish: get_locale_keys.',
+  'Knowledge base for @m3ui-vue/m3ui-vue (Material 3 / Expressive for Vue 3 + Tailwind CSS v4) and its optional @m3ui-vue/nuxt integration. Offline: everything comes from local data.',
+  'Works equally for plain Vue 3 (Vite, SPA, SSR with explicit imports) and Nuxt (optional auto-imports and useM3* composables).',
+  'Workflow: `search` (English or Polish) → `get_guideline` (Material 3 rules) → `get_component` / `get_composable` (real API) → `get_recipe` (screen pattern) → write the code → `check_template` (validates components, props, events, slots, union values and imports) → fix and repeat.',
+  'Never invent a prop, slot or event: read it from get_component. Colors, type and shape come from tokens (get_tokens, find_token), not from hex values. Installation & setup: get_setup. Built-in M3Locale keys: get_locale_keys.',
   'The upstream demo source (get_demo_source) has no license: read it, never copy it.'
 ].join('\n')
 
@@ -59,19 +60,25 @@ function deviceAdvice(device: string | undefined): string {
   }
 }
 
-export function buildScreenPrompt(description: string, device?: string): string {
+export function buildScreenPrompt(description: string, device?: string, framework?: 'vue' | 'nuxt'): string {
+  const fwLine = framework === 'nuxt'
+    ? 'Target framework: Nuxt (auto-imports components and `useM3*` composables; functions, constants, and types still require explicit imports).'
+    : framework === 'vue'
+      ? 'Target framework: Vue 3 (explicit imports from `@m3ui-vue/m3ui-vue` or the component entry point; directives like `v-ripple` are registered globally if `createM3UI()` is installed).'
+      : '5. Write the complete Vue SFC (`<script setup lang="ts">`; explicit imports from `@m3ui-vue/m3ui-vue` in plain Vue 3, or auto-imported components and `useM3*` composables in Nuxt).'
   return [
     `Build this screen with M3UI: ${description}`,
     '',
     deviceAdvice(device),
+    ...(framework ? [fwLine] : []),
     '',
     'Follow these steps in order, using the m3ui-mcp tools (do not rely on memory for names, props or tokens):',
     '1. Rules first: get_guideline for the topics that apply (e.g. "color", "typography", "shape", "elevation", "motion", "adaptive layout", "accessibility"; list_guidelines shows all). Note the M3 principles and the M3UI mechanism for each.',
     '2. Pattern: list_recipes, then get_recipe for the closest screen pattern (form, list with search, data table, adaptive navigation, bottom sheet, scanning screen, …). If a pattern matches, start from its code.',
-    '3. Components: search for each part of the screen, then get_component for every component you will use. Read its props (types, union values, defaults), events, slots and pitfalls. Use `get_composable` for composables (the Nuxt name is useM3*).',
-    '4. Style: only theme tokens as Tailwind utilities (get_tokens, find_token); no hex colors, no palette names, no ad-hoc shadows. User-facing text in Polish; identifiers in English.',
-    '5. Write the complete Vue SFC (`<script setup lang="ts">`; Nuxt auto-imports components and useM3* composables, plain Vue needs imports from the right entry point).',
-    '6. Validate: check_template on the finished code. Fix every error and re-run until there are none; read the warnings and justify or fix each one.',
+    '3. Components: search for each part of the screen, then get_component for every component you will use. Read its props (types, union values, defaults), events, slots and pitfalls. Use `get_composable` for composables (in Nuxt auto-imported with the `useM3*` prefix).',
+    '4. Style: only theme tokens as Tailwind utilities (get_tokens, find_token); no hex colors, no palette names, no ad-hoc shadows. Match the target app\'s language for user-facing copy (check `get_locale_keys` for M3Locale); keep code identifiers in English.',
+    ...(framework ? ['5. Write the complete Vue SFC (`<script setup lang="ts">`) following your target framework conventions.'] : [fwLine]),
+    `6. Validate: check_template${framework ? ` (target: "${framework}")` : ''} on the finished code. Fix every error and re-run until there are none; read the warnings and justify or fix each one.`,
     '7. Report which tools and sources you used, anything the library cannot do (a gap) and how you worked around it.'
   ].join('\n')
 }
@@ -144,12 +151,13 @@ export function createServer(options: CreateServerOptions = {}): { server: McpSe
       description: 'Guides you through designing a screen: Material 3 rules → components → recipe → code → check_template.',
       argsSchema: {
         description: z.string().min(1).describe('What the screen is for and what it shows or does.'),
-        device: z.enum(['phone', 'tablet', 'desktop']).optional().describe('Target device (default: phone first).')
+        device: z.enum(['phone', 'tablet', 'desktop']).optional().describe('Target device (default: phone first).'),
+        framework: z.enum(['vue', 'nuxt']).optional().describe('Target framework: "vue" (explicit imports) or "nuxt" (auto-imports).')
       }
     },
-    ({ description, device }) => ({
-      description: `Build a screen with M3UI${device ? ` (${device})` : ''}`,
-      messages: [{ role: 'user', content: { type: 'text', text: buildScreenPrompt(description, device) } }]
+    ({ description, device, framework }) => ({
+      description: `Build a screen with M3UI${device ? ` (${device})` : ''}${framework ? ` [${framework}]` : ''}`,
+      messages: [{ role: 'user', content: { type: 'text', text: buildScreenPrompt(description, device, framework) } }]
     })
   )
 

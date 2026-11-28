@@ -95,7 +95,7 @@ export function badPhones(rows: Row[], prefer?: string) {
 }
 ```
 
-### Packio
+### Scenario: practical usage
 
 Use it to guard a company contact number in settings before saving it. Customer phone numbers are not read from Base (project rule on personal data).
 

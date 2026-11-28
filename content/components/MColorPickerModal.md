@@ -156,7 +156,7 @@ const warehouseSwatches = ['#2e7d32', '#1565c0', '#ef6c00', '#c62828', '#6a1b9a'
 </template>
 ```
 
-### Packio: shelf label color editor in Nuxt
+### Scenario: shelf label color editor in Nuxt
 
 ```vue
 <!-- nuxt -->

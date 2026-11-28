@@ -118,7 +118,7 @@ const result = computed(() => addWorkingDays(from.value, plus.value))
 </template>
 ```
 
-### Packio: planned shipping day
+### Scenario: planned shipping day
 
 The cut-off hour and the holiday list are decided elsewhere; this only turns "N working days" into a date for display.
 

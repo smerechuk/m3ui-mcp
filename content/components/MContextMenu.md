@@ -140,7 +140,7 @@ function openFromButton(e: MouseEvent) {
 </template>
 ```
 
-### Packio: admin table row
+### Scenario: admin table row
 
 ```vue
 <!-- nuxt -->

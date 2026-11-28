@@ -164,7 +164,7 @@ async function onRefresh() {
 </template>
 ```
 
-### Packio: order list for the warehouse worker
+### Scenario: order list for the warehouse worker
 
 The list sits in a flex column so the pane has a bounded height; a refresh button keeps the action reachable without a gesture (inferred from source: pkg:src/components/MPullToRefresh.vue:156-178).
 

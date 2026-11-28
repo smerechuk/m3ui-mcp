@@ -5,7 +5,7 @@ uses: [MFlow, MFlowNode, MFlowHandle, MFlowControls, MFlowMinimap, layoutLayered
 components: [MBottomSheet, MButton, MCircleProgressBar, MFab, MFlow, MFlowControls, MFlowHandle, MFlowMinimap, MFlowNode, MIcon, MIconButton, MSelect, MSideSheet, MTextField, MTooltip]
 composables: [arrowPath, layoutLayered, useTheme, useToast, useWindowSizeClass]
 patterns: [flow-canvas, drag-to-add, inspector-side-sheet, bottom-sheet-palette]
-packioRelevance: low
+relevance: low
 source:
   path: "src/examples/automations"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/automations"
@@ -39,7 +39,7 @@ A workflow builder in the style of n8n or Zapier, made only of M3UI parts, with 
 - Use an inspector that is a side panel on wide windows and an `MSideSheet` on phones, and a palette that is a column on wide windows and an `MBottomSheet` on phones. (source: docs@51b7fdc:src/examples/automations/README.md:6-23)
 - Prefer the library's own commands (delete, undo, copy and paste, multi-select) over reimplementing them on the canvas. (source: docs@51b7fdc:src/examples/automations/README.md:24-40)
 
-## Relevance for Packio
+## Use cases
 
 Low. Packio's screens are lists, scans and tables rather than graphs. The useful part is the responsive split of inspector and palette between side panel and sheets, which is the same decision as a filter panel or a detail panel on a phone.
 

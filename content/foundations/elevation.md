@@ -100,7 +100,6 @@ sources:
   - "pkg:src/components/MButton.vue:158-184"
   - "pkg:src/components/MTopAppBar.vue:44"
   - "pkg:src/directives/vScrollElevation.ts:10-18"
-  - "packio:docs/PACKIO_WMS_PRODUCT_SPEC.md:329"
 verified:
   by: "A3"
   at: "2026-11-26"
@@ -155,15 +154,11 @@ Modals dim the page behind them (source: https://m3.material.io/styles/elevation
   (source: pkg:src/styles/theme.css:72; pkg:src/styles/theme.css:275).
 - `data-scrolled:` variant from `v-scroll-elevation` lets you add your own shadow while scrolled.
 
-## In Packio
+## Application guide
 
-- The spec asks for "sparing shadows" (source: packio:docs/PACKIO_WMS_PRODUCT_SPEC.md:329): that is exactly M3. Product
-  cards on the picking list: `MCard variant="filled"` or `outlined` (flat), not elevated; the active pick hero card
-  stands out by color (`primary-container` or inverse surface), not shadow.
-- Fixed bottom bars (navigation, the scan input bar, "Przekaż") sit on `surface-container`; give them
-  `v-scroll-elevation` only if content scrolls under them and the edge is not visible otherwise.
-- **Admin panel**: tables and panels flat; elevation only for menus, popovers, dialogs and the command palette (all
-  handled by components).
+- **Card lists and task queues**: keep resting cards flat (`MCard variant="filled"` or `outlined`); highlight an active or hero card with tonal contrast (`primary-container` or `inverse-surface`), not heavy shadows.
+- **Sticky bars**: fixed bottom navigation or action bars sit on `surface-container`; add `v-scroll-elevation` when content scrolls underneath and the edge needs separation.
+- **Dense dashboards / admin views**: keep tables and panels flat; reserve shadows for overlays (menus, popovers, dialogs, command palettes, which apply elevation themselves).
 
 ## Pitfalls
 

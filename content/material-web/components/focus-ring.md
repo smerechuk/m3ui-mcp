@@ -76,7 +76,7 @@ alternative: WCAG 2.4.7 requires a visible focus.
 | Colour | `--md-focus-ring-color` | `--m3-focus-ring-color` or directive colour |
 | In-component rings | uniform | component-specific ring classes (`ring-2 ring-secondary`) |
 
-## For Packio
+## Practical notes
 
 Put `v-focus-ring` on any custom clickable `div` (scanner buttons, order cards) that has a `tabindex`; native
 buttons from M3UI already have a ring. Keep `outline-none` off the element: the directive overrides it, but a class like

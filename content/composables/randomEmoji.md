@@ -102,7 +102,7 @@ function next() {
 </template>
 ```
 
-### Packio
+### Scenario: practical usage
 
 Do not use random emoji to signal status on warehouse screens; use `useToast` text and icons. Randomness fits at most a playful empty state.
 

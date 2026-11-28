@@ -175,7 +175,7 @@ const pushOn = ref(false)
 </template>
 ```
 
-### Packio: basket row with a status chip in `#trailing` (phone)
+### Scenario: basket row with a status chip in `#trailing` (phone)
 
 ```vue
 <!-- nuxt -->
@@ -206,7 +206,7 @@ const emit = defineEmits<{ open: [id: string] }>()
 </template>
 ```
 
-The status name is shown exactly as Base returns it; when space is short it is cut with an ellipsis and the full name stays in the tooltip (`title`) (Packio rule from CLAUDE.md).
+When space is short, truncate long labels with an ellipsis (`truncate`) while keeping the full string available in a tooltip (`title`).
 
 ## Pitfalls
 

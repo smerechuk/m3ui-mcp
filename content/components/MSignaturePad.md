@@ -177,7 +177,7 @@ function onEnd() {
 </template>
 ```
 
-### Packio: delivery handover signature, Nuxt
+### Scenario: delivery handover signature, Nuxt
 
 The image is a data URL; persist it through the app's own upload path, not through the component.
 

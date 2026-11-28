@@ -192,7 +192,7 @@ const options = computed(() => props.zones.map((zone) => ({ label: `${zone.code}
 </template>
 ```
 
-### Packio: order filter on the phone
+### Scenario: order filter on the phone
 
 ```vue
 <!-- nuxt -->

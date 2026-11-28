@@ -29,7 +29,6 @@ Writes tasks as CSV text, one row per task with a header row of `id,name,start,e
 - Use it to hand a plan to a spreadsheet. For a lossless copy use `toGanttJson`; for planning tools use `toMsProjectXml`.
 - It returns a string only: building the download (Blob, anchor) is yours, and so is reading a file back with `parseGanttCsv`.
 - `options.separator` defaults to `,`; use `;` for a locale whose spreadsheet expects it (source: pkg:src/composables/ganttFormats.ts:27-30; pkg:src/composables/ganttFormats.ts:43).
-- Packio: the project decided against a CSV export of its own data, so treat this card as reference for imports and tools, and do not add an export button because the function exists.
 
 ## Lifecycle and SSR
 

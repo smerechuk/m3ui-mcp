@@ -127,7 +127,7 @@ const byYear = computed(() => {
 </template>
 ```
 
-### Packio
+### Scenario: practical usage
 
 Packio has no loan screens. If the manager panel ever needs an instalment plan (for example a hardware lease), the function covers the maths; show the amounts with `Intl.NumberFormat` in the company currency.
 

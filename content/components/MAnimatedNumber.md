@@ -164,7 +164,7 @@ onUnmounted(() => clearInterval(timer))
 </template>
 ```
 
-### Packio: live picking progress counter (Nuxt)
+### Scenario: live picking progress counter (Nuxt)
 
 ```vue
 <!-- nuxt -->

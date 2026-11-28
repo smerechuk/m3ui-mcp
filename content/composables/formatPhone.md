@@ -107,7 +107,7 @@ const href = computed(() => {
 </template>
 ```
 
-### Packio
+### Scenario: practical usage
 
 Show the company's contact number in the settings screen with `formatPhone` and store E.164. Customer phone numbers from Base are not shown (project rule on personal data).
 

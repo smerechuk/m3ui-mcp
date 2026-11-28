@@ -2,8 +2,8 @@
 // check-coverage.mjs: pokrycie i poprawność treści content/** względem P1 (dist/api.json i źródła pakietu).
 //
 //   node scripts/check-coverage.mjs                       pełny raport (pokrycie 100%, wszystkie pliki, aktualność data/)
-//   node scripts/check-coverage.mjs --batch c10-buttons   tylko partia (id z PLAN.md 10/11), nazwy lub grupy, rozdzielone przecinkami:
-//                                                         c10-buttons,v01-theme-color-adaptive · MButton,useTheme,vRipple ·
+//   node scripts/check-coverage.mjs --batch MButton       tylko wybrane nazwy, id lub grupy, rozdzielone przecinkami:
+//                                                         MButton,useTheme,vRipple ·
 //                                                         foundations, expressive, nuxt, recipes, examples · form-validation
 //   --json      wynik jako JSON      --strict   ostrzeżenia liczą się jak błędy      --content <dir>   inny katalog treści
 //   --quiet     bez listy ostrzeżeń  --no-data  bez sprawdzania aktualności data/
@@ -21,7 +21,7 @@ import {
   SECTION_SPECS, CATEGORIES, LIB, SITE, valueKind, nuxtValueName, directiveAttr, diffFiles, toPosix, TOOL_ROOT,
 } from './build-index.mjs'
 
-// ─── Listy z PLAN.md (sekcja 12) ──────────────────────────────────────────────────────────────────
+// ─── Kanoniczne listy id ───────────────────────────────────────────────────────────────────────────
 
 export const EXPECTED_IDS = {
   foundations: ['color', 'dynamic-color-and-palettes', 'typography', 'shape', 'elevation', 'motion', 'icons', 'layout-adaptive',
@@ -50,13 +50,13 @@ const DOM_EVENTS = new Set(('click dblclick contextmenu auxclick mousedown mouse
   'scroll scrollend resize select copy cut paste drag dragstart dragend dragenter dragleave dragover drop animationstart animationend ' +
   'animationiteration transitionstart transitionend transitionrun transitioncancel load error beforeinput compositionstart compositionend').split(' '))
 const VUE_DIRECTIVES = new Set(['if', 'else', 'else-if', 'for', 'show', 'html', 'text', 'once', 'memo', 'cloak', 'pre', 'bind', 'on', 'model', 'slot'])
-/** Composables spoza M3UI, które mogą się pojawić w treści (Vue, Nuxt, VueUse, Packio). Inne `use*` = ostrzeżenie. */
+/** Composables spoza M3UI, które mogą się pojawić w treści (Vue, Nuxt, VueUse i helpery przepisów). Inne `use*` = ostrzeżenie. */
 const KNOWN_EXTERNAL_USE = new Set(('useRoute useRouter useState useHead useSeoMeta useFetch useAsyncData useLazyFetch useCookie useNuxtApp useRuntimeConfig ' +
   'useRequestHeaders useRequestEvent useRequestURL useAppConfig useError useI18n useLocalePath useSwitchLocalePath useSlots useAttrs useTemplateRef ' +
   'useId useModel useCssModule useCssVars useSSRContext useHydration useShadowRoot useHost useStorage useLocalStorage useSessionStorage ' +
   'useDebounceFn useThrottleFn useEventListener useMediaQuery useBreakpoints useIntervalFn useTimeoutFn useElementSize useWindowSize ' +
   'useResizeObserver useIntersectionObserver useMutationObserver useClipboard useDark usePreferredDark useToggle useVModel useOnline ' +
-  'useNow useDateFormat useTitle useScroll useInfiniteScroll useSwipe useVibrate useWarehouseData usePersistentState useScanQueue ' +
+  'useNow useDateFormat useTitle useScroll useInfiniteScroll useSwipe useVibrate useMySettings useUndoable ' +
   'useDeviceId useCollapsed useConfirm useAutoFocus useSupabaseClient useSupabaseUser useColorMode useDocumentVisibility useFocus ' +
   'useMagicKeys useActiveElement useField useForm').split(' '))
 
@@ -242,7 +242,7 @@ function countLines(ctx, key, read) {
 /** Sprawdza jeden odnośnik: składnia, SHA z locka, istnienie pliku, zakres wierszy. */
 export function checkRef(ctx, report, ref, file, line) {
   const p = parseRef(ref)
-  if (!p) { report.error('bad-ref', file, line, `invalid source reference "${ref}" (PLAN.md section 4)`); return }
+  if (!p) { report.error('bad-ref', file, line, `invalid source reference "${ref}"`); return }
   if (p.bad) { report.error('bad-ref', file, line, `invalid line range in "${ref}"`); return }
   const sha7 = (id) => ctx.lock?.repositories?.[id]?.sha?.slice(0, 7)
   const checkFile = (key, read, what) => {
@@ -272,10 +272,6 @@ export function checkRef(ctx, report, ref, file, line) {
     }
     case 'pkg': return checkFile(`pkg:${p.path}`, local(ctx.paths.pkg, p.path), 'file of @m3ui-vue/m3ui-vue')
     case 'nuxt': return checkFile(`nuxt:${p.path}`, local(ctx.paths.nuxt, p.path), 'file of @m3ui-vue/nuxt')
-    case 'packio': {
-      if (ctx.paths.project === TOOL_ROOT) { report.warn('unverified-ref', file, line, `Packio repo not attached, cannot verify "${ref}"`); return }
-      return checkFile(`packio:${p.path}`, local(ctx.paths.project, p.path), 'Packio file')
-    }
     case 'lib': case 'nuxtrepo': case 'docs': {
       const id = { lib: 'm3ui-vue', nuxtrepo: 'm3ui-vue-nuxt', docs: 'm3ui-vue-docs' }[p.kind]
       if (p.sha !== sha7(id)) { report.error('bad-ref', file, line, `SHA ${p.sha} in "${ref}" differs from SOURCES.lock.json (${sha7(id) ?? 'none'})`); return }
@@ -289,12 +285,6 @@ export function checkRef(ctx, report, ref, file, line) {
       const base = path.join(ctx.paths.cache, 'material-web')
       if (!exists(base)) { report.warn('unverified-ref', file, line, `.cache/material-web missing, cannot verify "${ref}"`); return }
       return checkFile(`material-web:${p.path}`, local(base, p.path), `file of material-web@${p.sha}`)
-    }
-    case 'packio-git': {
-      if (ctx.paths.project === TOOL_ROOT) { report.warn('unverified-ref', file, line, `Packio repo not attached, cannot verify "${ref}"`); return }
-      return checkFile(`git:${p.sha}:${p.path}`, () => {
-        try { return execFileSync('git', ['-C', ctx.paths.project, 'show', `${p.sha}:${p.path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 }).replace(/\r\n/g, '\n') } catch { return null }
-      }, `Packio file at ${p.sha}`)
     }
     default: return undefined
   }
@@ -629,8 +619,8 @@ const FIELDS = {
   directive: ['name', 'directive', 'entry', 'globallyRegistered', 'ssr', 'related', 'keywords', 'sources', 'verified'],
   guideline: ['id', 'group', 'title', 'titlePl', 'summary', 'summaryPl', 'keywords', 'principles', 'tokens', 'sources', 'verified'],
   nuxt: ['id', 'title', 'titlePl', 'summary', 'keywords', 'options', 'sources', 'verified'],
-  recipe: ['id', 'title', 'titlePl', 'devices', 'components', 'composables', 'guidelines', 'packio', 'keywords', 'sources', 'verified'],
-  example: ['id', 'title', 'uses', 'components', 'composables', 'patterns', 'packioRelevance', 'source', 'keywords', 'sources', 'verified'],
+  recipe: ['id', 'title', 'titlePl', 'devices', 'components', 'composables', 'guidelines', 'keywords', 'sources', 'verified'],
+  example: ['id', 'title', 'uses', 'components', 'composables', 'patterns', 'relevance', 'source', 'keywords', 'sources', 'verified'],
   spec: ['id', 'kind', 'group', 'title', 'titlePl', 'summary', 'summaryPl', 'mdElements', 'mdStatus', 'm3ui', 'm3', 'keywords', 'sources', 'verified'],
 }
 const OPTIONAL_FIELDS = { composable: ['covers'], guideline: ['tokens'], spec: ['summaryPl', 'mdElements', 'mdStatus', 'm3ui', 'm3'] }
@@ -641,7 +631,7 @@ export function checkFrontmatter(ctx, report, f) {
   const line = 2
   const E = (msg) => report.error('frontmatter', file, line, msg)
   const fields = FIELDS[f.kind]
-  for (const k of Object.keys(fm)) if (!fields.includes(k)) E(`unknown field "${k}" (PLAN.md section 6)`)
+  for (const k of Object.keys(fm)) if (!fields.includes(k)) E(`unknown field "${k}"`)
   for (const k of fields) if (!(k in fm) && !(OPTIONAL_FIELDS[f.kind] ?? []).includes(k)) E(`missing field "${k}"`)
 
   // wspólne
@@ -704,7 +694,7 @@ export function checkFrontmatter(ctx, report, f) {
     if (!v) { E(`name "${fm.name}" is not a value in api.json`); return }
     const kind = valueKind(v)
     if (kind === 'directive') E(`${fm.name} is a directive: its card belongs in content/directives/`)
-    if (fm.kind !== kind) E(`kind "${fm.kind}" must be "${kind}" (PLAN.md 8.2 rule)`)
+    if (fm.kind !== kind) E(`kind "${fm.kind}" must be "${kind}"`)
     if (fm.entry !== v.import) E(`entry "${fm.entry}" must be "${v.import}"`)
     const nuxtName = nuxtValueName(v.name, ctx.model.p1.nuxt.prefix)
     if (!fm.nuxt || fm.nuxt.autoImport !== !!nuxtName || fm.nuxt.name !== nuxtName) E(`nuxt must be { autoImport: ${!!nuxtName}, name: ${nuxtName ?? 'null'} }`)
@@ -806,7 +796,6 @@ export function checkFrontmatter(ctx, report, f) {
     if (!isStrArr(fm.composables)) E('composables must be a list'); else for (const n of fm.composables) if (!ctx.values.has(n)) E(`composables: "${n}" is not a value in api.json${suggest(n, ctx.values.keys())}`)
     if (!isStrArr(fm.guidelines)) E('guidelines must be a list')
     else for (const g of fm.guidelines) if (!ctx.guidelineIds.has(g) && ![...EXPECTED_IDS.foundations, ...EXPECTED_IDS.expressive].includes(g)) E(`guidelines: "${g}" is not a guideline id`)
-    if (typeof fm.packio !== 'boolean') E('packio must be true or false')
   } else if (f.kind === 'example') {
     if (fm.id !== f.stem) E(`id "${fm.id}" must equal the file name`)
     const reg = ctx.registry.get(fm.id)
@@ -828,7 +817,7 @@ export function checkFrontmatter(ctx, report, f) {
     }
     if (!isStrArr(fm.composables)) E('composables must be a list'); else for (const n of fm.composables) if (!ctx.values.has(n)) E(`composables: "${n}" is not a value in api.json`)
     if (!isStrArr(fm.patterns) || fm.patterns.some((p) => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p))) E('patterns must be kebab-case tags')
-    if (!RELEVANCE.includes(fm.packioRelevance)) E(`packioRelevance must be one of ${RELEVANCE.join(' | ')}`)
+    if (!RELEVANCE.includes(fm.relevance)) E(`relevance must be one of ${RELEVANCE.join(' | ')}`)
     const s = fm.source
     if (!s || typeof s !== 'object') E('source: { path, github, site } required')
     else {
@@ -940,29 +929,13 @@ export function checkSections(ctx, report, f) {
 
 // ─── Pokrycie ─────────────────────────────────────────────────────────────────────────────────────
 
-/** Partie z PLAN.md (sekcje 10 i 11): id → nazwy. */
-export function readBatches(planFile) {
-  const out = new Map()
-  if (!exists(planFile)) return out
-  for (const line of readText(planFile).split('\n')) {
-    const m = line.match(/^\|\s*`([cvd]\d\d-[\w-]+)`(?:\s*\(\d+\))?\s*\|(.*)\|\s*$/)
-    if (!m) continue
-    const cells = m[2].split('|').map((c) => c.trim())
-    const names = cells[cells.length - 1].split(/\s+/).filter((n) => /^[A-Za-z_]\w*$/.test(n))
-    out.set(m[1], names)
-  }
-  return out
-}
-
 function selectFiles(ctx, batch) {
   if (!batch) return null
-  const batches = readBatches(ctx.paths.plan)
   const names = new Set()
   const groups = new Set()
   const unknown = []
   for (const token of batch.split(/[,\s]+/).filter(Boolean)) {
-    if (batches.has(token)) for (const n of batches.get(token)) names.add(n)
-    else if (['components', 'composables', 'directives', 'foundations', 'expressive', 'nuxt', 'recipes', 'examples', 'material-web'].includes(token)) groups.add(token)
+    if (['components', 'composables', 'directives', 'foundations', 'expressive', 'nuxt', 'recipes', 'examples', 'material-web'].includes(token)) groups.add(token)
     else names.add(token)
   }
   for (const n of names) {
@@ -1042,7 +1015,7 @@ export function checkCoverage(ctx, report, sel) {
   for (const [dir, ids] of Object.entries(EXPECTED_IDS)) {
     const list = ids.filter((id) => want(dir, id))
     done = 0
-    for (const id of list) { if (has(dir, id)) done++; else report.error('coverage', `content/${dir}/${id}.md`, null, `missing ${dir} file "${id}" (PLAN.md section 12)`) }
+    for (const id of list) { if (has(dir, id)) done++; else report.error('coverage', `content/${dir}/${id}.md`, null, `missing ${dir} file "${id}"`) }
     tally(dir, list.length, done)
   }
   const exampleIds = [...ctx.registry.keys()].filter((id) => want('examples', id))
@@ -1057,7 +1030,6 @@ export function checkCoverage(ctx, report, sel) {
   }
   if (!sel) {
     if (!content.gaps) report.error('coverage', 'content/gaps.md', null, 'missing gaps.md')
-    if (!content.conflicts) report.error('coverage', 'content/conflicts.md', null, 'missing conflicts.md')
     if (!content.synonyms.value && !content.synonyms.error) report.error('coverage', 'content/synonyms.json', null, 'missing synonyms.json')
   }
   return coverage
@@ -1142,7 +1114,7 @@ export function runCheck(paths, { batch = null, checkData = true } = {}) {
   if (!sel || sel.groups.has('material-web')) checkMdTokens(ctx, report)
   if (!sel) {
     checkAuxJson(ctx, report)
-    for (const extra of ['gaps', 'conflicts']) {
+    for (const extra of ['gaps']) {
       const doc = ctx.model.content[extra]
       if (doc) for (const r of [...doc.text.matchAll(/\((?:inferred from )?source:\s*([^)]*)\)/g)].flatMap((m) => m[1].split(';').map((x) => x.trim()).filter(Boolean))) checkRef(ctx, report, r, doc.file, null)
     }

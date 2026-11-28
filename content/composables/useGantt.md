@@ -193,7 +193,7 @@ const done = computed(() => gantt.tasks.value.filter((t) => (t.progress ?? 0) >=
 </template>
 ```
 
-### Packio: slack of the selected stocktake zone
+### Scenario: slack of the selected stocktake zone
 
 A thin panel in the manager's planning page; it only reads the chart's state.
 

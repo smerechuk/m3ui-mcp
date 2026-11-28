@@ -153,7 +153,7 @@ import { MAppLayout, MFooter, MTopAppBar } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Packio: status strip under the admin content
+### Scenario: status strip under the admin content
 
 ```vue
 <!-- nuxt -->

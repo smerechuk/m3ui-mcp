@@ -32,14 +32,14 @@ states, keyboard and ARIA behaviour). It says nothing about the M3UI API; every 
 | `package.json` version | `2.5.0` (last release in `CHANGELOG.md`: 2.5.0, 2026-07-14) |
 | Licence | Apache-2.0 (`LICENSE`, SPDX headers `Copyright 20xx Google LLC`) |
 | Fetched | 2026-11-26 |
-| Local path | `tools/m3ui-mcp/.cache/material-web` (outside git, see `tools/m3ui-mcp/.gitignore`) |
+| Local path | `.cache/material-web` (outside git, see `.gitignore`) |
 
-The SHA is **not** in `SOURCES.lock.json` (owned by the leader). To pin it there, add an entry
+The SHA is **not** in `SOURCES.lock.json`. To pin it there, add an entry
 `repositories["material-web"]` with the values above (`license: "Apache-2.0"`, `cachePath: ".cache/material-web"`).
 
 Reference syntax used in this folder: `material-web@875a8b6:<path>[:<line>[-<line>]]`, expanding to
 `https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/<path>#L<line>`.
-M3UI references use `pkg:` (see `tools/m3ui-mcp/PLAN.md`, section 4).
+M3UI references use `pkg:`.
 
 ## Licence notice (Apache-2.0)
 
@@ -51,13 +51,13 @@ Files in this folder contain **summaries** of Material Web source files plus tok
 > distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.
 > Changes: content summarised, token values re-tabulated and compared with M3UI.
 
-The Apache-2.0 notice should also be listed in `tools/m3ui-mcp/THIRD_PARTY_NOTICES.md` (owned by the leader).
+The Apache-2.0 notice is listed in `THIRD_PARTY_NOTICES.md`.
 
 ## Refreshing
 
 ```sh
-git clone --depth 1 https://github.com/material-components/material-web.git tools/m3ui-mcp/.cache/material-web
-git -C tools/m3ui-mcp/.cache/material-web log -1 --format='%H %cI %s'
+git clone --depth 1 https://github.com/material-components/material-web.git .cache/material-web
+git -C .cache/material-web log -1 --format='%H %cI %s'
 ```
 
 Then regenerate `tokens.json` (see `tokens.md`, section "Regenerating") and re-check every `material-web@<sha7>` reference.

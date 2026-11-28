@@ -150,7 +150,7 @@ const levels = [
 </template>
 ```
 
-### Packio: device pairing QR code on phone screen
+### Scenario: device pairing QR code on phone screen
 
 ```vue
 <!-- nuxt -->

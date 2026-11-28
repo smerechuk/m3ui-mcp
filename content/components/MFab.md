@@ -194,7 +194,7 @@ const actions = [
 </template>
 ```
 
-### Packio: "new item" FAB with an accessible name
+### Scenario: "new item" FAB with an accessible name
 
 ```vue
 <!-- nuxt -->

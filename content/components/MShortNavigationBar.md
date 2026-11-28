@@ -161,7 +161,7 @@ const active = ref('scan')
 </template>
 ```
 
-### Packio: worker bar in the default layout (Nuxt)
+### Scenario: worker bar in the default layout (Nuxt)
 
 ```vue
 <!-- nuxt -->

@@ -150,7 +150,7 @@ const columns = [
 </template>
 ```
 
-### Packio: stock list for a manager
+### Scenario: stock list for a manager
 
 ```vue
 <script setup lang="ts">

@@ -124,7 +124,7 @@ async function run() {
 </template>
 ```
 
-### Packio: row-level sync state in the manager list
+### Scenario: row-level sync state in the manager list
 
 ```vue
 <!-- nuxt -->

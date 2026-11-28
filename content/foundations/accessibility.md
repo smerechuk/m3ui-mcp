@@ -193,7 +193,7 @@ Use the icon or text slots of `MChip`, `MAlert` and list items; M3 contrast guid
 - Provide a Polish `locale` (see i18n) so built-in aria strings are not English.
 - Keep text on `on-*` roles; test medium and high contrast with `useColorPalette().setContrast('high')`.
 
-## In Packio
+## Application guide
 
 - **Warehouse phone**: primary actions (scan, confirm, next item) use `MButton size="md"` or larger, full width, thumb
   zone at the bottom; secondary controls get at least 48px of hit area (wrap `MIconButton size="sm"` in a 48px box).

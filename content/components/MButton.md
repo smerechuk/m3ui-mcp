@@ -174,7 +174,7 @@ const sizes = ['xs', 'sm', 'md', 'lg'] as const
 </template>
 ```
 
-### Packio: confirm button on the warehouse phone
+### Scenario: confirm button on the warehouse phone
 
 ```vue
 <!-- nuxt -->

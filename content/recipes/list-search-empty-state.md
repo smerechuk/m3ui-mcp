@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MSearchField, MList, MListItem, MEmptyState, MSkeleton, MButton]
 composables: [useDebounce]
 guidelines: [accessibility, interaction-states]
-packio: true
 keywords: [list, search, filter, empty state, no results, skeleton, loading, search field, lista, wyszukiwanie, pusty stan, brak wyników, szukaj, filtr, ładowanie]
 sources:
   - "https://m3.material.io/components/lists/overview"

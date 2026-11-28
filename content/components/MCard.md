@@ -155,7 +155,7 @@ const emit = defineEmits<{ select: [] }>()
 </template>
 ```
 
-### Packio: a settings section on the manager's page (Nuxt)
+### Scenario: a settings section on the manager's page (Nuxt)
 
 ```vue
 <!-- nuxt -->

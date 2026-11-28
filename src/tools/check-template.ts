@@ -1,11 +1,10 @@
 import { z } from 'zod'
-import type { Store } from '../data.ts'
 import { commonShape, formatOf, jsonResult, limitMarkdown, limitOf, text } from '../format.ts'
 import type { AttrNode, DirNode, ElNode } from '../template.ts'
-import { isElement, literalString, parseTemplate, scriptImports, stringUnion, tagToPascal, walkElements } from '../template.ts'
+import { hasNuxtSignals, isElement, literalString, parseTemplate, scriptImports, stringUnion, tagToPascal, walkElements } from '../template.ts'
 import { closest, kebab, looseKey } from '../text.ts'
 import type { Context } from '../tool.ts'
-import { defineTool } from '../tool.ts'
+import { MAIN_ENTRY, defineTool } from '../tool.ts'
 import type { ComponentRecord } from '../types.ts'
 
 type Severity = 'error' | 'warning' | 'info'
@@ -19,8 +18,6 @@ interface Issue {
   message: string
   suggestion: string | null
 }
-
-const MAIN_ENTRY = '@m3ui-vue/m3ui-vue'
 
 /** Atrybuty przechodzące na element główny (fallthrough): nie są propami komponentu. */
 const GLOBAL_ATTRS = new Set(['class', 'style', 'id', 'key', 'ref', 'is', 'slot', 'ref_for', 'ref_key', 'role', 'tabindex', 'title', 'hidden', 'name', 'lang', 'dir', 'part'])
@@ -184,9 +181,22 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
 
   const imports = scriptImports(parsed.script)
   const imported = new Map<string, string>()
-  for (const imp of imports) for (const n of imp.names) imported.set(n, imp.from)
-  const m3Import = imports.some(i => i.from.startsWith(MAIN_ENTRY))
-  const mode: 'nuxt' | 'vue' = target !== 'auto' ? target : parsed.nuxtMarker ? 'nuxt' : parsed.hasScript && m3Import ? 'vue' : parsed.hasScript ? 'vue' : 'nuxt'
+  for (const imp of imports) {
+    for (const n of imp.names) imported.set(n, imp.from)
+    if (imp.defaultName && imp.from.startsWith(MAIN_ENTRY)) {
+      run.issues.push({
+        severity: 'error',
+        code: 'invalid-default-import',
+        line: 1,
+        column: 1,
+        tag: null,
+        message: `"${imp.from}" has no default export (${imp.defaultName}).`,
+        suggestion: `Use named import: import { ${imp.defaultName} } from '${imp.from}'`,
+      })
+    }
+  }
+  const nuxtDetected = hasNuxtSignals(code, parsed.script)
+  const mode: 'nuxt' | 'vue' = target !== 'auto' ? target : nuxtDetected ? 'nuxt' : 'vue'
 
   const map = store.componentMap()
   const used = new Set<string>()
@@ -219,14 +229,15 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
       push(run, el, 'error', 'wrong-entry', `${name} is exported from "${c.entry}", not "${from}".`, `import { ${name} } from '${c.entry}'`, name)
     } else if (!from && mode === 'vue' && parsed.hasScript) {
       run.missingImports.set(name, c.entry)
-      push(run, el, 'error', 'missing-import', `${name} is used in the template but not imported.`, `import { ${name} } from '${c.entry}' (in Nuxt it is auto-imported)`, name)
+      push(run, el, 'error', 'missing-import', `${name} is used in the template but not imported.`, `import { ${name} } from '${c.entry}'`, name)
     }
     checkProps(run, el, c, name)
   }
 
-  // Composables w skrypcie: nazwa Nuxt (useM3*) a import.
+  // Composables w skrypcie: nazwy Vue vs aliasy Nuxt (useM3*).
   if (parsed.script) {
     const values = store.valueMap()
+    const lowerValues = store.valueMapLower()
     const seen = new Set<string>()
     for (const m of parsed.script.matchAll(/\b(use[A-Z][A-Za-z0-9]*)\s*\(/g)) {
       const name = m[1]
@@ -234,9 +245,14 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
       seen.add(name)
       const v = values.get(name)
       if (v && v.kind === 'composable' && mode === 'vue') {
-        run.issues.push({ severity: 'error', code: 'missing-import', line: 1, column: 1, tag: null, message: `${name}() is used but not imported.`, suggestion: `import { ${name} } from '${v.entry}'`.concat(v.nuxt?.name ? ` (Nuxt auto-import: ${v.nuxt.name})` : '') })
+        run.issues.push({ severity: 'error', code: 'missing-import', line: 1, column: 1, tag: null, message: `${name}() is used but not imported.`, suggestion: `import { ${name} } from '${v.entry}'` })
+      } else if (!v && mode === 'vue' && /^useM3[A-Z]/.test(name)) {
+        const canon = lowerValues.get(name.toLowerCase())
+        if (canon && canon.kind === 'composable') {
+          run.issues.push({ severity: 'error', code: 'vue-nuxt-composable', line: 1, column: 1, tag: null, message: `${name}() is a Nuxt auto-import alias and is not exported directly for Vue.`, suggestion: `import { ${canon.name} } from '${canon.entry}' and call ${canon.name}()` })
+        }
       } else if (v && v.kind === 'composable' && mode === 'nuxt' && v.nuxt?.name && v.nuxt.name !== name) {
-        run.issues.push({ severity: 'warning', code: 'nuxt-composable-name', line: 1, column: 1, tag: null, message: `In Nuxt the module auto-imports ${name} as ${v.nuxt.name}().`, suggestion: `Use ${v.nuxt.name}() (or import ${name} from '${v.entry}').` })
+        run.issues.push({ severity: 'warning', code: 'nuxt-composable-name', line: 1, column: 1, tag: null, message: `In Nuxt the module auto-imports ${name} as ${v.nuxt.name}().`, suggestion: `Use ${v.nuxt.name}() (or import { ${name} } from '${v.entry}').` })
       }
     }
   }
@@ -247,7 +263,7 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
     info: run.issues.filter(i => i.severity === 'info').length
   }
   run.issues.sort((a, b) => a.line - b.line || a.column - b.column)
-  return { mode, components: [...used].sort(), entriesNeeded: [...run.entriesNeeded].sort(), issues: run.issues, counts, parsedTemplate: parsed.hasTemplate || parsed.nodes.length > 0 }
+  return { mode, hasScript: parsed.hasScript, components: [...used].sort(), entriesNeeded: [...run.entriesNeeded].sort(), issues: run.issues, counts, parsedTemplate: parsed.hasTemplate || parsed.nodes.length > 0 }
 }
 
 const SEVERITY_LABEL: Record<Severity, string> = { error: 'ERROR', warning: 'WARN', info: 'INFO' }
@@ -256,10 +272,10 @@ export default defineTool({
   name: 'check_template',
   title: 'Check a Vue template against the M3UI API',
   description:
-    'Validate generated Vue code (a whole SFC, or just a template fragment) against the real M3UI API before you show it: unknown components, unknown props, events and slots, values outside a prop\'s string union (e.g. variant="solid"), missing required props, wrong v-model, missing or wrong import entry point (`@m3ui-vue/m3ui-vue/chart`, …), Nuxt composable names (useM3*). Parsed with @vue/compiler-sfc; offline. Warnings are likely mistakes (unknown attributes may legitimately fall through to the root element). Run it on every screen you write, fix the errors and run it again.',
+    'Validate Vue SFC or template snippets against the real M3UI API before you show them: unknown components, unknown props, events and slots, values outside a prop\'s string union (e.g. variant="solid"), missing required props, wrong v-model, missing or wrong import entry point (`@m3ui-vue/m3ui-vue/chart`, …), Vue vs Nuxt composable names. Parsed with @vue/compiler-sfc; offline. Run it on every screen you write, fix the errors and run it again.',
   shape: {
     code: z.string().min(1).describe('Vue SFC (<template>/<script setup>) or a template fragment such as "<MButton variant=\\"filled\\">Save</MButton>".'),
-    target: z.enum(['auto', 'nuxt', 'vue']).optional().describe('"nuxt": components and useM3* composables are auto-imported (no import needed); "vue": imports are required. Default "auto": Nuxt when there is no <script> or the code has a `<!-- nuxt -->` comment.'),
+    target: z.enum(['auto', 'vue', 'nuxt']).optional().describe('"vue": explicit imports required; "nuxt": auto-imports + useM3* composables. Default "auto": detects Nuxt from <!-- nuxt -->, useM3*, or Nuxt tags/macros, otherwise checks as Vue (skipping import checks on bare <template> fragments without <script>).'),
     ...commonShape
   },
   handler(args, ctx) {
@@ -269,7 +285,12 @@ export default defineTool({
     if (format === 'json') {
       return jsonResult('template-check', { valid: r.counts.error === 0, verdict, mode: r.mode, counts: r.counts, components: r.components, entriesNeeded: r.entriesNeeded, issues: r.issues })
     }
-    const lines = [`# Template check: ${verdict}`, `Mode: ${r.mode === 'nuxt' ? 'Nuxt (auto-imports)' : 'Vue (explicit imports)'} · components: ${r.components.join(', ') || 'none'} · ${r.counts.error} errors, ${r.counts.warning} warnings, ${r.counts.info} notes`]
+    const modeLabel = !r.hasScript && (args.target ?? 'auto') === 'auto' && r.mode === 'vue'
+      ? 'Template fragment (no <script>)'
+      : r.mode === 'nuxt'
+        ? 'Nuxt (auto-imports)'
+        : 'Vue (explicit imports)'
+    const lines = [`# Template check: ${verdict}`, `Mode: ${modeLabel} · components: ${r.components.join(', ') || 'none'} · ${r.counts.error} errors, ${r.counts.warning} warnings, ${r.counts.info} notes`]
     if (r.entriesNeeded.length) lines.push(`Optional entry points used: ${r.entriesNeeded.join(', ')} (install their peer packages: get_setup).`)
     if (!r.parsedTemplate && !r.counts.error) lines.push('No <template> found: nothing to check.')
     lines.push('')

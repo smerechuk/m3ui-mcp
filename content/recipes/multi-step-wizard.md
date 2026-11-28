@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MStepper, MButton, MTextField, MSelect, MAlert, MCard]
 composables: [useToast]
 guidelines: [interaction-states, accessibility, layout-adaptive]
-packio: true
 keywords: [wizard, stepper, multi-step, steps, onboarding, linear, validation, kreator, kroki, wielokrokowy, formularz]
 sources:
   - "https://m3.material.io/foundations/usability/overview"

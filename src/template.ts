@@ -114,14 +114,15 @@ export function parseTemplate(code: string): ParsedTemplate {
 export interface ScriptImport {
   from: string
   names: string[]
+  defaultName?: string
 }
 
-/** Importy nazwane ze skryptu (regex wystarczy: nie wykonujemy kodu). */
+/** Importy nazwane oraz domyślne ze skryptu (regex wystarczy: nie wykonujemy kodu). */
 export function scriptImports(script: string | null): ScriptImport[] {
   if (!script) return []
   const out: ScriptImport[] = []
-  const re = /import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*['"]([^'"]+)['"]/g
-  for (const m of script.matchAll(re)) {
+  const namedRe = /import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*['"]([^'"]+)['"]/g
+  for (const m of script.matchAll(namedRe)) {
     const names = m[1]
       .split(',')
       .map(s => s.trim().replace(/^type\s+/, ''))
@@ -129,7 +130,19 @@ export function scriptImports(script: string | null): ScriptImport[] {
       .map(s => (s.split(/\s+as\s+/)[1] ?? s).trim())
     out.push({ from: m[2], names })
   }
+  const defaultRe = /import\s+(?!type\b)([A-Za-z_$][\w$]*)\s*(?:,\s*\{[^}]*\})?\s*from\s*['"]([^'"]+)['"]/g
+  for (const m of script.matchAll(defaultRe)) {
+    out.push({ from: m[2], names: [], defaultName: m[1] })
+  }
   return out
+}
+
+/** Wykrywa sygnały specyficzne dla Nuxta w SFC (`<!-- nuxt -->`, `useM3*`, `definePageMeta`, `<NuxtLink>`, ...). */
+export function hasNuxtSignals(code: string, script: string | null): boolean {
+  if (/<!--\s*nuxt\s*-->/.test(code)) return true
+  if (/<(?:NuxtLink|ClientOnly|NuxtPage|NuxtLayout)[\s>]/.test(code)) return true
+  if (script && /\b(?:useM3[A-Z]\w*|definePageMeta|useNuxtApp|useRuntimeConfig|useAsyncData|useLazyFetch|useFetch|navigateTo)\s*\(/.test(script)) return true
+  return false
 }
 
 export function dirModifiers(d: DirNode): string[] {

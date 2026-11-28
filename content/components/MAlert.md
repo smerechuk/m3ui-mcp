@@ -149,7 +149,7 @@ async function retry() {
 </template>
 ```
 
-### Packio: sync banner above the picking list (phone)
+### Scenario: sync banner above the picking list (phone)
 
 ```vue
 <!-- nuxt -->

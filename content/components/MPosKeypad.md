@@ -191,7 +191,7 @@ function pay(value: string) {
 </template>
 ```
 
-### Packio: pick quantity on a handheld, Nuxt
+### Scenario: pick quantity on a handheld, Nuxt
 
 Warehouse quantity entry: integer mode, a limit equal to the quantity left to pick, submit on the action button.
 

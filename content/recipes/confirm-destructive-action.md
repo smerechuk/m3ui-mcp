@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MConfirmDialog, MDialog, MButton, MTextField]
 composables: [useToast]
 guidelines: [accessibility, interaction-states]
-packio: true
 keywords: [confirm, dialog, delete, destructive, danger, are you sure, alert dialog, loading, potwierdzenie, usuń, usuwanie, niebezpieczne, okno dialogowe, czy na pewno, anuluj]
 sources:
   - "https://m3.material.io/components/dialogs/overview"

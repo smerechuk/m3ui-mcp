@@ -110,8 +110,6 @@ sources:
   - "pkg:src/__tests__/useColorPalette.test.ts"
   - "pkg:src/styles/palettes.css:1-60"
   - "pkg:README.md:373-430"
-  - "packio:docs/PACKIO_WMS_PRODUCT_SPEC.md:328"
-  - "packio:ARCHITECTURE.md:153"
   - "pkg:src/composables/themeInitScript.ts"
 verified:
   by: "A3"
@@ -189,20 +187,14 @@ On the web the closest equivalent is `<meta name="theme-color">`, which `themeCo
 - Persistence: the library stores palette/seed/contrast in localStorage (and cookies with `cookies: true`), keyed
   with `storagePrefix` (source: pkg:src/composables/useColorPalette.ts:76-100).
 
-## In Packio
+## Application guide
 
-- Packio has a brand (lime CTA, dark green, off-white background) (source: packio:docs/PACKIO_WMS_PRODUCT_SPEC.md:328).
-  Generated schemes will **not** reproduce those exact hexes; tonal-spot would mute the lime. Two honest options:
-  (1) a seed with `variant: 'content'` or `'fidelity'` and accept M3 tones, or (2) a hand-written
-  `[data-palette='packio']` block (light + `.dark`) registered via `customPalettes` with `persistPalette: false` so
-  workers cannot drift to another palette. Check every on-pair for contrast if you write the block by hand.
-- The warehouse app and `/admin` already have separate looks (source: packio:ARCHITECTURE.md:153). With M3UI give
-  them separate stored choices through `storagePrefix` (e.g. `admin`) rather than two libraries; a scheme limited to
-  part of a page belongs in `MScheme`.
-- Product photos: `MScheme image` can color a product detail sheet from its photo; keep it off scanning screens,
-  where color must signal status, not decoration.
-- "How to give the screen the color of the company logo": `seedFromImage(logoUrl)` → `useM3ColorPalette().setSeed(seed,
-  { variant: 'content' })`. The logo must be same-origin or CORS-enabled.
+- Exact brand hex colors (e.g. a bright lime CTA on a dark green surface) will **not** survive tonal-spot generation unchanged. Two honest options:
+  (1) pass a `seed` with `variant: 'content'` or `'fidelity'` and embrace generated M3 tones, or (2) define a custom
+  `[data-palette='brand']` CSS block (light + `.dark`) registered via `customPalettes` (optionally with `persistPalette: false` to lock the brand palette). Always verify every `on-*` pair for WCAG contrast when writing custom blocks by hand.
+- If two sub-apps or surfaces on the same origin need independent user choices (e.g. operator UI vs `/admin`), separate their persisted storage via `storagePrefix` rather than splitting setups; if only a section of a page differs, wrap it in `<MScheme>`.
+- Contextual theming: `<MScheme :image="photoUrl">` can recolor a detail sheet from a product photo; avoid decorative recoloring on task/status screens where colors carry semantic meaning.
+- Brand logo extraction: `seedFromImage(logoUrl)` → `useColorPalette().setSeed(seed, { variant: 'content' })` (or `useM3ColorPalette()` in Nuxt). The image must be same-origin or CORS-enabled.
 
 ## Pitfalls
 
@@ -212,5 +204,4 @@ On the web the closest equivalent is `<meta name="theme-color">`, which `themeCo
 - Medium/high contrast for built-in palettes needs `@m3ui-vue/m3ui-vue/palettes-contrast` (~27 KB gzipped); seed
   palettes are regenerated instead (source: pkg:README.md:373-384).
 - `seedFromImage` with a cross-origin image without CORS cannot read the canvas.
-- Library storage uses localStorage directly; this is the library's own persistence, not a Packio component, so it
-  does not violate Packio's "only usePersistentState" rule, but do not mirror the palette into a second store.
+- The library manages its own `localStorage`/cookie persistence when enabled; avoid mirroring palette state into a second custom store unless syncing to a backend profile.

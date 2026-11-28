@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MTopAppBar, MSection, MList, MListItem, MSwitch, MSegmentedButton, MSelect, MButton, MDivider]
 composables: [useToast]
 guidelines: [interaction-states, accessibility, layout-adaptive]
-packio: true
 keywords: [settings, preferences, switch, toggle, segmented button, list, options, profile, ustawienia, preferencje, przełącznik, opcje, konto, wyloguj, zapamiętanie ustawień]
 sources:
   - "https://m3.material.io/components/lists/overview"

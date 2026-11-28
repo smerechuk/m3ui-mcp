@@ -139,7 +139,7 @@ const ripple = computed(() => ({ disabled: props.busy, color: props.tone }))
 </template>
 ```
 
-### Packio: row of the picking list (phone)
+### Scenario: row of the picking list (phone)
 
 Packio guideline (see the `interaction-states` foundation): ripples on tappable rows and buttons only; a scan confirmation is an immediate colour or icon change, not a ripple.
 

@@ -143,7 +143,7 @@ async function copy(text: string) {
 </template>
 ```
 
-### Packio: copy a SKU on the phone, next to a visible button
+### Scenario: copy a SKU on the phone, next to a visible button
 
 Packio guideline: use long press only as a secondary shortcut next to a visible control (see the `interaction-states` foundation).
 

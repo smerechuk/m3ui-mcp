@@ -216,7 +216,7 @@ const percent = computed(() => Math.round(flow.viewport.value.zoom * 100))
 </template>
 ```
 
-### Packio: read-only status map for the manager (`/admin`)
+### Scenario: read-only status map for the manager (`/admin`)
 
 ```vue
 <script setup lang="ts">

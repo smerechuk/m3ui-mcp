@@ -132,7 +132,7 @@ async function sync(chunks: Array<() => Promise<void>>) {
 </template>
 ```
 
-### Packio: Nuxt layout bar plus a manual refresh from Base
+### Scenario: Nuxt layout bar plus a manual refresh from Base
 
 `MPageProgress` needs no import in Nuxt, and `usePageProgress` is exposed by the module as `useM3PageProgress` (source: pkg:dist/api.json; nuxt:dist/module.mjs).
 

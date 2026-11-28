@@ -125,7 +125,7 @@ const groups = [
 </template>
 ```
 
-### Packio: context menu of an order row
+### Scenario: context menu of an order row
 
 ```vue
 <!-- nuxt -->

@@ -41,7 +41,7 @@ One navigation for every screen size, after Material 3's `NavigationSuiteScaffol
 
 ### When to use
 
-- The worker's phone and tablet screens in Packio: three to five top-level destinations (for example collecting, packing, scanner) that must be one thumb away on a phone and sit in a rail on a tablet at the packing station.
+- Responsive phone and tablet shells: three to five top-level destinations that must be reachable with one thumb on a phone and sit in a rail on a tablet.
 - Any app shell where the navigation component has to change with the space the shell gets, not with the browser window. It measures itself, so it also adapts inside a column, a dialog or a preview frame (source: pkg:src/components/MNavigationSuite.vue:59-60; pkg:src/composables/useWindowSizeClass.ts:77-104).
 - When the content must keep its state (form input, scroll) while the navigation swaps on rotation or resize (source: pkg:src/__tests__/adaptiveLayouts.test.ts:58-75).
 
@@ -182,7 +182,7 @@ const items = [
 </template>
 ```
 
-### Packio: worker shell driven by the route
+### Scenario: worker shell driven by the route
 
 ```vue
 <!-- nuxt -->

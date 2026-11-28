@@ -142,7 +142,7 @@ const selected = ref(3)
 </template>
 ```
 
-### Packio: header of the admin side panel (Nuxt)
+### Scenario: header of the admin side panel (Nuxt)
 
 ```vue
 <!-- nuxt -->

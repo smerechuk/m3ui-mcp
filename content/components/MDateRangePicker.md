@@ -165,7 +165,7 @@ function applyFilter() {
 </template>
 ```
 
-### Packio: manager dispatch history filter in Nuxt
+### Scenario: manager dispatch history filter in Nuxt
 
 ```vue
 <!-- nuxt -->

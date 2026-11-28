@@ -189,7 +189,7 @@ const picked = defineModel<string | null>({ default: null })
 </template>
 ```
 
-### Packio: pick a location by typing a few characters
+### Scenario: pick a location by typing a few characters
 
 ```vue
 <!-- nuxt -->

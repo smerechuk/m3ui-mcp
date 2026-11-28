@@ -156,7 +156,7 @@ function toggle(id: string) {
 </template>
 ```
 
-### Packio: sort menu on a phone list
+### Scenario: sort menu on a phone list
 
 ```vue
 <!-- nuxt -->

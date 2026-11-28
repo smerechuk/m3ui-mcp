@@ -91,7 +91,7 @@ as the M3 Expressive FAB menu.
 | Accessible name | `aria-label` or `label` | `aria-label` = `label` only while the label is hidden (collapsed or not extended) (pkg:src/components/MFab.vue:376) |
 | Type | form-associated button | `type="button"` (pkg:src/components/MFab.vue:372) |
 
-## For Packio
+## Practical notes
 
 A FAB suits a single creation action in the manager panel (new order, new location). On the warehouse phone the
 main scan action is usually better as a large full-width `MButton` near the thumb than as a FAB over content.

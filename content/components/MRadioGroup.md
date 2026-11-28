@@ -161,7 +161,7 @@ watch(packagingId, id => {
 </template>
 ```
 
-### Packio: options built from real data, Nuxt
+### Scenario: options built from real data, Nuxt
 
 ```vue
 <!-- nuxt -->

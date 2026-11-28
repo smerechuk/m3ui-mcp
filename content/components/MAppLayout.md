@@ -178,7 +178,7 @@ const sections = [
 </template>
 ```
 
-### Packio: admin layout file
+### Scenario: admin layout file
 
 ```vue
 <!-- nuxt -->

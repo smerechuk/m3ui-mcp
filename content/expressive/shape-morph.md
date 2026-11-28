@@ -151,7 +151,7 @@ const done = ref(false)
 
 Image crop: put an `<img class="size-full object-cover">` in the default slot. For a plain filled blob omit the slot.
 
-## In Packio
+## Application guide
 
 - **Warehouse phone**: use `MLoadingIndicator` for waits longer than a moment (printing a label, syncing with Base)
   instead of a spinner if you want the Expressive look; `MToggleButton` for binary states ("Pilne", "Zebrane") where

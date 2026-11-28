@@ -166,7 +166,7 @@ const rows = Array.from({ length: 50 }, (_, i) => `Pozycja ${i + 1}`)
 </template>
 ```
 
-### Packio: orders list header on a phone (Nuxt component)
+### Scenario: orders list header on a phone (Nuxt component)
 
 ```vue
 <!-- nuxt -->

@@ -180,7 +180,7 @@ useM3Spring(
 </template>
 ```
 
-### Packio: a progress count that glides
+### Scenario: a progress count that glides
 
 A counter of items picked eases to its new value instead of jumping on each scan. An effects spring never overshoots, so the number never shows more than the real total. The shown value lives in a ref that `apply` writes, so the server markup already has the real number and Vue owns the text node.
 

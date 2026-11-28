@@ -69,7 +69,7 @@ a heading element (`<h1>`) and place the bar in a `<header>`. Icon buttons in `l
 | Element | `div` | `<header>` |
 | Status | labs, experimental | stable |
 
-## For Packio
+## Practical notes
 
 Use `MTopAppBar` per page with `definePageMeta` titles; set `navigationLabel` so the back button has a name. Check that
 the page has one `<h1>`: the bar does not guarantee it.

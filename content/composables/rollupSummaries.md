@@ -129,7 +129,7 @@ const tasks = computed(() => rollupSummaries(data.value))
 </template>
 ```
 
-### Packio: phase progress in a list
+### Scenario: phase progress in a list
 
 Each zone of a stocktake is a phase; the header shows its weighted progress without a second source of truth.
 

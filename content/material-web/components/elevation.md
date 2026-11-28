@@ -70,7 +70,7 @@ reproduce levels 1 to 5; level 0 is `shadow-none`. Components with an elevated s
 | Animation | CSS transition on `--md-elevation-level` | transition on `box-shadow` of the component |
 | Shape | follows parent radius automatically | the element's own `box-shadow` follows its radius |
 
-## For Packio
+## Practical notes
 
 Use elevation sparingly: warehouse screens rely on contrast between `surface-container-*` layers. Reach for
 `shadow-elevation-2` or `-3` for floating elements (FAB, menus) only. No Elevation component exists in M3UI.

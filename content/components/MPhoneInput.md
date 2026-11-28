@@ -185,7 +185,7 @@ const countries = ['PL', 'DE', 'CZ', 'SK', 'LT']
 </template>
 ```
 
-### Packio: contact phone for a carrier
+### Scenario: contact phone for a carrier
 
 ```vue
 <!-- nuxt -->

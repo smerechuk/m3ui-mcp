@@ -181,7 +181,7 @@ function download() {
 </template>
 ```
 
-### Packio: pack with alternatives
+### Scenario: pack with alternatives
 
 ```vue
 <!-- nuxt -->

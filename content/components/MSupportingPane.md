@@ -179,7 +179,7 @@ function toggle(o: string) {
 </template>
 ```
 
-### Packio: packing screen with order contents beside the scanner
+### Scenario: packing screen with order contents beside the scanner
 
 ```vue
 <!-- nuxt -->

@@ -6,7 +6,7 @@ import type { Context } from '../tool.ts'
 import { defineTool, findById, sectionBody, sectionTitle } from '../tool.ts'
 import type { GuidelineRecord } from '../types.ts'
 
-const GUIDELINE_SECTIONS = ['reference', 'summary', 'principles', 'details', 'm3ui', 'packio', 'pitfalls', 'tokens'] as const
+const GUIDELINE_SECTIONS = ['reference', 'summary', 'principles', 'details', 'm3ui', 'guide', 'pitfalls', 'tokens'] as const
 
 export function findGuideline(ctx: Context, topic: string): GuidelineRecord | undefined {
   const items = ctx.store.guidelines()
@@ -50,7 +50,7 @@ function guidelineParts(g: GuidelineRecord, pl: boolean): Part[] {
   }
   sec('principles', 'Principles in detail')
   sec('m3ui')
-  sec('packio')
+  sec('guide')
   sec('pitfalls')
   if (g.tokens?.length) {
     parts.push({

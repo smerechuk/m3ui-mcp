@@ -17,7 +17,6 @@ sources:
   - "pkg:src/plugin.ts:126-137"
   - "nuxtrepo@df2bc63:CHANGELOG.md:25-37"
   - "docs@51b7fdc:src/examples/dashboard/README.md:25-27"
-  - "packio:nuxt.config.ts:26"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -82,9 +81,7 @@ The eleven directives (`v-ripple`, `v-tooltip`, `v-reveal`, `v-state-layer`, `v-
 
 (source: nuxt:dist/module.d.mts:29-38; nuxt:dist/module.mjs:52-64)
 
-### Comparison with Packio
-
-The sibling project `packio-m3` leaves both switches on and calls `useM3Toast`, `useM3Theme` and `useM3WindowSizeClass` without imports. Its own components are registered with `pathPrefix: false`, so a local component whose name equals a library name (for example one called `MButton`) would collide with the library's; keep local names free of the `M` plus capital pattern (inferred from source: nuxt:dist/module.mjs:55). This repository's own `nuxt.config.ts` still uses `@nuxt/ui` and not this module (source: packio:nuxt.config.ts:26).
+- When local components are registered with `pathPrefix: false`, avoid naming app components with an `M` + uppercase prefix (e.g. `MButton`), or they may collide with M3UI auto-imports (inferred from source: nuxt:dist/module.mjs:55).
 
 ## Examples
 

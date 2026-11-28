@@ -140,7 +140,7 @@ const wide = computed(() => widthClass.value !== 'compact' && widthClass.value !
 </template>
 ```
 
-### Packio: admin preview next to a list
+### Scenario: admin preview next to a list
 
 ```vue
 <!-- nuxt -->

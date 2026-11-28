@@ -1,4 +1,4 @@
-// Odpowiedzi narzędzi: zwięzły Markdown albo JSON, z limitem długości i podpowiedzią kolejnego wywołania (PLAN.md §13).
+// Odpowiedzi narzędzi: zwięzły Markdown albo JSON, z limitem długości i podpowiedzią kolejnego wywołania.
 import { z } from 'zod'
 
 export type Format = 'markdown' | 'json'

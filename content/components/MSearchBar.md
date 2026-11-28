@@ -199,7 +199,7 @@ watch(open, (isOpen) => {
 </template>
 ```
 
-### Packio: product search on the picker's phone (Nuxt)
+### Scenario: product search on the picker's phone (Nuxt)
 
 ```vue
 <!-- nuxt -->

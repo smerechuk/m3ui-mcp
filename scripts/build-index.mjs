@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // build-index.mjs: deterministycznie łączy P1 (zainstalowany pakiet), metadane z .cache i treść content/** w data/*.json.
-// Schematy: tools/m3ui-mcp/PLAN.md, sekcja 8. Ten sam stan wejściowy = te same bajty (sortowanie, JSON z wcięciem 1,
+// Ten sam stan wejściowy = te same bajty (sortowanie, JSON z wcięciem 1,
 // końce wierszy \n, bez dat i ścieżek bezwzględnych). Tabele API pochodzą wyłącznie z dist/api.json.
 //
 // Użycie:
@@ -18,22 +18,8 @@ import YAML from 'yaml'
 import MiniSearch from 'minisearch'
 
 export const TOOL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-function resolveProjectRoot() {
-  if (process.env.PACKIO_ROOT) return path.resolve(process.env.PACKIO_ROOT)
-  const parent = path.dirname(TOOL_ROOT)
-  if (path.basename(parent) === 'tools') return path.dirname(parent)
-  for (const sibling of ['packio_wms', 'wms']) {
-    const cand = path.join(parent, sibling)
-    if (fs.existsSync(path.join(cand, 'CLAUDE.md'))) return cand
-  }
-  return TOOL_ROOT
-}
-export const PROJECT_ROOT = resolveProjectRoot()
-// Pakiety P1 z własnych zależności narzędzia (wersje przypięte w package.json), a dopiero potem z aplikacji:
-// baza wiedzy nie zależy od tego, czy aplikacja Packio ma już M3UI w swoich zależnościach.
 export function packageDir(name) {
-  const own = path.join(TOOL_ROOT, 'node_modules', ...name.split('/'))
-  return fs.existsSync(own) ? own : path.join(PROJECT_ROOT, 'node_modules', ...name.split('/'))
+  return path.join(TOOL_ROOT, 'node_modules', ...name.split('/'))
 }
 export const SCHEMA_VERSION = 1
 export const MINISEARCH_VERSION = '7.2.0'
@@ -46,7 +32,7 @@ export const GH = {
   docs: 'https://github.com/SrWither/m3ui-vue-docs'
 }
 
-/** Słownik kategorii (PLAN.md, sekcja 5), w kolejności menu dokumentacji. */
+/** Słownik kategorii w kolejności menu dokumentacji. */
 export const CATEGORIES = [
   { id: 'buttons', label: 'Buttons', labelPl: 'Przyciski' },
   { id: 'inputs', label: 'Inputs', labelPl: 'Pola i kontrolki' },
@@ -69,10 +55,10 @@ export const CATEGORIES = [
   { id: 'undocumented', label: 'Undocumented', labelPl: 'Bez strony dema' }
 ]
 
-/** Decyzje lidera dla komponentów, których strona-gospodarz nie leży w pages/components (PLAN.md 1.4). */
+/** Kategorie przypisane komponentom, których strona-gospodarz nie leży w pages/components. */
 export const LEADER_CATEGORIES = { MSnackbar: 'feedback' }
 
-/** Nagłówki `##` → klucze sekcji (PLAN.md, sekcja 7), w wymaganej kolejności. */
+/** Nagłówki `##` → klucze sekcji, w wymaganej kolejności. */
 export const SECTION_SPECS = {
   component: {
     headings: [['Summary', 'summary'], ['Usage', 'usage'], ['Anatomy and variants', 'anatomy'], ['Behavior', 'behavior'],
@@ -91,7 +77,7 @@ export const SECTION_SPECS = {
     required: ['examples'], codeSection: 'examples'
   },
   guideline: {
-    headings: [['Summary', 'summary'], ['Principles', 'principles'], ['In M3UI', 'm3ui'], ['In Packio', 'packio'],
+    headings: [['Summary', 'summary'], ['Principles', 'principles'], ['In M3UI', 'm3ui'], ['Application guide', 'guide'],
       ['Pitfalls', 'pitfalls']],
     required: [], codeSection: null
   },
@@ -106,14 +92,14 @@ export const SECTION_SPECS = {
   },
   example: {
     headings: [['Summary', 'summary'], ['What it shows', 'shows'], ['Patterns worth reusing', 'patterns'],
-      ['Relevance for Packio', 'packio'], ['Links', 'links']],
+      ['Use cases', 'useCases'], ['Links', 'links']],
     required: [], codeSection: null
   },
   // Specyfikacja M3 z Material Web (content/material-web/**): nagłówki `##` są dowolne, klucz sekcji = nagłówek w kebab-case.
   spec: { headings: [], free: true, required: ['summary'], codeSection: null }
 }
 
-/** Klucze `sections` w data/values.json (wspólne dla composables i dyrektyw, PLAN.md 8.2). */
+/** Klucze `sections` w data/values.json (wspólne dla composables i dyrektyw). */
 export const VALUE_SECTION_KEYS = ['summary', 'usage', 'returns', 'lifecycle', 'behavior', 'a11y', 'ssr', 'examples', 'pitfalls', 'demo']
 
 /** Katalogi content/ → rodzaj treści. */
@@ -185,30 +171,26 @@ export function firstSentence(text, max = 200) {
 export function defaultPaths(overrides = {}) {
   const clean = Object.fromEntries(Object.entries(overrides).filter(([, v]) => v != null))
   return {
-    project: PROJECT_ROOT,
     pkg: packageDir('@m3ui-vue/m3ui-vue'),
     nuxt: packageDir('@m3ui-vue/nuxt'),
     cache: path.join(TOOL_ROOT, '.cache'),
     content: path.join(TOOL_ROOT, 'content'),
     lock: path.join(TOOL_ROOT, 'SOURCES.lock.json'),
-    plan: path.join(TOOL_ROOT, 'PLAN.md'),
     out: path.join(TOOL_ROOT, 'data'),
     ...clean
   }
 }
 
-// ─── Odnośniki do źródeł (PLAN.md, sekcja 4) ──────────────────────────────────────────────────────
+// ─── Odnośniki do źródeł ───────────────────────────────────────────────────────────────────────────
 
 const LINES = '(?::(\\d+(?:-\\d+)?(?:,\\d+(?:-\\d+)?)*))?'
 const REF_PATTERNS = [
   { kind: 'pkg', re: new RegExp(`^pkg:([^\\s:]+)${LINES}$`) },
   { kind: 'nuxt', re: new RegExp(`^nuxt:([^\\s:]+)${LINES}$`) },
-  { kind: 'packio', re: new RegExp(`^packio:([^\\s:@]+)${LINES}$`) },
   { kind: 'lib', re: new RegExp(`^lib@([0-9a-f]{7}):([^\\s:]+)${LINES}$`), sha: true },
   { kind: 'nuxtrepo', re: new RegExp(`^nuxtrepo@([0-9a-f]{7}):([^\\s:]+)${LINES}$`), sha: true },
   { kind: 'docs', re: new RegExp(`^docs@([0-9a-f]{7}):([^\\s:]+)${LINES}$`), sha: true },
-  { kind: 'material-web', re: new RegExp(`^material-web@([0-9a-f]{7}):([^\\s:]+)${LINES}$`), sha: true },
-  { kind: 'packio-git', re: new RegExp(`^packio@([0-9a-f]{7,40}):([^\\s:]+)${LINES}$`), sha: true }
+  { kind: 'material-web', re: new RegExp(`^material-web@([0-9a-f]{7}):([^\\s:]+)${LINES}$`), sha: true }
 ]
 
 /** Rozbiera odnośnik; `null`, gdy składnia jest niepoprawna. */
@@ -235,7 +217,7 @@ export function parseRef(ref) {
   return null
 }
 
-/** Rozwija odnośnik do URL-a (albo ścieżki lokalnej względnej / polecenia gita), zgodnie z PLAN.md 4. */
+/** Rozwija odnośnik do URL-a (albo ścieżki lokalnej względnej w node_modules). */
 export function expandRef(ref, lock) {
   const p = parseRef(ref)
   if (!p) return { ref, url: null }
@@ -248,8 +230,6 @@ export function expandRef(ref, lock) {
       if (p.path.startsWith('dist/') || !sha('m3ui-vue')) return { ref, url: null }
       return { ref, url: `${GH.lib}/blob/${sha('m3ui-vue')}/${p.path}${anchor}` }
     case 'nuxt': return { ref, url: `node_modules/@m3ui-vue/nuxt/${p.path}` }
-    case 'packio': return { ref, url: p.path }
-    case 'packio-git': return { ref, url: `git show ${p.sha}:${p.path}` }
     case 'lib': return { ref, url: sha('m3ui-vue') ? `${GH.lib}/blob/${sha('m3ui-vue')}/${p.path}${anchor}` : null }
     case 'nuxtrepo': return { ref, url: sha('m3ui-vue-nuxt') ? `${GH.nuxtrepo}/blob/${sha('m3ui-vue-nuxt')}/${p.path}${anchor}` : null }
     case 'material-web': return { ref, url: `${MW_REPO}/blob/${sha('material-web') ?? p.sha}/${p.path}${anchor}` }
@@ -457,7 +437,7 @@ const evalLiteral = src => new Function(`return (${src})`)()
 export function loadP1(paths) {
   const pkgFile = rel => path.join(paths.pkg, ...rel.split('/'))
   const nuxtFile = rel => path.join(paths.nuxt, ...rel.split('/'))
-  if (!exists(pkgFile('dist/api.json'))) throw new Error(`Brak ${LIB}/dist/api.json w ${paths.pkg}: zainstaluj zależności Packio (npm install).`)
+  if (!exists(pkgFile('dist/api.json'))) throw new Error(`Brak ${LIB}/dist/api.json w ${paths.pkg}: uruchom npm ci.`)
   const api = readJson(pkgFile('dist/api.json'))
   const pkgJson = readJson(pkgFile('package.json'))
 
@@ -622,14 +602,13 @@ export function loadContent(paths) {
     iconsPl: optionalJson('icons-pl.json'),
     mdTokens: optionalJson('material-web/tokens.json'),
     mdMapping: optionalJson('material-web/mapping.json'),
-    gaps: optionalMd('gaps.md'),
-    conflicts: optionalMd('conflicts.md')
+    gaps: optionalMd('gaps.md')
   }
 }
 
 // ─── Wyliczenia z P1 ──────────────────────────────────────────────────────────────────────────────
 
-/** Reguła `kind` wartości (PLAN.md 8.2). */
+/** Reguła `kind` wartości z api.json. */
 export function valueKind(v) {
   if (/^v[A-Z]/.test(v.name) && /Directive</.test(v.signature)) return 'directive'
   if (/^use[A-Z]/.test(v.name)) return 'composable'
@@ -1025,7 +1004,7 @@ export function build(paths, { allowMissingCache = false } = {}) {
     return {
       id: String(fm.id ?? f.stem), title: strOrNull(fm.title), titlePl: strOrNull(fm.titlePl),
       devices: arr(fm.devices), components: arr(fm.components), composables: arr(fm.composables), guidelines: arr(fm.guidelines),
-      packio: fm.packio === true, keywords: arr(fm.keywords),
+      keywords: arr(fm.keywords),
       sections: { ...f.sectionValues }, examples: examplesOut(f.examples),
       sources: curatedSources(fm, lock), verified: verifiedOf(fm)
     }
@@ -1049,7 +1028,7 @@ export function build(paths, { allowMissingCache = false } = {}) {
       components: fm ? arr(fm.components) : scan?.components ?? [],
       composables: fm ? arr(fm.composables) : scan?.composables ?? [],
       patterns: arr(fm?.patterns),
-      packioRelevance: fm ? strOrNull(fm.packioRelevance) : null,
+      relevance: fm ? strOrNull(fm.relevance) : null,
       source: { path: `src/examples/${id}`, github: docsSha ? `${GH.docs}/tree/${docsSha}/src/examples/${id}` : null, site: `${SITE}/examples/${id}` },
       keywords: arr(fm?.keywords),
       sections: card ? { ...card.sectionValues } : Object.fromEntries(sectionKeys.map(k => [k, null])),

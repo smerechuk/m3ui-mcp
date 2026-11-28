@@ -143,7 +143,7 @@ const { fire } = useM3Confetti()
 </template>
 ```
 
-### Packio: end of a basket
+### Scenario: end of a basket
 
 Reserve the effect for completing a whole unit of work (the last item of a basket, a packed order), never per scan: a picker scans hundreds of items and the effect would turn into noise. Keep the primary action reachable: the canvas ignores touches.
 

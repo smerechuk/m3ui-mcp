@@ -86,7 +86,7 @@ separate family of specialised fields (`MNumberField`, `MMaskField`, `MSearchFie
 | Floating label in outlined | notch in the outline | the label sits on a background patch (`--field-bg`, auto-detected or `fieldBg`) (pkg:src/components/MTextField.vue:167-176) |
 | Filled focus indicator | 3px (field) | `focus:border-b-2` (2px) (pkg:src/components/MTextField.vue:127) |
 
-## For Packio
+## Practical notes
 
 - Scanner fields on the phone: set `inputmode`, `enterkeyhint` and `autocapitalize` on `inputEl` after mount (they
   cannot be passed as attributes) — or use a dedicated input component in the app.

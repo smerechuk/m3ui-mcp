@@ -174,7 +174,7 @@ const size = ref(1)
 </template>
 ```
 
-### Packio: number of labels to print on a tablet
+### Scenario: number of labels to print on a tablet
 
 A big, glove-friendly way to choose a small count without opening the keyboard. The index is the number minus one.
 

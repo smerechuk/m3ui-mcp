@@ -6,7 +6,6 @@ devices: [tablet, desktop]
 components: [MDataTable, MChip, MButton, MIconButton, MList, MListItem]
 composables: [useWindowSizeClass]
 guidelines: [layout-adaptive, accessibility]
-packio: true
 keywords: [table, data table, sort, pagination, paging, select, bulk actions, server side, columns, tabela, sortowanie, paginacja, zaznaczanie, kolumny, wiersze, zbiorcze akcje, panel kierownika]
 sources:
   - "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"

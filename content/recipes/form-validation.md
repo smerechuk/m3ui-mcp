@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MTextField, MSelect, MCheckbox, MButton, MAlert]
 composables: [useToast, useWindowSizeClass]
 guidelines: [accessibility, interaction-states]
-packio: true
 keywords: [form, validation, error, field error, required, submit, zod, input, formularz, walidacja, błąd pola, wymagane, wysyłanie, logowanie, rejestracja]
 sources:
   - "https://m3.material.io/components/text-fields/overview"

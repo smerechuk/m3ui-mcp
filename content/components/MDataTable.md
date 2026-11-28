@@ -18,8 +18,6 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "lib@9a05736:CHANGELOG.md"
   - "docs@51b7fdc:src/pages/components/tables/MDataTable.vue"
-  - "packio@f05b3c5:app/components/admin/AdminDataTable.vue"
-  - "packio:CLAUDE.md"
 verified: { by: "B4", at: "2026-11-27", method: "test-read" }
 ---
 
@@ -219,7 +217,7 @@ async function onFetch(params: Fetch) {
 </template>
 ```
 
-### Packio: manager's table with selection and bulk bar in the toolbar
+### Scenario: manager's table with selection and bulk bar in the toolbar
 
 ```vue
 <script setup lang="ts">
@@ -284,13 +282,12 @@ const rows = [{ id: 1, name: 'Kubek', qty: 12 }]
 - The selected-count pill and the record counter append a literal `s` when the number is not 1, in every locale (`selectedText`/`recordsText` + `s`). In Polish this gives "3 zaznaczones" and "25 rekords". The counter cannot be hidden, so if that matters, use `MTable` (which has no counter) and show your own count in `#toolbar` (source: pkg:src/components/MDataTable.vue:423; pkg:src/components/MDataTable.vue:578; pkg:src/composables/useLocale.ts:641-642).
 - In server mode, a new search or sort does not change the page sent in `fetch` (it comes from the `page` prop), and each page change fires another `fetch`. Reset your `page` to 1 yourself when search or sort changed (see the advanced example) and cancel stale requests (source: pkg:src/components/MDataTable.vue:185-191; pkg:src/components/MDataTable.vue:253-262) (inferred from source: pkg:src/components/MDataTable.vue:253-262).
 - Server-side search emits `fetch` on every keystroke with no debounce (source: pkg:src/components/MDataTable.vue:253-257).
-- `exportable` downloads a file called `data.csv` with no BOM and incomplete quoting. Packio does not offer CSV export unless asked for (project rule); leave it off (source: pkg:src/components/MDataTable.vue:380-394; packio:CLAUDE.md).
+- `exportable` downloads a file called `data.csv` with no BOM and incomplete quoting; disable or omit it when strict CSV formatting (e.g. Excel UTF-8 BOM) is required (source: pkg:src/components/MDataTable.vue:380-394).
 - `stickyHeader` sticks the header inside the table's own horizontal scroll wrapper (`overflow-x-auto`), which has no fixed height, so on a long page it does not follow the page scroll. Put the table in a scrolling container of fixed height to get the effect, and test it (inferred from source: pkg:src/components/MDataTable.vue:445-447).
 - With `striped` and `expandable` together the striping can disappear, because the hidden detail row is also a `<tr>` and the `even:` rule counts both (inferred from source: pkg:src/components/MDataTable.vue:526; pkg:src/components/MDataTable.vue:558).
 - Detail content is mounted for all visible rows even when closed; keep `#row-expand` cheap and do not start requests in it (source: pkg:src/components/MDataTable.vue:558-568).
 - `minHeight` in units other than `px` or `rem` (for example `50vh`) keeps the wrapper height but not the skeleton sizing (source: pkg:src/components/MDataTable.vue:304-314).
-- Column widths set by dragging are lost on reload; persist them in your own state (through `usePersistentState` in Packio) if needed. Column visibility also resets and cannot be set from outside except by `hidden` on the column definition (source: pkg:src/components/MDataTable.vue:171-173).
-- Packio's earlier admin table (`AdminDataTable`) remembered columns, sorting and page size in a cookie and offered bulk-action bars and a page-size menu; `MDataTable` has none of these (no controlled sort, no page-size choice), so they must be built around it (source: packio@f05b3c5:app/components/admin/AdminDataTable.vue:7-9; packio@f05b3c5:app/components/admin/AdminDataTable.vue:24; packio@f05b3c5:app/components/admin/AdminDataTable.vue:58-67).
+- Column widths set by dragging are lost on reload, and column visibility, controlled sorting, bulk-action toolbars and a page-size selector are not built in — wrap `MDataTable` in a custom table container with `serverSide` / `fetch` when your app needs persisted table preferences (source: pkg:src/components/MDataTable.vue:171-173).
 
 ## Demo
 

@@ -145,7 +145,7 @@ const { widthClass } = useM3WindowSizeClass()
 
 For a server render at the right size set `m3ui: { cookies: true }`; the module feeds the viewport (see `viewportFromHeaders`) (source: nuxt:dist/runtime/plugin.js:15-33).
 
-### Packio: scanner screen on a phone, wider layout on a tablet
+### Scenario: scanner screen on a phone, wider layout on a tablet
 
 ```vue
 <script setup lang="ts">

@@ -162,7 +162,7 @@ const toast = useM3Toast()
 </template>
 ```
 
-### Packio: scan feedback on the warehouse phone
+### Scenario: scan feedback on the warehouse phone
 
 One short message per scan; an unknown code stays until the picker acts. Texts in Polish; no sample data beyond the scanned code the caller passes in.
 

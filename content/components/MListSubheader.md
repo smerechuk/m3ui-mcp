@@ -127,7 +127,7 @@ const openCount = computed(() => open.value.length)
 </template>
 ```
 
-### Packio: section label above the basket list on the picker's phone
+### Scenario: section label above the basket list on the picker's phone
 
 ```vue
 <!-- nuxt -->

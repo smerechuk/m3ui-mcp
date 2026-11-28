@@ -2,10 +2,8 @@ import { z } from 'zod'
 import { categoryLabel, categoryOrder } from '../categories.ts'
 import { callString, code, commonShape, errorResult, firstSentence, formatOf, jsonList, limitMarkdown, limitOf, text } from '../format.ts'
 import { closest } from '../text.ts'
-import { defineTool } from '../tool.ts'
+import { MAIN_ENTRY, defineTool } from '../tool.ts'
 import type { ComponentRecord } from '../types.ts'
-
-const MAIN_ENTRY = '@m3ui-vue/m3ui-vue'
 
 function summaryOf(c: ComponentRecord): string {
   return firstSentence(c.sections?.summary ?? c.description, 140)

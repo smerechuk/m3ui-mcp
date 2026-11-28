@@ -5,7 +5,7 @@ uses: [MFlow, MFlowHandle, MFlowControls, MFlowMinimap, MSwitch, MSegmentedButto
 components: [MButton, MDialog, MFlow, MFlowControls, MFlowHandle, MFlowMinimap, MIcon, MIconButton, MMenu, MMenuDivider, MMenuItem, MNumberField, MSegmentedButton, MSelect, MSideSheet, MSwitch, MTextField, MTooltip, MTour]
 composables: [getRoutedPath, getSmoothStepPath, useFlow, useFlowNode, useTheme, useToast, useWindowSizeClass]
 patterns: [flow-canvas, web-worker-simulation, custom-nodes-and-edges, tutorial-tour, share-link, export-png-svg]
-packioRelevance: low
+relevance: low
 source:
   path: "src/examples/circuits"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/circuits"
@@ -39,7 +39,7 @@ Bitloom, a digital logic simulator in the spirit of Logisim Evolution, built on 
 - Do heavy work in a Worker and send it operations as data, so the interface stays smooth. (source: docs@51b7fdc:src/examples/circuits/README.md:43-159)
 - Use `MTour` for a self-checking guided tutorial (the circuits tutorial is an interactive `MTour`), and a gallery as the first screen of a first visit. (source: docs@51b7fdc:src/examples/circuits/README.md:7-42; docs@51b7fdc:src/examples/circuits/README.md:43-159)
 
-## Relevance for Packio
+## Use cases
 
 Low. It is a technical showcase. Two ideas travel: keep high-frequency state outside Vue's reactive graph, and keep long work off the main thread. Note that its autosave goes straight to the browser's storage; Packio's own rule is to persist only through `usePersistentState`.
 

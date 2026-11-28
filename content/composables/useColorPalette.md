@@ -170,7 +170,7 @@ const { palette, set, setContrast } = useM3ColorPalette()
 </template>
 ```
 
-### Packio: company brand colour from a seed
+### Scenario: company brand colour from a seed
 
 A company-wide brand colour that a user's stored choice cannot override: pass `seed` with `persistPalette: false` to `createM3UI` (see that card), and let a settings screen try other colours with `setSeed`. With persistence off those changes last only for the session (source: pkg:src/plugin.ts:151-154; pkg:src/composables/useColorPalette.ts:373-376).
 

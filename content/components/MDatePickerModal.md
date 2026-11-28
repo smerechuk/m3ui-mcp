@@ -154,7 +154,7 @@ const birthDate = ref<string | null>(null)
 </template>
 ```
 
-### Packio: rescheduling a dispatch wave in Nuxt
+### Scenario: rescheduling a dispatch wave in Nuxt
 
 ```vue
 <!-- nuxt -->

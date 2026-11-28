@@ -73,7 +73,7 @@ and material-web@875a8b6:labs/navigationdrawer/internal/navigation-drawer.ts:34-
 | Nested items | author builds | built in, `accordion`, `expandSelected` |
 | Status | labs | stable |
 
-## For Packio
+## Practical notes
 
 The admin sidebar (`/admin`) is a permanent drawer or rail: use `MNavigationDrawer` with `:modal="false"`. On phones
 `modal` drawers need an Escape alternative: the page cannot rely on keyboard dismissal.

@@ -162,7 +162,7 @@ useM3AutoGrow(area, { maxRows: 6 })
 </template>
 ```
 
-### Packio: order note on the warehouse phone
+### Scenario: order note on the warehouse phone
 
 A note about a package grows up to four lines instead of showing a scrollbar inside a small card. The ready-made field is the right choice here.
 

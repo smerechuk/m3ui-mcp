@@ -5,7 +5,7 @@ uses: [MCarousel, MSearchBar, MTopAppBar, MNavigationBar, MNavigationRail, MFabM
 components: [MButton, MCarousel, MChip, MConfirmDialog, MDateRangePickerModal, MDialog, MEmptyState, MFabMenu, MIcon, MIconButton, MList, MListItem, MNavigationBar, MNavigationRail, MNumberField, MOverlay, MPinInput, MScheduler, MSearchBar, MSegmentedButton, MSelect, MTagInput, MTooltip, MTopAppBar, MTour]
 composables: [useTheme, useToast, useWindowSizeClass]
 patterns: [carousel-variants, adaptive-navigation, scheduler-itinerary, welcome-tour, code-entry, fab-menu, confirm-dialog]
-packioRelevance: medium
+relevance: medium
 source:
   path: "src/examples/travel"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/travel"
@@ -37,7 +37,7 @@ A travel app for finding places and planning trips: full-screen stories, a hero 
 - Choose the carousel variant by the job: hero for one featured item, multi-browse for rows, uncontained for custom cards, full-screen for immersive content. (source: docs@51b7fdc:src/examples/travel/README.md:29-40)
 - Use a code input with one cell per character when a short reference is typed or scanned. (source: docs@51b7fdc:src/examples/travel/README.md:29-40)
 
-## Relevance for Packio
+## Use cases
 
 Medium. `MPinInput` for short codes and references, `MNavigationBar` on phones and `MNavigationRail` on wider windows, and `MTour` for first-run guidance are all relevant. The tour remembers that it was shown in the browser's storage; in Packio that would have to go through `usePersistentState`.
 

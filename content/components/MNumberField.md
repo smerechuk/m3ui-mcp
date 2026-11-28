@@ -168,7 +168,7 @@ function bump(delta: number) {
 </template>
 ```
 
-### Packio: quantity picked on a phone
+### Scenario: quantity picked on a phone
 
 The bound value stays `null` until the picker enters or confirms a number, so "not counted yet" is distinguishable from 0.
 

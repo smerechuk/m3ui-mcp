@@ -172,7 +172,7 @@ const expanded = ref(false)
 </template>
 ```
 
-### Packio: order history on the manager's detail page (Nuxt)
+### Scenario: order history on the manager's detail page (Nuxt)
 
 ```vue
 <!-- nuxt -->

@@ -144,7 +144,7 @@ const finish = computed(() => chart.value?.criticalPath.finish ?? '')
 </template>
 ```
 
-### Packio: end of the stocktake in a header chip
+### Scenario: end of the stocktake in a header chip
 
 ```vue
 <script setup lang="ts">

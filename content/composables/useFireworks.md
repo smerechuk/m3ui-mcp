@@ -131,7 +131,7 @@ const { launch } = useM3Fireworks()
 </template>
 ```
 
-### Packio
+### Scenario: practical usage
 
 Rare milestones only, for instance when the manager's day target is reached; never on the warehouse phone, where repeated screen-wide effects cost attention and battery.
 

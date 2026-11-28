@@ -17,7 +17,6 @@ sources:
   - "pkg:src/components/MDialog.vue"
   - "pkg:src/__tests__/MConfirmDialog.test.ts"
   - "pkg:dist/api.json"
-  - "packio:CLAUDE.md"
   - "lib@9a05736:CHANGELOG.md"
   - "docs@51b7fdc:src/pages/components/feedback/MConfirmDialog.vue"
   - "https://m3.material.io/components/dialogs/overview"
@@ -134,7 +133,7 @@ async function remove() {
 
 ### Advanced: promise-based `confirm()` helper
 
-One dialog instance in the layout and a composable that resolves with the user's choice; this is the same idea as Packio's `useConfirm` (source: packio:CLAUDE.md:21), built on `MConfirmDialog`.
+One dialog instance in the layout and a composable that resolves a Promise with the user's choice, built on `MConfirmDialog`.
 
 ```vue
 <script setup lang="ts">
@@ -179,7 +178,7 @@ defineExpose({ ask })
 </template>
 ```
 
-### Packio: release a basket (phone)
+### Scenario: release a basket (phone)
 
 ```vue
 <!-- nuxt -->

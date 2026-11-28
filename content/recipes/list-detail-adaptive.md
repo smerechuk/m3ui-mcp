@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MListDetail, MList, MListItem, MTopAppBar, MCard, MEmptyState, MButton]
 composables: []
 guidelines: [layout-adaptive, interaction-states]
-packio: true
 keywords: [list detail, master detail, two pane, split view, adaptive, order details, responsive, back, lista i szczegóły, dwa panele, szczegóły zamówienia, adaptacyjny, wstecz, widok podzielony]
 sources:
   - "https://m3.material.io/foundations/layout/canonical-examples/list-detail"

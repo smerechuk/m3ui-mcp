@@ -128,7 +128,7 @@ const sparkle = computed<SparkleOptions>(() => ({
 </template>
 ```
 
-### Packio: one-time "new" marker in settings (not on work screens)
+### Scenario: one-time "new" marker in settings (not on work screens)
 
 ```vue
 <script setup lang="ts">

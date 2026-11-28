@@ -169,7 +169,7 @@ const tree = useTemplateRef('tree')
 </template>
 ```
 
-### Packio: warehouse location filter in the manager's panel
+### Scenario: warehouse location filter in the manager's panel
 
 ```vue
 <!-- nuxt -->
@@ -192,7 +192,7 @@ const location = defineModel<string | number | null>('location', { default: null
 </template>
 ```
 
-Locations come from the warehouse data (`useWarehouseData`), never from fixed demo nodes (Packio rule from CLAUDE.md). Clicking a selected location again clears the filter (`null`).
+Locations come from the reactive data source (`useWarehouseData`); clicking an already selected location again clears the filter (`null`).
 
 ## Pitfalls
 

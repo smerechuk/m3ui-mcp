@@ -135,7 +135,7 @@ function apply() {
 </template>
 ```
 
-### Packio: quick timer wheel on mobile in Nuxt
+### Scenario: quick timer wheel on mobile in Nuxt
 
 ```vue
 <!-- nuxt -->

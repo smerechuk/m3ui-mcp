@@ -61,7 +61,7 @@ WAI-ARIA toolbar pattern needs your own roving tabindex; the element does not pr
 | Role | none | none |
 | Status | labs | stable |
 
-## For Packio
+## Practical notes
 
 A floating `MToolbar` fits the picking screen (scan, skip, finish). Add `role="toolbar"` and an `aria-label` on the root
 through attrs if more than three actions are present.

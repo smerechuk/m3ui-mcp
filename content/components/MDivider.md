@@ -126,7 +126,7 @@ import { MDivider, MIconButton } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Packio: section break in a manager card (Nuxt)
+### Scenario: section break in a manager card (Nuxt)
 
 ```vue
 <!-- nuxt -->

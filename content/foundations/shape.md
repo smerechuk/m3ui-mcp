@@ -117,7 +117,6 @@ sources:
   - "pkg:src/components/MCard.vue:133"
   - "pkg:src/components/MSkeleton.vue:23"
   - "pkg:src/__tests__/MShape.test.ts"
-  - "packio:docs/PACKIO_WMS_PRODUCT_SPEC.md:329"
 verified:
   by: "A3"
   at: "2026-11-26"
@@ -177,16 +176,11 @@ The Expressive tactics warn that small shapes can make essential actions look le
 - Props with shape meaning: `MButton.shape`, `MIconButton.shape`, `MSkeleton.radius`, `MChip.selected` (morphs to a pill),
   `MButtonGroup.variant`, `MBottomSheet.squareCornersWhenFull`, `MShape.shape`.
 
-## In Packio
+## Application guide
 
-- Packio's spec asks for 18px card corners and 24px for the main card
-  (source: packio:docs/PACKIO_WMS_PRODUCT_SPEC.md:329). Neither is on the M3 scale. Closest: `rounded-lg` (16) or
-  `rounded-lg-increased` (20) for cards, `rounded-xl` (28) or `rounded-xl-increased` (32) for the hero card. Decide once
-  in `main.css`; do not add arbitrary `rounded-[18px]` classes in templates.
-- **Warehouse phone**: one dominant action should look dominant: `MButton size="md"` (56px, pill) or `lg` for the
-  single CTA of a scan screen; keep secondary actions at `sm`.
-- **Admin panel**: dense UI with small corners (`rounded-sm`/`rounded-md`) for tables, filters and menus; abstract
-  shapes are out of place there except, perhaps, in empty states.
+- Pick named M3 radius tokens instead of arbitrary pixel values: `rounded-lg` (16 px) or `rounded-lg-increased` (20 px) for standard cards, `rounded-xl` (28 px) or `rounded-xl-increased` (32 px) for hero containers. Decide on a consistent set in CSS rather than scattering `rounded-[...px]` classes across templates.
+- **Mobile / focused workflows**: keep the dominant action visually distinct — `MButton size="md"` (56 px, pill) or `lg` for the main CTA, with secondary actions at `sm`.
+- **Dense dashboards / admin views**: smaller radii (`rounded-sm` / `rounded-md`) suit tables, filter bars, and menus; save abstract `MShape` decorations for empty or celebratory states.
 
 ## Pitfalls
 

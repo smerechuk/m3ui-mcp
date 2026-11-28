@@ -185,7 +185,7 @@ const open = ref(true)
 </template>
 ```
 
-### Packio: warehouse worker blocking dialog (no accidental dismissal)
+### Scenario: warehouse worker blocking dialog (no accidental dismissal)
 
 A scan error that must be acknowledged: `persistent` so a stray tap on the scrim does not hide it.
 

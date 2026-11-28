@@ -230,7 +230,7 @@ function onAdd(payload: { selection: Selection; quantity: number; unitPrice: num
 </template>
 ```
 
-### Packio: picking packing-station kit options in Nuxt
+### Scenario: picking packing-station kit options in Nuxt
 
 ```vue
 <!-- nuxt -->

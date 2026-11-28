@@ -100,7 +100,7 @@ export function toE164(raw: string, prefer?: string): string | null {
 }
 ```
 
-### Packio
+### Scenario: practical usage
 
 For a company contact number kept in settings, store E.164 (what `MPhoneInput` binds) and only format it for display. Do not pull customers' phone numbers out of Base into the app without a request (project rule: no personal data from Base).
 

@@ -103,7 +103,7 @@ export function invalidCardFields({ number, expiry, cvc }: CardInput): Array<key
 }
 ```
 
-### Packio
+### Scenario: practical usage
 
 No card payments in Packio, so there is no use today. If a billing form is added, use `MCreditCardInput`, which already runs these checks (source: pkg:src/components/MCreditCardInput.vue:78-90).
 

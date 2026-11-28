@@ -5,7 +5,7 @@ uses: [generateScheme, MShape, MCarousel, MList, MCircleProgressBar, MLoadingInd
 components: [MAnimatedNumber, MBottomSheet, MButton, MCarousel, MCheckbox, MChip, MCircleProgressBar, MEmptyState, MFab, MIcon, MIconButton, MList, MListItem, MLoadingIndicator, MNavigationRail, MOverlay, MProgressBar, MScheme, MShape, MShortNavigationBar, MSwipeToDismiss, MTextField, MTooltip]
 composables: [generateScheme, useConfetti, useTheme, useToast, useWindowSizeClass]
 patterns: [content-color-scheme, expressive-shapes, cook-mode, shared-timers, adaptive-navigation, swipe-to-dismiss, servings-scaling]
-packioRelevance: medium
+relevance: medium
 source:
   path: "src/examples/recipes"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/recipes"
@@ -38,7 +38,7 @@ A cooking app that shows off Material You's content color: every dish builds its
 - Scope a generated scheme to a subtree with `MScheme`, and apply it to the root only while a full screen needs teleported parts to match. (source: docs@51b7fdc:src/examples/recipes/README.md:30-45)
 - Use `MShape` for decorative clipping with morph transitions rather than hand-written clip paths. (source: docs@51b7fdc:src/examples/recipes/README.md:30-45)
 
-## Relevance for Packio
+## Use cases
 
 Medium. It is the closest example to "give a screen the color of a logo": `MScheme` with a seed for a per-company scheme, and `generateScheme` for global application. Screen wake lock during a scan or pack session is the same technique as the cook mode.
 

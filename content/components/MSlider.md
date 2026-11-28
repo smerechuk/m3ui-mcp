@@ -235,7 +235,7 @@ const level = ref(60)
 </template>
 ```
 
-### Packio: tolerance for the label printer, Nuxt
+### Scenario: tolerance for the label printer, Nuxt
 
 Sliders are rare in warehouse flows; a settings screen is a fair fit. Persist through the app's own state composable, not
 inside the slider.

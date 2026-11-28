@@ -5,7 +5,7 @@ uses: [MInfiniteScroll, MPullToRefresh, MMasonry, MNavigationSuite, MCircleProgr
 components: [MAvatar, MButton, MChip, MCircleProgressBar, MDialog, MEmojiButton, MEmptyState, MFab, MIcon, MIconButton, MInfiniteScroll, MLightbox, MMasonry, MMenu, MMenuDivider, MMenuItem, MNavigationSuite, MOverlay, MProgressBar, MPullToRefresh, MRelativeTime, MSearchField, MSkeleton, MTabs, MTextField, MToggleButton, MTooltip]
 composables: [useAutoGrow, useTheme, useToast, useWindowSizeClass]
 patterns: [infinite-scroll, pull-to-refresh, new-items-pill, keep-alive-scroll, adaptive-navigation, masonry-grid, character-ring]
-packioRelevance: medium
+relevance: medium
 source:
   path: "src/examples/feed"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/feed"
@@ -38,7 +38,7 @@ Plaza, a social feed: a timeline that refreshes when you pull and loads more whe
 - A "new items" pill for live data that updates while the user is reading, with pull to refresh as the explicit way to apply it. (source: docs@51b7fdc:src/examples/feed/README.md:33-44)
 - Keep a long list mounted (`KeepAlive`) when the user navigates to a detail and back, so scroll position survives. (source: docs@51b7fdc:src/examples/feed/README.md:33-44)
 
-## Relevance for Packio
+## Use cases
 
 Medium. Orders synchronised from Base arrive while a picker is reading the list: a "new orders" pill with pull to refresh keeps the list stable. `MInfiniteScroll` and keeping the list alive across detail screens fit long order lists on a phone.
 

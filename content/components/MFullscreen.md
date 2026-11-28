@@ -130,7 +130,7 @@ function save() {
 </template>
 ```
 
-### Packio: blocking screen when the app is out of date
+### Scenario: blocking screen when the app is out of date
 
 ```vue
 <!-- nuxt -->

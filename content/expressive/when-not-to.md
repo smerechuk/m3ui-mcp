@@ -99,7 +99,6 @@ sources:
   - "pkg:src/composables/useColorPalette.ts:296-301"
   - "pkg:src/components/MShape.vue:30-31"
   - "pkg:dist/api.json"
-  - "packio:CLAUDE.md"
 verified:
   by: "A3"
   at: "2026-11-26"
@@ -153,15 +152,12 @@ pkg:src/components/MLoadingIndicator.vue:150-175), which is cheap for one or two
 Calm defaults: `MButton` (`sm`, `filled`/`text`), `MList`, `MDataTable`, `MCard variant="outlined"`, `MTopAppBar variant="small"`,
 `text-body-*` and `text-title-*` baseline tokens, no `v-reveal` in tables, standard navigation via `MNavigationSuite`.
 
-## In Packio
+## Application guide
 
-- **Admin panel (manager)**: treat as a calm tool for long sessions on dense data: tables, filters, status chips. No
-  decorative shapes, no bounce, no `lg`/`xl` buttons; one `filled` action per page and Base status names shown unchanged.
-- **Warehouse phone**: expression only for the primary action and the "done" moment. Never animate between scans; no
-  confetti on every pick, at most on order completion, and not at all if the user prefers reduced motion.
+- **Admin dashboards / dense tables**: treat them as calm tools for long sessions on dense data (tables, filters, status chips). Skip decorative shapes, bounce, and `lg`/`xl` buttons; keep one `filled` CTA per view.
+- **Task / mobile flows**: reserve expressive feedback for the primary action and completion moments. Avoid distracting motion between repetitive steps, and disable celebratory effects (confetti, morphing) when `prefers-reduced-motion` is enabled.
 - **Destructive or financial actions**: plain `MConfirmDialog`.
-- Packio's "clean UI" rule (no repetition, no empty columns, no noise) already points the same way: when in doubt,
-  leave the expressive option out.
+- When in doubt, start with the calm baseline defaults and add expression only where emphasis materially improves clarity.
 
 ## Pitfalls
 

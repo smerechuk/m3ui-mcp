@@ -16,7 +16,6 @@ sources:
   - "pkg:src/components/MSnackbar.vue"
   - "pkg:src/composables/useToast.ts"
   - "pkg:dist/api.json"
-  - "packio:CLAUDE.md"
   - "lib@9a05736:CHANGELOG.md"
   - "docs@51b7fdc:src/pages/composables/useToast.vue"
   - "docs@51b7fdc:scripts/generate-llms.mjs"
@@ -69,7 +68,7 @@ The visual host for toasts: `useToast()` mounts it once on `document.body` the f
 
 - Prop `closeAriaLabel` is the only prop of the component (source: pkg:dist/api.json).
 - The look is hard-wired in the component's utility classes and scoped CSS; change tone with `variant` or `color`, and position with `useToast().position`, not with overrides (source: pkg:src/components/MSnackbar.vue:23-39; pkg:src/components/MSnackbar.vue:50-89).
-- The success and warning tones contain literal HEX colours with `dark:` variants and do not follow the selected palette or contrast level (source: pkg:src/components/MSnackbar.vue:61-78). Packio forbids HEX in its own code (source: packio:CLAUDE.md:21), but this is library internals; if it clashes with the theme, use `color` with a CSS variable value or prefer `info`/`error`.
+- The success and warning tones contain literal HEX colours with `dark:` variants and do not follow the selected palette or contrast level (source: pkg:src/components/MSnackbar.vue:61-78). If that clashes with a strict theme contract or custom palette, override with `color` (using a CSS variable) or prefer `info`/`error`.
 - `max-w-xs` (320px) wraps long Polish messages; keep messages short (source: pkg:src/components/MSnackbar.vue:98).
 - Stack order animations use grid-row collapse, 220 ms in and 300 ms out with the curve `cubic-bezier(0.2, 0, 0, 1)` (source: pkg:src/components/MSnackbar.vue:182-218).
 
@@ -165,7 +164,7 @@ async function sync() {
 </template>
 ```
 
-### Packio: scan feedback on the phone
+### Scenario: scan feedback on the phone
 
 Short text, error tone, and a long enough duration to read while holding a scanner.
 

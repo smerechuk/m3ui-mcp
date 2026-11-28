@@ -213,7 +213,7 @@ const open = ref(false)
 Check the exact slot props with `get_component MListDetail`. Use `widthClass` in script to choose structure
 (`MDataTable` versus a card list), and `MResponsive` for fixed show/hide.
 
-## In Packio
+## Application guide
 
 - **Warehouse phone** (compact, often portrait): one pane, bottom `MShortNavigationBar` via `MNavigationSuite`;
   picking list opens detail full screen with `back()`. Zebra and tablets in landscape fall into compact height: the bar

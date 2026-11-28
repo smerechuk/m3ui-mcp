@@ -1,8 +1,8 @@
 # m3ui-mcp
 
-Lokalny serwer MCP (stdio) z kompletną, zweryfikowaną bazą wiedzy o bibliotece **`@m3ui-vue/m3ui-vue` (1.6.0)**, module **`@m3ui-vue/nuxt` (0.5.0)** oraz zasadach **Material Design 3** i **M3 Expressive**, zbudowany jako narzędzie wewnętrzne dla **Packio WMS**.
+Lokalny serwer MCP (stdio) z kompletną, zweryfikowaną bazą wiedzy o bibliotece **`@m3ui-vue/m3ui-vue` (1.6.0)**, opcjonalnym module **`@m3ui-vue/nuxt` (0.5.0)** oraz zasadach **Material Design 3** i **M3 Expressive** — przeznaczony do dowolnych projektów **Vue 3** (Vite, SPA, SSR, Astro) oraz **Nuxt 3/4**.
 
-Wszystkie tabele API (`props`, `events`, `slots`, `exposed`, `types`, `tokens`, `locale`) są generowane automatycznie z `dist/api.json` i `.d.ts` pakietu (P1), a opisy kuratorowane, zasady M3, przepisy ekranów i 3 własne przykłady SFC na komponent znajdują się w `content/`.
+Wszystkie tabele API (`props`, `events`, `slots`, `exposed`, `types`, `tokens`, `locale`) są generowane automatycznie z `dist/api.json` i `.d.ts` pakietu (P1), a opisy kuratorowane, zasady M3, przepisy ekranów i zweryfikowane przykłady SFC na komponent znajdują się w `content/`.
 
 ## Wymagania i instalacja
 
@@ -69,12 +69,12 @@ dłuższa niż limit jest przycinana na granicy wiersza i kończy się wierszem 
 | `list_examples`, `get_example` | `relevance?` / `id` | streszczenia 22 aplikacji przykładowych |
 | `get_demo_source` | `component`, `offset?` | strona dema z `.cache` (tylko do czytania, brak licencji) |
 | `search_icons` | `query` | nazwy Material Symbols (EN + PL) |
-| `get_setup` | `target` (nuxt, vue), `topic?` | instalacja, kolejność CSS, fonty, opcje modułu, presety języków, opcjonalne punkty wejścia |
-| `get_locale_keys` | `prefix?`, `component?`, `query?` | klucze `M3Locale` z angielskim tekstem i użyciem (do polskiej lokalizacji) |
-| `check_template` | `code`, `target?` (auto, nuxt, vue) | nieznane komponenty, propy, zdarzenia, sloty, wartości spoza unii, brak wymaganego propu, zły `v-model`, brakujący lub zły import, nazwy `useM3*`; numery wierszy |
+| `get_setup` | `target?` (vue, nuxt), `topic?` | konfiguracja Vue 3 (Vite/SPA/SSR: `css`, `plugin`, `fonts`, `ssr`) oraz Nuxt (`cookies`, `themeScript`, opcje `m3ui.*`), presety języków i punkty wejścia |
+| `get_locale_keys` | `prefix?`, `component?`, `query?` | klucze `M3Locale` z angielskim tekstem i użyciem (do własnego tłumaczenia) |
+| `check_template` | `code`, `target?` (auto, vue, nuxt) | nieznane komponenty, propy, zdarzenia, sloty, wartości spoza unii, brak wymaganego propu, zły `v-model`, brakujący/domyślny/zły import (`@m3ui-vue/m3ui-vue/chart`, …), nazwy `use*` vs `useM3*`; numery wierszy |
 
 Zasoby: `m3ui://component/{name}` (pełna karta) i `m3ui://guideline/{topic}` (zasada lub karta `spec`), z listą i
-autouzupełnianiem. Prompt `m3ui_build_screen` (argumenty `description`, `device?`) prowadzi agenta: zasady → komponenty
+autouzupełnianiem. Prompt `m3ui_build_screen` (argumenty `description`, `device?`, `framework?`) prowadzi agenta: zasady → komponenty
 → przepis → kod → `check_template`.
 
 ### Ręczne wywołanie przez stdio
@@ -110,8 +110,9 @@ printf '%s\n' \
    npm test
    ```
 
-## Testy
+## Testy i weryfikacja
 
+- Pełna weryfikacja (`build-index --check`, `check-coverage --quiet`, `typecheck`, `npm test`): `npm run verify`
 - Wszystkie testy (`generator`, `server`, `examples`, `eval`): `npm test`
 - Kontrola typów TS (Node 24 type stripping): `npm run typecheck`
 - Kontrola pokrycia treści: `npm run check-coverage`

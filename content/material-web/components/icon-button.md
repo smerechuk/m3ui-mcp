@@ -92,7 +92,7 @@ radii per tier match the Expressive tokens (source: pkg:src/components/MIconButt
 | Forms | submitter (`type="submit"` default) | always renders `type="button"` (pkg:src/components/MIconButton.vue:232); no `type`, `name`, `value` props, so it never submits a form |
 | RTL flip | `flip-icon-in-rtl` | none |
 
-## For Packio
+## Practical notes
 
 Icon-only actions on the warehouse phone (scan, clear, back) should be `size="md"` (56px) or have a 48px wrapper;
 always pass `label` in Polish (e.g. `label="Skanuj"`).

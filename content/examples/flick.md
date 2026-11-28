@@ -5,7 +5,7 @@ uses: [MShader, MNavigationDrawer, MShortNavigationBar, MSearchBar, MSeekBar, MS
 components: [MAspectRatio, MAvatar, MBottomSheet, MButton, MButtonGroup, MCarousel, MCheckbox, MChip, MCopyButton, MDialog, MEmptyState, MIcon, MIconButton, MList, MListItem, MLoadingIndicator, MMenu, MMenuItem, MNavigationDrawer, MQRCode, MSearchBar, MSeekBar, MShader, MShortNavigationBar, MSkeleton, MSlider, MSwipeToDismiss, MSwitch, MTabs, MTextField, MTooltip]
 composables: [usePageProgress, useTheme, useToast, useWindowSizeClass]
 patterns: [navigation-drawer-states, media-controls, mini-player, page-progress, skeleton-loading, vertical-carousel, swipe-to-dismiss]
-packioRelevance: low
+relevance: low
 source:
   path: "src/examples/flick"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/flick"
@@ -38,7 +38,7 @@ A video site whose videos play for real, each one a live fragment shader: a home
 - Controls that hide after a moment of playing, with different gestures for mouse and touch (click, double click, tap, double tap to skip). (source: docs@51b7fdc:src/examples/flick/README.md:30-57)
 - Use `usePageProgress()` with skeletons for route changes that feel instant but should show progress. (source: docs@51b7fdc:src/examples/flick/README.md:30-57)
 
-## Relevance for Packio
+## Use cases
 
 Low. The page progress plus skeleton combination and the drawer that is inline, collapsed or modal depending on window and page apply to the manager interface; the video machinery does not.
 

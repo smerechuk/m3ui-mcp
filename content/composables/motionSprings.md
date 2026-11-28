@@ -167,7 +167,7 @@ useM3Spring(
 </template>
 ```
 
-### Packio: calm spec for a work screen
+### Scenario: calm spec for a work screen
 
 On warehouse screens use the Standard scheme and short durations: a picker repeats the same actions all day, so bounce and long motion cost time. Keep Expressive for rare moments.
 

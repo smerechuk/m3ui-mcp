@@ -141,7 +141,7 @@ useM3ScrollReveal(() => (grid.value ? [...grid.value.children] : []), { stagger:
 </template>
 ```
 
-### Packio
+### Scenario: practical usage
 
 Reveal suits the manager's wide dashboard (a first load of stat cards), not the scanner screens: a picker works fast and every entrance delay is lost time, and a list that refreshes on every scan would re-animate. Keep `once: true` and apply it only to static sections.
 

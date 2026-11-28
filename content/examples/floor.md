@@ -5,7 +5,7 @@ uses: [MFloorPlan, MSegmentedButton, MChip, MNumberField, MSlider, MBottomSheet,
 components: [MBottomSheet, MButton, MChip, MFloorPlan, MFloorPlanInspector, MFloorPlanToolbar, MIcon, MIconButton, MMenu, MMenuItem, MNumberField, MSegmentedButton, MSelect, MTextField, MTooltip]
 composables: [useTheme, useToast, useWindowSizeClass]
 patterns: [floor-plan-service-state, layout-vs-state-separation, editor-toolbar-inspector, status-badges, merge-selection]
-packioRelevance: medium
+relevance: medium
 source:
   path: "src/examples/floor"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/floor"
@@ -38,7 +38,7 @@ Floor, a restaurant floor plan with two modes: service (seat parties, join table
 - Separate a static layout from a changing operational state and join them only when rendering. (source: docs@51b7fdc:src/examples/floor/README.md:20-34)
 - Map statuses to color roles and icons in one table, and show a badge for the number that matters (minutes seated, the bill). (source: docs@51b7fdc:src/examples/floor/README.md:20-34)
 
-## Relevance for Packio
+## Use cases
 
 Medium, as an idea. A warehouse hall with zones and locations is a plan with live state (occupied, being counted, reserved) over a fixed layout, which is the structure this example uses; the component's model is tables and seats, so check how well it fits before relying on it.
 

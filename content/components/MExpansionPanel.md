@@ -152,7 +152,7 @@ function setOpen(id: string, value: boolean) {
 </template>
 ```
 
-### Packio: manager order panel, details collapsed by default
+### Scenario: manager order panel, details collapsed by default
 
 ```vue
 <!-- nuxt -->

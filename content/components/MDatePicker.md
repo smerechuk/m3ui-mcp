@@ -162,7 +162,7 @@ const birthDate = ref<string | null>(null)
 </template>
 ```
 
-### Packio: deadline filter in Nuxt
+### Scenario: deadline filter in Nuxt
 
 ```vue
 <!-- nuxt -->

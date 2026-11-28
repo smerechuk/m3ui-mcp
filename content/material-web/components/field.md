@@ -72,7 +72,7 @@ differences in ARIA and validation.
 | Start / end content | `start` / `end` slots | `leadingIcon`, `clearable`, `trailing` slot |
 | Asterisk | `no-asterisk` to hide | `required` |
 
-## For Packio
+## Practical notes
 
 Put the scanner or quantity inputs in `MTextField` and give them `hint` for the expected format. Do not look for a
 generic field wrapper component to wrap native inputs; use `MTextField` with `type`/`inputmode` through attrs, or build on `MMaskField` and

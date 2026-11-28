@@ -162,7 +162,6 @@ const records = computed(() =>
 - The CSV uses a comma and has no byte order mark. Excel in locales that use a semicolon list separator (Polish, German) may show everything in one column and may mis-decode accents; there is no prop for a separator or BOM, so build such files yourself (inferred from source: pkg:src/components/MExportButton.vue:48-75).
 - `exported` carries the filename **with** its extension although the `filename` prop is given without one (source: pkg:src/components/MExportButton.vue:71; pkg:src/components/MExportButton.vue:77; pkg:src/__tests__/MExportButton.test.ts:45-49).
 - Clicking with empty `data` still downloads an empty file: disable the button yourself (source: pkg:src/components/MExportButton.vue:48-50; pkg:src/components/MExportButton.vue:68-81).
-- Packio: a CSV export was removed from the product on request; do not add this button to a screen unless the user asks for it.
 
 ## Demo
 

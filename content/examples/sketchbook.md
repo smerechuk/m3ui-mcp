@@ -5,7 +5,7 @@ uses: [MDrawCanvas, MDrawToolbar, MDrawLayers, MMenu, MSideSheet, useToast]
 components: [MButton, MDrawCanvas, MDrawLayers, MDrawToolbar, MIcon, MIconButton, MMenu, MMenuDivider, MMenuItem, MSideSheet, MTooltip]
 composables: [drawId, toDrawSvg, useTheme, useToast, useWindowSizeClass]
 patterns: [draw-canvas, document-as-data, svg-thumbnails, export-png-svg]
-packioRelevance: low
+relevance: low
 source:
   path: "src/examples/sketchbook"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/sketchbook"
@@ -37,7 +37,7 @@ A sketchbook on `MDrawCanvas` with `MDrawToolbar` and `MDrawLayers`: documents a
 - Persist a canvas by watching its model, not by instrumenting each edit. (source: docs@51b7fdc:src/examples/sketchbook/README.md:17-28)
 - Generate previews from data with a pure function so list screens never mount heavy components. (source: docs@51b7fdc:src/examples/sketchbook/README.md:17-28)
 
-## Relevance for Packio
+## Use cases
 
 Low. If a signature or a quick sketch were ever needed on a delivery, `MSignaturePad` is the smaller component; the drawing canvas is a different scale of tool.
 

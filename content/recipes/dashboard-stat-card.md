@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MStatCard, MSparkline, MGrid, MSection]
 composables: []
 guidelines: [color, layout-adaptive, emphasis-and-hierarchy]
-packio: true
 keywords: [dashboard, stat card, kpi, metric, trend, sparkline, skeleton, panel kierownika, statystyka, wykres, wskaźnik]
 sources:
   - "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"

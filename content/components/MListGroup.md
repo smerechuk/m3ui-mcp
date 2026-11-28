@@ -141,7 +141,7 @@ const normal = [{ id: '2042', name: 'Zbi√≥rka 2042' }, { id: '2043', name: 'Zbi√
 </template>
 ```
 
-### Packio: collections split by day on the manager's side panel
+### Scenario: collections split by day on the manager's side panel
 
 ```vue
 <!-- nuxt -->

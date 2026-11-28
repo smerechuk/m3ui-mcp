@@ -5,7 +5,7 @@ uses: [MPdfViewer, MVideoPlayer, MAudioPlayer, usePdf, MNavigationDrawer, MBread
 components: [MAudioPlayer, MBreadcrumbs, MButton, MChip, MContextMenu, MDialog, MDivider, MEmptyState, MIcon, MIconButton, MLightbox, MMenu, MMenuDivider, MMenuItem, MNavigationDrawer, MPdfViewer, MProgressBar, MSearchField, MSegmentedButton, MSideSheet, MTextField, MTooltip, MVideoPlayer]
 composables: [usePdf, useTheme, useToast, useWindowSizeClass]
 patterns: [navigation-drawer-adaptive, multi-select, context-menu, undo-after-delete, pdf-viewer-annotations, drop-to-upload, breadcrumbs]
-packioRelevance: medium
+relevance: medium
 source:
   path: "src/examples/files"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/files"
@@ -39,7 +39,7 @@ A cloud drive where every file opens for real: PDFs you search, zoom and annotat
 - Deleting moves to trash with an undo toast rather than a confirmation dialog. (source: docs@51b7fdc:src/examples/files/README.md:6-26; docs@51b7fdc:src/examples/files/README.md:27-38)
 - Build item actions once and render them in the overflow menu and the context menu. (source: docs@51b7fdc:src/examples/files/README.md:6-26)
 
-## Relevance for Packio
+## Use cases
 
 Medium. The media viewers need optional peers (`pdfjs-dist` for `MPdfViewer` and `usePdf`) that Packio does not use today; shipping labels are printed through Base. The selection model and the undo-instead-of-confirm pattern apply to multi-select lists of orders or locations.
 

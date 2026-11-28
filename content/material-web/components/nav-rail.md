@@ -67,7 +67,7 @@ inspected lines; use a `<nav aria-label>` ancestor and links as items for page n
 | Roles | toggle `aria-expanded`; items `aria-selected` | `nav` element; see `navigation-bar.md` for item ARIA |
 | Status | labs | stable |
 
-## For Packio
+## Practical notes
 
 The admin layout (`/admin`) on tablets in landscape uses `MNavigationRail`; keep the destination count at seven or fewer
 and put the page-level action in the `fab` slot.

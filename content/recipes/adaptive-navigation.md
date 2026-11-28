@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MNavigationSuite, MFab, MAppLayout, MTopAppBar, MNavigationDrawer, MNavigationRail]
 composables: [useWindowSizeClass]
 guidelines: [layout-adaptive, accessibility]
-packio: true
 keywords: [navigation, navigation bar, rail, drawer, bottom navigation, adaptive, window size class, layout, app shell, nawigacja, dolny pasek, szyna, szuflada, układ aplikacji, powłoka, menu]
 sources:
   - "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"

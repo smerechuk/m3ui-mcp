@@ -165,7 +165,7 @@ const orders = Array.from({ length: 40 }, (_, i) => ({ id: i + 1, label: `Zamów
 </template>
 ```
 
-### Packio: layout with a page header from route meta (Nuxt)
+### Scenario: layout with a page header from route meta (Nuxt)
 
 ```vue
 <!-- nuxt -->

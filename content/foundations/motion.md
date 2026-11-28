@@ -230,7 +230,7 @@ setting itself (inferred from source: pkg:src/composables/_useSpring.ts:21-78).
 - `MWindow` and context menus use emphasized-decelerate open / accelerate close internally
   (source: pkg:src/components/MWindow.vue:742).
 
-## In Packio
+## Application guide
 
 - **Warehouse phone**: the scan → result feedback must be instant: color and icon change on fast effects (no
   bounce), the counter (`MAnimatedNumber`) may tick, but never delay the next scan for an animation. Moving from the

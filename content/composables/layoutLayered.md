@@ -160,7 +160,7 @@ const at = layoutLayered(
 </template>
 ```
 
-### Packio: order statuses as a flow for the manager
+### Scenario: order statuses as a flow for the manager
 
 ```vue
 <script setup lang="ts">

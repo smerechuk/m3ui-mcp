@@ -140,7 +140,7 @@ const formats = [
 </template>
 ```
 
-### Packio: warehouse location label card
+### Scenario: warehouse location label card
 
 ```vue
 <!-- nuxt -->

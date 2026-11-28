@@ -127,7 +127,7 @@ const rest = computed(() => props.names.length - visible.value.length)
 </template>
 ```
 
-### Packio: who works on a collection (Nuxt)
+### Scenario: who works on a collection (Nuxt)
 
 ```vue
 <!-- nuxt -->

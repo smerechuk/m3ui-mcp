@@ -168,7 +168,7 @@ const seats = computed(() => plan.tables.value.reduce((sum, t) => sum + (t.seats
 </template>
 ```
 
-### Packio: labelling decor kinds of a storage hall
+### Scenario: labelling decor kinds of a storage hall
 
 Packio has no floor plan screen today; if a hall map is ever drawn with `MFloorPlan`, a custom kind needs its own label and `floorDecorName` resolves it (a kind of yours shows its `label`, or its key without one).
 

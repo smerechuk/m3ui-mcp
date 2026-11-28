@@ -153,7 +153,7 @@ setContrast('system')                               // follow the OS
 
 In `createM3UI({ contrast: 'system' })` or the `m3ui` key of `nuxt.config.ts`, set the first-visit default.
 
-## In Packio
+## Application guide
 
 - **Warehouse phone**: strong glare in halls and dim cold rooms: offer a theme and contrast switch in settings (`MSegmentedButton`
   for light/dark/system, a second for contrast) and remember it per device; high contrast is a real option for outdoor

@@ -153,7 +153,7 @@ const options = {
 </template>
 ```
 
-### Packio: daily picking throughput in manager panel
+### Scenario: daily picking throughput in manager panel
 
 ```vue
 <!-- nuxt -->

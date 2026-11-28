@@ -175,7 +175,7 @@ const timeline = useM3ResourceTimeline()
 </template>
 ```
 
-### Packio: shift plan of packing stations
+### Scenario: shift plan of packing stations
 
 The manager plans who or what staffs each station. Rows are stations from settings; the strip only reads clashes (a station that holds one shift at a time).
 

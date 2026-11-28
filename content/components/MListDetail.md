@@ -205,7 +205,7 @@ function pick(name: string) {
 </template>
 ```
 
-### Packio: order list and order detail
+### Scenario: order list and order detail
 
 ```vue
 <!-- nuxt -->

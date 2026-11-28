@@ -60,7 +60,7 @@ handle while on, default `true`) (source: pkg:dist/api.json). Track `h-8 w-[52px
 | Labelling | `aria-label` needed | wrapping `<label>` with `label` text |
 | Focus | md-focus-ring | `peer-focus-visible:ring-2 ring-secondary` on a 40px circle around the handle (pkg:src/components/MSwitch.vue:151) |
 
-## For Packio
+## Practical notes
 
 Settings such as "Dźwięk po skanie" fit a switch. The internal input cannot be given `role="switch"` from outside
 (attributes on `MSwitch` land on the root `<label>`, inferred from source: pkg:src/components/MSwitch.vue:121); keep

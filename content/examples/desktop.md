@@ -5,7 +5,7 @@ uses: [MWindow, MKanban, MCalendar, MSlider, MSegmentedButton, MShape, useTheme,
 components: [MAvatar, MBreadcrumbs, MButton, MCalendar, MChip, MIcon, MIconButton, MKanban, MListDetail, MProgressBar, MResult, MSearchField, MSegmentedButton, MShape, MSlider, MSwitch, MTooltip, MWindow]
 composables: [palettes, useColorPalette, useTheme]
 patterns: [window-manager, module-level-state, exposed-focus, list-detail-in-window]
-packioRelevance: low
+relevance: low
 source:
   path: "src/examples/desktop"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/desktop"
@@ -38,7 +38,7 @@ A desktop environment in the browser: wallpaper, icons, a taskbar with a start m
 - When a container unmounts its content while hidden, keep the state outside the component instance. (source: docs@51b7fdc:src/examples/desktop/README.md:30-47)
 - Drive an imperative method of a child (`focus()`) from shared state by having the parent translate a request into the exposed call. (source: docs@51b7fdc:src/examples/desktop/README.md:30-47)
 
-## Relevance for Packio
+## Use cases
 
 Low. Packio's warehouse and manager screens are not multi-window. The module-level state trick matters for any overlay that unmounts its content (dialogs, sheets) while a scan or a form is in progress.
 

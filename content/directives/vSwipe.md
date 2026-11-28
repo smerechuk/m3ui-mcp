@@ -164,7 +164,7 @@ const open = ref(true)
 </template>
 ```
 
-### Packio: switch panels on a phone, tabs stay visible
+### Scenario: switch panels on a phone, tabs stay visible
 
 Use swipe only as a shortcut: Packio screens keep the visible tabs, and touch targets stay large (see the `layout-adaptive` foundation).
 

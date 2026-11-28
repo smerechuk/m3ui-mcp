@@ -139,7 +139,7 @@ const rows = [
 </template>
 ```
 
-### Packio: admin-only hint on wide windows
+### Scenario: admin-only hint on wide windows
 
 ```vue
 <!-- nuxt -->

@@ -128,7 +128,7 @@ const { widthClass } = useM3WindowSizeClass()
 
 The module reads the cookie or the headers on the server (`fromHeaders(useRequestHeaders(), { storagePrefix })`) and stores the result in `useState('m3ui-viewport')`; no code of yours is needed (source: nuxt:dist/runtime/plugin.js:15-19).
 
-### Packio: the worker app on a scanner phone
+### Scenario: the worker app on a scanner phone
 
 Phones should get their compact layout from the first byte. Keep `cookies: true` (the default guess already treats a mobile user agent as 412 x 915) and turn `viewportHints` on only if a wrong first paint is visible on tablets (source: nuxt:README.md:156-162).
 

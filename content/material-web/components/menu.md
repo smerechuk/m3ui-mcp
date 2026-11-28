@@ -117,7 +117,7 @@ Labs gb adds `md-gb-menu`, `md-gb-menu-group` and `md-gb-menu-item` (the Express
 | Link items | `href` / `target` | `to` (router link) |
 | Disabled | `disabled` | `disabled` + 38% opacity |
 
-## For Packio
+## Practical notes
 
 Warehouse actions menus (sorting, "Więcej") can use `MMenu` with plain `MMenuItem`s; touch is the main input, so
 missing typeahead and Home/End matter little. For keyboard users add `aria-haspopup="menu"` and `aria-expanded` on the

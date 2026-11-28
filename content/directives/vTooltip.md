@@ -16,7 +16,6 @@ sources:
   - "docs@51b7fdc:src/pages/directives/v-tooltip.vue"
   - "https://m3.material.io/components/tooltips/overview"
   - "pkg:src/directives/vLongPress.ts"
-  - "packio:CLAUDE.md"
 verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 ---
 
@@ -131,9 +130,9 @@ const truncated = () => !!el.value && el.value.scrollWidth > el.value.clientWidt
 </template>
 ```
 
-### Packio: truncated product name in a list (phone and admin)
+### Scenario: truncated product name in a list (phone and admin)
 
-Packio shows Base names unchanged and uses an ellipsis plus the full name as a hint (source: packio:CLAUDE.md).
+Show truncated labels cleanly with an ellipsis plus the full text in the tooltip.
 
 ```vue
 <script setup lang="ts">

@@ -7,7 +7,7 @@ import { describe, expect, it, beforeAll, afterAll } from 'vitest'
 import MiniSearch from 'minisearch'
 import {
   build, defaultPaths, diffFiles, writeFiles, parseRef, expandRef, extractTextRefs, splitFrontmatter, parseContentFile,
-  valueKind, headingKey, sha256, TOOL_ROOT, PROJECT_ROOT, readJson, uniqSorted,
+  valueKind, headingKey, sha256, TOOL_ROOT, readJson, uniqSorted,
 } from '../../scripts/build-index.mjs'
 
 const paths = defaultPaths()
@@ -43,7 +43,6 @@ describe('determinizm', () => {
 
   it('data/ nie zawiera znaczników budowania, ścieżek bezwzględnych ani znaków CR', () => {
     for (const [name, text] of result.files) {
-      expect(text.includes(PROJECT_ROOT), `${name}: ścieżka projektu`).toBe(false)
       expect(text.includes(TOOL_ROOT), `${name}: ścieżka narzędzia`).toBe(false)
       expect(text.includes('\r'), `${name}: CR`).toBe(false)
       expect(text.endsWith('}\n'), `${name}: kończy się nową linią`).toBe(true)
@@ -240,7 +239,7 @@ describe('Material Web jako rodzaj "spec"', () => {
 })
 
 describe('odnośniki do źródeł', () => {
-  it('parseRef rozpoznaje wszystkie prefiksy z PLAN.md 4', () => {
+  it('parseRef rozpoznaje wszystkie obsługiwane prefiksy odnośników', () => {
     expect(parseRef('pkg:src/components/MButton.vue:120-134')).toMatchObject({ kind: 'pkg', path: 'src/components/MButton.vue', from: 120, to: 134, max: 134, bad: false })
     expect(parseRef('pkg:dist/api.json')).toMatchObject({ kind: 'pkg', from: null, to: null })
     expect(parseRef('nuxt:dist/runtime/plugin.js:12')).toMatchObject({ kind: 'nuxt', from: 12, to: 12 })
@@ -248,8 +247,6 @@ describe('odnośniki do źródeł', () => {
     expect(parseRef('lib@9a05736:CHANGELOG.md:210')).toMatchObject({ kind: 'lib', sha: '9a05736' })
     expect(parseRef('nuxtrepo@df2bc63:test/basic.test.ts:40')).toMatchObject({ kind: 'nuxtrepo' })
     expect(parseRef('material-web@875a8b6:button/internal/button.ts:21-211')).toMatchObject({ kind: 'material-web', sha: '875a8b6', from: 21, to: 211 })
-    expect(parseRef('packio@f05b3c5:app/app.config.ts:12')).toMatchObject({ kind: 'packio-git' })
-    expect(parseRef('packio:nuxt.config.ts:40')).toMatchObject({ kind: 'packio' })
     expect(parseRef('issue:SrWither/m3ui-vue#1')).toMatchObject({ kind: 'issue', number: 1 })
     expect(parseRef('https://m3.material.io/styles/color/roles')).toMatchObject({ kind: 'url' })
   })

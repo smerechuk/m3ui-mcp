@@ -145,7 +145,7 @@ const rows = Array.from({ length: 60 }, (_, i) => `Wiersz ${i + 1}`)
 </template>
 ```
 
-### Packio: picking screen actions (Nuxt)
+### Scenario: picking screen actions (Nuxt)
 
 ```vue
 <!-- nuxt -->

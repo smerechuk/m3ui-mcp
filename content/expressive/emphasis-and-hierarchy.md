@@ -178,7 +178,7 @@ import { MButton } from '@m3ui-vue/m3ui-vue'
 
 Spacing between groups: use Tailwind `gap-*` or `MStack`; `MSection` for titled groups.
 
-## In Packio
+## Application guide
 
 - **Warehouse phone**: one `filled` `md` (or larger) button at the bottom per step ("Potwierdź", "Następna pozycja"); the
   quantity or location shown in `text-display-small-emphasized`; supporting info in `on-surface-variant`, no extra boxes.

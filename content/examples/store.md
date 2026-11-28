@@ -5,7 +5,7 @@ uses: [MStepper, MTextField, MMaskField, MSelect, MRadioGroup, MSimpleCarousel, 
 components: [MAvatar, MBadge, MButton, MCheckbox, MChip, MIcon, MIconButton, MLightbox, MLoadingIndicator, MMaskField, MNumberField, MRadioGroup, MRating, MResult, MSearchField, MSegmentedButton, MSelect, MSideSheet, MSimpleCarousel, MSlider, MStepper, MSupportingPane, MSwitch, MTextField, MTooltip]
 composables: [useToast]
 patterns: [multi-step-checkout, step-validation, filters-pane-or-sheet, supporting-pane, mask-field, gallery-lightbox, result-screen]
-packioRelevance: high
+relevance: high
 source:
   path: "src/examples/store"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/store"
@@ -39,7 +39,7 @@ A home-goods shop from browsing to checkout: a hero carousel, filters beside the
 - One component that is a side pane or a sheet by window size, instead of two implementations. (source: docs@51b7fdc:src/examples/store/README.md:23-32)
 - A "fill with test data" shortcut for demos; do not carry it into production screens. (source: docs@51b7fdc:src/examples/store/README.md:23-32)
 
-## Relevance for Packio
+## Use cases
 
 High. The wizard with per-step validation is the model for any multi-step flow, and the filter pane that becomes a sheet on phones is the pattern for the order list filters. `MMaskField` fits formatted codes and numbers.
 

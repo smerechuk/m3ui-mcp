@@ -11,9 +11,9 @@ export const VALUE_SECTIONS = ['api', 'summary', 'usage', 'returns', 'lifecycle'
 function header(v: ValueRecord, card: ValueRecord): string {
   const title = v.kind === 'directive' && v.directive ? `# ${v.directive} (${v.name})` : `# ${v.name}`
   const bits = [code(v.entry), v.kind]
-  if (v.kind === 'directive') bits.push(v.globallyRegistered ? 'registered globally by createM3UI()' : `import ${v.name} to use it`)
-  else if (v.nuxt?.autoImport && v.nuxt.name) bits.push(`Nuxt: ${v.nuxt.name}() (auto-import)`)
-  else bits.push('Nuxt: not auto-imported (import it)')
+  if (v.kind === 'directive') bits.push(v.globallyRegistered ? 'registered globally by createM3UI()' : `import { ${v.name} } from '${v.entry}'`)
+  else if (v.nuxt?.autoImport && v.nuxt.name) bits.push(`Vue: ${v.name}() · Nuxt auto-import: ${v.nuxt.name}()`)
+  else bits.push(`import { ${v.name} } from '${v.entry}'`)
   const ssr = v.ssr ?? card.ssr
   if (ssr) bits.push(`SSR: ${ssr}`)
   const lines = [title, bits.join(' · ')]

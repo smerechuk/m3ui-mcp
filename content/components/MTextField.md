@@ -209,7 +209,7 @@ function clearAndFocus() {
 </template>
 ```
 
-### Packio: barcode entry on a phone
+### Scenario: barcode entry on a phone
 
 A scanner types the code and sends Enter; the field keeps focus for the next scan. The component holds no sample data.
 

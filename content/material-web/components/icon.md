@@ -66,7 +66,7 @@ meaning: `<span aria-label>` around a code point, `aria-label` on an `<svg>`
 | Accessible name | `aria-label` by hand; `aria-hidden` default true | `label` prop → `role="img"` |
 | Overflow guard | `overflow: hidden` until the font loads | none in the template (inferred): the ligature text can show before the font loads |
 
-## For Packio
+## Practical notes
 
 Use `MIcon` with a `label` only for icons that carry meaning alone (a status icon with no text); next to text leave it
 decorative. Load the Material Symbols Outlined font before first paint on scanner screens, or icon names appear as text.

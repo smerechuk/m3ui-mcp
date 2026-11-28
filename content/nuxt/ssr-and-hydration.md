@@ -21,7 +21,6 @@ sources:
   - "lib@9a05736:CHANGELOG.md:475"
   - "nuxtrepo@df2bc63:test/basic.test.ts:8-45"
   - "nuxtrepo@df2bc63:test/browser.test.ts:9-30"
-  - "packio:nuxt.config.ts:26"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -80,9 +79,9 @@ These explain odd advice in older issues and tell you the minimum versions to ex
 - `MLightbox` open on load opens once mounted while hydrating, and a choice kept only in a cookie is no longer erased (source: lib@9a05736:CHANGELOG.md:465-466).
 - The module's own tests build fixture apps, check their server-rendered HTML and hydrate one in Chromium, failing on any hydration warning or page error; the browser test is skipped without a Chromium (source: nuxtrepo@df2bc63:test/browser.test.ts:9-30; nuxt:README.md:178-180).
 
-### Comparison with Packio
+### Enabling viewportHints in SSR apps
 
-The sibling project `packio-m3` renders on the server (no `ssr: false`) and sets `viewportHints: true`, so a first visit in Chromium renders the adaptive shell at the exact size. Its work layout reads `widthClass` from `useM3WindowSizeClass()` and switches the navigation to the expanded rail from 840 px up. Its pages sit behind a login, so shared caching of rendered HTML is not a concern there. This repository's own `nuxt.config.ts` does not use the module yet (source: packio:nuxt.config.ts:26).
+With SSR enabled (default in Nuxt) and `viewportHints: true`, a first visit in Chromium renders adaptive layouts (`MNavigationSuite`, `MListDetail`, `MSupportingPane`, `useM3WindowSizeClass()`) at the exact window class without waiting for client hydration. Note that `Critical-CH` / `Vary` headers repeat the first uncached request and split shared CDN caches by viewport headers, so `viewportHints` fits authenticated apps best (source: nuxt:README.md:156-163).
 
 ## Examples
 

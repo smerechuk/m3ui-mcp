@@ -28,7 +28,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 ### When to use
 
 - Custom tappable surfaces (rows, tiles, cards) that need M3 hover / press feedback.
-- Admin table rows or list rows with a hover tint (Packio: see the `interaction-states` foundation).
+- Admin table rows or list rows with a hover tint (see the `interaction-states` foundation).
 
 ### When not to use
 
@@ -136,7 +136,7 @@ const dragging = ref(false)
 </template>
 ```
 
-### Packio: admin list row
+### Scenario: admin list row
 
 ```vue
 <script setup lang="ts">

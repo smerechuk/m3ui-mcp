@@ -169,7 +169,7 @@ pkg:src/directives/vScrollElevation.ts:12-14; pkg:src/directives/vScrollElevatio
 - Custom tappable card: `<div v-ripple v-state-layer v-focus-ring tabindex="0" role="button" class="rounded-md bg-surface-container">`.
 - Text color decides the tint, so keep text on its on-role (see color).
 
-## In Packio
+## Application guide
 
 - **Warehouse phone**: confirm a scan with an immediate color and icon change on the item (an effect), not a ripple; keep
   ripples on buttons only. Use `v-long-press` for secondary actions (e.g. copy a SKU) only next to a visible button.

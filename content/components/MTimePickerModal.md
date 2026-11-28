@@ -163,7 +163,7 @@ const mode = ref<'dial' | 'scroll'>('scroll')
 </template>
 ```
 
-### Packio: setting dispatch cutoff on mobile in Nuxt
+### Scenario: setting dispatch cutoff on mobile in Nuxt
 
 ```vue
 <!-- nuxt -->

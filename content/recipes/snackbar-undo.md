@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MButton, MListItem, MList]
 composables: [useToast]
 guidelines: [accessibility, motion]
-packio: true
 keywords: [snackbar, toast, undo, notification, feedback, action, loading toast, powiadomienie, cofnij, komunikat, potwierdzenie, wyświetl, informacja zwrotna]
 sources:
   - "https://m3.material.io/components/snackbar/overview"

@@ -42,7 +42,7 @@
     "summary": "Fixture color guideline summary.",
     "principles": "### surface-hierarchy\n\nFixture principle.",
     "m3ui": "Fixture in M3UI.",
-    "packio": null,
+    "guide": null,
     "pitfalls": null
    },
    "sources": [
@@ -92,7 +92,7 @@
     "summary": "Fixture springs.",
     "principles": "Fixture.",
     "m3ui": null,
-    "packio": null,
+    "guide": null,
     "pitfalls": null
    },
    "sources": [

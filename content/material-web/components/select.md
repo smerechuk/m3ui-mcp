@@ -95,7 +95,7 @@ combobox pattern. M3UI's `MSelect` is the same visual idea driven by an `options
 | Error | `error`, `error-text` (`role="alert"`) | `error`, `errorLabel`, `hint` |
 | Option height | 48px | list row of the select panel (see `MSelect.vue`) |
 
-## For Packio
+## Practical notes
 
 Use `MSelect` for short fixed lists (printer, packing station) and `mode="modal"` on phones so the list is a full
 dialog with big touch rows. Remember that a select inside a form is not submitted natively: send `v-model` yourself.

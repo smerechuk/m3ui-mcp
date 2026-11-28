@@ -151,7 +151,7 @@ const planned = computed(() => scheduleTasks(tasks.value, { calendar: {} }))
 </template>
 ```
 
-### Packio: stocktake plan in the manager panel
+### Scenario: stocktake plan in the manager panel
 
 The manager arranges zones of a stocktake; the dates are recalculated around days off passed in from settings (no dates or holidays hard-coded).
 

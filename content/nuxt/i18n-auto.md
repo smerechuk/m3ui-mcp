@@ -20,7 +20,6 @@ sources:
   - "nuxtrepo@df2bc63:test/i18n.test.ts:5-18"
   - "nuxtrepo@df2bc63:CHANGELOG.md:55-62"
   - "issue:SrWither/m3ui-vue#1"
-  - "packio:nuxt.config.ts:26"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -62,11 +61,7 @@ A locale object given in `nuxt.config.ts` is serialized with `JSON.stringify` in
 
 ### Polish
 
-No preset exists, and `'auto'` cannot produce Polish because it only knows the bundled presets (inferred from source: nuxt:dist/runtime/plugin.js:35-39). A Polish app therefore passes its own object. The complete list of keys, with English values and the components that use them, is available from this server's `get_locale_keys` tool; the recipe `polish-locale` shows the pattern.
-
-### Comparison with Packio
-
-The sibling project `packio-m3` passes its own object, `locale: m3uiPl`, defined in `app/locale/m3uiPl.ts`. The file sets `lang: 'pl'` and translates only about 70 of the library's 545 keys, those of the components Packio uses; the rest falls back to English. Its comment says a new component with built-in text needs its keys added there. The file imports nothing from the library so that `nuxt.config.ts` can read it before the app is built. This repository's `nuxt.config.ts` does not use the module yet (source: packio:nuxt.config.ts:26).
+No preset exists, and `'auto'` cannot produce Polish because it only knows the bundled presets (inferred from source: nuxt:dist/runtime/plugin.js:35-39). A Polish app therefore passes its own object (`Partial<M3Locale>`, containing only the keys needed; untouched keys fall back to English). If keeping the file importable from `nuxt.config.ts`, avoid importing from `@m3ui-vue/m3ui-vue` in that locale file so it loads before the app builds. The complete list of keys is available from `get_locale_keys` and the `polish-locale` recipe.
 
 ## Examples
 

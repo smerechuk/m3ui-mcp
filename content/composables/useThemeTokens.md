@@ -136,7 +136,7 @@ const colors = useM3ThemeTokens(['primary', 'tertiary'] as const)
 </template>
 ```
 
-### Packio: report chart colours on the manager panel
+### Scenario: report chart colours on the manager panel
 
 ```vue
 <script setup lang="ts">

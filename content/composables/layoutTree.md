@@ -153,7 +153,7 @@ const at = layoutTree(
 </template>
 ```
 
-### Packio: storage zones as a tree for the manager
+### Scenario: storage zones as a tree for the manager
 
 ```vue
 <script setup lang="ts">

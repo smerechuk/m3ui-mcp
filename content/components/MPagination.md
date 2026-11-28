@@ -139,7 +139,7 @@ watch([query, page, perPage], load, { immediate: true })
 </template>
 ```
 
-### Packio: Polish texts for the admin table footer
+### Scenario: Polish texts for the admin table footer
 
 The library does not ship Polish. Provide the five keys once, in the Nuxt config (the module option `locale` accepts your own strings).
 

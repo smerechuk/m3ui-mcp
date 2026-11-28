@@ -1,9 +1,8 @@
 import { z } from 'zod'
 import { callString, code, commonShape, firstSentence, formatOf, jsonList, limitMarkdown, limitOf, text } from '../format.ts'
-import { defineTool } from '../tool.ts'
+import { MAIN_ENTRY, defineTool } from '../tool.ts'
 import type { ValueRecord } from '../types.ts'
 
-const MAIN_ENTRY = '@m3ui-vue/m3ui-vue'
 const KIND_ORDER = ['composable', 'function', 'constant', 'directive']
 
 export default defineTool({

@@ -63,7 +63,7 @@ Give the leading button a text label and the trailing one `aria-label="More opti
 | Selected arrow | automatic from popover `toggle` | follows `open` |
 | Status | labs | stable |
 
-## For Packio
+## Practical notes
 
 `MSplitButton` fits "Spakuj" + alternatives ("Spakuj i drukuj"). Pass the main action as `@click` and the others in
 `items`; the toggle already announces a menu to screen readers.

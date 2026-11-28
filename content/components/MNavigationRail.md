@@ -180,7 +180,7 @@ const items = [
 </template>
 ```
 
-### Packio: admin layout, rail on wide windows (Nuxt)
+### Scenario: admin layout, rail on wide windows (Nuxt)
 
 ```vue
 <!-- nuxt -->

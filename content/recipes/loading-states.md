@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MLoadingIndicator, MSkeleton, MProgressBar, MCircleProgressBar, MLoadingOverlay, MPullToRefresh, MPageProgress, MButton, MList, MListItem]
 composables: [usePageProgress]
 guidelines: [motion, accessibility, expressive-components]
-packio: true
 keywords: [loading, spinner, skeleton, progress bar, loading indicator, pull to refresh, overlay, determinate, indeterminate, ładowanie, wskaźnik, szkielet, pasek postępu, odświeżanie, nakładka, trwa zapis]
 sources:
   - "https://m3.material.io/components/progress-indicators/overview"

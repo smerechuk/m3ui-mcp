@@ -144,7 +144,7 @@ const lines = Array.from({ length: 30 }, (_, i) => ({ id: i, name: `Pozycja ${i 
 </template>
 ```
 
-### Packio: scan result on the picker's phone
+### Scenario: scan result on the picker's phone
 
 ```vue
 <script setup lang="ts">

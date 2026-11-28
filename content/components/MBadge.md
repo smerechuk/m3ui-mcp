@@ -127,7 +127,7 @@ const label = computed(() => (unread.value > 0 ? `Konto, ${unread.value} nowych`
 </template>
 ```
 
-### Packio: pending issues on the manager's toolbar (Nuxt)
+### Scenario: pending issues on the manager's toolbar (Nuxt)
 
 ```vue
 <!-- nuxt -->

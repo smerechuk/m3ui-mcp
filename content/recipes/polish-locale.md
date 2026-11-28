@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MDataTable, MPagination, MBottomSheet, MDatePicker, MSnackbar, MConfirmDialog]
 composables: [useLocale, defaultLocale]
 guidelines: [i18n, accessibility]
-packio: true
 keywords: [polish, locale, i18n, translation, m3locale, pl, plural, language, lang, aria labels, polski, lokalizacja, tłumaczenie, liczba mnoga, język, teksty komponentów, odmiana, napisy]
 sources:
   - "https://m3.material.io/foundations/layout/bidirectionality-rtl"

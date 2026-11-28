@@ -5,7 +5,7 @@ uses: [MShortNavigationBar, MSeekBar, MSlider, MDragDropList, MBottomSheet, MCon
 components: [MBottomSheet, MButton, MChip, MContextMenu, MDialog, MDragDropList, MEmptyState, MIcon, MIconButton, MList, MListItem, MMenu, MMenuDivider, MMenuItem, MOverlay, MSearchField, MSeekBar, MShortNavigationBar, MSlider, MTextField, MTooltip]
 composables: [useTheme, useToast, useWindowSizeClass]
 patterns: [adaptive-shell, mini-player, bottom-sheet-queue, drag-reorder, context-menu, seek-bar]
-packioRelevance: low
+relevance: low
 source:
   path: "src/examples/music"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/music"
@@ -38,7 +38,7 @@ A music streaming app whose songs actually play, generated live with the Web Aud
 - Show the same content as a column on wide windows and as a bottom sheet on phones. (source: docs@51b7fdc:src/examples/music/README.md:33-48)
 - A global shortcut that ignores events coming from text fields and controls. (source: docs@51b7fdc:src/examples/music/README.md:33-48)
 
-## Relevance for Packio
+## Use cases
 
 Low. `MDragDropList` is the relevant part, for example for ordering a pick route or priorities, and the queue-as-bottom-sheet is a phone pattern for a "next items" list.
 

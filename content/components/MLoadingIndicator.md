@@ -145,7 +145,7 @@ watch(
 </template>
 ```
 
-### Packio: first load of the picking screen (phone)
+### Scenario: first load of the picking screen (phone)
 
 ```vue
 <!-- nuxt -->

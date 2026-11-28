@@ -1,19 +1,19 @@
-// Usage (from the project root): node tools/m3ui-mcp/content/material-web/gen-tokens.mjs [sha]
-// Generates tools/m3ui-mcp/content/material-web/tokens.json from the Material Web clone (tokens/versions/latest/sass
+// Usage (from the repo root): node content/material-web/gen-tokens.mjs [sha]
+// Generates content/material-web/tokens.json from the Material Web clone (tokens/versions/latest/sass
 // and v0_192) and the installed M3UI theme (src/styles/theme.css, palettes-contrast.css, src/composables/motion.ts).
 // Deterministic: sorted keys, no timestamps except the ones passed in.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// This file lives in tools/m3ui-mcp/content/material-web/; the project root is four levels up
+// This file lives in content/material-web/; the repo root is two levels up
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(HERE, '../../../..');
-const MW = path.join(ROOT, 'tools/m3ui-mcp/.cache/material-web');
+const ROOT = path.resolve(HERE, '../..');
+const MW = path.join(ROOT, '.cache/material-web');
 const LATEST = path.join(MW, 'tokens/versions/latest/sass');
 const V0 = path.join(MW, 'tokens/versions/v0_192');
 const M3UI = path.join(ROOT, 'node_modules/@m3ui-vue/m3ui-vue');
-const OUT = path.join(ROOT, 'tools/m3ui-mcp/content/material-web/tokens.json');
+const OUT = path.join(ROOT, 'content/material-web/tokens.json');
 // The pinned commit (SOURCE.md); pass another SHA as the first argument after a refresh
 const SHA = process.argv[2] ?? '875a8b6b8827de2efdd51fc0c387c90b9954404a';
 const SHA7 = SHA.slice(0, 7);

@@ -1,4 +1,4 @@
-// Słownik kategorii komponentów (PLAN.md §5): kolejność jak w menu dokumentacji m3ui.dev.
+// Słownik kategorii komponentów: kolejność jak w menu dokumentacji m3ui.dev.
 export const CATEGORIES: { id: string; label: string; labelPl: string }[] = [
   { id: 'buttons', label: 'Buttons', labelPl: 'Przyciski' },
   { id: 'inputs', label: 'Inputs', labelPl: 'Pola i kontrolki' },

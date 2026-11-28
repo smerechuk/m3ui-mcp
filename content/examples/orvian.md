@@ -5,7 +5,7 @@ uses: [MMap, MMapLayers, MMapBaseLayers, MMapIdentify, MMapHover, MMapMeasure, M
 components: [MFab, MIcon, MIconButton, MMap, MMapBaseLayers, MMapFeatureInfo, MMapHover, MMapIdentify, MMapLayers, MMapMeasure, MMapSearch, MTooltip, MTopAppBar, MWindow]
 composables: [orvianAdapter, useTheme]
 patterns: [map-viewer, layer-manager, identify-on-click, hover-summary, measure-tool, floating-windows]
-packioRelevance: low
+relevance: low
 source:
   path: "src/examples/orvian"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/orvian"
@@ -37,7 +37,7 @@ A public map viewer for the styles of an MVT Server, built on `MMap` and the map
 - Open secondary map tools from FABs into floating windows instead of keeping a permanent side panel on small screens. (source: docs@51b7fdc:src/examples/orvian/README.md:10-25)
 - Feed a family of map components from one adapter so layers, legends, identify and hover share the same metadata. (source: docs@51b7fdc:src/examples/orvian/README.md:1-25)
 
-## Relevance for Packio
+## Use cases
 
 Low. Packio does not draw maps. The map entry point needs the optional `maplibre-gl` peer, and the Nuxt module's `mapWorker` option matters only when it is installed.
 

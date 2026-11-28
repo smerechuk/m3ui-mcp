@@ -7,9 +7,9 @@ export default defineTool({
   name: 'get_composable',
   title: 'Get M3UI composable or function',
   description:
-    'Card of one M3UI composable, function or constant from api.json `values` (e.g. useTheme, useToast, useWindowSizeClass, generateScheme, formatPhone): generated signature plus curated returns, lifecycle/SSR, behavior, examples and pitfalls, and its Nuxt auto-import name (useTheme → useM3Theme). Accepts the Nuxt name too. For directives use get_directive.',
+    'Card of one M3UI composable, function or constant from api.json `values` (e.g. useTheme, useToast, useWindowSizeClass, generateScheme, formatPhone): generated signature, entry point, plus curated returns, lifecycle/SSR, behavior, examples and pitfalls (and its optional Nuxt auto-import alias such as useM3Theme). For directives use get_directive.',
   shape: {
-    name: z.string().min(1).describe('Name, e.g. "useToast" or the Nuxt name "useM3Toast".'),
+    name: z.string().min(1).describe('Name, e.g. "useToast" (also accepts Nuxt alias "useM3Toast").'),
     sections: z.array(z.enum(VALUE_SECTIONS)).optional().describe('Sections to return (default all; "api" = signature).'),
     ...commonShape,
   },

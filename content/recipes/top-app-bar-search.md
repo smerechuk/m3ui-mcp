@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MAppBarWithSearch, MTopAppBar, MList, MListItem, MIconButton, MMenu, MMenuItem, MEmptyState]
 composables: [useDebounce]
 guidelines: [layout-adaptive, accessibility, motion]
-packio: true
 keywords: [top app bar, search bar, app bar with search, search, scroll behavior, title bar, header, pasek górny, wyszukiwanie, pasek wyszukiwania, nagłówek, przewijanie, szukaj produktu]
 sources:
   - "https://m3.material.io/components/app-bars/overview"

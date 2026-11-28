@@ -126,7 +126,7 @@ const { data: report, status } = await useFetch<{ title: string }>('/api/report'
 </template>
 ```
 
-### Packio: order row while the sync is running
+### Scenario: order row while the sync is running
 
 ```vue
 <script setup lang="ts">

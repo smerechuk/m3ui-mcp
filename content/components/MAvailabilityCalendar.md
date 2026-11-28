@@ -167,7 +167,7 @@ function onConfirm(payload: { start: string; end: string; nights: number; total:
 </template>
 ```
 
-### Packio: seasonal dock or equipment reservation in Nuxt
+### Scenario: seasonal dock or equipment reservation in Nuxt
 
 ```vue
 <!-- nuxt -->

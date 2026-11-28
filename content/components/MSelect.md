@@ -201,7 +201,7 @@ const options = computed(() => props.warehouses.map((w) => ({ label: w.name, val
 </template>
 ```
 
-### Packio: status filter on the phone
+### Scenario: status filter on the phone
 
 ```vue
 <!-- nuxt -->

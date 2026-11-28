@@ -121,7 +121,7 @@ const { isMobile } = useM3Device()
 
 `ClientOnly` avoids rendering a branch that is `false` on the server and flips after mount (inferred from source: pkg:src/composables/useDevice.ts:12-19).
 
-### Packio: a hint only on narrow windows
+### Scenario: a hint only on narrow windows
 
 ```vue
 <script setup lang="ts">

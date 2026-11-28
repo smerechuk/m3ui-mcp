@@ -111,7 +111,7 @@ export async function contrastReport(seed: string) {
 }
 ```
 
-### Packio: company brand scheme as CSS, generated on the server
+### Scenario: company brand scheme as CSS, generated on the server
 
 Generate the CSS once when the company brand colour changes, store it, and serve it as a `<style>`. `schemeToCss` output is what the library itself injects for a seed palette (source: pkg:src/composables/useColorPalette.ts:192-197).
 

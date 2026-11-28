@@ -6,7 +6,7 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { describe, expect, it, beforeAll, afterAll } from 'vitest'
 import { defaultPaths, TOOL_ROOT } from '../../scripts/build-index.mjs'
-import { runCheck, readBatches, splitUnion, unionLiterals, anchorsOf } from '../../scripts/check-coverage.mjs'
+import { runCheck, splitUnion, unionLiterals, anchorsOf } from '../../scripts/check-coverage.mjs'
 
 const paths = defaultPaths()
 const hasCache = fs.existsSync(path.join(paths.cache, 'm3ui-vue-docs', 'src', 'pages'))
@@ -190,15 +190,5 @@ describe('check-coverage: funkcje pomocnicze', () => {
 
   it('anchorsOf: kotwice w stylu GitHuba', () => {
     expect([...anchorsOf('# Gaps\n\n## No window insets\n\n<a id="custom"></a>')].sort()).toEqual(['custom', 'gaps', 'no-window-insets'])
-  })
-
-  it('readBatches czyta partie z PLAN.md (sekcje 10 i 11)', () => {
-    const batches = readBatches(paths.plan)
-    expect(batches.get('c10-buttons')).toContain('MButton')
-    expect(batches.get('c10-buttons')).toHaveLength(10)
-    expect(batches.get('v01-theme-color-adaptive')).toContain('useTheme')
-    expect(batches.get('d01-directives')).toContain('vRipple')
-    const comps = [...batches].filter(([id]) => id.startsWith('c')).reduce((n, [, l]) => n + l.length, 0)
-    expect(comps).toBe(213)
   })
 })

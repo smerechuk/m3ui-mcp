@@ -165,7 +165,7 @@ const selected = ref<string>(plans[0].id)
 </template>
 ```
 
-### Packio: carrier choice, Nuxt
+### Scenario: carrier choice, Nuxt
 
 ```vue
 <!-- nuxt -->
@@ -203,6 +203,6 @@ const carrierId = defineModel<string | null>({ default: null })
 ## Demo
 
 - No demo page of its own: the docs repo has only the `MRadioGroup` page file (it shows `MRadioGroup` alone), while upstream's `llms.txt` generator lists `MRadio` as a separate entry hosted by the
-  group page (see PLAN.md conflicts). m3ui.dev: https://m3ui.dev/components/inputs/mradio.md (the group demo: https://m3ui.dev/components/inputs/mradiogroup), GitHub:
+  group page. m3ui.dev: https://m3ui.dev/components/inputs/mradio.md (the group demo: https://m3ui.dev/components/inputs/mradiogroup), GitHub:
   https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MRadioGroup.vue
 - Used by example apps (through `MRadioGroup`): forge, store.

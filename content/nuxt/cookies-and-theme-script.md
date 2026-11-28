@@ -18,7 +18,6 @@ sources:
   - "lib@9a05736:CHANGELOG.md:456-466"
   - "nuxtrepo@df2bc63:test/prefix.test.ts:5-31"
   - "nuxtrepo@df2bc63:CHANGELOG.md:32-40"
-  - "packio:nuxt.config.ts:11"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -64,10 +63,6 @@ The module hands it only `palette`, `contrast`, `persistPalette` and `storagePre
 
 Storage access in the script is wrapped in try/catch, so blocked site data does not break the page (source: pkg:src/composables/themeInitScript.ts:36-40).
 
-### Comparison with Packio
-
-The sibling project `packio-m3` uses `storagePrefix: 'packio'`, so its cookies are `packio-m3-theme`, `packio-m3-palette`, `packio-m3-contrast` and `packio-m3-viewport`. Its `nuxt.config.ts` explains that this is a deliberate exception to the project rule "persist only through `usePersistentState`": the server reads these values before the first paint and browser storage is invisible to it (read from that project's working tree on 2026-11-26). The content security policy in this repository's `nuxt.config.ts` allows inline scripts (`script-src 'self' 'unsafe-inline' …`, report-only), which the theme script relies on (source: packio:nuxt.config.ts:11).
-
 ## Examples
 
 ### Turning the pieces on or off
@@ -101,7 +96,7 @@ The cookie name in this example uses the example's prefix (inferred from source:
 
 ## Pitfalls
 
-- With a strict content security policy the inline script needs a nonce or a hash: the module adds none (inferred from source: nuxt:dist/runtime/plugin.js:41-49). Today's policy in this repository allows `'unsafe-inline'`.
+- With a strict content security policy the inline script needs a nonce, a hash, or `themeScript: false` (inferred from source: nuxt:dist/runtime/plugin.js:41-49).
 - Changing `storagePrefix` later resets every user's theme, palette and contrast, because the old keys are no longer read (inferred from source: pkg:src/composables/_storageKeys.ts:17-19).
 - Two apps on the same origin without a prefix share cookies and `localStorage`, and the server of one reads the other's choice (source: nuxt:dist/module.d.mts:22-30; nuxtrepo@df2bc63:test/prefix.test.ts:12-16).
 - The viewport cookie changes on every resize, so a cache keyed on cookies would fragment; keep it out of any cache key (inferred from source: pkg:src/composables/_ssrState.ts:52-65).

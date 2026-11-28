@@ -151,7 +151,7 @@ function next() {
 </template>
 ```
 
-### Packio: a short setup flow in the admin panel
+### Scenario: a short setup flow in the admin panel
 
 ```vue
 <!-- nuxt -->

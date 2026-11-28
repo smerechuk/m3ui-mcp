@@ -88,6 +88,6 @@ locale `sliderRangeStart`/`sliderRangeEnd`) (source: pkg:src/components/MSlider.
 The size-table mismatch is recorded as a source disagreement: Material Web latest tokens (design system 34.0.21) and
 M3UI's per-size table give different track and thumb dimensions for sm, md and lg.
 
-## For Packio
+## Practical notes
 
 Sliders are rare in a warehouse flow; quantities should be typed or stepped (`MNumberField`), not dragged.

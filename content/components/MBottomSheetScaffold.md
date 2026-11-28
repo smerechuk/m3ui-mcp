@@ -150,7 +150,7 @@ const state = ref<'hidden' | 'partial' | 'expanded'>('hidden')
 </template>
 ```
 
-### Packio: basket peeking under the scanner
+### Scenario: basket peeking under the scanner
 
 ```vue
 <script setup lang="ts">

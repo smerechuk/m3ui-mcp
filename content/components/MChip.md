@@ -151,7 +151,7 @@ function remove(name: string) {
 </template>
 ```
 
-### Packio: Base status as a chip in a row (Nuxt)
+### Scenario: Base status as a chip in a row (Nuxt)
 
 ```vue
 <!-- nuxt -->

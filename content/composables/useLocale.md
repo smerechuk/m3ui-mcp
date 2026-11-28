@@ -127,7 +127,7 @@ const locale = useM3Locale()
 </template>
 ```
 
-### Packio: a Polish locale for the whole app
+### Scenario: a Polish locale for the whole app
 
 The strings your own screens need beside the library's labels live in the same object, so keep one `pl` object and pass it to the module (see also the `polish-locale` recipe).
 

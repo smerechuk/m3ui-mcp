@@ -67,7 +67,7 @@ A card is a plain container with no role. If the whole card is a control, make i
 | Corner radius | 12dp (`corner-medium`) | 12dp (`rounded-md`, pkg:src/components/MCard.vue:133) |
 | Status | labs, experimental | stable |
 
-## For Packio
+## Practical notes
 
 Order cards on the list screen: `MCard variant="outlined" clickable` gives a real keyboard target. Do not put another
 interactive control (button, switch) inside a clickable card without checking event bubbling.

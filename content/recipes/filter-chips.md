@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MChip, MSearchBar, MButton, MList, MListItem, MEmptyState]
 composables: []
 guidelines: [interaction-states, accessibility, layout-adaptive]
-packio: true
 keywords: [filter, chips, filter chip, toggle, search, tag filter, reset filters, filtry, chipy, wyszukiwanie, status, etykiety]
 sources:
   - "https://m3.material.io/components/chips/overview"

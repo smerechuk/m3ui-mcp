@@ -13,7 +13,7 @@ import {
   text,
   truncationFooter,
 } from '../format.ts'
-import { defineTool, findComponent, sectionBody, sectionTitle, suggestComponents } from '../tool.ts'
+import { MAIN_ENTRY, defineTool, findComponent, sectionBody, sectionTitle, suggestComponents } from '../tool.ts'
 import type { ComponentRecord } from '../types.ts'
 
 export const COMPONENT_SECTIONS = [
@@ -40,7 +40,7 @@ export function componentHeader(c: ComponentRecord): string {
   if (c.m3) bits.push(`M3: ${c.m3.component}${c.m3.expressive ? ' (expressive)' : ''}`)
   else bits.push('M3: none')
   if (c.ssr) bits.push(`SSR: ${c.ssr}`)
-  if (c.nuxt?.autoImport && c.nuxt.name) bits.push(`Nuxt: <${c.nuxt.name}>`)
+  if (c.nuxt?.autoImport && c.nuxt.name) bits.push(`Nuxt auto-import: <${c.nuxt.name}>`)
   const lines = [`# ${c.name}`, bits.join(' · '), '', c.description]
   const extra: string[] = []
   if (c.peerDependencies?.length) extra.push(`Peer deps: ${c.peerDependencies.join(', ')}`)

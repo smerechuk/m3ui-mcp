@@ -188,7 +188,7 @@ const selected = defineModel<string[]>({ default: () => [] })
 </template>
 ```
 
-### Packio: assign several locations to a product
+### Scenario: assign several locations to a product
 
 ```vue
 <!-- nuxt -->

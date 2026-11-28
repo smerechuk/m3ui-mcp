@@ -170,7 +170,7 @@ import { MProgressBar } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Packio: progress of a picking list on the phone
+### Scenario: progress of a picking list on the phone
 
 ```vue
 <!-- nuxt -->

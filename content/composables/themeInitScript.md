@@ -106,7 +106,7 @@ export const headScript = `<script>${script}</script>`
 
 `persistPalette: false` makes the given palette win over whatever is stored. The `'brand'` id must exist as a `customPalettes` entry in `createM3UI`; the script only sets `data-palette` and cannot generate CSS (source: pkg:src/composables/themeInitScript.ts:45-47).
 
-### Packio: one config for the worker app and the manager panel
+### Scenario: one config for the worker app and the manager panel
 
 Both interfaces run from one codebase, so the Nuxt module config is where the options live; the inlined script follows it automatically (source: nuxt:dist/runtime/plugin.js:41-49).
 

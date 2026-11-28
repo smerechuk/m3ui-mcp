@@ -16,7 +16,6 @@ sources:
   - "nuxt:dist/module.mjs"
   - "lib@9a05736:CHANGELOG.md"
   - "docs@51b7fdc:src/pages/components/data-display/MEmojiSelector.vue"
-  - "packio:CLAUDE.md"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -115,9 +114,9 @@ const category = computed(() => index.get(props.emoji) ?? null)
 </template>
 ```
 
-### Packio
+### Scenario: practical usage
 
-`MEmojiSelector` keeps "recently used" emoji and the skin tone in the browser's `localStorage` by default (`recent` and `skinTones` props). Packio's rule is that device state goes through `usePersistentState`; if an emoji picker is ever used on a screen, set `:recent="false"` and `:skin-tones="false"` or accept this library exception explicitly (source: pkg:src/components/MEmojiSelector.vue:90-106; packio:CLAUDE.md).
+`MEmojiSelector` keeps "recently used" emoji and skin tone in browser `localStorage` by default (`recent` and `skinTones` props). If your app forbids unmanaged `localStorage`, disable them with `:recent="false"` and `:skin-tones="false"` (source: pkg:src/components/MEmojiSelector.vue:90-106).
 
 ## Pitfalls
 

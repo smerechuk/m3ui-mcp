@@ -72,7 +72,7 @@ rather than tabs; treat the tablist role as a workaround of the labs version.
 | Active label colour | `on-surface` | `text-secondary` (a differing colour for the active label) |
 | Status | labs | stable |
 
-## For Packio
+## Practical notes
 
 For the warehouse's main sections on phones use `MNavigationBar`; add `aria-label="Główna nawigacja"` on the `nav` via
 attrs (they land on the root `nav`) and, if possible, mirror the active item in the page title since `aria-current` is

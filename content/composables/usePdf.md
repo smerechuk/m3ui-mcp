@@ -151,7 +151,7 @@ async function run(query: string) {
 </template>
 ```
 
-### Packio: preview of a document PDF in the admin panel
+### Scenario: preview of a document PDF in the admin panel
 
 A manager previews a PDF that your own API serves. The viewer is the ready component, which uses `usePdf` inside; its `loaded` event carries the pdf.js document, so the heading gets the page count without loading the file a second time.
 

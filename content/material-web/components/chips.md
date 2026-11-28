@@ -76,7 +76,7 @@ slot `avatar` (source: pkg:dist/api.json). For entering several values in a fiel
 | Non-interactive chip | — (all chips are interactive) | without `clickable`/`type` the chip renders as a plain `<span>` (api.json description of `clickable`) |
 | Expressive | gb: elevated/filled/outlined/tonal, toggle, link | `MChip` morphs shape when selected (api.json: `selected` description) |
 
-## For Packio
+## Practical notes
 
 Status filters in the manager's order list map to filter chips. Group them in a container with
 `role="group"` and an `aria-label` (M3UI does not do it for you), and give removable chips distinct names if they

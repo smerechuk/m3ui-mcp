@@ -5,7 +5,7 @@ uses: [MGantt, MGanttControls, criticalPath, toMsProjectXml, MSideSheet, MDatePi
 components: [MAvatar, MButton, MChip, MDatePicker, MGantt, MGanttControls, MIcon, MIconButton, MMenu, MMenuDivider, MMenuItem, MProgressBar, MSelect, MSideSheet, MSlider, MSwitch, MTextField, MTooltip]
 composables: [criticalPath, parseGanttCsv, parseGanttJson, parseMsProjectXml, rollupSummaries, scheduleTasks, taskSpan, toGanttCsv, toGanttJson, toMsProjectXml, useTheme, useToast, useWindowSizeClass]
 patterns: [gantt-planning, dependencies, critical-path, baselines, import-export-formats, side-sheet-editor]
-packioRelevance: low
+relevance: low
 source:
   path: "src/examples/roadmap"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/roadmap"
@@ -38,7 +38,7 @@ A project planner on `MGantt` with `MGanttControls`: drag bars to move or resize
 - Keep the plan as plain data and let the library compute scheduling, critical path and file formats from helper functions. (source: docs@51b7fdc:src/examples/roadmap/README.md:18-30)
 - Offer import and export in the formats other tools understand. (source: docs@51b7fdc:src/examples/roadmap/README.md:18-30)
 
-## Relevance for Packio
+## Use cases
 
 Low. Packio has no project planning. Mentioned for completeness; if a CSV export were ever wanted it would need an explicit request.
 

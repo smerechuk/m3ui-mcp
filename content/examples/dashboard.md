@@ -5,7 +5,7 @@ uses: [MChart, MDataTable, MStatCard, MNavigationSuite, MDateRangePicker, MComma
 components: [MAvatar, MButton, MChart, MChip, MCommandPalette, MDataTable, MDateRangePicker, MExportButton, MIcon, MIconButton, MKbd, MNavigationSuite, MProgressBar, MSegmentedButton, MStatCard, MTooltip]
 composables: [palettes, useColorPalette, useTheme, useWindowSizeClass]
 patterns: [stat-cards-with-trend, data-table-search-sort-select, adaptive-navigation, command-palette, themed-charts, date-range-filter]
-packioRelevance: high
+relevance: high
 source:
   path: "src/examples/dashboard"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/dashboard"
@@ -39,7 +39,7 @@ Store analytics built only from M3UI parts: key numbers with trends, revenue ove
 - Compare a metric to the previous period of equal length to feed `MStatCard` trends. (source: docs@51b7fdc:src/examples/dashboard/README.md:22-33)
 - Pass theme color roles to charts through the `colors` prop instead of hard-coding colors. (source: docs@51b7fdc:src/examples/dashboard/README.md:22-33)
 
-## Relevance for Packio
+## Use cases
 
 High for the manager interface under `/admin`: stat cards with trends for throughput, a data table with search, sorting and selection for orders and stock, and a date range filter. `MChart` needs optional peer packages that Packio does not install yet. `MExportButton` exports CSV, and Packio has decided not to offer CSV export unless asked, so leave it out.
 

@@ -14,7 +14,6 @@ sources:
   - "pkg:src/plugin.ts:26-98"
   - "pkg:src/composables/themeInitScript.ts:15-54"
   - "nuxtrepo@df2bc63:CHANGELOG.md:8-75"
-  - "packio:nuxt.config.ts:26"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -79,30 +78,6 @@ The remaining options are passed unchanged to `createM3UI()`: `palette`, `persis
 ### Version requirements
 
 Options newer than the module's first release need a matching library: `cookies` 1.0.3, a first-visit device guess 1.2.0, `storagePrefix` 1.2.2, `mapWorker` 1.6.0 (source: nuxtrepo@df2bc63:CHANGELOG.md:8-75). The module 0.5.0 was tested with library 1.6.0 (source: nuxtrepo@df2bc63:CHANGELOG.md:8-14).
-
-### Comparison with Packio
-
-The sibling project `packio-m3` (read from its working tree on 2026-11-26, not part of this repository's git history) loads the module in `nuxt.config.ts` and sets:
-
-```ts
-m3ui: {
-  palette: 'green',
-  locale: m3uiPl,          // own strings from app/locale/m3uiPl.ts
-  storagePrefix: 'packio',
-  viewportHints: true,
-  themeColor: 'surface'
-}
-```
-
-Observations against the defaults above:
-
-- `components`, `composables`, `css`, `cookies`, `themeScript` and `mapWorker` are left on their defaults. `mapWorker` has no effect without `maplibre-gl`.
-- `storagePrefix: 'packio'` makes the cookies `packio-m3-theme`, `packio-m3-palette`, `packio-m3-contrast` and `packio-m3-viewport`.
-- `viewportHints: true` makes a first visit in Chromium render the adaptive layouts at the exact window size, at the cost of one repeated request.
-- There is no `contrast` option, and the stylesheet imports `theme` and `palettes` but not `palettes-contrast`, so medium and high contrast would not restyle the built-in palettes. This matters only if a contrast setting is ever offered to users.
-- `themeColor: 'surface'` replaces a static `theme-color` meta tag (the sibling project's `app.head` no longer sets one).
-
-The same project loads `modules: ['@m3ui-vue/nuxt', …]` and `css: ['~/assets/css/main.css']`. This repository's own `nuxt.config.ts` still loads `@nuxt/ui` and has no `m3ui` key (source: packio:nuxt.config.ts:26).
 
 ## Examples
 

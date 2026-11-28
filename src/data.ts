@@ -23,9 +23,9 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 export const TOOL_ROOT = path.resolve(here, '..')
 
 export interface StoreOptions {
-  /** Katalog z plikami data/*.json. Domyślnie `M3UI_MCP_DATA` albo `<tools/m3ui-mcp>/data`. */
+  /** Katalog z plikami data/*.json. Domyślnie `M3UI_MCP_DATA` albo `<repo>/data`. */
   dataDir?: string
-  /** Katalog kopii roboczych źródeł (tylko get_demo_source). Domyślnie `M3UI_MCP_CACHE` albo `<tools/m3ui-mcp>/.cache`. */
+  /** Katalog kopii roboczych źródeł (tylko get_demo_source). Domyślnie `M3UI_MCP_CACHE` albo `<repo>/.cache`. */
   cacheDir?: string
 }
 
@@ -75,7 +75,7 @@ export class Store {
       throw new DataError(
         file,
         code === 'ENOENT'
-          ? `Missing data file ${file} in ${this.dataDir}. Run \`npm run build-index\` in tools/m3ui-mcp.`
+          ? `Missing data file ${file} in ${this.dataDir}. Run \`npm run build-index\`.`
           : `Cannot read data file ${file}: ${(error as Error).message}`,
       )
     }

@@ -5,7 +5,7 @@ uses: [MRichTextEditor, MNavigationDrawer, MPullToRefresh, MMultiAutocomplete, M
 components: [MAvatar, MButton, MCheckbox, MChip, MDatePicker, MDialog, MEmptyState, MFab, MIcon, MIconButton, MKbd, MLightbox, MMenu, MMenuDivider, MMenuItem, MMultiAutocomplete, MNavigationDrawer, MPullToRefresh, MRelativeTime, MRichTextEditor, MSearchField, MSplitButton, MSwipeToDismiss, MTimePicker, MTooltip]
 composables: [useTheme, useToast, useWindowSizeClass]
 patterns: [list-then-conversation, adaptive-drawer, bulk-actions-with-undo, swipe-actions, long-press-select, pull-to-refresh, folders-as-views, keyboard-shortcuts]
-packioRelevance: high
+relevance: high
 source:
   path: "src/examples/mail"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/mail"
@@ -39,7 +39,7 @@ An email client built only from M3UI parts: folders, labels and search, conversa
 - Undo through a toast instead of a confirmation dialog for reversible bulk actions. (source: docs@51b7fdc:src/examples/mail/README.md:26-46)
 - Drafts that save while typing and survive closing the composer. (source: docs@51b7fdc:src/examples/mail/README.md:26-46)
 
-## Relevance for Packio
+## Use cases
 
 High for lists of orders and collections. It combines what a phone picker or a manager needs: a list and a detail that become one pane on a phone, bulk selection with long press, swipe actions, pull to refresh and undo toasts. Swipe to dismiss on warehouse screens needs care against accidental actions with gloves or while carrying items.
 

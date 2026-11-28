@@ -5,7 +5,7 @@ uses: [MTree, MCodeEditor, MMarkdown, MSplitter, MTabs, MTimeline, MTerminal, MJ
 components: [MAvatar, MBreadcrumbs, MButton, MChip, MCodeEditor, MCopyButton, MDialog, MEmptyState, MExpansionPanel, MIcon, MIconButton, MJsonViewer, MMarkdown, MMenu, MMenuItem, MMultiSelect, MRadioGroup, MSearchField, MSegmentedButton, MSkeleton, MSplitButton, MSplitter, MSpotlightSearch, MTabs, MTerminal, MTextField, MTimeline, MTooltip, MTree]
 composables: [useTheme, useToast, useWindowSizeClass]
 patterns: [tree-and-editor, split-panes, timeline, live-log-terminal, split-button, quick-finder]
-packioRelevance: low
+relevance: low
 source:
   path: "src/examples/forge"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/forge"
@@ -38,7 +38,7 @@ A code hosting site that browses the real source of the other examples: a file t
 - A primary action with variants behind a split button (merge strategies, send options). (source: docs@51b7fdc:src/examples/forge/README.md:34-41)
 - A global shortcut that opens a quick finder but stays out of text fields. (source: docs@51b7fdc:src/examples/forge/README.md:34-41)
 
-## Relevance for Packio
+## Use cases
 
 Low. `MSplitButton` and `MSpotlightSearch` are candidates for secondary actions on an order and for a quick jump to an order or location by number; `MTimeline` suits an order or collection history.
 

@@ -8,6 +8,8 @@ import type { SearchEngine } from './search.ts'
 import { closest, normalize, pascal } from './text.ts'
 import type { ComponentRecord, ValueRecord } from './types.ts'
 
+export const MAIN_ENTRY = '@m3ui-vue/m3ui-vue'
+
 export interface Context {
   store: Store
   engine: SearchEngine
@@ -119,7 +121,7 @@ export const SECTION_TITLES: Record<string, string> = {
   principles: 'Principles',
   details: 'Details',
   m3ui: 'In M3UI',
-  packio: 'In Packio',
+  guide: 'Application guide',
   when: 'When',
   components: 'Components',
   guideline: 'M3 guideline',
@@ -128,6 +130,7 @@ export const SECTION_TITLES: Record<string, string> = {
   wide: 'Wide window',
   shows: 'What it shows',
   patterns: 'Patterns worth reusing',
+  useCases: 'Use cases',
   links: 'Links',
 }
 

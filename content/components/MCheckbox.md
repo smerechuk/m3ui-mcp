@@ -199,7 +199,7 @@ const picked = defineModel<boolean>({ default: false })
 </template>
 ```
 
-### Packio: pick list on a phone
+### Scenario: pick list on a phone
 
 Whole-row target; the checkbox is decorative-sized, the row carries the name. The parent passes real rows, the component
 holds no sample data.

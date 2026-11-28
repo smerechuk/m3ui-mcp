@@ -71,7 +71,7 @@ an action need a long enough timeout; WCAG 2.2.1 asks for adjustable time.
 | Action | `action` slot / label | `action: { label, onClick }` |
 | Status | labs | stable |
 
-## For Packio
+## Practical notes
 
 Scan feedback ("Zeskanowano", "Błąd skanu") is exactly what a live region is for: because `MSnackbar` is silent for
 assistive technology, mirror important results in an `aria-live="polite"` element on the scanner screen. Never hide the only

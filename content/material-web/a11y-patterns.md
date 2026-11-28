@@ -157,11 +157,11 @@ not be the only carrier of a name: icon buttons need `aria-label`.
   paragraph (see `components/field.md`).
 - Progress: `role="progressbar"` with `aria-valuemin/max/now` in both (see `components/progress.md`).
 
-## 8. Checklist for Packio screens
+## 8. Screen accessibility checklist
 
 1. Every icon-only control has `aria-label` (M3UI `MIconButton` takes a `label`).
 2. Custom interactive elements: role, `tabindex`, Enter/Space handler, `v-focus-ring`, `v-ripple`, `v-state-layer`.
-3. Dialogs: move and restore focus yourself; keep the scanner input out of the page behind.
+3. Dialogs: move and restore focus yourself; keep background inputs out of tab order while the dialog is open.
 4. Menus and selects: a visible trigger name, `aria-haspopup` / `aria-expanded` on the trigger.
 5. Tabs: wrap panels in `role="tabpanel"` with a label if screen readers matter.
 6. Touch targets 48dp; test 600–1000px windows and keyboard-only use.

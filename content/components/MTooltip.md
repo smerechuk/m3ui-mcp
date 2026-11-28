@@ -146,7 +146,7 @@ import { vTooltip, MIconButton } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Packio: icon button on the manager toolbar
+### Scenario: icon button on the manager toolbar
 
 ```vue
 <!-- nuxt -->

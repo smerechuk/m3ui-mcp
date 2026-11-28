@@ -176,7 +176,7 @@ const detail = useM3ContainerTransform<{ title: string }>()
 </template>
 ```
 
-### Packio: order card to detail
+### Scenario: order card to detail
 
 On the manager's list a card morphs into the order's detail instead of a plain route change; on the phone `fullscreen` keeps the picker in one task. A route per order is still the right choice if the detail needs a URL (back button, sharing): this composable does not touch the history.
 

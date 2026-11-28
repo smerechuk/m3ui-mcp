@@ -141,7 +141,7 @@ const link = ref('https://example.com/share/123')
 </template>
 ```
 
-### Packio: copy an order number
+### Scenario: copy an order number
 
 ```vue
 <!-- nuxt -->

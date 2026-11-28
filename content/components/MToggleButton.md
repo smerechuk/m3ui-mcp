@@ -159,7 +159,7 @@ const active = computed(() => Object.keys(filters).filter((k) => filters[k as ke
 </template>
 ```
 
-### Packio: list filter on the warehouse phone
+### Scenario: list filter on the warehouse phone
 
 ```vue
 <!-- nuxt -->

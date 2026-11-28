@@ -172,7 +172,7 @@ const bad = computed(() => emails.value.filter((e) => !/^\S+@\S+\.\S+$/.test(e))
 </template>
 ```
 
-### Packio: batch of codes from a scanner
+### Scenario: batch of codes from a scanner
 
 ```vue
 <!-- nuxt -->

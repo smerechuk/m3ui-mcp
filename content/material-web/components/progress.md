@@ -80,7 +80,7 @@ describing what is loading; announcements of value changes depend on the screen 
 | Name for assistive tech | `aria-label` on the element | `label` shows text only; add `aria-label` via attrs (the root is a `div`, so check where it lands) |
 | Loading shape | none | `MLoadingIndicator` (`role="status"`) |
 
-## For Packio
+## Practical notes
 
 For synchronisation and scan upload use `MProgressBar` with a real `value`; for "waiting for Base" use the indeterminate
 form. Pair either with a text status line ("Wysyłanie…") because the progressbar name is not set from `label`.

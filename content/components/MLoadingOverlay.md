@@ -135,7 +135,7 @@ async function sync() {
 </template>
 ```
 
-### Packio: first synchronisation of the picker's device
+### Scenario: first synchronisation of the picker's device
 
 ```vue
 <script setup lang="ts">

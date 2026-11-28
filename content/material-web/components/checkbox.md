@@ -60,7 +60,7 @@ need `aria-label` (source: material-web@875a8b6:docs/components/checkbox.md:104-
 | Focus | md-focus-ring 3px | `peer-focus-visible:ring-2 ring-secondary` (2px, pkg:src/components/MCheckbox.vue:92-95) |
 | Colours | `primary` (themeable via tokens) | `color` prop with 4 roles (library extension) |
 
-## For Packio
+## Practical notes
 
 For "select all" in manager tables, set `indeterminate` and also put the state in text (for example "3 of 10
 selected") because the mixed state is not announced. Multi-select of order lines on the phone: prefer the whole row as

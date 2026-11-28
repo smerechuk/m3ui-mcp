@@ -120,7 +120,7 @@ const days = computed(() => workingDays(from.value, to.value))
 </template>
 ```
 
-### Packio: working days left to a shipping deadline
+### Scenario: working days left to a shipping deadline
 
 A helper in a composable; the holidays are an argument, not a constant.
 

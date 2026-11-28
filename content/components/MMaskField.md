@@ -164,7 +164,7 @@ function onDebounced() {
 </template>
 ```
 
-### Packio: phone number of a contact on a tablet
+### Scenario: phone number of a contact on a tablet
 
 ```vue
 <!-- nuxt -->

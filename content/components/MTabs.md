@@ -140,7 +140,7 @@ const tabs = computed(() => sections.map((label, i) => ({ value: label, label, i
 </template>
 ```
 
-### Packio: order panel on a phone, tab kept in the URL
+### Scenario: order panel on a phone, tab kept in the URL
 
 ```vue
 <!-- nuxt -->

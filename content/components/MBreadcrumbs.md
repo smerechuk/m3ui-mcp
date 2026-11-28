@@ -135,7 +135,7 @@ function go(item: { to?: string }) {
 </template>
 ```
 
-### Packio: admin page header
+### Scenario: admin page header
 
 ```vue
 <!-- nuxt -->

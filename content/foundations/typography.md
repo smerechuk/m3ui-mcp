@@ -165,7 +165,6 @@ sources:
   - "pkg:src/components/MText.vue:9-37"
   - "pkg:src/components/MText.vue:39-74"
   - "pkg:README.md:69-86"
-  - "packio:docs/PACKIO_WMS_PRODUCT_SPEC.md:327"
   - "pkg:src/components/MButton.vue"
 verified:
   by: "A3"
@@ -231,17 +230,12 @@ Prefer wrapping; when truncating, keep the full value reachable
 - Button sizes pick their label style per tier: xs/sm `label-large`, md `title-medium`, lg `headline-small`,
   xl `headline-large` (source: pkg:src/components/MButton.vue:139-143).
 
-## In Packio
+## Application guide
 
-- Packio's spec names DM Sans for text and Manrope for headings (source: packio:docs/PACKIO_WMS_PRODUCT_SPEC.md:327).
-  M3UI has one `--font-sans`: set it to DM Sans and apply Manrope only to your own headings with a class of your own
-  in `main.css` (there is no heading font token).
-- **Warehouse phone**: the number the worker acts on (quantity left, `X z Y`) can be `text-display-small-emphasized`;
-  the product name `text-title-medium`; codes (EAN, SKU, location) `text-body-medium` with `font-mono` if they must
-  align. Keep body text at `body-large` for reading at arm's length.
-- **Admin panel**: `text-body-medium` in tables, `text-title-small` for column groups, `text-headline-small` for page
-  titles; emphasized only for unread/urgent rows and the page's primary action label.
-- Base status names must be shown exactly as in Base (CLAUDE.md); with `MText truncate` add `v-tooltip` with the full name.
+- Custom brand & heading fonts: M3UI exposes `--font-sans` (plus `--font-mono`). Set `--font-sans` to your body typeface in CSS and apply a separate heading font with a dedicated utility class where needed.
+- **Mobile / focused workflows**: make the primary metric or active figure `text-display-small-emphasized`, item titles `text-title-medium`, and codes/SKUs/identifiers `text-body-medium font-mono`. Keep body text at `body-large` for comfortable scanning.
+- **Dense dashboards / admin views**: `text-body-medium` in tables, `text-title-small` for column groups, `text-headline-small` for page titles; reserve emphasized styles for unread/urgent items and key totals.
+- Keep canonical identifiers/statuses untruncated where possible; when `MText truncate` is used, pair it with `v-tooltip` showing the full string.
 
 ## Pitfalls
 

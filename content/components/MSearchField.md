@@ -176,7 +176,7 @@ const query = ref('')
 </template>
 ```
 
-### Packio: product filter on the manager screen
+### Scenario: product filter on the manager screen
 
 Live filtering through v-model; the list and its source come from the caller.
 

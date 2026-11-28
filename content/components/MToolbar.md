@@ -157,7 +157,7 @@ const rows = Array.from({ length: 60 }, (_, i) => `Wiersz ${i + 1}`)
 </template>
 ```
 
-### Packio: picking toolbar over the item list (Nuxt)
+### Scenario: picking toolbar over the item list (Nuxt)
 
 ```vue
 <!-- nuxt -->

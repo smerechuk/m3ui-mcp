@@ -255,7 +255,7 @@ const options = [
 
 Options are `{ value, label?, icon?, disabled? }` (source: pkg:src/components/MButtonGroup.vue:2-7).
 
-## In Packio
+## Application guide
 
 - **Warehouse phone**: `MButton size="md"` or `lg` for the main step action; `MToggleButton` for yes/no states; `MFab`
   (extended) for "Skanuj"; `MShortNavigationBar` via `MNavigationSuite`.

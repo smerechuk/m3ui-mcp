@@ -95,7 +95,7 @@ Labs gb has `md-gb-tabs` and `md-gb-tab` on the latest tokens (source: material-
 | Disabled | `disabled` on tab | `tab.disabled`, label at 38% opacity |
 | Focus ring | md-focus-ring | `focus-visible:outline-none` on buttons; no ring class in the template (inferred) |
 
-## For Packio
+## Practical notes
 
 Use `MTabs` for station views (Zbieranie, Pakowanie). Because it does not expose tab roles, wrap the panel region with
 your own `role="tabpanel"` and `aria-label` if screen readers matter, and do not rely on arrow keys on desktop. On

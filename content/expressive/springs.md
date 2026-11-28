@@ -166,7 +166,7 @@ useSpring(
 
 The target must be a function returning an array of numbers; pass a spec from `motionSprings` as the third argument.
 
-## In Packio
+## Application guide
 
 - **Warehouse phone**: use effects springs (instant, no bounce) for scan feedback colors; reserve spatial bounce for
   once-per-task moments. Prefer Standard everywhere in the admin.

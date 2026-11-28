@@ -152,7 +152,7 @@ const { debounced } = useM3Debounce((v: string) => navigateTo({ query: { q: v } 
 </template>
 ```
 
-### Packio: warehouse search box
+### Scenario: warehouse search box
 
 A picker types a location or SKU on a phone; one lookup after the typing pause saves requests against the data layer.
 

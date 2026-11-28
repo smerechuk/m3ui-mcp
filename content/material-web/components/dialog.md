@@ -104,7 +104,7 @@ the dialog is reported.
 | Animations | `quick` to disable | built-in transition; no `quick` |
 | Scroll lock | none (modal dialog blocks interaction) | counted `body` overflow lock |
 
-## For Packio
+## Practical notes
 
 Confirmation dialogs in the warehouse flows ("Zakończyć zbieranie?") should use `MConfirmDialog` with `danger` for
 destructive actions. Because `MDialog` does not trap focus, move focus to the primary control yourself on open

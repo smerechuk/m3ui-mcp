@@ -86,7 +86,7 @@ export function extractExampleBlocks(contentDir = path.join(TOOL_ROOT, 'content'
     }
   }
 
-  // Ewentualne pliki .md bezpośrednio w content/ (np. gaps.md, conflicts.md)
+  // Ewentualne pliki .md bezpośrednio w content/ (np. gaps.md)
   for (const rel of walk(contentDir, (f) => f.endsWith('.md') && !f.includes('/'))) {
     if (seenFiles.has(rel)) continue
     const text = readText(path.join(contentDir, rel))
@@ -287,7 +287,7 @@ declare global {
   function useNuxtApp(): Record<string, any>
   function useHead(input: any): void
   function useSeoMeta(input: any): void
-  // Lokalne composables / helpery Packio i przepisów
+  // Lokalne composables / helpery z przepisów ekranów
   function useConfirm(): {
     pending: import('vue').ShallowRef<{ title: string; message: string; confirmLabel?: string; cancelLabel?: string; danger?: boolean; resolve: (ok: boolean) => void } | null>
     ask: (opts: { title: string; message: string; confirmLabel?: string; cancelLabel?: string; danger?: boolean }) => Promise<boolean>
@@ -311,7 +311,7 @@ ${useDecls}
 `
 }
 
-const PEER_STUBS_DTS = `// Stuby modułów opcjonalnych (peerDependencies) i zasobów Vite nieobecnych w tools/m3ui-mcp
+const PEER_STUBS_DTS = `// Stuby modułów opcjonalnych (peerDependencies) i zasobów Vite nieobecnych w m3ui-mcp
 declare module '*.css' {}
 declare module '*?inline' {
   const src: string

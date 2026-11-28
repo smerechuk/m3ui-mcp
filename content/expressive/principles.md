@@ -169,7 +169,7 @@ Expressive pieces already present: five button sizes and toggle buttons, button 
 loading indicator, wavy progress, 35 shapes, short navigation bar, flexible app bars (see expressive-components); plus
 the emphasized type tokens (see typography).
 
-## In Packio
+## Application guide
 
 - **Warehouse phone**: expression helps here: one large primary action per screen (scan, confirm quantity), large type for
   the number being picked, one clear success moment per completed order. It must never slow the next scan.

@@ -159,7 +159,7 @@ and `sm` is 40px (source: pkg:src/components/MIconButton.vue:108-110).
 - Load fonts once (README options A or B) and add `font-display: swap`; without the font the ligature text
   ("qr_code_scanner") flashes on screen.
 
-## In Packio
+## Application guide
 
 - **Warehouse phone**: icon-only controls (scan, flash, back, clear) use `MIconButton size="md"` (56px) or a larger
   hit area; pair the primary action with text ("Skanuj"), because gloved hands and glare make glyph-only actions risky.

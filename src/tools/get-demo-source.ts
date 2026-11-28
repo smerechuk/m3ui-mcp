@@ -10,7 +10,7 @@ export default defineTool({
   name: 'get_demo_source',
   title: 'Read the upstream demo page source',
   description:
-    'Source of the official demo page for a component, composable or directive, read from the local working copy in tools/m3ui-mcp/.cache (created by `npm run fetch-sources`). The docs repository has no license: read it for reference only, never copy it into the project; write your own code from get_component. When the cache is missing returns the GitHub/m3ui.dev links and how to fetch it. Long pages are paged with `offset`.',
+    'Source of the official demo page for a component, composable or directive, read from the local working copy in .cache/ (created by `npm run fetch-sources`). The docs repository has no license: read it for reference only, never copy it into your project; write your own code from get_component. When the cache is missing returns the GitHub/m3ui.dev links and how to fetch it. Long pages are paged with `offset`.',
   shape: {
     component: z.string().min(1).describe('Component, composable or directive name, e.g. "MDataTable", "useToast", "vRipple".'),
     offset: z.number().int().min(0).optional().describe('Character offset for paging long pages (from the previous response).'),
@@ -36,7 +36,7 @@ export default defineTool({
     const file = path.join(ctx.store.cacheDir, DOCS_REPO, ...page.split('/'))
     if (!fs.existsSync(file)) {
       const links = [github, site].filter(Boolean).join(' · ')
-      const message = `Local copy of ${DOCS_REPO} is missing (${file}). Run \`npm run fetch-sources\` in tools/m3ui-mcp, then call again. Online: ${links || 'https://m3ui.dev'}`
+      const message = `Local copy of ${DOCS_REPO} is missing (${file}). Run \`npm run fetch-sources\` in the m3ui-mcp directory, then call again. Online: ${links || 'https://m3ui.dev'}`
       if (format === 'json') {
         return text(JSON.stringify({ ok: false, error: { code: 'cache_missing', message, suggestions: [] }, links: { github, site, page } }, null, 1), true)
       }

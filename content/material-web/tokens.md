@@ -224,8 +224,8 @@ pkg:src/components/MSwitch.vue:145, pkg:src/components/MRadio.vue:93.
 ## Regenerating `tokens.json`
 
 ```sh
-node tools/m3ui-mcp/content/material-web/gen-tokens.mjs            # pinned SHA from SOURCE.md
-node tools/m3ui-mcp/content/material-web/gen-tokens.mjs <new-sha>  # after refreshing the clone
+node content/material-web/gen-tokens.mjs            # pinned SHA from SOURCE.md
+node content/material-web/gen-tokens.mjs <new-sha>  # after refreshing the clone
 ```
 
 The script reads `.cache/material-web/tokens/versions/{latest,v0_192}` and the installed M3UI

@@ -125,7 +125,7 @@ const total = shapeNames.length
 
 `MShape` is auto-imported in Nuxt (every component is); `shapeNames` is a constant and is not (source: nuxt:dist/module.mjs:59-64).
 
-### Packio: a distinct marker per picking zone
+### Scenario: a distinct marker per picking zone
 
 Different, calm shapes help tell zones apart without colour alone (a colour-blind picker, a dim aisle), as long as the zone name stays in text. Keep the mapping explicit so it does not shift when the list of shapes changes.
 

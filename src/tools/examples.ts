@@ -4,13 +4,13 @@ import { commonShape, formatOf, jsonList, jsonResult, limitMarkdown, limitOf, li
 import { closest } from '../text.ts'
 import { defineTool, findById, sectionBody, sectionTitle } from '../tool.ts'
 
-const EXAMPLE_SECTIONS = ['summary', 'shows', 'patterns', 'packio', 'links'] as const
+const EXAMPLE_SECTIONS = ['summary', 'shows', 'patterns', 'useCases', 'links'] as const
 
 export const listExamples = defineTool({
   name: 'list_examples',
   title: 'List upstream example apps',
   description:
-    'The 22 full example apps from the M3UI docs (chat, dashboard, mail, files, store, shifts, kanban-like roadmap, …): id, title, relevance for a warehouse app (Packio) and the main components they use. Filter by `relevance`.',
+    'The 22 full example apps from the M3UI docs (chat, dashboard, mail, files, store, shifts, kanban-like roadmap, …): id, title, practical relevance for real-world apps, and the main components they use. Filter by `relevance`.',
   shape: {
     relevance: z.enum(['high', 'medium', 'low']).optional(),
     ...commonShape,
@@ -20,15 +20,15 @@ export const listExamples = defineTool({
     const order = { high: 0, medium: 1, low: 2 } as Record<string, number>
     const items = store
       .examples()
-      .filter((e) => !args.relevance || e.packioRelevance === args.relevance)
-      .sort((a, b) => (order[a.packioRelevance] ?? 3) - (order[b.packioRelevance] ?? 3) || (a.id < b.id ? -1 : 1))
+      .filter((e) => !args.relevance || e.relevance === args.relevance)
+      .sort((a, b) => (order[a.relevance] ?? 3) - (order[b.relevance] ?? 3) || (a.id < b.id ? -1 : 1))
     if (format === 'json') {
-      const rows = items.map((e) => ({ id: e.id, title: e.title, packioRelevance: e.packioRelevance, uses: e.uses, patterns: e.patterns, site: e.source?.site ?? null }))
+      const rows = items.map((e) => ({ id: e.id, title: e.title, relevance: e.relevance, uses: e.uses, patterns: e.patterns, site: e.source?.site ?? null }))
       return jsonList('example-list', { relevance: args.relevance ?? null }, 'items', rows, limitOf(args), () => null)
     }
     if (!items.length) return text('No examples.')
     const lines = [`# Example apps (${items.length})`, '']
-    for (const e of items) lines.push(`- **${e.id}** — ${e.title} [Packio: ${e.packioRelevance}]: ${list(e.uses)}${e.patterns?.length ? ` · patterns: ${e.patterns.join(', ')}` : ''}`)
+    for (const e of items) lines.push(`- **${e.id}** — ${e.title} [relevance: ${e.relevance}]: ${list(e.uses)}${e.patterns?.length ? ` · patterns: ${e.patterns.join(', ')}` : ''}`)
     lines.push('', 'Next: get_example({"id":"<id>"})')
     return text(limitMarkdown(lines.join('\n'), limitOf(args), null))
   },
@@ -38,7 +38,7 @@ export const getExample = defineTool({
   name: 'get_example',
   title: 'Get an upstream example app summary',
   description:
-    'Summary of one upstream example app: what it shows, components and composables it uses, patterns worth reusing, relevance for Packio and links (GitHub at the pinned SHA, m3ui.dev). The upstream code has no license: the knowledge base holds only summaries; write your own code from the API.',
+    'Summary of one upstream example app: what it shows, components and composables it uses, patterns worth reusing, use cases and links (GitHub at the pinned SHA, m3ui.dev). The upstream code has no license: the knowledge base holds only summaries; write your own code from the API.',
   shape: {
     id: z.string().min(1),
     ...commonShape,
@@ -55,7 +55,7 @@ export const getExample = defineTool({
     if (format === 'json') return jsonResult('example', e)
     const lines = [
       `# ${e.title} (\`${e.id}\`)`,
-      `Packio relevance: ${e.packioRelevance} · patterns: ${list(e.patterns)}`,
+      `Relevance: ${e.relevance} · patterns: ${list(e.patterns)}`,
       '',
       `Components: ${list(e.components)}`,
       `Composables: ${list(e.composables)}`,

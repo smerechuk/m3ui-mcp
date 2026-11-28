@@ -166,7 +166,7 @@ import { MIconButton } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Packio: torch toggle on the scan screen
+### Scenario: torch toggle on the scan screen
 
 ```vue
 <!-- nuxt -->

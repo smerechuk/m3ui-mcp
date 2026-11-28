@@ -119,7 +119,7 @@ pkg:src/components/MButton.vue:15-71). Toggle buttons: `MToggleButton` (`v-model
 | Outlined outline colour | v0_192 `outline`, latest `outline-variant` | `outline-variant` (pkg:src/components/MButton.vue:178) |
 | Error colour | no `color` attribute (theme `--md-sys-color-primary` per element) | `color="error"` |
 
-## For Packio
+## Practical notes
 
 - Warehouse phone screens: the main action should be `size="md"` (56px) or larger; `sm` (40px) is below the 48px
   M3 touch target that Material Web enforces with its invisible target.

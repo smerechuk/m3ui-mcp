@@ -5,7 +5,7 @@ uses: [MFlow, MFlowHandle, MFlowControls, MAnimatedNumber, MSegmentedButton, MSe
 components: [MAnimatedNumber, MButton, MDivider, MFlow, MFlowControls, MIcon, MIconButton, MNumberField, MProgressBar, MSegmentedButton, MSelect, MSideSheet, MSlider, MTextField, MTooltip]
 composables: [useTheme, useWindowSizeClass]
 patterns: [step-through-visualisation, restyled-default-nodes, locked-canvas, graph-editing]
-packioRelevance: low
+relevance: low
 source:
   path: "src/examples/maxflow"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/maxflow"
@@ -37,7 +37,7 @@ An interactive teaching tool for maximum flow (Edmonds-Karp, Dinic and a wave va
 - Drive a diagram's appearance from derived data by rewriting node and edge properties per step instead of writing custom slots. (source: docs@51b7fdc:src/examples/maxflow/README.md:20-41)
 - Disable editing while an animation runs but keep navigation (pan and zoom) available. (source: docs@51b7fdc:src/examples/maxflow/README.md:20-41)
 
-## Relevance for Packio
+## Use cases
 
 Low. It is a graph teaching tool. The only transferable idea is the recorded-steps model for replaying a process, for example a pick route or a state history.
 

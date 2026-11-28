@@ -13,7 +13,6 @@ sources:
   - "pkg:src/components/MGantt.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "packio:CLAUDE.md"
   - "lib@9a05736:CHANGELOG.md:269"
   - "docs@51b7fdc:src/pages/components/gantt/MGantt.vue"
   - "docs@51b7fdc:src/examples/roadmap/RoadmapExample.vue"
@@ -132,7 +131,7 @@ async function save() {
 - `useGantt().tasks` shows the live preview while a bar is being dragged; save from the array the chart emits through `update:tasks` instead of reading it mid-drag (source: pkg:src/components/MGantt.vue:146; pkg:src/components/MGantt.vue:839).
 - Summaries are saved with the dates you pass; arrays the chart emits are already rolled up, and the chart recomputes them on load anyway (source: pkg:src/components/MGantt.vue:145-146; pkg:src/components/MGantt.vue:155-157).
 - A task that holds a circular reference in `data` makes `JSON.stringify` throw a `TypeError`; the function does not guard against it (inferred from source: pkg:src/composables/ganttFormats.ts:159).
-- Device-local storage in Packio goes through `usePersistentState` with a Zod schema, not through a file or `localStorage`; use this function for the payload only (source: packio:CLAUDE.md).
+- If your app stores device-local state in a validated persistence helper, pass this serialized payload into it rather than writing raw JSON manually.
 
 ## Demo
 

@@ -197,7 +197,7 @@ const sections = [
 </template>
 ```
 
-### Packio: admin sidebar driven by the route
+### Scenario: admin sidebar driven by the route
 
 ```vue
 <!-- nuxt -->

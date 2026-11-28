@@ -64,7 +64,10 @@ describe.each(datasets)('narzędzia na $label', (ds) => {
     expect(miss.text).toContain('MButton')
   })
 
-  it('get_setup: nuxt i vue, temat i błąd tematu', () => {
+  it('get_setup: overview, vue i nuxt, tematy i błąd tematu', () => {
+    const overview = call(getSetup, {}, ctx).text
+    expect(overview).toContain('target: "vue"')
+    expect(overview).toContain('target: "nuxt"')
     const nuxt = call(getSetup, { target: 'nuxt' }, ctx).text
     expect(nuxt).toContain('@m3ui-vue/nuxt')
     expect(nuxt).toContain('@import')
@@ -72,6 +75,8 @@ describe.each(datasets)('narzędzia na $label', (ds) => {
     const vue = call(getSetup, { target: 'vue' }, ctx).text
     expect(vue).toContain('createM3UI')
     expect(vue).toContain('palettes-contrast')
+    expect(call(getSetup, { target: 'vue', topic: 'fonts' }, ctx).text).toContain('material-symbols')
+    expect(call(getSetup, { target: 'vue', topic: 'nope' }, ctx).isError).toBe(true)
     const opt = call(getSetup, { target: 'nuxt', topic: 'cookies' }, ctx)
     expect(opt.isError).toBe(false)
     expect(call(getSetup, { target: 'nuxt', topic: 'zzzz-nie-ma' }, ctx).isError).toBe(true)
@@ -153,14 +158,25 @@ describe('check_template na fixtures', () => {
     expect(codes('<MTextField v-model="a" label="x"><template #nope>i</template></MTextField>')).toContain('warning:unknown-slot')
   })
 
-  it('w trybie vue wymaga importu z właściwego punktu wejścia', () => {
+  it('w trybie vue wymaga importu nazwanego, odrzuca domyślny i alias useM3*', () => {
     const missing = codes(`<script setup lang="ts">\nimport { MCard } from '@m3ui-vue/m3ui-vue'\n</script>\n<template><MButton>x</MButton></template>`)
     expect(missing).toContain('error:missing-import')
+    const defImp = codes(`<script setup lang="ts">\nimport MButton from '@m3ui-vue/m3ui-vue'\n</script>\n<template><MButton>x</MButton></template>`)
+    expect(defImp).toContain('error:invalid-default-import')
+    const nuxtAlias = run(`<script setup lang="ts">\nconst t = useM3Theme()\n</script>\n<template><MButton>x</MButton></template>`, { target: 'vue' })
+    expect(nuxtAlias.issues.map(i => i.code)).toContain('vue-nuxt-composable')
+    expect(nuxtAlias.issues.find(i => i.code === 'vue-nuxt-composable')?.suggestion).toContain('useTheme')
     const wrong = run(`<script setup lang="ts">\nimport { MChart } from '@m3ui-vue/m3ui-vue'\n</script>\n<template><MChart /></template>`)
     expect(wrong.issues.map(i => i.code)).toContain('wrong-entry')
     expect(wrong.issues.find(i => i.code === 'wrong-entry')?.suggestion).toContain('@m3ui-vue/m3ui-vue/chart')
     const ok = codes(`<script setup lang="ts">\nimport { MButton } from '@m3ui-vue/m3ui-vue'\n</script>\n<template><MButton>x</MButton></template>`)
     expect(ok).toEqual([])
+  })
+
+  it('w trybie auto wykrywa vue dla fragmentów bez Nuxt oraz nuxt po useM3* lub <!-- nuxt -->', () => {
+    expect(run('<MButton>x</MButton>').mode).toBe('vue')
+    expect(run('<!-- nuxt -->\n<template><MButton>x</MButton></template>').mode).toBe('nuxt')
+    expect(run(`<script setup lang="ts">\nconst t = useM3Theme()\n</script>\n<template><MButton>x</MButton></template>`).mode).toBe('nuxt')
   })
 
   it('w trybie nuxt importy nie są wymagane, a nazwy composables mają prefiks useM3', () => {

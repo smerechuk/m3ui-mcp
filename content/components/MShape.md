@@ -166,7 +166,7 @@ const options = shapeNames.map((s) => ({ label: s, value: s }))
 </template>
 ```
 
-### Packio: shape behind an icon in an empty state
+### Scenario: shape behind an icon in an empty state
 
 ```vue
 <!-- nuxt -->

@@ -65,7 +65,7 @@ material-web@875a8b6:labs/README.md:3-6).
 | Role | none | `role="group"` |
 | Status | labs | stable |
 
-## For Packio
+## Practical notes
 
 Use `MButtonGroup variant="connected" size="lg"` for mode switches on tablets (Zbieranie / Pakowanie) so the touch
 targets are large; label the group for screen readers through attrs.

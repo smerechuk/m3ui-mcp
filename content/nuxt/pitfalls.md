@@ -2,7 +2,7 @@
 id: pitfalls
 title: "Nuxt module pitfalls"
 titlePl: "Pułapki modułu Nuxt"
-summary: "A checklist of what goes wrong when using M3UI in Nuxt: silent no-op without the library, missing optional peers, empty composable prefix, JSON-only options, theme and contrast CSS, first-visit flashes, versions, CSP and the sibling Packio project's specifics."
+summary: "A checklist of what goes wrong when using M3UI in Nuxt: silent no-op without the library, missing optional peers, empty composable prefix, JSON-only options, theme and contrast CSS, first-visit flashes, versions, CSP and naming collisions."
 keywords: [pitfalls, gotchas, nuxt, troubleshooting, hydration warning, unknown component, contrast, version mismatch, csp, pułapki, rozwiązywanie problemów, nieznany komponent, kontrast, wersje, błędy hydratacji]
 options: [components, composables, cookies, viewportHints, mapWorker, locale]
 sources:
@@ -19,7 +19,6 @@ sources:
   - "pkg:src/plugin.ts:150-162"
   - "nuxtrepo@df2bc63:CHANGELOG.md:8-75"
   - "issue:SrWither/m3ui-vue#1"
-  - "packio:nuxt.config.ts:11"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -67,15 +66,9 @@ The module is small and mostly mechanical, so most problems come from what it qu
 ### Other
 
 - Right-to-left support is undocumented; an upstream question about it is open (source: issue:SrWither/m3ui-vue#1).
-- No Polish preset exists for the built-in text; see `i18n-auto`.
-
-### Packio specifics
-
-- This repository's `nuxt.config.ts` still uses `@nuxt/ui` and has no `m3ui` key; the migration is in the sibling `packio-m3` project (source: packio:nuxt.config.ts:26).
-- The content security policy allows `'unsafe-inline'` scripts today, which the inline theme script needs. Tightening the policy later requires a hash or a nonce for it (source: packio:nuxt.config.ts:11).
-- The library's cookies are an accepted exception to "persist only through `usePersistentState`", because the server reads them before the first paint (see `cookies-and-theme-script`).
-- Contrast: the sibling project sets no `contrast` option and imports only `theme` and `palettes`; a user-facing contrast switch would need `palettes-contrast`.
-- Local component names must not collide with library names (`M` plus capital letters), because local components are registered without a path prefix.
+- No built-in Polish preset exists; pass a `Partial<M3Locale>` object (see `i18n-auto`).
+- With a strict content security policy (`script-src`), the inline theme script (`themeScript: true`) needs `'unsafe-inline'`, a nonce/hash, or disabling (`themeScript: false`) (inferred from source: nuxt:dist/runtime/plugin.js:41-49).
+- Avoid naming local components with `M` + capital letters when Nuxt auto-imports them without a path prefix, so they don't collide with M3UI components (inferred from source: nuxt:dist/module.mjs:55).
 
 ## Examples
 

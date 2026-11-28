@@ -66,7 +66,7 @@ can stay unannounced.
 | Thickness | `--md-divider-thickness` (1px) | 1px |
 | Direction | logical (RTL aware) | `ml-16` is physical left (not RTL aware, inferred from class) |
 
-## For Packio
+## Practical notes
 
 Between order rows prefer `MList` `dividers` over hand-placed dividers. A decorative `MDivider` is announced as a
 separator; use it only where the grouping matters for screen readers.

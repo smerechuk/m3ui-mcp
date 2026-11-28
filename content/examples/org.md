@@ -5,7 +5,7 @@ uses: [MFlow, layoutTree, MFlowControls, MFlowMinimap, MAvatar, MChip, MSegmente
 components: [MAvatar, MChip, MDivider, MFlow, MFlowControls, MFlowMinimap, MIcon, MIconButton, MList, MListItem, MSearchField, MSegmentedButton, MSideSheet, MTooltip]
 composables: [useTheme, useToast, useWindowSizeClass]
 patterns: [tree-layout, drag-to-reparent, fold-unfold, search-and-fly-to, undo-toast]
-packioRelevance: low
+relevance: low
 source:
   path: "src/examples/org"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/org"
@@ -38,7 +38,7 @@ An organization chart on `MFlow` with `layout="tree"`: cards spring to new place
 - Use hidden nodes for folding instead of removing them from the data. (source: docs@51b7fdc:src/examples/org/README.md:20-31)
 - Offer an undo toast after a drag-and-drop change that rewrites a relationship. (source: docs@51b7fdc:src/examples/org/README.md:20-31)
 
-## Relevance for Packio
+## Use cases
 
 Low. A tree fits a location hierarchy (hall, zone, rack, shelf) only if one is ever drawn; the folding and search-to-reveal behavior is the part to remember.
 

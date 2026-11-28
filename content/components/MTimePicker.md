@@ -154,7 +154,7 @@ const isoTimestamp = computed(() => (date.value && time.value ? `${date.value}T$
 </template>
 ```
 
-### Packio: courier pickup window in Nuxt
+### Scenario: courier pickup window in Nuxt
 
 ```vue
 <!-- nuxt -->

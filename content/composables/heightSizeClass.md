@@ -97,7 +97,7 @@ const sample = heightSizeClass(800)
 </template>
 ```
 
-### Packio: warehouse scanner on a phone in landscape
+### Scenario: warehouse scanner on a phone in landscape
 
 A scanner held sideways has a width above 600 px but a height under 480 px, so a layout that only looks at width puts a tall header and a rail in a short window. Check both with the function when you only have numbers (for example in a test), or with `useWindowSizeClass()` in the component.
 

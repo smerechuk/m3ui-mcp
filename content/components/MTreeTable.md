@@ -145,7 +145,7 @@ const props = defineProps<{ rows: Record<string, any>[]; columns: { key: string;
 </template>
 ```
 
-### Packio: structure of warehouse locations
+### Scenario: structure of warehouse locations
 
 ```vue
 <script setup lang="ts">

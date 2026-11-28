@@ -2,7 +2,7 @@
   "name": "m3ui-mcp",
   "version": "0.1.0",
   "private": true,
-  "description": "Lokalny serwer MCP z bazą wiedzy o @m3ui-vue/m3ui-vue, @m3ui-vue/nuxt i Material 3 Expressive (narzędzie wewnętrzne Packio WMS)",
+  "description": "Local stdio MCP server with a curated, verified knowledge base for @m3ui-vue/m3ui-vue (Vue 3), @m3ui-vue/nuxt, and Material Design 3 / M3 Expressive",
   "license": "UNLICENSED",
   "type": "module",
   "engines": {
@@ -20,7 +20,8 @@
     "diff-api": "node scripts/diff-api.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "verify": "node scripts/build-index.mjs --check && node scripts/check-coverage.mjs --quiet && npm run typecheck && npm test"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

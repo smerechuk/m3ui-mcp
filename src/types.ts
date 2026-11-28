@@ -1,4 +1,4 @@
-// Typy plików data/*.json (PLAN.md, sekcja 8). Serwer czyta dane tolerancyjnie: pola opcjonalne mogą być null.
+// Typy plików data/*.json. Serwer czyta dane tolerancyjnie: pola opcjonalne mogą być null.
 
 export type Sections = Record<string, string | null>
 
@@ -215,7 +215,6 @@ export interface RecipeRecord {
   components: string[]
   composables: string[]
   guidelines: string[]
-  packio: boolean
   keywords: string[]
   sections: Sections | null
   examples: CodeExample[] | null
@@ -230,7 +229,7 @@ export interface ExampleRecord {
   components: string[]
   composables: string[]
   patterns: string[]
-  packioRelevance: string
+  relevance: string
   source: { path: string; github: string; site: string }
   keywords: string[]
   sections: Sections | null

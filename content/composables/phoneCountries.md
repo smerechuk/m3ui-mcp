@@ -113,7 +113,7 @@ const country = ref('PL')
 </template>
 ```
 
-### Packio
+### Scenario: practical usage
 
 Prefer `MPhoneInput` with `countries` set to the markets the company serves. The list helper is only needed for a custom picker.
 

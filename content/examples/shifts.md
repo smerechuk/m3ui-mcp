@@ -5,7 +5,7 @@ uses: [MResourceTimeline, MGanttControls, MChip, MDialog, MBottomSheet, MTimePic
 components: [MAvatar, MBottomSheet, MButton, MChip, MDatePicker, MDialog, MGanttControls, MIcon, MIconButton, MResourceTimeline, MSelect, MSwitch, MTimePicker, MTooltip]
 composables: [useTheme, useToast, useWindowSizeClass]
 patterns: [resource-timeline, drag-resize-snap, overlap-detection, long-press-pick-up, hours-vs-contract]
-packioRelevance: medium
+relevance: medium
 source:
   path: "src/examples/shifts"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/shifts"
@@ -38,7 +38,7 @@ A staff rota on `MResourceTimeline` (with `MGanttControls`): drag a shift along 
 - Snap to a fixed step and show derived totals per row as the user edits. (source: docs@51b7fdc:src/examples/shifts/README.md:19-31)
 - On touch, require a short press to pick something up so scrolling still works. (source: docs@51b7fdc:src/examples/shifts/README.md:19-31)
 
-## Relevance for Packio
+## Use cases
 
 Medium. Planning who works at which station and when is the kind of screen a manager might want; the product specification has to say whether it is in scope. The press-to-pick-up gesture is relevant to any drag on a phone.
 

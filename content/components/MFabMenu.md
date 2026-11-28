@@ -171,7 +171,7 @@ const items = [
 </template>
 ```
 
-### Packio: creation menu in the manager panel
+### Scenario: creation menu in the manager panel
 
 ```vue
 <!-- nuxt -->

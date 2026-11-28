@@ -226,7 +226,7 @@ async function onFetch(params: FetchParams) {
 </template>
 ```
 
-### Packio: manager's order list with row click
+### Scenario: manager's order list with row click
 
 ```vue
 <script setup lang="ts">

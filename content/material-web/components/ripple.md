@@ -74,7 +74,7 @@ not an animated ripple from a pointer position.
 | Colour | token per state | `currentColor` or any colour |
 | Disabled | `disabled` | `v-ripple="false"` / `{ disabled }` |
 
-## For Packio
+## Practical notes
 
 Keep the ripple on touch targets (rows, tiles) and avoid it on the scanner input. On a custom `div` add
 `v-ripple v-state-layer v-focus-ring` together to get the three states a native M3UI button has.

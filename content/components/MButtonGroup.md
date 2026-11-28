@@ -186,7 +186,7 @@ const selected = computed(() => carriers.filter((c) => selectedIds.value.include
 </template>
 ```
 
-### Packio: work mode switch on a tablet
+### Scenario: work mode switch on a tablet
 
 ```vue
 <!-- nuxt -->

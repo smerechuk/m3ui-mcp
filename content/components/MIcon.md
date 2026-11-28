@@ -128,7 +128,7 @@ const starred = ref(false)
 </template>
 ```
 
-### Packio: sync status icon beside a heading (Nuxt)
+### Scenario: sync status icon beside a heading (Nuxt)
 
 ```vue
 <!-- nuxt -->

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Pobiera źródła P2 do tools/m3ui-mcp/.cache/ (poza gitem) i zapisuje je w SOURCES.lock.json.
+// Pobiera źródła P2 do .cache/ (poza gitem) i zapisuje je w SOURCES.lock.json.
 //
-// Użycie (z katalogu tools/m3ui-mcp):
+// Użycie (z katalogu głównego m3ui-mcp):
 //   node scripts/fetch-sources.mjs            odtwarza stan z SOURCES.lock.json (repozytoria przy przypiętym SHA);
 //                                             pliki z sieci (llms*.txt, ikony) porównuje z sha256 z locka
 //   node scripts/fetch-sources.mjs --update   przypina nowe SHA (tag zgodny z zainstalowaną wersją pakietu,
@@ -18,7 +18,6 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const TOOL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const PROJECT_ROOT = path.basename(path.dirname(TOOL_ROOT)) === 'tools' ? path.resolve(TOOL_ROOT, '..', '..') : TOOL_ROOT
 const CACHE = path.join(TOOL_ROOT, '.cache')
 const LOCK_PATH = path.join(TOOL_ROOT, 'SOURCES.lock.json')
 
@@ -70,10 +69,9 @@ function readLock() {
   return JSON.parse(readFileSync(LOCK_PATH, 'utf8'))
 }
 
-// Najpierw własne zależności narzędzia (przypięte wersje), potem aplikacja.
+// Pakiety P1 z własnych zależności narzędzia (przypięte wersje).
 function pkgDir(name) {
-  const own = path.join(TOOL_ROOT, 'node_modules', ...name.split('/'))
-  return existsSync(own) ? own : path.join(PROJECT_ROOT, 'node_modules', ...name.split('/'))
+  return path.join(TOOL_ROOT, 'node_modules', ...name.split('/'))
 }
 
 function installedVersion(name) {
@@ -245,7 +243,7 @@ async function main() {
   }
 
   writeFileSync(LOCK_PATH, `${JSON.stringify(lock, null, 2)}\n`)
-  console.log(`Zapisano ${path.relative(PROJECT_ROOT, LOCK_PATH)}`)
+  console.log(`Zapisano ${path.relative(TOOL_ROOT, LOCK_PATH)}`)
   if (drift) {
     console.error('Źródła rozjechały się z lockiem (szczegóły wyżej).')
     process.exitCode = 2

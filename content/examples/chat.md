@@ -5,7 +5,7 @@ uses: [MListDetail, MChatBubble, MEmojiSelector, MLightbox, MMenu, MRelativeTime
 components: [MAvatar, MChatBubble, MChip, MEmojiSelector, MIcon, MIconButton, MLightbox, MListDetail, MMenu, MMenuDivider, MMenuItem, MRelativeTime, MSearchField, MShape, MTooltip]
 composables: [useAutoGrow, useTheme, useToast]
 patterns: [list-detail, adaptive-layout, message-bubbles, auto-grow-field, typing-indicator]
-packioRelevance: medium
+relevance: medium
 source:
   path: "src/examples/chat"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/chat"
@@ -40,7 +40,7 @@ A messaging app built only from M3UI parts. `MListDetail` shows the chat list an
 - Use `MListDetail` instead of writing breakpoints yourself; with the Nuxt module's cookies option it also renders for the user's window size on the server. (source: docs@51b7fdc:src/examples/chat/README.md:20-30; nuxt:README.md:156-158)
 - Auto-growing multi-line input through `useAutoGrow` for notes or comments. (source: docs@51b7fdc:src/examples/chat/README.md:6-19)
 
-## Relevance for Packio
+## Use cases
 
 Medium. The list-detail split is the natural shape for an order list with an order detail on a tablet, and one pane at a time on a phone. The status progression with a visible "in progress" state is a model for pick and pack states. Messaging itself is not relevant.
 

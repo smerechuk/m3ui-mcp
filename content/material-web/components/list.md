@@ -100,7 +100,7 @@ Labs gb also has `md-gb-list` and `md-gb-list-item` on the latest (Expressive) t
 | Subheaders | none | `MListSubheader` |
 | Text slots | `headline`, `supporting-text`, `trailing-supporting-text`, `overline` | `title`, `subtitle`, `description`, `overline`, `trailingText` |
 
-## For Packio
+## Practical notes
 
 Order and basket lists are `MList` with `lines="2"`; mark a row interactive with `clickable` or a `click` listener so it
 gets `role="button"` and a Tab stop. For a "pick one" list prefer `selectable` (real listbox keyboard) over rows with

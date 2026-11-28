@@ -165,7 +165,7 @@ function reset() {
 </template>
 ```
 
-### Packio: mobile shift-report period selector in Nuxt
+### Scenario: mobile shift-report period selector in Nuxt
 
 ```vue
 <!-- nuxt -->

@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MSegmentedButton, MSection, MColorPicker, MButton, MTopAppBar]
 composables: [useTheme, useColorPalette, useDebounce, seedFromImage]
 guidelines: [dark-mode-and-contrast, dynamic-color-and-palettes, color]
-packio: true
 keywords: [theme, dark mode, palette, contrast, high contrast, seed color, dynamic color, brand color, persistence, cookie, theme switch, motyw, tryb ciemny, paleta, kontrast, kolor firmowy, kolor z logo, zapis ustawień, przełącznik motywu, wygląd]
 sources:
   - "https://m3.material.io/styles/color/system/how-the-system-works"

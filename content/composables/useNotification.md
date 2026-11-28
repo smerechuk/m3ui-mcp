@@ -157,7 +157,7 @@ const notify = useM3Notification()
 </template>
 ```
 
-### Packio: manager panel
+### Scenario: manager panel
 
 In the manager's `/admin` view on a wide screen the corner is free of scanner controls, so notifications fit top-right (the default). The warehouse phone UI should use `useToast` at the top centre instead.
 

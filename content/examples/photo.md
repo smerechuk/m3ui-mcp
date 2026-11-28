@@ -5,7 +5,7 @@ uses: [MMenu, MContextMenu, MToolbar, MSlider, MTabs, MDragDropList, MSplitButto
 components: [MBottomSheet, MButton, MChip, MColorPickerModal, MConfirmDialog, MContextMenu, MDialog, MDragDropList, MEmojiSelector, MFileUpload, MHotkeys, MIcon, MIconButton, MKbd, MList, MListItem, MMenu, MMenuDivider, MMenuItem, MSegmentedButton, MSelect, MSlider, MSplitButton, MTabs, MTextField, MToggleButton, MToolbar, MTooltip]
 composables: [useTheme, useToast, useWindowSizeClass]
 patterns: [menu-bar, shared-menu-definition, keep-open-menu-items, hotkeys-single-list, undo-history, toolbar]
-packioRelevance: low
+relevance: low
 source:
   path: "src/examples/photo"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/photo"
@@ -38,7 +38,7 @@ A photo editor with a menu bar, right-click menus and toolbars: light and color 
 - Define actions once and render them as menu bar, overflow menu and context menu. (source: docs@51b7fdc:src/examples/photo/README.md:31-44)
 - Settle continuous inputs (sliders, typing) into a single undo step. (source: docs@51b7fdc:src/examples/photo/README.md:31-44)
 
-## Relevance for Packio
+## Use cases
 
 Low. The single list of shortcuts shared by `MHotkeys` and a help dialog is useful if the manager interface gets keyboard shortcuts; the editor itself is not relevant.
 

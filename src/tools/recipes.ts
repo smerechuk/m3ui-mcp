@@ -30,7 +30,7 @@ export const listRecipes = defineTool({
     const format = formatOf(args)
     const items = store.recipes().filter((r) => !args.device || r.devices.includes(args.device))
     if (format === 'json') {
-      const rows = items.map((r) => ({ id: r.id, title: r.title, titlePl: r.titlePl ?? null, devices: r.devices, components: r.components, packio: r.packio }))
+      const rows = items.map((r) => ({ id: r.id, title: r.title, titlePl: r.titlePl ?? null, devices: r.devices, components: r.components }))
       return jsonList('recipe-list', { device: args.device ?? null }, 'items', rows, limitOf(args), () => null)
     }
     if (!items.length) return text('No recipes.')
@@ -64,7 +64,7 @@ export const getRecipe = defineTool({
       if (md) parts.push({ key, markdown: `## ${sectionTitle(key)}\n\n${md}`, json: md })
     }
     if (format === 'json') {
-      const base = { id: r.id, title: r.title, titlePl: r.titlePl ?? null, devices: r.devices, components: r.components, composables: r.composables, guidelines: r.guidelines, packio: r.packio, keywords: r.keywords, sources: r.sources }
+      const base = { id: r.id, title: r.title, titlePl: r.titlePl ?? null, devices: r.devices, components: r.components, composables: r.composables, guidelines: r.guidelines, keywords: r.keywords, sources: r.sources }
       const fit = fitParts(parts, max - JSON.stringify(base).length - 200, (p) => JSON.stringify(p.json).length)
       const sections: Record<string, unknown> = {}
       for (const p of fit.included) sections[p.key] = p.json

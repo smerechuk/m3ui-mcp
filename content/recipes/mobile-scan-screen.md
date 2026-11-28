@@ -6,7 +6,6 @@ devices: [phone, tablet]
 components: [MTopAppBar, MCard, MIcon, MProgressBar, MTextField, MButton, MBottomSheet, MList, MListItem]
 composables: [useWindowSizeClass]
 guidelines: [accessibility, interaction-states, layout-adaptive]
-packio: true
 keywords: [scan, scanner, barcode, ean, warehouse, picking, touch targets, gloves, feedback, haptic, hardware scanner, camera, skan, skaner, kod kreskowy, magazyn, zbieranie, rękawice, informacja zwrotna, czytnik]
 sources:
   - "https://m3.material.io/foundations/designing/structure"
@@ -23,9 +22,6 @@ sources:
   - "pkg:src/components/MAlert.vue:70-82"
   - "pkg:src/styles/theme.css:51-52"
   - "pkg:src/styles/theme.css:254-255"
-  - "packio:app/composables/useHardwareScanner.ts:1-12"
-  - "packio:app/components/scan/ScanCodeInput.vue:1-30"
-  - "packio:app/components/scan/CameraScanner.vue:94-100"
 verified:
   by: "B8"
   at: "2026-11-27"

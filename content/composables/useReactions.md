@@ -131,7 +131,7 @@ const { react } = useM3Reactions()
 </template>
 ```
 
-### Packio
+### Scenario: practical usage
 
 A reaction suits a social-style tap, which a warehouse screen rarely has. One fitting use is a small acknowledgement when a picker marks a task as done from the list, kept short (`duration`) so it never covers the next action.
 

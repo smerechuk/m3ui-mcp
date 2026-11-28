@@ -207,7 +207,7 @@ const draw = useM3Drawing()
 </template>
 ```
 
-### Packio: bottom bar for a phone
+### Scenario: bottom bar for a phone
 
 A picker's thumb needs large targets and one main action: undo on the left and one big button that hands the sketch on. Illustration only: a sketch feature must exist in the product spec first (Packio keeps no package photos).
 

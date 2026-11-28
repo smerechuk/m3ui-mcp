@@ -156,7 +156,7 @@ import { MCircleProgressBar } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Packio: share of orders packed in the shift
+### Scenario: share of orders packed in the shift
 
 ```vue
 <!-- nuxt -->

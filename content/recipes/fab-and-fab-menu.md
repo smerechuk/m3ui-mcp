@@ -6,7 +6,6 @@ devices: [phone, tablet, desktop]
 components: [MFab, MFabMenu, MNavigationSuite]
 composables: [useWindowSizeClass]
 guidelines: [expressive-components, accessibility, interaction-states]
-packio: true
 keywords: [fab, floating action button, extended fab, fab menu, speed dial, primary action, add, scan, collapse on scroll, przycisk pływający, akcja główna, dodaj, skanuj, menu przycisku, zwijanie przy przewijaniu]
 sources:
   - "https://m3.material.io/components/floating-action-button/overview"

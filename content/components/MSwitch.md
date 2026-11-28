@@ -173,7 +173,7 @@ async function save(value: boolean) {
 </template>
 ```
 
-### Packio: setting stored on the device, Nuxt
+### Scenario: setting stored on the device, Nuxt
 
 ```vue
 <!-- nuxt -->
