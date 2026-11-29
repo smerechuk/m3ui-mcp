@@ -139,10 +139,15 @@ Update all hardcoded version strings in:
 ```
 node --experimental-strip-types scripts/build-index.ts
 node --experimental-strip-types scripts/check-coverage.ts
+npm run verify
 ```
 
 The build must complete with 0 errors (warnings about `demo path "undocumented"` are acceptable).
 Coverage must be 100 % for components, values, and entries.
+`npm run verify` must pass with 0 errors — it runs `build-index --check`, `check-coverage`,
+TypeScript compilation of the project, TypeScript compilation of scripts, and the full test
+suite (including `examples.test.ts` which typechecks every code block in content files via
+`vue-tsc`). Fix any TypeScript errors in examples before closing the audit.
 
 ---
 
