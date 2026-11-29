@@ -127,7 +127,7 @@ async function uploadAll() {
 </template>
 ```
 
-### Advanced: Packio parcel damage photos with ref clear()
+### Advanced: parcel damage photos with ref clear()
 
 ```vue
 <script setup lang="ts">

@@ -133,7 +133,7 @@ Start with hierarchy (colour, size, spacing, placement, containment), then add e
 
 ### research-evidence
 
-Figures are Google's, from the linked study; treat them as direction, not as a promise for a warehouse tool.
+Figures are Google's, from the linked study; treat them as direction, not as guaranteed metrics for operational or admin tools.
 
 ### keep-familiar-patterns
 
@@ -171,14 +171,14 @@ the emphasized type tokens (see typography).
 
 ## Application guide
 
-- **Warehouse phone**: expression helps here: one large primary action per screen (scan, confirm quantity), large type for
-  the number being picked, one clear success moment per completed order. It must never slow the next scan.
-- **Admin panel**: calm and standard; keep tables, filters and labelled actions as they are. Use emphasis only for the
-  one primary action and for status. See when-not-to.
-- Project rules win: clean UI, no repeated information, Base names unchanged.
+- **Focused mobile workflows**: expression helps here with one large primary action per screen, large emphasized type for
+  the key value in progress, and one clear completion moment per finished task—without slowing down repetitive flows.
+- **Admin and back-office panels**: calm and standard; keep tables, filters and labelled actions as they are. Use emphasis
+  only for the one primary action and for status. See when-not-to.
+- Clarity comes first: keep the UI clean, avoid repeating information, and preserve domain labels and external identifiers as provided.
 
 ## Pitfalls
 
 - Applying every tactic to every screen is the failure mode the research warns about.
 - "Expressive" components in M3UI do not imply the Expressive motion scheme (most springs are Standard).
-- Do not cite the research numbers as guarantees in Packio specs; the study is Google's own.
+- Do not treat the Google study's numbers as universal guarantees; validate expressive choices in your own UI.

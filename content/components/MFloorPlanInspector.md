@@ -134,7 +134,7 @@ const areas = ref([
 </template>
 ```
 
-### Advanced: Packio inspector inside overlay slot without plan prop in Nuxt
+### Advanced: Inspector inside overlay slot without plan prop in Nuxt
 
 ```vue
 <!-- nuxt -->

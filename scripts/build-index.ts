@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// build-index.mjs: deterministycznie łączy P1 (zainstalowany pakiet), metadane z .cache i treść content/** w data/*.json.
+// build-index.ts: deterministycznie łączy P1 (zainstalowany pakiet), metadane z .cache i treść content/** w data/*.json.
 // Ten sam stan wejściowy = te same bajty (sortowanie, JSON z wcięciem 1,
 // końce wierszy \n, bez dat i ścieżek bezwzględnych). Tabele API pochodzą wyłącznie z dist/api.json.
 //
 // Użycie:
-//   node scripts/build-index.mjs [--out <katalog>] [--content <katalog>] [--check] [--quiet] [--allow-missing-cache]
+//   node scripts/build-index.ts [--out <katalog>] [--content <katalog>] [--check] [--quiet] [--allow-missing-cache]
 //     --check                 nic nie zapisuje; kod 1, gdy data/ różni się od wyniku budowania
 //     --allow-missing-cache   buduje bez .cache (kategorie "undocumented", brak dem i skanu przykładów)
 //
-// Moduł eksportuje funkcje wspólne dla check-coverage.mjs i testów; przy imporcie nic nie uruchamia.
+// Moduł eksportuje funkcje wspólne dla check-coverage.ts i testów; przy imporcie nic nie uruchamia.
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -16,9 +16,11 @@ import crypto from 'node:crypto'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import YAML from 'yaml'
 import MiniSearch from 'minisearch'
+import ts from 'typescript'
+import { CATEGORIES } from '../src/categories.ts'
 
 export const TOOL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-export function packageDir(name) {
+export function packageDir(name: string): string {
   return path.join(TOOL_ROOT, 'node_modules', ...name.split('/'))
 }
 export const SCHEMA_VERSION = 1
@@ -32,34 +34,13 @@ export const GH = {
   docs: 'https://github.com/SrWither/m3ui-vue-docs'
 }
 
-/** Słownik kategorii w kolejności menu dokumentacji. */
-export const CATEGORIES = [
-  { id: 'buttons', label: 'Buttons', labelPl: 'Przyciski' },
-  { id: 'inputs', label: 'Inputs', labelPl: 'Pola i kontrolki' },
-  { id: 'feedback', label: 'Feedback', labelPl: 'Komunikaty i postęp' },
-  { id: 'data-display', label: 'Data display', labelPl: 'Prezentacja danych' },
-  { id: 'navigation', label: 'Navigation', labelPl: 'Nawigacja' },
-  { id: 'layout', label: 'Layout', labelPl: 'Układ' },
-  { id: 'overlays', label: 'Overlays', labelPl: 'Nakładki' },
-  { id: 'tables', label: 'Tables', labelPl: 'Tabele' },
-  { id: 'utility', label: 'Utility', labelPl: 'Narzędziowe' },
-  { id: 'editors', label: 'Editors', labelPl: 'Edytory' },
-  { id: 'advanced', label: 'Advanced', labelPl: 'Zaawansowane' },
-  { id: 'map', label: 'Map', labelPl: 'Mapa' },
-  { id: 'media', label: 'Media', labelPl: 'Multimedia' },
-  { id: 'pdf', label: 'PDF', labelPl: 'PDF' },
-  { id: 'flow', label: 'Flow', labelPl: 'Diagramy przepływu' },
-  { id: 'gantt', label: 'Gantt', labelPl: 'Gantt i harmonogram' },
-  { id: 'draw', label: 'Drawing', labelPl: 'Rysowanie' },
-  { id: 'floorplan', label: 'Floor plan', labelPl: 'Plan pomieszczeń' },
-  { id: 'undocumented', label: 'Undocumented', labelPl: 'Bez strony dema' }
-]
+export { CATEGORIES }
 
 /** Kategorie przypisane komponentom, których strona-gospodarz nie leży w pages/components. */
-export const LEADER_CATEGORIES = { MSnackbar: 'feedback' }
+export const LEADER_CATEGORIES: Record<string, string> = { MSnackbar: 'feedback' }
 
 /** Nagłówki `##` → klucze sekcji, w wymaganej kolejności. */
-export const SECTION_SPECS = {
+export const SECTION_SPECS: Record<string, any> = {
   component: {
     headings: [['Summary', 'summary'], ['Usage', 'usage'], ['Anatomy and variants', 'anatomy'], ['Behavior', 'behavior'],
       ['Styling', 'styling'], ['Accessibility', 'a11y'], ['SSR / Nuxt', 'ssr'], ['Examples', 'examples'],
@@ -103,7 +84,7 @@ export const SECTION_SPECS = {
 export const VALUE_SECTION_KEYS = ['summary', 'usage', 'returns', 'lifecycle', 'behavior', 'a11y', 'ssr', 'examples', 'pitfalls', 'demo']
 
 /** Katalogi content/ → rodzaj treści. */
-export const CONTENT_DIRS = [
+export const CONTENT_DIRS: Array<[string, string]> = [
   ['components', 'component'], ['composables', 'composable'], ['directives', 'directive'],
   ['foundations', 'guideline'], ['expressive', 'guideline'], ['nuxt', 'nuxt'], ['recipes', 'recipe'], ['examples', 'example'],
   ['material-web', 'spec']
@@ -111,21 +92,21 @@ export const CONTENT_DIRS = [
 
 // ─── Narzędzia ogólne ──────────────────────────────────────────────────────────────────────────────
 
-export const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0)
-export const sortBy = (arr, key) => [...arr].sort((a, b) => cmp(key(a), key(b)))
-export const uniqSorted = arr => [...new Set(arr)].sort(cmp)
-export const toPosix = p => p.split(path.sep).join('/')
-export const sha256 = text => crypto.createHash('sha256').update(text).digest('hex')
-export const stringify = value => JSON.stringify(value, null, 1) + '\n'
-export const readText = file => fs.readFileSync(file, 'utf8').replace(/^﻿/, '').replace(/\r\n?/g, '\n')
-export const readJson = file => JSON.parse(readText(file))
-export const exists = file => fs.existsSync(file)
+export const cmp = (a: any, b: any): number => (a < b ? -1 : a > b ? 1 : 0)
+export const sortBy = <T>(arr: T[], key: (x: T) => any): T[] => [...arr].sort((a, b) => cmp(key(a), key(b)))
+export const uniqSorted = (arr: any[]): any[] => [...new Set(arr)].sort(cmp)
+export const toPosix = (p: string): string => p.split(path.sep).join('/')
+export const sha256 = (text: any): string => crypto.createHash('sha256').update(text).digest('hex')
+export const stringify = (value: any): string => JSON.stringify(value, null, 1) + '\n'
+export const readText = (file: string): string => fs.readFileSync(file, 'utf8').replace(/^﻿/, '').replace(/\r\n?/g, '\n')
+export const readJson = (file: string): any => JSON.parse(readText(file))
+export const exists = (file: string): boolean => fs.existsSync(file)
 
 /** Pliki w katalogu (rekurencyjnie), posortowane, ścieżki względne z `/`. */
-export function walk(dir, filter = () => true) {
-  const out = []
+export function walk(dir: string, filter: (rel: string) => boolean = () => true): string[] {
+  const out: string[] = []
   if (!exists(dir)) return out
-  const visit = (rel) => {
+  const visit = (rel: string) => {
     const abs = path.join(dir, rel)
     for (const entry of fs.readdirSync(abs, { withFileTypes: true })) {
       const childRel = rel ? `${rel}/${entry.name}` : entry.name
@@ -138,20 +119,20 @@ export function walk(dir, filter = () => true) {
 }
 
 /** `MButtonGroup` → `m button group`, `useWindowSizeClass` → `use window size class`. */
-export const splitWords = name => name
+export const splitWords = (name: string): string => name
   .replace(/[_\-./:]+/g, ' ')
   .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
   .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
   .toLowerCase().replace(/\s+/g, ' ').trim()
 
-export const kebab = name => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').toLowerCase()
+export const kebab = (name: string): string => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').toLowerCase()
 /** Nagłówek → klucz: `Keyboard and ARIA` → `keyboard-and-aria`. */
-export const headingKey = h => h.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-export const camelize = name => name.replace(/-(\w)/g, (_, c) => c.toUpperCase())
-export const pascalize = (name) => { const c = camelize(name); return c.charAt(0).toUpperCase() + c.slice(1) }
+export const headingKey = (h: string): string => h.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+export const camelize = (name: string): string => name.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())
+export const pascalize = (name: string): string => { const c = camelize(name); return c.charAt(0).toUpperCase() + c.slice(1) }
 
 /** Pierwsze zdanie, najwyżej `max` znaków, bez znaczników Markdown. */
-export function firstSentence(text, max = 200) {
+export function firstSentence(text: string | null | undefined, max = 200): string {
   if (!text) return ''
   const plain = text
     .replace(/```[\s\S]*?```/g, ' ')
@@ -168,7 +149,7 @@ export function firstSentence(text, max = 200) {
 
 // ─── Ścieżki ───────────────────────────────────────────────────────────────────────────────────────
 
-export function defaultPaths(overrides = {}) {
+export function defaultPaths(overrides: Record<string, string | null | undefined> = {}): any {
   const clean = Object.fromEntries(Object.entries(overrides).filter(([, v]) => v != null))
   return {
     pkg: packageDir('@m3ui-vue/m3ui-vue'),
@@ -184,7 +165,7 @@ export function defaultPaths(overrides = {}) {
 // ─── Odnośniki do źródeł ───────────────────────────────────────────────────────────────────────────
 
 const LINES = '(?::(\\d+(?:-\\d+)?(?:,\\d+(?:-\\d+)?)*))?'
-const REF_PATTERNS = [
+const REF_PATTERNS: Array<{ kind: string; re: RegExp; sha?: boolean }> = [
   { kind: 'pkg', re: new RegExp(`^pkg:([^\\s:]+)${LINES}$`) },
   { kind: 'nuxt', re: new RegExp(`^nuxt:([^\\s:]+)${LINES}$`) },
   { kind: 'lib', re: new RegExp(`^lib@([0-9a-f]{7}):([^\\s:]+)${LINES}$`), sha: true },
@@ -194,7 +175,7 @@ const REF_PATTERNS = [
 ]
 
 /** Rozbiera odnośnik; `null`, gdy składnia jest niepoprawna. */
-export function parseRef(ref) {
+export function parseRef(ref: any): any {
   if (typeof ref !== 'string') return null
   const r = ref.trim()
   if (/^https?:\/\/\S+$/.test(r)) return { kind: 'url', ref: r, url: r }
@@ -207,22 +188,22 @@ export function parseRef(ref) {
     const file = p.sha ? m[2] : m[1]
     const lines = p.sha ? m[3] : m[2]
     // `a-b` albo kilka zakresów `a-b,c-d`: `from`/`to` = pierwszy zakres (kotwica), `max` = najdalszy wiersz (kontrola zakresu)
-    const ranges = lines ? lines.split(',').map((x) => x.split('-').map(Number)) : []
-    const from = ranges.length ? ranges[0][0] : null
-    const to = ranges.length ? ranges[0][ranges[0].length - 1] : null
-    const max = ranges.length ? Math.max(...ranges.map((x) => x[x.length - 1])) : null
-    const bad = ranges.some((x) => x.some((n) => n < 1) || x[x.length - 1] < x[0])
+    const ranges: any[] = lines ? lines.split(',').map((x: string) => x.split('-').map(Number)) : []
+    const from: number | null = ranges.length ? ranges[0][0] : null
+    const to: number | null = ranges.length ? ranges[0][ranges[0].length - 1] : null
+    const max: number | null = ranges.length ? Math.max(...ranges.map((x: any) => x[x.length - 1])) : null
+    const bad = ranges.some((x: any) => x.some((n: number) => n < 1) || x[x.length - 1] < x[0])
     return { kind: p.kind, ref: r, sha, path: file, from, to, max, bad }
   }
   return null
 }
 
 /** Rozwija odnośnik do URL-a (albo ścieżki lokalnej względnej w node_modules). */
-export function expandRef(ref, lock) {
+export function expandRef(ref: string, lock: any): { ref: string; url: string | null } {
   const p = parseRef(ref)
   if (!p) return { ref, url: null }
   const anchor = p.from ? (p.to && p.to !== p.from ? `#L${p.from}-L${p.to}` : `#L${p.from}`) : ''
-  const sha = id => lock?.repositories?.[id]?.sha ?? null
+  const sha = (id: string) => lock?.repositories?.[id]?.sha ?? null
   switch (p.kind) {
     case 'url': return { ref, url: p.url }
     case 'issue': return { ref, url: `https://github.com/${p.repo}/issues/${p.number}` }
@@ -239,16 +220,16 @@ export function expandRef(ref, lock) {
 }
 
 /** Odnośniki `(source: a; b)` i `(inferred from source: …)` w treści, z numerem wiersza. */
-export function extractTextRefs(body, firstLine = 1) {
-  const out = []
+export function extractTextRefs(body: string, firstLine = 1): Array<{ ref: string; line: number; inferred: boolean }> {
+  const out: Array<{ ref: string; line: number; inferred: boolean }> = []
   const lines = body.split('\n')
-  let fence = null
+  let fence: string | null = null
   lines.forEach((line, i) => {
     const f = line.match(/^\s*(`{3,}|~{3,})/)
-    if (f) { if (!fence) fence = f[1]; else if (line.trim().startsWith(fence)) fence = null; return }
+    if (f) { if (!fence) fence = f[1] ?? null; else if (line.trim().startsWith(fence)) fence = null; return }
     if (fence) return
     for (const m of line.matchAll(/\((inferred from )?source:\s*([^)]*)\)/g)) {
-      for (const part of m[2].split(';')) {
+      for (const part of (m[2] ?? '').split(';')) {
         const ref = part.trim()
         if (ref) out.push({ ref, line: firstLine + i, inferred: !!m[1] })
       }
@@ -260,7 +241,7 @@ export function extractTextRefs(body, firstLine = 1) {
 // ─── Markdown z frontmatterem ──────────────────────────────────────────────────────────────────────
 
 /** Rozcina `---\nYAML\n---\nbody`. Zwraca frontmatter (albo błąd), treść i wiersz, od którego zaczyna się treść. */
-export function splitFrontmatter(text) {
+export function splitFrontmatter(text: string): { frontmatter: any; error: string | null; body: string; bodyLine: number } {
   if (!text.startsWith('---\n')) return { frontmatter: null, error: 'missing frontmatter (file must start with ---)', body: text, bodyLine: 1 }
   const end = text.indexOf('\n---', 4)
   if (end < 0) return { frontmatter: null, error: 'unterminated frontmatter', body: text, bodyLine: 1 }
@@ -273,23 +254,23 @@ export function splitFrontmatter(text) {
     if (fm === null || typeof fm !== 'object' || Array.isArray(fm)) return { frontmatter: null, error: 'frontmatter is not a YAML mapping', body, bodyLine }
     return { frontmatter: fm, error: null, body, bodyLine }
   } catch (e) {
-    return { frontmatter: null, error: `invalid YAML: ${String(e.message).split('\n')[0]}`, body, bodyLine }
+    return { frontmatter: null, error: `invalid YAML: ${String((e as Error).message).split('\n')[0]}`, body, bodyLine }
   }
 }
 
 /** Dzieli treść na sekcje `##` (poza blokami kodu). */
-export function splitSections(body, firstLine = 1) {
+export function splitSections(body: string, firstLine = 1): any {
   const lines = body.split('\n')
-  const sections = []
-  const preamble = []
-  let current = null
-  let fence = null
+  const sections: any[] = []
+  const preamble: any[] = []
+  let current: any = null
+  let fence: string | null = null
   lines.forEach((line, i) => {
     const f = line.match(/^\s*(`{3,}|~{3,})/)
-    if (f) { if (!fence) fence = f[1]; else if (line.trim().startsWith(fence)) fence = null }
+    if (f) { if (!fence) fence = f[1] ?? null; else if (line.trim().startsWith(fence)) fence = null }
     const h = !fence && !f && line.match(/^##\s+(.+?)\s*#*\s*$/)
     if (h && !line.startsWith('###')) {
-      current = { heading: h[1], line: firstLine + i, lines: [] }
+      current = { heading: h[1], line: firstLine + i, lines: [] as string[] }
       sections.push(current)
       return
     }
@@ -297,16 +278,16 @@ export function splitSections(body, firstLine = 1) {
     else preamble.push({ text: line, line: firstLine + i })
   })
   return {
-    preamble: preamble.filter(p => p.text.trim()),
-    sections: sections.map(s => ({ heading: s.heading, line: s.line, text: s.lines.join('\n').trim(), bodyLine: s.line + 1, rawLines: s.lines }))
+    preamble: preamble.filter((p: any) => p.text.trim()),
+    sections: sections.map((s: any) => ({ heading: s.heading, line: s.line, text: s.lines.join('\n').trim(), bodyLine: s.line + 1, rawLines: s.lines }))
   }
 }
 
 /** Bloki kodu sekcji z tytułami `###` nad nimi. */
-export function extractCodeBlocks(sectionLines, firstLine) {
-  const out = []
-  let title = null
-  let block = null
+export function extractCodeBlocks(sectionLines: string[], firstLine: number): any[] {
+  const out: any[] = []
+  let title: string | null = null
+  let block: any = null
   sectionLines.forEach((line, i) => {
     if (block) {
       if (line.trim().startsWith(block.fence) && line.trim().replace(/[`~]/g, '') === '') {
@@ -318,28 +299,28 @@ export function extractCodeBlocks(sectionLines, firstLine) {
       return
     }
     const f = line.match(/^\s*(`{3,}|~{3,})\s*([\w-]*)/)
-    if (f) { block = { fence: f[1], lang: f[2] || 'text', title, lines: [], line: firstLine + i }; return }
+    if (f) { block = { fence: f[1], lang: f[2] || 'text', title, lines: [] as string[], line: firstLine + i }; return }
     const h = line.match(/^###\s+(.+?)\s*#*\s*$/)
-    if (h) title = h[1]
+    if (h) title = h[1] ?? null
   })
   return out
 }
 
 /** Pełny rozbiór pliku treści danego rodzaju. */
-export function parseContentFile(text, kind, file) {
+export function parseContentFile(text: string, kind: string, file: string): any {
   const { frontmatter, error, body, bodyLine } = splitFrontmatter(text)
   const { preamble, sections } = splitSections(body, bodyLine)
   const spec = SECTION_SPECS[kind]
-  const headingMap = new Map(spec.free ? sections.map(s => [s.heading, headingKey(s.heading.split(':')[0])]) : spec.headings)
-  const mapped = sections.map(s => ({ ...s, key: headingMap.get(s.heading) ?? null }))
-  const sectionValues = Object.fromEntries((spec.free ? [...headingMap.values()] : spec.headings.map(([, key]) => key)).map(key => [key, null]))
+  const headingMap = new Map(spec.free ? sections.map((s: any) => [s.heading, headingKey(s.heading.split(':')[0])]) : spec.headings)
+  const mapped = sections.map((s: any) => ({ ...s, key: headingMap.get(s.heading) ?? null }))
+  const sectionValues = Object.fromEntries((spec.free ? [...headingMap.values()] : spec.headings.map(([, key]: [string, string]) => key)).map((key: any) => [key, null]))
   for (const s of mapped) if (s.key && sectionValues[s.key] == null) sectionValues[s.key] = s.text || null
-  const codeSection = spec.codeSection && mapped.find(s => s.key === spec.codeSection)
+  const codeSection = spec.codeSection && mapped.find((s: any) => s.key === spec.codeSection)
   const examples = codeSection ? extractCodeBlocks(codeSection.rawLines, codeSection.bodyLine) : []
   return {
     file, kind, frontmatter, fmError: error, body, bodyLine, preamble,
-    sections: mapped.map(({ rawLines, ...rest }) => rest),
-    allCode: mapped.flatMap(s => extractCodeBlocks(s.rawLines, s.bodyLine).map(b => ({ ...b, section: s.key }))),
+    sections: mapped.map(({ rawLines, ...rest }: any) => rest),
+    allCode: mapped.flatMap((s: any) => extractCodeBlocks(s.rawLines, s.bodyLine).map((b: any) => ({ ...b, section: s.key }))),
     sectionValues, examples, textRefs: extractTextRefs(body, bodyLine)
   }
 }
@@ -347,22 +328,33 @@ export function parseContentFile(text, kind, file) {
 // ─── Ładowanie P1 ─────────────────────────────────────────────────────────────────────────────────
 
 /** Bloki CSS: selektor najwyższego poziomu → zmienne `--x` z numerem wiersza. */
-export function parseCss(text) {
-  const blocks = []
-  const utilities = []
+export function parseCss(text: string): any {
+  const blocks: any[] = []
+  const utilities: any[] = []
   let depth = 0
-  let current = null
+  let current: any = null
+  let inComment = false
   text.split('\n').forEach((line, i) => {
     const n = i + 1
-    const u = line.match(/^@utility\s+([\w-]+)/)
+    let clean = ''
+    for (let j = 0; j < line.length; j++) {
+      if (inComment) {
+        if (line[j] === '*' && line[j + 1] === '/') { inComment = false; j++ }
+      } else if (line[j] === '/' && line[j + 1] === '*') {
+        inComment = true; j++
+      } else {
+        clean += line[j]
+      }
+    }
+    const u = clean.match(/^@utility\s+([\w-]+)/)
     if (u) utilities.push({ name: u[1], line: n })
     if (depth === 0) {
-      const sel = line.match(/^([^/@][^{]*?|@theme)\s*\{\s*$/)
-      if (sel) { current = { selector: sel[1].trim(), line: n, vars: new Map() }; blocks.push(current) }
+      const sel = clean.match(/^([^/@][^{]*?|@theme)\s*\{\s*$/)
+      if (sel) { current = { selector: (sel[1] ?? '').trim(), line: n, vars: new Map() }; blocks.push(current) }
     }
-    const v = line.match(/^\s*(--[\w-]+)\s*:\s*(.+?)\s*;\s*(?:\/\*.*)?$/)
+    const v = clean.match(/^\s*(--[\w-]+)\s*:\s*(.+?)\s*;\s*$/)
     if (v && current && depth >= 1 && !current.vars.has(v[1])) current.vars.set(v[1], { value: v[2], line: n })
-    for (const c of line.replace(/\/\*.*?\*\//g, '')) {
+    for (const c of clean) {
       if (c === '{') depth++
       else if (c === '}') { depth--; if (depth === 0) current = null }
     }
@@ -371,16 +363,17 @@ export function parseCss(text) {
 }
 
 /** Właściwości interfejsu TS z JSDoc i wierszem (prosty parser na potrzeby ModuleOptions / M3UIOptions). */
-export function parseInterface(text, name) {
+export function parseInterface(text: string, name: string): any[] {
   const lines = text.split('\n')
-  const start = lines.findIndex(l => new RegExp(`\\binterface ${name}\\b[^{]*\\{\\s*$`).test(l))
+  const start = lines.findIndex((l: string) => new RegExp(`\\binterface ${name}\\b[^{]*\\{\\s*$`).test(l))
   if (start < 0) return []
-  const props = []
-  let doc = []
+  const props: any[] = []
+  let doc: string[] = []
   let inDoc = false
   let depth = 1
   for (let i = start + 1; i < lines.length && depth > 0; i++) {
     const line = lines[i]
+    if (line === undefined) break
     const t = line.trim()
     if (depth === 1 && t.startsWith('/**')) {
       inDoc = !t.endsWith('*/')
@@ -395,12 +388,12 @@ export function parseInterface(text, name) {
     if (depth === 1) {
       const m = t.match(/^(\w+)(\?)?:\s*(.*)$/)
       if (m) {
-        let type = m[3]
+        let type = m[3] ?? ''
         let bal = (type.match(/[{(<[]/g) || []).length - (type.match(/[})>\]]/g) || []).length
         let j = i
         while (bal > 0 && j + 1 < lines.length) {
           j++
-          type += ' ' + lines[j].trim()
+          type += ' ' + (lines[j] ?? '').trim()
           bal = (type.match(/[{(<[]/g) || []).length - (type.match(/[})>\]]/g) || []).length
         }
         props.push({
@@ -418,11 +411,12 @@ export function parseInterface(text, name) {
 }
 
 /** Literał obiektu `{ … }` zaczynający się w `text` od indeksu `open` (z pominięciem nawiasów w napisach). */
-export function objectLiteralAt(text, open) {
+export function objectLiteralAt(text: string, open: number): string | null {
   let depth = 0
-  let quote = null
+  let quote: string | null = null
   for (let i = open; i < text.length; i++) {
     const c = text[i]
+    if (c === undefined) break
     if (quote) { if (c === '\\') i++; else if (c === quote) quote = null; continue }
     if (c === '"' || c === '\'' || c === '`') { quote = c; continue }
     if (c === '{') depth++
@@ -431,12 +425,61 @@ export function objectLiteralAt(text, open) {
   return null
 }
 
-/** Wartość literału JS z zaufanego pliku pakietu (P1). */
-const evalLiteral = src => new Function(`return (${src})`)()
+/**
+ * Bezpiecznie odczytuje statyczny literał JS/TS z pliku pakietu (P1), bez wykonywania kodu.
+ * Obsługuje tylko wartości potrzebne generatorowi; wyrażenia, identyfikatory i klucze obliczane odrzuca.
+ */
+export function parseLiteral(src: string): any {
+  if (typeof src !== 'string' || !src.trim()) throw new Error('Expected a static literal')
+  // Use `any` for source to bypass internal TypeScript AST property restrictions
+  const source: any = ts.createSourceFile('literal.ts', `(${src}\n)`, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
+  const fail = (node?: any): never => {
+    const pos = node && source.getLineAndCharacterOfPosition(node.getStart(source))
+    throw new Error(`Unsupported computed or non-literal value${pos ? ` at ${pos.line + 1}:${pos.character + 1}` : ''}`)
+  }
+  if (source.parseDiagnostics.length || source.statements.length !== 1 || !ts.isExpressionStatement(source.statements[0])) fail()
+  const statement = source.statements[0].expression
+  if (!ts.isParenthesizedExpression(statement)) fail(statement)
+  const read = (node: any): any => {
+    if (ts.isParenthesizedExpression(node)) return read(node.expression)
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text
+    if (ts.isNumericLiteral(node)) return Number(node.text)
+    if (node.kind === ts.SyntaxKind.TrueKeyword) return true
+    if (node.kind === ts.SyntaxKind.FalseKeyword) return false
+    if (node.kind === ts.SyntaxKind.NullKeyword) return null
+    if (ts.isPrefixUnaryExpression(node)) {
+      const n = node as any
+      if (n.operator !== ts.SyntaxKind.MinusToken && n.operator !== ts.SyntaxKind.PlusToken) return fail(node)
+      if (!ts.isNumericLiteral(n.operand)) fail(node)
+      const value = Number(n.operand.text)
+      return n.operator === ts.SyntaxKind.MinusToken ? -value : value
+    }
+    if (ts.isArrayLiteralExpression(node)) return (node as any).elements.map((element: any) => {
+      if (ts.isSpreadElement(element) || ts.isOmittedExpression(element)) fail(element)
+      return read(element)
+    })
+    if (ts.isObjectLiteralExpression(node)) {
+      const value: Record<string, any> = {}
+      for (const property of (node as any).properties) {
+        if (!ts.isPropertyAssignment(property) || (property as any).questionToken || (property as any).exclamationToken) fail(property)
+        let key!: string
+        if (ts.isIdentifier(property.name) || ts.isPrivateIdentifier(property.name)) key = property.name.text
+        else if (ts.isStringLiteral(property.name) || ts.isNoSubstitutionTemplateLiteral(property.name) || ts.isNumericLiteral(property.name)) key = property.name.text
+        else fail(property.name ?? property)
+        // Własne właściwości nigdy nie zmieniają prototypu wyniku.
+        Object.defineProperty(value, key, { value: read(property.initializer), enumerable: true, configurable: true, writable: true })
+      }
+      return value
+    }
+    return fail(node)
+  }
+  return read(statement.expression)
+}
 
-export function loadP1(paths) {
-  const pkgFile = rel => path.join(paths.pkg, ...rel.split('/'))
-  const nuxtFile = rel => path.join(paths.nuxt, ...rel.split('/'))
+
+export function loadP1(paths: any): any {
+  const pkgFile = (rel: string) => path.join(paths.pkg, ...rel.split('/'))
+  const nuxtFile = (rel: string) => path.join(paths.nuxt, ...rel.split('/'))
   if (!exists(pkgFile('dist/api.json'))) throw new Error(`Brak ${LIB}/dist/api.json w ${paths.pkg}: uruchom npm ci.`)
   const api = readJson(pkgFile('dist/api.json'))
   const pkgJson = readJson(pkgFile('package.json'))
@@ -445,34 +488,34 @@ export function loadP1(paths) {
   const theme = parseCss(readText(pkgFile('src/styles/theme.css')))
   const palettesCss = readText(pkgFile('src/styles/palettes.css'))
   const contrastCss = readText(pkgFile('src/styles/palettes-contrast.css'))
-  const paletteLines = new Map()
+  const paletteLines = new Map<string, number>()
   palettesCss.split('\n').forEach((l, i) => {
     const m = l.match(/^\[data-palette='([\w-]+)'\]\s*\{/)
-    if (m && !paletteLines.has(m[1])) paletteLines.set(m[1], i + 1)
+    if (m && !paletteLines.has(m[1]!)) paletteLines.set(m[1]!, i + 1)
   })
-  const contrastLevels = new Map()
+  const contrastLevels = new Map<string, Set<string>>()
   for (const m of contrastCss.matchAll(/^(?:\[data-palette='([\w-]+)'\]|html:not\(\[data-palette\]\))\[data-contrast='(\w+)'\]/gm)) {
     const id = m[1] ?? 'purple'
     if (!contrastLevels.has(id)) contrastLevels.set(id, new Set())
-    contrastLevels.get(id).add(m[2])
+    contrastLevels.get(id)!.add(m[2]!)
   }
   const paletteSrc = readText(pkgFile('src/composables/useColorPalette.ts'))
-  const paletteLabels = new Map([...paletteSrc.matchAll(/\{\s*id:\s*'([\w-]+)',\s*label:\s*'([^']+)'/g)].map(m => [m[1], m[2]]))
+  const paletteLabels = new Map([...paletteSrc.matchAll(/\{\s*id:\s*'([\w-]+)',\s*label:\s*'([^']+)'/g)].map(m => [m[1]!, m[2]!]))
 
   // Lokalizacja
   const localeSrc = readText(pkgFile('src/composables/useLocale.ts'))
   const dlStart = localeSrc.indexOf('export const defaultLocale')
   const defaultLocaleLine = localeSrc.slice(0, dlStart).split('\n').length
-  const defaultLocale = evalLiteral(objectLiteralAt(localeSrc, localeSrc.indexOf('{', dlStart)))
-  const presetFiles = new Map()
+  const defaultLocale = parseLiteral(objectLiteralAt(localeSrc, localeSrc.indexOf('{', dlStart))!)
+  const presetFiles = new Map<string, string>()
   for (const f of walk(pkgFile('src/locales'), r => r.endsWith('.ts') && r !== 'index.ts')) {
     const m = readText(path.join(pkgFile('src/locales'), f)).match(/export const (\w+)\s*[:=]/)
-    if (m) presetFiles.set(m[1], f.replace(/\.ts$/, ''))
+    if (m) presetFiles.set(m[1]!, f.replace(/\.ts$/, ''))
   }
 
   // Plugin: dyrektywy rejestrowane globalnie, M3UIOptions
   const pluginSrc = readText(pkgFile('src/plugin.ts'))
-  const globalDirectives = new Map([...pluginSrc.matchAll(/app\.directive\('([\w-]+)',\s*(\w+)\)/g)].map(m => [m[2], m[1]]))
+  const globalDirectives = new Map([...pluginSrc.matchAll(/app\.directive\('([\w-]+)',\s*(\w+)\)/g)].map(m => [m[2]!, m[1]!]))
   const m3uiOptions = parseInterface(pluginSrc, 'M3UIOptions')
 
   // Skan useLocale w komponentach
@@ -484,13 +527,18 @@ export function loadP1(paths) {
   const moduleDts = readText(nuxtFile('dist/module.d.mts'))
   const moduleMjs = readText(nuxtFile('dist/module.mjs'))
   const moduleOptions = parseInterface(moduleDts, 'ModuleOptions')
-  const literalAfter = (src, marker) => { const i = src.indexOf(marker); return i < 0 ? null : evalLiteral(objectLiteralAt(src, src.indexOf('{', i))) }
+  const literalAfter = (src: string, marker: string) => { const i = src.indexOf(marker); return i < 0 ? null : parseLiteral(objectLiteralAt(src, src.indexOf('{', i))!) }
   const moduleDefaults = literalAfter(moduleMjs, 'defaults:') ?? {}
   const localePresets = literalAfter(moduleMjs, 'const LOCALE_PRESETS') ?? {}
-  const optionalEntriesSrc = moduleMjs.slice(moduleMjs.indexOf('const OPTIONAL_ENTRIES'))
-  const optionalEntries = {}
-  for (const m of optionalEntriesSrc.slice(0, optionalEntriesSrc.indexOf('};') + 2).matchAll(/\[`\$\{LIB\}([^`]*)`\]:\s*"([^"]+)"/g)) optionalEntries[`${LIB}${m[1]}`] = m[2]
-  const configKey = moduleMjs.match(/configKey:\s*"([^"]+)"/)?.[1] ?? null
+  const optStart = moduleMjs.indexOf('const OPTIONAL_ENTRIES')
+  if (optStart < 0) throw new Error('Brak const OPTIONAL_ENTRIES w @m3ui-vue/nuxt/dist/module.mjs')
+  const optionalEntriesSrc = moduleMjs.slice(optStart)
+  const optEnd = optionalEntriesSrc.indexOf('};')
+  if (optEnd < 0) throw new Error('Niekompletna deklaracja OPTIONAL_ENTRIES w @m3ui-vue/nuxt/dist/module.mjs')
+  const optionalEntries: Record<string, string> = {}
+  for (const m of optionalEntriesSrc.slice(0, optEnd + 2).matchAll(/\[`\$\{LIB\}([^`]*)`\]:\s*"([^"]+)"/g)) optionalEntries[`${LIB}${m[1]}`] = m[2]!
+  const configKey = moduleMjs.match(/configKey:\s*"([^"]+)"/)?.[1]
+  if (!configKey) throw new Error('Brak configKey w @m3ui-vue/nuxt/dist/module.mjs')
   const moduleName = moduleMjs.match(/meta:\s*\{\s*name:\s*"([^"]+)"/)?.[1] ?? nuxtPkg.name
   const prefix = moduleDefaults?.composables?.prefix ?? 'M3'
 
@@ -503,57 +551,57 @@ export function loadP1(paths) {
 
 // ─── Ładowanie .cache (P2) ────────────────────────────────────────────────────────────────────────
 
-export function loadCache(paths, api, { allowMissing = false } = {}) {
+export function loadCache(paths: any, api: any, { allowMissing = false } = {}): any {
   const docs = path.join(paths.cache, 'm3ui-vue-docs')
   if (!exists(path.join(docs, 'src', 'pages'))) {
     if (!allowMissing) throw new Error(`Brak ${toPosix(path.relative(TOOL_ROOT, docs))}: uruchom "npm run fetch-sources" (albo --allow-missing-cache).`)
     return null
   }
-  const names = new Set(api.components.map(c => c.name))
-  const read = rel => readText(path.join(docs, ...rel.split('/')))
+  const names = new Set(api.components.map((c: any) => c.name))
+  const read = (rel: string) => readText(path.join(docs, ...rel.split('/')))
 
-  const componentPages = new Map()
+  const componentPages = new Map<string, any>()
   for (const rel of walk(path.join(docs, 'src', 'pages', 'components'), r => /^[\w-]+\/\w+\.vue$/.test(r))) {
     const [category, file] = rel.split('/')
-    componentPages.set(file.replace(/\.vue$/, ''), { category, page: `src/pages/components/${rel}` })
+    componentPages.set(file!.replace(/\.vue$/, ''), { category, page: `src/pages/components/${rel}` })
   }
-  const hosted = new Map()
+  const hosted = new Map<string, string>()
   for (const [host, info] of [...componentPages].sort((a, b) => cmp(a[0], b[0]))) {
-    const text = read(info.page)
+    const text = read((info as any).page)
     for (const m of text.matchAll(/<h3[^>]*>(\w+) Props<\/h3>/g)) {
-      if (m[1] !== host && !hosted.has(m[1])) hosted.set(m[1], host)
+      if (m[1] !== host && !hosted.has(m[1]!)) hosted.set(m[1]!, host)
     }
   }
   const llmsScript = exists(path.join(docs, 'scripts', 'generate-llms.mjs')) ? read('scripts/generate-llms.mjs') : ''
   const extraSrc = llmsScript.match(/const extraHosts = (\{[^}]*\})/)
-  const extraHosts = extraSrc ? evalLiteral(extraSrc[1]) : {}
+  const extraHosts = extraSrc ? parseLiteral(extraSrc[1]!) : {}
   const composablePages = new Set(walk(path.join(docs, 'src', 'pages', 'composables'), r => r.endsWith('.vue')).map(r => r.replace(/\.vue$/, '')))
   const directivePages = new Set(walk(path.join(docs, 'src', 'pages', 'directives'), r => r.endsWith('.vue')).map(r => r.replace(/\.vue$/, '')))
 
   // Przykłady: registry.ts (id, tytuł, uses: tylko nazwy) i skan użytych nazw
   const registryFile = path.join(docs, 'src', 'examples', 'registry.ts')
-  const registry = []
+  const registry: any[] = []
   if (exists(registryFile)) {
     const text = readText(registryFile)
     for (const m of text.matchAll(/\{\s*id:\s*'([\w-]+)',\s*title:\s*'((?:[^'\\]|\\.)*)'[\s\S]*?uses:\s*\[([^\]]*)\]/g)) {
-      registry.push({ id: m[1], title: m[2].replace(/\\(.)/g, '$1'), uses: [...m[3].matchAll(/'(\w+)'/g)].map(x => x[1]) })
+      registry.push({ id: m[1], title: (m[2] ?? '').replace(/\\(.)/g, '$1'), uses: [...(m[3] ?? '').matchAll(/'(\w+)'/g)].map(x => x[1]) })
     }
   }
-  const valueNames = new Set(api.values.map(v => v.name))
-  const exampleScan = new Map()
+  const valueNames = new Set(api.values.map((v: any) => v.name))
+  const exampleScan = new Map<string, any>()
   for (const ex of registry) {
     const dir = path.join(docs, 'src', 'examples', ex.id)
-    const found = new Set()
+    const found = new Set<string>()
     for (const rel of walk(dir, r => /\.(vue|ts)$/.test(r))) {
       const text = readText(path.join(dir, rel))
       for (const m of text.matchAll(/import\s*(?:type\s*)?\{([^}]*)\}\s*from\s*'@m3ui-vue\/m3ui-vue[^']*'/g)) {
-        for (const part of m[1].split(',')) {
-          const n = part.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0].trim()
+        for (const part of (m[1] ?? '').split(',')) {
+          const n = part.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0]?.trim()
           if (n) found.add(n)
         }
       }
-      for (const m of text.matchAll(/<(M[A-Z]\w*)/g)) found.add(m[1])
-      for (const m of text.matchAll(/<(m-[a-z][\w-]*)/g)) found.add(pascalize(m[1]))
+      for (const m of text.matchAll(/<(M[A-Z]\w*)/g)) found.add(m[1]!)
+      for (const m of text.matchAll(/<(m-[a-z][\w-]*)/g)) found.add(pascalize(m[1]!))
     }
     exampleScan.set(ex.id, {
       components: uniqSorted([...found].filter(n => names.has(n))),
@@ -563,10 +611,10 @@ export function loadCache(paths, api, { allowMissing = false } = {}) {
   }
 
   const llmsFile = path.join(paths.cache, 'downloads', 'llms.txt')
-  const llmsLinks = new Set(exists(llmsFile) ? [...readText(llmsFile).matchAll(/\]\((https:\/\/m3ui\.dev\/[^)\s]+)\)/g)].map(m => m[1]) : [])
+  const llmsLinks = new Set(exists(llmsFile) ? [...readText(llmsFile).matchAll(/\]\((https:\/\/m3ui\.dev\/[^)\s]+)\)/g)].map(m => m[1]!) : [])
 
   const iconsFile = path.join(paths.cache, 'downloads', 'material-symbols-metadata.json')
-  let icons = null
+  let icons: any = null
   if (exists(iconsFile)) {
     const raw = readText(iconsFile).replace(/^\)\]\}'\s*/, '')
     icons = JSON.parse(raw)
@@ -576,8 +624,8 @@ export function loadCache(paths, api, { allowMissing = false } = {}) {
 
 // ─── Ładowanie content/ ───────────────────────────────────────────────────────────────────────────
 
-export function loadContent(paths) {
-  const files = []
+export function loadContent(paths: any): any {
+  const files: any[] = []
   for (const [dir, kind] of CONTENT_DIRS) {
     for (const rel of walk(path.join(paths.content, dir), r => r.endsWith('.md') && (kind === 'spec' || !r.includes('/')))) {
       const abs = path.join(paths.content, dir, rel)
@@ -587,12 +635,12 @@ export function loadContent(paths) {
       files.push(parsed)
     }
   }
-  const optionalJson = (rel) => {
+  const optionalJson = (rel: string): any => {
     const abs = path.join(paths.content, ...rel.split('/'))
     if (!exists(abs)) return { value: null, error: null, file: `content/${rel}` }
-    try { return { value: readJson(abs), error: null, file: `content/${rel}` } } catch (e) { return { value: null, error: String(e.message), file: `content/${rel}` } }
+    try { return { value: readJson(abs), error: null, file: `content/${rel}` } } catch (e) { return { value: null, error: String((e as Error).message), file: `content/${rel}` } }
   }
-  const optionalMd = (rel) => {
+  const optionalMd = (rel: string): any => {
     const abs = path.join(paths.content, ...rel.split('/'))
     return exists(abs) ? { text: readText(abs), file: `content/${rel}` } : null
   }
@@ -609,7 +657,7 @@ export function loadContent(paths) {
 // ─── Wyliczenia z P1 ──────────────────────────────────────────────────────────────────────────────
 
 /** Reguła `kind` wartości z api.json. */
-export function valueKind(v) {
+export function valueKind(v: any): string {
   if (/^v[A-Z]/.test(v.name) && /Directive</.test(v.signature)) return 'directive'
   if (/^use[A-Z]/.test(v.name)) return 'composable'
   if (/^\w+\s*[<(]/.test(v.signature)) return 'function'
@@ -617,22 +665,22 @@ export function valueKind(v) {
 }
 
 /** Nazwa auto-importu w Nuxt (reguła z `dist/module.mjs`). */
-export const nuxtValueName = (name, prefix = 'M3') => (/^use[A-Z]/.test(name) ? `use${prefix}${name.slice(3)}` : null)
+export const nuxtValueName = (name: string, prefix = 'M3'): string | null => (/^use[A-Z]/.test(name) ? `use${prefix}${name.slice(3)}` : null)
 
 /** `vClickOutside` → `v-click-outside`. */
-export const directiveAttr = name => `v-${kebab(name.slice(1))}`
+export const directiveAttr = (name: string): string => `v-${kebab(name.slice(1))}`
 
 /** Kategoria, gospodarz i odnośniki dema każdego komponentu. */
-export function computeDemos(api, cache, lock) {
-  const out = new Map()
+export function computeDemos(api: any, cache: any, lock: any): Map<string, any> {
+  const out = new Map<string, any>()
   const docsSha = lock?.repositories?.['m3ui-vue-docs']?.sha ?? null
-  const github = page => (docsSha ? `${GH.docs}/blob/${docsSha}/${page}` : null)
-  const llms = url => (cache?.llmsLinks.has(url) ? url : null)
-  const usedBy = name => (cache ? [...cache.exampleScan].filter(([, s]) => s.components.includes(name)).map(([id]) => id).sort(cmp) : [])
+  const github = (page: string) => (docsSha ? `${GH.docs}/blob/${docsSha}/${page}` : null)
+  const llms = (url: string) => (cache?.llmsLinks.has(url) ? url : null)
+  const usedBy = (name: string) => (cache ? [...cache.exampleScan].filter(([, s]: [any, any]) => s.components.includes(name)).map(([id]: [any, any]) => id).sort(cmp) : [])
   for (const c of api.components) {
     let category = 'undocumented'
     let categorySource = 'none'
-    let demo = null
+    let demo: any = null
     if (cache) {
       const own = cache.componentPages.get(c.name)
       const hostName = cache.hosted.get(c.name) ?? cache.extraHosts[c.name] ?? null
@@ -655,17 +703,17 @@ export function computeDemos(api, cache, lock) {
       }
       if (demo) demo.usedByExamples = usedBy(c.name)
     }
-    if (categorySource === 'none' && LEADER_CATEGORIES[c.name]) { category = LEADER_CATEGORIES[c.name]; categorySource = 'leader' }
+    if (categorySource === 'none' && LEADER_CATEGORIES[c.name]) { category = LEADER_CATEGORIES[c.name]!; categorySource = 'leader' }
     out.set(c.name, { category, categorySource, demo })
   }
   return out
 }
 
 /** Gdzie typ jest użyty (dopasowanie słowa w typach propów, zdarzeń, slotów, exposed, sygnaturach i innych typach). */
-export function computeTypeUsage(api) {
-  const usage = new Map(api.types.map(t => [t.name, []]))
-  const tests = api.types.map(t => ({ name: t.name, re: new RegExp(`(?<![\\w$])${t.name.replace(/\$/g, '\\$')}(?![\\w$])`) }))
-  const scan = (text, entry) => { if (text) for (const t of tests) if (t.re.test(text)) usage.get(t.name).push(entry(t.name)) }
+export function computeTypeUsage(api: any): Map<string, any[]> {
+  const usage = new Map<string, any[]>(api.types.map((t: any) => [t.name, []]))
+  const tests = api.types.map((t: any) => ({ name: t.name, re: new RegExp(`(?<![\\w$])${t.name.replace(/\$/g, '\\$')}(?![\\w$])`) }))
+  const scan = (text: any, entry: any) => { if (text) for (const t of tests) if (t.re.test(text)) usage.get(t.name)!.push(entry(t.name)) }
   for (const c of api.components) {
     for (const p of c.props) scan(p.type, () => ({ kind: 'component', name: c.name, where: `prop:${p.name}` }))
     for (const e of c.events) scan(e.args, () => ({ kind: 'component', name: c.name, where: `event:${e.name}` }))
@@ -674,26 +722,26 @@ export function computeTypeUsage(api) {
   }
   for (const v of api.values) scan(v.signature, () => ({ kind: 'value', name: v.name, where: 'signature' }))
   for (const t of api.types) {
-    for (const o of tests) if (o.name !== t.name && o.re.test(t.source)) usage.get(o.name).push({ kind: 'type', name: t.name, where: 'source' })
+    for (const o of tests) if (o.name !== t.name && o.re.test(t.source)) usage.get(o.name)!.push({ kind: 'type', name: t.name, where: 'source' })
   }
   for (const [name, list] of usage) {
-    const seen = new Set()
+    const seen = new Set<string>()
     usage.set(name, list
-      .filter((u) => { const k = `${u.kind}\u0000${u.name}\u0000${u.where}`; if (seen.has(k)) return false; seen.add(k); return true })
-      .sort((a, b) => cmp(a.kind, b.kind) || cmp(a.name, b.name) || cmp(a.where, b.where)))
+      .filter((u: any) => { const k = `${u.kind}\u0000${u.name}\u0000${u.where}`; if (seen.has(k)) return false; seen.add(k); return true })
+      .sort((a: any, b: any) => cmp(a.kind, b.kind) || cmp(a.name, b.name) || cmp(a.where, b.where)))
   }
   return usage
 }
 
 /** Klucze M3Locale użyte przez komponenty publiczne (wewnętrzne `_M*` przypisane komponentom, które je importują). */
-export function computeLocaleUsage(p1) {
-  const keys = new Set(p1.api.locale.keys)
-  const publicNames = new Set(p1.api.components.map(c => c.name))
-  const direct = new Map()
-  const imports = new Map()
+export function computeLocaleUsage(p1: any): Map<string, string[]> {
+  const keys = new Set<string>(p1.api.locale.keys)
+  const publicNames = new Set<string>(p1.api.components.map((c: any) => c.name))
+  const direct = new Map<string, Set<string>>()
+  const imports = new Map<string, Set<string>>()
   for (const [name, src] of p1.componentSources) {
-    const vars = new Set([...src.matchAll(/(?:const|let)\s+(\w+)\s*=\s*useLocale\(\)/g)].map(m => m[1]))
-    const used = new Set()
+    const vars = new Set([...src.matchAll(/(?:const|let)\s+(\w+)\s*=\s*useLocale\(\)/g)].map((m: any) => m[1]))
+    const used = new Set<string>()
     for (const v of vars) for (const m of src.matchAll(new RegExp(`(?<![\\w$.])${v}\\.(\\w+)`, 'g'))) if (keys.has(m[1])) used.add(m[1])
     for (const m of src.matchAll(/useLocale\(\)\.(\w+)/g)) if (keys.has(m[1])) used.add(m[1])
     if (vars.size) {
@@ -705,45 +753,45 @@ export function computeLocaleUsage(p1) {
       }
     }
     direct.set(name, used)
-    imports.set(name, new Set([...src.matchAll(/from\s+'\.\/(\w+)\.vue'/g)].map(m => m[1])))
+    imports.set(name, new Set([...src.matchAll(/from\s+'\.\/(\w+)\.vue'/g)].map((m: any) => m[1])))
   }
-  const closure = (name, seen = new Set()) => {
+  const closure = (name: string, seen = new Set<string>()): Set<string> => {
     if (seen.has(name)) return new Set()
     seen.add(name)
-    const out = new Set(direct.get(name) ?? [])
+    const out = new Set<string>(direct.get(name) ?? [])
     for (const dep of imports.get(name) ?? []) if (!publicNames.has(dep)) for (const k of closure(dep, seen)) out.add(k)
     return out
   }
-  const usedBy = new Map([...keys].map(k => [k, []]))
-  for (const name of [...publicNames].sort(cmp)) for (const k of closure(name)) usedBy.get(k).push(name)
+  const usedBy = new Map<string, string[]>([...keys].map(k => [k, []]))
+  for (const name of [...publicNames].sort(cmp)) for (const k of closure(name)) usedBy.get(k)!.push(name)
   return usedBy
 }
 
 // ─── Budowanie ────────────────────────────────────────────────────────────────────────────────────
 
-const pick = (obj, keys) => Object.fromEntries(keys.map(k => [k, obj?.[k] ?? null]))
-const arr = v => (Array.isArray(v) ? v : [])
-const strOrNull = v => (typeof v === 'string' ? v : null)
+const pick = (obj: any, keys: string[]) => Object.fromEntries(keys.map(k => [k, obj?.[k] ?? null]))
+const arr = (v: any): any[] => (Array.isArray(v) ? v : [])
+const strOrNull = (v: any): string | null => (typeof v === 'string' ? v : null)
 
-function curatedSources(fm, lock) {
-  return arr(fm?.sources).filter(s => typeof s === 'string').map(s => expandRef(s, lock))
+function curatedSources(fm: any, lock: any): any[] {
+  return arr(fm?.sources).filter((s: any) => typeof s === 'string').map((s: string) => expandRef(s, lock))
 }
 
-function verifiedOf(fm) {
+function verifiedOf(fm: any): any {
   const v = fm?.verified
   if (!v || typeof v !== 'object') return null
   return { by: String(v.by ?? ''), at: String(v.at ?? ''), method: String(v.method ?? '') }
 }
 
-const examplesOut = examples => examples.map(e => ({ title: e.title, lang: e.lang, nuxt: e.nuxt, code: e.code }))
+const examplesOut = (examples: any[]): any[] => examples.map(e => ({ title: e.title, lang: e.lang, nuxt: e.nuxt, code: e.code }))
 
 /**
  * Buduje wszystkie pliki data/. Zwraca { files: Map<nazwa, tekst>, warnings: string[], model }.
  * `model` zawiera obiekty pośrednie dla check-coverage.
  */
-export function build(paths, { allowMissingCache = false } = {}) {
-  const warnings = []
-  const warn = msg => warnings.push(msg)
+export function build(paths: any, { allowMissingCache = false } = {}): any {
+  const warnings: string[] = []
+  const warn = (msg: string) => warnings.push(msg)
   const lock = exists(paths.lock) ? readJson(paths.lock) : null
   if (!lock) warn('SOURCES.lock.json missing: links to GitHub and repository SHAs are empty')
   const p1 = loadP1(paths)
@@ -752,18 +800,18 @@ export function build(paths, { allowMissingCache = false } = {}) {
   if (!cache) warn('.cache missing: categories, demos and example scans are empty (--allow-missing-cache)')
   const content = loadContent(paths)
 
-  const valid = f => f.frontmatter && !f.fmError
+  const valid = (f: any) => f.frontmatter && !f.fmError
   for (const f of content.files) if (f.fmError) warn(`${f.file}: ${f.fmError} (treated as not curated)`)
-  const byKind = kind => content.files.filter(f => f.kind === kind && valid(f))
-  const componentCards = new Map(byKind('component').map(f => [f.stem, f]))
-  const composableCards = byKind('composable')
-  const directiveCards = new Map(byKind('directive').map(f => [f.stem, f]))
+  const byKind = (kind: string) => content.files.filter((f: any) => f.kind === kind && valid(f))
+  const componentCards = new Map(byKind('component').map((f: any) => [f.stem, f]))
+  const composableCards: any[] = byKind('composable')
+  const directiveCards = new Map(byKind('directive').map((f: any) => [f.stem, f]))
 
   // ── components.json
   const demos = computeDemos(api, cache, lock)
-  const peerForEntry = entry => (p1.nuxt.optionalEntries[entry] ? [p1.nuxt.optionalEntries[entry]] : [])
-  const components = sortBy(api.components, c => c.name).map((c) => {
-    const card = componentCards.get(c.name)
+  const peerForEntry = (entry: string) => (p1.nuxt.optionalEntries[entry] ? [p1.nuxt.optionalEntries[entry]] : [])
+  const components = sortBy(api.components, (c: any) => c.name).map((c: any) => {
+    const card: any = componentCards.get(c.name)
     const fm = card?.frontmatter
     const d = demos.get(c.name)
     if (fm) {
@@ -786,14 +834,14 @@ export function build(paths, { allowMissingCache = false } = {}) {
       related: arr(fm?.related),
       keywords: arr(fm?.keywords),
       api: {
-        props: c.props.map(p => ({ name: p.name, type: p.type, required: p.required, default: p.default, description: p.description, model: p.model })),
-        events: c.events.map(e => ({ name: e.name, args: e.args, description: e.description })),
-        slots: c.slots.map(s => ({ name: s.name, bindings: s.bindings, description: s.description })),
-        exposed: c.exposed.map(x => ({ name: x.name, type: x.type, description: x.description })),
-        types: c.types.map(t => ({ name: t.name, source: t.source })),
-        models: c.props.filter(p => p.model).map(p => p.name)
+        props: c.props.map((p: any) => ({ name: p.name, type: p.type, required: p.required, default: p.default, description: p.description, model: p.model })),
+        events: c.events.map((e: any) => ({ name: e.name, args: e.args, description: e.description })),
+        slots: c.slots.map((s: any) => ({ name: s.name, bindings: s.bindings, description: s.description })),
+        exposed: c.exposed.map((x: any) => ({ name: x.name, type: x.type, description: x.description })),
+        types: c.types.map((t: any) => ({ name: t.name, source: t.source })),
+        models: c.props.filter((p: any) => p.model).map((p: any) => p.name)
       },
-      sections: card ? { ...card.sectionValues } : Object.fromEntries(SECTION_SPECS.component.headings.map(([, k]) => [k, null])),
+      sections: card ? { ...card.sectionValues } : Object.fromEntries(SECTION_SPECS['component']!.headings.map(([, k]: [string, string]) => [k, null])),
       examples: card ? examplesOut(card.examples) : [],
       demo: d.demo,
       sources: curatedSources(fm, lock),
@@ -801,23 +849,23 @@ export function build(paths, { allowMissingCache = false } = {}) {
       curated: !!card
     }
   })
-  for (const stem of componentCards.keys()) if (!api.components.some(c => c.name === stem)) warn(`content/components/${stem}.md: no such component in api.json (ignored)`)
+  for (const stem of componentCards.keys()) if (!api.components.some((c: any) => c.name === stem)) warn(`content/components/${stem}.md: no such component in api.json (ignored)`)
 
   // ── values.json
-  const coveredBy = new Map()
+  const coveredBy = new Map<string, any>()
   for (const card of composableCards) {
     for (const n of [card.stem, ...arr(card.frontmatter.covers)]) {
       if (coveredBy.has(n)) warn(`${card.file}: "${n}" is already covered by content/composables/${coveredBy.get(n).stem}.md`)
       else coveredBy.set(n, card)
     }
   }
-  const values = sortBy(api.values, v => v.name).map((v) => {
+  const values = sortBy(api.values, (v: any) => v.name).map((v: any) => {
     const kind = valueKind(v)
     const isDirective = kind === 'directive'
-    const card = isDirective ? directiveCards.get(v.name) : coveredBy.get(v.name)
+    const card: any = isDirective ? directiveCards.get(v.name) : coveredBy.get(v.name)
     const fm = card?.frontmatter
     const attr = isDirective ? directiveAttr(v.name) : null
-    let demo = null
+    let demo: any = null
     if (cache) {
       if (isDirective && cache.directivePages.has(attr)) {
         const site = `${SITE}/directives/${attr}`
@@ -853,11 +901,11 @@ export function build(paths, { allowMissingCache = false } = {}) {
 
   // ── types.json
   const typeUsage = computeTypeUsage(api)
-  const types = sortBy(api.types, t => t.name).map(t => ({ name: t.name, entry: t.import, source: t.source, usedBy: typeUsage.get(t.name) }))
+  const types = sortBy(api.types, (t: any) => t.name).map((t: any) => ({ name: t.name, entry: t.import, source: t.source, usedBy: typeUsage.get(t.name) }))
 
   // ── guidelines.json (potrzebne przed tokens.json: use/usePl)
   const guidelineCards = byKind('guideline')
-  const guidelines = sortBy(guidelineCards, f => String(f.frontmatter.id ?? f.stem)).map((f) => {
+  const guidelines = sortBy(guidelineCards, (f: any) => String(f.frontmatter.id ?? f.stem)).map((f: any) => {
     const fm = f.frontmatter
     return {
       id: String(fm.id ?? f.stem),
@@ -865,18 +913,18 @@ export function build(paths, { allowMissingCache = false } = {}) {
       title: strOrNull(fm.title), titlePl: strOrNull(fm.titlePl),
       summary: strOrNull(fm.summary), summaryPl: strOrNull(fm.summaryPl),
       keywords: arr(fm.keywords),
-      principles: arr(fm.principles).map(p => ({
+      principles: arr(fm.principles).map((p: any) => ({
         id: strOrNull(p?.id), statement: strOrNull(p?.statement), statementPl: strOrNull(p?.statementPl), url: strOrNull(p?.url),
-        mechanisms: arr(p?.mechanisms).map(m => ({ kind: strOrNull(m?.kind), ref: strOrNull(m?.ref), note: strOrNull(m?.note) })),
+        mechanisms: arr(p?.mechanisms).map((m: any) => ({ kind: strOrNull(m?.kind), ref: strOrNull(m?.ref), note: strOrNull(m?.note) })),
         gap: strOrNull(p?.gap)
       })),
-      tokens: arr(fm.tokens).map(t => ({ token: strOrNull(t?.token), group: strOrNull(t?.group), use: strOrNull(t?.use), usePl: strOrNull(t?.usePl) })),
+      tokens: arr(fm.tokens).map((t: any) => ({ token: strOrNull(t?.token), group: strOrNull(t?.group), use: strOrNull(t?.use), usePl: strOrNull(t?.usePl) })),
       sections: { ...f.sectionValues },
       sources: curatedSources(fm, lock),
       verified: verifiedOf(fm)
     }
   })
-  const tokenUse = new Map()
+  const tokenUse = new Map<string, any>()
   for (const g of guidelines) for (const t of g.tokens) {
     const key = `${t.group}/${t.token}`
     if (tokenUse.has(key)) warn(`content/${g.group}/${g.id}.md: token ${key} already described by ${tokenUse.get(key).from} (first kept)`)
@@ -884,60 +932,60 @@ export function build(paths, { allowMissingCache = false } = {}) {
   }
 
   // ── tokens.json
-  const themeBlock = p1.theme.blocks.find(b => b.selector === '@theme')
-  const darkBlock = p1.theme.blocks.find(b => b.selector === '.dark')
-  const themeVar = name => themeBlock?.vars.get(name) ?? null
-  const src = line => (line ? `pkg:src/styles/theme.css:${line}` : null)
-  const use = (group, name) => tokenUse.get(`${group}/${name}`) ?? { use: null, usePl: null }
-  const missingToken = (group, name) => warn(`tokens: ${group}/${name} not found in src/styles/theme.css (value null)`)
-  const tokenGroups = {
-    color: api.theme.colors.map((n) => {
+  const themeBlock = p1.theme.blocks.find((b: any) => b.selector === '@theme')
+  const darkBlock = p1.theme.blocks.find((b: any) => b.selector === '.dark')
+  const themeVar = (name: string) => themeBlock?.vars.get(name) ?? null
+  const src = (line: number | null) => (line ? `pkg:src/styles/theme.css:${line}` : null)
+  const use = (group: string, name: string) => tokenUse.get(`${group}/${name}`) ?? { use: null, usePl: null }
+  const missingToken = (group: string, name: string) => warn(`tokens: ${group}/${name} not found in src/styles/theme.css (value null)`)
+  const tokenGroups: Record<string, any[]> = {
+    color: api.theme.colors.map((n: string) => {
       const light = themeVar(`--color-${n}`)
       if (!light) missingToken('color', n)
       const dark = darkBlock?.vars.get(`--color-${n}`) ?? light
       return { name: n, cssVar: `--color-${n}`, tailwind: [`bg-${n}`, `text-${n}`, `border-${n}`], value: light ? { light: light.value, dark: dark.value } : null, ...pick(use('color', n), ['use', 'usePl']), source: src(light?.line) }
     }),
-    typescale: api.theme.text.map((n) => {
+    typescale: api.theme.text.map((n: string) => {
       const size = themeVar(`--text-${n}`)
       if (!size) missingToken('typescale', n)
-      const sub = k => themeVar(`--text-${n}--${k}`)?.value ?? null
+      const sub = (k: string) => themeVar(`--text-${n}--${k}`)?.value ?? null
       return { name: n, cssVar: `--text-${n}`, tailwind: [`text-${n}`], value: size ? { fontSize: size.value, lineHeight: sub('line-height'), fontWeight: sub('font-weight'), letterSpacing: sub('letter-spacing') } : null, ...pick(use('typescale', n), ['use', 'usePl']), source: src(size?.line) }
     }),
-    radius: api.theme.radius.map((n) => {
+    radius: api.theme.radius.map((n: string) => {
       const v = themeVar(`--radius-${n}`)
       if (!v) missingToken('radius', n)
       return { name: n, cssVar: `--radius-${n}`, tailwind: [`rounded-${n}`], value: v?.value ?? null, ...pick(use('radius', n), ['use', 'usePl']), source: src(v?.line) }
     }),
-    elevation: api.theme.shadow.map((n) => {
+    elevation: api.theme.shadow.map((n: string) => {
       const v = themeVar(`--shadow-${n}`)
       if (!v) missingToken('elevation', n)
       return { name: n, cssVar: `--shadow-${n}`, tailwind: [`shadow-${n}`], value: v?.value ?? null, ...pick(use('elevation', n), ['use', 'usePl']), source: src(v?.line) }
     }),
-    easing: api.theme.ease.map((n) => {
+    easing: api.theme.ease.map((n: string) => {
       const v = themeVar(`--ease-${n}`)
       if (!v) missingToken('easing', n)
       return { name: n, cssVar: `--ease-${n}`, tailwind: [`ease-${n}`], value: v?.value ?? null, ...pick(use('easing', n), ['use', 'usePl']), source: src(v?.line) }
     }),
-    duration: api.theme.duration.map((n) => {
+    duration: api.theme.duration.map((n: string) => {
       const v = themeVar(`--duration-${n}`)
       if (!v) missingToken('duration', n)
       return { name: n, cssVar: `--duration-${n}`, tailwind: [`duration-(--duration-${n})`], value: v?.value ?? null, ...pick(use('duration', n), ['use', 'usePl']), source: src(v?.line) }
     }),
-    palettes: api.theme.palettes.map((n) => {
+    palettes: api.theme.palettes.map((n: string) => {
       const line = p1.paletteLines.get(n)
       const levels = p1.contrastLevels.get(n) ?? new Set()
       const source = line ? `pkg:src/styles/palettes.css:${line}` : n === 'purple' ? `pkg:src/styles/theme.css:${themeBlock?.line ?? 1}` : null
       if (!source) warn(`tokens: palette ${n} has no CSS block`)
       return { name: n, label: p1.paletteLabels.get(n) ?? null, contrast: ['medium', 'high'].filter(l => levels.has(l)), source }
     }),
-    utilities: api.theme.utilities.map((n) => {
-      const u = p1.theme.utilities.find(x => x.name === n)
+    utilities: api.theme.utilities.map((n: string) => {
+      const u = p1.theme.utilities.find((x: any) => x.name === n)
       return { name: n, source: u ? `pkg:src/styles/theme.css:${u.line}` : null }
     })
   }
   for (const key of tokenUse.keys()) {
     const [group, name] = key.split('/')
-    if (!tokenGroups[group]?.some(t => t.name === name)) warn(`guidelines: token ${key} is not in api.json theme`)
+    if (!tokenGroups[group!]?.some((t: any) => t.name === name)) warn(`guidelines: token ${key} is not in api.json theme`)
   }
 
   // ── locale.json
@@ -945,15 +993,15 @@ export function build(paths, { allowMissingCache = false } = {}) {
   const locale = {
     schemaVersion: SCHEMA_VERSION,
     source: `pkg:src/composables/useLocale.ts:${p1.defaultLocaleLine}`,
-    keys: api.locale.keys.map(k => ({ key: k, en: typeof p1.defaultLocale[k] === 'string' ? p1.defaultLocale[k] : null, pl: null, usedBy: localeUsage.get(k) ?? [] })),
-    presets: api.locale.presets.map(name => ({ name, lang: p1.presetFiles.get(name) ?? null, entry: `${LIB}/locales` }))
+    keys: api.locale.keys.map((k: string) => ({ key: k, en: typeof p1.defaultLocale[k] === 'string' ? p1.defaultLocale[k] : null, pl: null, usedBy: localeUsage.get(k) ?? [] })),
+    presets: api.locale.presets.map((name: string) => ({ name, lang: p1.presetFiles.get(name) ?? null, entry: `${LIB}/locales` }))
   }
 
   // ── nuxt.json
-  const ownOptions = p1.nuxt.moduleOptions.map(o => ({ ...o, from: 'module' }))
-  const ownNames = new Set(ownOptions.map(o => o.name))
-  const inherited = p1.m3uiOptions.filter(o => o.name !== 'locale' && !ownNames.has(o.name)).map(o => ({ ...o, from: 'plugin' }))
-  const nuxtDocs = sortBy(byKind('nuxt'), f => String(f.frontmatter.id ?? f.stem)).map(f => ({
+  const ownOptions = p1.nuxt.moduleOptions.map((o: any) => ({ ...o, from: 'module' }))
+  const ownNames = new Set(ownOptions.map((o: any) => o.name))
+  const inherited = p1.m3uiOptions.filter((o: any) => o.name !== 'locale' && !ownNames.has(o.name)).map((o: any) => ({ ...o, from: 'plugin' }))
+  const nuxtDocs = sortBy(byKind('nuxt'), (f: any) => String(f.frontmatter.id ?? f.stem)).map((f: any) => ({
     id: String(f.frontmatter.id ?? f.stem),
     title: strOrNull(f.frontmatter.title), titlePl: strOrNull(f.frontmatter.titlePl), summary: strOrNull(f.frontmatter.summary),
     keywords: arr(f.frontmatter.keywords), options: arr(f.frontmatter.options),
@@ -963,7 +1011,7 @@ export function build(paths, { allowMissingCache = false } = {}) {
   const nuxt = {
     schemaVersion: SCHEMA_VERSION,
     module: { name: p1.nuxt.moduleName, version: p1.nuxt.pkg.version, configKey: p1.nuxt.configKey },
-    options: [...ownOptions, ...inherited].map(o => ({
+    options: [...ownOptions, ...inherited].map((o: any) => ({
       name: o.name,
       type: o.type,
       default: Object.hasOwn(p1.nuxt.moduleDefaults, o.name) ? JSON.stringify(p1.nuxt.moduleDefaults[o.name]) : null,
@@ -973,33 +1021,33 @@ export function build(paths, { allowMissingCache = false } = {}) {
     localePresets: p1.nuxt.localePresets,
     autoImports: {
       components: 'all api.json components (same name)',
-      composables: sortBy(api.values.filter(v => /^use[A-Z]/.test(v.name)), v => v.name).map(v => ({ name: v.name, as: nuxtValueName(v.name, p1.nuxt.prefix), from: v.import }))
+      composables: sortBy(api.values.filter((v: any) => /^use[A-Z]/.test(v.name)), (v: any) => v.name).map((v: any) => ({ name: v.name, as: nuxtValueName(v.name, p1.nuxt.prefix), from: v.import }))
     },
-    optionalEntries: Object.fromEntries(Object.entries(p1.nuxt.optionalEntries).sort((a, b) => cmp(a[0], b[0]))),
+    optionalEntries: Object.fromEntries(Object.entries(p1.nuxt.optionalEntries).sort((a: any, b: any) => cmp(a[0], b[0]))),
     docs: nuxtDocs
   }
 
   // ── icons.json
   const iconsPl = content.iconsPl.value?.icons ?? {}
-  let icons = { schemaVersion: SCHEMA_VERSION, source: null, families: [], items: [] }
+  let icons: any = { schemaVersion: SCHEMA_VERSION, source: null, families: [], items: [] }
   if (cache?.icons) {
     const meta = cache.icons
-    const families = meta.families.filter(f => f.startsWith('Material Symbols')).sort(cmp)
+    const families: string[] = meta.families.filter((f: string) => f.startsWith('Material Symbols')).sort(cmp)
     const dl = lock?.downloads?.['material-symbols-metadata']
     icons = {
       schemaVersion: SCHEMA_VERSION,
       source: { url: dl?.url ?? null, sha256: dl?.sha256 ?? null, license: 'Apache-2.0' },
       families,
-      items: sortBy(meta.icons.filter(i => families.some(f => !arr(i.unsupported_families).includes(f))), i => i.name).map(i => ({
+      items: sortBy(meta.icons.filter((i: any) => families.some((f: string) => !arr(i.unsupported_families).includes(f))), (i: any) => i.name).map((i: any) => ({
         name: i.name, categories: arr(i.categories), tags: arr(i.tags), popularity: i.popularity ?? null, pl: arr(iconsPl[i.name])
       }))
     }
-    const known = new Set(icons.items.map(i => i.name))
+    const known = new Set(icons.items.map((i: any) => i.name))
     for (const n of Object.keys(iconsPl).sort(cmp)) if (!known.has(n)) warn(`content/icons-pl.json: icon "${n}" is not in Material Symbols metadata`)
   }
 
   // ── recipes.json
-  const recipes = sortBy(byKind('recipe'), f => String(f.frontmatter.id ?? f.stem)).map((f) => {
+  const recipes = sortBy(byKind('recipe'), (f: any) => String(f.frontmatter.id ?? f.stem)).map((f: any) => {
     const fm = f.frontmatter
     return {
       id: String(fm.id ?? f.stem), title: strOrNull(fm.title), titlePl: strOrNull(fm.titlePl),
@@ -1011,16 +1059,16 @@ export function build(paths, { allowMissingCache = false } = {}) {
   })
 
   // ── examples.json: każda aplikacja z registry.ts (generowane: id, tytuł, uses, skan, linki) + karta, gdy jest
-  const exampleCards = new Map(byKind('example').map(f => [String(f.frontmatter.id ?? f.stem), f]))
+  const exampleCards = new Map(byKind('example').map((f: any) => [String(f.frontmatter.id ?? f.stem), f]))
   const docsSha = lock?.repositories?.['m3ui-vue-docs']?.sha ?? null
-  const exampleIds = uniqSorted([...(cache?.registry ?? []).map(r => r.id), ...exampleCards.keys()])
-  const examples = exampleIds.map((id) => {
-    const reg = cache?.registry.find(r => r.id === id) ?? null
+  const exampleIds = uniqSorted([...(cache?.registry ?? []).map((r: any) => r.id), ...exampleCards.keys()])
+  const examples = exampleIds.map((id: string) => {
+    const reg = cache?.registry.find((r: any) => r.id === id) ?? null
     const scan = cache?.exampleScan.get(id) ?? null
-    const card = exampleCards.get(id)
+    const card: any = exampleCards.get(id)
     const fm = card?.frontmatter
     if (card && !reg) warn(`${card.file}: id "${id}" is not in docs registry.ts`)
-    const sectionKeys = SECTION_SPECS.example.headings.map(([, k]) => k)
+    const sectionKeys = SECTION_SPECS['example']!.headings.map(([, k]: [string, string]) => k)
     return {
       id,
       title: reg?.title ?? strOrNull(fm?.title),
@@ -1031,7 +1079,7 @@ export function build(paths, { allowMissingCache = false } = {}) {
       relevance: fm ? strOrNull(fm.relevance) : null,
       source: { path: `src/examples/${id}`, github: docsSha ? `${GH.docs}/tree/${docsSha}/src/examples/${id}` : null, site: `${SITE}/examples/${id}` },
       keywords: arr(fm?.keywords),
-      sections: card ? { ...card.sectionValues } : Object.fromEntries(sectionKeys.map(k => [k, null])),
+      sections: card ? { ...card.sectionValues } : Object.fromEntries(sectionKeys.map((k: string) => [k, null])),
       sources: curatedSources(fm, lock),
       verified: verifiedOf(fm),
       curated: !!card
@@ -1039,13 +1087,13 @@ export function build(paths, { allowMissingCache = false } = {}) {
   })
 
   // ── specs.json + md-tokens.json: specyfikacja M3 z Material Web (Apache-2.0), rodzaj "spec"
-  const knownNames = new Set([...api.components.map(c => c.name), ...api.values.map(v => v.name)])
-  const specs = sortBy(byKind('spec'), f => String(f.frontmatter.id ?? f.stem)).map((f) => {
+  const knownNames = new Set([...api.components.map((c: any) => c.name), ...api.values.map((v: any) => v.name)])
+  const specs = sortBy(byKind('spec'), (f: any) => String(f.frontmatter.id ?? f.stem)).map((f: any) => {
     const fm = f.frontmatter
     const id = String(fm.id ?? f.stem)
     if (fm.kind !== undefined && fm.kind !== 'spec') warn(`${f.file}: kind "${fm.kind}" in content/material-web (spec expected)`)
     for (const n of arr(fm.m3ui)) if (!knownNames.has(n)) warn(`${f.file}: m3ui "${n}" is not in api.json`)
-    const sections = Object.fromEntries(Object.entries(f.sectionValues).filter(([, v]) => v != null))
+    const sections = Object.fromEntries(Object.entries(f.sectionValues).filter(([, v]: [string, any]) => v != null))
     return {
       id, group: 'material-web', file: f.file,
       title: strOrNull(fm.title), titlePl: strOrNull(fm.titlePl), summary: strOrNull(fm.summary),
@@ -1056,7 +1104,7 @@ export function build(paths, { allowMissingCache = false } = {}) {
     }
   })
   // mapa md-* → M*: wyprowadzona z kart (mdElements → m3ui), opcjonalnie nadpisana przez content/material-web/mapping.json
-  const mdMap = new Map()
+  const mdMap = new Map<string, any>()
   for (const sp of specs) for (const md of sp.mdElements) mdMap.set(md, { md, spec: sp.id, status: /^md-gb-/.test(md) ? 'labs' : sp.mdStatus ?? null, m3ui: [...sp.m3ui], note: null })
   if (content.mdMapping.error) warn(`${content.mdMapping.file}: ${content.mdMapping.error}`)
   for (const it of arr(content.mdMapping.value?.items)) {
@@ -1065,28 +1113,28 @@ export function build(paths, { allowMissingCache = false } = {}) {
     const prev = mdMap.get(it.md)
     mdMap.set(it.md, { md: it.md, spec: prev?.spec ?? strOrNull(it.spec), status: prev?.status ?? strOrNull(it.status), m3ui: arr(it.m3ui), note: strOrNull(it.note) })
   }
-  const mdMapping = sortBy([...mdMap.values()], m => m.md)
-  const byComponent = {}
+  const mdMapping = sortBy([...mdMap.values()], (m: any) => m.md)
+  const byComponent: Record<string, string[]> = {}
   for (const sp of specs) for (const n of sp.m3ui) (byComponent[n] ??= []).push(sp.id)
   const specsOut = {
     schemaVersion: SCHEMA_VERSION,
     items: specs,
     mapping: mdMapping,
-    byComponent: Object.fromEntries(Object.entries(byComponent).sort((a, b) => cmp(a[0], b[0])).map(([k, v]) => [k, uniqSorted(v)]))
+    byComponent: Object.fromEntries(Object.entries(byComponent).sort((a: any, b: any) => cmp(a[0], b[0])).map(([k, v]) => [k, uniqSorted(v)]))
   }
   const mdTokens = content.mdTokens.value
   if (content.mdTokens.error) warn(`${content.mdTokens.file}: ${content.mdTokens.error}`)
 
   // ── search-index.json
   const catLabel = new Map(CATEGORIES.map(c => [c.id, c]))
-  const docs = []
-  const doc = d => docs.push({ id: `${d.kind}:${d.name}`, kind: d.kind, name: d.name, title: d.title ?? d.name, summary: d.summary ?? '', category: d.category ?? null, entry: d.entry ?? null, keywords: d.keywords ?? [], text: (d.text ?? []).filter(Boolean).join(' ').replace(/\s+/g, ' ').trim() })
+  const docs: any[] = []
+  const doc = (d: any) => docs.push({ id: `${d.kind}:${d.name}`, kind: d.kind, name: d.name, title: d.title ?? d.name, summary: d.summary ?? '', category: d.category ?? null, entry: d.entry ?? null, keywords: d.keywords ?? [], text: (d.text ?? []).filter(Boolean).join(' ').replace(/\s+/g, ' ').trim() })
   for (const c of components) {
     const cat = catLabel.get(c.category)
     doc({
       kind: 'component', name: c.name, title: c.name, summary: firstSentence(c.sections.summary) || firstSentence(c.description), category: c.category, entry: c.entry, keywords: c.keywords,
       text: [splitWords(c.name), c.description, firstSentence(c.sections.summary, 400), cat?.label, cat?.labelPl, c.m3?.component,
-        ...c.api.props.map(p => p.name), ...c.api.events.map(e => e.name), ...c.api.slots.map(s => s.name)]
+        ...c.api.props.map((p: any) => p.name), ...c.api.events.map((e: any) => e.name), ...c.api.slots.map((s: any) => s.name)]
     })
   }
   for (const v of values) {
@@ -1098,7 +1146,7 @@ export function build(paths, { allowMissingCache = false } = {}) {
   }
   for (const t of types) {
     const comment = (t.source.match(/^\s*\/\*\*([\s\S]*?)\*\//) ?? [])[1]?.replace(/^\s*\*\s?/gm, ' ') ?? ''
-    doc({ kind: 'type', name: t.name, title: t.name, summary: firstSentence(comment) || t.source.split('\n').find(l => !/^\s*(\/\*\*|\*)/.test(l))?.trim().slice(0, 160) || '', entry: t.entry, text: [splitWords(t.name), comment] })
+    doc({ kind: 'type', name: t.name, title: t.name, summary: firstSentence(comment) || t.source.split('\n').find((l: string) => !/^\s*(\/\*\*|\*)/.test(l))?.trim().slice(0, 160) || '', entry: t.entry, text: [splitWords(t.name), comment] })
   }
   for (const [group, list] of Object.entries(tokenGroups)) {
     for (const t of list) {
@@ -1106,7 +1154,7 @@ export function build(paths, { allowMissingCache = false } = {}) {
     }
   }
   for (const g of guidelines) {
-    doc({ kind: 'guideline', name: g.id, title: g.title ?? g.id, summary: g.summary ?? '', category: g.group, keywords: g.keywords, text: [g.titlePl, g.summaryPl, ...g.principles.flatMap(p => [p.statement, p.statementPl, ...p.mechanisms.map(m => m.ref)])] })
+    doc({ kind: 'guideline', name: g.id, title: g.title ?? g.id, summary: g.summary ?? '', category: g.group, keywords: g.keywords, text: [g.titlePl, g.summaryPl, ...g.principles.flatMap((p: any) => [p.statement, p.statementPl, ...p.mechanisms.map((m: any) => m.ref)])] })
   }
   for (const r of recipes) {
     doc({ kind: 'recipe', name: r.id, title: r.title ?? r.id, summary: firstSentence(r.sections.when) || r.titlePl || '', keywords: r.keywords, text: [r.titlePl, ...r.components, ...r.composables, ...r.devices, firstSentence(r.sections.when, 400)] })
@@ -1118,7 +1166,7 @@ export function build(paths, { allowMissingCache = false } = {}) {
     doc({ kind: 'nuxt', name: d.id, title: d.title ?? d.id, summary: d.summary ?? '', keywords: d.keywords, text: [d.titlePl, ...d.options] })
   }
   for (const sp of specs) {
-    const sectionSummaries = Object.entries(sp.sections).filter(([k]) => k !== 'summary').map(([, v]) => firstSentence(v, 240))
+    const sectionSummaries = Object.entries(sp.sections).filter(([k]: [string, any]) => k !== 'summary').map(([, v]: [string, any]) => firstSentence(v, 240))
     doc({
       kind: 'spec', name: sp.id, title: sp.title ?? sp.id, summary: sp.summary ?? '', category: sp.group, keywords: sp.keywords,
       text: [sp.titlePl, ...sp.mdElements, ...sp.m3ui, sp.m3?.component, sp.mdStatus, ...sectionSummaries]
@@ -1128,8 +1176,8 @@ export function build(paths, { allowMissingCache = false } = {}) {
     doc({ kind: 'nuxt', name: `option/${o.name}`, title: `${p1.nuxt.configKey}.${o.name}`, summary: firstSentence(o.description), text: [splitWords(o.name), o.type, o.description] })
   }
   for (const i of icons.items) {
-    const tags = uniqSorted(i.tags.map(t => t.toLowerCase()).filter(t => !i.name.split('_').includes(t)))
-    doc({ kind: 'icon', name: i.name, title: i.name, summary: i.pl.join(', '), keywords: i.pl, text: [i.name.replace(/_/g, ' '), ...i.categories.map(c => c.toLowerCase()), ...tags] })
+    const tags = uniqSorted(i.tags.map((t: string) => t.toLowerCase()).filter((t: string) => !i.name.split('_').includes(t)))
+    doc({ kind: 'icon', name: i.name, title: i.name, summary: i.pl.join(', '), keywords: i.pl, text: [i.name.replace(/_/g, ' '), ...i.categories.map((c: string) => c.toLowerCase()), ...tags] })
   }
   const searchOptions = {
     idField: 'id',
@@ -1137,14 +1185,14 @@ export function build(paths, { allowMissingCache = false } = {}) {
     storeFields: ['kind', 'name', 'category', 'entry'],
     searchOptions: { boost: { name: 5, title: 3, keywords: 2, summary: 1.5 }, prefix: true, fuzzy: 0.2 }
   }
-  const sortedDocs = sortBy(docs, d => d.id)
+  const sortedDocs = sortBy(docs, (d: any) => d.id)
   const mini = new MiniSearch({ idField: searchOptions.idField, fields: searchOptions.fields, storeFields: searchOptions.storeFields })
-  mini.addAll(sortedDocs.map(d => ({ ...d, keywords: d.keywords.join(' ') })))
+  mini.addAll(sortedDocs.map((d: any) => ({ ...d, keywords: d.keywords.join(' ') })))
   const searchIndex = { schemaVersion: SCHEMA_VERSION, engine: `minisearch@${MINISEARCH_VERSION}`, options: searchOptions, documents: sortedDocs, index: mini.toJSON() }
 
   // ── pliki
-  const wrap = items => ({ schemaVersion: SCHEMA_VERSION, items })
-  const files = new Map([
+  const wrap = (items: any) => ({ schemaVersion: SCHEMA_VERSION, items })
+  const files = new Map<string, string>([
     ['components.json', stringify(wrap(components))],
     ['values.json', stringify(wrap(values))],
     ['types.json', stringify(wrap(types))],
@@ -1159,7 +1207,7 @@ export function build(paths, { allowMissingCache = false } = {}) {
     ['search-index.json', stringify(searchIndex)]
   ])
   if (mdTokens) files.set('md-tokens.json', stringify(mdTokens))
-  const repoShas = Object.fromEntries(Object.entries(lock?.repositories ?? {}).sort((a, b) => cmp(a[0], b[0])).map(([id, r]) => [id, r.sha]))
+  const repoShas: Record<string, string> = Object.fromEntries(Object.entries(lock?.repositories ?? {}).sort((a: any, b: any) => cmp(a[0], b[0])).map(([id, r]: [string, any]) => [id, r.sha]))
   if (!repoShas['material-web'] && mdTokens?.source?.sha) repoShas['material-web'] = mdTokens.source.sha
   const tokenCount = Object.entries(tokenGroups).reduce((n, [, list]) => n + list.length, 0)
   const manifest = {
@@ -1168,24 +1216,24 @@ export function build(paths, { allowMissingCache = false } = {}) {
     repositories: repoShas,
     counts: {
       components: components.length,
-      componentsCurated: components.filter(c => c.curated).length,
-      values: values.filter(v => v.kind !== 'directive').length,
-      valuesCurated: values.filter(v => v.kind !== 'directive' && v.curated).length,
-      directives: values.filter(v => v.kind === 'directive').length,
-      directivesCurated: values.filter(v => v.kind === 'directive' && v.curated).length,
+      componentsCurated: components.filter((c: any) => c.curated).length,
+      values: values.filter((v: any) => v.kind !== 'directive').length,
+      valuesCurated: values.filter((v: any) => v.kind !== 'directive' && v.curated).length,
+      directives: values.filter((v: any) => v.kind === 'directive').length,
+      directivesCurated: values.filter((v: any) => v.kind === 'directive' && v.curated).length,
       types: types.length,
       tokens: tokenCount,
       localeKeys: locale.keys.length,
       guidelines: guidelines.length,
       recipes: recipes.length,
       examples: examples.length,
-      examplesCurated: examples.filter(e => e.curated).length,
+      examplesCurated: examples.filter((e: any) => e.curated).length,
       specs: specs.length,
       mdElements: mdMapping.length,
       icons: icons.items.length,
       searchDocuments: sortedDocs.length
     },
-    files: Object.fromEntries([...files].sort((a, b) => cmp(a[0], b[0])).map(([name, text]) => [name, sha256(text)]))
+    files: Object.fromEntries([...files].sort((a: any, b: any) => cmp(a[0], b[0])).map(([name, text]) => [name, sha256(text)]))
   }
   files.set('manifest.json', stringify(manifest))
 
@@ -1197,16 +1245,16 @@ export function build(paths, { allowMissingCache = false } = {}) {
 }
 
 /** Zapisuje pliki do katalogu (tylko zmienione); usuwa nieznane *.json z katalogu wyjściowego. */
-export function writeFiles(outDir, files) {
+export function writeFiles(outDir: string, files: Map<string, string>): { changed: string[]; removed: string[] } {
   fs.mkdirSync(outDir, { recursive: true })
-  const changed = []
+  const changed: string[] = []
   for (const [name, text] of files) {
     const file = path.join(outDir, name)
     if (exists(file) && fs.readFileSync(file, 'utf8') === text) continue
     fs.writeFileSync(file, text, 'utf8')
     changed.push(name)
   }
-  const removed = []
+  const removed: string[] = []
   for (const name of fs.readdirSync(outDir).sort(cmp)) {
     if (name.endsWith('.json') && !files.has(name)) { fs.rmSync(path.join(outDir, name)); removed.push(name) }
   }
@@ -1214,21 +1262,28 @@ export function writeFiles(outDir, files) {
 }
 
 /** Porównuje pliki z katalogiem; zwraca nazwy różniące się lub brakujące. */
-export function diffFiles(outDir, files) {
-  const stale = []
+export function diffFiles(outDir: string, files: Map<string, string>): string[] {
+  const stale: string[] = []
   for (const [name, text] of files) {
     const file = path.join(outDir, name)
     if (!exists(file) || fs.readFileSync(file, 'utf8') !== text) stale.push(name)
   }
-  return stale
+  if (exists(outDir)) {
+    for (const name of fs.readdirSync(outDir).sort(cmp)) {
+      if (name.endsWith('.json') && !files.has(name)) stale.push(name)
+    }
+  }
+  return stale.sort(cmp)
 }
 
-export function parseArgs(argv, spec) {
-  const out = { _: [] }
+export function parseArgs(argv: string[], spec: Record<string, 'string' | 'boolean'>): any {
+  const out: Record<string, any> = { _: [] }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
-    if (!a.startsWith('--')) { out._.push(a); continue }
+    if (a === undefined) continue
+    if (!a.startsWith('--')) { out['_'].push(a); continue }
     const [key, inline] = a.slice(2).split('=', 2)
+    if (key === undefined) continue
     if (spec[key] === 'string') out[key] = inline ?? argv[++i]
     else if (spec[key] === 'boolean') out[key] = true
     else throw new Error(`Nieznana opcja --${key}`)
@@ -1236,10 +1291,10 @@ export function parseArgs(argv, spec) {
   return out
 }
 
-function main() {
+function main(): number {
   const args = parseArgs(process.argv.slice(2), { 'out': 'string', 'content': 'string', 'check': 'boolean', 'quiet': 'boolean', 'allow-missing-cache': 'boolean', 'help': 'boolean' })
   if (args.help) {
-    console.log('node scripts/build-index.mjs [--out <dir>] [--content <dir>] [--check] [--quiet] [--allow-missing-cache]')
+    console.log('node scripts/build-index.ts [--out <dir>] [--content <dir>] [--check] [--quiet] [--allow-missing-cache]')
     return 0
   }
   const paths = defaultPaths({ out: args.out && path.resolve(args.out), content: args.content && path.resolve(args.content) })
@@ -1253,7 +1308,7 @@ function main() {
     return 0
   }
   const { changed, removed } = writeFiles(paths.out, result.files)
-  const m = JSON.parse(result.files.get('manifest.json')).counts
+  const m = JSON.parse(result.files.get('manifest.json')!).counts
   console.log(`build-index: ${result.files.size} files in ${toPosix(path.relative(process.cwd(), paths.out)) || '.'} `
     + `(${changed.length} changed${removed.length ? `, ${removed.length} removed` : ''}) in ${Math.round(performance.now() - started)} ms; `
     + `components ${m.componentsCurated}/${m.components} curated, values ${m.valuesCurated}/${m.values}, directives ${m.directivesCurated}/${m.directives}, `
@@ -1262,5 +1317,5 @@ function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  try { process.exitCode = main() } catch (e) { console.error(`build-index: ${e.message}`); process.exitCode = 2 }
+  try { process.exitCode = main() } catch (e) { console.error(`build-index: ${(e as Error).message}`); process.exitCode = 2 }
 }

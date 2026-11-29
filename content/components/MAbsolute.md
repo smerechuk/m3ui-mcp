@@ -106,7 +106,7 @@ import { MAbsolute, MIconButton, MRelative, MText } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Advanced: per-axis offsets and Packio warehouse camera overlay
+### Advanced: per-axis offsets and camera overlay
 
 ```vue
 <!-- nuxt -->

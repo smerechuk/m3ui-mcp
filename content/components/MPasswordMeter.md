@@ -147,7 +147,7 @@ const valid = computed(() => score.value >= 3 && matches.value && password.value
 </template>
 ```
 
-### Nuxt: Packio account form
+### Nuxt: Account form
 
 ```vue
 <!-- nuxt -->

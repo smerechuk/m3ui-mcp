@@ -33,7 +33,11 @@ export default defineTool({
     if (!page) {
       return errorResult(format, 'not_found', `${name} has no demo page in the docs${site ? ` (see ${site})` : ''}.`)
     }
-    const file = path.join(ctx.store.cacheDir, DOCS_REPO, ...page.split('/'))
+    const docsRoot = path.resolve(ctx.store.cacheDir, DOCS_REPO)
+    const file = path.resolve(docsRoot, ...page.split('/'))
+    if (file !== docsRoot && !file.startsWith(docsRoot + path.sep)) {
+      return errorResult(format, 'invalid_input', `Demo page for ${name} points outside ${DOCS_REPO}. Rebuild the data and source cache.`)
+    }
     if (!fs.existsSync(file)) {
       const links = [github, site].filter(Boolean).join(' · ')
       const message = `Local copy of ${DOCS_REPO} is missing (${file}). Run \`npm run fetch-sources\` in the m3ui-mcp directory, then call again. Online: ${links || 'https://m3ui.dev'}`
@@ -41,6 +45,11 @@ export default defineTool({
         return text(JSON.stringify({ ok: false, error: { code: 'cache_missing', message, suggestions: [] }, links: { github, site, page } }, null, 1), true)
       }
       return text(message, true)
+    }
+    const resolvedDocsRoot = fs.realpathSync(docsRoot)
+    const resolvedFile = fs.realpathSync(file)
+    if (!resolvedFile.startsWith(resolvedDocsRoot + path.sep)) {
+      return errorResult(format, 'invalid_input', `Demo page for ${name} resolves outside ${DOCS_REPO}. Rebuild the source cache.`)
     }
     const source = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')
     const offset = Math.min(args.offset ?? 0, source.length)

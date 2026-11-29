@@ -174,7 +174,7 @@ const sections = [
         label: 'Integracje',
         icon: 'hub',
         children: [
-          { value: 'base', label: 'Base' },
+          { value: 'webhooks', label: 'Webhooki' },
           { value: 'statuses', label: 'Statusy' },
         ],
       },
@@ -188,7 +188,7 @@ const sections = [
   <MButton @click="open = true">Nawigacja</MButton>
   <MNavigationDrawer v-model="open" side="bottom" accordion :sections="sections" :selected="selected" @select="(v) => (selected = String(v))">
     <template #header>
-      <div class="px-5 pt-6 pb-2 text-title-small">Konfiguracja Packio</div>
+      <div class="px-5 pt-6 pb-2 text-title-small">Konfiguracja aplikacji</div>
     </template>
     <template #default>
       <p class="px-3 py-2 text-body-small text-on-surface-variant">Wersja aplikacji w stopce</p>

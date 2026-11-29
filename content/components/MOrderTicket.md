@@ -138,7 +138,7 @@ const completed = ref(false)
 </template>
 ```
 
-### Advanced: Packio packing queue board with frozen completed ticket (Nuxt)
+### Advanced: Packing queue board with frozen completed ticket (Nuxt)
 
 ```vue
 <!-- nuxt -->
@@ -155,7 +155,7 @@ const archivedItems = [{ id: 201, name: 'Termos stalowy 1L', quantity: 1 }]
   <div class="grid gap-4 md:grid-cols-2">
     <MOrderTicket
       v-model:done="activeDone"
-      number="BL-8841"
+      number="ORD-8841"
       title="Koszyk K-02 · DPD"
       icon="shopping_basket"
       :created-at="Date.now() - 22 * 60_000"
@@ -169,7 +169,7 @@ const archivedItems = [{ id: 201, name: 'Termos stalowy 1L', quantity: 1 }]
     </MOrderTicket>
 
     <MOrderTicket
-      number="BL-8839"
+      number="ORD-8839"
       title="Spakowane · DHL"
       icon="check_circle"
       :created-at="Date.now() - 600_000"

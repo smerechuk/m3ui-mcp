@@ -54,7 +54,7 @@ verified:
 
 ## Behavior
 
-- Automatically adapts to its host (`MGantt` or `MResourceTimeline`) via `TIMELINE_CONTROLS_KEY`: `list` shows only on `MGantt`, `fold` shows only when summaries or resource groups exist, and `history` hides when `readonly` is true (source: pkg:src/components/MGanttControls.vue:62; pkg:src/components/MGanttControls.vue:90-100; pkg:src/components/MGantt.vue:1297-1302; pkg:src/components/MResourceTimeline.vue:852-868).
+- Automatically adapts to its host (`MGantt` or `MResourceTimeline`) via `TIMELINE_CONTROLS_KEY` (`TimelineControls`): `list` shows only on `MGantt`, `fold` shows only when summaries or resource groups exist, and `history` hides when `readonly` is true (source: pkg:src/components/MGanttControls.vue:62; pkg:src/components/MGanttControls.vue:90-100; pkg:src/components/MGantt.vue:1297-1302; pkg:src/components/MResourceTimeline.vue:852-868).
 - Listens to `(pointer: coarse)` via `window.matchMedia` on mount and increases icon button size from `sm` to `48` px on touch devices (source: pkg:src/components/MGanttControls.vue:52-61).
 - Clicking `fit` zooms and scrolls the host so all tasks or events fit across the timeline width (source: pkg:src/components/MGanttControls.vue:88; pkg:src/__tests__/MGantt.test.ts:228-234).
 
@@ -127,7 +127,7 @@ function addBooking() {
 </template>
 ```
 
-### Advanced: Packio compact read-only controls in Nuxt
+### Advanced: Compact read-only controls in Nuxt
 
 ```vue
 <!-- nuxt -->

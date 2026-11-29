@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { callString, commonShape, formatOf, jsonResult, limitMarkdown, limitOf, text } from '../format.ts'
+import { callString, commonShape, formatOf, jsonList, limitMarkdown, limitOf, text } from '../format.ts'
 import { SEARCH_KINDS } from '../search.ts'
 import { closest } from '../text.ts'
 import { defineTool } from '../tool.ts'
@@ -26,12 +26,17 @@ export default defineTool({
     const expansions = engine.expansions(args.query)
     const suggestions = hits.length ? [] : closest(args.query, engine.names(args.kind as (typeof SEARCH_KINDS)[number] | undefined), 5)
     if (format === 'json') {
-      return jsonResult('search', {
-        query: args.query,
-        expansions,
-        results: hits.map(({ match: _match, ...h }) => h),
-        suggestions,
-      })
+      const rows = hits.map(({ match: _match, ...h }) => h)
+      return jsonList('search', { query: args.query, expansions, suggestions }, 'results', rows, limitOf(args), shown => ({
+        tool: 'search',
+        args: {
+          query: args.query,
+          ...(args.kind ? { kind: args.kind } : {}),
+          ...(args.category ? { category: args.category } : {}),
+          limit: shown || 1,
+          format: 'json',
+        },
+      }))
     }
     const filters = [args.kind && `kind=${args.kind}`, args.category && `category=${args.category}`].filter(Boolean).join(', ')
     const lines = [`# Search: "${args.query}"${filters ? ` (${filters})` : ''}`]

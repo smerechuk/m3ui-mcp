@@ -1,6 +1,6 @@
 // list_examples i get_example: streszczenia 22 aplikacji przykładowych m3ui-vue-docs (bez ich kodu).
 import { z } from 'zod'
-import { commonShape, formatOf, jsonList, jsonResult, limitMarkdown, limitOf, list, notFound, sourcesLine, text } from '../format.ts'
+import { commonShape, formatOf, jsonList, jsonPartsResult, MAX_MAX_CHARS, limitMarkdown, limitOf, list, notFound, sourcesLine, text } from '../format.ts'
 import { closest } from '../text.ts'
 import { defineTool, findById, sectionBody, sectionTitle } from '../tool.ts'
 
@@ -41,6 +41,7 @@ export const getExample = defineTool({
     'Summary of one upstream example app: what it shows, components and composables it uses, patterns worth reusing, use cases and links (GitHub at the pinned SHA, m3ui.dev). The upstream code has no license: the knowledge base holds only summaries; write your own code from the API.',
   shape: {
     id: z.string().min(1),
+    sections: z.array(z.enum(EXAMPLE_SECTIONS)).optional().describe('Sections to return (from a previous truncated response).'),
     ...commonShape,
   },
   handler(args, ctx) {
@@ -52,7 +53,13 @@ export const getExample = defineTool({
       e = hit ? items.find((x) => x.id === hit.name) : undefined
     }
     if (!e) return notFound(format, args.id, closest(args.id, items.map((x) => x.id), 3), 'Use list_examples.')
-    if (format === 'json') return jsonResult('example', e)
+    if (format === 'json') {
+      const base = { ...e, sections: {} }
+      const parts = Object.entries(e.sections ?? {}).filter((entry): entry is [string, string] => typeof entry[1] === 'string' && (!args.sections?.length || args.sections.includes(entry[0] as typeof EXAMPLE_SECTIONS[number]))).map(([key, value]) => ({ key, markdown: value, json: value }))
+      return jsonPartsResult('example', base, parts, limitOf(args), omitted => ({
+        tool: 'get_example', args: { id: e.id, sections: omitted, format: 'json', maxChars: MAX_MAX_CHARS },
+      }))
+    }
     const lines = [
       `# ${e.title} (\`${e.id}\`)`,
       `Relevance: ${e.relevance} · patterns: ${list(e.patterns)}`,

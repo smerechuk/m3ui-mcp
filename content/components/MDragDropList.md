@@ -134,7 +134,7 @@ function onReorder(payload: { from: number; to: number; items: DragItem[] }) {
 </template>
 ```
 
-### Advanced: bare cards with custom grip and Packio queue order
+### Advanced: bare cards with custom grip and queue order
 
 ```vue
 <script setup lang="ts">

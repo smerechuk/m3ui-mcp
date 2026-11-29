@@ -25,7 +25,7 @@ A horizontal trail of the current page's ancestors, each a button except the las
 
 ### When to use
 
-- Deep hierarchies on wide windows (admin: Settings / Integrations / Base), where the user needs to jump up several levels at once.
+- Deep hierarchies on wide windows (e.g., Settings / Integrations / Webhooks), where the user needs to jump up several levels at once.
 - Under a top bar when the page title alone does not tell where you are.
 
 ### When not to use
@@ -56,9 +56,9 @@ A horizontal trail of the current page's ancestors, each a button except the las
 
 ## Accessibility
 
-- The root is `<nav aria-label="Breadcrumb">`. The label is a fixed English string, not an `M3Locale` key, so it is not translated; in a Polish app it is read as "Breadcrumb" (source: pkg:src/components/MBreadcrumbs.vue:27).
+- The root is `<nav aria-label="Breadcrumb">`. The label is a fixed English string, not an `M3Locale` key, so it is not translated for non-English apps (source: pkg:src/components/MBreadcrumbs.vue:27).
 - The current page is the last item but carries no `aria-current="page"`; no list markup (`<ol>`) is used (searched `aria-current` and `<ol` in the file) (inferred from source: pkg:src/components/MBreadcrumbs.vue:26-58).
-- Button targets are about 28px high (`py-1` plus an 18px icon/label), below the 48px touch minimum: acceptable for pointer-first admin, not for the scanner UI (inferred from source: pkg:src/components/MBreadcrumbs.vue:41).
+- Button targets are about 28px high (`py-1` plus an 18px icon/label), below the 48px touch minimum: acceptable for pointer-first desktop views, not for touch-first mobile UIs (inferred from source: pkg:src/components/MBreadcrumbs.vue:41).
 
 ## SSR / Nuxt
 
@@ -75,7 +75,7 @@ import { MBreadcrumbs } from '@m3ui-vue/m3ui-vue'
 const items = [
   { label: 'Ustawienia' },
   { label: 'Integracje' },
-  { label: 'Base' },
+  { label: 'Webhooks' },
 ]
 </script>
 
@@ -157,8 +157,8 @@ const items = [
 ## Pitfalls
 
 - `to` is decoration: nothing navigates until your `select` handler does. Do not expect a `RouterLink` (see Behavior).
-- Labels are not truncated or wrapped; very long names (Base status names are shown verbatim in Packio) stretch the row and scroll it.
-- The `aria-label` is English only; if accessibility in Polish matters, wrap the component or add your own `<nav>` (see Accessibility).
+- Labels are not truncated or wrapped; very long names stretch the row and scroll it.
+- The `aria-label` is English only; if localized accessibility matters, wrap the component or add your own `<nav>` (see Accessibility).
 - The type `BreadcrumbItem` is exported from the entry point's `.d.ts` (source: pkg:dist/index.d.ts:316) and listed in the component's `types` array in `api.json` (though absent from top-level `types`); the item object is not validated, so a missing `label` renders an empty button.
 
 ## Demo

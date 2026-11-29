@@ -40,7 +40,7 @@ Clips its content, or draws a solid filled shape when it has none, into one of M
 - Ordinary rounded corners: corner-radius tokens (`rounded-*`) and the `shape` props of buttons and cards (see `foundations/shape`). A clip path is heavier and clips shadows and focus rings.
 - A circular avatar: `MAvatar`.
 - Clipping that must keep a hover shadow or an outline visible; the clip cuts everything outside the outline (inferred from source: pkg:src/components/MShape.vue:109).
-- Worker task screens: a decorative shape adds noise; Packio's clean-interface rule favours it only in empty and result states.
+- Dense task or operational screens: a decorative shape adds visual noise; reserve it for empty, onboarding, and result states.
 
 ## Anatomy and variants
 

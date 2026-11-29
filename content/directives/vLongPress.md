@@ -143,9 +143,9 @@ async function copy(text: string) {
 </template>
 ```
 
-### Scenario: copy a SKU on the phone, next to a visible button
+### Scenario: copy an identifier on mobile next to a visible button
 
-Packio guideline: use long press only as a secondary shortcut next to a visible control (see the `interaction-states` foundation).
+Use long press only as a secondary shortcut alongside a visible control so the action remains discoverable (see the `interaction-states` foundation).
 
 ```vue
 <script setup lang="ts">

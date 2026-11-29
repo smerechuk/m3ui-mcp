@@ -51,7 +51,7 @@ const STOP_WORDS = new Set([
 ])
 
 // Lekkie ucinanie końcówek (PL fleksja, EN liczba mnoga). Stosowane tak samo do indeksu i zapytań, obok formy pełnej.
-const ENDINGS = ['owania', 'owanie', 'ami', 'ach', 'ego', 'emu', 'ych', 'ymi', 'owi', 'iem', 'ow', 'om', 'ie', 'ia', 'es', 'a', 'e', 'i', 'o', 'u', 'y', 's']
+const ENDINGS = ['owania', 'owanie', 'ami', 'ach', 'ego', 'emu', 'ych', 'ymi', 'owi', 'iem', 'ow', 'om', 'ie', 'ia', 'ii', 'es', 'a', 'e', 'i', 'o', 'u', 'y', 's']
 
 function stem(term: string): string | null {
   if (term.length < 5 || /\d/.test(term)) return null
@@ -89,9 +89,9 @@ export function processTerm(term: string): string[] | null {
 }
 
 export interface SearchOptions {
-  kind?: SearchKind
-  category?: string
-  limit?: number
+  kind?: SearchKind | undefined
+  category?: string | undefined
+  limit?: number | undefined
 }
 
 export interface SearchHit {
@@ -148,18 +148,32 @@ function push<K, V>(map: Map<K, V[]>, key: K, value: V) {
   else map.set(key, [value])
 }
 
+const WORD_CHAR_RE = /[\p{L}\p{N}]/u
+const WORD_OR_HYPHEN_RE = /[\p{L}\p{N}-]/u
+const TRAILING_INFLECTION_RE = /^\p{L}{1,3}(?![\p{L}\p{N}])/u
+
 /** Fraza `phrase` występuje w `text` jako całe słowa (oba po normalize); dopuszcza końcówkę fleksyjną do 3 liter. */
 export function containsPhrase(textNorm: string, phraseNorm: string): boolean {
   if (!phraseNorm) return false
-  const isWordChar = (c: string | undefined) => c !== undefined && /[\p{L}\p{N}]/u.test(c)
-  let i = textNorm.indexOf(phraseNorm)
-  while (i >= 0) {
-    const end = i + phraseNorm.length
-    if (!isWordChar(textNorm[i - 1])) {
-      if (!isWordChar(textNorm[end])) return true
-      if (phraseNorm.length > 4 && /^\p{L}{1,3}(?![\p{L}\p{N}])/u.test(textNorm.slice(end))) return true
+  // Krótkie akronimy (np. `md` = Markdown) nie powinny dopasowywać prefiksów z myślnikiem (np. `md-tabs`).
+  const charRe = phraseNorm.length <= 3 && !phraseNorm.includes('-') ? WORD_OR_HYPHEN_RE : WORD_CHAR_RE
+  const isBoundaryChar = (c: string | undefined) => c !== undefined && charRe.test(c)
+  const matchStem = (needle: string, allowInflection: boolean) => {
+    let i = textNorm.indexOf(needle)
+    while (i >= 0) {
+      const end = i + needle.length
+      if (!isBoundaryChar(textNorm[i - 1])) {
+        if (!isBoundaryChar(textNorm[end])) return true
+        if (allowInflection && TRAILING_INFLECTION_RE.test(textNorm.slice(end))) return true
+      }
+      i = textNorm.indexOf(needle, i + 1)
     }
-    i = textNorm.indexOf(phraseNorm, i + 1)
+    return false
+  }
+  if (matchStem(phraseNorm, phraseNorm.length > 4)) return true
+  if (!phraseNorm.includes(' ') && phraseNorm.length >= 6) {
+    const s = stem(phraseNorm)
+    if (s && s.length >= 5 && matchStem(s, true)) return true
   }
   return false
 }
@@ -218,7 +232,7 @@ export class SearchEngine {
     const out = new Set<string>()
     for (const group of this.prepare().synonyms) {
       if (group.norm.some((p) => containsPhrase(q, p))) {
-        for (let i = 0; i < group.phrases.length; i++) if (!containsPhrase(q, group.norm[i])) out.add(group.phrases[i])
+        for (let i = 0; i < group.phrases.length; i++) if (!containsPhrase(q, group.norm[i]!)) out.add(group.phrases[i]!)
       }
     }
     return [...out]
@@ -265,16 +279,19 @@ export class SearchEngine {
     aliasKeys.delete(lower)
     for (const key of aliasKeys) {
       for (const doc of p.byLowerName.get(key) ?? []) {
-        if (doc.kind === 'icon' || doc.kind === 'token') continue
+        if (doc.kind === 'icon' || doc.kind === 'token' || scores.get(doc.id)?.match === 'exact') continue
         bump(doc, 5000 - KIND_PRIORITY[doc.kind] * 10, 'alias')
       }
     }
-    // Nazwy komponentów wewnątrz dłuższego zapytania („MDialog z formularzem”).
+    // Nazwy komponentów wewnątrz dłuższego zapytania („MDialog z formularzem”) oraz dokładne słowa dla filtra kind="icon".
     const words = raw.split(/[^\p{L}\p{N}_:-]+/u).filter(Boolean)
-    for (const w of words) {
+    for (let idx = 0; idx < words.length; idx++) {
+      const w = words[idx]!
       const wl = w.toLowerCase()
       if (words.length > 1 && /^(M|use|v)[A-Z]/.test(w)) {
         for (const doc of p.byLowerName.get(wl) ?? []) if (doc.kind !== 'icon') bump(doc, 2500, 'alias')
+      } else if (words.length > 1 && iconsVisible && wl.length >= 3 && wl !== 'icon' && !STOP_WORDS.has(normalize(wl))) {
+        for (const doc of p.byLowerName.get(wl) ?? []) if (doc.kind === 'icon') bump(doc, Math.max(200, 650 - idx * 150), 'alias')
       }
     }
 
@@ -289,7 +306,14 @@ export class SearchEngine {
         return doc ? accept(doc) : false
       },
     }
-    const weigh = (doc: SearchDocument, s: number) => (options.kind ? s : s * (KIND_WEIGHT[doc.kind] ?? 1))
+    const hasMdTag = /\bmd-[a-z]/i.test(cleaned)
+    const hasTypeWord = words.some(w => /^(typ|type)$/i.test(w))
+    const weigh = (doc: SearchDocument, s: number) => {
+      if (options.kind) return s
+      if (hasMdTag && doc.kind === 'spec') return s * 1.3
+      if (hasTypeWord && doc.kind === 'type') return s * 1.5
+      return s * (KIND_WEIGHT[doc.kind] ?? 1)
+    }
     if (cleaned) {
       for (const r of p.mini.search(cleaned, searchOpts)) {
         const doc = p.docs.get(String(r.id))

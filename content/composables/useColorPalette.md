@@ -40,7 +40,7 @@ Runtime control of the colour palette (one of 40 built-in ones, a custom one, or
 | `palette` | Active palette id (`'purple'` by default, `'seed'` while a seed is active) (source: pkg:src/composables/useColorPalette.ts:102; pkg:src/composables/useColorPalette.ts:231-235) |
 | `palettes` | The shared array of all palettes, custom ones included (see the `palettes` card) |
 | `set(id)` | Switch to a palette by id; a custom palette with a seed and no CSS of its own is generated first (source: pkg:src/composables/useColorPalette.ts:217-226) |
-| `seed` | Readonly ref of the last active seed `{ seed, variant?, contrast? }` or `null`; it is kept after `set(id)` so a picker can offer it again (source: pkg:src/composables/useColorPalette.ts:281-288) |
+| `seed` | Readonly ref of the last active seed (`ActiveSeed`: `{ seed, variant?, contrast? }`) or `null`; it is kept after `set(id)` so a picker can offer it again (source: pkg:src/composables/useColorPalette.ts:281-288) |
 | `setSeed(hex, options?)` | Generate the scheme (light and dark) from `#rrggbb` and switch to it; returns a promise (source: pkg:src/composables/useColorPalette.ts:228-236) |
 | `contrast` | The chosen level: `'standard' \| 'medium' \| 'high' \| 'system'` (source: pkg:src/composables/useColorPalette.ts:110) |
 | `activeContrast` | The level in effect: `system` resolved to `high` when the OS reports `prefers-contrast: more`, else `standard` (source: pkg:src/composables/useColorPalette.ts:123-125) |

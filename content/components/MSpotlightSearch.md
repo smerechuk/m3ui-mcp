@@ -168,7 +168,7 @@ async function onSearch(query: string) {
 </template>
 ```
 
-### Advanced: Packio global finder with custom hotkey in Nuxt
+### Advanced: global finder with custom hotkey in Nuxt
 
 ```vue
 <!-- nuxt -->

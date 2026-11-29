@@ -41,7 +41,7 @@ A cloud drive where every file opens for real: PDFs you search, zoom and annotat
 
 ## Use cases
 
-Medium. The media viewers need optional peers (`pdfjs-dist` for `MPdfViewer` and `usePdf`) that Packio does not use today; shipping labels are printed through Base. The selection model and the undo-instead-of-confirm pattern apply to multi-select lists of orders or locations.
+Document browsers, media libraries, and multi-select management screens. Note that `MPdfViewer` and `usePdf` require the optional `pdfjs-dist` peer dependency. The desktop/touch selection model and the undo-toast-instead-of-confirm pattern apply broadly to multi-select lists and tables.
 
 ## Links
 

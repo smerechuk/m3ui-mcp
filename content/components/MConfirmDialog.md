@@ -61,7 +61,7 @@ A ready "are you sure?" dialog on top of `MDialog`: title, one message string, a
 ## Accessibility
 
 - Inherits `role="dialog"`, `aria-modal` and the title label from `MDialog`; the message is plain text inside the body (source: pkg:src/components/MDialog.vue:156-159).
-- Default labels come from `M3Locale` keys `cancel` and `confirm` (English "Cancel" / "Confirm"); in Polish give `confirmLabel` and `cancelLabel` an explicit verb ("Usuń", "Zostaw") so the button says what it does (source: pkg:src/components/MConfirmDialog.vue:56-59; pkg:src/__tests__/MConfirmDialog.test.ts:22-35).
+- Default labels come from `M3Locale` keys `cancel` and `confirm` (English "Cancel" / "Confirm"); pass explicit verb labels via `confirmLabel` and `cancelLabel` (e.g., "Usuń", "Zostaw") or configure `M3Locale` so the button says what it does (source: pkg:src/components/MConfirmDialog.vue:56-59; pkg:src/__tests__/MConfirmDialog.test.ts:22-35).
 - No focus trap, no initial focus (see `MDialog`). Confirm is the last button and is not autofocused, which is the safe default for destructive actions (inferred from source).
 - Buttons are `MButton`, so touch targets follow that component (see its card).
 
@@ -208,7 +208,6 @@ const emit = defineEmits<{ release: [] }>()
 - The Escape key, scrim click and X still close a `loading` dialog (see Behavior); ignore `update:modelValue(false)` while loading if the request must finish (inferred from source).
 - `title` and `message` are required props; an empty string still renders the title row (source: pkg:dist/api.json).
 - Without a locale, the default buttons are English "Cancel" / "Confirm" (source: pkg:src/__tests__/MConfirmDialog.test.ts:22-26).
-- The project's `useConfirm` composable (Packio) is a different thing from this component: pick one confirmation path per screen.
 
 ## Demo
 

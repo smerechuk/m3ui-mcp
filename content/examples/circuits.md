@@ -41,7 +41,7 @@ Bitloom, a digital logic simulator in the spirit of Logisim Evolution, built on 
 
 ## Use cases
 
-Low. It is a technical showcase. Two ideas travel: keep high-frequency state outside Vue's reactive graph, and keep long work off the main thread. Note that its autosave goes straight to the browser's storage; Packio's own rule is to persist only through `usePersistentState`.
+Interactive diagramming, simulators, and canvas-heavy editors. Two architectural ideas transfer well to any Vue/Nuxt app: keep high-frequency state outside Vue's reactive graph, and offload heavy computation to a Web Worker. Note that the demo persists autosave directly to browser storage; in production apps, route persistence through your app's chosen state/storage layer.
 
 ## Links
 

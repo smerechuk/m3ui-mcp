@@ -197,7 +197,7 @@ const items = computed(() =>
 </template>
 ```
 
-Status names from Base go in `title` verbatim; a long title wraps (the title is a `p` without truncation), so no tooltip is needed (inferred from source: pkg:src/components/MTimeline.vue:314). Pass formatted dates from `app/utils/dateFormat.ts`, not raw ISO strings.
+Pass pre-formatted display strings in `title` and `date`; a long `title` wraps (it renders as a `p` without truncation), so no tooltip is needed (inferred from source: pkg:src/components/MTimeline.vue:314).
 
 ## Pitfalls
 
@@ -208,7 +208,7 @@ Status names from Base go in `title` verbatim; a long title wraps (the title is 
 - `current` outside `0..items.length` just marks everything pending (negative) or done (`items.length`) (inferred from source: pkg:src/components/MTimeline.vue:137).
 - `dotColor` does not paint a pending dot, which stays outlined (source: pkg:src/components/MTimeline.vue:156).
 - `limit` counts entries, not groups; group headers of hidden entries are not shown (inferred from source: pkg:src/components/MTimeline.vue:123; pkg:src/components/MTimeline.vue:170-173).
-- Horizontal layout scrolls sideways when entries do not fit, which is awkward on a phone: prefer the vertical layout for the worker's screens (source: pkg:src/components/MTimeline.vue:226; pkg:src/components/MTimeline.vue:233).
+- Horizontal layout scrolls sideways when entries do not fit, which is awkward on a phone: prefer the vertical layout on narrow screens (source: pkg:src/components/MTimeline.vue:226; pkg:src/components/MTimeline.vue:233).
 - The changelog says the halo stays "with reduced motion"; the source pulses only under `motion-safe`, so the source wins (source: lib@9a05736:CHANGELOG.md:334; pkg:src/components/MTimeline.vue:247).
 
 ## Demo

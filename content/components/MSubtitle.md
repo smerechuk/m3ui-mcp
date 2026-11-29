@@ -100,7 +100,7 @@ import { MTitle, MSubtitle } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Advanced: Packio order header with truncated courier note
+### Advanced: order header with truncated courier note
 
 ```vue
 <script setup lang="ts">

@@ -40,7 +40,7 @@ Plaza, a social feed: a timeline that refreshes when you pull and loads more whe
 
 ## Use cases
 
-Medium. Orders synchronised from Base arrive while a picker is reading the list: a "new orders" pill with pull to refresh keeps the list stable. `MInfiniteScroll` and keeping the list alive across detail screens fit long order lists on a phone.
+Real-time activity feeds and order or notification streams where background updates arrive while a user is reading: a "new items" pill paired with `MPullToRefresh` keeps scroll position stable. `MInfiniteScroll` and `KeepAlive` across list-to-detail navigation fit long mobile lists.
 
 ## Links
 

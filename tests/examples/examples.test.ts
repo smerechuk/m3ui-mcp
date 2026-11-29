@@ -1,9 +1,12 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-// @ts-expect-error scripts/check-examples.mjs is an ESM JS script without .d.ts
-import { extractExampleBlocks, checkVueTemplates, typecheckExamples, ssrRenderExamples } from '../../scripts/check-examples.mjs'
+import { extractExampleBlocks, checkVueTemplates, typecheckExamples, ssrRenderExamples } from '../../scripts/check-examples.ts'
 import { TOOL_ROOT } from '../../src/data.ts'
+
+// Testy typecheck i SSR wymagają sklonowanego .cache/m3ui-vue-docs (npm run fetch-sources).
+// Bez cache są pomijane — identycznie jak testy generatora (describe.skipIf(!hasCache)).
+const hasCache = fs.existsSync(path.join(TOOL_ROOT, '.cache', 'm3ui-vue-docs'))
 
 describe('C3: weryfikacja przykładów z content/**/*.md', () => {
   const extracted = extractExampleBlocks(path.join(TOOL_ROOT, 'content'))
@@ -24,7 +27,7 @@ describe('C3: weryfikacja przykładów z content/**/*.md', () => {
     expect(res.errors).toEqual([])
   })
 
-  it('wszystkie bloki vue i ts przechodzą typecheck (vue-tsc / tsc) w .cache/examples-tmp/', { timeout: 60000 }, () => {
+  it.skipIf(!hasCache)('wszystkie bloki vue i ts przechodzą typecheck (vue-tsc / tsc) w .cache/examples-tmp/', { timeout: 60000 }, () => {
     const tmpDir = path.join(TOOL_ROOT, '.cache', 'examples-tmp')
     const res = typecheckExamples(extracted.blocks, { tmpDir })
     expect(fs.existsSync(path.join(tmpDir, 'tsconfig.vue.json'))).toBe(true)
@@ -33,7 +36,7 @@ describe('C3: weryfikacja przykładów z content/**/*.md', () => {
     expect(res.diagnostics).toEqual([])
   })
 
-  it('renderuje SSR (renderToString + createM3UI) >= 25 przykładów komponentów/przepisów bez błędów i ostrzeżeń Vue', { timeout: 30000 }, async () => {
+  it.skipIf(!hasCache)('renderuje SSR (renderToString + createM3UI) >= 25 przykładów komponentów/przepisów bez błędów i ostrzeżeń Vue', { timeout: 30000 }, async () => {
     const tmpDir = path.join(TOOL_ROOT, '.cache', 'examples-tmp')
     const res = await ssrRenderExamples(extracted.blocks, { tmpDir })
     expect(res.renderedCount).toBeGreaterThanOrEqual(25)

@@ -123,7 +123,7 @@ function colorByState(node: FlowNode) {
 </template>
 ```
 
-### Advanced: Packio static indicator minimap in Nuxt
+### Advanced: Static indicator minimap in Nuxt
 
 ```vue
 <!-- nuxt -->

@@ -146,7 +146,7 @@ async function fetchNext() {
 </template>
 ```
 
-### Advanced: Packio stock movement log with guarded pagination
+### Advanced: Stock movement log with guarded pagination
 
 ```vue
 <script setup lang="ts">

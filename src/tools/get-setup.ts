@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { code, commonShape, formatOf, jsonResult, limitMarkdown, limitOf, notFound, table, text } from '../format.ts'
+import { code, commonShape, formatOf, jsonList, jsonPartsResult, MAX_MAX_CHARS, limitMarkdown, limitOf, notFound, table, text } from '../format.ts'
 import { closest, normalize } from '../text.ts'
 import { MAIN_ENTRY, defineTool, sectionBody, sectionTitle } from '../tool.ts'
 import type { NuxtDoc, NuxtFile } from '../types.ts'
@@ -190,6 +190,8 @@ export default defineTool({
   shape: {
     target: z.enum(['vue', 'nuxt']).optional().describe('"vue" for Vue 3 (Vite / SPA / SSR) or "nuxt" for @m3ui-vue/nuxt. Omit for an overview.'),
     topic: z.string().optional().describe('Topic id or option name (Vue: "css", "plugin", "fonts", "ssr"; Nuxt: doc id like "cookies", "themeScript", or any `m3ui.*` option).'),
+    sections: z.array(z.enum(['vueTopics', 'nuxtDocs'])).optional().describe('Overview sections to return after a truncated JSON response.'),
+    optionLimit: z.number().int().min(1).max(1000).optional().describe('Maximum Nuxt options in JSON after a truncated response.'),
     ...commonShape
   },
   handler(args, { store }) {
@@ -199,15 +201,16 @@ export default defineTool({
 
     if (!args.target && !args.topic) {
       if (format === 'json') {
-        return jsonResult('setup-overview', {
+        return jsonPartsResult('setup-overview', {
           targets: ['vue', 'nuxt'],
           mainPackage: MAIN_ENTRY,
           nuxtModule: nuxt.module ?? null,
-          vueTopics: VUE_TOPICS.map(t => ({ id: t.id, title: t.title, summary: t.summary })),
-          nuxtDocs: (nuxt.docs ?? []).map(d => ({ id: d.id, title: d.title, summary: d.summary })),
           optionalEntries: nuxt.optionalEntries,
           localePresets: nuxt.localePresets,
-        })
+        }, [
+          { key: 'vueTopics', markdown: '', json: VUE_TOPICS.map(t => ({ id: t.id, title: t.title, summary: t.summary })) },
+          { key: 'nuxtDocs', markdown: '', json: (nuxt.docs ?? []).map(d => ({ id: d.id, title: d.title, summary: d.summary })) },
+        ].filter(p => !args.sections?.length || args.sections.includes(p.key as 'vueTopics' | 'nuxtDocs')), limitOf(args), omitted => ({ tool: 'get_setup', args: { sections: omitted, format: 'json', maxChars: MAX_MAX_CHARS } }))
       }
       const overview = [
         '# Setup overview: choose Vue 3 or Nuxt',
@@ -228,7 +231,9 @@ export default defineTool({
         if (!vt) {
           return notFound(format, `vue setup topic ${args.topic}`, closest(args.topic, VUE_TOPICS.map(t => t.id), 4), 'Available Vue topics: css, plugin, fonts, ssr (or pass target: "nuxt" for Nuxt options).')
         }
-        if (format === 'json') return jsonResult('setup-topic', { target, topic: vt })
+        if (format === 'json') return jsonPartsResult('setup-topic', { target }, [
+          { key: 'topic', markdown: vt.body, json: vt },
+        ], limitOf(args), () => ({ tool: 'get_setup', args: { target, topic: vt.id, format: 'json', maxChars: MAX_MAX_CHARS } }))
         return text(limitMarkdown(`## ${vt.title}\n\n${vt.body}`, limitOf(args), null))
       }
 
@@ -238,7 +243,7 @@ export default defineTool({
         const names = [...(nuxt.docs ?? []).map(d => d.id), ...nuxt.options.map(o => o.name)]
         return notFound(format, `setup topic ${args.topic}`, closest(args.topic, names, 4), 'Call get_setup({"target":"nuxt"}) for the full list.')
       }
-      if (format === 'json') return jsonResult('setup-topic', { target, doc: doc ?? null, option: opt ?? null })
+      if (format === 'json') return jsonPartsResult('setup-topic', { target, option: opt ?? null }, doc ? [{ key: 'doc', markdown: '', json: doc }] : [], limitOf(args), () => ({ tool: 'get_setup', args: { target, topic: args.topic, format: 'json', maxChars: MAX_MAX_CHARS } }))
       const parts: string[] = []
       if (opt) parts.push(`## Option \`m3ui.${opt.name}\`\n\n- Type: ${code(opt.type)}\n- Default: ${opt.default ? code(opt.default) : 'none (module default)'}\n- ${opt.description}${opt.source ? `\n\n(source: ${opt.source})` : ''}`)
       if (doc) parts.push(renderDoc(doc))
@@ -246,17 +251,19 @@ export default defineTool({
     }
 
     if (format === 'json') {
-      return jsonResult('setup', {
+      const base = {
         target,
         markdown: target === 'nuxt' ? NUXT_SETUP : VUE_SETUP,
         module: target === 'nuxt' ? nuxt.module : null,
-        options: target === 'nuxt' ? nuxt.options : null,
-        topics: target === 'vue' ? VUE_TOPICS : undefined,
         localePresets: nuxt.localePresets,
         optionalEntries: nuxt.optionalEntries,
-        autoImports: target === 'nuxt' ? nuxt.autoImports : null,
-        docs: target === 'nuxt' ? (nuxt.docs ?? []).map(d => ({ id: d.id, title: d.title, summary: d.summary })) : undefined,
-      })
+      }
+      if (target === 'nuxt') {
+        return jsonList('setup', base, 'options', args.optionLimit ? nuxt.options.slice(0, args.optionLimit) : nuxt.options, limitOf(args), shown => ({
+          tool: 'get_setup', args: { target, optionLimit: shown || 1, format: 'json' },
+        }))
+      }
+      return jsonList('setup', base, 'topics', VUE_TOPICS, limitOf(args), () => null)
     }
 
     const lines: string[] = [target === 'nuxt' ? `# Setup: Nuxt module ${nuxt.module?.name ?? '@m3ui-vue/nuxt'} ${nuxt.module?.version ?? ''}`.trim() : '# Setup: Vue 3 + Vite (SPA / SSR)', '']

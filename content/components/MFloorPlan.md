@@ -144,7 +144,7 @@ const decor = ref([
 </template>
 ```
 
-### Advanced: Packio operational bay view with transfer & zoom in Nuxt
+### Advanced: Operational bay view with transfer & zoom in Nuxt
 
 ```vue
 <!-- nuxt -->

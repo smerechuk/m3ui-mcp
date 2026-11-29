@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { categoryLabel, categoryOrder } from '../categories.ts'
-import { callString, code, commonShape, errorResult, firstSentence, formatOf, jsonList, limitMarkdown, limitOf, text } from '../format.ts'
+import { callString, code, commonShape, errorResult, firstSentence, formatOf, jsonList, limitMarkdown, limitOf, MAX_MAX_CHARS, text } from '../format.ts'
 import { closest } from '../text.ts'
 import { MAIN_ENTRY, defineTool } from '../tool.ts'
 import type { ComponentRecord } from '../types.ts'
@@ -36,9 +36,10 @@ export default defineTool({
 
     if (format === 'json') {
       const rows = items.map((c) => ({ name: c.name, category: c.category, entry: c.entry, summary: summaryOf(c), m3: c.m3?.component ?? null, curated: c.curated }))
-      return jsonList('component-list', { filters: { category: args.category ?? null, entry: entry ?? null, m3Only: args.m3Only ?? false } }, 'items', rows, max, () =>
-        args.category ? null : { tool: 'list_components', args: { category: rows[0]?.category ?? 'buttons', format: 'json' } },
-      )
+      return jsonList('component-list', { filters: { category: args.category ?? null, entry: entry ?? null, m3Only: args.m3Only ?? false } }, 'items', rows, max, () => {
+        if (!args.category) return { tool: 'list_components', args: { category: rows[0]?.category ?? 'buttons', format: 'json' } }
+        return max < MAX_MAX_CHARS ? { tool: 'list_components', args: { category: args.category, ...(entry ? { entry } : {}), ...(args.m3Only ? { m3Only: true } : {}), format: 'json', maxChars: MAX_MAX_CHARS } } : null
+      })
     }
     if (!items.length) return text('No components match these filters.')
 

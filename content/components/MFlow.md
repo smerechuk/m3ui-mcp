@@ -144,7 +144,7 @@ const edges = ref<FlowEdge[]>([
 </template>
 ```
 
-### Advanced: Packio wave workflow with Nuxt auto-import and before-delete guard
+### Advanced: Wave workflow with Nuxt auto-import and before-delete guard
 
 ```vue
 <!-- nuxt -->

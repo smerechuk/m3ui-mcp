@@ -9,6 +9,7 @@ export const MAX_MAX_CHARS = 30000
 
 /** Wspólne pola wejścia każdego narzędzia. */
 export const commonShape = {
+
   format: z
     .enum(['markdown', 'json'])
     .optional()
@@ -23,8 +24,8 @@ export const commonShape = {
 }
 
 export interface CommonArgs {
-  format?: Format
-  maxChars?: number
+  format?: Format | undefined
+  maxChars?: number | undefined
 }
 
 export interface NextCall {
@@ -85,9 +86,8 @@ export function firstSentence(value: string | null | undefined, max = 160): stri
   if (!value) return ''
   const flat = value.replace(/```[\s\S]*?```/g, ' ').replace(/\s+/g, ' ').trim()
   const match = /^(.+?[.!?])(\s|$)/.exec(flat)
-  let s = match ? match[1] : flat
-  if (s.length > max) s = s.slice(0, max - 1).trimEnd() + '…'
-  return s
+  const s = match ? (match[1] ?? flat) : flat
+  return s.length > max ? s.slice(0, max - 1).trimEnd() + '…' : s
 }
 
 /** Przycina tekst na granicy wiersza. */
@@ -95,7 +95,7 @@ export function cutAtLine(value: string, budget: number): string {
   if (value.length <= budget) return value
   const slice = value.slice(0, Math.max(0, budget))
   const nl = slice.lastIndexOf('\n')
-  let out = nl > budget * 0.5 ? slice.slice(0, nl) : slice
+  let out = nl >= budget * 0.5 ? slice.slice(0, nl) : slice
   // Niezamknięty blok kodu po przycięciu psuje resztę Markdownu.
   const fences = (out.match(/^```/gm) ?? []).length
   if (fences % 2 === 1) out += '\n```'
@@ -106,6 +106,8 @@ export interface Part {
   key: string
   markdown: string
   json?: unknown
+  /** Pełny payload zastępuje json przy pobieraniu osobno pominiętej części. */
+  fullJson?: unknown
 }
 
 export interface FitResult {
@@ -134,7 +136,7 @@ export function fitParts(parts: Part[], budget: number, measure: (p: Part) => nu
       continue
     }
     if (included.length === 0 && omitted.length === 0) {
-      const cut = cutAtLine(part.markdown, budget - used - 2)
+      const cut = cutAtLine(part.markdown, budget - used)
       included.push({ key: part.key, markdown: cut, json: part.json })
       partial = part.key
       omittedChars += part.markdown.length - cut.length
@@ -165,6 +167,8 @@ export function limitMarkdown(value: string, maxChars: number, next: NextCall | 
 export interface Truncated {
   omitted: string[]
   next: NextCall | null
+  /** Części przekraczające nawet maksymalny obsługiwany limit; trzeba zawęzić zapytanie. */
+  tooLarge?: string[]
 }
 
 export function jsonResult(kind: string, data: unknown, truncated: Truncated | null = null): ToolResult {
@@ -172,8 +176,60 @@ export function jsonResult(kind: string, data: unknown, truncated: Truncated | n
 }
 
 /**
+ * Składa odpowiedź JSON z niezależnych części, mierząc pełną kopertę po każdej zmianie.
+ * Pominięta część nie występuje nigdzie indziej w odpowiedzi, a Next prosi o nią z większym limitem.
+ */
+export function jsonPartsResult(
+  kind: string,
+  base: Record<string, unknown>,
+  parts: Part[],
+  maxChars: number,
+  next: (omitted: string[], maxChars: number) => NextCall,
+  apply: (data: Record<string, unknown>, part: Part) => Record<string, unknown> = (data, part) => ({ ...data, [part.key]: part.fullJson ?? part.json }),
+): ToolResult {
+  const size = (data: Record<string, unknown>, truncated: Truncated | null) => JSON.stringify({
+    ok: true, kind, data, truncated,
+  }, null, 1).length
+  const order = new Map(parts.map((part, index) => [part.key, index]))
+  if (size(base, null) > maxChars) {
+    return errorResult('json', 'too_large', `The JSON metadata for ${kind} exceeds maxChars=${maxChars}. Narrow the request or raise maxChars.`)
+  }
+
+  let data = base
+  const omitted: string[] = []
+  const included: Part[] = []
+  for (const part of parts) {
+    const candidate = apply(data, part)
+    if (size(candidate, null) <= maxChars) {
+      data = candidate
+      included.push(part)
+    } else omitted.push(part.key)
+  }
+  if (!omitted.length) return jsonResult(kind, data)
+
+  // Każda strona wskazuje tylko kolejną sekcję; lista wszystkich braków nie blokuje małych limitów.
+  let continuation: Truncated | null = null
+  while (omitted.length) {
+    omitted.sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0))
+    const current = omitted[0]!
+    const continuationData = apply(base, parts.find(p => p.key === current)!)
+    const tooLarge = size(continuationData, null) > MAX_MAX_CHARS
+    const limit = tooLarge ? maxChars : MAX_MAX_CHARS
+    continuation = { omitted, next: next([current], limit), ...(tooLarge ? { tooLarge: [current] } : {}) }
+    if (size(data, continuation) <= maxChars) break
+    // Usuń ostatnią zwróconą część, by zrobić miejsce na niewielką stopkę stronicowania.
+    const last = included.pop()
+    if (!last) break
+    omitted.unshift(last.key)
+    data = base
+    for (const part of included) data = apply(data, part)
+  }
+  return jsonResult(kind, data, continuation)
+}
+
+/**
  * JSON z limitem: gdy dane listy się nie mieszczą, obcina tablicę `listKey` i zwraca `truncated`.
- * Dla obiektów bez listy zwraca całość (limit dla JSON jest miękki: przycięty JSON byłby niepoprawny).
+ * Dla pojedynczego elementu przekraczającego limit zwraca błąd `too_large` zamiast uszkodzonego JSON-a.
  */
 export function jsonList<T>(
   kind: string,
@@ -194,7 +250,19 @@ export function jsonList<T>(
     if (probe.length <= maxChars) lo = mid
     else hi = mid - 1
   }
-  const shown = Math.max(1, lo)
+  const shown = lo
+  if (shown === 0) {
+    if (items.length === 0) return text(JSON.stringify({ ok: false, error: { code: 'too_large', message: `The ${listKey} metadata exceeds maxChars=${maxChars}. Narrow the query or raise maxChars.`, suggestions: [] } }, null, 1), true)
+    return text(JSON.stringify({
+      ok: false,
+      error: {
+        code: 'too_large',
+        message: `One ${listKey} item does not fit within maxChars=${maxChars}. Raise maxChars${['results', 'keys'].includes(listKey) ? ' or narrow the query' : ''}.`,
+        suggestions: [],
+      },
+      truncated: { omitted: [`${listKey}[0..${items.length - 1}]`], next: null },
+    }, null, 1), true)
+  }
   return jsonResult(kind, { ...meta, [listKey]: items.slice(0, shown), total: items.length }, { omitted: [`${listKey}[${shown}..${items.length - 1}]`], next: next(shown) })
 }
 

@@ -55465,7 +55465,7 @@
    "kind": "recipe",
    "name": "dashboard-stat-card",
    "title": "Dashboard metric and KPI cards",
-   "summary": "Use it on the manager overview (`/admin`) or shift summary screens to surface a small set of actionable KPIs (open orders, picked lines today, error rate, throughput) with trend direction, optional…",
+   "summary": "Use it on an admin overview (`/admin`) or summary screen to surface a small set of actionable KPIs (open items, daily volume, error rate, throughput) with trend direction, optional loading skeleton,…",
    "category": null,
    "entry": null,
    "keywords": [
@@ -55481,14 +55481,14 @@
     "wykres",
     "wskaźnik"
    ],
-   "text": "Karta statystyki i KPI w panelu MStatCard MSparkline MGrid MSection phone tablet desktop Use it on the manager overview (`/admin`) or shift summary screens to surface a small set of actionable KPIs (open orders, picked lines today, error rate, throughput) with trend direction, optional loading skeleton, and a compact sparkline in `#footer` ."
+   "text": "Karta statystyki i KPI w panelu MStatCard MSparkline MGrid MSection phone tablet desktop Use it on an admin overview (`/admin`) or summary screen to surface a small set of actionable KPIs (open items, daily volume, error rate, throughput) with trend direction, optional loading skeleton, and a compact sparkline in `#footer` ."
   },
   {
    "id": "recipe:data-table",
    "kind": "recipe",
    "name": "data-table",
    "title": "Data table with sorting, paging and selection",
-   "summary": "Use it for the manager's lists with many rows and several comparable columns: orders, products, history, users.",
+   "summary": "Use it for admin or back-office lists with many rows and several comparable columns: orders, products, history, users.",
    "category": null,
    "entry": null,
    "keywords": [
@@ -55510,7 +55510,7 @@
     "zbiorcze akcje",
     "panel kierownika"
    ],
-   "text": "Tabela danych z sortowaniem, paginacją i zaznaczaniem MDataTable MChip MButton MIconButton MList MListItem useWindowSizeClass tablet desktop Use it for the manager's lists with many rows and several comparable columns: orders, products, history, users."
+   "text": "Tabela danych z sortowaniem, paginacją i zaznaczaniem MDataTable MChip MButton MIconButton MList MListItem useWindowSizeClass tablet desktop Use it for admin or back-office lists with many rows and several comparable columns: orders, products, history, users."
   },
   {
    "id": "recipe:fab-and-fab-menu",
@@ -55544,7 +55544,7 @@
    "kind": "recipe",
    "name": "filter-chips",
    "title": "Filter bar with M3 chips",
-   "summary": "Use it above order queues, picking lists, or inventory logs when users toggle a small set of independent status, priority, or zone filters with immediate feedback .",
+   "summary": "Use it above order queues, task lists, or activity logs when users toggle a small set of independent status, priority, or category filters with immediate feedback .",
    "category": null,
    "entry": null,
    "keywords": [
@@ -55561,7 +55561,7 @@
     "status",
     "etykiety"
    ],
-   "text": "Filtry z chipami MChip MSearchBar MButton MList MListItem MEmptyState phone tablet desktop Use it above order queues, picking lists, or inventory logs when users toggle a small set of independent status, priority, or zone filters with immediate feedback ."
+   "text": "Filtry z chipami MChip MSearchBar MButton MList MListItem MEmptyState phone tablet desktop Use it above order queues, task lists, or activity logs when users toggle a small set of independent status, priority, or category filters with immediate feedback ."
   },
   {
    "id": "recipe:form-validation",
@@ -55731,7 +55731,7 @@
    "kind": "recipe",
    "name": "polish-locale",
    "title": "Polish locale for M3UI (M3Locale) with plural helpers",
-   "summary": "Use it once, at the start of every Packio screen set: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a…",
+   "summary": "Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale.",
    "category": null,
    "entry": null,
    "keywords": [
@@ -55754,7 +55754,7 @@
     "odmiana",
     "napisy"
    ],
-   "text": "Polska lokalizacja M3UI (M3Locale) z odmianą liczebników MDataTable MPagination MBottomSheet MDatePicker MSnackbar MConfirmDialog useLocale defaultLocale phone tablet desktop Use it once, at the start of every Packio screen set: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale."
+   "text": "Polska lokalizacja M3UI (M3Locale) z odmianą liczebników MDataTable MPagination MBottomSheet MDatePicker MSnackbar MConfirmDialog useLocale defaultLocale phone tablet desktop Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale."
   },
   {
    "id": "recipe:settings-page",
@@ -55813,7 +55813,7 @@
    "kind": "recipe",
    "name": "theme-palette-contrast",
    "title": "Theme, palette and contrast switch with persistence in the Nuxt module",
-   "summary": "Use it for one \"Wygląd\" screen where a person picks light, dark or system theme, a palette (or the company's brand color) and a contrast level.",
+   "summary": "Use it for one \"Wygląd\" screen where a person picks light, dark or system theme, a palette (or a brand color) and a contrast level.",
    "category": null,
    "entry": null,
    "keywords": [
@@ -55838,7 +55838,7 @@
     "przełącznik motywu",
     "wygląd"
    ],
-   "text": "Przełącznik motywu, palety i kontrastu z zapisem przez moduł Nuxt MSegmentedButton MSection MColorPicker MButton MTopAppBar useTheme useColorPalette useDebounce seedFromImage phone tablet desktop Use it for one \"Wygląd\" screen where a person picks light, dark or system theme, a palette (or the company's brand color) and a contrast level."
+   "text": "Przełącznik motywu, palety i kontrastu z zapisem przez moduł Nuxt MSegmentedButton MSection MColorPicker MButton MTopAppBar useTheme useColorPalette useDebounce seedFromImage phone tablet desktop Use it for one \"Wygląd\" screen where a person picks light, dark or system theme, a palette (or a brand color) and a contrast level."
   },
   {
    "id": "recipe:top-app-bar-search",
@@ -95494,14 +95494,14 @@
     5,
     13,
     33,
-    53
+    51
    ],
    "4357": [
     2,
     7,
     21,
-    19,
-    35
+    20,
+    36
    ],
    "4358": [
     3,
@@ -95563,8 +95563,8 @@
     2,
     8,
     21,
-    34,
-    52
+    31,
+    48
    ],
    "4367": [
     2,
@@ -95584,8 +95584,8 @@
     3,
     11,
     27,
-    25,
-    47
+    22,
+    44
    ],
    "4370": [
     4,
@@ -98063,8 +98063,8 @@
    2.023290281600677,
    2.077704848613168,
    2.9699343637518583,
-   4.1545627778954115,
-   36.41943679864495
+   4.153504128731744,
+   36.41774295998315
   ],
   "storedFields": {
    "0": {
@@ -141508,7 +141508,6 @@
      "3": {
       "66": 1,
       "141": 1,
-      "4359": 1,
       "4365": 1
      },
      "4": {
@@ -141547,7 +141546,6 @@
       "4322": 1,
       "4323": 1,
       "4324": 1,
-      "4359": 1,
       "4365": 1
      }
     }
@@ -162966,7 +162964,6 @@
       "4363": 1,
       "4364": 1,
       "4365": 1,
-      "4366": 1,
       "4367": 1,
       "4368": 1,
       "4369": 1,
@@ -163061,7 +163058,6 @@
       "4363": 1,
       "4364": 1,
       "4365": 1,
-      "4366": 1,
       "4367": 1,
       "4368": 1,
       "4369": 1,
@@ -167651,7 +167647,8 @@
       "318": 1
      },
      "3": {
-      "25": 1
+      "25": 1,
+      "4356": 1
      },
      "4": {
       "7": 4,
@@ -167748,7 +167745,8 @@
       "4181": 6,
       "4230": 1,
       "4231": 1,
-      "4237": 2
+      "4237": 2,
+      "4356": 1
      }
     }
    ],
@@ -180097,7 +180095,8 @@
       "24": 1
      },
      "3": {
-      "24": 1
+      "24": 1,
+      "4356": 1
      },
      "4": {
       "24": 1,
@@ -180107,7 +180106,8 @@
       "2795": 1,
       "3134": 1,
       "3294": 1,
-      "4161": 1
+      "4161": 1,
+      "4356": 1
      }
     }
    ],
@@ -232263,6 +232263,7 @@
       "321": 1,
       "340": 1,
       "373": 1,
+      "4356": 1,
       "4695": 1
      },
      "4": {
@@ -234182,7 +234183,8 @@
       "232": 2,
       "314": 1,
       "374": 1,
-      "4332": 1
+      "4332": 1,
+      "4366": 1
      },
      "4": {
       "2": 1,
@@ -242169,7 +242171,6 @@
      "3": {
       "219": 1,
       "290": 1,
-      "4356": 1,
       "4387": 1
      },
      "4": {
@@ -242607,7 +242608,6 @@
       "4292": 2,
       "4311": 3,
       "4314": 1,
-      "4356": 1,
       "4380": 1
      }
     }
@@ -254776,7 +254776,8 @@
       "205": 1,
       "223": 1,
       "273": 1,
-      "4355": 1
+      "4355": 1,
+      "4357": 1
      },
      "4": {
       "15": 5,
@@ -254905,6 +254906,7 @@
       "4327": 1,
       "4339": 1,
       "4355": 1,
+      "4357": 1,
       "4372": 1,
       "4386": 1
      }
@@ -263028,6 +263030,7 @@
       "294": 1,
       "295": 1,
       "303": 1,
+      "4359": 1,
       "4365": 1,
       "4629": 1,
       "4633": 1,
@@ -263115,6 +263118,7 @@
       "4305": 1,
       "4306": 1,
       "4307": 1,
+      "4359": 1,
       "4365": 1,
       "4629": 1,
       "4633": 1,
@@ -267254,16 +267258,12 @@
       "4352": 7,
       "4353": 4,
       "4355": 1,
-      "4356": 1,
-      "4357": 1,
       "4358": 1,
       "4361": 1,
       "4362": 1,
       "4363": 3,
       "4365": 1,
-      "4366": 1,
       "4367": 2,
-      "4369": 1,
       "4370": 2,
       "4376": 1,
       "4381": 1,
@@ -267638,16 +267638,12 @@
       "4350": 4,
       "4353": 4,
       "4355": 1,
-      "4356": 1,
-      "4357": 1,
       "4358": 1,
       "4361": 1,
       "4362": 1,
       "4363": 3,
       "4365": 1,
-      "4366": 1,
       "4367": 2,
-      "4369": 1,
       "4370": 2,
       "4371": 12,
       "4372": 4,
@@ -273806,8 +273802,7 @@
       "80": 1
      },
      "3": {
-      "23": 1,
-      "4356": 1
+      "23": 1
      },
      "4": {
       "23": 1,
@@ -273827,8 +273822,7 @@
       "994": 1,
       "1341": 1,
       "1621": 1,
-      "3961": 1,
-      "4356": 1
+      "3961": 1
      }
     }
    ],
@@ -280806,6 +280800,7 @@
       "286": 1,
       "307": 1,
       "337": 1,
+      "4356": 1,
       "4387": 1,
       "4388": 1,
       "4389": 1,
@@ -280938,6 +280933,7 @@
       "4153": 1,
       "4154": 1,
       "4159": 1,
+      "4356": 1,
       "4371": 2,
       "4373": 1,
       "4387": 1,
@@ -283503,9 +283499,6 @@
       "2240": 1,
       "2241": 1
      },
-     "3": {
-      "4359": 1
-     },
      "4": {
       "764": 1,
       "765": 1,
@@ -283528,8 +283521,7 @@
       "3544": 1,
       "4028": 1,
       "4153": 1,
-      "4201": 1,
-      "4359": 1
+      "4201": 1
      }
     }
    ],
@@ -299920,7 +299912,8 @@
      "3": {
       "60": 1,
       "159": 1,
-      "216": 1
+      "216": 1,
+      "4359": 1
      },
      "4": {
       "59": 1,
@@ -299949,6 +299942,7 @@
       "3980": 1,
       "4126": 1,
       "4127": 1,
+      "4359": 1,
       "4595": 1
      }
     }
@@ -310914,8 +310908,7 @@
     {
      "3": {
       "4355": 1,
-      "4360": 1,
-      "4369": 1
+      "4360": 1
      },
      "4": {
       "424": 1,
@@ -310937,8 +310930,7 @@
       "3585": 1,
       "3729": 1,
       "4355": 1,
-      "4360": 1,
-      "4369": 1
+      "4360": 1
      }
     }
    ],
@@ -312614,6 +312606,9 @@
    [
     "configure",
     {
+     "3": {
+      "4366": 1
+     },
      "4": {
       "1246": 1,
       "1323": 1,
@@ -312639,7 +312634,8 @@
       "4105": 1,
       "4274": 1,
       "4279": 1,
-      "4280": 1
+      "4280": 1,
+      "4366": 1
      }
     }
    ],
@@ -338979,9 +338975,7 @@
       "349": 1
      },
      "3": {
-      "358": 1,
-      "4356": 1,
-      "4357": 1
+      "358": 1
      },
      "4": {
       "349": 1,
@@ -338992,8 +338986,6 @@
       "2912": 1,
       "3434": 1,
       "4304": 1,
-      "4356": 1,
-      "4357": 1,
       "4377": 1,
       "4378": 1,
       "4382": 1
@@ -340758,7 +340750,6 @@
       "4347": 1,
       "4360": 1,
       "4364": 1,
-      "4366": 1,
       "4405": 1,
       "4621": 1
      },
@@ -340815,7 +340806,6 @@
       "4347": 1,
       "4360": 1,
       "4364": 1,
-      "4366": 1,
       "4387": 1,
       "4394": 1,
       "4400": 1,
@@ -358061,6 +358051,9 @@
       "4362": 1,
       "4363": 1
      },
+     "3": {
+      "4356": 1
+     },
      "4": {
       "170": 1,
       "180": 2,
@@ -361595,8 +361588,7 @@
     "screens",
     {
      "3": {
-      "166": 1,
-      "4356": 1
+      "166": 1
      },
      "4": {
       "16": 1,
@@ -361620,7 +361612,6 @@
       "3855": 1,
       "4043": 1,
       "4309": 1,
-      "4356": 1,
       "4374": 1,
       "4381": 1
      }
@@ -361683,9 +361674,9 @@
       "366": 1,
       "372": 1,
       "4353": 1,
+      "4356": 1,
       "4358": 1,
       "4360": 1,
-      "4366": 1,
       "4367": 2,
       "4369": 1,
       "4370": 1,
@@ -362163,9 +362154,9 @@
       "4328": 2,
       "4336": 1,
       "4353": 1,
+      "4356": 1,
       "4358": 1,
       "4360": 1,
-      "4366": 1,
       "4367": 2,
       "4369": 1,
       "4370": 1,
@@ -371561,7 +371552,6 @@
       "4344": 2,
       "4356": 1,
       "4359": 1,
-      "4366": 1,
       "4371": 1,
       "4378": 1,
       "4396": 2
@@ -371616,7 +371606,6 @@
       "4348": 1,
       "4356": 1,
       "4359": 1,
-      "4366": 1,
       "4372": 1,
       "4377": 1,
       "4378": 3,
@@ -378040,8 +378029,6 @@
       "4345": 1,
       "4350": 1,
       "4352": 2,
-      "4357": 1,
-      "4369": 1,
       "4392": 1,
       "4578": 1,
       "4588": 1,
@@ -378253,8 +378240,6 @@
       "4345": 2,
       "4348": 1,
       "4350": 1,
-      "4357": 1,
-      "4369": 1,
       "4371": 1,
       "4373": 1,
       "4378": 2,
@@ -378877,7 +378862,6 @@
       "219": 1,
       "363": 1,
       "4355": 1,
-      "4356": 1,
       "4711": 1
      },
      "4": {
@@ -378933,7 +378917,6 @@
       "4014": 1,
       "4015": 1,
       "4355": 1,
-      "4356": 1,
       "4711": 1
      }
     }
@@ -386629,12 +386612,16 @@
    [
     "startup",
     {
+     "3": {
+      "4366": 1
+     },
      "4": {
       "99": 1,
       "278": 1,
       "2131": 1,
       "2441": 1,
-      "3276": 1
+      "3276": 1,
+      "4366": 1
      }
     }
    ],
@@ -386704,7 +386691,6 @@
       "3064": 1,
       "3276": 1,
       "4358": 1,
-      "4366": 1,
       "4367": 1,
       "4380": 1,
       "4383": 1,
@@ -386800,7 +386786,6 @@
       "4197": 1,
       "4211": 1,
       "4358": 1,
-      "4366": 1,
       "4367": 1,
       "4633": 4
      }
@@ -419199,7 +419184,8 @@
       "197": 1
      },
      "3": {
-      "24": 1
+      "24": 1,
+      "4359": 1
      },
      "4": {
       "24": 2,
@@ -419328,7 +419314,8 @@
       "4307": 1,
       "4322": 1,
       "4323": 1,
-      "4324": 1
+      "4324": 1,
+      "4359": 1
      }
     }
    ],
@@ -422905,12 +422892,18 @@
       "123": 1,
       "384": 1
      },
+     "3": {
+      "4356": 1,
+      "4357": 1
+     },
      "4": {
       "512": 1,
       "513": 1,
       "3216": 1,
       "3468": 1,
       "3770": 1,
+      "4356": 1,
+      "4357": 1,
       "4389": 1,
       "4391": 1
      }
@@ -432846,6 +432839,7 @@
       "4331": 1,
       "4340": 1,
       "4353": 1,
+      "4366": 1,
       "4367": 1,
       "4372": 1,
       "4448": 1,
@@ -433076,6 +433070,7 @@
       "4340": 1,
       "4348": 1,
       "4353": 1,
+      "4366": 1,
       "4367": 1,
       "4372": 3,
       "4404": 1,
@@ -434851,6 +434846,7 @@
       "374": 1,
       "4329": 1,
       "4355": 2,
+      "4356": 1,
       "4361": 1,
       "4370": 1,
       "4382": 1,
@@ -435062,6 +435058,7 @@
       "384": 1,
       "4338": 1,
       "4355": 2,
+      "4356": 1,
       "4361": 1,
       "4370": 1,
       "4373": 1,
@@ -438030,7 +438027,7 @@
       "4365": 1,
       "4366": 1,
       "4368": 1,
-      "4369": 3,
+      "4369": 4,
       "4370": 3,
       "4372": 2,
       "4373": 3,
@@ -438543,7 +438540,7 @@
       "4365": 1,
       "4366": 1,
       "4368": 1,
-      "4369": 3,
+      "4369": 4,
       "4370": 3,
       "4371": 4,
       "4372": 6,
@@ -443790,6 +443787,9 @@
      "1": {
       "2421": 1
      },
+     "3": {
+      "4357": 1
+     },
      "4": {
       "484": 1,
       "494": 2,
@@ -443896,7 +443896,8 @@
       "4076": 1,
       "4114": 1,
       "4304": 1,
-      "4305": 1
+      "4305": 1,
+      "4357": 1
      }
     }
    ],
@@ -445058,7 +445059,7 @@
       "4356": 1,
       "4359": 1,
       "4363": 2,
-      "4366": 3,
+      "4366": 2,
       "4367": 1,
       "4372": 1,
       "4373": 1,
@@ -445430,7 +445431,7 @@
       "4356": 1,
       "4359": 1,
       "4363": 4,
-      "4366": 3,
+      "4366": 2,
       "4367": 1,
       "4371": 2,
       "4377": 1,
@@ -448856,7 +448857,6 @@
       "2878": 1
      },
      "3": {
-      "4356": 1,
       "4357": 1,
       "4361": 1,
       "4362": 1
@@ -448866,7 +448866,6 @@
       "2206": 1,
       "2877": 1,
       "2878": 1,
-      "4356": 1,
       "4357": 1,
       "4361": 1,
       "4362": 1
@@ -450043,6 +450042,7 @@
       "4342": 1,
       "4354": 1,
       "4356": 1,
+      "4357": 1,
       "4359": 2,
       "4360": 1,
       "4363": 2,
@@ -450324,6 +450324,7 @@
       "4342": 1,
       "4354": 1,
       "4356": 1,
+      "4357": 1,
       "4359": 2,
       "4360": 1,
       "4363": 3,
@@ -460171,8 +460172,7 @@
       "70": 1,
       "276": 1,
       "370": 1,
-      "4349": 1,
-      "4356": 1
+      "4349": 1
      },
      "4": {
       "57": 1,
@@ -460182,8 +460182,7 @@
       "276": 2,
       "370": 1,
       "1103": 1,
-      "4349": 1,
-      "4356": 1
+      "4349": 1
      }
     }
    ],
@@ -460333,8 +460332,7 @@
      },
      "3": {
       "49": 1,
-      "155": 1,
-      "4359": 1
+      "155": 1
      },
      "4": {
       "36": 2,
@@ -460343,7 +460341,6 @@
       "155": 1,
       "159": 1,
       "4319": 1,
-      "4359": 1,
       "4406": 1
      }
     }
@@ -464859,41 +464856,6 @@
     }
    ],
    [
-    "packio",
-    {
-     "3": {
-      "4366": 1
-     },
-     "4": {
-      "4366": 1
-     }
-    }
-   ],
-   [
-    "packing",
-    {
-     "3": {
-      "146": 1,
-      "149": 1
-     },
-     "4": {
-      "146": 1,
-      "149": 1,
-      "1047": 1,
-      "1054": 1,
-      "1056": 1,
-      "1057": 1,
-      "1105": 1,
-      "2463": 1,
-      "2815": 1,
-      "2995": 1,
-      "4021": 1,
-      "4256": 2,
-      "4397": 1
-     }
-    }
-   ],
-   [
     "packaging",
     {
      "4": {
@@ -465015,6 +464977,30 @@
       "2997": 1,
       "3072": 1,
       "4320": 1
+     }
+    }
+   ],
+   [
+    "packing",
+    {
+     "3": {
+      "146": 1,
+      "149": 1
+     },
+     "4": {
+      "146": 1,
+      "149": 1,
+      "1047": 1,
+      "1054": 1,
+      "1056": 1,
+      "1057": 1,
+      "1105": 1,
+      "2463": 1,
+      "2815": 1,
+      "2995": 1,
+      "4021": 1,
+      "4256": 2,
+      "4397": 1
      }
     }
    ],

@@ -129,7 +129,7 @@ const byYear = computed(() => {
 
 ### Scenario: practical usage
 
-Packio has no loan screens. If the manager panel ever needs an instalment plan (for example a hardware lease), the function covers the maths; show the amounts with `Intl.NumberFormat` in the company currency.
+For an instalment plan or lease breakdown in a billing or admin panel, `amortize` computes the per-period schedule; format the resulting amounts with `Intl.NumberFormat` in the application's currency.
 
 ## Pitfalls
 

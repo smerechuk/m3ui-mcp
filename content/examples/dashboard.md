@@ -41,7 +41,7 @@ Store analytics built only from M3UI parts: key numbers with trends, revenue ove
 
 ## Use cases
 
-High for the manager interface under `/admin`: stat cards with trends for throughput, a data table with search, sorting and selection for orders and stock, and a date range filter. `MChart` needs optional peer packages that Packio does not install yet. `MExportButton` exports CSV, and Packio has decided not to offer CSV export unless asked, so leave it out.
+Admin and analytics interfaces: stat cards with period-over-period trends, a data table with search, sorting, and selection, and a date range filter. Note that `MChart` requires optional `chart.js` and `vue-chartjs` peer packages, and `MExportButton` adds client-side CSV export when your app needs downloadable reports (omit it if export is not required).
 
 ## Links
 

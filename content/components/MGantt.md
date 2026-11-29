@@ -140,7 +140,7 @@ const tasks = ref<GanttTask[]>([
 </template>
 ```
 
-### Advanced: Packio wave plan with custom column slot and Nuxt auto-import
+### Advanced: Wave plan with custom column slot and Nuxt auto-import
 
 ```vue
 <!-- nuxt -->

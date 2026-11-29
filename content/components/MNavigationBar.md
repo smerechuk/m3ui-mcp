@@ -33,8 +33,7 @@ over a label, with count or dot badges, controlled by `v-model` (source: pkg:src
 
 ### When to use
 
-- Switching between three to five top-level sections of a phone app, always visible: for Packio's worker interface, for
-  example collecting, packing, scanning and tasks (https://m3.material.io/components/navigation-bar/overview).
+- Switching between three to five top-level sections of a phone app, always visible (for example home, orders, scanning, and tasks) (https://m3.material.io/components/navigation-bar/overview).
 - When a selected value (not a URL) is the source of truth, and a simple bar is enough.
 
 ### When not to use
@@ -161,7 +160,7 @@ const active = ref('scan')
 </template>
 ```
 
-### Scenario: worker navigation in the default layout (Nuxt)
+### Scenario: mobile navigation in the default layout (Nuxt)
 
 ```vue
 <!-- nuxt -->

@@ -32,7 +32,7 @@ verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "source-read" 
 
 ### When to use
 
-- Grouping one logical item with its actions: a collection summary, a settings block, a form section on the manager's screen (source: pkg:src/components/MCard.vue:156-168).
+- Grouping one logical item with its actions: a collection summary, a settings block, or a form section (source: pkg:src/components/MCard.vue:156-168).
 - A card the user taps to open a detail: `clickable` plus `@click` (source: pkg:src/components/MCard.vue:115-128).
 - A background for rows: a flat `MList` has no surface of its own, so put it in a card (source: pkg:src/components/MCard.vue:100-104; https://m3.material.io/components/cards).
 
@@ -73,7 +73,7 @@ verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "source-read" 
 - Do not override the container colour with `bg-*` classes: the variant already picks one class set so that two background utilities never compete (source: pkg:src/components/MCard.vue:56-75). Choose a variant instead.
 - Width, margin and the inner padding of your content are free (`class` lands on the root div: inferred from source: pkg:src/components/MCard.vue:132).
 - `imageHeight` takes a Tailwind class such as `h-32`. A class that appears only in a string prop must still be present in the app's scanned sources for the utility to be generated (inferred from source: pkg:src/components/MCard.vue:146).
-- On a manager screen use `outlined` for dense dashboards and `filled` to separate a card on a `surface` page; `elevated` suits a card floating above a `surface-container` background. This is guidance for Packio, not a statement from the M3 page; M3 only describes the three types and their relative emphasis (https://m3.material.io/components/cards).
+- Use `outlined` for dense dashboards and `filled` to separate a card on a `surface` page; `elevated` suits a card floating above a `surface-container` background (general guidance based on the three M3 card types and their relative emphasis: https://m3.material.io/components/cards).
 
 ## Accessibility
 
@@ -155,7 +155,7 @@ const emit = defineEmits<{ select: [] }>()
 </template>
 ```
 
-### Scenario: a settings section on the manager's page (Nuxt)
+### Scenario: a settings section card (Nuxt)
 
 ```vue
 <!-- nuxt -->
@@ -165,7 +165,7 @@ const emit = defineEmits<{ save: [] }>()
 </script>
 
 <template>
-  <MCard variant="outlined" title="Synchronizacja z Base" subtitle="Częstotliwość zależy od limitu konta">
+  <MCard variant="outlined" title="Synchronizacja z API" subtitle="Częstotliwość zależy od limitu konta">
     <div class="px-4 pb-2">
       <slot />
     </div>

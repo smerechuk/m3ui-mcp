@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { code, commonShape, formatOf, jsonResult, limitMarkdown, limitOf, text } from '../format.ts'
+import { code, commonShape, formatOf, jsonList, limitMarkdown, limitOf, text } from '../format.ts'
 import { processTerm, tokenize } from '../search.ts'
 import { normalize } from '../text.ts'
 import { defineTool } from '../tool.ts'
@@ -58,7 +58,11 @@ export default defineTool({
       .sort((a, b) => b.score - a.score || (b.icon.popularity ?? 0) - (a.icon.popularity ?? 0) || (a.icon.name < b.icon.name ? -1 : 1))
       .slice(0, args.limit ?? 15)
     if (format === 'json') {
-      return jsonResult('icons', { query: args.query, expansions, source: file.source, results: scored.map((s) => ({ ...s.icon, score: s.score })) })
+      const rows = scored.map(s => ({ ...s.icon, score: s.score }))
+      return jsonList('icons', { query: args.query, expansions, source: file.source }, 'results', rows, limitOf(args), shown => ({
+        tool: 'search_icons',
+        args: { query: args.query, limit: shown || 1, format: 'json' },
+      }))
     }
     if (!scored.length) return text(`No Material Symbols icon matches "${args.query}". Try an English word (e.g. "scanner", "box", "delete").`)
     const lines = [`# Icons: "${args.query}"`, '']
@@ -66,7 +70,7 @@ export default defineTool({
       const pl = s.icon.pl?.length ? ` · PL: ${s.icon.pl.join(', ')}` : ''
       lines.push(`${i + 1}. ${code(s.icon.name)} — ${(s.icon.tags ?? []).slice(0, 6).join(', ')}${pl}`)
     })
-    lines.push('', `Use the name as the \`icon\` prop value, e.g. icon="${scored[0].icon.name}". Families: ${file.families.join(', ')}. Source: Material Symbols metadata (${file.source.license}).`)
+    lines.push('', `Use the name as the \`icon\` prop value, e.g. icon="${scored[0]!.icon.name}". Families: ${file.families.join(', ')}. Source: Material Symbols metadata (${file.source.license}).`)
     return text(limitMarkdown(lines.join('\n'), limitOf(args), null))
   },
 })

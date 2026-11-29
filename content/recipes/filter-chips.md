@@ -21,7 +21,7 @@ verified:
 
 ## When
 
-Use it above order queues, picking lists, or inventory logs when users toggle a small set of independent status, priority, or zone filters with immediate feedback (source: https://m3.material.io/components/chips/guidelines).
+Use it above order queues, task lists, or activity logs when users toggle a small set of independent status, priority, or category filters with immediate feedback (source: https://m3.material.io/components/chips/guidelines).
 
 Do not use filter chips for mutually exclusive 2–5 option view switchers (use `MSegmentedButton`) or dozens of dynamic values (use `MAutocomplete` or `MMultiSelect`).
 
@@ -38,7 +38,7 @@ Filter chips represent selectable attributes on a collection and visibly show a 
 
 ## Code
 
-### Packio order queue filters with multi-select filter chips (Nuxt)
+### Scenario: order queue filters with multi-select filter chips (Nuxt)
 
 ```vue
 <!-- nuxt -->

@@ -1,5 +1,6 @@
 // Fabryka serwera MCP: narzędzia, zasoby m3ui://component/{name} i m3ui://guideline/{topic}, prompt m3ui_build_screen.
 // Dane czytane leniwie przy pierwszym wywołaniu, więc start serwera nie zależy od rozmiaru data/*.json.
+import fs from 'node:fs'
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js'
 import { z } from 'zod'
@@ -13,7 +14,14 @@ import getGuideline, { findGuideline } from './tools/get-guideline.ts'
 import { allTools } from './tools/index.ts'
 
 export const SERVER_NAME = 'm3ui-mcp'
-export const SERVER_VERSION = '0.1.0'
+export const SERVER_VERSION: string = (() => {
+  try {
+    const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version?: unknown }
+    return typeof pkg.version === 'string' ? pkg.version : '0.1.0'
+  } catch {
+    return '0.1.0'
+  }
+})()
 
 export const SERVER_INSTRUCTIONS = [
   'Knowledge base for @m3ui-vue/m3ui-vue (Material 3 / Expressive for Vue 3 + Tailwind CSS v4) and its optional @m3ui-vue/nuxt integration. Offline: everything comes from local data.',

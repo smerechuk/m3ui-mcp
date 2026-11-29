@@ -94,7 +94,7 @@ import { MCenter, MIcon, MText } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Advanced: Packio scanner idle screen
+### Advanced: scanner idle screen
 
 ```vue
 <!-- nuxt -->

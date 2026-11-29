@@ -5,7 +5,7 @@ import { DataError } from './data.ts'
 import type { CommonArgs, ToolResult } from './format.ts'
 import { errorResult, formatOf } from './format.ts'
 import type { SearchEngine } from './search.ts'
-import { closest, normalize, pascal } from './text.ts'
+import { camel, closest, normalize, pascal } from './text.ts'
 import type { ComponentRecord, ValueRecord } from './types.ts'
 
 export const MAIN_ENTRY = '@m3ui-vue/m3ui-vue'
@@ -34,7 +34,7 @@ export function runTool<S extends z.core.$ZodShape>(def: ToolDefinition<S>, args
   } catch (error) {
     const format = formatOf(args as CommonArgs)
     if (error instanceof DataError) return errorResult(format, 'cache_missing', error.message)
-    return errorResult(format, 'invalid_input', `Tool ${def.name} failed: ${(error as Error).message}`)
+    return errorResult(format, 'invalid_input', `Tool ${def.name} failed: ${error instanceof Error ? error.message : String(error)}`)
   }
 }
 
@@ -51,7 +51,8 @@ export function findComponent(store: Store, raw: string): ComponentRecord | unde
   const name = cleanName(raw)
   const map = store.componentMap()
   const lower = store.componentMapLower()
-  const candidates = [name, pascal(name), 'M' + pascal(name)]
+  const dashed = name.replace(/\s+/g, '-')
+  const candidates = [name, pascal(dashed), 'M' + pascal(dashed)]
   for (const c of candidates) {
     const hit = map.get(c) ?? lower.get(c.toLowerCase())
     if (hit) return hit
@@ -74,8 +75,10 @@ export function findValue(store: Store, raw: string): ValueRecord | undefined {
   const lower = store.valueMapLower()
   const direct = map.get(name) ?? lower.get(name.toLowerCase())
   if (direct) return direct
-  const compact = name.replace(/\s+/g, '')
-  const tries = ['use' + pascal(compact), 'v' + pascal(compact.replace(/^v-/, ''))]
+  const dashed = name.replace(/\s+/g, '-')
+  const strippedUse = dashed.replace(/^(?:use-?m3-?|use-)/i, '')
+  const strippedV = dashed.replace(/^v-/i, '')
+  const tries = [camel(dashed), 'use' + pascal(strippedUse), 'v' + pascal(strippedV)]
   for (const t of tries) {
     const hit = map.get(t) ?? lower.get(t.toLowerCase())
     if (hit) return hit

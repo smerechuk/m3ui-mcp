@@ -36,7 +36,6 @@ verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "source-read" 
 
 - A real photo: use an `img` (or `MListItem`'s `image` prop in a list row); `MAvatar` cannot show one (source: pkg:src/components/MAvatar.vue:2-5).
 - An icon in a circle: `MIcon` inside your own element, or `MIconButton` when it is a control.
-- Personal data of customers from Base: Packio does not show customers; use an avatar only for the app's own users (Packio rule: no personal data from Base).
 
 ## Anatomy and variants
 
@@ -142,8 +141,6 @@ defineProps<{ picker: string }>()
   </div>
 </template>
 ```
-
-Names shown in Packio are the app's own staff accounts, never customers from Base.
 
 ## Pitfalls
 

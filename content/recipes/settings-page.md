@@ -49,7 +49,7 @@ Settings are a list of rows: the label on the left, the control on the right, a 
 
 ## Code
 
-### Worker settings with a stored object (Nuxt)
+### Device and user preferences with a stored object (Nuxt)
 
 ```ts
 // app/composables/useMySettings.ts
@@ -63,7 +63,7 @@ export interface MySettings {
 const DEFAULTS: MySettings = { vibrate: true, sound: true, keepAwake: true, startScreen: 'work' }
 
 // Ciasteczko (nie localStorage): serwer zna ustawienia przy pierwszym renderze, bez migotania.
-// W Packio ten sam stan idzie przez usePersistentState ze schematem Zod (reguła projektu).
+// W produkcji warto zwalidować odczytane dane np. schematem Zod (safeParse), żeby uniknąć błędów po zmianie struktury.
 export function useMySettings() {
   const stored = useCookie<Partial<MySettings>>('my-settings', { default: () => ({}), maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const settings = computed<MySettings>(() => ({ ...DEFAULTS, ...stored.value }))
@@ -187,7 +187,7 @@ const printers = [
 
 ## Phone
 
-One column, full-width rows of 56 px (72 px with a subtitle), the control at the right end. Put the settings that matter during work first. The switch itself is 52 by 32 px (a 48 px high touch area) (source: pkg:src/components/MSwitch.vue:120-140); the row does not toggle on a tap outside the switch, so a user with a glove must hit the control. If that is a problem, use the `MSwitch` with `label` variant, whose label is part of the same `<label>` and toggles it.
+One column, full-width rows of 56 px (72 px with a subtitle), the control at the right end. Put the most frequently toggled settings first. The switch itself is 52 by 32 px (a 48 px high touch area) (source: pkg:src/components/MSwitch.vue:120-140); the row does not toggle on a tap outside the switch, so touch users must hit the control directly. If a larger hit target is needed, use the `MSwitch` with `label` variant, whose label is part of the same `<label>` and toggles it.
 
 ## Wide window
 

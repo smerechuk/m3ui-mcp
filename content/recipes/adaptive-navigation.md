@@ -30,7 +30,7 @@ verified:
 
 ## When
 
-Use it for the shell of the whole app: the main destinations (3 to 6) that stay visible and switch the top-level screen. The warehouse worker gets a bottom bar on a phone and a rail on a tablet; the manager gets a rail or a persistent drawer next to the content on a desktop.
+Use it for the shell of the whole app: the main destinations (3 to 6) that stay visible and switch the top-level screen. Mobile users get a bottom bar on a phone and a rail on a tablet; desktop and admin users get an expanded rail or a persistent drawer next to the content.
 
 Do not use the shell navigation for steps inside one task (wizard recipe) or for filters (tabs, chips). Do not put more than five items in a bar: move the rest into a drawer or an overflow menu.
 
@@ -51,7 +51,7 @@ Switch the navigation component by window width: a bottom navigation bar on comp
 
 ## Code
 
-### Worker app: suite with router links and a scan FAB (Nuxt)
+### Mobile-first app: suite with router links and a primary FAB (Nuxt)
 
 ```vue
 <!-- nuxt -->
@@ -89,7 +89,7 @@ const layout = computed(() => fullscreen.value ? 'none' : wide.value ? 'rail-exp
 </template>
 ```
 
-### Manager app: top bar and modal drawer, rail, then persistent drawer (Nuxt)
+### Admin layout: top bar and modal drawer, rail, then persistent drawer (Nuxt)
 
 ```vue
 <!-- nuxt -->
@@ -132,13 +132,13 @@ watch(mode, () => { drawerOpen.value = false })
 <template>
   <MAppLayout>
     <template #drawer>
-      <MNavigationDrawer v-if="mode === 'inline'" :model-value="true" :modal="false" :sections="sections" :selected="selected" title="Packio" />
+      <MNavigationDrawer v-if="mode === 'inline'" :model-value="true" :modal="false" :sections="sections" :selected="selected" title="My App" />
       <MNavigationRail v-else-if="mode === 'rail'" :model-value="selected" :items="railItems" />
     </template>
 
     <template #header>
       <MTopAppBar
-        :title="String(route.meta.title ?? 'Packio')"
+        :title="String(route.meta.title ?? 'My App')"
         :navigation-icon="mode === 'modal' ? 'menu' : undefined"
         navigation-label="Otwórz menu"
         @navigation="drawerOpen = true"
@@ -147,7 +147,7 @@ watch(mode, () => { drawerOpen.value = false })
 
     <slot />
 
-    <MNavigationDrawer v-if="mode === 'modal'" v-model="drawerOpen" :sections="sections" :selected="selected" title="Packio" />
+    <MNavigationDrawer v-if="mode === 'modal'" v-model="drawerOpen" :sections="sections" :selected="selected" title="My App" />
   </MAppLayout>
 </template>
 ```
@@ -176,11 +176,11 @@ const items = [
 
 ## Phone
 
-The suite shows the 64 px short bar at the bottom with three to five destinations and the FAB floating above it at the bottom end (`absolute right-4 bottom-4`) (source: pkg:src/components/MNavigationSuite.vue:72-106). On a phone held in landscape the height is compact, so the bar becomes the "bar-medium" arrangement with icons beside labels and takes less height. Hide the bar when the on-screen keyboard is open (`layout="none"`), or it eats a quarter of a landscape screen. Hardware scanners and fullscreen scan screens should also use `layout="none"`.
+The suite shows the 64 px short bar at the bottom with three to five destinations and the FAB floating above it at the bottom end (`absolute right-4 bottom-4`) (source: pkg:src/components/MNavigationSuite.vue:72-106). On a phone held in landscape the height is compact, so the bar becomes the "bar-medium" arrangement with icons beside labels and takes less height. Hide the bar when the on-screen keyboard is open (`layout="none"`), or it eats a quarter of a landscape screen. Fullscreen task views (such as camera/scanner or focus modes) should also use `layout="none"`.
 
 ## Wide window
 
-At 600 px and wider the suite shows a rail. From 840 px prefer `rail-expanded` (labels beside icons) when the labels are long, as the first example does; the rail alone is 80 px wide and truncates "Pakowanie" in the library version tested (see the CSS note in the Pitfalls). For the manager's panel with more than six destinations or grouped ones, use the inline `MNavigationDrawer` from 840 px, with sections and a title, and a rail in the 600 to 839 px band. Keep the same order of destinations in all three components so muscle memory carries over.
+At 600 px and wider the suite shows a rail. From 840 px prefer `rail-expanded` (labels beside icons) when the labels are long, as the first example does; the rail alone is 80 px wide and truncates "Pakowanie" in the library version tested (see the CSS note in the Pitfalls). For an admin or back-office layout with more than six destinations or grouped ones, use the inline `MNavigationDrawer` from 840 px, with sections and a title, and a rail in the 600 to 839 px band. Keep the same order of destinations in all three components so muscle memory carries over.
 
 ## Pitfalls
 
@@ -190,5 +190,5 @@ At 600 px and wider the suite shows a rail. From 840 px prefer `rail-expanded` (
 - An inline `MNavigationDrawer` has width 0 while `modelValue` is false. For a persistent sidebar pass `:model-value="true"` (source: pkg:src/components/MNavigationDrawer.vue:630-646). Selecting an item closes only the modal variant (source: pkg:src/components/MNavigationDrawer.vue:148-158).
 - `MNavigationDrawer` takes `selected` as a separate prop and emits `select`; it is not a `v-model` selection like the bar and rail (`v-model` is its open state).
 - The `MTopAppBar` navigation button is labelled "Menu" by default; set `navigation-label` when the icon is a back arrow, and do not render the icon at all when the drawer is persistent.
-- The tested library version (1.6.0) draws the rail label at the indicator width (56 px) and truncates long labels; Packio's sibling project patches it in CSS (`nav a > span.w-14.truncate`) and notes to remove it after an upgrade. Check this on update, and test Polish labels at 600 to 839 px.
+- The tested library version (1.6.0) draws the rail label at the indicator width (56 px) and truncates long labels; if needed, patch it temporarily in CSS (`nav a > span.w-14.truncate`) and remove the workaround after upgrading. Check this on update, and test longer labels at 600 to 839 px.
 - Do not use `useDevice().isMobile` to choose the navigation: it is a separate 768 px rule and disagrees with the size classes in the 600 to 840 px band.

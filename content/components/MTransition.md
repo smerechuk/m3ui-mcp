@@ -121,7 +121,7 @@ function go(delta: number) {
 </template>
 ```
 
-### Advanced: Packio tab views with fade-through
+### Advanced: tab views with fade-through
 
 ```vue
 <script setup lang="ts">

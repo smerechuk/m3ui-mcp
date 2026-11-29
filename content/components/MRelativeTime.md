@@ -107,7 +107,7 @@ const expectedDelivery = new Date(Date.now() + 2 * 3_600_000)
 </template>
 ```
 
-### Advanced: Packio order sync status in Nuxt
+### Advanced: order sync status in Nuxt
 
 ```vue
 <!-- nuxt -->
@@ -121,7 +121,7 @@ const props = defineProps<{
 <template>
   <div class="flex flex-col gap-2">
     <p class="text-label-medium text-on-surface-variant">
-      Ostatnia synchronizacja z Base:
+      Ostatnia synchronizacja:
       <MRelativeTime :value="props.lastSyncIso" locale="pl" class="font-medium text-on-surface" />
     </p>
     <ul class="flex flex-col gap-1">

@@ -132,7 +132,7 @@ const selectedCell = ref<{ date: string; value: number; level: number } | null>(
 </template>
 ```
 
-### Advanced: Packio daily warehouse dispatch heatmap with #tooltip slot (Nuxt)
+### Advanced: daily dispatch heatmap with #tooltip slot (Nuxt)
 
 ```vue
 <!-- nuxt -->

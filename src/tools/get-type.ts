@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { code, commonShape, formatOf, jsonResult, limitMarkdown, limitOf, notFound, text } from '../format.ts'
+import { code, commonShape, formatOf, jsonResult, jsonPartsResult, limitMarkdown, limitOf, MAX_MAX_CHARS, notFound, text } from '../format.ts'
 import { closest } from '../text.ts'
 import { cleanName, defineTool } from '../tool.ts'
 
@@ -10,6 +10,7 @@ export default defineTool({
     'Source of an exported M3UI TypeScript type or interface (e.g. SelectOption, DataTableColumn, M3Locale, Placement) from api.json, and where it is used (component props/events, composable signatures, other types). Use when a prop type in get_component refers to a named type.',
   shape: {
     name: z.string().min(1).describe('Type name, e.g. "SelectOption".'),
+    usedByLimit: z.number().int().min(1).max(10000).optional().describe('Maximum number of usage records returned in JSON (from a previous truncated response).'),
     ...commonShape,
   },
   handler(args, { store }) {
@@ -34,7 +35,19 @@ export default defineTool({
       }
       return notFound(format, args.name, closest(name, map.keys(), 3))
     }
-    if (format === 'json') return jsonResult('type', t)
+    const base = { name: t.name, entry: t.entry, source: t.source }
+    if (format === 'json') {
+      const usage = args.usedByLimit ? t.usedBy.slice(0, args.usedByLimit) : t.usedBy
+      return jsonPartsResult('type', base, [{ key: 'usedBy', markdown: '', json: usage }], limitOf(args), (_omitted, maxChars) => ({
+        tool: 'get_type',
+        args: {
+          name: t.name,
+          format: 'json',
+          maxChars,
+          ...(maxChars < MAX_MAX_CHARS ? { usedByLimit: 20 } : {}),
+        },
+      }))
+    }
     const groups = new Map<string, string[]>()
     for (const u of t.usedBy ?? []) groups.set(u.kind, [...(groups.get(u.kind) ?? []), `${u.name} (${u.where})`])
     const used = [...groups].map(([kind, list]) => `- ${kind}: ${list.join(', ')}`).join('\n')

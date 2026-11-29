@@ -86,7 +86,7 @@ verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "test-read" }
 - In a listbox each row with a `value` is `role="option"` with `aria-selected`, and `aria-disabled="true"` when disabled (source: pkg:src/components/MListItem.vue:405-406; pkg:src/__tests__/MListKeyboard.test.ts:22-30). Rows without a `value` stay plain list items inside the listbox (inferred from source: pkg:src/components/MListItem.vue:125).
 - The listbox has no accessible name of its own: give the list `aria-label` (falls through to the `ul`) (inferred from source: pkg:src/components/MList.vue:87).
 - `nav` and `active` change only the look: no `aria-current` is set. For the current page pass `aria-current="page"` on the row (attributes land on the row or the link) (inferred from source: pkg:src/components/MListItem.vue:89; pkg:src/components/MListItem.vue:402).
-- Row heights (minimum 56 dp) meet the 48 px touch target; `dense` rows do not (source: pkg:src/components/MListItem.vue:181-194). Do not use `dense` on the warehouse worker's phone screens.
+- Row heights (minimum 56 dp) meet the 48 px touch target; `dense` rows do not (source: pkg:src/components/MListItem.vue:181-194). Avoid `dense` on touch-first mobile screens.
 
 ## SSR / Nuxt
 
@@ -184,7 +184,7 @@ const expanded = ref(false)
 </template>
 ```
 
-### Scenario: order rows on the picker's phone (two lines, full-width tap targets)
+### Scenario: order rows on mobile (two lines, full-width tap targets)
 
 ```vue
 <!-- nuxt -->
@@ -210,7 +210,7 @@ const emit = defineEmits<{ open: [id: string] }>()
 </template>
 ```
 
-`@click` alone makes each row a focusable `button` inside its `li` (source: pkg:src/components/MListItem.vue:118-129; pkg:src/__tests__/MListKeyboard.test.ts:56-68). `subtitle` is truncated in two-line rows, so a long Base status name ends with an ellipsis. Packio shows such names verbatim, with the full name in a tooltip: use `lines="3"` (the subtitle then wraps) or a custom default slot when the full text must stay visible (source: pkg:src/components/MListItem.vue:463).
+`@click` alone makes each row a focusable `button` inside its `li` (source: pkg:src/components/MListItem.vue:118-129; pkg:src/__tests__/MListKeyboard.test.ts:56-68). `subtitle` is truncated in two-line rows, so a long status name ends with an ellipsis. When the full text must stay visible without truncation, use `lines="3"` (the subtitle then wraps) or a custom default slot (source: pkg:src/components/MListItem.vue:463).
 
 ## Pitfalls
 

@@ -102,7 +102,7 @@ function resetFilters() {
 </template>
 ```
 
-### Advanced: compact variant inside a Packio table empty slot
+### Advanced: compact variant inside a table empty slot
 
 ```vue
 <!-- nuxt -->

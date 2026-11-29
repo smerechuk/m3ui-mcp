@@ -1,4 +1,4 @@
-// @ts-nocheck: testy skryptów .mjs (bez deklaracji typów)
+// @ts-nocheck: testy skryptów .ts (without strict type checking)
 // Testy generatora: determinizm, zgodność data/ z api.json, parsowanie odnośników i treści, scalanie treści kuratorowanej.
 import fs from 'node:fs'
 import os from 'node:os'
@@ -7,8 +7,8 @@ import { describe, expect, it, beforeAll, afterAll } from 'vitest'
 import MiniSearch from 'minisearch'
 import {
   build, defaultPaths, diffFiles, writeFiles, parseRef, expandRef, extractTextRefs, splitFrontmatter, parseContentFile,
-  valueKind, headingKey, sha256, TOOL_ROOT, readJson, uniqSorted,
-} from '../../scripts/build-index.mjs'
+  valueKind, headingKey, sha256, TOOL_ROOT, readJson, uniqSorted, parseLiteral, parseCss,
+} from '../../scripts/build-index.ts'
 
 const paths = defaultPaths()
 const hasCache = fs.existsSync(path.join(paths.cache, 'm3ui-vue-docs', 'src', 'pages'))
@@ -23,6 +23,18 @@ beforeAll(() => {
   tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'm3ui-gen-'))
 })
 afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }))
+
+describe('bezpieczne literały źródeł', () => {
+  it('czyta literały bez wykonywania kodu', () => {
+    expect(parseLiteral('{ enabled: true, retries: -2, labels: ["a", \'b\'], nested: { value: null } }')).toEqual({ enabled: true, retries: -2, labels: ['a', 'b'], nested: { value: null } })
+    expect(() => parseLiteral('{ answer: globalThis.process.exit(1) }')).toThrow(/Unsupported/)
+    expect(() => parseLiteral('{ answer: 1 + 2 }')).toThrow(/Unsupported/)
+    expect(() => parseLiteral('{ [computedKey]: true }')).toThrow(/Unsupported/)
+    const value = parseLiteral('{ __proto__: { safe: true }, constructor: "own" }')
+    expect(Object.getPrototypeOf(value)).toBe(Object.prototype)
+    expect(Object.hasOwn(value, '__proto__')).toBe(true)
+  })
+})
 
 describe('determinizm', () => {
   it('dwa przebiegi dają identyczne bajty', () => {
@@ -39,6 +51,8 @@ describe('determinizm', () => {
     expect(diffFiles(out, result.files)).toEqual([])
     fs.appendFileSync(path.join(out, 'types.json'), ' ')
     expect(diffFiles(out, result.files)).toEqual(['types.json'])
+    fs.writeFileSync(path.join(out, 'stale.json'), '{}\n')
+    expect(diffFiles(out, result.files)).toEqual(['stale.json', 'types.json'])
   })
 
   it('data/ nie zawiera znaczników budowania, ścieżek bezwzględnych ani znaków CR', () => {
@@ -65,7 +79,7 @@ describe('determinizm', () => {
   })
 })
 
-describe('data/ na dysku', () => {
+describe.skipIf(!hasCache)('data/ na dysku', () => {
   it('jest aktualne względem świeżego budowania (uruchom npm run build-index)', () => {
     expect(diffFiles(paths.out, result.files)).toEqual([])
   })
@@ -310,5 +324,25 @@ describe('parser treści', () => {
     expect(valueKind({ name: 'luhnCheck', signature: 'luhnCheck(n: string): boolean' })).toBe('function')
     expect(valueKind({ name: 'palettes', signature: 'readonly string[]' })).toBe('constant')
     expect(uniqSorted(['b', 'a', 'b'])).toEqual(['a', 'b'])
+  })
+
+  it('parseCss ignoruje wieloliniowe komentarze z nawiasami klamrowymi', () => {
+    const css = [
+      '/* komentarz z {',
+      '   --ignored: 123;',
+      '   @utility fake-util',
+      '   i zamknięciem } */',
+      ':root {',
+      '  --real-var: 8px;',
+      '}',
+      '@utility real-util {',
+      '  display: flex;',
+      '}',
+    ].join('\n')
+    const parsed = parseCss(css)
+    expect(parsed.blocks).toHaveLength(1)
+    expect(parsed.blocks[0].selector).toBe(':root')
+    expect(Array.from(parsed.blocks[0].vars.keys())).toEqual(['--real-var'])
+    expect(parsed.utilities.map((u) => u.name)).toEqual(['real-util'])
   })
 })

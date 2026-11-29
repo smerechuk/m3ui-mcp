@@ -92,19 +92,19 @@ const plugin = createM3UI({
   themeColor: 'surface',
   locale: { lang: 'pl', search: 'Szukaj', close: 'Zamknij', cancel: 'Anuluj', confirm: 'Potwierdź', loading: 'Ładowanie…' },
 })
-createApp({ render: () => h('div', 'Magazyn') }).use(plugin).mount('#app')
+createApp({ render: () => h('div', 'My App') }).use(plugin).mount('#app')
 ```
 
 ### Advanced: two apps on one origin, forced palette, own brand palette
 
-`storagePrefix` keeps two separate apps on one origin (e.g. `/admin` and `/shop` built as different apps) from sharing theme and palette; a single Nuxt app such as Packio needs only one. `customPalettes` adds a brand entry that gets its scheme generated from `seed` because no `[data-palette='brand']` CSS exists (source: pkg:src/composables/useColorPalette.ts:218-226).
+`storagePrefix` keeps two separate apps on one origin (e.g. `/admin` and `/shop` built as different apps) from sharing theme and palette; a single Nuxt app needs only one prefix. `customPalettes` adds a brand entry that gets its scheme generated from `seed` because no `[data-palette='brand']` CSS exists (source: pkg:src/composables/useColorPalette.ts:218-226).
 
 ```ts
 // main.ts
 import { createApp, h } from 'vue'
 import { createM3UI } from '@m3ui-vue/m3ui-vue'
 
-createApp({ render: () => h('div', 'Panel kierownika') })
+createApp({ render: () => h('div', 'Admin') })
   .use(createM3UI({
     storagePrefix: 'admin',
     palette: 'brand',

@@ -209,7 +209,7 @@ const draw = useM3Drawing()
 
 ### Scenario: bottom bar for a phone
 
-A picker's thumb needs large targets and one main action: undo on the left and one big button that hands the sketch on. Illustration only: a sketch feature must exist in the product spec first (Packio keeps no package photos).
+On mobile screens, use large thumb-friendly targets with one main action: undo on the left and a primary button that exports and hands the sketch on.
 
 ```vue
 <script setup lang="ts">

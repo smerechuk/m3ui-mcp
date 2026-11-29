@@ -118,7 +118,7 @@ import { MScrollable, MBox } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Advanced: Packio picking list inside a flex layout with keyboard-focusable scroll region
+### Advanced: picking list inside a flex layout with keyboard-focusable scroll region
 
 ```vue
 <script setup lang="ts">

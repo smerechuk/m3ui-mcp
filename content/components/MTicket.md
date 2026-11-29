@@ -121,7 +121,7 @@ import { MQRCode } from '@m3ui-vue/m3ui-vue/qrcode'
 </template>
 ```
 
-### Advanced: Packio vertical mobile parcel voucher (Nuxt)
+### Advanced: vertical mobile parcel voucher (Nuxt)
 
 ```vue
 <!-- nuxt -->

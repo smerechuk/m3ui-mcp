@@ -140,7 +140,7 @@ function onCreate(payload: { resourceId: string; start: string; end: string }) {
 </template>
 ```
 
-### Advanced: Packio shift roster with custom resource hours and conflict notice in Nuxt
+### Advanced: shift roster with custom resource hours and conflict notice in Nuxt
 
 ```vue
 <!-- nuxt -->

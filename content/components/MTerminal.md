@@ -84,7 +84,7 @@ verified:
 <script setup lang="ts">
 import { MTerminal } from '@m3ui-vue/m3ui-vue/terminal'
 
-const lines = ['$ packio sync --check', 'Connected to warehouse WAW-1', 'All stations online']
+const lines = ['$ app-cli sync --check', 'Connected to node WAW-1', 'All stations online']
 </script>
 
 <template>
@@ -100,8 +100,8 @@ import { ref } from 'vue'
 import { MTerminal } from '@m3ui-vue/m3ui-vue/terminal'
 
 const termRef = ref<InstanceType<typeof MTerminal>>()
-const prompt = 'wms> '
-const initialLines = ['Packio diagnostics shell (type "status" or "clear")', prompt]
+const prompt = 'cli> '
+const initialLines = ['Diagnostics shell (type "status" or "clear")', prompt]
 
 function handleLine(cmd: string) {
   const term = termRef.value

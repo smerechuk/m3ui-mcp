@@ -104,7 +104,7 @@ describe.each(datasets)('narzędzia na $label', (ds) => {
 })
 
 describe('check_template na fixtures', () => {
-  const ctx = ctxFor(datasets[0])
+  const ctx = ctxFor(datasets[0]!)
   const run = (code: string, extra: Record<string, unknown> = {}) => JSON.parse(call(checkTemplate, { code, format: 'json', ...extra }, ctx).text).data as {
     valid: boolean
     mode: string
@@ -121,7 +121,7 @@ describe('check_template na fixtures', () => {
   it('zgłasza nieznany komponent z podpowiedzią', () => {
     const r = run('<MButon>x</MButon>')
     expect(r.issues[0]).toMatchObject({ severity: 'error', code: 'unknown-component' })
-    expect(r.issues[0].suggestion).toContain('MButton')
+    expect(r.issues[0]!.suggestion).toContain('MButton')
   })
 
   it('zgłasza wartość spoza unii (statyczną i z literału)', () => {
@@ -188,7 +188,7 @@ describe('check_template na fixtures', () => {
 
   it('podaje numery wierszy w pliku SFC', () => {
     const r = run(`<script setup lang="ts">\nconst a = 1\n</script>\n\n<template>\n  <div>\n    <MButton variant="solid">x</MButton>\n  </div>\n</template>`, { target: 'nuxt' })
-    expect(r.issues[0].line).toBe(7)
+    expect(r.issues[0]!.line).toBe(7)
   })
 
   it('zgłasza błąd składni szablonu', () => {

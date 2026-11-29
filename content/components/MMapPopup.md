@@ -54,9 +54,9 @@ verified:
 ## Behavior
 
 - On `onReady`, `MMapPopup` creates `ml.Popup` with `closeOnMove: false` and `focusAfterOpen: false`, attaches `content.value`, opens it immediately if `props.open` is `true`, and listens to MapLibre's `close` event to emit `update:open` with `false` (source: pkg:src/components/MMapPopup.vue:55-71).
-- Guarding programmatic closes: changing `open` to `false` sets an internal `closingFromProp` flag around `popup.remove()`, preventing MapLibre's `close` callback from echoing `update:open(false)` back to the parent (source: pkg:src/components/MMapPopup.vue:47-48; pkg:src/components/MMapPopup.vue:73-80; pkg:src/__tests__/MMap.test.ts:237-243).
+- Guarding programmatic closes: changing `open` to `false` sets an internal guard flag around `popup.remove()`, preventing MapLibre's `close` callback from echoing `update:open(false)` back to the parent (source: pkg:src/components/MMapPopup.vue:47-48; pkg:src/components/MMapPopup.vue:73-80; pkg:src/__tests__/MMap.test.ts:237-243).
 - Reactive updates: `lngLat` (compared by `join(',')`), `maxWidth`, and `offset` (resetting to `0` when `undefined`) update the live `Popup` instance (source: pkg:src/components/MMapPopup.vue:81-83).
-- Cleanup: `onBeforeUnmount` marks `closingFromProp = true` and removes the popup from the map (source: pkg:src/components/MMapPopup.vue:85-88).
+- Cleanup: `onBeforeUnmount` sets the guard flag and removes the popup from the map (source: pkg:src/components/MMapPopup.vue:85-88).
 - Exposes `popup()` returning the underlying `Maplibre.Popup | undefined` (source: pkg:src/components/MMapPopup.vue:90-93).
 
 ## Styling
@@ -67,7 +67,7 @@ verified:
 ## Accessibility
 
 - The built-in close button receives the localized `t.close` label via `MMap`'s `Popup.Close` locale mapping (source: pkg:src/components/MMap.vue:201).
-- `focusAfterOpen` is set to `false` so opening a popup on click or hover does not hijack keyboard focus unexpectedly; if your popup contains interactive actions, keep a clear close button or keyboard action inside the slot (source: pkg:src/components/MMapPopup.vue:64).
+- MapLibre's `focusAfterOpen: false` option is used so opening a popup on click or hover does not hijack keyboard focus unexpectedly; if your popup contains interactive actions, keep a clear close button or keyboard action inside the slot (source: pkg:src/components/MMapPopup.vue:64).
 
 ## SSR / Nuxt
 

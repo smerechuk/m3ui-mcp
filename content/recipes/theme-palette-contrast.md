@@ -31,7 +31,7 @@ verified:
 
 ## When
 
-Use it for one "Wygląd" screen where a person picks light, dark or system theme, a palette (or the company's brand color) and a contrast level. In a warehouse this matters twice: a dark theme and high contrast help in a dim aisle or in bright light by a loading door, and the brand color makes the app recognizable.
+Use it for one "Wygląd" screen where a person picks light, dark or system theme, a palette (or a brand color) and a contrast level. Supporting both dark mode and higher contrast levels improves legibility across dim and bright lighting environments, while a custom seed color keeps brand identity consistent.
 
 Do not build it for a single on/off dark mode toggle in a top bar (`useTheme().cycle()` is enough), and do not repeat these controls on the other screens: put one link to this screen in the settings page (see `settings-page`).
 
@@ -222,20 +222,20 @@ const options = [
 
 ## Phone
 
-One column, each group a heading and one control; the segmented buttons are 40 px high by default and stretch with the row, which is enough for a thumb. Four palette swatches per row at 48 px keep the touch target. Offer the appearance screen from the settings page, not from the work screens. For the dim aisle, changing the theme is the only setting that needs to work without reading: the icons in the segments carry the meaning.
+One column, each group a heading and one control; the segmented buttons are 40 px high by default and stretch with the row, which is enough for a thumb. Four palette swatches per row at 48 px keep the touch target. Link to the appearance screen from the settings page rather than cluttering primary task screens. Rely on clear icons in the theme segments so switching light/dark mode works at a glance.
 
 ## Wide window
 
-The same page in a column of `max-w-2xl`, six swatches per row. Next to the form, a live preview of a card or a list row shows the effect; the screen itself already is the preview, because the theme change animates over 250 ms and applies at once (source: pkg:src/composables/_themeTransition.ts:40-46). In the admin, palette and brand color are a company setting (one value for everyone) while theme and contrast are personal; keep them on separate screens or sections so a manager does not change the color for the whole team by accident.
+The same page in a column of `max-w-2xl`, six swatches per row. Next to the form, a live preview of a card or a list row shows the effect; the screen itself already is the preview, because the theme change animates over 250 ms and applies at once (source: pkg:src/composables/_themeTransition.ts:40-46). In multi-user apps, keep workspace-wide brand color settings separate from personal theme and contrast preferences so an admin does not overwrite team branding while adjusting personal display settings.
 
 ## Pitfalls
 
-- The library stores its choices in `localStorage` and cookies by itself (theme, palette, seed, contrast). That is the library's own persistence, outside Packio's `usePersistentState` rule; do not add a second copy of the same value. A company color that must follow the account belongs in the database and is applied at start with `setSeed` after `setPersistPalette(false)`, as in the third example (source: pkg:src/composables/useColorPalette.ts:290-293).
+- The library stores its choices in `localStorage` and cookies automatically (theme, palette, seed, contrast); do not duplicate those values in a separate app store. A shared workspace or account brand color belongs in your backend database and is applied at startup with `setSeed` after `setPersistPalette(false)`, as in the third example (source: pkg:src/composables/useColorPalette.ts:290-293).
 - Medium and high contrast of a built-in palette do nothing until `@m3ui-vue/m3ui-vue/palettes-contrast` is in your CSS; a seed palette is regenerated at the level instead (source: pkg:src/composables/useColorPalette.ts:105-136; pkg:package.json:85-86).
 - A seed cannot be generated before the first paint: on the first visit the baseline palette shows until the app loads, later visits use the cached CSS (see `themeInitScript`). Prefer a named palette for the first screen of a new device, or accept one flash.
 - `setSeed` is asynchronous and the last request wins; calling it for every pointer move queues many generations. Debounce it (`useM3Debounce` fixes `ms` at creation, so create it once in `setup`).
 - `set(id)` after `setSeed` switches back to the named palette, while `seed` keeps the last seed so the picker can offer it again (source: pkg:src/composables/useColorPalette.ts:281-288).
 - `contrast` can be `'system'`; use `activeContrast` for the level in effect. On the server `system` is read as standard, because the server cannot know the OS preference (source: pkg:src/composables/useColorPalette.ts:304-314).
 - `MSegmentedButton` emits the option value typed by its generic; cast in the handler as in the examples or type the options.
-- A palette swatch drawn with `:style` from `item.seed` is data, not a literal color in the template; Packio's rule against HEX values is about literals.
+- A palette swatch drawn with `:style` from `item.seed` is dynamic data, whereas UI styling throughout templates should use M3 semantic color tokens rather than hard-coded HEX literals.
 - `themeColor` is off by default and, when set, the library owns the `theme-color` meta tag (source: pkg:src/plugin.ts:60-67).

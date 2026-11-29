@@ -40,7 +40,7 @@ A desktop environment in the browser: wallpaper, icons, a taskbar with a start m
 
 ## Use cases
 
-Low. Packio's warehouse and manager screens are not multi-window. The module-level state trick matters for any overlay that unmounts its content (dialogs, sheets) while a scan or a form is in progress.
+Multi-window browser workspaces and floating-tool interfaces. Even in standard single-window apps, the module-level state pattern is useful for any overlay (dialogs, drawers, sheets) that unmounts its content while user input or a multi-step flow is in progress.
 
 ## Links
 

@@ -122,7 +122,7 @@ const selected = ref<string | null>(null)
 </template>
 ```
 
-### Advanced: Packio rack capacity with custom slots (Nuxt)
+### Advanced: Rack capacity with custom slots (Nuxt)
 
 ```vue
 <!-- nuxt -->

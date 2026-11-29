@@ -31,9 +31,9 @@ verified:
 
 ## When
 
-Use it once, at the start of every Packio screen set: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale. The library has presets for es, fr, pt, de, ja, zh and ko but none for Polish, so a Polish app needs its own object (see gaps.md, section "Brak polskiej lokalizacji").
+Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale. The library has presets for es, fr, pt, de, ja, zh and ko but none for Polish, so a Polish app needs its own object (see gaps.md, section "Brak polskiej lokalizacji").
 
-Translate the keys of the components a screen actually shows; the interface has 545 keys and most of them (maps, Gantt, odontogram, quiz, certificate) will never appear in a warehouse app. Anything you omit stays English.
+Translate only the keys of the components your app actually renders; the `M3Locale` interface has 545 keys (including specialized components like maps, Gantt, odontogram, quiz, and certificate). Anything you omit stays English.
 
 ## Components
 
@@ -56,7 +56,7 @@ Material expects text in the user's language and layouts that tolerate its lengt
 import type { M3Locale } from '@m3ui-vue/m3ui-vue'
 
 /**
- * Polskie teksty komponentów M3UI. Tylko klucze używane przez ekrany Packio; reszta zostaje po angielsku.
+ * Polskie teksty komponentów M3UI. Tylko klucze używane w aplikacji; reszta zostaje po angielsku.
  * Teksty z liczbami są bez odmiany (zob. MDataTable i MTimeline w pułapkach).
  */
 export const plLocale = {
@@ -252,7 +252,7 @@ createApp(App).use(createM3UI({ locale: plLocale })).mount('#app')
 
 ## Phone
 
-Check the translated labels at 360 px: Polish words are longer, so a navigation bar label, a chip or a tab can be cut off. The aria texts do not take room but matter on a phone with TalkBack: a screen that looks Polish and is read in English is a common miss, which is why the sheet, reorder and picker keys are in the list above. Keep texts that appear in scanner feedback short.
+Check the translated labels at 360 px: Polish words are longer, so a navigation bar label, a chip or a tab can be cut off. The aria texts do not take room but matter on a phone with TalkBack: a screen that looks Polish and is read in English is a common miss, which is why the sheet, reorder and picker keys are in the list above. Keep texts that appear in live feedback or status announcements short.
 
 ## Wide window
 
@@ -268,4 +268,4 @@ The table footer and the pagination are the most visible library texts. `paginat
 - Forgetting `lang: 'pl'` leaves dates and relative times in English even though the buttons are Polish.
 - `'auto'` with `@nuxtjs/i18n` never selects Polish (there is no preset), and a preset code `'pl'` is not accepted by the type (source: nuxt:dist/module.d.mts:4-21).
 - Set `lang="pl"` on `<html>` yourself (`useHead({ htmlAttrs: { lang: 'pl' } })`): the library's `lang` key does not touch the document.
-- Do not import `plLocale` from `shared/`: it is interface text, and the domain layer must stay free of UI wording.
+- Keep `plLocale` in the UI/app presentation layer rather than domain or shared data modules, since it is purely interface text.

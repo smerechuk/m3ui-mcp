@@ -165,7 +165,7 @@ const summary = ref<QuizResult | null>(null)
 </template>
 ```
 
-### Advanced: Packio onboarding test with timer, custom #result slot, and exposed restart in Nuxt
+### Advanced: Onboarding test with timer, custom #result slot, and exposed restart in Nuxt
 
 ```vue
 <!-- nuxt -->

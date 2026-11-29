@@ -141,7 +141,7 @@ function downloadSvg() {
 </template>
 ```
 
-### Advanced: Packio damage photo annotation in Nuxt
+### Advanced: damage photo annotation in Nuxt
 
 ```vue
 <!-- nuxt -->

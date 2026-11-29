@@ -102,7 +102,7 @@ import { MFlex, MButton, MChip } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Advanced: Packio packing station toolbar with wrapping chips and action alignment
+### Advanced: Packing station toolbar with wrapping chips and action alignment
 
 ```vue
 <script setup lang="ts">

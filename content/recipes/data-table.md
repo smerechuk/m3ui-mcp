@@ -30,7 +30,7 @@ verified:
 
 ## When
 
-Use it for the manager's lists with many rows and several comparable columns: orders, products, history, users. A table pays off when people compare values across rows or sort by a column. On a phone, or when a row is mostly one title plus a status, a list of cards or `MListItem` rows reads better: the recipe shows both and switches by width.
+Use it for admin or back-office lists with many rows and several comparable columns: orders, products, history, users. A table pays off when people compare values across rows or sort by a column. On a phone, or when a row is mostly one title plus a status, a list of cards or `MListItem` rows reads better: the recipe shows both and switches by width.
 
 For a thousand rows or more use `MVirtualTable` instead; for hierarchical rows `MTreeTable` (check `search` for both). This recipe is about `MDataTable`.
 
@@ -220,5 +220,5 @@ Use the table from 840 px up. Pin the identifying column with `pinned: 'left'` w
 - Selection compares rows by `rowKey` (default `id`), so it survives a refetch that returns new objects with the same ids; the selected array still holds the old objects, so read fresh data by id (source: pkg:src/components/MDataTable.vue:263-278). "Select all" selects only the rows on the current page.
 - A click on a row emits `rowClick` only when `selectOnRowClick` is off, and rows have no `tabindex` or key handler; sortable headers are clickable cells without `aria-sort` or keyboard handling (inferred from source: pkg:src/components/MDataTable.vue:526-560). Always add a real link or button in a cell or in `row-actions` for keyboard users.
 - The `row-actions` slot adds the trailing column only when it is passed; do not wrap it in `v-if` on the `<template>` unless the condition is stable (source: pkg:src/components/MDataTable.vue:152-165).
-- The `exportable` prop adds a CSV button; Packio decided against CSV export, so leave it off (it is off by default).
+- The `exportable` prop adds a CSV export button (off by default); leave it disabled unless your screen explicitly requires client-side CSV export.
 - Cells render `row[key] ?? '—'` when no `cell-<key>` slot is given; format dates and numbers in the data or in a slot, not in the table.

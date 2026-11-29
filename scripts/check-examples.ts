@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// check-examples.mjs: waliduje wszystkie bloki kodu ```vue i ```ts z content/**/*.md:
+// check-examples.ts: waliduje wszystkie bloki kodu ```vue i ```ts z content/**/*.md:
 //   1. Ekstrakcja bloków (pomija bloki oznaczone jako pseudo-kod)
 //   2. Parsowanie @vue/compiler-sfc + checkTemplate (src/tools/check-template.ts)
 //   3. Generacja plików tymczasowych w .cache/examples-tmp/ + typecheck (vue-tsc / tsc) ze stubem Nuxt
 //   4. Renderowanie SSR (renderToString + createM3UI) >= 25 przykładów komponentów i przepisów bez błędów i ostrzeżeń Vue
 //
-// Użycie: node scripts/check-examples.mjs [--json] [--quiet]
+// Użycie: node scripts/check-examples.ts [--json] [--quiet]
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -18,7 +18,7 @@ import { renderToString } from 'vue/server-renderer'
 import { createM3UI } from '@m3ui-vue/m3ui-vue'
 import {
   walk, readText, parseContentFile, CONTENT_DIRS, TOOL_ROOT, cmp,
-} from './build-index.mjs'
+} from './build-index.ts'
 import { Store } from '../src/data.ts'
 import { SearchEngine } from '../src/search.ts'
 import { checkTemplate } from '../src/tools/check-template.ts'
@@ -27,10 +27,11 @@ const PSEUDO_RE = /(?:^|\n)\s*(?:<!--\s*pseudo\b|\/\/\s*pseudo\b)|(^|\s)pseudo(?
 
 // ─── 1. Ekstrakcja bloków kodu z content/**/*.md ──────────────────────────────────────────────────
 
-function scanMarkdownFenceBlocks(text, file) {
-  const out = []
+function scanMarkdownFenceBlocks(text: string, file: string): any {
+  const out: any[] = []
+  const unclosed: any[] = []
   const lines = text.split('\n')
-  let block = null
+  let block: any = null
   lines.forEach((line, i) => {
     if (block) {
       if (line.trim().startsWith(block.fence) && line.trim().replace(/[`~]/g, '') === '') {
@@ -51,21 +52,25 @@ function scanMarkdownFenceBlocks(text, file) {
       return
     }
     const m = line.match(/^\s*(`{3,}|~{3,})\s*([\w-]*)(.*)$/)
-    if (m) block = { fence: m[1], lang: m[2] || 'text', info: (m[3] || '').trim(), lines: [], line: i + 1 }
+    if (m) block = { fence: m[1], lang: m[2] || 'text', info: (m[3] || '').trim(), lines: [] as string[], line: i + 1 }
   })
-  return out
+  if (block) unclosed.push({ file, line: block.line, lang: block.lang })
+  return { blocks: out, unclosed }
 }
 
-export function extractExampleBlocks(contentDir = path.join(TOOL_ROOT, 'content')) {
-  const blocks = []
-  const skippedPseudo = []
-  const seenFiles = new Set()
+export function extractExampleBlocks(contentDir = path.join(TOOL_ROOT, 'content')): any {
+  const blocks: any[] = []
+  const skippedPseudo: any[] = []
+  const unclosedFences: any[] = []
+  const seenFiles = new Set<string>()
 
   for (const [dir, kind] of CONTENT_DIRS) {
     for (const rel of walk(path.join(contentDir, dir), (f) => f.endsWith('.md'))) {
       const file = `${dir}/${rel}`
       seenFiles.add(file)
       const parsed = parseContentFile(readText(path.join(contentDir, file)), kind, file)
+      const fences = scanMarkdownFenceBlocks(readText(path.join(contentDir, file)), file)
+      unclosedFences.push(...fences.unclosed)
       for (const b of parsed.allCode) {
         if (b.lang !== 'vue' && b.lang !== 'ts') continue
         if (PSEUDO_RE.test(b.code)) {
@@ -90,7 +95,9 @@ export function extractExampleBlocks(contentDir = path.join(TOOL_ROOT, 'content'
   for (const rel of walk(contentDir, (f) => f.endsWith('.md') && !f.includes('/'))) {
     if (seenFiles.has(rel)) continue
     const text = readText(path.join(contentDir, rel))
-    for (const b of scanMarkdownFenceBlocks(text, rel)) {
+    const fences = scanMarkdownFenceBlocks(text, rel)
+    unclosedFences.push(...fences.unclosed)
+    for (const b of fences.blocks) {
       if (b.lang !== 'vue' && b.lang !== 'ts') continue
       if (PSEUDO_RE.test(`${b.info}\n${b.code}`)) {
         skippedPseudo.push({ file: rel, line: b.codeLine, lang: b.lang })
@@ -108,29 +115,30 @@ export function extractExampleBlocks(contentDir = path.join(TOOL_ROOT, 'content'
     tsBlocks,
     totalBlocks: blocks.length,
     skippedPseudo,
+    unclosedFences,
   }
 }
 
 // ─── 2. Sprawdzenie @vue/compiler-sfc + checkTemplate ─────────────────────────────────────────────
 
-export function checkVueTemplates(vueBlocks, {
+export function checkVueTemplates(vueBlocks: any[], {
   dataDir = path.join(TOOL_ROOT, 'data'),
   cacheDir = path.join(TOOL_ROOT, '.cache'),
-} = {}) {
+} = {}): any {
   const store = new Store({ dataDir, cacheDir })
   const engine = new SearchEngine(store)
   const ctx = { store, engine }
 
-  const sfcErrors = []
-  const errors = []
-  const warnings = []
+  const sfcErrors: any[] = []
+  const errors: any[] = []
+  const warnings: any[] = []
 
   for (const b of vueBlocks) {
     const parsed = parseSfc(b.code, { filename: `${b.file}:L${b.codeLine}.vue` })
     for (const err of parsed.errors) {
       sfcErrors.push({
         file: b.file,
-        line: b.codeLine + (err.loc?.start?.line ?? 1) - 1,
+        line: b.codeLine + ((err as any).loc?.start?.line ?? 1) - 1,
         code: 'sfc-parse',
         message: String(err.message).split('\n')[0],
       })
@@ -160,17 +168,59 @@ export function checkVueTemplates(vueBlocks, {
 
 // ─── 3. Generacja .cache/examples-tmp/ + typecheck (vue-tsc / tsc) ─────────────────────────────────
 
-function namedFileHint(block) {
+function namedFileHint(block: any): string | null {
   const first = block.code.split('\n')[0]?.trim() ?? ''
-  if (block.lang === 'vue') {
-    const m = first.match(/^<!--\s*([\w./-]+\.vue)\s*-->$/)
-    return m ? m[1] : null
-  }
-  const m = first.match(/^\/\/\s*([\w./-]+\.ts)(?:[:\s].*)?$/)
-  return m ? m[1] : null
+  const m = block.lang === 'vue'
+    ? first.match(/^<!--\s*([\w./-]+\.vue)\s*-->$/)
+    : first.match(/^\/\/\s*([\w./-]+\.ts)(?:[:\s].*)?$/)
+  if (!m) return null
+  const hint = m[1]
+  const normalized = path.posix.normalize(hint)
+  if (path.posix.isAbsolute(hint) || normalized === '..' || normalized.startsWith('../') || normalized.includes('/../')) return null
+  return normalized
 }
 
-function isNuxtTsBlock(block) {
+const WORKSPACE_MARKER = '.m3ui-examples-workspace'
+
+/** Usuwa wyłącznie katalog roboczy oznaczony przez ten walidator; nic poza nim. */
+export function prepareWorkspace(tmpDir: string): string {
+  const root = path.resolve(tmpDir)
+  if (path.basename(root) !== 'examples-tmp' && !path.basename(root).startsWith('m3ui-examples-')) {
+    throw new Error(`Examples workspace must be named examples-tmp or m3ui-examples-*: ${root}`)
+  }
+  if (root === path.parse(root).root || root === path.resolve(TOOL_ROOT) || root === path.resolve(path.join(TOOL_ROOT, '.cache'))) {
+    throw new Error(`Refusing unsafe examples workspace: ${root}`)
+  }
+  const marker = path.join(root, WORKSPACE_MARKER)
+  if (fs.existsSync(root)) {
+    if (fs.lstatSync(root).isSymbolicLink() || !fs.lstatSync(root).isDirectory()) throw new Error(`Examples workspace must be a real directory: ${root}`)
+    if (!fs.existsSync(marker)) {
+      // Jednorazowa migracja starego cache tylko w kanonicznym katalogu projektu.
+      const legacy = root === path.resolve(TOOL_ROOT, '.cache', 'examples-tmp')
+        && ['tsconfig.vue.json', 'tsconfig.nuxt.json', 'tsconfig.ts-plain.json', 'tsconfig.ts-nuxt.json'].every(file => fs.existsSync(path.join(root, file)))
+      if (!legacy) throw new Error(`Refusing to remove unmarked directory: ${root}. Use a dedicated temporary directory.`)
+    }
+  }
+  fs.rmSync(root, { recursive: true, force: true })
+  fs.mkdirSync(root, { recursive: true })
+  fs.writeFileSync(marker, 'Created by m3ui-mcp scripts/check-examples.ts. Safe to remove.\n')
+  return root
+}
+
+/** Wszystkie ścieżki z treści dokumentacji muszą pozostać w katalogu roboczym. */
+export function workspacePath(root: string, ...segments: string[]): string {
+  const base = path.resolve(root)
+  const target = path.resolve(base, ...segments)
+  if (target === base || !target.startsWith(base + path.sep)) throw new Error(`Example path escapes its workspace: ${segments.join('/')}`)
+  let current = base
+  for (const part of path.relative(base, target).split(path.sep)) {
+    current = path.join(current, part)
+    if (fs.existsSync(current) && fs.lstatSync(current).isSymbolicLink()) throw new Error(`Symlinks are not allowed in examples workspace: ${current}`)
+  }
+  return target
+}
+
+function isNuxtTsBlock(block: any): boolean {
   if (/^\s*m3ui:\s*\{/.test(block.code)) return true
   if (/defineNuxtConfig|defineNuxtPlugin|defineEventHandler|getCookie|setCookie|useM3[A-Z]|useCookie|useState|useFetch|useAsyncData|shallowRef|onScopeDispose/.test(block.code)) {
     return true
@@ -180,16 +230,16 @@ function isNuxtTsBlock(block) {
   return false
 }
 
-function buildNuxtEnvDts(api) {
+function buildNuxtEnvDts(api: any): string {
   const compEntries = api.components
-    .map((c) => `    ${c.name}: typeof import('${c.import}')['${c.name}']`)
+    .map((c: any) => `    ${c.name}: typeof import('${c.import}')['${c.name}']`)
     .join('\n')
   const compGlobals = api.components
-    .map((c) => `  const ${c.name}: typeof import('${c.import}')['${c.name}']`)
+    .map((c: any) => `  const ${c.name}: typeof import('${c.import}')['${c.name}']`)
     .join('\n')
   const useDecls = api.values
-    .filter((v) => /^use[A-Z]/.test(v.name))
-    .map((v) => `  const useM3${v.name.slice(3)}: typeof import('${v.import}')['${v.name}']`)
+    .filter((v: any) => /^use[A-Z]/.test(v.name))
+    .map((v: any) => `  const useM3${v.name.slice(3)}: typeof import('${v.import}')['${v.name}']`)
     .join('\n')
 
   return `export {}
@@ -300,9 +350,6 @@ declare global {
   function useUndoable(): {
     run: (opts: { message: string; apply: () => void; revert: () => void; commit: () => Promise<void> }) => void
   }
-  function useWarehouseData(): {
-    orders: import('vue').Ref<Array<{ id: string; number: string; [k: string]: any }>>
-  }
   function countLabel(count: number, forms: readonly [string, string, string]): string
   const m3uiPl: Record<string, string>
 ${compGlobals}
@@ -392,21 +439,22 @@ declare module 'vue-router' {
 }
 `
 
-function runChecker(bin, cfgPath, tmpDir, metaByRel) {
+function runChecker(bin: string, cfgPath: string, tmpDir: string, metaByRel: Map<string, any>): any[] {
   let rawOut = ''
   let ok = true
   try {
     rawOut = execFileSync(bin, ['-p', cfgPath], { encoding: 'utf8', stdio: 'pipe', maxBuffer: 16 * 1024 * 1024 })
-  } catch (err) {
+  } catch (err: any) {
     ok = false
     rawOut = `${err.stdout ?? ''}\n${err.stderr ?? ''}`
+    if (!rawOut.trim()) rawOut = err.message || `Checker exited with status ${err.status ?? 'unknown'}`
   }
 
-  const diagnostics = []
+  const diagnostics: any[] = []
   for (const line of rawOut.split('\n')) {
     const m = line.match(/^(.+?)\((\d+),(\d+)\):\s+error\s+(TS\d+):\s+(.+)$/)
     if (!m) continue
-    const absOrRel = path.isAbsolute(m[1]) ? m[1] : path.resolve(m[1])
+    const absOrRel = path.isAbsolute(m[1]!) ? m[1]! : path.resolve(m[1]!)
     const rel = path.relative(tmpDir, absOrRel).split(path.sep).join('/')
     const info = metaByRel.get(rel)
     diagnostics.push({
@@ -418,17 +466,17 @@ function runChecker(bin, cfgPath, tmpDir, metaByRel) {
       message: m[5],
     })
   }
-  if (!ok && diagnostics.length === 0 && rawOut.trim()) {
-    diagnostics.push({ tmpFile: path.basename(cfgPath), file: path.basename(cfgPath), line: 1, column: 1, code: 'TSC', message: rawOut.trim().split('\n')[0] })
+  if (!ok && diagnostics.length === 0) {
+    diagnostics.push({ tmpFile: path.basename(cfgPath), file: path.basename(cfgPath), line: 1, column: 1, code: 'TSC', message: rawOut.trim() || 'Checker failed without diagnostics' })
   }
   return diagnostics
 }
 
-export function typecheckExamples(blocks, {
+export function typecheckExamples(blocks: any[], {
   tmpDir = path.join(TOOL_ROOT, '.cache', 'examples-tmp'),
   pkgDir = path.join(TOOL_ROOT, 'node_modules', '@m3ui-vue', 'm3ui-vue'),
-} = {}) {
-  fs.rmSync(tmpDir, { recursive: true, force: true })
+} = {}): any {
+  tmpDir = prepareWorkspace(tmpDir)
   fs.mkdirSync(path.join(tmpDir, 'vue'), { recursive: true })
   fs.mkdirSync(path.join(tmpDir, 'nuxt'), { recursive: true })
   fs.mkdirSync(path.join(tmpDir, 'ts-plain'), { recursive: true })
@@ -447,11 +495,11 @@ export function typecheckExamples(blocks, {
 `
   fs.writeFileSync(path.join(tmpDir, 'app-stub.d.ts'), appStubDts)
 
-  const metaByRel = new Map()
-  const bySourceFile = new Map()
+  const metaByRel = new Map<string, any>()
+  const bySourceFile = new Map<string, any[]>()
   for (const b of blocks) {
     if (!bySourceFile.has(b.file)) bySourceFile.set(b.file, [])
-    bySourceFile.get(b.file).push(b)
+    bySourceFile.get(b.file)!.push(b)
   }
 
   let idx = 0
@@ -462,27 +510,27 @@ export function typecheckExamples(blocks, {
     const siblingTs = fileBlocks.filter((b) => b.lang === 'ts' && namedFileHint(b))
 
     for (let i = 0; i < fileBlocks.length; i++) {
-      const b = fileBlocks[i]
+      const b = fileBlocks[i]!
       idx++
       const baseName = `block_${idx}_L${b.codeLine}`
       if (b.lang === 'vue') {
         const sub = b.nuxt ? 'nuxt' : 'vue'
         const dirRel = `${sub}/${slug}`
-        const dirAbs = path.join(tmpDir, dirRel)
+        const dirAbs = workspacePath(tmpDir, dirRel)
         fs.mkdirSync(dirAbs, { recursive: true })
 
         // Udostępnij nazwane komponenty sąsiednie w tym samym folderze (np. ./FloorCount.vue)
         for (const sib of siblingVue) {
           const hint = namedFileHint(sib)
           if (!hint) continue
-          const sibAbs = path.join(dirAbs, hint)
+          const sibAbs = workspacePath(dirAbs, hint)
           fs.mkdirSync(path.dirname(sibAbs), { recursive: true })
           fs.writeFileSync(sibAbs, `${sib.code}\n`)
         }
         for (const sib of siblingTs) {
           const hint = namedFileHint(sib)
           if (!hint) continue
-          const sibAbs = path.join(dirAbs, hint)
+          const sibAbs = workspacePath(dirAbs, hint)
           fs.mkdirSync(path.dirname(sibAbs), { recursive: true })
           fs.writeFileSync(sibAbs, `${sib.code}\n`)
         }
@@ -490,7 +538,7 @@ export function typecheckExamples(blocks, {
         // użyj poprzedzającego bloku Vue z tego samego dokumentu.
         for (const m of b.code.matchAll(/import\s+\w+\s+from\s+['"]\.\/([\w-]+\.vue)['"]/g)) {
           const targetName = m[1]
-          const targetAbs = path.join(dirAbs, targetName)
+          const targetAbs = workspacePath(dirAbs, targetName)
           if (!fs.existsSync(targetAbs)) {
             const prevVue = fileBlocks.slice(0, i).reverse().find((p) => p.lang === 'vue')
             if (prevVue) fs.writeFileSync(targetAbs, `${prevVue.code}\n`)
@@ -500,20 +548,20 @@ export function typecheckExamples(blocks, {
         const hint = namedFileHint(b)
         const fileName = hint && !hint.includes('/') ? hint : `${baseName}.vue`
         const rel = `${dirRel}/${fileName}`
-        const abs = path.join(tmpDir, rel)
+        const abs = workspacePath(tmpDir, rel)
         fs.writeFileSync(abs, `${b.code}\n`)
         metaByRel.set(rel, { file: b.file, line: b.codeLine, nuxt: b.nuxt })
       } else if (b.lang === 'ts') {
         const nuxtTs = isNuxtTsBlock(b)
         const sub = nuxtTs ? 'ts-nuxt' : 'ts-plain'
         const dirRel = `${sub}/${slug}`
-        const dirAbs = path.join(tmpDir, dirRel)
+        const dirAbs = workspacePath(tmpDir, dirRel)
         fs.mkdirSync(dirAbs, { recursive: true })
 
         for (const sib of siblingTs) {
           const hint = namedFileHint(sib)
           if (!hint || isNuxtTsBlock(sib) !== nuxtTs) continue
-          const sibAbs = path.join(dirAbs, hint)
+          const sibAbs = workspacePath(dirAbs, hint)
           fs.mkdirSync(path.dirname(sibAbs), { recursive: true })
           fs.writeFileSync(sibAbs, `${sib.code}\n`)
         }
@@ -522,7 +570,7 @@ export function typecheckExamples(blocks, {
           const plSib = siblingTs.find((s) => namedFileHint(s) === 'app/locales/pl.ts')
           if (plSib) {
             for (const alias of ['app/locales/pl.ts', 'locales/pl.ts']) {
-              const aliasAbs = path.join(dirAbs, alias)
+              const aliasAbs = workspacePath(dirAbs, alias)
               fs.mkdirSync(path.dirname(aliasAbs), { recursive: true })
               fs.writeFileSync(aliasAbs, `${plSib.code}\n`)
             }
@@ -546,7 +594,7 @@ export function typecheckExamples(blocks, {
         const rel = hint && !hint.endsWith('.config.ts') && !hint.startsWith('main')
           ? `${dirRel}/${hint}`
           : `${dirRel}/${baseName}.ts`
-        const abs = path.join(tmpDir, rel)
+        const abs = workspacePath(tmpDir, rel)
         fs.mkdirSync(path.dirname(abs), { recursive: true })
         fs.writeFileSync(abs, `${code}\n`)
         metaByRel.set(rel, { file: b.file, line: b.codeLine, lineShift, nuxt: nuxtTs })
@@ -595,7 +643,7 @@ export function typecheckExamples(blocks, {
     },
   ]
 
-  const diagnostics = []
+  const diagnostics: any[] = []
   for (const cfg of cfgs) {
     const cfgPath = path.join(tmpDir, cfg.name)
     fs.writeFileSync(cfgPath, `${JSON.stringify(cfg.data, null, 2)}\n`)
@@ -649,15 +697,15 @@ const SSR_COMPONENT_CANDIDATES = [
   'components/MToolbar.md',
 ]
 
-export async function ssrRenderExamples(blocks, {
+export async function ssrRenderExamples(blocks: any[], {
   tmpDir = path.join(TOOL_ROOT, '.cache', 'examples-tmp'),
-} = {}) {
-  const ssrDir = path.join(tmpDir, 'ssr')
+} = {}): Promise<any> {
+  const ssrDir = workspacePath(tmpDir, 'ssr')
   fs.rmSync(ssrDir, { recursive: true, force: true })
   fs.mkdirSync(ssrDir, { recursive: true })
 
   const candidateSet = new Set(SSR_COMPONENT_CANDIDATES)
-  const byFile = new Map()
+  const byFile = new Map<string, any>()
   for (const b of blocks) {
     if (b.lang !== 'vue' || b.nuxt) continue
     if (!candidateSet.has(b.file) && !b.file.startsWith('recipes/')) continue
@@ -665,8 +713,8 @@ export async function ssrRenderExamples(blocks, {
     if (!byFile.has(b.file)) byFile.set(b.file, b)
   }
 
-  const results = []
-  const errors = []
+  const results: any[] = []
+  const errors: any[] = []
   const selected = [...byFile.values()].sort((a, b) => cmp(a.file, b.file))
 
   for (const b of selected) {
@@ -683,7 +731,7 @@ export async function ssrRenderExamples(blocks, {
         id,
         ssr: true,
         ssrCssVars: descriptor.cssVars,
-        compilerOptions: { bindingMetadata: script.bindings },
+        compilerOptions: { bindingMetadata: script.bindings as any },
       })
       if (tpl.errors.length) {
         throw new Error(tpl.errors.map((e) => (typeof e === 'string' ? e : e.message)).join('; '))
@@ -702,7 +750,7 @@ export async function ssrRenderExamples(blocks, {
 
       const mod = await import(`${pathToFileURL(out).href}?t=${Date.now()}`)
       const app = createSSRApp(mod.default)
-      const warnings = []
+      const warnings: string[] = []
       app.config.warnHandler = (msg, _inst, trace) => {
         warnings.push(`${msg}${trace ? ` (${trace.trim()})` : ''}`)
       }
@@ -729,11 +777,11 @@ export async function ssrRenderExamples(blocks, {
 
 // ─── 5. Pełny przebieg i CLI ──────────────────────────────────────────────────────────────────────
 
-export async function runExamplesCheck(options = {}) {
-  const contentDir = options.contentDir ?? path.join(TOOL_ROOT, 'content')
-  const dataDir = options.dataDir ?? path.join(TOOL_ROOT, 'data')
-  const cacheDir = options.cacheDir ?? path.join(TOOL_ROOT, '.cache')
-  const tmpDir = options.tmpDir ?? path.join(cacheDir, 'examples-tmp')
+export async function runExamplesCheck(options: Record<string, any> = {}): Promise<any> {
+  const contentDir = options['contentDir'] ?? path.join(TOOL_ROOT, 'content')
+  const dataDir = options['dataDir'] ?? path.join(TOOL_ROOT, 'data')
+  const cacheDir = options['cacheDir'] ?? path.join(TOOL_ROOT, '.cache')
+  const tmpDir = options['tmpDir'] ?? path.join(cacheDir, 'examples-tmp')
 
   const extracted = extractExampleBlocks(contentDir)
   const templates = checkVueTemplates(extracted.vueBlocks, { dataDir, cacheDir })
@@ -743,7 +791,7 @@ export async function runExamplesCheck(options = {}) {
   const checkTemplateErrors = templates.sfcErrors.length + templates.errors.length
   const typecheckErrors = typecheck.diagnostics.length
   const ssrErrors = ssr.errors.length
-  const ok = checkTemplateErrors === 0 && typecheckErrors === 0 && ssrErrors === 0 && ssr.renderedCount >= 25
+  const ok = checkTemplateErrors === 0 && typecheckErrors === 0 && ssrErrors === 0 && ssr.renderedCount >= 25 && extracted.unclosedFences.length === 0
 
   return {
     ok,
@@ -751,6 +799,7 @@ export async function runExamplesCheck(options = {}) {
     vueBlocks: extracted.vueBlocks.length,
     tsBlocks: extracted.tsBlocks.length,
     skippedPseudo: extracted.skippedPseudo.length,
+    unclosedFences: extracted.unclosedFences,
     checkTemplateErrors,
     checkTemplateWarnings: templates.warnings.length,
     typecheckErrors,
@@ -762,10 +811,11 @@ export async function runExamplesCheck(options = {}) {
   }
 }
 
-function formatHuman(res, { quiet = false } = {}) {
+function formatHuman(res: any, { quiet = false } = {}): string {
   const lines = [
     `check-examples: ${res.ok ? 'PASS' : 'FAIL'}`,
     `  blocks       ${res.totalBlocks} (vue: ${res.vueBlocks}, ts: ${res.tsBlocks}, skipped pseudo: ${res.skippedPseudo})`,
+    `  fences       ${res.unclosedFences.length} unclosed`,
     `  templates    ${res.checkTemplateErrors} errors (${res.checkTemplateWarnings} warnings)`,
     `  typecheck    ${res.typecheckErrors} errors (${res.typecheck.generatedFiles} temp files in .cache/examples-tmp/)`,
     `  ssr          ${res.ssrRenderedCount}/${res.ssr.totalAttempted} rendered without warnings (${res.ssrErrors} errors)`,
@@ -779,7 +829,7 @@ function formatHuman(res, { quiet = false } = {}) {
   return lines.join('\n')
 }
 
-async function main() {
+async function main(): Promise<number> {
   const args = process.argv.slice(2)
   const json = args.includes('--json')
   const quiet = args.includes('--quiet')
@@ -792,6 +842,6 @@ async function main() {
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main().then(
     (code) => { process.exitCode = code },
-    (err) => { console.error(`check-examples: ${err?.stack ?? err}`); process.exitCode = 2 },
+    (err) => { console.error(`check-examples: ${(err as Error)?.stack ?? err}`); process.exitCode = 2 },
   )
 }

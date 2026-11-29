@@ -225,7 +225,7 @@ function archive() {
 
 ## Phone
 
-The container is fixed at `bottom-4` and centered by default (`bottom-center`), each toast between 16 rem and 20 rem wide (`min-w-64 max-w-xs`) (source: pkg:src/components/MSnackbar.vue:23-39; pkg:src/components/MSnackbar.vue:98). On a phone it therefore sits over the bottom navigation bar and the FAB. Packio's earlier version showed notifications at the top; do the same with `position.value = 'top-center'`, or keep it at the bottom only on screens without a bar. Keep the message under about 40 characters, in the imperative or the past tense ("Usunięto 3 pozycje").
+The container is fixed at `bottom-4` and centered by default (`bottom-center`), each toast between 16 rem and 20 rem wide (`min-w-64 max-w-xs`) (source: pkg:src/components/MSnackbar.vue:23-39; pkg:src/components/MSnackbar.vue:98). On a phone it therefore sits over the bottom navigation bar and the FAB. When a screen has a bottom navigation bar or FAB, move toasts to the top with `position.value = 'top-center'`, or keep them at the bottom only on screens without a bottom bar. Keep the message under about 40 characters, in the imperative or the past tense ("Usunięto 3 pozycje").
 
 ## Wide window
 

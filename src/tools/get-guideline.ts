@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { Part } from '../format.ts'
-import { code, commonShape, fitParts, formatOf, jsonResult, limitOf, notFound, sourcesLine, table, text, truncationFooter } from '../format.ts'
+import { code, commonShape, fitParts, formatOf, jsonPartsResult, MAX_MAX_CHARS, limitOf, notFound, sourcesLine, table, text, truncationFooter } from '../format.ts'
 import { closest } from '../text.ts'
 import type { Context } from '../tool.ts'
 import { defineTool, findById, sectionBody, sectionTitle } from '../tool.ts'
@@ -62,16 +62,15 @@ function guidelineParts(g: GuidelineRecord, pl: boolean): Part[] {
   return parts
 }
 
-function renderGuideline(g: GuidelineRecord, opts: { pl: boolean; max: number; json: boolean; sections?: readonly string[] }) {
+function renderGuideline(g: GuidelineRecord, opts: { pl: boolean; max: number; json: boolean; sections?: readonly string[] | undefined }) {
   const all = guidelineParts(g, opts.pl)
   const parts = opts.sections?.length ? all.filter((p) => opts.sections?.includes(p.key)) : all
   if (opts.json) {
     const base = { id: g.id, group: g.group, title: g.title, titlePl: g.titlePl ?? null, keywords: g.keywords, sources: g.sources, verified: g.verified ?? null }
-    const fit = fitParts(parts, opts.max - JSON.stringify(base).length - 200, (p) => JSON.stringify(p.json).length)
-    const data: Record<string, unknown> = { ...base }
-    for (const p of fit.included) data[p.key] = p.json
-    const omitted = fit.partial ? [fit.partial, ...fit.omitted] : fit.omitted
-    return jsonResult('guideline', data, omitted.length ? { omitted, next: { tool: 'get_guideline', args: { topic: g.id, sections: omitted, format: 'json' } } } : null)
+    return jsonPartsResult('guideline', base, parts, opts.max, omitted => ({
+      tool: 'get_guideline',
+      args: { topic: g.id, sections: omitted, format: 'json', ...(opts.pl ? { lang: 'pl' } : {}), maxChars: MAX_MAX_CHARS },
+    }))
   }
   const head = [`# ${opts.pl && g.titlePl ? g.titlePl : g.title}${g.titlePl && !opts.pl ? ` (${g.titlePl})` : ''}`, `${g.group} · id: ${code(g.id)}`].join('\n')
   const sources = sourcesLine(g.sources)
@@ -79,7 +78,7 @@ function renderGuideline(g: GuidelineRecord, opts: { pl: boolean; max: number; j
   let out = [head, ...fit.included.map((p) => p.markdown)].join('\n\n')
   if (sources && !fit.omitted.length && !fit.partial) out += `\n\n${sources}`
   if (fit.omitted.length || fit.partial) {
-    out += truncationFooter(fit.omittedChars, fit.omitted.length ? { tool: 'get_guideline', args: { topic: g.id, sections: fit.omitted } } : null, fit.partial ? `Section "${fit.partial}" was cut; raise maxChars.` : undefined)
+    out += truncationFooter(fit.omittedChars, fit.omitted.length ? { tool: 'get_guideline', args: { topic: g.id, sections: fit.omitted, ...(opts.pl ? { lang: 'pl' } : {}) } } : null, fit.partial ? `Section "${fit.partial}" was cut; raise maxChars.` : undefined)
   }
   return text(out)
 }

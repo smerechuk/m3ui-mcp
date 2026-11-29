@@ -41,7 +41,7 @@ A workflow builder in the style of n8n or Zapier, made only of M3UI parts, with 
 
 ## Use cases
 
-Low. Packio's screens are lists, scans and tables rather than graphs. The useful part is the responsive split of inspector and palette between side panel and sheets, which is the same decision as a filter panel or a detail panel on a phone.
+Workflow builders, visual rule editors, and automation pipelines. Even for apps built primarily around lists and tables, the responsive split of inspector and palette between a desktop side panel and mobile sheets is directly reusable for filter or detail panels.
 
 ## Links
 

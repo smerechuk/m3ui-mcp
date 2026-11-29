@@ -116,7 +116,7 @@ const open = ref(false)
 </template>
 ```
 
-### Advanced: Packio full-screen barcode preview with nested confirmation dialog
+### Advanced: Full-screen barcode preview with nested confirmation dialog
 
 ```vue
 <!-- nuxt -->

@@ -92,7 +92,7 @@ import { MBox, MButton, MFlex, MIconButton, MSpacer, MText } from '@m3ui-vue/m3u
 </template>
 ```
 
-### Advanced: Packio vertical card pinning actions to the bottom
+### Advanced: vertical card pinning actions to the bottom
 
 ```vue
 <!-- nuxt -->

@@ -5,7 +5,8 @@ import {
   commonShape,
   fitParts,
   formatOf,
-  jsonResult,
+  jsonPartsResult,
+  MAX_MAX_CHARS,
   limitOf,
   notFound,
   sourcesLine,
@@ -181,7 +182,7 @@ export default defineTool({
     const apiKeys = keys.filter((k) => (API_PARTS as readonly string[]).includes(k))
     const parts: Part[] = []
     const api = apiParts(c).filter((p) => apiKeys.includes(p.key))
-    if (api.length) api[0] = { ...api[0], markdown: `## API\n\n${api[0].markdown}` }
+    if (api.length > 0) { const f = api[0]!; api[0] = { ...f, markdown: `## API\n\n${f.markdown}` } }
     parts.push(...api)
     parts.push(...curatedParts(c, keys.filter((k) => !apiKeys.includes(k))))
 
@@ -206,25 +207,18 @@ export default defineTool({
         verified: c.verified,
         sources: c.sources,
       }
-      const budget = max - JSON.stringify(base).length - 200
-      const fit = fitParts(parts, budget, (p) => JSON.stringify(p.json ?? null).length)
       const data: Record<string, unknown> = { ...base }
-      const apiOut: Record<string, unknown> = {}
-      const sectionsOut: Record<string, unknown> = {}
-      for (const p of fit.included) {
-        if ((API_PARTS as readonly string[]).includes(p.key)) apiOut[p.key] = fit.partial === p.key ? '(too large: request this section alone with a higher maxChars)' : p.json
-        else if (p.key === 'examples') data.examples = p.json
-        else if (p.key === 'demo') data.demo = p.json
-        else sectionsOut[p.key] = p.json
-      }
-      if (Object.keys(apiOut).length) data.api = { ...apiOut, models: c.api.models }
-      data.sections = sectionsOut
-      const omitted = fit.partial ? [fit.partial, ...fit.omitted] : fit.omitted
-      return jsonResult(
-        'component',
-        data,
-        omitted.length ? { omitted, next: { tool: 'get_component', args: { name: c.name, sections: omitted, format: 'json' } } } : null,
-      )
+      return jsonPartsResult('component', data, parts, max, omitted => ({
+        tool: 'get_component',
+        args: { name: c.name, sections: omitted, format: 'json', maxChars: MAX_MAX_CHARS },
+      }), (data, part) => {
+        if ((API_PARTS as readonly string[]).includes(part.key)) {
+          const api = { ...data.api as Record<string, unknown>, [part.key]: part.json, models: c.api.models }
+          return { ...data, api }
+        }
+        if (part.key === 'examples' || part.key === 'demo') return { ...data, [part.key]: part.json }
+        return { ...data, sections: { ...data.sections as Record<string, unknown>, [part.key]: part.json } }
+      })
     }
 
     const budget = max - header.length - sources.length - 260

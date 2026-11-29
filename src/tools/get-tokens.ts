@@ -39,6 +39,7 @@ export default defineTool({
     'Material 3 design tokens shipped by M3UI as CSS variables and Tailwind utilities: color roles (bg-surface-container, text-on-surface-variant…), typescale (text-title-medium…), radius (rounded-*), elevation (shadow-elevation-*), easing, duration, palettes (data-palette) and utilities. Without `group` returns an overview; with `group` the full table with Tailwind classes and M3 meaning. To pick a token for a purpose use find_token.',
   shape: {
     group: z.enum(TOKEN_GROUPS).optional().describe('Token group.'),
+    offset: z.number().int().min(0).optional().describe('Token offset for paging long JSON results.'),
     ...commonShape,
   },
   handler(args, { store }) {
@@ -53,11 +54,16 @@ export default defineTool({
       lines.push('', 'Tokens are Tailwind utilities on top of CSS variables (e.g. `bg-surface-container`, `text-on-surface-variant`, `text-title-medium`, `rounded-lg`). For "which token for X" use find_token({"intent":"…"}).')
       return text(lines.join('\n'))
     }
-    const tokens = groups[args.group] ?? []
+    const allTokens = groups[args.group] ?? []
+    const offset = Math.min(args.offset ?? 0, allTokens.length)
+    const tokens = offset > 0 ? allTokens.slice(offset) : allTokens
     if (format === 'json') {
-      return jsonList('tokens', { group: args.group }, 'tokens', tokens, max, () => ({ tool: 'get_tokens', args: { group: args.group, format: 'markdown' } }))
+      return jsonList('tokens', { group: args.group, total: allTokens.length, offset }, 'tokens', tokens, max, shown => ({
+        tool: 'get_tokens',
+        args: { group: args.group, offset: offset + shown, format: 'json', maxChars: max },
+      }))
     }
-    const body = [`# Tokens: ${args.group} (${tokens.length})`, '', tokens.length ? tokenTable(args.group, tokens) : 'No tokens in this group.'].join('\n')
+    const body = [`# Tokens: ${args.group} (${allTokens.length})`, '', tokens.length ? tokenTable(args.group, tokens) : 'No tokens in this group.'].join('\n')
     return text(limitMarkdown(body, max, { tool: 'get_tokens', args: { group: args.group, maxChars: Math.min(30000, body.length + 400) } }))
   },
 })

@@ -133,7 +133,7 @@ const decor = ref([
 </template>
 ```
 
-### Advanced: Packio overlay toolbar without table presets in Nuxt
+### Advanced: Overlay toolbar without table presets in Nuxt
 
 ```vue
 <!-- nuxt -->

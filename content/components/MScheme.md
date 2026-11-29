@@ -115,7 +115,7 @@ const previewPalettes = palettes.slice(0, 6)
 </template>
 ```
 
-### Advanced: Packio carrier/brand card from image or seed with readiness indicator
+### Advanced: carrier/brand card from image or seed with readiness indicator
 
 ```vue
 <script setup lang="ts">

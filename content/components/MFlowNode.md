@@ -122,7 +122,7 @@ const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b' }])
 </template>
 ```
 
-### Advanced: Packio packing station node with interactive action in Nuxt
+### Advanced: Packing station node with interactive action in Nuxt
 
 ```vue
 <!-- nuxt -->

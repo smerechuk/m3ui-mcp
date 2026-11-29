@@ -126,7 +126,7 @@ const loading = ref(false)
 </template>
 ```
 
-### Advanced: Packio manager dashboard KPI with MSparkline in #footer (Nuxt)
+### Advanced: manager dashboard KPI with MSparkline in #footer (Nuxt)
 
 ```vue
 <!-- nuxt -->

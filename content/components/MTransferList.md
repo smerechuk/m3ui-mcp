@@ -124,7 +124,7 @@ const assigned = ref<Array<string | number>>(['z1'])
 </template>
 ```
 
-### Advanced: Packio bare custom rows with extra item metadata and actions
+### Advanced: bare custom rows with extra item metadata and actions
 
 ```vue
 <script setup lang="ts">

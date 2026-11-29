@@ -40,7 +40,6 @@ anything (source: pkg:src/components/MCreditCardInput.vue:14-27).
 
 ### When not to use
 
-- Warehouse flows: Packio's picking, packing and admin screens collect no card data, so this component has no use there.
 - When the provider requires its own iframe or hosted field for PCI scope: card digits typed here live in your page's
   DOM and your app state (inferred from source: pkg:src/components/MCreditCardInput.vue:43-44).
 - A plain code split into cells: `MPinInput`. Other masked digits: `MMaskField`.

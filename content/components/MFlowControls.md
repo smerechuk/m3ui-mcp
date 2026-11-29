@@ -115,7 +115,7 @@ const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b' }])
 </template>
 ```
 
-### Advanced: Packio read-only view controls in Nuxt
+### Advanced: Read-only view controls in Nuxt
 
 ```vue
 <!-- nuxt -->

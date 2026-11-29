@@ -39,7 +39,7 @@ A travel app for finding places and planning trips: full-screen stories, a hero 
 
 ## Use cases
 
-Medium. `MPinInput` for short codes and references, `MNavigationBar` on phones and `MNavigationRail` on wider windows, and `MTour` for first-run guidance are all relevant. The tour remembers that it was shown in the browser's storage; in Packio that would have to go through `usePersistentState`.
+Mobile and consumer apps using `MPinInput` for short codes and references, adaptive `MNavigationBar` / `MNavigationRail` shells, `MScheduler` itineraries, and `MTour` for first-run onboarding. Note that the demo persists tour completion directly in browser storage; adapt that to your app's persistence strategy if needed.
 
 ## Links
 

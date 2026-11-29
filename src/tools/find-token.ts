@@ -69,7 +69,12 @@ function engineFor(store: Store) {
   const mini = new MiniSearch<Candidate>({
     idField: 'id',
     fields: ['name', 'group', 'text'],
-    extractField: (doc, field) => (field === 'name' ? doc.token.name.replace(/-/g, ' ') + ' ' + doc.token.name : field === 'group' ? doc.group : doc.text),
+    extractField: (doc, field) => {
+      if (field === 'id') return doc.id
+      if (field === 'name') return doc.token.name.replace(/-/g, ' ') + ' ' + doc.token.name
+      if (field === 'group') return doc.group
+      return doc.text
+    },
     tokenize,
     processTerm,
   })

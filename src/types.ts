@@ -158,7 +158,7 @@ export interface NuxtFile {
   autoImports: { components: string; composables: { name: string; as: string; from: string }[] }
   optionalEntries: Record<string, string>
   docs: NuxtDoc[]
-  /** Opcjonalne (poza schematem 8.6): sekcja Setup z API.md. */
+  /** Opcjonalna sekcja Setup z `API.md` modułu Nuxt. */
   setup?: { markdown: string; source?: string | null } | null
 }
 
@@ -268,7 +268,13 @@ export interface SearchIndexFile {
   options?: unknown
   documents: SearchDocument[]
   index?: unknown
-  /** Opcjonalnie: grupy synonimów (content/synonyms.json), gdy generator dołączy je do indeksu. */
+  /**
+   * Grupy synonimów PL↔EN (content/synonyms.json) dołączone przez generator.
+   * Dwa obsługiwane formaty (patrz `Store.synonymGroups()`):
+   *   - `string[][]` — stary format (tablica grup bezpośrednio)
+   *   - `{ groups: string[][] }` — nowy format (taki sam kształt jak `SynonymsFile`)
+   * Brak pola = synonimy pobierane z `data/synonyms.json` lub `content/synonyms.json`.
+   */
   synonyms?: string[][] | { groups: string[][] } | null
 }
 

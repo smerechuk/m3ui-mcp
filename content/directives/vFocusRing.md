@@ -55,7 +55,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 - M3 requires a visible keyboard focus indicator on interactive elements; this directive supplies it for custom elements (source: https://m3.material.io/foundations/designing/focus-indicators).
 - `:focus-visible` is the browser's own heuristic: the ring is hidden for a mouse or touch focus and shown for keyboard focus (source: pkg:src/styles/theme.css:394-395).
 - The element still needs a role, an accessible name and `tabindex="0"` (or `-1` for programmatic focus) if it is not natively focusable (source: docs@51b7fdc:src/pages/directives/v-focus-ring.vue).
-- Scanner keyboards in Packio (wedge devices) trigger `:focus-visible` on inputs: seeing a ring there is expected (Packio note in the `interaction-states` foundation).
+- Hardware barcode scanners (keyboard-wedge devices) trigger `:focus-visible` on inputs: seeing a focus ring there is expected (see the `interaction-states` foundation).
 
 ## SSR / Nuxt
 

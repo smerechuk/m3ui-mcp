@@ -429,11 +429,76 @@
    "query": "rich text editor wysiwyg",
    "expected": ["component:MRichTextEditor"]
   },
-  {
-   "id": "q72",
-   "lang": "en",
-   "query": "flow node graph editor",
-   "expected": ["component:MFlow", "component:MFlowNode", "composable:useFlow"]
-  }
- ]
-}
+   {
+    "id": "q72",
+    "lang": "en",
+    "query": "flow node graph editor",
+    "expected": ["component:MFlow", "component:MFlowNode", "composable:useFlow"]
+   },
+   {
+    "id": "q73",
+    "lang": "en",
+    "query": "M3UIOptions",
+    "expected": ["type:M3UIOptions"]
+   },
+   {
+    "id": "q74",
+    "lang": "en",
+    "query": "ToastOptions",
+    "expected": ["type:ToastOptions", "type:Toast"]
+   },
+   {
+    "id": "q75",
+    "lang": "pl",
+    "query": "typ opcji animacji sprężyn",
+    "expected": ["type:SpringSpec", "composable:useSpring"]
+   },
+   {
+    "id": "q76",
+    "lang": "en",
+    "query": "primary color role token",
+    "kind": "token",
+    "expected": ["token:color/primary", "token:color/on-primary"]
+   },
+   {
+    "id": "q77",
+    "lang": "pl",
+    "query": "token typografii wyświetlacza duży",
+    "kind": "token",
+    "expected": ["token:typescale/display-large"]
+   },
+   {
+    "id": "q78",
+    "lang": "pl",
+    "query": "ikona ustawień konfiguracji",
+    "kind": "icon",
+    "expected": ["icon:settings", "icon:tune"]
+   },
+   {
+    "id": "q79",
+    "lang": "en",
+    "query": "home navigation icon",
+    "kind": "icon",
+    "expected": ["icon:home"]
+   },
+   {
+    "id": "q80",
+    "lang": "en",
+    "query": "md-checkbox material web",
+    "expected": ["spec:material-web-checkbox"]
+   },
+   {
+    "id": "q81",
+    "lang": "en",
+    "query": "md-tabs",
+    "expected": ["spec:material-web-tabs"]
+   },
+   {
+    "id": "q82",
+    "lang": "pl",
+    "query": "material web przycisk akcji pływający",
+    "expected": ["spec:material-web-fab", "component:MFab"]
+   }
+  ]
+ }
+

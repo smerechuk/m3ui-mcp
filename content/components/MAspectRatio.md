@@ -101,7 +101,7 @@ const props = defineProps<{
 </template>
 ```
 
-### Advanced: Packio parcel camera feed vs fallback placeholder
+### Advanced: camera feed vs fallback placeholder
 
 ```vue
 <!-- nuxt -->

@@ -136,9 +136,9 @@ const { theme, cycle } = useM3Theme()
 </template>
 ```
 
-### Scenario: theme switch in the manager panel header
+### Scenario: theme switch in an app header
 
-Packio is one Nuxt app (the worker UI and `/admin` share one code base, one plugin config and one `storagePrefix`), so one switch changes the theme for both. A separate `storagePrefix` only helps when different apps share an origin (see `createM3UI`; source: pkg:src/composables/_storageKeys.ts:9-11).
+In a single Nuxt app where multiple sections (such as user views and `/admin`) share one codebase, one plugin config, and one `storagePrefix`, a single theme switch updates all routes together. Use a separate `storagePrefix` only when distinct apps share an origin (see `createM3UI`; source: pkg:src/composables/_storageKeys.ts:9-11).
 
 ```vue
 <script setup lang="ts">

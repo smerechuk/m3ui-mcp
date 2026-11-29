@@ -1,7 +1,7 @@
 // list_recipes i get_recipe (wspólny plik pomocniczy; narzędzia eksportowane osobno).
 import { z } from 'zod'
 import type { Part } from '../format.ts'
-import { commonShape, fitParts, formatOf, jsonList, jsonResult, limitMarkdown, limitOf, list, notFound, sourcesLine, text, truncationFooter } from '../format.ts'
+import { commonShape, fitParts, formatOf, jsonList, jsonPartsResult, MAX_MAX_CHARS, limitMarkdown, limitOf, list, notFound, sourcesLine, text, truncationFooter } from '../format.ts'
 import { closest } from '../text.ts'
 import type { Context } from '../tool.ts'
 import { defineTool, findById, sectionBody, sectionTitle } from '../tool.ts'
@@ -56,20 +56,20 @@ export const getRecipe = defineTool({
     const max = limitOf(args)
     const r = findRecipe(ctx, args.id)
     if (!r) return notFound(format, args.id, closest(args.id, ctx.store.recipes().map((x) => x.id), 3), 'Use list_recipes.')
-    const keys = args.sections?.length ? RECIPE_SECTIONS.filter((k) => args.sections?.includes(k)) : [...RECIPE_SECTIONS]
+    const requested = args.sections?.length ? new Set(args.sections) : null
+    const keys = requested ? RECIPE_SECTIONS.filter(k => requested.has(k)) : [...RECIPE_SECTIONS]
     const parts: Part[] = []
     for (const key of keys) {
       let md = r.sections?.[key] ? sectionBody(r.sections[key] as string) : null
       if (!md && key === 'code' && r.examples?.length) md = r.examples.map((e) => `### ${e.title}\n\n\`\`\`${e.lang}\n${e.code.trimEnd()}\n\`\`\``).join('\n\n')
-      if (md) parts.push({ key, markdown: `## ${sectionTitle(key)}\n\n${md}`, json: md })
+      if (md) parts.push({ key, markdown: `## ${sectionTitle(key)}\n\n${md}`, json: key === 'code' && requested ? null : md, fullJson: md })
     }
     if (format === 'json') {
       const base = { id: r.id, title: r.title, titlePl: r.titlePl ?? null, devices: r.devices, components: r.components, composables: r.composables, guidelines: r.guidelines, keywords: r.keywords, sources: r.sources }
-      const fit = fitParts(parts, max - JSON.stringify(base).length - 200, (p) => JSON.stringify(p.json).length)
-      const sections: Record<string, unknown> = {}
-      for (const p of fit.included) sections[p.key] = p.json
-      const omitted = fit.partial ? [fit.partial, ...fit.omitted] : fit.omitted
-      return jsonResult('recipe', { ...base, sections, examples: keys.includes('code') ? r.examples ?? [] : undefined }, omitted.length ? { omitted, next: { tool: 'get_recipe', args: { id: r.id, sections: omitted, format: 'json' } } } : null)
+      return jsonPartsResult('recipe', base, parts, max, omitted => ({
+        tool: 'get_recipe',
+        args: { id: r.id, sections: omitted, format: 'json', maxChars: MAX_MAX_CHARS },
+      }))
     }
     const head = [
       `# ${r.title}${r.titlePl ? ` (${r.titlePl})` : ''}`,

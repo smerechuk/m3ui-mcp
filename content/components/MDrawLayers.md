@@ -106,7 +106,7 @@ const activeLayer = ref('notes')
 </template>
 ```
 
-### Advanced: Packio repositioned layers panel in Nuxt
+### Advanced: repositioned layers panel in Nuxt
 
 ```vue
 <!-- nuxt -->

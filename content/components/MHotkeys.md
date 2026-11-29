@@ -111,7 +111,7 @@ const bindings: Binding[] = [
 </template>
 ```
 
-### Advanced: Packio packing station shortcuts with dynamic disabled state
+### Advanced: Packing station shortcuts with dynamic disabled state
 
 ```vue
 <script setup lang="ts">

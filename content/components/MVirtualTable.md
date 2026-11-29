@@ -156,7 +156,6 @@ const columns = [
 <script setup lang="ts">
 import { MVirtualTable } from '@m3ui-vue/m3ui-vue'
 
-// Wiersze to widok z własnych danych (np. katalog produktów z useWarehouseData) zmapowany na te klucze.
 const props = defineProps<{ rows: { id: string; name: string; location: string; qty: number }[] }>()
 const emit = defineEmits<{ open: [id: string] }>()
 

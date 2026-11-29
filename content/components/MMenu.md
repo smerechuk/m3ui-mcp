@@ -186,7 +186,7 @@ const emit = defineEmits<{ open: [id: string], cancel: [id: string] }>()
 </template>
 ```
 
-For a destructive action open a confirmation (`useConfirm` in Packio) from the handler rather than acting on the click.
+For a destructive action open a confirmation dialog from the handler rather than acting on the click immediately.
 
 ## Pitfalls
 

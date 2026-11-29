@@ -140,7 +140,7 @@ function onEventClick(event: EventItem) {
 </template>
 ```
 
-### Advanced: Packio dispatch calendar with Polish labels and inline event creation
+### Advanced: dispatch calendar with localized labels and inline event creation
 
 ```vue
 <!-- nuxt -->

@@ -99,7 +99,7 @@ import { MAbsolute, MBox, MRelative, MText } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Advanced: Packio workstation tile with quick action
+### Advanced: workstation tile with quick action
 
 ```vue
 <!-- nuxt -->

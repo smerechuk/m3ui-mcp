@@ -28,7 +28,7 @@ A plain flex shell for a whole screen: an optional drawer beside a column made o
 
 ### When to use
 
-- The frame of the manager's `/admin` screens: a sidebar (`MNavigationDrawer` with `MNavigationDrawer.modal=false`), a top bar and a content area that scrolls on its own.
+- The frame of desktop admin or back-office screens: a sidebar (`MNavigationDrawer` with `MNavigationDrawer.modal=false`), a top bar and a content area that scrolls on its own.
 - Any screen where only the middle must scroll and the top bar and the footer must stay in place.
 - Embedding the same shell inside a card, a dialog or a preview frame with `height="100%"` (source: pkg:src/components/MAppLayout.vue:14).
 
@@ -37,7 +37,7 @@ A plain flex shell for a whole screen: an optional drawer beside a column made o
 - Navigation that must change shape with the window (bar on a phone, rail on a tablet): `MNavigationSuite`. `MAppLayout` never swaps anything by size.
 - A list with a detail pane: `MListDetail`. A main area with a side panel: `MSupportingPane`. Two freely resizable panes: `MSplitter`.
 - A footer that belongs to the content of a page (links, legal text): `MFooter` inside the page, not the `footer` slot.
-- The worker's phone screens need no sidebar; a top bar and a navigation bar are enough (`MTopAppBar`, `MNavigationSuite`).
+- Narrow phone screens that do not need a permanent sidebar: a top bar and a bottom navigation bar are enough (`MTopAppBar`, `MNavigationSuite`).
 
 ## Anatomy and variants
 
@@ -208,16 +208,16 @@ const sections = [
 </template>
 ```
 
-The worker interface on a phone does not use this shell; see `MNavigationSuite`.
+Mobile or narrow-screen layouts that adapt between bottom bars and rails should use `MNavigationSuite` instead of this shell.
 
 ## Pitfalls
 
 - A forgotten `height` is not a problem (it is `100dvh`), but nesting the shell in a parent without a height and passing `height="100%"` collapses it to content height (inferred from source: pkg:src/components/MAppLayout.vue:21).
 - `MTopAppBar` scroll effects do nothing until `scrollTarget` points at the `<main>` (see Behavior).
 - `fab` content is not positioned; without `MAbsolute` (or your own `absolute` classes) it lands in the flow after the footer (source: pkg:src/components/MAppLayout.vue:49-50).
-- The drawer is not hidden on a small window and the shell has no breakpoint; a sidebar beside the content on a phone eats most of the width. Use `MNavigationSuite` for the worker interface or a modal drawer (inferred from source: pkg:src/components/MAppLayout.vue:28).
+- The drawer is not hidden on a small window and the shell has no breakpoint; a sidebar beside the content on a phone eats most of the width. Use `MNavigationSuite` for responsive navigation or a modal drawer (inferred from source: pkg:src/components/MAppLayout.vue:28).
 - Drawer width was once ignored when set by a prop; fixed in 0.2.4. The width belongs to the drawer component, not to the layout (source: lib@9a05736:CHANGELOG.md:1224).
-- `MAppLayout` does not remember the sidebar width or size; Packio must persist them itself (see `content/gaps.md`).
+- `MAppLayout` does not remember the sidebar width or collapsed state; persist them in your app state or storage if needed.
 
 ## Demo
 

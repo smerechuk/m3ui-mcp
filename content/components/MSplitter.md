@@ -28,7 +28,7 @@ Two resizable panels divided by a draggable bar that carries M3's drag handle. P
 
 ### When to use
 
-- Desktop-only, user-resizable layouts in the manager's `/admin`: a list beside a preview, code beside output, a tree beside an editor.
+- Desktop-only, user-resizable layouts in an admin or workspace view: a list beside a preview, code beside output, a tree beside an editor.
 - When the user, not the layout, decides how much room each side gets.
 
 ### When not to use
@@ -36,7 +36,7 @@ Two resizable panels divided by a draggable bar that carries M3's drag handle. P
 - Adaptive phone-to-desktop layouts where the panes should stack or switch: `MListDetail` and `MSupportingPane`. A splitter does not stack; on a phone it only squeezes two panes.
 - A fixed ratio: `MGrid` or `MFlex`.
 - Any layout that must remember the user's split between visits: the component does not expose its value (see Pitfalls).
-- Worker screens used by touch with gloves: the bar is 8px wide (`w-2`) and the touch area is the handle's 24px (source: pkg:src/components/MSplitter.vue:111; pkg:src/components/MDragHandle.vue:42).
+- Touch-heavy or compact screens: the bar is 8px wide (`w-2`) and the touch area is the handle's 24px (source: pkg:src/components/MSplitter.vue:111; pkg:src/components/MDragHandle.vue:42).
 
 ## Anatomy and variants
 
@@ -160,7 +160,7 @@ const wide = computed(() => widthClass.value === 'large' || widthClass.value ===
 </template>
 ```
 
-Packio's worker interface has no use for a splitter; use it only in `/admin` on a wide window.
+Avoid splitters on mobile or focused task screens; reserve them for wide desktop layouts.
 
 ## Pitfalls
 
@@ -171,7 +171,7 @@ Packio's worker interface has no use for a splitter; use it only in `/admin` on 
 - The bar is 8px wide on the layout; the drag handle (24px) overflows it and sits above neighbours via `z-10` (source: pkg:src/components/MSplitter.vue:109-111; pkg:src/components/MDragHandle.vue:42).
 - Not responsive: on a phone it does not stack the panels. Replace it with `MListDetail` or a plain column using `useWindowSizeClass` (source: pkg:src/components/MSplitter.vue:89-97).
 - In `direction="vertical"` the container needs a real height; with `h-auto` the percentages resolve to nothing (inferred from source: pkg:src/components/MSplitter.vue:32-41).
-- `MSplitter` neither remembers sizes nor collapses panels; Packio must persist them itself (see `content/gaps.md`).
+- `MSplitter` neither remembers sizes nor collapses panels; if persistence is needed, use another layout or store state externally.
 
 ## Demo
 

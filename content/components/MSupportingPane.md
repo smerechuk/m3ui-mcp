@@ -185,6 +185,10 @@ function toggle(o: string) {
 <!-- nuxt -->
 <script setup lang="ts">
 const contentsOpen = ref(false)
+const lines = [
+  { id: '1', name: 'Kubek ceramiczny', meta: '2 szt. · SKU: KUB-01' },
+  { id: '2', name: 'Zestaw prezentowy', meta: '1 szt. · SKU: ZES-04' },
+]
 </script>
 
 <template>
@@ -195,19 +199,31 @@ const contentsOpen = ref(false)
     class="h-full"
   >
     <template #main="{ twoPane }">
-      <PackScanner />
-      <MButton v-if="!twoPane" variant="outlined" icon="list" @click="contentsOpen = true">
-        Zawartość zamówienia
-      </MButton>
+      <div class="space-y-4 p-4">
+        <MCard variant="outlined" class="p-4">
+          <p class="text-title-medium">Skaner stanowiska</p>
+          <p class="text-body-small text-on-surface-variant">Zeskanuj kod kreskowy produktu.</p>
+        </MCard>
+        <MButton v-if="!twoPane" variant="outlined" icon="list" @click="contentsOpen = true">
+          Zawartość zamówienia
+        </MButton>
+      </div>
     </template>
     <template #supporting>
-      <PackOrderLines />
+      <MList>
+        <MListItem
+          v-for="item in lines"
+          :key="item.id"
+          :title="item.name"
+          :subtitle="item.meta"
+        />
+      </MList>
     </template>
   </MSupportingPane>
 </template>
 ```
 
-`PackScanner` and `PackOrderLines` are Packio's own components used here only to show the structure; the tablet shows the lines beside the scanner, the phone opens them in a sheet.
+On wider viewports (`twoPane`), the supporting order lines render beside the main workspace; on narrow screens (`!twoPane`), they open in a modal sheet via the toggle button.
 
 ## Pitfalls
 

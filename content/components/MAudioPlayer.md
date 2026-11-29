@@ -101,8 +101,8 @@ import { MIconButton } from '@m3ui-vue/m3ui-vue'
 import { MAudioPlayer } from '@m3ui-vue/m3ui-vue/media'
 
 const tracks = [
-  { src: '/audio/intro.mp3', title: 'Safety Intro', artist: 'Packio Academy' },
-  { src: '/audio/scanner.mp3', title: 'Scanner Pairing', artist: 'Packio Academy' },
+  { src: '/audio/intro.mp3', title: 'Safety Intro', artist: 'App Academy' },
+  { src: '/audio/scanner.mp3', title: 'Scanner Pairing', artist: 'App Academy' },
 ]
 
 const index = ref(0)

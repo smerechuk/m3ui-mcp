@@ -132,7 +132,7 @@ function onDismiss(dir: 'start-to-end' | 'end-to-start') {
 </template>
 ```
 
-### Advanced: Packio handheld task list with confirm-and-reset via ref
+### Advanced: handheld task list with confirm-and-reset via ref
 
 ```vue
 <script setup lang="ts">

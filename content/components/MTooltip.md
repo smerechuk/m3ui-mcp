@@ -39,7 +39,7 @@ Wraps one trigger element and shows a floating label on mouse hover, keyboard fo
 
 - Content that must be read: put it in the layout, an `MAlert`, or an `MDialog`.
 - Interactive popups with lists: `MMenu`. Rich tooltips here hold at most text and a row of buttons.
-- Every button with a visible text label: redundant tooltips add noise (Packio rule: clean interface).
+- Every button with a visible text label: redundant tooltips add visual noise.
 
 ## Anatomy and variants
 
@@ -151,8 +151,8 @@ import { vTooltip, MIconButton } from '@m3ui-vue/m3ui-vue'
 ```vue
 <!-- nuxt -->
 <template>
-  <MTooltip text="Odśwież z Base" placement="bottom">
-    <MIconButton icon="sync" label="Odśwież z Base" />
+  <MTooltip text="Odśwież dane" placement="bottom">
+    <MIconButton icon="sync" label="Odśwież dane" />
   </MTooltip>
 </template>
 ```

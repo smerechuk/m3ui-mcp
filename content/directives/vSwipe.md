@@ -166,7 +166,7 @@ const open = ref(true)
 
 ### Scenario: switch panels on a phone, tabs stay visible
 
-Use swipe only as a shortcut: Packio screens keep the visible tabs, and touch targets stay large (see the `layout-adaptive` foundation).
+Use swipe only as a secondary shortcut: keep visible tabs on screen and maintain large touch targets for direct tapping (see the `layout-adaptive` foundation).
 
 ```vue
 <script setup lang="ts">

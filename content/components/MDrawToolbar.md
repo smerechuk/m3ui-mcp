@@ -110,7 +110,7 @@ const items = ref<DrawItem[]>([])
 </template>
 ```
 
-### Advanced: Packio top-mounted compact annotation bar in Nuxt
+### Advanced: top-mounted compact annotation bar in Nuxt
 
 ```vue
 <!-- nuxt -->

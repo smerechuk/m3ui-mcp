@@ -134,7 +134,7 @@ const complete = computed(() => isValidCardNumber(props.number))
 
 ### Scenario: practical usage
 
-Packio takes no card payments, so there is no screen for these helpers today. If one is ever added, let a payment provider's hosted fields handle the card data instead of keeping numbers in app state or logs (guidance, not from the library).
+When building a payment or billing screen, let a payment provider's hosted fields handle card data instead of keeping raw card numbers in app state or logs, and use `detectCardBrand` only for lightweight UI hints such as network icons or formatting (guidance, not from the library).
 
 ## Pitfalls
 

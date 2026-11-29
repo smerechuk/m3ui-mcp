@@ -81,7 +81,7 @@ verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "test-read" }
 ## Accessibility
 
 - Filter and input chips set `aria-pressed` on the main button; assist and suggestion do not (source: pkg:src/components/MChip.vue:206; pkg:src/__tests__/MChip.test.ts:42).
-- The remove buttons have the label `locale.remove` ("Remove" by default); provide a Polish locale to localise it (source: pkg:src/components/MChip.vue:229; pkg:src/components/MChip.vue:258; pkg:src/composables/useLocale.ts:655; pkg:src/__tests__/MChip.test.ts:17-19).
+- The remove buttons have the label `locale.remove` ("Remove" by default); provide a custom `M3Locale` to localise it (source: pkg:src/components/MChip.vue:229; pkg:src/components/MChip.vue:258; pkg:src/composables/useLocale.ts:655; pkg:src/__tests__/MChip.test.ts:17-19).
 - A generic non-clickable chip is a plain `span`: not focusable, not announced as a control (source: pkg:src/components/MChip.vue:238-241).
 - Focus: typed chips ring the whole container when the inner button is focus-visible (source: pkg:src/components/MChip.vue:196).
 - Status conveyed only by tone colour is not accessible: keep the text ("Zebrane", "Błąd") and optionally an `icon` (inferred from source: pkg:src/components/MChip.vue:252).
@@ -151,7 +151,7 @@ function remove(name: string) {
 </template>
 ```
 
-### Scenario: Base status as a chip in a row (Nuxt)
+### Scenario: long external status as a chip in a row (Nuxt)
 
 ```vue
 <!-- nuxt -->
@@ -166,7 +166,7 @@ defineProps<{ statusName: string }>()
 </template>
 ```
 
-The status name from Base stays verbatim; the span truncates it with an ellipsis and `title` shows the full name. A generic chip has `overflow-hidden`, so the width limit clips cleanly (source: pkg:src/components/MChip.vue:242).
+The external status name is preserved in `title` while the span truncates it with an ellipsis. A generic chip has `overflow-hidden`, so the width limit clips cleanly (source: pkg:src/components/MChip.vue:242).
 
 ## Pitfalls
 

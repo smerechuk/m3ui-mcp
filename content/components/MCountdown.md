@@ -114,7 +114,7 @@ const isDone = ref(false)
 </template>
 ```
 
-### Advanced: custom default slot and Packio courier cutoff
+### Advanced: custom default slot and courier cutoff
 
 ```vue
 <!-- nuxt -->

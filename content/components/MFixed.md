@@ -103,7 +103,7 @@ const props = defineProps<{ offline: boolean }>()
 </template>
 ```
 
-### Advanced: Packio mobile picking sticky footer bar
+### Advanced: Mobile picking sticky footer bar
 
 ```vue
 <!-- nuxt -->

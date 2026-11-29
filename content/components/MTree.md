@@ -192,12 +192,12 @@ const location = defineModel<string | number | null>('location', { default: null
 </template>
 ```
 
-Locations come from the reactive data source (`useWarehouseData`); clicking an already selected location again clears the filter (`null`).
+Locations come from your reactive data source; clicking an already selected location again clears the filter (`null`).
 
 ## Pitfalls
 
 - `api.json` lists no slots for `MTree`, but the source forwards two scoped slots (label and trailing, each with `{ node }`) and the upstream demo documents them. Tools that read only `api.json` (including `check_template`) can flag them as unknown (source: pkg:src/components/_MTreeNode.vue:134; pkg:src/components/_MTreeNode.vue:146; pkg:dist/api.json).
-- Leaf rows are not focusable: keyboard-only users cannot select a leaf. In the manager panel, pair the tree with a text search or a list alternative where this matters (inferred from source: pkg:src/components/_MTreeNode.vue:80-95).
+- Leaf rows are not focusable: keyboard-only users cannot select a leaf. Pair the tree with a text search or a list alternative where keyboard selection matters (inferred from source: pkg:src/components/_MTreeNode.vue:80-95).
 - Selection and checked values are controlled: omit `v-model:selected` / `v-model:checked` and the UI will not change (source: pkg:src/components/MTree.vue:110; pkg:src/components/MTree.vue:119-131).
 - `update:checked` contains only leaf ids; do not expect branch ids in the array (source: pkg:src/components/MTree.vue:121-131).
 - Duplicate ids share expansion, selection and check state; ids must be unique across the whole tree (inferred from source: pkg:src/components/MTree.vue:99-106).

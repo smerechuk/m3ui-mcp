@@ -1,12 +1,12 @@
-// @ts-nocheck: testy skryptów .mjs (bez deklaracji typów)
+// @ts-nocheck: testy skryptów .ts (without strict type checking)
 // Testy diff-api: model z api.json i z data/, wykrywanie zmian, lista kart do przejrzenia, wiersz poleceń.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { describe, expect, it, beforeAll, afterAll } from 'vitest'
-import { defaultPaths, readJson, build, writeFiles, TOOL_ROOT } from '../../scripts/build-index.mjs'
-import { modelFromApi, modelFromData, diffModels, reviewList, hasChanges, formatMarkdown } from '../../scripts/diff-api.mjs'
+import { defaultPaths, readJson, build, writeFiles, TOOL_ROOT } from '../../scripts/build-index.ts'
+import { modelFromApi, modelFromData, diffModels, reviewList, hasChanges, formatMarkdown } from '../../scripts/diff-api.ts'
 
 const paths = defaultPaths()
 const hasCache = fs.existsSync(path.join(paths.cache, 'm3ui-vue-docs', 'src', 'pages'))
@@ -84,10 +84,32 @@ describe('diff-api', () => {
     expect(Array.isArray(review)).toBe(true)
   })
 
+  it('wykrywa zmiany opisów i wskazuje użycia usuwanego typu ze starego modelu', () => {
+    const a = clone()
+    const button = a.components.find(c => c.name === 'MButton')
+    button.description = 'Changed component description'
+    button.props[0].description = 'Changed prop description'
+    const withDescriptions = modelFromApi(a)
+    const descriptionDiff = diffModels(modelFromApi(api), withDescriptions)
+    expect(descriptionDiff.components.changed[0].description.to).toBe('Changed component description')
+    expect(descriptionDiff.components.changed[0].props.changed[0].diffs.some(d => d.field === 'description')).toBe(true)
+    const knownTypes = new Set(api.types.map(t => t.name))
+    const changedType = api.components.flatMap(c => c.props).find(p => knownTypes.has(p.type))?.type
+    expect(changedType).toBeDefined()
+    const owner = api.components.find(c => c.props.some(p => p.type === changedType))
+    const removed = clone()
+    removed.types = removed.types.filter(t => t.name !== changedType)
+    const oldModel = modelFromApi(api)
+    const newModel = modelFromApi(removed)
+    const diff = diffModels(oldModel, newModel)
+    expect(diff.types.removed).toContain(changedType)
+    expect(reviewList(diff, newModel, paths, oldModel).some(r => r.file === `content/components/${owner.name}.md`)).toBe(true)
+  })
+
   it('wiersz poleceń: --new z plikiem api.json, --json, --exit-code', () => {
     const file = path.join(tmp, 'api-new.json')
     fs.writeFileSync(file, JSON.stringify(changedApi()))
-    const cli = (args) => spawnSync(process.execPath, [path.join(TOOL_ROOT, 'scripts', 'diff-api.mjs'), ...args], { encoding: 'utf8' })
+    const cli = (args) => spawnSync(process.execPath, [path.join(TOOL_ROOT, 'scripts', 'diff-api.ts'), ...args], { encoding: 'utf8' })
     const same = cli(['--old', dataDir, '--new', 'installed', '--exit-code'])
     expect(same.status).toBe(0)
     expect(same.stdout).toContain('No API changes')

@@ -39,7 +39,7 @@ A public map viewer for the styles of an MVT Server, built on `MMap` and the map
 
 ## Use cases
 
-Low. Packio does not draw maps. The map entry point needs the optional `maplibre-gl` peer, and the Nuxt module's `mapWorker` option matters only when it is installed.
+GIS viewers, location-aware apps, and interactive vector maps. The `/map` entry point requires the optional `maplibre-gl` peer dependency, and the Nuxt module's `mapWorker` option applies only when it is installed.
 
 ## Links
 

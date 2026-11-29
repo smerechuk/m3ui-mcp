@@ -71,7 +71,7 @@ search opening full screen by default. It is Compose's `AppBarWithSearch`, and w
 
 ## Accessibility
 
-- The default navigation button is named by `navigationLabel`, defaulting to the locale's `menu` key (test: the first button is "Menu"); set `navigationLabel` when the icon is a back arrow. Provide a Polish `M3Locale`, since none ships (source: pkg:src/components/MAppBarWithSearch.vue:41; pkg:src/components/MAppBarWithSearch.vue:207; pkg:src/__tests__/MAppBarWithSearch.test.ts:61-70).
+- The default navigation button is named by `navigationLabel`, defaulting to the locale's `menu` key (test: the first button is "Menu"); set `navigationLabel` when the icon is a back arrow, or provide a custom `M3Locale` for localized labels (source: pkg:src/components/MAppBarWithSearch.vue:41; pkg:src/components/MAppBarWithSearch.vue:207; pkg:src/__tests__/MAppBarWithSearch.test.ts:61-70).
 - The `<header>` has no heading: the page needs its own `<h1>` elsewhere, unlike `MTopAppBar` (searched the template: none).
 - The search field's semantics, naming and focus behaviour are `MSearchBar`'s, including the missing dialog role and focus trap in the expanded view.
 
@@ -171,7 +171,7 @@ const rows = Array.from({ length: 50 }, (_, i) => `Pozycja ${i + 1}`)
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-// a component, not a page (pages get no props): the page passes the orders in; in Packio they come from useWarehouseData, never from a hard-coded list
+// a component, not a page: the parent page passes the orders in from a composable or API fetch
 const props = defineProps<{ orders: { id: string; number: string }[] }>()
 
 const query = ref('')

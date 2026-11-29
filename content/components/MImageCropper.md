@@ -121,7 +121,7 @@ async function exportAvatar() {
 </template>
 ```
 
-### Advanced: Packio product photo cropper paired with file input
+### Advanced: Product photo cropper paired with file input
 
 ```vue
 <script setup lang="ts">

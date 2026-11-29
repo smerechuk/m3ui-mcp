@@ -121,7 +121,7 @@ const payments = [{ method: 'Gotówka', amount: 150 }]
       footer="Dziękujemy za zakupy!"
     >
       <template #header>
-        <p class="font-bold">SKLEP PACKIO</p>
+        <p class="font-bold">SKLEP DEMO</p>
         <p class="text-body-small opacity-75">ul. Magazynowa 12, Warszawa</p>
       </template>
     </MReceipt>
@@ -129,7 +129,7 @@ const payments = [{ method: 'Gotówka', amount: 150 }]
 </template>
 ```
 
-### Advanced: Packio 58mm packing slip with barcode in #footer (Nuxt)
+### Advanced: 58mm packing slip with barcode in #footer (Nuxt)
 
 ```vue
 <!-- nuxt -->

@@ -119,7 +119,7 @@ const hoveredIdx = ref<number | null>(null)
 </template>
 ```
 
-### Advanced: Packio stat card with bar sparkline (Nuxt)
+### Advanced: stat card with bar sparkline (Nuxt)
 
 ```vue
 <!-- nuxt -->

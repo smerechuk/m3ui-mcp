@@ -33,7 +33,7 @@ optionally M3 Expressive's flexible bars with a subtitle, and optionally reactin
 
 ### When to use
 
-- The header of every full screen, in the worker UI and in `/admin`: a title, a back or menu button, one to three actions.
+- The header of a full-screen view: a title, a back or menu button, and one to three actions.
 - Long screens where the title should collapse as the list scrolls (`medium` or `large` with a scroll behaviour).
 - M3 rule: the top app bar names the current screen and offers its contextual actions; the section switcher is a
   navigation bar, rail or drawer, not the app bar (https://m3.material.io/components/app-bars/overview).
@@ -170,7 +170,7 @@ const orders = Array.from({ length: 40 }, (_, i) => ({ id: i + 1, label: `Zamów
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-// Every Packio page declares definePageMeta({ title }); the layout shows it in one top bar
+// Pages declare definePageMeta({ title }); the shared layout shows it in one top bar
 const route = useRoute()
 const router = useRouter()
 const title = computed(() => String(route.meta.title ?? ''))

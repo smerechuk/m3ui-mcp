@@ -232,7 +232,6 @@ async function onFetch(params: FetchParams) {
 <script setup lang="ts">
 import { MTable, MButton } from '@m3ui-vue/m3ui-vue'
 
-// Wiersze to widok z własnych danych (np. z useWarehouseData), mapowany na te klucze.
 const props = defineProps<{ rows: { id: string; number: string; status: string; basket: string }[] }>()
 const emit = defineEmits<{ open: [id: string] }>()
 
@@ -255,7 +254,6 @@ const columns: Column[] = [
     @row-click="(row) => emit('open', String(row.id))"
   >
     <template #cell-status="{ value }">
-      <!-- Nazwa statusu dokładnie jak w Base, bez skracania. -->
       <span class="block max-w-64 truncate" :title="String(value)">{{ value }}</span>
     </template>
     <template #row-actions="{ row }">

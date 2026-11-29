@@ -85,6 +85,7 @@ export class Store {
 
   /** Jak load, ale brak pliku daje undefined. */
   tryLoad<T>(file: string): T | undefined {
+    if (this.cache.has(file)) return this.cache.get(file) as T
     if (!this.hasFile(file)) return undefined
     return this.load<T>(file)
   }

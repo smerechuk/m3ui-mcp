@@ -96,7 +96,7 @@ import { MBox, MText } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Advanced: Packio packing station surface tiers
+### Advanced: workstation surface tiers
 
 ```vue
 <!-- nuxt -->

@@ -106,9 +106,9 @@ const names = Object.keys(kinds).map((k) => floorDecorName(k, kinds, locale))
 </template>
 ```
 
-### Scenario: Polish names for storage-hall decor
+### Scenario: Polish names for floor plan decor
 
-Packio needs no floor plan today. If one is added, the app's `M3Locale` for Polish must define the nine `floorDecor*` keys, otherwise built-in kinds fall back to the English default; custom kinds with Polish `label`s need no locale keys (source: pkg:src/composables/useLocale.ts:1213-1222; pkg:src/composables/useFloorPlan.ts:73-76).
+In a Polish app, `M3Locale` must define the nine `floorDecor*` keys, otherwise built-in kinds fall back to the English default; custom kinds with Polish `label`s need no locale keys (source: pkg:src/composables/useLocale.ts:1213-1222; pkg:src/composables/useFloorPlan.ts:73-76).
 
 ## Pitfalls
 

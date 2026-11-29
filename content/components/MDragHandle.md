@@ -162,7 +162,7 @@ function key(e: KeyboardEvent) {
 </template>
 ```
 
-Packio has no resizable divider on the worker screens; in `/admin` prefer `MSplitter` over this hand-made version.
+For complete split-pane layouts on desktop screens, prefer `MSplitter` over building a custom divider with `MDragHandle`.
 
 ## Pitfalls
 

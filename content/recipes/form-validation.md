@@ -65,7 +65,7 @@ const roles = [
   { label: 'Kierownik', value: 'manager' }
 ]
 
-// Jedna funkcja zasad: zwraca pierwszy komunikat każdego pola. W Packio to samo robi schemat Zod (safeParse).
+// Jedna funkcja zasad: zwraca pierwszy komunikat każdego pola (możesz ją też zastąpić schematem Zod + safeParse).
 function validate(v: Values): Partial<Record<Field, string>> {
   const out: Partial<Record<Field, string>> = {}
   if (v.name.trim().length < 2) out.name = 'Wpisz imię i nazwisko (min. 2 znaki)'
@@ -202,7 +202,7 @@ function submit() {
 
 ## Phone
 
-- One column, fields at full width, the submit button last. `size="md"` gives a 56 px button, above the 44 px Packio minimum for gloves (see gaps.md, section "Cele dotyku i rozmiary kontrolek").
+- One column, fields at full width, the submit button last. `size="md"` gives a 56 px button, comfortably above the 44–48 px touch-target minimum (see gaps.md, section "Cele dotyku i rozmiary kontrolek").
 - Use `mode="modal"` on `MSelect` so the options open as a dialog instead of a dropdown under the on-screen keyboard.
 - The field height is fixed at 56 px and the `type`/`autocomplete` attributes reach the `<input>`, but `inputmode`, `enterkeyhint`, `maxlength` and `aria-label` do not (see gaps.md, section "Atrybuty pola tekstowego nie trafiają do inputu"). For a numeric field use `MNumberField`, or set the attribute on `inputEl` after mount.
 - Keep the error summary short: three or four lines push the form below the keyboard.

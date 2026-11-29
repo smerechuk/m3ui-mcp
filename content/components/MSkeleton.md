@@ -105,7 +105,7 @@ import { MCard, MSkeleton } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Advanced: Packio picking list skeleton vs loaded rows
+### Advanced: picking list skeleton vs loaded rows
 
 ```vue
 <!-- nuxt -->

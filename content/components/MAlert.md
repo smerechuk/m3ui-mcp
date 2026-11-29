@@ -25,7 +25,7 @@ An inline banner for contextual status messages in four tones (info, success, wa
 
 ### When to use
 
-- A message that belongs to a specific block of the screen and should stay visible until the cause is fixed: a failed Base sync above the order list, a missing scanner permission above the scan field, a form-level error above the submit button.
+- A message that belongs to a specific block of the screen and should stay visible until the cause is fixed: a failed API sync above the order list, a missing scanner permission above the scan field, a form-level error above the submit button.
 - A persistent message that needs a follow-up action: put buttons in the `actions` slot (source: pkg:src/components/MAlert.vue:71-73).
 
 ### When not to use
@@ -65,7 +65,7 @@ An inline banner for contextual status messages in four tones (info, success, wa
 ## Accessibility
 
 - No `role="alert"`, `role="status"` or `aria-live` anywhere in the template: an alert inserted after load is not read out by a screen reader. If the message must be announced (a scan error), wrap it in your own live region, for example `<div role="status">` that stays mounted, or pass `role="alert"` as an attribute: `<MAlert role="alert">` (inferred from source: pkg:src/components/MAlert.vue:58-85).
-- Close button: `aria-label` is `closeAriaLabel`, else the locale key `close` (`M3Locale.close`, English "Close") (source: pkg:src/components/MAlert.vue:79; pkg:src/__tests__/MAlert.test.ts:52-58). In Packio, provide the Polish locale or pass `close-aria-label="Zamknij"`.
+- Close button: `aria-label` is `closeAriaLabel`, else the locale key `close` (`M3Locale.close`, English "Close") (source: pkg:src/components/MAlert.vue:79; pkg:src/__tests__/MAlert.test.ts:52-58). Provide a localized `M3Locale` or pass `close-aria-label` (e.g., `close-aria-label="Zamknij"`).
 - The close button is 32x32 px (`h-8 w-8`), below the 48 px touch-target guidance; on a phone prefer a persistent alert with an action button (`MButton`) over `closeable` (source: pkg:src/components/MAlert.vue:78).
 - The icon is decorative; meaning is carried by colour plus icon plus your text, which is enough for non-colour cues. Do not rely on the tone alone: write "Błąd:" or a title (inferred from source).
 
@@ -125,7 +125,7 @@ const visible = ref(true)
 import { ref } from 'vue'
 import { MAlert, MButton } from '@m3ui-vue/m3ui-vue'
 
-const error = ref<string | null>('Nie udało się pobrać zamówień z Base.')
+const error = ref<string | null>('Nie udało się pobrać zamówień z API.')
 const retrying = ref(false)
 
 async function retry() {
@@ -168,7 +168,7 @@ const props = defineProps<{ offline: boolean; pendingScans: number }>()
 
 - `close` does not remove the alert (the event description says so); forgetting `v-if` makes the close button look broken (source: pkg:src/components/MAlert.vue:7-8).
 - No live region: errors that appear after an action are silent for assistive technology unless you add `role="alert"` or an outer live region (inferred from source).
-- `closeAriaLabel` shows no default in `api.json` (`null`); the fallback is the locale string, so a missing Polish locale yields the English "Close" (source: pkg:src/components/MAlert.vue:79).
+- `closeAriaLabel` shows no default in `api.json` (`null`); the fallback is the locale string, so without a custom `M3Locale` it yields the English "Close" (source: pkg:src/components/MAlert.vue:79).
 - Long `title` and body wrap (`min-w-0 flex-1`); there is no truncation (source: pkg:src/components/MAlert.vue:66).
 
 ## Demo

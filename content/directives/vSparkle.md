@@ -31,7 +31,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 
 ### When not to use
 
-- On work screens, lists or anything used all day: continuous motion distracts (Packio guideline, see the `when-not-to` Expressive note).
+- On dense operational screens, data lists, or views used all day: continuous motion distracts (see the `when-not-to` Expressive note).
 - As the only signal for important information (it is decorative and hidden from assistive technology) (source: pkg:src/directives/vSparkle.ts:59).
 - On many elements at once: each sparkling element runs its own timer (inferred from source: pkg:src/directives/vSparkle.ts:101-112).
 

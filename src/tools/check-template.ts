@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { commonShape, formatOf, jsonResult, limitMarkdown, limitOf, text } from '../format.ts'
+import { commonShape, formatOf, jsonList, limitMarkdown, limitOf, text } from '../format.ts'
 import type { AttrNode, DirNode, ElNode } from '../template.ts'
-import { hasNuxtSignals, isElement, literalString, parseTemplate, scriptImports, stringUnion, tagToPascal, walkElements } from '../template.ts'
+import { hasNuxtSignals, isElement, literalString, parseTemplate, scriptImports, simpleExp, staticArg, stringUnion, tagToPascal, walkElements } from '../template.ts'
 import { closest, kebab, looseKey } from '../text.ts'
 import type { Context } from '../tool.ts'
 import { MAIN_ENTRY, defineTool } from '../tool.ts'
@@ -20,7 +20,7 @@ interface Issue {
 }
 
 /** Atrybuty przechodzące na element główny (fallthrough): nie są propami komponentu. */
-const GLOBAL_ATTRS = new Set(['class', 'style', 'id', 'key', 'ref', 'is', 'slot', 'ref_for', 'ref_key', 'role', 'tabindex', 'title', 'hidden', 'name', 'lang', 'dir', 'part'])
+const GLOBAL_ATTRS = new Set(['class', 'style', 'id', 'key', 'ref', 'is', 'slot', 'ref_for', 'ref_key', 'role', 'tabindex', 'title', 'hidden', 'name', 'lang', 'dir', 'part', 'inert', 'draggable', 'translate', 'spellcheck', 'enterkeyhint', 'inputmode', 'accesskey'])
 
 /** Zdarzenia DOM, które komponent z jednym elementem głównym przekazuje dalej bez deklaracji. */
 const NATIVE_EVENTS = new Set([
@@ -29,6 +29,30 @@ const NATIVE_EVENTS = new Set([
   'keydown', 'keyup', 'keypress', 'focus', 'blur', 'focusin', 'focusout', 'input', 'change', 'submit', 'scroll', 'wheel',
   'dragstart', 'dragend', 'dragover', 'drop', 'animationend', 'transitionend'
 ])
+
+/** Wzorce ujawnione w źródłach pakietu; api.json nie potrafi zapisać nazw zależnych od kolumn, kroków czy typów węzłów. */
+const DYNAMIC_SLOTS: Record<string, RegExp[]> = {
+  MDataTable: [/^cell-.+$/],
+  MTable: [/^cell-.+$/],
+  MTreeTable: [/^cell-.+$/],
+  MVirtualTable: [/^cell-.+$/],
+  MStepper: [/^step-\d+$/],
+  MFlow: [/^edge-.+$/, /^node-.+$/],
+}
+
+function hasSlot(c: ComponentRecord, name: string): boolean {
+  return c.api.slots.some(s => s.name === name) || (DYNAMIC_SLOTS[c.name] ?? []).some(re => re.test(name))
+}
+
+function modelNames(c: ComponentRecord): Map<string, string> {
+  const models = new Map((c.api.models ?? []).map(name => [compareKey(name), name]))
+  // defineModel bez odpowiadającego propu może być widoczny w api.json tylko jako update:*.
+  for (const e of c.api.events) {
+    const match = /^update:(.+)$/.exec(e.name)
+    if (match && !models.has(compareKey(match[1]!))) models.set(compareKey(match[1]!), match[1]!)
+  }
+  return models
+}
 
 function compareKey(value: string): string {
   return looseKey(value)
@@ -73,7 +97,7 @@ function checkBoundProp(
 function checkProps(run: Run, el: ElNode, c: ComponentRecord, tag: string) {
   const props = new Map(c.api.props.map(p => [compareKey(p.name), p]))
   const events = new Set(c.api.events.map(e => compareKey(e.name)))
-  const slots = new Set(c.api.slots.map(s => s.name))
+  const models = modelNames(c)
   const given = new Set<string>()
   let spread = false
 
@@ -89,38 +113,30 @@ function checkProps(run: Run, el: ElNode, c: ComponentRecord, tag: string) {
         spread = true
         continue
       }
-      if (!d.arg.isStatic) continue
-      checkBoundProp(run, p, c, tag, props, given, d.arg.content, literalString(d.exp?.content))
+      const arg = staticArg(d)
+      if (!arg) continue
+      checkBoundProp(run, p, c, tag, props, given, arg, literalString(simpleExp(d.exp)))
       continue
     }
     if (d.name === 'model') {
-      const arg = d.arg?.isStatic === false ? null : (d.arg?.content ?? 'modelValue')
+      const arg = staticArg(d, 'modelValue')
       if (arg === null) continue
       const def = props.get(compareKey(arg))
-      const isModel = c.api.models.some(m => compareKey(m) === compareKey(arg))
-      if (!def || !isModel) {
-        const models = c.api.models
-        push(
-          run,
-          p,
-          def ? 'warning' : 'error',
-          'bad-model',
-          def
-            ? `${tag} prop "${arg}" is not declared as a v-model (model: true); it is a one-way prop.`
-            : `${tag} has no v-model "${arg}"${models.length ? `; its models: ${models.join(', ')}` : '; it has no v-model at all'}.`,
-          models.length ? `Use ${models.map(m => (m === 'modelValue' ? 'v-model' : `v-model:${m}`)).join(' or ')}.` : null,
-          tag
-        )
+      const isModel = models.has(compareKey(arg))
+      if (!def && !isModel) {
+        push(run, p, 'error', 'bad-model', `${tag} has no v-model "${arg}"${models.size ? `; its models: ${[...models.values()].join(', ')}` : '; it has no v-model at all'}.`, models.size ? `Use ${[...models.values()].map(m => (m === 'modelValue' ? 'v-model' : `v-model:${m}`)).join(' or ')}.` : null, tag)
+      } else if (def && !c.api.models.some(m => compareKey(m) === compareKey(arg))) {
+        push(run, p, 'warning', 'bad-model', `${tag} prop "${arg}" is not declared as a v-model (model: true); it is a one-way prop.`, `Use ${[...models.values()].map(m => (m === 'modelValue' ? 'v-model' : `v-model:${m}`)).join(' or ')}.`, tag)
       } else given.add(compareKey(arg))
       continue
     }
     if (d.name === 'on') {
-      if (!d.arg || !d.arg.isStatic) continue
-      const name = d.arg.content
+      const name = staticArg(d)
+      if (!name) continue
       if (events.has(compareKey(name))) continue
       // update:foo dla propu z modelem deklarowanym przez `model: true` też jest zdarzeniem komponentu.
       const upd = /^update:(.+)$/.exec(name)
-      if (upd && c.api.models.some(m => compareKey(m) === compareKey(upd[1]))) continue
+      if (upd && models.has(compareKey(upd[1]!))) continue
       if (NATIVE_EVENTS.has(name)) {
         push(run, p, 'info', 'native-event', `${tag} does not declare "${name}"; it works only as a native DOM listener falling through to the root element.`, null, tag)
         continue
@@ -131,8 +147,8 @@ function checkProps(run: Run, el: ElNode, c: ComponentRecord, tag: string) {
     }
     if (d.name === 'slot') {
       // v-slot na samym komponencie (slot domyślny z propsami).
-      const name = d.arg?.isStatic === false ? null : (d.arg?.content ?? 'default')
-      if (name !== null && !slots.has(name)) pushSlot(run, p, c, tag, name)
+      const name = staticArg(d, 'default')
+      if (name !== null && !hasSlot(c, name)) pushSlot(run, p, c, tag, name)
     }
   }
 
@@ -153,16 +169,16 @@ function checkProps(run: Run, el: ElNode, c: ComponentRecord, tag: string) {
         hasDefaultContent = true
         continue
       }
-      const name = sd.arg?.isStatic === false ? null : (sd.arg?.content ?? 'default')
+      const name = staticArg(sd, 'default')
       if (name === null) continue
       if (name === 'default') hasDefaultContent = true
-      if (!slots.has(name)) pushSlot(run, sd, c, tag, name)
+      if (!hasSlot(c, name)) pushSlot(run, sd, c, tag, name)
     } else if (child.type === 2 ? String((child as { content?: unknown }).content ?? '').trim() !== '' : child.type === 1 || child.type === 5) {
       hasDefaultContent = true
     }
   }
-  if (hasDefaultContent && c.api.slots.length > 0 && !slots.has('default')) {
-    push(run, el, 'warning', 'no-default-slot', `${tag} has no default slot, so its content is ignored. Slots: ${[...slots].join(', ')}.`, null, tag)
+  if (hasDefaultContent && c.api.slots.length > 0 && !hasSlot(c, 'default')) {
+    push(run, el, 'warning', 'no-default-slot', `${tag} has no default slot, so its content is ignored. Slots: ${c.api.slots.map(s => s.name).join(', ')}.`, null, tag)
   } else if (hasDefaultContent && c.api.slots.length === 0 && el.children.some(ch => ch.type === 2 || (isElement(ch) && ch.tagType !== 3))) {
     push(run, el, 'warning', 'no-slots', `${tag} declares no slots, so the content between the tags is ignored.`, null, tag)
   }
@@ -181,9 +197,18 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
 
   const imports = scriptImports(parsed.script)
   const imported = new Map<string, string>()
+  const componentByTag = new Map<string, ComponentRecord>()
+  const map = store.componentMap()
+  for (const imp of imports) {
+    for (const name of imp.names) {
+      const original = imp.originals[name] ?? name
+      const component = map.get(original)
+      if (component) componentByTag.set(name, component)
+    }
+  }
   for (const imp of imports) {
     for (const n of imp.names) imported.set(n, imp.from)
-    if (imp.defaultName && imp.from.startsWith(MAIN_ENTRY)) {
+    if (imp.defaultName && imp.from.startsWith(MAIN_ENTRY) && !/[?#]/.test(imp.from)) {
       run.issues.push({
         severity: 'error',
         code: 'invalid-default-import',
@@ -198,16 +223,15 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
   const nuxtDetected = hasNuxtSignals(code, parsed.script)
   const mode: 'nuxt' | 'vue' = target !== 'auto' ? target : nuxtDetected ? 'nuxt' : 'vue'
 
-  const map = store.componentMap()
   const used = new Set<string>()
   for (const el of walkElements(parsed.nodes)) {
     if (el.tagType !== 1) continue
-    const name = tagToPascal(el.tag)
-    if (!/^M[A-Z]/.test(name)) continue
-    const c = map.get(name)
+    const tag = tagToPascal(el.tag)
+    const c = componentByTag.get(tag) ?? (/^M[A-Z]/.test(tag) ? map.get(tag) : undefined)
     if (!c) {
-      const near = closest(name, map.keys(), 3)
-      const hit = ctx.engine.search(name, { kind: 'component', limit: 3 }).map(h => h.name)
+      if (!/^M[A-Z]/.test(tag)) continue
+      const near = closest(tag, map.keys(), 3)
+      const hit = ctx.engine.search(tag, { kind: 'component', limit: 3 }).map(h => h.name)
       const guess = [...new Set([...near, ...hit])].slice(0, 3)
       const version = store.manifest()?.packages?.[MAIN_ENTRY]
       push(
@@ -215,44 +239,51 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
         el,
         'error',
         'unknown-component',
-        `Unknown component ${name} (not in ${MAIN_ENTRY}${version ? ` ${version}` : ''}).`,
-        guess.length ? `Did you mean: ${guess.join(', ')}?` : `Find it with search({"query":"${name}","kind":"component"}).`,
-        name,
+        `Unknown component ${tag} (not in ${MAIN_ENTRY}${version ? ` ${version}` : ''}).`,
+        guess.length ? `Did you mean: ${guess.join(', ')}?` : `Find it with search({"query":"${tag}","kind":"component"}).`,
+        tag,
       )
       continue
     }
-    used.add(name)
-    run.tagsSeen.set(name, (run.tagsSeen.get(name) ?? 0) + 1)
+    used.add(c.name)
+    run.tagsSeen.set(c.name, (run.tagsSeen.get(c.name) ?? 0) + 1)
     if (c.entry !== MAIN_ENTRY) run.entriesNeeded.add(c.entry)
-    const from = imported.get(name)
-    if (from && from !== c.entry && from.startsWith(MAIN_ENTRY)) {
-      push(run, el, 'error', 'wrong-entry', `${name} is exported from "${c.entry}", not "${from}".`, `import { ${name} } from '${c.entry}'`, name)
+    const from = imported.get(tag) ?? (/^M[A-Z]/.test(tag) ? imported.get(c.name) : undefined)
+    if (from && from !== c.entry) {
+      push(run, el, 'error', 'wrong-entry', `${c.name} is exported from "${c.entry}", not "${from}".`, `import { ${c.name}${tag === c.name ? '' : ` as ${tag}`} } from '${c.entry}'`, tag)
     } else if (!from && mode === 'vue' && parsed.hasScript) {
-      run.missingImports.set(name, c.entry)
-      push(run, el, 'error', 'missing-import', `${name} is used in the template but not imported.`, `import { ${name} } from '${c.entry}'`, name)
+      run.missingImports.set(c.name, c.entry)
+      push(run, el, 'error', 'missing-import', `${tag} is used in the template but ${c.name} is not imported.`, `import { ${c.name}${tag === c.name ? '' : ` as ${tag}`} } from '${c.entry}'`, tag)
     }
-    checkProps(run, el, c, name)
+    checkProps(run, el, c, tag)
   }
 
   // Composables w skrypcie: nazwy Vue vs aliasy Nuxt (useM3*).
-  if (parsed.script) {
+  if (parsed.scriptBlocks.length) {
     const values = store.valueMap()
     const lowerValues = store.valueMapLower()
     const seen = new Set<string>()
-    for (const m of parsed.script.matchAll(/\b(use[A-Z][A-Za-z0-9]*)\s*\(/g)) {
-      const name = m[1]
-      if (seen.has(name) || imported.has(name)) continue
-      seen.add(name)
-      const v = values.get(name)
-      if (v && v.kind === 'composable' && mode === 'vue') {
-        run.issues.push({ severity: 'error', code: 'missing-import', line: 1, column: 1, tag: null, message: `${name}() is used but not imported.`, suggestion: `import { ${name} } from '${v.entry}'` })
-      } else if (!v && mode === 'vue' && /^useM3[A-Z]/.test(name)) {
-        const canon = lowerValues.get(name.toLowerCase())
-        if (canon && canon.kind === 'composable') {
-          run.issues.push({ severity: 'error', code: 'vue-nuxt-composable', line: 1, column: 1, tag: null, message: `${name}() is a Nuxt auto-import alias and is not exported directly for Vue.`, suggestion: `import { ${canon.name} } from '${canon.entry}' and call ${canon.name}()` })
+    for (const block of parsed.scriptBlocks) {
+      for (const m of block.content.matchAll(/\b(use[A-Z][A-Za-z0-9]*)\s*\(/g)) {
+        const name = m[1]!
+        if (seen.has(name) || imported.has(name)) continue
+        seen.add(name)
+        const idx = m.index ?? 0
+        const before = block.content.slice(0, idx)
+        const lines = before.split('\n')
+        const line = block.startLine + lines.length - 1
+        const column = lines.length === 1 ? block.startColumn + idx : (lines[lines.length - 1]?.length ?? 0) + 1
+        const v = values.get(name)
+        if (v && v.kind === 'composable' && mode === 'vue') {
+          run.issues.push({ severity: 'error', code: 'missing-import', line, column, tag: null, message: `${name}() is used but not imported.`, suggestion: `import { ${name} } from '${v.entry}'` })
+        } else if (!v && mode === 'vue' && /^useM3[A-Z]/.test(name)) {
+          const canon = lowerValues.get(name.toLowerCase())
+          if (canon && canon.kind === 'composable') {
+            run.issues.push({ severity: 'error', code: 'vue-nuxt-composable', line, column, tag: null, message: `${name}() is a Nuxt auto-import alias and is not exported directly for Vue.`, suggestion: `import { ${canon.name} } from '${canon.entry}' and call ${canon.name}()` })
+          }
+        } else if (v && v.kind === 'composable' && mode === 'nuxt' && v.nuxt?.name && v.nuxt.name !== name) {
+          run.issues.push({ severity: 'warning', code: 'nuxt-composable-name', line, column, tag: null, message: `In Nuxt the module auto-imports ${name} as ${v.nuxt.name}().`, suggestion: `Use ${v.nuxt.name}() (or import { ${name} } from '${v.entry}').` })
         }
-      } else if (v && v.kind === 'composable' && mode === 'nuxt' && v.nuxt?.name && v.nuxt.name !== name) {
-        run.issues.push({ severity: 'warning', code: 'nuxt-composable-name', line: 1, column: 1, tag: null, message: `In Nuxt the module auto-imports ${name} as ${v.nuxt.name}().`, suggestion: `Use ${v.nuxt.name}() (or import { ${name} } from '${v.entry}').` })
       }
     }
   }
@@ -283,7 +314,7 @@ export default defineTool({
     const r = checkTemplate(args.code, ctx, args.target ?? 'auto')
     const verdict = r.counts.error ? 'errors found' : r.counts.warning ? 'no errors, warnings to review' : 'ok'
     if (format === 'json') {
-      return jsonResult('template-check', { valid: r.counts.error === 0, verdict, mode: r.mode, counts: r.counts, components: r.components, entriesNeeded: r.entriesNeeded, issues: r.issues })
+      return jsonList('template-check', { valid: r.counts.error === 0, verdict, mode: r.mode, counts: r.counts, components: r.components, entriesNeeded: r.entriesNeeded }, 'issues', r.issues, limitOf(args), () => null)
     }
     const modeLabel = !r.hasScript && (args.target ?? 'auto') === 'auto' && r.mode === 'vue'
       ? 'Template fragment (no <script>)'

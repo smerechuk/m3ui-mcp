@@ -40,7 +40,7 @@ A project planner on `MGantt` with `MGanttControls`: drag bars to move or resize
 
 ## Use cases
 
-Low. Packio has no project planning. Mentioned for completeness; if a CSV export were ever wanted it would need an explicit request.
+Project planning, scheduling, and timeline views built with `MGantt` and `MGanttControls`, including critical path calculation and CSV/JSON/MS Project XML import and export helpers.
 
 ## Links
 

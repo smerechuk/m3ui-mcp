@@ -12,30 +12,44 @@ export default defineTool({
     prefix: z.string().optional().describe('Key prefix, e.g. "date", "table", "pagination".'),
     component: z.string().optional().describe('Component name, e.g. "MDataTable": keys it uses.'),
     query: z.string().optional().describe('Substring of the key or of the English text, e.g. "results".'),
+    offset: z.number().int().min(0).optional().describe('Key offset for paging long results (from a previous truncated response).'),
     ...commonShape
   },
   handler(args, { store }) {
     const format = formatOf(args)
+    const max = limitOf(args)
     const file = store.locale()
     const prefix = args.prefix?.trim().toLowerCase()
     const query = args.query ? normalize(args.query) : null
     const component = args.component?.trim().toLowerCase()
-    const keys = file.keys.filter((k) => {
+    const allKeys = file.keys.filter((k) => {
       if (prefix && !k.key.toLowerCase().startsWith(prefix)) return false
       if (component && !(k.usedBy ?? []).some(u => u.toLowerCase() === component)) return false
       if (query && !normalize(k.key).includes(query) && !normalize(k.en ?? '').includes(query)) return false
       return true
     })
+    const offset = Math.min(args.offset ?? 0, allKeys.length)
+    const keys = offset > 0 ? allKeys.slice(offset) : allKeys
     const polishNote
       = 'No Polish preset ships with the library: copy the keys you need into a `Partial<M3Locale>` (missing keys fall back to English).'
     if (format === 'json') {
       return jsonList(
         'locale-keys',
-        { total: file.keys.length, presets: file.presets, note: polishNote },
+        { total: file.keys.length, matched: allKeys.length, offset, presets: file.presets, note: polishNote },
         'keys',
         keys,
-        limitOf(args),
-        shown => ({ tool: 'get_locale_keys', args: { ...(args.prefix ? { prefix: args.prefix } : {}), ...(args.component ? { component: args.component } : {}), ...(args.query ? { query: args.query } : {}), format: 'markdown', maxChars: 30000, shown } })
+        max,
+        shown => ({
+          tool: 'get_locale_keys',
+          args: {
+            ...(args.prefix ? { prefix: args.prefix } : {}),
+            ...(args.component ? { component: args.component } : {}),
+            ...(args.query ? { query: args.query } : {}),
+            offset: offset + shown,
+            format: 'json',
+            maxChars: max,
+          },
+        })
       )
     }
     const filters = [prefix && `prefix=${prefix}`, component && `component=${args.component}`, query && `query=${args.query}`].filter(Boolean).join(', ')

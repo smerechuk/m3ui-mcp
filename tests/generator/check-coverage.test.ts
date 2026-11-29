@@ -1,12 +1,12 @@
-// @ts-nocheck: testy skryptów .mjs (bez deklaracji typów)
+// @ts-nocheck: testy skryptów .ts (without strict type checking)
 // Testy check-coverage: pokrycie, walidacja frontmatteru, nieistniejące propy/zdarzenia/sloty/wartości unii, linki źródłowe, kody wyjścia.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { describe, expect, it, beforeAll, afterAll } from 'vitest'
-import { defaultPaths, TOOL_ROOT } from '../../scripts/build-index.mjs'
-import { runCheck, splitUnion, unionLiterals, anchorsOf } from '../../scripts/check-coverage.mjs'
+import { defaultPaths, TOOL_ROOT } from '../../scripts/build-index.ts'
+import { runCheck, splitUnion, unionLiterals, anchorsOf } from '../../scripts/check-coverage.ts'
 
 const paths = defaultPaths()
 const hasCache = fs.existsSync(path.join(paths.cache, 'm3ui-vue-docs', 'src', 'pages'))
@@ -157,7 +157,7 @@ describe.skipIf(!hasCache)('check-coverage: Material Web (spec)', () => {
 })
 
 describe.skipIf(!hasCache)('check-coverage: wiersz poleceń', () => {
-  const cli = (args) => spawnSync(process.execPath, [path.join(TOOL_ROOT, 'scripts', 'check-coverage.mjs'), ...args], { encoding: 'utf8' })
+  const cli = (args) => spawnSync(process.execPath, [path.join(TOOL_ROOT, 'scripts', 'check-coverage.ts'), ...args], { encoding: 'utf8' })
 
   it('kod 1 i JSON przy błędach, kod 0 bez błędów', () => {
     const bad = cli(['--content', writeContent({ 'components/MButton.md': 'broken' }), '--batch', 'MButton', '--json'])

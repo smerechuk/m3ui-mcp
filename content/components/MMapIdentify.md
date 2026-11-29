@@ -62,7 +62,7 @@ verified:
 ## Behavior
 
 - On map `click`, returns immediately if `!props.enabled` or `activeTool.value` is non-null; otherwise calls `identifyFeatures(map, e.point, model.value)`, updates `lngLat`, sets `open = results.value.length > 0`, and emits `identify(results, lngLat)` (even when empty, so external panels can clear) (source: pkg:src/components/MMapIdentify.vue:45-53; pkg:src/__tests__/MMapLayers.test.ts:253-271).
-- `identifyFeatures()` queries `map.queryRenderedFeatures(point)` restricted to `model.layers` where `l.identify` is truthy and currently present in the map, skips MapLibre internal keys (`coordinates`, `mapCoordinates`, `layerId`, `__layerMetadata`), `exclude` keys, and `hidden` fields, and formats remaining properties with `fieldLabel()` and `formatFieldValue()` (source: pkg:src/composables/mapAdapters.ts:188-208).
+- `identifyFeatures()` queries `map.queryRenderedFeatures(point)` restricted to `model.layers` where `l.identify` is truthy and currently present in the map, skips MapLibre internal keys (coordinates, layer ID, and layer metadata), `exclude` keys, and `hidden` fields, and formats remaining properties with `fieldLabel()` and `formatFieldValue()` (source: pkg:src/composables/mapAdapters.ts:188-208).
 - Cursor feedback: binds `mouseenter` / `mouseleave` on every identifiable layer ID whenever `model` updates, setting `cursor = 'pointer'` only when `enabled && !activeTool.value` (source: pkg:src/components/MMapIdentify.vue:60-87).
 - Setting `enabled` to `false` closes any open popup; `close()` is exposed on the template ref and passed to the default slot scope (source: pkg:src/components/MMapIdentify.vue:55-58; pkg:src/components/MMapIdentify.vue:89; pkg:src/components/MMapIdentify.vue:98).
 

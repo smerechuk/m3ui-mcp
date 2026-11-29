@@ -97,7 +97,7 @@ const flag = computed(() => (props.showFlag === false ? '' : flagEmoji(props.iso
 
 ### Scenario: practical usage
 
-Flags are decoration only; Packio screens for a warehouse should keep the country name (or the code) as text. `MPhoneInput` has a `flags` prop to turn them off (source: pkg:src/components/MPhoneInput.vue:389).
+Flags are decoration only; always keep the country name (or the code) as visible text alongside them, or disable flags when plain text is preferred. `MPhoneInput` has a `flags` prop to turn them off (source: pkg:src/components/MPhoneInput.vue:389).
 
 ## Pitfalls
 

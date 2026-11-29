@@ -2,7 +2,7 @@
 import type { Context } from './tool.ts'
 import { sectionBody, sectionTitle } from './tool.ts'
 import type { Part, ToolResult } from './format.ts'
-import { code, fitParts, jsonResult, sourcesLine, text, truncationFooter } from './format.ts'
+import { code, fitParts, jsonPartsResult, MAX_MAX_CHARS, sourcesLine, text, truncationFooter } from './format.ts'
 import type { Format } from './format.ts'
 import type { ValueRecord } from './types.ts'
 
@@ -64,11 +64,17 @@ export function renderValue(
       body = card.sections?.examples ? sectionBody(card.sections.examples) : null
       if (!body && card.examples?.length) body = card.examples.map((e) => `### ${e.title}\n\n\`\`\`${e.lang}\n${e.code.trimEnd()}\n\`\`\``).join('\n\n')
     } else body = card.sections?.[key] ? sectionBody(card.sections[key] as string) : null
-    if (body) parts.push({ key, markdown: `## ${sectionTitle(key)}\n\n${body}`, json: body })
+    if (body) parts.push({
+      key,
+      markdown: `## ${sectionTitle(key)}\n\n${body}`,
+      json: key === 'examples' ? { markdown: card.sections?.examples ?? null, blocks: card.examples ?? [] } : body,
+      fullJson: key === 'examples' ? undefined : body,
+    })
   }
 
   if (format === 'json') {
     const base = {
+      sections: {},
       name: v.name,
       entry: v.entry,
       kind: v.kind,
@@ -84,16 +90,13 @@ export function renderValue(
       verified: card.verified,
       sources: card.sources,
     }
-    const fit = fitParts(parts, max - JSON.stringify(base).length - 200, (p) => JSON.stringify(p.json).length)
-    const sections: Record<string, unknown> = {}
-    const data: Record<string, unknown> = { ...base }
-    for (const p of fit.included) {
-      if (p.key === 'api') Object.assign(data, p.json as object)
-      else sections[p.key] = p.json
-    }
-    data.sections = sections
-    const omitted = fit.partial ? [fit.partial, ...fit.omitted] : fit.omitted
-    return jsonResult(v.kind, data, omitted.length ? { omitted, next: { tool, args: { name: v.name, sections: omitted, format: 'json' } } } : null)
+    return jsonPartsResult(v.kind, base, parts, max, omitted => ({
+      tool,
+      args: { name: v.name, sections: omitted, format: 'json', maxChars: MAX_MAX_CHARS },
+    }), (data, part) => {
+      if (part.key === 'api') return { ...data, ...part.json as object }
+      return { ...data, sections: { ...data.sections as Record<string, unknown>, [part.key]: part.fullJson ?? part.json } }
+    })
   }
 
   const head = header(v, card)

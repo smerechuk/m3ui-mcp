@@ -93,7 +93,7 @@ import { MKbd } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Advanced: Packio workstation shortcut legend paired with `MHotkeys`
+### Advanced: Workstation shortcut legend paired with `MHotkeys`
 
 ```vue
 <script setup lang="ts">

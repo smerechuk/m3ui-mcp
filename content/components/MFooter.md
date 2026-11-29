@@ -82,7 +82,7 @@ import { MFooter } from '@m3ui-vue/m3ui-vue'
 <template>
   <MFooter bordered>
     <template #bottom>
-      <p class="text-label-medium text-on-surface-variant">© Packio</p>
+      <p class="text-label-medium text-on-surface-variant">© Acme App</p>
     </template>
   </MFooter>
 </template>
@@ -160,13 +160,13 @@ import { MAppLayout, MFooter, MTopAppBar } from '@m3ui-vue/m3ui-vue'
 <template>
   <MFooter surface="container-low">
     <template #bottom>
-      <p class="text-label-medium text-on-surface-variant">Packio WMS</p>
+      <p class="text-label-medium text-on-surface-variant">Acme Portal</p>
     </template>
   </MFooter>
 </template>
 ```
 
-The worker interface on a phone should not carry a footer; keep the screen for the work.
+Compact mobile task views typically omit a footer so the full viewport stays focused on the workflow.
 
 ## Pitfalls
 

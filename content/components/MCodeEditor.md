@@ -142,7 +142,7 @@ import { ref } from 'vue'
 import { MButton } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 
-const labelZpl = ref('^XA\n^FO50,50^ADN,36,20^FDPackio WMS^FS\n^XZ')
+const labelZpl = ref('^XA\n^FO50,50^ADN,36,20^FDWarehouse App^FS\n^XZ')
 
 function downloadSnippet() {
   const blob = new Blob([labelZpl.value], { type: 'text/plain' })

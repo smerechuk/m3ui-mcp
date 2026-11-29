@@ -139,9 +139,9 @@ const ripple = computed(() => ({ disabled: props.busy, color: props.tone }))
 </template>
 ```
 
-### Scenario: row of the picking list (phone)
+### Scenario: tappable item row (mobile)
 
-Packio guideline (see the `interaction-states` foundation): ripples on tappable rows and buttons only; a scan confirmation is an immediate colour or icon change, not a ripple.
+Use ripples on tappable rows and buttons only; immediate status confirmations (such as scan or selection feedback) should use an instant colour or icon change rather than a ripple (see the `interaction-states` foundation).
 
 ```vue
 <script setup lang="ts">

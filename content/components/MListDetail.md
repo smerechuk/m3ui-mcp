@@ -35,7 +35,7 @@ M3's list-detail layout: a list of items and the details of the selected one. Fr
 
 ### When to use
 
-- The order list and order details in the manager's `/admin`, and an order list with a detail view on a worker's tablet: one component for the phone (one pane) and the wide window (two panes).
+- Master-detail views such as an order list with order details across desktop dashboards and tablet screens: one component for compact screens (one pane) and wider viewports (two panes).
 - Inbox, contacts, files: any master-detail where the detail is a destination on a phone.
 - Inside a column, a dialog or a card: it measures itself, not the window (source: pkg:src/components/MListDetail.vue:38-40).
 
@@ -210,7 +210,18 @@ function pick(name: string) {
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-const { orders } = useWarehouseData()
+interface Order {
+  id: string
+  number: string
+  status: string
+  customer: string
+  items: number
+}
+
+const orders = ref<Order[]>([
+  { id: '1', number: 'ORD-4821', status: 'Pending', customer: 'Acme Corp', items: 4 },
+  { id: '2', number: 'ORD-4822', status: 'Packed', customer: 'Northwind', items: 2 },
+])
 const showDetail = ref(false)
 const selectedId = ref<string | null>(null)
 
@@ -230,19 +241,27 @@ function open(id: string) {
           v-for="o in orders"
           :key="o.id"
           :title="o.number"
+          :subtitle="o.status"
           :active="twoPane && o.id === selectedId"
           @click="open(o.id)"
         />
       </MList>
     </template>
     <template #detail="{ twoPane, back }">
-      <OrderDetail v-if="selected" :order="selected" :show-back="!twoPane" @back="back" />
+      <div v-if="selected" class="flex flex-col gap-3 p-4">
+        <MButton v-if="!twoPane" variant="text" icon="arrow_back" class="self-start" @click="back">
+          Back
+        </MButton>
+        <h2 class="text-title-large text-on-surface">{{ selected.number }}</h2>
+        <p class="text-body-medium text-on-surface-variant">
+          {{ selected.customer }} · {{ selected.status }} · {{ selected.items }} items
+        </p>
+      </div>
+      <p v-else class="p-4 text-body-medium text-on-surface-variant">Select an order from the list.</p>
     </template>
   </MListDetail>
 </template>
 ```
-
-`useWarehouseData`, its fields and `OrderDetail` are Packio's own and appear here only to show the structure; Packio statuses and names from Base are shown verbatim.
 
 ## Pitfalls
 

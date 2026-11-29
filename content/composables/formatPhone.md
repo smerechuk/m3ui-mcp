@@ -109,7 +109,7 @@ const href = computed(() => {
 
 ### Scenario: practical usage
 
-Show the company's contact number in the settings screen with `formatPhone` and store E.164. Customer phone numbers from Base are not shown (project rule on personal data).
+Display a formatted contact number in UI screens with `formatPhone` while storing the canonical E.164 value in state or the backend.
 
 ## Pitfalls
 

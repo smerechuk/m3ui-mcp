@@ -99,7 +99,7 @@ import { MQRCode } from '@m3ui-vue/m3ui-vue/qrcode'
 <template>
   <div class="inline-block rounded-lg border border-outline-variant p-2">
     <MQRCode
-      value="https://packio.example/order/4821"
+      value="https://example.com/order/4821"
       :size="180"
       :margin="4"
       error-correction-level="H"
@@ -118,7 +118,7 @@ import { ref } from 'vue'
 import { MSegmentedButton, MTextField } from '@m3ui-vue/m3ui-vue'
 import { MQRCode } from '@m3ui-vue/m3ui-vue/qrcode'
 
-const payload = ref('https://packio.example/pick/CART-09')
+const payload = ref('https://example.com/pick/CART-09')
 const level = ref<'L' | 'M' | 'Q' | 'H'>('M')
 const levels = [
   { value: 'L', label: 'L' },

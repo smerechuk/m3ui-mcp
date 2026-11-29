@@ -110,7 +110,7 @@ const signatures = [
     <MCertificate
       ref="certRef"
       recipient="Marek Wiśniewski"
-      issuer="Packio Logistics"
+      issuer="Warehouse App"
       title="Certyfikat operatora"
       presented-to="Zaświadcza się, że"
       description="ukończył szkolenie obsługi wózka wysokiego składowania (24 godziny)"
@@ -125,7 +125,7 @@ const signatures = [
 </template>
 ```
 
-### Advanced: Packio portrait certificate with MQRCode in #default (Nuxt)
+### Advanced: portrait certificate with MQRCode in #default (Nuxt)
 
 ```vue
 <!-- nuxt -->
@@ -140,7 +140,7 @@ const props = defineProps<{
 <template>
   <MCertificate
     :recipient="props.operatorName"
-    issuer="Packio WMS Academy"
+    issuer="App Academy"
     title="Certyfikat jakości pakowania"
     presented-to="Niniejszym potwierdzamy, że"
     description="uzyskał wynik 99.8% bezbłędnych wysyłek w kwartale Q4 2026"

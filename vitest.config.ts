@@ -4,5 +4,12 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     testTimeout: 20000,
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.ts'],
+      exclude: ['src/server.ts'],
+      reporter: ['text', 'lcov'],
+      reportsDirectory: 'coverage',
+    },
   },
 })

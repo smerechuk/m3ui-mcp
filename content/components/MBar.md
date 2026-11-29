@@ -29,7 +29,7 @@ A draggable title bar for frameless Electron windows (`frame: false`). It only d
 
 ### When not to use
 
-- A web app or PWA, such as the Packio warehouse and admin screens: the browser provides the window, so use `MTopAppBar` or `MAppBar` for the screen header.
+- A web app or PWA running in a browser: the browser provides the window, so use `MTopAppBar` or `MAppBar` for the screen header.
 - A draggable, resizable window inside the page (a desktop-style panel): `MWindow`.
 - It is not an M3 component; there is no Material 3 spec page for it (the bar styling uses the `surface-container` role, source: pkg:src/components/MBar.vue:83).
 
@@ -83,7 +83,7 @@ function send(action: 'minimize' | 'maximize' | 'close') {
 </script>
 
 <template>
-  <MBar title="Packio" icon="inventory_2" @minimize="send('minimize')" @maximize="send('maximize')" @close="send('close')" />
+  <MBar title="Warehouse App" icon="inventory_2" @minimize="send('minimize')" @maximize="send('maximize')" @close="send('close')" />
 </template>
 ```
 

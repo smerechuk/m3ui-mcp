@@ -158,7 +158,7 @@ function archiveCard(id: string | number) {
 </template>
 ```
 
-### Advanced: Packio packing station board with header/footer slots in Nuxt
+### Advanced: Packing station board with header/footer slots in Nuxt
 
 ```vue
 <!-- nuxt -->

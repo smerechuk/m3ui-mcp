@@ -32,7 +32,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 ### When not to use
 
 - Anything above the fold or the main content of a work screen: the element is hidden at mount and shown only after the observer fires, so it flashes (inferred from source: pkg:src/composables/useScrollReveal.ts:107-112; pkg:src/directives/vReveal.ts:55-56).
-- Warehouse and admin work screens where speed matters more than motion (Packio guideline, see the `motion` foundation).
+- High-frequency operational and admin work screens where immediate visibility matters more than entrance motion (see the `motion` foundation).
 - Elements whose `opacity` or `transform` you animate yourself (see Pitfalls).
 
 ### Value

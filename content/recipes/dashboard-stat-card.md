@@ -21,7 +21,7 @@ verified:
 
 ## When
 
-Use it on the manager overview (`/admin`) or shift summary screens to surface a small set of actionable KPIs (open orders, picked lines today, error rate, throughput) with trend direction, optional loading skeleton, and a compact sparkline in `#footer` (source: pkg:src/components/MStatCard.vue:11-69).
+Use it on an admin overview (`/admin`) or summary screen to surface a small set of actionable KPIs (open items, daily volume, error rate, throughput) with trend direction, optional loading skeleton, and a compact sparkline in `#footer` (source: pkg:src/components/MStatCard.vue:11-69).
 
 Do not pack full records, multi-column comparisons, or inline edit controls into stat cards: move dense tabular data to `data-table` and interactive charts to `MChart`.
 
@@ -37,7 +37,7 @@ Group KPIs in an adaptive column grid matched to window size classes so cards ne
 
 ## Code
 
-### Packio shift KPI grid with loading state and sparklines (Nuxt)
+### Scenario: KPI grid with loading state and sparklines (Nuxt)
 
 ```vue
 <!-- nuxt -->
@@ -93,7 +93,7 @@ Stack stat cards in a single column (`:cols="1"`) or at most 2 compact cards sid
 
 ## Wide window
 
-Lay out 3 to 4 KPI cards in one row (`:lg="4"`) above the main table or chart section so managers scan totals at a glance without scrolling.
+Lay out 3 to 4 KPI cards in one row (`:lg="4"`) above the main table or chart section so users can scan totals at a glance without scrolling.
 
 ## Pitfalls
 

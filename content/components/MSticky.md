@@ -110,7 +110,7 @@ const props = defineProps<{
 </template>
 ```
 
-### Advanced: Packio wave picking zone headers inside scrollable queue
+### Advanced: wave picking zone headers inside scrollable queue
 
 ```vue
 <!-- nuxt -->

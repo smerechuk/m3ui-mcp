@@ -56,7 +56,7 @@ verified:
 
 ## Behavior
 
-- On mount, registers a callback with `flow.registerHandle` that reads `el.getBoundingClientRect()` relative to the node element and divides by current zoom to compute flow coordinates; unregisters on unmount (source: pkg:src/components/MFlowHandle.vue:40-45; pkg:src/components/MFlow.vue:554-561).
+- On mount, registers a callback (`FlowHandleBounds`) with `flow.registerHandle` that reads `el.getBoundingClientRect()` relative to the node element and divides by current zoom to compute flow coordinates; unregisters on unmount (source: pkg:src/components/MFlowHandle.vue:40-45; pkg:src/components/MFlow.vue:554-561).
 - Dragging from a connectable handle starts a connection gesture; dragging from a `target` handle that already has a reconnectable incoming edge pulls that edge off to reconnect or disconnect it (source: pkg:src/components/MFlow.vue:1190-1208).
 - Tapping a handle without dragging selects its node and emits `node-click` instead of starting a connection (source: pkg:src/components/MFlow.vue:2049-2056; pkg:src/__tests__/MFlow.test.ts:481-493).
 - While dragging a connection, the candidate target handle highlights in `primary` when `isValidConnection` accepts it or `error` when rejected (source: pkg:src/components/MFlowHandle.vue:30; pkg:src/components/MFlowHandle.vue:54).
@@ -155,7 +155,7 @@ function onlySingleOutgoing(c: FlowConnection) {
 </template>
 ```
 
-### Advanced: Packio junction hub with auto-positioned handles in Nuxt
+### Advanced: Junction hub with auto-positioned handles in Nuxt
 
 ```vue
 <!-- nuxt -->

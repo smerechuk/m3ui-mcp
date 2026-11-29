@@ -13,10 +13,10 @@ Wszystkie tabele API (`props`, `events`, `slots`, `exposed`, `types`, `tokens`, 
 npm ci
 ```
 
-Opcjonalnie (do odtworzenia `.cache/` dla `get_demo_source` i `check-coverage.mjs`; katalog `.cache/` nie jest śledzony w gicie):
+Opcjonalnie (do odtworzenia `.cache/` dla `get_demo_source` i `check-coverage.ts`; katalog `.cache/` nie jest śledzony w gicie):
 
 ```bash
-node scripts/fetch-sources.mjs --skip-issues
+node scripts/fetch-sources.ts --skip-issues
 ```
 
 Jeśli `data/` jest puste lub nieaktualne:
@@ -31,7 +31,8 @@ Serwer działa offline na plikach `data/*.json` (poza `get_demo_source`, które 
 
 - **Claude Code (globalnie dla użytkownika albo z poziomu wybranego projektu):**
   ```bash
-  claude mcp add m3ui -- node /Users/smerechuk/Antigravity/m3ui-mcp/src/server.ts
+  # uruchom z katalogu repozytorium m3ui-mcp:
+  claude mcp add m3ui -- node "$(pwd)/src/server.ts"
   ```
 - **Ręczny wpis `.mcp.json` w katalogu projektu aplikacji:**
   ```json
@@ -39,7 +40,7 @@ Serwer działa offline na plikach `data/*.json` (poza `get_demo_source`, które 
     "mcpServers": {
       "m3ui": {
         "command": "node",
-        "args": ["/Users/smerechuk/Antigravity/m3ui-mcp/src/server.ts"]
+        "args": ["/bezwzgledna/sciezka/do/m3ui-mcp/src/server.ts"]
       }
     }
   }
@@ -93,19 +94,19 @@ printf '%s\n' \
 1. Podbij wersję `@m3ui-vue/m3ui-vue` lub `@m3ui-vue/nuxt` w `package.json` (`npm install ...`).
 2. Pobierz nowe źródła P2 i zaktualizuj `SOURCES.lock.json`:
    ```bash
-   node scripts/fetch-sources.mjs --update
+   node scripts/fetch-sources.ts --update
    ```
    *(Uwaga: zmiana SHA dla `m3ui-vue-docs` wymaga aktualizacji odnośników `docs@<sha7>:` w kartach, jeśli repozytorium docs poszło do przodu.)*
 3. Sprawdź różnice API między `data/` a nowym `dist/api.json`:
    ```bash
-   node scripts/diff-api.mjs
+   node scripts/diff-api.ts
    ```
 4. Przejrzyj i zaktualizuj wskazane karty w `content/`.
 5. Przebuduj indeks, sprawdź pokrycie, przykłady i testy:
    ```bash
    npm run build-index
    npm run check-coverage
-   node scripts/check-examples.mjs
+   node scripts/check-examples.ts
    npm run typecheck
    npm test
    ```

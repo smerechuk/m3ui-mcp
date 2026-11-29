@@ -146,7 +146,7 @@ function onSelect(item: CommandItem) {
 </template>
 ```
 
-### Advanced: Packio manager quick switcher with custom hotkey in Nuxt
+### Advanced: quick switcher with custom hotkey in Nuxt
 
 ```vue
 <!-- nuxt -->

@@ -43,7 +43,7 @@ describe('serwer MCP przez InMemoryTransport', async () => {
     expect(all.resources.some(r => r.uri === 'm3ui://component/MButton')).toBe(true)
     expect(all.resources.some(r => r.uri === 'm3ui://guideline/color')).toBe(true)
     const c = await client.readResource({ uri: 'm3ui://component/MButton' })
-    expect(c.contents[0].mimeType).toBe('text/markdown')
+    expect(c.contents[0]!.mimeType).toBe('text/markdown')
     expect(String((c.contents[0] as { text: string }).text)).toContain('# MButton')
     const g = await client.readResource({ uri: 'm3ui://guideline/color' })
     expect(String((g.contents[0] as { text: string }).text).toLowerCase()).toContain('color')
@@ -56,10 +56,10 @@ describe('serwer MCP przez InMemoryTransport', async () => {
     const list = await client.listPrompts()
     expect(list.prompts.map(p => p.name)).toContain('m3ui_build_screen')
     const p = await client.getPrompt({ name: 'm3ui_build_screen', arguments: { description: 'ekran skanowania towaru', device: 'phone' } })
-    const body = (p.messages[0].content as { text: string }).text
+    const body = (p.messages[0]!.content as { text: string }).text
     for (const must of ['ekran skanowania towaru', 'get_guideline', 'get_recipe', 'get_component', 'check_template', '48dp']) expect(body).toContain(must)
     const tablet = await client.getPrompt({ name: 'm3ui_build_screen', arguments: { description: 'lista', device: 'tablet' } })
-    expect((tablet.messages[0].content as { text: string }).text).toContain('Navigation rail')
+    expect((tablet.messages[0]!.content as { text: string }).text).toContain('Navigation rail')
   })
 })
 

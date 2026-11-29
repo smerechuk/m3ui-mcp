@@ -102,7 +102,7 @@ import { MStack, MButton, MCard } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Advanced: Packio summary bar with dividers and explicit item padding
+### Advanced: summary bar with dividers and explicit item padding
 
 ```vue
 <script setup lang="ts">

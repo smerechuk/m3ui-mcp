@@ -56,7 +56,7 @@ verified:
 
 ## Behavior
 
-- When `modelValue` is `true`, binds `mousemove` and `mouseleave` on every layer ID in `hoverLayers`; when `modelValue` switches to `false`, unbinds all listeners and closes the popup (source: pkg:src/components/MMapHover.vue:62-80; pkg:src/__tests__/MMapLayers.test.ts:289-300).
+- When `modelValue` is `true`, binds `mousemove` and `mouseleave` on every layer ID with hover fields configured; when `modelValue` switches to `false`, unbinds all listeners and closes the popup (source: pkg:src/components/MMapHover.vue:62-80; pkg:src/__tests__/MMapLayers.test.ts:289-300).
 - On `mousemove`, inspects `e.features?.[0]`, formats each configured hover field via `fieldLabel()` and `formatFieldValue()`, omits fields that format to an empty string, moves `lngLat` to the pointer coordinate, and opens the popup (source: pkg:src/components/MMapHover.vue:44-57).
 - `pointer-events: none` rule (`.maplibregl-popup:has(.m3-map-hover)`) ensures the popup itself never intercepts mouse events and causes flicker while moving across a feature (source: pkg:src/components/MMapHover.vue:127-130).
 - Cleans up all `mousemove` and `mouseleave` listeners on `onBeforeUnmount` (source: pkg:src/components/MMapHover.vue:81-86).

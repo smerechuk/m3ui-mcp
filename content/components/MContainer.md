@@ -100,7 +100,7 @@ import { MBox, MContainer, MText } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Advanced: Packio desktop settings wrapper without outer padding on phone
+### Advanced: responsive settings wrapper without outer padding on phone
 
 ```vue
 <!-- nuxt -->

@@ -29,7 +29,7 @@ The feature-rich table: everything `MTable` does (sort, search, paging, checkbox
 
 ### When to use
 
-- A manager-side list on a wide screen with several columns, selectable rows and a detail area per row (`#row-expand`) (source: pkg:src/components/MDataTable.vue:9; pkg:src/components/MDataTable.vue:558-568).
+- A wide-screen list or admin table with several columns, selectable rows and a detail area per row (`#row-expand`) (source: pkg:src/components/MDataTable.vue:9; pkg:src/components/MDataTable.vue:558-568).
 - Users should hide columns or drag column widths (`columnToggle`, per-column `resizable`) (source: pkg:src/components/MDataTable.vue:83-84; pkg:src/components/MDataTable.vue:474-478).
 - Data paged on a server: `serverSide` with `total` and the `fetch` event (source: pkg:src/components/MDataTable.vue:87-92; pkg:src/components/MDataTable.vue:237-262).
 
@@ -217,14 +217,14 @@ async function onFetch(params: Fetch) {
 </template>
 ```
 
-### Scenario: manager's table with selection and bulk bar in the toolbar
+### Scenario: table with selection and bulk bar in the toolbar
 
 ```vue
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { MDataTable, MButton } from '@m3ui-vue/m3ui-vue'
 
-// Wiersze to widok z własnych danych (np. z useWarehouseData) zmapowany na te klucze.
+// Wiersze zmapowane na klucze kolumn z danych aplikacji.
 const props = defineProps<{ rows: { id: string; number: string; status: string; basket: string }[] }>()
 const emit = defineEmits<{ open: [id: string]; bulk: [ids: string[]] }>()
 
@@ -252,7 +252,7 @@ const ids = computed(() => selected.value.map(row => row.id))
       <MButton v-if="ids.length" variant="tonal" @click="emit('bulk', ids)">Przekaż do pakowania</MButton>
     </template>
     <template #cell-status="{ value }">
-      <!-- Nazwa statusu dokładnie jak w Base; przy braku miejsca wielokropek i pełna nazwa w podpowiedzi. -->
+      <!-- Pełna nazwa statusu w podpowiedzi; przy braku miejsca wielokropek. -->
       <span class="block max-w-64 truncate" :title="String(value)">{{ value }}</span>
     </template>
   </MDataTable>
