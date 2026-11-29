@@ -2,6 +2,140 @@
  "schemaVersion": 1,
  "items": [
   {
+   "name": "FILTER_OPERATORS",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "constant",
+   "signature": "FILTER_OPERATORS: Record<FilterFieldType, FilterOperator[]>",
+   "description": "The operators each type offers, in order (the first is the default for a new rule).",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createFilter",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MFilterBuilder",
+    "MForm"
+   ],
+   "keywords": [
+    "filter",
+    "filter builder",
+    "createFilter",
+    "createRule",
+    "filterRows",
+    "matchesFilter",
+    "countRules",
+    "operatorsFor",
+    "FILTER_OPERATORS",
+    "filtr",
+    "budowniczy filtrów",
+    "filtrowanie wierszy"
+   ],
+   "sections": {
+    "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.\n- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.\n- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).\n- `countRules(filter)` — number of filled-in rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).\n- `fieldMissing(fields, fieldName)` — checks for a missing required field.\n- `isValueField(field)` — narrows a `FormField` to a value-carrying field.\n- `emptyValue(field)` — returns the empty value for a form field type.\n- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "FormulaError",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "constant",
+   "signature": "FormulaError: typeof FormulaError",
+   "description": "A formula error, shown in the cell as its code (`#DIV/0!`, `#REF!`…)",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createSheetEvaluator",
+   "ssr": "ok",
+   "since": "1.8.0",
+   "related": [
+    "MSpreadsheet"
+   ],
+   "keywords": [
+    "spreadsheet",
+    "formula",
+    "evaluateFormula",
+    "cellName",
+    "columnName",
+    "formatNumber",
+    "shiftFormula",
+    "FormulaError",
+    "arkusz",
+    "formuła",
+    "komórka",
+    "obliczenia",
+    "tabela"
+   ],
+   "sections": {
+    "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class thrown when a formula cannot be evaluated; instances have an `error` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
    "name": "SEED_PALETTE",
    "entry": "@m3ui-vue/m3ui-vue",
    "kind": "constant",
@@ -684,6 +818,335 @@
    "curated": true
   },
   {
+   "name": "cellName",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "cellName(row: number, col: number): string",
+   "description": "`{ row: 0, col: 0 } → A1`",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createSheetEvaluator",
+   "ssr": "ok",
+   "since": "1.8.0",
+   "related": [
+    "MSpreadsheet"
+   ],
+   "keywords": [
+    "spreadsheet",
+    "formula",
+    "evaluateFormula",
+    "cellName",
+    "columnName",
+    "formatNumber",
+    "shiftFormula",
+    "FormulaError",
+    "arkusz",
+    "formuła",
+    "komórka",
+    "obliczenia",
+    "tabela"
+   ],
+   "sections": {
+    "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class thrown when a formula cannot be evaluated; instances have an `error` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "clampItem",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "clampItem(item: DashboardItem, columns: number): DashboardItem",
+   "description": "Keeps an item inside the columns and its size limits.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "moveItem",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MDashboardGrid"
+   ],
+   "keywords": [
+    "dashboard grid",
+    "moveItem",
+    "compactLayout",
+    "normalizeLayout",
+    "layoutRows",
+    "clampItem",
+    "widget layout",
+    "drag and drop",
+    "układ widgetów",
+    "siatka pulpitu"
+   ],
+   "sections": {
+    "summary": "Layout utilities exported from `MDashboardGrid` for programmatic manipulation of grid layouts.\n\n- `moveItem(layout, item, x, y, cols)` — moves an item to a new position, pushing others aside.\n- `compactLayout(layout, cols)` — floats all items upward to remove gaps.\n- `normalizeLayout(layout, cols)` — clamps and de-overlaps items into a valid state; use to validate a layout from storage.\n- `layoutRows(layout)` — returns the number of rows the layout occupies.\n- `clampItem(item, cols)` — clamps a single item's position and size to stay within the column count.\n\nThe `v-model` of `MDashboardGrid` is a `GridItem[]` array; these functions return a new array (immutable updates).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { compactLayout, normalizeLayout, layoutRows } from '@m3ui-vue/m3ui-vue'\n\n// Restore from localStorage and normalize:\nconst saved = JSON.parse(localStorage.getItem('layout') ?? '[]')\nconst layout = ref(normalizeLayout(saved, 12))\n\n// After adding a new widget:\nfunction addWidget(id: string) {\n  layout.value = compactLayout([\n    ...layout.value,\n    { id, x: 0, y: Infinity, w: 4, h: 3 }\n  ], 12)\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { compactLayout, normalizeLayout, layoutRows } from '@m3ui-vue/m3ui-vue'\n\n// Restore from localStorage and normalize:\nconst saved = JSON.parse(localStorage.getItem('layout') ?? '[]')\nconst layout = ref(normalizeLayout(saved, 12))\n\n// After adding a new widget:\nfunction addWidget(id: string) {\n  layout.value = compactLayout([\n    ...layout.value,\n    { id, x: 0, y: Infinity, w: 4, h: 3 }\n  ], 12)\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "columnIndex",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "columnIndex(name: string): number",
+   "description": "`A → 0`, `AA → 26`",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createSheetEvaluator",
+   "ssr": "ok",
+   "since": "1.8.0",
+   "related": [
+    "MSpreadsheet"
+   ],
+   "keywords": [
+    "spreadsheet",
+    "formula",
+    "evaluateFormula",
+    "cellName",
+    "columnName",
+    "formatNumber",
+    "shiftFormula",
+    "FormulaError",
+    "arkusz",
+    "formuła",
+    "komórka",
+    "obliczenia",
+    "tabela"
+   ],
+   "sections": {
+    "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class thrown when a formula cannot be evaluated; instances have an `error` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "columnName",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "columnName(index: number): string",
+   "description": "`0 → A`, `25 → Z`, `26 → AA`",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createSheetEvaluator",
+   "ssr": "ok",
+   "since": "1.8.0",
+   "related": [
+    "MSpreadsheet"
+   ],
+   "keywords": [
+    "spreadsheet",
+    "formula",
+    "evaluateFormula",
+    "cellName",
+    "columnName",
+    "formatNumber",
+    "shiftFormula",
+    "FormulaError",
+    "arkusz",
+    "formuła",
+    "komórka",
+    "obliczenia",
+    "tabela"
+   ],
+   "sections": {
+    "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class thrown when a formula cannot be evaluated; instances have an `error` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "compactLayout",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "compactLayout(layout: DashboardItem[]): DashboardItem[]",
+   "description": "Floats every movable item up as far as it goes, top to bottom (static ones stay).",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "moveItem",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MDashboardGrid"
+   ],
+   "keywords": [
+    "dashboard grid",
+    "moveItem",
+    "compactLayout",
+    "normalizeLayout",
+    "layoutRows",
+    "clampItem",
+    "widget layout",
+    "drag and drop",
+    "układ widgetów",
+    "siatka pulpitu"
+   ],
+   "sections": {
+    "summary": "Layout utilities exported from `MDashboardGrid` for programmatic manipulation of grid layouts.\n\n- `moveItem(layout, item, x, y, cols)` — moves an item to a new position, pushing others aside.\n- `compactLayout(layout, cols)` — floats all items upward to remove gaps.\n- `normalizeLayout(layout, cols)` — clamps and de-overlaps items into a valid state; use to validate a layout from storage.\n- `layoutRows(layout)` — returns the number of rows the layout occupies.\n- `clampItem(item, cols)` — clamps a single item's position and size to stay within the column count.\n\nThe `v-model` of `MDashboardGrid` is a `GridItem[]` array; these functions return a new array (immutable updates).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { compactLayout, normalizeLayout, layoutRows } from '@m3ui-vue/m3ui-vue'\n\n// Restore from localStorage and normalize:\nconst saved = JSON.parse(localStorage.getItem('layout') ?? '[]')\nconst layout = ref(normalizeLayout(saved, 12))\n\n// After adding a new widget:\nfunction addWidget(id: string) {\n  layout.value = compactLayout([\n    ...layout.value,\n    { id, x: 0, y: Infinity, w: 4, h: 3 }\n  ], 12)\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { compactLayout, normalizeLayout, layoutRows } from '@m3ui-vue/m3ui-vue'\n\n// Restore from localStorage and normalize:\nconst saved = JSON.parse(localStorage.getItem('layout') ?? '[]')\nconst layout = ref(normalizeLayout(saved, 12))\n\n// After adding a new widget:\nfunction addWidget(id: string) {\n  layout.value = compactLayout([\n    ...layout.value,\n    { id, x: 0, y: Infinity, w: 4, h: 3 }\n  ], 12)\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
    "name": "constrain",
    "entry": "@m3ui-vue/m3ui-vue/draw",
    "kind": "function",
@@ -796,6 +1259,207 @@
     "by": "v07-draw",
     "at": "2026-11-28",
     "method": "test-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "countRules",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "countRules(filter: FilterGroup | null | undefined): number",
+   "description": "How many complete rules the filter has (for a \"Filters (3)\" button).",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createFilter",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MFilterBuilder",
+    "MForm"
+   ],
+   "keywords": [
+    "filter",
+    "filter builder",
+    "createFilter",
+    "createRule",
+    "filterRows",
+    "matchesFilter",
+    "countRules",
+    "operatorsFor",
+    "FILTER_OPERATORS",
+    "filtr",
+    "budowniczy filtrów",
+    "filtrowanie wierszy"
+   ],
+   "sections": {
+    "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.\n- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.\n- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).\n- `countRules(filter)` — number of filled-in rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).\n- `fieldMissing(fields, fieldName)` — checks for a missing required field.\n- `isValueField(field)` — narrows a `FormField` to a value-carrying field.\n- `emptyValue(field)` — returns the empty value for a form field type.\n- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "createFilter",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "createFilter(rules: Omit<FilterRule, 'id'>[] = [], combinator: 'and' | 'or' = 'and'): FilterGroup",
+   "description": "An empty filter (a group matching every row), or one with these rules.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createFilter",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MFilterBuilder",
+    "MForm"
+   ],
+   "keywords": [
+    "filter",
+    "filter builder",
+    "createFilter",
+    "createRule",
+    "filterRows",
+    "matchesFilter",
+    "countRules",
+    "operatorsFor",
+    "FILTER_OPERATORS",
+    "filtr",
+    "budowniczy filtrów",
+    "filtrowanie wierszy"
+   ],
+   "sections": {
+    "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.\n- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.\n- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).\n- `countRules(filter)` — number of filled-in rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).\n- `fieldMissing(fields, fieldName)` — checks for a missing required field.\n- `isValueField(field)` — narrows a `FormField` to a value-carrying field.\n- `emptyValue(field)` — returns the empty value for a form field type.\n- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "createGroup",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "createGroup(combinator: 'and' | 'or' = 'and'): FilterGroup",
+   "description": "A new nested group.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createFilter",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MFilterBuilder",
+    "MForm"
+   ],
+   "keywords": [
+    "filter",
+    "filter builder",
+    "createFilter",
+    "createRule",
+    "filterRows",
+    "matchesFilter",
+    "countRules",
+    "operatorsFor",
+    "FILTER_OPERATORS",
+    "filtr",
+    "budowniczy filtrów",
+    "filtrowanie wierszy"
+   ],
+   "sections": {
+    "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.\n- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.\n- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).\n- `countRules(filter)` — number of filled-in rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).\n- `fieldMissing(fields, fieldName)` — checks for a missing required field.\n- `isValueField(field)` — narrows a `FormField` to a value-carrying field.\n- `emptyValue(field)` — returns the empty value for a form field type.\n- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
    },
    "curated": true
   },
@@ -942,6 +1606,140 @@
     "by": "v01-theme-color-adaptive",
     "at": "2026-11-26",
     "method": "test-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "createRule",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "createRule(field: FilterField): FilterRule",
+   "description": "A new rule on a field, with its type's first operator.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createFilter",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MFilterBuilder",
+    "MForm"
+   ],
+   "keywords": [
+    "filter",
+    "filter builder",
+    "createFilter",
+    "createRule",
+    "filterRows",
+    "matchesFilter",
+    "countRules",
+    "operatorsFor",
+    "FILTER_OPERATORS",
+    "filtr",
+    "budowniczy filtrów",
+    "filtrowanie wierszy"
+   ],
+   "sections": {
+    "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.\n- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.\n- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).\n- `countRules(filter)` — number of filled-in rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).\n- `fieldMissing(fields, fieldName)` — checks for a missing required field.\n- `isValueField(field)` — narrows a `FormField` to a value-carrying field.\n- `emptyValue(field)` — returns the empty value for a form field type.\n- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "createSheetEvaluator",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "createSheetEvaluator(cells: SpreadsheetCell[][], options: { functions?: Record<string, SpreadsheetFunction>; rows?: number; cols?: number } = {}): {\n  value: (row: number, col: number) => SpreadsheetValue\n}",
+   "description": "Evaluates a whole sheet lazily: `value(row, col)` works a cell out the first time it's asked for (and whatever it reads), then remembers it. Circular references come out as `#CIRC!`. Make a new one when the cells change.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createSheetEvaluator",
+   "ssr": "ok",
+   "since": "1.8.0",
+   "related": [
+    "MSpreadsheet"
+   ],
+   "keywords": [
+    "spreadsheet",
+    "formula",
+    "evaluateFormula",
+    "cellName",
+    "columnName",
+    "formatNumber",
+    "shiftFormula",
+    "FormulaError",
+    "arkusz",
+    "formuła",
+    "komórka",
+    "obliczenia",
+    "tabela"
+   ],
+   "sections": {
+    "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class thrown when a formula cannot be evaluated; instances have an `error` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
    },
    "curated": true
   },
@@ -1346,6 +2144,70 @@
    "curated": true
   },
   {
+   "name": "describeCron",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "describeCron(expression: string, t: CronStrings): string | null",
+   "description": "A sentence for the expression in the locale's language (\"At 09:00, Monday to Friday\"), or null when invalid.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "parseCron",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MCronField"
+   ],
+   "keywords": [
+    "cron",
+    "parseCron",
+    "isValidCron",
+    "describeCron",
+    "nextCronRuns",
+    "cron expression",
+    "schedule",
+    "harmonogram",
+    "wyrażenie cron",
+    "następne uruchomienia"
+   ],
+   "sections": {
+    "summary": "Cron expression utilities exported from `MCronField`.\n\n- `parseCron(expression)` — parses a cron string into `{ minute, hour, dayOfMonth, month, dayOfWeek }` with expanded values; throws on invalid input.\n- `isValidCron(expression)` — returns `true` when the expression is valid (ranges, steps, lists, macros supported).\n- `describeCron(expression, locale?)` — human-readable description of the schedule in the given locale: `'At 9:00 AM, Monday to Friday'`. Understands macros (`@daily`, `@weekly`).\n- `nextCronRuns(expression, count?, from?)` — array of the next `count` `Date` objects when the expression would fire, starting from `from` (defaults to now).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { parseCron, isValidCron, describeCron, nextCronRuns } from '@m3ui-vue/m3ui-vue'\n\nisValidCron('0 9 * * 1-5')  // true\ndescribeCron('0 9 * * 1-5') // 'At 9:00 AM, Monday to Friday'\n\nconst next = nextCronRuns('0 9 * * 1-5', 3)\n// [Date(Mon 9:00), Date(Tue 9:00), Date(Wed 9:00)]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { parseCron, isValidCron, describeCron, nextCronRuns } from '@m3ui-vue/m3ui-vue'\n\nisValidCron('0 9 * * 1-5')  // true\ndescribeCron('0 9 * * 1-5') // 'At 9:00 AM, Monday to Friday'\n\nconst next = nextCronRuns('0 9 * * 1-5', 3)\n// [Date(Mon 9:00), Date(Tue 9:00), Date(Wed 9:00)]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
    "name": "detectCardBrand",
    "entry": "@m3ui-vue/m3ui-vue",
    "kind": "function",
@@ -1454,6 +2316,204 @@
     "by": "v03-domain-helpers",
     "at": "2026-11-28",
     "method": "test-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "diffLines",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "diffLines(a: string, b: string): DiffLine[]",
+   "description": "Every line of `a` → `b` as equal, removed or added, with its line numbers. Removals come before additions.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "diffLines",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MDiffViewer"
+   ],
+   "keywords": [
+    "diff",
+    "diffLines",
+    "diffWords",
+    "diffStats",
+    "text diff",
+    "line diff",
+    "word diff",
+    "comparison",
+    "compare",
+    "porównanie tekstu",
+    "różnice",
+    "zmiany"
+   ],
+   "sections": {
+    "summary": "Text diff utilities exported from `MDiffViewer`. Use these when you need the diff data without the visual component.\n\n- `diffLines(oldText, newText)` — Myers line diff; returns `DiffLine[]` with `type` (`'equal'|'added'|'removed'`), `oldLine`, `newLine`, and `text`.\n- `diffWords(oldLine, newLine)` — word-level diff of two strings; returns `DiffToken[]` with `type` and `text`.\n- `diffStats(lines)` — counts `{ added, removed }` from a `diffLines` result.\n\nNo dependencies: these are plain functions, no editor required.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { diffLines, diffWords, diffStats } from '@m3ui-vue/m3ui-vue'\n\nconst lines = diffLines('hello world\\nfoo', 'hello earth\\nfoo\\nbar')\nconst stats = diffStats(lines) // { added: 2, removed: 1 }\n\n// Word-level diff of a changed line:\nconst changed = lines.find(l => l.type !== 'equal')\nif (changed) {\n  const tokens = diffWords(changed.text ?? '', changed.text ?? '')\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { diffLines, diffWords, diffStats } from '@m3ui-vue/m3ui-vue'\n\nconst lines = diffLines('hello world\\nfoo', 'hello earth\\nfoo\\nbar')\nconst stats = diffStats(lines) // { added: 2, removed: 1 }\n\n// Word-level diff of a changed line:\nconst changed = lines.find(l => l.type !== 'equal')\nif (changed) {\n  const tokens = diffWords(changed.text ?? '', changed.text ?? '')\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "diffStats",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "diffStats(diff: DiffLine[]): {\n  added: number\n  removed: number\n}",
+   "description": "How many lines were added and removed.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "diffLines",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MDiffViewer"
+   ],
+   "keywords": [
+    "diff",
+    "diffLines",
+    "diffWords",
+    "diffStats",
+    "text diff",
+    "line diff",
+    "word diff",
+    "comparison",
+    "compare",
+    "porównanie tekstu",
+    "różnice",
+    "zmiany"
+   ],
+   "sections": {
+    "summary": "Text diff utilities exported from `MDiffViewer`. Use these when you need the diff data without the visual component.\n\n- `diffLines(oldText, newText)` — Myers line diff; returns `DiffLine[]` with `type` (`'equal'|'added'|'removed'`), `oldLine`, `newLine`, and `text`.\n- `diffWords(oldLine, newLine)` — word-level diff of two strings; returns `DiffToken[]` with `type` and `text`.\n- `diffStats(lines)` — counts `{ added, removed }` from a `diffLines` result.\n\nNo dependencies: these are plain functions, no editor required.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { diffLines, diffWords, diffStats } from '@m3ui-vue/m3ui-vue'\n\nconst lines = diffLines('hello world\\nfoo', 'hello earth\\nfoo\\nbar')\nconst stats = diffStats(lines) // { added: 2, removed: 1 }\n\n// Word-level diff of a changed line:\nconst changed = lines.find(l => l.type !== 'equal')\nif (changed) {\n  const tokens = diffWords(changed.text ?? '', changed.text ?? '')\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { diffLines, diffWords, diffStats } from '@m3ui-vue/m3ui-vue'\n\nconst lines = diffLines('hello world\\nfoo', 'hello earth\\nfoo\\nbar')\nconst stats = diffStats(lines) // { added: 2, removed: 1 }\n\n// Word-level diff of a changed line:\nconst changed = lines.find(l => l.type !== 'equal')\nif (changed) {\n  const tokens = diffWords(changed.text ?? '', changed.text ?? '')\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "diffWords",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "diffWords(a: string, b: string): DiffPart[]",
+   "description": "Two versions of a line split into words, spaces and punctuation, marked as kept, removed or added.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "diffLines",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MDiffViewer"
+   ],
+   "keywords": [
+    "diff",
+    "diffLines",
+    "diffWords",
+    "diffStats",
+    "text diff",
+    "line diff",
+    "word diff",
+    "comparison",
+    "compare",
+    "porównanie tekstu",
+    "różnice",
+    "zmiany"
+   ],
+   "sections": {
+    "summary": "Text diff utilities exported from `MDiffViewer`. Use these when you need the diff data without the visual component.\n\n- `diffLines(oldText, newText)` — Myers line diff; returns `DiffLine[]` with `type` (`'equal'|'added'|'removed'`), `oldLine`, `newLine`, and `text`.\n- `diffWords(oldLine, newLine)` — word-level diff of two strings; returns `DiffToken[]` with `type` and `text`.\n- `diffStats(lines)` — counts `{ added, removed }` from a `diffLines` result.\n\nNo dependencies: these are plain functions, no editor required.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { diffLines, diffWords, diffStats } from '@m3ui-vue/m3ui-vue'\n\nconst lines = diffLines('hello world\\nfoo', 'hello earth\\nfoo\\nbar')\nconst stats = diffStats(lines) // { added: 2, removed: 1 }\n\n// Word-level diff of a changed line:\nconst changed = lines.find(l => l.type !== 'equal')\nif (changed) {\n  const tokens = diffWords(changed.text ?? '', changed.text ?? '')\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { diffLines, diffWords, diffStats } from '@m3ui-vue/m3ui-vue'\n\nconst lines = diffLines('hello world\\nfoo', 'hello earth\\nfoo\\nbar')\nconst stats = diffStats(lines) // { added: 2, removed: 1 }\n\n// Word-level diff of a changed line:\nconst changed = lines.find(l => l.type !== 'equal')\nif (changed) {\n  const tokens = diffWords(changed.text ?? '', changed.text ?? '')\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
    },
    "curated": true
   },
@@ -1574,6 +2634,84 @@
    "curated": true
   },
   {
+   "name": "email",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "email(message?: string): ValidationRule<any>",
+   "description": "An email address (the browser's own rule, plus a dot in the domain)",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "required",
+   "ssr": "ok",
+   "since": "1.7.0",
+   "related": [
+    "MForm",
+    "MTextField",
+    "MSelect",
+    "MCheckbox"
+   ],
+   "keywords": [
+    "validation rules",
+    "required",
+    "email",
+    "url",
+    "min",
+    "max",
+    "pattern",
+    "sameAs",
+    "isEmpty",
+    "form validation",
+    "rules",
+    "walidacja",
+    "reguły",
+    "wymagane",
+    "walidator pola"
+   ],
+   "sections": {
+    "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')\n```\n\n```vue\n<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')"
+    },
+    {
+     "title": null,
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
    "name": "emojiCategories",
    "entry": "@m3ui-vue/m3ui-vue",
    "kind": "constant",
@@ -1689,6 +2827,73 @@
     "by": "v03-domain-helpers",
     "at": "2026-11-28",
     "method": "test-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "emptyValue",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "constant",
+   "signature": "",
+   "description": "",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createFilter",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MFilterBuilder",
+    "MForm"
+   ],
+   "keywords": [
+    "filter",
+    "filter builder",
+    "createFilter",
+    "createRule",
+    "filterRows",
+    "matchesFilter",
+    "countRules",
+    "operatorsFor",
+    "FILTER_OPERATORS",
+    "filtr",
+    "budowniczy filtrów",
+    "filtrowanie wierszy"
+   ],
+   "sections": {
+    "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.\n- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.\n- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).\n- `countRules(filter)` — number of filled-in rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).\n- `fieldMissing(fields, fieldName)` — checks for a missing required field.\n- `isValueField(field)` — narrows a `FormField` to a value-carrying field.\n- `emptyValue(field)` — returns the empty value for a form field type.\n- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
    },
    "curated": true
   },
@@ -1820,6 +3025,73 @@
    "curated": true
   },
   {
+   "name": "evaluateFormula",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "evaluateFormula(formula: string, ctx: FormulaContext): SpreadsheetValue",
+   "description": "Works out a formula (without its leading `=`). Errors come back as a `FormulaError`, never thrown",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createSheetEvaluator",
+   "ssr": "ok",
+   "since": "1.8.0",
+   "related": [
+    "MSpreadsheet"
+   ],
+   "keywords": [
+    "spreadsheet",
+    "formula",
+    "evaluateFormula",
+    "cellName",
+    "columnName",
+    "formatNumber",
+    "shiftFormula",
+    "FormulaError",
+    "arkusz",
+    "formuła",
+    "komórka",
+    "obliczenia",
+    "tabela"
+   ],
+   "sections": {
+    "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class thrown when a formula cannot be evaluated; instances have an `error` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
    "name": "fieldLabel",
    "entry": "@m3ui-vue/m3ui-vue/map",
    "kind": "function",
@@ -1915,6 +3187,205 @@
     "by": "v04-map-media-pdf",
     "at": "2026-11-28",
     "method": "test-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "fieldMissing",
+   "entry": "@m3ui-vue/m3ui-vue/pdf-sign",
+   "kind": "function",
+   "signature": "fieldMissing(f: PdfSignField): boolean",
+   "description": "Whether a field needs filling and is empty",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "signPdf",
+   "ssr": "ok",
+   "since": "1.8.0",
+   "related": [
+    "MPdfSigner",
+    "MPdfViewer"
+   ],
+   "keywords": [
+    "pdf sign",
+    "signPdf",
+    "shownToUser",
+    "fieldMissing",
+    "isComplete",
+    "sign PDF",
+    "PDF signature",
+    "pdf-lib",
+    "podpis PDF",
+    "podpisywanie dokumentu"
+   ],
+   "sections": {
+    "summary": "Programmatic PDF signing utilities from `@m3ui-vue/m3ui-vue/pdf-sign`. Requires `pdfjs-dist` and `pdf-lib` as peer dependencies.\n\n- `signPdf(pdfBytes, fields, options?)` — writes signature, text, date and checkbox field values into a PDF document; returns the signed `Uint8Array`. Works headlessly (no component needed), handles pages with rotation and crop boxes.\n- `shownToUser(field, signerName?)` — returns the display string for a field in the UI (the drawn signature data URL, the typed name, today's date, etc.).\n- `fieldMissing(field)` — returns `true` when a required field has not been filled in.\n- `isComplete(fields, signerName?)` — returns `true` when all required fields for a signer are filled.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { signPdf, isComplete } from '@m3ui-vue/m3ui-vue/pdf-sign'\n\n// Sign a PDF programmatically:\nconst pdfBytes = await fetch('/contract.pdf').then(r => r.arrayBuffer())\nconst fields = [\n  { type: 'signature', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true, value: signatureDataUrl },\n  { type: 'date', page: 0, x: 0.5, y: 0.8, w: 0.2, h: 0.04, value: '2026-11-29' },\n]\n\nif (isComplete(fields)) {\n  const signed = await signPdf(new Uint8Array(pdfBytes), fields)\n  // download signed PDF...\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { signPdf, isComplete } from '@m3ui-vue/m3ui-vue/pdf-sign'\n\n// Sign a PDF programmatically:\nconst pdfBytes = await fetch('/contract.pdf').then(r => r.arrayBuffer())\nconst fields = [\n  { type: 'signature', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true, value: signatureDataUrl },\n  { type: 'date', page: 0, x: 0.5, y: 0.8, w: 0.2, h: 0.04, value: '2026-11-29' },\n]\n\nif (isComplete(fields)) {\n  const signed = await signPdf(new Uint8Array(pdfBytes), fields)\n  // download signed PDF...\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "fieldVisible",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "constant",
+   "signature": "",
+   "description": "",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createFilter",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MFilterBuilder",
+    "MForm"
+   ],
+   "keywords": [
+    "filter",
+    "filter builder",
+    "createFilter",
+    "createRule",
+    "filterRows",
+    "matchesFilter",
+    "countRules",
+    "operatorsFor",
+    "FILTER_OPERATORS",
+    "filtr",
+    "budowniczy filtrów",
+    "filtrowanie wierszy"
+   ],
+   "sections": {
+    "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.\n- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.\n- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).\n- `countRules(filter)` — number of filled-in rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).\n- `fieldMissing(fields, fieldName)` — checks for a missing required field.\n- `isValueField(field)` — narrows a `FormField` to a value-carrying field.\n- `emptyValue(field)` — returns the empty value for a form field type.\n- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "filterRows",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "filterRows(rows: T[], filter: FilterGroup | null | undefined, fields: FilterField[] = []): T[]",
+   "description": "The rows that pass the filter.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createFilter",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MFilterBuilder",
+    "MForm"
+   ],
+   "keywords": [
+    "filter",
+    "filter builder",
+    "createFilter",
+    "createRule",
+    "filterRows",
+    "matchesFilter",
+    "countRules",
+    "operatorsFor",
+    "FILTER_OPERATORS",
+    "filtr",
+    "budowniczy filtrów",
+    "filtrowanie wierszy"
+   ],
+   "sections": {
+    "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.\n- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.\n- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).\n- `countRules(filter)` — number of filled-in rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).\n- `fieldMissing(fields, fieldName)` — checks for a missing required field.\n- `isValueField(field)` — narrows a `FormField` to a value-carrying field.\n- `emptyValue(field)` — returns the empty value for a form field type.\n- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
    },
    "curated": true
   },
@@ -2598,6 +4069,73 @@
    "curated": true
   },
   {
+   "name": "formatNumber",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "formatNumber(n: number): string",
+   "description": "A number as a cell shows it: no float noise (`0.1 + 0.2` shows 0.3)",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createSheetEvaluator",
+   "ssr": "ok",
+   "since": "1.8.0",
+   "related": [
+    "MSpreadsheet"
+   ],
+   "keywords": [
+    "spreadsheet",
+    "formula",
+    "evaluateFormula",
+    "cellName",
+    "columnName",
+    "formatNumber",
+    "shiftFormula",
+    "FormulaError",
+    "arkusz",
+    "formuła",
+    "komórka",
+    "obliczenia",
+    "tabela"
+   ],
+   "sections": {
+    "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class thrown when a formula cannot be evaluated; instances have an `error` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
    "name": "formatPhone",
    "entry": "@m3ui-vue/m3ui-vue",
    "kind": "function",
@@ -2835,7 +4373,7 @@
    "entry": "@m3ui-vue/m3ui-vue/map",
    "kind": "function",
    "signature": "genericAdapter(style: Maplibre.StyleSpecification, context: MapAdapterContext): MapLayerModel",
-   "description": "Any style: every layer but the background is listed under its id (or `metadata.title`), vector layers identify all their properties, and nothing is a base layer or shows on hover.",
+   "description": "Any style: every layer but the background is listed under its id (or `metadata.title`), vector layers identify all their properties, and nothing shows on hover. A few neutral keys in a layer's `metadata` refine it: - `base: true` (or `base: { image }`) makes it a base layer for `MMapBaseLayers`, with `image` (here or in `metadata.image`) as its thumbnail; base layers aren't listed in `MMapLayers` - `children`: layer ids shown, hidden and faded along with it (a vector base map's many layers under one entry); the children of a base layer aren't listed either - `listed: false` leaves it out of `MMapLayers`",
    "nuxt": {
     "autoImport": false,
     "name": null
@@ -4023,6 +5561,151 @@
    "curated": true
   },
   {
+   "name": "isComplete",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "isComplete(rule: FilterRule): boolean",
+   "description": "Whether a rule has what it needs to filter (an operator that takes no value, or a value).",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createFilter",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MFilterBuilder",
+    "MForm"
+   ],
+   "keywords": [
+    "filter",
+    "filter builder",
+    "createFilter",
+    "createRule",
+    "filterRows",
+    "matchesFilter",
+    "countRules",
+    "operatorsFor",
+    "FILTER_OPERATORS",
+    "filtr",
+    "budowniczy filtrów",
+    "filtrowanie wierszy"
+   ],
+   "sections": {
+    "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.\n- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.\n- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).\n- `countRules(filter)` — number of filled-in rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).\n- `fieldMissing(fields, fieldName)` — checks for a missing required field.\n- `isValueField(field)` — narrows a `FormField` to a value-carrying field.\n- `emptyValue(field)` — returns the empty value for a form field type.\n- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "isEmpty",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "isEmpty(value: unknown): boolean",
+   "description": "Whether a value counts as \"not filled in\": null/undefined, blank string, empty array, `false` (an unticked checkbox)",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "required",
+   "ssr": "ok",
+   "since": "1.7.0",
+   "related": [
+    "MForm",
+    "MTextField",
+    "MSelect",
+    "MCheckbox"
+   ],
+   "keywords": [
+    "validation rules",
+    "required",
+    "email",
+    "url",
+    "min",
+    "max",
+    "pattern",
+    "sameAs",
+    "isEmpty",
+    "form validation",
+    "rules",
+    "walidacja",
+    "reguły",
+    "wymagane",
+    "walidator pola"
+   ],
+   "sections": {
+    "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')\n```\n\n```vue\n<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')"
+    },
+    {
+     "title": null,
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
    "name": "isValidCardNumber",
    "entry": "@m3ui-vue/m3ui-vue",
    "kind": "function",
@@ -4127,6 +5810,70 @@
     "by": "v03-domain-helpers",
     "at": "2026-11-28",
     "method": "test-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "isValidCron",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "isValidCron(expression: string): boolean",
+   "description": "Whether an expression is valid.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "parseCron",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MCronField"
+   ],
+   "keywords": [
+    "cron",
+    "parseCron",
+    "isValidCron",
+    "describeCron",
+    "nextCronRuns",
+    "cron expression",
+    "schedule",
+    "harmonogram",
+    "wyrażenie cron",
+    "następne uruchomienia"
+   ],
+   "sections": {
+    "summary": "Cron expression utilities exported from `MCronField`.\n\n- `parseCron(expression)` — parses a cron string into `{ minute, hour, dayOfMonth, month, dayOfWeek }` with expanded values; throws on invalid input.\n- `isValidCron(expression)` — returns `true` when the expression is valid (ranges, steps, lists, macros supported).\n- `describeCron(expression, locale?)` — human-readable description of the schedule in the given locale: `'At 9:00 AM, Monday to Friday'`. Understands macros (`@daily`, `@weekly`).\n- `nextCronRuns(expression, count?, from?)` — array of the next `count` `Date` objects when the expression would fire, starting from `from` (defaults to now).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { parseCron, isValidCron, describeCron, nextCronRuns } from '@m3ui-vue/m3ui-vue'\n\nisValidCron('0 9 * * 1-5')  // true\ndescribeCron('0 9 * * 1-5') // 'At 9:00 AM, Monday to Friday'\n\nconst next = nextCronRuns('0 9 * * 1-5', 3)\n// [Date(Mon 9:00), Date(Tue 9:00), Date(Wed 9:00)]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { parseCron, isValidCron, describeCron, nextCronRuns } from '@m3ui-vue/m3ui-vue'\n\nisValidCron('0 9 * * 1-5')  // true\ndescribeCron('0 9 * * 1-5') // 'At 9:00 AM, Monday to Friday'\n\nconst next = nextCronRuns('0 9 * * 1-5', 3)\n// [Date(Mon 9:00), Date(Tue 9:00), Date(Wed 9:00)]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
    },
    "curated": true
   },
@@ -4345,6 +6092,73 @@
     "by": "v03-domain-helpers",
     "at": "2026-11-28",
     "method": "test-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "isValueField",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "constant",
+   "signature": "",
+   "description": "",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createFilter",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MFilterBuilder",
+    "MForm"
+   ],
+   "keywords": [
+    "filter",
+    "filter builder",
+    "createFilter",
+    "createRule",
+    "filterRows",
+    "matchesFilter",
+    "countRules",
+    "operatorsFor",
+    "FILTER_OPERATORS",
+    "filtr",
+    "budowniczy filtrów",
+    "filtrowanie wierszy"
+   ],
+   "sections": {
+    "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.\n- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.\n- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).\n- `countRules(filter)` — number of filled-in rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).\n- `fieldMissing(fields, fieldName)` — checks for a missing required field.\n- `isValueField(field)` — narrows a `FormField` to a value-carrying field.\n- `emptyValue(field)` — returns the empty value for a form field type.\n- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
    },
    "curated": true
   },
@@ -4849,6 +6663,70 @@
    "curated": true
   },
   {
+   "name": "layoutRows",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "layoutRows(layout: DashboardItem[]): number",
+   "description": "How many rows the layout takes.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "moveItem",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MDashboardGrid"
+   ],
+   "keywords": [
+    "dashboard grid",
+    "moveItem",
+    "compactLayout",
+    "normalizeLayout",
+    "layoutRows",
+    "clampItem",
+    "widget layout",
+    "drag and drop",
+    "układ widgetów",
+    "siatka pulpitu"
+   ],
+   "sections": {
+    "summary": "Layout utilities exported from `MDashboardGrid` for programmatic manipulation of grid layouts.\n\n- `moveItem(layout, item, x, y, cols)` — moves an item to a new position, pushing others aside.\n- `compactLayout(layout, cols)` — floats all items upward to remove gaps.\n- `normalizeLayout(layout, cols)` — clamps and de-overlaps items into a valid state; use to validate a layout from storage.\n- `layoutRows(layout)` — returns the number of rows the layout occupies.\n- `clampItem(item, cols)` — clamps a single item's position and size to stay within the column count.\n\nThe `v-model` of `MDashboardGrid` is a `GridItem[]` array; these functions return a new array (immutable updates).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { compactLayout, normalizeLayout, layoutRows } from '@m3ui-vue/m3ui-vue'\n\n// Restore from localStorage and normalize:\nconst saved = JSON.parse(localStorage.getItem('layout') ?? '[]')\nconst layout = ref(normalizeLayout(saved, 12))\n\n// After adding a new widget:\nfunction addWidget(id: string) {\n  layout.value = compactLayout([\n    ...layout.value,\n    { id, x: 0, y: Infinity, w: 4, h: 3 }\n  ], 12)\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { compactLayout, normalizeLayout, layoutRows } from '@m3ui-vue/m3ui-vue'\n\n// Restore from localStorage and normalize:\nconst saved = JSON.parse(localStorage.getItem('layout') ?? '[]')\nconst layout = ref(normalizeLayout(saved, 12))\n\n// After adding a new widget:\nfunction addWidget(id: string) {\n  layout.value = compactLayout([\n    ...layout.value,\n    { id, x: 0, y: Infinity, w: 4, h: 3 }\n  ], 12)\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
    "name": "layoutTree",
    "entry": "@m3ui-vue/m3ui-vue/flow",
    "kind": "function",
@@ -5086,6 +6964,385 @@
     "by": "v03-domain-helpers",
     "at": "2026-11-28",
     "method": "test-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "matchesFilter",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "matchesFilter(row: Record<string, unknown>, filter: FilterGroup | null | undefined, fields: FilterField[] = []): boolean",
+   "description": "Whether a row passes the filter. Incomplete rules, and groups with none complete, match everything.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createFilter",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MFilterBuilder",
+    "MForm"
+   ],
+   "keywords": [
+    "filter",
+    "filter builder",
+    "createFilter",
+    "createRule",
+    "filterRows",
+    "matchesFilter",
+    "countRules",
+    "operatorsFor",
+    "FILTER_OPERATORS",
+    "filtr",
+    "budowniczy filtrów",
+    "filtrowanie wierszy"
+   ],
+   "sections": {
+    "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.\n- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.\n- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).\n- `countRules(filter)` — number of filled-in rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).\n- `fieldMissing(fields, fieldName)` — checks for a missing required field.\n- `isValueField(field)` — narrows a `FormField` to a value-carrying field.\n- `emptyValue(field)` — returns the empty value for a form field type.\n- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "max",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "max(max: number, message?: string): ValidationRule<any>",
+   "description": "A number (or numeric string) of at most `max`",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "required",
+   "ssr": "ok",
+   "since": "1.7.0",
+   "related": [
+    "MForm",
+    "MTextField",
+    "MSelect",
+    "MCheckbox"
+   ],
+   "keywords": [
+    "validation rules",
+    "required",
+    "email",
+    "url",
+    "min",
+    "max",
+    "pattern",
+    "sameAs",
+    "isEmpty",
+    "form validation",
+    "rules",
+    "walidacja",
+    "reguły",
+    "wymagane",
+    "walidator pola"
+   ],
+   "sections": {
+    "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')\n```\n\n```vue\n<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')"
+    },
+    {
+     "title": null,
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "maxLength",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "maxLength(max: number, message?: string): ValidationRule<any>",
+   "description": "At most `max` characters (strings) or items (arrays)",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "required",
+   "ssr": "ok",
+   "since": "1.7.0",
+   "related": [
+    "MForm",
+    "MTextField",
+    "MSelect",
+    "MCheckbox"
+   ],
+   "keywords": [
+    "validation rules",
+    "required",
+    "email",
+    "url",
+    "min",
+    "max",
+    "pattern",
+    "sameAs",
+    "isEmpty",
+    "form validation",
+    "rules",
+    "walidacja",
+    "reguły",
+    "wymagane",
+    "walidator pola"
+   ],
+   "sections": {
+    "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')\n```\n\n```vue\n<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')"
+    },
+    {
+     "title": null,
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "min",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "min(min: number, message?: string): ValidationRule<any>",
+   "description": "A number (or numeric string) of at least `min`",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "required",
+   "ssr": "ok",
+   "since": "1.7.0",
+   "related": [
+    "MForm",
+    "MTextField",
+    "MSelect",
+    "MCheckbox"
+   ],
+   "keywords": [
+    "validation rules",
+    "required",
+    "email",
+    "url",
+    "min",
+    "max",
+    "pattern",
+    "sameAs",
+    "isEmpty",
+    "form validation",
+    "rules",
+    "walidacja",
+    "reguły",
+    "wymagane",
+    "walidator pola"
+   ],
+   "sections": {
+    "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')\n```\n\n```vue\n<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')"
+    },
+    {
+     "title": null,
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "minLength",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "minLength(min: number, message?: string): ValidationRule<any>",
+   "description": "At least `min` characters (strings) or items (arrays)",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "required",
+   "ssr": "ok",
+   "since": "1.7.0",
+   "related": [
+    "MForm",
+    "MTextField",
+    "MSelect",
+    "MCheckbox"
+   ],
+   "keywords": [
+    "validation rules",
+    "required",
+    "email",
+    "url",
+    "min",
+    "max",
+    "pattern",
+    "sameAs",
+    "isEmpty",
+    "form validation",
+    "rules",
+    "walidacja",
+    "reguły",
+    "wymagane",
+    "walidator pola"
+   ],
+   "sections": {
+    "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')\n```\n\n```vue\n<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')"
+    },
+    {
+     "title": null,
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
    },
    "curated": true
   },
@@ -5522,6 +7779,134 @@
    "curated": true
   },
   {
+   "name": "moveItem",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "moveItem(layout: DashboardItem[], id: DashboardItem['id'], next: Partial<Pick<DashboardItem, 'x' | 'y' | 'w' | 'h'>>, columns: number): DashboardItem[]",
+   "description": "The layout with one item moved and/or resized, the rest pushed out of the way and compacted.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "moveItem",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MDashboardGrid"
+   ],
+   "keywords": [
+    "dashboard grid",
+    "moveItem",
+    "compactLayout",
+    "normalizeLayout",
+    "layoutRows",
+    "clampItem",
+    "widget layout",
+    "drag and drop",
+    "układ widgetów",
+    "siatka pulpitu"
+   ],
+   "sections": {
+    "summary": "Layout utilities exported from `MDashboardGrid` for programmatic manipulation of grid layouts.\n\n- `moveItem(layout, item, x, y, cols)` — moves an item to a new position, pushing others aside.\n- `compactLayout(layout, cols)` — floats all items upward to remove gaps.\n- `normalizeLayout(layout, cols)` — clamps and de-overlaps items into a valid state; use to validate a layout from storage.\n- `layoutRows(layout)` — returns the number of rows the layout occupies.\n- `clampItem(item, cols)` — clamps a single item's position and size to stay within the column count.\n\nThe `v-model` of `MDashboardGrid` is a `GridItem[]` array; these functions return a new array (immutable updates).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { compactLayout, normalizeLayout, layoutRows } from '@m3ui-vue/m3ui-vue'\n\n// Restore from localStorage and normalize:\nconst saved = JSON.parse(localStorage.getItem('layout') ?? '[]')\nconst layout = ref(normalizeLayout(saved, 12))\n\n// After adding a new widget:\nfunction addWidget(id: string) {\n  layout.value = compactLayout([\n    ...layout.value,\n    { id, x: 0, y: Infinity, w: 4, h: 3 }\n  ], 12)\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { compactLayout, normalizeLayout, layoutRows } from '@m3ui-vue/m3ui-vue'\n\n// Restore from localStorage and normalize:\nconst saved = JSON.parse(localStorage.getItem('layout') ?? '[]')\nconst layout = ref(normalizeLayout(saved, 12))\n\n// After adding a new widget:\nfunction addWidget(id: string) {\n  layout.value = compactLayout([\n    ...layout.value,\n    { id, x: 0, y: Infinity, w: 4, h: 3 }\n  ], 12)\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "nextCronRuns",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "nextCronRuns(expression: string, count = 5, from: Date = new Date()): Date[]",
+   "description": "The next times it runs after `from` (local time), up to `count`, within four years.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "parseCron",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MCronField"
+   ],
+   "keywords": [
+    "cron",
+    "parseCron",
+    "isValidCron",
+    "describeCron",
+    "nextCronRuns",
+    "cron expression",
+    "schedule",
+    "harmonogram",
+    "wyrażenie cron",
+    "następne uruchomienia"
+   ],
+   "sections": {
+    "summary": "Cron expression utilities exported from `MCronField`.\n\n- `parseCron(expression)` — parses a cron string into `{ minute, hour, dayOfMonth, month, dayOfWeek }` with expanded values; throws on invalid input.\n- `isValidCron(expression)` — returns `true` when the expression is valid (ranges, steps, lists, macros supported).\n- `describeCron(expression, locale?)` — human-readable description of the schedule in the given locale: `'At 9:00 AM, Monday to Friday'`. Understands macros (`@daily`, `@weekly`).\n- `nextCronRuns(expression, count?, from?)` — array of the next `count` `Date` objects when the expression would fire, starting from `from` (defaults to now).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { parseCron, isValidCron, describeCron, nextCronRuns } from '@m3ui-vue/m3ui-vue'\n\nisValidCron('0 9 * * 1-5')  // true\ndescribeCron('0 9 * * 1-5') // 'At 9:00 AM, Monday to Friday'\n\nconst next = nextCronRuns('0 9 * * 1-5', 3)\n// [Date(Mon 9:00), Date(Tue 9:00), Date(Wed 9:00)]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { parseCron, isValidCron, describeCron, nextCronRuns } from '@m3ui-vue/m3ui-vue'\n\nisValidCron('0 9 * * 1-5')  // true\ndescribeCron('0 9 * * 1-5') // 'At 9:00 AM, Monday to Friday'\n\nconst next = nextCronRuns('0 9 * * 1-5', 3)\n// [Date(Mon 9:00), Date(Tue 9:00), Date(Wed 9:00)]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
    "name": "nominatimProvider",
    "entry": "@m3ui-vue/m3ui-vue/map",
    "kind": "function",
@@ -5623,6 +8008,204 @@
     "by": "v04-map-media-pdf",
     "at": "2026-11-28",
     "method": "test-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "normalizeLayout",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "normalizeLayout(layout: DashboardItem[], columns: number): DashboardItem[]",
+   "description": "A layout made valid: clamped to the columns, no overlaps, compacted.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "moveItem",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MDashboardGrid"
+   ],
+   "keywords": [
+    "dashboard grid",
+    "moveItem",
+    "compactLayout",
+    "normalizeLayout",
+    "layoutRows",
+    "clampItem",
+    "widget layout",
+    "drag and drop",
+    "układ widgetów",
+    "siatka pulpitu"
+   ],
+   "sections": {
+    "summary": "Layout utilities exported from `MDashboardGrid` for programmatic manipulation of grid layouts.\n\n- `moveItem(layout, item, x, y, cols)` — moves an item to a new position, pushing others aside.\n- `compactLayout(layout, cols)` — floats all items upward to remove gaps.\n- `normalizeLayout(layout, cols)` — clamps and de-overlaps items into a valid state; use to validate a layout from storage.\n- `layoutRows(layout)` — returns the number of rows the layout occupies.\n- `clampItem(item, cols)` — clamps a single item's position and size to stay within the column count.\n\nThe `v-model` of `MDashboardGrid` is a `GridItem[]` array; these functions return a new array (immutable updates).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { compactLayout, normalizeLayout, layoutRows } from '@m3ui-vue/m3ui-vue'\n\n// Restore from localStorage and normalize:\nconst saved = JSON.parse(localStorage.getItem('layout') ?? '[]')\nconst layout = ref(normalizeLayout(saved, 12))\n\n// After adding a new widget:\nfunction addWidget(id: string) {\n  layout.value = compactLayout([\n    ...layout.value,\n    { id, x: 0, y: Infinity, w: 4, h: 3 }\n  ], 12)\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { compactLayout, normalizeLayout, layoutRows } from '@m3ui-vue/m3ui-vue'\n\n// Restore from localStorage and normalize:\nconst saved = JSON.parse(localStorage.getItem('layout') ?? '[]')\nconst layout = ref(normalizeLayout(saved, 12))\n\n// After adding a new widget:\nfunction addWidget(id: string) {\n  layout.value = compactLayout([\n    ...layout.value,\n    { id, x: 0, y: Infinity, w: 4, h: 3 }\n  ], 12)\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "normalizeOptions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "constant",
+   "signature": "",
+   "description": "",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createFilter",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MFilterBuilder",
+    "MForm"
+   ],
+   "keywords": [
+    "filter",
+    "filter builder",
+    "createFilter",
+    "createRule",
+    "filterRows",
+    "matchesFilter",
+    "countRules",
+    "operatorsFor",
+    "FILTER_OPERATORS",
+    "filtr",
+    "budowniczy filtrów",
+    "filtrowanie wierszy"
+   ],
+   "sections": {
+    "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.\n- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.\n- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).\n- `countRules(filter)` — number of filled-in rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).\n- `fieldMissing(fields, fieldName)` — checks for a missing required field.\n- `isValueField(field)` — narrows a `FormField` to a value-carrying field.\n- `emptyValue(field)` — returns the empty value for a form field type.\n- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "operatorsFor",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "operatorsFor(field: FilterField): FilterOperator[]",
+   "description": "The operators a field offers.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createFilter",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MFilterBuilder",
+    "MForm"
+   ],
+   "keywords": [
+    "filter",
+    "filter builder",
+    "createFilter",
+    "createRule",
+    "filterRows",
+    "matchesFilter",
+    "countRules",
+    "operatorsFor",
+    "FILTER_OPERATORS",
+    "filtr",
+    "budowniczy filtrów",
+    "filtrowanie wierszy"
+   ],
+   "sections": {
+    "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.\n- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.\n- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).\n- `countRules(filter)` — number of filled-in rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).\n- `fieldMissing(fields, fieldName)` — checks for a missing required field.\n- `isValueField(field)` — narrows a `FormField` to a value-carrying field.\n- `emptyValue(field)` — returns the empty value for a form field type.\n- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'\n\nconst filter = createFilter([\n  createRule('status', 'equals', 'active'),\n  createRule('age', 'greaterThan', 18),\n])\n\nconst filtered = filterRows(rows, filter, fields)\nconst count = countRules(filter) // 2\n\nconst textOps = operatorsFor('text') // [contains, equals, startsWith, ...]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
    },
    "curated": true
   },
@@ -5748,6 +8331,76 @@
    "curated": true
   },
   {
+   "name": "osrmRouteProvider",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "kind": "function",
+   "signature": "osrmRouteProvider(options: OsrmRouteOptions = {}): MapRouteProvider",
+   "description": "Routes through an OSRM server (Open Source Routing Machine, on OpenStreetMap data): the path follows the streets as they are, and the car profile respects one-way streets and turn restrictions. Available from the `/map` entry point.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "osrmRouteProvider",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MMapRoute"
+   ],
+   "keywords": [
+    "OSRM",
+    "route provider",
+    "osrmRouteProvider",
+    "routing",
+    "MMapRoute",
+    "map routing",
+    "turn-by-turn",
+    "trasa",
+    "dostawca tras",
+    "routing"
+   ],
+   "sections": {
+    "summary": "`osrmRouteProvider(options?)` creates a `MapRouteProvider` that fetches routes from an OSRM (Open Source Routing Machine) server. Pass it to `MMapRoute`'s `provider` prop. By default it uses the OSRM public demo server (`router.project-osrm.org`) — for production use a self-hosted instance or another routing service.\n\nOptions:\n- `url` — base URL of the OSRM server (default: public demo).\n- `profile` — routing profile: `'driving'` (default), `'walking'`, `'cycling'`.\n- `params` — extra query parameters passed to OSRM.\n\nTo use a different routing service, implement the `MapRouteProvider` interface: an async function `(stops: LngLat[]) => LngLat[]` that returns the route geometry.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'\n\n// Use the public OSRM demo (light use only):\nconst provider = osrmRouteProvider()\n\n// Self-hosted with cycling profile:\nconst cycleProvider = osrmRouteProvider({\n  url: 'https://routing.myapp.com',\n  profile: 'cycling',\n})\n```\n\n```vue\n<template>\n  <MMap>\n    <MMapRoute :stops=\"stops\" :provider=\"provider\" />\n  </MMap>\n</template>\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'\n\n// Use the public OSRM demo (light use only):\nconst provider = osrmRouteProvider()\n\n// Self-hosted with cycling profile:\nconst cycleProvider = osrmRouteProvider({\n  url: 'https://routing.myapp.com',\n  profile: 'cycling',\n})"
+    },
+    {
+     "title": null,
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<template>\n  <MMap>\n    <MMapRoute :stops=\"stops\" :provider=\"provider\" />\n  </MMap>\n</template>"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
    "name": "palettes",
    "entry": "@m3ui-vue/m3ui-vue",
    "kind": "constant",
@@ -5850,6 +8503,137 @@
     "by": "v01-theme-color-adaptive",
     "at": "2026-11-27",
     "method": "test-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "parseCellName",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "parseCellName(ref: string): { row: number; col: number; } | null",
+   "description": "`B3 → { row: 2, col: 1 }`, or null if it isn't a reference",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createSheetEvaluator",
+   "ssr": "ok",
+   "since": "1.8.0",
+   "related": [
+    "MSpreadsheet"
+   ],
+   "keywords": [
+    "spreadsheet",
+    "formula",
+    "evaluateFormula",
+    "cellName",
+    "columnName",
+    "formatNumber",
+    "shiftFormula",
+    "FormulaError",
+    "arkusz",
+    "formuła",
+    "komórka",
+    "obliczenia",
+    "tabela"
+   ],
+   "sections": {
+    "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class thrown when a formula cannot be evaluated; instances have an `error` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "parseCron",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "parseCron(expression: string): CronSchedule | null",
+   "description": "Reads an expression; null when it isn't valid.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "parseCron",
+   "ssr": "ok",
+   "since": "1.6.1",
+   "related": [
+    "MCronField"
+   ],
+   "keywords": [
+    "cron",
+    "parseCron",
+    "isValidCron",
+    "describeCron",
+    "nextCronRuns",
+    "cron expression",
+    "schedule",
+    "harmonogram",
+    "wyrażenie cron",
+    "następne uruchomienia"
+   ],
+   "sections": {
+    "summary": "Cron expression utilities exported from `MCronField`.\n\n- `parseCron(expression)` — parses a cron string into `{ minute, hour, dayOfMonth, month, dayOfWeek }` with expanded values; throws on invalid input.\n- `isValidCron(expression)` — returns `true` when the expression is valid (ranges, steps, lists, macros supported).\n- `describeCron(expression, locale?)` — human-readable description of the schedule in the given locale: `'At 9:00 AM, Monday to Friday'`. Understands macros (`@daily`, `@weekly`).\n- `nextCronRuns(expression, count?, from?)` — array of the next `count` `Date` objects when the expression would fire, starting from `from` (defaults to now).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { parseCron, isValidCron, describeCron, nextCronRuns } from '@m3ui-vue/m3ui-vue'\n\nisValidCron('0 9 * * 1-5')  // true\ndescribeCron('0 9 * * 1-5') // 'At 9:00 AM, Monday to Friday'\n\nconst next = nextCronRuns('0 9 * * 1-5', 3)\n// [Date(Mon 9:00), Date(Tue 9:00), Date(Wed 9:00)]\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { parseCron, isValidCron, describeCron, nextCronRuns } from '@m3ui-vue/m3ui-vue'\n\nisValidCron('0 9 * * 1-5')  // true\ndescribeCron('0 9 * * 1-5') // 'At 9:00 AM, Monday to Friday'\n\nconst next = nextCronRuns('0 9 * * 1-5', 3)\n// [Date(Mon 9:00), Date(Tue 9:00), Date(Wed 9:00)]"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
    },
    "curated": true
   },
@@ -6576,6 +9360,84 @@
    "curated": true
   },
   {
+   "name": "pattern",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "pattern(re: RegExp, message?: string): ValidationRule<any>",
+   "description": "Matches a regular expression",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "required",
+   "ssr": "ok",
+   "since": "1.7.0",
+   "related": [
+    "MForm",
+    "MTextField",
+    "MSelect",
+    "MCheckbox"
+   ],
+   "keywords": [
+    "validation rules",
+    "required",
+    "email",
+    "url",
+    "min",
+    "max",
+    "pattern",
+    "sameAs",
+    "isEmpty",
+    "form validation",
+    "rules",
+    "walidacja",
+    "reguły",
+    "wymagane",
+    "walidator pola"
+   ],
+   "sections": {
+    "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')\n```\n\n```vue\n<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')"
+    },
+    {
+     "title": null,
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
    "name": "phoneCountries",
    "entry": "@m3ui-vue/m3ui-vue",
    "kind": "function",
@@ -6917,6 +9779,84 @@
    "curated": true
   },
   {
+   "name": "required",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "required(message?: string): ValidationRule<any>",
+   "description": "The value must be filled in (see `isEmpty`; a field may define its own \"empty\", e.g. a date range needs both ends). Given in `rules`, it replaces the check the field's `required` prop adds, so its message is the one shown",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "required",
+   "ssr": "ok",
+   "since": "1.7.0",
+   "related": [
+    "MForm",
+    "MTextField",
+    "MSelect",
+    "MCheckbox"
+   ],
+   "keywords": [
+    "validation rules",
+    "required",
+    "email",
+    "url",
+    "min",
+    "max",
+    "pattern",
+    "sameAs",
+    "isEmpty",
+    "form validation",
+    "rules",
+    "walidacja",
+    "reguły",
+    "wymagane",
+    "walidator pola"
+   ],
+   "sections": {
+    "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')\n```\n\n```vue\n<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')"
+    },
+    {
+     "title": null,
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
    "name": "rollupSummaries",
    "entry": "@m3ui-vue/m3ui-vue/gantt",
    "kind": "function",
@@ -7166,6 +10106,84 @@
     "by": "v05-flow",
     "at": "2026-11-28",
     "method": "test-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "sameAs",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "sameAs(other: string | (() => unknown), message?: string): ValidationRule<any>",
+   "description": "Equals another value: the name of a field in the same `MForm` (e.g. 'password' for a confirmation field), or a getter",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "required",
+   "ssr": "ok",
+   "since": "1.7.0",
+   "related": [
+    "MForm",
+    "MTextField",
+    "MSelect",
+    "MCheckbox"
+   ],
+   "keywords": [
+    "validation rules",
+    "required",
+    "email",
+    "url",
+    "min",
+    "max",
+    "pattern",
+    "sameAs",
+    "isEmpty",
+    "form validation",
+    "rules",
+    "walidacja",
+    "reguły",
+    "wymagane",
+    "walidator pola"
+   ],
+   "sections": {
+    "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')\n```\n\n```vue\n<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')"
+    },
+    {
+     "title": null,
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
    },
    "curated": true
   },
@@ -8235,6 +11253,203 @@
    "curated": true
   },
   {
+   "name": "shiftFormula",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "shiftFormula(formula: string, dRow: number, dCol: number): string",
+   "description": "The formula moved by some rows and columns, as when it's copied or filled into another cell: relative references move, `$`-locked parts stay. A reference pushed off the sheet becomes `#REF!`.",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createSheetEvaluator",
+   "ssr": "ok",
+   "since": "1.8.0",
+   "related": [
+    "MSpreadsheet"
+   ],
+   "keywords": [
+    "spreadsheet",
+    "formula",
+    "evaluateFormula",
+    "cellName",
+    "columnName",
+    "formatNumber",
+    "shiftFormula",
+    "FormulaError",
+    "arkusz",
+    "formuła",
+    "komórka",
+    "obliczenia",
+    "tabela"
+   ],
+   "sections": {
+    "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class thrown when a formula cannot be evaluated; instances have an `error` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "shownToUser",
+   "entry": "@m3ui-vue/m3ui-vue/pdf-sign",
+   "kind": "function",
+   "signature": "shownToUser(r: Rect, box: Rect, rotate: number): { x: number; y: number; rotate: number; }",
+   "description": "A rectangle on the page as shown (top-left origin, y down, in points) to PDF user space (bottom-left origin): where to anchor something drawn upright on screen, and the rotation to draw it with, for a page with its own `/Rotate` and a crop box. `box` is the crop box, `rotate` the page's rotation in degrees",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "signPdf",
+   "ssr": "ok",
+   "since": "1.8.0",
+   "related": [
+    "MPdfSigner",
+    "MPdfViewer"
+   ],
+   "keywords": [
+    "pdf sign",
+    "signPdf",
+    "shownToUser",
+    "fieldMissing",
+    "isComplete",
+    "sign PDF",
+    "PDF signature",
+    "pdf-lib",
+    "podpis PDF",
+    "podpisywanie dokumentu"
+   ],
+   "sections": {
+    "summary": "Programmatic PDF signing utilities from `@m3ui-vue/m3ui-vue/pdf-sign`. Requires `pdfjs-dist` and `pdf-lib` as peer dependencies.\n\n- `signPdf(pdfBytes, fields, options?)` — writes signature, text, date and checkbox field values into a PDF document; returns the signed `Uint8Array`. Works headlessly (no component needed), handles pages with rotation and crop boxes.\n- `shownToUser(field, signerName?)` — returns the display string for a field in the UI (the drawn signature data URL, the typed name, today's date, etc.).\n- `fieldMissing(field)` — returns `true` when a required field has not been filled in.\n- `isComplete(fields, signerName?)` — returns `true` when all required fields for a signer are filled.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { signPdf, isComplete } from '@m3ui-vue/m3ui-vue/pdf-sign'\n\n// Sign a PDF programmatically:\nconst pdfBytes = await fetch('/contract.pdf').then(r => r.arrayBuffer())\nconst fields = [\n  { type: 'signature', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true, value: signatureDataUrl },\n  { type: 'date', page: 0, x: 0.5, y: 0.8, w: 0.2, h: 0.04, value: '2026-11-29' },\n]\n\nif (isComplete(fields)) {\n  const signed = await signPdf(new Uint8Array(pdfBytes), fields)\n  // download signed PDF...\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { signPdf, isComplete } from '@m3ui-vue/m3ui-vue/pdf-sign'\n\n// Sign a PDF programmatically:\nconst pdfBytes = await fetch('/contract.pdf').then(r => r.arrayBuffer())\nconst fields = [\n  { type: 'signature', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true, value: signatureDataUrl },\n  { type: 'date', page: 0, x: 0.5, y: 0.8, w: 0.2, h: 0.04, value: '2026-11-29' },\n]\n\nif (isComplete(fields)) {\n  const signed = await signPdf(new Uint8Array(pdfBytes), fields)\n  // download signed PDF...\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
+   "name": "signPdf",
+   "entry": "@m3ui-vue/m3ui-vue/pdf-sign",
+   "kind": "function",
+   "signature": "signPdf(pdf: ArrayBuffer | Uint8Array, fields: PdfSignField[], options: SignPdfOptions = {}): Promise<Uint8Array<ArrayBufferLike>>",
+   "description": "Writes the filled fields into a copy of the PDF and returns its bytes: signatures and initials as the images drawn, text, dates and ticks drawn the same way. A visual signature (what an e-signature flow shows and prints), not a cryptographic one: for a certificate-based digital signature (PAdES), sign the result on your server. Needs the `pdf-lib` package",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "signPdf",
+   "ssr": "ok",
+   "since": "1.8.0",
+   "related": [
+    "MPdfSigner",
+    "MPdfViewer"
+   ],
+   "keywords": [
+    "pdf sign",
+    "signPdf",
+    "shownToUser",
+    "fieldMissing",
+    "isComplete",
+    "sign PDF",
+    "PDF signature",
+    "pdf-lib",
+    "podpis PDF",
+    "podpisywanie dokumentu"
+   ],
+   "sections": {
+    "summary": "Programmatic PDF signing utilities from `@m3ui-vue/m3ui-vue/pdf-sign`. Requires `pdfjs-dist` and `pdf-lib` as peer dependencies.\n\n- `signPdf(pdfBytes, fields, options?)` — writes signature, text, date and checkbox field values into a PDF document; returns the signed `Uint8Array`. Works headlessly (no component needed), handles pages with rotation and crop boxes.\n- `shownToUser(field, signerName?)` — returns the display string for a field in the UI (the drawn signature data URL, the typed name, today's date, etc.).\n- `fieldMissing(field)` — returns `true` when a required field has not been filled in.\n- `isComplete(fields, signerName?)` — returns `true` when all required fields for a signer are filled.",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { signPdf, isComplete } from '@m3ui-vue/m3ui-vue/pdf-sign'\n\n// Sign a PDF programmatically:\nconst pdfBytes = await fetch('/contract.pdf').then(r => r.arrayBuffer())\nconst fields = [\n  { type: 'signature', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true, value: signatureDataUrl },\n  { type: 'date', page: 0, x: 0.5, y: 0.8, w: 0.2, h: 0.04, value: '2026-11-29' },\n]\n\nif (isComplete(fields)) {\n  const signed = await signPdf(new Uint8Array(pdfBytes), fields)\n  // download signed PDF...\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { signPdf, isComplete } from '@m3ui-vue/m3ui-vue/pdf-sign'\n\n// Sign a PDF programmatically:\nconst pdfBytes = await fetch('/contract.pdf').then(r => r.arrayBuffer())\nconst fields = [\n  { type: 'signature', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true, value: signatureDataUrl },\n  { type: 'date', page: 0, x: 0.5, y: 0.8, w: 0.2, h: 0.04, value: '2026-11-29' },\n]\n\nif (isComplete(fields)) {\n  const signed = await signPdf(new Uint8Array(pdfBytes), fields)\n  // download signed PDF...\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
+   },
+   "curated": true
+  },
+  {
    "name": "simulatePressure",
    "entry": "@m3ui-vue/m3ui-vue/draw",
    "kind": "function",
@@ -8804,6 +12019,73 @@
     "by": "v07-draw",
     "at": "2026-11-28",
     "method": "source-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "spreadsheetFunctions",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "constant",
+   "signature": "spreadsheetFunctions: Record<string, SpreadsheetFunction>",
+   "description": "",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "createSheetEvaluator",
+   "ssr": "ok",
+   "since": "1.8.0",
+   "related": [
+    "MSpreadsheet"
+   ],
+   "keywords": [
+    "spreadsheet",
+    "formula",
+    "evaluateFormula",
+    "cellName",
+    "columnName",
+    "formatNumber",
+    "shiftFormula",
+    "FormulaError",
+    "arkusz",
+    "formuła",
+    "komórka",
+    "obliczenia",
+    "tabela"
+   ],
+   "sections": {
+    "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class thrown when a formula cannot be evaluated; instances have an `error` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'\n\nconst cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }\nconst evaluator = createSheetEvaluator(cells)\nconsole.log(evaluator.value(2, 0)) // 30 (A3)\n\ntry {\n  evaluateFormula('=1/0', {})\n} catch (e) {\n  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'\n}"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
    },
    "curated": true
   },
@@ -10472,6 +13754,84 @@
     "by": "v07-draw",
     "at": "2026-11-28",
     "method": "source-read"
+   },
+   "curated": true
+  },
+  {
+   "name": "url",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "kind": "function",
+   "signature": "url(message?: string): ValidationRule<any>",
+   "description": "An absolute http(s) URL",
+   "nuxt": {
+    "autoImport": false,
+    "name": null
+   },
+   "directive": null,
+   "globallyRegistered": null,
+   "coveredBy": "required",
+   "ssr": "ok",
+   "since": "1.7.0",
+   "related": [
+    "MForm",
+    "MTextField",
+    "MSelect",
+    "MCheckbox"
+   ],
+   "keywords": [
+    "validation rules",
+    "required",
+    "email",
+    "url",
+    "min",
+    "max",
+    "pattern",
+    "sameAs",
+    "isEmpty",
+    "form validation",
+    "rules",
+    "walidacja",
+    "reguły",
+    "wymagane",
+    "walidator pola"
+   ],
+   "sections": {
+    "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
+    "usage": null,
+    "returns": null,
+    "lifecycle": null,
+    "behavior": null,
+    "a11y": null,
+    "ssr": null,
+    "examples": "```ts\nimport { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')\n```\n\n```vue\n<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>\n```",
+    "pitfalls": null,
+    "demo": null
+   },
+   "examples": [
+    {
+     "title": null,
+     "lang": "ts",
+     "nuxt": false,
+     "code": "import { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'\n\n// In a template: <MTextField name=\"email\" :rules=\"[required(), email()]\" />\n// Custom message:\nconst noEmpty = required('This field is required')\nconst shortPass = minLength(8, 'Password must be at least 8 characters')\n// sameAs re-checks confirmation when password changes:\nconst matchPass = sameAs('password', 'Passwords must match')"
+    },
+    {
+     "title": null,
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MTextField name=\"confirm\" label=\"Confirm password\" type=\"password\" :rules=\"[required(), sameAs('password')]\" />\n    <MButton type=\"submit\">Register</MButton>\n  </MForm>\n</template>"
+    }
+   ],
+   "demo": null,
+   "sources": [
+    {
+     "ref": "pkg:dist/api.json",
+     "url": null
+    }
+   ],
+   "verified": {
+    "by": "B8",
+    "at": "2026-11-29",
+    "method": "api.json"
    },
    "curated": true
   },

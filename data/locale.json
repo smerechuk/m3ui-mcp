@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "source": "pkg:src/composables/useLocale.ts:625",
+ "source": "pkg:src/composables/useLocale.ts:912",
  "keys": [
   {
    "key": "lang",
@@ -14,6 +14,8 @@
     "MCandlestickChart",
     "MCertificate",
     "MCountdown",
+    "MCountrySelect",
+    "MCronField",
     "MDatePicker",
     "MDatePickerModal",
     "MDateRangePicker",
@@ -22,6 +24,7 @@
     "MGantt",
     "MMeterGroup",
     "MMortgageCalculator",
+    "MNotificationCenter",
     "MOrderBook",
     "MPhoneInput",
     "MPosKeypad",
@@ -34,6 +37,7 @@
     "MSparkline",
     "MTimePickerModal",
     "MTimeScroll",
+    "MTrackingTimeline",
     "MVitalsChart"
    ]
   },
@@ -42,6 +46,7 @@
    "en": "Search...",
    "pl": null,
    "usedBy": [
+    "MAddressField",
     "MAppBarWithSearch",
     "MAutocomplete",
     "MCommandPalette",
@@ -69,6 +74,7 @@
     "MCommandPalette",
     "MDataTable",
     "MMapSearch",
+    "MMentionField",
     "MMultiAutocomplete",
     "MMultiSelect",
     "MPagination",
@@ -84,6 +90,7 @@
    "en": "Close",
    "pl": null,
    "usedBy": [
+    "MAddressField",
     "MAlert",
     "MAutocomplete",
     "MBottomSheet",
@@ -95,14 +102,17 @@
     "MDialog",
     "MEmojiSelector",
     "MFileUpload",
+    "MFilterBuilder",
     "MFloorPlanToolbar",
     "MLightbox",
     "MMap",
     "MMapMeasure",
     "MMapSearch",
     "MMaskField",
+    "MMentionField",
     "MMultiAutocomplete",
     "MMultiSelect",
+    "MNotificationCenter",
     "MPdfViewer",
     "MSearchBar",
     "MSearchField",
@@ -115,6 +125,7 @@
     "MTextField",
     "MTimePicker",
     "MTour",
+    "MTrackingTimeline",
     "MWindow"
    ]
   },
@@ -127,9 +138,11 @@
     "MConfirmDialog",
     "MDatePickerModal",
     "MDateRangePickerModal",
+    "MPdfSigner",
     "MQuiz",
     "MRichTextEditor",
-    "MTimePickerModal"
+    "MTimePickerModal",
+    "MTrackingTimeline"
    ]
   },
   {
@@ -149,12 +162,15 @@
    "en": "Loading",
    "pl": null,
    "usedBy": [
+    "MAddressField",
     "MAppBarWithSearch",
     "MConfirmDialog",
     "MDataTable",
+    "MFormRenderer",
     "MInfiniteScroll",
     "MLoadingIndicator",
     "MMapSearch",
+    "MMentionField",
     "MSearchBar",
     "MSpinner",
     "MSpotlightSearch",
@@ -195,6 +211,7 @@
     "MAudioPlayer",
     "MAvailabilityCalendar",
     "MLightbox",
+    "MPdfSigner",
     "MQuiz",
     "MScheduler",
     "MSimpleCarousel",
@@ -264,6 +281,7 @@
    "en": "Clear",
    "pl": null,
    "usedBy": [
+    "MAddressField",
     "MAutocomplete",
     "MAvailabilityCalendar",
     "MDatePicker",
@@ -274,6 +292,7 @@
     "MMaskField",
     "MMultiAutocomplete",
     "MMultiSelect",
+    "MPdfSigner",
     "MPosKeypad",
     "MSearchField",
     "MSelect",
@@ -311,6 +330,7 @@
    "en": "Finish",
    "pl": null,
    "usedBy": [
+    "MPdfSigner",
     "MQuiz",
     "MTour"
    ]
@@ -345,7 +365,9 @@
    "pl": null,
    "usedBy": [
     "MChip",
+    "MDiffViewer",
     "MFileUpload",
+    "MFilterBuilder",
     "MFloorPlan",
     "MFloorPlanInspector",
     "MFlowControls",
@@ -373,6 +395,7 @@
    "usedBy": [
     "MDatePickerModal",
     "MDateRangePickerModal",
+    "MPdfSigner",
     "MTimePickerModal"
    ]
   },
@@ -902,6 +925,7 @@
    "en": "Selected",
    "pl": null,
    "usedBy": [
+    "MFormBuilder",
     "MQuiz",
     "MSeatMap",
     "MTransferList"
@@ -1138,6 +1162,7 @@
    "en": "Link",
    "pl": null,
    "usedBy": [
+    "MFormBuilder",
     "MGantt",
     "MPdfViewer",
     "MRichTextEditor"
@@ -1440,6 +1465,7 @@
    "en": "Select all",
    "pl": null,
    "usedBy": [
+    "MSpreadsheet",
     "MTransferList"
    ]
   },
@@ -1448,6 +1474,7 @@
    "en": "Clear search",
    "pl": null,
    "usedBy": [
+    "MAddressField",
     "MDataTable",
     "MEmojiSelector",
     "MMapSearch",
@@ -1723,6 +1750,14 @@
    ]
   },
   {
+   "key": "mapClusterZoom",
+   "en": "{count} places, zoom in",
+   "pl": null,
+   "usedBy": [
+    "MMapCluster"
+   ]
+  },
+  {
    "key": "mapDownload",
    "en": "Download",
    "pl": null,
@@ -1787,6 +1822,38 @@
    ]
   },
   {
+   "key": "mapDrawPoint",
+   "en": "Draw a point",
+   "pl": null,
+   "usedBy": [
+    "MMapDraw"
+   ]
+  },
+  {
+   "key": "mapDrawLine",
+   "en": "Draw a line",
+   "pl": null,
+   "usedBy": [
+    "MMapDraw"
+   ]
+  },
+  {
+   "key": "mapDrawPolygon",
+   "en": "Draw a polygon",
+   "pl": null,
+   "usedBy": [
+    "MMapDraw"
+   ]
+  },
+  {
+   "key": "mapDeleteFeature",
+   "en": "Delete the selected shape",
+   "pl": null,
+   "usedBy": [
+    "MMapDraw"
+   ]
+  },
+  {
    "key": "mapTotal",
    "en": "Total",
    "pl": null,
@@ -1800,6 +1867,1500 @@
    "pl": null,
    "usedBy": [
     "MMapSearch"
+   ]
+  },
+  {
+   "key": "mapAddress",
+   "en": "Address",
+   "pl": null,
+   "usedBy": [
+    "MAddressField"
+   ]
+  },
+  {
+   "key": "mapPressEnterToSearch",
+   "en": "Press Enter to search",
+   "pl": null,
+   "usedBy": [
+    "MAddressField"
+   ]
+  },
+  {
+   "key": "mapSearching",
+   "en": "Searching…",
+   "pl": null,
+   "usedBy": [
+    "MAddressField"
+   ]
+  },
+  {
+   "key": "mapNoPlaces",
+   "en": "No places found",
+   "pl": null,
+   "usedBy": [
+    "MAddressField"
+   ]
+  },
+  {
+   "key": "mapRouteStop",
+   "en": "Stop",
+   "pl": null,
+   "usedBy": [
+    "MMapRoute"
+   ]
+  },
+  {
+   "key": "mapRouteVehicle",
+   "en": "Vehicle",
+   "pl": null,
+   "usedBy": [
+    "MMapRoute"
+   ]
+  },
+  {
+   "key": "spreadsheet",
+   "en": "Spreadsheet",
+   "pl": null,
+   "usedBy": [
+    "MSpreadsheet"
+   ]
+  },
+  {
+   "key": "spreadsheetFormula",
+   "en": "Formula",
+   "pl": null,
+   "usedBy": [
+    "MSpreadsheet"
+   ]
+  },
+  {
+   "key": "spreadsheetName",
+   "en": "Name box",
+   "pl": null,
+   "usedBy": [
+    "MSpreadsheet"
+   ]
+  },
+  {
+   "key": "formSubmit",
+   "en": "Submit",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder",
+    "MFormRenderer"
+   ]
+  },
+  {
+   "key": "formBuilderEdit",
+   "en": "Edit",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderPreview",
+   "en": "Preview",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderJson",
+   "en": "JSON",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderAddField",
+   "en": "Add a field",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderEmpty",
+   "en": "No fields yet: add one from the list",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderForm",
+   "en": "Form",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderTitle",
+   "en": "Title",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderDescription",
+   "en": "Description",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderSubmitLabel",
+   "en": "Submit button text",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderLabel",
+   "en": "Label",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderName",
+   "en": "Name (key)",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderPlaceholder",
+   "en": "Placeholder",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderHint",
+   "en": "Help text",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderRequired",
+   "en": "Required",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderWidth",
+   "en": "Width",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderWidthFull",
+   "en": "Full",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderWidthHalf",
+   "en": "Half",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderWidthThird",
+   "en": "Third",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderWidthTwoThirds",
+   "en": "Two thirds",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderOptions",
+   "en": "Options, one per line (label or label=value)",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderMin",
+   "en": "Minimum",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderMax",
+   "en": "Maximum",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderStep",
+   "en": "Step",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderMinLength",
+   "en": "Minimum length",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderMaxLength",
+   "en": "Maximum length",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderPattern",
+   "en": "Pattern (regular expression)",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderPatternMessage",
+   "en": "Message when it doesn’t match",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderRows",
+   "en": "Lines",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderShowWhen",
+   "en": "Show only when",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderAlways",
+   "en": "Always",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderEquals",
+   "en": "is",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderDuplicate",
+   "en": "Duplicate",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderDelete",
+   "en": "Delete",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderCopy",
+   "en": "Copy",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderCopied",
+   "en": "Copied",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderSubmitted",
+   "en": "Submitted values",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formBuilderSelectField",
+   "en": "Select a field to edit it",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldText",
+   "en": "Text",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldEmail",
+   "en": "Email",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldPassword",
+   "en": "Password",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldTel",
+   "en": "Phone (plain)",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldUrl",
+   "en": "Link",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldTextarea",
+   "en": "Long text",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldNumber",
+   "en": "Number",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldSelect",
+   "en": "Dropdown",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldAutocomplete",
+   "en": "Searchable list",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldRadio",
+   "en": "Single choice",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldCheckbox",
+   "en": "Checkbox",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldSwitch",
+   "en": "Switch",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldDate",
+   "en": "Date",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldTime",
+   "en": "Time",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldSlider",
+   "en": "Slider",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldRating",
+   "en": "Rating",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldPhone",
+   "en": "Phone with country",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldHeading",
+   "en": "Heading",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "formFieldDivider",
+   "en": "Divider",
+   "pl": null,
+   "usedBy": [
+    "MFormBuilder"
+   ]
+  },
+  {
+   "key": "pdfSignSignature",
+   "en": "Signature",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignInitials",
+   "en": "Initials",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignName",
+   "en": "Name",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignDate",
+   "en": "Date",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignText",
+   "en": "Text",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignCheckbox",
+   "en": "Checkbox",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignHere",
+   "en": "Sign here",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignNext",
+   "en": "Next field",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignFinish",
+   "en": "Finish",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignProgress",
+   "en": "{done} of {total} fields",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignDraw",
+   "en": "Draw",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignTypeIt",
+   "en": "Type",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignAdopt",
+   "en": "Sign",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignAddField",
+   "en": "Add a field",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignRequired",
+   "en": "Required",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignDelete",
+   "en": "Delete field",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "pdfSignComplete",
+   "en": "Every field is filled",
+   "pl": null,
+   "usedBy": [
+    "MPdfSigner"
+   ]
+  },
+  {
+   "key": "trackingArrives",
+   "en": "Arrives {time}",
+   "pl": null,
+   "usedBy": [
+    "MTrackingTimeline"
+   ]
+  },
+  {
+   "key": "trackingArrivingNow",
+   "en": "Arriving now",
+   "pl": null,
+   "usedBy": [
+    "MTrackingTimeline"
+   ]
+  },
+  {
+   "key": "trackingDelivered",
+   "en": "Delivered",
+   "pl": null,
+   "usedBy": [
+    "MTrackingTimeline"
+   ]
+  },
+  {
+   "key": "trackingDelayed",
+   "en": "Delayed",
+   "pl": null,
+   "usedBy": [
+    "MTrackingTimeline"
+   ]
+  },
+  {
+   "key": "trackingCanceled",
+   "en": "Canceled",
+   "pl": null,
+   "usedBy": [
+    "MTrackingTimeline"
+   ]
+  },
+  {
+   "key": "trackingShowDetails",
+   "en": "Show details",
+   "pl": null,
+   "usedBy": [
+    "MTrackingTimeline"
+   ]
+  },
+  {
+   "key": "trackingHideDetails",
+   "en": "Hide details",
+   "pl": null,
+   "usedBy": [
+    "MTrackingTimeline"
+   ]
+  },
+  {
+   "key": "filterMatchAll",
+   "en": "All",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterMatchAny",
+   "en": "Any",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterAddCondition",
+   "en": "Add condition",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterAddGroup",
+   "en": "Add group",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterRemoveCondition",
+   "en": "Remove condition",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterRemoveGroup",
+   "en": "Remove group",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterField",
+   "en": "Field",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOperator",
+   "en": "Operator",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterValue",
+   "en": "Value",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterFrom",
+   "en": "From",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterTo",
+   "en": "To",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterNoConditions",
+   "en": "No conditions: every row matches",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpContains",
+   "en": "contains",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpNotContains",
+   "en": "doesn't contain",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpEquals",
+   "en": "is",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpNotEquals",
+   "en": "is not",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpStartsWith",
+   "en": "starts with",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpEndsWith",
+   "en": "ends with",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpGt",
+   "en": "greater than",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpGte",
+   "en": "at least",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpLt",
+   "en": "less than",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpLte",
+   "en": "at most",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpBetween",
+   "en": "between",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpIn",
+   "en": "is any of",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpNotIn",
+   "en": "is none of",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpIsTrue",
+   "en": "is yes",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpIsFalse",
+   "en": "is no",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpIsEmpty",
+   "en": "is empty",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpIsNotEmpty",
+   "en": "is not empty",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpAfter",
+   "en": "is after",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "filterOpBefore",
+   "en": "is before",
+   "pl": null,
+   "usedBy": [
+    "MFilterBuilder"
+   ]
+  },
+  {
+   "key": "cronExpression",
+   "en": "Cron expression",
+   "pl": null,
+   "usedBy": [
+    "MCronField"
+   ]
+  },
+  {
+   "key": "cronInvalid",
+   "en": "Not a valid cron expression",
+   "pl": null,
+   "usedBy": [
+    "MCronField"
+   ]
+  },
+  {
+   "key": "cronNextRuns",
+   "en": "Next runs",
+   "pl": null,
+   "usedBy": [
+    "MCronField"
+   ]
+  },
+  {
+   "key": "cronFreqMinutes",
+   "en": "Every few minutes",
+   "pl": null,
+   "usedBy": [
+    "MCronField"
+   ]
+  },
+  {
+   "key": "cronFreqHourly",
+   "en": "Hourly",
+   "pl": null,
+   "usedBy": [
+    "MCronField"
+   ]
+  },
+  {
+   "key": "cronFreqDaily",
+   "en": "Daily",
+   "pl": null,
+   "usedBy": [
+    "MCronField"
+   ]
+  },
+  {
+   "key": "cronFreqWeekly",
+   "en": "Weekly",
+   "pl": null,
+   "usedBy": [
+    "MCronField"
+   ]
+  },
+  {
+   "key": "cronFreqMonthly",
+   "en": "Monthly",
+   "pl": null,
+   "usedBy": [
+    "MCronField"
+   ]
+  },
+  {
+   "key": "cronFreqCustom",
+   "en": "Custom",
+   "pl": null,
+   "usedBy": [
+    "MCronField"
+   ]
+  },
+  {
+   "key": "cronEvery",
+   "en": "Every (minutes)",
+   "pl": null,
+   "usedBy": [
+    "MCronField"
+   ]
+  },
+  {
+   "key": "cronMinute",
+   "en": "Minute",
+   "pl": null,
+   "usedBy": [
+    "MCronField"
+   ]
+  },
+  {
+   "key": "cronTime",
+   "en": "Time",
+   "pl": null,
+   "usedBy": [
+    "MCronField"
+   ]
+  },
+  {
+   "key": "cronDayOfMonth",
+   "en": "Day of the month",
+   "pl": null,
+   "usedBy": [
+    "MCronField"
+   ]
+  },
+  {
+   "key": "cronEveryMinute",
+   "en": "Every minute",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "cronEveryNMinutes",
+   "en": "Every {n} minutes",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "cronHourlyAt",
+   "en": "At minute {m} of every hour",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "cronAt",
+   "en": "At {time}",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "cronEveryNHoursAt",
+   "en": "Every {n} hours, at minute {m}",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "cronMinutesOfHours",
+   "en": "At minutes {minutes} of hours {hours}",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "cronOnDaysOfMonth",
+   "en": "on day {days} of the month",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "cronInMonths",
+   "en": "in {months}",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "cronRange",
+   "en": "{from} to {to}",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "country",
+   "en": "Country",
+   "pl": null,
+   "usedBy": [
+    "MCountrySelect"
+   ]
+  },
+  {
+   "key": "timeZone",
+   "en": "Time zone",
+   "pl": null,
+   "usedBy": [
+    "MTimezoneSelect"
+   ]
+  },
+  {
+   "key": "cameraStart",
+   "en": "Turn on camera",
+   "pl": null,
+   "usedBy": [
+    "MCameraCapture",
+    "MQRScanner"
+   ]
+  },
+  {
+   "key": "cameraStarting",
+   "en": "Starting camera…",
+   "pl": null,
+   "usedBy": [
+    "MCameraCapture",
+    "MQRScanner"
+   ]
+  },
+  {
+   "key": "cameraCapture",
+   "en": "Take photo",
+   "pl": null,
+   "usedBy": [
+    "MCameraCapture"
+   ]
+  },
+  {
+   "key": "cameraRetake",
+   "en": "Retake",
+   "pl": null,
+   "usedBy": [
+    "MCameraCapture"
+   ]
+  },
+  {
+   "key": "cameraUsePhoto",
+   "en": "Use photo",
+   "pl": null,
+   "usedBy": [
+    "MCameraCapture"
+   ]
+  },
+  {
+   "key": "cameraSwitch",
+   "en": "Switch camera",
+   "pl": null,
+   "usedBy": [
+    "MCameraCapture",
+    "MQRScanner"
+   ]
+  },
+  {
+   "key": "cameraDenied",
+   "en": "Camera access was denied. Allow it in the browser to continue.",
+   "pl": null,
+   "usedBy": [
+    "MCameraCapture",
+    "MQRScanner"
+   ]
+  },
+  {
+   "key": "cameraUnavailable",
+   "en": "No camera available",
+   "pl": null,
+   "usedBy": [
+    "MCameraCapture",
+    "MQRScanner"
+   ]
+  },
+  {
+   "key": "cameraUnsupported",
+   "en": "This browser can't use the camera",
+   "pl": null,
+   "usedBy": [
+    "MCameraCapture",
+    "MQRScanner"
+   ]
+  },
+  {
+   "key": "cameraFailed",
+   "en": "The camera couldn't start",
+   "pl": null,
+   "usedBy": [
+    "MCameraCapture",
+    "MQRScanner"
+   ]
+  },
+  {
+   "key": "qrHint",
+   "en": "Point the camera at a code",
+   "pl": null,
+   "usedBy": [
+    "MQRScanner"
+   ]
+  },
+  {
+   "key": "qrUnsupported",
+   "en": "This browser can't read codes",
+   "pl": null,
+   "usedBy": [
+    "MQRScanner"
+   ]
+  },
+  {
+   "key": "recorderStart",
+   "en": "Record",
+   "pl": null,
+   "usedBy": [
+    "MAudioRecorder"
+   ]
+  },
+  {
+   "key": "recorderStop",
+   "en": "Stop",
+   "pl": null,
+   "usedBy": [
+    "MAudioRecorder"
+   ]
+  },
+  {
+   "key": "recorderPause",
+   "en": "Pause",
+   "pl": null,
+   "usedBy": [
+    "MAudioRecorder"
+   ]
+  },
+  {
+   "key": "recorderResume",
+   "en": "Resume",
+   "pl": null,
+   "usedBy": [
+    "MAudioRecorder"
+   ]
+  },
+  {
+   "key": "recorderDiscard",
+   "en": "Discard",
+   "pl": null,
+   "usedBy": [
+    "MAudioRecorder"
+   ]
+  },
+  {
+   "key": "recorderUse",
+   "en": "Use recording",
+   "pl": null,
+   "usedBy": [
+    "MAudioRecorder"
+   ]
+  },
+  {
+   "key": "recorderPlay",
+   "en": "Play",
+   "pl": null,
+   "usedBy": [
+    "MAudioRecorder"
+   ]
+  },
+  {
+   "key": "recorderPausePlayback",
+   "en": "Pause",
+   "pl": null,
+   "usedBy": [
+    "MAudioRecorder"
+   ]
+  },
+  {
+   "key": "recorderRecording",
+   "en": "Recording",
+   "pl": null,
+   "usedBy": [
+    "MAudioRecorder"
+   ]
+  },
+  {
+   "key": "micDenied",
+   "en": "Microphone access was denied. Allow it in the browser to continue.",
+   "pl": null,
+   "usedBy": [
+    "MAudioRecorder"
+   ]
+  },
+  {
+   "key": "micUnavailable",
+   "en": "No microphone available",
+   "pl": null,
+   "usedBy": [
+    "MAudioRecorder"
+   ]
+  },
+  {
+   "key": "micUnsupported",
+   "en": "This browser can't record audio",
+   "pl": null,
+   "usedBy": [
+    "MAudioRecorder"
+   ]
+  },
+  {
+   "key": "dashGrabbed",
+   "en": "Picked up {name}. Arrows move it, Shift and arrows resize it, Space drops it, Escape cancels.",
+   "pl": null,
+   "usedBy": [
+    "MDashboardGrid"
+   ]
+  },
+  {
+   "key": "dashPlaced",
+   "en": "{name}: column {x}, row {y}, {w} by {h}",
+   "pl": null,
+   "usedBy": [
+    "MDashboardGrid"
+   ]
+  },
+  {
+   "key": "dashDropped",
+   "en": "{name} dropped",
+   "pl": null,
+   "usedBy": [
+    "MDashboardGrid"
+   ]
+  },
+  {
+   "key": "dashCancelled",
+   "en": "Move cancelled",
+   "pl": null,
+   "usedBy": [
+    "MDashboardGrid"
+   ]
+  },
+  {
+   "key": "dashResize",
+   "en": "Resize",
+   "pl": null,
+   "usedBy": [
+    "MDashboardGrid"
+   ]
+  },
+  {
+   "key": "diffUnchanged",
+   "en": "Show {n} unchanged lines",
+   "pl": null,
+   "usedBy": [
+    "MDiffViewer"
+   ]
+  },
+  {
+   "key": "diffSplit",
+   "en": "Side by side",
+   "pl": null,
+   "usedBy": [
+    "MDiffViewer"
+   ]
+  },
+  {
+   "key": "diffUnified",
+   "en": "Unified",
+   "pl": null,
+   "usedBy": [
+    "MDiffViewer"
+   ]
+  },
+  {
+   "key": "diffNoChanges",
+   "en": "No changes",
+   "pl": null,
+   "usedBy": [
+    "MDiffViewer"
+   ]
+  },
+  {
+   "key": "notifTitle",
+   "en": "Notifications",
+   "pl": null,
+   "usedBy": [
+    "MNotificationCenter"
+   ]
+  },
+  {
+   "key": "notifMarkAllRead",
+   "en": "Mark all as read",
+   "pl": null,
+   "usedBy": [
+    "MNotificationCenter"
+   ]
+  },
+  {
+   "key": "notifAll",
+   "en": "All",
+   "pl": null,
+   "usedBy": [
+    "MNotificationCenter"
+   ]
+  },
+  {
+   "key": "notifUnread",
+   "en": "Unread",
+   "pl": null,
+   "usedBy": [
+    "MNotificationCenter"
+   ]
+  },
+  {
+   "key": "notifEmpty",
+   "en": "You're all caught up",
+   "pl": null,
+   "usedBy": [
+    "MNotificationCenter"
+   ]
+  },
+  {
+   "key": "notifToday",
+   "en": "Today",
+   "pl": null,
+   "usedBy": [
+    "MNotificationCenter"
+   ]
+  },
+  {
+   "key": "notifYesterday",
+   "en": "Yesterday",
+   "pl": null,
+   "usedBy": [
+    "MNotificationCenter"
+   ]
+  },
+  {
+   "key": "notifDismiss",
+   "en": "Dismiss",
+   "pl": null,
+   "usedBy": [
+    "MNotificationCenter"
+   ]
+  },
+  {
+   "key": "notifMarkRead",
+   "en": "Mark as read",
+   "pl": null,
+   "usedBy": [
+    "MNotificationCenter"
+   ]
+  },
+  {
+   "key": "notifMarkUnread",
+   "en": "Mark as unread",
+   "pl": null,
+   "usedBy": [
+    "MNotificationCenter"
    ]
   },
   {
@@ -3603,6 +5164,80 @@
    "usedBy": [
     "MCreditCardInput"
    ]
+  },
+  {
+   "key": "validationRequired",
+   "en": "This field is required",
+   "pl": null,
+   "usedBy": [
+    "MCreditCardInput"
+   ]
+  },
+  {
+   "key": "validationInvalid",
+   "en": "Invalid value",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "validationEmail",
+   "en": "Enter a valid email address",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "validationUrl",
+   "en": "Enter a valid URL",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "validationMinLength",
+   "en": "Enter at least {min} characters",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "validationMaxLength",
+   "en": "Enter at most {max} characters",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "validationMinItems",
+   "en": "Choose at least {min}",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "validationMaxItems",
+   "en": "Choose at most {max}",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "validationMin",
+   "en": "Must be at least {min}",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "validationMax",
+   "en": "Must be at most {max}",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "validationPattern",
+   "en": "Invalid format",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "validationSameAs",
+   "en": "Values don't match",
+   "pl": null,
+   "usedBy": []
   },
   {
    "key": "keypadDelete",

@@ -1,0 +1,51 @@
+---
+name: createFilter
+kind: function
+entry: "@m3ui-vue/m3ui-vue"
+nuxt: { autoImport: true, name: null }
+ssr: ok
+since: "1.6.1"
+covers: [createRule, createGroup, operatorsFor, countRules, FILTER_OPERATORS, filterRows, matchesFilter, fieldVisible, isValueField, emptyValue, normalizeOptions, isComplete]
+related: [MFilterBuilder, MForm]
+keywords: [filter, filter builder, createFilter, createRule, filterRows, matchesFilter, countRules, operatorsFor, FILTER_OPERATORS, filtr, budowniczy filtrów, filtrowanie wierszy]
+sources:
+  - "pkg:dist/api.json"
+verified:
+  by: "B8"
+  at: "2026-11-29"
+  method: "api.json"
+---
+
+## Summary
+
+Helper functions for `MFilterBuilder`'s JSON filter model.
+
+- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).
+- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.
+- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.
+- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).
+- `countRules(filter)` — number of filled-in rules (for a "Filters (3)" badge).
+- `FILTER_OPERATORS` — constant with all operator definitions.
+- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.
+- `matchesFilter(row, filter, fields)` — tests a single row against a filter.
+- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).
+- `fieldMissing(fields, fieldName)` — checks for a missing required field.
+- `isValueField(field)` — narrows a `FormField` to a value-carrying field.
+- `emptyValue(field)` — returns the empty value for a form field type.
+- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.
+
+## Examples
+
+```ts
+import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'
+
+const filter = createFilter([
+  createRule('status', 'equals', 'active'),
+  createRule('age', 'greaterThan', 18),
+])
+
+const filtered = filterRows(rows, filter, fields)
+const count = countRules(filter) // 2
+
+const textOps = operatorsFor('text') // [contains, equals, startsWith, ...]
+```

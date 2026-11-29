@@ -1,0 +1,71 @@
+---
+name: MNotificationCenter
+category: feedback
+entry: "@m3ui-vue/m3ui-vue"
+m3: null
+since: "1.6.1"
+ssr: ok
+peerDependencies: []
+nuxt: { autoImport: true, name: MNotificationCenter }
+related: [useToast, MTimeline]
+keywords: [notifications, inbox, unread, mark as read, dismiss, swipe, notification center, bell, alerts, powiadomienia, skrzynka odbiorcza, nieprzeczytane, oznacz jako przeczytane, odrzuć]
+sources:
+  - "pkg:dist/api.json"
+verified:
+  by: "B8"
+  at: "2026-11-29"
+  method: "api.json"
+---
+
+## Summary
+
+`MNotificationCenter` is an inbox of notifications grouped by day (Today, Yesterday, then dates), newest first, with relative times in the app's language, unread items marked, an All / Unread filter, and Mark all as read. A click opens an item and marks it read; a sideways swipe, its dismiss button, or Delete dismisses it. The list is the `v-model`; reading and dismissing mutate it. Place it in a menu, a side sheet, or a full page — the component does not float on its own.
+
+## Usage
+
+### When to use
+
+- As the notification inbox behind a bell icon button, opened in an `MMenu` or `MNavigationDrawer`.
+- As a full dedicated notifications page.
+
+### When not to use
+
+- For ephemeral in-app toasts: use `useToast()`.
+- For a live feed that auto-fetches new items without user action: manage the `v-model` array yourself.
+
+## Props and API
+
+`modelValue` (required): `InboxNotification[]` — the notification list; each item has at least `{ id, title, body?, read, createdAt }`. Reading or dismissing emits `update:modelValue` with the mutated array. `title` overrides the header label. `filter` toggles the All/Unread chip bar. `dismissible` controls whether the dismiss button appears. `maxHeight` sets a CSS max-height so the list scrolls internally.
+
+Events: `open(item)` fires when an item is clicked or activated by keyboard; `dismiss(item)` fires when it is swiped or deleted.
+
+Slots: `#item { item }` to replace the default row; `#empty` for the empty-state content.
+
+## Examples
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MNotificationCenter } from '@m3ui-vue/m3ui-vue'
+import type { InboxNotification } from '@m3ui-vue/m3ui-vue'
+
+const notifications = ref<InboxNotification[]>([
+  { id: '1', title: 'Order shipped', read: false, createdAt: new Date() },
+  { id: '2', title: 'Payment received', body: 'Invoice #4821', read: true, createdAt: new Date(Date.now() - 86400000) },
+])
+</script>
+
+<template>
+  <MNotificationCenter v-model="notifications" @open="console.log('opened', $event)" />
+</template>
+```
+
+## Notes
+
+- `MNotificationCenter` does not float; wrap it in `MMenu` (attached to a bell `MIconButton`) or use it as a full-width panel in a drawer.
+- For programmatic toasts, use `useToast()` — that composable does not interact with this component.
+- The relative time display (`"5 min ago"`, `"Yesterday"`) uses `Intl.RelativeTimeFormat` and refreshes automatically; it respects the app's locale set via `createM3UI({ locale })`.
+
+## Demo
+
+Component added in a recent release; demo page not yet available on m3ui.dev.

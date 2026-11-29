@@ -219,6 +219,123 @@
    ]
   },
   {
+   "name": "CronSchedule",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** An expression read into the values each field allows. */\nexport interface CronSchedule {\n  minutes: number[]\n  hours: number[]\n  days: number[]\n  months: number[]\n  weekdays: number[]\n  /** Which fields were `*` (unrestricted) */\n  any: { days: boolean; weekdays: boolean; minutes: boolean; hours: boolean; months: boolean }\n  /** The fields as written (after macros), for describing steps */\n  fields: string[]\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "parseCron",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "CronStrings",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** The locale strings the description uses. */\nexport type CronStrings = Pick<M3Locale,\n  'lang' | 'cronEveryMinute' | 'cronEveryNMinutes' | 'cronHourlyAt' | 'cronAt' | 'cronEveryNHoursAt' |\n  'cronMinutesOfHours' | 'cronOnDaysOfMonth' | 'cronInMonths' | 'cronRange'>",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "describeCron",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "DashboardItem",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/*\n * The layout behind MDashboardGrid, as pure functions: items on a grid of `columns`, in whole cells. Moving or\n * resizing one pushes whatever it lands on downward, then everything floats up to fill gaps (vertical compaction).\n * Static items never move and others flow around them. Usable on their own (server-side layouts, tests).\n */\n\n/** A widget's place on the grid, in cells. */\nexport interface DashboardItem {\n  id: string | number\n  /** Column, from 0 */\n  x: number\n  /** Row, from 0 */\n  y: number\n  /** Width in columns */\n  w: number\n  /** Height in rows */\n  h: number\n  minW?: number\n  minH?: number\n  maxW?: number\n  maxH?: number\n  /** Never moves or resizes, and others flow around it */\n  static?: boolean\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MDashboardGrid",
+     "where": "event:update:modelValue"
+    },
+    {
+     "kind": "component",
+     "name": "MDashboardGrid",
+     "where": "prop:modelValue"
+    },
+    {
+     "kind": "component",
+     "name": "MDashboardGrid",
+     "where": "slot:item"
+    },
+    {
+     "kind": "value",
+     "name": "clampItem",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "compactLayout",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "layoutRows",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "moveItem",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "normalizeLayout",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "DiffLine",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** One line of a diff. */\nexport interface DiffLine {\n  op: DiffOp\n  text: string\n  /** Its number in the original (equal and removed lines) */\n  oldLine?: number\n  /** Its number in the modified version (equal and added lines) */\n  newLine?: number\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "diffLines",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "diffStats",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "DiffOp",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/*\n * Line and word diffs (Myers' O(ND) algorithm) behind MDiffViewer, usable on their own. `diffLines(a, b)` gives\n * every line as equal, removed or added with its line numbers; `diffWords(a, b)` splits two versions of one line\n * into the parts that stayed and changed, for highlighting inside a changed line.\n */\n\nexport type DiffOp = 'equal' | 'remove' | 'add'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "DiffLine",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "DiffPart",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "DiffPart",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** A run of a word diff. */\nexport interface DiffPart {\n  op: DiffOp\n  text: string\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "diffWords",
+     "where": "signature"
+    }
+   ]
+  },
+  {
    "name": "DrawBox",
    "entry": "@m3ui-vue/m3ui-vue/draw",
    "source": "export interface DrawBox { x: number; y: number; width: number; height: number }",
@@ -532,6 +649,151 @@
     {
      "kind": "value",
      "name": "emojiCategories",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FilterField",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** A field that can be filtered on. */\nexport interface FilterField {\n  /** The row property (a dotted path reaches into nested objects: `address.city`) */\n  key: string\n  /** Its name in the UI */\n  label: string\n  /** Text by default */\n  type?: FilterFieldType\n  /** For `select`: the values to choose from */\n  options?: { label: string; value: unknown }[]\n  /** The operators offered, instead of the type's own */\n  operators?: FilterOperator[]\n  /** Reads the value from a row, instead of `key` */\n  accessor?: (row: Record<string, unknown>) => unknown\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFilterBuilder",
+     "where": "prop:fields"
+    },
+    {
+     "kind": "value",
+     "name": "createRule",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "filterRows",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "matchesFilter",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "operatorsFor",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FilterFieldType",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/*\n * The model and the evaluation behind MFilterBuilder, usable on their own: a filter is a JSON tree of groups (all /\n * any of their rules) and rules (field · operator · value). `filterRows(rows, filter, fields)` applies it to an array\n * (a table's rows), `matchesFilter(row, filter, fields)` to one row. Rules that aren't complete yet (no value) match\n * everything, so a half-built filter never empties the table.\n */\n\n/** How a field's values are compared, and which input `MFilterBuilder` shows for them. */\nexport type FilterFieldType = 'text' | 'number' | 'date' | 'select' | 'boolean'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "FilterField",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "FILTER_OPERATORS",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FilterGroup",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** All (`and`) or any (`or`) of its rules and nested groups. */\nexport interface FilterGroup {\n  id: string\n  combinator: 'and' | 'or'\n  rules: (FilterRule | FilterGroup)[]\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MFilterBuilder",
+     "where": "event:update:modelValue"
+    },
+    {
+     "kind": "component",
+     "name": "MFilterBuilder",
+     "where": "prop:modelValue"
+    },
+    {
+     "kind": "value",
+     "name": "countRules",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "createFilter",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "createGroup",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "filterRows",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "matchesFilter",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FilterOperator",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export type FilterOperator =\n  | 'contains' | 'notContains' | 'equals' | 'notEquals' | 'startsWith' | 'endsWith'\n  | 'gt' | 'gte' | 'lt' | 'lte' | 'between'\n  | 'in' | 'notIn'\n  | 'isTrue' | 'isFalse'\n  | 'isEmpty' | 'isNotEmpty'",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "FilterField",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "FilterRule",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "FILTER_OPERATORS",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "operatorsFor",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "FilterRule",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** One condition: field · operator · value (`[min, max]` for `between`, a list for `in` / `notIn`). */\nexport interface FilterRule {\n  id: string\n  field: string\n  operator: FilterOperator\n  value?: unknown\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "FilterGroup",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "createFilter",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "createRule",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "isComplete",
      "where": "signature"
     }
    ]
@@ -1475,6 +1737,18 @@
    ]
   },
   {
+   "name": "FormulaContext",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** Where a formula reads cells from: their values (formulas already worked out) */\nexport interface FormulaContext {\n  get(row: number, col: number): Val\n  functions?: Record<string, SpreadsheetFunction>\n  /** Rows and columns the sheet has: a reference outside them is `#REF!` */\n  rows?: number\n  cols?: number\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "evaluateFormula",
+     "where": "signature"
+    }
+   ]
+  },
+  {
    "name": "GanttCalendar",
    "entry": "@m3ui-vue/m3ui-vue/gantt",
    "source": "/** Which days are worked: weekdays (0 Sunday … 6 Saturday, default Monday to Friday) and holidays (`YYYY-MM-DD`) */\nexport interface GanttCalendar {\n  workingDays?: number[]\n  holidays?: string[]\n}",
@@ -1837,11 +2111,21 @@
   {
    "name": "M3Locale",
    "entry": "@m3ui-vue/m3ui-vue",
-   "source": "export interface M3Locale {\n  /** BCP-47 language tag (e.g. 'en', 'es', 'pt') — read by locale-aware components (MRelativeTime) that use Intl formatting. */\n  lang: string\n\n  // Common\n  search: string\n  noResults: string\n  close: string\n  cancel: string\n  confirm: string\n  loading: string\n  menu: string\n\n  // Navigation\n  previous: string\n  next: string\n  today: string\n  more: string\n\n  // Tables\n  selectedCount: string\n  recordCount: string\n  expand: string\n  /** Collapses an expanded item (the opposite of `expand`) */\n  collapse: string\n  /** Clears a field's value (the × at its end) */\n  clear: string\n  columns: string\n  exportCsv: string\n  noGroup: string\n\n  // Tour\n  finish: string\n\n  // File upload\n  dropText: string\n  selectText: string\n  maxSizePrefix: string\n  remove: string\n\n  // Pickers\n  selectDate: string\n  ok: string\n  dateToggleInput: string\n  dateToggleCalendar: string\n  /** The date pickers' month/year button: opens the year grid */\n  dateSwitchToYear: string\n  /** The same button while the year grid is open: back to the days */\n  dateSwitchToDay: string\n  /** Calendar heatmap legend, low end */\n  heatmapLess: string\n  /** Calendar heatmap legend, high end */\n  heatmapMore: string\n  /** Meter group: what's left of max */\n  meterRemaining: string\n  /** Meter group header; {used} and {max} are replaced */\n  meterUsedOf: string\n  /** Phone input: the country selector */\n  phoneCountry: string\n  /** Phone input: the country search field */\n  phoneSearchCountry: string\n  /** Phone input: the number doesn't fit its country's length */\n  phoneInvalid: string\n  dateInputLabel: string\n  selectTime: string\n  timeHourSelection: string\n  timeMinuteSelection: string\n  timePeriodToggle: string\n  timeToggleKeyboard: string\n  timeToggleDial: string\n  timeToggleScroll: string\n  sheetExpand: string\n  sheetCollapse: string\n  sheetDismiss: string\n  seekBar: string\n  seekBarValue: string\n  seekBarShowRemaining: string\n  seekBarShowDuration: string\n  selectRange: string\n  pickStart: string\n  pickEnd: string\n  previousMonth: string\n  nextMonth: string\n\n  // Color picker\n  selectColor: string\n  colorHue: string\n  colorSaturation: string\n  colorBrightness: string\n  colorAlpha: string\n  colorEyedropper: string\n  colorOriginal: string\n  colorFormat: string\n  colorRecent: string\n  colorPresets: string\n\n  // Scheduler\n  dayView: string\n  weekView: string\n  allDay: string\n  emojiSearch: string\n  emojiNoResults: string\n  emojiRecent: string\n  emojiSkinTone: string\n  emojiSkinTones: string\n  emojiCategorySmileys: string\n  emojiCategoryGestures: string\n  emojiCategoryPeople: string\n  emojiCategoryAnimals: string\n  emojiCategoryNature: string\n  emojiCategoryFood: string\n  emojiCategoryActivities: string\n  emojiCategoryTravel: string\n  emojiCategoryObjects: string\n  emojiCategorySymbols: string\n  emojiCategoryFlags: string\n\n  // Transfer list\n  available: string\n  selected: string\n  noItems: string\n  moveAllRight: string\n  moveRight: string\n  moveLeft: string\n  moveAllLeft: string\n\n  // Command palette / Spotlight\n  searchCommand: string\n  navigateHint: string\n  selectHint: string\n  openHint: string\n  closeHint: string\n\n  // Infinite scroll\n  loadingMore: string\n  noMoreItems: string\n\n  // Rich text editor\n  bold: string\n  italic: string\n  underline: string\n  strikethrough: string\n  highlight: string\n  bulletList: string\n  orderedList: string\n  blockquote: string\n  code: string\n  alignLeft: string\n  alignCenter: string\n  alignRight: string\n  undo: string\n  redo: string\n  link: string\n  image: string\n  paragraph: string\n  heading1: string\n  heading2: string\n  heading3: string\n  insertLink: string\n  insertImage: string\n  imageUrlLabel: string\n  insert: string\n\n  // JSON editor\n  jsonValid: string\n  jsonInvalid: string\n  jsonFormat: string\n  jsonMinify: string\n\n  // JSON viewer\n  jsonElements: string\n  jsonFields: string\n\n  // Result\n  resultSuccessTitle: string\n  resultSuccessDesc: string\n  resultErrorTitle: string\n  resultErrorDesc: string\n  resultWarningTitle: string\n  resultWarningDesc: string\n  resultInfoTitle: string\n  resultInfoDesc: string\n  result404Title: string\n  result404Desc: string\n  result403Title: string\n  result403Desc: string\n  result500Title: string\n  result500Desc: string\n\n  // Chat bubble\n  chatTyping: string\n  chatRecordingAudio: string\n\n  // Drag & drop list ({pos}/{total} are replaced at runtime)\n  reorderHandle: string\n  reorderGrabbed: string\n  reorderMoved: string\n  reorderDropped: string\n  reorderCancelled: string\n\n  // Transfer list (panes)\n  selectAll: string\n  clearSearch: string\n\n  // Kanban ({column}/{pos}/{total} are replaced at runtime)\n  kanbanMoved: string\n  // MWindow title bar buttons\n  windowMinimize: string\n  windowMaximize: string\n  windowRestore: string\n  // MPagination ({from}/{to}/{total} and {page}/{pages} are replaced at runtime)\n  paginationRange: string\n  paginationPage: string\n  previousPage: string\n  nextPage: string\n  carousel: string\n  carouselItem: string\n  /** MSparkline's summary for screen readers: {first}, {last}, {min}, {max} */\n  sparklineSummary: string\n  /** MSlider range: its two thumbs */\n  sliderRangeStart: string\n  sliderRangeEnd: string\n  // MMap (maplibre controls)\n  mapTitle: string\n  mapMarker: string\n  mapZoomIn: string\n  mapZoomOut: string\n  mapResetBearing: string\n  mapFindMyLocation: string\n  mapLocationNotAvailable: string\n  mapEnterFullscreen: string\n  mapExitFullscreen: string\n  mapToggleAttribution: string\n  mapFeedback: string\n  mapCtrlScroll: string\n  mapCmdScroll: string\n  mapTwoFingers: string\n  mapLayers: string\n  mapSearchLayers: string\n  mapNoLayers: string\n  mapShowLayer: string\n  mapHideLayer: string\n  mapOpacity: string\n  mapDownload: string\n  mapNoBaseLayer: string\n  mapHoverInfo: string\n  mapNoValue: string\n  mapMeasureDistance: string\n  mapMeasureArea: string\n  mapClearMeasurements: string\n  mapDeleteMeasurement: string\n  mapTotal: string\n  mapSearchPlaces: string\n  /** MTimeline's button past `limit`; `{count}` is how many entries are hidden */\n  timelineShowMore: string\n  timelineShowLess: string\n  // Media players (MVideoPlayer, MAudioPlayer); `{seconds}` is the skip length\n  mediaPlayer: string\n  mediaPlay: string\n  mediaPause: string\n  mediaReplay: string\n  mediaSeekBack: string\n  mediaSeekForward: string\n  mediaSeconds: string\n  mediaMute: string\n  mediaUnmute: string\n  mediaVolume: string\n  mediaFullscreen: string\n  mediaExitFullscreen: string\n  mediaPictureInPicture: string\n  mediaSettings: string\n  mediaSpeed: string\n  mediaSpeedNormal: string\n  mediaSubtitles: string\n  mediaSubtitlesOff: string\n  mediaQuality: string\n  mediaQualityAuto: string\n  mediaLive: string\n  mediaError: string\n  mediaRepeat: string\n  mediaRepeatOne: string\n  mediaShuffle: string\n  // MPdfViewer; `{current}`/`{total}` count search matches\n  pdfViewer: string\n  pdfThumbnails: string\n  pdfOutline: string\n  pdfPage: string\n  pdfZoom: string\n  pdfZoomIn: string\n  pdfZoomOut: string\n  pdfFitWidth: string\n  pdfFitPage: string\n  pdfSearch: string\n  pdfSearchPrevious: string\n  pdfSearchNext: string\n  pdfMatchCount: string\n  pdfNoMatches: string\n  pdfMore: string\n  pdfRotate: string\n  pdfDownload: string\n  pdfPrint: string\n  pdfFullscreen: string\n  pdfExitFullscreen: string\n  pdfPassword: string\n  pdfPasswordLabel: string\n  pdfWrongPassword: string\n  pdfOpen: string\n  pdfError: string\n  pdfLoading: string\n  pdfAnnotate: string\n  pdfSelect: string\n  pdfHighlight: string\n  pdfNote: string\n  pdfDraw: string\n  pdfEraser: string\n  pdfInkWidth: string\n  pdfColor: string\n  pdfUndo: string\n  pdfCopy: string\n  pdfDelete: string\n  pdfNotePlaceholder: string\n  pdfAddComment: string\n  flowCanvas: string\n  flowNode: string\n  flowEdge: string\n  flowZoomIn: string\n  flowZoomOut: string\n  flowFitView: string\n  flowLock: string\n  flowUnlock: string\n  flowUndo: string\n  flowRedo: string\n  flowMinimap: string\n  flowMoved: string\n  flowConnected: string\n  flowDeleted: string\n  flowDeleteEdge: string\n  flowDelete: string\n  ganttChart: string\n  ganttTask: string\n  ganttStart: string\n  ganttEnd: string\n  ganttDuration: string\n  ganttProgress: string\n  ganttDays: string\n  ganttHours: string\n  ganttMilestone: string\n  ganttQuarter: string\n  ganttToday: string\n  ganttZoomIn: string\n  ganttZoomOut: string\n  ganttExpandAll: string\n  ganttCollapseAll: string\n  ganttExpand: string\n  ganttCollapse: string\n  ganttUndo: string\n  ganttRedo: string\n  ganttScaleHour: string\n  ganttScaleDay: string\n  ganttScaleWeek: string\n  ganttScaleMonth: string\n  ganttScaleQuarter: string\n  ganttScaleYear: string\n  ganttMoved: string\n  ganttProgressSet: string\n  ganttLinked: string\n  ganttUnlink: string\n  ganttDeleted: string\n  ganttDelete: string\n  ganttReordered: string\n  ganttSlack: string\n  ganttCritical: string\n  ganttBaseline: string\n  ganttEmpty: string\n  ganttResize: string\n  ganttFit: string\n  ganttShowList: string\n  ganttHideList: string\n  timelineResource: string\n  timelineConflict: string\n  timelineMoved: string\n  timelineEmpty: string\n  cropArea: string\n  cropRotateLeft: string\n  cropRotateRight: string\n  cropFlip: string\n  cropReset: string\n  cropFree: string\n  drawCanvas: string\n  drawTools: string\n  drawMore: string\n  drawSelect: string\n  drawPan: string\n  drawPen: string\n  drawBrush: string\n  drawMarker: string\n  drawHighlighter: string\n  drawEraser: string\n  drawStrokeEraser: string\n  drawLine: string\n  drawArrow: string\n  drawRect: string\n  drawEllipse: string\n  drawText: string\n  drawFill: string\n  drawColor: string\n  floorPlan: string\n  floorSeats: string\n  floorRotate: string\n  floorTools: string\n  floorMove: string\n  floorDrawWall: string\n  floorDrawZone: string\n  floorAddTable: string\n  floorAddDecor: string\n  floorDuplicate: string\n  floorDelete: string\n  floorUndo: string\n  floorRedo: string\n  floorLabel: string\n  floorSeatsField: string\n  floorShape: string\n  floorRound: string\n  floorSquare: string\n  floorLong: string\n  floorAngle: string\n  /** A door's button: hinge it on the other side */\n  floorFlip: string\n  floorZoomIn: string\n  floorZoomOut: string\n  floorZoomFit: string\n  floorOverlaps: string\n  floorSeatN: string\n  floorDrawShape: string\n  floorShapeHint: string\n  floorColor: string\n  floorThickness: string\n  floorWidth: string\n  floorHeight: string\n  floorMerge: string\n  floorSplit: string\n  floorNothingPicked: string\n  floorTablesPicked: string\n  floorTableN: string\n  floorZone: string\n  floorWall: string\n  floorDeleteCorner: string\n  floorFinishWall: string\n  floorCancel: string\n  floorDecorDoor: string\n  floorDecorWindow: string\n  floorDecorPlant: string\n  floorDecorColumn: string\n  floorDecorRestroom: string\n  floorDecorKitchen: string\n  floorDecorRegister: string\n  floorDecorStairs: string\n  floorDecorLabel: string\n  drawCustomColor: string\n  drawSize: string\n  drawUndo: string\n  drawRedo: string\n  drawDelete: string\n  drawLayers: string\n  drawLayer: string\n  drawLayerName: string\n  drawAddLayer: string\n  drawDeleteLayer: string\n  drawShowLayer: string\n  drawHideLayer: string\n  drawLockLayer: string\n  drawUnlockLayer: string\n  drawLayerUp: string\n  drawLayerDown: string\n  // MBeforeAfter\n  compareBefore: string\n  compareAfter: string\n  compareSlider: string\n  // MCreditCardInput\n  cardNumber: string\n  cardExpiry: string\n  cardCvc: string\n  cardName: string\n  cardInvalidNumber: string\n  cardInvalidExpiry: string\n  cardInvalidCvc: string\n  // MPosKeypad\n  keypadDelete: string\n  keypadClear: string\n  keypadChange: string\n  keypadRemaining: string\n  // MSeatMap ({seat} is replaced at runtime)\n  seatStage: string\n  seatAvailable: string\n  seatSelected: string\n  seatOccupied: string\n  seatLabel: string\n  // MReceipt\n  receiptSubtotal: string\n  receiptTotal: string\n  receiptPaid: string\n  receiptChange: string\n  // MProductConfigurator ({n} is replaced at runtime)\n  configRequired: string\n  configOptional: string\n  configChooseUpTo: string\n  configChooseAtLeast: string\n  configChooseExactly: string\n  configUnavailable: string\n  configQuantity: string\n  configIncrease: string\n  configDecrease: string\n  // MAvailabilityCalendar ({n} is replaced at runtime)\n  availNight: string\n  availNights: string\n  availMinNights: string\n  availCheckIn: string\n  availCheckOut: string\n  availSelectCheckIn: string\n  availSelectCheckOut: string\n  availUnavailable: string\n  // MCandlestickChart\n  chartOpen: string\n  chartHigh: string\n  chartLow: string\n  chartClose: string\n  chartVolume: string\n  // MOrderBook\n  bookPrice: string\n  bookSize: string\n  bookTotal: string\n  bookSpread: string\n  // MMortgageCalculator ({n} is replaced at runtime)\n  mortgagePrice: string\n  mortgageDown: string\n  mortgageRate: string\n  mortgageTerm: string\n  mortgageYears: string\n  mortgageLoan: string\n  mortgageMonthly: string\n  mortgageFirstPayment: string\n  mortgageLastPayment: string\n  mortgagePrincipal: string\n  mortgageInterest: string\n  mortgageTotal: string\n  mortgageSchedule: string\n  mortgageYear: string\n  mortgageBalance: string\n  // MBodyMap ({part} is replaced at runtime)\n  bodyFront: string\n  bodyBack: string\n  bodyRight: string\n  bodyLeft: string\n  bodyRear: string\n  bodyHead: string\n  bodyNeck: string\n  bodyChest: string\n  bodyAbdomen: string\n  bodyPelvis: string\n  bodyShoulder: string\n  bodyUpperArm: string\n  bodyForearm: string\n  bodyHand: string\n  bodyThigh: string\n  bodyKnee: string\n  bodyLeg: string\n  bodyFoot: string\n  bodyUpperBack: string\n  bodyLowerBack: string\n  bodyGlute: string\n  bodyCalf: string\n  // MOdontogram ({n} is replaced at runtime)\n  odontoTooth: string\n  odontoUpper: string\n  odontoLower: string\n  odontoMesial: string\n  odontoDistal: string\n  odontoBuccal: string\n  odontoLingual: string\n  odontoOcclusal: string\n  odontoCaries: string\n  odontoFilling: string\n  odontoSealant: string\n  odontoCrown: string\n  odontoRootCanal: string\n  odontoImplant: string\n  odontoMissing: string\n  odontoExtraction: string\n  odontoEraser: string\n  // MVitalsChart\n  vitalsNormal: string\n  vitalsHigh: string\n  vitalsLow: string\n  vitalsNoData: string\n  // MQuiz ({n}, {total}, {score}, {answer} are replaced at runtime)\n  quizCheck: string\n  quizNext: string\n  quizFinish: string\n  quizCorrect: string\n  quizIncorrect: string\n  quizCorrectAnswer: string\n  quizQuestionOf: string\n  quizScore: string\n  quizPassed: string\n  quizFailed: string\n  quizRetry: string\n  quizTrue: string\n  quizFalse: string\n  quizSelectAll: string\n  quizOrderHint: string\n  quizMoveUp: string\n  quizMoveDown: string\n  quizTypeAnswer: string\n  quizTimeLeft: string\n  quizReview: string\n  // MCertificate\n  certTitle: string\n  certPresentedTo: string\n  certDate: string\n  certId: string\n}",
+   "source": "export interface M3Locale {\n  /** BCP-47 language tag (e.g. 'en', 'es', 'pt') — read by locale-aware components (MRelativeTime) that use Intl formatting. */\n  lang: string\n\n  // Common\n  search: string\n  noResults: string\n  close: string\n  cancel: string\n  confirm: string\n  loading: string\n  menu: string\n\n  // Navigation\n  previous: string\n  next: string\n  today: string\n  more: string\n\n  // Tables\n  selectedCount: string\n  recordCount: string\n  expand: string\n  /** Collapses an expanded item (the opposite of `expand`) */\n  collapse: string\n  /** Clears a field's value (the × at its end) */\n  clear: string\n  columns: string\n  exportCsv: string\n  noGroup: string\n\n  // Tour\n  finish: string\n\n  // File upload\n  dropText: string\n  selectText: string\n  maxSizePrefix: string\n  remove: string\n\n  // Pickers\n  selectDate: string\n  ok: string\n  dateToggleInput: string\n  dateToggleCalendar: string\n  /** The date pickers' month/year button: opens the year grid */\n  dateSwitchToYear: string\n  /** The same button while the year grid is open: back to the days */\n  dateSwitchToDay: string\n  /** Calendar heatmap legend, low end */\n  heatmapLess: string\n  /** Calendar heatmap legend, high end */\n  heatmapMore: string\n  /** Meter group: what's left of max */\n  meterRemaining: string\n  /** Meter group header; {used} and {max} are replaced */\n  meterUsedOf: string\n  /** Phone input: the country selector */\n  phoneCountry: string\n  /** Phone input: the country search field */\n  phoneSearchCountry: string\n  /** Phone input: the number doesn't fit its country's length */\n  phoneInvalid: string\n  dateInputLabel: string\n  selectTime: string\n  timeHourSelection: string\n  timeMinuteSelection: string\n  timePeriodToggle: string\n  timeToggleKeyboard: string\n  timeToggleDial: string\n  timeToggleScroll: string\n  sheetExpand: string\n  sheetCollapse: string\n  sheetDismiss: string\n  seekBar: string\n  seekBarValue: string\n  seekBarShowRemaining: string\n  seekBarShowDuration: string\n  selectRange: string\n  pickStart: string\n  pickEnd: string\n  previousMonth: string\n  nextMonth: string\n\n  // Color picker\n  selectColor: string\n  colorHue: string\n  colorSaturation: string\n  colorBrightness: string\n  colorAlpha: string\n  colorEyedropper: string\n  colorOriginal: string\n  colorFormat: string\n  colorRecent: string\n  colorPresets: string\n\n  // Scheduler\n  dayView: string\n  weekView: string\n  allDay: string\n  emojiSearch: string\n  emojiNoResults: string\n  emojiRecent: string\n  emojiSkinTone: string\n  emojiSkinTones: string\n  emojiCategorySmileys: string\n  emojiCategoryGestures: string\n  emojiCategoryPeople: string\n  emojiCategoryAnimals: string\n  emojiCategoryNature: string\n  emojiCategoryFood: string\n  emojiCategoryActivities: string\n  emojiCategoryTravel: string\n  emojiCategoryObjects: string\n  emojiCategorySymbols: string\n  emojiCategoryFlags: string\n\n  // Transfer list\n  available: string\n  selected: string\n  noItems: string\n  moveAllRight: string\n  moveRight: string\n  moveLeft: string\n  moveAllLeft: string\n\n  // Command palette / Spotlight\n  searchCommand: string\n  navigateHint: string\n  selectHint: string\n  openHint: string\n  closeHint: string\n\n  // Infinite scroll\n  loadingMore: string\n  noMoreItems: string\n\n  // Rich text editor\n  bold: string\n  italic: string\n  underline: string\n  strikethrough: string\n  highlight: string\n  bulletList: string\n  orderedList: string\n  blockquote: string\n  code: string\n  alignLeft: string\n  alignCenter: string\n  alignRight: string\n  undo: string\n  redo: string\n  link: string\n  image: string\n  paragraph: string\n  heading1: string\n  heading2: string\n  heading3: string\n  insertLink: string\n  insertImage: string\n  imageUrlLabel: string\n  insert: string\n\n  // JSON editor\n  jsonValid: string\n  jsonInvalid: string\n  jsonFormat: string\n  jsonMinify: string\n\n  // JSON viewer\n  jsonElements: string\n  jsonFields: string\n\n  // Result\n  resultSuccessTitle: string\n  resultSuccessDesc: string\n  resultErrorTitle: string\n  resultErrorDesc: string\n  resultWarningTitle: string\n  resultWarningDesc: string\n  resultInfoTitle: string\n  resultInfoDesc: string\n  result404Title: string\n  result404Desc: string\n  result403Title: string\n  result403Desc: string\n  result500Title: string\n  result500Desc: string\n\n  // Chat bubble\n  chatTyping: string\n  chatRecordingAudio: string\n\n  // Drag & drop list ({pos}/{total} are replaced at runtime)\n  reorderHandle: string\n  reorderGrabbed: string\n  reorderMoved: string\n  reorderDropped: string\n  reorderCancelled: string\n\n  // Transfer list (panes)\n  selectAll: string\n  clearSearch: string\n\n  // Kanban ({column}/{pos}/{total} are replaced at runtime)\n  kanbanMoved: string\n  // MWindow title bar buttons\n  windowMinimize: string\n  windowMaximize: string\n  windowRestore: string\n  // MPagination ({from}/{to}/{total} and {page}/{pages} are replaced at runtime)\n  paginationRange: string\n  paginationPage: string\n  previousPage: string\n  nextPage: string\n  carousel: string\n  carouselItem: string\n  /** MSparkline's summary for screen readers: {first}, {last}, {min}, {max} */\n  sparklineSummary: string\n  /** MSlider range: its two thumbs */\n  sliderRangeStart: string\n  sliderRangeEnd: string\n  // MMap (maplibre controls)\n  mapTitle: string\n  mapMarker: string\n  mapZoomIn: string\n  mapZoomOut: string\n  mapResetBearing: string\n  mapFindMyLocation: string\n  mapLocationNotAvailable: string\n  mapEnterFullscreen: string\n  mapExitFullscreen: string\n  mapToggleAttribution: string\n  mapFeedback: string\n  mapCtrlScroll: string\n  mapCmdScroll: string\n  mapTwoFingers: string\n  mapLayers: string\n  mapSearchLayers: string\n  mapNoLayers: string\n  mapShowLayer: string\n  mapHideLayer: string\n  mapOpacity: string\n  /** MMapCluster's bubble: `{count}` points under it; a click zooms in */\n  mapClusterZoom: string\n  mapDownload: string\n  mapNoBaseLayer: string\n  mapHoverInfo: string\n  mapNoValue: string\n  mapMeasureDistance: string\n  mapMeasureArea: string\n  mapClearMeasurements: string\n  mapDeleteMeasurement: string\n  mapDrawPoint: string\n  mapDrawLine: string\n  mapDrawPolygon: string\n  mapDeleteFeature: string\n  mapTotal: string\n  mapSearchPlaces: string\n  mapAddress: string\n  mapPressEnterToSearch: string\n  mapSearching: string\n  mapNoPlaces: string\n  /** MMapRoute: a stop's name when it has no label (followed by its number) */\n  mapRouteStop: string\n  /** MMapRoute: the vehicle marker's accessible name */\n  mapRouteVehicle: string\n  /** MSpreadsheet: the grid's accessible name */\n  spreadsheet: string\n  /** MSpreadsheet: the formula bar's input */\n  spreadsheetFormula: string\n  /** MSpreadsheet: the box showing the selected cell's name (B3, A1:C4) */\n  spreadsheetName: string\n  /** MFormRenderer: the submit button */\n  formSubmit: string\n  /** MFormBuilder: the editing view */\n  formBuilderEdit: string\n  /** MFormBuilder: the form as it will look */\n  formBuilderPreview: string\n  /** MFormBuilder: the schema as JSON */\n  formBuilderJson: string\n  /** MFormBuilder: the field palette */\n  formBuilderAddField: string\n  /** MFormBuilder: an empty form */\n  formBuilderEmpty: string\n  /** MFormBuilder: the form settings */\n  formBuilderForm: string\n  /** MFormBuilder */\n  formBuilderTitle: string\n  /** MFormBuilder */\n  formBuilderDescription: string\n  /** MFormBuilder */\n  formBuilderSubmitLabel: string\n  /** MFormBuilder */\n  formBuilderLabel: string\n  /** MFormBuilder: the value key */\n  formBuilderName: string\n  /** MFormBuilder */\n  formBuilderPlaceholder: string\n  /** MFormBuilder */\n  formBuilderHint: string\n  /** MFormBuilder */\n  formBuilderRequired: string\n  /** MFormBuilder */\n  formBuilderWidth: string\n  /** MFormBuilder */\n  formBuilderWidthFull: string\n  /** MFormBuilder */\n  formBuilderWidthHalf: string\n  /** MFormBuilder */\n  formBuilderWidthThird: string\n  /** MFormBuilder */\n  formBuilderWidthTwoThirds: string\n  /** MFormBuilder */\n  formBuilderOptions: string\n  /** MFormBuilder */\n  formBuilderMin: string\n  /** MFormBuilder */\n  formBuilderMax: string\n  /** MFormBuilder */\n  formBuilderStep: string\n  /** MFormBuilder */\n  formBuilderMinLength: string\n  /** MFormBuilder */\n  formBuilderMaxLength: string\n  /** MFormBuilder */\n  formBuilderPattern: string\n  /** MFormBuilder */\n  formBuilderPatternMessage: string\n  /** MFormBuilder: textarea lines */\n  formBuilderRows: string\n  /** MFormBuilder: conditional field */\n  formBuilderShowWhen: string\n  /** MFormBuilder: no condition */\n  formBuilderAlways: string\n  /** MFormBuilder: the condition value */\n  formBuilderEquals: string\n  /** MFormBuilder */\n  formBuilderDuplicate: string\n  /** MFormBuilder */\n  formBuilderDelete: string\n  /** MFormBuilder: copy the JSON */\n  formBuilderCopy: string\n  /** MFormBuilder */\n  formBuilderCopied: string\n  /** MFormBuilder: what the preview submitted */\n  formBuilderSubmitted: string\n  /** MFormBuilder: the inspector with nothing selected */\n  formBuilderSelectField: string\n  /** MFormBuilder: field type */\n  formFieldText: string\n  /** MFormBuilder: field type */\n  formFieldEmail: string\n  /** MFormBuilder: field type */\n  formFieldPassword: string\n  /** MFormBuilder: field type */\n  formFieldTel: string\n  /** MFormBuilder: field type */\n  formFieldUrl: string\n  /** MFormBuilder: field type */\n  formFieldTextarea: string\n  /** MFormBuilder: field type */\n  formFieldNumber: string\n  /** MFormBuilder: field type */\n  formFieldSelect: string\n  /** MFormBuilder: field type */\n  formFieldAutocomplete: string\n  /** MFormBuilder: field type */\n  formFieldRadio: string\n  /** MFormBuilder: field type */\n  formFieldCheckbox: string\n  /** MFormBuilder: field type */\n  formFieldSwitch: string\n  /** MFormBuilder: field type */\n  formFieldDate: string\n  /** MFormBuilder: field type */\n  formFieldTime: string\n  /** MFormBuilder: field type */\n  formFieldSlider: string\n  /** MFormBuilder: field type */\n  formFieldRating: string\n  /** MFormBuilder: field type */\n  formFieldPhone: string\n  /** MFormBuilder: field type */\n  formFieldHeading: string\n  /** MFormBuilder: field type */\n  formFieldDivider: string\n  /** MPdfSigner: field type */\n  pdfSignSignature: string\n  /** MPdfSigner: field type */\n  pdfSignInitials: string\n  /** MPdfSigner: field type */\n  pdfSignName: string\n  /** MPdfSigner: field type */\n  pdfSignDate: string\n  /** MPdfSigner: field type */\n  pdfSignText: string\n  /** MPdfSigner: field type */\n  pdfSignCheckbox: string\n  /** MPdfSigner: an empty signature field */\n  pdfSignHere: string\n  /** MPdfSigner: go to the next empty field */\n  pdfSignNext: string\n  /** MPdfSigner: done signing */\n  pdfSignFinish: string\n  /** MPdfSigner: {done} and {total} are replaced */\n  pdfSignProgress: string\n  /** MPdfSigner: draw a signature */\n  pdfSignDraw: string\n  /** MPdfSigner: type a signature */\n  pdfSignTypeIt: string\n  /** MPdfSigner: use this signature */\n  pdfSignAdopt: string\n  /** MPdfSigner: the field palette */\n  pdfSignAddField: string\n  /** MPdfSigner */\n  pdfSignRequired: string\n  /** MPdfSigner */\n  pdfSignDelete: string\n  /** MPdfSigner: every field is filled */\n  pdfSignComplete: string\n  // MTrackingTimeline ({time} is a clock time)\n  trackingArrives: string\n  trackingArrivingNow: string\n  trackingDelivered: string\n  trackingDelayed: string\n  trackingCanceled: string\n  trackingShowDetails: string\n  trackingHideDetails: string\n  filterMatchAll: string\n  filterMatchAny: string\n  filterAddCondition: string\n  filterAddGroup: string\n  filterRemoveCondition: string\n  filterRemoveGroup: string\n  filterField: string\n  filterOperator: string\n  filterValue: string\n  filterFrom: string\n  filterTo: string\n  filterNoConditions: string\n  filterOpContains: string\n  filterOpNotContains: string\n  filterOpEquals: string\n  filterOpNotEquals: string\n  filterOpStartsWith: string\n  filterOpEndsWith: string\n  filterOpGt: string\n  filterOpGte: string\n  filterOpLt: string\n  filterOpLte: string\n  filterOpBetween: string\n  filterOpIn: string\n  filterOpNotIn: string\n  filterOpIsTrue: string\n  filterOpIsFalse: string\n  filterOpIsEmpty: string\n  filterOpIsNotEmpty: string\n  filterOpAfter: string\n  filterOpBefore: string\n  cronExpression: string\n  cronInvalid: string\n  cronNextRuns: string\n  cronFreqMinutes: string\n  cronFreqHourly: string\n  cronFreqDaily: string\n  cronFreqWeekly: string\n  cronFreqMonthly: string\n  cronFreqCustom: string\n  cronEvery: string\n  cronMinute: string\n  cronTime: string\n  cronDayOfMonth: string\n  cronEveryMinute: string\n  cronEveryNMinutes: string\n  cronHourlyAt: string\n  cronAt: string\n  cronEveryNHoursAt: string\n  cronMinutesOfHours: string\n  cronOnDaysOfMonth: string\n  cronInMonths: string\n  cronRange: string\n  country: string\n  timeZone: string\n  cameraStart: string\n  cameraStarting: string\n  cameraCapture: string\n  cameraRetake: string\n  cameraUsePhoto: string\n  cameraSwitch: string\n  cameraDenied: string\n  cameraUnavailable: string\n  cameraUnsupported: string\n  cameraFailed: string\n  qrHint: string\n  qrUnsupported: string\n  recorderStart: string\n  recorderStop: string\n  recorderPause: string\n  recorderResume: string\n  recorderDiscard: string\n  recorderUse: string\n  recorderPlay: string\n  recorderPausePlayback: string\n  recorderRecording: string\n  micDenied: string\n  micUnavailable: string\n  micUnsupported: string\n  dashGrabbed: string\n  dashPlaced: string\n  dashDropped: string\n  dashCancelled: string\n  dashResize: string\n  diffUnchanged: string\n  diffSplit: string\n  diffUnified: string\n  diffNoChanges: string\n  notifTitle: string\n  notifMarkAllRead: string\n  notifAll: string\n  notifUnread: string\n  notifEmpty: string\n  notifToday: string\n  notifYesterday: string\n  notifDismiss: string\n  notifMarkRead: string\n  notifMarkUnread: string\n  /** MTimeline's button past `limit`; `{count}` is how many entries are hidden */\n  timelineShowMore: string\n  timelineShowLess: string\n  // Media players (MVideoPlayer, MAudioPlayer); `{seconds}` is the skip length\n  mediaPlayer: string\n  mediaPlay: string\n  mediaPause: string\n  mediaReplay: string\n  mediaSeekBack: string\n  mediaSeekForward: string\n  mediaSeconds: string\n  mediaMute: string\n  mediaUnmute: string\n  mediaVolume: string\n  mediaFullscreen: string\n  mediaExitFullscreen: string\n  mediaPictureInPicture: string\n  mediaSettings: string\n  mediaSpeed: string\n  mediaSpeedNormal: string\n  mediaSubtitles: string\n  mediaSubtitlesOff: string\n  mediaQuality: string\n  mediaQualityAuto: string\n  mediaLive: string\n  mediaError: string\n  mediaRepeat: string\n  mediaRepeatOne: string\n  mediaShuffle: string\n  // MPdfViewer; `{current}`/`{total}` count search matches\n  pdfViewer: string\n  pdfThumbnails: string\n  pdfOutline: string\n  pdfPage: string\n  pdfZoom: string\n  pdfZoomIn: string\n  pdfZoomOut: string\n  pdfFitWidth: string\n  pdfFitPage: string\n  pdfSearch: string\n  pdfSearchPrevious: string\n  pdfSearchNext: string\n  pdfMatchCount: string\n  pdfNoMatches: string\n  pdfMore: string\n  pdfRotate: string\n  pdfDownload: string\n  pdfPrint: string\n  pdfFullscreen: string\n  pdfExitFullscreen: string\n  pdfPassword: string\n  pdfPasswordLabel: string\n  pdfWrongPassword: string\n  pdfOpen: string\n  pdfError: string\n  pdfLoading: string\n  pdfAnnotate: string\n  pdfSelect: string\n  pdfHighlight: string\n  pdfNote: string\n  pdfDraw: string\n  pdfEraser: string\n  pdfInkWidth: string\n  pdfColor: string\n  pdfUndo: string\n  pdfCopy: string\n  pdfDelete: string\n  pdfNotePlaceholder: string\n  pdfAddComment: string\n  flowCanvas: string\n  flowNode: string\n  flowEdge: string\n  flowZoomIn: string\n  flowZoomOut: string\n  flowFitView: string\n  flowLock: string\n  flowUnlock: string\n  flowUndo: string\n  flowRedo: string\n  flowMinimap: string\n  flowMoved: string\n  flowConnected: string\n  flowDeleted: string\n  flowDeleteEdge: string\n  flowDelete: string\n  ganttChart: string\n  ganttTask: string\n  ganttStart: string\n  ganttEnd: string\n  ganttDuration: string\n  ganttProgress: string\n  ganttDays: string\n  ganttHours: string\n  ganttMilestone: string\n  ganttQuarter: string\n  ganttToday: string\n  ganttZoomIn: string\n  ganttZoomOut: string\n  ganttExpandAll: string\n  ganttCollapseAll: string\n  ganttExpand: string\n  ganttCollapse: string\n  ganttUndo: string\n  ganttRedo: string\n  ganttScaleHour: string\n  ganttScaleDay: string\n  ganttScaleWeek: string\n  ganttScaleMonth: string\n  ganttScaleQuarter: string\n  ganttScaleYear: string\n  ganttMoved: string\n  ganttProgressSet: string\n  ganttLinked: string\n  ganttUnlink: string\n  ganttDeleted: string\n  ganttDelete: string\n  ganttReordered: string\n  ganttSlack: string\n  ganttCritical: string\n  ganttBaseline: string\n  ganttEmpty: string\n  ganttResize: string\n  ganttFit: string\n  ganttShowList: string\n  ganttHideList: string\n  timelineResource: string\n  timelineConflict: string\n  timelineMoved: string\n  timelineEmpty: string\n  cropArea: string\n  cropRotateLeft: string\n  cropRotateRight: string\n  cropFlip: string\n  cropReset: string\n  cropFree: string\n  drawCanvas: string\n  drawTools: string\n  drawMore: string\n  drawSelect: string\n  drawPan: string\n  drawPen: string\n  drawBrush: string\n  drawMarker: string\n  drawHighlighter: string\n  drawEraser: string\n  drawStrokeEraser: string\n  drawLine: string\n  drawArrow: string\n  drawRect: string\n  drawEllipse: string\n  drawText: string\n  drawFill: string\n  drawColor: string\n  floorPlan: string\n  floorSeats: string\n  floorRotate: string\n  floorTools: string\n  floorMove: string\n  floorDrawWall: string\n  floorDrawZone: string\n  floorAddTable: string\n  floorAddDecor: string\n  floorDuplicate: string\n  floorDelete: string\n  floorUndo: string\n  floorRedo: string\n  floorLabel: string\n  floorSeatsField: string\n  floorShape: string\n  floorRound: string\n  floorSquare: string\n  floorLong: string\n  floorAngle: string\n  /** A door's button: hinge it on the other side */\n  floorFlip: string\n  floorZoomIn: string\n  floorZoomOut: string\n  floorZoomFit: string\n  floorOverlaps: string\n  floorSeatN: string\n  floorDrawShape: string\n  floorShapeHint: string\n  floorColor: string\n  floorThickness: string\n  floorWidth: string\n  floorHeight: string\n  floorMerge: string\n  floorSplit: string\n  floorNothingPicked: string\n  floorTablesPicked: string\n  floorTableN: string\n  floorZone: string\n  floorWall: string\n  floorDeleteCorner: string\n  floorFinishWall: string\n  floorCancel: string\n  floorDecorDoor: string\n  floorDecorWindow: string\n  floorDecorPlant: string\n  floorDecorColumn: string\n  floorDecorRestroom: string\n  floorDecorKitchen: string\n  floorDecorRegister: string\n  floorDecorStairs: string\n  floorDecorLabel: string\n  drawCustomColor: string\n  drawSize: string\n  drawUndo: string\n  drawRedo: string\n  drawDelete: string\n  drawLayers: string\n  drawLayer: string\n  drawLayerName: string\n  drawAddLayer: string\n  drawDeleteLayer: string\n  drawShowLayer: string\n  drawHideLayer: string\n  drawLockLayer: string\n  drawUnlockLayer: string\n  drawLayerUp: string\n  drawLayerDown: string\n  // MBeforeAfter\n  compareBefore: string\n  compareAfter: string\n  compareSlider: string\n  // MCreditCardInput\n  cardNumber: string\n  cardExpiry: string\n  cardCvc: string\n  cardName: string\n  cardInvalidNumber: string\n  cardInvalidExpiry: string\n  cardInvalidCvc: string\n  // Form validation (MForm, field `rules`)\n  validationRequired: string\n  validationInvalid: string\n  validationEmail: string\n  validationUrl: string\n  validationMinLength: string\n  validationMaxLength: string\n  validationMinItems: string\n  validationMaxItems: string\n  validationMin: string\n  validationMax: string\n  validationPattern: string\n  validationSameAs: string\n  // MPosKeypad\n  keypadDelete: string\n  keypadClear: string\n  keypadChange: string\n  keypadRemaining: string\n  // MSeatMap ({seat} is replaced at runtime)\n  seatStage: string\n  seatAvailable: string\n  seatSelected: string\n  seatOccupied: string\n  seatLabel: string\n  // MReceipt\n  receiptSubtotal: string\n  receiptTotal: string\n  receiptPaid: string\n  receiptChange: string\n  // MProductConfigurator ({n} is replaced at runtime)\n  configRequired: string\n  configOptional: string\n  configChooseUpTo: string\n  configChooseAtLeast: string\n  configChooseExactly: string\n  configUnavailable: string\n  configQuantity: string\n  configIncrease: string\n  configDecrease: string\n  // MAvailabilityCalendar ({n} is replaced at runtime)\n  availNight: string\n  availNights: string\n  availMinNights: string\n  availCheckIn: string\n  availCheckOut: string\n  availSelectCheckIn: string\n  availSelectCheckOut: string\n  availUnavailable: string\n  // MCandlestickChart\n  chartOpen: string\n  chartHigh: string\n  chartLow: string\n  chartClose: string\n  chartVolume: string\n  // MOrderBook\n  bookPrice: string\n  bookSize: string\n  bookTotal: string\n  bookSpread: string\n  // MMortgageCalculator ({n} is replaced at runtime)\n  mortgagePrice: string\n  mortgageDown: string\n  mortgageRate: string\n  mortgageTerm: string\n  mortgageYears: string\n  mortgageLoan: string\n  mortgageMonthly: string\n  mortgageFirstPayment: string\n  mortgageLastPayment: string\n  mortgagePrincipal: string\n  mortgageInterest: string\n  mortgageTotal: string\n  mortgageSchedule: string\n  mortgageYear: string\n  mortgageBalance: string\n  // MBodyMap ({part} is replaced at runtime)\n  bodyFront: string\n  bodyBack: string\n  bodyRight: string\n  bodyLeft: string\n  bodyRear: string\n  bodyHead: string\n  bodyNeck: string\n  bodyChest: string\n  bodyAbdomen: string\n  bodyPelvis: string\n  bodyShoulder: string\n  bodyUpperArm: string\n  bodyForearm: string\n  bodyHand: string\n  bodyThigh: string\n  bodyKnee: string\n  bodyLeg: string\n  bodyFoot: string\n  bodyUpperBack: string\n  bodyLowerBack: string\n  bodyGlute: string\n  bodyCalf: string\n  // MOdontogram ({n} is replaced at runtime)\n  odontoTooth: string\n  odontoUpper: string\n  odontoLower: string\n  odontoMesial: string\n  odontoDistal: string\n  odontoBuccal: string\n  odontoLingual: string\n  odontoOcclusal: string\n  odontoCaries: string\n  odontoFilling: string\n  odontoSealant: string\n  odontoCrown: string\n  odontoRootCanal: string\n  odontoImplant: string\n  odontoMissing: string\n  odontoExtraction: string\n  odontoEraser: string\n  // MVitalsChart\n  vitalsNormal: string\n  vitalsHigh: string\n  vitalsLow: string\n  vitalsNoData: string\n  // MQuiz ({n}, {total}, {score}, {answer} are replaced at runtime)\n  quizCheck: string\n  quizNext: string\n  quizFinish: string\n  quizCorrect: string\n  quizIncorrect: string\n  quizCorrectAnswer: string\n  quizQuestionOf: string\n  quizScore: string\n  quizPassed: string\n  quizFailed: string\n  quizRetry: string\n  quizTrue: string\n  quizFalse: string\n  quizSelectAll: string\n  quizOrderHint: string\n  quizMoveUp: string\n  quizMoveDown: string\n  quizTypeAnswer: string\n  quizTimeLeft: string\n  quizReview: string\n  // MCertificate\n  certTitle: string\n  certPresentedTo: string\n  certDate: string\n  certId: string\n}",
    "usedBy": [
     {
      "kind": "type",
+     "name": "CronStrings",
+     "where": "source"
+    },
+    {
+     "kind": "type",
      "name": "M3UIOptions",
+     "where": "source"
+    },
+    {
+     "kind": "type",
+     "name": "ValidationContext",
      "where": "source"
     },
     {
@@ -2055,10 +2339,49 @@
    ]
   },
   {
+   "name": "MapRouteProvider",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/**\n * Where `MMapRoute` gets its road from when you give it `stops` but no `path`: any function from waypoints to a route.\n * `osrmRouteProvider()` ships; GraphHopper, Valhalla, OpenRouteService, Mapbox Directions or your own backend fit\n * the same shape. Gets an `AbortSignal`: a newer request cancels the older one.\n */\nexport type MapRouteProvider = (waypoints: LngLat[], options: { signal?: AbortSignal }) => Promise<MapRouteResult>",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MMapRoute",
+     "where": "prop:provider"
+    },
+    {
+     "kind": "value",
+     "name": "osrmRouteProvider",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "MapRouteResult",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "/** A route between waypoints, as a routing service returns it. */\nexport interface MapRouteResult {\n  /** The road to follow, `[lng, lat][]`: the streets' real shape (curves, roundabouts), one-way streets respected */\n  path: LngLat[]\n  /** Length in meters */\n  distance: number\n  /** Expected travel time in seconds */\n  duration: number\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MMapRoute",
+     "where": "event:route"
+    },
+    {
+     "kind": "type",
+     "name": "MapRouteProvider",
+     "where": "source"
+    }
+   ]
+  },
+  {
    "name": "MapSearchProvider",
    "entry": "@m3ui-vue/m3ui-vue/map",
    "source": "/** Finds places for `MMapSearch`: the text in, results out. `signal` aborts a search the user replaced. */\nexport type MapSearchProvider = (query: string, signal: AbortSignal) => Promise<MapSearchResult[]>",
    "usedBy": [
+    {
+     "kind": "component",
+     "name": "MAddressField",
+     "where": "prop:provider"
+    },
     {
      "kind": "component",
      "name": "MMapSearch",
@@ -2081,6 +2404,21 @@
    "entry": "@m3ui-vue/m3ui-vue/map",
    "source": "/** A place found by a `MapSearchProvider`. */\nexport interface MapSearchResult {\n  /** What to show */\n  label: string\n  /** Where it is */\n  lngLat: [number, number]\n  /** Its extent, `[west, south, east, north]`: the map fits it instead of zooming to the point */\n  bbox?: [number, number, number, number]\n  /** Its kind (`city`, `road`, `park`, `restaurant`…), for the icon */\n  type?: string\n}",
    "usedBy": [
+    {
+     "kind": "component",
+     "name": "MAddressField",
+     "where": "event:select"
+    },
+    {
+     "kind": "component",
+     "name": "MAddressField",
+     "where": "event:update:modelValue"
+    },
+    {
+     "kind": "component",
+     "name": "MAddressField",
+     "where": "prop:modelValue"
+    },
     {
      "kind": "component",
      "name": "MMapSearch",
@@ -2306,6 +2644,18 @@
    ]
   },
   {
+   "name": "OsrmRouteOptions",
+   "entry": "@m3ui-vue/m3ui-vue/map",
+   "source": "export interface OsrmRouteOptions {\n  /**\n   * The OSRM server. Defaults to the project's public demo server, which is meant for light use only (see its usage\n   * policy): run your own (`osrm-backend` in Docker) or use a hosted one in production\n   */\n  url?: string\n  /** The routing profile in the URL: `driving` (the demo server has only this one), `cycling`, `walking`, or your server's own */\n  profile?: string\n  /** More query parameters for OSRM (`exclude=toll`, `alternatives`…) */\n  params?: Record<string, string>\n}",
+   "usedBy": [
+    {
+     "kind": "value",
+     "name": "osrmRouteProvider",
+     "where": "signature"
+    }
+   ]
+  },
+  {
    "name": "Palette",
    "entry": "@m3ui-vue/m3ui-vue",
    "source": "export interface Palette {\n  id: string\n  label: string\n  /**\n   * The palette's key color. A custom palette (`createM3UI({ customPalettes })`) with no CSS of its own gets its\n   * scheme generated from it; one with `[data-palette='<id>']` rules keeps them.\n   */\n  seed: string\n}",
@@ -2446,10 +2796,47 @@
    ]
   },
   {
+   "name": "PdfSignField",
+   "entry": "@m3ui-vue/m3ui-vue/pdf-sign",
+   "source": "// Writing filled signature fields into a PDF (MPdfSigner, the /pdf-sign entry). Uses pdf-lib, an optional peer\n// dependency loaded only when a document is saved\n\n/** A field placed on a page to sign or fill */\nexport interface PdfSignField {\n  id: string\n  type: 'signature' | 'initials' | 'name' | 'date' | 'text' | 'checkbox'\n  /** 1-based page */\n  page: number\n  /** Where it is, as fractions (0–1) of the page as shown (its own rotation included): left, top, width, height */\n  x: number\n  y: number\n  width: number\n  height: number\n  /** What it asks for (shown in the empty field, and to screen readers) */\n  label?: string\n  /** Must be filled before the document is complete. Default true for signature fields */\n  required?: boolean\n  /** Who fills it, for documents several people sign; `signer` on MPdfSigner picks whose fields are active */\n  signer?: string\n  /** What it holds: a PNG data URL for a signature or initials, text otherwise, `'true'` for a ticked checkbox */\n  value?: string\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MPdfSigner",
+     "where": "event:update:fields"
+    },
+    {
+     "kind": "component",
+     "name": "MPdfSigner",
+     "where": "prop:fields"
+    },
+    {
+     "kind": "value",
+     "name": "fieldMissing",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "signPdf",
+     "where": "signature"
+    }
+   ]
+  },
+  {
    "name": "PdfSource",
    "entry": "@m3ui-vue/m3ui-vue/pdf",
    "source": "/** What `usePdf` loads: a URL, the file's bytes, or a `File`/`Blob` (an upload) */\nexport type PdfSource = string | URL | Uint8Array | ArrayBuffer | Blob",
    "usedBy": [
+    {
+     "kind": "component",
+     "name": "MPdfSigner",
+     "where": "exposed:viewer"
+    },
+    {
+     "kind": "component",
+     "name": "MPdfSigner",
+     "where": "prop:src"
+    },
     {
      "kind": "component",
      "name": "MPdfViewer",
@@ -2467,6 +2854,11 @@
    "entry": "@m3ui-vue/m3ui-vue/pdf",
    "source": "export interface PdfState {\n  /** The pdf.js document, once loaded */\n  doc: ShallowRef<PdfDocument | null>\n  /** The `pdfjs-dist` module, loaded with the first document */\n  pdfjs: ShallowRef<PdfjsModule | null>\n  loading: Readonly<Ref<boolean>>\n  /** Download progress, 0 to 1 (0 while the size is unknown) */\n  progress: Readonly<Ref<number>>\n  error: Readonly<Ref<Error | null>>\n  /** The file is encrypted: call `submitPassword()` */\n  needsPassword: Readonly<Ref<boolean>>\n  /** The last password was wrong */\n  wrongPassword: Readonly<Ref<boolean>>\n  submitPassword: (password: string) => void\n  numPages: Readonly<Ref<number>>\n  /**\n   * Each page's size in PDF points at zoom 1, with its own rotation (index 0 = page 1). Every page starts as the\n   * first one's size and gets its own as the pages are read, in the background\n   */\n  pageSizes: Readonly<Ref<{ width: number; height: number }[]>>\n  outline: Readonly<Ref<PdfOutlineItem[]>>\n  metadata: Readonly<Ref<PdfMetadata>>\n  getPage: (page: number) => Promise<PdfPage>\n  /** A page's text (cached) */\n  pageText: (page: number) => Promise<PdfPageText>\n  /** Finds text in every page (case and accent insensitive unless `caseSensitive`) */\n  search: (query: string, options?: { caseSensitive?: boolean; signal?: AbortSignal }) => Promise<PdfSearchMatch[]>\n  /** A picture of a page `width` CSS pixels wide, as an object URL (cached; revoked when the document changes) */\n  thumbnail: (page: number, width?: number) => Promise<string>\n  /** Resolves a link destination (a name or an explicit array) to a page and a position */\n  resolveDest: (dest: unknown) => Promise<{ page: number; top?: number } | null>\n  /** The file's bytes */\n  getData: () => Promise<Uint8Array>\n  /** Saves the file */\n  download: (fileName?: string) => Promise<void>\n  /** Opens the browser's print dialog for the file */\n  print: () => Promise<void>\n}",
    "usedBy": [
+    {
+     "kind": "component",
+     "name": "MPdfSigner",
+     "where": "exposed:viewer"
+    },
     {
      "kind": "component",
      "name": "MPdfViewer",
@@ -2737,6 +3129,23 @@
    ]
   },
   {
+   "name": "SignPdfOptions",
+   "entry": "@m3ui-vue/m3ui-vue/pdf-sign",
+   "source": "export interface SignPdfOptions {\n  /** The font for text fields (a CSS font list). Default the page's sans-serif */\n  font?: string\n  /** Written into the document's metadata */\n  producer?: string\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MPdfSigner",
+     "where": "exposed:save"
+    },
+    {
+     "kind": "value",
+     "name": "signPdf",
+     "where": "signature"
+    }
+   ]
+  },
+  {
    "name": "SkeletonOptions",
    "entry": "@m3ui-vue/m3ui-vue",
    "source": "/** Options for `v-skeleton`. */\nexport interface SkeletonOptions {\n  /** Shows the placeholder while true. */\n  loading?: boolean\n  /** MSkeleton's animations (default `'pulse'`). */\n  animation?: 'pulse' | 'wave' | 'none'\n}",
@@ -2785,6 +3194,87 @@
    ]
   },
   {
+   "name": "SpreadsheetCell",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "// Spreadsheet formulas for MSpreadsheet: A1 references, ranges, the usual operators and functions. Pure functions,\n// no Vue: also usable on their own (to evaluate a saved sheet on the server, say)\n\n/** What a cell holds: what was typed. A string starting with `=` is a formula */\nexport type SpreadsheetCell = string | number | boolean | null",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MSpreadsheet",
+     "where": "event:update:modelValue"
+    },
+    {
+     "kind": "component",
+     "name": "MSpreadsheet",
+     "where": "prop:format"
+    },
+    {
+     "kind": "component",
+     "name": "MSpreadsheet",
+     "where": "prop:modelValue"
+    },
+    {
+     "kind": "value",
+     "name": "createSheetEvaluator",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "SpreadsheetFunction",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** The functions a formula can call. Add your own with `functions` on MSpreadsheet */\nexport type SpreadsheetFunction = (args: Arg[]) => Val",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MSpreadsheet",
+     "where": "prop:functions"
+    },
+    {
+     "kind": "type",
+     "name": "FormulaContext",
+     "where": "source"
+    },
+    {
+     "kind": "value",
+     "name": "createSheetEvaluator",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "spreadsheetFunctions",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "SpreadsheetValue",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** What a cell shows once its formula is worked out */\nexport type SpreadsheetValue = number | string | boolean | null | FormulaError",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MSpreadsheet",
+     "where": "exposed:value"
+    },
+    {
+     "kind": "component",
+     "name": "MSpreadsheet",
+     "where": "prop:format"
+    },
+    {
+     "kind": "value",
+     "name": "createSheetEvaluator",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "evaluateFormula",
+     "where": "signature"
+    }
+   ]
+  },
+  {
    "name": "SpringSpec",
    "entry": "@m3ui-vue/m3ui-vue",
    "source": "// Material 3's motion tokens for your own animations, from androidx's MotionTokens, StandardMotionTokens and\n// ExpressiveMotionTokens. The same easings and durations are CSS variables in theme.css (`--ease-*`, which\n// Tailwind turns into `ease-*` utilities, and `--duration-*`); the springs only make sense in JS, with\n// `useSpring` (exported next to these) or your own loop. No imports here: _useSpring builds on this file.\n\n/** A spring: dampingRatio 1 settles without overshoot, lower bounces; higher stiffness is faster */\nexport interface SpringSpec { dampingRatio: number; stiffness: number }",
@@ -2798,6 +3288,47 @@
      "kind": "value",
      "name": "useSpring",
      "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "StandardSchemaIssue",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export interface StandardSchemaIssue {\n  readonly message: string\n  readonly path?: ReadonlyArray<PropertyKey | { readonly key: PropertyKey }>\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "StandardSchemaResult",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "StandardSchemaResult",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "export type StandardSchemaResult<Output> =\n  | { readonly value: Output; readonly issues?: undefined }\n  | { readonly issues: ReadonlyArray<StandardSchemaIssue> }",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "StandardSchemaV1",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "StandardSchemaV1",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/**\n * The Standard Schema interface (https://standardschema.dev), implemented by zod (3.24+), valibot (1.0+),\n * arktype, yup (1.7+) and others. A copy of the spec's types, so the lib doesn't depend on any of them:\n * pass a schema straight to a field's `rules` or to `MForm`'s `schema`.\n */\nexport interface StandardSchemaV1<Input = unknown, Output = Input> {\n  readonly '~standard': {\n    readonly version: 1\n    readonly vendor: string\n    readonly validate: (value: unknown) => StandardSchemaResult<Output> | Promise<StandardSchemaResult<Output>>\n    readonly types?: { readonly input: Input; readonly output: Output }\n  }\n}",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MForm",
+     "where": "prop:schema"
+    },
+    {
+     "kind": "type",
+     "name": "ValidationRule",
+     "where": "source"
     }
    ]
   },
@@ -3168,6 +3699,409 @@
     {
      "kind": "value",
      "name": "vTooltip",
+     "where": "signature"
+    }
+   ]
+  },
+  {
+   "name": "ValidateOn",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** When a field checks its rules and shows the result */\nexport type ValidateOn = 'blur' | 'input' | 'submit'",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MAddressField",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MAutocomplete",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MCheckbox",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MCodeEditor",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MColorPicker",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MCountrySelect",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MCreditCardInput",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MCronField",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MDatePicker",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MDateRangePicker",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MFileUpload",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MForm",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MFormRenderer",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MJsonEditor",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MMaskField",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MMentionField",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MMultiAutocomplete",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MMultiSelect",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MNumberField",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MPhoneInput",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MPinInput",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MRadioGroup",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MRating",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MRichTextEditor",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MSegmentedButton",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MSelect",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MSignaturePad",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MSlider",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MSwitch",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MTagInput",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MTextField",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MTimePicker",
+     "where": "prop:validateOn"
+    },
+    {
+     "kind": "component",
+     "name": "MTimezoneSelect",
+     "where": "prop:validateOn"
+    }
+   ]
+  },
+  {
+   "name": "ValidationContext",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** What a rule receives besides the value */\nexport interface ValidationContext {\n  /** The active locale, for messages */\n  locale: M3Locale\n  /** The values of every named field of the surrounding `MForm` (empty outside one) */\n  values: Record<string, unknown>\n}",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "ValidationRule",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "ValidationResult",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/**\n * `true`, `undefined` or `null` = valid; a string = invalid with that message; `false` = invalid with the\n * locale's generic `validationInvalid` message\n */\nexport type ValidationResult = boolean | string | null | undefined",
+   "usedBy": [
+    {
+     "kind": "type",
+     "name": "ValidationRule",
+     "where": "source"
+    }
+   ]
+  },
+  {
+   "name": "ValidationRule",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "source": "/** A function `(value, ctx) => true | 'message'` (may be async), or a Standard Schema (zod, valibot…) */\nexport type ValidationRule<T = any> =\n  | ((value: T, ctx: ValidationContext) => ValidationResult | Promise<ValidationResult>)\n  | StandardSchemaV1",
+   "usedBy": [
+    {
+     "kind": "component",
+     "name": "MAddressField",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MAutocomplete",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MCheckbox",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MCodeEditor",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MColorPicker",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MCountrySelect",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MCreditCardInput",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MCronField",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MDatePicker",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MDateRangePicker",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MFileUpload",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MJsonEditor",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MMaskField",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MMentionField",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MMultiAutocomplete",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MMultiSelect",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MNumberField",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MPhoneInput",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MPinInput",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MRadioGroup",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MRating",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MRichTextEditor",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MSegmentedButton",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MSelect",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MSignaturePad",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MSlider",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MSwitch",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MTagInput",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MTextField",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MTimePicker",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "component",
+     "name": "MTimezoneSelect",
+     "where": "prop:rules"
+    },
+    {
+     "kind": "value",
+     "name": "email",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "max",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "maxLength",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "min",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "minLength",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "pattern",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "required",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "sameAs",
+     "where": "signature"
+    },
+    {
+     "kind": "value",
+     "name": "url",
      "where": "signature"
     }
    ]

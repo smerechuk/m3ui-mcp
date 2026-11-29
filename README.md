@@ -1,6 +1,6 @@
 # m3ui-mcp
 
-A local MCP server (stdio) with a complete, verified knowledge base for **`@m3ui-vue/m3ui-vue` (1.6.0)**, the optional **`@m3ui-vue/nuxt` (0.5.0)** module, and **Material Design 3** / **M3 Expressive** guidelines — designed for any **Vue 3** project (Vite, SPA, SSR, Astro) or **Nuxt 3/4**.
+A local MCP server (stdio) with a complete, verified knowledge base for **`@m3ui-vue/m3ui-vue` (1.8.1)**, the optional **`@m3ui-vue/nuxt` (0.5.0)** module, and **Material Design 3** / **M3 Expressive** guidelines — designed for any **Vue 3** project (Vite, SPA, SSR, Astro) or **Nuxt 3/4**.
 
 Search supports both **English and Polish** — queries, synonyms, stemming and stop-words work in either language.
 

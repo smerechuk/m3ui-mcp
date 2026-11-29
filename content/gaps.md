@@ -1,15 +1,14 @@
-# Gaps and limitations of `@m3ui-vue/m3ui-vue` 1.6.0
+# Gaps and limitations of `@m3ui-vue/m3ui-vue` 1.8.1
 
-What `@m3ui-vue/m3ui-vue` 1.6.0 (and `@m3ui-vue/nuxt` 0.5.0) does not provide directly, or implements differently from common Vue 3 / Nuxt and Material Design 3 expectations — with verified workarounds. Gaps are derived from the package source code.
+What `@m3ui-vue/m3ui-vue` 1.8.1 (and `@m3ui-vue/nuxt` 0.5.0) does not provide directly, or implements differently from common Vue 3 / Nuxt and Material Design 3 expectations — with verified workarounds. Gaps are derived from the package source code.
 
 ## Most important practical limitations
 
 1. [Text field attributes](#input-attributes): `inputmode`, `enterkeyhint`, `maxlength`, `pattern`, `aria-label` land on the outer `div` instead of the `<input>`.
 2. [No warning color role](#warning-color): the theme has no `warning` role (`MAlert` type `warning` uses `tertiary-container`).
-3. [Form validation](#form-validation): no built-in form container / field wrapper connecting schemas (e.g. Zod) to multiple controls.
-4. [Table with controlled state](#table-controlled-state): `MDataTable` keeps sorting, column visibility and row expansion state internally — no full `v-model:*`.
-5. [Touch targets and sizes](#touch-targets): buttons come in 32, 40, 56 px steps (`sm` = 40 px < 44/48 px).
-6. [Icon font](#icon-font): Material Symbols loads from Google Fonts by default; offline or strict CSP requires self-hosting (`material-symbols`).
+3. [Table with controlled state](#table-controlled-state): `MDataTable` keeps sorting, column visibility and row expansion state internally — no full `v-model:*`.
+4. [Touch targets and sizes](#touch-targets): buttons come in 32, 40, 56 px steps (`sm` = 40 px < 44/48 px).
+5. [Icon font](#icon-font): Material Symbols loads from Google Fonts by default; offline or strict CSP requires self-hosting (`material-symbols`).
 
 <a id="input-attributes"></a>
 ## Text field attributes do not reach the input
@@ -29,9 +28,7 @@ Workaround: define custom tokens `--color-warning`, `--color-on-warning`, `--col
 <a id="form-validation"></a>
 ## Form validation
 
-Each text field has its own `label`, `hint`, `error` (flag) and `errorLabel` (message), but the library provides no form container connecting schema-based validation (e.g. Zod/Valibot) to multiple fields; `MCheckbox`, `MSwitch` and `MRadioGroup` have neither `error` nor `hint`. (inferred from source: pkg:src/components/MTextField.vue:165-168)
-
-Workaround: a custom composable (e.g. `useFormErrors`) that runs the schema's `safeParse`, collects the first message per field and returns `{ error, errorLabel }`, wired up through a native `<form>` and `MButton type="submit"`. See recipe `recipes/form-validation`.
+**Resolved in 1.7.0.** `MForm` is a `<form>` wrapper that connects `rules` / `name` / `validateOn` props on each field to a single validated submit. Every field now accepts a `rules` prop (functions or a Standard Schema like Zod/Valibot), emits `blur`, and exposes `validate()` / `resetValidation()`. `MForm` exposes `validate(names?)`, `reset()`, `errors` and `values`. `MCheckbox`, `MSwitch` and `MRadioGroup` show validation messages. See component card `MForm` and recipe `recipes/form-validation`.
 
 <a id="table-controlled-state"></a>
 ## Table without controlled state and without cell renderers
@@ -135,7 +132,7 @@ There is no global icon-name mapping object like `app.config.ts`: theming relies
 
 # Gaps against M3 and M3 Expressive guidelines
 
-The following entries are flagged by the guideline cards in `foundations/` and `expressive/` (the `gap` field). They cover mechanisms the library does not implement, or implements only partially, in version 1.6.0.
+The following entries are flagged by the guideline cards in `foundations/` and `expressive/` (the `gap` field). They cover mechanisms the library does not implement, or implements only partially, in version 1.8.1.
 
 <a id="app-motion-scheme"></a>
 ## Application-wide motion scheme

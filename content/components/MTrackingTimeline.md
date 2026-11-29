@@ -1,0 +1,81 @@
+---
+name: MTrackingTimeline
+category: data-display
+entry: "@m3ui-vue/m3ui-vue"
+m3: null
+since: "1.7.0"
+ssr: ok
+peerDependencies: []
+nuxt: { autoImport: true, name: MTrackingTimeline }
+related: [MMapRoute, MTimeline, MCollapse, MProgressBar]
+keywords: [tracking, delivery, timeline, order status, shipment, ride, ETA, arrival, steps, progress, śledzenie, dostawa, oś czasu, status zamówienia, przesyłka, przyjazd, kroki, postęp]
+sources:
+  - "pkg:dist/api.json"
+verified:
+  by: "B8"
+  at: "2026-11-29"
+  method: "api.json"
+---
+
+## Summary
+
+`MTrackingTimeline` shows an order's journey for deliveries, rides, and shipments. The top area shows the current stage name and arrival time ("12 min · Arrives 3:45 PM", auto-updating). Below it, a row of stage icons joined by legs fills progressively as `stepProgress` advances (e.g. driven by `MMapRoute`'s `progress`). The current stage pulses. `delayed` tints everything amber; `canceled` stops all animation and grays out. A `details` section with each stage and its time opens below the icon row, collapsed by default (`v-model:expanded`). Built from M3 primitives (`MTimeline`, `MCollapse`, progress track). Not an M3 spec component.
+
+## Usage
+
+### When to use
+
+- Above or beside a map showing `MMapRoute` to give a full tracking experience.
+- As a standalone order-status page component.
+- Ride-hailing, courier, or shipment tracking screens.
+
+### When not to use
+
+- Multi-step forms or wizards: use `MStepper`.
+- Generic timeline of past events (not a moving vehicle): use `MTimeline`.
+
+## Props and API
+
+`steps` (required): `TrackingStep[]` — `{ label, icon?, time? }` per stage. `current` (required): 0-based index of the active stage; equals `steps.length` or more when complete. `stepProgress`: 0–1 fill on the current leg. `eta`: string, number (ms timestamp), or `Date` — the expected arrival time; shown as minutes remaining and wall clock time, auto-updating. `status`: `'active'` (default), `'delayed'`, or `'canceled'`. `title`: override the displayed stage name. `message`: subtitle line ("Your courier is nearby"). `details` (default true): show the expandable stage list. `expanded` (v-model:expanded): open/close the details.
+
+Slots: `#title { step, index }` to customize the headline; `#extra` for courier info, map thumbnail, etc.
+
+## Examples
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MTrackingTimeline } from '@m3ui-vue/m3ui-vue'
+import type { TrackingStep } from '@m3ui-vue/m3ui-vue'
+
+const steps: TrackingStep[] = [
+  { label: 'Picked up', icon: 'inventory_2', time: '14:00' },
+  { label: 'In transit', icon: 'local_shipping', time: '14:30' },
+  { label: 'Out for delivery', icon: 'two_wheeler', time: '15:15' },
+  { label: 'Delivered', icon: 'home', time: null },
+]
+const current = ref(2)
+const stepProgress = ref(0.6)
+</script>
+
+<template>
+  <MTrackingTimeline
+    :steps="steps"
+    :current="current"
+    :step-progress="stepProgress"
+    :eta="new Date(Date.now() + 12 * 60 * 1000)"
+    status="active"
+  />
+</template>
+```
+
+## Notes
+
+- Drive `stepProgress` from `MMapRoute`'s `progress` event for a live map + tracking timeline pair.
+- `eta` can be a `Date`, a Unix timestamp in ms, or an ISO string; the component computes "N min" from `Date.now()` and refreshes every 30 s.
+- `status="delayed"` turns the ETA amber and shows a "Delayed" chip; `status="canceled"` stops all animation.
+- The expandable details section uses `MCollapse`, so it respects `prefers-reduced-motion`.
+
+## Demo
+
+Component added in a recent release; demo page not yet available on m3ui.dev.
