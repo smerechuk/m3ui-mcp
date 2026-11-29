@@ -1,203 +1,203 @@
-# Luki i ograniczenia `@m3ui-vue/m3ui-vue` 1.6.0
+# Gaps and limitations of `@m3ui-vue/m3ui-vue` 1.6.0
 
-Czego biblioteka `@m3ui-vue/m3ui-vue` 1.6.0 (i moduł `@m3ui-vue/nuxt` 0.5.0) nie dostarcza bezpośrednio albo realizuje inaczej niż ogólne oczekiwania aplikacji Vue 3 / Nuxt i specyfikacji Material Design 3, oraz sprawdzone obejścia. Luki wynikają z kodu źródłowego pakietu.
+What `@m3ui-vue/m3ui-vue` 1.6.0 (and `@m3ui-vue/nuxt` 0.5.0) does not provide directly, or implements differently from common Vue 3 / Nuxt and Material Design 3 expectations — with verified workarounds. Gaps are derived from the package source code.
 
-## Najważniejsze ograniczenia praktyczne
+## Most important practical limitations
 
-1. [Atrybuty pola tekstowego](#input-attributes): `inputmode`, `enterkeyhint`, `maxlength`, `pattern`, `aria-label` trafiają na zewnętrzny `div` zamiast `<input>`.
-2. [Brak koloru ostrzeżenia](#warning-color): motyw nie definiuje roli `warning` (`MAlert` typu `warning` używa `tertiary-container`).
-3. [Walidacja formularzy](#form-validation): brak wbudowanego kontenera formularza / wrappera pola łączącego schematy (np. Zod) z wieloma kontrolkami.
-4. [Tabela ze sterowanym stanem](#table-controlled-state): `MDataTable` ma stan sortowania, widoczności kolumn i rozwijania w środku — bez pełnego `v-model:*`.
-5. [Cele dotyku i rozmiary](#touch-targets): przyciski mają stopnie 32, 40, 56 px (`sm` = 40 px < 44/48 px).
-6. [Czcionka ikon](#icon-font): ikony Material Symbols ładują się domyślnie z Google Fonts; tryb offline lub restrykcyjny CSP wymaga własnej czcionki (`material-symbols`).
+1. [Text field attributes](#input-attributes): `inputmode`, `enterkeyhint`, `maxlength`, `pattern`, `aria-label` land on the outer `div` instead of the `<input>`.
+2. [No warning color role](#warning-color): the theme has no `warning` role (`MAlert` type `warning` uses `tertiary-container`).
+3. [Form validation](#form-validation): no built-in form container / field wrapper connecting schemas (e.g. Zod) to multiple controls.
+4. [Table with controlled state](#table-controlled-state): `MDataTable` keeps sorting, column visibility and row expansion state internally — no full `v-model:*`.
+5. [Touch targets and sizes](#touch-targets): buttons come in 32, 40, 56 px steps (`sm` = 40 px < 44/48 px).
+6. [Icon font](#icon-font): Material Symbols loads from Google Fonts by default; offline or strict CSP requires self-hosting (`material-symbols`).
 
 <a id="input-attributes"></a>
-## Atrybuty pola tekstowego nie trafiają do inputu
+## Text field attributes do not reach the input
 
-`MTextField` składa się z zewnętrznego `div` i wewnętrznego `<input>` (albo `<textarea>`). Atrybuty przekazane przy użyciu (`inputmode`, `enterkeyhint`, `autocapitalize`, `autocorrect`, `spellcheck`, `pattern`, `min`, `max`, `step`, `maxlength`, `aria-label`) lądują na zewnętrznym `div`, bo komponent nie wyłącza `inheritAttrs` i nie rozdziela ich. Do `<input>` trafiają tylko `type`, `autocomplete`, `disabled`, `required` i wartość. Nie ma też propu `placeholder`: wewnątrz stoi pojedyncza spacja potrzebna pływającej etykiecie, a `label` jest wymagany. `MNumberField` ma ten sam układ (`min`, `max` i `step` są propami, reszta atrybutów nie przechodzi). (source: pkg:src/components/MTextField.vue:165-205)
+`MTextField` consists of an outer `div` and an inner `<input>` (or `<textarea>`). Attributes passed at usage time (`inputmode`, `enterkeyhint`, `autocapitalize`, `autocorrect`, `spellcheck`, `pattern`, `min`, `max`, `step`, `maxlength`, `aria-label`) land on the outer `div` because the component does not disable `inheritAttrs` or split them. Only `type`, `autocomplete`, `disabled`, `required` and the value reach the `<input>`. There is also no `placeholder` prop: the component holds a single space inside for the floating label, and `label` is required. `MNumberField` has the same layout (`min`, `max` and `step` are props; other attributes do not pass through). (source: pkg:src/components/MTextField.vue:165-205)
 
-Obejście: pole udostępnia `inputEl` (element `<input>` lub `<textarea>`), więc atrybuty można nadać po zamontowaniu (`onMounted` + `watch` na `inputEl`) w lekkim wrapperze aplikacyjnym, który przekazuje `inputmode`, `enterkeyhint`, `maxlength` i `aria-label` na `inputEl`. Limity długości należy też egzekwować w walidacji. (inferred from source: pkg:src/components/MTextField.vue:150-165)
+Workaround: the field exposes `inputEl` (the `<input>` or `<textarea>` element), so attributes can be set after mount (`onMounted` + `watch` on `inputEl`) in a thin application wrapper that forwards `inputmode`, `enterkeyhint`, `maxlength` and `aria-label` to `inputEl`. Length limits should also be enforced in validation. (inferred from source: pkg:src/components/MTextField.vue:150-165)
 
 <a id="warning-color"></a>
 <a id="warning-color-role"></a>
-## Brak koloru ostrzeżenia
+## No warning color role
 
-Motyw ma role `primary`, `secondary`, `tertiary`, `error`, `success` i powierzchnie; roli `warning` brak. `MAlert` typu `warning` używa kontenera `tertiary`, więc na większości palet nie jest bursztynowy. `MSnackbar` ma ostrzeżenie zapisane kolorami szesnastkowymi w kodzie. `MChip` przyjmuje tony `neutral`, `primary`, `success`, `error`, `tertiary` i `secondary`; własny kolor dostaje po doklejeniu kanału alfa do napisu (`tone` plus `22`), więc musi być literalnym kolorem CSS, a `var(--x)` psuje tło. `MButton` pozwala na dowolny kolor CSS, ale nadpisuje nim tylko `--color-primary` tego przycisku. (source: pkg:src/components/MAlert.vue:45-50; pkg:src/components/MSnackbar.vue:70-77; pkg:src/components/MChip.vue:69-75; pkg:src/components/MButton.vue:79-87)
+The theme has roles `primary`, `secondary`, `tertiary`, `error`, `success` and surfaces; `warning` is absent. `MAlert` of type `warning` uses the `tertiary-container` role, so it is not amber on most palettes. `MSnackbar` has a warning hardcoded in hex values. `MChip` accepts tones `neutral`, `primary`, `success`, `error`, `tertiary` and `secondary`; a custom color is produced by appending an alpha channel to the string (`tone` + `22`), so it must be a literal CSS color — `var(--x)` breaks the background. `MButton` accepts any CSS color string but only overrides `--color-primary` on that button instance. (source: pkg:src/components/MAlert.vue:45-50; pkg:src/components/MSnackbar.vue:70-77; pkg:src/components/MChip.vue:69-75; pkg:src/components/MButton.vue:79-87)
 
-Obejście: własne tokeny `--color-warning`, `--color-on-warning`, `--color-warning-container`, `--color-on-warning-container` w głównym pliku CSS (w `@theme`, z nadpisaniem w `.dark`), dzięki czemu działają klasy `bg-warning-container` i `text-on-warning-container`.
+Workaround: define custom tokens `--color-warning`, `--color-on-warning`, `--color-warning-container`, `--color-on-warning-container` in the main CSS file (inside `@theme`, with `.dark` overrides) so that `bg-warning-container` and `text-on-warning-container` utility classes work.
 
 <a id="form-validation"></a>
-## Walidacja formularzy
+## Form validation
 
-Każde pole tekstowe M3UI ma własne `label`, `hint`, `error` (znacznik) i `errorLabel` (tekst), ale biblioteka nie dostarcza kontenera formularza łączącego walidację schematową (np. Zod/Valibot) z polami; `MCheckbox`, `MSwitch` i `MRadioGroup` nie mają ani `error`, ani `hint`. (inferred from source: pkg:src/components/MTextField.vue:165-168)
+Each text field has its own `label`, `hint`, `error` (flag) and `errorLabel` (message), but the library provides no form container connecting schema-based validation (e.g. Zod/Valibot) to multiple fields; `MCheckbox`, `MSwitch` and `MRadioGroup` have neither `error` nor `hint`. (inferred from source: pkg:src/components/MTextField.vue:165-168)
 
-Obejście: własny composable (np. `useFormErrors`), który uruchamia schemat `safeParse`, zbiera pierwszy komunikat dla każdego pola i zwraca `{ error, errorLabel }`, wysyłany przez natywny `<form>` i `MButton type="submit"`. Zob. przepis `recipes/form-validation`.
+Workaround: a custom composable (e.g. `useFormErrors`) that runs the schema's `safeParse`, collects the first message per field and returns `{ error, errorLabel }`, wired up through a native `<form>` and `MButton type="submit"`. See recipe `recipes/form-validation`.
 
 <a id="table-controlled-state"></a>
-## Tabela bez sterowanego stanu i bez renderowania komórek
+## Table without controlled state and without cell renderers
 
-`MTable` i `MDataTable` przyjmują kolumny `{ key, label, sortable, width, align }` i dane jako obiekty. Brakuje: `v-model:sorting` (sortowanie jest wewnętrzne albo po stronie serwera przez zdarzenie `fetch`), `v-model:column-visibility` (menu kolumn jest wbudowane przez `columnToggle`, bez zewnętrznego zapisu), `v-model:expanded` (rozwijanie jest wewnętrzne), klas wiersza, funkcji renderujących komórki (zamiast slotów `cell-<klucz>`), identyfikatora wiersza jako funkcji (jest nazwa pola `rowKey`) oraz podpisu tabeli (`caption`). Zaznaczanie działa jako `v-model` tablicy wierszy. (source: pkg:src/components/MDataTable.vue:549; pkg:src/components/MTable.vue:420)
+`MTable` and `MDataTable` accept columns `{ key, label, sortable, width, align }` and data as plain objects. Missing: `v-model:sorting` (sorting is internal or server-side via a `fetch` event), `v-model:column-visibility` (the column menu is built in via `columnToggle` with no external persistence), `v-model:expanded` (expansion is internal), row classes, cell render functions (instead of `cell-<key>` slots), a row-id function (only a field-name string `rowKey`), and a table caption. Row selection works via a `v-model` array of rows. (source: pkg:src/components/MDataTable.vue:549; pkg:src/components/MTable.vue:420)
 
-Typ `TableColumn` (z `MTable`) nie jest eksportowany z głównego punktu wejścia — eksportowany jest `DataTableColumn`. (source: pkg:src/index.ts:306)
+The `TableColumn` type (from `MTable`) is not exported from the main entry point — `DataTableColumn` is. (source: pkg:src/index.ts:306)
 
-Obejście: dla tabel wymagających utrwalania stanu (ciasteczka/localStorage/URL) użyć `MDataTable` w trybie `serverSide` z obsługą `@fetch` oraz kontrolowaną widocznością kolumn (`hidden` na definicji kolumny), albo `MVirtualTable` / własnej tabeli opartej na `MTable`.
+Workaround: for tables that require persisting state (cookies/localStorage/URL) use `MDataTable` in `serverSide` mode with a `@fetch` handler and controlled column visibility (`hidden` on the column definition), or use `MVirtualTable` / a custom table based on `MTable`.
 
 <a id="touch-targets"></a>
-## Cele dotyku i rozmiary kontrolek
+## Touch targets and control sizes
 
-Stopnie przycisku to `xs` 32 px, `sm` 40 px, `md` 56 px, `lg` 96 px i `xl` 136 px (to samo dla `MIconButton`); domyślny `sm` ma 40 px, mniej niż minimum 44–48 px dla interfejsów dotykowych. Pola tekstowe mają stałe 56 px (`h-14`), bez zwartego rozmiaru do gęstych pasków filtrów. `MSelect`, `MCheckbox`, `MSwitch` i `MRadioGroup` nie mają propu `size`. (source: pkg:src/components/MButton.vue:39-45; pkg:src/components/MIconButton.vue:108-111; pkg:src/components/MTextField.vue:96)
+Button sizes are `xs` 32 px, `sm` 40 px, `md` 56 px, `lg` 96 px and `xl` 136 px (same for `MIconButton`); the default `sm` is 40 px, below the 44–48 px minimum recommended for touch interfaces. Text fields are fixed at 56 px (`h-14`) with no compact size for dense filter bars. `MSelect`, `MCheckbox`, `MSwitch` and `MRadioGroup` have no `size` prop. (source: pkg:src/components/MButton.vue:39-45; pkg:src/components/MIconButton.vue:108-111; pkg:src/components/MTextField.vue:96)
 
-Obejście: `size="md"` dla głównych akcji mobilnych/dotykowych; dla zwartych akcji minimum `min-h-11` (44 px) albo własny wrapper stylistyczny w aplikacji.
+Workaround: use `size="md"` for primary mobile/touch actions; for compact actions add at least `min-h-11` (44 px) or a custom styling wrapper in the application.
 
 <a id="icon-font"></a>
-## Czcionka ikon i polityka CSP
+## Icon font and CSP
 
-Ikony Material Symbols to czcionka: biblioteka dostarcza regułę CSS, ale nie plik czcionki. Domyślnie ładuje się ją z Google Fonts; tryb offline lub polityka CSP bez `fonts.gstatic.com` wymaga własnego hostowania pakietu `material-symbols` i `@import 'material-symbols/outlined.css'`. Nieznana nazwa ikony pokazuje się jako zwykły tekst. (source: pkg:README.md:36-60)
+Material Symbols is a font: the library ships the CSS rule but not the font file. By default it loads from Google Fonts; offline mode or a CSP that blocks `fonts.gstatic.com` requires self-hosting the `material-symbols` package and `@import 'material-symbols/outlined.css'`. An unknown icon name renders as plain text. (source: pkg:README.md:36-60)
 
-Obejście: samodzielnie hostowana czcionka (`material-symbols` lub moduł fontów), najlepiej z przyciętymi osiami (`wght`, `FILL`) dla mniejszego rozmiaru bundla.
+Workaround: self-host the font (`material-symbols` package or a font module), ideally with trimmed axes (`wght`, `FILL`) for a smaller bundle.
 
 <a id="avatar-image"></a>
-## Avatar ze zdjęciem
+## Avatar with a photo
 
-`MAvatar` renderuje wyłącznie inicjały (z `name`) albo `fallback`; nie ma `src`, `alt` ani ikony. Obejście: okrągły kontener z `MIcon` dla ikon albo własny `<img>` w klasie awatara dla zdjęć. (source: pkg:src/components/MAvatar.vue:2-8)
+`MAvatar` renders only initials (from `name`) or a `fallback`; it has no `src`, `alt` or icon slot. Workaround: a round container with `MIcon` for icons, or a plain `<img>` inside an avatar class for photos. (source: pkg:src/components/MAvatar.vue:2-8)
 
 <a id="avatar-group"></a>
-## Grupa awatarów
+## Avatar group
 
-Brak gotowej grupy nakładających się awatarów z limitem `max` i licznikiem `+N`. Obejście: `MStack` w rzędzie z ujemnym odstępem i własnym licznikiem końcowym.
+No built-in overlapping avatar group with a `max` limit and a `+N` counter. Workaround: `MStack` in a row with negative spacing and a custom trailing counter.
 
 <a id="collapsible"></a>
-## Zwijany blok bez nagłówka
+## Collapsible block without a header
 
-`MExpansionPanel` ma własny, wymagany nagłówek (`title`). Obejście: własny przycisk wyzwalacza z `aria-expanded` oraz `v-if` + `<Transition>` (lub `MTransition`). (source: pkg:src/components/MExpansionPanel.vue:2-20)
+`MExpansionPanel` requires its own header (`title`). Workaround: a custom trigger button with `aria-expanded` plus `v-if` + `<Transition>` (or `MTransition`). (source: pkg:src/components/MExpansionPanel.vue:2-20)
 
 <a id="pagination-pages"></a>
-## Paginacja z numerami stron
+## Pagination with page numbers
 
-`MPagination` pokazuje tylko „wstecz” i „dalej” z zakresem („1–10 z 25”), bez listy numerów stron. Obejście: własny pasek oparty na `MButtonGroup` lub `MSegmentedButton`. (source: pkg:src/components/MPagination.vue:13-20)
+`MPagination` shows only previous and next with a range ("1–10 of 25"), no page number list. Workaround: a custom bar built on `MButtonGroup` or `MSegmentedButton`. (source: pkg:src/components/MPagination.vue:13-20)
 
 <a id="polish-locale"></a>
-## Brak polskiej lokalizacji
+## No Polish locale
 
-Gotowe lokalizacje w pakiecie: `es`, `fr`, `pt`, `de`, `ja`, `zh`, `ko` (angielski jest domyślny). Polskiej brak: przekaż własny obiekt `Partial<M3Locale>` do `createM3UI({ locale })` w Vue lub `m3ui: { locale }` w Nuxt (typ ma 545 kluczy; zob. `get_locale_keys` i przepis `recipes/polish-locale`). (source: pkg:src/composables/useLocale.ts:1213-1222)
+Built-in locales in the package: `es`, `fr`, `pt`, `de`, `ja`, `zh`, `ko` (English is the default). Polish is absent: pass a custom `Partial<M3Locale>` object to `createM3UI({ locale })` in Vue or `m3ui: { locale }` in Nuxt (the type has 545 keys; see `get_locale_keys` and recipe `recipes/polish-locale`). (source: pkg:src/composables/useLocale.ts:1213-1222)
 
 <a id="toast-details"></a>
-## Powiadomienia: tytuł i opis, limit, stos
+## Notifications: title and body, limit, stack
 
-`useToast` przyjmuje pojedynczy tekst (`message`), bez pary `title` + `description` i bez wbudowanego limitu jednocześnie wyświetlanych powiadomień; pozycja (`position`) jest wspólna dla całej aplikacji. Obejście: własny helper łączący tytuł/opis oraz limitujący liczbę aktywnych toastów przez `dismiss`. (source: pkg:src/composables/useToast.ts:4-20)
+`useToast` accepts a single `message` string with no `title` + `description` pair and no built-in limit on simultaneously visible notifications; `position` is shared across the whole application. Workaround: a custom helper that combines title/body and limits the number of active toasts via `dismiss`. (source: pkg:src/composables/useToast.ts:4-20)
 
 <a id="overlay-programmatic"></a>
-## Okna otwierane z kodu
+## Programmatically opened dialogs
 
-`MConfirmDialog` jest komponentem sterowanym przez `v-model` i zdarzenie `@confirm`, bez programowego menedżera obietnic. Obejście: jeden host (`ConfirmHost`) w layoucie aplikacji + singletonowy composable `useConfirm()` zwracający `Promise<boolean>`. (source: pkg:src/components/MConfirmDialog.vue:1-60)
+`MConfirmDialog` is a `v-model`-driven component with an `@confirm` event and no promise-based manager. Workaround: a single host (`ConfirmHost`) in the application layout plus a singleton `useConfirm()` composable returning `Promise<boolean>`. (source: pkg:src/components/MConfirmDialog.vue:1-60)
 
 <a id="shortcuts-sequences"></a>
-## Skróty z sekwencjami
+## Key sequences
 
-`MHotkeys` obsługuje kombinacje klawiszy (`mod+k`, `shift+/`) z pominięciem pól tekstowych dla pojedynczych znaków, ale nie obsługuje dwuklawiszowych sekwencji (`g` potem `n`). Obejście: pojedyncze kombinacje albo mała maszyna stanów na `keydown` dla sekwencji. (source: pkg:src/components/MHotkeys.vue:47-84)
+`MHotkeys` handles key combinations (`mod+k`, `shift+/`) while skipping text fields for single-character keys, but does not support two-key sequences (`g` then `n`). Workaround: use single combinations or a small state machine on `keydown` for sequences. (source: pkg:src/components/MHotkeys.vue:47-84)
 
 <a id="scoped-theme"></a>
-## Motyw ograniczony do fragmentu aplikacji
+## Theme scoped to part of the app
 
-M3UI definiuje jeden globalny zestaw tokenów CSS (plus `MScheme` do kolorów poddrzewa). Gęste warianty paneli administracyjnych najprościej realizować klasą pomocniczą na kontenerze z nadpisaniem zmiennych rozmiaru/zaokrągleń albo własnymi lekkimi wrapperami komponentów.
+M3UI defines one global CSS token set (plus `MScheme` for subtree colors). Dense admin-panel variants are most easily done with a utility class on the container that overrides size/radius variables, or with thin component wrappers in the application.
 
 <a id="choice-cards"></a>
-## Karty wyboru, opisy i grupy zaznaczeń
+## Choice cards, descriptions and selection groups
 
-`MRadioGroup` przyjmuje opcje `{ label, value, disabled }` bez opisu; `MCheckbox` i `MSwitch` nie mają propu `description`. Obejście: pojedyncze `MRadio` / `MCheckbox` wewnątrz klikalnego `MCard variant="outlined"` lub `MList` z `selectable` i opisem w `MListItem`. (source: pkg:src/components/MRadioGroup.vue:9-20)
+`MRadioGroup` accepts options `{ label, value, disabled }` without a description; `MCheckbox` and `MSwitch` have no `description` prop. Workaround: individual `MRadio` / `MCheckbox` inside a clickable `MCard variant="outlined"` or `MList` with `selectable` and the description in `MListItem`. (source: pkg:src/components/MRadioGroup.vue:9-20)
 
 <a id="resizable-sidebar"></a>
-## Zmienna szerokość panelu bocznego
+## Resizable side panel
 
-`MAppLayout` i `MNavigationDrawer` wspierają stan zwinięcia (`collapsed`, `width`), ale nie przeciąganie szerokości paska bocznego myszą. Przeciągany podział zapewnia `MSplitter` dla dwóch sąsiednich paneli. (source: pkg:src/components/MAppLayout.vue:1-30)
+`MAppLayout` and `MNavigationDrawer` support a collapsed state (`collapsed`, `width`) but not mouse-drag resizing of the sidebar. Drag-to-split is provided by `MSplitter` for two adjacent panels. (source: pkg:src/components/MAppLayout.vue:1-30)
 
 <a id="link-component"></a>
-## Komponent linku
+## Link component
 
-Nie ma osobnego komponentu `MLink` (routing przez prop `to` działa na przyciskach, elementach listy i menu); dla linków w treści używaj `<RouterLink>` (Vue Router) lub `<NuxtLink>` (Nuxt) ze swoimi klasami typografii. (source: pkg:src/components/MButton.vue:73)
+There is no standalone `MLink` component (routing via the `to` prop works on buttons, list items and menus); for inline text links use `<RouterLink>` (Vue Router) or `<NuxtLink>` (Nuxt) with your own typography classes. (source: pkg:src/components/MButton.vue:73)
 
 <a id="color-mode-resolved"></a>
-## Wynikowy tryb kolorów
+## Resolved color mode
 
-`useTheme()` (w Nuxt `useM3Theme()`) udostępnia `theme` (`'light' | 'dark' | 'system'`) i `cycle()`, a wynikowy motyw aplikuje jako klasę `dark` na `<html>`. Gdy logika w JS potrzebuje rozstrzygnąć `'system'`, sprawdź `document.documentElement.classList.contains('dark')` po montażu lub `matchMedia('(prefers-color-scheme: dark)')`. (source: pkg:src/composables/useTheme.ts:21-30)
+`useTheme()` (in Nuxt: `useM3Theme()`) exposes `theme` (`'light' | 'dark' | 'system'`) and `cycle()`, and applies the resolved theme as the `dark` class on `<html>`. When JavaScript needs to resolve `'system'`, check `document.documentElement.classList.contains('dark')` after mount or use `matchMedia('(prefers-color-scheme: dark)')`. (source: pkg:src/composables/useTheme.ts:21-30)
 
 <a id="app-config-icons"></a>
-## Globalna konfiguracja ikon i wskaźników ładowania
+## Global icon and loading-indicator configuration
 
-Nie ma globalnego obiektu mapującego nazwy ikon/klas jak `app.config.ts`: motywy opierają się na zmiennych CSS oraz `useColorPalette()`, a wskaźnik ładowania to `MSpinner` lub `MLoadingIndicator`. (inferred from source: pkg:src/plugin.ts:124-140)
+There is no global icon-name mapping object like `app.config.ts`: theming relies on CSS variables and `useColorPalette()`, and the loading indicator is `MSpinner` or `MLoadingIndicator`. (inferred from source: pkg:src/plugin.ts:124-140)
 
-## Mniejsze różnice
+## Minor differences
 
-- `MTextField` zawsze pracuje na tekście; do liczb używaj `MNumberField`, a do dat i czasu `MDatePicker` / `MTimePicker`.
-- `MTabs` ma podkreślenie; dla zakładek segmentowych użyj `MSegmentedButton` lub chipów filtrujących.
-- `MTooltip` w wariancie `rich` obsługuje rozbudowaną treść z `MKbd`; na dotyku otwiera się długim naciśnięciem (lub w ogóle nie jest wymagany przy jawnych etykietach).
-- `MChart` korzysta z `chart.js` i `vue-chartjs`.
+- `MTextField` always works with strings; for numbers use `MNumberField`, for dates and times `MDatePicker` / `MTimePicker`.
+- `MTabs` has an underline; for segmented tab-like controls use `MSegmentedButton` or filter chips.
+- `MTooltip` in the `rich` variant supports rich content with `MKbd`; on touch it opens on long-press (or is not required at all when labels are explicit).
+- `MChart` is built on `chart.js` and `vue-chartjs`.
 
-# Luki względem zasad M3 i M3 Expressive
+# Gaps against M3 and M3 Expressive guidelines
 
-Poniższe wpisy są wskazywane przez karty zasad w `foundations/` i `expressive/` (pole `gap`). Dotyczą mechanizmów, których biblioteka nie realizuje albo realizuje częściowo w wersji 1.6.0.
+The following entries are flagged by the guideline cards in `foundations/` and `expressive/` (the `gap` field). They cover mechanisms the library does not implement, or implements only partially, in version 1.6.0.
 
 <a id="app-motion-scheme"></a>
-## Schemat ruchu dla całej aplikacji
+## Application-wide motion scheme
 
-M3 Expressive proponuje wybór jednego schematu ruchu (ekspresyjny ze sprężyną lub standardowy, spokojniejszy) dla całego produktu. M3UI eksportuje gotowe parametry sprężyn (`motionSprings.standard` i `motionSprings.expressive`, osobno dla ruchu przestrzennego i efektów), ale każdy komponent wybiera własny zestaw; nie ma opcji w `createM3UI` ani w module Nuxt przełączającej schemat globalnie. Obejście: we własnych komponentach używać `useSpring` i `motionSprings` z jednej stałej aplikacyjnej. (source: pkg:src/composables/motion.ts:14-20)
+M3 Expressive recommends choosing one motion scheme (expressive with springs, or standard and calmer) for the whole product. M3UI exports ready-made spring parameters (`motionSprings.standard` and `motionSprings.expressive`, each for spatial motion and effects), but every component picks its own set; there is no option in `createM3UI` or the Nuxt module to switch the scheme globally. Workaround: in custom components use `useSpring` and `motionSprings` from one application-level constant. (source: pkg:src/composables/motion.ts:14-20)
 
 <a id="reduced-motion-springs"></a>
-## Ograniczony ruch (prefers-reduced-motion)
+## Reduced motion (prefers-reduced-motion)
 
-Obsługa ustawienia „zredukuj ruch” jest częściowa: pomocnik `prefersReducedMotion` w animacjach sprężynowych i reguły w `theme.css` istnieją, a część komponentów (`MTabs`, `MProgressBar`, `MSpinner`, `MLoadingIndicator`, `MListDetail`) ma własne zasady. Brak jednej globalnej opcji wymuszającej redukcję ruchu niezależnie od systemu; warto ręcznie testować ekrany z animacjami (np. konfetti, morfing kształtów) przy włączonym `prefers-reduced-motion`. (source: pkg:src/composables/_springAnimation.ts:73-74; pkg:src/styles/theme.css:432)
+Support for the "reduce motion" setting is partial: a `prefersReducedMotion` helper exists in the spring animations and rules are present in `theme.css`, and several components (`MTabs`, `MProgressBar`, `MSpinner`, `MLoadingIndicator`, `MListDetail`) have their own rules. There is no single global option to enforce reduced motion independently of the OS setting; manually test screens with animations (e.g. confetti, shape morphing) with `prefers-reduced-motion` enabled. (source: pkg:src/composables/_springAnimation.ts:73-74; pkg:src/styles/theme.css:432)
 
 <a id="brand-typeface-token"></a>
-## Osobna czcionka marki dla nagłówków
+## Separate brand typeface for headings
 
-M3 pozwala użyć czcionki marki dla stylów display i headline, a prostej czcionki dla title, body i label. M3UI ma jeden token tekstu (`--font-sans`, domyślnie Roboto) i drugi dla kodu (`--font-mono`). Obejście: nadpisać `--font-sans` lub przypisać osobną klasę czcionki nagłówkowej do `MText` / `MTopAppBar`. (source: pkg:README.md:62-75)
+M3 allows a brand typeface for display and headline styles while keeping a plain typeface for title, body and label. M3UI has one text token (`--font-sans`, Roboto by default) and one for code (`--font-mono`). Workaround: override `--font-sans`, or apply a separate heading-font class to `MText` / `MTopAppBar`. (source: pkg:README.md:62-75)
 
 <a id="mtext-emphasized-variant"></a>
-## Warianty emphasized w MText
+## Emphasized variants in MText
 
-Tokeny `*-emphasized` istnieją jako klasy (`text-title-large-emphasized` i pozostałe, razem 15), ale `MText` przyjmuje tylko 15 podstawowych wariantów (`display-large` do `label-small`) i prop `weight`. Obejście: użyć bezpośrednio klasy tokenu na elemencie HTML lub `MText` z `weight="bold"` / `"medium"`. (source: pkg:src/components/MText.vue:9-14)
+The `*-emphasized` tokens exist as classes (`text-title-large-emphasized` and the other 14), but `MText` accepts only the 15 base variants (`display-large` through `label-small`) and a `weight` prop. Workaround: use the token class directly on an HTML element, or `MText` with `weight="bold"` / `"medium"`. (source: pkg:src/components/MText.vue:9-14)
 
 <a id="dialog-focus-management"></a>
-## Fokus w oknach modalnych
+## Focus management in modals
 
-`MDialog` ustawia `role="dialog"`, `aria-modal`, zamyka się klawiszem Escape (tylko najwyższe okno), blokuje przewijanie i ma tło przyciemniające, ale z kodu nie wynika automatyczne przeniesienie fokusu do okna, focus trap ani przywrócenie fokusu na wyzwalacz (inferred from source: pkg:src/components/MDialog.vue:156-157). Obejście: po otwarciu przenieść fokus na pierwszy element lub tytuł (`nextTick` + `focus()`), a po zamknięciu przywrócić go na element otwierający.
+`MDialog` sets `role="dialog"`, `aria-modal`, closes on Escape (top-most dialog only), locks scrolling and shows a scrim, but the source does not show automatic focus transfer into the dialog, a focus trap or focus restoration to the trigger. (inferred from source: pkg:src/components/MDialog.vue:156-157) Workaround: after opening, move focus to the first element or the title (`nextTick` + `focus()`), and restore it to the opening element on close.
 
 <a id="focus-ring-variants"></a>
-## Wskaźnik fokusa
+## Focus indicator
 
-Dyrektywa `v-focus-ring` rysuje obrys 3 px w kolorze `secondary` przy fokusie z klawiatury, z opcjami `inset`, `within`, `color` i `disabled`; 59 plików komponentów biblioteki używa własnych reguł `focus-visible`, więc wygląd obrysu może się różnić. Obejście: na własnych elementach interaktywnych stosować `v-focus-ring`, a kolor ujednolicić zmienną `--m3-focus-ring-color`. (source: pkg:src/styles/theme.css:392-400)
+The `v-focus-ring` directive draws a 3 px outline in `secondary` color on keyboard focus, with options `inset`, `within`, `color` and `disabled`; 59 component files in the library use their own `focus-visible` rules, so the outline appearance may differ. Workaround: apply `v-focus-ring` on custom interactive elements, and unify the color with `--m3-focus-ring-color`. (source: pkg:src/styles/theme.css:392-400)
 
 <a id="icon-button-width"></a>
-## Szerokość przycisku ikonowego
+## Icon button width
 
-M3 Expressive definiuje wąski, domyślny i szeroki przycisk ikonowy. `MIconButton` ma pięć rozmiarów (32, 40, 56, 96 i 136 px) i kształt, ale zawsze zachowuje równą wysokość i szerokość. Obejście: użyć `MButton` z samą ikoną (`icon`) i klasami szerokości, gdy potrzebny jest wydłużony przycisk ikonowy. (source: pkg:src/components/MIconButton.vue:108-111)
+M3 Expressive defines narrow, default and wide icon buttons. `MIconButton` has five sizes (32, 40, 56, 96 and 136 px) and a shape, but always keeps equal height and width. Workaround: use `MButton` with only an icon (`icon` prop) and width classes when a wider icon button is needed. (source: pkg:src/components/MIconButton.vue:108-111)
 
 <a id="touch-target-48"></a>
-## Cel dotyku 48 px
+## 48 px touch target
 
-M3 wymaga celu dotyku co najmniej 48 px. Przyciski `xs` (32 px) i `sm` (40 px) są mniejsze i nie dodają niewidocznego dopełnienia. Obejście: `size="md"` dla głównych działań dotykowych albo klasy `min-h-12 min-w-12` (lub minimum `44 px` = `min-h-11 min-w-11` przy zwartym UI); zob. też [Cele dotyku i rozmiary](#touch-targets). (source: pkg:src/components/MButton.vue:39-45)
+M3 requires a minimum touch target of 48 px. The `xs` (32 px) and `sm` (40 px) buttons are smaller and do not add invisible padding. Workaround: use `size="md"` for primary touch actions or add `min-h-12 min-w-12` (or `min-h-11 min-w-11` for compact UI); see also [Touch targets and sizes](#touch-targets). (source: pkg:src/components/MButton.vue:39-45)
 
 <a id="locale-pl-and-plurals"></a>
-## Polska lokalizacja i liczba mnoga
+## Polish locale and pluralisation
 
-Poza brakiem wbudowanego presetu `pl` (zob. [Brak polskiej lokalizacji](#polish-locale)), szablony tekstów używają prostych zmiennych `{count}`, `{from}`, `{to}`, `{total}`, `{page}`, `{pages}` bez reguł odmiany liczby mnogiej. Obejście: w polskiej lokalizacji stosować neutralne etykiety bez odmiany („Zamówienia: 5”, „Strona 2 z 4”) i własną funkcję odmiany w tekstach aplikacji. (inferred from source: pkg:src/composables/useLocale.ts:213-215)
+Beyond the missing built-in `pl` preset (see [No Polish locale](#polish-locale)), text templates use simple `{count}`, `{from}`, `{to}`, `{total}`, `{page}`, `{pages}` variables without plural rules. Workaround: in a Polish locale use neutral labels without inflection ("Orders: 5", "Page 2 of 4") and a custom plural function for application-level strings. (inferred from source: pkg:src/composables/useLocale.ts:213-215)
 
 <a id="rtl-coverage"></a>
-## Pisanie od prawej do lewej
+## Right-to-left
 
-Lustrzane odbicie układu RTL jest obsłużone tylko w części komponentów (m.in. `MListDetail`, `MRating`, `MCarousel`, `MGantt`, `MScrollable`, `MSwipeToDismiss`); brak globalnego przełącznika kierunku w `createM3UI`. (inferred from source: pkg:src/components/MListDetail.vue:1-40)
+RTL layout mirroring is implemented in only some components (including `MListDetail`, `MRating`, `MCarousel`, `MGantt`, `MScrollable`, `MSwipeToDismiss`); there is no global direction switch in `createM3UI`. (inferred from source: pkg:src/components/MListDetail.vue:1-40)
 
 <a id="micon-axes"></a>
-## Osie czcionki ikon
+## Icon font axes
 
-Czcionka Material Symbols ma osie wagi, wypełnienia, stopnia i rozmiaru optycznego. `MIcon` udostępnia tylko `size` i `filled`. Obejście: ustawić `font-variation-settings` na własnej klasie CSS lub rozszerzyć regułę `.material-symbols-outlined`. (source: pkg:src/components/MIcon.vue:1-20)
+The Material Symbols variable font has weight, fill, grade and optical-size axes. `MIcon` exposes only `size` and `filled`. Workaround: set `font-variation-settings` on a custom CSS class or extend the `.material-symbols-outlined` rule. (source: pkg:src/components/MIcon.vue:1-20)
 
 <a id="state-layer-opacity-drift"></a>
-## Spójność warstw stanu
+## State layer opacity consistency
 
-Dyrektywa `v-state-layer` stosuje standardowe przezroczystości M3 (hover 8%, focus/press 10%, drag 16%), podczas gdy poszczególne komponenty biblioteki używają niekiedy różnych modyfikatorów (`/4`, `/8`, `/12`, `/20`). Na własnych elementach interaktywnych używaj `v-state-layer`. (source: pkg:src/styles/theme.css:375-390)
+The `v-state-layer` directive applies the standard M3 opacities (hover 8%, focus/press 10%, drag 16%), while individual library components sometimes use different modifiers (`/4`, `/8`, `/12`, `/20`). Use `v-state-layer` on custom interactive elements. (source: pkg:src/styles/theme.css:375-390)
 
 <a id="static-color-harmonization"></a>
-## Kolory stałe nie są dopasowywane do palety
+## Static colors are not harmonized to the palette
 
-W M3UI rozszerzenie `success` nie jest generowane z ziarna (`generateScheme`) ani harmonizowane z paletą; roli `warning` brak (zob. [Brak koloru ostrzeżenia](#warning-color)). Własne kolory statusów zdefiniuj w CSS i zweryfikuj ich kontrast w trybie jasnym oraz ciemnym. (source: pkg:src/styles/theme.css:49-52)
+In M3UI the `success` extension is not generated from a seed (`generateScheme`) nor harmonized with the palette; the `warning` role is absent (see [No warning color role](#warning-color)). Define custom status colors in CSS and verify their contrast in both light and dark mode. (source: pkg:src/styles/theme.css:49-52)
