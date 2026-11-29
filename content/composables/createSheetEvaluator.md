@@ -38,15 +38,17 @@ Formula engine and cell-reference helpers exported from `MSpreadsheet` for use o
 ```ts
 import { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'
 
-const cells = { A1: '10', A2: '20', A3: '=SUM(A1:A2)' }
+// Cells as 2D array: row 0 = A1..., row 1 = A2..., etc.
+const cells: (string | number | null)[][] = [
+  [10],              // A1 = 10
+  [20],              // A2 = 20
+  ['=SUM(A1:A2)'],   // A3
+]
 const evaluator = createSheetEvaluator(cells)
 console.log(evaluator.value(2, 0)) // 30 (A3)
 
-try {
-  evaluateFormula('=1/0', {})
-} catch (e) {
-  if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'
-}
+const result = evaluateFormula('1/0', { get: () => null })
+if (result instanceof FormulaError) console.log(result.code) // '#DIV/0!'
 ```
 
 ### Nuxt usage
@@ -56,22 +58,20 @@ try {
 <script setup lang="ts">
 import { createSheetEvaluator } from '@m3ui-vue/m3ui-vue'
 
-const evaluator = createSheetEvaluator()
-const data = ref([
+const data = ref<(string | number)[][]>([
   ['A', 'B', 'Sum'],
   [10, 20, '=A2+B2'],
 ])
-const result = computed(() => evaluator.evaluate(data.value))
+const sumCell = computed(() => createSheetEvaluator(data.value).value(1, 2))
 </script>
 <template>
-  <pre>{{ result }}</pre>
+  <pre>{{ sumCell }}</pre>
 </template>
 ```
 
 ### Column name utilities
 
 ```ts
-<script setup lang="ts">
 import { columnName, columnIndex, cellName, parseCellName } from '@m3ui-vue/m3ui-vue'
 
 console.log(columnName(1))    // 'A'
@@ -79,5 +79,4 @@ console.log(columnName(27))   // 'AA'
 console.log(columnIndex('B')) // 2
 console.log(cellName(1, 1))   // 'A1'
 console.log(parseCellName('C5')) // { col: 3, row: 5 }
-</script>
 ```

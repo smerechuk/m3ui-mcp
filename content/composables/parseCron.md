@@ -30,10 +30,10 @@ Cron expression utilities exported from `MCronField`.
 ### Example 1
 
 ```ts
-import { parseCron, isValidCron, describeCron, nextCronRuns } from '@m3ui-vue/m3ui-vue'
+import { parseCron, isValidCron, nextCronRuns } from '@m3ui-vue/m3ui-vue'
 
 isValidCron('0 9 * * 1-5')  // true
-describeCron('0 9 * * 1-5') // 'At 9:00 AM, Monday to Friday'
+// describeCron requires a CronStrings locale object as 2nd argument; omitted here
 
 const next = nextCronRuns('0 9 * * 1-5', 3)
 // [Date(Mon 9:00), Date(Tue 9:00), Date(Wed 9:00)]
@@ -44,16 +44,15 @@ const next = nextCronRuns('0 9 * * 1-5', 3)
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-import { parseCron, describeCron, nextCronRuns } from '@m3ui-vue/m3ui-vue'
+import { parseCron, nextCronRuns } from '@m3ui-vue/m3ui-vue'
 
 const expr = ref('0 9 * * 1-5')
 const info = computed(() => parseCron(expr.value))
-const description = computed(() => describeCron(expr.value))
 const next = computed(() => nextCronRuns(expr.value, 3))
 </script>
 <template>
   <MCronField v-model="expr" label="Schedule" />
-  <p>{{ description }}</p>
+  <p>Valid: {{ !!info }}</p>
   <ul><li v-for="d in next">{{ d }}</li></ul>
 </template>
 ```
@@ -61,18 +60,16 @@ const next = computed(() => nextCronRuns(expr.value, 3))
 ### Validate before saving
 
 ```ts
-<script setup lang="ts">
-import { isValidCron, describeCron } from '@m3ui-vue/m3ui-vue'
+import { isValidCron } from '@m3ui-vue/m3ui-vue'
 
 function saveCron(expr: string) {
   if (!isValidCron(expr)) {
     console.error('Invalid cron expression:', expr)
     return
   }
-  console.log('Saving:', expr, '—', describeCron(expr))
+  console.log('Saving:', expr)
 }
 
 saveCron('@daily')   // valid
 saveCron('bad cron') // invalid
-</script>
 ```

@@ -57,7 +57,7 @@ const data = {
 </script>
 
 <template>
-  <MMap style="height: 400px">
+  <MMap style="height: 400px" :map-style="'https://demotiles.maplibre.org/style.json'">
     <MMapCluster :data="data" color="secondary" @cluster-click="console.log($event)" />
   </MMap>
 </template>
@@ -79,7 +79,7 @@ const data = ref({
 })
 </script>
 <template>
-  <MMap>
+  <MMap :map-style="'https://demotiles.maplibre.org/style.json'">
     <MMapCluster :data="data" />
   </MMap>
 </template>
@@ -102,7 +102,7 @@ const data = ref({
 })
 </script>
 <template>
-  <MMap style="height:400px">
+  <MMap style="height:400px" :map-style="'https://demotiles.maplibre.org/style.json'">
     <MMapCluster :data="data">
       <template #cluster="{ count }">
         <div class="cluster-badge">{{ count }}</div>

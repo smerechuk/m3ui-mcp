@@ -78,7 +78,8 @@ const address = ref<MapSearchResult | null>(null)
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-const address = ref('')
+import type { MapSearchResult } from '@m3ui-vue/m3ui-vue/map'
+const address = ref<MapSearchResult | null>(null)
 </script>
 <template>
   <MAddressField v-model="address" label="Shipping address" />
@@ -92,8 +93,9 @@ const address = ref('')
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MAddressField } from '@m3ui-vue/m3ui-vue/map'
+import type { MapSearchResult } from '@m3ui-vue/m3ui-vue/map'
 
-const address = ref('1600 Pennsylvania Ave NW, Washington, DC')
+const address = ref<MapSearchResult | null>(null)
 </script>
 <template>
   <MAddressField v-model="address" label="Delivery address" disabled />

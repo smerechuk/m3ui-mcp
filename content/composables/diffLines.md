@@ -37,7 +37,7 @@ const lines = diffLines('hello world\nfoo', 'hello earth\nfoo\nbar')
 const stats = diffStats(lines) // { added: 2, removed: 1 }
 
 // Word-level diff of a changed line:
-const changed = lines.find(l => l.type !== 'equal')
+const changed = lines.find(l => l.op !== 'equal')
 if (changed) {
   const tokens = diffWords(changed.text ?? '', changed.text ?? '')
 }
@@ -60,7 +60,6 @@ const diff = diffLines('hello\nworld', 'hello\nVue')
 ### Word-level diff and stats
 
 ```ts
-<script setup lang="ts">
 import { diffWords, diffStats } from '@m3ui-vue/m3ui-vue'
 
 const oldText = 'The quick brown fox'
@@ -69,5 +68,4 @@ const wordDiff = diffWords(oldText, newText)
 const stats = diffStats(wordDiff)
 // { added: 2, removed: 2, unchanged: 2 }
 console.log(stats)
-</script>
 ```

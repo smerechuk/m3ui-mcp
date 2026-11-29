@@ -95,8 +95,8 @@ const sources = [
 <script setup lang="ts">
 const text = ref('')
 const users = [
-  { id: '1', name: 'Alice' },
-  { id: '2', name: 'Bob' },
+  { id: '1', label: 'Alice' },
+  { id: '2', label: 'Bob' },
 ]
 </script>
 <template>

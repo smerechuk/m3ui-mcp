@@ -48,9 +48,9 @@ Slots: `#item { item }` to replace the default row; `#empty` for the empty-state
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MNotificationCenter } from '@m3ui-vue/m3ui-vue'
-const notifications = ref<InboxNotification[]>([
-  { id: '1', title: 'Order shipped', read: false, createdAt: new Date() },
-  { id: '2', title: 'Payment received', body: 'Invoice #4821', read: true, createdAt: new Date(Date.now() - 86400000) },
+const notifications = ref<{ id: string; title: string; body?: string; time: Date; read?: boolean }[]>([
+  { id: '1', title: 'Order shipped', read: false, time: new Date() },
+  { id: '2', title: 'Payment received', body: 'Invoice #4821', read: true, time: new Date(Date.now() - 86400000) },
 ])
 </script>
 
@@ -65,14 +65,14 @@ const notifications = ref<InboxNotification[]>([
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-const notifications = ref([
-  { id: '1', title: 'New message', body: 'You have a new message', createdAt: new Date() },
+const notifications = ref<{ id: string; title: string; body?: string; time: Date; read?: boolean }[]>([
+  { id: '1', title: 'New message', body: 'You have a new message', time: new Date() },
 ])
 </script>
 <template>
   <MNotificationCenter
     v-model="notifications"
-    @dismiss="id => (notifications.value = notifications.value.filter(n => n.id !== id))"
+    @dismiss="(item: any) => (notifications = notifications.filter((n: any) => n.id !== item.id))"
   />
 </template>
 ```
@@ -85,16 +85,16 @@ const notifications = ref([
 import { ref } from 'vue'
 import { MNotificationCenter } from '@m3ui-vue/m3ui-vue'
 
-const notifications = ref([
-  { id: '1', title: 'Deploy finished', body: 'Prod deploy succeeded.', read: false, createdAt: new Date() },
-  { id: '2', title: 'Comment', body: 'Alice commented.', read: false, createdAt: new Date() },
+const notifications = ref<{ id: string; title: string; body?: string; time: Date; read?: boolean }[]>([
+  { id: '1', title: 'Deploy finished', body: 'Prod deploy succeeded.', read: false, time: new Date() },
+  { id: '2', title: 'Comment', body: 'Alice commented.', read: false, time: new Date() },
 ])
 function dismissAll() { notifications.value = [] }
 </script>
 <template>
   <MNotificationCenter
     v-model="notifications"
-    @dismiss="id => (notifications.value = notifications.value.filter(n => n.id !== id))"
+    @dismiss="(item: any) => (notifications = notifications.filter((n: any) => n.id !== item.id))"
   />
 </template>
 ```

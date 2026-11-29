@@ -46,7 +46,7 @@ Exposed: `add(type)` to append a field of the given type programmatically; `sele
 import { ref } from 'vue'
 import { MFormBuilder, MFormRenderer } from '@m3ui-vue/m3ui-vue'
 
-const schema = ref<{ fields: { key: string; label: string; type: string }[] }>({ fields: [] })
+const schema = ref<any>({ fields: [] })
 </script>
 
 <template>
@@ -79,10 +79,10 @@ function onSave(s: unknown) { console.log('Schema saved', s) }
 import { ref } from 'vue'
 import { MFormBuilder } from '@m3ui-vue/m3ui-vue'
 
-const schema = ref({
+const schema = ref<any>({
   fields: [
-    { key: 'name', label: 'Full name', type: 'text', required: true },
-    { key: 'email', label: 'Email', type: 'email', required: true },
+    { name: 'firstName', label: 'Full name', type: 'text', required: true },
+    { name: 'email', label: 'Email', type: 'email', required: true },
   ],
 })
 </script>

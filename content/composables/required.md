@@ -50,11 +50,18 @@ const matchPass = sameAs('password', 'Passwords must match')
 
 ```vue
 <!-- nuxt -->
+<script setup lang="ts">
+import { required, email, minLength, sameAs } from '@m3ui-vue/m3ui-vue'
+const emailVal = ref('')
+const passwordVal = ref('')
+const confirmVal = ref('')
+function onSubmit(values: Record<string, unknown>) { console.log(values) }
+</script>
 <template>
   <MForm @submit="onSubmit">
-    <MTextField name="email" label="Email" :rules="[required(), email()]" />
-    <MTextField name="password" label="Password" type="password" :rules="[required(), minLength(8)]" />
-    <MTextField name="confirm" label="Confirm password" type="password" :rules="[required(), sameAs('password')]" />
+    <MTextField v-model="emailVal" name="email" label="Email" :rules="[required(), email()]" />
+    <MTextField v-model="passwordVal" name="password" label="Password" type="password" :rules="[required(), minLength(8)]" />
+    <MTextField v-model="confirmVal" name="confirm" label="Confirm password" type="password" :rules="[required(), sameAs('password')]" />
     <MButton type="submit">Register</MButton>
   </MForm>
 </template>

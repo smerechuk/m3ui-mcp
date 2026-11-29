@@ -40,16 +40,19 @@ Helper functions for `MFilterBuilder`'s JSON filter model.
 
 ```ts
 import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'
+import type { FilterField } from '@m3ui-vue/m3ui-vue'
 
-const filter = createFilter([
-  createRule('status', 'equals', 'active'),
-  createRule('age', 'greaterThan', 18),
-])
+const statusField: FilterField = { key: 'status', label: 'Status', type: 'select' }
+const ageField: FilterField = { key: 'age', label: 'Age', type: 'number' }
 
+const filter = createFilter([createRule(statusField), createRule(ageField)])
+
+const rows: Record<string, unknown>[] = [{ status: 'active', age: 25 }]
+const fields = [statusField, ageField]
 const filtered = filterRows(rows, filter, fields)
 const count = countRules(filter) // 2
 
-const textOps = operatorsFor('text') // [contains, equals, startsWith, ...]
+const statusOps = operatorsFor(statusField)
 ```
 
 ### Nuxt usage — apply filter to a table
@@ -60,7 +63,7 @@ const textOps = operatorsFor('text') // [contains, equals, startsWith, ...]
 import type { FilterField, FilterGroup } from '@m3ui-vue/m3ui-vue'
 import { filterRows } from '@m3ui-vue/m3ui-vue'
 
-const fields: FilterField[] = [{ key: 'status', label: 'Status', type: 'select', options: ['open', 'closed'] }]
+const fields: FilterField[] = [{ key: 'status', label: 'Status', type: 'select', options: [{ label: 'Open', value: 'open' }, { label: 'Closed', value: 'closed' }] }]
 const filter = ref<FilterGroup | null>(null)
 const rows = [{ status: 'open' }, { status: 'closed' }]
 const result = computed(() => filterRows(rows, filter.value, fields))
@@ -74,7 +77,6 @@ const result = computed(() => filterRows(rows, filter.value, fields))
 ### Programmatic filter creation
 
 ```ts
-<script setup lang="ts">
 import { createFilter, createRule, filterRows } from '@m3ui-vue/m3ui-vue'
 import type { FilterField } from '@m3ui-vue/m3ui-vue'
 
@@ -83,11 +85,10 @@ const fields: FilterField[] = [
   { key: 'active', label: 'Active', type: 'boolean' },
 ]
 
-// Build a filter without the UI: amount > 100
-const filter = createFilter([createRule(fields[0]!, 'gt', 100)])
-const rows = [{ amount: 50, active: true }, { amount: 200, active: true }]
+// Build a filter without the UI
+const filter = createFilter([createRule(fields[0]!)])
+const rows: Record<string, unknown>[] = [{ amount: 50, active: true }, { amount: 200, active: true }]
 const result = filterRows(rows, filter, fields)
 // result = [{ amount: 200, active: true }]
 console.log(result)
-</script>
 ```

@@ -69,13 +69,13 @@ const layout = ref([
 <!-- nuxt -->
 <script setup lang="ts">
 const layout = ref([
-  { key: 'a', x: 0, y: 0, w: 6, h: 4 },
-  { key: 'b', x: 6, y: 0, w: 6, h: 4 }])
+  { id: 'a', x: 0, y: 0, w: 6, h: 4 },
+  { id: 'b', x: 6, y: 0, w: 6, h: 4 }])
 </script>
 <template>
   <MDashboardGrid v-model="layout" :columns="12">
-    <template #item="{ key }">
-      <div class="bg-surface p-4">{{ key }}</div>
+    <template #item="{ item }">
+      <div class="bg-surface p-4">{{ item.id }}</div>
     </template>
   </MDashboardGrid>
 </template>
@@ -89,12 +89,12 @@ const layout = ref([
 import { ref } from 'vue'
 import { MDashboardGrid } from '@m3ui-vue/m3ui-vue'
 
-const layout = ref([{ key: 'chart', x: 0, y: 0, w: 12, h: 6 }])
+const layout = ref([{ id: 'chart', x: 0, y: 0, w: 12, h: 6 }])
 </script>
 <template>
   <MDashboardGrid :model-value="layout" :columns="12" :editable="false">
-    <template #item="{ key }">
-      <div class="p-4">{{ key }}</div>
+    <template #item="{ item }">
+      <div class="p-4">{{ item.id }}</div>
     </template>
   </MDashboardGrid>
 </template>

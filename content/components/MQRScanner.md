@@ -81,8 +81,8 @@ function onDetect(result: { rawValue: string; format: string }) {
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-function onScan(value: string) {
-  console.log('QR code:', value)
+function onScan(result: { rawValue: string; format: string }) {
+  console.log('QR code:', result.rawValue)
 }
 </script>
 <template>
@@ -98,19 +98,19 @@ function onScan(value: string) {
 import { ref } from 'vue'
 import { MQRScanner, MButton } from '@m3ui-vue/m3ui-vue'
 
-const scanning = ref(true)
-const lastCode = ref('')
+const lastCode = ref<string | null>(null)
+const scannerRef = ref<InstanceType<typeof MQRScanner>>()
 
-function onDetect(value: string) {
-  lastCode.value = value
-  scanning.value = false
+function onDetect(result: { rawValue: string; format: string }) {
+  lastCode.value = result.rawValue
+  scannerRef.value?.stop()
 }
 </script>
 <template>
-  <MQRScanner v-model="scanning" @detect="onDetect" />
+  <MQRScanner ref="scannerRef" v-model="lastCode" @detect="onDetect" />
   <div v-if="lastCode">
     <p>Scanned: {{ lastCode }}</p>
-    <MButton @click="scanning = true">Scan again</MButton>
+    <MButton @click="() => { lastCode = null; scannerRef?.start() }">Scan again</MButton>
   </div>
 </template>
 ```

@@ -48,12 +48,12 @@ Slot `#actions { reset }` replaces the default submit/reset buttons. Exposed: `v
 ```vue
 <script setup lang="ts">
 import { MFormRenderer } from '@m3ui-vue/m3ui-vue'
-const schema: FormSchema = {
+const schema = {
   fields: [
-    { type: 'text', name: 'firstName', label: 'First name', required: true, width: 'half' },
-    { type: 'text', name: 'lastName', label: 'Last name', required: true, width: 'half' },
-    { type: 'email', name: 'email', label: 'Email', required: true },
-    { type: 'select', name: 'role', label: 'Role', options: ['admin', 'user', 'viewer'] },
+    { type: 'text' as const, name: 'firstName', label: 'First name', required: true, width: 'half' as const },
+    { type: 'text' as const, name: 'lastName', label: 'Last name', required: true, width: 'half' as const },
+    { type: 'email' as const, name: 'email', label: 'Email', required: true },
+    { type: 'select' as const, name: 'role', label: 'Role', options: [{ label: 'Admin', value: 'admin' }, { label: 'User', value: 'user' }, { label: 'Viewer', value: 'viewer' }] },
   ],
 }
 </script>
@@ -69,9 +69,9 @@ const schema: FormSchema = {
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-const schema = {
+const schema: any = {
   fields: [
-    { key: 'name', label: 'Name', type: 'text', required: true },
+    { name: 'fullName', label: 'Name', type: 'text', required: true },
   ],
 }
 const values = ref<Record<string, unknown>>({})
@@ -89,16 +89,16 @@ const values = ref<Record<string, unknown>>({})
 import { ref } from 'vue'
 import { MFormRenderer } from '@m3ui-vue/m3ui-vue'
 
-const schema = {
+const schema: any = {
   fields: [
-    { key: 'email', label: 'Email', type: 'email', required: true },
-    { key: 'message', label: 'Message', type: 'textarea' },
+    { name: 'email', label: 'Email', type: 'email', required: true },
+    { name: 'message', label: 'Message', type: 'textarea' },
   ],
 }
 const values = ref<Record<string, unknown>>({})
 </script>
 <template>
-  <MFormRenderer :schema="schema" v-model="values" :actions="[{ label: 'Submit', type: 'submit' }]" />
+  <MFormRenderer :schema="schema" v-model="values" :actions="true" />
 </template>
 ```
 

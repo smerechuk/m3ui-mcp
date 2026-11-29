@@ -62,8 +62,8 @@ import { MCameraCapture } from '@m3ui-vue/m3ui-vue'
 
 const photo = ref<string | null>(null)
 
-function onCapture(dataUrl: string) {
-  photo.value = dataUrl
+function onCapture(result: { blob: Blob; dataUrl: string; width: number; height: number }) {
+  photo.value = result.dataUrl
 }
 </script>
 
@@ -79,8 +79,8 @@ function onCapture(dataUrl: string) {
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-function onCapture(blob: Blob) {
-  const url = URL.createObjectURL(blob)
+function onCapture(result: { blob: Blob; dataUrl: string }) {
+  const url = URL.createObjectURL(result.blob)
   console.log('Photo captured:', url)
 }
 </script>
@@ -100,7 +100,7 @@ import { MCameraCapture } from '@m3ui-vue/m3ui-vue'
 const photo = ref<string | null>(null)
 </script>
 <template>
-  <MCameraCapture facing="environment" @capture="v => photo = v" />
+  <MCameraCapture facing="environment" @capture="(r: { dataUrl: string }) => (photo = r.dataUrl)" />
   <img v-if="photo" :src="photo" alt="Captured photo" />
 </template>
 ```

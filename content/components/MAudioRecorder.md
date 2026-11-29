@@ -57,7 +57,7 @@ Exposed: `start()`, `stop()`, `pause()`, `resume()`, `discard()`.
 import { ref } from 'vue'
 import { MAudioRecorder } from '@m3ui-vue/m3ui-vue'
 
-const recording = ref<{ url: string; duration: number; peaks: number[] } | null>(null)
+const recording = ref<{ blob: Blob; url: string; duration: number; mimeType: string; peaks: number[] } | null>(null)
 </script>
 
 <template>

@@ -63,6 +63,10 @@ import { ref } from 'vue'
 import { MForm, MButton, MTextField, required, email, minLength } from '@m3ui-vue/m3ui-vue'
 
 const serverErrors = ref({})
+const emailValue = ref('')
+const passwordValue = ref('')
+
+async function saveProfile(_: unknown) {}
 
 async function onSubmit(values: Record<string, unknown>) {
   try {
@@ -75,8 +79,8 @@ async function onSubmit(values: Record<string, unknown>) {
 
 <template>
   <MForm :errors="serverErrors" @submit="onSubmit">
-    <MTextField name="email" label="Email" :rules="[required(), email()]" />
-    <MTextField name="password" label="Password" type="password" :rules="[required(), minLength(8)]" />
+    <MTextField v-model="emailValue" name="email" label="Email" :rules="[required(), email()]" />
+    <MTextField v-model="passwordValue" name="password" label="Password" type="password" :rules="[required(), minLength(8)]" />
     <MButton type="submit">Save</MButton>
   </MForm>
 </template>

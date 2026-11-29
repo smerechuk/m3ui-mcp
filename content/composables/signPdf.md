@@ -30,18 +30,18 @@ Programmatic PDF signing utilities from `@m3ui-vue/m3ui-vue/pdf-sign`. Requires 
 ### Sign a PDF programmatically
 
 ```ts
-import { signPdf } from '@m3ui-vue/m3ui-vue/pdf-sign'
-import { isComplete } from '@m3ui-vue/m3ui-vue'
+import { signPdf, fieldMissing } from '@m3ui-vue/m3ui-vue/pdf-sign'
+import type { PdfSignField } from '@m3ui-vue/m3ui-vue/pdf-sign'
 
-// Sign a PDF programmatically:
 const pdfBytes = await fetch('/contract.pdf').then(r => r.arrayBuffer())
-const fields = [
-  { type: 'signature', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true, value: signatureDataUrl },
-  { type: 'date', page: 0, x: 0.5, y: 0.8, w: 0.2, h: 0.04, value: '2026-11-29' },
+const signatureDataUrl = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
+const fields: PdfSignField[] = [
+  { id: 'sig', type: 'signature', page: 1, x: 0.1, y: 0.8, width: 0.3, height: 0.08, required: true, value: signatureDataUrl },
+  { id: 'dt', type: 'date', page: 1, x: 0.5, y: 0.8, width: 0.2, height: 0.04 },
 ]
 
-if (isComplete(fields)) {
+if (!fields.some(fieldMissing)) {
   const signed = await signPdf(new Uint8Array(pdfBytes), fields)
-  // download signed PDF...
+  console.log('Signed PDF bytes:', signed.length)
 }
 ```

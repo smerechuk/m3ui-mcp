@@ -48,8 +48,16 @@ const cycleProvider = osrmRouteProvider({
 
 ```vue
 <!-- nuxt -->
+<script setup lang="ts">
+import { osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'
+const provider = osrmRouteProvider()
+const stops = ref<{ lngLat: [number, number] }[]>([
+  { lngLat: [21.01, 52.23] },
+  { lngLat: [17.03, 51.11] },
+])
+</script>
 <template>
-  <MMap>
+  <MMap :map-style="'https://demotiles.maplibre.org/style.json'">
     <MMapRoute :stops="stops" :provider="provider" />
   </MMap>
 </template>

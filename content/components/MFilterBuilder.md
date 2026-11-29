@@ -44,12 +44,12 @@ Apply the filter client-side: `filterRows(rows, filter, fields)` returns the mat
 
 ```vue
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { MFilterBuilder, filterRows } from '@m3ui-vue/m3ui-vue'
 import type { FilterGroup, FilterField } from '@m3ui-vue/m3ui-vue'
 
 const fields: FilterField[] = [
-  { key: 'status', label: 'Status', type: 'select', options: ['open', 'closed'] },
+  { key: 'status', label: 'Status', type: 'select', options: [{ label: 'Open', value: 'open' }, { label: 'Closed', value: 'closed' }] },
   { key: 'amount', label: 'Amount', type: 'number' },
   { key: 'createdAt', label: 'Created', type: 'date' },
 ]
@@ -94,10 +94,11 @@ import { MFilterBuilder, countRules } from '@m3ui-vue/m3ui-vue'
 import type { FilterField, FilterGroup } from '@m3ui-vue/m3ui-vue'
 
 const fields: FilterField[] = [
-  { key: 'status', label: 'Status', type: 'select', options: ['new', 'active', 'closed'] },
+  { key: 'status', label: 'Status', type: 'select', options: [{ label: 'New', value: 'new' }, { label: 'Active', value: 'active' }, { label: 'Closed', value: 'closed' }] },
   { key: 'amount', label: 'Amount', type: 'number' },
 ]
 const filter = ref<FilterGroup | null>(null)
+function fetchData(_f: unknown) {}
 watch(filter, (f) => fetchData(f))
 </script>
 <template>

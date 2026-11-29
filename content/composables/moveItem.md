@@ -37,14 +37,11 @@ import { compactLayout, normalizeLayout, layoutRows } from '@m3ui-vue/m3ui-vue'
 
 // Restore from localStorage and normalize:
 const saved = JSON.parse(localStorage.getItem('layout') ?? '[]')
-const layout = ref(normalizeLayout(saved, 12))
+let layout = normalizeLayout(saved, 12)
 
 // After adding a new widget:
 function addWidget(id: string) {
-  layout.value = compactLayout([
-    ...layout.value,
-    { id, x: 0, y: Infinity, w: 4, h: 3 }
-  ], 12)
+  layout = compactLayout([...layout, { id, x: 0, y: Infinity, w: 4, h: 3 }])
 }
 ```
 
@@ -54,14 +51,15 @@ function addWidget(id: string) {
 <!-- nuxt -->
 <script setup lang="ts">
 import { moveItem } from '@m3ui-vue/m3ui-vue'
+import type { DashboardItem } from '@m3ui-vue/m3ui-vue'
 
-const layout = ref([
-  { key: 'a', x: 0, y: 0, w: 6, h: 4 },
-  { key: 'b', x: 6, y: 0, w: 6, h: 4 },
+const layout = ref<DashboardItem[]>([
+  { id: 'a', x: 0, y: 0, w: 6, h: 4 },
+  { id: 'b', x: 6, y: 0, w: 6, h: 4 },
 ])
 
-function drag(key: string, dx: number, dy: number) {
-  layout.value = moveItem(layout.value, key, dx, dy)
+function drag(id: string | number, x: number, y: number) {
+  layout.value = moveItem(layout.value, id, { x, y }, 12)
 }
 </script>
 <template>
@@ -72,16 +70,15 @@ function drag(key: string, dx: number, dy: number) {
 ### Normalize and compact layout
 
 ```ts
-<script setup lang="ts">
 import { compactLayout, normalizeLayout, layoutRows } from '@m3ui-vue/m3ui-vue'
+import type { DashboardItem } from '@m3ui-vue/m3ui-vue'
 
-const raw = [
-  { key: 'a', x: 0, y: 0, w: 6, h: 4 },
-  { key: 'b', x: 7, y: 2, w: 5, h: 4 },
+const raw: DashboardItem[] = [
+  { id: 'a', x: 0, y: 0, w: 6, h: 4 },
+  { id: 'b', x: 7, y: 2, w: 5, h: 4 },
 ]
 const cols = 12
 const normalized = normalizeLayout(raw, cols)
-const compacted = compactLayout(normalized, cols)
+const compacted = compactLayout(normalized)
 console.log(layoutRows(compacted))
-</script>
 ```

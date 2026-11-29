@@ -56,7 +56,7 @@ const stops = [
 </script>
 
 <template>
-  <MMap style="height: 400px">
+  <MMap style="height: 400px" :map-style="'https://demotiles.maplibre.org/style.json'">
     <MMapRoute
       :stops="stops"
       :progress="progress"
@@ -77,13 +77,13 @@ const stops = [
 import { osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'
 
 const provider = osrmRouteProvider()
-const stops = ref([
-  { lng: 21.01, lat: 52.23 },
-  { lng: 17.03, lat: 51.11 },
+const stops = ref<{ lngLat: [number, number] }[]>([
+  { lngLat: [21.01, 52.23] },
+  { lngLat: [17.03, 51.11] },
 ])
 </script>
 <template>
-  <MMap style="height:400px">
+  <MMap style="height:400px" :map-style="'https://demotiles.maplibre.org/style.json'">
     <MMapRoute :stops="stops" :provider="provider" />
   </MMap>
 </template>
@@ -98,13 +98,13 @@ import { ref } from 'vue'
 import { MMap, MMapRoute, osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'
 
 const cycleProvider = osrmRouteProvider({ profile: 'cycling' })
-const stops = ref([
-  { lng: 21.01, lat: 52.23 },
-  { lng: 21.05, lat: 52.25 },
+const stops = ref<{ lngLat: [number, number] }[]>([
+  { lngLat: [21.01, 52.23] },
+  { lngLat: [21.05, 52.25] },
 ])
 </script>
 <template>
-  <MMap style="height:400px">
+  <MMap style="height:400px" :map-style="'https://demotiles.maplibre.org/style.json'">
     <MMapRoute :stops="stops" :provider="cycleProvider" />
   </MMap>
 </template>

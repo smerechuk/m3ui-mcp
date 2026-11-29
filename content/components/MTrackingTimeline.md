@@ -47,11 +47,11 @@ Slots: `#title { step, index }` to customize the headline; `#extra` for courier 
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MTrackingTimeline } from '@m3ui-vue/m3ui-vue'
-const steps: TrackingStep[] = [
+const steps: { label: string; icon?: string; time?: string; description?: string }[] = [
   { label: 'Picked up', icon: 'inventory_2', time: '14:00' },
   { label: 'In transit', icon: 'local_shipping', time: '14:30' },
   { label: 'Out for delivery', icon: 'two_wheeler', time: '15:15' },
-  { label: 'Delivered', icon: 'home', time: null },
+  { label: 'Delivered', icon: 'home' },
 ]
 const current = ref(2)
 const stepProgress = ref(0.6)
@@ -82,7 +82,7 @@ const steps = ref([
 ])
 </script>
 <template>
-  <MTrackingTimeline :steps="steps" />
+  <MTrackingTimeline :steps="steps" :current="2" />
 </template>
 ```
 
@@ -101,7 +101,7 @@ const steps = ref([
 ])
 </script>
 <template>
-  <MTrackingTimeline :steps="steps" />
+  <MTrackingTimeline :steps="steps" :current="2" />
 </template>
 ```
 

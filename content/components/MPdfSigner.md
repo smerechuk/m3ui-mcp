@@ -35,7 +35,7 @@ verified:
 - Fillable XFA forms: `pdf-lib` supports only AcroForm fields.
 
 ## Behavior
-`src`: `PdfSource` (URL, `Uint8Array`, or `File`/`Blob`). `fields`: `PdfSignField[]` (v-model:fields) — field definitions with `type`, `page`, `x`/`y`/`w`/`h` as fractions, `required`, and optional `signer`. `mode`: `'sign'` (default) or `'prepare'`. `signer`: string — only this signer's fields are active. `signerName`: pre-fills name fields and typed signatures. `dateFormat`: `Intl.DateTimeFormatOptions` for date fields. `types`: the field types shown in prepare mode. `workerSrc`: pdf.js worker URL.
+`src`: `PdfSource` (URL, `Uint8Array`, or `File`/`Blob`). `fields`: `PdfSignField[]` (v-model:fields) — field definitions with `id`, `type`, `page`, `x`/`y`/`width`/`height` as fractions, `required`, and optional `signer`. `mode`: `'sign'` (default) or `'prepare'`. `signer`: string — only this signer's fields are active. `signerName`: pre-fills name fields and typed signatures. `dateFormat`: `Intl.DateTimeFormatOptions` for date fields. `types`: the field types shown in prepare mode. `workerSrc`: pdf.js worker URL.
 
 Events: `finish()` — the user pressed Finish; call `save()` here. `complete()` — all required fields are filled. `update:fields(fields)`.
 
@@ -52,14 +52,19 @@ import { MPdfSigner } from '@m3ui-vue/m3ui-vue/pdf-sign'
 import type { PdfSignField } from '@m3ui-vue/m3ui-vue/pdf-sign'
 
 const fields = ref<PdfSignField[]>([
-  { type: 'signature', page: 1, x: 0.1, y: 0.8, w: 0.35, h: 0.08, required: true },
-  { type: 'date', page: 1, x: 0.5, y: 0.8, w: 0.2, h: 0.08, required: true },
+  { id: 'sig', type: 'signature', page: 1, x: 0.1, y: 0.8, width: 0.35, height: 0.08, required: true },
+  { id: 'date', type: 'date', page: 1, x: 0.5, y: 0.8, width: 0.2, height: 0.08, required: true },
 ])
 const signer = ref<InstanceType<typeof MPdfSigner>>()
 
 async function download() {
   const bytes = await signer.value?.save()
-  if (bytes) saveAs(new Blob([bytes], { type: 'application/pdf' }), 'signed.pdf')
+  if (bytes) {
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' }))
+    a.download = 'signed.pdf'
+    a.click()
+  }
 }
 </script>
 
@@ -80,9 +85,10 @@ async function download() {
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
+import type { PdfSignField } from '@m3ui-vue/m3ui-vue/pdf-sign'
 const pdfUrl = ref('/contracts/agreement.pdf')
-const fields = ref([
-  { type: 'signature', key: 'sig1', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true },
+const fields = ref<PdfSignField[]>([
+  { id: 'sig1', type: 'signature', page: 1, x: 0.1, y: 0.8, width: 0.3, height: 0.08, required: true },
 ])
 function onSign() { console.log('Signing complete') }
 </script>
@@ -98,15 +104,16 @@ function onSign() { console.log('Signing complete') }
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MPdfSigner } from '@m3ui-vue/m3ui-vue/pdf-sign'
+import type { PdfSignField } from '@m3ui-vue/m3ui-vue/pdf-sign'
 
 const pdfUrl = ref('/contracts/nda.pdf')
-const fields = ref([
-  { type: 'signature', key: 'sig', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true },
-  { type: 'date', key: 'date', page: 0, x: 0.5, y: 0.8, w: 0.2, h: 0.04 },
+const fields = ref<PdfSignField[]>([
+  { id: 'sig', type: 'signature', page: 1, x: 0.1, y: 0.8, width: 0.3, height: 0.08, required: true },
+  { id: 'date', type: 'date', page: 1, x: 0.5, y: 0.8, width: 0.2, height: 0.04 },
 ])
 
-function onComplete(signedFields: unknown[]) {
-  console.log('All fields signed', signedFields)
+function onComplete() {
+  console.log('All fields signed')
 }
 </script>
 <template>

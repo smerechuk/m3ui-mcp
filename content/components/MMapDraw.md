@@ -48,11 +48,11 @@ Events: `update:modelValue(collection)`, `select(feature | null)`, `update:mode(
 import { ref } from 'vue'
 import { MMap, MMapDraw } from '@m3ui-vue/m3ui-vue/map'
 
-const shapes = ref<{ type: string; features: unknown[] }>({ type: 'FeatureCollection', features: [] })
+const shapes = ref<{ type: 'FeatureCollection'; features: any[] }>({ type: 'FeatureCollection', features: [] })
 </script>
 
 <template>
-  <MMap style="height: 500px">
+  <MMap style="height: 500px" :map-style="'https://demotiles.maplibre.org/style.json'">
     <MMapDraw v-model="shapes" color="secondary" @select="console.log($event)" />
   </MMap>
   <pre>{{ JSON.stringify(shapes, null, 2) }}</pre>
@@ -65,10 +65,10 @@ const shapes = ref<{ type: string; features: unknown[] }>({ type: 'FeatureCollec
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-const features = ref<Record<string, unknown>[]>([])
+const features = ref<{ type: 'FeatureCollection'; features: any[] }>({ type: 'FeatureCollection', features: [] })
 </script>
 <template>
-  <MMap style="height:400px">
+  <MMap style="height:400px" :map-style="'https://demotiles.maplibre.org/style.json'">
     <MMapDraw v-model="features" />
   </MMap>
 </template>
@@ -82,11 +82,11 @@ const features = ref<Record<string, unknown>[]>([])
 import { ref } from 'vue'
 import { MMap, MMapDraw } from '@m3ui-vue/m3ui-vue/map'
 
-const polygons = ref(null)
+const polygons = ref<{ type: 'FeatureCollection'; features: any[] } | undefined>(undefined)
 </script>
 <template>
-  <MMap style="height:400px">
-    <MMapDraw v-model="polygons" :modes="['draw_polygon']" />
+  <MMap style="height:400px" :map-style="'https://demotiles.maplibre.org/style.json'">
+    <MMapDraw v-model="polygons" :modes="['polygon']" />
   </MMap>
 </template>
 ```
