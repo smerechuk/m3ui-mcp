@@ -215,7 +215,9 @@
    "m3": null,
    "since": "1.6.1",
    "ssr": "ok",
-   "peerDependencies": [],
+   "peerDependencies": [
+    "maplibre-gl"
+   ],
    "nuxt": {
     "autoImport": true,
     "name": "MAddressField"
@@ -432,20 +434,32 @@
     "summary": "`MAddressField` is an address search field for forms — no map required. It looks places up through a `MapSearchProvider` (OpenStreetMap's Nominatim by default, or any custom function) and shows results under the field to pick one. The picked place (`{ label, lngLat, bbox, type }`) is the `v-model`; editing the text afterwards clears it. Enter searches in default mode; `instant` mode searches while typing (debounced, for providers that allow it — Nominatim's public server does not). Arrow keys move through results, Enter picks, Escape closes. Available from the `/map` entry point (source: pkg:dist/api.json).",
     "usage": "### When to use\n\n- Address or location fields in any form: delivery address, branch lookup, geofence setup.\n- When you need geocoded coordinates from a typed address without showing a map.\n\n### When not to use\n\n- When the user must visually select a location on a map: combine with `MMap` + `MMapSearch`.\n- When your data is a fixed list of locations: use `MAutocomplete` with a static list.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "**`modelValue`** (`MapSearchResult | null`): the picked place, or `null`.\n\n**`provider`** (`MapSearchProvider`): search backend. Defaults to Nominatim. Use `nominatimProvider({ url, params })` or write your own `(query, signal) => Promise<MapSearchResult[]>`.\n\n**`instant`** (`boolean`, default `false`): search while typing (debounced). Do not use with Nominatim's public server (rate-limited).\n\n**`debounce`** (`number`, default `400`): debounce delay for `instant` mode, in ms.\n\n**`minLength`** (`number`, default `3`): minimum characters before searching.\n\nSupports `MForm` integration via `name`, `rules`, `validateOn`, `validateDebounce`, `required`.\n\nExposed: `search()`, `clear()`, `focus()`, `validate()`, `resetValidation()`.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MAddressField, type MapSearchResult } from '@m3ui-vue/m3ui-vue/map'\n\nconst address = ref<MapSearchResult | null>(null)\n</script>\n\n<template>\n  <MAddressField\n    v-model=\"address\"\n    label=\"Delivery address\"\n    variant=\"outlined\"\n  />\n  <p v-if=\"address\">\n    {{ address.label }} — {{ address.lngLat }}\n  </p>\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MAddressField, type MapSearchResult } from '@m3ui-vue/m3ui-vue/map'\n\nconst address = ref<MapSearchResult | null>(null)\n</script>\n\n<template>\n  <MAddressField\n    v-model=\"address\"\n    label=\"Delivery address\"\n    variant=\"outlined\"\n  />\n  <p v-if=\"address\">\n    {{ address.label }} — {{ address.lngLat }}\n  </p>\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst address = ref('')\n</script>\n<template>\n  <MAddressField v-model=\"address\" label=\"Shipping address\" />\n</template>\n```\n\n\n### Pre-filled and disabled\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MAddressField } from '@m3ui-vue/m3ui-vue/map'\n\nconst address = ref('1600 Pennsylvania Ave NW, Washington, DC')\n</script>\n<template>\n  <MAddressField v-model=\"address\" label=\"Delivery address\" disabled />\n</template>\n```",
+    "pitfalls": "- Import from `@m3ui-vue/m3ui-vue/map`, not from the main entry point.\n- Nominatim's public server enforces a 1 request/second rate limit and forbids `instant` mode. For production use, self-host or use a paid provider (Photon, Maptiler, Geoapify).\n- `lngLat` is `[longitude, latitude]` — longitude first, matching GeoJSON convention and MapLibre's API.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
      "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MAddressField, type MapSearchResult } from '@m3ui-vue/m3ui-vue/map'\n\nconst address = ref<MapSearchResult | null>(null)\n</script>\n\n<template>\n  <MAddressField\n    v-model=\"address\"\n    label=\"Delivery address\"\n    variant=\"outlined\"\n  />\n  <p v-if=\"address\">\n    {{ address.label }} — {{ address.lngLat }}\n  </p>\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst address = ref('')\n</script>\n<template>\n  <MAddressField v-model=\"address\" label=\"Shipping address\" />\n</template>"
+    },
+    {
+     "title": "Pre-filled and disabled",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MAddressField } from '@m3ui-vue/m3ui-vue/map'\n\nconst address = ref('1600 Pennsylvania Ave NW, Washington, DC')\n</script>\n<template>\n  <MAddressField v-model=\"address\" label=\"Delivery address\" disabled />\n</template>"
     }
    ],
    "demo": null,
@@ -458,7 +472,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -1990,7 +2004,7 @@
    "description": "Records a voice note with the microphone: a record button, a live waveform and timer while recording (pause, resume, stop, discard), then the recording to play back (play / pause over its own waveform) and use or discard. The recording comes out as a `Blob` with its duration and waveform peaks (`record`, `v-model`), in the format the browser records (WebM/Opus in Chrome and Firefox, MP4/AAC in Safari). `maxDuration` stops it by itself. The microphone is only on while recording. A denied permission or a missing microphone says so. Needs a secure page (https or localhost).",
    "m3": null,
    "since": "1.6.1",
-   "ssr": "no",
+   "ssr": "client-only",
    "peerDependencies": [],
    "nuxt": {
     "autoImport": true,
@@ -2118,22 +2132,34 @@
    },
    "sections": {
     "summary": "`MAudioRecorder` records voice notes with the microphone: a record button, a live animated waveform and timer while recording (pause, resume, stop, discard), then playback over its own waveform (play / pause). The recording comes out as `{ blob, url, duration, mimeType, peaks }` via the `record` event and `v-model`. Records in WebM/Opus (Chrome/Firefox) or MP4/AAC (Safari). The microphone is on only while recording. Needs a secure page (https or localhost) (source: pkg:dist/api.json).",
-    "usage": "### When to use\n\n- Voice notes, audio messages, or voice memos in messaging or note-taking apps.\n- Recording audio for forms (voice feedback, dictation input).\n\n### When not to use\n\n- Full audio editing: a specialised library is needed.\n- When a simple file upload is enough: use `MFileUpload` with `accept=\"audio/*\"`.",
+    "usage": "### When to use\n\n- Voice notes, audio messages, or voice memos in messaging or note-taking apps.\n- Recording audio for forms (voice feedback, dictation input).\n\n### When not to use\n\n- Full audio editing: a specialised library is needed.\n- When a simple file upload is enough: use `MFileUpload` with an audio MIME filter.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "**`modelValue`** (`AudioRecording | null`): the used recording, or `null` after Discard.\n\n**`maxDuration`** (`number`, default `0`): stop recording automatically after this many seconds. `0` means no limit.\n\n**`instant`** (`boolean`, default `false`): skip the review step — a stopped recording is used immediately.\n\n**`bars`** (`number`, default `40`): number of bars in the waveform display.\n\n**`mimeType`** (`string`): request a specific MIME type when the browser supports it.\n\n**Events**: `record({ blob, url, duration, mimeType, peaks })` when the recording is used; `error('denied' | 'unavailable' | 'unsupported' | 'failed')` when the microphone fails.\n\nExposed: `start()`, `stop()`, `pause()`, `resume()`, `discard()`.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MAudioRecorder, type AudioRecording } from '@m3ui-vue/m3ui-vue'\n\nconst recording = ref<AudioRecording | null>(null)\n</script>\n\n<template>\n  <MAudioRecorder v-model=\"recording\" :maxDuration=\"120\" />\n  <p v-if=\"recording\">Duration: {{ recording.duration.toFixed(1) }}s</p>\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MAudioRecorder } from '@m3ui-vue/m3ui-vue'\n\nconst recording = ref<{ url: string; duration: number; peaks: number[] } | null>(null)\n</script>\n\n<template>\n  <MAudioRecorder v-model=\"recording\" :max-duration=\"120\" />\n  <p v-if=\"recording\">Duration: {{ recording.duration.toFixed(1) }}s</p>\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nfunction onStop(r: { url: string; duration: number }) {\n  console.log('Recording ready:', r.url)\n}\n</script>\n<template>\n  <MAudioRecorder @record=\"onStop\" />\n</template>\n```\n\n\n### With max duration limit\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MAudioRecorder } from '@m3ui-vue/m3ui-vue'\n\nconst result = ref<{ url: string; duration: number } | null>(null)\n\nfunction onRecord(r: { url: string; duration: number }) {\n  result.value = r\n}\n</script>\n<template>\n  <MAudioRecorder :max-duration=\"30\" @record=\"onRecord\" />\n  <p v-if=\"result\">Duration: {{ result.duration.toFixed(1) }}s</p>\n</template>\n```",
+    "pitfalls": "- Requires a secure context (https or localhost). On plain http the microphone permission cannot be requested.\n- The component handles the denied/unavailable permission state with a user-visible message; handle the `error` event for custom error UI.\n- The `peaks` array in the recording output can be passed directly to `MAudioPlayer`-compatible waveform displays.\n- Not SSR-compatible: render it only client-side (`<ClientOnly>` in Nuxt).",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
-     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MAudioRecorder, type AudioRecording } from '@m3ui-vue/m3ui-vue'\n\nconst recording = ref<AudioRecording | null>(null)\n</script>\n\n<template>\n  <MAudioRecorder v-model=\"recording\" :maxDuration=\"120\" />\n  <p v-if=\"recording\">Duration: {{ recording.duration.toFixed(1) }}s</p>\n</template>"
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MAudioRecorder } from '@m3ui-vue/m3ui-vue'\n\nconst recording = ref<{ url: string; duration: number; peaks: number[] } | null>(null)\n</script>\n\n<template>\n  <MAudioRecorder v-model=\"recording\" :max-duration=\"120\" />\n  <p v-if=\"recording\">Duration: {{ recording.duration.toFixed(1) }}s</p>\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nfunction onStop(r: { url: string; duration: number }) {\n  console.log('Recording ready:', r.url)\n}\n</script>\n<template>\n  <MAudioRecorder @record=\"onStop\" />\n</template>"
+    },
+    {
+     "title": "With max duration limit",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MAudioRecorder } from '@m3ui-vue/m3ui-vue'\n\nconst result = ref<{ url: string; duration: number } | null>(null)\n\nfunction onRecord(r: { url: string; duration: number }) {\n  result.value = r\n}\n</script>\n<template>\n  <MAudioRecorder :max-duration=\"30\" @record=\"onRecord\" />\n  <p v-if=\"result\">Duration: {{ result.duration.toFixed(1) }}s</p>\n</template>"
     }
    ],
    "demo": null,
@@ -2146,7 +2172,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -6104,7 +6130,7 @@
    "description": "Takes a photo with the device's camera: a live preview, a shutter button, switching between the front and back cameras, and Retake / Use photo once taken. The photo comes out as a `Blob` and a data URL (`capture`), and as the v-model (the data URL). The camera starts on a button press (or `autostart`), and stops once the photo is used and when unmounted. A denied permission or a missing camera says so, with a button to try again. Needs a secure page (https or localhost).",
    "m3": null,
    "since": "1.6.1",
-   "ssr": "no",
+   "ssr": "client-only",
    "peerDependencies": [],
    "nuxt": {
     "autoImport": true,
@@ -6235,22 +6261,34 @@
    },
    "sections": {
     "summary": "`MCameraCapture` takes a photo with the device's camera: a live preview, a shutter button, front/back camera switch, and Retake / Use photo once taken. The photo comes out as a `Blob` and a data URL via the `capture` event and `v-model` (the data URL). The camera starts on a button press or with `autostart`, stops when the photo is used, and when unmounted. Handles denied/unavailable camera with a retry button. Needs https or localhost (source: pkg:dist/api.json).",
-    "usage": "### When to use\n\n- KYC or document capture flows (ID, receipt photo).\n- Profile picture upload with an in-app camera.\n- Inspection or inventory apps where a quick photo is needed.\n\n### When not to use\n\n- Barcode or QR code scanning: use `MQRScanner`.\n- Letting the user pick an existing photo from their library: use `MFileUpload` with `accept=\"image/*\"`.",
+    "usage": "### When to use\n\n- KYC or document capture flows (ID, receipt photo).\n- Profile picture upload with an in-app camera.\n- Inspection or inventory apps where a quick photo is needed.\n\n### When not to use\n\n- Barcode or QR code scanning: use `MQRScanner`.\n- Letting the user pick an existing photo from their library: use `MFileUpload` with an image MIME filter.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "**`modelValue`** (`string | null`): the photo as a data URL, or `null` after Retake.\n\n**`facing`** (`'environment' | 'user'`, default `'environment'`): start with the back (`environment`) or front (`user`) camera.\n\n**`autostart`** (`boolean`, default `false`): start the camera on mount instead of on a button press.\n\n**`type`** (`'image/jpeg' | 'image/png' | 'image/webp'`, default `'image/jpeg'`): output format.\n\n**`quality`** (`number`, default `0.9`): JPEG/WebP quality, 0–1.\n\n**`resolution`** (`number`, default `1920`): ideal resolution for the longer side.\n\n**Events**: `capture({ blob, dataUrl, width, height })` when the photo is used; `error('denied' | 'unavailable' | 'unsupported' | 'failed')` on failure.\n\nExposed: `start()`, `stop()`, `capture()`.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCameraCapture, type CameraPhoto } from '@m3ui-vue/m3ui-vue'\n\nconst photo = ref<string | null>(null)\n\nfunction onCapture(p: CameraPhoto) {\n  // p.blob is ready to upload\n}\n</script>\n\n<template>\n  <MCameraCapture v-model=\"photo\" facing=\"environment\" @capture=\"onCapture\" />\n  <img v-if=\"photo\" :src=\"photo\" alt=\"Captured photo\" />\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCameraCapture } from '@m3ui-vue/m3ui-vue'\n\nconst photo = ref<string | null>(null)\n\nfunction onCapture(dataUrl: string) {\n  photo.value = dataUrl\n}\n</script>\n\n<template>\n  <MCameraCapture v-model=\"photo\" facing=\"environment\" @capture=\"onCapture\" />\n  <img v-if=\"photo\" :src=\"photo\" alt=\"Captured photo\" />\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nfunction onCapture(blob: Blob) {\n  const url = URL.createObjectURL(blob)\n  console.log('Photo captured:', url)\n}\n</script>\n<template>\n  <MCameraCapture @capture=\"onCapture\" />\n</template>\n```\n\n\n### Rear camera\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCameraCapture } from '@m3ui-vue/m3ui-vue'\n\nconst photo = ref<string | null>(null)\n</script>\n<template>\n  <MCameraCapture facing=\"environment\" @capture=\"v => photo = v\" />\n  <img v-if=\"photo\" :src=\"photo\" alt=\"Captured photo\" />\n</template>\n```",
+    "pitfalls": "- Requires a secure context (https or localhost).\n- Not SSR-compatible: use `<ClientOnly>` in Nuxt.\n- The camera is stopped automatically on unmount — no need to clean up manually.\n- For mobile warehouse or logistics apps, combine with `MQRScanner` for barcode reading or `MCameraCapture` for label photos.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
-     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCameraCapture, type CameraPhoto } from '@m3ui-vue/m3ui-vue'\n\nconst photo = ref<string | null>(null)\n\nfunction onCapture(p: CameraPhoto) {\n  // p.blob is ready to upload\n}\n</script>\n\n<template>\n  <MCameraCapture v-model=\"photo\" facing=\"environment\" @capture=\"onCapture\" />\n  <img v-if=\"photo\" :src=\"photo\" alt=\"Captured photo\" />\n</template>"
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCameraCapture } from '@m3ui-vue/m3ui-vue'\n\nconst photo = ref<string | null>(null)\n\nfunction onCapture(dataUrl: string) {\n  photo.value = dataUrl\n}\n</script>\n\n<template>\n  <MCameraCapture v-model=\"photo\" facing=\"environment\" @capture=\"onCapture\" />\n  <img v-if=\"photo\" :src=\"photo\" alt=\"Captured photo\" />\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nfunction onCapture(blob: Blob) {\n  const url = URL.createObjectURL(blob)\n  console.log('Photo captured:', url)\n}\n</script>\n<template>\n  <MCameraCapture @capture=\"onCapture\" />\n</template>"
+    },
+    {
+     "title": "Rear camera",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCameraCapture } from '@m3ui-vue/m3ui-vue'\n\nconst photo = ref<string | null>(null)\n</script>\n<template>\n  <MCameraCapture facing=\"environment\" @capture=\"v => photo = v\" />\n  <img v-if=\"photo\" :src=\"photo\" alt=\"Captured photo\" />\n</template>"
     }
    ],
    "demo": null,
@@ -6263,7 +6301,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -9000,20 +9038,32 @@
     "summary": "`MCollapse` shows and hides its content with a smooth height animation (grid-rows 0fr → 1fr, M3's emphasized easing curve). While closed the content is `inert`: no Tab stop, invisible to screen readers. `MExpansionPanel` uses it internally; reach for it in your own \"show more\" or accordion patterns (source: pkg:dist/api.json).",
     "usage": "### When to use\n\n- Animate revealing more content below a trigger (a \"Show details\" button, a custom accordion).\n- Anywhere you need `v-if`-style visibility with a smooth height transition instead of an abrupt appear/disappear.\n\n### When not to use\n\n- Full-featured collapsible sections with a header row: use `MExpansionPanel`.\n- Side drawers or modals: use `MNavigationDrawer` or `MDialog`.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "**`open`** (required `boolean`): whether the content is visible. Animate to this value.\n\n**`unmountOnClose`** (`boolean`, default `false`): when `true`, the content is removed from the DOM once closed and re-mounted on open. Useful for heavy content or when you want to reset its state; the content keeps its state otherwise.\n\n**`duration`** (`number`, default `300`): the animation length in ms. With `prefers-reduced-motion` the transition is instant regardless.\n\n**Events**: `after-open` fires when the open animation finishes; `after-close` fires when the close animation finishes (and the content is unmounted, when `unmountOnClose` is `true`).",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCollapse } from '@m3ui-vue/m3ui-vue'\n\nconst open = ref(false)\n</script>\n\n<template>\n  <button @click=\"open = !open\">{{ open ? 'Hide' : 'Show' }} details</button>\n  <MCollapse :open=\"open\">\n    <div class=\"p-4\">\n      Additional content that animates in and out.\n    </div>\n  </MCollapse>\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCollapse } from '@m3ui-vue/m3ui-vue'\n\nconst open = ref(false)\n</script>\n\n<template>\n  <button @click=\"open = !open\">{{ open ? 'Hide' : 'Show' }} details</button>\n  <MCollapse :open=\"open\">\n    <div class=\"p-4\">\n      Additional content that animates in and out.\n    </div>\n  </MCollapse>\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst open = ref(false)\n</script>\n<template>\n  <MButton @click=\"open = !open\">{{ open ? 'Hide' : 'Show' }} details</MButton>\n  <MCollapse :open=\"open\">\n    <div class=\"p-4\">Hidden content revealed with animation.</div>\n  </MCollapse>\n</template>\n```\n\n\n### Unmount on close to reset state\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCollapse, MButton } from '@m3ui-vue/m3ui-vue'\n\nconst open = ref(false)\n</script>\n<template>\n  <MButton @click=\"open = !open\">Toggle</MButton>\n  <MCollapse :open=\"open\" :unmount-on-close=\"true\">\n    <input placeholder=\"State resets when closed\" class=\"border p-2\" />\n  </MCollapse>\n</template>\n```",
+    "pitfalls": "- Keyboard focus is trapped outside the collapsed content (it is `inert`), so Tab never lands inside a closed collapse. This is correct accessibility behaviour.\n- `MExpansionPanel` wraps `MCollapse`; prefer `MExpansionPanel` when a header row is needed.\n- Use `after-close` to know when the animation has ended and it is safe to unmount parent state.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
      "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCollapse } from '@m3ui-vue/m3ui-vue'\n\nconst open = ref(false)\n</script>\n\n<template>\n  <button @click=\"open = !open\">{{ open ? 'Hide' : 'Show' }} details</button>\n  <MCollapse :open=\"open\">\n    <div class=\"p-4\">\n      Additional content that animates in and out.\n    </div>\n  </MCollapse>\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst open = ref(false)\n</script>\n<template>\n  <MButton @click=\"open = !open\">{{ open ? 'Hide' : 'Show' }} details</MButton>\n  <MCollapse :open=\"open\">\n    <div class=\"p-4\">Hidden content revealed with animation.</div>\n  </MCollapse>\n</template>"
+    },
+    {
+     "title": "Unmount on close to reset state",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCollapse, MButton } from '@m3ui-vue/m3ui-vue'\n\nconst open = ref(false)\n</script>\n<template>\n  <MButton @click=\"open = !open\">Toggle</MButton>\n  <MCollapse :open=\"open\" :unmount-on-close=\"true\">\n    <input placeholder=\"State resets when closed\" class=\"border p-2\" />\n  </MCollapse>\n</template>"
     }
    ],
    "demo": null,
@@ -9026,7 +9076,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -11066,7 +11116,7 @@
     "select",
     "picker",
     "flag",
-    "ISO",
+    "iso",
     "alpha-2",
     "international",
     "kraj",
@@ -11237,20 +11287,32 @@
     "summary": "`MCountrySelect` is a searchable country picker: every ISO 3166-1 country, named in the app's language using the browser's `Intl.DisplayNames`, with its flag emoji. The `v-model` is the ISO alpha-2 code (`'PL'`, `'DE'`, `'US'`). Built on `MAutocomplete`, sharing its look and keyboard behaviour. The same country list as `MPhoneInput` (source: pkg:dist/api.json).",
     "usage": "### When to use\n\n- Address or profile forms where the user picks their country.\n- Any international form field requiring a standardised country code.\n\n### When not to use\n\n- Phone number input with auto-country-detection: use `MPhoneInput` (it embeds its own country selector).\n- Simple 2–5 country choice: use `MSelect` or `MRadioGroup` for clarity.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "**`modelValue`** (`string | null`): the ISO alpha-2 code of the selected country, or `null`.\n\n**`only`** (`string[]`): restrict the list to only these codes, in this order.\n\n**`preferred`** (`string[]`): pin these countries above the rest (e.g. most common for your user base).\n\n**`flags`** (`boolean`, default `true`): show the flag emoji. On Windows the flag shows as the two-letter code — still readable.\n\n**`mode`** (`'docked' | 'modal'`, default `'docked'`): dropdown or a full dialog (useful on small screens).\n\n**`clearable`** (`boolean`): show a clear button.\n\nSupports `MForm` integration via `name`, `rules`, `validateOn`, `validateDebounce`, `required`.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCountrySelect } from '@m3ui-vue/m3ui-vue'\n\nconst country = ref<string | null>(null)\n</script>\n\n<template>\n  <MCountrySelect\n    v-model=\"country\"\n    label=\"Country\"\n    :preferred=\"['PL', 'DE', 'GB', 'US']\"\n    variant=\"outlined\"\n  />\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCountrySelect } from '@m3ui-vue/m3ui-vue'\n\nconst country = ref<string | null>(null)\n</script>\n\n<template>\n  <MCountrySelect\n    v-model=\"country\"\n    label=\"Country\"\n    :preferred=\"['PL', 'DE', 'GB', 'US']\"\n    variant=\"outlined\"\n  />\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst country = ref('PL')\n</script>\n<template>\n  <MCountrySelect v-model=\"country\" label=\"Country\" />\n</template>\n```\n\n\n### Required field in a form\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCountrySelect, MForm, MButton, required } from '@m3ui-vue/m3ui-vue'\n\nconst country = ref('')\n</script>\n<template>\n  <MForm @submit=\"console.log(country)\">\n    <MCountrySelect v-model=\"country\" name=\"country\" label=\"Country\" :rules=\"[required()]\" />\n    <MButton type=\"submit\">Submit</MButton>\n  </MForm>\n</template>\n```",
+    "pitfalls": "- Country names are localised via `Intl.DisplayNames` using the app's current locale — no static translation table needed.\n- The flag emoji renders as the two-letter code on Windows; this is a browser/OS limitation, not a component bug.\n- Pairs naturally with `MTimezoneSelect` and `MPhoneInput` in international registration forms.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
      "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCountrySelect } from '@m3ui-vue/m3ui-vue'\n\nconst country = ref<string | null>(null)\n</script>\n\n<template>\n  <MCountrySelect\n    v-model=\"country\"\n    label=\"Country\"\n    :preferred=\"['PL', 'DE', 'GB', 'US']\"\n    variant=\"outlined\"\n  />\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst country = ref('PL')\n</script>\n<template>\n  <MCountrySelect v-model=\"country\" label=\"Country\" />\n</template>"
+    },
+    {
+     "title": "Required field in a form",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCountrySelect, MForm, MButton, required } from '@m3ui-vue/m3ui-vue'\n\nconst country = ref('')\n</script>\n<template>\n  <MForm @submit=\"console.log(country)\">\n    <MCountrySelect v-model=\"country\" name=\"country\" label=\"Country\" :rules=\"[required()]\" />\n    <MButton type=\"submit\">Submit</MButton>\n  </MForm>\n</template>"
     }
    ],
    "demo": null,
@@ -11263,7 +11325,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -11764,20 +11826,32 @@
     "summary": "`MCronField` is a cron expression editor for scheduling forms: common schedule presets as chips (every N minutes, hourly, daily, weekly, monthly) with their controls, plus a raw text field for anything else. A human-readable sentence describes what the expression means (\"At 09:00, Monday to Friday\") and the next scheduled runs are listed. Only valid expressions reach `v-model` (source: pkg:dist/api.json).\n\nCovered helpers (importable alongside): `parseCron`, `isValidCron`, `describeCron(expr, locale)`, `nextCronRuns(expr, n)`.",
     "usage": "### When to use\n\n- Job scheduling forms (CI pipelines, notifications, data exports) where users set a recurring schedule.\n- Settings pages where the user picks how often something runs.\n\n### When not to use\n\n- Simple \"every N hours\" preference: a `MSelect` or `MSlider` is less intimidating.\n- When you display cron but don't let the user edit it: use `describeCron` only.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "**`modelValue`** (required `string`): the cron expression (`'0 9 * * 1-5'`) or a macro (`'@daily'`). Only valid expressions are emitted.\n\n**`builder`** (`boolean`, default `true`): show the preset schedule chips and controls. Set to `false` for a text-only field.\n\n**`nextRuns`** (`number`, default `3`): how many upcoming run times to list under the field. `0` hides the list.\n\n**`label`** (`string`): field label. Defaults to the locale's \"Cron expression\".\n\nSupports `MForm` integration via `name`, `rules`, `validateOn`, `validateDebounce`, `required`.\n\nExposed: `validate()`, `resetValidation()`.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCronField } from '@m3ui-vue/m3ui-vue'\n\nconst schedule = ref('0 9 * * 1-5')\n</script>\n\n<template>\n  <MCronField v-model=\"schedule\" label=\"Run schedule\" :nextRuns=\"5\" />\n  <p>Expression: {{ schedule }}</p>\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCronField } from '@m3ui-vue/m3ui-vue'\n\nconst schedule = ref('0 9 * * 1-5')\n</script>\n\n<template>\n  <MCronField v-model=\"schedule\" label=\"Run schedule\" :nextRuns=\"5\" />\n  <p>Expression: {{ schedule }}</p>\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst cron = ref('0 9 * * 1-5')\n</script>\n<template>\n  <MCronField v-model=\"cron\" label=\"Schedule\" />\n  <p>Expression: {{ cron }}</p>\n</template>\n```\n\n\n### With validation in a form\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCronField, MForm, MButton, required } from '@m3ui-vue/m3ui-vue'\n\nconst cron = ref('')\n</script>\n<template>\n  <MForm @submit=\"console.log(cron)\">\n    <MCronField v-model=\"cron\" name=\"schedule\" label=\"Run schedule\" :rules=\"[required()]\" />\n    <MButton type=\"submit\">Save</MButton>\n  </MForm>\n</template>\n```",
+    "pitfalls": "- Use `parseCron`, `isValidCron`, `describeCron` and `nextCronRuns` on the server or for display-only use cases (they are pure functions, no component needed).\n- The human-readable description is in the app's current locale (uses `useLocale()`).\n- Supports the standard 5-field cron and common macros (`'\\1'`, `'\\1'`, `'\\1'`, `'\\1'`, `'\\1'`).",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
      "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCronField } from '@m3ui-vue/m3ui-vue'\n\nconst schedule = ref('0 9 * * 1-5')\n</script>\n\n<template>\n  <MCronField v-model=\"schedule\" label=\"Run schedule\" :nextRuns=\"5\" />\n  <p>Expression: {{ schedule }}</p>\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst cron = ref('0 9 * * 1-5')\n</script>\n<template>\n  <MCronField v-model=\"cron\" label=\"Schedule\" />\n  <p>Expression: {{ cron }}</p>\n</template>"
+    },
+    {
+     "title": "With validation in a form",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MCronField, MForm, MButton, required } from '@m3ui-vue/m3ui-vue'\n\nconst cron = ref('')\n</script>\n<template>\n  <MForm @submit=\"console.log(cron)\">\n    <MCronField v-model=\"cron\" name=\"schedule\" label=\"Run schedule\" :rules=\"[required()]\" />\n    <MButton type=\"submit\">Save</MButton>\n  </MForm>\n</template>"
     }
    ],
    "demo": null,
@@ -11790,7 +11864,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -11809,7 +11883,6 @@
     "name": "MDashboardGrid"
    },
    "related": [
-    "MDashboardStatCard",
     "MStack",
     "MSplitter"
    ],
@@ -11922,20 +11995,32 @@
     "summary": "`MDashboardGrid` is a drag-to-rearrange widget grid. Drag a widget to move it (others make room, everything floats up to fill gaps); drag its corner handle to resize it — all animated with springs. Touch: a long press picks up a widget so the page keeps scrolling normally. Keyboard: Space to pick up/drop, arrows to move, Shift+arrows to resize, Escape to cancel; accessible to screen readers. The layout (`{ id, x, y, w, h }` in grid cells) is the `v-model`. Below `breakpoint` (the grid's own width), widgets stack in a single column. Layout helpers `moveItem`, `compactLayout`, `normalizeLayout`, `layoutRows`, and `clampItem` are exported for programmatic manipulation.",
     "usage": "### When to use\n\n- Personalizable dashboards where users rearrange KPI cards, charts, or task panels.\n- Admin views where widget visibility and position should persist per-user.\n\n### When not to use\n\n- Fixed non-editable grids: use CSS Grid directly.\n- Large content canvases (diagrams, whiteboards): use `MSplitter` or a dedicated canvas library.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "`modelValue` (required): `DashboardItem[]` — each item is `{ id, x, y, w, h, minW?, minH?, maxW?, maxH?, static?, label? }`. Emits `update:modelValue` on every move or resize. `columns` (default 12) and `rowHeight` (96 px) define the grid. `gap` controls gutter px. `editable` (default true) allows dragging; `resizable` (default true) shows the resize handle. `breakpoint` (px, default 600): below this the grid uses a single-column stacked view. `handle` (CSS selector): restricts drag start to an element inside the widget (e.g. a title bar).\n\nSlot `#item { item, dragging, resizing }` fills each widget's content.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDashboardGrid } from '@m3ui-vue/m3ui-vue'\n\nconst layout = ref([\n  { id: 'kpi', x: 0, y: 0, w: 4, h: 2 },\n  { id: 'chart', x: 4, y: 0, w: 8, h: 4 },\n  { id: 'table', x: 0, y: 2, w: 4, h: 2 },\n])\n</script>\n\n<template>\n  <MDashboardGrid v-model=\"layout\" :row-height=\"80\">\n    <template #item=\"{ item }\">\n      <div class=\"h-full rounded-xl bg-surface-container p-4\">{{ item.id }}</div>\n    </template>\n  </MDashboardGrid>\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDashboardGrid } from '@m3ui-vue/m3ui-vue'\n\nconst layout = ref([\n  { id: 'kpi', x: 0, y: 0, w: 4, h: 2 },\n  { id: 'chart', x: 4, y: 0, w: 8, h: 4 },\n  { id: 'table', x: 0, y: 2, w: 4, h: 2 }])\n</script>\n\n<template>\n  <MDashboardGrid v-model=\"layout\" :row-height=\"80\">\n    <template #item=\"{ item }\">\n      <div class=\"h-full rounded-xl bg-surface-container p-4\">{{ item.id }}</div>\n    </template>\n  </MDashboardGrid>\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst layout = ref([\n  { key: 'a', x: 0, y: 0, w: 6, h: 4 },\n  { key: 'b', x: 6, y: 0, w: 6, h: 4 }])\n</script>\n<template>\n  <MDashboardGrid v-model=\"layout\" :columns=\"12\">\n    <template #item=\"{ key }\">\n      <div class=\"bg-surface p-4\">{{ key }}</div>\n    </template>\n  </MDashboardGrid>\n</template>\n```\n\n\n### Fixed read-only layout\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDashboardGrid } from '@m3ui-vue/m3ui-vue'\n\nconst layout = ref([{ key: 'chart', x: 0, y: 0, w: 12, h: 6 }])\n</script>\n<template>\n  <MDashboardGrid :model-value=\"layout\" :columns=\"12\" :editable=\"false\">\n    <template #item=\"{ key }\">\n      <div class=\"p-4\">{{ key }}</div>\n    </template>\n  </MDashboardGrid>\n</template>\n```",
+    "pitfalls": "- Persist the layout (localStorage, user settings API) by watching the `v-model` and saving on change.\n- `static: true` on an item makes it immovable and unresizable.\n- `handle` is useful when widget content itself is draggable (e.g. a chart pan), limiting grid drag to a dedicated grab bar.\n- The exported `compactLayout(items, columns)` floats all items up to fill gaps without overlaps — useful when removing a widget.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
-     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDashboardGrid } from '@m3ui-vue/m3ui-vue'\n\nconst layout = ref([\n  { id: 'kpi', x: 0, y: 0, w: 4, h: 2 },\n  { id: 'chart', x: 4, y: 0, w: 8, h: 4 },\n  { id: 'table', x: 0, y: 2, w: 4, h: 2 },\n])\n</script>\n\n<template>\n  <MDashboardGrid v-model=\"layout\" :row-height=\"80\">\n    <template #item=\"{ item }\">\n      <div class=\"h-full rounded-xl bg-surface-container p-4\">{{ item.id }}</div>\n    </template>\n  </MDashboardGrid>\n</template>"
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDashboardGrid } from '@m3ui-vue/m3ui-vue'\n\nconst layout = ref([\n  { id: 'kpi', x: 0, y: 0, w: 4, h: 2 },\n  { id: 'chart', x: 4, y: 0, w: 8, h: 4 },\n  { id: 'table', x: 0, y: 2, w: 4, h: 2 }])\n</script>\n\n<template>\n  <MDashboardGrid v-model=\"layout\" :row-height=\"80\">\n    <template #item=\"{ item }\">\n      <div class=\"h-full rounded-xl bg-surface-container p-4\">{{ item.id }}</div>\n    </template>\n  </MDashboardGrid>\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst layout = ref([\n  { key: 'a', x: 0, y: 0, w: 6, h: 4 },\n  { key: 'b', x: 6, y: 0, w: 6, h: 4 }])\n</script>\n<template>\n  <MDashboardGrid v-model=\"layout\" :columns=\"12\">\n    <template #item=\"{ key }\">\n      <div class=\"bg-surface p-4\">{{ key }}</div>\n    </template>\n  </MDashboardGrid>\n</template>"
+    },
+    {
+     "title": "Fixed read-only layout",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDashboardGrid } from '@m3ui-vue/m3ui-vue'\n\nconst layout = ref([{ key: 'chart', x: 0, y: 0, w: 12, h: 6 }])\n</script>\n<template>\n  <MDashboardGrid :model-value=\"layout\" :columns=\"12\" :editable=\"false\">\n    <template #item=\"{ key }\">\n      <div class=\"p-4\">{{ key }}</div>\n    </template>\n  </MDashboardGrid>\n</template>"
     }
    ],
    "demo": null,
@@ -11948,7 +12033,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -14027,20 +14112,32 @@
     "summary": "`MDiffViewer` shows what changed between two texts: side by side or unified, with changed words highlighted inside changed lines, line numbers, added/removed counts, and long unchanged stretches folded behind \"Show N unchanged lines\". No dependencies — uses its own Myers line and word diff algorithm. Below `breakpoint` (its own width) the split view switches to unified (source: pkg:dist/api.json).\n\nCovered helpers: `diffLines(a, b)`, `diffWords(a, b)`, `diffStats(a, b)` — importable standalone for server-side use.",
     "usage": "### When to use\n\n- Code review or PR diff displays.\n- Showing configuration or document changes in an audit log.\n- Before/after comparison of any text content.\n\n### When not to use\n\n- Interactive editing with tracked changes: use `MRichTextEditor`.\n- Large binary files or image diffs: not supported.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "**`original`** (required `string`): the text before the change.\n\n**`modified`** (required `string`): the text after the change.\n\n**`mode`** (`'split' | 'unified'`, default `'split'`): view mode; `v-model:mode` to control it.\n\n**`toggle`** (`boolean`, default `true`): show the split/unified toggle button in the header.\n\n**`context`** (`number`, default `3`): unchanged lines kept around each change. `-1` never folds.\n\n**`wordDiff`** (`boolean`, default `true`): highlight changed words inside changed lines.\n\n**`lineNumbers`** (`boolean`, default `true`): show line numbers.\n\n**`originalLabel`** / **`modifiedLabel`** (`string`): labels in the header (file names, version tags).\n\n**`maxHeight`** (`string`): CSS max-height with internal scrolling.\n\n**`#header` slot**: `{ added, removed }` — custom header with counts.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDiffViewer } from '@m3ui-vue/m3ui-vue'\n\nconst original = ref('Hello\\nWorld')\nconst modified = ref('Hello\\nVue World')\nconst mode = ref<'split' | 'unified'>('split')\n</script>\n\n<template>\n  <MDiffViewer\n    :original=\"original\"\n    :modified=\"modified\"\n    v-model:mode=\"mode\"\n    original-label=\"v1.0\"\n    modified-label=\"v2.0\"\n  />\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDiffViewer } from '@m3ui-vue/m3ui-vue'\n\nconst original = ref('Hello\\nWorld')\nconst modified = ref('Hello\\nVue World')\nconst mode = ref<'split' | 'unified'>('split')\n</script>\n\n<template>\n  <MDiffViewer\n    :original=\"original\"\n    :modified=\"modified\"\n    v-model:mode=\"mode\"\n    original-label=\"v1.0\"\n    modified-label=\"v2.0\"\n  />\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst oldText = ref('Hello world')\nconst newText = ref('Hello Vue world')\n</script>\n<template>\n  <MDiffViewer :original=\"oldText\" :modified=\"newText\" />\n</template>\n```\n\n\n### Word-level diff in unified mode\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDiffViewer } from '@m3ui-vue/m3ui-vue'\n\nconst v1 = ref('const x = 1\\nconst y = 2')\nconst v2 = ref('const x = 10\\nconst z = 3')\nconst mode = ref<'split' | 'unified'>('unified')\n</script>\n<template>\n  <MDiffViewer :original=\"v1\" :modified=\"v2\" v-model:mode=\"mode\" :word-diff=\"true\" />\n</template>\n```",
+    "pitfalls": "- `diffLines`, `diffWords` and `diffStats` are pure functions — use them on the server or in workers without the component.\n- The diff algorithm is Myers (standard line diff), with word-level highlighting as a secondary pass.\n- For very large texts (> 10k lines), consider splitting the content or using `maxHeight` to avoid layout issues.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
      "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDiffViewer } from '@m3ui-vue/m3ui-vue'\n\nconst original = ref('Hello\\nWorld')\nconst modified = ref('Hello\\nVue World')\nconst mode = ref<'split' | 'unified'>('split')\n</script>\n\n<template>\n  <MDiffViewer\n    :original=\"original\"\n    :modified=\"modified\"\n    v-model:mode=\"mode\"\n    original-label=\"v1.0\"\n    modified-label=\"v2.0\"\n  />\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst oldText = ref('Hello world')\nconst newText = ref('Hello Vue world')\n</script>\n<template>\n  <MDiffViewer :original=\"oldText\" :modified=\"newText\" />\n</template>"
+    },
+    {
+     "title": "Word-level diff in unified mode",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDiffViewer } from '@m3ui-vue/m3ui-vue'\n\nconst v1 = ref('const x = 1\\nconst y = 2')\nconst v2 = ref('const x = 10\\nconst z = 3')\nconst mode = ref<'split' | 'unified'>('unified')\n</script>\n<template>\n  <MDiffViewer :original=\"v1\" :modified=\"v2\" v-model:mode=\"mode\" :word-diff=\"true\" />\n</template>"
     }
    ],
    "demo": null,
@@ -14053,7 +14150,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -17431,7 +17528,7 @@
     "filter builder",
     "conditions",
     "rules",
-    "AND OR",
+    "and or",
     "query builder",
     "data filter",
     "visual filter",
@@ -17493,22 +17590,34 @@
    },
    "sections": {
     "summary": "`MFilterBuilder` is a visual filter editor: rows of field · operator · value conditions, combined with AND/OR, with optional nested groups (up to `maxDepth` levels). Each field's `type` (`text`, `number`, `date`, `select`, `boolean`) determines its operators and its value input. The filter is a plain JSON tree (`FilterGroup`) that is the `v-model`; `filterRows(rows, filter, fields)` applies it to any array of objects, or forward it to a server. Rules still being filled in match everything. The layout responds to the grid's own width (rows wrap when narrow). Helper functions `createFilter`, `createRule`, `createGroup`, `operatorsFor`, `countRules`, `matchesFilter`, `filterRows`, `fieldVisible`, `fieldMissing`, `isValueField`, `emptyValue`, and `normalizeOptions` are exported.",
-    "usage": "### When to use\n\n- Advanced search or filter panels on data tables, report builders, or any list where users need compound conditions.\n- When filter state must be serialized (URL params, saved views, server-side queries).\n\n### When not to use\n\n- Simple single-field search: use `MSearchBar` or a text field.\n- Pre-defined filter chips: use `MChip` with `type=\"filter\"`.",
+    "usage": "### When to use\n\n- Advanced search or filter panels on data tables, report builders, or any list where users need compound conditions.\n- When filter state must be serialized (URL params, saved views, server-side queries).\n\n### When not to use\n\n- Simple single-field search: use `MSearchBar` or a text field.\n- Pre-defined filter chips: use `MChip` in filter mode.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "`fields` (required): `FilterField[]` — defines which fields can be filtered: `{ key, label, type, options? }`. `modelValue`: the filter tree (`FilterGroup | null`), emitting `update:modelValue` on every change. `maxDepth` (default 1): 0 means no nested groups, only flat conditions. `disabled` makes it read-only.\n\nApply the filter client-side: `filterRows(rows, filter, fields)` returns the matching rows; `matchesFilter(row, filter, fields)` checks one. For a \"Filters (3)\" badge: `countRules(filter)`. Build filters programmatically: `createFilter()`, `createRule(field, operator, value)`, `createGroup()`, `operatorsFor(field)`.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MFilterBuilder, filterRows } from '@m3ui-vue/m3ui-vue'\nimport type { FilterGroup, FilterField } from '@m3ui-vue/m3ui-vue'\n\nconst fields: FilterField[] = [\n  { key: 'status', label: 'Status', type: 'select', options: ['open', 'closed'] },\n  { key: 'amount', label: 'Amount', type: 'number' },\n  { key: 'createdAt', label: 'Created', type: 'date' },\n]\n\nconst filter = ref<FilterGroup | null>(null)\nconst rows = [{ status: 'open', amount: 120, createdAt: '2026-11-01' }]\nconst filtered = computed(() => filterRows(rows, filter.value, fields))\n</script>\n\n<template>\n  <MFilterBuilder v-model=\"filter\" :fields=\"fields\" />\n  <p>{{ filtered.length }} results</p>\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MFilterBuilder, filterRows } from '@m3ui-vue/m3ui-vue'\nimport type { FilterGroup, FilterField } from '@m3ui-vue/m3ui-vue'\n\nconst fields: FilterField[] = [\n  { key: 'status', label: 'Status', type: 'select', options: ['open', 'closed'] },\n  { key: 'amount', label: 'Amount', type: 'number' },\n  { key: 'createdAt', label: 'Created', type: 'date' },\n]\n\nconst filter = ref<FilterGroup | null>(null)\nconst rows = [{ status: 'open', amount: 120, createdAt: '2026-11-01' }]\nconst filtered = computed(() => filterRows(rows, filter.value, fields))\n</script>\n\n<template>\n  <MFilterBuilder v-model=\"filter\" :fields=\"fields\" />\n  <p>{{ filtered.length }} results</p>\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nimport type { FilterField, FilterGroup } from '@m3ui-vue/m3ui-vue'\n\nconst fields: FilterField[] = [\n  { key: 'name', label: 'Name', type: 'text' },\n  { key: 'active', label: 'Active', type: 'boolean' },\n]\nconst filter = ref<FilterGroup | null>(null)\n</script>\n<template>\n  <MFilterBuilder v-model=\"filter\" :fields=\"fields\" />\n</template>\n```\n\n\n### Nested groups with server-side filtering\n\n```vue\n<script setup lang=\"ts\">\nimport { ref, watch } from 'vue'\nimport { MFilterBuilder, countRules } from '@m3ui-vue/m3ui-vue'\nimport type { FilterField, FilterGroup } from '@m3ui-vue/m3ui-vue'\n\nconst fields: FilterField[] = [\n  { key: 'status', label: 'Status', type: 'select', options: ['new', 'active', 'closed'] },\n  { key: 'amount', label: 'Amount', type: 'number' },\n]\nconst filter = ref<FilterGroup | null>(null)\nwatch(filter, (f) => fetchData(f))\n</script>\n<template>\n  <span>Active filters: {{ countRules(filter) }}</span>\n  <MFilterBuilder v-model=\"filter\" :fields=\"fields\" :max-depth=\"2\" />\n</template>\n```",
+    "pitfalls": "- A `FilterGroup` is `{ combinator: 'and'|'or', rules: (FilterRule | FilterGroup)[] }`. Serialize to JSON for URLs or server queries.\n- Rules with an empty value still match everything — this is intentional so the user can fill in the value before the filter is applied.\n- For a compact \"Filters (N)\" indicator button, use `countRules(filter)` which counts only fully filled rules.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
      "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MFilterBuilder, filterRows } from '@m3ui-vue/m3ui-vue'\nimport type { FilterGroup, FilterField } from '@m3ui-vue/m3ui-vue'\n\nconst fields: FilterField[] = [\n  { key: 'status', label: 'Status', type: 'select', options: ['open', 'closed'] },\n  { key: 'amount', label: 'Amount', type: 'number' },\n  { key: 'createdAt', label: 'Created', type: 'date' },\n]\n\nconst filter = ref<FilterGroup | null>(null)\nconst rows = [{ status: 'open', amount: 120, createdAt: '2026-11-01' }]\nconst filtered = computed(() => filterRows(rows, filter.value, fields))\n</script>\n\n<template>\n  <MFilterBuilder v-model=\"filter\" :fields=\"fields\" />\n  <p>{{ filtered.length }} results</p>\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nimport type { FilterField, FilterGroup } from '@m3ui-vue/m3ui-vue'\n\nconst fields: FilterField[] = [\n  { key: 'name', label: 'Name', type: 'text' },\n  { key: 'active', label: 'Active', type: 'boolean' },\n]\nconst filter = ref<FilterGroup | null>(null)\n</script>\n<template>\n  <MFilterBuilder v-model=\"filter\" :fields=\"fields\" />\n</template>"
+    },
+    {
+     "title": "Nested groups with server-side filtering",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref, watch } from 'vue'\nimport { MFilterBuilder, countRules } from '@m3ui-vue/m3ui-vue'\nimport type { FilterField, FilterGroup } from '@m3ui-vue/m3ui-vue'\n\nconst fields: FilterField[] = [\n  { key: 'status', label: 'Status', type: 'select', options: ['new', 'active', 'closed'] },\n  { key: 'amount', label: 'Amount', type: 'number' },\n]\nconst filter = ref<FilterGroup | null>(null)\nwatch(filter, (f) => fetchData(f))\n</script>\n<template>\n  <span>Active filters: {{ countRules(filter) }}</span>\n  <MFilterBuilder v-model=\"filter\" :fields=\"fields\" :max-depth=\"2\" />\n</template>"
     }
    ],
    "demo": null,
@@ -17521,7 +17630,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -20759,7 +20868,7 @@
     "valibot",
     "standard schema",
     "required",
-    "MForm",
+    "mform",
     "walidacja",
     "formularz",
     "sprawdzanie danych",
@@ -20881,20 +20990,32 @@
     "summary": "`MForm` is a `<form>` wrapper that connects M3UI fields for validation: each field registers via its `name` prop and checks its `rules` on blur (or `input`/`submit` via `validateOn`). `submit` fires only when all fields pass, with the values by name; `invalid` fires when it doesn't, focusing the first error field. A whole-form `schema` (zod, valibot, arktype — any Standard Schema) validates the whole object. Outside errors (a server's 422) are passed via `errors` and clear as the user edits that field (source: pkg:dist/api.json).\n\nCovered built-in rules (all from `@m3ui-vue/m3ui-vue`): `required()`, `email()`, `url()`, `minLength(n)`, `maxLength(n)`, `min(n)`, `max(n)`, `pattern(re)`, `sameAs(fieldName)`, `isEmpty()`. All except `required` pass on empty values (optional fields stay optional). Last argument of each rule is an optional custom message.\n\nEvery M3UI form field (`MTextField`, `MSelect`, `MCheckbox`, `MSwitch`, `MRadioGroup`, `MDatePicker`, `MSlider`, `MRating`, `MSignaturePad`, `MFileUpload`, `MRichTextEditor`, etc.) participates when it has a `name` prop.",
     "usage": "### When to use\n\n- Any form with validation: login, registration, settings, checkout, multi-step wizard.\n- Server-driven validation: pass the server's field errors via `errors`.\n- Schema-validated forms with zod or valibot for complex cross-field rules.\n\n### When not to use\n\n- Single-field validation without a form: use `rules` on the field directly (shows errors, but no submit event).\n- Read-only data display: not a form.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "**`errors`** (`Record<string, string | string[] | null>`): errors from outside (server), by field name. Shown over the fields' own rules; hides as soon as the user edits that field (unless `keepErrors` is set).\n\n**`schema`** (`StandardSchemaV1`): a whole-form schema (zod, valibot, arktype, yup 1.7+). The `submit` event gets the schema's output.\n\n**`validateOn`** (`ValidateOn`): when fields check and show rules: `'blur'` (default), `'input'`, `'submit'`.\n\n**`validateDebounce`** (`number`): default debounce for all fields' async rules (ms).\n\n**`disabled`** (`boolean`): disables every control and skips validation.\n\n**Events**: `submit(values, event)`, `invalid(errors)`, `reset()`.\n\nExposed: `validate(names?, { focus? })`, `reset()`, `resetValidation(names?)`, `valid`, `pending`, `values`.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MForm, MTextField, required, email, minLength } from '@m3ui-vue/m3ui-vue'\n\nconst serverErrors = ref({})\n\nasync function onSubmit(values: Record<string, unknown>) {\n  try {\n    await saveProfile(values)\n  } catch (e: any) {\n    serverErrors.value = e.fieldErrors // e.g. { email: 'Already taken' }\n  }\n}\n</script>\n\n<template>\n  <MForm :errors=\"serverErrors\" @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MButton type=\"submit\">Save</MButton>\n  </MForm>\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MForm, MButton, MTextField, required, email, minLength } from '@m3ui-vue/m3ui-vue'\n\nconst serverErrors = ref({})\n\nasync function onSubmit(values: Record<string, unknown>) {\n  try {\n    await saveProfile(values)\n  } catch (e: any) {\n    serverErrors.value = e.fieldErrors // e.g. { email: 'Already taken' }\n  }\n}\n</script>\n\n<template>\n  <MForm :errors=\"serverErrors\" @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MButton type=\"submit\">Save</MButton>\n  </MForm>\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nimport { required, email } from '@m3ui-vue/m3ui-vue'\n\nconst data = reactive({ email: '', password: '' })\nfunction onSubmit() { console.log(data) }\n</script>\n<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField v-model=\"data.email\" name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField v-model=\"data.password\" name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required()]\" />\n    <MButton type=\"submit\">Log in</MButton>\n  </MForm>\n</template>\n```\n\n\n### Programmatic validation\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MForm, MTextField, MButton, required } from '@m3ui-vue/m3ui-vue'\n\nconst formRef = ref<InstanceType<typeof MForm>>()\nconst name = ref('')\n\nasync function saveManually() {\n  const ok = await formRef.value?.validate()\n  if (ok) console.log('Valid:', name.value)\n}\n</script>\n<template>\n  <MForm ref=\"formRef\">\n    <MTextField v-model=\"name\" name=\"name\" label=\"Name\" :rules=\"[required()]\" />\n  </MForm>\n  <MButton @click=\"saveManually\">Validate and save</MButton>\n</template>\n```",
+    "pitfalls": "- `required` on a field without `MForm` / `rules` only shows the asterisk — it doesn't block submission. Inside `MForm` with `rules`, it also validates.\n- Dotted field names nest in the submitted values: `address.city` → `{ address: { city } }`.\n- `validate('address')` checks all fields whose name starts with `'address'` — useful for wizard step validation.\n- The `sameAs('password')` rule re-checks the confirmation field whenever `password` changes.\n- Rules are async-capable; `pending` is `true` while any async rule is running.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
-     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MForm, MTextField, required, email, minLength } from '@m3ui-vue/m3ui-vue'\n\nconst serverErrors = ref({})\n\nasync function onSubmit(values: Record<string, unknown>) {\n  try {\n    await saveProfile(values)\n  } catch (e: any) {\n    serverErrors.value = e.fieldErrors // e.g. { email: 'Already taken' }\n  }\n}\n</script>\n\n<template>\n  <MForm :errors=\"serverErrors\" @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MButton type=\"submit\">Save</MButton>\n  </MForm>\n</template>"
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MForm, MButton, MTextField, required, email, minLength } from '@m3ui-vue/m3ui-vue'\n\nconst serverErrors = ref({})\n\nasync function onSubmit(values: Record<string, unknown>) {\n  try {\n    await saveProfile(values)\n  } catch (e: any) {\n    serverErrors.value = e.fieldErrors // e.g. { email: 'Already taken' }\n  }\n}\n</script>\n\n<template>\n  <MForm :errors=\"serverErrors\" @submit=\"onSubmit\">\n    <MTextField name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required(), minLength(8)]\" />\n    <MButton type=\"submit\">Save</MButton>\n  </MForm>\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nimport { required, email } from '@m3ui-vue/m3ui-vue'\n\nconst data = reactive({ email: '', password: '' })\nfunction onSubmit() { console.log(data) }\n</script>\n<template>\n  <MForm @submit=\"onSubmit\">\n    <MTextField v-model=\"data.email\" name=\"email\" label=\"Email\" :rules=\"[required(), email()]\" />\n    <MTextField v-model=\"data.password\" name=\"password\" label=\"Password\" type=\"password\" :rules=\"[required()]\" />\n    <MButton type=\"submit\">Log in</MButton>\n  </MForm>\n</template>"
+    },
+    {
+     "title": "Programmatic validation",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MForm, MTextField, MButton, required } from '@m3ui-vue/m3ui-vue'\n\nconst formRef = ref<InstanceType<typeof MForm>>()\nconst name = ref('')\n\nasync function saveManually() {\n  const ok = await formRef.value?.validate()\n  if (ok) console.log('Valid:', name.value)\n}\n</script>\n<template>\n  <MForm ref=\"formRef\">\n    <MTextField v-model=\"name\" name=\"name\" label=\"Name\" :rules=\"[required()]\" />\n  </MForm>\n  <MButton @click=\"saveManually\">Validate and save</MButton>\n</template>"
     }
    ],
    "demo": null,
@@ -20907,7 +21028,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -20991,20 +21112,32 @@
     "summary": "`MFormBuilder` is a visual drag-and-drop form designer. Add fields from a palette (after the currently selected one), drag them into order, and edit each field's label, name, required flag, placeholder, help text, choices, width (`full`, `half`, `third`, `two-thirds`), length and pattern rules, and `visibleWhen` conditions. The Preview tab renders the form with `MFormRenderer` and shows what it would submit. The `v-model` is a `FormSchema` (plain JSON), the same type `MFormRenderer` uses: store it in a database, send it to a backend, or render it anywhere. Not an M3 spec component.",
     "usage": "### When to use\n\n- Giving end-users or admins the ability to design their own forms without writing code.\n- Building a form template library in a CMS or no-code platform.\n\n### When not to use\n\n- Forms built by developers at compile time: write them with `MForm` + individual fields for full control.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "`modelValue`: `FormSchema` (default `{ fields: [] }`) — the form being designed. Emits `update:modelValue` on every change. `types`: `FormFieldType[]` — which field types appear in the palette and in what order; all are shown by default.\n\nExposed: `add(type)` to append a field of the given type programmatically; `select(index)` to focus a field in the editor.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MFormBuilder, MFormRenderer } from '@m3ui-vue/m3ui-vue'\nimport type { FormSchema } from '@m3ui-vue/m3ui-vue'\n\nconst schema = ref<FormSchema>({ fields: [] })\n</script>\n\n<template>\n  <div class=\"flex gap-6\">\n    <MFormBuilder v-model=\"schema\" class=\"w-1/2\" />\n    <MFormRenderer :schema=\"schema\" class=\"w-1/2\" />\n  </div>\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MFormBuilder, MFormRenderer } from '@m3ui-vue/m3ui-vue'\n\nconst schema = ref<{ fields: { key: string; label: string; type: string }[] }>({ fields: [] })\n</script>\n\n<template>\n  <div class=\"flex gap-6\">\n    <MFormBuilder v-model=\"schema\" class=\"w-1/2\" />\n    <MFormRenderer :schema=\"schema\" class=\"w-1/2\" />\n  </div>\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst schema = ref({ fields: [] })\nfunction onSave(s: unknown) { console.log('Schema saved', s) }\n</script>\n<template>\n  <MFormBuilder v-model=\"schema\" />\n</template>\n```\n\n\n### Pre-loading an existing schema\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MFormBuilder } from '@m3ui-vue/m3ui-vue'\n\nconst schema = ref({\n  fields: [\n    { key: 'name', label: 'Full name', type: 'text', required: true },\n    { key: 'email', label: 'Email', type: 'email', required: true },\n  ],\n})\n</script>\n<template>\n  <MFormBuilder v-model=\"schema\" />\n</template>\n```",
+    "pitfalls": "- `MFormBuilder` and `MFormRenderer` share the `FormSchema` type: design with the builder, store the JSON, render it anywhere with the renderer.\n- `types` lets you restrict the palette to the field types your platform supports (e.g. remove `phone` or `rating` if they're not relevant).\n- The Preview tab inside the builder already shows a live `MFormRenderer`, so users can test the form before saving it.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
-     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MFormBuilder, MFormRenderer } from '@m3ui-vue/m3ui-vue'\nimport type { FormSchema } from '@m3ui-vue/m3ui-vue'\n\nconst schema = ref<FormSchema>({ fields: [] })\n</script>\n\n<template>\n  <div class=\"flex gap-6\">\n    <MFormBuilder v-model=\"schema\" class=\"w-1/2\" />\n    <MFormRenderer :schema=\"schema\" class=\"w-1/2\" />\n  </div>\n</template>"
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MFormBuilder, MFormRenderer } from '@m3ui-vue/m3ui-vue'\n\nconst schema = ref<{ fields: { key: string; label: string; type: string }[] }>({ fields: [] })\n</script>\n\n<template>\n  <div class=\"flex gap-6\">\n    <MFormBuilder v-model=\"schema\" class=\"w-1/2\" />\n    <MFormRenderer :schema=\"schema\" class=\"w-1/2\" />\n  </div>\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst schema = ref({ fields: [] })\nfunction onSave(s: unknown) { console.log('Schema saved', s) }\n</script>\n<template>\n  <MFormBuilder v-model=\"schema\" />\n</template>"
+    },
+    {
+     "title": "Pre-loading an existing schema",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MFormBuilder } from '@m3ui-vue/m3ui-vue'\n\nconst schema = ref({\n  fields: [\n    { key: 'name', label: 'Full name', type: 'text', required: true },\n    { key: 'email', label: 'Email', type: 'email', required: true },\n  ],\n})\n</script>\n<template>\n  <MFormBuilder v-model=\"schema\" />\n</template>"
     }
    ],
    "demo": null,
@@ -21017,7 +21150,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -21051,7 +21184,7 @@
     "low code",
     "formularz dynamiczny",
     "schemat formularza",
-    "formularz z JSON",
+    "formularz z json",
     "generator formularza"
    ],
    "api": {
@@ -21192,20 +21325,32 @@
     "summary": "`MFormRenderer` renders a form from a `FormSchema` (plain JSON): text, email, password, phone, long text, number, select, searchable list, radio, checkbox, switch, date, time, slider, rating, and phone-with-country fields, plus headings and dividers. Fields lay out in responsive rows by their `width` (`full`, `half`, `third`, `two-thirds`; they stack on narrow forms). Validation is wired through `MForm` (`required`, `minLength`/`maxLength`, `pattern`, email/url by type, plus custom `rules`). Fields can be shown conditionally with `visibleWhen` (`equals`, `notEquals`, `in`, `filled`); hidden fields are neither validated nor submitted. Build schemas by hand, load them from a backend, or use `MFormBuilder` as a no-code designer. The `v-model` holds the current field values.",
     "usage": "### When to use\n\n- Backend-driven or configurable forms where the schema is stored and may change without a code deploy.\n- Multi-tenant apps where different customers have different data-capture requirements.\n- Pairing with `MFormBuilder` for a full form-design + form-render pipeline.\n\n### When not to use\n\n- Forms with highly custom layout or non-standard controls not in `FormSchema`; write them directly with `MForm` + individual fields.\n- One-off forms with unique UX flows.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "`schema` (required): `FormSchema` — the JSON definition of the form. `modelValue`: `Record<string, unknown>` values by field `name` (each field starts from its `default`). `validateOn` and `validateDebounce` pass through to the underlying `MForm`. `errors`: server-side errors by field name. `disabled` locks every field. `actions` (default true): shows the submit (and reset) buttons. `loading` puts a spinner on the submit button.\n\nEvents: `submit(values)` fires when the form passes validation; `invalid(errors)` when it doesn't. `update:modelValue` on every change.\n\nSlot `#actions { reset }` replaces the default submit/reset buttons. Exposed: `validate(names?, opts?)`, `resetValidation(names?)`, `values`.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { MFormRenderer } from '@m3ui-vue/m3ui-vue'\nimport type { FormSchema } from '@m3ui-vue/m3ui-vue'\n\nconst schema: FormSchema = {\n  fields: [\n    { type: 'text', name: 'firstName', label: 'First name', required: true, width: 'half' },\n    { type: 'text', name: 'lastName', label: 'Last name', required: true, width: 'half' },\n    { type: 'email', name: 'email', label: 'Email', required: true },\n    { type: 'select', name: 'role', label: 'Role', options: ['admin', 'user', 'viewer'] },\n  ],\n}\n</script>\n\n<template>\n  <MFormRenderer :schema=\"schema\" @submit=\"console.log($event)\" />\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { MFormRenderer } from '@m3ui-vue/m3ui-vue'\nconst schema: FormSchema = {\n  fields: [\n    { type: 'text', name: 'firstName', label: 'First name', required: true, width: 'half' },\n    { type: 'text', name: 'lastName', label: 'Last name', required: true, width: 'half' },\n    { type: 'email', name: 'email', label: 'Email', required: true },\n    { type: 'select', name: 'role', label: 'Role', options: ['admin', 'user', 'viewer'] },\n  ],\n}\n</script>\n\n<template>\n  <MFormRenderer :schema=\"schema\" @submit=\"console.log($event)\" />\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst schema = {\n  fields: [\n    { key: 'name', label: 'Name', type: 'text', required: true },\n  ],\n}\nconst values = ref<Record<string, unknown>>({})\n</script>\n<template>\n  <MFormRenderer :schema=\"schema\" v-model=\"values\" />\n</template>\n```\n\n\n### Submit with validation\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MFormRenderer } from '@m3ui-vue/m3ui-vue'\n\nconst schema = {\n  fields: [\n    { key: 'email', label: 'Email', type: 'email', required: true },\n    { key: 'message', label: 'Message', type: 'textarea' },\n  ],\n}\nconst values = ref<Record<string, unknown>>({})\n</script>\n<template>\n  <MFormRenderer :schema=\"schema\" v-model=\"values\" :actions=\"[{ label: 'Submit', type: 'submit' }]\" />\n</template>\n```",
+    "pitfalls": "- `visibleWhen` takes `{ field, operator, value }` where `operator` is `'equals'`, `'notEquals'`, `'in'`, or `'filled'`. Hidden fields contribute no value to the submit payload.\n- `MFormBuilder` produces the same `FormSchema` that `MFormRenderer` consumes — store one, render the other.\n- For fields not in the standard palette, replace a field slot with `#field-{name}` to render a fully custom control while keeping the form's validation wiring.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
-     "code": "<script setup lang=\"ts\">\nimport { MFormRenderer } from '@m3ui-vue/m3ui-vue'\nimport type { FormSchema } from '@m3ui-vue/m3ui-vue'\n\nconst schema: FormSchema = {\n  fields: [\n    { type: 'text', name: 'firstName', label: 'First name', required: true, width: 'half' },\n    { type: 'text', name: 'lastName', label: 'Last name', required: true, width: 'half' },\n    { type: 'email', name: 'email', label: 'Email', required: true },\n    { type: 'select', name: 'role', label: 'Role', options: ['admin', 'user', 'viewer'] },\n  ],\n}\n</script>\n\n<template>\n  <MFormRenderer :schema=\"schema\" @submit=\"console.log($event)\" />\n</template>"
+     "code": "<script setup lang=\"ts\">\nimport { MFormRenderer } from '@m3ui-vue/m3ui-vue'\nconst schema: FormSchema = {\n  fields: [\n    { type: 'text', name: 'firstName', label: 'First name', required: true, width: 'half' },\n    { type: 'text', name: 'lastName', label: 'Last name', required: true, width: 'half' },\n    { type: 'email', name: 'email', label: 'Email', required: true },\n    { type: 'select', name: 'role', label: 'Role', options: ['admin', 'user', 'viewer'] },\n  ],\n}\n</script>\n\n<template>\n  <MFormRenderer :schema=\"schema\" @submit=\"console.log($event)\" />\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst schema = {\n  fields: [\n    { key: 'name', label: 'Name', type: 'text', required: true },\n  ],\n}\nconst values = ref<Record<string, unknown>>({})\n</script>\n<template>\n  <MFormRenderer :schema=\"schema\" v-model=\"values\" />\n</template>"
+    },
+    {
+     "title": "Submit with validation",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MFormRenderer } from '@m3ui-vue/m3ui-vue'\n\nconst schema = {\n  fields: [\n    { key: 'email', label: 'Email', type: 'email', required: true },\n    { key: 'message', label: 'Message', type: 'textarea' },\n  ],\n}\nconst values = ref<Record<string, unknown>>({})\n</script>\n<template>\n  <MFormRenderer :schema=\"schema\" v-model=\"values\" :actions=\"[{ label: 'Submit', type: 'submit' }]\" />\n</template>"
     }
    ],
    "demo": null,
@@ -21218,7 +21363,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -26693,9 +26838,7 @@
     "group",
     "mapa skupiska",
     "skupianie punktów",
-    "geojson",
     "bąbelki",
-    "zoom",
     "grupowanie"
    ],
    "api": {
@@ -26833,20 +26976,32 @@
     "summary": "`MMapCluster` groups many GeoJSON point features on an `MMap` into M3 count bubbles using MapLibre's built-in clustering. Bubbles grow with their count and split as you zoom in; clicking or pressing Enter on one zooms in until it splits. Unclustered single points are drawn as circles of the same theme color (or with custom `pointLayers`). Bubbles are HTML `<button>` elements in the app's type scale — Tab-reachable, no glyph font needed in the map style. The `#cluster` slot replaces bubble content; `cluster-click` gives `{ id, count, lngLat, zoomIn, leaves }` for custom behavior. Available from the `/map` entry point (requires `maplibre-gl`).",
     "usage": "### When to use\n\n- Displaying hundreds or thousands of map points without visual clutter (store locations, incidents, assets).\n- When users need to zoom in to individual points from a high-level cluster view.\n\n### When not to use\n\n- When every point must always be visible at every zoom level: use MapLibre layers directly.\n- When you need heat-density coloring: use a MapLibre heatmap layer instead.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "`data` (required): a GeoJSON `FeatureCollection` object or a URL to one — replace the object reference to update it. `color`: theme role (`'primary'` default). `radius` (default 50): clustering radius in pixels. `maxZoom` (default 14): nothing is clustered above this zoom. `zoomOnClick` (default true): a click zooms in. `pointLayers`: `MapGeoJsonLayer[]` to replace the default circle for single points. `before`: insert layers below this MapLibre layer id. `interactive`: show pointer cursor on single points when you handle `click`. `sourceOptions`: extra GeoJSON source options (`clusterProperties`, `clusterMinPoints`, `promoteId`…).\n\nEvents: `click(event)` on a single point, `cluster-click(cluster)` on a bubble. Exposed: `sourceId`, `layerIds()`, `clusters()`.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { MMap, MMapCluster } from '@m3ui-vue/m3ui-vue/map'\n\nconst data = {\n  type: 'FeatureCollection' as const,\n  features: Array.from({ length: 500 }, (_, i) => ({\n    type: 'Feature' as const,\n    geometry: { type: 'Point' as const, coordinates: [16.9 + Math.random() * 0.4, 52.4 + Math.random() * 0.3] },\n    properties: { id: i },\n  })),\n}\n</script>\n\n<template>\n  <MMap style=\"height: 400px\">\n    <MMapCluster :data=\"data\" color=\"secondary\" @cluster-click=\"console.log($event)\" />\n  </MMap>\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { MMap, MMapCluster } from '@m3ui-vue/m3ui-vue/map'\n\nconst data = {\n  type: 'FeatureCollection' as const,\n  features: Array.from({ length: 500 }, (_, i) => ({\n    type: 'Feature' as const,\n    geometry: { type: 'Point' as const, coordinates: [16.9 + Math.random() * 0.4, 52.4 + Math.random() * 0.3] },\n    properties: { id: i },\n  })),\n}\n</script>\n\n<template>\n  <MMap style=\"height: 400px\">\n    <MMapCluster :data=\"data\" color=\"secondary\" @cluster-click=\"console.log($event)\" />\n  </MMap>\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst data = ref({\n  type: 'FeatureCollection',\n  features: [\n    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.01, 52.23] }, properties: {} },\n    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.02, 52.22] }, properties: {} },\n    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.03, 52.24] }, properties: {} },\n  ],\n})\n</script>\n<template>\n  <MMap>\n    <MMapCluster :data=\"data\" />\n  </MMap>\n</template>\n```\n\n\n### Custom cluster and marker slots\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMap, MMapCluster } from '@m3ui-vue/m3ui-vue/map'\n\nconst data = ref({\n  type: 'FeatureCollection',\n  features: [\n    { type: 'Feature', geometry: { type: 'Point', coordinates: [18.65, 54.35] }, properties: { label: 'Gdańsk' } },\n    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.01, 52.23] }, properties: { label: 'Warsaw' } },\n  ],\n})\n</script>\n<template>\n  <MMap style=\"height:400px\">\n    <MMapCluster :data=\"data\">\n      <template #cluster=\"{ count }\">\n        <div class=\"cluster-badge\">{{ count }}</div>\n      </template>\n    </MMapCluster>\n  </MMap>\n</template>\n```",
+    "pitfalls": "- Replace `data` with a new object reference when points update — MapLibre requires an object identity change to re-read the GeoJSON source.\n- Use `cluster-click`'s `zoomIn()` async method to zoom without the default automatic behavior (`zoomOnClick: false`).\n- `leaves(limit?)` on the cluster object resolves to the individual point features inside that cluster (useful for a \"show list\" popover).\n- For custom bubble styles use the `#cluster { id, count, label, lngLat, zoomIn, leaves }` slot.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
      "code": "<script setup lang=\"ts\">\nimport { MMap, MMapCluster } from '@m3ui-vue/m3ui-vue/map'\n\nconst data = {\n  type: 'FeatureCollection' as const,\n  features: Array.from({ length: 500 }, (_, i) => ({\n    type: 'Feature' as const,\n    geometry: { type: 'Point' as const, coordinates: [16.9 + Math.random() * 0.4, 52.4 + Math.random() * 0.3] },\n    properties: { id: i },\n  })),\n}\n</script>\n\n<template>\n  <MMap style=\"height: 400px\">\n    <MMapCluster :data=\"data\" color=\"secondary\" @cluster-click=\"console.log($event)\" />\n  </MMap>\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst data = ref({\n  type: 'FeatureCollection',\n  features: [\n    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.01, 52.23] }, properties: {} },\n    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.02, 52.22] }, properties: {} },\n    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.03, 52.24] }, properties: {} },\n  ],\n})\n</script>\n<template>\n  <MMap>\n    <MMapCluster :data=\"data\" />\n  </MMap>\n</template>"
+    },
+    {
+     "title": "Custom cluster and marker slots",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMap, MMapCluster } from '@m3ui-vue/m3ui-vue/map'\n\nconst data = ref({\n  type: 'FeatureCollection',\n  features: [\n    { type: 'Feature', geometry: { type: 'Point', coordinates: [18.65, 54.35] }, properties: { label: 'Gdańsk' } },\n    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.01, 52.23] }, properties: { label: 'Warsaw' } },\n  ],\n})\n</script>\n<template>\n  <MMap style=\"height:400px\">\n    <MMapCluster :data=\"data\">\n      <template #cluster=\"{ count }\">\n        <div class=\"cluster-badge\">{{ count }}</div>\n      </template>\n    </MMapCluster>\n  </MMap>\n</template>"
     }
    ],
    "demo": null,
@@ -26859,7 +27014,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -27092,7 +27247,6 @@
     "vector edit",
     "rysowanie na mapie",
     "kształty",
-    "geojson",
     "wielokąt",
     "linia",
     "punkt",
@@ -27217,20 +27371,32 @@
     "summary": "`MMapDraw` lets users draw and edit points, lines, and polygons on an `MMap` as a GeoJSON `FeatureCollection` (the `v-model`). Drawing: click to add vertices (a live preview follows the pointer), then double-click, Enter, or Escape to finish; click the first vertex to close a polygon; Backspace removes the last vertex. Editing: click a shape to select it, drag a vertex to move it, drag a midpoint to add a new vertex, double-click a vertex to delete it, or press Delete to remove the whole shape. While drawing or dragging, `MMapIdentify` suspends its click handling. Features keep their `properties`; those without an `id` get one automatically. Available from the `/map` entry point (requires `maplibre-gl`).",
     "usage": "### When to use\n\n- Drawing zones, boundaries, or areas of interest on a map (delivery zones, service areas, geofences).\n- Collecting point locations from a user (pick-up points, landmarks).\n- Editing GeoJSON data stored in a database.\n\n### When not to use\n\n- Displaying (not editing) GeoJSON data: use `MMap` with native MapLibre layers.\n- Route drawing: use `MMapRoute`.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "`modelValue`: `MapDrawCollection` (a GeoJSON FeatureCollection, default null/empty). `mode`: `MapDrawMode | null` (v-model:mode): `'point'`, `'line'`, `'polygon'`, or null — set it programmatically to start drawing from an external button. `modes`: which modes the built-in control offers (default all three). `control`: `boolean | MapControlPosition` (default top-right). `color`: theme color (`'primary'`, etc.). `editable` (default true): allow selecting and reshaping existing shapes.\n\nEvents: `update:modelValue(collection)`, `select(feature | null)`, `update:mode(mode)`. Exposed: `start(mode)`, `finish()`, `select(id)`, `remove(id?)`, `clear()`.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMap, MMapDraw } from '@m3ui-vue/m3ui-vue/map'\nimport type { MapDrawCollection } from '@m3ui-vue/m3ui-vue/map'\n\nconst shapes = ref<MapDrawCollection>({ type: 'FeatureCollection', features: [] })\n</script>\n\n<template>\n  <MMap style=\"height: 500px\">\n    <MMapDraw v-model=\"shapes\" color=\"secondary\" @select=\"console.log($event)\" />\n  </MMap>\n  <pre>{{ JSON.stringify(shapes, null, 2) }}</pre>\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMap, MMapDraw } from '@m3ui-vue/m3ui-vue/map'\n\nconst shapes = ref<{ type: string; features: unknown[] }>({ type: 'FeatureCollection', features: [] })\n</script>\n\n<template>\n  <MMap style=\"height: 500px\">\n    <MMapDraw v-model=\"shapes\" color=\"secondary\" @select=\"console.log($event)\" />\n  </MMap>\n  <pre>{{ JSON.stringify(shapes, null, 2) }}</pre>\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst features = ref<Record<string, unknown>[]>([])\n</script>\n<template>\n  <MMap style=\"height:400px\">\n    <MMapDraw v-model=\"features\" />\n  </MMap>\n</template>\n```\n\n\n### Restricted to polygon mode only\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMap, MMapDraw } from '@m3ui-vue/m3ui-vue/map'\n\nconst polygons = ref(null)\n</script>\n<template>\n  <MMap style=\"height:400px\">\n    <MMapDraw v-model=\"polygons\" :modes=\"['draw_polygon']\" />\n  </MMap>\n</template>\n```",
+    "pitfalls": "- Drive the mode from outside (a custom toolbar, a step in a wizard) with `v-model:mode`; set `control=\"false\"` to hide the built-in buttons.\n- Multi-geometries (MultiPoint, MultiLineString, MultiPolygon) are shown and can be selected/deleted, but not reshaped vertex by vertex.\n- `editable: false` lets users draw new shapes only, without being able to modify existing ones.\n- Features are immutable after creation except through the draw interaction — to programmatically update a feature, replace the whole `modelValue` FeatureCollection.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
-     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMap, MMapDraw } from '@m3ui-vue/m3ui-vue/map'\nimport type { MapDrawCollection } from '@m3ui-vue/m3ui-vue/map'\n\nconst shapes = ref<MapDrawCollection>({ type: 'FeatureCollection', features: [] })\n</script>\n\n<template>\n  <MMap style=\"height: 500px\">\n    <MMapDraw v-model=\"shapes\" color=\"secondary\" @select=\"console.log($event)\" />\n  </MMap>\n  <pre>{{ JSON.stringify(shapes, null, 2) }}</pre>\n</template>"
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMap, MMapDraw } from '@m3ui-vue/m3ui-vue/map'\n\nconst shapes = ref<{ type: string; features: unknown[] }>({ type: 'FeatureCollection', features: [] })\n</script>\n\n<template>\n  <MMap style=\"height: 500px\">\n    <MMapDraw v-model=\"shapes\" color=\"secondary\" @select=\"console.log($event)\" />\n  </MMap>\n  <pre>{{ JSON.stringify(shapes, null, 2) }}</pre>\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst features = ref<Record<string, unknown>[]>([])\n</script>\n<template>\n  <MMap style=\"height:400px\">\n    <MMapDraw v-model=\"features\" />\n  </MMap>\n</template>"
+    },
+    {
+     "title": "Restricted to polygon mode only",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMap, MMapDraw } from '@m3ui-vue/m3ui-vue/map'\n\nconst polygons = ref(null)\n</script>\n<template>\n  <MMap style=\"height:400px\">\n    <MMapDraw v-model=\"polygons\" :modes=\"['draw_polygon']\" />\n  </MMap>\n</template>"
     }
    ],
    "demo": null,
@@ -27243,7 +27409,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -29164,7 +29330,7 @@
     "navigation",
     "stops",
     "routing",
-    "OSRM",
+    "osrm",
     "trasa",
     "mapa",
     "dostawa",
@@ -29388,20 +29554,32 @@
     "summary": "`MMapRoute` renders a delivery or trip route on an `MMap`: the road geometry (from your routing service, or straight lines between stops), the travelled portion solid and the remaining portion dotted in theme colors, a marker per stop (filled once the vehicle passes), and a vehicle that moves along the road when its position changes. Drive the vehicle with `progress` (0–1 of route length) or `vehicle` (a live `[lng, lat]` GPS position that is snapped to the nearest point). `osrmRouteProvider()` fetches roads via OSRM and can be replaced with any `MapRouteProvider` function. Available from the `/map` entry point (requires `maplibre-gl`).",
     "usage": "### When to use\n\n- Delivery tracking dashboards showing a vehicle moving along a route.\n- Ride-hailing or logistics apps with live GPS updates.\n- Static route previews with stops for fleet management.\n\n### When not to use\n\n- General map display without routing: use `MMap` directly.\n- Drawing user-defined routes: use `MMapDraw`.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "`stops` (required): `MapRouteStop[]` — start, waypoints, destination. `path`: `LngLat[]` — the road geometry from a routing service (without it, `provider` fetches one or straight lines are used). `progress`: 0–1 drives the vehicle along the path. `vehicle`: live `[lng, lat]` position, snapped to the route. `vehicleIcon`: Material Symbol (default `navigation`, rotates with the road; use `local_shipping` etc. for icons that face forward). `duration`: ms or `'auto'` (matches the gap between GPS fixes). `fit` (default true): fits the map to the whole route on mount. `follow`: keeps the vehicle centred. `provider`: `MapRouteProvider` to fetch the road (use `osrmRouteProvider()` or write your own). `snap`: `'forward'` (default, never jumps back) or `'nearest'`.\n\nSlots: `#stop { stop, index, done }`, `#stop-popup { stop, index, done }`, `#vehicle { bearing, west }`. Events: `route(result)`, `error(err)`, `stop-click(stop, index)`, `arrive()`. Exposed: `length`, `travelled`, `sourceId`.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMap, MMapRoute, osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'\n\nconst progress = ref(0)\nconst stops = [\n  { label: 'Warehouse', lngLat: [16.9, 52.4] as [number, number] },\n  { label: 'Customer', lngLat: [17.0, 52.5] as [number, number] },\n]\n</script>\n\n<template>\n  <MMap style=\"height: 400px\">\n    <MMapRoute\n      :stops=\"stops\"\n      :progress=\"progress\"\n      :provider=\"osrmRouteProvider()\"\n      vehicle-icon=\"local_shipping\"\n    />\n  </MMap>\n  <input v-model.number=\"progress\" type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" />\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMap, MMapRoute, osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'\n\nconst progress = ref(0)\nconst stops = [\n  { label: 'Warehouse', lngLat: [16.9, 52.4] as [number, number] },\n  { label: 'Customer', lngLat: [17.0, 52.5] as [number, number] },\n]\n</script>\n\n<template>\n  <MMap style=\"height: 400px\">\n    <MMapRoute\n      :stops=\"stops\"\n      :progress=\"progress\"\n      :provider=\"osrmRouteProvider()\"\n      vehicle-icon=\"local_shipping\"\n    />\n  </MMap>\n  <input v-model.number=\"progress\" type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" />\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nimport { osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'\n\nconst provider = osrmRouteProvider()\nconst stops = ref([\n  { lng: 21.01, lat: 52.23 },\n  { lng: 17.03, lat: 51.11 },\n])\n</script>\n<template>\n  <MMap style=\"height:400px\">\n    <MMapRoute :stops=\"stops\" :provider=\"provider\" />\n  </MMap>\n</template>\n```\n\n\n### Cycling route with custom color\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMap, MMapRoute, osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'\n\nconst cycleProvider = osrmRouteProvider({ profile: 'cycling' })\nconst stops = ref([\n  { lng: 21.01, lat: 52.23 },\n  { lng: 21.05, lat: 52.25 },\n])\n</script>\n<template>\n  <MMap style=\"height:400px\">\n    <MMapRoute :stops=\"stops\" :provider=\"cycleProvider\" />\n  </MMap>\n</template>\n```",
+    "pitfalls": "- Pair with `MTrackingTimeline` for a full tracking UI above the map.\n- `osrmRouteProvider()` uses OSRM's public demo server; for production use your own OSRM instance or a different provider. Pass `{ url, profile }` options or implement the `MapRouteProvider` function signature.\n- `snap: 'forward'` (default) prevents the vehicle jumping to the other leg on a route that passes the same place twice (loops, out-and-back streets).\n- When feeding live GPS: set `duration: 'auto'` and update `vehicle` on each position fix; the component interpolates between fixes at the natural pace.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
      "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMap, MMapRoute, osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'\n\nconst progress = ref(0)\nconst stops = [\n  { label: 'Warehouse', lngLat: [16.9, 52.4] as [number, number] },\n  { label: 'Customer', lngLat: [17.0, 52.5] as [number, number] },\n]\n</script>\n\n<template>\n  <MMap style=\"height: 400px\">\n    <MMapRoute\n      :stops=\"stops\"\n      :progress=\"progress\"\n      :provider=\"osrmRouteProvider()\"\n      vehicle-icon=\"local_shipping\"\n    />\n  </MMap>\n  <input v-model.number=\"progress\" type=\"range\" min=\"0\" max=\"1\" step=\"0.01\" />\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nimport { osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'\n\nconst provider = osrmRouteProvider()\nconst stops = ref([\n  { lng: 21.01, lat: 52.23 },\n  { lng: 17.03, lat: 51.11 },\n])\n</script>\n<template>\n  <MMap style=\"height:400px\">\n    <MMapRoute :stops=\"stops\" :provider=\"provider\" />\n  </MMap>\n</template>"
+    },
+    {
+     "title": "Cycling route with custom color",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMap, MMapRoute, osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'\n\nconst cycleProvider = osrmRouteProvider({ profile: 'cycling' })\nconst stops = ref([\n  { lng: 21.01, lat: 52.23 },\n  { lng: 21.05, lat: 52.25 },\n])\n</script>\n<template>\n  <MMap style=\"height:400px\">\n    <MMapRoute :stops=\"stops\" :provider=\"cycleProvider\" />\n  </MMap>\n</template>"
     }
    ],
    "demo": null,
@@ -29414,7 +29592,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -29515,11 +29693,11 @@
     "models": []
    },
    "sections": {
-    "summary": "`MMapSearch` adds a place-search `MCard` inside a corner `MMapControl` of an `MMap`, querying OpenStreetMap Nominatim (`nominatimProvider()`) or a custom `MapSearchProvider` on Enter (or debounced while typing with `instant`), flying to or fitting the picked result's bounding box, optionally dropping an `MMapMarker`, and emitting `select` (source: pkg:src/components/MMapSearch.vue:3-8; pkg:src/components/MMapSearch.vue:46-161; pkg:src/__tests__/MMapTools.test.ts:198-233).",
+    "summary": "`MMapSearch` adds a place-search `MCard` inside a corner `MMapControl` of an `MMap`, querying OpenStreetMap Nominatim (`nominatimProvider()`) or a custom `MapSearchProvider` on Enter (or debounced while typing with `instant`), flying to or fitting the picked result's bounding box, optionally dropping an `MMapMarker`, and emitting `select` (source: pkg:src/components/MMapSearch.vue:3-8; pkg:src/components/MMapSearch.vue:46-154; pkg:src/__tests__/MMapTools.test.ts:198-233).",
     "usage": "### When to use\n\n- Adding address, city, or custom warehouse/POI search inside an `MMap` corner (`top-left` by default) (source: pkg:src/components/MMapSearch.vue:3-5; pkg:src/components/MMapSearch.vue:29; pkg:src/components/MMapSearch.vue:39).\n- Connecting your own autocomplete or geocoding API via `provider: (query, signal) => Promise<MapSearchResult[]>` (optionally with `:instant=\"true\"` for 350ms debounced search-as-you-type) (source: pkg:src/components/MMapSearch.vue:27; pkg:src/components/MMapSearch.vue:37; pkg:src/components/MMapSearch.vue:81-84).\n\n### When not to use\n\n- Filtering features already loaded in a map layer: use `MMapFilter` or `useMapFilter()`.\n- Generic app-wide command or record search outside a map: use `MSearchBar` or `MSpotlightSearch`.",
-    "anatomy": "- Corner container: `<MMapControl :position=\"position\" :group=\"false\">` wrapping an `<MCard variant=\"elevated\" class=\"w-80 max-w-[calc(100vw-5rem)] overflow-hidden\">` (default `position: 'top-left'`) (source: pkg:src/components/MMapSearch.vue:29; pkg:src/components/MMapSearch.vue:39; pkg:src/components/MMapSearch.vue:124-125).\n- Search bar form (`role=\"search\"`): leading `search` `MIcon`, `<input type=\"search\" enterkeyhint=\"search\">` with localized `placeholder ?? t.mapSearchPlaces` (`\"Search places\"`), and trailing `MSpinner` (while `loading`) or clear `MIconButton` (`t.clearSearch`) when `query` is non-empty (source: pkg:src/components/MMapSearch.vue:126-140; pkg:src/composables/useLocale.ts:255).\n- Results dropdown: appears beneath a `border-outline-variant` divider when `open && searched && !loading`, rendering a scrollable `MList` (`max-h-72 overflow-y-auto`) of clickable `MListItem` rows with Material Symbols icons chosen from the result's `type` (for example `city` gives `location_city`, `road` gives `road`, `park` gives `park`, `restaurant` gives `restaurant`; any other or missing type gives `location_on`), or a `search_off` empty state (`t.noResults`) (source: pkg:src/components/MMapSearch.vue:112-119; pkg:src/components/MMapSearch.vue:141-157).\n- Result pin (`marker`, default `true`): renders an `<MMapMarker :lng-lat=\"picked.lngLat\" />` once a result is selected until cleared (source: pkg:src/components/MMapSearch.vue:34-35; pkg:src/components/MMapSearch.vue:160).",
+    "anatomy": "- Corner container: `<MMapControl :position=\"position\" :group=\"false\">` wrapping an `<MCard variant=\"elevated\" class=\"w-80 max-w-[calc(100vw-5rem)] overflow-hidden\">` (default `position: 'top-left'`) (source: pkg:src/components/MMapSearch.vue:29; pkg:src/components/MMapSearch.vue:39; pkg:src/components/MMapSearch.vue:124-125).\n- Search bar form (`role=\"search\"`): leading `search` `MIcon`, `<input type=\"search\" enterkeyhint=\"search\">` with localized `placeholder ?? t.mapSearchPlaces` (`\"Search places\"`), and trailing `MSpinner` (while `loading`) or clear `MIconButton` (`t.clearSearch`) when `query` is non-empty (source: pkg:src/components/MMapSearch.vue:126-140; pkg:src/composables/useLocale.ts:255).\n- Results dropdown: appears beneath a `border-outline-variant` divider when `open && searched && !loading`, rendering a scrollable `MList` (`max-h-72 overflow-y-auto`) of clickable `MListItem` rows with Material Symbols icons chosen from the result's `type` (for example `city` gives `location_city`, `road` gives `road`, `park` gives `park`, `restaurant` gives `restaurant`; any other or missing type gives `location_on`), or a `search_off` empty state (`t.noResults`) (source: pkg:src/components/MMapSearch.vue:112-119; pkg:src/components/MMapSearch.vue:141-154).\n- Result pin (`marker`, default `true`): renders an `<MMapMarker :lng-lat=\"picked.lngLat\" />` once a result is selected until cleared (source: pkg:src/components/MMapSearch.vue:34-35; pkg:src/components/MMapSearch.vue:154).",
     "behavior": "- Submits on form submit (Enter) by default; when `instant` is `true`, input changes schedule `search()` after a 350ms debounce (kept off by default because Nominatim's public usage policy forbids search-as-you-type and limits traffic to 1 request/second) (source: pkg:src/components/MMapSearch.vue:36-37; pkg:src/components/MMapSearch.vue:78-85; pkg:src/composables/mapSearch.ts:30-33; pkg:src/__tests__/MMapTools.test.ts:199-208).\n- Request cancellation: every new search aborts the previous `AbortController`, clears `loading` only if the latest controller is still active, and aborts on `clear()` or `onBeforeUnmount` (source: pkg:src/components/MMapSearch.vue:57-76; pkg:src/components/MMapSearch.vue:96-110).\n- Picking a result closes the list, stores `picked`, calls `map.fitBounds([[west, south], [east, north]], { padding: 48, maxZoom: props.zoom })` when `result.bbox` has non-zero width (otherwise `map.flyTo({ center: result.lngLat, zoom: props.zoom })`, default `17`), and emits `select(result)` (source: pkg:src/components/MMapSearch.vue:87-94; pkg:src/__tests__/MMapTools.test.ts:210-219).\n- `nominatimProvider(options)` supports `url`, `limit` (`6`), `language` (defaults to `<html lang>`), `countryCodes`, `viewbox`, and `bounded`, parsing Nominatim's `[south, north, west, east]` `boundingbox` into `[west, south, east, north]` `bbox` (source: pkg:src/composables/mapSearch.ts:16-55; pkg:src/__tests__/MMapTools.test.ts:221-233).",
-    "styling": "- Uses `MCard` (elevated variant), `MList`, `MListItem`, `MSpinner`, and `MIconButton` so colors, borders, and typography follow the active M3 palette and dark mode automatically (source: pkg:src/components/MMapSearch.vue:125-158).\n- Width is constrained to `w-80 max-w-[calc(100vw-5rem)]` to leave room for opposite-corner controls on phones (source: pkg:src/components/MMapSearch.vue:125).",
+    "styling": "- Uses `MCard` (elevated variant), `MList`, `MListItem`, `MSpinner`, and `MIconButton` so colors, borders, and typography follow the active M3 palette and dark mode automatically (source: pkg:src/components/MMapSearch.vue:125-154).\n- Width is constrained to `w-80 max-w-[calc(100vw-5rem)]` to leave room for opposite-corner controls on phones (source: pkg:src/components/MMapSearch.vue:125).",
     "a11y": "- Uses `<form role=\"search\">`, an input of type search, `enterkeyhint=\"search\"`, and explicit `aria-label` (`placeholder ?? t.mapSearchPlaces`) on the `<input>` (source: pkg:src/components/MMapSearch.vue:126-134).\n- Result rows use clickable `MListItem` buttons, and the clear button carries `t.clearSearch` as its `label` (source: pkg:src/components/MMapSearch.vue:139-151).",
     "ssr": "- Must be placed inside `<MMap>`: `MMapSearch` calls `useMap()` without arguments, which throws outside `<MMap>`, while inside `<MMap>` it never mounts on the server because `<MMap>` gates its slot on a v-if over the map instance (source: pkg:src/components/MMapSearch.vue:45; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).\n- Nuxt auto-imports `<MMapSearch>` when `maplibre-gl` is installed; helper functions like `nominatimProvider()` are not `use*` composables so they must still be imported explicitly from `@m3ui-vue/m3ui-vue/map` when customized (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:52-65).",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport 'maplibre-gl/dist/maplibre-gl.css'\nimport { MMap, MMapSearch } from '@m3ui-vue/m3ui-vue/map'\n</script>\n\n<template>\n  <MMap map-style=\"https://demotiles.maplibre.org/style.json\" :center=\"[21.01, 52.23]\" :zoom=\"11\" class=\"h-96 w-full\">\n    <MMapSearch />\n  </MMap>\n</template>\n```\n\n### Typical: Polish Nominatim search restricted to Poland\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport 'maplibre-gl/dist/maplibre-gl.css'\nimport { MMap, MMapSearch, nominatimProvider, type MapSearchResult } from '@m3ui-vue/m3ui-vue/map'\n\nconst provider = nominatimProvider({\n  countryCodes: ['pl'],\n  language: 'pl',\n  limit: 5,\n})\nconst lastPicked = ref<MapSearchResult | null>(null)\n</script>\n\n<template>\n  <div class=\"flex flex-col gap-2\">\n    <MMap map-style=\"https://demotiles.maplibre.org/style.json\" :center=\"[19.145, 51.919]\" :zoom=\"6\" class=\"h-[440px] w-full rounded-2xl\">\n      <MMapSearch\n        :provider=\"provider\"\n        placeholder=\"Szukaj adresu w Polsce\"\n        :zoom=\"15\"\n        @select=\"(place) => { lastPicked = place }\"\n      />\n    </MMap>\n    <p v-if=\"lastPicked\" class=\"text-body-small text-on-surface-variant\">\n      Wybrano: {{ lastPicked.label }}\n    </p>\n  </div>\n</template>\n```\n\n### Advanced: custom instant warehouse/hub search provider\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport 'maplibre-gl/dist/maplibre-gl.css'\nimport { MMap, MMapSearch, type MapSearchProvider, type MapSearchResult } from '@m3ui-vue/m3ui-vue/map'\n\nconst hubs: MapSearchResult[] = [\n  { label: 'Hub Warszawa Centralny', lngLat: [21.0122, 52.2297], type: 'building' },\n  { label: 'Hub Poznań Zachód', lngLat: [16.9252, 52.4064], type: 'building' },\n  { label: 'Port Gdańsk Terminal', lngLat: [18.6466, 54.352], type: 'administrative' },\n]\n\nconst hubProvider: MapSearchProvider = async (query, signal) => {\n  if (signal.aborted) return []\n  const q = query.toLowerCase()\n  return hubs.filter((h) => h.label.toLowerCase().includes(q))\n}\n\nconst pickedName = ref('')\n</script>\n\n<template>\n  <MMap map-style=\"https://demotiles.maplibre.org/style.json\" :center=\"[19.5, 52.5]\" :zoom=\"6\" class=\"h-[440px] w-full rounded-2xl\">\n    <MMapSearch\n      :provider=\"hubProvider\"\n      position=\"top-left\"\n      placeholder=\"Szukaj magazynu lub portu\"\n      instant\n      :marker=\"true\"\n      @select=\"(r) => { pickedName = r.label }\"\n    />\n  </MMap>\n</template>\n```\n\n### Nuxt\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nimport 'maplibre-gl/dist/maplibre-gl.css'\nimport { nominatimProvider } from '@m3ui-vue/m3ui-vue/map'\n\nconst plProvider = nominatimProvider({ countryCodes: ['pl'], language: 'pl' })\n</script>\n\n<template>\n  <MMap map-style=\"https://demotiles.maplibre.org/style.json\" :center=\"[21.01, 52.23]\" :zoom=\"11\" class=\"h-96 w-full rounded-2xl\">\n    <MMapSearch :provider=\"plProvider\" placeholder=\"Wpisz adres i naciśnij Enter\" />\n  </MMap>\n</template>\n```",
@@ -29568,8 +29746,8 @@
      "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MMap.vue#L396"
     },
     {
-     "ref": "pkg:src/components/MMapSearch.vue:1-162",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MMapSearch.vue#L1-L162"
+     "ref": "pkg:src/components/MMapSearch.vue:1-154",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MMapSearch.vue#L1-L154"
     },
     {
      "ref": "pkg:src/composables/mapSearch.ts:1-56",
@@ -30561,20 +30739,32 @@
     "summary": "`MMentionField` is a text field that opens a pick list when you type a trigger character (`@`, `#`, or any character configured in `sources`). Items come from a static array or an async `search(query, signal)` function (debounced, aborted on change). Arrow keys navigate, Enter or Tab picks (Escape closes). The raw text is `v-model`; the picked items still present in the text are `v-model:mentions` with their ids. Multi-line by default. Built on `MTextField` (source: pkg:dist/api.json).",
     "usage": "### When to use\n\n- Chat composer or comment box with @user mentions or #tag lookup.\n- Rich-text-lite fields where links to entities (users, issues, tasks) are embedded as plain text.\n\n### When not to use\n\n- Full rich text with formatting (bold, links, images): use `MRichTextEditor`.\n- Plain autocomplete without trigger characters: use `MAutocomplete`.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "**`modelValue`** (required `string`): the plain text value.\n\n**`mentions`** (`MentionRef[]`): the picked items still in the text (`v-model:mentions`): `[{ trigger, id, label }]`.\n\n**`sources`** (required `MentionSource[]`): trigger definitions — `{ trigger: '@', items: [...] }` for static or `{ trigger: '@', search: async (q, signal) => [...] }` for async.\n\n**`multiline`** (`boolean`, default `true`): textarea mode. Set to `false` for a single-line field.\n\n**`autoGrow`** / **`maxRows`**: auto-grow with content.\n\n**`debounce`** (`number`, default `200`): delay before calling `search`.\n\nSupports `MForm` integration via `name`, `rules`, `validateOn`, `validateDebounce`, `required`.\n\n**`#item` slot**: `{ item, source, active }` — customise how each suggestion looks.\n\nExposed: `focus()`, `insert(text)`.\n\n**Important**: keys used while the list is open (arrows, Enter, Tab) are `preventDefault`ed before your `@keydown` sees them. A composer that sends on Enter should check `e.defaultPrevented` first.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMentionField, type MentionSource } from '@m3ui-vue/m3ui-vue'\n\nconst text = ref('')\nconst mentions = ref([])\n\nconst sources: MentionSource[] = [\n  {\n    trigger: '@',\n    items: [\n      { id: '1', label: 'Alice' },\n      { id: '2', label: 'Bob' },\n    ],\n  },\n]\n</script>\n\n<template>\n  <MMentionField\n    v-model=\"text\"\n    v-model:mentions=\"mentions\"\n    :sources=\"sources\"\n    label=\"Comment\"\n  />\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMentionField } from '@m3ui-vue/m3ui-vue'\n\nconst text = ref('')\nconst mentions = ref([])\n\nconst sources = [\n  {\n    trigger: '@',\n    items: [\n      { id: '1', label: 'Alice' },\n      { id: '2', label: 'Bob' },\n    ],\n  },\n]\n</script>\n\n<template>\n  <MMentionField\n    v-model=\"text\"\n    v-model:mentions=\"mentions\"\n    :sources=\"sources\"\n    label=\"Comment\"\n  />\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst text = ref('')\nconst users = [\n  { id: '1', name: 'Alice' },\n  { id: '2', name: 'Bob' },\n]\n</script>\n<template>\n  <MMentionField v-model=\"text\" :sources=\"[{ trigger: '@', items: users }]\" label=\"Comment\" />\n</template>\n```\n\n\n### Multi-trigger with users and tags\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMentionField } from '@m3ui-vue/m3ui-vue'\n\nconst text = ref('')\nconst sources = [\n  { trigger: '@', items: [{ id: '1', label: 'Alice' }, { id: '2', label: 'Bob' }] },\n  { trigger: '#', items: [{ id: 'bug', label: 'bug' }, { id: 'feature', label: 'feature' }] },\n]\n</script>\n<template>\n  <MMentionField v-model=\"text\" :sources=\"sources\" label=\"Write a comment\" />\n</template>\n```",
+    "pitfalls": "- The trigger character must appear at the start of a word (after a space or at the start of the text); mid-word triggers are ignored.\n- Items still in the text are tracked automatically as text changes (deletions remove them from `mentions`).\n- For async sources, the request is aborted when the query changes, preventing stale results.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
-     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMentionField, type MentionSource } from '@m3ui-vue/m3ui-vue'\n\nconst text = ref('')\nconst mentions = ref([])\n\nconst sources: MentionSource[] = [\n  {\n    trigger: '@',\n    items: [\n      { id: '1', label: 'Alice' },\n      { id: '2', label: 'Bob' },\n    ],\n  },\n]\n</script>\n\n<template>\n  <MMentionField\n    v-model=\"text\"\n    v-model:mentions=\"mentions\"\n    :sources=\"sources\"\n    label=\"Comment\"\n  />\n</template>"
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMentionField } from '@m3ui-vue/m3ui-vue'\n\nconst text = ref('')\nconst mentions = ref([])\n\nconst sources = [\n  {\n    trigger: '@',\n    items: [\n      { id: '1', label: 'Alice' },\n      { id: '2', label: 'Bob' },\n    ],\n  },\n]\n</script>\n\n<template>\n  <MMentionField\n    v-model=\"text\"\n    v-model:mentions=\"mentions\"\n    :sources=\"sources\"\n    label=\"Comment\"\n  />\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst text = ref('')\nconst users = [\n  { id: '1', name: 'Alice' },\n  { id: '2', name: 'Bob' },\n]\n</script>\n<template>\n  <MMentionField v-model=\"text\" :sources=\"[{ trigger: '@', items: users }]\" label=\"Comment\" />\n</template>"
+    },
+    {
+     "title": "Multi-trigger with users and tags",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MMentionField } from '@m3ui-vue/m3ui-vue'\n\nconst text = ref('')\nconst sources = [\n  { trigger: '@', items: [{ id: '1', label: 'Alice' }, { id: '2', label: 'Bob' }] },\n  { trigger: '#', items: [{ id: 'bug', label: 'bug' }, { id: 'feature', label: 'feature' }] },\n]\n</script>\n<template>\n  <MMentionField v-model=\"text\" :sources=\"sources\" label=\"Write a comment\" />\n</template>"
     }
    ],
    "demo": null,
@@ -30587,7 +30777,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -33488,20 +33678,32 @@
     "summary": "`MNotificationCenter` is an inbox of notifications grouped by day (Today, Yesterday, then dates), newest first, with relative times in the app's language, unread items marked, an All / Unread filter, and Mark all as read. A click opens an item and marks it read; a sideways swipe, its dismiss button, or Delete dismisses it. The list is the `v-model`; reading and dismissing mutate it. Place it in a menu, a side sheet, or a full page — the component does not float on its own.",
     "usage": "### When to use\n\n- As the notification inbox behind a bell icon button, opened in an `MMenu` or `MNavigationDrawer`.\n- As a full dedicated notifications page.\n\n### When not to use\n\n- For ephemeral in-app toasts: use `useToast()`.\n- For a live feed that auto-fetches new items without user action: manage the `v-model` array yourself.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "`modelValue` (required): `InboxNotification[]` — the notification list; each item has at least `{ id, title, body?, read, createdAt }`. Reading or dismissing emits `update:modelValue` with the mutated array. `title` overrides the header label. `filter` toggles the All/Unread chip bar. `dismissible` controls whether the dismiss button appears. `maxHeight` sets a CSS max-height so the list scrolls internally.\n\nEvents: `open(item)` fires when an item is clicked or activated by keyboard; `dismiss(item)` fires when it is swiped or deleted.\n\nSlots: `#item { item }` to replace the default row; `#empty` for the empty-state content.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MNotificationCenter } from '@m3ui-vue/m3ui-vue'\nimport type { InboxNotification } from '@m3ui-vue/m3ui-vue'\n\nconst notifications = ref<InboxNotification[]>([\n  { id: '1', title: 'Order shipped', read: false, createdAt: new Date() },\n  { id: '2', title: 'Payment received', body: 'Invoice #4821', read: true, createdAt: new Date(Date.now() - 86400000) },\n])\n</script>\n\n<template>\n  <MNotificationCenter v-model=\"notifications\" @open=\"console.log('opened', $event)\" />\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MNotificationCenter } from '@m3ui-vue/m3ui-vue'\nconst notifications = ref<InboxNotification[]>([\n  { id: '1', title: 'Order shipped', read: false, createdAt: new Date() },\n  { id: '2', title: 'Payment received', body: 'Invoice #4821', read: true, createdAt: new Date(Date.now() - 86400000) },\n])\n</script>\n\n<template>\n  <MNotificationCenter v-model=\"notifications\" @open=\"console.log('opened', $event)\" />\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst notifications = ref([\n  { id: '1', title: 'New message', body: 'You have a new message', createdAt: new Date() },\n])\n</script>\n<template>\n  <MNotificationCenter\n    v-model=\"notifications\"\n    @dismiss=\"id => (notifications.value = notifications.value.filter(n => n.id !== id))\"\n  />\n</template>\n```\n\n\n### With dismiss-all action\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MNotificationCenter } from '@m3ui-vue/m3ui-vue'\n\nconst notifications = ref([\n  { id: '1', title: 'Deploy finished', body: 'Prod deploy succeeded.', read: false, createdAt: new Date() },\n  { id: '2', title: 'Comment', body: 'Alice commented.', read: false, createdAt: new Date() },\n])\nfunction dismissAll() { notifications.value = [] }\n</script>\n<template>\n  <MNotificationCenter\n    v-model=\"notifications\"\n    @dismiss=\"id => (notifications.value = notifications.value.filter(n => n.id !== id))\"\n  />\n</template>\n```",
+    "pitfalls": "- `MNotificationCenter` does not float; wrap it in `MMenu` (attached to a bell `MIconButton`) or use it as a full-width panel in a drawer.\n- For programmatic toasts, use `useToast()` — that composable does not interact with this component.\n- The relative time display (`\"5 min ago\"`, `\"Yesterday\"`) uses `Intl.RelativeTimeFormat` and refreshes automatically; it respects the app's locale set via `createM3UI({ locale })`.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
-     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MNotificationCenter } from '@m3ui-vue/m3ui-vue'\nimport type { InboxNotification } from '@m3ui-vue/m3ui-vue'\n\nconst notifications = ref<InboxNotification[]>([\n  { id: '1', title: 'Order shipped', read: false, createdAt: new Date() },\n  { id: '2', title: 'Payment received', body: 'Invoice #4821', read: true, createdAt: new Date(Date.now() - 86400000) },\n])\n</script>\n\n<template>\n  <MNotificationCenter v-model=\"notifications\" @open=\"console.log('opened', $event)\" />\n</template>"
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MNotificationCenter } from '@m3ui-vue/m3ui-vue'\nconst notifications = ref<InboxNotification[]>([\n  { id: '1', title: 'Order shipped', read: false, createdAt: new Date() },\n  { id: '2', title: 'Payment received', body: 'Invoice #4821', read: true, createdAt: new Date(Date.now() - 86400000) },\n])\n</script>\n\n<template>\n  <MNotificationCenter v-model=\"notifications\" @open=\"console.log('opened', $event)\" />\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst notifications = ref([\n  { id: '1', title: 'New message', body: 'You have a new message', createdAt: new Date() },\n])\n</script>\n<template>\n  <MNotificationCenter\n    v-model=\"notifications\"\n    @dismiss=\"id => (notifications.value = notifications.value.filter(n => n.id !== id))\"\n  />\n</template>"
+    },
+    {
+     "title": "With dismiss-all action",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MNotificationCenter } from '@m3ui-vue/m3ui-vue'\n\nconst notifications = ref([\n  { id: '1', title: 'Deploy finished', body: 'Prod deploy succeeded.', read: false, createdAt: new Date() },\n  { id: '2', title: 'Comment', body: 'Alice commented.', read: false, createdAt: new Date() },\n])\nfunction dismissAll() { notifications.value = [] }\n</script>\n<template>\n  <MNotificationCenter\n    v-model=\"notifications\"\n    @dismiss=\"id => (notifications.value = notifications.value.filter(n => n.id !== id))\"\n  />\n</template>"
     }
    ],
    "demo": null,
@@ -33514,7 +33716,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -35241,7 +35443,7 @@
    "description": "Sign and fill a PDF: fields placed on its pages (signature, initials, name, date, text, checkbox) that the signer fills in order, a signature drawn with a finger or mouse or typed, adopted once and reused for every signature field, and `save()` to get the PDF with everything written into it. In `prepare` mode the sender places the fields instead: add, drag, resize, mark required. Fields are plain JSON (`v-model:fields`, positions as fractions of the page), so a backend can store them and send them to each signer (`signer` picks whose fields are active). Built on MPdfViewer (zoom, search, thumbnails) and MSignaturePad. Writing the PDF needs `pdf-lib`. A visual signature, as e-signature flows show and print; for a certificate-based digital signature (PAdES), sign the saved file on your server. Available from the `/pdf-sign` entry point (it needs `pdfjs-dist` and `pdf-lib`). Not an M3 spec component.",
    "m3": null,
    "since": "1.8.0",
-   "ssr": "no",
+   "ssr": "client-only",
    "peerDependencies": [
     "pdfjs-dist",
     "pdf-lib"
@@ -35265,10 +35467,10 @@
     "digital signature",
     "signing flow",
     "pdf signer",
-    "podpisywanie PDF",
+    "podpisywanie pdf",
     "podpis elektroniczny",
-    "wypełnianie PDF",
-    "pola PDF",
+    "wypełnianie pdf",
+    "pola pdf",
     "podpis"
    ],
    "api": {
@@ -35392,20 +35594,32 @@
     "summary": "`MPdfSigner` is a PDF signing and filling component built on `MPdfViewer` and `MSignaturePad`. Fields (signature, initials, name, date, text, checkbox) are placed on pages as fractions of the page size; in `mode=\"sign\"` the signer fills them in order (Next field, a count of what's missing, Finish). A signature drawn or typed is adopted once and reused for every signature field; date fields fill with today's date; `signerName` pre-fills name fields. `mode=\"prepare\"` lets the sender place fields: add, drag, resize, mark required. `save()` returns the PDF bytes with everything written via `pdf-lib`. `signPdf(bytes, fields)` does the same without rendering the component. Fields are plain JSON (`v-model:fields`), storable in a database and assignable to multiple signers via the `signer` prop. This is a visual e-signature (ink-on-paper style), not a certificate-based digital signature (PAdES). Available from the `/pdf-sign` entry point (requires both `pdfjs-dist` and `pdf-lib`).",
     "usage": "### When to use\n\n- Document signing flows: contracts, NDAs, offer letters, intake forms.\n- Form-filling workflows where PDFs have fixed layouts.\n- Multi-party signing: call `MPdfSigner` once per signer with their `signer` id.\n\n### When not to use\n\n- Certificate-based digital signatures (PAdES/PKCS#7): sign the saved file on a backend with a proper signing library.\n- Fillable XFA forms: `pdf-lib` supports only AcroForm fields.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "`src`: `PdfSource` (URL, `Uint8Array`, or `File`/`Blob`). `fields`: `PdfSignField[]` (v-model:fields) — field definitions with `type`, `page`, `x`/`y`/`w`/`h` as fractions, `required`, and optional `signer`. `mode`: `'sign'` (default) or `'prepare'`. `signer`: string — only this signer's fields are active. `signerName`: pre-fills name fields and typed signatures. `dateFormat`: `Intl.DateTimeFormatOptions` for date fields. `types`: the field types shown in prepare mode. `workerSrc`: pdf.js worker URL.\n\nEvents: `finish()` — the user pressed Finish; call `save()` here. `complete()` — all required fields are filled. `update:fields(fields)`.\n\nExposed: `save(options?)` → `Promise<Uint8Array>` — the signed PDF; `next()` — scroll to the next empty required field; `complete: boolean`.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MPdfSigner } from '@m3ui-vue/m3ui-vue/pdf-sign'\nimport type { PdfSignField } from '@m3ui-vue/m3ui-vue/pdf-sign'\n\nconst fields = ref<PdfSignField[]>([\n  { type: 'signature', page: 1, x: 0.1, y: 0.8, w: 0.35, h: 0.08, required: true },\n  { type: 'date', page: 1, x: 0.5, y: 0.8, w: 0.2, h: 0.08, required: true },\n])\nconst signer = ref<InstanceType<typeof MPdfSigner>>()\n\nasync function download() {\n  const bytes = await signer.value?.save()\n  if (bytes) saveAs(new Blob([bytes], { type: 'application/pdf' }), 'signed.pdf')\n}\n</script>\n\n<template>\n  <MPdfSigner\n    ref=\"signer\"\n    src=\"/contract.pdf\"\n    v-model:fields=\"fields\"\n    signer-name=\"Jane Smith\"\n    @finish=\"download\"\n  />\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MPdfSigner } from '@m3ui-vue/m3ui-vue/pdf-sign'\nimport type { PdfSignField } from '@m3ui-vue/m3ui-vue/pdf-sign'\n\nconst fields = ref<PdfSignField[]>([\n  { type: 'signature', page: 1, x: 0.1, y: 0.8, w: 0.35, h: 0.08, required: true },\n  { type: 'date', page: 1, x: 0.5, y: 0.8, w: 0.2, h: 0.08, required: true },\n])\nconst signer = ref<InstanceType<typeof MPdfSigner>>()\n\nasync function download() {\n  const bytes = await signer.value?.save()\n  if (bytes) saveAs(new Blob([bytes], { type: 'application/pdf' }), 'signed.pdf')\n}\n</script>\n\n<template>\n  <MPdfSigner\n    ref=\"signer\"\n    src=\"/contract.pdf\"\n    v-model:fields=\"fields\"\n    signer-name=\"Jane Smith\"\n    @finish=\"download\"\n  />\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst pdfUrl = ref('/contracts/agreement.pdf')\nconst fields = ref([\n  { type: 'signature', key: 'sig1', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true },\n])\nfunction onSign() { console.log('Signing complete') }\n</script>\n<template>\n  <MPdfSigner :src=\"pdfUrl\" :fields=\"fields\" @complete=\"onSign\" />\n</template>\n```\n\n\n### Multi-page contract signing\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MPdfSigner } from '@m3ui-vue/m3ui-vue/pdf-sign'\n\nconst pdfUrl = ref('/contracts/nda.pdf')\nconst fields = ref([\n  { type: 'signature', key: 'sig', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true },\n  { type: 'date', key: 'date', page: 0, x: 0.5, y: 0.8, w: 0.2, h: 0.04 },\n])\n\nfunction onComplete(signedFields: unknown[]) {\n  console.log('All fields signed', signedFields)\n}\n</script>\n<template>\n  <MPdfSigner :src=\"pdfUrl\" :fields=\"fields\" @complete=\"onComplete\" />\n</template>\n```",
+    "pitfalls": "- Import from `@m3ui-vue/m3ui-vue/pdf-sign` (not `/pdf`). The `/pdf` entry point provides only `MPdfViewer` and `usePdf` and does not require `pdf-lib`.\n- `signPdf(bytes, fields)` is a standalone function for server-side or headless use (Node.js).\n- In `mode=\"prepare\"`, the sender places fields; store `fields` and load them for each signer later with `mode=\"sign\"`.\n- `shownToUser(fields)` returns only the fields visible to a given signer. `fieldMissing(fields)` lists unfilled required fields. `isComplete(fields)` returns true when all required fields are filled.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
      "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MPdfSigner } from '@m3ui-vue/m3ui-vue/pdf-sign'\nimport type { PdfSignField } from '@m3ui-vue/m3ui-vue/pdf-sign'\n\nconst fields = ref<PdfSignField[]>([\n  { type: 'signature', page: 1, x: 0.1, y: 0.8, w: 0.35, h: 0.08, required: true },\n  { type: 'date', page: 1, x: 0.5, y: 0.8, w: 0.2, h: 0.08, required: true },\n])\nconst signer = ref<InstanceType<typeof MPdfSigner>>()\n\nasync function download() {\n  const bytes = await signer.value?.save()\n  if (bytes) saveAs(new Blob([bytes], { type: 'application/pdf' }), 'signed.pdf')\n}\n</script>\n\n<template>\n  <MPdfSigner\n    ref=\"signer\"\n    src=\"/contract.pdf\"\n    v-model:fields=\"fields\"\n    signer-name=\"Jane Smith\"\n    @finish=\"download\"\n  />\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst pdfUrl = ref('/contracts/agreement.pdf')\nconst fields = ref([\n  { type: 'signature', key: 'sig1', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true },\n])\nfunction onSign() { console.log('Signing complete') }\n</script>\n<template>\n  <MPdfSigner :src=\"pdfUrl\" :fields=\"fields\" @complete=\"onSign\" />\n</template>"
+    },
+    {
+     "title": "Multi-page contract signing",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MPdfSigner } from '@m3ui-vue/m3ui-vue/pdf-sign'\n\nconst pdfUrl = ref('/contracts/nda.pdf')\nconst fields = ref([\n  { type: 'signature', key: 'sig', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true },\n  { type: 'date', key: 'date', page: 0, x: 0.5, y: 0.8, w: 0.2, h: 0.04 },\n])\n\nfunction onComplete(signedFields: unknown[]) {\n  console.log('All fields signed', signedFields)\n}\n</script>\n<template>\n  <MPdfSigner :src=\"pdfUrl\" :fields=\"fields\" @complete=\"onComplete\" />\n</template>"
     }
    ],
    "demo": null,
@@ -35418,7 +35632,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -37689,7 +37903,7 @@
    "description": "Reads QR codes (and barcodes) with the device's camera: a live preview with an M3 viewfinder, reading a few times a second. Uses the browser's `BarcodeDetector` where there is one (Chrome on Android and desktop, Edge, Samsung Internet; not Firefox or Safari on desktop); elsewhere, pass a `detector` of yours (jsQR, ZXing) that reads an `ImageData`, or it says the browser can't. Each code read is emitted once (`detect`) and is the v-model; the same code isn't repeated for 2 seconds. `once` stops the camera after the first. Needs a secure page (https or localhost).",
    "m3": null,
    "since": "1.6.1",
-   "ssr": "no",
+   "ssr": "client-only",
    "peerDependencies": [],
    "nuxt": {
     "autoImport": true,
@@ -37700,19 +37914,19 @@
     "MTextField"
    ],
    "keywords": [
-    "QR",
+    "qr",
     "barcode",
     "scanner",
     "scan",
-    "BarcodeDetector",
+    "barcodedetector",
     "camera",
     "reader",
     "skaner",
-    "kod QR",
+    "kod qr",
     "kod kreskowy",
     "skanowanie",
     "czytnik kodów",
-    "EAN",
+    "ean",
     "skanowanie towarów"
    ],
    "api": {
@@ -37830,20 +38044,32 @@
     "summary": "`MQRScanner` reads QR codes and barcodes with the device's camera: a live preview with an M3-styled viewfinder that flashes on each read. Uses the browser's `BarcodeDetector` API (Chrome on Android/desktop, Edge, Samsung Internet; not Firefox or Safari desktop). Pass a custom `detector` function reading `ImageData` for broader support (jsQR, ZXing). The same code is not repeated for 2 seconds. `once` stops after the first read. Needs https or localhost (source: pkg:dist/api.json).",
     "usage": "### When to use\n\n- Warehouse picking and receiving: scan product EAN/barcode.\n- QR code login, ticket or voucher verification.\n- In-app camera scanner where a hardware reader is not available.\n\n### When not to use\n\n- Hardware scanner (keyboard wedge): just focus `MTextField` and read the keystrokes — no camera component needed.\n- Photo capture without code reading: use `MCameraCapture`.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "**`modelValue`** (`string | null`): the last code read (v-model).\n\n**`formats`** (`string[]`, default `['qr_code']`): formats for `BarcodeDetector` to look for (e.g. `['qr_code', 'ean_13', 'code_128']`).\n\n**`detector`** (`ScanDetector`): custom reader function `(frame: ImageData) => Promise<string | null>` for browsers without `BarcodeDetector`.\n\n**`once`** (`boolean`, default `false`): stop the camera after the first successful read.\n\n**`autostart`** (`boolean`, default `false`): start on mount instead of on a button press.\n\n**`interval`** (`number`, default `250`): how often to check for a code, in ms.\n\n**`facing`** (`'environment' | 'user'`, default `'environment'`): camera to use.\n\n**Events**: `detect({ rawValue, format })` on each read; `error('denied' | 'unavailable' | 'unsupported' | 'failed')` on failure.\n\nExposed: `start()`, `stop()`.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { MQRScanner } from '@m3ui-vue/m3ui-vue'\n\nfunction onDetect(result: { rawValue: string; format: string }) {\n  console.log('Scanned:', result.rawValue)\n}\n</script>\n\n<template>\n  <MQRScanner\n    :formats=\"['qr_code', 'ean_13']\"\n    :once=\"true\"\n    @detect=\"onDetect\"\n  />\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { MQRScanner } from '@m3ui-vue/m3ui-vue'\n\nfunction onDetect(result: { rawValue: string; format: string }) {\n  console.log('Scanned:', result.rawValue)\n}\n</script>\n\n<template>\n  <MQRScanner\n    :formats=\"['qr_code', 'ean_13']\"\n    :once=\"true\"\n    @detect=\"onDetect\"\n  />\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nfunction onScan(value: string) {\n  console.log('QR code:', value)\n}\n</script>\n<template>\n  <MQRScanner @detect=\"onScan\" />\n</template>\n```\n\n\n### Continuous scan with pause\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MQRScanner, MButton } from '@m3ui-vue/m3ui-vue'\n\nconst scanning = ref(true)\nconst lastCode = ref('')\n\nfunction onDetect(value: string) {\n  lastCode.value = value\n  scanning.value = false\n}\n</script>\n<template>\n  <MQRScanner v-model=\"scanning\" @detect=\"onDetect\" />\n  <div v-if=\"lastCode\">\n    <p>Scanned: {{ lastCode }}</p>\n    <MButton @click=\"scanning = true\">Scan again</MButton>\n  </div>\n</template>\n```",
+    "pitfalls": "- `BarcodeDetector` is not available in Firefox or Safari desktop. Use jsQR or ZXing via the `detector` prop for cross-browser support.\n- Requires https or localhost. On plain http the camera cannot be accessed.\n- Not SSR-compatible: use `<ClientOnly>` in Nuxt.\n- For warehouse apps that also allow manual entry, pair with `MTextField` as a fallback (see the `mobile-scan-screen` recipe).",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
      "code": "<script setup lang=\"ts\">\nimport { MQRScanner } from '@m3ui-vue/m3ui-vue'\n\nfunction onDetect(result: { rawValue: string; format: string }) {\n  console.log('Scanned:', result.rawValue)\n}\n</script>\n\n<template>\n  <MQRScanner\n    :formats=\"['qr_code', 'ean_13']\"\n    :once=\"true\"\n    @detect=\"onDetect\"\n  />\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nfunction onScan(value: string) {\n  console.log('QR code:', value)\n}\n</script>\n<template>\n  <MQRScanner @detect=\"onScan\" />\n</template>"
+    },
+    {
+     "title": "Continuous scan with pause",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MQRScanner, MButton } from '@m3ui-vue/m3ui-vue'\n\nconst scanning = ref(true)\nconst lastCode = ref('')\n\nfunction onDetect(value: string) {\n  lastCode.value = value\n  scanning.value = false\n}\n</script>\n<template>\n  <MQRScanner v-model=\"scanning\" @detect=\"onDetect\" />\n  <div v-if=\"lastCode\">\n    <p>Scanned: {{ lastCode }}</p>\n    <MButton @click=\"scanning = true\">Scan again</MButton>\n  </div>\n</template>"
     }
    ],
    "demo": null,
@@ -37856,7 +38082,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -46842,20 +47068,32 @@
     "summary": "`MSpreadsheet` is an editable spreadsheet grid: type, select ranges (mouse or Shift+arrows), copy/paste to and from Excel and Google Sheets (tab-separated, quoted cells with tabs and newlines), drag the fill handle to copy or continue a series, formulas (`=SUM(A1:A10)`, `=IF(B2>0,\"yes\",\"no\")`, relative and `$`-locked references), Ctrl+Z undo/redo, frozen rows and columns, and resizable columns. Only visible rows are rendered, so thousands of rows stay smooth. `v-model` is `SpreadsheetCell[][]` — cells as typed; a formula is a string starting with `=`. Computed values are shown but not stored. Formula engine helpers are exported: `createSheetEvaluator`, `evaluateFormula`, `shiftFormula`, `cellName`, `parseCellName`, `columnName`, `columnIndex`, `formatNumber`, `spreadsheetFunctions`, and `FormulaError`. Not an M3 spec component.",
     "usage": "### When to use\n\n- In-app data entry grids that need formulas, copy-paste with Excel, or bulk editing.\n- Budget templates, pricing tables, schedule sheets embedded in an application.\n\n### When not to use\n\n- Read-only tabular data display: use `MDataTable`.\n- Simple editable lists without formulas: use `MDataTable` with inline editing.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "`modelValue`: `SpreadsheetCell[][]` (rows × cols). `rows` / `cols` set the minimum grid size. `frozenRows` / `frozenColumns` pin headers. `columnWidths`: `number[]` (v-model:columnWidths, updated when user resizes). `columnLabels` replaces A/B/C headers with custom text. `format(value, cell)`: callback for rendering currencies, dates, etc. `readonly` allows selection/copy but no edits. `formulaBar` (default true) shows the cell name and formula. `functions`: record of custom formula functions.\n\nEvents: `change(changes)` — `{ row, col, value, oldValue }[]` per edit batch; `selection-change(range)`.\n\nExposed: `select(start, end?)`, `value(r, c)`, `undo()`, `redo()`, `clear()`, `selection`, `focus()`.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MSpreadsheet } from '@m3ui-vue/m3ui-vue'\n\nconst cells = ref([\n  ['Item', 'Price', 'Qty', 'Total'],\n  ['Widget', 9.99, 10, '=B2*C2'],\n  ['Gadget', 24.99, 5, '=B3*C3'],\n  ['', '', '', '=SUM(D2:D3)'],\n])\n</script>\n\n<template>\n  <MSpreadsheet v-model=\"cells\" :rows=\"20\" :cols=\"8\" :frozen-rows=\"1\" class=\"h-96\" />\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MSpreadsheet } from '@m3ui-vue/m3ui-vue'\n\nconst cells = ref([\n  ['Item', 'Price', 'Qty', 'Total'],\n  ['Widget', 9.99, 10, '=B2*C2'],\n  ['Gadget', 24.99, 5, '=B3*C3'],\n  ['', '', '', '=SUM(D2:D3)'],\n])\n</script>\n\n<template>\n  <MSpreadsheet v-model=\"cells\" :rows=\"20\" :cols=\"8\" :frozen-rows=\"1\" class=\"h-96\" />\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst rows = ref([\n  ['Product', 'Price', 'Qty'],\n  ['Widget A', 9.99, 100],\n  ['Widget B', 24.99, 50],\n])\n</script>\n<template>\n  <MSpreadsheet v-model=\"rows\" />\n</template>\n```\n\n\n### With formulas\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MSpreadsheet } from '@m3ui-vue/m3ui-vue'\n\nconst data = ref([\n  ['Item', 'Price', 'Qty', 'Total'],\n  ['A', 10, 5, '=B2*C2'],\n  ['B', 25, 2, '=B3*C3'],\n])\n</script>\n<template>\n  <MSpreadsheet v-model=\"data\" />\n</template>\n```",
+    "pitfalls": "- Formulas use standard cell references: `A1`, `$B$2` (absolute), ranges `A1:C3`. Available functions: `SUM`, `AVERAGE`, `MIN`, `MAX`, `COUNT`, `COUNTA`, `COUNTBLANK`, `SUMIF`, `COUNTIF`, `ROUND`, `ABS`, `SQRT`, `POWER`, `MOD`, `INT`, `IF`, `IFERROR`, `AND`, `OR`, `NOT`, `CONCAT`, `CONCATENATE`, `LEN`, `UPPER`, `LOWER`, `TRIM`, `LEFT`, `RIGHT`, plus your own via `functions`.\n- Use `createSheetEvaluator(cells).value(row, col)` to work out cell values without rendering the grid (e.g. server-side formula evaluation).\n- `formatNumber(value, format)` formats numbers as currencies or dates using the same rules as the `format` prop callback.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
      "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MSpreadsheet } from '@m3ui-vue/m3ui-vue'\n\nconst cells = ref([\n  ['Item', 'Price', 'Qty', 'Total'],\n  ['Widget', 9.99, 10, '=B2*C2'],\n  ['Gadget', 24.99, 5, '=B3*C3'],\n  ['', '', '', '=SUM(D2:D3)'],\n])\n</script>\n\n<template>\n  <MSpreadsheet v-model=\"cells\" :rows=\"20\" :cols=\"8\" :frozen-rows=\"1\" class=\"h-96\" />\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst rows = ref([\n  ['Product', 'Price', 'Qty'],\n  ['Widget A', 9.99, 100],\n  ['Widget B', 24.99, 50],\n])\n</script>\n<template>\n  <MSpreadsheet v-model=\"rows\" />\n</template>"
+    },
+    {
+     "title": "With formulas",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MSpreadsheet } from '@m3ui-vue/m3ui-vue'\n\nconst data = ref([\n  ['Item', 'Price', 'Qty', 'Total'],\n  ['A', 10, 5, '=B2*C2'],\n  ['B', 25, 2, '=B3*C3'],\n])\n</script>\n<template>\n  <MSpreadsheet v-model=\"data\" />\n</template>"
     }
    ],
    "demo": null,
@@ -46868,7 +47106,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -51329,14 +51567,14 @@
    "keywords": [
     "timezone",
     "time zone",
-    "IANA",
-    "UTC",
+    "iana",
+    "utc",
     "offset",
     "picker",
     "select",
     "strefa czasowa",
     "wybór strefy",
-    "UTC offset",
+    "utc offset",
     "czas lokalny"
    ],
    "api": {
@@ -51493,20 +51731,32 @@
     "summary": "`MTimezoneSelect` is a searchable time zone picker: every IANA time zone the browser knows (`Intl.supportedValuesOf('timeZone')`), labelled with its current UTC offset and city name (\"UTC−03:00 · Buenos Aires\"), sorted by offset. The `v-model` is the IANA name (`'Europe/Warsaw'`). `detect` auto-fills the user's own zone. Built on `MAutocomplete` (source: pkg:dist/api.json).",
     "usage": "### When to use\n\n- Scheduling or calendar apps where the user sets their time zone.\n- User profile / settings forms with timezone preference.\n- Any form that sends timestamps and needs the user's intended zone.\n\n### When not to use\n\n- When you only need a UTC offset (not a full IANA name): a plain `MSelect` with a fixed offset list may suffice.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "**`modelValue`** (`string | null`): the IANA time zone name, or `null`.\n\n**`detect`** (`boolean`, default `false`): when `true` and the v-model is empty, auto-fills the user's own detected zone on mount.\n\n**`only`** (`string[]`): restrict to only these IANA names.\n\n**`mode`** (`'docked' | 'modal'`): docked dropdown or full dialog.\n\nSupports `MForm` integration via `name`, `rules`, `validateOn`, `validateDebounce`, `required`.\n\nOffsets shown are today's — they move with daylight saving time.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MTimezoneSelect } from '@m3ui-vue/m3ui-vue'\n\nconst tz = ref<string | null>(null)\n</script>\n\n<template>\n  <MTimezoneSelect\n    v-model=\"tz\"\n    label=\"Time zone\"\n    :detect=\"true\"\n    variant=\"outlined\"\n  />\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MTimezoneSelect } from '@m3ui-vue/m3ui-vue'\n\nconst tz = ref<string | null>(null)\n</script>\n\n<template>\n  <MTimezoneSelect\n    v-model=\"tz\"\n    label=\"Time zone\"\n    :detect=\"true\"\n    variant=\"outlined\"\n  />\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst tz = ref('Europe/Warsaw')\n</script>\n<template>\n  <MTimezoneSelect v-model=\"tz\" label=\"Timezone\" />\n</template>\n```\n\n\n### With UTC offset display\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MTimezoneSelect, MForm, MButton, required } from '@m3ui-vue/m3ui-vue'\n\nconst timezone = ref('UTC')\n</script>\n<template>\n  <MForm @submit=\"console.log(timezone)\">\n    <MTimezoneSelect v-model=\"timezone\" name=\"timezone\" label=\"Your timezone\" />\n    <MButton type=\"submit\">Save preferences</MButton>\n  </MForm>\n</template>\n```",
+    "pitfalls": "- The displayed label (\"UTC+01:00 · Warsaw\") reflects the offset at the current moment, so DST transitions are shown correctly.\n- Store the IANA name, not the displayed offset — offsets change twice a year.\n- Pairs with `MCountrySelect` and date/time pickers in international scheduling forms.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
      "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MTimezoneSelect } from '@m3ui-vue/m3ui-vue'\n\nconst tz = ref<string | null>(null)\n</script>\n\n<template>\n  <MTimezoneSelect\n    v-model=\"tz\"\n    label=\"Time zone\"\n    :detect=\"true\"\n    variant=\"outlined\"\n  />\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst tz = ref('Europe/Warsaw')\n</script>\n<template>\n  <MTimezoneSelect v-model=\"tz\" label=\"Timezone\" />\n</template>"
+    },
+    {
+     "title": "With UTC offset display",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MTimezoneSelect, MForm, MButton, required } from '@m3ui-vue/m3ui-vue'\n\nconst timezone = ref('UTC')\n</script>\n<template>\n  <MForm @submit=\"console.log(timezone)\">\n    <MTimezoneSelect v-model=\"timezone\" name=\"timezone\" label=\"Your timezone\" />\n    <MButton type=\"submit\">Save preferences</MButton>\n  </MForm>\n</template>"
     }
    ],
    "demo": null,
@@ -51519,7 +51769,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
@@ -52903,7 +53153,7 @@
     "order status",
     "shipment",
     "ride",
-    "ETA",
+    "eta",
     "arrival",
     "steps",
     "progress",
@@ -53029,20 +53279,32 @@
     "summary": "`MTrackingTimeline` shows an order's journey for deliveries, rides, and shipments. The top area shows the current stage name and arrival time (\"12 min · Arrives 3:45 PM\", auto-updating). Below it, a row of stage icons joined by legs fills progressively as `stepProgress` advances (e.g. driven by `MMapRoute`'s `progress`). The current stage pulses. `delayed` tints everything amber; `canceled` stops all animation and grays out. A `details` section with each stage and its time opens below the icon row, collapsed by default (`v-model:expanded`). Built from M3 primitives (`MTimeline`, `MCollapse`, progress track). Not an M3 spec component.",
     "usage": "### When to use\n\n- Above or beside a map showing `MMapRoute` to give a full tracking experience.\n- As a standalone order-status page component.\n- Ride-hailing, courier, or shipment tracking screens.\n\n### When not to use\n\n- Multi-step forms or wizards: use `MStepper`.\n- Generic timeline of past events (not a moving vehicle): use `MTimeline`.",
     "anatomy": null,
-    "behavior": null,
+    "behavior": "`steps` (required): `TrackingStep[]` — `{ label, icon?, time? }` per stage. `current` (required): 0-based index of the active stage; equals `steps.length` or more when complete. `stepProgress`: 0–1 fill on the current leg. `eta`: string, number (ms timestamp), or `Date` — the expected arrival time; shown as minutes remaining and wall clock time, auto-updating. `status`: `'active'` (default), `'delayed'`, or `'canceled'`. `title`: override the displayed stage name. `message`: subtitle line (\"Your courier is nearby\"). `details` (default true): show the expandable stage list. `expanded` (v-model:expanded): open/close the details.\n\nSlots: `#title { step, index }` to customize the headline; `#extra` for courier info, map thumbnail, etc.",
     "styling": null,
     "a11y": null,
     "ssr": null,
-    "examples": "```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MTrackingTimeline } from '@m3ui-vue/m3ui-vue'\nimport type { TrackingStep } from '@m3ui-vue/m3ui-vue'\n\nconst steps: TrackingStep[] = [\n  { label: 'Picked up', icon: 'inventory_2', time: '14:00' },\n  { label: 'In transit', icon: 'local_shipping', time: '14:30' },\n  { label: 'Out for delivery', icon: 'two_wheeler', time: '15:15' },\n  { label: 'Delivered', icon: 'home', time: null },\n]\nconst current = ref(2)\nconst stepProgress = ref(0.6)\n</script>\n\n<template>\n  <MTrackingTimeline\n    :steps=\"steps\"\n    :current=\"current\"\n    :step-progress=\"stepProgress\"\n    :eta=\"new Date(Date.now() + 12 * 60 * 1000)\"\n    status=\"active\"\n  />\n</template>\n```",
-    "pitfalls": null,
+    "examples": "### Example 1\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MTrackingTimeline } from '@m3ui-vue/m3ui-vue'\nconst steps: TrackingStep[] = [\n  { label: 'Picked up', icon: 'inventory_2', time: '14:00' },\n  { label: 'In transit', icon: 'local_shipping', time: '14:30' },\n  { label: 'Out for delivery', icon: 'two_wheeler', time: '15:15' },\n  { label: 'Delivered', icon: 'home', time: null },\n]\nconst current = ref(2)\nconst stepProgress = ref(0.6)\n</script>\n\n<template>\n  <MTrackingTimeline\n    :steps=\"steps\"\n    :current=\"current\"\n    :step-progress=\"stepProgress\"\n    :eta=\"new Date(Date.now() + 12 * 60 * 1000)\"\n    status=\"active\"\n  />\n</template>\n```\n\n\n### Nuxt usage\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst steps = ref([\n  { id: '1', label: 'Order placed', status: 'done', timestamp: '2026-11-01 10:00' },\n  { id: '2', label: 'Packed', status: 'done', timestamp: '2026-11-02 08:00' },\n  { id: '3', label: 'In transit', status: 'active', timestamp: '2026-11-03 06:00' },\n  { id: '4', label: 'Delivered', status: 'pending' },\n])\n</script>\n<template>\n  <MTrackingTimeline :steps=\"steps\" />\n</template>\n```\n\n\n### Horizontal layout\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MTrackingTimeline } from '@m3ui-vue/m3ui-vue'\n\nconst steps = ref([\n  { id: '1', label: 'Draft', current: false },\n  { id: '2', label: 'Review', current: true },\n  { id: '3', label: 'Approved', current: false },\n])\n</script>\n<template>\n  <MTrackingTimeline :steps=\"steps\" />\n</template>\n```",
+    "pitfalls": "- Drive `stepProgress` from `MMapRoute`'s `progress` event for a live map + tracking timeline pair.\n- `eta` can be a `Date`, a Unix timestamp in ms, or an ISO string; the component computes \"N min\" from `Date.now()` and refreshes every 30 s.\n- `status=\"delayed\"` turns the ETA amber and shows a \"Delayed\" chip; `status=\"canceled\"` stops all animation.\n- The expandable details section uses `MCollapse`, so it respects `prefers-reduced-motion`.",
     "demo": "Component added in a recent release; demo page not yet available on m3ui.dev."
    },
    "examples": [
     {
-     "title": null,
+     "title": "Example 1",
      "lang": "vue",
      "nuxt": false,
-     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MTrackingTimeline } from '@m3ui-vue/m3ui-vue'\nimport type { TrackingStep } from '@m3ui-vue/m3ui-vue'\n\nconst steps: TrackingStep[] = [\n  { label: 'Picked up', icon: 'inventory_2', time: '14:00' },\n  { label: 'In transit', icon: 'local_shipping', time: '14:30' },\n  { label: 'Out for delivery', icon: 'two_wheeler', time: '15:15' },\n  { label: 'Delivered', icon: 'home', time: null },\n]\nconst current = ref(2)\nconst stepProgress = ref(0.6)\n</script>\n\n<template>\n  <MTrackingTimeline\n    :steps=\"steps\"\n    :current=\"current\"\n    :step-progress=\"stepProgress\"\n    :eta=\"new Date(Date.now() + 12 * 60 * 1000)\"\n    status=\"active\"\n  />\n</template>"
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MTrackingTimeline } from '@m3ui-vue/m3ui-vue'\nconst steps: TrackingStep[] = [\n  { label: 'Picked up', icon: 'inventory_2', time: '14:00' },\n  { label: 'In transit', icon: 'local_shipping', time: '14:30' },\n  { label: 'Out for delivery', icon: 'two_wheeler', time: '15:15' },\n  { label: 'Delivered', icon: 'home', time: null },\n]\nconst current = ref(2)\nconst stepProgress = ref(0.6)\n</script>\n\n<template>\n  <MTrackingTimeline\n    :steps=\"steps\"\n    :current=\"current\"\n    :step-progress=\"stepProgress\"\n    :eta=\"new Date(Date.now() + 12 * 60 * 1000)\"\n    status=\"active\"\n  />\n</template>"
+    },
+    {
+     "title": "Nuxt usage",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst steps = ref([\n  { id: '1', label: 'Order placed', status: 'done', timestamp: '2026-11-01 10:00' },\n  { id: '2', label: 'Packed', status: 'done', timestamp: '2026-11-02 08:00' },\n  { id: '3', label: 'In transit', status: 'active', timestamp: '2026-11-03 06:00' },\n  { id: '4', label: 'Delivered', status: 'pending' },\n])\n</script>\n<template>\n  <MTrackingTimeline :steps=\"steps\" />\n</template>"
+    },
+    {
+     "title": "Horizontal layout",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MTrackingTimeline } from '@m3ui-vue/m3ui-vue'\n\nconst steps = ref([\n  { id: '1', label: 'Draft', current: false },\n  { id: '2', label: 'Review', current: true },\n  { id: '3', label: 'Approved', current: false },\n])\n</script>\n<template>\n  <MTrackingTimeline :steps=\"steps\" />\n</template>"
     }
    ],
    "demo": null,
@@ -53055,7 +53317,7 @@
    "verified": {
     "by": "B8",
     "at": "2026-11-29",
-    "method": "api.json"
+    "method": "inferred"
    },
    "curated": true
   },
