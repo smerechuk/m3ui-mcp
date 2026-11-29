@@ -25,11 +25,6 @@ The theme has roles `primary`, `secondary`, `tertiary`, `error`, `success` and s
 
 Workaround: define custom tokens `--color-warning`, `--color-on-warning`, `--color-warning-container`, `--color-on-warning-container` in the main CSS file (inside `@theme`, with `.dark` overrides) so that `bg-warning-container` and `text-on-warning-container` utility classes work.
 
-<a id="form-validation"></a>
-## Form validation
-
-**Resolved in 1.7.0.** `MForm` is a `<form>` wrapper that connects `rules` / `name` / `validateOn` props on each field to a single validated submit. Every field now accepts a `rules` prop (functions or a Standard Schema like Zod/Valibot), emits `blur`, and exposes `validate()` / `resetValidation()`. `MForm` exposes `validate(names?)`, `reset()`, `errors` and `values`. `MCheckbox`, `MSwitch` and `MRadioGroup` show validation messages. See component card `MForm` and recipe `recipes/form-validation`.
-
 <a id="table-controlled-state"></a>
 ## Table without controlled state and without cell renderers
 
