@@ -57,16 +57,16 @@ M3 colors come from roles that exist in a light and a dark scheme and in three c
 export default defineNuxtConfig({
   modules: ['@m3ui-vue/nuxt'],
   css: [
-    // Dla kontrastu średniego i wysokiego wbudowanych palet; moduł dodaje tylko arkusz podstawowy.
+    // For medium and high contrast of built-in palettes; the module adds only the base stylesheet.
     '@m3ui-vue/m3ui-vue/palettes-contrast'
   ],
   m3ui: {
-    // Ciasteczka i skrypt w <head> są domyślnie włączone: serwer zna motyw, paletę i kontrast,
-    // więc interfejs z useM3Theme() nie wymaga <ClientOnly> i nie błyska złym schematem.
+    // Cookies and the <head> script are on by default: the server knows theme, palette and contrast,
+    // so a UI using useM3Theme() needs no <ClientOnly> and does not flash the wrong scheme.
     cookies: true,
     themeScript: true,
     contrast: 'system',
-    // Pasek przeglądarki w kolorze górnego paska aplikacji (PWA; Chrome w trybie ciemnym w karcie to ignoruje).
+    // Browser toolbar in the app bar's color (PWA; Chrome in dark tab mode ignores it).
     themeColor: 'surface'
   }
 })
@@ -95,7 +95,7 @@ const contrastOptions = [
   { value: 'system', label: 'System' }
 ]
 
-// Zmiana motywu: wartość z segmentu jest typu unii, ref `theme` przyjmuje tylko trzy napisy.
+// Theme change: the segment value is a union type, the `theme` ref accepts only three strings.
 function pickTheme(value: string | number | (string | number)[]) {
   theme.value = value as 'light' | 'dark' | 'system'
 }
@@ -151,13 +151,13 @@ const { setSeed, setPersistPalette } = useM3ColorPalette()
 const color = ref(props.brandColor ?? '')
 const failed = ref(false)
 
-// Kolor firmy pochodzi z bazy, nie z urządzenia: biblioteka nie ma go zapisywać w localStorage.
+// The company color comes from the database, not the device: the library must not persist it in localStorage.
 onMounted(() => {
   setPersistPalette(false)
   if (props.brandColor) void setSeed(props.brandColor)
 })
 
-// MColorPicker zgłasza zmianę przy każdym ruchu wskaźnika; scheme generujemy dopiero po chwili spokoju.
+// MColorPicker reports a change on every pointer move; generate the scheme only after the input settles.
 const { debounced: applySeed } = useM3Debounce((value: string) => { void setSeed(value) }, 250)
 
 function onPick(value: string) {

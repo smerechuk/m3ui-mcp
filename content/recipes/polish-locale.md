@@ -31,7 +31,7 @@ verified:
 
 ## When
 
-Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale. The library has presets for es, fr, pt, de, ja, zh and ko but none for Polish, so a Polish app needs its own object (see gaps.md, section "Brak polskiej lokalizacji").
+Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale. The library has presets for es, fr, pt, de, ja, zh and ko but none for Polish, so a Polish app needs its own object (see gaps.md, section "No Polish locale").
 
 Translate only the keys of the components your app actually renders; the `M3Locale` interface has 545 keys (including specialized components like maps, Gantt, odontogram, quiz, and certificate). Anything you omit stays English.
 

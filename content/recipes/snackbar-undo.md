@@ -57,11 +57,11 @@ A snackbar shows a brief message about a process the app has performed or will p
 // app/composables/useUndoable.ts
 export interface UndoableOptions {
   message: string
-  /** Natychmiast: usuwa pozycję z widoku (optymistycznie). */
+  /** Immediately: removes the item from the view (optimistically). */
   apply: () => void
-  /** Cofnięcie: przywraca pozycję w widoku. */
+  /** Revert: restores the item to the view. */
   revert: () => void
-  /** Po upływie czasu na cofnięcie: właściwy zapis na serwerze. */
+  /** After the undo window expires: the actual write to the server. */
   commit: () => Promise<void>
 }
 
@@ -108,7 +108,7 @@ export function useUndoable() {
     timer = setTimeout(finish, UNDO_MS)
   }
 
-  // Wyjście z ekranu w trakcie okna na cofnięcie zapisuje to, co czeka.
+  // Leaving the screen during the undo window commits what is waiting.
   onScopeDispose(() => {
     for (const finish of [...waiting]) void finish()
   })
@@ -190,11 +190,11 @@ async function sendParcel() {
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-// Układ aplikacji: toast nad dolną nawigacją telefonu nie mieści się, więc przenosimy go na górę.
+// App layout: a toast above the phone's bottom navigation does not fit, so we move it to the top.
 const { position, toasts } = useM3Toast()
 position.value = 'top-center'
 
-// MSnackbar nie ma regionu aria-live: lustrzany tekst dla czytnika ekranu.
+// MSnackbar has no aria-live region: mirror the text for screen readers.
 const announcement = computed(() => toasts.value.at(-1)?.message ?? '')
 </script>
 
@@ -238,6 +238,6 @@ On a wide window the default bottom-center position is fine, or use `bottom-left
 - Identical toasts without an action and without `loading` are merged into one with a counter badge, which restarts the timer (source: pkg:src/composables/useToast.ts:62-75). Toasts with an action are never merged, so ten quick deletions give ten stacked toasts, and there is no limit. Collapse them yourself: dismiss the previous id and show "Usunięto 3 pozycje".
 - `update(id, { loading: false })` restarts the timer with `patch.duration ?? 4000`; set `duration` in the patch if the final message needs another time (source: pkg:src/composables/useToast.ts:84-97).
 - `position` is one shared ref for all toasts, not per call (source: pkg:src/composables/useToast.ts:28).
-- The toast has a message string only: no title and description pair, no icon-only variant other than `icon: null` (see gaps.md, section "Powiadomienia: tytuł i opis, limit, stos").
+- The toast has a message string only: no title and description pair, no icon-only variant other than `icon: null` (see gaps.md, section "Notifications: title and body, limit, stack").
 - The `success` and `warning` variants use hard-coded colors, not theme roles (source: pkg:src/components/MSnackbar.vue:61-78), so they do not follow a custom palette. Use `info` or `error`, which use theme containers, when palette fidelity matters.
 - `useToast` creates a second Vue app for `MSnackbar`. The plugin stores the locale for it (source: pkg:src/composables/useLocale.ts:1198-1212); in a test without `createM3UI` the close button label stays in English (inferred from source: pkg:src/composables/useLocale.ts:1198-1212).

@@ -64,7 +64,7 @@ async function print() {
 }
 
 function remove() {
-  // Najpierw zamykamy arkusz: okno potwierdzenia (z-50) leży pod arkuszem (z-200).
+  // Close the sheet first: the confirmation dialog (z-50) renders under the sheet (z-200).
   sheetOpen.value = false
   emit('remove')
 }

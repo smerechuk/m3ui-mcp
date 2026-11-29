@@ -53,7 +53,7 @@ M3 has no data table component; the closest guidance is the list pattern and the
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-// Własny typ kolumny: strukturalnie zgodny z DataTableColumn (typ jest w index.d.ts, ale nie ma go w api.json).
+// Local column type: structurally compatible with DataTableColumn (the type is in index.d.ts but not in api.json).
 interface Column { key: string, label: string, sortable?: boolean, width?: string, align?: 'left' | 'center' | 'right', pinned?: 'left' | 'right' }
 interface OrderRow { id: string, number: string, status: string, items: number, created: string }
 
@@ -65,7 +65,7 @@ const columns: Column[] = [
   { key: 'number', label: 'Numer', sortable: true, width: '9rem' },
   { key: 'status', label: 'Status', sortable: true },
   { key: 'items', label: 'Pozycje', sortable: true, align: 'right' },
-  // Data jako ISO (RRRR-MM-DD): sortowanie tekstowe daje poprawną kolejność chronologiczną.
+  // Date as ISO (YYYY-MM-DD): string sort gives the correct chronological order.
   { key: 'created', label: 'Utworzone', sortable: true }
 ]
 
@@ -116,7 +116,7 @@ async function archiveSelected() {
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-// Własne typy: strukturalnie zgodne z DataTableColumn i DataTableFetchParams.
+// Local types: structurally compatible with DataTableColumn and DataTableFetchParams.
 interface Column { key: string, label: string, sortable?: boolean, width?: string, align?: 'left' | 'center' | 'right', pinned?: 'left' | 'right' }
 interface FetchParams { page: number, perPage: number, search: string, sortKey: string, sortDir: 'asc' | 'desc' | '' }
 interface ProductRow { id: string, sku: string, name: string, stock: number }
@@ -132,7 +132,7 @@ const total = ref(0)
 const page = ref(1)
 const loading = ref(false)
 
-// Tabela wywołuje fetch przy montowaniu, a potem po zmianie strony, sortowania lub tekstu wyszukiwania.
+// The table fires fetch on mount and again after a page, sort or search change.
 async function load(params: FetchParams) {
   loading.value = true
   try {
@@ -173,13 +173,13 @@ async function load(params: FetchParams) {
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-// Własny typ kolumny, jak wyżej.
+// Local column type, same as above.
 interface Column { key: string, label: string, sortable?: boolean, width?: string, align?: 'left' | 'center' | 'right', pinned?: 'left' | 'right' }
 interface Row { id: string, number: string, status: string, items: number }
 defineProps<{ rows: Row[] }>()
 
 const { widthClass } = useM3WindowSizeClass()
-// compact i medium (poniżej 840 px): lista; od expanded: tabela.
+// compact and medium (below 840 px): list; expanded and above: table.
 const asTable = computed(() => widthClass.value !== 'compact' && widthClass.value !== 'medium')
 
 const columns: Column[] = [
@@ -214,9 +214,9 @@ Use the table from 840 px up. Pin the identifying column with `pinned: 'left'` w
 
 ## Pitfalls
 
-- Sorting is local to the table: there is no `v-model:sorting`, no way to read it, and it cannot be restored from a cookie. Local sorting cycles ascending, descending, none, and compares `String(value)` with `localeCompare` and numeric collation, which is correct for numbers and ISO dates but not for formatted dates ("12.03.2026") (source: pkg:src/components/MDataTable.vue:171-175; pkg:src/components/MDataTable.vue:190-209). With `serverSide` the table still keeps the state internally and reports it in `fetch` (source: pkg:src/components/MDataTable.vue:231-257). See gaps.md, section "Tabela bez sterowanego stanu i bez renderowania komórek".
+- Sorting is local to the table: there is no `v-model:sorting`, no way to read it, and it cannot be restored from a cookie. Local sorting cycles ascending, descending, none, and compares `String(value)` with `localeCompare` and numeric collation, which is correct for numbers and ISO dates but not for formatted dates ("12.03.2026") (source: pkg:src/components/MDataTable.vue:171-175; pkg:src/components/MDataTable.vue:190-209). With `serverSide` the table still keeps the state internally and reports it in `fetch` (source: pkg:src/components/MDataTable.vue:231-257). See gaps.md, section "Table without controlled state and without cell renderers".
 - `searchable` is on by default and filters only the visible, non-hidden columns by substring of `String(value)`. If you have your own filter bar, set `:searchable="false"`.
-- Footer and toolbar texts append an English plural `s` to the locale words ("pozycja" becomes "pozycjas", "zaznaczone" becomes "zaznaczones" when the count is not 1) (source: pkg:src/components/MDataTable.vue:405-452; pkg:src/components/MDataTable.vue:575-581). Pass `records-text` and `selected-text` that read acceptably with a trailing `s`, or accept it; see gaps.md, section "Polska lokalizacja i liczba mnoga".
+- Footer and toolbar texts append an English plural `s` to the locale words ("pozycja" becomes "pozycjas", "zaznaczone" becomes "zaznaczones" when the count is not 1) (source: pkg:src/components/MDataTable.vue:405-452; pkg:src/components/MDataTable.vue:575-581). Pass `records-text` and `selected-text` that read acceptably with a trailing `s`, or accept it; see gaps.md, section "Polish locale and pluralisation".
 - Selection compares rows by `rowKey` (default `id`), so it survives a refetch that returns new objects with the same ids; the selected array still holds the old objects, so read fresh data by id (source: pkg:src/components/MDataTable.vue:263-278). "Select all" selects only the rows on the current page.
 - A click on a row emits `rowClick` only when `selectOnRowClick` is off, and rows have no `tabindex` or key handler; sortable headers are clickable cells without `aria-sort` or keyboard handling (inferred from source: pkg:src/components/MDataTable.vue:526-560). Always add a real link or button in a cell or in `row-actions` for keyboard users.
 - The `row-actions` slot adds the trailing column only when it is passed; do not wrap it in `v-if` on the `<template>` unless the condition is stable (source: pkg:src/components/MDataTable.vue:152-165).

@@ -26,7 +26,7 @@ verified:
 
 ## When
 
-Use it for every screen that collects typed input and can reject it: login, registration, company data, a quantity or a note in a work dialog. M3UI has no form component (no `UForm`/`UFormField` equivalent): each field has its own `error` flag and `errorLabel` text, and the form logic is yours (see gaps.md, section "Walidacja formularzy"). The recipe shows the smallest honest version: a plain `validate()` function, errors shown after the first blur or after the first submit, a summary for assistive technology, focus moved to the first invalid field, and server errors mapped back to fields.
+Use it for every screen that collects typed input and can reject it: login, registration, company data, a quantity or a note in a work dialog. M3UI has no form component (no `UForm`/`UFormField` equivalent): each field has its own `error` flag and `errorLabel` text, and the form logic is yours (see gaps.md, section "Form validation"). The recipe shows the smallest honest version: a plain `validate()` function, errors shown after the first blur or after the first submit, a summary for assistive technology, focus moved to the first invalid field, and server errors mapped back to fields.
 
 Do not use it for a single search box or a one-field filter (no submit, no errors): a bare `MTextField` or `MSearchField` is enough.
 
@@ -65,7 +65,7 @@ const roles = [
   { label: 'Kierownik', value: 'manager' }
 ]
 
-// Jedna funkcja zasad: zwraca pierwszy komunikat każdego pola (możesz ją też zastąpić schematem Zod + safeParse).
+// Single rules function: returns the first message per field (replace with a Zod schema + safeParse if you prefer).
 function validate(v: Values): Partial<Record<Field, string>> {
   const out: Partial<Record<Field, string>> = {}
   if (v.name.trim().length < 2) out.name = 'Wpisz imię i nazwisko (min. 2 znaki)'
@@ -76,7 +76,7 @@ function validate(v: Values): Partial<Record<Field, string>> {
 }
 
 const errors = computed(() => ({ ...validate(values), ...serverErrors.value }))
-// Błąd widać po opuszczeniu pola albo po pierwszym wysłaniu; edycja pola kasuje błąd z serwera.
+// An error is shown after blur or after the first submit; editing the field clears the server error.
 function shown(field: Field): string | undefined {
   return touched[field] || submitted.value ? errors.value[field] : undefined
 }
@@ -90,7 +90,7 @@ async function submit() {
   submitted.value = true
   const first = (Object.keys(errors.value) as Field[])[0]
   if (first) {
-    // MSelect i MCheckbox nie udostępniają focus(): fokus dostają tylko pola tekstowe.
+    // MSelect and MCheckbox do not expose focus(): only text fields receive focus.
     if (first === 'name') nameField.value?.focus()
     if (first === 'email') emailField.value?.focus()
     return
@@ -101,7 +101,7 @@ async function submit() {
     toast.success('Konto zostało utworzone')
   }
   catch (e) {
-    // Serwer odpowiada np. { data: { field: 'email', message: '...' } }: błąd wraca do właściwego pola.
+    // Server responds e.g. { data: { field: 'email', message: '...' } }: the error maps back to the correct field.
     const data = (e as { data?: { field?: Field, message?: string } }).data
     if (data?.field && data.message) serverErrors.value = { [data.field]: data.message }
     else toast.error('Nie udało się zapisać. Spróbuj ponownie.')
@@ -113,7 +113,7 @@ async function submit() {
 </script>
 
 <template>
-  <!-- novalidate: `required` ustawia natywny atrybut, więc bez tego przeglądarka pokazuje własne dymki. -->
+  <!-- novalidate: `required` sets the native attribute, so without this the browser shows its own bubble. -->
   <form class="mx-auto flex w-full max-w-md flex-col gap-4 p-4" novalidate @submit.prevent="submit">
     <div v-if="summary.length" role="alert">
       <MAlert type="error" title="Popraw zaznaczone pola">
@@ -202,9 +202,9 @@ function submit() {
 
 ## Phone
 
-- One column, fields at full width, the submit button last. `size="md"` gives a 56 px button, comfortably above the 44–48 px touch-target minimum (see gaps.md, section "Cele dotyku i rozmiary kontrolek").
+- One column, fields at full width, the submit button last. `size="md"` gives a 56 px button, comfortably above the 44–48 px touch-target minimum (see gaps.md, section "Touch targets and control sizes").
 - Use `mode="modal"` on `MSelect` so the options open as a dialog instead of a dropdown under the on-screen keyboard.
-- The field height is fixed at 56 px and the `type`/`autocomplete` attributes reach the `<input>`, but `inputmode`, `enterkeyhint`, `maxlength` and `aria-label` do not (see gaps.md, section "Atrybuty pola tekstowego nie trafiają do inputu"). For a numeric field use `MNumberField`, or set the attribute on `inputEl` after mount.
+- The field height is fixed at 56 px and the `type`/`autocomplete` attributes reach the `<input>`, but `inputmode`, `enterkeyhint`, `maxlength` and `aria-label` do not (see gaps.md, section "Text field attributes do not reach the input"). For a numeric field use `MNumberField`, or set the attribute on `inputEl` after mount.
 - Keep the error summary short: three or four lines push the form below the keyboard.
 
 ## Wide window
@@ -218,5 +218,5 @@ Keep the form in a column no wider than about 28 rem (`max-w-md`) inside a `MCar
 - `blur` does not bubble, so `@blur` on `MTextField` never fires from the inner input; use `@focusout` (it falls through to the root `div`, inferred from source: pkg:src/components/MTextField.vue:165-168).
 - `MCheckbox`, `MSwitch` and `MRadioGroup` have no error state: render the message yourself and keep the colors to `text-error`.
 - Nothing announces a changed `errorLabel`. Keep the `role="alert"` summary, or the screen reader user learns about the error only by tabbing back to the field.
-- `MTextField` always needs a `label` and has no `placeholder` prop (see gaps.md, section "Atrybuty pola tekstowego nie trafiają do inputu").
+- `MTextField` always needs a `label` and has no `placeholder` prop (see gaps.md, section "Text field attributes do not reach the input").
 - Do not clear `serverErrors` in a `watch` that also runs on first render, or a server error disappears the moment it appears; the example clears it on user edits only because `values` changes only through input.

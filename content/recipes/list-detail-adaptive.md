@@ -54,7 +54,7 @@ interface Order { id: string, number: string, status: string, items: { sku: stri
 
 const { data: orders } = await useFetch<Order[]>('/api/orders', { default: () => [] })
 
-// Wybór w adresie (?order=...): przycisk „wstecz” telefonu zamyka szczegóły, a odświeżenie strony je odtwarza.
+// Selection in the URL (?order=...): the phone's back button closes the detail, and a page reload restores it.
 const route = useRoute()
 const router = useRouter()
 const selectedId = computed(() => (typeof route.query.order === 'string' ? route.query.order : null))
@@ -64,7 +64,7 @@ const showDetail = computed({
   get: () => selectedId.value !== null,
   set: (value: boolean) => {
     if (value) return
-    // back(): jeśli lista jest poprzednim wpisem historii, cofamy; w razie wejścia z linku czyścimy zapytanie.
+    // back(): if the list is the previous history entry, go back; if entered from a direct link, clear the query.
     if (window.history.state?.back) router.back()
     else void router.replace({ query: {} })
   }
@@ -73,7 +73,7 @@ const showDetail = computed({
 function select(value: string | number | null, twoPane: boolean) {
   if (value === null) return
   const target = { query: { order: String(value) } }
-  // Dwa panele: zmiana zaznaczenia nie dokłada wpisu do historii; jeden panel: tak, żeby „wstecz” wracało do listy.
+  // Two panes: changing selection does not add a history entry; one pane: it does, so back returns to the list.
   if (twoPane) void router.replace(target)
   else void router.push(target)
 }

@@ -42,7 +42,7 @@ If the action can be reversed, prefer doing it at once and offering "Cofnij" in 
 
 ## M3 guideline
 
-Label the confirm button with the verb it performs ("Usuń zamówienie"), not "OK" or "Tak". Put the cancel action first and the destructive one last. Focus must move into the dialog and come back to the trigger afterwards (source: https://m3.material.io/components/dialogs/accessibility). M3UI colors the confirm button with `danger` and closes on Escape for the top-most dialog only (source: pkg:src/components/MDialog.vue:106-108), but it does not manage focus: the dialog sets no focus on open and does not restore it (inferred from source: pkg:src/components/MDialog.vue:141-160). See gaps.md, section "Fokus w oknach modalnych".
+Label the confirm button with the verb it performs ("Usuń zamówienie"), not "OK" or "Tak". Put the cancel action first and the destructive one last. Focus must move into the dialog and come back to the trigger afterwards (source: https://m3.material.io/components/dialogs/accessibility). M3UI colors the confirm button with `danger` and closes on Escape for the top-most dialog only (source: pkg:src/components/MDialog.vue:106-108), but it does not manage focus: the dialog sets no focus on open and does not restore it (inferred from source: pkg:src/components/MDialog.vue:141-160). See gaps.md, section "Focus management in modals".
 
 ## Code
 
@@ -58,8 +58,8 @@ const toast = useM3Toast()
 const open = ref(false)
 const deleting = ref(false)
 
-// Zamknięcie (Escape, kliknięcie w tło, Anuluj) jest ignorowane w trakcie zapisu:
-// MConfirmDialog nie ma propu persistent, więc blokujemy je w setterze.
+// Closing (Escape, scrim click, Cancel) is ignored while a request is in progress:
+// MConfirmDialog has no persistent prop, so we block it in the setter.
 const dialogOpen = computed({
   get: () => open.value,
   set: (value: boolean) => {
@@ -77,7 +77,7 @@ async function remove() {
     emit('deleted')
   }
   catch {
-    // Okno zostaje otwarte, żeby można było spróbować ponownie.
+    // The dialog stays open so the user can try again.
     toast.error('Nie udało się usunąć zamówienia')
   }
   finally {
@@ -119,8 +119,8 @@ interface Pending extends ConfirmOptions {
   resolve: (confirmed: boolean) => void
 }
 
-// Stan poza useState: trzyma funkcję (resolve), a ta nie serializuje się do ładunku SSR.
-// Zapisywany tylko w obsłudze kliknięcia, czyli po stronie klienta.
+// State outside useState: holds a function (resolve) which does not serialize to the SSR payload.
+// Written only in a click handler, i.e. client-side only.
 const pending = shallowRef<Pending | null>(null)
 
 export function useConfirm() {
@@ -143,7 +143,7 @@ export function useConfirm() {
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-// app/components/ConfirmHost.vue: jedno okno, wstawione raz w app.vue lub układzie.
+// app/components/ConfirmHost.vue: one dialog, placed once in app.vue or the layout.
 const { pending, settle } = useConfirm()
 
 const open = computed({
@@ -171,7 +171,7 @@ const open = computed({
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-// Użycie: await zamiast zagnieżdżonego stanu otwarcia okna.
+// Usage: await instead of nested dialog-open state.
 const { ask } = useConfirm()
 const toast = useM3Toast()
 
@@ -227,7 +227,7 @@ watch(open, (value) => {
 
 ## Phone
 
-`MConfirmDialog` is a centered dialog with `max-w-sm` and 16 px of margin to the screen edge (source: pkg:src/components/MConfirmDialog.vue:46-52; pkg:src/components/MDialog.vue:145-150), so it fits a 360 px phone without changes. The buttons are `sm` (40 px high; see gaps.md, section "Cele dotyku i rozmiary kontrolek"): acceptable in a dialog with a clear gap between them, but for gloved hands give the actions `size="md"` in a custom `MDialog` instead.
+`MConfirmDialog` is a centered dialog with `max-w-sm` and 16 px of margin to the screen edge (source: pkg:src/components/MConfirmDialog.vue:46-52; pkg:src/components/MDialog.vue:145-150), so it fits a 360 px phone without changes. The buttons are `sm` (40 px high; see gaps.md, section "Touch targets and control sizes"): acceptable in a dialog with a clear gap between them, but for gloved hands give the actions `size="md"` in a custom `MDialog` instead.
 
 ## Wide window
 

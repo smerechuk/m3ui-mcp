@@ -66,13 +66,13 @@ const destinations = [
   { value: '/me', label: 'Ja', icon: 'person' }
 ].map(item => ({ ...item, to: item.value }))
 
-// Aktywny cel wynika z adresu, nie z osobnego stanu: odświeżenie i „wstecz” działają bez dodatkowej pracy.
+// Active destination is derived from the route, not separate state: refresh and back work without extra effort.
 const active = computed(() => {
   const match = destinations.find(item => item.value !== '/' && route.path.startsWith(item.value))
   return match?.value ?? '/'
 })
 
-// Ekran pełnoekranowy (skaner) chowa nawigację.
+// Fullscreen view (scanner) hides the navigation.
 const fullscreen = computed(() => route.meta.fullscreen === true)
 const { widthClass } = useM3WindowSizeClass()
 const wide = computed(() => !['compact', 'medium'].includes(widthClass.value))
@@ -120,12 +120,12 @@ const sections = [
 ]
 const railItems = sections.flatMap(section => section.items)
 
-// Najdłuższy pasujący prefiks: /admin/orders/42 podświetla „Zamówienia”, a nie „Przegląd”.
+// Longest matching prefix: /admin/orders/42 highlights “Orders”, not “Overview”.
 const selected = computed(() => railItems
   .filter(item => route.path === item.value || route.path.startsWith(`${item.value}/`))
   .sort((a, b) => b.value.length - a.value.length)[0]?.value ?? '/admin')
 
-// Zmiana trybu (obrót tabletu) zamyka szufladę modalną.
+// Mode change (tablet rotation) closes the modal drawer.
 watch(mode, () => { drawerOpen.value = false })
 </script>
 

@@ -53,7 +53,7 @@ let lastTop = 0
 
 function onScroll() {
   const top = scroller.value?.scrollTop ?? 0
-  // Przewijanie w dół zwija etykietę, w górę lub na samej górze przywraca ją.
+  // Scrolling down collapses the label; scrolling up or reaching the top restores it.
   expanded.value = top < 16 || top < lastTop
   lastTop = top
 }
@@ -115,7 +115,7 @@ const withLabel = computed(() => widthClass.value === 'compact')
 <template>
   <MNavigationSuite :model-value="active" :items="items" class="h-dvh">
     <template #fab>
-      <!-- Zawsze z label: tylko wtedy przycisk dostaje aria-label; expanded=false chowa tekst, gdy nie ma miejsca. -->
+      <!-- Always pass label: only then does the button get aria-label; expanded=false hides the text when there is no room. -->
       <MFab to="/scanner" icon="barcode_scanner" label="Skanuj" :expanded="withLabel" color="secondary" />
     </template>
     <slot />

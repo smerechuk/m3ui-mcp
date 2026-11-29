@@ -62,8 +62,8 @@ export interface MySettings {
 
 const DEFAULTS: MySettings = { vibrate: true, sound: true, keepAwake: true, startScreen: 'work' }
 
-// Ciasteczko (nie localStorage): serwer zna ustawienia przy pierwszym renderze, bez migotania.
-// W produkcji warto zwalidować odczytane dane np. schematem Zod (safeParse), żeby uniknąć błędów po zmianie struktury.
+// Cookie (not localStorage): the server knows the settings on the first render, without flashing.
+// In production, validate the stored data with a schema (e.g. Zod safeParse) to avoid errors after structure changes.
 export function useMySettings() {
   const stored = useCookie<Partial<MySettings>>('my-settings', { default: () => ({}), maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const settings = computed<MySettings>(() => ({ ...DEFAULTS, ...stored.value }))
@@ -153,7 +153,7 @@ const { settings, set } = useMySettings()
 
 <template>
   <div class="flex flex-col gap-2 p-4">
-    <!-- label na MSwitch daje przełącznikowi nazwę i powiększa pole kliknięcia do tekstu -->
+    <!-- label on MSwitch gives the switch an accessible name and extends the click target to the label text -->
     <MSwitch :model-value="settings.vibrate" label="Wibracja po skanie" @update:model-value="set('vibrate', $event)" />
     <MSwitch :model-value="settings.sound" label="Dźwięk po skanie" @update:model-value="set('sound', $event)" />
   </div>

@@ -61,7 +61,7 @@ async function runSearch(term: string) {
   const ticket = ++latest
   try {
     const found = await $fetch<Product[]>('/api/products/search', { query: { q: term } })
-    // Spóźniona odpowiedź na starsze zapytanie nie nadpisuje nowszej.
+    // A late response to an older request does not overwrite a newer one.
     if (ticket === latest) results.value = found
   }
   finally {

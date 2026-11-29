@@ -48,7 +48,7 @@ Do not use it as a general list screen. If the person must also browse many item
 
 ## M3 guideline
 
-One screen, one primary action, placed where the thumb is, with the status shown by more than color: an icon and a sentence as well. M3 asks for touch targets of at least 48 dp and for feedback on every action; it recommends the primary action be visually dominant and the rest quieter (source: https://m3.material.io/foundations/accessible-design/accessibility-basics; https://m3.material.io/components/buttons/guidelines). M3UI offers the 56 px button and the container color roles (`success-container`, `error-container`) that carry the result; it has no warning role (see gaps.md, section "Brak koloru ostrzeżenia"), so "already scanned" uses `tertiary-container`, and each state also has its own icon and wording.
+One screen, one primary action, placed where the thumb is, with the status shown by more than color: an icon and a sentence as well. M3 asks for touch targets of at least 48 dp and for feedback on every action; it recommends the primary action be visually dominant and the rest quieter (source: https://m3.material.io/foundations/accessible-design/accessibility-basics; https://m3.material.io/components/buttons/guidelines). M3UI offers the 56 px button and the container color roles (`success-container`, `error-container`) that carry the result; it has no warning role (see gaps.md, section "No warning color role"), so "already scanned" uses `tertiary-container`, and each state also has its own icon and wording.
 
 ## Code
 
@@ -85,7 +85,7 @@ const palette = {
 } as const
 
 function vibrate(pattern: number | number[]) {
-  // Brak API (iOS Safari) albo zablokowane: informacja wizualna zostaje.
+  // API not available (iOS Safari) or blocked: the visual feedback remains.
   if (typeof navigator !== 'undefined' && 'vibrate' in navigator) navigator.vibrate(pattern)
 }
 
@@ -108,7 +108,7 @@ function handle(raw: string) {
   }
   recent.value = [{ id: ++counter, text: value, ok: outcome.value.kind === 'ok' }, ...recent.value].slice(0, 5)
   code.value = ''
-  // Fokus wraca do pola: kolejny skan z czytnika trafia od razu.
+  // Focus returns to the field: the next scan from the reader lands immediately.
   nextTick(() => field.value?.focus())
 }
 
@@ -134,7 +134,7 @@ onMounted(() => field.value?.focus())
       </MCard>
       <p v-else class="text-title-large text-on-surface">Wszystko zebrane</p>
 
-      <!-- Wynik ostatniego skanu: ikona i zdanie, nie sam kolor. Błąd jako alert, reszta jako status. -->
+      <!-- Last scan result: icon and sentence, not color alone. Errors use role="alert", others role="status". -->
       <div
         v-if="outcome.kind !== 'idle'"
         :role="outcome.kind === 'wrong' ? 'alert' : 'status'"
@@ -155,7 +155,7 @@ onMounted(() => field.value?.focus())
       </MList>
     </div>
 
-    <!-- Strefa kciuka: pole i główne działanie przy dolnej krawędzi, z marginesem na pasek systemowy. -->
+    <!-- Thumb zone: field and main action at the bottom edge, with margin for the system bar. -->
     <div class="sticky bottom-0 flex flex-col gap-3 border-t border-outline-variant bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
       <MTextField
         ref="field"
@@ -183,8 +183,8 @@ onMounted(() => field.value?.focus())
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-// Pole służy czytnikowi, więc na telefonie klawiatura ekranowa nie ma się otwierać przy fokusie.
-// MTextField nie przekazuje atrybutów do <input>: ustawiamy je na wystawionym elemencie (zob. gaps.md).
+// The field is used by the reader: on a phone the on-screen keyboard must not open on focus.
+// MTextField does not forward attributes to <input>: set them on the exposed inputEl after mount (see gaps.md).
 const field = useTemplateRef<{ inputEl: HTMLInputElement | null }>('field')
 const code = defineModel<string>({ default: '' })
 
@@ -198,7 +198,7 @@ onMounted(() => {
   input.setAttribute('aria-label', 'Kod z czytnika lub wpisany')
 })
 
-// Przycisk „Wpisz ręcznie”: przywraca klawiaturę tylko na prośbę.
+// “Type manually” button: restores the keyboard only on demand.
 function typeByHand() {
   field.value?.inputEl?.setAttribute('inputmode', 'text')
   field.value?.inputEl?.focus()
@@ -248,8 +248,8 @@ On a tablet (600 px and up) put the list of lines in a second column and keep th
 
 ## Pitfalls
 
-- A hardware reader types into whatever has focus. After the result, the camera sheet closing or a dialog, focus must return to the field (`nextTick` then `focus()`); `MDialog` does not manage focus, so a scan can land in a field behind it (see gaps.md, section "Fokus w oknach modalnych"). Disable the field (`blocked`) while a dialog or the sheet is open.
-- `MTextField` does not pass `inputmode`, `enterkeyhint` or `aria-label` to its `<input>` and has no `placeholder` prop; the second example sets them on `inputEl` after mount (see gaps.md, section "Atrybuty pola tekstowego nie trafiają do inputu"). A label is required.
+- A hardware reader types into whatever has focus. After the result, the camera sheet closing or a dialog, focus must return to the field (`nextTick` then `focus()`); `MDialog` does not manage focus, so a scan can land in a field behind it (see gaps.md, section "Focus management in modals"). Disable the field (`blocked`) while a dialog or the sheet is open.
+- `MTextField` does not pass `inputmode`, `enterkeyhint` or `aria-label` to its `<input>` and has no `placeholder` prop; the second example sets them on `inputEl` after mount (see gaps.md, section "Text field attributes do not reach the input"). A label is required.
 - `@keydown.enter` on `MTextField` works because the event bubbles to the component's root element; it is not a declared event of the component (inferred from source: pkg:src/components/MTextField.vue:140-160).
 - `MAlert` has no `role`; for a result that must be announced use your own `role="alert"` (errors) or `role="status"` (the rest), as above (inferred from source: pkg:src/components/MAlert.vue:70-82).
 - There is no warning color role. Do not invent one with a literal color in the template; use `tertiary-container` plus an icon and text, or add the token in `main.css` (see gaps.md).
