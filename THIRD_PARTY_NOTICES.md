@@ -1,17 +1,19 @@
-# Licencje stron trzecich
+# Third-party notices
 
-Ten katalog (`tools/m3ui-mcp/`) zawiera w `data/` i `content/` fragmenty opisów API, sygnatury, typy i nazwy tokenów
-z poniższych pakietów oraz nazwy ikon z metadanych Google Fonts. Wersje i sumy kontrolne: `SOURCES.lock.json`.
+This directory (`tools/m3ui-mcp/`) includes in `data/` and `content/` excerpts of API descriptions,
+signatures, types and token names from the packages below, as well as icon names from Google Fonts
+metadata. Versions and checksums: `SOURCES.lock.json`.
 
-## @m3ui-vue/m3ui-vue i @m3ui-vue/nuxt
+## @m3ui-vue/m3ui-vue and @m3ui-vue/nuxt
 
-- Pakiety: `@m3ui-vue/m3ui-vue` (https://github.com/SrWither/m3ui-vue), `@m3ui-vue/nuxt`
-  (https://github.com/SrWither/m3ui-vue-nuxt). Licencja obu: MIT, właściciel praw według plików `LICENSE`: Fadel
-  (repozytoria na koncie GitHub SrWither).
-- Użyte: opisy i sygnatury z `dist/api.json`, `dist/API.md`, plików `.d.ts`, nazwy tokenów i klas z `src/styles/`,
-  klucze lokalizacji z `src/locales/`, opcje modułu z `dist/module.d.mts`; krótkie fragmenty kodu źródłowego w cytatach.
-- Pakiet `@m3ui-vue/m3ui-vue` sam zawiera kod stron trzecich opisany w jego `dist/THIRD_PARTY_LICENSES.md`;
-  ten katalog go nie kopiuje.
+- Packages: `@m3ui-vue/m3ui-vue` (https://github.com/SrWither/m3ui-vue), `@m3ui-vue/nuxt`
+  (https://github.com/SrWither/m3ui-vue-nuxt). Both licensed MIT; copyright holder per `LICENSE` files: Fadel
+  (GitHub account SrWither).
+- Used: descriptions and signatures from `dist/api.json`, `dist/API.md`, `.d.ts` files, token and class names
+  from `src/styles/`, locale keys from `src/locales/`, module options from `dist/module.d.mts`; short source-code
+  excerpts in inline citations.
+- `@m3ui-vue/m3ui-vue` itself bundles third-party code described in its `dist/THIRD_PARTY_LICENSES.md`;
+  this directory does not copy that code.
 
 ```
 MIT License
@@ -37,25 +39,25 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Material Symbols (nazwy ikon)
+## Material Symbols (icon names)
 
-- Źródło: metadane Google Fonts, `https://fonts.google.com/metadata/icons?key=material_symbols`
-  (kopia w `.cache/downloads/material-symbols-metadata.json`, sha256 w `SOURCES.lock.json`).
-- Licencja: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0), Google LLC.
-- Użyte w `data/icons.json`: nazwy ikon, kategorie i tagi wyszukiwania (bez plików fontów i grafik). Polskie synonimy
-  są własne.
+- Source: Google Fonts metadata, `https://fonts.google.com/metadata/icons?key=material_symbols`
+  (cached at `.cache/downloads/material-symbols-metadata.json`, sha256 in `SOURCES.lock.json`).
+- License: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0), Google LLC.
+- Used in `data/icons.json`: icon names, categories and search tags (font files and graphics are not included).
+  Polish synonyms are original.
 
-## Treści bez licencji (tylko odnośniki i własne streszczenia)
+## Unlicensed content (links and original summaries only)
 
-- `SrWither/m3ui-vue-docs` (strony dem, aplikacje przykładowe, `llms.txt`, `llms-full.txt` z https://m3ui.dev):
-  repozytorium nie ma licencji. Nic z niego nie jest kopiowane do `data/` ani `content/`: zapisujemy ścieżkę, SHA,
-  adres URL, własne streszczenie i listę użytych komponentów. Kopia robocza leży w `.cache/` (poza gitem) i czyta ją
-  tylko narzędzie `get_demo_source` na komputerze użytkownika.
-- m3.material.io i design.google (Google): wyłącznie własne streszczenia, najwyżej krótkie frazy w cudzysłowie,
-  z odnośnikiem do konkretnej strony przy każdej zasadzie.
+- `SrWither/m3ui-vue-docs` (demo pages, example apps, `llms.txt`, `llms-full.txt` from https://m3ui.dev):
+  the repository carries no license. Nothing from it is copied into `data/` or `content/`: we store the path,
+  SHA, URL, an original summary, and the list of components used. A working copy lives in `.cache/` (outside
+  git) and is read only by the `get_demo_source` tool on the user's machine.
+- m3.material.io and design.google (Google): original summaries only, at most short quoted phrases, each with
+  a link to the specific page.
 
-## Zależności narzędzia (nie są dystrybuowane w repozytorium)
+## Tool dependencies (not distributed in the repository)
 
-Instalowane przez `npm install` do `tools/m3ui-mcp/node_modules/` (poza gitem): `@modelcontextprotocol/sdk` (MIT),
-`zod` (MIT), `yaml` (ISC), `minisearch` (MIT), `@vue/compiler-sfc` (MIT), deweloperskie `vitest` (MIT),
+Installed by `npm install` into `tools/m3ui-mcp/node_modules/` (outside git): `@modelcontextprotocol/sdk` (MIT),
+`zod` (MIT), `yaml` (ISC), `minisearch` (MIT), `@vue/compiler-sfc` (MIT), dev dependencies `vitest` (MIT),
 `typescript` (Apache-2.0), `vue-tsc` (MIT), `@types/node` (MIT).
