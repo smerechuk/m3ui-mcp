@@ -20,13 +20,13 @@ sources:
   - "pkg:src/components/MCheckbox.vue:76"
 verified:
   by: "B8"
-  at: "2026-11-26"
+  at: "2026-11-29"
   method: source-read
 ---
 
 ## When
 
-Use it for every screen that collects typed input and can reject it: login, registration, company data, a quantity or a note in a work dialog. M3UI has no form component (no `UForm`/`UFormField` equivalent): each field has its own `error` flag and `errorLabel` text, and the form logic is yours (see gaps.md, section "Form validation"). The recipe shows the smallest honest version: a plain `validate()` function, errors shown after the first blur or after the first submit, a summary for assistive technology, focus moved to the first invalid field, and server errors mapped back to fields.
+Use it for every screen that collects typed input and can reject it: login, registration, company data, a quantity or a note in a work dialog. Each field carries its own `error` flag and `errorLabel` text; `MForm` (since 1.7.0) wraps the `<form>` element and coordinates per-field validation, while the validation logic itself is yours. The recipe shows the smallest honest version without `MForm`: a plain `validate()` function, errors shown after the first blur or after the first submit, a summary for assistive technology, focus moved to the first invalid field, and server errors mapped back to fields.
 
 Do not use it for a single search box or a one-field filter (no submit, no errors): a bare `MTextField` or `MSearchField` is enough.
 
