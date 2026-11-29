@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "module": {
   "name": "@m3ui-vue/nuxt",
-  "version": "0.5.0",
+  "version": "0.5.3",
   "configKey": "m3ui"
  },
  "options": [
@@ -299,6 +299,7 @@
   "@m3ui-vue/m3ui-vue/map": "maplibre-gl",
   "@m3ui-vue/m3ui-vue/markdown": "markdown-it",
   "@m3ui-vue/m3ui-vue/pdf": "pdfjs-dist",
+  "@m3ui-vue/m3ui-vue/pdf-sign": "pdf-lib",
   "@m3ui-vue/m3ui-vue/qrcode": "qrcode-generator",
   "@m3ui-vue/m3ui-vue/rich-text-editor": "@tiptap/vue-3",
   "@m3ui-vue/m3ui-vue/terminal": "@xterm/xterm"

@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "packages": {
   "@m3ui-vue/m3ui-vue": "1.8.1",
-  "@m3ui-vue/nuxt": "0.5.0"
+  "@m3ui-vue/nuxt": "0.5.3"
  },
  "repositories": {
   "m3ui-vue": "9a057369e74402f758145f953dd203827ff29a20",
@@ -36,7 +36,7 @@
   "icons.json": "279997e19627c25c3ef21e03e33c85af7779915ecfc4886cd8a5954bc97ccc8d",
   "locale.json": "1d3e224dc70c4d621271288ea2254d7c9dddbc1f8e7afdbd618b09a877c35190",
   "md-tokens.json": "f7bcbe3daf83f935e6110737fd1e53c2bf759846c42dfc2c2454757ef4f69ce7",
-  "nuxt.json": "20de7df14c001d8f3919306d8f153b5804deb9dfc8e73b9dc09ae889c434651f",
+  "nuxt.json": "9f3a674e3a7d9bfa1d2fae6cf5cbb6555a0ca8f27f1755956cb3db46f47271ce",
   "recipes.json": "49dc0ae296e6cf09402ff53feea7d738444a39afd2c808a5f7d4f486eac47f10",
   "search-index.json": "e25dd29a5dbdb6347fb78b70d8109537f345193be4525f507d0e9ade8f8d3567",
   "specs.json": "2f288b844fe2610c3bfe7e28aa04c54a1e53d711a5d4c7408b19bbe39ef5ef7b",
