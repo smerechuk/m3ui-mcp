@@ -189,7 +189,7 @@ const visible = computed(() => items.value.filter(name => name.toLowerCase().inc
 
 - Put the field above the list and keep it outside the scrolling area (the first example) so it stays visible; or in the top bar with `MAppBarWithSearch`.
 - Rows of two lines are 72 px high, comfortably above the 44 px minimum; keep one tap target per row (`to` or `@click` on `MListItem`) and put secondary actions behind a menu or a swipe.
-- `inputmode="search"` and `enterkeyhint="search"` give the keyboard a search key; they reach the `<input>` of `MSearchField` (source: pkg:src/components/MSearchField.vue:2-14). They do not on `MTextField` (see gaps.md, section "Atrybuty pola tekstowego nie trafiają do inputu").
+- `inputmode="search"` and `enterkeyhint="search"` give the keyboard a search key; they reach the `<input>` of `MSearchField` (source: pkg:src/components/MSearchField.vue:2-14). They do not on `MTextField` (see gaps.md, section "Text field attributes do not reach the input").
 - Do not autofocus the field on a phone: it opens the keyboard over half the list.
 
 ## Wide window
