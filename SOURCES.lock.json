@@ -1,5 +1,5 @@
 {
-  "$comment": "Generowane przez scripts/fetch-sources.mjs. Ręcznie zmieniaj tylko przez --update.",
+  "$comment": "Generowane przez scripts/fetch-sources.ts. Ręcznie zmieniaj tylko przez --update.",
   "lockVersion": 1,
   "packages": {
     "@m3ui-vue/m3ui-vue": {
