@@ -47,7 +47,7 @@ const STOP_WORDS = new Set([
   'the', 'to', 'use', 'what', 'when', 'which', 'with',
   // PL
   'aby', 'albo', 'co', 'czy', 'czym', 'do', 'dla', 'jak', 'jaki', 'jaka', 'jakie', 'jest', 'lub', 'na', 'nie', 'od',
-  'po', 'przy', 'sie', 'to', 'w', 'we', 'z', 'za', 'ze',
+  'po', 'przy', 'sie', 'to', 'w', 'we', 'z', 'za', 'ze', // 'to' homograph: EN preposition, PL demonstrative
 ])
 
 // Lekkie ucinanie końcówek (PL fleksja, EN liczba mnoga). Stosowane tak samo do indeksu i zapytań, obok formy pełnej.

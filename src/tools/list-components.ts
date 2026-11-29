@@ -13,7 +13,7 @@ export default defineTool({
   name: 'list_components',
   title: 'List M3UI components by category',
   description:
-    'All 213 M3UI components grouped by category (buttons, inputs, feedback, data-display, navigation, layout, overlays, tables, …) with one sentence each and the import entry point. Filter by `category`, by `entry` (e.g. "@m3ui-vue/m3ui-vue/chart") or `m3Only` (components with a Material 3 spec counterpart). Without filters the list is compact (names only).',
+    'All M3UI components grouped by category (buttons, inputs, feedback, data-display, navigation, layout, overlays, tables, …) with one sentence each and the import entry point. Filter by `category`, by `entry` (e.g. "@m3ui-vue/m3ui-vue/chart") or `m3Only` (components with a Material 3 spec counterpart). Without filters the list is compact (names only).',
   shape: {
     category: z.string().optional().describe('Category id, e.g. "inputs".'),
     entry: z.string().optional().describe('Import entry point, e.g. "@m3ui-vue/m3ui-vue" or "@m3ui-vue/m3ui-vue/map" (or just "map").'),

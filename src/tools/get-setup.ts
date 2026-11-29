@@ -229,7 +229,10 @@ export default defineTool({
       if (target === 'vue') {
         const vt = VUE_TOPICS.find(t => normalize(t.id) === normalize(args.topic!) || normalize(t.title).includes(normalize(args.topic!)))
         if (!vt) {
-          return notFound(format, `vue setup topic ${args.topic}`, closest(args.topic, VUE_TOPICS.map(t => t.id), 4), 'Available Vue topics: css, plugin, fonts, ssr (or pass target: "nuxt" for Nuxt options).')
+          const hint = args.target
+            ? `Available Vue topics: ${VUE_TOPICS.map(t => t.id).join(', ')}.`
+            : `Available Vue topics: ${VUE_TOPICS.map(t => t.id).join(', ')}. For Nuxt-specific topics (cookies, ssr, composable auto-imports, …) pass target: "nuxt".`
+          return notFound(format, `setup topic ${args.topic}`, closest(args.topic, VUE_TOPICS.map(t => t.id), 4), hint)
         }
         if (format === 'json') return jsonPartsResult('setup-topic', { target }, [
           { key: 'topic', markdown: vt.body, json: vt },

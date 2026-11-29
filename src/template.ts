@@ -69,7 +69,7 @@ export function parseTemplate(code: string): ParsedTemplate {
   const { parse } = loadSfc()
   const isSfc =
     /(^|\n)[ \t]*<(script|style)[\s>]/.test(code) ||
-    /^\s*(?:<!--[\s\S]*?-->\s*)*<template(?:\s+(?!(?:v-(?:if|else(?:-if)?|for|slot)\b|#))[^>]*|\s*)>/.test(code)
+    /^\s*(?:<!--[\s\S]*?-->\s*)*<template(?:\s+(?!\s*(?:v-(?:if|else(?:-if)?|for|slot)\b|#))[^>]*|\s*)>/.test(code)
   const source = isSfc ? code : `<template>${code}</template>`
   const result = parse(source, { filename: 'check.vue' })
   const d = result.descriptor

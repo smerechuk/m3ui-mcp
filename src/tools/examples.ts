@@ -1,4 +1,4 @@
-// list_examples i get_example: streszczenia 22 aplikacji przykładowych m3ui-vue-docs (bez ich kodu).
+// list_examples i get_example: streszczenia aplikacji przykładowych m3ui-vue-docs (bez ich kodu).
 import { z } from 'zod'
 import { commonShape, formatOf, jsonList, jsonPartsResult, MAX_MAX_CHARS, limitMarkdown, limitOf, list, notFound, sourcesLine, text } from '../format.ts'
 import { closest } from '../text.ts'
@@ -10,7 +10,7 @@ export const listExamples = defineTool({
   name: 'list_examples',
   title: 'List upstream example apps',
   description:
-    'The 22 full example apps from the M3UI docs (chat, dashboard, mail, files, store, shifts, kanban-like roadmap, …): id, title, practical relevance for real-world apps, and the main components they use. Filter by `relevance`.',
+    'Full example apps from the M3UI docs (chat, dashboard, mail, files, store, shifts, kanban-like roadmap, …): id, title, practical relevance for real-world apps, and the main components they use. Filter by `relevance`.',
   shape: {
     relevance: z.enum(['high', 'medium', 'low']).optional(),
     ...commonShape,
