@@ -28,7 +28,7 @@ Formula engine and cell-reference helpers exported from `MSpreadsheet` for use o
 - `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.
 - `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.
 - `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.
-- `FormulaError` — class thrown when a formula cannot be evaluated; instances have an `error` string (`'#DIV/0!'`, `'#REF!'`, etc.).
+- `FormulaError` — class returned when a formula cannot be evaluated; instances have a `code` string (`'#DIV/0!'`, `'#REF!'`, etc.).
 - `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).
 
 ## Examples
@@ -74,9 +74,9 @@ const sumCell = computed(() => createSheetEvaluator(data.value).value(1, 2))
 ```ts
 import { columnName, columnIndex, cellName, parseCellName } from '@m3ui-vue/m3ui-vue'
 
-console.log(columnName(1))    // 'A'
-console.log(columnName(27))   // 'AA'
-console.log(columnIndex('B')) // 2
-console.log(cellName(1, 1))   // 'A1'
-console.log(parseCellName('C5')) // { col: 3, row: 5 }
+console.log(columnName(1))    // 'B'
+console.log(columnName(27))   // 'AB'
+console.log(columnIndex('B')) // 1
+console.log(cellName(1, 1))   // 'B2'
+console.log(parseCellName('C5')) // { row: 4, col: 2 }
 ```

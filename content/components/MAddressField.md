@@ -92,10 +92,12 @@ const address = ref<MapSearchResult | null>(null)
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MAddressField } from '@m3ui-vue/m3ui-vue/map'
-import type { MapSearchResult } from '@m3ui-vue/m3ui-vue/map'
+import { MAddressField, type MapSearchResult } from '@m3ui-vue/m3ui-vue/map'
 
-const address = ref<MapSearchResult | null>(null)
+const address = ref<MapSearchResult | null>({
+  label: '1600 Pennsylvania Ave NW, Washington, DC',
+  lngLat: [-77.0365, 38.8977],
+})
 </script>
 <template>
   <MAddressField v-model="address" label="Delivery address" disabled />

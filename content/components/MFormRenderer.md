@@ -48,12 +48,13 @@ Slot `#actions { reset }` replaces the default submit/reset buttons. Exposed: `v
 ```vue
 <script setup lang="ts">
 import { MFormRenderer } from '@m3ui-vue/m3ui-vue'
-const schema = {
+import type { FormSchema } from '@m3ui-vue/m3ui-vue'
+const schema: FormSchema = {
   fields: [
-    { type: 'text' as const, name: 'firstName', label: 'First name', required: true, width: 'half' as const },
-    { type: 'text' as const, name: 'lastName', label: 'Last name', required: true, width: 'half' as const },
-    { type: 'email' as const, name: 'email', label: 'Email', required: true },
-    { type: 'select' as const, name: 'role', label: 'Role', options: [{ label: 'Admin', value: 'admin' }, { label: 'User', value: 'user' }, { label: 'Viewer', value: 'viewer' }] },
+    { type: 'text', name: 'firstName', label: 'First name', required: true, width: 'half' },
+    { type: 'text', name: 'lastName', label: 'Last name', required: true, width: 'half' },
+    { type: 'email', name: 'email', label: 'Email', required: true },
+    { type: 'select', name: 'role', label: 'Role', options: [{ label: 'Admin', value: 'admin' }, { label: 'User', value: 'user' }, { label: 'Viewer', value: 'viewer' }] },
   ],
 }
 </script>
@@ -69,7 +70,8 @@ const schema = {
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-const schema: any = {
+import type { FormSchema } from '@m3ui-vue/m3ui-vue'
+const schema: FormSchema = {
   fields: [
     { name: 'fullName', label: 'Name', type: 'text', required: true },
   ],
@@ -88,8 +90,9 @@ const values = ref<Record<string, unknown>>({})
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MFormRenderer } from '@m3ui-vue/m3ui-vue'
+import type { FormSchema } from '@m3ui-vue/m3ui-vue'
 
-const schema: any = {
+const schema: FormSchema = {
   fields: [
     { name: 'email', label: 'Email', type: 'email', required: true },
     { name: 'message', label: 'Message', type: 'textarea' },

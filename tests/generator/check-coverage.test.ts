@@ -47,6 +47,17 @@ describe.skipIf(!hasCache)('check-coverage: komponent', () => {
     expect(r.coverage.components).toEqual({ total: 1, done: 1, missing: 0 })
   })
 
+  it('rozpoznaje typy reeksportowane z d.ts i nadal odrzuca nieznane importy', () => {
+    const card = buttonCard().replace(
+      "import { MButton } from '@m3ui-vue/m3ui-vue'",
+      "import { MButton } from '@m3ui-vue/m3ui-vue'\nimport type { FormSchema } from '@m3ui-vue/m3ui-vue'\nimport type { NoSuchType } from '@m3ui-vue/m3ui-vue'",
+    )
+    const r = run(writeContent({ 'components/MButton.md': card }), { batch: 'MButton' })
+    const msgs = messages(r, 'content/components/MButton.md').join('\n')
+    expect(msgs).not.toContain('"FormSchema" is not exported')
+    expect(msgs).toContain('"NoSuchType" is not exported')
+  })
+
   it('zgłasza nieistniejący prop, zdarzenie, slot i niepoprawną wartość unii (szablon)', () => {
     const bad = '<MButton variant="huge" nope="1" @explode="go"><template #leading>x</template></MButton>'
     const r = run(writeContent({ 'components/MButton.md': buttonCard({ example: bad }) }), { batch: 'MButton' })

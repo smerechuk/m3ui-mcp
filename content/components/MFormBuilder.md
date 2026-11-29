@@ -45,8 +45,9 @@ Exposed: `add(type)` to append a field of the given type programmatically; `sele
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MFormBuilder, MFormRenderer } from '@m3ui-vue/m3ui-vue'
+import type { FormSchema } from '@m3ui-vue/m3ui-vue'
 
-const schema = ref<any>({ fields: [] })
+const schema = ref<FormSchema>({ fields: [] })
 </script>
 
 <template>
@@ -63,7 +64,8 @@ const schema = ref<any>({ fields: [] })
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-const schema = ref({ fields: [] })
+import type { FormSchema } from '@m3ui-vue/m3ui-vue'
+const schema = ref<FormSchema>({ fields: [] })
 function onSave(s: unknown) { console.log('Schema saved', s) }
 </script>
 <template>
@@ -78,8 +80,9 @@ function onSave(s: unknown) { console.log('Schema saved', s) }
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MFormBuilder } from '@m3ui-vue/m3ui-vue'
+import type { FormSchema } from '@m3ui-vue/m3ui-vue'
 
-const schema = ref<any>({
+const schema = ref<FormSchema>({
   fields: [
     { name: 'firstName', label: 'Full name', type: 'text', required: true },
     { name: 'email', label: 'Email', type: 'email', required: true },

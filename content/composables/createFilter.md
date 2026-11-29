@@ -20,11 +20,11 @@ verified:
 
 Helper functions for `MFilterBuilder`'s JSON filter model.
 
-- `createFilter(rules?, combineWith?)` — creates an empty `FilterGroup` (the root of a filter).
-- `createRule(field?, operator?, value?)` — creates a single `FilterRule` condition.
-- `createGroup(rules?, combineWith?)` — creates a nested `FilterGroup`.
-- `operatorsFor(type)` — returns the operator list for a field type (`text`, `number`, `date`, `select`, `boolean`).
-- `countRules(filter)` — number of filled-in rules (for a "Filters (3)" badge).
+- `createFilter(rules?, combinator?)` — creates an empty `FilterGroup` (the root of a filter).
+- `createRule(field)` — creates an incomplete `FilterRule` with the field's first operator; add a value and optionally override the operator to make it active.
+- `createGroup(combinator?)` — creates a nested `FilterGroup`.
+- `operatorsFor(field)` — returns the operators available for a field.
+- `countRules(filter)` — number of complete rules (for a "Filters (3)" badge).
 - `FILTER_OPERATORS` — constant with all operator definitions.
 - `filterRows(rows, filter, fields)` — applies a filter to any array of rows.
 - `matchesFilter(row, filter, fields)` — tests a single row against a filter.
@@ -45,11 +45,17 @@ import type { FilterField } from '@m3ui-vue/m3ui-vue'
 const statusField: FilterField = { key: 'status', label: 'Status', type: 'select' }
 const ageField: FilterField = { key: 'age', label: 'Age', type: 'number' }
 
-const filter = createFilter([createRule(statusField), createRule(ageField)])
+const filter = createFilter([
+  { ...createRule(statusField), value: ['active'] },
+  { ...createRule(ageField), operator: 'gt', value: 18 },
+])
 
-const rows: Record<string, unknown>[] = [{ status: 'active', age: 25 }]
+const rows: Record<string, unknown>[] = [
+  { status: 'active', age: 25 },
+  { status: 'closed', age: 16 },
+]
 const fields = [statusField, ageField]
-const filtered = filterRows(rows, filter, fields)
+const filtered = filterRows(rows, filter, fields) // [{ status: 'active', age: 25 }]
 const count = countRules(filter) // 2
 
 const statusOps = operatorsFor(statusField)
@@ -85,8 +91,10 @@ const fields: FilterField[] = [
   { key: 'active', label: 'Active', type: 'boolean' },
 ]
 
-// Build a filter without the UI
-const filter = createFilter([createRule(fields[0]!)])
+// Build an amount > 100 filter without the UI
+const filter = createFilter([
+  { ...createRule(fields[0]!), operator: 'gt', value: 100 },
+])
 const rows: Record<string, unknown>[] = [{ amount: 50, active: true }, { amount: 200, active: true }]
 const result = filterRows(rows, filter, fields)
 // result = [{ amount: 200, active: true }]
