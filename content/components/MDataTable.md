@@ -174,7 +174,7 @@ let controller: AbortController | null = null
 let last = ''
 
 async function onFetch(params: Fetch) {
-  // Zmiana wyszukiwania lub sortowania wraca na pierwszą stronę.
+  // A search or sort change resets to page 1.
   const query = `${params.search}|${params.sortKey}|${params.sortDir}`
   const changed = last !== '' && query !== last
   last = query

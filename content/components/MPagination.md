@@ -163,7 +163,7 @@ export default defineNuxtConfig({
 <script setup lang="ts">
 const page = ref(1)
 const perPage = 25
-// Przykładowy punkt końcowy: podstaw własny
+// Example endpoint — replace with your own.
 const { data } = await useFetch('/api/orders', { query: { page, perPage } })
 const total = computed(() => data.value?.total ?? 0)
 </script>

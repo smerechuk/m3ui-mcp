@@ -58,7 +58,7 @@ const { data: orders, status, refresh } = await useFetch<Order[]>('/api/orders',
 const pending = computed(() => status.value === 'pending')
 const query = ref('')
 
-// Szukanie bez rozróżniania wielkości liter i polskich znaków. NFD nie rozkłada „ł”, więc dopisujemy ją ręcznie.
+// Case-insensitive search with Polish diacritics folded. NFD does not decompose 'ł', so it is replaced manually.
 function fold(value: string): string {
   return value.normalize('NFD').replace(/\p{M}/gu, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').toLowerCase()
 }
@@ -148,7 +148,7 @@ const { data, status } = await useFetch<{ id: string, name: string }[]>('/api/pr
 })
 
 watch(query, value => debounced(value))
-// Enter wysyła zapytanie od razu, bez czekania na opóźnienie.
+// Enter submits immediately, bypassing the debounce.
 function submit(value: string) {
   cancel()
   term.value = value

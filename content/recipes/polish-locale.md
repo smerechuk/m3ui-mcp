@@ -62,7 +62,7 @@ import type { M3Locale } from '@m3ui-vue/m3ui-vue'
 export const plLocale = {
   lang: 'pl',
 
-  // Wspólne
+  // Common
   search: 'Szukaj...',
   noResults: 'Brak wyników',
   close: 'Zamknij',
@@ -83,7 +83,7 @@ export const plLocale = {
   undo: 'Cofnij',
   redo: 'Ponów',
 
-  // Tabela (liczby: patrz pułapki)
+  // Table (number strings: see pitfalls)
   selectedCount: 'zaznaczone',
   recordCount: 'pozycja',
   columns: 'Kolumny',
@@ -134,7 +134,7 @@ export const plLocale = {
   openHint: 'otwórz',
   closeHint: 'zamknij',
 
-  // Przeciąganie i zmiana kolejności (czytniki ekranu)
+  // Drag and drop (screen readers)
   reorderHandle: 'Zmień kolejność',
   reorderGrabbed: 'Pozycja wybrana, miejsce {pos} z {total}. Strzałkami ją przesuniesz, spacją upuścisz, Escape anuluje.',
   reorderMoved: 'Przeniesiono na miejsce {pos} z {total}.',
@@ -161,7 +161,7 @@ import { plLocale } from './app/locales/pl'
 
 export default defineNuxtConfig({
   modules: ['@m3ui-vue/nuxt'],
-  // Obiekt trafia do opcji modułu: same napisy, bez funkcji.
+  // The object goes into the module options: strings only, no functions.
   m3ui: { locale: plLocale }
 })
 ```
@@ -223,7 +223,7 @@ export const countLabel = (count: number, forms: readonly [string, string, strin
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-// Własny przycisk tego samego znaczenia co w oknach biblioteki: bierzemy słowo z tej samej lokalizacji.
+// A custom button with the same meaning as in library dialogs: reuse the same locale key.
 const locale = useM3Locale()
 const props = defineProps<{ count: number }>()
 const emit = defineEmits<{ clear: [], confirm: [] }>()

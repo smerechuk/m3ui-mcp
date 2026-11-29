@@ -168,7 +168,7 @@ async function sendParcel() {
   const id = toast.loading('Wysyłam paczkę…')
   try {
     await $fetch('/api/parcels/send', { method: 'POST' })
-    // update() z loading: false uruchamia licznik zamknięcia (4000 ms, jeśli nie podano duration).
+    // update() with loading: false starts the close timer (4000 ms, or the duration prop if set).
     toast.update(id, { loading: false, variant: 'success', message: 'Paczka wysłana', icon: 'check_circle' })
   }
   catch {

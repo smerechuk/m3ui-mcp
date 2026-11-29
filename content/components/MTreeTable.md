@@ -151,7 +151,7 @@ const props = defineProps<{ rows: Record<string, any>[]; columns: { key: string;
 <script setup lang="ts">
 import { MTreeTable } from '@m3ui-vue/m3ui-vue'
 
-// Drzewo budujesz z własnych danych: magazyn > strefa > regał.
+// Build the tree from your own data: warehouse > zone > shelf.
 const props = defineProps<{ tree: Record<string, any>[] }>()
 const emit = defineEmits<{ open: [id: string] }>()
 

@@ -130,7 +130,7 @@ import { MVirtualTable, MSearchField } from '@m3ui-vue/m3ui-vue'
 const props = defineProps<{ rows: { id: string; name: string; location: string }[] }>()
 
 const query = ref('')
-// Komponent nie ma wyszukiwania: filtr robisz sam, a tabela dostaje gotową tablicę.
+// The component has no built-in search: filter the rows yourself and pass the result.
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase()
   return q ? props.rows.filter(row => `${row.name} ${row.location}`.toLowerCase().includes(q)) : props.rows
