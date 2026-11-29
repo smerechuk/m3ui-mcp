@@ -120,7 +120,7 @@ function save() {
 function clear() {
   pad.value?.clear()
   image.value = ''
-  hasStrokes.value = false // clear() nie wysyła zdarzenia, więc stan odświeżamy sami
+  hasStrokes.value = false // clear() does not emit an event, so we refresh the state manually
 }
 </script>
 
