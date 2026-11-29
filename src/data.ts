@@ -1,4 +1,4 @@
-// Dostęp do data/*.json: leniwe wczytywanie (start serwera bez czytania dużych plików), indeksy po nazwie.
+// Access to data/*.json: lazy loading (server starts without reading large files), name-keyed indexes.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -23,9 +23,9 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 export const TOOL_ROOT = path.resolve(here, '..')
 
 export interface StoreOptions {
-  /** Katalog z plikami data/*.json. Domyślnie `M3UI_MCP_DATA` albo `<repo>/data`. */
+  /** Directory containing data/*.json files. Defaults to `M3UI_MCP_DATA` or `<repo>/data`. */
   dataDir?: string
-  /** Katalog kopii roboczych źródeł (tylko get_demo_source). Domyślnie `M3UI_MCP_CACHE` albo `<repo>/.cache`. */
+  /** Directory for source working copies (get_demo_source only). Defaults to `M3UI_MCP_CACHE` or `<repo>/.cache`. */
   cacheDir?: string
 }
 
@@ -63,7 +63,7 @@ export class Store {
     return fs.existsSync(path.join(this.dataDir, file))
   }
 
-  /** Wczytuje plik raz; brak pliku → DataError (narzędzie zamienia go na czytelny błąd). */
+  /** Loads a file once; missing file → DataError (tool converts it to a readable error message). */
   load<T>(file: string): T {
     if (this.cache.has(file)) return this.cache.get(file) as T
     const full = path.join(this.dataDir, file)
@@ -83,7 +83,7 @@ export class Store {
     return parsed
   }
 
-  /** Jak load, ale brak pliku daje undefined. */
+  /** Like load, but a missing file returns undefined. */
   tryLoad<T>(file: string): T | undefined {
     if (this.cache.has(file)) return this.cache.get(file) as T
     if (!this.hasFile(file)) return undefined
@@ -120,7 +120,7 @@ export class Store {
   valueMapLower(): Map<string, ValueRecord> {
     return this.memo('#values-lower', () => {
       const map = lowerMap(this.valueMap())
-      // Nazwy z Nuxta (useM3Theme) i zapis dyrektyw (v-ripple) jako aliasy.
+      // Nuxt names (useM3Theme) and directive notation (v-ripple) as aliases.
       for (const v of this.values()) {
         if (v.nuxt?.name && !map.has(v.nuxt.name.toLowerCase())) map.set(v.nuxt.name.toLowerCase(), v)
         if (v.directive && !map.has(v.directive.toLowerCase())) map.set(v.directive.toLowerCase(), v)
@@ -178,8 +178,8 @@ export class Store {
   }
 
   /**
-   * Grupy synonimów PL↔EN. Kolejność źródeł: `search-index.json` (pole `synonyms`), potem `data/synonyms.json`.
-   * Brak obu = brak rozszerzania zapytań (wyszukiwanie nadal działa).
+   * PL↔EN synonym groups. Source priority: `search-index.json` (field `synonyms`), then `data/synonyms.json`.
+   * If neither is present, query expansion is disabled (search still works).
    */
   synonymGroups(): string[][] {
     return this.memo('#synonyms', () => {
@@ -188,18 +188,18 @@ export class Store {
       if (fromIndex && Array.isArray(fromIndex.groups)) return fromIndex.groups
       const file = this.tryLoad<SynonymsFile>('synonyms.json')
       if (file?.groups) return file.groups
-      // Źródło kuratorowane (A5), gdy generator jeszcze nie skopiował go do data/.
+      // Curated source (A5), when the generator has not yet copied it to data/.
       try {
         const curated = path.join(TOOL_ROOT, 'content', 'synonyms.json')
         if (fs.existsSync(curated)) return (JSON.parse(fs.readFileSync(curated, 'utf8')) as SynonymsFile).groups ?? []
       } catch {
-        // uszkodzony plik: wyszukiwanie działa bez synonimów
+        // corrupted file: search works without synonyms
       }
       return []
     })
   }
 
-  /** Nazwy komponentów i wartości po punktach wejścia (do check_template). */
+  /** Component and value names by entry point (for check_template). */
   exportsByName(): Map<string, { kind: 'component' | 'value' | 'type'; entry: string }[]> {
     return this.memo('#exports', () => {
       const map = new Map<string, { kind: 'component' | 'value' | 'type'; entry: string }[]>()

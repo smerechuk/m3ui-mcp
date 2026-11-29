@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { extractExampleBlocks, checkVueTemplates, typecheckExamples, ssrRenderExamples } from '../../scripts/check-examples.ts'
 import { TOOL_ROOT } from '../../src/data.ts'
 
-// Testy typecheck i SSR wymagają sklonowanego .cache/m3ui-vue-docs (npm run fetch-sources).
-// Bez cache są pomijane — identycznie jak testy generatora (describe.skipIf(!hasCache)).
+// Typecheck and SSR tests require a cloned .cache/m3ui-vue-docs (npm run fetch-sources).
+// Without the cache they are skipped — identical to the generator tests (describe.skipIf(!hasCache)).
 const hasCache = fs.existsSync(path.join(TOOL_ROOT, '.cache', 'm3ui-vue-docs'))
 
 describe('C3: weryfikacja przykładów z content/**/*.md', () => {

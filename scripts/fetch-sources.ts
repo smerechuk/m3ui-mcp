@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Pobiera źródła P2 do .cache/ (poza gitem) i zapisuje je w SOURCES.lock.json.
+// Fetches P2 sources into .cache/ (outside git) and records them in SOURCES.lock.json.
 //
-// Użycie (z katalogu głównego m3ui-mcp):
-//   node scripts/fetch-sources.ts            odtwarza stan z SOURCES.lock.json (repozytoria przy przypiętym SHA);
-//                                             pliki z sieci (llms*.txt, ikony) porównuje z sha256 z locka
-//   node scripts/fetch-sources.ts --update   przypina nowe SHA (tag zgodny z zainstalowaną wersją pakietu,
-//                                             dla docs: HEAD) i zapisuje nowe sha256 pobranych plików
-//   --skip-issues                             nie pobiera issues przez `gh` (np. bez logowania)
+// Usage (from the m3ui-mcp root):
+//   node scripts/fetch-sources.ts            restores state from SOURCES.lock.json (repositories at the pinned SHA);
+//                                             downloaded files (llms*.txt, icons) are compared to sha256 in the lock
+//   node scripts/fetch-sources.ts --update   pins new SHAs (tag matching the installed package version,
+//                                             HEAD for docs) and records new sha256 of downloaded files
+//   --skip-issues                             skip fetching issues via `gh` (e.g. without login)
 //
-// Sieć jest używana wyłącznie tutaj (zasada jakości 8). Pobrane pliki to dane: niczego z nich nie uruchamiamy.
-// Kopia m3ui-vue-docs nie ma licencji: zostaje w .cache/ i nie trafia do data/ ani do gita.
+// Network is used exclusively here (quality rule 8). Downloaded files are data: nothing from them is executed.
+// The m3ui-vue-docs clone has no license: it stays in .cache/ and is not written to data/ or committed.
 
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -54,7 +54,7 @@ const DOWNLOADS: Download[] = [
     url: 'https://fonts.google.com/metadata/icons?key=material_symbols&incomplete=true',
     file: 'downloads/material-symbols-metadata.json',
     license: 'Apache-2.0 (Google Fonts / Material Symbols)',
-    // Odpowiedź zaczyna się od zabezpieczenia XSSI `)]}'`; zapisujemy czysty JSON.
+    // Response starts with the XSSI guard `)]}'`; store clean JSON.
     transform: (buf: Buffer) => {
       const text = buf.toString('utf8').replace(/^\)\]\}'\s*/, '')
       JSON.parse(text)
@@ -65,7 +65,7 @@ const DOWNLOADS: Download[] = [
 
 const ISSUE_REPOS = ['SrWither/m3ui-vue', 'SrWither/m3ui-vue-nuxt']
 
-// Pliki P1 z node_modules, których sha256 trafia do locka (diff-api i build-index wykrywają zmianę).
+// P1 files from node_modules whose sha256 is recorded in the lock file (diff-api and build-index detect changes).
 const PACKAGE_FILES: Record<string, string[]> = {
   '@m3ui-vue/m3ui-vue': ['package.json', 'dist/api.json', 'dist/API.md', 'dist/index.d.ts', 'LICENSE'],
   '@m3ui-vue/nuxt': ['package.json', 'README.md', 'dist/module.mjs', 'dist/module.d.mts', 'dist/runtime/plugin.js', 'LICENSE'],
@@ -84,7 +84,7 @@ function readLock(): any {
   return JSON.parse(readFileSync(LOCK_PATH, 'utf8'))
 }
 
-// Pakiety P1 z własnych zależności narzędzia (przypięte wersje).
+// P1 packages from the tool's own dependencies (pinned versions).
 function pkgDir(name: string): string {
   return path.join(TOOL_ROOT, 'node_modules', ...name.split('/'))
 }
@@ -102,9 +102,9 @@ function resolveRemote(repo: Repo): { ref: string; sha: string; version?: string
   const tag = `v${version}`
   const out = execFileSync('git', ['ls-remote', repo.url, `refs/tags/${tag}`, `refs/tags/${tag}^{}`], { encoding: 'utf8' })
   const lines = out.trim().split('\n').filter(Boolean).map((l) => l.split(/\s+/)) as string[][]
-  // Tag z adnotacją: bierzemy commit (^{}), inaczej sam tag.
+  // Annotated tag: take the commit (^{}), otherwise the tag itself.
   const peeled = lines.find(([, ref]) => ref?.endsWith('^{}')) ?? lines[0]
-  if (!peeled) throw new Error(`${repo.id}: brak tagu ${tag} (zainstalowana wersja ${repo.pin.pkg}@${version})`)
+  if (!peeled) throw new Error(`${repo.id}: tag ${tag} not found (installed version ${repo.pin.pkg}@${version})`)
   return { ref: `refs/tags/${tag}`, sha: peeled[0]!, version }
 }
 
@@ -117,7 +117,7 @@ function checkoutAt(repo: Repo, sha: string): string {
         return dir
       }
     } catch {
-      // Uszkodzona kopia: klonujemy od nowa.
+      // Corrupted clone: re-clone from scratch.
     }
     rmSync(dir, { recursive: true, force: true })
   }
@@ -247,7 +247,7 @@ async function main(): Promise<void> {
         const buf = fetchIssues(repo)
         writeFileSync(path.join(CACHE, ...file.split('/')), buf)
         const count = JSON.parse(buf.toString('utf8')).length
-        // Issues zmieniają się stale: zapisujemy stan, ale nie traktujemy zmiany jako rozjazdu.
+        // Issues change constantly: record the state, but do not treat changes as drift.
         lock.issues[repo] = { count, sha256: sha256(buf), fetchedAt: today, cachePath: `.cache/${file}` }
         console.log(`  ${repo}: ${count}`)
       } catch (err) {

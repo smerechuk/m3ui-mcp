@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// check-examples.ts: waliduje wszystkie bloki kodu ```vue i ```ts z content/**/*.md:
-//   1. Ekstrakcja bloków (pomija bloki oznaczone jako pseudo-kod)
-//   2. Parsowanie @vue/compiler-sfc + checkTemplate (src/tools/check-template.ts)
-//   3. Generacja plików tymczasowych w .cache/examples-tmp/ + typecheck (vue-tsc / tsc) ze stubem Nuxt
-//   4. Renderowanie SSR (renderToString + createM3UI) >= 25 przykładów komponentów i przepisów bez błędów i ostrzeżeń Vue
+// check-examples.ts: validates all ```vue and ```ts code blocks from content/**/*.md:
+//   1. Block extraction (skips blocks marked as pseudo-code)
+//   2. Parsing with @vue/compiler-sfc + checkTemplate (src/tools/check-template.ts)
+//   3. Generating temp files in .cache/examples-tmp/ + typecheck (vue-tsc / tsc) with Nuxt stub
+//   4. SSR rendering (renderToString + createM3UI) >= 25 component and recipe examples without Vue errors or warnings
 //
-// Użycie: node scripts/check-examples.ts [--json] [--quiet]
+// Usage: node scripts/check-examples.ts [--json] [--quiet]
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -25,7 +25,7 @@ import { checkTemplate } from '../src/tools/check-template.ts'
 
 const PSEUDO_RE = /(?:^|\n)\s*(?:<!--\s*pseudo\b|\/\/\s*pseudo\b)|(^|\s)pseudo(?:-?code)?(\s|$)/i
 
-// ─── 1. Ekstrakcja bloków kodu z content/**/*.md ──────────────────────────────────────────────────
+// ─── 1. Code block extraction from content/**/*.md ───────────────────────────────────────────────
 
 function scanMarkdownFenceBlocks(text: string, file: string): any {
   const out: any[] = []
@@ -91,7 +91,7 @@ export function extractExampleBlocks(contentDir = path.join(TOOL_ROOT, 'content'
     }
   }
 
-  // Ewentualne pliki .md bezpośrednio w content/ (np. gaps.md)
+  // Any .md files directly in content/ (e.g. gaps.md)
   for (const rel of walk(contentDir, (f) => f.endsWith('.md') && !f.includes('/'))) {
     if (seenFiles.has(rel)) continue
     const text = readText(path.join(contentDir, rel))
@@ -182,7 +182,7 @@ function namedFileHint(block: any): string | null {
 
 const WORKSPACE_MARKER = '.m3ui-examples-workspace'
 
-/** Usuwa wyłącznie katalog roboczy oznaczony przez ten walidator; nic poza nim. */
+/** Removes only the workspace directory marked by this validator; nothing outside it. */
 export function prepareWorkspace(tmpDir: string): string {
   const root = path.resolve(tmpDir)
   if (path.basename(root) !== 'examples-tmp' && !path.basename(root).startsWith('m3ui-examples-')) {
@@ -195,7 +195,7 @@ export function prepareWorkspace(tmpDir: string): string {
   if (fs.existsSync(root)) {
     if (fs.lstatSync(root).isSymbolicLink() || !fs.lstatSync(root).isDirectory()) throw new Error(`Examples workspace must be a real directory: ${root}`)
     if (!fs.existsSync(marker)) {
-      // Jednorazowa migracja starego cache tylko w kanonicznym katalogu projektu.
+      // One-time migration of the old cache only in the canonical project directory.
       const legacy = root === path.resolve(TOOL_ROOT, '.cache', 'examples-tmp')
         && ['tsconfig.vue.json', 'tsconfig.nuxt.json', 'tsconfig.ts-plain.json', 'tsconfig.ts-nuxt.json'].every(file => fs.existsSync(path.join(root, file)))
       if (!legacy) throw new Error(`Refusing to remove unmarked directory: ${root}. Use a dedicated temporary directory.`)
@@ -207,7 +207,7 @@ export function prepareWorkspace(tmpDir: string): string {
   return root
 }
 
-/** Wszystkie ścieżki z treści dokumentacji muszą pozostać w katalogu roboczym. */
+/** All paths from documentation content must stay inside the workspace directory. */
 export function workspacePath(root: string, ...segments: string[]): string {
   const base = path.resolve(root)
   const target = path.resolve(base, ...segments)
@@ -337,7 +337,7 @@ declare global {
   function useNuxtApp(): Record<string, any>
   function useHead(input: any): void
   function useSeoMeta(input: any): void
-  // Lokalne composables / helpery z przepisów ekranów
+  // Local composables / helpers from screen recipes
   function useConfirm(): {
     pending: import('vue').ShallowRef<{ title: string; message: string; confirmLabel?: string; cancelLabel?: string; danger?: boolean; resolve: (ok: boolean) => void } | null>
     ask: (opts: { title: string; message: string; confirmLabel?: string; cancelLabel?: string; danger?: boolean }) => Promise<boolean>
@@ -358,7 +358,7 @@ ${useDecls}
 `
 }
 
-const PEER_STUBS_DTS = `// Stuby modułów opcjonalnych (peerDependencies) i zasobów Vite nieobecnych w m3ui-mcp
+const PEER_STUBS_DTS = `// Stubs for optional modules (peerDependencies) and Vite assets not present in m3ui-mcp
 declare module '*.css' {}
 declare module '*?inline' {
   const src: string
@@ -486,7 +486,7 @@ export function typecheckExamples(blocks: any[], {
   fs.writeFileSync(path.join(tmpDir, 'nuxt', 'env.d.ts'), buildNuxtEnvDts(api))
   fs.writeFileSync(path.join(tmpDir, 'peers.d.ts'), PEER_STUBS_DTS)
 
-  // Szybkie wycinki pomocnicze ./App.vue w przykładach main.ts
+  // Quick ./App.vue stub for main.ts examples
   const appStubDts = `declare module '*/App.vue' {
   import type { DefineComponent } from 'vue'
   const comp: DefineComponent<{}, {}, any>
@@ -505,7 +505,7 @@ export function typecheckExamples(blocks: any[], {
   let idx = 0
   for (const [sourceFile, fileBlocks] of bySourceFile) {
     const slug = sourceFile.replace(/[^\w.-]/g, '_')
-    // Zbierz nazwane pliki pomocnicze w ramach tego samego dokumentu (np. <!-- FloorCount.vue -->, // player.ts, // app/locales/pl.ts)
+    // Collect named helper files within the same document (e.g. <!-- FloorCount.vue -->, // player.ts, // app/locales/pl.ts)
     const siblingVue = fileBlocks.filter((b) => b.lang === 'vue' && namedFileHint(b))
     const siblingTs = fileBlocks.filter((b) => b.lang === 'ts' && namedFileHint(b))
 
@@ -519,7 +519,7 @@ export function typecheckExamples(blocks: any[], {
         const dirAbs = workspacePath(tmpDir, dirRel)
         fs.mkdirSync(dirAbs, { recursive: true })
 
-        // Udostępnij nazwane komponenty sąsiednie w tym samym folderze (np. ./FloorCount.vue)
+        // Expose named sibling components in the same folder (e.g. ./FloorCount.vue)
         for (const sib of siblingVue) {
           const hint = namedFileHint(sib)
           if (!hint) continue
@@ -534,8 +534,8 @@ export function typecheckExamples(blocks: any[], {
           fs.mkdirSync(path.dirname(sibAbs), { recursive: true })
           fs.writeFileSync(sibAbs, `${sib.code}\n`)
         }
-        // Jeśli blok importuje lokalny komponent `./Foo.vue`, którego nie nazwano w komentarzu,
-        // użyj poprzedzającego bloku Vue z tego samego dokumentu.
+        // If a block imports a local component `./Foo.vue` not named in a comment,
+        // use the preceding Vue block from the same document.
         for (const m of b.code.matchAll(/import\s+\w+\s+from\s+['"]\.\/([\w-]+\.vue)['"]/g)) {
           const targetName = m[1]
           const targetAbs = workspacePath(dirAbs, targetName)
@@ -565,7 +565,7 @@ export function typecheckExamples(blocks: any[], {
           fs.mkdirSync(path.dirname(sibAbs), { recursive: true })
           fs.writeFileSync(sibAbs, `${sib.code}\n`)
         }
-        // Dla testów używających ../../app/locales/pl i main.ts z ./locales/pl w recipes/polish-locale.md:
+        // For tests using ../../app/locales/pl and main.ts with ./locales/pl in recipes/polish-locale.md:
         if (!nuxtTs) {
           const plSib = siblingTs.find((s) => namedFileHint(s) === 'app/locales/pl.ts')
           if (plSib) {
@@ -579,7 +579,7 @@ export function typecheckExamples(blocks: any[], {
 
         let code = b.code
         let lineShift = 0
-        // Wycinek właściwości konfiguracji nuxt.config.ts (`m3ui: { ... }`) w nuxt/module-options.md
+        // nuxt.config.ts property excerpt (`m3ui: { ... }`) from nuxt/module-options.md
         if (/^\s*m3ui:\s*\{/.test(code)) {
           code = `const _nuxtConfigExcerpt = {\n${code}\n}`
           lineShift = 1
@@ -775,7 +775,7 @@ export async function ssrRenderExamples(blocks: any[], {
   }
 }
 
-// ─── 5. Pełny przebieg i CLI ──────────────────────────────────────────────────────────────────────
+// ─── 5. Full run and CLI ──────────────────────────────────────────────────────────────────────────
 
 export async function runExamplesCheck(options: Record<string, any> = {}): Promise<any> {
   const contentDir = options['contentDir'] ?? path.join(TOOL_ROOT, 'content')

@@ -1,4 +1,4 @@
-// Wspólny kształt narzędzia i wyszukiwanie rekordów po nazwie (dokładnie, bez wielkości liter, aliasy, podpowiedzi).
+// Common tool shape and record lookup by name (exact, case-insensitive, aliases, suggestions).
 import type { z } from 'zod'
 import type { Store } from './data.ts'
 import { DataError } from './data.ts'
@@ -27,7 +27,7 @@ export function defineTool<S extends z.core.$ZodShape>(def: ToolDefinition<S>): 
   return def
 }
 
-/** Uruchamia handler; brak pliku danych lub nieoczekiwany wyjątek zamienia na odpowiedź błędu zamiast zrywać sesję. */
+/** Runs the handler; a missing data file or unexpected exception is converted to an error response instead of crashing the session. */
 export function runTool<S extends z.core.$ZodShape>(def: ToolDefinition<S>, args: z.infer<z.ZodObject<S>>, ctx: Context): ToolResult {
   try {
     return def.handler(args, ctx)
@@ -38,7 +38,7 @@ export function runTool<S extends z.core.$ZodShape>(def: ToolDefinition<S>, args
   }
 }
 
-/** Oczyszcza nazwę podaną przez model: `<MButton>`, `m-button`, `"MButton"`, `MButton.vue`. */
+/** Cleans a name provided by the model: `<MButton>`, `m-button`, `"MButton"`, `MButton.vue`. */
 export function cleanName(raw: string): string {
   return raw
     .trim()
@@ -91,7 +91,7 @@ export function suggestValues(store: Store, raw: string, filter?: (v: ValueRecor
   return closest(cleanName(raw), names, 3)
 }
 
-/** Rekord po id z dopasowaniem: dokładnie, bez wielkości liter, po normalizacji, potem wyszukiwanie danego rodzaju. */
+/** Record by id: exact match, case-insensitive, normalized, then kind-specific search. */
 export function findById<T>(
   items: T[],
   raw: string,
@@ -141,7 +141,7 @@ export function sectionTitle(key: string): string {
   return SECTION_TITLES[key] ?? key.charAt(0).toUpperCase() + key.slice(1)
 }
 
-/** Usuwa z treści sekcji początkowy nagłówek `## …` (gdy generator go zostawił), żeby nie dublować nagłówka. */
+/** Removes a leading `## …` heading from section content (when the generator left one), to avoid duplicating the heading. */
 export function sectionBody(md: string): string {
   return md.replace(/^\s*##\s+[^\n]*\n+/, '').trim()
 }

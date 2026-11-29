@@ -30,7 +30,7 @@ export const COMPONENT_SECTIONS = [
   'pitfalls',
   'demo',
 ] as const
-/** Części sekcji `api` (do dzielenia największych kart). */
+/** Sub-sections of `api` (for splitting the largest cards). */
 export const API_PARTS = ['props', 'events', 'slots', 'exposed', 'types'] as const
 
 const SECTION_ENUM = [...COMPONENT_SECTIONS, ...API_PARTS] as const
@@ -154,7 +154,7 @@ function expandSections(requested: SectionKey[] | undefined): string[] {
     if (s === 'api') out.push(...API_PARTS)
     else out.push(s)
   }
-  // Kolejność kanoniczna (api pierwsza), bez powtórzeń.
+  // Canonical order (api first), no duplicates.
   const order = [...API_PARTS, ...COMPONENT_SECTIONS.filter((s) => s !== 'api')] as string[]
   return order.filter((k) => out.includes(k))
 }

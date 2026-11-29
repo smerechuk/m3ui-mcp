@@ -1,4 +1,4 @@
-// Karta wartości z api.json `values` (composable, funkcja, stała, dyrektywa).
+// Value card from api.json `values` (composable, function, constant, directive).
 import type { Context } from './tool.ts'
 import { sectionBody, sectionTitle } from './tool.ts'
 import type { Part, ToolResult } from './format.ts'

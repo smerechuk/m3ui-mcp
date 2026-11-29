@@ -1,6 +1,6 @@
-// Normalizacja tekstu i podpowiedzi „Did you mean” (bez zależności).
+// Text normalization and “Did you mean” suggestions (no dependencies).
 
-/** Małe litery, bez znaków diakrytycznych (ł → l), pojedyncze spacje. */
+/** Lowercase, without diacritics (ł → l), single spaces. */
 export function normalize(value: string): string {
   return value
     .toLowerCase()
@@ -30,7 +30,7 @@ export function pascal(value: string): string {
   return c.charAt(0).toUpperCase() + c.slice(1)
 }
 
-/** Klucz porównania nazw zdarzeń i propów: bez myślników, małe litery (`update:model-value` = `update:modelValue`). */
+/** Comparison key for event and prop names: no hyphens, lowercase (`update:model-value` = `update:modelValue`). */
 export function looseKey(value: string): string {
   return value.replace(/-/g, '').toLowerCase()
 }
@@ -50,7 +50,7 @@ export function levenshtein(a: string, b: string): number {
   return prev[b.length]!
 }
 
-/** Najbliższe nazwy: odległość edycyjna względna do długości, plus zawieranie się podciągu. */
+/** Closest names: edit distance relative to length, plus substring containment bonus. */
 export function closest(query: string, candidates: Iterable<string>, limit = 3): string[] {
   const q = query.toLowerCase()
   const scored: { name: string; score: number }[] = []

@@ -1,5 +1,5 @@
-// Fabryka serwera MCP: narzędzia, zasoby m3ui://component/{name} i m3ui://guideline/{topic}, prompt m3ui_build_screen.
-// Dane czytane leniwie przy pierwszym wywołaniu, więc start serwera nie zależy od rozmiaru data/*.json.
+// MCP server factory: tools, resources m3ui://component/{name} and m3ui://guideline/{topic}, prompt m3ui_build_screen.
+// Data is loaded lazily on first use, so server startup does not depend on the size of data/*.json.
 import fs from 'node:fs'
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js'

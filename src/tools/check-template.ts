@@ -19,10 +19,10 @@ interface Issue {
   suggestion: string | null
 }
 
-/** Atrybuty przechodzące na element główny (fallthrough): nie są propami komponentu. */
+/** Attributes that fall through to the root element: they are not component props. */
 const GLOBAL_ATTRS = new Set(['class', 'style', 'id', 'key', 'ref', 'is', 'slot', 'ref_for', 'ref_key', 'role', 'tabindex', 'title', 'hidden', 'name', 'lang', 'dir', 'part', 'inert', 'draggable', 'translate', 'spellcheck', 'enterkeyhint', 'inputmode', 'accesskey'])
 
-/** Zdarzenia DOM, które komponent z jednym elementem głównym przekazuje dalej bez deklaracji. */
+/** DOM events that a single-root component forwards without an explicit declaration. */
 const NATIVE_EVENTS = new Set([
   'click', 'dblclick', 'contextmenu', 'mousedown', 'mouseup', 'mouseenter', 'mouseleave', 'mouseover', 'mouseout', 'mousemove',
   'pointerdown', 'pointerup', 'pointermove', 'pointerenter', 'pointerleave', 'pointercancel', 'touchstart', 'touchend', 'touchmove',
@@ -30,7 +30,7 @@ const NATIVE_EVENTS = new Set([
   'dragstart', 'dragend', 'dragover', 'drop', 'animationend', 'transitionend'
 ])
 
-/** Wzorce ujawnione w źródłach pakietu; api.json nie potrafi zapisać nazw zależnych od kolumn, kroków czy typów węzłów. */
+/** Patterns exposed in the package source; api.json cannot encode names that depend on columns, steps, or node types. */
 const DYNAMIC_SLOTS: Record<string, RegExp[]> = {
   MDataTable: [/^cell-.+$/],
   MTable: [/^cell-.+$/],
@@ -46,7 +46,7 @@ function hasSlot(c: ComponentRecord, name: string): boolean {
 
 function modelNames(c: ComponentRecord): Map<string, string> {
   const models = new Map((c.api.models ?? []).map(name => [compareKey(name), name]))
-  // defineModel bez odpowiadającego propu może być widoczny w api.json tylko jako update:*.
+  // defineModel without a corresponding prop may appear in api.json only as update:*.
   for (const e of c.api.events) {
     const match = /^update:(.+)$/.exec(e.name)
     if (match && !models.has(compareKey(match[1]!))) models.set(compareKey(match[1]!), match[1]!)
@@ -134,7 +134,7 @@ function checkProps(run: Run, el: ElNode, c: ComponentRecord, tag: string) {
       const name = staticArg(d)
       if (!name) continue
       if (events.has(compareKey(name))) continue
-      // update:foo dla propu z modelem deklarowanym przez `model: true` też jest zdarzeniem komponentu.
+      // update:foo for a prop declared with `model: true` is also a component event.
       const upd = /^update:(.+)$/.exec(name)
       if (upd && models.has(compareKey(upd[1]!))) continue
       if (NATIVE_EVENTS.has(name)) {
@@ -146,7 +146,7 @@ function checkProps(run: Run, el: ElNode, c: ComponentRecord, tag: string) {
       continue
     }
     if (d.name === 'slot') {
-      // v-slot na samym komponencie (slot domyślny z propsami).
+      // v-slot on the component itself (default slot with bindings).
       const name = staticArg(d, 'default')
       if (name !== null && !hasSlot(c, name)) pushSlot(run, p, c, tag, name)
     }
@@ -160,7 +160,7 @@ function checkProps(run: Run, el: ElNode, c: ComponentRecord, tag: string) {
     }
   }
 
-  // Sloty: <template #name> wewnątrz komponentu.
+  // Slots: <template #name> inside the component.
   let hasDefaultContent = false
   for (const child of el.children) {
     if (isElement(child) && child.tagType === 3) {
@@ -258,7 +258,7 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
     checkProps(run, el, c, tag)
   }
 
-  // Composables w skrypcie: nazwy Vue vs aliasy Nuxt (useM3*).
+  // Composables in the script: Vue names vs Nuxt aliases (useM3*).
   if (parsed.scriptBlocks.length) {
     const values = store.valueMap()
     const lowerValues = store.valueMapLower()

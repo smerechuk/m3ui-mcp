@@ -1,4 +1,4 @@
-// list_recipes i get_recipe (wspólny plik pomocniczy; narzędzia eksportowane osobno).
+// list_recipes and get_recipe (shared helper file; tools exported separately).
 import { z } from 'zod'
 import type { Part } from '../format.ts'
 import { commonShape, fitParts, formatOf, jsonList, jsonPartsResult, MAX_MAX_CHARS, limitMarkdown, limitOf, list, notFound, sourcesLine, text, truncationFooter } from '../format.ts'

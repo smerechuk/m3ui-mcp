@@ -1,20 +1,20 @@
 #!/usr/bin/env node
-// diff-api.ts: porównanie dwóch wersji API (api.json) i lista kart kuratorowanych do ponownego przejrzenia
-// po aktualizacji biblioteki. Tabele API w data/ odświeża build-index.ts automatycznie; tutaj chodzi o opisy ręczne.
+// diff-api.ts: compare two API versions (api.json) and list curated cards that need re-review
+// after a library update. API tables in data/ are refreshed automatically by build-index.ts; this is for manual descriptions.
 //
-// Użycie:
-//   node scripts/diff-api.ts [--old <źródło>] [--new <źródło>] [--json] [--exit-code]
+// Usage:
+//   node scripts/diff-api.ts [--old <source>] [--new <source>] [--json] [--exit-code]
 //
-//   <źródło> to jedno z:
-//     data            poprzedni wynik budowania (tools/m3ui-mcp/data/*.json): domyślne --old
-//     installed       zainstalowany pakiet @m3ui-vue/m3ui-vue (tools/m3ui-mcp/node_modules, potem aplikacja): domyślne --new
-//     <plik>.json     plik api.json (np. z `npm pack` nowej wersji rozpakowanej do katalogu tymczasowego)
-//     <katalog>       katalog pakietu (z dist/api.json) albo katalog data/
-//   --json        wynik jako JSON      --exit-code   kod 1, gdy są zmiany (domyślnie 0)
+//   <source> is one of:
+//     data            previous build output (tools/m3ui-mcp/data/*.json): default --old
+//     installed       installed @m3ui-vue/m3ui-vue package (tools/m3ui-mcp/node_modules, then app): default --new
+//     <file>.json     an api.json file (e.g. from `npm pack` of a new version unpacked to a temp dir)
+//     <dir>           a package directory (with dist/api.json) or a data/ directory
+//   --json        result as JSON       --exit-code   exit 1 when there are changes (default 0)
 //
-// Typowy przebieg aktualizacji: podbicie wersji w package.json → npm install → `diff-api` (porównuje data/ z nowym
-// pakietem) → przejrzenie wskazanych kart → `build-index` → `check-coverage` → testy.
-// Bez sieci i bez zapisu plików.
+// Typical update flow: bump version in package.json → npm install → `diff-api` (compares data/ with new
+// package) → review indicated cards → `build-index` → `check-coverage` → tests.
+// No network, no file writes.
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -23,11 +23,11 @@ import {
   defaultPaths, parseArgs, readJson, exists, cmp, sortBy, uniqSorted, computeTypeUsage, valueKind, toPosix, TOOL_ROOT
 } from './build-index.ts'
 
-// ─── Ujednolicony model API ───────────────────────────────────────────────────────────────────────
+// ─── Unified API model ───────────────────────────────────────────────────────────────────────────
 
 const byName = (list: any[]): Map<string, any> => new Map(list.map((x: any) => [x.name, x]))
 
-/** Model z api.json. */
+/** Model from api.json. */
 export function modelFromApi(api: any): any {
   return {
     version: api.version ?? null,
@@ -51,7 +51,7 @@ export function modelFromApi(api: any): any {
   }
 }
 
-/** Model z poprzedniego wyniku budowania (data/*.json), w kształcie api.json tam, gdzie to możliwe. */
+/** Model from the previous build output (data/*.json), shaped like api.json where possible. */
 export function modelFromData(dir: string): any {
   const read = (n: string) => readJson(path.join(dir, n))
   const components = read('components.json').items.map((c: any) => ({
@@ -85,21 +85,21 @@ export function modelFromData(dir: string): any {
   return modelFromApi(api)
 }
 
-/** Rozpoznaje źródło z linii poleceń. */
+/** Resolves the source from the command line. */
 export function loadSource(spec: string, paths: any): any {
   if (spec === 'data') return modelFromData(paths.out)
   if (spec === 'installed') return modelFromApi(readJson(path.join(paths.pkg, 'dist', 'api.json')))
   const abs = path.resolve(spec)
-  if (!exists(abs)) throw new Error(`Brak źródła: ${spec}`)
+  if (!exists(abs)) throw new Error(`Source not found: ${spec}`)
   if (fs.statSync(abs).isFile()) return modelFromApi(readJson(abs))
   if (exists(path.join(abs, 'components.json'))) return modelFromData(abs)
   for (const rel of ['dist/api.json', 'package/dist/api.json', 'api.json']) {
     if (exists(path.join(abs, rel))) return modelFromApi(readJson(path.join(abs, rel)))
   }
-  throw new Error(`Katalog ${spec} nie zawiera dist/api.json ani data/components.json`)
+  throw new Error(`Directory ${spec} contains neither dist/api.json nor data/components.json`)
 }
 
-// ─── Porównanie ───────────────────────────────────────────────────────────────────────────────────
+// ─── Comparison ──────────────────────────────────────────────────────────────────────────────────
 
 function diffMaps(oldMap: Map<string, any>, newMap: Map<string, any>, fields: string[]): any {
   const added: string[] = []
@@ -154,11 +154,11 @@ export function diffModels(oldM: any, newM: any): any {
   }
 }
 
-// ─── Karty do przejrzenia ─────────────────────────────────────────────────────────────────────────
+// ─── Cards to review ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Które pliki treści przejrzeć: karta komponentu/composable/dyrektywy ze zmianą, karty komponentów używających
- * zmienionego typu, karty z odnośnikami do usuniętych nazw oraz brakujące karty dla nowych pozycji.
+ * Which content files to review: card of a component/composable/directive with a change, cards of components using
+ * a changed type, cards referencing removed names, and missing cards for new entries.
  */
 export function reviewList(diff: any, newModel: any, paths: any, oldModel: any = null): any[] {
   const cardExists = (rel: string) => exists(path.join(paths.content, ...rel.split('/')))
@@ -175,7 +175,7 @@ export function reviewList(diff: any, newModel: any, paths: any, oldModel: any =
   for (const v of diff.values.changed) add(valueFile(v.name, kindOf(v.name)), `signature, description or entry point changed (${v.diffs.map((d: any) => d.field).join(', ')})`)
   for (const n of diff.values.added) add(valueFile(n, kindOf(n)), 'new value: card (or "covers" in another card) required')
   for (const n of diff.values.removed) add(valueFile(n, kindOf(n)), 'value removed: delete the card or the "covers" entry')
-  // Przy usuwaniu typu jego użycia istnieją jeszcze w starym modelu.
+  // When a type is removed its usages still exist in the old model.
   const oldUsage: Map<string, any[]> = oldModel?.raw ? computeTypeUsage(oldModel.raw) : new Map()
   const newUsage: Map<string, any[]> = newModel.raw ? computeTypeUsage(newModel.raw) : new Map()
   const changedTypes = new Set([...diff.types.changed.map((t: any) => t.name), ...diff.types.removed])
@@ -186,7 +186,7 @@ export function reviewList(diff: any, newModel: any, paths: any, oldModel: any =
       else if (u.kind === 'value') add(valueFile(u.name, kindOf(u.name)), `type ${t} changed (${u.where})`)
     }
   }
-  // zasady i przepisy odwołujące się do usuniętych lub zmienionych nazw
+  // guidelines and recipes referencing removed or changed names
   const gone = new Set([...diff.components.removed, ...diff.values.removed, ...diff.types.removed])
   const tokenGone: string[] = Object.entries(diff.theme).flatMap(([, d]: [string, any]) => d.removed)
   if (gone.size || tokenGone.length) {
@@ -201,7 +201,7 @@ export function reviewList(diff: any, newModel: any, paths: any, oldModel: any =
       }
     }
   }
-  // zmiany tokenów: zasady z odpowiedniej grupy
+  // token changes: guidelines for the relevant group
   const themeGuideline: Record<string, string[]> = { colors: ['color', 'dark-mode-and-contrast'], text: ['typography'], radius: ['shape'], shadow: ['elevation'], ease: ['motion'], duration: ['motion'], palettes: ['dynamic-color-and-palettes'], utilities: ['interaction-states'] }
   for (const group of Object.keys(diff.theme)) {
     for (const f of themeGuideline[group] ?? []) if (cardExists(`foundations/${f}.md`)) add(`foundations/${f}.md`, `theme ${group} changed`)
@@ -219,7 +219,7 @@ export function hasChanges(diff: any): boolean {
     Object.keys(diff.theme).length > 0 || nonEmpty(diff.locale.keys) || nonEmpty(diff.locale.presets)
 }
 
-// ─── Wynik ────────────────────────────────────────────────────────────────────────────────────────
+// ─── Output ──────────────────────────────────────────────────────────────────────────────────────
 
 const cut = (s: any, n = 90): string => { const t = String(s ?? '').replace(/\s+/g, ' '); return t.length > n ? `${t.slice(0, n - 1)}…` : t }
 const fmt = (v: any): string => (v === null || v === undefined ? '∅' : cut(typeof v === 'string' ? v : JSON.stringify(v)))

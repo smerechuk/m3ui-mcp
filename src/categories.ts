@@ -1,4 +1,4 @@
-// Słownik kategorii komponentów: kolejność jak w menu dokumentacji m3ui.dev.
+// Component category dictionary: order matches the m3ui.dev documentation menu.
 export const CATEGORIES: { id: string; label: string; labelPl: string }[] = [
   { id: 'buttons', label: 'Buttons', labelPl: 'Przyciski' },
   { id: 'inputs', label: 'Inputs', labelPl: 'Pola i kontrolki' },

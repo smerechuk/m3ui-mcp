@@ -36,7 +36,7 @@ export function call(tool: AnyTool, args: Record<string, unknown>, ctx: Context)
   return { text: result.content.map((c) => c.text).join('\n'), isError: result.isError === true }
 }
 
-/** Kopia fixtures w katalogu tymczasowym z możliwością podmiany plików (np. dodanie dokumentów `spec`). */
+/** Copy of fixtures in a temp directory with the ability to substitute files (e.g. adding `spec` documents). */
 export function tempData(patch: (dir: string) => void): string {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'm3ui-mcp-test-'))
   fs.cpSync(FIXTURE_DATA, dir, { recursive: true })

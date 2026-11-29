@@ -1,6 +1,6 @@
-// Wyszukiwanie po data/search-index.json: MiniSearch (BM25 z prefiksami i dopasowaniem rozmytym), synonimy PL↔EN,
-// dokładna nazwa zawsze na pierwszym miejscu. Indeks budujemy z `documents` przy pierwszym zapytaniu (własny tokenizer
-// i normalizacja diakrytyków, niezależne od opcji generatora), więc start serwera nie czyta indeksu.
+// Search over data/search-index.json: MiniSearch (BM25 with prefix and fuzzy matching), PL↔EN synonyms,
+// exact name always first. The index is built from `documents` on the first query (custom tokenizer
+// and diacritic normalization, independent of generator options), so server start does not read the index.
 import MiniSearch from 'minisearch'
 import type { Store } from './data.ts'
 import type { NextCall } from './format.ts'
@@ -36,7 +36,7 @@ const KIND_PRIORITY: Record<SearchKind, number> = {
   icon: 9,
 }
 
-/** Mnożnik dla rodzajów, które bez filtra `kind` zalewałyby wyniki (tysiące ikon, setki tokenów). */
+/** Score multiplier for kinds that would flood results without a `kind` filter (thousands of icons, hundreds of tokens). */
 const KIND_WEIGHT: Partial<Record<SearchKind, number>> = { icon: 0.3, token: 0.7, type: 0.8, spec: 0.65 }
 
 const RANK = { exact: 2, alias: 1, text: 0 } as const
@@ -50,7 +50,7 @@ const STOP_WORDS = new Set([
   'po', 'przy', 'sie', 'to', 'w', 'we', 'z', 'za', 'ze', // 'to' homograph: EN preposition, PL demonstrative
 ])
 
-// Lekkie ucinanie końcówek (PL fleksja, EN liczba mnoga). Stosowane tak samo do indeksu i zapytań, obok formy pełnej.
+// Light suffix stripping (PL inflection, EN plural). Applied identically to index and queries, alongside the full form.
 const ENDINGS = ['owania', 'owanie', 'ami', 'ach', 'ego', 'emu', 'ych', 'ymi', 'owi', 'iem', 'ow', 'om', 'ie', 'ia', 'ii', 'es', 'a', 'e', 'i', 'o', 'u', 'y', 's']
 
 function stem(term: string): string | null {
@@ -64,7 +64,7 @@ function stem(term: string): string | null {
   return null
 }
 
-/** Słowa + części nazw camelCase i snake_case (`MTextField` → mtextfield, text, field). */
+/** Words + camelCase and snake_case name parts (`MTextField` → mtextfield, text, field). */
 export function tokenize(value: string): string[] {
   const out: string[] = []
   for (const word of value.split(/[^\p{L}\p{N}_]+/u)) {
@@ -152,10 +152,10 @@ const WORD_CHAR_RE = /[\p{L}\p{N}]/u
 const WORD_OR_HYPHEN_RE = /[\p{L}\p{N}-]/u
 const TRAILING_INFLECTION_RE = /^\p{L}{1,3}(?![\p{L}\p{N}])/u
 
-/** Fraza `phrase` występuje w `text` jako całe słowa (oba po normalize); dopuszcza końcówkę fleksyjną do 3 liter. */
+/** Phrase `phrase` occurs in `text` as whole words (both after normalize); allows an inflectional suffix up to 3 letters. */
 export function containsPhrase(textNorm: string, phraseNorm: string): boolean {
   if (!phraseNorm) return false
-  // Krótkie akronimy (np. `md` = Markdown) nie powinny dopasowywać prefiksów z myślnikiem (np. `md-tabs`).
+  // Short acronyms (e.g. `md` = Markdown) should not match hyphenated prefixes (e.g. `md-tabs`).
   const charRe = phraseNorm.length <= 3 && !phraseNorm.includes('-') ? WORD_OR_HYPHEN_RE : WORD_CHAR_RE
   const isBoundaryChar = (c: string | undefined) => c !== undefined && charRe.test(c)
   const matchStem = (needle: string, allowInflection: boolean) => {
@@ -221,12 +221,12 @@ export class SearchEngine {
     return this.prepared
   }
 
-  /** Dokument po id (`component:MButton`). */
+  /** Document by id (`component:MButton`). */
   document(id: string): SearchDocument | undefined {
     return this.prepare().docs.get(id)
   }
 
-  /** Rozszerzenia zapytania z grup synonimów (frazy z grup, które występują w zapytaniu). */
+  /** Query expansions from synonym groups (phrases from groups that appear in the query). */
   expansions(query: string): string[] {
     const q = normalize(query)
     const out = new Set<string>()
@@ -259,13 +259,13 @@ export class SearchEngine {
     const lower = cleaned.toLowerCase()
     const iconsVisible = options.kind === 'icon'
 
-    // 1. Dokładna nazwa (wielkość liter bez znaczenia). Ikony i tokeny tylko jako drugi wybór, chyba że kind je wskazuje.
+    // 1. Exact name (case-insensitive). Icons and tokens only as a second choice, unless kind specifies them.
     for (const doc of p.byLowerName.get(lower) ?? []) {
       const strong = doc.kind !== 'icon' || iconsVisible
       bump(doc, (strong ? 10000 : 2000) - KIND_PRIORITY[doc.kind] * 10, 'exact')
     }
 
-    // 2. Aliasy: <m-button>, button → MButton, toast → useToast, v-ripple → vRipple, useM3Theme → useTheme.
+    // 2. Aliases: <m-button>, button → MButton, toast → useToast, v-ripple → vRipple, useM3Theme → useTheme.
     const aliasKeys = new Set<string>()
     const compact = lower.replace(/\s+/g, '')
     if (compact) {
@@ -283,7 +283,7 @@ export class SearchEngine {
         bump(doc, 5000 - KIND_PRIORITY[doc.kind] * 10, 'alias')
       }
     }
-    // Nazwy komponentów wewnątrz dłuższego zapytania („MDialog z formularzem”) oraz dokładne słowa dla filtra kind="icon".
+    // Component names inside a longer query (“MDialog with a form”) and exact words for the kind=”icon” filter.
     const words = raw.split(/[^\p{L}\p{N}_:-]+/u).filter(Boolean)
     for (let idx = 0; idx < words.length; idx++) {
       const w = words[idx]!
@@ -295,7 +295,7 @@ export class SearchEngine {
       }
     }
 
-    // 3. Pełny tekst + 4. synonimy.
+    // 3. Full text + 4. synonyms.
     const searchOpts = {
       boost: { name: 5, title: 3, keywords: 3, summary: 1.5, text: 1 },
       prefix: (term: string) => term.length >= 3,
@@ -327,7 +327,7 @@ export class SearchEngine {
           const doc = p.docs.get(String(r.id))
           if (doc) bump(doc, weigh(doc, r.score) * 0.8, 'text')
         }
-        // Fraza synonimu równa nazwie (dialog → MDialog) też podbija dokument.
+        // A synonym phrase matching a name (dialog → MDialog) also boosts the document.
         const key = phrase.toLowerCase().replace(/\s+/g, '')
         for (const k of [key, 'm' + key, 'use' + key]) {
           for (const doc of p.byLowerName.get(k) ?? []) if (doc.kind !== 'icon' && doc.kind !== 'token') bump(doc, 40, 'text')
@@ -362,7 +362,7 @@ export class SearchEngine {
     return hits.slice(0, limit)
   }
 
-  /** Nazwy (do podpowiedzi), opcjonalnie jednego rodzaju. */
+  /** Names (for autocomplete), optionally filtered to one kind. */
   names(kind?: SearchKind): string[] {
     const out: string[] = []
     for (const doc of this.prepare().docs.values()) if (!kind || doc.kind === kind) out.push(doc.name)

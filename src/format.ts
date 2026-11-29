@@ -1,4 +1,4 @@
-// Odpowiedzi narzędzi: zwięzły Markdown albo JSON, z limitem długości i podpowiedzią kolejnego wywołania.
+// Tool responses: compact Markdown or JSON, with a length limit and a next-call hint.
 import { z } from 'zod'
 
 export type Format = 'markdown' | 'json'
@@ -7,7 +7,7 @@ export const DEFAULT_MAX_CHARS = 6000
 export const MIN_MAX_CHARS = 1000
 export const MAX_MAX_CHARS = 30000
 
-/** Wspólne pola wejścia każdego narzędzia. */
+/** Common input fields for every tool. */
 export const commonShape = {
 
   format: z
@@ -54,7 +54,7 @@ export function text(value: string, isError = false): ToolResult {
   return isError ? { content: [{ type: 'text', text: value }], isError: true } : { content: [{ type: 'text', text: value }] }
 }
 
-/** Liczba z odstępem co trzy cyfry: 4812 → "4 812". */
+/** Number with a space every three digits: 4812 → "4 812". */
 export function groupDigits(n: number): string {
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
 }
@@ -63,7 +63,7 @@ export function callString(next: NextCall): string {
   return `${next.tool}(${JSON.stringify(next.args)})`
 }
 
-/** Komórka tabeli Markdown: bez nowych wierszy i nieucieczonych `|`. */
+/** Markdown table cell: no newlines and no unescaped `|`. */
 export function cell(value: unknown): string {
   if (value === null || value === undefined || value === '') return ''
   return String(value).replace(/\r?\n\s*/g, ' ').replace(/\|/g, '\\|').trim()
@@ -81,7 +81,7 @@ export function table(headers: string[], rows: unknown[][]): string {
   return [head, sep, ...rows.map((r) => `| ${r.map((c) => (typeof c === 'string' ? c : cell(c))).join(' | ')} |`)].join('\n')
 }
 
-/** Pierwsze zdanie opisu (do list). */
+/** First sentence of a description (for lists). */
 export function firstSentence(value: string | null | undefined, max = 160): string {
   if (!value) return ''
   const flat = value.replace(/```[\s\S]*?```/g, ' ').replace(/\s+/g, ' ').trim()
@@ -90,13 +90,13 @@ export function firstSentence(value: string | null | undefined, max = 160): stri
   return s.length > max ? s.slice(0, max - 1).trimEnd() + '…' : s
 }
 
-/** Przycina tekst na granicy wiersza. */
+/** Trims text at a line boundary. */
 export function cutAtLine(value: string, budget: number): string {
   if (value.length <= budget) return value
   const slice = value.slice(0, Math.max(0, budget))
   const nl = slice.lastIndexOf('\n')
   let out = nl >= budget * 0.5 ? slice.slice(0, nl) : slice
-  // Niezamknięty blok kodu po przycięciu psuje resztę Markdownu.
+  // An unclosed code fence after truncation breaks the rest of the Markdown.
   const fences = (out.match(/^```/gm) ?? []).length
   if (fences % 2 === 1) out += '\n```'
   return out
@@ -106,21 +106,21 @@ export interface Part {
   key: string
   markdown: string
   json?: unknown
-  /** Pełny payload zastępuje json przy pobieraniu osobno pominiętej części. */
+  /** Full payload replaces json when fetching an omitted part separately. */
   fullJson?: unknown
 }
 
 export interface FitResult {
   included: Part[]
   omitted: string[]
-  /** Klucz części, która weszła tylko częściowo (przycięta). */
+  /** Key of the part that was included only partially (truncated). */
   partial: string | null
   omittedChars: number
 }
 
 /**
- * Wybiera części w kolejności, dopóki mieszczą się w budżecie. Pierwsza część, która się nie mieści, gdy nic jeszcze nie
- * weszło, jest przycinana (żeby odpowiedź nigdy nie była pusta); kolejne trafiają do `omitted`.
+ * Selects parts in order while they fit within the budget. The first part that doesn't fit when nothing has been
+ * included yet is truncated (so the response is never empty); subsequent parts go to `omitted`.
  */
 export function fitParts(parts: Part[], budget: number, measure: (p: Part) => number): FitResult {
   const included: Part[] = []
@@ -156,7 +156,7 @@ export function truncationFooter(omittedChars: number, next: NextCall | null, no
   return `\n\n---\n${parts.join(' ')}`
 }
 
-/** Tekst Markdown z limitem: przycięcie na granicy wiersza i stopka z następnym wywołaniem. */
+/** Markdown text with a limit: truncated at a line boundary with a next-call footer. */
 export function limitMarkdown(value: string, maxChars: number, next: NextCall | null, note?: string): string {
   if (value.length <= maxChars) return value
   const reserve = 220 + (next ? callString(next).length : 0)
@@ -167,7 +167,7 @@ export function limitMarkdown(value: string, maxChars: number, next: NextCall | 
 export interface Truncated {
   omitted: string[]
   next: NextCall | null
-  /** Części przekraczające nawet maksymalny obsługiwany limit; trzeba zawęzić zapytanie. */
+  /** Parts exceeding even the maximum supported limit; the query must be narrowed. */
   tooLarge?: string[]
 }
 
@@ -176,8 +176,8 @@ export function jsonResult(kind: string, data: unknown, truncated: Truncated | n
 }
 
 /**
- * Składa odpowiedź JSON z niezależnych części, mierząc pełną kopertę po każdej zmianie.
- * Pominięta część nie występuje nigdzie indziej w odpowiedzi, a Next prosi o nią z większym limitem.
+ * Assembles a JSON response from independent parts, measuring the full envelope after each change.
+ * An omitted part does not appear anywhere else in the response; Next requests it with a larger limit.
  */
 export function jsonPartsResult(
   kind: string,
@@ -207,7 +207,7 @@ export function jsonPartsResult(
   }
   if (!omitted.length) return jsonResult(kind, data)
 
-  // Każda strona wskazuje tylko kolejną sekcję; lista wszystkich braków nie blokuje małych limitów.
+  // Each page points only to the next section; listing all missing sections does not block small limits.
   let continuation: Truncated | null = null
   while (omitted.length) {
     omitted.sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0))
@@ -217,7 +217,7 @@ export function jsonPartsResult(
     const limit = tooLarge ? maxChars : MAX_MAX_CHARS
     continuation = { omitted, next: next([current], limit), ...(tooLarge ? { tooLarge: [current] } : {}) }
     if (size(data, continuation) <= maxChars) break
-    // Usuń ostatnią zwróconą część, by zrobić miejsce na niewielką stopkę stronicowania.
+    // Remove the last included part to make room for the small pagination footer.
     const last = included.pop()
     if (!last) break
     omitted.unshift(last.key)
@@ -228,8 +228,8 @@ export function jsonPartsResult(
 }
 
 /**
- * JSON z limitem: gdy dane listy się nie mieszczą, obcina tablicę `listKey` i zwraca `truncated`.
- * Dla pojedynczego elementu przekraczającego limit zwraca błąd `too_large` zamiast uszkodzonego JSON-a.
+ * JSON with a limit: when list data doesn't fit, truncates the `listKey` array and returns `truncated`.
+ * For a single item exceeding the limit, returns a `too_large` error instead of corrupted JSON.
  */
 export function jsonList<T>(
   kind: string,

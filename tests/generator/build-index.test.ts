@@ -1,5 +1,5 @@
-// @ts-nocheck: testy skryptów .ts (without strict type checking)
-// Testy generatora: determinizm, zgodność data/ z api.json, parsowanie odnośników i treści, scalanie treści kuratorowanej.
+// @ts-nocheck: script tests (without strict type checking)
+// Generator tests: determinism, data/ vs api.json consistency, reference and content parsing, curated content merging.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -13,7 +13,7 @@ import {
 const paths = defaultPaths()
 const hasCache = fs.existsSync(path.join(paths.cache, 'm3ui-vue-docs', 'src', 'pages'))
 const api = readJson(path.join(paths.pkg, 'dist', 'api.json'))
-// Testy zgodności czytają świeży wynik budowania (nie dysk), żeby nie zależały od chwilowej nieaktualności data/; aktualność data/ sprawdza osobny test
+// Consistency tests read a fresh build result (not disk) so they don't depend on the momentary staleness of data/; data/ freshness is checked by a separate test
 const dataFile = (name) => JSON.parse(result.files.get(name))
 
 let result
@@ -183,7 +183,7 @@ describe('zgodność z api.json', () => {
     expect(c.examples).toHaveLength(1)
     expect(c.examples[0]).toMatchObject({ title: 'Minimal', lang: 'vue', nuxt: false })
     expect(r.warnings.some((w) => w.includes('entry "@wrong/entry"'))).toBe(true)
-    // przy pustym content/ build też działa (niepełna treść)
+    // with an empty content/ the build still works (incomplete curated data)
     const empty = build({ ...paths, content: path.join(tmp, 'no-content') }, { allowMissingCache: !hasCache })
     expect(JSON.parse(empty.files.get('components.json')).items.every((x) => x.curated === false)).toBe(true)
   })

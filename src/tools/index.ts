@@ -1,4 +1,4 @@
-// Rejestr wszystkich narzędzi MCP (kolejność = kolejność w tools/list: od wyszukiwania do sprawdzania kodu).
+// Registry of all MCP tools (order = order in tools/list: from search to code validation).
 import checkTemplate from './check-template.ts'
 import findToken from './find-token.ts'
 import { getExample, listExamples } from './examples.ts'

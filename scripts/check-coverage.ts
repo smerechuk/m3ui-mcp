@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// check-coverage.ts: pokrycie i poprawność treści content/** względem P1 (dist/api.json i źródła pakietu).
+// check-coverage.ts: coverage and correctness of content/** against P1 (dist/api.json and package sources).
 //
-//   node scripts/check-coverage.ts                       pełny raport (pokrycie 100%, wszystkie pliki, aktualność data/)
-//   node scripts/check-coverage.ts --batch MButton       tylko wybrane nazwy, id lub grupy, rozdzielone przecinkami:
+//   node scripts/check-coverage.ts                       full report (100% coverage, all files, data/ freshness)
+//   node scripts/check-coverage.ts --batch MButton       only selected names, ids or groups, comma-separated:
 //                                                         MButton,useTheme,vRipple ·
 //                                                         foundations, expressive, nuxt, recipes, examples · form-validation
-//   --json      wynik jako JSON      --strict   ostrzeżenia liczą się jak błędy      --content <dir>   inny katalog treści
-//   --quiet     bez listy ostrzeżeń  --no-data  bez sprawdzania aktualności data/
+//   --json      result as JSON        --strict   warnings count as errors           --content <dir>   alternate content dir
+//   --quiet     no warning list       --no-data  skip data/ freshness check
 //
-// Kod wyjścia: 0 bez błędów, 1 przy błędach (lub ostrzeżeniach z --strict), 2 przy awarii skryptu.
-// Bez sieci: adresy https:// sprawdzane są składniowo, a m3ui.dev względem llms.txt z .cache.
+// Exit code: 0 no errors, 1 on errors (or warnings with --strict), 2 on script failure.
+// No network: https:// URLs are validated syntactically; m3ui.dev links checked against llms.txt from .cache.
 
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'

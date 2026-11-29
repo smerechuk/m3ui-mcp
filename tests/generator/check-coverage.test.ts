@@ -1,5 +1,5 @@
-// @ts-nocheck: testy skryptów .ts (without strict type checking)
-// Testy check-coverage: pokrycie, walidacja frontmatteru, nieistniejące propy/zdarzenia/sloty/wartości unii, linki źródłowe, kody wyjścia.
+// @ts-nocheck: script tests (without strict type checking)
+// check-coverage tests: coverage, frontmatter validation, unknown props/events/slots/union values, source links, exit codes.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'

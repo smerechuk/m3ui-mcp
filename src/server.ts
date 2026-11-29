@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Wejście serwera MCP (stdio): `node src/server.ts`. Protokół idzie wyłącznie stdout, diagnostyka na stderr.
+// MCP server entry point (stdio): `node src/server.ts`. Protocol goes exclusively to stdout, diagnostics to stderr.
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { createServer } from './create-server.ts'
 

@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// build-index.ts: deterministycznie łączy P1 (zainstalowany pakiet), metadane z .cache i treść content/** w data/*.json.
-// Ten sam stan wejściowy = te same bajty (sortowanie, JSON z wcięciem 1,
-// końce wierszy \n, bez dat i ścieżek bezwzględnych). Tabele API pochodzą wyłącznie z dist/api.json.
+// build-index.ts: deterministically merges P1 (installed package), .cache metadata and content/** into data/*.json.
+// Same input state = same bytes (sorted, JSON with 1-space indent,
+// \n line endings, no dates or absolute paths). API tables come exclusively from dist/api.json.
 //
-// Użycie:
-//   node scripts/build-index.ts [--out <katalog>] [--content <katalog>] [--check] [--quiet] [--allow-missing-cache]
-//     --check                 nic nie zapisuje; kod 1, gdy data/ różni się od wyniku budowania
-//     --allow-missing-cache   buduje bez .cache (kategorie "undocumented", brak dem i skanu przykładów)
+// Usage:
+//   node scripts/build-index.ts [--out <dir>] [--content <dir>] [--check] [--quiet] [--allow-missing-cache]
+//     --check                 writes nothing; exits with code 1 when data/ differs from the build result
+//     --allow-missing-cache   builds without .cache (categories "undocumented", no demos or example scans)
 //
-// Moduł eksportuje funkcje wspólne dla check-coverage.ts i testów; przy imporcie nic nie uruchamia.
+// The module exports shared functions for check-coverage.ts and tests; importing it runs nothing.
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -36,10 +36,10 @@ export const GH = {
 
 export { CATEGORIES }
 
-/** Kategorie przypisane komponentom, których strona-gospodarz nie leży w pages/components. */
+/** Categories assigned to components whose host page is not in pages/components. */
 export const LEADER_CATEGORIES: Record<string, string> = { MSnackbar: 'feedback' }
 
-/** Nagłówki `##` → klucze sekcji, w wymaganej kolejności. */
+/** `##` headings → section keys, in the required order. */
 export const SECTION_SPECS: Record<string, any> = {
   component: {
     headings: [['Summary', 'summary'], ['Usage', 'usage'], ['Anatomy and variants', 'anatomy'], ['Behavior', 'behavior'],
@@ -76,21 +76,21 @@ export const SECTION_SPECS: Record<string, any> = {
       ['Use cases', 'useCases'], ['Links', 'links']],
     required: [], codeSection: null
   },
-  // Specyfikacja M3 z Material Web (content/material-web/**): nagłówki `##` są dowolne, klucz sekcji = nagłówek w kebab-case.
+  // M3 spec from Material Web (content/material-web/**): `##` headings are free-form, section key = heading in kebab-case.
   spec: { headings: [], free: true, required: ['summary'], codeSection: null }
 }
 
-/** Klucze `sections` w data/values.json (wspólne dla composables i dyrektyw). */
+/** `sections` keys in data/values.json (shared for composables and directives). */
 export const VALUE_SECTION_KEYS = ['summary', 'usage', 'returns', 'lifecycle', 'behavior', 'a11y', 'ssr', 'examples', 'pitfalls', 'demo']
 
-/** Katalogi content/ → rodzaj treści. */
+/** content/ directories → content kind. */
 export const CONTENT_DIRS: Array<[string, string]> = [
   ['components', 'component'], ['composables', 'composable'], ['directives', 'directive'],
   ['foundations', 'guideline'], ['expressive', 'guideline'], ['nuxt', 'nuxt'], ['recipes', 'recipe'], ['examples', 'example'],
   ['material-web', 'spec']
 ]
 
-// ─── Narzędzia ogólne ──────────────────────────────────────────────────────────────────────────────
+// ─── General utilities ─────────────────────────────────────────────────────────────────────────────
 
 export const cmp = (a: any, b: any): number => (a < b ? -1 : a > b ? 1 : 0)
 export const sortBy = <T>(arr: T[], key: (x: T) => any): T[] => [...arr].sort((a, b) => cmp(key(a), key(b)))
@@ -102,7 +102,7 @@ export const readText = (file: string): string => fs.readFileSync(file, 'utf8').
 export const readJson = (file: string): any => JSON.parse(readText(file))
 export const exists = (file: string): boolean => fs.existsSync(file)
 
-/** Pliki w katalogu (rekurencyjnie), posortowane, ścieżki względne z `/`. */
+/** Files in a directory (recursively), sorted, relative paths with `/`. */
 export function walk(dir: string, filter: (rel: string) => boolean = () => true): string[] {
   const out: string[] = []
   if (!exists(dir)) return out
@@ -126,12 +126,12 @@ export const splitWords = (name: string): string => name
   .toLowerCase().replace(/\s+/g, ' ').trim()
 
 export const kebab = (name: string): string => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').toLowerCase()
-/** Nagłówek → klucz: `Keyboard and ARIA` → `keyboard-and-aria`. */
+/** Heading → key: `Keyboard and ARIA` → `keyboard-and-aria`. */
 export const headingKey = (h: string): string => h.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 export const camelize = (name: string): string => name.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())
 export const pascalize = (name: string): string => { const c = camelize(name); return c.charAt(0).toUpperCase() + c.slice(1) }
 
-/** Pierwsze zdanie, najwyżej `max` znaków, bez znaczników Markdown. */
+/** First sentence, at most `max` characters, without Markdown markers. */
 export function firstSentence(text: string | null | undefined, max = 200): string {
   if (!text) return ''
   const plain = text
@@ -147,7 +147,7 @@ export function firstSentence(text: string | null | undefined, max = 200): strin
   return s
 }
 
-// ─── Ścieżki ───────────────────────────────────────────────────────────────────────────────────────
+// ─── Paths ─────────────────────────────────────────────────────────────────────────────────────────
 
 export function defaultPaths(overrides: Record<string, string | null | undefined> = {}): any {
   const clean = Object.fromEntries(Object.entries(overrides).filter(([, v]) => v != null))
@@ -162,7 +162,7 @@ export function defaultPaths(overrides: Record<string, string | null | undefined
   }
 }
 
-// ─── Odnośniki do źródeł ───────────────────────────────────────────────────────────────────────────
+// ─── Source references ─────────────────────────────────────────────────────────────────────────────
 
 const LINES = '(?::(\\d+(?:-\\d+)?(?:,\\d+(?:-\\d+)?)*))?'
 const REF_PATTERNS: Array<{ kind: string; re: RegExp; sha?: boolean }> = [
@@ -174,7 +174,7 @@ const REF_PATTERNS: Array<{ kind: string; re: RegExp; sha?: boolean }> = [
   { kind: 'material-web', re: new RegExp(`^material-web@([0-9a-f]{7}):([^\\s:]+)${LINES}$`), sha: true }
 ]
 
-/** Rozbiera odnośnik; `null`, gdy składnia jest niepoprawna. */
+/** Parses a reference; `null` when the syntax is invalid. */
 export function parseRef(ref: any): any {
   if (typeof ref !== 'string') return null
   const r = ref.trim()
@@ -187,7 +187,7 @@ export function parseRef(ref: any): any {
     const sha = p.sha ? m[1] : null
     const file = p.sha ? m[2] : m[1]
     const lines = p.sha ? m[3] : m[2]
-    // `a-b` albo kilka zakresów `a-b,c-d`: `from`/`to` = pierwszy zakres (kotwica), `max` = najdalszy wiersz (kontrola zakresu)
+    // `a-b` or multiple ranges `a-b,c-d`: `from`/`to` = first range (anchor), `max` = furthest line (range check)
     const ranges: any[] = lines ? lines.split(',').map((x: string) => x.split('-').map(Number)) : []
     const from: number | null = ranges.length ? ranges[0][0] : null
     const to: number | null = ranges.length ? ranges[0][ranges[0].length - 1] : null
@@ -198,7 +198,7 @@ export function parseRef(ref: any): any {
   return null
 }
 
-/** Rozwija odnośnik do URL-a (albo ścieżki lokalnej względnej w node_modules). */
+/** Expands a reference to a URL (or a local relative path inside node_modules). */
 export function expandRef(ref: string, lock: any): { ref: string; url: string | null } {
   const p = parseRef(ref)
   if (!p) return { ref, url: null }
@@ -219,7 +219,7 @@ export function expandRef(ref: string, lock: any): { ref: string; url: string | 
   }
 }
 
-/** Odnośniki `(source: a; b)` i `(inferred from source: …)` w treści, z numerem wiersza. */
+/** `(source: a; b)` and `(inferred from source: …)` references in content, with line numbers. */
 export function extractTextRefs(body: string, firstLine = 1): Array<{ ref: string; line: number; inferred: boolean }> {
   const out: Array<{ ref: string; line: number; inferred: boolean }> = []
   const lines = body.split('\n')
@@ -238,9 +238,9 @@ export function extractTextRefs(body: string, firstLine = 1): Array<{ ref: strin
   return out
 }
 
-// ─── Markdown z frontmatterem ──────────────────────────────────────────────────────────────────────
+// ─── Markdown with frontmatter ─────────────────────────────────────────────────────────────────────
 
-/** Rozcina `---\nYAML\n---\nbody`. Zwraca frontmatter (albo błąd), treść i wiersz, od którego zaczyna się treść. */
+/** Splits `---\nYAML\n---\nbody`. Returns frontmatter (or error), body, and the line where the body starts. */
 export function splitFrontmatter(text: string): { frontmatter: any; error: string | null; body: string; bodyLine: number } {
   if (!text.startsWith('---\n')) return { frontmatter: null, error: 'missing frontmatter (file must start with ---)', body: text, bodyLine: 1 }
   const end = text.indexOf('\n---', 4)
@@ -258,7 +258,7 @@ export function splitFrontmatter(text: string): { frontmatter: any; error: strin
   }
 }
 
-/** Dzieli treść na sekcje `##` (poza blokami kodu). */
+/** Splits content into `##` sections (outside code blocks). */
 export function splitSections(body: string, firstLine = 1): any {
   const lines = body.split('\n')
   const sections: any[] = []
@@ -283,7 +283,7 @@ export function splitSections(body: string, firstLine = 1): any {
   }
 }
 
-/** Bloki kodu sekcji z tytułami `###` nad nimi. */
+/** Code blocks in a section with `###` titles above them. */
 export function extractCodeBlocks(sectionLines: string[], firstLine: number): any[] {
   const out: any[] = []
   let title: string | null = null
@@ -306,7 +306,7 @@ export function extractCodeBlocks(sectionLines: string[], firstLine: number): an
   return out
 }
 
-/** Pełny rozbiór pliku treści danego rodzaju. */
+/** Full parse of a content file of a given kind. */
 export function parseContentFile(text: string, kind: string, file: string): any {
   const { frontmatter, error, body, bodyLine } = splitFrontmatter(text)
   const { preamble, sections } = splitSections(body, bodyLine)
@@ -325,9 +325,9 @@ export function parseContentFile(text: string, kind: string, file: string): any 
   }
 }
 
-// ─── Ładowanie P1 ─────────────────────────────────────────────────────────────────────────────────
+// ─── Loading P1 ───────────────────────────────────────────────────────────────────────────────────
 
-/** Bloki CSS: selektor najwyższego poziomu → zmienne `--x` z numerem wiersza. */
+/** CSS blocks: top-level selector → `--x` variables with line numbers. */
 export function parseCss(text: string): any {
   const blocks: any[] = []
   const utilities: any[] = []
@@ -362,7 +362,7 @@ export function parseCss(text: string): any {
   return { blocks, utilities }
 }
 
-/** Właściwości interfejsu TS z JSDoc i wierszem (prosty parser na potrzeby ModuleOptions / M3UIOptions). */
+/** TS interface properties with JSDoc and line numbers (simple parser for ModuleOptions / M3UIOptions). */
 export function parseInterface(text: string, name: string): any[] {
   const lines = text.split('\n')
   const start = lines.findIndex((l: string) => new RegExp(`\\binterface ${name}\\b[^{]*\\{\\s*$`).test(l))
@@ -410,7 +410,7 @@ export function parseInterface(text: string, name: string): any[] {
   return props
 }
 
-/** Literał obiektu `{ … }` zaczynający się w `text` od indeksu `open` (z pominięciem nawiasów w napisach). */
+/** Object literal `{ … }` starting in `text` at index `open` (skipping brackets inside strings). */
 export function objectLiteralAt(text: string, open: number): string | null {
   let depth = 0
   let quote: string | null = null
@@ -426,8 +426,8 @@ export function objectLiteralAt(text: string, open: number): string | null {
 }
 
 /**
- * Bezpiecznie odczytuje statyczny literał JS/TS z pliku pakietu (P1), bez wykonywania kodu.
- * Obsługuje tylko wartości potrzebne generatorowi; wyrażenia, identyfikatory i klucze obliczane odrzuca.
+ * Safely reads a static JS/TS literal from a package file (P1), without executing any code.
+ * Supports only the values the generator needs; rejects expressions, identifiers, and computed keys.
  */
 export function parseLiteral(src: string): any {
   if (typeof src !== 'string' || !src.trim()) throw new Error('Expected a static literal')
@@ -466,7 +466,7 @@ export function parseLiteral(src: string): any {
         if (ts.isIdentifier(property.name) || ts.isPrivateIdentifier(property.name)) key = property.name.text
         else if (ts.isStringLiteral(property.name) || ts.isNoSubstitutionTemplateLiteral(property.name) || ts.isNumericLiteral(property.name)) key = property.name.text
         else fail(property.name ?? property)
-        // Własne właściwości nigdy nie zmieniają prototypu wyniku.
+        // Own properties never mutate the result's prototype.
         Object.defineProperty(value, key, { value: read(property.initializer), enumerable: true, configurable: true, writable: true })
       }
       return value
@@ -480,11 +480,11 @@ export function parseLiteral(src: string): any {
 export function loadP1(paths: any): any {
   const pkgFile = (rel: string) => path.join(paths.pkg, ...rel.split('/'))
   const nuxtFile = (rel: string) => path.join(paths.nuxt, ...rel.split('/'))
-  if (!exists(pkgFile('dist/api.json'))) throw new Error(`Brak ${LIB}/dist/api.json w ${paths.pkg}: uruchom npm ci.`)
+  if (!exists(pkgFile('dist/api.json'))) throw new Error(`Missing ${LIB}/dist/api.json in ${paths.pkg}: run npm ci.`)
   const api = readJson(pkgFile('dist/api.json'))
   const pkgJson = readJson(pkgFile('package.json'))
 
-  // Tokeny
+  // Tokens
   const theme = parseCss(readText(pkgFile('src/styles/theme.css')))
   const palettesCss = readText(pkgFile('src/styles/palettes.css'))
   const contrastCss = readText(pkgFile('src/styles/palettes-contrast.css'))
@@ -502,7 +502,7 @@ export function loadP1(paths: any): any {
   const paletteSrc = readText(pkgFile('src/composables/useColorPalette.ts'))
   const paletteLabels = new Map([...paletteSrc.matchAll(/\{\s*id:\s*'([\w-]+)',\s*label:\s*'([^']+)'/g)].map(m => [m[1]!, m[2]!]))
 
-  // Lokalizacja
+  // Locale
   const localeSrc = readText(pkgFile('src/composables/useLocale.ts'))
   const dlStart = localeSrc.indexOf('export const defaultLocale')
   const defaultLocaleLine = localeSrc.slice(0, dlStart).split('\n').length
@@ -513,16 +513,16 @@ export function loadP1(paths: any): any {
     if (m) presetFiles.set(m[1]!, f.replace(/\.ts$/, ''))
   }
 
-  // Plugin: dyrektywy rejestrowane globalnie, M3UIOptions
+  // Plugin: globally registered directives, M3UIOptions
   const pluginSrc = readText(pkgFile('src/plugin.ts'))
   const globalDirectives = new Map([...pluginSrc.matchAll(/app\.directive\('([\w-]+)',\s*(\w+)\)/g)].map(m => [m[2]!, m[1]!]))
   const m3uiOptions = parseInterface(pluginSrc, 'M3UIOptions')
 
-  // Skan useLocale w komponentach
+  // Scan useLocale in components
   const componentFiles = walk(pkgFile('src/components'), r => r.endsWith('.vue') && !r.includes('/'))
   const componentSources = new Map(componentFiles.map(f => [f.replace(/\.vue$/, ''), readText(path.join(pkgFile('src/components'), f))]))
 
-  // Moduł Nuxt
+  // Nuxt module
   const nuxtPkg = readJson(nuxtFile('package.json'))
   const moduleDts = readText(nuxtFile('dist/module.d.mts'))
   const moduleMjs = readText(nuxtFile('dist/module.mjs'))
@@ -531,14 +531,14 @@ export function loadP1(paths: any): any {
   const moduleDefaults = literalAfter(moduleMjs, 'defaults:') ?? {}
   const localePresets = literalAfter(moduleMjs, 'const LOCALE_PRESETS') ?? {}
   const optStart = moduleMjs.indexOf('const OPTIONAL_ENTRIES')
-  if (optStart < 0) throw new Error('Brak const OPTIONAL_ENTRIES w @m3ui-vue/nuxt/dist/module.mjs')
+  if (optStart < 0) throw new Error('Missing const OPTIONAL_ENTRIES in @m3ui-vue/nuxt/dist/module.mjs')
   const optionalEntriesSrc = moduleMjs.slice(optStart)
   const optEnd = optionalEntriesSrc.indexOf('};')
-  if (optEnd < 0) throw new Error('Niekompletna deklaracja OPTIONAL_ENTRIES w @m3ui-vue/nuxt/dist/module.mjs')
+  if (optEnd < 0) throw new Error('Incomplete OPTIONAL_ENTRIES declaration in @m3ui-vue/nuxt/dist/module.mjs')
   const optionalEntries: Record<string, string> = {}
   for (const m of optionalEntriesSrc.slice(0, optEnd + 2).matchAll(/\[`\$\{LIB\}([^`]*)`\]:\s*"([^"]+)"/g)) optionalEntries[`${LIB}${m[1]}`] = m[2]!
   const configKey = moduleMjs.match(/configKey:\s*"([^"]+)"/)?.[1]
-  if (!configKey) throw new Error('Brak configKey w @m3ui-vue/nuxt/dist/module.mjs')
+  if (!configKey) throw new Error('Missing configKey in @m3ui-vue/nuxt/dist/module.mjs')
   const moduleName = moduleMjs.match(/meta:\s*\{\s*name:\s*"([^"]+)"/)?.[1] ?? nuxtPkg.name
   const prefix = moduleDefaults?.composables?.prefix ?? 'M3'
 
@@ -549,12 +549,12 @@ export function loadP1(paths: any): any {
   }
 }
 
-// ─── Ładowanie .cache (P2) ────────────────────────────────────────────────────────────────────────
+// ─── Loading .cache (P2) ─────────────────────────────────────────────────────────────────────────
 
 export function loadCache(paths: any, api: any, { allowMissing = false } = {}): any {
   const docs = path.join(paths.cache, 'm3ui-vue-docs')
   if (!exists(path.join(docs, 'src', 'pages'))) {
-    if (!allowMissing) throw new Error(`Brak ${toPosix(path.relative(TOOL_ROOT, docs))}: uruchom "npm run fetch-sources" (albo --allow-missing-cache).`)
+    if (!allowMissing) throw new Error(`Missing ${toPosix(path.relative(TOOL_ROOT, docs))}: run "npm run fetch-sources" (or --allow-missing-cache).`)
     return null
   }
   const names = new Set(api.components.map((c: any) => c.name))
@@ -578,7 +578,7 @@ export function loadCache(paths: any, api: any, { allowMissing = false } = {}): 
   const composablePages = new Set(walk(path.join(docs, 'src', 'pages', 'composables'), r => r.endsWith('.vue')).map(r => r.replace(/\.vue$/, '')))
   const directivePages = new Set(walk(path.join(docs, 'src', 'pages', 'directives'), r => r.endsWith('.vue')).map(r => r.replace(/\.vue$/, '')))
 
-  // Przykłady: registry.ts (id, tytuł, uses: tylko nazwy) i skan użytych nazw
+  // Examples: registry.ts (id, title, uses: names only) and a scan of used names
   const registryFile = path.join(docs, 'src', 'examples', 'registry.ts')
   const registry: any[] = []
   if (exists(registryFile)) {
@@ -622,7 +622,7 @@ export function loadCache(paths: any, api: any, { allowMissing = false } = {}): 
   return { docsRoot: docs, componentPages, hosted, extraHosts, composablePages, directivePages, registry, exampleScan, llmsLinks, icons, iconsRaw: exists(iconsFile) ? fs.readFileSync(iconsFile) : null }
 }
 
-// ─── Ładowanie content/ ───────────────────────────────────────────────────────────────────────────
+// ─── Loading content/ ────────────────────────────────────────────────────────────────────────────
 
 export function loadContent(paths: any): any {
   const files: any[] = []
@@ -654,9 +654,9 @@ export function loadContent(paths: any): any {
   }
 }
 
-// ─── Wyliczenia z P1 ──────────────────────────────────────────────────────────────────────────────
+// ─── Derived from P1 ─────────────────────────────────────────────────────────────────────────────
 
-/** Reguła `kind` wartości z api.json. */
+/** Rule for the `kind` of a value from api.json. */
 export function valueKind(v: any): string {
   if (/^v[A-Z]/.test(v.name) && /Directive</.test(v.signature)) return 'directive'
   if (/^use[A-Z]/.test(v.name)) return 'composable'
@@ -664,13 +664,13 @@ export function valueKind(v: any): string {
   return 'constant'
 }
 
-/** Nazwa auto-importu w Nuxt (reguła z `dist/module.mjs`). */
+/** Auto-import name in Nuxt (rule from `dist/module.mjs`). */
 export const nuxtValueName = (name: string, prefix = 'M3'): string | null => (/^use[A-Z]/.test(name) ? `use${prefix}${name.slice(3)}` : null)
 
 /** `vClickOutside` → `v-click-outside`. */
 export const directiveAttr = (name: string): string => `v-${kebab(name.slice(1))}`
 
-/** Kategoria, gospodarz i odnośniki dema każdego komponentu. */
+/** Category, host and demo links for each component. */
 export function computeDemos(api: any, cache: any, lock: any): Map<string, any> {
   const out = new Map<string, any>()
   const docsSha = lock?.repositories?.['m3ui-vue-docs']?.sha ?? null
@@ -709,7 +709,7 @@ export function computeDemos(api: any, cache: any, lock: any): Map<string, any> 
   return out
 }
 
-/** Gdzie typ jest użyty (dopasowanie słowa w typach propów, zdarzeń, slotów, exposed, sygnaturach i innych typach). */
+/** Where a type is used (word match in prop types, event types, slot bindings, exposed, signatures and other types). */
 export function computeTypeUsage(api: any): Map<string, any[]> {
   const usage = new Map<string, any[]>(api.types.map((t: any) => [t.name, []]))
   const tests = api.types.map((t: any) => ({ name: t.name, re: new RegExp(`(?<![\\w$])${t.name.replace(/\$/g, '\\$')}(?![\\w$])`) }))
@@ -733,7 +733,7 @@ export function computeTypeUsage(api: any): Map<string, any[]> {
   return usage
 }
 
-/** Klucze M3Locale użyte przez komponenty publiczne (wewnętrzne `_M*` przypisane komponentom, które je importują). */
+/** M3Locale keys used by public components (internal `_M*` attributed to the components that import them). */
 export function computeLocaleUsage(p1: any): Map<string, string[]> {
   const keys = new Set<string>(p1.api.locale.keys)
   const publicNames = new Set<string>(p1.api.components.map((c: any) => c.name))
@@ -745,7 +745,7 @@ export function computeLocaleUsage(p1: any): Map<string, string[]> {
     for (const v of vars) for (const m of src.matchAll(new RegExp(`(?<![\\w$.])${v}\\.(\\w+)`, 'g'))) if (keys.has(m[1])) used.add(m[1])
     for (const m of src.matchAll(/useLocale\(\)\.(\w+)/g)) if (keys.has(m[1])) used.add(m[1])
     if (vars.size) {
-      // Dostęp dynamiczny (`t[key]`): literały napisów równe kluczowi i szablony `prefix${…}suffix`
+      // Dynamic access (`t[key]`): string literals matching a key and templates `prefix${…}suffix`
       for (const m of src.matchAll(/'(\w{4,})'|"(\w{4,})"/g)) { const k = m[1] ?? m[2]; if (keys.has(k)) used.add(k) }
       for (const m of src.matchAll(/`(\w{3,})\$\{[^}`]*\}(\w*)`/g)) {
         const re = new RegExp(`^${m[1]}\\w+${m[2]}$`)
@@ -767,7 +767,7 @@ export function computeLocaleUsage(p1: any): Map<string, string[]> {
   return usedBy
 }
 
-// ─── Budowanie ────────────────────────────────────────────────────────────────────────────────────
+// ─── Building ────────────────────────────────────────────────────────────────────────────────────
 
 const pick = (obj: any, keys: string[]) => Object.fromEntries(keys.map(k => [k, obj?.[k] ?? null]))
 const arr = (v: any): any[] => (Array.isArray(v) ? v : [])
@@ -786,8 +786,8 @@ function verifiedOf(fm: any): any {
 const examplesOut = (examples: any[]): any[] => examples.map(e => ({ title: e.title, lang: e.lang, nuxt: e.nuxt, code: e.code }))
 
 /**
- * Buduje wszystkie pliki data/. Zwraca { files: Map<nazwa, tekst>, warnings: string[], model }.
- * `model` zawiera obiekty pośrednie dla check-coverage.
+ * Builds all data/ files. Returns { files: Map<name, text>, warnings: string[], model }.
+ * `model` holds the intermediate objects for check-coverage.
  */
 export function build(paths: any, { allowMissingCache = false } = {}): any {
   const warnings: string[] = []
@@ -903,7 +903,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
   const typeUsage = computeTypeUsage(api)
   const types = sortBy(api.types, (t: any) => t.name).map((t: any) => ({ name: t.name, entry: t.import, source: t.source, usedBy: typeUsage.get(t.name) }))
 
-  // ── guidelines.json (potrzebne przed tokens.json: use/usePl)
+  // ── guidelines.json (needed before tokens.json: use/usePl)
   const guidelineCards = byKind('guideline')
   const guidelines = sortBy(guidelineCards, (f: any) => String(f.frontmatter.id ?? f.stem)).map((f: any) => {
     const fm = f.frontmatter
@@ -1058,7 +1058,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
     }
   })
 
-  // ── examples.json: każda aplikacja z registry.ts (generowane: id, tytuł, uses, skan, linki) + karta, gdy jest
+  // ── examples.json: each app from registry.ts (generated: id, title, uses, scan, links) plus a card if one exists
   const exampleCards = new Map(byKind('example').map((f: any) => [String(f.frontmatter.id ?? f.stem), f]))
   const docsSha = lock?.repositories?.['m3ui-vue-docs']?.sha ?? null
   const exampleIds = uniqSorted([...(cache?.registry ?? []).map((r: any) => r.id), ...exampleCards.keys()])
@@ -1086,7 +1086,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
     }
   })
 
-  // ── specs.json + md-tokens.json: specyfikacja M3 z Material Web (Apache-2.0), rodzaj "spec"
+  // ── specs.json + md-tokens.json: M3 spec from Material Web (Apache-2.0), kind "spec"
   const knownNames = new Set([...api.components.map((c: any) => c.name), ...api.values.map((v: any) => v.name)])
   const specs = sortBy(byKind('spec'), (f: any) => String(f.frontmatter.id ?? f.stem)).map((f: any) => {
     const fm = f.frontmatter
@@ -1103,7 +1103,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
       sources: curatedSources(fm, lock), verified: verifiedOf(fm)
     }
   })
-  // mapa md-* → M*: wyprowadzona z kart (mdElements → m3ui), opcjonalnie nadpisana przez content/material-web/mapping.json
+  // md-* → M* map: derived from cards (mdElements → m3ui), optionally overridden by content/material-web/mapping.json
   const mdMap = new Map<string, any>()
   for (const sp of specs) for (const md of sp.mdElements) mdMap.set(md, { md, spec: sp.id, status: /^md-gb-/.test(md) ? 'labs' : sp.mdStatus ?? null, m3ui: [...sp.m3ui], note: null })
   if (content.mdMapping.error) warn(`${content.mdMapping.file}: ${content.mdMapping.error}`)
@@ -1190,7 +1190,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
   mini.addAll(sortedDocs.map((d: any) => ({ ...d, keywords: d.keywords.join(' ') })))
   const searchIndex = { schemaVersion: SCHEMA_VERSION, engine: `minisearch@${MINISEARCH_VERSION}`, options: searchOptions, documents: sortedDocs, index: mini.toJSON() }
 
-  // ── pliki
+  // ── files
   const wrap = (items: any) => ({ schemaVersion: SCHEMA_VERSION, items })
   const files = new Map<string, string>([
     ['components.json', stringify(wrap(components))],
@@ -1244,7 +1244,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
   }
 }
 
-/** Zapisuje pliki do katalogu (tylko zmienione); usuwa nieznane *.json z katalogu wyjściowego. */
+/** Writes files to a directory (changed only); removes unknown *.json from the output directory. */
 export function writeFiles(outDir: string, files: Map<string, string>): { changed: string[]; removed: string[] } {
   fs.mkdirSync(outDir, { recursive: true })
   const changed: string[] = []
@@ -1261,7 +1261,7 @@ export function writeFiles(outDir: string, files: Map<string, string>): { change
   return { changed, removed }
 }
 
-/** Porównuje pliki z katalogiem; zwraca nazwy różniące się lub brakujące. */
+/** Compares files against a directory; returns the names that differ or are missing. */
 export function diffFiles(outDir: string, files: Map<string, string>): string[] {
   const stale: string[] = []
   for (const [name, text] of files) {

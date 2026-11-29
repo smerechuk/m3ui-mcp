@@ -1,4 +1,4 @@
-// Parsowanie szablonów Vue parserem @vue/compiler-sfc (ładowany leniwie: nie spowalnia startu serwera).
+// Vue template parsing with @vue/compiler-sfc (loaded lazily: does not slow down server startup).
 import { createRequire } from 'node:module'
 import type { SFCTemplateBlock } from '@vue/compiler-sfc'
 
@@ -17,9 +17,9 @@ export interface ScriptBlock {
 }
 
 export interface ParsedTemplate {
-  /** Węzły główne szablonu (puste, gdy szablonu nie ma lub parser zgłosił błąd). */
+  /** Root nodes of the template (empty when there is no template or the parser reported an error). */
   nodes: TplNode[]
-  /** Treść bloków `<script>` / `<script setup>` (połączona) albo null. */
+  /** Content of `<script>` / `<script setup>` blocks (concatenated) or null. */
   script: string | null
   scriptBlocks: ScriptBlock[]
   hasScript: boolean
@@ -39,7 +39,7 @@ export function isElement(node: TplNode): node is ElNode {
   return node.type === 1
 }
 
-/** Wszystkie elementy w drzewie (z `v-if`/`v-for`), w kolejności dokumentu. */
+/** All elements in the tree (including `v-if`/`v-for` branches), in document order. */
 export function* walkElements(nodes: TplNode[]): Generator<ElNode> {
   for (const node of nodes) {
     if (isElement(node)) {
@@ -64,7 +64,7 @@ export function simpleExp(exp: DirNode['exp']): string | undefined {
   return exp?.type === 4 ? exp.content : undefined
 }
 
-/** Parsuje cały plik SFC albo sam fragment szablonu (owijany w `<template>`). */
+/** Parses a full SFC file or just a template fragment (wrapped in `<template>`). */
 export function parseTemplate(code: string): ParsedTemplate {
   const { parse } = loadSfc()
   const isSfc =
@@ -94,12 +94,12 @@ export function parseTemplate(code: string): ParsedTemplate {
 export interface ScriptImport {
   from: string
   names: string[]
-  /** Oryginalne nazwy eksportów dla importów z aliasem. */
+  /** Original export names for aliased imports. */
   originals: Record<string, string>
   defaultName?: string
 }
 
-/** Importy nazwane oraz domyślne ze skryptu (regex wystarczy: nie wykonujemy kodu). */
+/** Named and default imports from the script (regex is sufficient: we do not execute code). */
 export function scriptImports(script: string | null): ScriptImport[] {
   if (!script) return []
   const out: ScriptImport[] = []
@@ -125,7 +125,7 @@ export function scriptImports(script: string | null): ScriptImport[] {
   return out
 }
 
-/** Wykrywa sygnały specyficzne dla Nuxta w SFC (`<!-- nuxt -->`, `useM3*`, `definePageMeta`, `<NuxtLink>`, ...). */
+/** Detects Nuxt-specific signals in an SFC (`<!-- nuxt -->`, `useM3*`, `definePageMeta`, `<NuxtLink>`, ...). */
 export function hasNuxtSignals(code: string, script: string | null): boolean {
   if (/<!--\s*nuxt\s*-->/.test(code)) return true
   if (/<(?:NuxtLink|ClientOnly|NuxtPage|NuxtLayout)[\s>]/.test(code)) return true
@@ -145,7 +145,7 @@ export function tagToPascal(tag: string): string {
     .join('')
 }
 
-/** Wartości literałów tekstowych unii typu (`"a" | "b"`); null, gdy typ dopuszcza inne wartości niż literały. */
+/** String literal values of a type union (`"a" | "b"`); null when the type allows non-literal values. */
 export function stringUnion(type: string): string[] | null {
   const parts = type
     .split('|')
@@ -162,7 +162,7 @@ export function stringUnion(type: string): string[] | null {
   return values.length ? values : null
 }
 
-/** Literał tekstowy z wyrażenia `:prop="'abc'"`; null, gdy to nie jest prosty literał. */
+/** String literal from an expression `:prop="'abc'"`; null when it is not a simple literal. */
 export function literalString(exp: string | undefined): string | null {
   if (!exp) return null
   const m = /^\s*(["'`])([^"'`$\\]*)\1\s*$/.exec(exp)

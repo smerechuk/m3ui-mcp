@@ -10,8 +10,8 @@ import type { TokenRecord } from '../types.ts'
 const SEARCHABLE_GROUPS = ['color', 'typescale', 'radius', 'elevation', 'easing', 'duration'] as const
 
 /**
- * Słownik zapytań (PL/EN → słowa z nazw ról M3). Tylko pomoc wyszukiwania: nie twierdzi niczego o API; wynik zawsze
- * pochodzi z tokens.json, a uzasadnienie z pól `use` i z zasad (guidelines.json).
+ * Query vocabulary (PL/EN → words from M3 role names). Search aid only: makes no claims about the API; results always
+ * come from tokens.json, and rationale from `use` fields and principles (guidelines.json).
  */
 const VOCABULARY: [RegExp, string][] = [
   [/\b(tlo|tla|tle|background|bg|powierzchni\w*)\b/, 'surface background'],
@@ -57,7 +57,7 @@ function engineFor(store: Store) {
       for (const t of g.tokens ?? []) extra.set(`${t.group}/${t.token}`, [...(extra.get(`${t.group}/${t.token}`) ?? []), t.use, t.usePl ?? ''])
     }
   } catch {
-    // guidelines.json niedostępny: tylko nazwy i pola use z tokens.json.
+    // guidelines.json unavailable: only names and use fields from tokens.json.
   }
   const list: Candidate[] = []
   for (const group of SEARCHABLE_GROUPS) {
@@ -95,7 +95,7 @@ function rationale(store: Store, c: Candidate): { text: string; url: string | nu
   const refs = new Set([c.token.name, ...(c.token.tailwind ?? []), c.token.cssVar ?? ''].filter(Boolean))
   for (const g of guidelines) {
     for (const p of g.principles ?? []) {
-      // `bg-surface-container`, `--color-surface-container` i `surface-container` wskazują ten sam token.
+      // `bg-surface-container`, `--color-surface-container` and `surface-container` all point to the same token.
       if (p.mechanisms?.some((m) => refs.has(m.ref) || m.ref.replace(/^(--[a-z]+-|[a-z]+-)/, '') === c.token.name)) {
         out.push({ text: p.statement, url: p.url, guideline: g.id })
       }

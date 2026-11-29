@@ -1,5 +1,5 @@
-// @ts-nocheck: testy skryptów .ts (without strict type checking)
-// Testy diff-api: model z api.json i z data/, wykrywanie zmian, lista kart do przejrzenia, wiersz poleceń.
+// @ts-nocheck: script tests (without strict type checking)
+// diff-api tests: model from api.json and from data/, change detection, cards-to-review list, command line.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -16,7 +16,7 @@ let tmp
 let dataDir
 beforeAll(() => {
   tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'm3ui-diff-'))
-  // data/ budowane w katalogu tymczasowym, żeby test nie zależał od chwilowego stanu data/ w repozytorium
+  // data/ built in a temp directory so the test doesn't depend on the current state of data/ in the repository
   dataDir = path.join(tmp, 'data')
   writeFiles(dataDir, build(paths, { allowMissingCache: !hasCache }).files)
 })

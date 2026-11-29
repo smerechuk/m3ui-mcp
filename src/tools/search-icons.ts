@@ -11,7 +11,7 @@ function terms(value: string): string[] {
   return out
 }
 
-/** Punktacja ikony: nazwa > polskie synonimy > tagi > kategorie; częściowe dopasowania prefiksem. */
+/** Icon score: name > Polish synonyms > tags > categories; partial prefix matches. */
 function scoreIcon(icon: IconRecord, query: string, qTerms: string[]): number {
   const q = normalize(query).replace(/\s+/g, '_')
   if (icon.name === q) return 1000

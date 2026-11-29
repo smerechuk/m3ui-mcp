@@ -1,4 +1,4 @@
-// Typy plików data/*.json. Serwer czyta dane tolerancyjnie: pola opcjonalne mogą być null.
+// Types for data/*.json files. The server reads data tolerantly: optional fields may be null.
 
 export type Sections = Record<string, string | null>
 
@@ -158,7 +158,7 @@ export interface NuxtFile {
   autoImports: { components: string; composables: { name: string; as: string; from: string }[] }
   optionalEntries: Record<string, string>
   docs: NuxtDoc[]
-  /** Opcjonalna sekcja Setup z `API.md` modułu Nuxt. */
+  /** Optional Setup section from the Nuxt module's `API.md`. */
   setup?: { markdown: string; source?: string | null } | null
 }
 
@@ -188,10 +188,10 @@ export interface Principle {
 
 export interface GuidelineRecord {
   id: string
-  /** `spec` = karta Material Web (wzorzec M3, nie API M3UI); brak = zasada M3/Expressive. */
+  /** `spec` = Material Web card (M3 pattern, not M3UI API); absent = M3/Expressive principle. */
   kind?: string | null
   group: string
-  /** Tylko karty `spec`: elementy `md-*`, status (stable/labs), odpowiedniki w M3UI. */
+  /** `spec` cards only: `md-*` elements, status (stable/labs), M3UI counterparts. */
   mdElements?: string[]
   mdStatus?: string | null
   m3ui?: string[]
@@ -269,11 +269,11 @@ export interface SearchIndexFile {
   documents: SearchDocument[]
   index?: unknown
   /**
-   * Grupy synonimów PL↔EN (content/synonyms.json) dołączone przez generator.
-   * Dwa obsługiwane formaty (patrz `Store.synonymGroups()`):
-   *   - `string[][]` — stary format (tablica grup bezpośrednio)
-   *   - `{ groups: string[][] }` — nowy format (taki sam kształt jak `SynonymsFile`)
-   * Brak pola = synonimy pobierane z `data/synonyms.json` lub `content/synonyms.json`.
+   * PL↔EN synonym groups (content/synonyms.json) bundled by the generator.
+   * Two supported formats (see `Store.synonymGroups()`):
+   *   - `string[][]` — old format (array of groups directly)
+   *   - `{ groups: string[][] }` — new format (same shape as `SynonymsFile`)
+   * Missing field = synonyms fetched from `data/synonyms.json` or `content/synonyms.json`.
    */
   synonyms?: string[][] | { groups: string[][] } | null
 }

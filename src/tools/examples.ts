@@ -1,4 +1,4 @@
-// list_examples i get_example: streszczenia aplikacji przykładowych m3ui-vue-docs (bez ich kodu).
+// list_examples and get_example: summaries of m3ui-vue-docs example apps (without their source code).
 import { z } from 'zod'
 import { commonShape, formatOf, jsonList, jsonPartsResult, MAX_MAX_CHARS, limitMarkdown, limitOf, list, notFound, sourcesLine, text } from '../format.ts'
 import { closest } from '../text.ts'
