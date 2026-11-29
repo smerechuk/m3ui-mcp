@@ -1,21 +1,20 @@
 ---
 name: MFilterBuilder
-category: advanced
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
 ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFilterBuilder }
-covers: [filterRows, matchesFilter, createFilter, createRule, createGroup, operatorsFor, countRules, FILTER_OPERATORS, fieldVisible, fieldMissing, isValueField, emptyValue, normalizeOptions]
 related: [MDataTable, MForm]
-keywords: [filter, filter builder, conditions, rules, AND OR, query builder, data filter, visual filter, filtr, kreator filtrów, warunki, reguły, filtrowanie danych, zapytanie]
+keywords: [filter, filter builder, conditions, rules, and or, query builder, data filter, visual filter, filtr, kreator filtrów, warunki, reguły, filtrowanie danych, zapytanie]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -32,15 +31,16 @@ verified:
 ### When not to use
 
 - Simple single-field search: use `MSearchBar` or a text field.
-- Pre-defined filter chips: use `MChip` with `type="filter"`.
+- Pre-defined filter chips: use `MChip` in filter mode.
 
-## Props and API
-
+## Behavior
 `fields` (required): `FilterField[]` — defines which fields can be filtered: `{ key, label, type, options? }`. `modelValue`: the filter tree (`FilterGroup | null`), emitting `update:modelValue` on every change. `maxDepth` (default 1): 0 means no nested groups, only flat conditions. `disabled` makes it read-only.
 
 Apply the filter client-side: `filterRows(rows, filter, fields)` returns the matching rows; `matchesFilter(row, filter, fields)` checks one. For a "Filters (3)" badge: `countRules(filter)`. Build filters programmatically: `createFilter()`, `createRule(field, operator, value)`, `createGroup()`, `operatorsFor(field)`.
 
 ## Examples
+
+### Example 1
 
 ```vue
 <script setup lang="ts">
@@ -65,8 +65,48 @@ const filtered = computed(() => filterRows(rows, filter.value, fields))
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+import type { FilterField, FilterGroup } from '@m3ui-vue/m3ui-vue'
+
+const fields: FilterField[] = [
+  { key: 'name', label: 'Name', type: 'text' },
+  { key: 'active', label: 'Active', type: 'boolean' },
+]
+const filter = ref<FilterGroup | null>(null)
+</script>
+<template>
+  <MFilterBuilder v-model="filter" :fields="fields" />
+</template>
+```
+
+
+### Nested groups with server-side filtering
+
+```vue
+<script setup lang="ts">
+import { ref, watch } from 'vue'
+import { MFilterBuilder, countRules } from '@m3ui-vue/m3ui-vue'
+import type { FilterField, FilterGroup } from '@m3ui-vue/m3ui-vue'
+
+const fields: FilterField[] = [
+  { key: 'status', label: 'Status', type: 'select', options: ['new', 'active', 'closed'] },
+  { key: 'amount', label: 'Amount', type: 'number' },
+]
+const filter = ref<FilterGroup | null>(null)
+watch(filter, (f) => fetchData(f))
+</script>
+<template>
+  <span>Active filters: {{ countRules(filter) }}</span>
+  <MFilterBuilder v-model="filter" :fields="fields" :max-depth="2" />
+</template>
+```
+
+## Pitfalls
 - A `FilterGroup` is `{ combinator: 'and'|'or', rules: (FilterRule | FilterGroup)[] }`. Serialize to JSON for URLs or server queries.
 - Rules with an empty value still match everything — this is intentional so the user can fill in the value before the filter is applied.
 - For a compact "Filters (N)" indicator button, use `countRules(filter)` which counts only fully filled rules.

@@ -2,18 +2,18 @@
 name: createFilter
 kind: function
 entry: "@m3ui-vue/m3ui-vue"
-nuxt: { autoImport: true, name: null }
+nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.6.1"
 covers: [createRule, createGroup, operatorsFor, countRules, FILTER_OPERATORS, filterRows, matchesFilter, fieldVisible, isValueField, emptyValue, normalizeOptions, isComplete]
 related: [MFilterBuilder, MForm]
-keywords: [filter, filter builder, createFilter, createRule, filterRows, matchesFilter, countRules, operatorsFor, FILTER_OPERATORS, filtr, budowniczy filtrów, filtrowanie wierszy]
+keywords: [filter, filter builder, createfilter, createrule, filterrows, matchesfilter, countrules, operatorsfor, filter_operators, filtr, budowniczy filtrów, filtrowanie wierszy]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -36,6 +36,8 @@ Helper functions for `MFilterBuilder`'s JSON filter model.
 
 ## Examples
 
+### Example 1
+
 ```ts
 import { createFilter, createRule, filterRows, countRules, operatorsFor, FILTER_OPERATORS } from '@m3ui-vue/m3ui-vue'
 
@@ -48,4 +50,44 @@ const filtered = filterRows(rows, filter, fields)
 const count = countRules(filter) // 2
 
 const textOps = operatorsFor('text') // [contains, equals, startsWith, ...]
+```
+
+### Nuxt usage — apply filter to a table
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+import type { FilterField, FilterGroup } from '@m3ui-vue/m3ui-vue'
+import { filterRows } from '@m3ui-vue/m3ui-vue'
+
+const fields: FilterField[] = [{ key: 'status', label: 'Status', type: 'select', options: ['open', 'closed'] }]
+const filter = ref<FilterGroup | null>(null)
+const rows = [{ status: 'open' }, { status: 'closed' }]
+const result = computed(() => filterRows(rows, filter.value, fields))
+</script>
+<template>
+  <MFilterBuilder v-model="filter" :fields="fields" />
+  <p>{{ result.length }} rows</p>
+</template>
+```
+
+### Programmatic filter creation
+
+```ts
+<script setup lang="ts">
+import { createFilter, createRule, filterRows } from '@m3ui-vue/m3ui-vue'
+import type { FilterField } from '@m3ui-vue/m3ui-vue'
+
+const fields: FilterField[] = [
+  { key: 'amount', label: 'Amount', type: 'number' },
+  { key: 'active', label: 'Active', type: 'boolean' },
+]
+
+// Build a filter without the UI: amount > 100
+const filter = createFilter([createRule(fields[0]!, 'gt', 100)])
+const rows = [{ amount: 50, active: true }, { amount: 200, active: true }]
+const result = filterRows(rows, filter, fields)
+// result = [{ amount: 200, active: true }]
+console.log(result)
+</script>
 ```

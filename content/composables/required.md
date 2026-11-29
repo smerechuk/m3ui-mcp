@@ -2,18 +2,18 @@
 name: required
 kind: function
 entry: "@m3ui-vue/m3ui-vue"
-nuxt: { autoImport: true, name: null }
+nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.7.0"
 covers: [email, url, minLength, maxLength, min, max, pattern, sameAs, isEmpty]
 related: [MForm, MTextField, MSelect, MCheckbox]
-keywords: [validation rules, required, email, url, min, max, pattern, sameAs, isEmpty, form validation, rules, walidacja, reguły, wymagane, walidator pola]
+keywords: [validation rules, required, email, url, min, max, pattern, sameas, isempty, form validation, rules, walidacja, reguły, wymagane, walidator pola]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -33,6 +33,8 @@ Built-in validation rule factories for `MForm` fields. Each returns a `Validatio
 
 ## Examples
 
+### Basic usage
+
 ```ts
 import { required, email, minLength, maxLength, min, max, pattern, sameAs } from '@m3ui-vue/m3ui-vue'
 
@@ -44,7 +46,10 @@ const shortPass = minLength(8, 'Password must be at least 8 characters')
 const matchPass = sameAs('password', 'Passwords must match')
 ```
 
+### Nuxt form with validation rules
+
 ```vue
+<!-- nuxt -->
 <template>
   <MForm @submit="onSubmit">
     <MTextField name="email" label="Email" :rules="[required(), email()]" />

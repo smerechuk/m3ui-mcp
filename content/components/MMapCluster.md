@@ -1,6 +1,6 @@
 ---
 name: MMapCluster
-category: map
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue/map"
 m3: null
 since: "1.6.1"
@@ -8,13 +8,13 @@ ssr: ok
 peerDependencies: [maplibre-gl]
 nuxt: { autoImport: true, name: MMapCluster }
 related: [MMap, MMapDraw, MMapRoute]
-keywords: [map cluster, cluster, points, geojson, heatmap, bubbles, zoom, group, mapa skupiska, skupianie punktów, geojson, bąbelki, zoom, grupowanie]
+keywords: [map cluster, cluster, points, geojson, heatmap, bubbles, zoom, group, mapa skupiska, skupianie punktów, bąbelki, grupowanie]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -33,13 +33,14 @@ verified:
 - When every point must always be visible at every zoom level: use MapLibre layers directly.
 - When you need heat-density coloring: use a MapLibre heatmap layer instead.
 
-## Props and API
-
+## Behavior
 `data` (required): a GeoJSON `FeatureCollection` object or a URL to one — replace the object reference to update it. `color`: theme role (`'primary'` default). `radius` (default 50): clustering radius in pixels. `maxZoom` (default 14): nothing is clustered above this zoom. `zoomOnClick` (default true): a click zooms in. `pointLayers`: `MapGeoJsonLayer[]` to replace the default circle for single points. `before`: insert layers below this MapLibre layer id. `interactive`: show pointer cursor on single points when you handle `click`. `sourceOptions`: extra GeoJSON source options (`clusterProperties`, `clusterMinPoints`, `promoteId`…).
 
 Events: `click(event)` on a single point, `cluster-click(cluster)` on a bubble. Exposed: `sourceId`, `layerIds()`, `clusters()`.
 
 ## Examples
+
+### Example 1
 
 ```vue
 <script setup lang="ts">
@@ -62,8 +63,56 @@ const data = {
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const data = ref({
+  type: 'FeatureCollection',
+  features: [
+    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.01, 52.23] }, properties: {} },
+    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.02, 52.22] }, properties: {} },
+    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.03, 52.24] }, properties: {} },
+  ],
+})
+</script>
+<template>
+  <MMap>
+    <MMapCluster :data="data" />
+  </MMap>
+</template>
+```
+
+
+### Custom cluster and marker slots
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MMap, MMapCluster } from '@m3ui-vue/m3ui-vue/map'
+
+const data = ref({
+  type: 'FeatureCollection',
+  features: [
+    { type: 'Feature', geometry: { type: 'Point', coordinates: [18.65, 54.35] }, properties: { label: 'Gdańsk' } },
+    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.01, 52.23] }, properties: { label: 'Warsaw' } },
+  ],
+})
+</script>
+<template>
+  <MMap style="height:400px">
+    <MMapCluster :data="data">
+      <template #cluster="{ count }">
+        <div class="cluster-badge">{{ count }}</div>
+      </template>
+    </MMapCluster>
+  </MMap>
+</template>
+```
+
+## Pitfalls
 - Replace `data` with a new object reference when points update — MapLibre requires an object identity change to re-read the GeoJSON source.
 - Use `cluster-click`'s `zoomIn()` async method to zoom without the default automatic behavior (`zoomOnClick: false`).
 - `leaves(limit?)` on the cluster object resolves to the individual point features inside that cluster (useful for a "show list" popover).

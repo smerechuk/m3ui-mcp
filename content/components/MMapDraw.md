@@ -1,6 +1,6 @@
 ---
 name: MMapDraw
-category: map
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue/map"
 m3: null
 since: "1.6.1"
@@ -8,13 +8,13 @@ ssr: ok
 peerDependencies: [maplibre-gl]
 nuxt: { autoImport: true, name: MMapDraw }
 related: [MMap, MMapCluster, MMapRoute]
-keywords: [map draw, geojson, draw shapes, polygon, line, point, map editor, vector edit, rysowanie na mapie, kształty, geojson, wielokąt, linia, punkt, edytor mapy]
+keywords: [map draw, geojson, draw shapes, polygon, line, point, map editor, vector edit, rysowanie na mapie, kształty, wielokąt, linia, punkt, edytor mapy]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -34,21 +34,21 @@ verified:
 - Displaying (not editing) GeoJSON data: use `MMap` with native MapLibre layers.
 - Route drawing: use `MMapRoute`.
 
-## Props and API
-
+## Behavior
 `modelValue`: `MapDrawCollection` (a GeoJSON FeatureCollection, default null/empty). `mode`: `MapDrawMode | null` (v-model:mode): `'point'`, `'line'`, `'polygon'`, or null — set it programmatically to start drawing from an external button. `modes`: which modes the built-in control offers (default all three). `control`: `boolean | MapControlPosition` (default top-right). `color`: theme color (`'primary'`, etc.). `editable` (default true): allow selecting and reshaping existing shapes.
 
 Events: `update:modelValue(collection)`, `select(feature | null)`, `update:mode(mode)`. Exposed: `start(mode)`, `finish()`, `select(id)`, `remove(id?)`, `clear()`.
 
 ## Examples
 
+### Example 1
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MMap, MMapDraw } from '@m3ui-vue/m3ui-vue/map'
-import type { MapDrawCollection } from '@m3ui-vue/m3ui-vue/map'
 
-const shapes = ref<MapDrawCollection>({ type: 'FeatureCollection', features: [] })
+const shapes = ref<{ type: string; features: unknown[] }>({ type: 'FeatureCollection', features: [] })
 </script>
 
 <template>
@@ -59,8 +59,39 @@ const shapes = ref<MapDrawCollection>({ type: 'FeatureCollection', features: [] 
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const features = ref<Record<string, unknown>[]>([])
+</script>
+<template>
+  <MMap style="height:400px">
+    <MMapDraw v-model="features" />
+  </MMap>
+</template>
+```
+
+
+### Restricted to polygon mode only
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MMap, MMapDraw } from '@m3ui-vue/m3ui-vue/map'
+
+const polygons = ref(null)
+</script>
+<template>
+  <MMap style="height:400px">
+    <MMapDraw v-model="polygons" :modes="['draw_polygon']" />
+  </MMap>
+</template>
+```
+
+## Pitfalls
 - Drive the mode from outside (a custom toolbar, a step in a wizard) with `v-model:mode`; set `control="false"` to hide the built-in buttons.
 - Multi-geometries (MultiPoint, MultiLineString, MultiPolygon) are shown and can be selected/deleted, but not reshaped vertex by vertex.
 - `editable: false` lets users draw new shapes only, without being able to modify existing ones.

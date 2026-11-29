@@ -1,13 +1,12 @@
 ---
 name: MDiffViewer
-category: data-display
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
 ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MDiffViewer }
-covers: [diffLines, diffWords, diffStats]
 related: [MCodeEditor, MRichTextEditor]
 keywords: [diff, compare, text diff, side by side, unified, changes, code review, diff viewer, porównanie tekstu, zmiany, podgląd różnic, recenzja kodu, diff kodu]
 sources:
@@ -15,7 +14,7 @@ sources:
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -37,8 +36,7 @@ Covered helpers: `diffLines(a, b)`, `diffWords(a, b)`, `diffStats(a, b)` — imp
 - Interactive editing with tracked changes: use `MRichTextEditor`.
 - Large binary files or image diffs: not supported.
 
-## Props and API
-
+## Behavior
 **`original`** (required `string`): the text before the change.
 
 **`modified`** (required `string`): the text after the change.
@@ -61,6 +59,8 @@ Covered helpers: `diffLines(a, b)`, `diffWords(a, b)`, `diffStats(a, b)` — imp
 
 ## Examples
 
+### Example 1
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
@@ -82,8 +82,38 @@ const mode = ref<'split' | 'unified'>('split')
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const oldText = ref('Hello world')
+const newText = ref('Hello Vue world')
+</script>
+<template>
+  <MDiffViewer :original="oldText" :modified="newText" />
+</template>
+```
+
+
+### Word-level diff in unified mode
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MDiffViewer } from '@m3ui-vue/m3ui-vue'
+
+const v1 = ref('const x = 1\nconst y = 2')
+const v2 = ref('const x = 10\nconst z = 3')
+const mode = ref<'split' | 'unified'>('unified')
+</script>
+<template>
+  <MDiffViewer :original="v1" :modified="v2" v-model:mode="mode" :word-diff="true" />
+</template>
+```
+
+## Pitfalls
 - `diffLines`, `diffWords` and `diffStats` are pure functions — use them on the server or in workers without the component.
 - The diff algorithm is Myers (standard line diff), with word-level highlighting as a secondary pass.
 - For very large texts (> 10k lines), consider splitting the content or using `maxHeight` to avoid layout issues.

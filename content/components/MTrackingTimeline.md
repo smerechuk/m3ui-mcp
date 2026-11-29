@@ -1,6 +1,6 @@
 ---
 name: MTrackingTimeline
-category: data-display
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.7.0"
@@ -8,13 +8,13 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTrackingTimeline }
 related: [MMapRoute, MTimeline, MCollapse, MProgressBar]
-keywords: [tracking, delivery, timeline, order status, shipment, ride, ETA, arrival, steps, progress, śledzenie, dostawa, oś czasu, status zamówienia, przesyłka, przyjazd, kroki, postęp]
+keywords: [tracking, delivery, timeline, order status, shipment, ride, eta, arrival, steps, progress, śledzenie, dostawa, oś czasu, status zamówienia, przesyłka, przyjazd, kroki, postęp]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -34,20 +34,19 @@ verified:
 - Multi-step forms or wizards: use `MStepper`.
 - Generic timeline of past events (not a moving vehicle): use `MTimeline`.
 
-## Props and API
-
+## Behavior
 `steps` (required): `TrackingStep[]` — `{ label, icon?, time? }` per stage. `current` (required): 0-based index of the active stage; equals `steps.length` or more when complete. `stepProgress`: 0–1 fill on the current leg. `eta`: string, number (ms timestamp), or `Date` — the expected arrival time; shown as minutes remaining and wall clock time, auto-updating. `status`: `'active'` (default), `'delayed'`, or `'canceled'`. `title`: override the displayed stage name. `message`: subtitle line ("Your courier is nearby"). `details` (default true): show the expandable stage list. `expanded` (v-model:expanded): open/close the details.
 
 Slots: `#title { step, index }` to customize the headline; `#extra` for courier info, map thumbnail, etc.
 
 ## Examples
 
+### Example 1
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MTrackingTimeline } from '@m3ui-vue/m3ui-vue'
-import type { TrackingStep } from '@m3ui-vue/m3ui-vue'
-
 const steps: TrackingStep[] = [
   { label: 'Picked up', icon: 'inventory_2', time: '14:00' },
   { label: 'In transit', icon: 'local_shipping', time: '14:30' },
@@ -69,8 +68,44 @@ const stepProgress = ref(0.6)
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const steps = ref([
+  { id: '1', label: 'Order placed', status: 'done', timestamp: '2026-11-01 10:00' },
+  { id: '2', label: 'Packed', status: 'done', timestamp: '2026-11-02 08:00' },
+  { id: '3', label: 'In transit', status: 'active', timestamp: '2026-11-03 06:00' },
+  { id: '4', label: 'Delivered', status: 'pending' },
+])
+</script>
+<template>
+  <MTrackingTimeline :steps="steps" />
+</template>
+```
+
+
+### Horizontal layout
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MTrackingTimeline } from '@m3ui-vue/m3ui-vue'
+
+const steps = ref([
+  { id: '1', label: 'Draft', current: false },
+  { id: '2', label: 'Review', current: true },
+  { id: '3', label: 'Approved', current: false },
+])
+</script>
+<template>
+  <MTrackingTimeline :steps="steps" />
+</template>
+```
+
+## Pitfalls
 - Drive `stepProgress` from `MMapRoute`'s `progress` event for a live map + tracking timeline pair.
 - `eta` can be a `Date`, a Unix timestamp in ms, or an ISO string; the component computes "N min" from `Date.now()` and refreshes every 30 s.
 - `status="delayed"` turns the ETA amber and shows a "Delayed" chip; `status="canceled"` stops all animation.

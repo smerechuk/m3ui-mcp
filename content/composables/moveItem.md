@@ -2,18 +2,18 @@
 name: moveItem
 kind: function
 entry: "@m3ui-vue/m3ui-vue"
-nuxt: { autoImport: true, name: null }
+nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.6.1"
 covers: [compactLayout, normalizeLayout, layoutRows, clampItem]
 related: [MDashboardGrid]
-keywords: [dashboard grid, moveItem, compactLayout, normalizeLayout, layoutRows, clampItem, widget layout, drag and drop, układ widgetów, siatka pulpitu]
+keywords: [dashboard grid, moveitem, compactlayout, normalizelayout, layoutrows, clampitem, widget layout, drag and drop, układ widgetów, siatka pulpitu]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -30,6 +30,8 @@ The `v-model` of `MDashboardGrid` is a `GridItem[]` array; these functions retur
 
 ## Examples
 
+### Example 1
+
 ```ts
 import { compactLayout, normalizeLayout, layoutRows } from '@m3ui-vue/m3ui-vue'
 
@@ -44,4 +46,42 @@ function addWidget(id: string) {
     { id, x: 0, y: Infinity, w: 4, h: 3 }
   ], 12)
 }
+```
+
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+import { moveItem } from '@m3ui-vue/m3ui-vue'
+
+const layout = ref([
+  { key: 'a', x: 0, y: 0, w: 6, h: 4 },
+  { key: 'b', x: 6, y: 0, w: 6, h: 4 },
+])
+
+function drag(key: string, dx: number, dy: number) {
+  layout.value = moveItem(layout.value, key, dx, dy)
+}
+</script>
+<template>
+  <MDashboardGrid v-model="layout" :columns="12" />
+</template>
+```
+
+### Normalize and compact layout
+
+```ts
+<script setup lang="ts">
+import { compactLayout, normalizeLayout, layoutRows } from '@m3ui-vue/m3ui-vue'
+
+const raw = [
+  { key: 'a', x: 0, y: 0, w: 6, h: 4 },
+  { key: 'b', x: 7, y: 2, w: 5, h: 4 },
+]
+const cols = 12
+const normalized = normalizeLayout(raw, cols)
+const compacted = compactLayout(normalized, cols)
+console.log(layoutRows(compacted))
+</script>
 ```

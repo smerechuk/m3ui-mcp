@@ -1,21 +1,20 @@
 ---
 name: MDashboardGrid
-category: advanced
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
 ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MDashboardGrid }
-covers: [moveItem, compactLayout, normalizeLayout, layoutRows, clampItem]
-related: [MDashboardStatCard, MStack, MSplitter]
+related: [MStack, MSplitter]
 keywords: [dashboard, widget, grid, drag, resize, layout, responsive, spring, rearrange, dashboard grid, kafelki, pulpit nawigacyjny, układ, przeciąganie, zmiana rozmiaru, widżet]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -34,13 +33,14 @@ verified:
 - Fixed non-editable grids: use CSS Grid directly.
 - Large content canvases (diagrams, whiteboards): use `MSplitter` or a dedicated canvas library.
 
-## Props and API
-
+## Behavior
 `modelValue` (required): `DashboardItem[]` — each item is `{ id, x, y, w, h, minW?, minH?, maxW?, maxH?, static?, label? }`. Emits `update:modelValue` on every move or resize. `columns` (default 12) and `rowHeight` (96 px) define the grid. `gap` controls gutter px. `editable` (default true) allows dragging; `resizable` (default true) shows the resize handle. `breakpoint` (px, default 600): below this the grid uses a single-column stacked view. `handle` (CSS selector): restricts drag start to an element inside the widget (e.g. a title bar).
 
 Slot `#item { item, dragging, resizing }` fills each widget's content.
 
 ## Examples
+
+### Example 1
 
 ```vue
 <script setup lang="ts">
@@ -50,8 +50,7 @@ import { MDashboardGrid } from '@m3ui-vue/m3ui-vue'
 const layout = ref([
   { id: 'kpi', x: 0, y: 0, w: 4, h: 2 },
   { id: 'chart', x: 4, y: 0, w: 8, h: 4 },
-  { id: 'table', x: 0, y: 2, w: 4, h: 2 },
-])
+  { id: 'table', x: 0, y: 2, w: 4, h: 2 }])
 </script>
 
 <template>
@@ -63,8 +62,45 @@ const layout = ref([
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const layout = ref([
+  { key: 'a', x: 0, y: 0, w: 6, h: 4 },
+  { key: 'b', x: 6, y: 0, w: 6, h: 4 }])
+</script>
+<template>
+  <MDashboardGrid v-model="layout" :columns="12">
+    <template #item="{ key }">
+      <div class="bg-surface p-4">{{ key }}</div>
+    </template>
+  </MDashboardGrid>
+</template>
+```
+
+
+### Fixed read-only layout
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MDashboardGrid } from '@m3ui-vue/m3ui-vue'
+
+const layout = ref([{ key: 'chart', x: 0, y: 0, w: 12, h: 6 }])
+</script>
+<template>
+  <MDashboardGrid :model-value="layout" :columns="12" :editable="false">
+    <template #item="{ key }">
+      <div class="p-4">{{ key }}</div>
+    </template>
+  </MDashboardGrid>
+</template>
+```
+
+## Pitfalls
 - Persist the layout (localStorage, user settings API) by watching the `v-model` and saving on change.
 - `static: true` on an item makes it immovable and unresizable.
 - `handle` is useful when widget content itself is draggable (e.g. a chart pan), limiting grid drag to a dedicated grab bar.

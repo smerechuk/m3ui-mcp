@@ -1,6 +1,6 @@
 ---
 name: MCountrySelect
-category: inputs
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
@@ -8,13 +8,13 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MCountrySelect }
 related: [MPhoneInput, MTimezoneSelect, MAutocomplete]
-keywords: [country, select, picker, flag, ISO, alpha-2, international, kraj, wybór kraju, flaga, lista krajów, numer kierunkowy]
+keywords: [country, select, picker, flag, iso, alpha-2, international, kraj, wybór kraju, flaga, lista krajów, numer kierunkowy]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -33,8 +33,7 @@ verified:
 - Phone number input with auto-country-detection: use `MPhoneInput` (it embeds its own country selector).
 - Simple 2–5 country choice: use `MSelect` or `MRadioGroup` for clarity.
 
-## Props and API
-
+## Behavior
 **`modelValue`** (`string | null`): the ISO alpha-2 code of the selected country, or `null`.
 
 **`only`** (`string[]`): restrict the list to only these codes, in this order.
@@ -50,6 +49,8 @@ verified:
 Supports `MForm` integration via `name`, `rules`, `validateOn`, `validateDebounce`, `required`.
 
 ## Examples
+
+### Example 1
 
 ```vue
 <script setup lang="ts">
@@ -69,8 +70,38 @@ const country = ref<string | null>(null)
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const country = ref('PL')
+</script>
+<template>
+  <MCountrySelect v-model="country" label="Country" />
+</template>
+```
+
+
+### Required field in a form
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MCountrySelect, MForm, MButton, required } from '@m3ui-vue/m3ui-vue'
+
+const country = ref('')
+</script>
+<template>
+  <MForm @submit="console.log(country)">
+    <MCountrySelect v-model="country" name="country" label="Country" :rules="[required()]" />
+    <MButton type="submit">Submit</MButton>
+  </MForm>
+</template>
+```
+
+## Pitfalls
 - Country names are localised via `Intl.DisplayNames` using the app's current locale — no static translation table needed.
 - The flag emoji renders as the two-letter code on Windows; this is a browser/OS limitation, not a component bug.
 - Pairs naturally with `MTimezoneSelect` and `MPhoneInput` in international registration forms.

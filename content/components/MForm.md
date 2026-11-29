@@ -1,21 +1,20 @@
 ---
 name: MForm
-category: inputs
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.7.0"
 ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MForm }
-covers: [required, email, url, minLength, maxLength, min, max, pattern, sameAs, isEmpty]
 related: [MTextField, MSelect, MCheckbox, MFormRenderer, MFormBuilder]
-keywords: [form, validation, submit, rules, schema, zod, valibot, standard schema, required, MForm, walidacja, formularz, sprawdzanie danych, walidator, reguły walidacji, schemat walidacji]
+keywords: [form, validation, submit, rules, schema, zod, valibot, standard schema, required, mform, walidacja, formularz, sprawdzanie danych, walidator, reguły walidacji, schemat walidacji]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -39,8 +38,7 @@ Every M3UI form field (`MTextField`, `MSelect`, `MCheckbox`, `MSwitch`, `MRadioG
 - Single-field validation without a form: use `rules` on the field directly (shows errors, but no submit event).
 - Read-only data display: not a form.
 
-## Props and API
-
+## Behavior
 **`errors`** (`Record<string, string | string[] | null>`): errors from outside (server), by field name. Shown over the fields' own rules; hides as soon as the user edits that field (unless `keepErrors` is set).
 
 **`schema`** (`StandardSchemaV1`): a whole-form schema (zod, valibot, arktype, yup 1.7+). The `submit` event gets the schema's output.
@@ -57,10 +55,12 @@ Exposed: `validate(names?, { focus? })`, `reset()`, `resetValidation(names?)`, `
 
 ## Examples
 
+### Example 1
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MForm, MTextField, required, email, minLength } from '@m3ui-vue/m3ui-vue'
+import { MForm, MButton, MTextField, required, email, minLength } from '@m3ui-vue/m3ui-vue'
 
 const serverErrors = ref({})
 
@@ -82,8 +82,51 @@ async function onSubmit(values: Record<string, unknown>) {
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+import { required, email } from '@m3ui-vue/m3ui-vue'
+
+const data = reactive({ email: '', password: '' })
+function onSubmit() { console.log(data) }
+</script>
+<template>
+  <MForm @submit="onSubmit">
+    <MTextField v-model="data.email" name="email" label="Email" :rules="[required(), email()]" />
+    <MTextField v-model="data.password" name="password" label="Password" type="password" :rules="[required()]" />
+    <MButton type="submit">Log in</MButton>
+  </MForm>
+</template>
+```
+
+
+### Programmatic validation
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MForm, MTextField, MButton, required } from '@m3ui-vue/m3ui-vue'
+
+const formRef = ref<InstanceType<typeof MForm>>()
+const name = ref('')
+
+async function saveManually() {
+  const ok = await formRef.value?.validate()
+  if (ok) console.log('Valid:', name.value)
+}
+</script>
+<template>
+  <MForm ref="formRef">
+    <MTextField v-model="name" name="name" label="Name" :rules="[required()]" />
+  </MForm>
+  <MButton @click="saveManually">Validate and save</MButton>
+</template>
+```
+
+## Pitfalls
 - `required` on a field without `MForm` / `rules` only shows the asterisk — it doesn't block submission. Inside `MForm` with `rules`, it also validates.
 - Dotted field names nest in the submitted values: `address.city` → `{ address: { city } }`.
 - `validate('address')` checks all fields whose name starts with `'address'` — useful for wizard step validation.

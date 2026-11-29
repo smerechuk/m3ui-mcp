@@ -1,6 +1,6 @@
 ---
 name: MFormRenderer
-category: advanced
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.8.0"
@@ -8,13 +8,13 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFormRenderer }
 related: [MFormBuilder, MForm, MTextField, MSelect]
-keywords: [form renderer, schema form, json form, dynamic form, form schema, schema-driven, low code, formularz dynamiczny, schemat formularza, formularz z JSON, generator formularza]
+keywords: [form renderer, schema form, json form, dynamic form, form schema, schema-driven, low code, formularz dynamiczny, schemat formularza, formularz z json, generator formularza]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -34,8 +34,7 @@ verified:
 - Forms with highly custom layout or non-standard controls not in `FormSchema`; write them directly with `MForm` + individual fields.
 - One-off forms with unique UX flows.
 
-## Props and API
-
+## Behavior
 `schema` (required): `FormSchema` — the JSON definition of the form. `modelValue`: `Record<string, unknown>` values by field `name` (each field starts from its `default`). `validateOn` and `validateDebounce` pass through to the underlying `MForm`. `errors`: server-side errors by field name. `disabled` locks every field. `actions` (default true): shows the submit (and reset) buttons. `loading` puts a spinner on the submit button.
 
 Events: `submit(values)` fires when the form passes validation; `invalid(errors)` when it doesn't. `update:modelValue` on every change.
@@ -44,11 +43,11 @@ Slot `#actions { reset }` replaces the default submit/reset buttons. Exposed: `v
 
 ## Examples
 
+### Example 1
+
 ```vue
 <script setup lang="ts">
 import { MFormRenderer } from '@m3ui-vue/m3ui-vue'
-import type { FormSchema } from '@m3ui-vue/m3ui-vue'
-
 const schema: FormSchema = {
   fields: [
     { type: 'text', name: 'firstName', label: 'First name', required: true, width: 'half' },
@@ -64,8 +63,46 @@ const schema: FormSchema = {
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const schema = {
+  fields: [
+    { key: 'name', label: 'Name', type: 'text', required: true },
+  ],
+}
+const values = ref<Record<string, unknown>>({})
+</script>
+<template>
+  <MFormRenderer :schema="schema" v-model="values" />
+</template>
+```
+
+
+### Submit with validation
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MFormRenderer } from '@m3ui-vue/m3ui-vue'
+
+const schema = {
+  fields: [
+    { key: 'email', label: 'Email', type: 'email', required: true },
+    { key: 'message', label: 'Message', type: 'textarea' },
+  ],
+}
+const values = ref<Record<string, unknown>>({})
+</script>
+<template>
+  <MFormRenderer :schema="schema" v-model="values" :actions="[{ label: 'Submit', type: 'submit' }]" />
+</template>
+```
+
+## Pitfalls
 - `visibleWhen` takes `{ field, operator, value }` where `operator` is `'equals'`, `'notEquals'`, `'in'`, or `'filled'`. Hidden fields contribute no value to the submit payload.
 - `MFormBuilder` produces the same `FormSchema` that `MFormRenderer` consumes — store one, render the other.
 - For fields not in the standard palette, replace a field slot with `#field-{name}` to render a fully custom control while keeping the form's validation wiring.

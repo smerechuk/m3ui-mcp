@@ -1,13 +1,12 @@
 ---
 name: MCronField
-category: inputs
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
 ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MCronField }
-covers: [parseCron, isValidCron, describeCron, nextCronRuns]
 related: [MTextField, MForm]
 keywords: [cron, cron expression, schedule, recurring, scheduler, cron builder, wyrażenie cron, harmonogram, cykliczny, planowanie zadań, cron editor]
 sources:
@@ -15,7 +14,7 @@ sources:
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -36,8 +35,7 @@ Covered helpers (importable alongside): `parseCron`, `isValidCron`, `describeCro
 - Simple "every N hours" preference: a `MSelect` or `MSlider` is less intimidating.
 - When you display cron but don't let the user edit it: use `describeCron` only.
 
-## Props and API
-
+## Behavior
 **`modelValue`** (required `string`): the cron expression (`'0 9 * * 1-5'`) or a macro (`'@daily'`). Only valid expressions are emitted.
 
 **`builder`** (`boolean`, default `true`): show the preset schedule chips and controls. Set to `false` for a text-only field.
@@ -51,6 +49,8 @@ Supports `MForm` integration via `name`, `rules`, `validateOn`, `validateDebounc
 Exposed: `validate()`, `resetValidation()`.
 
 ## Examples
+
+### Example 1
 
 ```vue
 <script setup lang="ts">
@@ -66,11 +66,42 @@ const schedule = ref('0 9 * * 1-5')
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const cron = ref('0 9 * * 1-5')
+</script>
+<template>
+  <MCronField v-model="cron" label="Schedule" />
+  <p>Expression: {{ cron }}</p>
+</template>
+```
+
+
+### With validation in a form
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MCronField, MForm, MButton, required } from '@m3ui-vue/m3ui-vue'
+
+const cron = ref('')
+</script>
+<template>
+  <MForm @submit="console.log(cron)">
+    <MCronField v-model="cron" name="schedule" label="Run schedule" :rules="[required()]" />
+    <MButton type="submit">Save</MButton>
+  </MForm>
+</template>
+```
+
+## Pitfalls
 - Use `parseCron`, `isValidCron`, `describeCron` and `nextCronRuns` on the server or for display-only use cases (they are pure functions, no component needed).
 - The human-readable description is in the app's current locale (uses `useLocale()`).
-- Supports the standard 5-field cron and common macros (`@hourly`, `@daily`, `@weekly`, `@monthly`, `@yearly`).
+- Supports the standard 5-field cron and common macros (`'\1'`, `'\1'`, `'\1'`, `'\1'`, `'\1'`).
 
 ## Demo
 

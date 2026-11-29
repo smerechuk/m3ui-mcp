@@ -1,11 +1,11 @@
 ---
 name: MAddressField
-category: inputs
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue/map"
 m3: null
 since: "1.6.1"
 ssr: ok
-peerDependencies: []
+peerDependencies: [maplibre-gl]
 nuxt: { autoImport: true, name: MAddressField }
 related: [MMapSearch, MTextField, MForm]
 keywords: [address, geocode, geocoding, search, place, nominatim, autocomplete, adres, geokodowanie, wyszukiwanie adresu, miejsce, formularz adresowy]
@@ -14,7 +14,7 @@ sources:
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -33,8 +33,7 @@ verified:
 - When the user must visually select a location on a map: combine with `MMap` + `MMapSearch`.
 - When your data is a fixed list of locations: use `MAutocomplete` with a static list.
 
-## Props and API
-
+## Behavior
 **`modelValue`** (`MapSearchResult | null`): the picked place, or `null`.
 
 **`provider`** (`MapSearchProvider`): search backend. Defaults to Nominatim. Use `nominatimProvider({ url, params })` or write your own `(query, signal) => Promise<MapSearchResult[]>`.
@@ -50,6 +49,8 @@ Supports `MForm` integration via `name`, `rules`, `validateOn`, `validateDebounc
 Exposed: `search()`, `clear()`, `focus()`, `validate()`, `resetValidation()`.
 
 ## Examples
+
+### Example 1
 
 ```vue
 <script setup lang="ts">
@@ -71,8 +72,35 @@ const address = ref<MapSearchResult | null>(null)
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const address = ref('')
+</script>
+<template>
+  <MAddressField v-model="address" label="Shipping address" />
+</template>
+```
+
+
+### Pre-filled and disabled
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MAddressField } from '@m3ui-vue/m3ui-vue/map'
+
+const address = ref('1600 Pennsylvania Ave NW, Washington, DC')
+</script>
+<template>
+  <MAddressField v-model="address" label="Delivery address" disabled />
+</template>
+```
+
+## Pitfalls
 - Import from `@m3ui-vue/m3ui-vue/map`, not from the main entry point.
 - Nominatim's public server enforces a 1 request/second rate limit and forbids `instant` mode. For production use, self-host or use a paid provider (Photon, Maptiler, Geoapify).
 - `lngLat` is `[longitude, latitude]` — longitude first, matching GeoJSON convention and MapLibre's API.

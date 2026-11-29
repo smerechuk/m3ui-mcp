@@ -7,13 +7,13 @@ ssr: ok
 since: "1.6.1"
 covers: []
 related: [MMapRoute]
-keywords: [OSRM, route provider, osrmRouteProvider, routing, MMapRoute, map routing, turn-by-turn, trasa, dostawca tras, routing]
+keywords: [osrm, route provider, osrmrouteprovider, routing, mmaproute, map routing, turn-by-turn, trasa, dostawca tras]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -29,6 +29,8 @@ To use a different routing service, implement the `MapRouteProvider` interface: 
 
 ## Examples
 
+### Basic usage
+
 ```ts
 import { osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'
 
@@ -42,7 +44,10 @@ const cycleProvider = osrmRouteProvider({
 })
 ```
 
+### Nuxt usage
+
 ```vue
+<!-- nuxt -->
 <template>
   <MMap>
     <MMapRoute :stops="stops" :provider="provider" />

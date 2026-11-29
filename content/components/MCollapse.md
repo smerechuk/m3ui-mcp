@@ -1,6 +1,6 @@
 ---
 name: MCollapse
-category: layout
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
@@ -14,7 +14,7 @@ sources:
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -33,8 +33,7 @@ verified:
 - Full-featured collapsible sections with a header row: use `MExpansionPanel`.
 - Side drawers or modals: use `MNavigationDrawer` or `MDialog`.
 
-## Props and API
-
+## Behavior
 **`open`** (required `boolean`): whether the content is visible. Animate to this value.
 
 **`unmountOnClose`** (`boolean`, default `false`): when `true`, the content is removed from the DOM once closed and re-mounted on open. Useful for heavy content or when you want to reset its state; the content keeps its state otherwise.
@@ -44,6 +43,8 @@ verified:
 **Events**: `after-open` fires when the open animation finishes; `after-close` fires when the close animation finishes (and the content is unmounted, when `unmountOnClose` is `true`).
 
 ## Examples
+
+### Example 1
 
 ```vue
 <script setup lang="ts">
@@ -63,8 +64,41 @@ const open = ref(false)
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const open = ref(false)
+</script>
+<template>
+  <MButton @click="open = !open">{{ open ? 'Hide' : 'Show' }} details</MButton>
+  <MCollapse :open="open">
+    <div class="p-4">Hidden content revealed with animation.</div>
+  </MCollapse>
+</template>
+```
+
+
+### Unmount on close to reset state
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MCollapse, MButton } from '@m3ui-vue/m3ui-vue'
+
+const open = ref(false)
+</script>
+<template>
+  <MButton @click="open = !open">Toggle</MButton>
+  <MCollapse :open="open" :unmount-on-close="true">
+    <input placeholder="State resets when closed" class="border p-2" />
+  </MCollapse>
+</template>
+```
+
+## Pitfalls
 - Keyboard focus is trapped outside the collapsed content (it is `inert`), so Tab never lands inside a closed collapse. This is correct accessibility behaviour.
 - `MExpansionPanel` wraps `MCollapse`; prefer `MExpansionPanel` when a header row is needed.
 - Use `after-close` to know when the animation has ended and it is safe to unmount parent state.

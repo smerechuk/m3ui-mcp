@@ -1,6 +1,6 @@
 ---
 name: MFormBuilder
-category: advanced
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.8.0"
@@ -14,7 +14,7 @@ sources:
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -32,21 +32,21 @@ verified:
 
 - Forms built by developers at compile time: write them with `MForm` + individual fields for full control.
 
-## Props and API
-
+## Behavior
 `modelValue`: `FormSchema` (default `{ fields: [] }`) — the form being designed. Emits `update:modelValue` on every change. `types`: `FormFieldType[]` — which field types appear in the palette and in what order; all are shown by default.
 
 Exposed: `add(type)` to append a field of the given type programmatically; `select(index)` to focus a field in the editor.
 
 ## Examples
 
+### Example 1
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MFormBuilder, MFormRenderer } from '@m3ui-vue/m3ui-vue'
-import type { FormSchema } from '@m3ui-vue/m3ui-vue'
 
-const schema = ref<FormSchema>({ fields: [] })
+const schema = ref<{ fields: { key: string; label: string; type: string }[] }>({ fields: [] })
 </script>
 
 <template>
@@ -57,8 +57,41 @@ const schema = ref<FormSchema>({ fields: [] })
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const schema = ref({ fields: [] })
+function onSave(s: unknown) { console.log('Schema saved', s) }
+</script>
+<template>
+  <MFormBuilder v-model="schema" />
+</template>
+```
+
+
+### Pre-loading an existing schema
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MFormBuilder } from '@m3ui-vue/m3ui-vue'
+
+const schema = ref({
+  fields: [
+    { key: 'name', label: 'Full name', type: 'text', required: true },
+    { key: 'email', label: 'Email', type: 'email', required: true },
+  ],
+})
+</script>
+<template>
+  <MFormBuilder v-model="schema" />
+</template>
+```
+
+## Pitfalls
 - `MFormBuilder` and `MFormRenderer` share the `FormSchema` type: design with the builder, store the JSON, render it anywhere with the renderer.
 - `types` lets you restrict the palette to the field types your platform supports (e.g. remove `phone` or `rating` if they're not relevant).
 - The Preview tab inside the builder already shows a live `MFormRenderer`, so users can test the form before saving it.

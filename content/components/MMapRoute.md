@@ -1,21 +1,20 @@
 ---
 name: MMapRoute
-category: map
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue/map"
 m3: null
 since: "1.6.1"
 ssr: ok
 peerDependencies: [maplibre-gl]
 nuxt: { autoImport: true, name: MMapRoute }
-covers: [osrmRouteProvider]
 related: [MMap, MTrackingTimeline, MMapDraw, MMapCluster]
-keywords: [map route, delivery, tracking, vehicle, path, navigation, stops, routing, OSRM, trasa, mapa, dostawa, śledzenie, pojazd, nawigacja, przystanki]
+keywords: [map route, delivery, tracking, vehicle, path, navigation, stops, routing, osrm, trasa, mapa, dostawa, śledzenie, pojazd, nawigacja, przystanki]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -35,13 +34,14 @@ verified:
 - General map display without routing: use `MMap` directly.
 - Drawing user-defined routes: use `MMapDraw`.
 
-## Props and API
-
+## Behavior
 `stops` (required): `MapRouteStop[]` — start, waypoints, destination. `path`: `LngLat[]` — the road geometry from a routing service (without it, `provider` fetches one or straight lines are used). `progress`: 0–1 drives the vehicle along the path. `vehicle`: live `[lng, lat]` position, snapped to the route. `vehicleIcon`: Material Symbol (default `navigation`, rotates with the road; use `local_shipping` etc. for icons that face forward). `duration`: ms or `'auto'` (matches the gap between GPS fixes). `fit` (default true): fits the map to the whole route on mount. `follow`: keeps the vehicle centred. `provider`: `MapRouteProvider` to fetch the road (use `osrmRouteProvider()` or write your own). `snap`: `'forward'` (default, never jumps back) or `'nearest'`.
 
 Slots: `#stop { stop, index, done }`, `#stop-popup { stop, index, done }`, `#vehicle { bearing, west }`. Events: `route(result)`, `error(err)`, `stop-click(stop, index)`, `arrive()`. Exposed: `length`, `travelled`, `sourceId`.
 
 ## Examples
+
+### Example 1
 
 ```vue
 <script setup lang="ts">
@@ -68,8 +68,49 @@ const stops = [
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+import { osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'
+
+const provider = osrmRouteProvider()
+const stops = ref([
+  { lng: 21.01, lat: 52.23 },
+  { lng: 17.03, lat: 51.11 },
+])
+</script>
+<template>
+  <MMap style="height:400px">
+    <MMapRoute :stops="stops" :provider="provider" />
+  </MMap>
+</template>
+```
+
+
+### Cycling route with custom color
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MMap, MMapRoute, osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'
+
+const cycleProvider = osrmRouteProvider({ profile: 'cycling' })
+const stops = ref([
+  { lng: 21.01, lat: 52.23 },
+  { lng: 21.05, lat: 52.25 },
+])
+</script>
+<template>
+  <MMap style="height:400px">
+    <MMapRoute :stops="stops" :provider="cycleProvider" />
+  </MMap>
+</template>
+```
+
+## Pitfalls
 - Pair with `MTrackingTimeline` for a full tracking UI above the map.
 - `osrmRouteProvider()` uses OSRM's public demo server; for production use your own OSRM instance or a different provider. Pass `{ url, profile }` options or implement the `MapRouteProvider` function signature.
 - `snap: 'forward'` (default) prevents the vehicle jumping to the other leg on a route that passes the same place twice (loops, out-and-back streets).

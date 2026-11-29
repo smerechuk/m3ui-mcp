@@ -1,6 +1,6 @@
 ---
 name: MTimezoneSelect
-category: inputs
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
@@ -8,13 +8,13 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTimezoneSelect }
 related: [MCountrySelect, MDatePicker, MAutocomplete]
-keywords: [timezone, time zone, IANA, UTC, offset, picker, select, strefa czasowa, wybór strefy, UTC offset, czas lokalny]
+keywords: [timezone, time zone, iana, utc, offset, picker, select, strefa czasowa, wybór strefy, utc offset, czas lokalny]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -33,8 +33,7 @@ verified:
 
 - When you only need a UTC offset (not a full IANA name): a plain `MSelect` with a fixed offset list may suffice.
 
-## Props and API
-
+## Behavior
 **`modelValue`** (`string | null`): the IANA time zone name, or `null`.
 
 **`detect`** (`boolean`, default `false`): when `true` and the v-model is empty, auto-fills the user's own detected zone on mount.
@@ -48,6 +47,8 @@ Supports `MForm` integration via `name`, `rules`, `validateOn`, `validateDebounc
 Offsets shown are today's — they move with daylight saving time.
 
 ## Examples
+
+### Example 1
 
 ```vue
 <script setup lang="ts">
@@ -67,8 +68,38 @@ const tz = ref<string | null>(null)
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const tz = ref('Europe/Warsaw')
+</script>
+<template>
+  <MTimezoneSelect v-model="tz" label="Timezone" />
+</template>
+```
+
+
+### With UTC offset display
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MTimezoneSelect, MForm, MButton, required } from '@m3ui-vue/m3ui-vue'
+
+const timezone = ref('UTC')
+</script>
+<template>
+  <MForm @submit="console.log(timezone)">
+    <MTimezoneSelect v-model="timezone" name="timezone" label="Your timezone" />
+    <MButton type="submit">Save preferences</MButton>
+  </MForm>
+</template>
+```
+
+## Pitfalls
 - The displayed label ("UTC+01:00 · Warsaw") reflects the offset at the current moment, so DST transitions are shown correctly.
 - Store the IANA name, not the displayed offset — offsets change twice a year.
 - Pairs with `MCountrySelect` and date/time pickers in international scheduling forms.

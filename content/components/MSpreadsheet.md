@@ -1,13 +1,12 @@
 ---
 name: MSpreadsheet
-category: advanced
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.8.0"
 ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSpreadsheet }
-covers: [cellName, parseCellName, columnIndex, columnName, formatNumber, createSheetEvaluator, evaluateFormula, shiftFormula, spreadsheetFunctions, FormulaError]
 related: [MDataTable, MJsonEditor]
 keywords: [spreadsheet, excel, grid, formula, cells, table editor, sheet, copy paste, undo redo, frozen, arkusz kalkulacyjny, formuła, komórki, tabela edytowalna, kopiowanie wklejanie, cofnij, zamrożone kolumny]
 sources:
@@ -15,7 +14,7 @@ sources:
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -34,8 +33,7 @@ verified:
 - Read-only tabular data display: use `MDataTable`.
 - Simple editable lists without formulas: use `MDataTable` with inline editing.
 
-## Props and API
-
+## Behavior
 `modelValue`: `SpreadsheetCell[][]` (rows × cols). `rows` / `cols` set the minimum grid size. `frozenRows` / `frozenColumns` pin headers. `columnWidths`: `number[]` (v-model:columnWidths, updated when user resizes). `columnLabels` replaces A/B/C headers with custom text. `format(value, cell)`: callback for rendering currencies, dates, etc. `readonly` allows selection/copy but no edits. `formulaBar` (default true) shows the cell name and formula. `functions`: record of custom formula functions.
 
 Events: `change(changes)` — `{ row, col, value, oldValue }[]` per edit batch; `selection-change(range)`.
@@ -43,6 +41,8 @@ Events: `change(changes)` — `{ row, col, value, oldValue }[]` per edit batch; 
 Exposed: `select(start, end?)`, `value(r, c)`, `undo()`, `redo()`, `clear()`, `selection`, `focus()`.
 
 ## Examples
+
+### Example 1
 
 ```vue
 <script setup lang="ts">
@@ -62,8 +62,43 @@ const cells = ref([
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const rows = ref([
+  ['Product', 'Price', 'Qty'],
+  ['Widget A', 9.99, 100],
+  ['Widget B', 24.99, 50],
+])
+</script>
+<template>
+  <MSpreadsheet v-model="rows" />
+</template>
+```
+
+
+### With formulas
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MSpreadsheet } from '@m3ui-vue/m3ui-vue'
+
+const data = ref([
+  ['Item', 'Price', 'Qty', 'Total'],
+  ['A', 10, 5, '=B2*C2'],
+  ['B', 25, 2, '=B3*C3'],
+])
+</script>
+<template>
+  <MSpreadsheet v-model="data" />
+</template>
+```
+
+## Pitfalls
 - Formulas use standard cell references: `A1`, `$B$2` (absolute), ranges `A1:C3`. Available functions: `SUM`, `AVERAGE`, `MIN`, `MAX`, `COUNT`, `COUNTA`, `COUNTBLANK`, `SUMIF`, `COUNTIF`, `ROUND`, `ABS`, `SQRT`, `POWER`, `MOD`, `INT`, `IF`, `IFERROR`, `AND`, `OR`, `NOT`, `CONCAT`, `CONCATENATE`, `LEN`, `UPPER`, `LOWER`, `TRIM`, `LEFT`, `RIGHT`, plus your own via `functions`.
 - Use `createSheetEvaluator(cells).value(row, col)` to work out cell values without rendering the grid (e.g. server-side formula evaluation).
 - `formatNumber(value, format)` formats numbers as currencies or dates using the same rules as the `format` prop callback.

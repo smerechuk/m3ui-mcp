@@ -1,10 +1,10 @@
 ---
 name: MAudioRecorder
-category: media
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
-ssr: no
+ssr: client-only
 peerDependencies: []
 nuxt: { autoImport: true, name: MAudioRecorder }
 related: [MCameraCapture, MFileUpload]
@@ -14,7 +14,7 @@ sources:
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -31,10 +31,9 @@ verified:
 ### When not to use
 
 - Full audio editing: a specialised library is needed.
-- When a simple file upload is enough: use `MFileUpload` with `accept="audio/*"`.
+- When a simple file upload is enough: use `MFileUpload` with an audio MIME filter.
 
-## Props and API
-
+## Behavior
 **`modelValue`** (`AudioRecording | null`): the used recording, or `null` after Discard.
 
 **`maxDuration`** (`number`, default `0`): stop recording automatically after this many seconds. `0` means no limit.
@@ -51,22 +50,58 @@ Exposed: `start()`, `stop()`, `pause()`, `resume()`, `discard()`.
 
 ## Examples
 
+### Example 1
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MAudioRecorder, type AudioRecording } from '@m3ui-vue/m3ui-vue'
+import { MAudioRecorder } from '@m3ui-vue/m3ui-vue'
 
-const recording = ref<AudioRecording | null>(null)
+const recording = ref<{ url: string; duration: number; peaks: number[] } | null>(null)
 </script>
 
 <template>
-  <MAudioRecorder v-model="recording" :maxDuration="120" />
+  <MAudioRecorder v-model="recording" :max-duration="120" />
   <p v-if="recording">Duration: {{ recording.duration.toFixed(1) }}s</p>
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+function onStop(r: { url: string; duration: number }) {
+  console.log('Recording ready:', r.url)
+}
+</script>
+<template>
+  <MAudioRecorder @record="onStop" />
+</template>
+```
+
+
+### With max duration limit
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MAudioRecorder } from '@m3ui-vue/m3ui-vue'
+
+const result = ref<{ url: string; duration: number } | null>(null)
+
+function onRecord(r: { url: string; duration: number }) {
+  result.value = r
+}
+</script>
+<template>
+  <MAudioRecorder :max-duration="30" @record="onRecord" />
+  <p v-if="result">Duration: {{ result.duration.toFixed(1) }}s</p>
+</template>
+```
+
+## Pitfalls
 - Requires a secure context (https or localhost). On plain http the microphone permission cannot be requested.
 - The component handles the denied/unavailable permission state with a user-visible message; handle the `error` event for custom error UI.
 - The `peaks` array in the recording output can be passed directly to `MAudioPlayer`-compatible waveform displays.

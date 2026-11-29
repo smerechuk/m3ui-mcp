@@ -1,6 +1,6 @@
 ---
 name: MMentionField
-category: inputs
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
@@ -14,7 +14,7 @@ sources:
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -33,8 +33,7 @@ verified:
 - Full rich text with formatting (bold, links, images): use `MRichTextEditor`.
 - Plain autocomplete without trigger characters: use `MAutocomplete`.
 
-## Props and API
-
+## Behavior
 **`modelValue`** (required `string`): the plain text value.
 
 **`mentions`** (`MentionRef[]`): the picked items still in the text (`v-model:mentions`): `[{ trigger, id, label }]`.
@@ -57,15 +56,17 @@ Exposed: `focus()`, `insert(text)`.
 
 ## Examples
 
+### Example 1
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MMentionField, type MentionSource } from '@m3ui-vue/m3ui-vue'
+import { MMentionField } from '@m3ui-vue/m3ui-vue'
 
 const text = ref('')
 const mentions = ref([])
 
-const sources: MentionSource[] = [
+const sources = [
   {
     trigger: '@',
     items: [
@@ -86,8 +87,43 @@ const sources: MentionSource[] = [
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const text = ref('')
+const users = [
+  { id: '1', name: 'Alice' },
+  { id: '2', name: 'Bob' },
+]
+</script>
+<template>
+  <MMentionField v-model="text" :sources="[{ trigger: '@', items: users }]" label="Comment" />
+</template>
+```
+
+
+### Multi-trigger with users and tags
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MMentionField } from '@m3ui-vue/m3ui-vue'
+
+const text = ref('')
+const sources = [
+  { trigger: '@', items: [{ id: '1', label: 'Alice' }, { id: '2', label: 'Bob' }] },
+  { trigger: '#', items: [{ id: 'bug', label: 'bug' }, { id: 'feature', label: 'feature' }] },
+]
+</script>
+<template>
+  <MMentionField v-model="text" :sources="sources" label="Write a comment" />
+</template>
+```
+
+## Pitfalls
 - The trigger character must appear at the start of a word (after a space or at the start of the text); mid-word triggers are ignored.
 - Items still in the text are tracked automatically as text changes (deletions remove them from `mentions`).
 - For async sources, the request is aborted when the query changes, preventing stale results.

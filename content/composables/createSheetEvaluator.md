@@ -2,18 +2,18 @@
 name: createSheetEvaluator
 kind: function
 entry: "@m3ui-vue/m3ui-vue"
-nuxt: { autoImport: true, name: null }
+nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.8.0"
 covers: [evaluateFormula, shiftFormula, columnName, columnIndex, cellName, parseCellName, spreadsheetFunctions, FormulaError, formatNumber]
 related: [MSpreadsheet]
-keywords: [spreadsheet, formula, evaluateFormula, cellName, columnName, formatNumber, shiftFormula, FormulaError, arkusz, formuła, komórka, obliczenia, tabela]
+keywords: [spreadsheet, formula, evaluateformula, cellname, columnname, formatnumber, shiftformula, formulaerror, arkusz, formuła, komórka, obliczenia, tabela]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -33,6 +33,8 @@ Formula engine and cell-reference helpers exported from `MSpreadsheet` for use o
 
 ## Examples
 
+### Example 1
+
 ```ts
 import { createSheetEvaluator, cellName, evaluateFormula, FormulaError } from '@m3ui-vue/m3ui-vue'
 
@@ -45,4 +47,37 @@ try {
 } catch (e) {
   if (e instanceof FormulaError) console.log(e.error) // '#DIV/0!'
 }
+```
+
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+import { createSheetEvaluator } from '@m3ui-vue/m3ui-vue'
+
+const evaluator = createSheetEvaluator()
+const data = ref([
+  ['A', 'B', 'Sum'],
+  [10, 20, '=A2+B2'],
+])
+const result = computed(() => evaluator.evaluate(data.value))
+</script>
+<template>
+  <pre>{{ result }}</pre>
+</template>
+```
+
+### Column name utilities
+
+```ts
+<script setup lang="ts">
+import { columnName, columnIndex, cellName, parseCellName } from '@m3ui-vue/m3ui-vue'
+
+console.log(columnName(1))    // 'A'
+console.log(columnName(27))   // 'AA'
+console.log(columnIndex('B')) // 2
+console.log(cellName(1, 1))   // 'A1'
+console.log(parseCellName('C5')) // { col: 3, row: 5 }
+</script>
 ```

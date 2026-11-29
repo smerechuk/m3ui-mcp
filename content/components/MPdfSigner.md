@@ -1,21 +1,20 @@
 ---
 name: MPdfSigner
-category: pdf
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue/pdf-sign"
 m3: null
 since: "1.8.0"
-ssr: no
+ssr: client-only
 peerDependencies: [pdfjs-dist, pdf-lib]
-nuxt: { autoImport: false, name: MPdfSigner }
-covers: [signPdf, shownToUser, fieldMissing, isComplete]
+nuxt: { autoImport: true, name: MPdfSigner }
 related: [MPdfViewer, MSignaturePad]
-keywords: [pdf, sign, signature, esign, e-signature, fill pdf, pdf fields, digital signature, signing flow, pdf signer, podpisywanie PDF, podpis elektroniczny, wypełnianie PDF, pola PDF, podpis]
+keywords: [pdf, sign, signature, esign, e-signature, fill pdf, pdf fields, digital signature, signing flow, pdf signer, podpisywanie pdf, podpis elektroniczny, wypełnianie pdf, pola pdf, podpis]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -35,8 +34,7 @@ verified:
 - Certificate-based digital signatures (PAdES/PKCS#7): sign the saved file on a backend with a proper signing library.
 - Fillable XFA forms: `pdf-lib` supports only AcroForm fields.
 
-## Props and API
-
+## Behavior
 `src`: `PdfSource` (URL, `Uint8Array`, or `File`/`Blob`). `fields`: `PdfSignField[]` (v-model:fields) — field definitions with `type`, `page`, `x`/`y`/`w`/`h` as fractions, `required`, and optional `signer`. `mode`: `'sign'` (default) or `'prepare'`. `signer`: string — only this signer's fields are active. `signerName`: pre-fills name fields and typed signatures. `dateFormat`: `Intl.DateTimeFormatOptions` for date fields. `types`: the field types shown in prepare mode. `workerSrc`: pdf.js worker URL.
 
 Events: `finish()` — the user pressed Finish; call `save()` here. `complete()` — all required fields are filled. `update:fields(fields)`.
@@ -44,6 +42,8 @@ Events: `finish()` — the user pressed Finish; call `save()` here. `complete()`
 Exposed: `save(options?)` → `Promise<Uint8Array>` — the signed PDF; `next()` — scroll to the next empty required field; `complete: boolean`.
 
 ## Examples
+
+### Example 1
 
 ```vue
 <script setup lang="ts">
@@ -74,8 +74,47 @@ async function download() {
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const pdfUrl = ref('/contracts/agreement.pdf')
+const fields = ref([
+  { type: 'signature', key: 'sig1', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true },
+])
+function onSign() { console.log('Signing complete') }
+</script>
+<template>
+  <MPdfSigner :src="pdfUrl" :fields="fields" @complete="onSign" />
+</template>
+```
+
+
+### Multi-page contract signing
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MPdfSigner } from '@m3ui-vue/m3ui-vue/pdf-sign'
+
+const pdfUrl = ref('/contracts/nda.pdf')
+const fields = ref([
+  { type: 'signature', key: 'sig', page: 0, x: 0.1, y: 0.8, w: 0.3, h: 0.08, required: true },
+  { type: 'date', key: 'date', page: 0, x: 0.5, y: 0.8, w: 0.2, h: 0.04 },
+])
+
+function onComplete(signedFields: unknown[]) {
+  console.log('All fields signed', signedFields)
+}
+</script>
+<template>
+  <MPdfSigner :src="pdfUrl" :fields="fields" @complete="onComplete" />
+</template>
+```
+
+## Pitfalls
 - Import from `@m3ui-vue/m3ui-vue/pdf-sign` (not `/pdf`). The `/pdf` entry point provides only `MPdfViewer` and `usePdf` and does not require `pdf-lib`.
 - `signPdf(bytes, fields)` is a standalone function for server-side or headless use (Node.js).
 - In `mode="prepare"`, the sender places fields; store `fields` and load them for each signer later with `mode="sign"`.

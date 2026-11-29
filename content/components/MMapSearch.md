@@ -5,14 +5,13 @@ entry: "@m3ui-vue/m3ui-vue/map"
 m3: null
 since: "1.0.3"
 ssr: caveats
-peerDependencies:
-  - maplibre-gl
+peerDependencies: [maplibre-gl]
 nuxt: { autoImport: true, name: MMapSearch }
 related: [MMap, MMapControl, MMapMarker, nominatimProvider, useMap]
 keywords: [map search, geocoding, nominatim, place search, address lookup, wyszukiwanie miejsc, geokodowanie, adres na mapie]
 sources:
   - "pkg:src/components/MMap.vue:396"
-  - "pkg:src/components/MMapSearch.vue:1-162"
+  - "pkg:src/components/MMapSearch.vue:1-154"
   - "pkg:src/composables/mapSearch.ts:1-56"
   - "pkg:src/composables/useMap.ts:98-121"
   - "pkg:src/composables/useLocale.ts:255"
@@ -32,7 +31,7 @@ verified:
 
 ## Summary
 
-`MMapSearch` adds a place-search `MCard` inside a corner `MMapControl` of an `MMap`, querying OpenStreetMap Nominatim (`nominatimProvider()`) or a custom `MapSearchProvider` on Enter (or debounced while typing with `instant`), flying to or fitting the picked result's bounding box, optionally dropping an `MMapMarker`, and emitting `select` (source: pkg:src/components/MMapSearch.vue:3-8; pkg:src/components/MMapSearch.vue:46-161; pkg:src/__tests__/MMapTools.test.ts:198-233).
+`MMapSearch` adds a place-search `MCard` inside a corner `MMapControl` of an `MMap`, querying OpenStreetMap Nominatim (`nominatimProvider()`) or a custom `MapSearchProvider` on Enter (or debounced while typing with `instant`), flying to or fitting the picked result's bounding box, optionally dropping an `MMapMarker`, and emitting `select` (source: pkg:src/components/MMapSearch.vue:3-8; pkg:src/components/MMapSearch.vue:46-154; pkg:src/__tests__/MMapTools.test.ts:198-233).
 
 ## Usage
 
@@ -50,8 +49,8 @@ verified:
 
 - Corner container: `<MMapControl :position="position" :group="false">` wrapping an `<MCard variant="elevated" class="w-80 max-w-[calc(100vw-5rem)] overflow-hidden">` (default `position: 'top-left'`) (source: pkg:src/components/MMapSearch.vue:29; pkg:src/components/MMapSearch.vue:39; pkg:src/components/MMapSearch.vue:124-125).
 - Search bar form (`role="search"`): leading `search` `MIcon`, `<input type="search" enterkeyhint="search">` with localized `placeholder ?? t.mapSearchPlaces` (`"Search places"`), and trailing `MSpinner` (while `loading`) or clear `MIconButton` (`t.clearSearch`) when `query` is non-empty (source: pkg:src/components/MMapSearch.vue:126-140; pkg:src/composables/useLocale.ts:255).
-- Results dropdown: appears beneath a `border-outline-variant` divider when `open && searched && !loading`, rendering a scrollable `MList` (`max-h-72 overflow-y-auto`) of clickable `MListItem` rows with Material Symbols icons chosen from the result's `type` (for example `city` gives `location_city`, `road` gives `road`, `park` gives `park`, `restaurant` gives `restaurant`; any other or missing type gives `location_on`), or a `search_off` empty state (`t.noResults`) (source: pkg:src/components/MMapSearch.vue:112-119; pkg:src/components/MMapSearch.vue:141-157).
-- Result pin (`marker`, default `true`): renders an `<MMapMarker :lng-lat="picked.lngLat" />` once a result is selected until cleared (source: pkg:src/components/MMapSearch.vue:34-35; pkg:src/components/MMapSearch.vue:160).
+- Results dropdown: appears beneath a `border-outline-variant` divider when `open && searched && !loading`, rendering a scrollable `MList` (`max-h-72 overflow-y-auto`) of clickable `MListItem` rows with Material Symbols icons chosen from the result's `type` (for example `city` gives `location_city`, `road` gives `road`, `park` gives `park`, `restaurant` gives `restaurant`; any other or missing type gives `location_on`), or a `search_off` empty state (`t.noResults`) (source: pkg:src/components/MMapSearch.vue:112-119; pkg:src/components/MMapSearch.vue:141-154).
+- Result pin (`marker`, default `true`): renders an `<MMapMarker :lng-lat="picked.lngLat" />` once a result is selected until cleared (source: pkg:src/components/MMapSearch.vue:34-35; pkg:src/components/MMapSearch.vue:154).
 
 ## Behavior
 
@@ -62,7 +61,7 @@ verified:
 
 ## Styling
 
-- Uses `MCard` (elevated variant), `MList`, `MListItem`, `MSpinner`, and `MIconButton` so colors, borders, and typography follow the active M3 palette and dark mode automatically (source: pkg:src/components/MMapSearch.vue:125-158).
+- Uses `MCard` (elevated variant), `MList`, `MListItem`, `MSpinner`, and `MIconButton` so colors, borders, and typography follow the active M3 palette and dark mode automatically (source: pkg:src/components/MMapSearch.vue:125-154).
 - Width is constrained to `w-80 max-w-[calc(100vw-5rem)]` to leave room for opposite-corner controls on phones (source: pkg:src/components/MMapSearch.vue:125).
 
 ## Accessibility

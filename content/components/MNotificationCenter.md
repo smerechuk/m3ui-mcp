@@ -1,6 +1,6 @@
 ---
 name: MNotificationCenter
-category: feedback
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
@@ -14,7 +14,7 @@ sources:
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -33,8 +33,7 @@ verified:
 - For ephemeral in-app toasts: use `useToast()`.
 - For a live feed that auto-fetches new items without user action: manage the `v-model` array yourself.
 
-## Props and API
-
+## Behavior
 `modelValue` (required): `InboxNotification[]` — the notification list; each item has at least `{ id, title, body?, read, createdAt }`. Reading or dismissing emits `update:modelValue` with the mutated array. `title` overrides the header label. `filter` toggles the All/Unread chip bar. `dismissible` controls whether the dismiss button appears. `maxHeight` sets a CSS max-height so the list scrolls internally.
 
 Events: `open(item)` fires when an item is clicked or activated by keyboard; `dismiss(item)` fires when it is swiped or deleted.
@@ -43,12 +42,12 @@ Slots: `#item { item }` to replace the default row; `#empty` for the empty-state
 
 ## Examples
 
+### Example 1
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
 import { MNotificationCenter } from '@m3ui-vue/m3ui-vue'
-import type { InboxNotification } from '@m3ui-vue/m3ui-vue'
-
 const notifications = ref<InboxNotification[]>([
   { id: '1', title: 'Order shipped', read: false, createdAt: new Date() },
   { id: '2', title: 'Payment received', body: 'Invoice #4821', read: true, createdAt: new Date(Date.now() - 86400000) },
@@ -60,8 +59,47 @@ const notifications = ref<InboxNotification[]>([
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+const notifications = ref([
+  { id: '1', title: 'New message', body: 'You have a new message', createdAt: new Date() },
+])
+</script>
+<template>
+  <MNotificationCenter
+    v-model="notifications"
+    @dismiss="id => (notifications.value = notifications.value.filter(n => n.id !== id))"
+  />
+</template>
+```
+
+
+### With dismiss-all action
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MNotificationCenter } from '@m3ui-vue/m3ui-vue'
+
+const notifications = ref([
+  { id: '1', title: 'Deploy finished', body: 'Prod deploy succeeded.', read: false, createdAt: new Date() },
+  { id: '2', title: 'Comment', body: 'Alice commented.', read: false, createdAt: new Date() },
+])
+function dismissAll() { notifications.value = [] }
+</script>
+<template>
+  <MNotificationCenter
+    v-model="notifications"
+    @dismiss="id => (notifications.value = notifications.value.filter(n => n.id !== id))"
+  />
+</template>
+```
+
+## Pitfalls
 - `MNotificationCenter` does not float; wrap it in `MMenu` (attached to a bell `MIconButton`) or use it as a full-width panel in a drawer.
 - For programmatic toasts, use `useToast()` — that composable does not interact with this component.
 - The relative time display (`"5 min ago"`, `"Yesterday"`) uses `Intl.RelativeTimeFormat` and refreshes automatically; it respects the app's locale set via `createM3UI({ locale })`.

@@ -1,20 +1,20 @@
 ---
 name: MQRScanner
-category: media
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
-ssr: no
+ssr: client-only
 peerDependencies: []
 nuxt: { autoImport: true, name: MQRScanner }
 related: [MCameraCapture, MTextField]
-keywords: [QR, barcode, scanner, scan, BarcodeDetector, camera, reader, skaner, kod QR, kod kreskowy, skanowanie, czytnik kodów, EAN, skanowanie towarów]
+keywords: [qr, barcode, scanner, scan, barcodedetector, camera, reader, skaner, kod qr, kod kreskowy, skanowanie, czytnik kodów, ean, skanowanie towarów]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -34,8 +34,7 @@ verified:
 - Hardware scanner (keyboard wedge): just focus `MTextField` and read the keystrokes — no camera component needed.
 - Photo capture without code reading: use `MCameraCapture`.
 
-## Props and API
-
+## Behavior
 **`modelValue`** (`string | null`): the last code read (v-model).
 
 **`formats`** (`string[]`, default `['qr_code']`): formats for `BarcodeDetector` to look for (e.g. `['qr_code', 'ean_13', 'code_128']`).
@@ -56,6 +55,8 @@ Exposed: `start()`, `stop()`.
 
 ## Examples
 
+### Example 1
+
 ```vue
 <script setup lang="ts">
 import { MQRScanner } from '@m3ui-vue/m3ui-vue'
@@ -74,8 +75,47 @@ function onDetect(result: { rawValue: string; format: string }) {
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+function onScan(value: string) {
+  console.log('QR code:', value)
+}
+</script>
+<template>
+  <MQRScanner @detect="onScan" />
+</template>
+```
+
+
+### Continuous scan with pause
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MQRScanner, MButton } from '@m3ui-vue/m3ui-vue'
+
+const scanning = ref(true)
+const lastCode = ref('')
+
+function onDetect(value: string) {
+  lastCode.value = value
+  scanning.value = false
+}
+</script>
+<template>
+  <MQRScanner v-model="scanning" @detect="onDetect" />
+  <div v-if="lastCode">
+    <p>Scanned: {{ lastCode }}</p>
+    <MButton @click="scanning = true">Scan again</MButton>
+  </div>
+</template>
+```
+
+## Pitfalls
 - `BarcodeDetector` is not available in Firefox or Safari desktop. Use jsQR or ZXing via the `detector` prop for cross-browser support.
 - Requires https or localhost. On plain http the camera cannot be accessed.
 - Not SSR-compatible: use `<ClientOnly>` in Nuxt.

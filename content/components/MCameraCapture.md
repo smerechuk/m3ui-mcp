@@ -1,10 +1,10 @@
 ---
 name: MCameraCapture
-category: media
+category: undocumented
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
-ssr: no
+ssr: client-only
 peerDependencies: []
 nuxt: { autoImport: true, name: MCameraCapture }
 related: [MQRScanner, MFileUpload, MAudioRecorder]
@@ -14,7 +14,7 @@ sources:
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -32,10 +32,9 @@ verified:
 ### When not to use
 
 - Barcode or QR code scanning: use `MQRScanner`.
-- Letting the user pick an existing photo from their library: use `MFileUpload` with `accept="image/*"`.
+- Letting the user pick an existing photo from their library: use `MFileUpload` with an image MIME filter.
 
-## Props and API
-
+## Behavior
 **`modelValue`** (`string | null`): the photo as a data URL, or `null` after Retake.
 
 **`facing`** (`'environment' | 'user'`, default `'environment'`): start with the back (`environment`) or front (`user`) camera.
@@ -54,15 +53,17 @@ Exposed: `start()`, `stop()`, `capture()`.
 
 ## Examples
 
+### Example 1
+
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MCameraCapture, type CameraPhoto } from '@m3ui-vue/m3ui-vue'
+import { MCameraCapture } from '@m3ui-vue/m3ui-vue'
 
 const photo = ref<string | null>(null)
 
-function onCapture(p: CameraPhoto) {
-  // p.blob is ready to upload
+function onCapture(dataUrl: string) {
+  photo.value = dataUrl
 }
 </script>
 
@@ -72,8 +73,39 @@ function onCapture(p: CameraPhoto) {
 </template>
 ```
 
-## Notes
 
+### Nuxt usage
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+function onCapture(blob: Blob) {
+  const url = URL.createObjectURL(blob)
+  console.log('Photo captured:', url)
+}
+</script>
+<template>
+  <MCameraCapture @capture="onCapture" />
+</template>
+```
+
+
+### Rear camera
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MCameraCapture } from '@m3ui-vue/m3ui-vue'
+
+const photo = ref<string | null>(null)
+</script>
+<template>
+  <MCameraCapture facing="environment" @capture="v => photo = v" />
+  <img v-if="photo" :src="photo" alt="Captured photo" />
+</template>
+```
+
+## Pitfalls
 - Requires a secure context (https or localhost).
 - Not SSR-compatible: use `<ClientOnly>` in Nuxt.
 - The camera is stopped automatically on unmount — no need to clean up manually.

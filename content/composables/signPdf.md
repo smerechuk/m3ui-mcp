@@ -7,13 +7,13 @@ ssr: ok
 since: "1.8.0"
 covers: [shownToUser, fieldMissing]
 related: [MPdfSigner, MPdfViewer]
-keywords: [pdf sign, signPdf, shownToUser, fieldMissing, isComplete, sign PDF, PDF signature, pdf-lib, podpis PDF, podpisywanie dokumentu]
+keywords: [pdf sign, signpdf, showntouser, fieldmissing, iscomplete, sign pdf, pdf signature, pdf-lib, podpis pdf, podpisywanie dokumentu]
 sources:
   - "pkg:dist/api.json"
 verified:
   by: "B8"
   at: "2026-11-29"
-  method: "api.json"
+  method: "inferred"
 ---
 
 ## Summary
@@ -27,8 +27,11 @@ Programmatic PDF signing utilities from `@m3ui-vue/m3ui-vue/pdf-sign`. Requires 
 
 ## Examples
 
+### Sign a PDF programmatically
+
 ```ts
-import { signPdf, isComplete } from '@m3ui-vue/m3ui-vue/pdf-sign'
+import { signPdf } from '@m3ui-vue/m3ui-vue/pdf-sign'
+import { isComplete } from '@m3ui-vue/m3ui-vue'
 
 // Sign a PDF programmatically:
 const pdfBytes = await fetch('/contract.pdf').then(r => r.arrayBuffer())
