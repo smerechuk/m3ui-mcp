@@ -1,5 +1,7 @@
 # m3ui-mcp
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/smerechuk-m3ui-mcp-ua2pzg?v=48b836a0855fe38035965ecdfcea49db)](https://m8ven.ai/mcp/smerechuk-m3ui-mcp-ua2pzg?s=readme)
+
 A local MCP server (stdio) with a complete, verified knowledge base for **`@m3ui-vue/m3ui-vue` (1.10.1)**, the optional **`@m3ui-vue/nuxt` (0.7.0)** module, and **Material Design 3** / **M3 Expressive** guidelines — designed for any **Vue 3** project (Vite, SPA, SSR, Astro) or **Nuxt 3/4**.
 
 Search supports both **English and Polish** — queries, synonyms, stemming and stop-words work in either language.
