@@ -151,6 +151,24 @@ suite (including `examples.test.ts` which typechecks every code block in content
 
 ---
 
+### 9b. Tool sweeps (does the MCP still agree with the real library?)
+
+```
+node --experimental-strip-types scripts/check-demos.ts
+node --experimental-strip-types scripts/check-demos.ts --target nuxt
+```
+
+This runs `check_template` over all 500+ upstream demo pages and example apps. Compare the findings with the previous run:
+- A new finding on a valid construct (a slot, prop or event that exists) is a **false positive of the tool**: fix `src/tools/check-template.ts`
+  (for runtime slot names such as `cell-<key>` or `item-<n>` add the component to `DYNAMIC_SLOTS`; `tests/server/dynamic-slots.test.ts` fails
+  when the new library version adds such a component).
+- A finding on code that the docs print as text (inside a string or `<pre>`), or on a typo in the upstream demo, is noise.
+- A new finding on something the library really changed means `data/` is stale: run `npm run build-index`.
+
+Then read the library `CHANGELOG.md` entries since the last audit and look for **behaviour changes that api.json cannot show** (render
+strategy, SSR/hydration, layout classes, default sizes, `shrink-0`/`w-max`-style CSS, removed fallbacks). Every such change belongs in
+the `SSR / Nuxt`, `Styling`, `Behavior` or `Pitfalls` section of the card, with a `(source: pkg:...)` line range.
+
 ### 10. Report
 
 After all fixes, produce a concise summary:

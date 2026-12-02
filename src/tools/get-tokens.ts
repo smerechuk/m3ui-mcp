@@ -3,7 +3,7 @@ import { code, commonShape, formatOf, jsonList, jsonResult, limitMarkdown, limit
 import { defineTool } from '../tool.ts'
 import type { TokenRecord } from '../types.ts'
 
-const TOKEN_GROUPS = ['color', 'typescale', 'radius', 'elevation', 'easing', 'duration', 'palettes', 'utilities'] as const
+const TOKEN_GROUPS = ['color', 'typescale', 'radius', 'elevation', 'easing', 'duration', 'spacing', 'palettes', 'utilities'] as const
 
 function tokenValue(t: TokenRecord): { light: string; dark: string } {
   const v = t.value
@@ -36,7 +36,7 @@ export default defineTool({
   name: 'get_tokens',
   title: 'Get M3UI theme tokens',
   description:
-    'Material 3 design tokens shipped by M3UI as CSS variables and Tailwind utilities: color roles (bg-surface-container, text-on-surface-variant…), typescale (text-title-medium…), radius (rounded-*), elevation (shadow-elevation-*), easing, duration, palettes (data-palette) and utilities. Without `group` returns an overview; with `group` the full table with Tailwind classes and M3 meaning. To pick a token for a purpose use find_token.',
+    'Material 3 design tokens shipped by M3UI as CSS variables and Tailwind utilities: color roles (bg-surface-container, text-on-surface-variant…), typescale (text-title-medium…), radius (rounded-*), elevation (shadow-elevation-*), easing, duration, spacing (p-space-200, gap-space-100: the 8dp scale since 1.10.0), palettes (data-palette) and utilities. Without `group` returns an overview; with `group` the full table with Tailwind classes and M3 meaning. To pick a token for a purpose use find_token.',
   shape: {
     group: z.enum(TOKEN_GROUPS).optional().describe('Token group.'),
     offset: z.number().int().min(0).optional().describe('Token offset for paging long JSON results.'),

@@ -42,7 +42,7 @@ export const EXPECTED_IDS: Record<string, string[]> = {
 export const VERIFIED_METHODS = ['source-read', 'test-read', 'demo-read', 'm3-docs', 'git-history', 'inferred']
 export const SSR_VALUES = ['ok', 'client-only', 'caveats']
 export const MECHANISM_KINDS = ['token', 'prop', 'component', 'composable', 'directive', 'class', 'css-var', 'option']
-export const TOKEN_GROUPS = ['color', 'typescale', 'radius', 'elevation', 'easing', 'duration']
+export const TOKEN_GROUPS = ['color', 'typescale', 'radius', 'elevation', 'easing', 'duration', 'spacing']
 export const DEVICES = ['phone', 'tablet', 'desktop']
 export const RELEVANCE = ['high', 'medium', 'low']
 

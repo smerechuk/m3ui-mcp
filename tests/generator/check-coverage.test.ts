@@ -126,16 +126,18 @@ describe.skipIf(!hasCache)('check-coverage: komponent', () => {
     expect(unknown.issues.some((i) => i.code === 'batch')).toBe(true)
   })
 
-  it('pusta treść: pokrycie 0/235, błąd dla każdego brakującego komponentu', () => {
+  it('pusta treść: pokrycie 0/240, błąd dla każdego brakującego komponentu', () => {
     const r = run(writeContent({}))
-    expect(r.coverage.components.total).toBe(235)
+    expect(r.coverage.components.total).toBe(240)
     expect(r.coverage.components.done).toBe(0)
     expect(r.ok).toBe(false)
-    expect(r.issues.filter((i) => i.code === 'coverage' && i.file?.startsWith('content/components/')).length).toBe(235)
+    expect(r.issues.filter((i) => i.code === 'coverage' && i.file?.startsWith('content/components/')).length).toBe(240)
   })
 })
 
-describe.skipIf(!hasCache)('check-coverage: Material Web (spec)', () => {
+// Needs the Material Web clone (.cache/material-web), which fetch-sources does not create by default.
+const hasMaterialWeb = fs.existsSync(path.join(paths.cache, 'material-web'))
+describe.skipIf(!hasCache || !hasMaterialWeb)('check-coverage: Material Web (spec)', () => {
   const spec = ({ id = 'material-web-demo', m3ui = '[MButton]', md = '[md-filled-button]', sources = ['material-web@875a8b6:README.md:1-3,5-6'], body = '## Summary\n\nDemo. (source: material-web@875a8b6:README.md:1)\n' } = {}) => [
     '---', `id: ${id}`, 'kind: spec', 'group: material-web', 'title: "Demo"', 'titlePl: "Demo"', 'summary: "Demo spec."', `mdElements: ${md}`, 'mdStatus: stable', `m3ui: ${m3ui}`,
     'keywords: [demo, spec, a, b]', `sources: [${sources.map((s) => `"${s}"`).join(', ')}]`, VERIFIED, '---', '', body,

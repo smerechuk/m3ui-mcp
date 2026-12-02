@@ -50,6 +50,7 @@ function tailwindClassExists(ctx: CoverageContext, cls: string): boolean {
   if ((m = cls.match(/^shadow-([a-z0-9-]+)$/)) && ctx.tokenNames.get('elevation')?.has(m[1]!)) return true
   if ((m = cls.match(/^ease-([a-z-]+)$/)) && ctx.tokenNames.get('easing')?.has(m[1]!)) return true
   if ((m = cls.match(/^(?:duration|delay)-\(--duration-([a-z0-9-]+)\)$/)) && ctx.tokenNames.get('duration')?.has(m[1]!)) return true
+  if ((m = cls.match(/^-?[a-z]+(?:-[xy])?-(space-\d+)$/)) && ctx.tokenNames.get('spacing')?.has(m[1]!)) return true
   if (/^font-(sans|mono)$/.test(cls)) return true
   if (/^rounded(?:-(?:[trbl]|[se]|tl|tr|bl|br|ss|se|es|ee))?-(?:full|none)$/.test(cls)) return true
   return false

@@ -201,7 +201,15 @@ describe('ochrona katalogu dema', () => {
     fs.mkdirSync(path.join(docs, 'src/pages'), { recursive: true })
     const outside = path.join(cache, 'outside.txt')
     fs.writeFileSync(outside, 'secret')
-    if (kind === 'symlink') fs.symlinkSync(outside, path.join(docs, 'src/pages/outside.vue'))
+    if (kind === 'symlink') {
+      try {
+        fs.symlinkSync(outside, path.join(docs, 'src/pages/outside.vue'))
+      } catch (error) {
+        // Windows without Developer Mode or admin rights cannot create symlinks (EPERM): nothing to test there.
+        if ((error as NodeJS.ErrnoException).code === 'EPERM') return
+        throw error
+      }
+    }
     const result = call(getDemoSource, { component: 'MButton' }, createContext({ dataDir: dir, cacheDir: cache }))
     expect(result.isError).toBe(true)
     expect(result.text).not.toContain('secret')

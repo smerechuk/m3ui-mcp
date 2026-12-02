@@ -439,11 +439,13 @@ declare module 'vue-router' {
 }
 `
 
+// The bin argument is the JavaScript entry of vue-tsc / tsc, run with the current Node: node_modules/.bin/* is a shell script
+// or a .cmd shim on Windows and cannot be spawned directly.
 function runChecker(bin: string, cfgPath: string, tmpDir: string, metaByRel: Map<string, any>): any[] {
   let rawOut = ''
   let ok = true
   try {
-    rawOut = execFileSync(bin, ['-p', cfgPath], { encoding: 'utf8', stdio: 'pipe', maxBuffer: 16 * 1024 * 1024 })
+    rawOut = execFileSync(process.execPath, [bin, '-p', cfgPath], { encoding: 'utf8', stdio: 'pipe', maxBuffer: 16 * 1024 * 1024 })
   } catch (err: any) {
     ok = false
     rawOut = `${err.stdout ?? ''}\n${err.stderr ?? ''}`
@@ -623,22 +625,22 @@ export function typecheckExamples(blocks: any[], {
   const cfgs = [
     {
       name: 'tsconfig.vue.json',
-      bin: path.join(TOOL_ROOT, 'node_modules', '.bin', 'vue-tsc'),
+      bin: path.join(TOOL_ROOT, 'node_modules', 'vue-tsc', 'bin', 'vue-tsc.js'),
       data: { compilerOptions: baseCompilerOpts, include: ['vue/**/*.vue', 'peers.d.ts'] },
     },
     {
       name: 'tsconfig.nuxt.json',
-      bin: path.join(TOOL_ROOT, 'node_modules', '.bin', 'vue-tsc'),
+      bin: path.join(TOOL_ROOT, 'node_modules', 'vue-tsc', 'bin', 'vue-tsc.js'),
       data: { compilerOptions: baseCompilerOpts, include: ['nuxt/**/*.vue', 'nuxt/env.d.ts', 'peers.d.ts'] },
     },
     {
       name: 'tsconfig.ts-plain.json',
-      bin: path.join(TOOL_ROOT, 'node_modules', '.bin', 'tsc'),
+      bin: path.join(TOOL_ROOT, 'node_modules', 'typescript', 'bin', 'tsc'),
       data: { compilerOptions: baseCompilerOpts, include: ['ts-plain/**/*.ts', 'peers.d.ts', 'app-stub.d.ts'] },
     },
     {
       name: 'tsconfig.ts-nuxt.json',
-      bin: path.join(TOOL_ROOT, 'node_modules', '.bin', 'tsc'),
+      bin: path.join(TOOL_ROOT, 'node_modules', 'typescript', 'bin', 'tsc'),
       data: { compilerOptions: baseCompilerOpts, include: ['ts-nuxt/**/*.ts', 'nuxt/env.d.ts', 'peers.d.ts', 'app-stub.d.ts'] },
     },
   ]
