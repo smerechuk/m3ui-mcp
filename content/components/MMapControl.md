@@ -12,25 +12,25 @@ related: [MMap, MMapLayers, MMapBaseLayers, MMapFilter, MMapMeasure, MMapHover, 
 keywords: [map control, corner control, maplibre control, toolbar, expandable panel, control group, kontrolka mapy, przycisk na mapie, panel na mapie, narożnik]
 sources:
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:46-57"
+  - "nuxt:dist/module.mjs:50-61"
   - "pkg:src/components/MMapControl.vue:1-175"
   - "pkg:src/components/MMap.vue:218-273"
   - "pkg:src/components/MMap.vue:424-475"
   - "pkg:src/composables/useMap.ts:98-121"
   - "pkg:src/__tests__/MMap.test.ts:309-404"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:424"
-  - "lib@9a05736:CHANGELOG.md:450-452"
-  - "docs@51b7fdc:src/pages/components/map/MMapControl.vue"
+  - "lib@5999b7c:CHANGELOG.md:562"
+  - "lib@5999b7c:CHANGELOG.md:588-590"
+  - "docs@b784151:src/pages/components/map/MMapControl.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
 ## Summary
 
-`MMapControl` registers a custom MapLibre `IControl` inside one of an `MMap`'s corners (`top-left`, `top-right`, `bottom-left`, `bottom-right`), styled either as a MapLibre-matching M3 control group or as an unstyled container, and optionally expands in place into a `#panel` slot with an M3 spring size transition (source: pkg:src/components/MMapControl.vue:2-13; pkg:src/components/MMapControl.vue:128-174; lib@9a05736:CHANGELOG.md:424).
+`MMapControl` registers a custom MapLibre `IControl` inside one of an `MMap`'s corners (`top-left`, `top-right`, `bottom-left`, `bottom-right`), styled either as a MapLibre-matching M3 control group or as an unstyled container, and optionally expands in place into a `#panel` slot with an M3 spring size transition (source: pkg:src/components/MMapControl.vue:2-13; pkg:src/components/MMapControl.vue:128-174; lib@5999b7c:CHANGELOG.md:562).
 
 ## Usage
 
@@ -75,7 +75,7 @@ verified:
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: calling `useMap()` outside `<MMap>` throws, whereas inside `<MMap>` its default slot is gated on a v-if over the map instance so `MMapControl` does not mount on the server (source: pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100; pkg:src/__tests__/MMap.test.ts:436-438).
-- Nuxt auto-imports `<MMapControl>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:46-57).
+- Nuxt auto-imports `<MMapControl>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:50-61).
 
 ## Examples
 
@@ -223,8 +223,13 @@ const open = ref(false)
 
 - **`#panel` requires a trigger calling `toggle`**: if you supply `#panel`, provide a button in `#default` that invokes `{ toggle }` (or bind `v-model:expanded`); otherwise the panel can never open (source: pkg:src/components/MMapControl.vue:47-54; pkg:src/components/MMapControl.vue:169-172).
 - **Group button sizing inside `#default`**: when `group` is `true`, `MMap` forces all `<button>` elements inside `.maplibregl-ctrl-group` to 40x40px and applies border dividers; set `group` to false for wider chips, FABs, or cards (source: pkg:src/components/MMap.vue:452-459; pkg:src/components/MMapControl.vue:4-5).
+- **The `#default` content is replaced while the panel is open**: the template shows the panel when `showPanel` is true and otherwise the default slot, so the trigger button disappears when `expanded` becomes true. Put a close button (`close` from the panel scope) or rely on Escape / outside press; `expanded` without a `#panel` slot has no effect (`showPanel` needs both) (source: pkg:src/components/MMapControl.vue:47; pkg:src/components/MMapControl.vue:169-172).
+- **Teleported content counts as "outside"**: the outside-press listener is a capture `pointerdown` on `document` that closes the panel unless the target is inside `el`. A dropdown, menu, date picker or tooltip from a library component inside the panel that teleports to `<body>` (for example an `MSelect` menu) is outside `el`, so choosing an option can close the panel first. Keep such pickers non-teleported or keep `expanded` controlled and ignore the close for them (source: pkg:src/components/MMapControl.vue:56-58; pkg:src/components/MMapControl.vue:145).
+- **`class`/`style` go on the control element, not on the placeholder**: attrs are bound to `div.maplibregl-ctrl.m3-map-control`, which MapLibre moves into the corner; the Vue-rendered `div.hidden` stays where the component sits. Width comes from content, so use `class="w-72"` (or `p-3`) on `<MMapControl>` to size an expanded panel (source: pkg:src/components/MMapControl.vue:21-22; pkg:src/components/MMapControl.vue:161-168).
+- **Size animation sets inline `width`/`height` and `overflow: hidden` while it runs**: a `class="w-72"` is measured, then the spring writes pixel sizes for about the length of the spring and clears them, so do not toggle width classes mid-animation; with `animate: false` or reduced motion it snaps (source: pkg:src/components/MMapControl.vue:81-110).
+- **Client-only**: it mounts only after the map's `load` because `MMap` renders its slot only once the map exists, so the server renders nothing for it and there is nothing to hydrate (source: pkg:src/components/MMap.vue:396).
 - **Must sit inside `<MMap>`**: rendering `MMapControl` outside `<MMap>` throws an error from `useMap()` (source: pkg:src/components/MMapControl.vue:42; pkg:src/composables/useMap.ts:100).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/map/MMapControl.vue and https://m3ui.dev/components/map/mmapcontrol
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/map/MMapControl.vue and https://m3ui.dev/components/map/mmapcontrol

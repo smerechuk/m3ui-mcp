@@ -14,8 +14,8 @@ sources:
   - "pkg:src/components/MGrid.vue:14-20"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "docs@51b7fdc:src/pages/components/layout/MMasonry.vue"
-  - "docs@51b7fdc:src/examples/feed/views/ExploreView.vue:74-98"
+  - "docs@b784151:src/pages/components/layout/MMasonry.vue"
+  - "docs@b784151:src/examples/feed/views/ExploreView.vue:74-98"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 
@@ -27,7 +27,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Photo walls, product or note cards with differing heights where standard CSS Grid rows would leave large blank vertical gaps (inferred from source: pkg:src/components/MMasonry.vue:2-6; docs@51b7fdc:src/examples/feed/views/ExploreView.vue:74-98).
+- Photo walls, product or note cards with differing heights where standard CSS Grid rows would leave large blank vertical gaps (inferred from source: pkg:src/components/MMasonry.vue:2-6; docs@b784151:src/examples/feed/views/ExploreView.vue:74-98).
 - Feeds combined with `MInfiniteScroll`, because watching the default slot automatically lays out newly appended items (source: pkg:src/components/MMasonry.vue:91).
 
 ### When not to use
@@ -173,5 +173,5 @@ function addNote() {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MMasonry.vue and https://m3ui.dev/components/layout/mmasonry
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MMasonry.vue and https://m3ui.dev/components/layout/mmasonry
 - Used by example apps: `feed` (`ExploreView.vue`, `ProfileView.vue`) (https://m3ui.dev/examples).

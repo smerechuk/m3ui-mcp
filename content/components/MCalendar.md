@@ -13,17 +13,17 @@ sources:
   - "pkg:src/components/MCalendar.vue:1-200"
   - "pkg:src/composables/useLocale.ts:19-20"
   - "pkg:src/composables/useLocale.ts:84-85"
-  - "pkg:src/composables/useLocale.ts:638-639"
-  - "pkg:src/composables/useLocale.ts:688-689"
+  - "pkg:src/composables/useLocale.ts:664-665"
+  - "pkg:src/composables/useLocale.ts:714-715"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:52-56"
-  - "lib@9a05736:CHANGELOG.md:755"
-  - "docs@51b7fdc:src/pages/components/advanced/MCalendar.vue"
+  - "nuxt:dist/module.mjs:56-60"
+  - "lib@5999b7c:CHANGELOG.md:893"
+  - "docs@b784151:src/pages/components/advanced/MCalendar.vue"
 verified:
-  by: "B5"
-  at: "2026-11-28"
-  method: "source-read"
+  by: "R2"
+  at: "2026-12-02"
+  method: source-read
 ---
 
 ## Summary
@@ -58,7 +58,7 @@ verified:
 - Month navigation (previous month, next month, go to today) mutates internal view state initialized to `new Date()`; the active month is not controlled by a prop or emitted on change (inferred from source: pkg:src/components/MCalendar.vue:51; pkg:src/components/MCalendar.vue:108-110).
 - Events are indexed strictly by exact string match on `event.date` (`YYYY-MM-DD`); multi-day ranges and time portions are not parsed (source: pkg:src/components/MCalendar.vue:62-65; pkg:src/components/MCalendar.vue:84-88).
 - Clicking a day cell emits `dateClick` with its `YYYY-MM-DD` string; clicking an event pill calls `@click.stop` and emits `eventClick` with the `CalendarEvent` object without bubbling to `dateClick` (source: pkg:src/components/MCalendar.vue:161; pkg:src/components/MCalendar.vue:185).
-- `locale` overrides `useLocale().lang` for `Intl.DateTimeFormat`; `todayLabel`, `prevMonthLabel`, and `nextMonthLabel` override `today`, `previousMonth`, and `nextMonth` locale strings, while the overflow indicator uses `more` from `useLocale()` (source: pkg:src/components/MCalendar.vue:39-44; pkg:src/components/MCalendar.vue:126-135; pkg:src/components/MCalendar.vue:194; lib@9a05736:CHANGELOG.md:755).
+- `locale` overrides `useLocale().lang` for `Intl.DateTimeFormat`; `todayLabel`, `prevMonthLabel`, and `nextMonthLabel` override `today`, `previousMonth`, and `nextMonth` locale strings, while the overflow indicator uses `more` from `useLocale()` (source: pkg:src/components/MCalendar.vue:39-44; pkg:src/components/MCalendar.vue:126-135; pkg:src/components/MCalendar.vue:194; lib@5999b7c:CHANGELOG.md:893).
 
 ## Styling
 
@@ -69,12 +69,12 @@ verified:
 
 - Previous and next month `MIconButton` controls receive `aria-label` via `prevMonthLabel ?? locale.previousMonth` and `nextMonthLabel ?? locale.nextMonth`; the "Today" control and each event pill are native `<button type="button">` elements (source: pkg:src/components/MCalendar.vue:126-136; pkg:src/components/MCalendar.vue:179-189).
 - Day cells themselves are clickable `<div>` elements without `role="button"`, `tabindex`, or keyboard arrow navigation, so creating events via `dateClick` is pointer-only while event pills remain keyboard-focusable buttons (inferred from source: pkg:src/components/MCalendar.vue:152-162; pkg:src/components/MCalendar.vue:179-186).
-- Uses locale keys `previousMonth`, `nextMonth`, `today`, and `more` (source: pkg:src/composables/useLocale.ts:19-20; pkg:src/composables/useLocale.ts:84-85; pkg:src/composables/useLocale.ts:638-639; pkg:src/composables/useLocale.ts:688-689).
+- Uses locale keys `previousMonth`, `nextMonth`, `today`, and `more` (source: pkg:src/composables/useLocale.ts:19-20; pkg:src/composables/useLocale.ts:84-85; pkg:src/composables/useLocale.ts:664-665; pkg:src/composables/useLocale.ts:714-715).
 
 ## SSR / Nuxt
 
 - Renders without a DOM on the server (verified in `ssr.test.ts`); `new Date()` is evaluated at setup for the initial month and today highlight, so server and client time zones near midnight can differ on the first render (source: pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/components/MCalendar.vue:51; pkg:src/components/MCalendar.vue:67).
-- Auto-imported in Nuxt as `<MCalendar>` (source: nuxt:dist/module.mjs:52-56).
+- Auto-imported in Nuxt as `<MCalendar>` (source: nuxt:dist/module.mjs:56-60).
 
 ## Examples
 
@@ -179,8 +179,12 @@ function addNote(date: string) {
 - No two-way binding or initial month prop exists: the calendar always opens on the current month (`new Date()`), and changing months is purely internal (inferred from source: pkg:src/components/MCalendar.vue:51; pkg:dist/api.json).
 - Each day renders at most 2 event pills; a 3rd+ event is collapsed into `+<n> more` with no built-in popover or expand handler—handle `dateClick` to show a day's full list in a dialog or side sheet (source: pkg:src/components/MCalendar.vue:180-195).
 - Weekdays are fixed to Monday-first (`(first.getDay() + 6) % 7` and `2024-01-01`..`2024-01-07`) with no `weekStartsOn` prop (source: pkg:src/components/MCalendar.vue:53-56; pkg:src/components/MCalendar.vue:80).
+- **Hydration/staleness**: `viewDate` (`new Date()`), `todayIso` and the month label are computed in setup, so a server in another time zone than the browser can render a different month or "today" cell and cause a hydration mismatch around month/day boundaries; `todayIso` is a plain constant, so the today highlight does not move at midnight on a long-lived page. Wrap in `<ClientOnly>` if your server TZ differs from your users (source: pkg:src/components/MCalendar.vue:51; pkg:src/components/MCalendar.vue:62-67).
+- **Event `date` must be an exact `YYYY-MM-DD` string**: events are bucketed by string equality with the generated cell key, so ISO timestamps (`2026-03-04T10:00`) or other formats never match and silently do not render (source: pkg:src/components/MCalendar.vue:16-23; pkg:src/components/MCalendar.vue:84-88).
+- **Always 6 rows**: the grid always renders 42 cells (leading/trailing days of neighbouring months are filled and clickable), each `min-h-[80px]`, so the component is at least ~480px tall plus header; there is no height prop and the root is `flex flex-col overflow-hidden` with no scroll (source: pkg:src/components/MCalendar.vue:100-105; pkg:src/components/MCalendar.vue:134; pkg:src/components/MCalendar.vue:155).
+- **Day cells are not keyboard-operable**: each cell is a clickable `<div>` (no `role`, no `tabindex`) emitting `dateClick`; only the event pills and header buttons are real `<button>`s. Pills use `@click.stop`, so an `eventClick` never also fires `dateClick` (source: pkg:src/components/MCalendar.vue:150-165; pkg:src/components/MCalendar.vue:171-178).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/advanced/MCalendar.vue and https://m3ui.dev/components/advanced/mcalendar
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MCalendar.vue and https://m3ui.dev/components/advanced/mcalendar
 - Used by example app: `desktop` (https://m3ui.dev/examples).

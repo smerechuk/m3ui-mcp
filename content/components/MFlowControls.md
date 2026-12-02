@@ -16,11 +16,11 @@ sources:
   - "pkg:src/components/MFlow.vue:258"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:257"
-  - "docs@51b7fdc:src/pages/components/flow/MFlowControls.vue"
+  - "lib@5999b7c:CHANGELOG.md:395"
+  - "docs@b784151:src/pages/components/flow/MFlowControls.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -65,7 +65,7 @@ verified:
 ## SSR / Nuxt
 
 - Renders cleanly on SSR when placed inside `<MFlow>`, emitting standard `<div role="toolbar">` and `<button>` markup without accessing `window` or `document` (source: pkg:src/components/MFlowControls.vue:47-75).
-- Auto-imported in Nuxt as `<MFlowControls>` from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:52-57).
+- Auto-imported in Nuxt as `<MFlowControls>` from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -148,9 +148,14 @@ const edges = ref([
 
 - `MFlowControls` throws `useFlow() must be called inside <MFlow>` if rendered outside `MFlow` (source: pkg:src/composables/useFlow.ts:283-286).
 - `history` defaults to `false`, so undo/redo buttons are hidden unless `:history="true"` or `history` is passed (source: pkg:src/components/MFlowControls.vue:30).
+- **Two different `history` props**: `MFlow`'s own `history` defaults to `true` (records changes, Ctrl+Z works) while `MFlowControls`'s `history` defaults to `false` (shows the buttons). Setting `MFlow :history="false"` leaves the shown undo/redo buttons permanently disabled because `canUndo`/`canRedo` never become true (source: pkg:src/components/MFlow.vue:150-152; pkg:src/components/MFlow.vue:212; pkg:src/components/MFlow.vue:408; pkg:src/components/MFlowControls.vue:60-61).
+- **The lock button also disables connecting and hides handles**: `flow.locked` makes `MFlow`'s effective `nodesConnectable` false and `draggable` false, and the delete button disappears while locked. With `:lock="false"` the user has no way to lock a canvas that you did not start `locked` (source: pkg:src/components/MFlow.vue:325; pkg:src/components/_MFlowNodeShell.vue:58; pkg:src/components/MFlowControls.vue:44; pkg:src/components/MFlowControls.vue:67-72).
+- **Fixed layout**: the bar is `absolute z-20 m-4 flex gap-1 rounded-full p-1`, with no `w-*`/`shrink-*`; it sizes to its buttons and `class` on it falls through to that root. The `top-center`, `bottom-center`, `center-*` positions use a `-translate-*` utility, so a `translate` class of yours replaces the centring. It overlays the canvas, so two panels in one corner overlap (`MFlowControls` defaults to `bottom-left`, `MFlowMinimap` to `bottom-right`; give them different corners if you move one) (source: pkg:src/components/MFlowControls.vue:48-50; pkg:src/composables/_flowPanel.ts:4-13).
+- **Mount point**: it has to be in `MFlow`'s default slot, rendered over the canvas; `MFlow`'s root is `position: relative; overflow: hidden`, so the bar is clipped to the canvas box (source: pkg:src/components/MFlow.vue:2355; pkg:src/components/MFlow.vue:2363-2365).
+- **`ref` on `<MFlow>` exposes `layout`, not the controls**: the typical example's `flowRef.layout('layered')` calls `MFlow`'s exposed `layout(fn?, options?)` (source: pkg:src/components/MFlow.vue:2204).
 - Custom buttons in the default slot are not automatically disabled when `MFlow` is `locked`; check `flow.locked.value` or your own state if they mutate the graph (inferred from source: pkg:src/components/MFlowControls.vue:67-73).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/flow/MFlowControls.vue; site: https://m3ui.dev/components/flow/mflowcontrols.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/flow/MFlowControls.vue; site: https://m3ui.dev/components/flow/mflowcontrols.
 - Example apps that use it: `automations`, `circuits`, `maxflow`, `org` (https://m3ui.dev/examples).

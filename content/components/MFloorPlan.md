@@ -23,14 +23,14 @@ sources:
   - "pkg:src/composables/useFloorPlan.ts:1-77"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:134-145"
-  - "lib@9a05736:CHANGELOG.md:154-178"
-  - "lib@9a05736:CHANGELOG.md:276"
-  - "docs@51b7fdc:src/pages/components/floorplan/MFloorPlan.vue"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:272-283"
+  - "lib@5999b7c:CHANGELOG.md:292-316"
+  - "lib@5999b7c:CHANGELOG.md:414"
+  - "docs@b784151:src/pages/components/floorplan/MFloorPlan.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -42,7 +42,7 @@ verified:
 
 ### When to use
 
-- Interactive restaurant/bar floor plans or spatial layout editors (such as warehouse zones, staging bays, packing stations, and walls/doors) where coordinates scale uniformly across phones and desktop monitors (source: pkg:src/components/MFloorPlan.vue:103-104; docs@51b7fdc:src/pages/components/floorplan/MFloorPlan.vue).
+- Interactive restaurant/bar floor plans or spatial layout editors (such as warehouse zones, staging bays, packing stations, and walls/doors) where coordinates scale uniformly across phones and desktop monitors (source: pkg:src/components/MFloorPlan.vue:103-104; docs@b784151:src/pages/components/floorplan/MFloorPlan.vue).
 - Combined editor + live view workflows paired with `MFloorPlanToolbar` and `MFloorPlanInspector` (inside `#overlay` or via template ref) (source: pkg:src/components/MFloorPlan.vue:1676-1701).
 
 ### When not to use
@@ -69,6 +69,8 @@ verified:
 
 - `.m3-floor-plan` sets `width: 100%`, `overflow: hidden`, `border-radius`, and `background-color: var(--color-surface-container-low)` in `@layer base`, plus themeable CSS custom properties `--m3-floor-wall`, `--m3-floor-wall-picked`, `--m3-floor-window`, `--m3-floor-chair`, `--m3-floor-merge`, and `--m3-floor-merge-label` (source: pkg:src/components/MFloorPlan.vue:2226-2242).
 - Doors and windows with no custom `color` inherit `.m3-floor-view`'s `background-color` so they visually cut through the walls underneath them (source: pkg:src/components/MFloorPlan.vue:980-981; pkg:src/components/MFloorPlan.vue:2280-2283).
+- **Sizing contract**: the root is `m3-floor-plan` with an inline `aspect-ratio` of `width / height` (the logical plan size props) and `width: 100%`, so its height follows the parent width; do not add a height class (it fights the aspect ratio) and size the plan through a width on the parent or the component. The scale is `clientWidth / width`, re-measured by a `ResizeObserver` on mount and on resize (source: pkg:src/components/MFloorPlan.vue:363-375; pkg:src/components/MFloorPlan.vue:1867-1870; pkg:src/components/MFloorPlan.vue:2226-2232).
+- **Scroll and touch behaviour**: with `zoomable`, Ctrl/Meta + wheel (and trackpad pinch) zooms, and a plain wheel pans only while zoomed in (`zoomed > 1`), so the page still scrolls over an unzoomed plan. `touch-action` is `none` while editing with a non-select tool or while zoomed, otherwise `pan-x pan-y` (source: pkg:src/components/MFloorPlan.vue:415-427; pkg:src/components/MFloorPlan.vue:508).
 
 ## Accessibility
 
@@ -78,7 +80,7 @@ verified:
 ## SSR / Nuxt
 
 - Renders on SSR without a DOM (verified by the library SSR test suite); `base` scale starts at `1` on the server and adjusts to container width via `ResizeObserver` on mount (source: pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/components/MFloorPlan.vue:342; pkg:src/components/MFloorPlan.vue:363-375).
-- Auto-imported in Nuxt as `<MFloorPlan>` from `@m3ui-vue/m3ui-vue` with no external peer dependencies (source: nuxt:dist/module.mjs:52-57).
+- Auto-imported in Nuxt as `<MFloorPlan>` from `@m3ui-vue/m3ui-vue` with no external peer dependencies (source: nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -203,8 +205,9 @@ function moveShipment(from: { id: string | number; label: string; badge?: string
 - `toPNG()` fails with a tainted-canvas error if `backgroundImage` points to a cross-origin URL without CORS headers (source: pkg:src/components/MFloorPlan.vue:1794-1806).
 - `toSVG()` omits Material Symbol icons inside tables and decor because icon fonts cannot be embedded in a standalone SVG string (source: pkg:src/components/MFloorPlan.vue:1717-1719).
 - Using `editable` together with `selectable="multiple"` changes clicks to toggle table selection and makes drags move only the pressed table (ignoring `dragMerged`) so tables can be brought together for merging (source: pkg:src/components/MFloorPlan.vue:720-723; pkg:src/components/MFloorPlan.vue:922-927).
+- **First paint uses scale 1**: until `onMounted` measures the container, the plan is laid out at its logical `width x height` pixels (scaled by the aspect-ratio box), then rescaled; no hydration mismatch, but a one-frame size change. Window-level pointer/keyboard listeners are attached only while a drag or draw gesture runs (source: pkg:src/components/MFloorPlan.vue:363-375; pkg:src/components/MFloorPlan.vue:442-444).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/floorplan/MFloorPlan.vue; site: https://m3ui.dev/components/floorplan/mfloorplan.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/floorplan/MFloorPlan.vue; site: https://m3ui.dev/components/floorplan/mfloorplan.
 - Example apps that use it: `floor` (https://m3ui.dev/examples).

@@ -75,23 +75,23 @@ sources:
   - "https://m3.material.io/styles/color/system/how-the-system-works"
   - "https://m3.material.io/styles/color/system/overview"
   - "https://m3.material.io/foundations/designing/color-contrast"
-  - "pkg:src/styles/theme.css:225-232"
-  - "pkg:src/styles/theme.css:285-300"
+  - "pkg:src/styles/theme.css:265-272"
+  - "pkg:src/styles/theme.css:325-350"
   - "pkg:src/composables/useTheme.ts:9-75"
   - "pkg:src/composables/useColorPalette.ts:105-136"
   - "pkg:src/composables/useColorPalette.ts:296-316"
   - "pkg:src/composables/themeInitScript.ts:4-54"
   - "pkg:src/composables/_themeTransition.ts:1-48"
-  - "pkg:src/plugin.ts:50-67"
+  - "pkg:src/plugin.ts:51-68"
   - "pkg:src/__tests__/contrast.test.ts"
   - "pkg:src/__tests__/themeInitScript.test.ts"
   - "pkg:package.json:85-86"
-  - "nuxt:dist/module.d.mts:40-59"
-  - "nuxt:dist/module.mjs:66"
+  - "nuxt:dist/module.d.mts:41-60"
+  - "nuxt:dist/module.mjs:71"
   - "pkg:src/styles/palettes-contrast.css"
 verified:
-  by: "A3"
-  at: "2026-11-26"
+  by: "R2"
+  at: "2026-12-02"
   method: test-read
 ---
 
@@ -100,7 +100,7 @@ verified:
 Colour roles come in light and dark, and independently in three contrast levels: standard, medium (minimum 3:1) and
 high (7:1); high contrast applies to content in a card, not to the card container (source:
 https://m3.material.io/styles/color/system/how-the-system-works). In M3UI dark mode is the `dark` class on `<html>`
-(source: pkg:src/composables/useTheme.ts:23-30; pkg:src/styles/theme.css:229) and contrast is `data-contrast` on `<html>`
+(source: pkg:src/composables/useTheme.ts:23-30; pkg:src/styles/theme.css:269) and contrast is `data-contrast` on `<html>`
 (source: pkg:src/composables/useColorPalette.ts:133-137). The theme switch animates the colour tokens for 250ms, or just
 applies at once under reduced motion (source: pkg:src/composables/_themeTransition.ts:40-46).
 
@@ -108,8 +108,8 @@ applies at once under reduced motion (source: pkg:src/composables/_themeTransiti
 
 ### both-schemes-from-roles
 
-Roles are `@theme` variables; `.dark` and palette files redefine them (source: pkg:src/styles/theme.css:225-232).
-`color-scheme` is set to light or dark so native controls follow (source: pkg:src/styles/theme.css:289-296).
+Roles are `@theme` variables; `.dark` and palette files redefine them (source: pkg:src/styles/theme.css:265-272).
+`color-scheme` is set to light or dark so native controls follow (source: pkg:src/styles/theme.css:329-346).
 
 ### follow-system-by-default
 
@@ -123,16 +123,16 @@ Medium and high use values from `palettes-contrast.css`, generated per palette; 
 (source: pkg:src/styles/palettes-contrast.css:1-6). Seed palettes use contrast amounts 0, 0.5, 1 (source:
 pkg:src/composables/useColorPalette.ts:126-136). The Nuxt module only adds the base stylesheet (`@m3ui-vue/m3ui-vue/styles`),
 so for medium/high you add `@m3ui-vue/m3ui-vue/palettes-contrast` (and `palettes` for named palettes) to your CSS
-(source: nuxt:dist/module.mjs:66; pkg:package.json:85-86).
+(source: nuxt:dist/module.mjs:71; pkg:package.json:85-86).
 
 ### no-flash-on-load
 
 The script is plain ES5 and tolerates blocked storage (source: pkg:src/composables/themeInitScript.ts:36-56; tests in
-pkg:src/__tests__/themeInitScript.test.ts). The Nuxt module inlines it by default (source: nuxt:dist/module.d.mts:55-59).
+pkg:src/__tests__/themeInitScript.test.ts). The Nuxt module inlines it by default (source: nuxt:dist/module.d.mts:56-60).
 
 ### browser-chrome-matches
 
-`themeColor` is opt-in and follows the active palette and dark mode (source: pkg:src/plugin.ts:58-67).
+`themeColor` is opt-in and follows the active palette and dark mode (source: pkg:src/plugin.ts:59-68).
 
 ### dark-is-not-inverted
 

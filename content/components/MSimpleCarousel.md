@@ -15,61 +15,61 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:403"
-  - "lib@9a05736:CHANGELOG.md:764"
-  - "docs@51b7fdc:src/pages/components/data-display/MSimpleCarousel.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:541"
+  - "lib@5999b7c:CHANGELOG.md:902"
+  - "docs@b784151:src/pages/components/data-display/MSimpleCarousel.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MSimpleCarousel` is a CSS `scroll-snap` image carousel with fixed-width layouts (`hero`, `multi-browse`, `uncontained`), hover-revealed previous/next arrow buttons, dot/pill indicators, keyboard arrow navigation, and optional autoplay (source: pkg:src/components/MSimpleCarousel.vue:2-9; pkg:src/components/MSimpleCarousel.vue:23-57).
+`MSimpleCarousel` is a CSS `scroll-snap` image carousel with fixed-width layouts (`hero`, `multi-browse`, `uncontained`), hover-revealed previous/next arrow buttons, dot/pill indicators, keyboard arrow navigation, and optional autoplay (source: pkg:src/components/MSimpleCarousel.vue:2-9; pkg:src/components/MSimpleCarousel.vue:24-58).
 
 ## Usage
 
 ### When to use
 
-- Traditional slide decks or hero banners that need prev/next arrow buttons (`showArrows`), page indicator dots (`showIndicators`), or `autoplay` (source: pkg:src/components/MSimpleCarousel.vue:31-38; pkg:src/components/MSimpleCarousel.vue:305-340).
-- Fixed-width multi-column shelves (`layout="multi-browse"` with `visibleItems`) or variable-aspect-ratio strips (`layout="uncontained"` using `item.ratio`) with optional scale animation (`animated`) (source: pkg:src/components/MSimpleCarousel.vue:14-20; pkg:src/components/MSimpleCarousel.vue:156-167).
+- Traditional slide decks or hero banners that need prev/next arrow buttons (`showArrows`), page indicator dots (`showIndicators`), or `autoplay` (source: pkg:src/components/MSimpleCarousel.vue:32-39; pkg:src/components/MSimpleCarousel.vue:314-349).
+- Fixed-width multi-column shelves (`layout="multi-browse"` with `visibleItems`) or variable-aspect-ratio strips (`layout="uncontained"` using `item.ratio`) with optional scale animation (`animated`) (source: pkg:src/components/MSimpleCarousel.vue:15-21; pkg:src/components/MSimpleCarousel.vue:163-174).
 
 ### When not to use
 
 - True Material 3 continuous keyline masking where items grow and shrink dynamically as you scroll: use `MCarousel` (source: pkg:src/components/MSimpleCarousel.vue:5-6).
 - Full-screen image inspection with pinch/double-tap zoom and swipe-to-close: use `MLightbox`.
-- Non-image arbitrary content slides: `MSimpleCarousel` has no slots and renders only `SimpleCarouselItem` images and text overlays (source: pkg:src/components/MSimpleCarousel.vue:281-302; pkg:dist/api.json).
+- Non-image arbitrary content slides: `MSimpleCarousel` has no slots and renders only `SimpleCarouselItem` images and text overlays (source: pkg:src/components/MSimpleCarousel.vue:290-311; pkg:dist/api.json).
 
 ## Anatomy and variants
 
-- **Root & track**: a `div.group` (`tabindex="0"`) containing a horizontally scrollable `.carousel-track` (`scroll-snap-type: x mandatory`, hidden scrollbar) with `height` (default `"320px"`) and `gap` (default `8` px) (source: pkg:src/components/MSimpleCarousel.vue:266-280; pkg:src/components/MSimpleCarousel.vue:344-351).
-- **Slide item**: each slide renders in a `rounded-2xl` box with an `object-cover` `<img>` and, if `label` or supporting text is present, a bottom dark gradient overlay (`text-title-medium` and `text-body-small` in white) (source: pkg:src/components/MSimpleCarousel.vue:281-302).
+- **Root & track**: a `div.group` (`tabindex="0"`) containing a horizontally scrollable `.carousel-track` (`scroll-snap-type: x mandatory`, hidden scrollbar) with `height` (default `"320px"`) and `gap` (default `8` px) (source: pkg:src/components/MSimpleCarousel.vue:275-289; pkg:src/components/MSimpleCarousel.vue:353-360).
+- **Slide item**: each slide renders in a `rounded-2xl` box with an `object-cover` `<img>` and, if `label` or supporting text is present, a bottom dark gradient overlay (`text-title-medium` and `text-body-small` in white) (source: pkg:src/components/MSimpleCarousel.vue:290-311).
 - **`layout`**:
-  - `hero` (default): each slide is `calc(100% - 48px)` wide with `24px` horizontal track padding and center snapping, plus subtle parallax (`scale(1.1)` + horizontal translate) on the image during scroll (source: pkg:src/components/MSimpleCarousel.vue:128-130; pkg:src/components/MSimpleCarousel.vue:158-159; pkg:src/components/MSimpleCarousel.vue:240).
-  - `multi-browse`: start-snapping track dividing width across `visibleItems` (default `3`) accounting for `gap` (source: pkg:src/components/MSimpleCarousel.vue:160-161; pkg:src/components/MSimpleCarousel.vue:277).
-  - `uncontained`: center-snapping slides sized to `(item.ratio ?? 1) * 260` px with `24px` track padding; setting `animated` scales non-centered slides down to `0.88` (source: pkg:src/components/MSimpleCarousel.vue:131-134; pkg:src/components/MSimpleCarousel.vue:162-163; pkg:src/components/MSimpleCarousel.vue:241).
-- **Arrows & indicators**: when `items.length > 1`, `showArrows` renders left/right circular buttons (`opacity-0` until `group-hover:opacity-100`). When there is more than one page, `showIndicators` renders dot/pill buttons below the root container (source: pkg:src/components/MSimpleCarousel.vue:305-340).
+  - `hero` (default): each slide is `calc(100% - 48px)` wide with `24px` horizontal track padding and center snapping, plus subtle parallax (`scale(1.1)` + horizontal translate) on the image during scroll (source: pkg:src/components/MSimpleCarousel.vue:135-137; pkg:src/components/MSimpleCarousel.vue:165-166; pkg:src/components/MSimpleCarousel.vue:249).
+  - `multi-browse`: start-snapping track dividing width across `visibleItems` (default `3`) accounting for `gap` (source: pkg:src/components/MSimpleCarousel.vue:167-168; pkg:src/components/MSimpleCarousel.vue:286).
+  - `uncontained`: center-snapping slides sized to `(item.ratio ?? 1) * 260` px with `24px` track padding; setting `animated` scales non-centered slides down to `0.88` (source: pkg:src/components/MSimpleCarousel.vue:138-141; pkg:src/components/MSimpleCarousel.vue:169-170; pkg:src/components/MSimpleCarousel.vue:250).
+- **Arrows & indicators**: when `items.length > 1`, `showArrows` renders left/right circular buttons (`opacity-0` until `group-hover:opacity-100`). When there is more than one page, `showIndicators` renders dot/pill buttons below the root container (source: pkg:src/components/MSimpleCarousel.vue:314-349).
 
 ## Behavior
 
-- **Active item & `change` event**: scroll events are throttled via animation frames to find the item closest to the left edge (`multi-browse`) or center (`hero`, `uncontained`), emitting `change` with the new index whenever it changes (source: pkg:src/components/MSimpleCarousel.vue:94-153).
-- **Navigation & paging**: for `hero`, `next()`/`prev()` wrap around between items via `scrollToItem()`. For `multi-browse` and `uncontained`, navigation is page-based: `next()`/`prev()` scroll the track by one viewport width (without wrapping past the ends), and indicator dots call `scrollToPage(page)` (source: pkg:src/components/MSimpleCarousel.vue:66-82; pkg:src/components/MSimpleCarousel.vue:189-221; pkg:src/components/MSimpleCarousel.vue:338).
-- **Autoplay**: when `autoplay` is true and `items.length > 1`, an interval (`interval`, default `5000` ms) calls `next()`, pausing on `mouseenter` and resuming on `mouseleave` (source: pkg:src/components/MSimpleCarousel.vue:223-232; pkg:src/components/MSimpleCarousel.vue:271-272).
-- **Keyboard & exposed API**: `ArrowRight` and `ArrowLeft` on the focused root trigger `next()` and `prev()`. Exposed methods: `next`, `prev`, `scrollToItem`, `scrollToPage`, and `focus` (source: pkg:src/components/MSimpleCarousel.vue:234-237; pkg:src/components/MSimpleCarousel.vue:255-262).
+- **Active item & `change` event**: scroll events are throttled via animation frames to find the item closest to the left edge (`multi-browse`) or center (`hero`, `uncontained`), emitting `change` with the new index whenever it changes (source: pkg:src/components/MSimpleCarousel.vue:99-160).
+- **Navigation & paging**: for `hero`, `next()`/`prev()` wrap around between items via `scrollToItem()`. For `multi-browse` and `uncontained`, navigation is page-based: `next()`/`prev()` scroll the track by one viewport width (without wrapping past the ends), and indicator dots call `scrollToPage(page)` (source: pkg:src/components/MSimpleCarousel.vue:67-84; pkg:src/components/MSimpleCarousel.vue:196-229; pkg:src/components/MSimpleCarousel.vue:347).
+- **Autoplay**: when `autoplay` is true and `items.length > 1`, an interval (`interval`, default `5000` ms) calls `next()`, pausing on `mouseenter` and resuming on `mouseleave` (source: pkg:src/components/MSimpleCarousel.vue:231-240; pkg:src/components/MSimpleCarousel.vue:280-281).
+- **Keyboard & exposed API**: `ArrowRight` and `ArrowLeft` on the focused root trigger `next()` and `prev()`. Exposed methods: `next`, `prev`, `scrollToItem`, `scrollToPage`, and `focus` (source: pkg:src/components/MSimpleCarousel.vue:242-246; pkg:src/components/MSimpleCarousel.vue:264-271).
 
 ## Styling
 
-- **Tokens used**: arrow buttons use `bg-surface/80`, `text-on-surface`, `shadow-elevation-1` (hover `bg-surface`, `shadow-elevation-2`); active indicator uses `w-5 bg-on-surface` vs `w-2 bg-on-surface/30` (source: pkg:src/components/MSimpleCarousel.vue:309-320; pkg:src/components/MSimpleCarousel.vue:337).
-- **Corners & height**: slides have `rounded-2xl` (16px) corners; control track height via `height` (CSS string) and spacing via `gap` (px) (source: pkg:src/components/MSimpleCarousel.vue:278; pkg:src/components/MSimpleCarousel.vue:285).
-- **Fragment template**: the template has two root nodes — the `.group` container and the indicators `<div>` sibling — so attributes/classes passed to `<MSimpleCarousel>` do not automatically fall through to a single root element (inferred from source: pkg:src/components/MSimpleCarousel.vue:265-341).
+- **Tokens used**: arrow buttons use `bg-surface/80`, `text-on-surface`, `shadow-elevation-1` (hover `bg-surface`, `shadow-elevation-2`); active indicator uses `w-5 bg-on-surface` vs `w-2 bg-on-surface/30` (source: pkg:src/components/MSimpleCarousel.vue:318-329; pkg:src/components/MSimpleCarousel.vue:346).
+- **Corners & height**: slides have `rounded-2xl` (16px) corners; control track height via `height` (CSS string) and spacing via `gap` (px) (source: pkg:src/components/MSimpleCarousel.vue:287; pkg:src/components/MSimpleCarousel.vue:294).
+- **Fragment template**: the template has two root nodes — the `.group` container and the indicators `<div>` sibling — so attributes/classes passed to `<MSimpleCarousel>` do not automatically fall through to a single root element (inferred from source: pkg:src/components/MSimpleCarousel.vue:274-350).
 
 ## Accessibility
 
-- **Button labels**: prev/next arrows use locale keys `previous` and `next`; indicator dots use `carouselItem` (`"{index} of {count}"`) and `aria-current="true"` on the active page (source: pkg:src/components/MSimpleCarousel.vue:307; pkg:src/components/MSimpleCarousel.vue:315; pkg:src/components/MSimpleCarousel.vue:334-335; pkg:src/composables/useLocale.ts:636-637; pkg:src/composables/useLocale.ts:813; lib@9a05736:CHANGELOG.md:403).
-- **Keyboard focus**: the root has `tabindex="0"` for `ArrowLeft`/`ArrowRight`, though it adds no explicit `focus-visible` ring class of its own and no `role="region"` (inferred from source: pkg:src/components/MSimpleCarousel.vue:266-273).
-- **Touch targets & hover arrows**: arrow buttons are `40×40` px and hidden with `opacity-0` until hover, making them hard to discover on touch-only devices where users rely on swipe scroll instead (inferred from source: pkg:src/components/MSimpleCarousel.vue:309; pkg:src/components/MSimpleCarousel.vue:317).
+- **Button labels**: prev/next arrows use locale keys `previous` and `next`; indicator dots use `carouselItem` (`"{index} of {count}"`) and `aria-current="true"` on the active page (source: pkg:src/components/MSimpleCarousel.vue:316; pkg:src/components/MSimpleCarousel.vue:324; pkg:src/components/MSimpleCarousel.vue:343-344; pkg:src/composables/useLocale.ts:662-663; pkg:src/composables/useLocale.ts:839; lib@5999b7c:CHANGELOG.md:541).
+- **Keyboard focus**: the root has `tabindex="0"` for `ArrowLeft`/`ArrowRight`, though it adds no explicit `focus-visible` ring class of its own and no `role="region"` (inferred from source: pkg:src/components/MSimpleCarousel.vue:275-282).
+- **Touch targets & hover arrows**: arrow buttons are `40×40` px and hidden with `opacity-0` until hover, making them hard to discover on touch-only devices where users rely on swipe scroll instead (inferred from source: pkg:src/components/MSimpleCarousel.vue:318; pkg:src/components/MSimpleCarousel.vue:326).
 
 ## SSR / Nuxt
 
-- **Caveats**: renders slide markup without errors on the server (`ssr.test.ts`), but page count and active page indices depend on the track's scroll and client widths, so page indicators for `multi-browse`/`uncontained` and scroll transforms only compute after client mount (source: pkg:src/components/MSimpleCarousel.vue:68-82; pkg:src/components/MSimpleCarousel.vue:246-249; pkg:src/__tests__/ssr.test.ts:65-77).
+- **Caveats**: renders slide markup without errors on the server (`ssr.test.ts`), but page count and active page indices depend on the track's scroll and client widths, so page indicators for `multi-browse`/`uncontained` and scroll transforms only compute after client mount (source: pkg:src/components/MSimpleCarousel.vue:69-84; pkg:src/components/MSimpleCarousel.vue:255-258; pkg:src/__tests__/ssr.test.ts:65-77).
 - **Nuxt**: auto-imported as `<MSimpleCarousel>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -170,12 +170,14 @@ const carouselRef = ref<{ prev: () => void; next: () => void; scrollToItem: (i: 
 
 ## Pitfalls
 
-- **No attribute fallthrough**: because the template renders two sibling root elements (the carousel container and the indicator bar), passing `class` or `style` directly to `<MSimpleCarousel>` does not apply to the wrapper; wrap it in a `<div>` instead (inferred from source: pkg:src/components/MSimpleCarousel.vue:265-341).
-- **No wrapping in `multi-browse` / `uncontained` `next()`/`prev()`**: page-based layouts call `track.scrollBy` and stop at the start/end, unlike `hero` which wraps from last to first and vice versa (source: pkg:src/components/MSimpleCarousel.vue:203-221).
-- **Watch on `autoplay` only**: `interval` changes do not restart the running timer unless `autoplay` toggles (inferred from source: pkg:src/components/MSimpleCarousel.vue:245).
-- **No slots**: custom item templates are not supported; use `MCarousel` if you need a custom item slot (source: pkg:dist/api.json; pkg:src/components/MSimpleCarousel.vue:281-302).
+- **No attribute fallthrough**: because the template renders two sibling root elements (the carousel container and the indicator bar), passing `class` or `style` directly to `<MSimpleCarousel>` does not apply to the wrapper; wrap it in a `<div>` instead (inferred from source: pkg:src/components/MSimpleCarousel.vue:274-350).
+- **No wrapping in `multi-browse` / `uncontained` `next()`/`prev()`**: page-based layouts call `track.scrollBy` and stop at the start/end, unlike `hero` which wraps from last to first and vice versa (source: pkg:src/components/MSimpleCarousel.vue:211-229).
+- **Watch on `autoplay` only**: `interval` changes do not restart the running timer unless `autoplay` toggles (inferred from source: pkg:src/components/MSimpleCarousel.vue:254).
+- **Autoplay pauses only on mouse hover**: it stops on `mouseenter` and restarts on `mouseleave`; there is no pause on keyboard focus or touch, no pause button and no `prefers-reduced-motion` check, so an autoplaying carousel keeps moving for touch, keyboard and reduced-motion users. Leave `autoplay` off unless the content is decorative (source: pkg:src/components/MSimpleCarousel.vue:231-240; pkg:src/components/MSimpleCarousel.vue:280-281).
+- **`mouseleave` restarts autoplay even if it was off**: `startAutoplay()` checks `props.autoplay`, so this only matters when it is on; but it also resets the interval, so hovering and leaving always starts a fresh full `interval` (source: pkg:src/components/MSimpleCarousel.vue:231-236).
+- **No slots**: custom item templates are not supported; use `MCarousel` if you need a custom item slot (source: pkg:dist/api.json; pkg:src/components/MSimpleCarousel.vue:290-311).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MSimpleCarousel.vue and https://m3ui.dev/components/data-display/msimplecarousel
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MSimpleCarousel.vue and https://m3ui.dev/components/data-display/msimplecarousel
 - Used by example apps: `store` (https://m3ui.dev/examples).

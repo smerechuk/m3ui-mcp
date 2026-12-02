@@ -20,13 +20,13 @@ sources:
   - "pkg:src/composables/useGantt.ts:1-105"
   - "pkg:src/__tests__/MGantt.test.ts:38-235"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:35-49"
-  - "lib@9a05736:CHANGELOG.md:265"
-  - "docs@51b7fdc:src/pages/components/gantt/MGantt.vue"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:173-187"
+  - "lib@5999b7c:CHANGELOG.md:403"
+  - "docs@b784151:src/pages/components/gantt/MGantt.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -38,7 +38,7 @@ verified:
 
 ### When to use
 
-- Project roadmaps, inbound wave schedules, warehouse maintenance plans, or launch timelines where tasks have start/end dates, parent summaries, progress percentages, and finish/start dependencies (source: pkg:src/components/MGantt.vue:7-21; docs@51b7fdc:src/pages/components/gantt/MGantt.vue).
+- Project roadmaps, inbound wave schedules, warehouse maintenance plans, or launch timelines where tasks have start/end dates, parent summaries, progress percentages, and finish/start dependencies (source: pkg:src/components/MGantt.vue:7-21; docs@b784151:src/pages/components/gantt/MGantt.vue).
 - Schedules requiring automatic downstream rescheduling (`schedule="auto"`), working-day calendars (`calendar`), critical-path slack inspection (`criticalPath`), or baseline comparison (`baselines`) (source: pkg:src/components/MGantt.vue:85-92).
 
 ### When not to use
@@ -66,7 +66,7 @@ verified:
 
 ## Styling
 
-- Give `MGantt` an explicit height class (such as `h-[480px]` or `flex-1 min-h-0`) so the internal overflow scroller has a bounded viewport height and virtualization works (inferred from source: pkg:src/components/MGantt.vue:1327-1331).
+- Extra `class`/`style`/attrs fall through to the single root (no `inheritAttrs: false`); the default slot is rendered above the scroller inside the root (the place for `MGanttControls`), so the toolbar takes part of the root height (source: pkg:src/components/MGantt.vue:1327-1329).
 - Task bar color roles (`primary`, `secondary`, `tertiary`, `error`, `success`, `neutral`) map to M3 container tokens; critical-path tasks and links automatically switch to `error` tokens when `criticalPath` is enabled (source: pkg:src/components/MGantt.vue:1088-1099; pkg:src/__tests__/MGantt.test.ts:114-123).
 
 ## Accessibility
@@ -78,7 +78,9 @@ verified:
 ## SSR / Nuxt
 
 - Marked `ssr: caveats`: renders the grid and timeline DOM without accessing `window` in setup, but initial scroll positioning to `today` (or the first task) and the current-time fallback (`Date.now()` when `today` is omitted) execute client-side on mount, and the tooltip uses `<Teleport to="body">` when active (source: pkg:src/components/MGantt.vue:277; pkg:src/components/MGantt.vue:1304-1314; pkg:src/components/MGantt.vue:1657).
-- Auto-imported in Nuxt as `<MGantt>` from `@m3ui-vue/m3ui-vue/gantt` with no external peer dependencies (source: nuxt:dist/module.mjs:52-57).
+- Auto-imported in Nuxt as `<MGantt>` from `@m3ui-vue/m3ui-vue/gantt` with no external peer dependencies (source: nuxt:dist/module.mjs:56-61).
+- No `<ClientOnly>` is required for correctness: the only browser-dependent steps are in `onMounted` (non-passive `touchmove` listener and the initial `scrollLeft` jump to `today`/first task), so the server HTML starts scrolled at 0 and the client jumps after mount. The tooltip is a `<Teleport to="body">` guarded by a `v-if` on the active tooltip task, so nothing is teleported during SSR (source: pkg:src/components/MGantt.vue:1304-1314; pkg:src/components/MGantt.vue:1657-1659).
+- The today line and the empty-chart fallback use `Date.now()` unless `today` is passed (`YYYY-MM-DD`), so pass `today` explicitly if server and browser time zones can differ (source: pkg:src/components/MGantt.vue:94; pkg:src/components/MGantt.vue:277).
 
 ## Examples
 
@@ -179,12 +181,12 @@ const columns = [
 
 ## Pitfalls
 
-- `MGantt` needs an explicit height (for example `h-96`) on the root element; without a height constraint the scrollable body collapses (inferred from source: pkg:src/components/MGantt.vue:1327-1331).
+- **Height contract**: the root is `m3-gantt flex flex-col overflow-hidden rounded-md` and the scroller is `min-h-0 flex-1 overflow-auto`, whose inner box has an explicit pixel height (`headerHeight` 56 + `max(rows x rowHeight, viewport height)`). Without a height on the root it does not collapse: it grows to show every row and never scrolls vertically (row virtualization only trims DOM when the scroller is shorter than the content). Give the root a bounded height (`h-[480px]`, or `flex-1 min-h-0` in a sized flex parent) for an internal vertical scroll with the sticky header (source: pkg:src/components/MGantt.vue:238; pkg:src/components/MGantt.vue:335-338; pkg:src/components/MGantt.vue:1327-1337).
 - Date-only tasks (`YYYY-MM-DD`) treat `end` as inclusive and always snap to whole days (`1440` minutes), ignoring custom `snap` values (source: pkg:src/components/MGantt.vue:782-784).
 - Summary tasks (tasks referenced by children via `parentId`) have their `start`, `end`, and `progress` automatically rolled up from their children and cannot be independently resized or given manual progress handles (source: pkg:src/components/MGantt.vue:145-146; pkg:src/components/MGantt.vue:1590; pkg:src/components/MGantt.vue:1612).
 - Providing a custom `cell-name` slot overrides the default double-click-to-rename `<span>` in the `name` column unless you wire rename or `task-dblclick` yourself (source: pkg:src/components/MGantt.vue:1429-1431).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/gantt/MGantt.vue; site: https://m3ui.dev/components/gantt/mgantt.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/gantt/MGantt.vue; site: https://m3ui.dev/components/gantt/mgantt.
 - Example apps that use it: `roadmap` (https://m3ui.dev/examples).

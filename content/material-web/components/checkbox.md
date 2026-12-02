@@ -16,7 +16,7 @@ sources:
   - "material-web@875a8b6:checkbox/internal/_checkbox.scss:62-79"
   - "material-web@875a8b6:tokens/versions/v0_192/_md-comp-checkbox.scss"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MCheckbox.vue:51-112"
+  - "pkg:src/components/MCheckbox.vue:54-116"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -47,17 +47,17 @@ need `aria-label` (source: material-web@875a8b6:docs/components/checkbox.md:104-
 
 `MCheckbox`: `v-model` (boolean), `indeterminate`, `disabled`, `label` (or default slot), `color`
 (`primary | secondary | tertiary | error`), `ariaLabel` (source: pkg:dist/api.json). The native input sits inside a
-`<label>`, so the visible label names it (source: pkg:src/components/MCheckbox.vue:51-77).
+`<label>`, so the visible label names it (source: pkg:src/components/MCheckbox.vue:54-80).
 
 ## Differences
 
 | Topic | Material Web | M3UI |
 |---|---|---|
 | Labelling | needs `aria-label` (shadow DOM) | wrapping `<label>` works; `ariaLabel` for label-less use (list rows, table rows) |
-| Indeterminate for AT | native `indeterminate` + `aria-checked="mixed"` | visual only: icon `remove` and checked colours (pkg:src/components/MCheckbox.vue:90-110); the input gets no `indeterminate` or `aria-checked` (inferred from source: pkg:src/components/MCheckbox.vue:71-77), so screen readers announce "not checked" |
+| Indeterminate for AT | native `indeterminate` + `aria-checked="mixed"` | visual only: icon `remove` and checked colours (pkg:src/components/MCheckbox.vue:93-114); the input gets no `indeterminate` or `aria-checked` (inferred from source: pkg:src/components/MCheckbox.vue:74-80), so screen readers announce "not checked" |
 | Forms | form-associated (`name`, `value`, `required`, validity API) | no `name`, `value` or `required` props: v-model only (api.json) |
-| Touch target | 48px | 40px circle (`h-10 w-10`, pkg:src/components/MCheckbox.vue:60) plus the label text, which is clickable |
-| Focus | md-focus-ring 3px | `peer-focus-visible:ring-2 ring-secondary` (2px, pkg:src/components/MCheckbox.vue:92-95) |
+| Touch target | 48px | 40px circle (`h-10 w-10`, pkg:src/components/MCheckbox.vue:63) plus the label text, which is clickable |
+| Focus | md-focus-ring 3px | `peer-focus-visible:ring-2 ring-secondary` (2px, pkg:src/components/MCheckbox.vue:95-98) |
 | Colours | `primary` (themeable via tokens) | `color` prop with 4 roles (library extension) |
 
 ## Practical notes

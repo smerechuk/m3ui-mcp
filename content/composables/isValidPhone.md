@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MPhoneInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/inputs/MPhoneInput.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/inputs/MPhoneInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -36,14 +36,14 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous; usable on the server to re-check a submitted number. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:200; nuxt:dist/module.mjs:60-64).
+Pure and synchronous; usable on the server to re-check a submitted number. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:202; nuxt:dist/module.mjs:65-69).
 
 ## Behavior
 
 - Tests: `+541123456789` is valid, `+54112345678` (one digit short) is not, `+4930123456` is valid (Germany has no masks: 4 to 14 digits) (source: pkg:src/__tests__/MPhoneInput.test.ts:28-32).
 - Empty national digits are invalid (source: pkg:src/composables/phoneNumber.ts:111).
 - Italy, the Vatican and San Marino keep their leading 0 in the national digits, so the mask-free length rule counts it (source: pkg:src/composables/phoneNumber.ts:42-50).
-- `MPhoneInput` shows "Incomplete phone number" after blur for a number that fails this rule, unless `validate` is turned off (source: pkg:src/__tests__/MPhoneInput.test.ts:69-74; pkg:src/components/MPhoneInput.vue:101).
+- `MPhoneInput` shows "Incomplete phone number" after blur for a number that fails this rule, unless `validate` is turned off (source: pkg:src/__tests__/MPhoneInput.test.ts:69-74; pkg:src/components/MPhoneInput.vue:102).
 
 ## Examples
 
@@ -105,8 +105,8 @@ Use it to validate a contact phone number in a settings or profile form before s
 - Countries with masks reject any other length; countries without masks accept 4 to 14 national digits (within 15 digits in total), so validation is looser there (source: pkg:src/composables/phoneNumber.ts:112-113).
 - Without `prefer`, every `+1` number is parsed as a US number and judged by the US mask (source: pkg:src/composables/phoneNumber.ts:64; pkg:src/data/phone-countries.ts:11-12).
 - National numbers and numbers with a different international prefix (`011`) return `false` (source: pkg:src/composables/phoneNumber.ts:58-59).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:60-64).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@9a05736:CHANGELOG.md:67).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@5999b7c:CHANGELOG.md:205).

@@ -14,11 +14,11 @@ sources:
   - "pkg:src/__tests__/MTopAppBar.test.ts:31-99"
   - "pkg:src/components/MIconButton.vue:17-18"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:502-503"
-  - "lib@9a05736:CHANGELOG.md:831"
-  - "lib@9a05736:CHANGELOG.md:888"
-  - "docs@51b7fdc:src/pages/components/navigation/MTopAppBar.vue"
-  - "docs@51b7fdc:src/examples/registry.ts"
+  - "lib@5999b7c:CHANGELOG.md:640-641"
+  - "lib@5999b7c:CHANGELOG.md:969"
+  - "lib@5999b7c:CHANGELOG.md:1026"
+  - "docs@b784151:src/pages/components/navigation/MTopAppBar.vue"
+  - "docs@b784151:src/examples/registry.ts"
   - "https://m3.material.io/components/app-bars/overview"
 verified: { by: "B4", at: "2026-11-26", method: "test-read" }
 ---
@@ -71,13 +71,13 @@ optionally M3 Expressive's flexible bars with a subtitle, and optionally reactin
 - Those last two make the bar `sticky top-0 z-10` and give it a growing bottom margin so it keeps its expanded footprint in the layout: put the bar as the first child of the scrolling element (or of the page) (source: pkg:src/components/MTopAppBar.vue:81-90; pkg:src/components/MTopAppBar.vue:247; pkg:src/__tests__/MTopAppBar.test.ts:58-62).
 - Any scroll behaviour adds `overflow-hidden` to the header, so something that pokes out of a static bar (a menu rendered inline, a badge) is clipped once `scrollBehavior` is set (source: pkg:src/components/MTopAppBar.vue:246).
 - Changing `variant`, `flexible` or the presence of a subtitle re-clamps the current collapse offset (source: pkg:src/components/MTopAppBar.vue:223-226).
-- Not implemented from Compose: dragging the bar itself, fling decay (native momentum is used), and TalkBack semantic changes (source: lib@9a05736:CHANGELOG.md:503).
+- Not implemented from Compose: dragging the bar itself, fling decay (native momentum is used), and TalkBack semantic changes (source: lib@5999b7c:CHANGELOG.md:641).
 
 ## Styling
 
 - Container: `bg-surface`, or `bg-surface-container` when `elevated` or scrolled (single row); `elevated` also adds
-  `shadow-elevation-2`. This mirrors M3's on-scroll tokens, where colour and elevation change together (source: pkg:src/components/MTopAppBar.vue:236-244; lib@9a05736:CHANGELOG.md:831).
-- Title colours are `text-on-surface` and subtitle `text-on-surface-variant`; the navigation button is forced to `on-surface`, the actions keep `MIconButton`'s own tone (source: pkg:src/components/MTopAppBar.vue:259-265; lib@9a05736:CHANGELOG.md:831).
+  `shadow-elevation-2`. This mirrors M3's on-scroll tokens, where colour and elevation change together (source: pkg:src/components/MTopAppBar.vue:236-244; lib@5999b7c:CHANGELOG.md:969).
+- Title colours are `text-on-surface` and subtitle `text-on-surface-variant`; the navigation button is forced to `on-surface`, the actions keep `MIconButton`'s own tone (source: pkg:src/components/MTopAppBar.vue:259-265; lib@5999b7c:CHANGELOG.md:969).
 - Do not set a background class on the bar: during a collapse the component writes an inline `background-color` (a `color-mix` of the two surface roles) on two-row bars, which wins over your class (source: pkg:src/components/MTopAppBar.vue:122-127).
 - Sizes are fixed to the M3 tokens (64/112/136/120/152); changing the height with CSS breaks the collapse arithmetic (inferred from source: pkg:src/components/MTopAppBar.vue:65-89).
 
@@ -85,7 +85,7 @@ optionally M3 Expressive's flexible bars with a subtitle, and optionally reactin
 
 - The page title is an `<h1>` (small and center bars; the large row of medium and large bars), so a screen using this bar already has its heading: do not add a second `<h1>` (source: pkg:src/components/MTopAppBar.vue:274; pkg:src/components/MTopAppBar.vue:318).
 - Medium and large bars render the title twice: the small copy in the top row is `aria-hidden` until the bar is at least half collapsed, then the big one is hidden instead. At full collapse the title is a `<span>`, not a heading (inferred from source: pkg:src/components/MTopAppBar.vue:283-289; pkg:src/components/MTopAppBar.vue:317).
-- The navigation button's name is `navigationLabel`, defaulting to the locale's `menu` key ("Menu"). When the icon is a back arrow set `navigationLabel` to the back text, or the button is announced as "Menu" (source: pkg:src/components/MTopAppBar.vue:34-39; pkg:src/components/MTopAppBar.vue:262; lib@9a05736:CHANGELOG.md:888). There is no Polish preset: supply a Polish `M3Locale` or always pass `navigationLabel`.
+- The navigation button's name is `navigationLabel`, defaulting to the locale's `menu` key ("Menu"). When the icon is a back arrow set `navigationLabel` to the back text, or the button is announced as "Menu" (source: pkg:src/components/MTopAppBar.vue:34-39; pkg:src/components/MTopAppBar.vue:262; lib@5999b7c:CHANGELOG.md:1026). There is no Polish preset: supply a Polish `M3Locale` or always pass `navigationLabel`.
 - Actions are your `MIconButton` elements: each needs `MIconButton.label`.
 - The root element is `<header>`; no `role` or `aria-` attribute is added by the component (searched the template).
 
@@ -204,7 +204,7 @@ function onNavigation() {
 ## Pitfalls
 
 - `scrollBehavior="pinned"` on a bar that is inside the scrolling element scrolls away with the content; it only recolours (inferred from source: pkg:src/components/MTopAppBar.vue:88; pkg:src/components/MTopAppBar.vue:247).
-- Setting `scrollBehavior` to `enter-always` or `exit-until-collapsed` while the bar is not the first child of the scrolling element leaves a gap or overlaps content: the bar is sticky and keeps its expanded height in the flow (source: pkg:src/components/MTopAppBar.vue:81-90; docs@51b7fdc:src/pages/components/navigation/MTopAppBar.vue).
+- Setting `scrollBehavior` to `enter-always` or `exit-until-collapsed` while the bar is not the first child of the scrolling element leaves a gap or overlaps content: the bar is sticky and keeps its expanded height in the flow (source: pkg:src/components/MTopAppBar.vue:81-90; docs@b784151:src/pages/components/navigation/MTopAppBar.vue).
 - A template-ref `scrollTarget` is `null` on the first render (the element does not exist yet), so the bar listens to the window until the ref fills and the prop updates; a CSS selector avoids that (inferred from source: pkg:src/components/MTopAppBar.vue:197-222).
 - `flexible` and `titleAlignment` do nothing on `center` and `small` (source: pkg:src/components/MTopAppBar.vue:26-33).
 - The bar's tall, collapsing rows are for scrolling pages; on a screen that does not scroll (a scan screen) use `small` without `scrollBehavior`, otherwise a medium bar wastes 48px of a phone's height.
@@ -213,6 +213,6 @@ function onNavigation() {
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/navigation/MTopAppBar.vue
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/navigation/MTopAppBar.vue
 - Site: https://m3ui.dev/components/navigation/mtopappbar (Markdown: https://m3ui.dev/components/navigation/mtopappbar.md)
-- Example apps that use it: travel (docs@51b7fdc:src/examples/registry.ts) and orvian (docs@51b7fdc:src/examples/orvian/OrvianExample.vue; not listed in its registry `uses`).
+- Example apps that use it: travel (docs@b784151:src/examples/registry.ts) and orvian (docs@b784151:src/examples/orvian/OrvianExample.vue; not listed in its registry `uses`).

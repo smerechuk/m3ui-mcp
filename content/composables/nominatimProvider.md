@@ -12,7 +12,7 @@ sources:
   - "pkg:src/components/MMapSearch.vue"
   - "pkg:src/__tests__/MMapTools.test.ts"
   - "pkg:src/map.ts"
-  - "lib@9a05736:CHANGELOG.md"
+  - "lib@5999b7c:CHANGELOG.md"
   - "https://m3ui.dev/components/map/mmapsearch.md"
 verified: { by: "v04-map-media-pdf", at: "2026-11-28", method: "test-read" }
 ---
@@ -23,7 +23,7 @@ Builds a `MapSearchProvider` for `MMapSearch` that asks OpenStreetMap's Nominati
 
 ## Usage
 
-- Give it to `MMapSearch` as `:provider`, or leave the prop out: the component falls back to `nominatimProvider()` when `provider` is not given (source: pkg:src/components/MMapSearch.vue:46; lib@9a05736:CHANGELOG.md:455).
+- Give it to `MMapSearch` as `:provider`, or leave the prop out: the component falls back to `nominatimProvider()` when `provider` is not given (source: pkg:src/components/MMapSearch.vue:46; lib@5999b7c:CHANGELOG.md:593).
 - Options (`NominatimOptions`): `url` (server, default the public `https://nominatim.openstreetmap.org`), `limit` (6), `language` (`accept-language`, default `<html lang>`), `countryCodes` (ISO codes joined with commas), `viewbox` (`[west, south, east, north]`) and `bounded` (restrict to the viewbox) (source: pkg:src/composables/mapSearch.ts:16-28; pkg:src/composables/mapSearch.ts:36-41).
 - The provider is just `(query, signal) => Promise<MapSearchResult[]>`, so any function with that shape works for another geocoder (source: pkg:src/composables/mapSearch.ts:1-14).
 - The public server allows one search per second and no search-as-you-type: `MMapSearch` searches on Enter by default; use your own server or another provider before enabling `instant` (source: pkg:src/composables/mapSearch.ts:30-33).

@@ -11,19 +11,19 @@ related: [MCheckbox, MIconButton, MMultiSelect, MDragDropList, MList]
 keywords: [transfer list, dual list, shuttle, pick list, move items, assign, lista transferowa, dwie listy, przenoszenie elementów, przypisywanie]
 sources:
   - "pkg:src/components/MTransferList.vue:1-257"
-  - "pkg:src/components/_MTransferPane.vue:1-260"
+  - "pkg:src/components/_MTransferPane.vue:1-267"
   - "pkg:src/__tests__/MTransferList.test.ts:24-149"
   - "pkg:src/composables/useLocale.ts:121-127"
   - "pkg:src/composables/useLocale.ts:204-205"
-  - "pkg:src/composables/useLocale.ts:721-727"
-  - "pkg:src/composables/useLocale.ts:799-800"
+  - "pkg:src/composables/useLocale.ts:747-753"
+  - "pkg:src/composables/useLocale.ts:825-826"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:632-635"
-  - "lib@9a05736:CHANGELOG.md:651"
-  - "lib@9a05736:CHANGELOG.md:664-666"
-  - "lib@9a05736:CHANGELOG.md:680"
-  - "docs@51b7fdc:src/pages/components/utility/MTransferList.vue"
-verified: { by: "B5", at: "2026-11-28", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:770-773"
+  - "lib@5999b7c:CHANGELOG.md:789"
+  - "lib@5999b7c:CHANGELOG.md:802-804"
+  - "lib@5999b7c:CHANGELOG.md:818"
+  - "docs@b784151:src/pages/components/utility/MTransferList.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -45,7 +45,7 @@ verified: { by: "B5", at: "2026-11-28", method: "source-read" }
 
 ## Anatomy and variants
 
-- Responsive container query wrapper: places the source pane, 4 transfer `MIconButton`s (`moveAllRight`, `moveRight`, `moveLeft`, `moveAllLeft`), and target pane side by side above the `xl` container width (`36rem`), and stacks them vertically below it with buttons rotated 90 degrees (source: pkg:src/components/MTransferList.vue:169-233; lib@9a05736:CHANGELOG.md:680).
+- Responsive container query wrapper: places the source pane, 4 transfer `MIconButton`s (`moveAllRight`, `moveRight`, `moveLeft`, `moveAllLeft`), and target pane side by side above the `xl` container width (`36rem`), and stacks them vertically below it with buttons rotated 90 degrees (source: pkg:src/components/MTransferList.vue:169-233; lib@5999b7c:CHANGELOG.md:818).
 - Each pane: `surface-container-low` rounded card (`rounded-lg`) containing a header (`MCheckbox` select-all with `indeterminate` state, title, `checked/total` counter), optional pill search bar (`filterable`), fixed-height scrollable list (`listHeight`, default `"280px"`), and empty state (`#source-empty` / `#target-empty`, or default icon + `emptyText ?? locale.noItems`) (source: pkg:src/components/MTransferList.vue:176-196; pkg:src/components/_MTransferPane.vue:88-218).
 - Row rendering: standard rows (`bare` = `false`) render `MCheckbox` plus optional round `item.icon` badge, `item.label`, and `item.description` (or `#item` replacing icon and text while keeping the checkbox and `bg-secondary-container` checked highlight); `bare` = `true` omits the checkbox, padding, min-height, and background so `#item` draws the whole row (source: pkg:src/components/MTransferList.vue:60-64; pkg:src/components/_MTransferPane.vue:141-206).
 - `MTransferList` is generic (`T extends TransferItem`), so `#item` receives your full item type `{ item, checked, side, toggle, move }` (source: pkg:src/components/MTransferList.vue:11; pkg:src/components/MTransferList.vue:77-87; pkg:src/__tests__/MTransferList.test.ts:104-112).
@@ -62,13 +62,13 @@ verified: { by: "B5", at: "2026-11-28", method: "source-read" }
 
 - Uses M3 surface and selection roles: `bg-surface-container-low` panes, `bg-surface-container-high` search pill, `bg-secondary-container` + `text-on-secondary-container` checked rows, `MIconButton.variant="tonal"` for move-selected buttons, and `MIconButton.variant="outlined"` for move-all buttons (source: pkg:src/components/MTransferList.vue:200-231; pkg:src/components/_MTransferPane.vue:88-202).
 - `listHeight` sets the inline `height` of both list scroll regions so both panes stay equal height (source: pkg:src/components/MTransferList.vue:58; pkg:src/components/_MTransferPane.vue:130).
-- Animations honor `prefers-reduced-motion: reduce` (source: pkg:src/components/_MTransferPane.vue:250-259).
+- Animations honor `prefers-reduced-motion: reduce` (source: pkg:src/components/_MTransferPane.vue:257-266).
 
 ## Accessibility
 
 - Header and standard rows use `MCheckbox` with `aria-label` set from `selectAll` / `item.label` (source: pkg:src/components/_MTransferPane.vue:91-97; pkg:src/components/_MTransferPane.vue:169-174).
 - In `bare` mode, each `<li>` sets `tabindex="0"`, `role="checkbox"`, `aria-checked`, and `aria-label` from `item.label`, with `Space` toggling check and `Enter` moving the item (source: pkg:src/components/_MTransferPane.vue:79-84; pkg:src/components/_MTransferPane.vue:145-152; pkg:src/__tests__/MTransferList.test.ts:130-148).
-- Transfer buttons receive accessible labels via `moveAllRightLabel`, `moveRightLabel`, `moveLeftLabel`, and `moveAllLeftLabel` (falling back to `M3Locale` keys `moveAllRight`, `moveRight`, `moveLeft`, `moveAllLeft`, alongside `available`, `selected`, `noItems`, `search`, `selectAll`, and `clearSearch`) (source: pkg:src/components/MTransferList.vue:177-230; pkg:src/composables/useLocale.ts:721-727; pkg:src/composables/useLocale.ts:799-800).
+- Transfer buttons receive accessible labels via `moveAllRightLabel`, `moveRightLabel`, `moveLeftLabel`, and `moveAllLeftLabel` (falling back to `M3Locale` keys `moveAllRight`, `moveRight`, `moveLeft`, `moveAllLeft`, alongside `available`, `selected`, `noItems`, `search`, `selectAll`, and `clearSearch`) (source: pkg:src/components/MTransferList.vue:177-230; pkg:src/composables/useLocale.ts:747-753; pkg:src/composables/useLocale.ts:825-826).
 
 ## SSR / Nuxt
 
@@ -209,10 +209,12 @@ const granted = ref<Array<string | number>>(['pick'])
 ## Pitfalls
 
 - The target pane preserves the order of `props.items`, **not** the order of IDs in `modelValue`: moving items right and left always displays them in their original `items` order (source: pkg:src/components/MTransferList.vue:110-113).
+- "Move selected" (`moveRight` / `moveLeft`) moves every checked item, including ones that a search filter now hides, because the checked sets are kept apart from the filtered lists (inferred from source: pkg:src/components/MTransferList.vue:94-97; pkg:src/components/MTransferList.vue:134-142).
+- `modelValue` is required and the list is controlled: each move emits a new array and the component changes nothing by itself. Ids in `modelValue` that match no item stay in the array and are never shown in either pane (source: pkg:src/components/MTransferList.vue:36; pkg:src/components/MTransferList.vue:105-113).
 - Clicking "Move all right" (`moveAllRight`) or "Move all left" (`moveAllLeft`) moves only the items currently matching the pane's search filter, not hidden items filtered out by search (source: pkg:src/components/MTransferList.vue:143-151).
 - In standard mode (`bare` = `false`), pressing `Enter` on a row works on the `<li>` itself, whereas clicking a `<label>` inside a custom `#item` slot is ignored by the row click handler because `MCheckbox` uses a `<label>` internally; avoid wrapping whole custom `#item` content in a `<label>` (source: pkg:src/components/_MTransferPane.vue:68-73).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/utility/MTransferList.vue; site: https://m3ui.dev/components/utility/mtransferlist.
-- Not used directly in any upstream example app in `docs@51b7fdc`.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MTransferList.vue; site: https://m3ui.dev/components/utility/mtransferlist.
+- Not used directly in any upstream example app in `docs@b784151`.

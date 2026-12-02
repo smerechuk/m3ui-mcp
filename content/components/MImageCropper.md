@@ -12,12 +12,12 @@ keywords: [image cropper, crop, rotate, flip, avatar, aspect ratio, canvas, blob
 sources:
   - "pkg:src/components/MImageCropper.vue:1-507"
   - "pkg:src/__tests__/MImageCropper.test.ts:29-89"
-  - "pkg:src/composables/useLocale.ts:385-390"
-  - "pkg:src/composables/useLocale.ts:974-979"
+  - "pkg:src/composables/useLocale.ts:411-416"
+  - "pkg:src/composables/useLocale.ts:1000-1005"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:277"
-  - "docs@51b7fdc:src/pages/components/utility/MImageCropper.vue"
-verified: { by: "B5", at: "2026-11-28", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:415"
+  - "docs@b784151:src/pages/components/utility/MImageCropper.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -60,7 +60,7 @@ verified: { by: "B5", at: "2026-11-28", method: "source-read" }
 ## Accessibility
 
 - The crop frame has `role="slider"`, `tabindex="0"`, `aria-label` set from `locale.cropArea`, and `aria-valuetext` reporting rounded pixel dimensions (`width × height`) (source: pkg:src/components/MImageCropper.vue:457-460).
-- Toolbar icon buttons use `locale.cropRotateLeft`, `locale.cropRotateRight`, `locale.cropFlip`, and `locale.cropReset`, while the free-aspect `MChip` (`label: ''`) falls back to `locale.cropFree` (source: pkg:src/components/MImageCropper.vue:495-502; pkg:src/composables/useLocale.ts:975-979).
+- Toolbar icon buttons use `locale.cropRotateLeft`, `locale.cropRotateRight`, `locale.cropFlip`, and `locale.cropReset`, while the free-aspect `MChip` (`label: ''`) falls back to `locale.cropFree` (source: pkg:src/components/MImageCropper.vue:495-502; pkg:src/composables/useLocale.ts:1498-1503).
 - Pass a descriptive `alt` prop for the underlying image (source: pkg:src/components/MImageCropper.vue:60; pkg:src/components/MImageCropper.vue:447).
 
 ## SSR / Nuxt
@@ -194,9 +194,13 @@ const crop = ref(null)
 - Without a height class (e.g., `h-80`) on `<MImageCropper>`, the `flex-1` stage collapses to `0` height and no crop frame or image becomes visible (inferred from source: pkg:src/components/MImageCropper.vue:118-121; pkg:src/components/MImageCropper.vue:441-442).
 - Passing a remote `http://` or `https://` `src` during SSR throws `ReferenceError: location is not defined` when computing the image CORS attribute; guard with `<ClientOnly>` or mount `src` on the client (inferred from source: pkg:src/components/MImageCropper.vue:98).
 - Exporting via `toCanvas()` / `toBlob()` for cross-origin URLs requires the image server to send `Access-Control-Allow-Origin` headers, because cross-origin images receive an anonymous `crossorigin` attribute (source: pkg:src/components/MImageCropper.vue:11-12; pkg:src/components/MImageCropper.vue:98).
+- **`shape="circle"` does not lock the aspect**: `shape` only rounds the frame and the export clip. With `aspect` left `null` the frame is free and the result is an ellipse, so pair `shape="circle"` with `:aspect="1"` for avatars (source: pkg:src/components/MImageCropper.vue:353-391; pkg:src/components/MImageCropper.vue:456-466).
+- **`:controls="false"` also drops the `#controls` slot**: the whole slot block is rendered only when `controls` is true, so a custom toolbar needs `controls` left `true`. If you hide the toolbar and drive the cropper yourself, call the exposed `rotate(dir)` (1 or -1 for a quarter turn clockwise or anticlockwise), `flip()`, `reset()` and `setAspect(value)` through the template ref, next to `toCanvas` and `toBlob` (source: pkg:src/components/MImageCropper.vue:437; pkg:src/components/MImageCropper.vue:493-505).
+- **Touch scrolling is off over the stage**: the stage is `touch-none overflow-hidden select-none`, so a finger on the picture never scrolls the page; leave room around the cropper for scrolling. The dark mask is a `9999px` box-shadow on the frame, clipped by the stage (source: pkg:src/components/MImageCropper.vue:442; pkg:src/components/MImageCropper.vue:463).
+- **A Blob `src` is read at setup, also on the server**: a `File`/`Blob` `src` turns into an object URL in a `watch` with `immediate: true`, and the `<img>` is part of the server HTML as a hidden element; the frame appears only after `load` on the client. The `load` of an image that finished before hydration is picked up in `onMounted` (source: pkg:src/components/MImageCropper.vue:90-97; pkg:src/components/MImageCropper.vue:394-401; pkg:src/components/MImageCropper.vue:420-426).
 - Setting `aspect` to `null` inside `setAspect(null)` keeps the current crop box as-is without resetting it, whereas setting a numeric aspect refits the frame immediately around its center (source: pkg:src/components/MImageCropper.vue:254-268).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/utility/MImageCropper.vue; site: https://m3ui.dev/components/utility/mimagecropper.
-- Not used directly in any upstream example app in `docs@51b7fdc`.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MImageCropper.vue; site: https://m3ui.dev/components/utility/mimagecropper.
+- Not used directly in any upstream example app in `docs@b784151`.

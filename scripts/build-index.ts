@@ -971,6 +971,12 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
       if (!v) missingToken('duration', n)
       return { name: n, cssVar: `--duration-${n}`, tailwind: [`duration-(--duration-${n})`], value: v?.value ?? null, ...pick(use('duration', n), ['use', 'usePl']), source: src(v?.line) }
     }),
+    // The 8dp spacing scale (1.10.0) is not listed in api.json: read it from the @theme block, where Tailwind builds p-space-*, gap-space-*, … from it.
+    spacing: [...(themeBlock?.vars.keys() ?? [])].filter((k: string) => /^--spacing-space-\d+$/.test(k)).map((k: string) => {
+      const v = themeBlock!.vars.get(k)!
+      const n = k.replace('--spacing-', '')
+      return { name: n, cssVar: k, tailwind: [`p-${n}`, `gap-${n}`, `m-${n}`], value: v.value, use: use('spacing', n).use ?? `M3 spacing step (${v.value}, 8dp grid): padding, gap and margin utilities such as p-${n}, gap-${n}, ms-${n}, size-${n}.`, usePl: use('spacing', n).usePl ?? `Krok odstępów M3 (${v.value}, siatka 8dp): padding, gap i margines, np. p-${n}, gap-${n}, ms-${n}, size-${n}.`, source: src(v.line) }
+    }),
     palettes: api.theme.palettes.map((n: string) => {
       const line = p1.paletteLines.get(n)
       const levels = p1.contrastLevels.get(n) ?? new Set()

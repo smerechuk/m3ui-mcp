@@ -13,12 +13,12 @@ sources:
   - "pkg:src/components/MDrawLayers.vue:1-114"
   - "pkg:src/composables/useDrawing.ts:46-53"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:273"
-  - "docs@51b7fdc:src/pages/components/draw/MDrawLayers.vue"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:411"
+  - "docs@b784151:src/pages/components/draw/MDrawLayers.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -30,7 +30,7 @@ verified:
 
 ### When to use
 
-- Multi-layer `MDrawCanvas` workflows such as tracing over a locked background layer, separating annotations from base sketches, or toggling overlays cleanly (source: pkg:src/components/MDrawLayers.vue:19-42; docs@51b7fdc:src/pages/components/draw/MDrawLayers.vue).
+- Multi-layer `MDrawCanvas` workflows such as tracing over a locked background layer, separating annotations from base sketches, or toggling overlays cleanly (source: pkg:src/components/MDrawLayers.vue:19-42; docs@b784151:src/pages/components/draw/MDrawLayers.vue).
 
 ### When not to use
 
@@ -60,7 +60,7 @@ verified:
 ## SSR / Nuxt
 
 - Renders cleanly on SSR inside `<MDrawCanvas>` with no browser-only APIs in setup (source: pkg:src/components/MDrawLayers.vue:14-62).
-- Auto-imported in Nuxt as `<MDrawLayers>` from `@m3ui-vue/m3ui-vue/draw` (source: nuxt:dist/module.mjs:52-57).
+- Auto-imported in Nuxt as `<MDrawLayers>` from `@m3ui-vue/m3ui-vue/draw` (source: nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -128,11 +128,15 @@ const layers = ref([
 
 ## Pitfalls
 
+- **Reorder arrows are hover-only**: the up/down buttons sit in `div.hidden.group-hover:flex.group-focus-within:flex`. A `display: none` button cannot receive focus, so `group-focus-within` never triggers from the keyboard unless focus is already inside the row (for example on the layer name button); on touch there is no hover. Reordering is effectively pointer-only; rename is also only by double-click (source: pkg:src/components/MDrawLayers.vue:93; pkg:src/components/MDrawLayers.vue:97-100).
+- **Fixed 16rem width and absolute placement**: root is `w-64` (256px) and `position: absolute; top/right: 16px` (in `@layer base`), so the parent (usually `MDrawCanvas`) must be positioned; two panels (`MDrawToolbar`, `MFloorPlanInspector`-style) in the same corner overlap. `class` falls through to the root (source: pkg:src/components/MDrawLayers.vue:65; pkg:src/components/MDrawLayers.vue:106-114).
+- **Layer names are truncated** (`truncate` in a `min-w-0 flex-1` button) and the last remaining layer cannot be deleted (the delete button is hidden for a single layer; `remove` returns early) (source: pkg:src/components/MDrawLayers.vue:30-31; pkg:src/components/MDrawLayers.vue:89; pkg:src/components/MDrawLayers.vue:101).
+- **New layer ids are time-based**: `drawId()` is `d<Date.now() in base 36><counter>`, generated only on click, so there is no SSR/hydration issue, but ids are not stable across sessions (source: pkg:src/components/MDrawLayers.vue:25; pkg:src/composables/drawGeometry.ts:53).
 - Rendering `MDrawLayers` outside `<MDrawCanvas>` throws `MDrawLayers must be inside <MDrawCanvas>` (source: pkg:src/components/MDrawLayers.vue:14-15).
 - Deleting a layer immediately deletes all items on that layer (and modifies `selection` in the process) (source: pkg:src/components/MDrawLayers.vue:30-37).
 - `MDrawLayers` accepts no props and defines no slots (`props: []`, `slots: []` in `api.json`); customize its position via `class` on the root element (source: pkg:dist/api.json; pkg:src/components/MDrawLayers.vue:106-114).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/draw/MDrawLayers.vue; site: https://m3ui.dev/components/draw/mdrawlayers.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/draw/MDrawLayers.vue; site: https://m3ui.dev/components/draw/mdrawlayers.
 - Example apps that use it: `sketchbook` (https://m3ui.dev/examples).

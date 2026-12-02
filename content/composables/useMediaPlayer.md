@@ -14,11 +14,11 @@ sources:
   - "pkg:src/__tests__/useMediaPlayer.test.ts"
   - "pkg:src/media.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useMediaPlayer.vue"
-  - "docs@51b7fdc:src/examples/files/README.md"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useMediaPlayer.vue"
+  - "docs@b784151:src/examples/files/README.md"
   - "https://m3ui.dev/composables/usemediaplayer.md"
-verified: { by: "v04-map-media-pdf", at: "2026-11-28", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -50,7 +50,7 @@ Reactive state and controls for something that plays: it drives an `<audio>` or 
 - Safe on the server: element listeners and the animation frame exist only when a media element is attached or `window` exists, and `requestAnimationFrame` is guarded by `hasWindow` (source: pkg:src/composables/useMediaPlayer.ts:85-87; pkg:src/composables/useMediaPlayer.ts:158-162).
 - Cleanup is registered with `onScopeDispose` only when there is a current effect scope: it cancels the frame, removes element listeners and releases the Media Session. Created inside a page component, it stops with the page (source: pkg:src/composables/useMediaPlayer.ts:342-349).
 - To outlive navigation, create it in a long-lived scope (a module, a plugin, `app.vue`) and pass it as `player` to the components; they read the prop once (source: pkg:src/components/MAudioPlayer.vue:48-49; pkg:src/components/MVideoPlayer.vue:103-104) (inferred from source: pkg:src/composables/useMediaPlayer.ts:342-349).
-- Nuxt: auto-imported as `useM3MediaPlayer`; the media entry has no optional peer dependency, so it is always registered (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:59-64).
+- Nuxt: auto-imported as `useM3MediaPlayer`; the media entry has no optional peer dependency, so it is always registered (source: nuxt:dist/module.mjs:7-18; nuxt:dist/module.mjs:64-69).
 
 ## Behavior
 
@@ -179,10 +179,13 @@ const player = useM3MediaPlayer({ media: audio })
 - Autoplay with sound before a user gesture is refused by browsers; watch `blocked` and show a play button (source: pkg:src/composables/useMediaPlayer.ts:62-63; pkg:src/composables/useMediaPlayer.ts:246-248).
 - For a live stream `duration` is `Infinity` and `seek` does nothing; disable the seek bar (source: pkg:src/composables/useMediaPlayer.ts:44-45; pkg:src/composables/useMediaPlayer.ts:258-260).
 - With the clock, `loop` is an option here, not on an element; with `media` set the element's `loop` attribute (source: pkg:src/composables/useMediaPlayer.ts:33-34).
+- When a component with an external `player` unmounts it calls `player.attach(undefined)`, so the shared player falls back to its own `media` option or clock and its state (`playing`, `currentTime`) stops following the removed element. A new page must mount a player component (or `attach` an element) again to continue (source: pkg:src/components/MAudioPlayer.vue:156-160; pkg:src/components/MVideoPlayer.vue:478-501).
+- The scope-dispose cleanup removes listeners and releases the Media Session but does not pause the element: a `<audio>` you created yourself keeps playing until you call `pause()` or remove it (source: pkg:src/composables/useMediaPlayer.ts:342-349).
+- The Media Session is claimed on the element's `play` event (or on `play()` of the clock), not when the composable is created; before the first play `navigator.mediaSession` is untouched (source: pkg:src/composables/useMediaPlayer.ts:190; pkg:src/composables/useMediaPlayer.ts:238-241).
 - `MAudioPlayer` / `MVideoPlayer` read their `player` prop once; swapping it later has no effect (source: pkg:src/components/MAudioPlayer.vue:48-49).
 - In a clock player `volume` and `muted` change only the state; there is no element to apply them to, so you apply them to your own audio source (inferred from source: pkg:src/composables/useMediaPlayer.ts:365-378).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useMediaPlayer.vue ; site: https://m3ui.dev/composables/usemediaplayer.
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useMediaPlayer.vue ; site: https://m3ui.dev/composables/usemediaplayer.
 - Example app `files` uses `MAudioPlayer` / `MVideoPlayer` (the components built on this composable) in its viewer: https://m3ui.dev/examples/files.

@@ -105,7 +105,7 @@ sources:
   - "pkg:src/components/MButton.vue:128-143"
   - "pkg:src/components/MButton.vue:160-190"
   - "pkg:src/components/MFab.vue:38-41"
-  - "pkg:src/styles/theme.css:127-223"
+  - "pkg:src/styles/theme.css:152-263"
   - "pkg:src/components/MBottomAppBar.vue:1-12"
   - "pkg:dist/api.json"
 verified:
@@ -143,7 +143,7 @@ pkg:src/components/MButton.vue:40-43).
 
 ### type-for-emphasis
 
-15 emphasized tokens with weight and tracking baked in (source: pkg:src/styles/theme.css:127-223). Use together with
+15 emphasized tokens with weight and tracking baked in (source: pkg:src/styles/theme.css:152-263). Use together with
 baseline styles (see typography).
 
 ### color-for-hierarchy

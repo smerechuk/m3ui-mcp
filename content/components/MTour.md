@@ -16,13 +16,13 @@ sources:
   - "pkg:src/composables/useLocale.ts:10"
   - "pkg:src/composables/useLocale.ts:17-18"
   - "pkg:src/composables/useLocale.ts:35"
-  - "pkg:src/composables/useLocale.ts:630-650"
+  - "pkg:src/composables/useLocale.ts:656-676"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:120-127"
-  - "lib@9a05736:CHANGELOG.md:403"
-  - "lib@9a05736:CHANGELOG.md:809"
-  - "docs@51b7fdc:src/pages/components/utility/MTour.vue"
-verified: { by: "B5", at: "2026-11-28", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:258-265"
+  - "lib@5999b7c:CHANGELOG.md:541"
+  - "lib@5999b7c:CHANGELOG.md:947"
+  - "docs@b784151:src/pages/components/utility/MTour.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -63,7 +63,7 @@ verified: { by: "B5", at: "2026-11-28", method: "source-read" }
 ## Accessibility
 
 - Tooltip container sets `role="dialog"` in modal mode or `role="region"` in `interactive` mode, with `aria-label` set to `step.title` (source: pkg:src/components/MTour.vue:313-314).
-- Close button uses `locale.close`; navigation buttons use `prevLabel ?? locale.previous`, `nextLabel ?? locale.next`, and `finishLabel ?? locale.finish` (source: pkg:src/components/MTour.vue:329; pkg:src/components/MTour.vue:363-367; pkg:src/composables/useLocale.ts:630-650).
+- Close button uses `locale.close`; navigation buttons use `prevLabel ?? locale.previous`, `nextLabel ?? locale.next`, and `finishLabel ?? locale.finish` (source: pkg:src/components/MTour.vue:329; pkg:src/components/MTour.vue:363-367; pkg:src/composables/useLocale.ts:656-676).
 - Does not trap keyboard focus or move focus into the tooltip when opened (inferred from source: pkg:src/components/MTour.vue:266-286; pkg:src/components/MTour.vue:310-317).
 
 ## SSR / Nuxt
@@ -215,10 +215,14 @@ const steps = [
 ## Pitfalls
 
 - In non-`interactive` mode, `.m3-tour-highlight` adds `position: relative; z-index: 201 !important;` directly onto the matched target element; if that element sits inside an ancestor with `overflow: hidden` or its own stacking context (`transform`, `z-index`), the target may still be clipped or stay behind the `z-200` scrim (inferred from source: pkg:src/components/MTour.vue:239; pkg:src/components/MTour.vue:377-382).
+- The highlight class forces `position: relative` on the target (a `fixed`, `absolute` or `sticky` target such as a FAB or a sticky header loses its positioning while its step is shown), sets `border-radius: 8px` and a `box-shadow` that replaces the target's own shadow. It is added with `classList` outside Vue, so a re-render of the target that rewrites its `class` binding removes it until the step changes again. Use `interactive` (ring only, the target is left alone) for such targets (source: pkg:src/components/MTour.vue:235-240; pkg:src/components/MTour.vue:377-382).
+- The tour is a `<Teleport to="body">` and reads `window` / `document` only in `onMounted`, watchers and `requestAnimationFrame`. Do not render it already open on the server (`modelValue` initially true during SSR): the teleported content would be part of the server render and hydrate against `<body>`. Open it from `onMounted` (or `<ClientOnly>` in Nuxt) after the page is hydrated (inferred from source: pkg:src/components/MTour.vue:281-286; pkg:src/components/MTour.vue:299).
+- `step.content` and `step.title` are plain text (interpolated, not `v-html`); use the `#content` slot for markup. A `step` index outside `steps` renders nothing (`step` is undefined) while `modelValue` stays true (source: pkg:src/components/MTour.vue:81; pkg:src/components/MTour.vue:338-341; pkg:src/components/MTour.vue:311).
+- `target` selectors are resolved with `document.querySelector` on each positioning pass, so the first match wins; a target in a closed panel (`display: none`) counts as missing and the tooltip falls back to the viewport (source: pkg:src/components/MTour.vue:88-94).
 - `MTour` does not close when pressing `Escape` (neither in modal nor in `interactive` mode); users close it via the `X` button, scrim click (when `!interactive`), or finishing the last step (source: pkg:src/components/MTour.vue:16-17; pkg:src/components/MTour.vue:302).
 - In `interactive` mode, a `requestAnimationFrame()` loop runs continuously while `modelValue` is `true`; ensure `modelValue` is set to `false` when the tour completes or is dismissed (source: pkg:src/components/MTour.vue:96-112; pkg:src/components/MTour.vue:277-280).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/utility/MTour.vue; site: https://m3ui.dev/components/utility/mtour.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MTour.vue; site: https://m3ui.dev/components/utility/mtour.
 - Used by example apps: `circuits`, `travel` (https://m3ui.dev/examples).

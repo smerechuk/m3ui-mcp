@@ -14,9 +14,9 @@ sources:
   - "pkg:src/__tests__/MPagination.test.ts"
   - "pkg:src/composables/useLocale.ts"
   - "pkg:src/plugin.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/navigation/MPagination.vue"
-verified: { by: "B4", at: "2026-11-26", method: "test-read" }
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/navigation/MPagination.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -62,8 +62,8 @@ A compact pager: a range label ("11–20 of 25"), a page label ("Page 2 of 3") a
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MPagination>`. Strings come from `useLocale()`, which reads the app locale provided by `createM3UI({ locale })` or the Nuxt module's `locale` option (source: pkg:src/composables/useLocale.ts:1213-1222; pkg:src/plugin.ts:173-175).
-- Without any locale the text is English: "1–10 of 25", "Page 1 of 3", "Previous page", "Next page". Before 0.8.8 the texts were hardcoded Spanish (source: pkg:src/composables/useLocale.ts:808-811; lib@9a05736:CHANGELOG.md:619).
+- Auto-imported as `<MPagination>`. Strings come from `useLocale()`, which reads the app locale provided by `createM3UI({ locale })` or the Nuxt module's `locale` option (source: pkg:src/composables/useLocale.ts:1745-1758; pkg:src/plugin.ts:190-192).
+- Without any locale the text is English: "1–10 of 25", "Page 1 of 3", "Previous page", "Next page". Before 0.8.8 the texts were hardcoded Spanish (source: pkg:src/composables/useLocale.ts:942; pkg:src/composables/useLocale.ts:1121-1124; lib@5999b7c:CHANGELOG.md:757).
 - The library has no Polish preset. A Polish app supplies the four keys itself, plus `noResults` (see the Polish example below, and `content/nuxt/i18n-auto.md`).
 
 ## Examples
@@ -182,5 +182,5 @@ const total = computed(() => data.value?.total ?? 0)
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/navigation/MPagination.vue; site: https://m3ui.dev/components/navigation/mpagination.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/navigation/MPagination.vue; site: https://m3ui.dev/components/navigation/mpagination.
 - No example app uses it directly.

@@ -4,7 +4,7 @@ category: data-display
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.4.0"
-ssr: ok
+ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MCertificate }
 related: [MSignaturePad, MQRCode, MReceipt, MTicket, MButton]
@@ -15,13 +15,13 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:44"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:src/composables/_printElement.ts:1-36"
-  - "pkg:src/composables/useLocale.ts:619-622"
-  - "pkg:src/composables/useLocale.ts:1192-1195"
+  - "pkg:src/composables/useLocale.ts:645-648"
+  - "pkg:src/composables/useLocale.ts:1236-1239"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:109"
-  - "docs@51b7fdc:src/pages/components/data-display/MCertificate.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:247"
+  - "docs@b784151:src/pages/components/data-display/MCertificate.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -32,7 +32,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Training completions, operator safety/forklift certifications, quality compliance awards or membership diplomas that work both as on-screen previews and A4 printouts (source: pkg:src/components/MCertificate.vue:14-17; docs@51b7fdc:src/pages/components/data-display/MCertificate.vue).
+- Training completions, operator safety/forklift certifications, quality compliance awards or membership diplomas that work both as on-screen previews and A4 printouts (source: pkg:src/components/MCertificate.vue:14-17; docs@b784151:src/pages/components/data-display/MCertificate.vue).
 - Embedding digital signatures captured via `MSignaturePad` (`CertificateSignature.image`) or adding a verification `MQRCode` inside `#default` (source: pkg:src/components/MCertificate.vue:7-8; pkg:src/components/MCertificate.vue:21).
 
 ### When not to use
@@ -52,7 +52,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## Behavior
 
-- Localized defaults: `title`, `presentedTo`, the `"Date"` label and `"Certificate ID"` prefix fall back to `useLocale()` keys (`certTitle`, `certPresentedTo`, `certDate`, `certId`); `date` formats with `Intl.DateTimeFormat(locale.lang, { dateStyle: 'long' })` (source: pkg:src/components/MCertificate.vue:68-72; pkg:src/components/MCertificate.vue:102-140; pkg:src/composables/useLocale.ts:1192-1195).
+- Localized defaults: `title`, `presentedTo`, the `"Date"` label and `"Certificate ID"` prefix fall back to `useLocale()` keys (`certTitle`, `certPresentedTo`, `certDate`, `certId`); `date` formats with `Intl.DateTimeFormat(locale.lang, { dateStyle: 'long' })` (source: pkg:src/components/MCertificate.vue:68-72; pkg:src/components/MCertificate.vue:102-140; pkg:src/composables/useLocale.ts:1236-1239).
 - Seal: renders a 24-point SVG rosette with `MIcon` (`workspace_premium` by default); passing `:seal="false"` hides it unless the `#seal` slot is provided (source: pkg:src/components/MCertificate.vue:115-129; pkg:src/__tests__/MCertificate.test.ts:25-31).
 - Printing: calling `certRef.value?.print()` passes the element to internal `printElement()`, which copies current page stylesheets into a hidden `<iframe>`, removes `.dark` so print output is always light-mode, sets `@page { size: A4 <orientation>; margin: 0 }`, and calls `window.print()` (source: pkg:src/components/MCertificate.vue:77-85; pkg:src/composables/_printElement.ts:6-36).
 
@@ -70,7 +70,8 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 ## SSR / Nuxt
 
 - Renders cleanly on SSR (`ssr.test.ts` passes `{ recipient: 'Ana' }`); `print()` touches `document` only when invoked imperatively on the client (source: pkg:src/components/MCertificate.vue:77-83; pkg:src/__tests__/ssr.test.ts:44; pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/composables/_printElement.ts:7).
-- Auto-imported in Nuxt as `<MCertificate>` (source: nuxt:dist/module.mjs:52-56).
+- Auto-imported in Nuxt as `<MCertificate>` (source: nuxt:dist/module.mjs:56-60).
+- **Time zone.** `date` is formatted with `Intl.DateTimeFormat(..., { dateStyle: 'long' })` in the host time zone, so a `Date` or ISO string with a time part can print another day on a server in a different zone; pass a date-only value or format the date yourself (source: pkg:src/components/MCertificate.vue:68-72).
 
 ## Examples
 
@@ -167,4 +168,4 @@ const props = defineProps<{
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MCertificate.vue and https://m3ui.dev/components/data-display/mcertificate
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MCertificate.vue and https://m3ui.dev/components/data-display/mcertificate

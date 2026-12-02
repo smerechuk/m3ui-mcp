@@ -15,18 +15,18 @@ sources:
   - "pkg:src/components/MMapFilter.vue:1-83"
   - "pkg:src/composables/useMapFilter.ts:1-46"
   - "pkg:src/composables/useMap.ts:58-80"
-  - "pkg:src/components/MChip.vue:1-120"
+  - "pkg:src/components/MChip.vue:1-121"
   - "pkg:src/__tests__/MMapLayers.test.ts:192-228"
   - "pkg:src/__tests__/MMapTools.test.ts:185-196"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:333"
-  - "lib@9a05736:CHANGELOG.md:454"
-  - "docs@51b7fdc:src/pages/components/map/MMapFilter.vue"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:471"
+  - "lib@5999b7c:CHANGELOG.md:592"
+  - "docs@b784151:src/pages/components/map/MMapFilter.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -72,7 +72,7 @@ verified:
 ## SSR / Nuxt
 
 - Safe inside `<MMap>` (deferred until client `map` mount) and outside `<MMap>` with `:map="mapRef"`: when `values` is provided, chips render on the server; when `values` is omitted, `valuesOf()` returns `[]` on the server until the map loads and emits `idle` in the browser (source: pkg:src/components/MMapFilter.vue:34-35; pkg:src/components/MMapFilter.vue:50-58; pkg:src/composables/useMapFilter.ts:32-35).
-- Nuxt auto-imports `<MMapFilter>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:52-57).
+- Nuxt auto-imports `<MMapFilter>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -193,8 +193,11 @@ const selected = ref<(string | number)[]>(['dock'])
 
 - **Auto-discovered `values` only read tiles currently loaded in view**: when `values` is omitted, `valuesOf()` queries `map.querySourceFeatures()` once on ready and once on `idle`; features outside the initial viewport or unloaded zoom levels will not appear as chips (source: pkg:src/components/MMapFilter.vue:50-54; pkg:src/composables/useMapFilter.ts:28-43).
 - **`MMapGeoJson` default layer IDs include geometry suffixes**: when filtering a default `MMapGeoJson` with `id="zones"`, pass the specific layer ID such as `zones-fill`, `zones-line`, or `zones-circle` (only one layer ID per `MMapFilter`) (source: pkg:src/components/MMapGeoJson.vue:54-61; pkg:src/components/MMapFilter.vue:16).
+- **Chips are not refreshed when the data changes**: auto-discovered options are read once on ready and once on the next `idle`. Replacing an `MMapGeoJson`'s `data`, changing `property`, or panning to new tiles does not re-read them (only a `layer` id change re-applies the filter, not the chips), and a selected value that is no longer an option stays in the filter without a chip to clear it. Pass `values` explicitly for data that changes (source: pkg:src/components/MMapFilter.vue:34-35; pkg:src/components/MMapFilter.vue:50-66).
+- **Matching is typed**: the expression is `['in', ['get', property], ['literal', values]]`, so a numeric property needs `number` values and a string property `string` values; `labels` are looked up by `String(value)` (source: pkg:src/components/MMapFilter.vue:41; pkg:src/components/MMapFilter.vue:80).
+- **It owns the layer's filter while mounted**: on unmount it calls `setFilter(layer, null)`, and `valuesOf` is empty on the server, so without `values` the server renders no chips and the row appears after the map's `idle` (a layout shift, no hydration mismatch) (source: pkg:src/components/MMapFilter.vue:50-67).
 - **A bound `v-model` must be updated by the parent**: the selection in effect is `modelValue` whenever it is passed (`props.modelValue ?? local`), so a toggle only takes effect after the parent stores the emitted array from `update:modelValue`; the internal `local` copy is still written on every toggle but is ignored while `modelValue` is bound (source: pkg:src/components/MMapFilter.vue:36-48).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/map/MMapFilter.vue and https://m3ui.dev/components/map/mmapfilter
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/map/MMapFilter.vue and https://m3ui.dev/components/map/mmapfilter

@@ -15,17 +15,17 @@ sources:
   - "pkg:src/__tests__/MOrderBook.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/advanced/MOrderBook.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/advanced/MOrderBook.vue"
 verified:
-  by: "B5"
-  at: "2026-11-28"
-  method: source-read
+  by: "R2"
+  at: "2026-12-02"
+  method: "source-read"
 ---
 
 ## Summary
 
-`MOrderBook` displays a live exchange order book of `bids` and `asks` with cumulative depth bars, running totals, configurable price-bucket grouping (`step`), last-price direction indicator, spread calculation, change-flash animations, and clickable price levels (source: pkg:src/components/MOrderBook.vue:8-15; lib@9a05736:CHANGELOG.md:99).
+`MOrderBook` displays a live exchange order book of `bids` and `asks` with cumulative depth bars, running totals, configurable price-bucket grouping (`step`), last-price direction indicator, spread calculation, change-flash animations, and clickable price levels (source: pkg:src/components/MOrderBook.vue:8-15; lib@5999b7c:CHANGELOG.md:237).
 
 ## Usage
 
@@ -58,7 +58,7 @@ verified:
 - Spread is computed between the best visible bid and best visible ask (`bestAsk - bestBid` and percentage relative to mid-price) (source: pkg:src/components/MOrderBook.vue:95-101).
 - Watching the computed bid and ask rows, any level whose aggregated `size` differs from the previous render triggers a 700ms `.m3-ob-flash` overlay keyed by an incrementing counter so repeated updates restart the animation (source: pkg:src/components/MOrderBook.vue:116-137; pkg:src/__tests__/MOrderBook.test.ts:42-51).
 - Clicking any row emits `select` with `{ price, size, side }` (source: pkg:src/components/MOrderBook.vue:142-144; pkg:src/__tests__/MOrderBook.test.ts:61-65).
-- Headers (`bookPrice`, `bookSize`, `bookTotal`, `bookSpread`) and `Intl.NumberFormat` locale come from `useLocale()` (source: pkg:src/components/MOrderBook.vue:18-20; pkg:src/components/MOrderBook.vue:112-114; pkg:src/components/MOrderBook.vue:151-153; pkg:src/components/MOrderBook.vue:182; pkg:src/composables/useLocale.ts:1110-1113).
+- Headers (`bookPrice`, `bookSize`, `bookTotal`, `bookSpread`) and `Intl.NumberFormat` locale come from `useLocale()` (source: pkg:src/components/MOrderBook.vue:18-20; pkg:src/components/MOrderBook.vue:112-114; pkg:src/components/MOrderBook.vue:151-153; pkg:src/components/MOrderBook.vue:182; pkg:src/composables/useLocale.ts:1136-1139).
 
 ## Styling
 
@@ -74,7 +74,7 @@ verified:
 ## SSR / Nuxt
 
 - Safe for SSR: renders full HTML markup on the server; flash timers and watchers only trigger on reactive updates after mount (source: pkg:src/components/MOrderBook.vue:120-137; pkg:src/__tests__/ssr.test.ts:36; pkg:src/__tests__/ssr.test.ts:65-77).
-- Nuxt: auto-imported as `<MOrderBook>` with no optional peer dependencies (source: nuxt:dist/module.mjs:52-57).
+- Nuxt: auto-imported as `<MOrderBook>` with no optional peer dependencies (source: nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -192,10 +192,14 @@ const asks = [[100.5, 1.8], [101.0, 5.2]] as [number, number][]
 ## Pitfalls
 
 - In `layout="split"`, the running `Total` column is omitted from the table even though depth bar widths still reflect cumulative `total` (source: pkg:src/components/MOrderBook.vue:164; pkg:src/components/MOrderBook.vue:221-257).
+- **The spread percentage is not localized**: the spread value uses the locale's `Intl.NumberFormat`, but the percentage is `percent.toFixed(3)` (always a dot decimal separator), so a Polish UI shows `1.234` next to `1,25` (source: pkg:src/components/MOrderBook.vue:112-114; pkg:src/components/MOrderBook.vue:182; pkg:src/components/MOrderBook.vue:215).
+- **Levels are merged by price before display**: duplicate prices in `bids`/`asks` are summed (also after `step` bucketing), levels with `size <= 0` disappear, and input order does not matter, so the Vue keys (`a<price>`/`b<price>`) are unique; keep `price` numeric, since `step` rounding uses floating point nudged by `1e-9` (source: pkg:src/components/MOrderBook.vue:68-88; pkg:src/components/MOrderBook.vue:158; pkg:src/components/MOrderBook.vue:189).
+- **Every row is a `<button>` (a Tab stop) with no accessible name beyond its text**: with `levels: 10` there are up to 20 tab stops; the rows have no `aria-label` and the depth bars are decorative spans. Set `flash` to `false` for reduced animation noise (the flash CSS is already disabled under `prefers-reduced-motion`) (source: pkg:src/components/MOrderBook.vue:156-169; pkg:src/components/MOrderBook.vue:283-286).
+- **Colors default to the theme's `success` and `error` roles** (`var(--color-success)` / `var(--color-error)`); pass any CSS color for `bidColor`/`askColor`, and the same colors tint both the price text and the depth bar (opacity 0.14) (source: pkg:src/components/MOrderBook.vue:52-53; pkg:src/components/MOrderBook.vue:264-266).
 - `lastPrice` displays no directional arrow on initial mount; the arrow only appears after `lastPrice` changes to a different value (source: pkg:src/components/MOrderBook.vue:103-110).
 - `decimals` infers precision from `String(props.step).split('.')[1]` when `decimals` is omitted, which returns `0` for scientific-notation numbers below `1e-6` such as `1e-7` (and includes `'e-7'` in the length for `1.5e-7`); pass `decimals` explicitly for sub-`1e-6` tick sizes (inferred from source: pkg:src/components/MOrderBook.vue:59-66).
 - Because `step` rounds bids down and asks up, a large `step` relative to the bid-ask spread can show identical prices on both sides with a `0` spread (inferred from source: pkg:src/components/MOrderBook.vue:68-101).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/advanced/MOrderBook.vue and https://m3ui.dev/components/advanced/morderbook
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MOrderBook.vue and https://m3ui.dev/components/advanced/morderbook

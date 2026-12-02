@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:678"
-  - "docs@51b7fdc:src/pages/components/data-display/MResult.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:816"
+  - "docs@b784151:src/pages/components/data-display/MResult.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MResult` renders a centered outcome or HTTP status screen (`success`, `error`, `warning`, `info`, `404`, `403`, `500`) with a status-colored icon badge, locale-aware default title and description (overridable via `title`/`description`), an `#actions` row, and a `#default` extra slot (source: pkg:src/components/MResult.vue:2-86; lib@9a05736:CHANGELOG.md:678).
+`MResult` renders a centered outcome or HTTP status screen (`success`, `error`, `warning`, `info`, `404`, `403`, `500`) with a status-colored icon badge, locale-aware default title and description (overridable via `title`/`description`), an `#actions` row, and a `#default` extra slot (source: pkg:src/components/MResult.vue:2-86; lib@5999b7c:CHANGELOG.md:816).
 
 ## Usage
 
@@ -52,7 +52,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## Behavior
 
-- **Locale defaults**: `title` and `description` fall back to `useLocale()` keys `result<Status>Title` and `result<Status>Desc` (e.g. `resultSuccessTitle`, `result404Desc`); passing `title` or `description` replaces the respective default (source: pkg:src/components/MResult.vue:38-46; pkg:src/components/MResult.vue:68-73; pkg:src/composables/useLocale.ts:772-785).
+- **Locale defaults**: `title` and `description` fall back to `useLocale()` keys `result<Status>Title` and `result<Status>Desc` (e.g. `resultSuccessTitle`, `result404Desc`); passing `title` or `description` replaces the respective default (source: pkg:src/components/MResult.vue:38-46; pkg:src/components/MResult.vue:68-73; pkg:src/composables/useLocale.ts:798-811).
 - **No events or exposed state**: `MResult` is purely presentational; attach handlers to buttons inside `#actions` (source: pkg:src/components/MResult.vue:14-86; pkg:dist/api.json).
 
 ## Styling
@@ -67,7 +67,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## SSR / Nuxt
 
-- **SSR safe**: pure template + `useLocale()`, verified in `ssr.test.ts` without a DOM (source: pkg:src/components/MResult.vue:10-86; pkg:src/__tests__/ssr.test.ts:47).
+- **SSR safe**: pure template + `useLocale()`, verified in `ssr.test.ts` without a DOM (source: pkg:src/components/MResult.vue:10-86; pkg:src/__tests__/ssr.test.ts:51; pkg:src/__tests__/ssr.test.ts:71-84).
 - **Nuxt**: auto-imported as `<MResult>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -135,11 +135,13 @@ const titles: Record<'404' | '403' | '500', string> = {
 
 ## Pitfalls
 
+- **Status colours are not one family**: there is no `warning` or `info` colour role, so `status="warning"` paints `tertiary-container` and `status="info"` paints `primary-container` (same as `MAlert`), while `success` and `error` use their own roles. `403` and `500` use the same red `error-container` as `error`, and `404` is neutral `surface-container-high`. For a real amber warning screen define your own `warning` role (see the `color` foundation card) and compose the screen from `MIcon` and your own markup (source: pkg:src/components/MResult.vue:28-36).
+- **Heading and live region**: the title is a fixed `<h2>` and the root has no `role` or `aria-live`, so a result swapped in after an action is not announced; move focus to it or add `role="status"` yourself (source: pkg:src/components/MResult.vue:55; pkg:src/components/MResult.vue:67-69).
 - **No custom `icon` prop**: unlike `MEmptyState`, `MResult` always picks the icon from `status` (`check_circle`, `error`, `warning`, `info`, `search_off`, `lock`, `cloud_off`) and cannot be overridden via a prop or slot (source: pkg:src/components/MResult.vue:28-36; pkg:dist/api.json).
-- **Default English copy without a custom locale**: without passing a Polish `M3Locale` to `createM3UI({ locale })` (or `@m3ui-vue/nuxt` locale configuration), omitting `title` or `description` renders English defaults (source: pkg:src/components/MResult.vue:4-5; pkg:src/composables/useLocale.ts:772-785; lib@9a05736:CHANGELOG.md:678).
+- **Default English copy without a custom locale**: without passing a Polish `M3Locale` to `createM3UI({ locale })` (or `@m3ui-vue/nuxt` locale configuration), omitting `title` or `description` renders English defaults (source: pkg:src/components/MResult.vue:4-5; pkg:src/composables/useLocale.ts:798-811; lib@5999b7c:CHANGELOG.md:816).
 - **Empty string `""` hides description, not `undefined`**: passing `description=""` evaluates `description ?? config.defaultDesc` to `""` (falsy in `v-if`), hiding the `<p>`, whereas omitting it shows the locale default (inferred from source: pkg:src/components/MResult.vue:72).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MResult.vue and https://m3ui.dev/components/data-display/mresult
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MResult.vue and https://m3ui.dev/components/data-display/mresult
 - Used by example apps: `desktop`, `store` (https://m3ui.dev/examples).

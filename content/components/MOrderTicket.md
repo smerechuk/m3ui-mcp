@@ -4,7 +4,7 @@ category: data-display
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.4.0"
-ssr: ok
+ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MOrderTicket }
 related: [MTicket, MReceipt, MCountdown, MChip, MButton]
@@ -16,9 +16,9 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:89"
-  - "docs@51b7fdc:src/pages/components/data-display/MOrderTicket.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:227"
+  - "docs@b784151:src/pages/components/data-display/MOrderTicket.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -29,7 +29,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Order-fulfillment boards, packing queue cards, KDS screens or batch-picking stations where operators need live SLA age cues and one-tap line completion (source: pkg:src/components/MOrderTicket.vue:38-41; docs@51b7fdc:src/pages/components/data-display/MOrderTicket.vue).
+- Order-fulfillment boards, packing queue cards, KDS screens or batch-picking stations where operators need live SLA age cues and one-tap line completion (source: pkg:src/components/MOrderTicket.vue:38-41; docs@b784151:src/pages/components/data-display/MOrderTicket.vue).
 - Read-only historical tickets with frozen elapsed duration (`finishedAt` + `readonly`) (source: pkg:src/components/MOrderTicket.vue:62-75; pkg:src/__tests__/MOrderTicket.test.ts:38-42).
 
 ### When not to use
@@ -70,7 +70,8 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 ## SSR / Nuxt
 
 - Renders cleanly on SSR (`ssr.test.ts` renders `{ number: 1, createdAt: 0, items: [{ id: 1, name: 'Pizza' }] }`); the shared `window.setInterval` starts only on client mount when `typeof window !== 'undefined'` (source: pkg:src/components/MOrderTicket.vue:22-27; pkg:src/components/MOrderTicket.vue:90-93; pkg:src/__tests__/ssr.test.ts:30; pkg:src/__tests__/ssr.test.ts:65-77).
-- Auto-imported in Nuxt as `<MOrderTicket>` (source: nuxt:dist/module.mjs:52-56).
+- Auto-imported in Nuxt as `<MOrderTicket>` (source: nuxt:dist/module.mjs:56-60).
+- **Hydration mismatch.** The elapsed time (`m:ss` in the header, and the warn / late colour level) is derived from a module-level clock that setup refreshes with `Date.now()` when no ticket is mounted yet; the interval starts only in `onMounted`. The server HTML and the first client render are made at different seconds, so the timer text differs on hydration unless `finishedAt` is set (it freezes the value). The clock ref is module state shared by every ticket and every request on a server (source: pkg:src/components/MOrderTicket.vue:17-33; pkg:src/components/MOrderTicket.vue:90-93; pkg:src/components/MOrderTicket.vue:99-119).
 
 ## Examples
 
@@ -191,4 +192,4 @@ const archivedItems = [{ id: 201, name: 'Termos stalowy 1L', quantity: 1 }]
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MOrderTicket.vue and https://m3ui.dev/components/data-display/morderticket
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MOrderTicket.vue and https://m3ui.dev/components/data-display/morderticket

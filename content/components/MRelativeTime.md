@@ -4,7 +4,7 @@ category: data-display
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "0.6.0"
-ssr: ok
+ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MRelativeTime }
 related: [MCountdown, MAnimatedNumber, MOrderTicket]
@@ -16,11 +16,11 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:755"
-  - "lib@9a05736:CHANGELOG.md:951-952"
-  - "docs@51b7fdc:src/pages/components/data-display/MRelativeTime.vue"
-  - "docs@51b7fdc:src/examples/registry.ts"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:893"
+  - "lib@5999b7c:CHANGELOG.md:1089-1090"
+  - "docs@b784151:src/pages/components/data-display/MRelativeTime.vue"
+  - "docs@b784151:src/examples/registry.ts"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -31,7 +31,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Activity feeds, order/shipment audit logs, message timestamps and "last synced" indicators where human-friendly recency matters more than exact seconds (docs@51b7fdc:src/pages/components/data-display/MRelativeTime.vue; docs@51b7fdc:src/examples/registry.ts:36).
+- Activity feeds, order/shipment audit logs, message timestamps and "last synced" indicators where human-friendly recency matters more than exact seconds (docs@b784151:src/pages/components/data-display/MRelativeTime.vue; docs@b784151:src/examples/registry.ts:36).
 - Past or future timestamps that should update passively without occupying multiple digits or boxes (source: pkg:src/components/MRelativeTime.vue:28-52; pkg:src/__tests__/MRelativeTime.test.ts:6-21).
 
 ### When not to use
@@ -47,7 +47,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## Behavior
 
-- Locale resolution: uses `props.locale ?? appLocale.lang` from `useLocale()`, falling back to the app's configured M3UI locale automatically (source: pkg:src/components/MRelativeTime.vue:20-21; lib@9a05736:CHANGELOG.md:952).
+- Locale resolution: uses `props.locale ?? appLocale.lang` from `useLocale()`, falling back to the app's configured M3UI locale automatically (source: pkg:src/components/MRelativeTime.vue:20-21; lib@5999b7c:CHANGELOG.md:1090).
 - Magnitude divisions and adaptive refresh cadence (`DIVISIONS`):
   - `< 60` seconds: formats in `seconds`, refreshes every `1_000` ms (`1` s) (source: pkg:src/components/MRelativeTime.vue:29).
   - `< 60` minutes: formats in `minutes`, refreshes every `30_000` ms (`30` s) (source: pkg:src/components/MRelativeTime.vue:30).
@@ -71,7 +71,8 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 - Tested in SSR (`ssr.test.ts` renders `{ value: new Date(0) }`) (source: pkg:src/__tests__/ssr.test.ts:46; pkg:src/__tests__/ssr.test.ts:65-77).
 - Caveat: the immediate `date` watcher schedules a timer during initial setup (even on the server), so timestamps less than 1 year away create a `window.setTimeout` during SSR while unmount cleanup does not run on the server (inferred from source: pkg:src/components/MRelativeTime.vue:40-55).
-- Auto-imported in Nuxt as `<MRelativeTime>` (source: nuxt:dist/module.mjs:52-56).
+- Auto-imported in Nuxt as `<MRelativeTime>` (source: nuxt:dist/module.mjs:56-60).
+- **Hydration mismatch.** The visible text is computed from `Date.now()` and `Intl.RelativeTimeFormat` during setup on both sides, so the server HTML and the first client render are made at different instants ("5 seconds ago" vs "7 seconds ago"; a minute boundary changes the text), and the `title` attribute is `toLocaleString` in the server's time zone, which differs from the browser's. Vue reports a hydration mismatch for fixed, recent timestamps; wrap the component in `<ClientOnly>` when the value is within about a day of now (source: pkg:src/components/MRelativeTime.vue:23-24; pkg:src/components/MRelativeTime.vue:57-69; pkg:src/components/MRelativeTime.vue:73).
 
 ## Examples
 
@@ -142,5 +143,5 @@ const props = defineProps<{
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MRelativeTime.vue and https://m3ui.dev/components/data-display/mrelativetime
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MRelativeTime.vue and https://m3ui.dev/components/data-display/mrelativetime
 - Used by example apps: chat, feed, mail (https://m3ui.dev/examples).

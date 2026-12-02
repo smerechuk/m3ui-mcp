@@ -16,10 +16,10 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:README.md"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useNotification.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useNotification.vue"
   - "https://m3ui.dev/composables/usenotification.md"
-verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -53,9 +53,9 @@ A second, plainer queue of transient messages next to `useToast`: same shape (`s
 
 ## Lifecycle and SSR
 
-- The host is mounted on the first `show()` in its own Vue app, as `<div id="m3-notification-host">` in `<body>`; the same arrangement and the same SSR caveats as `useToast`: state is module-level, `show()` on the server still fills the list and starts a timer, so call it only from client code (source: pkg:src/composables/useNotification.ts:30-37; pkg:src/composables/useNotification.ts:58; pkg:src/__tests__/ssr.test.ts:178-189) (inferred from source: pkg:src/composables/useNotification.ts:76-80).
-- The close button label follows the `createM3UI()` locale (source: pkg:src/__tests__/hostLocale.test.ts:19-27; lib@9a05736:CHANGELOG.md:581).
-- Nuxt: auto-imported as `useM3Notification` (source: nuxt:README.md:81).
+- The host is mounted on the first `show()` in its own Vue app, as `<div id="m3-notification-host">` in `<body>`; the same arrangement and the same SSR caveats as `useToast`: state is module-level, `show()` on the server still fills the list and starts a timer, so call it only from client code (source: pkg:src/composables/useNotification.ts:30-37; pkg:src/composables/useNotification.ts:58; pkg:src/__tests__/ssr.test.ts:184-195) (inferred from source: pkg:src/composables/useNotification.ts:76-80).
+- The close button label follows the `createM3UI()` locale (source: pkg:src/__tests__/hostLocale.test.ts:19-27; lib@5999b7c:CHANGELOG.md:719).
+- Nuxt: auto-imported as `useM3Notification` (source: nuxt:README.md:82).
 
 ## Behavior
 
@@ -183,9 +183,9 @@ defineExpose({ onSynced })
 
 - The `closable: false` default of `loading()` survives `update(…, { loading: false })` (see Behavior).
 - Not announced to assistive technology (see Accessibility).
-- The 0.4.0 changelog entry mentions a separate notification component; the current package exports none, and the notifications are drawn by an internal host that you cannot place yourself (source: lib@9a05736:CHANGELOG.md:1147; pkg:src/composables/useNotification.ts:2).
+- The 0.4.0 changelog entry mentions a separate notification component; the current package exports none, and the notifications are drawn by an internal host that you cannot place yourself (source: lib@5999b7c:CHANGELOG.md:1285; pkg:src/composables/useNotification.ts:2).
 - Same-text duplicates merge into a badge (see Behavior).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useNotification.vue ; site: https://m3ui.dev/composables/usenotification.
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useNotification.vue ; site: https://m3ui.dev/composables/usenotification.

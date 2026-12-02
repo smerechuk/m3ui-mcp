@@ -12,10 +12,10 @@ sources:
   - "pkg:src/components/MTextField.vue"
   - "pkg:src/__tests__/useAutoGrow.test.ts"
   - "pkg:src/index.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useAutoGrow.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useAutoGrow.vue"
   - "https://m3ui.dev/composables/useautogrow.md"
-verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -188,4 +188,4 @@ const note = defineModel<string>({ default: '' })
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useAutoGrow.vue ; site: https://m3ui.dev/composables/useautogrow. Added in 1.2.0 (source: lib@9a05736:CHANGELOG.md:315).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useAutoGrow.vue ; site: https://m3ui.dev/composables/useautogrow. Added in 1.2.0 (source: lib@5999b7c:CHANGELOG.md:453).

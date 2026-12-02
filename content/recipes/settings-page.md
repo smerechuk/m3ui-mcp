@@ -11,19 +11,19 @@ sources:
   - "https://m3.material.io/components/lists/overview"
   - "https://m3.material.io/components/switch/overview"
   - "https://m3.material.io/components/segmented-buttons/overview"
-  - "pkg:src/components/MList.vue:9-30"
-  - "pkg:src/components/MListItem.vue:2-16"
-  - "pkg:src/components/MListItem.vue:312-326"
-  - "pkg:src/components/MListItem.vue:474-486"
-  - "pkg:src/components/MSwitch.vue:120-140"
-  - "pkg:src/components/MSwitch.vue:164-166"
-  - "pkg:src/components/MSegmentedButton.vue:11-30"
-  - "pkg:src/components/MSegmentedButton.vue:52-82"
+  - "pkg:src/components/MList.vue:15-42"
+  - "pkg:src/components/MListItem.vue:2-17"
+  - "pkg:src/components/MListItem.vue:332-361"
+  - "pkg:src/components/MListItem.vue:534-546"
+  - "pkg:src/components/MSwitch.vue:233-264"
+  - "pkg:src/components/MSwitch.vue:233-236"
+  - "pkg:src/components/MSegmentedButton.vue:11-31"
+  - "pkg:src/components/MSegmentedButton.vue:53-83"
   - "pkg:src/components/MSelect.vue:28-70"
   - "pkg:src/components/MSection.vue:2-12"
 verified:
-  by: "B8"
-  at: "2026-11-26"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -37,9 +37,9 @@ Do not use it for data entry that has to be saved as a whole (a company profile 
 
 - `MTopAppBar`: the title and a back arrow.
 - `MSection`: a titled group with optional subtitle, actions and divider (source: pkg:src/components/MSection.vue:2-12).
-- `MList` (`segmented` gives each row its own rounded background, `dividers` draws lines) and `MListItem` (`title`, `subtitle`, `icon`, `trailing="switch"` with `v-model:trailing-value`, `to`) (source: pkg:src/components/MList.vue:9-30; pkg:src/components/MListItem.vue:2-16).
-- `MSwitch`: a native checkbox drawn as a switch, `label`, `color`, `icon` (source: pkg:src/components/MSwitch.vue:120-140).
-- `MSegmentedButton`: two to five options of one choice (`options` with `{ value, label, icon }`, `v-model`) (source: pkg:src/components/MSegmentedButton.vue:11-30).
+- `MList` (`segmented` gives each row its own rounded background, `dividers` draws lines) and `MListItem` (`title`, `subtitle`, `icon`, `trailing="switch"` with `v-model:trailing-value`, `to`) (source: pkg:src/components/MList.vue:15-42; pkg:src/components/MListItem.vue:2-17).
+- `MSwitch`: a native checkbox drawn as a switch, `label`, `color`, `icon` (source: pkg:src/components/MSwitch.vue:233-264).
+- `MSegmentedButton`: two to five options of one choice (`options` with `{ value, label, icon }`, `v-model`) (source: pkg:src/components/MSegmentedButton.vue:11-31).
 - `MSelect`: one choice from many, `mode="modal"` on a phone.
 - `MButton`, `MDivider`: sign out and separators. `useToast`: feedback for settings that take a moment.
 
@@ -187,7 +187,7 @@ const printers = [
 
 ## Phone
 
-One column, full-width rows of 56 px (72 px with a subtitle), the control at the right end. Put the most frequently toggled settings first. The switch itself is 52 by 32 px (a 48 px high touch area) (source: pkg:src/components/MSwitch.vue:120-140); the row does not toggle on a tap outside the switch, so touch users must hit the control directly. If a larger hit target is needed, use the `MSwitch` with `label` variant, whose label is part of the same `<label>` and toggles it.
+One column, full-width rows of 56 px (72 px with a subtitle), the control at the right end. Put the most frequently toggled settings first. The switch itself is 52 by 32 px (a 48 px high touch area) (source: pkg:src/components/MSwitch.vue:244-259); the row does not toggle on a tap outside the switch, so touch users must hit the control directly. If a larger hit target is needed, use the `MSwitch` with `label` variant, whose label is part of the same `<label>` and toggles it.
 
 ## Wide window
 
@@ -195,10 +195,10 @@ Keep the form-like column narrow (`max-w-2xl`) in the middle of the content area
 
 ## Pitfalls
 
-- Only the switch toggles. A click on the row of an `MListItem` with `trailing="switch"` emits `click`, but nothing flips the value (source: pkg:src/components/MListItem.vue:312-326). Do not toggle in `@click` as well, or a click on the switch (which also bubbles to the row) toggles twice.
-- `MSwitch` renders a visually hidden `<input type="checkbox">` with no `role="switch"` and takes its accessible name only from its own `label` prop (source: pkg:src/components/MSwitch.vue:134-139; pkg:src/components/MSwitch.vue:164-166). The switch in `MListItem trailing="switch"` has no `label`, so it has no accessible name (inferred from source: pkg:src/components/MListItem.vue:474-486). Use the `MSwitch label` variant on screens where this matters.
+- Only the switch toggles. A click on the row of an `MListItem` with `trailing="switch"` emits `click`, but nothing flips the value (source: pkg:src/components/MListItem.vue:332-361). Do not toggle in `@click` as well, or a click on the switch (which also bubbles to the row) toggles twice.
+- `MSwitch` renders a visually hidden `<input type="checkbox" role="switch">` inside a `<label>` root, and takes its accessible name only from its own `label` prop (an `aria-label` you pass lands on the `<label>`, not on the input). It has `name`, `required`, `rules`, `error`/`errorLabel` and a `blur` event too. The switch that `MListItem trailing="switch"` renders is a bare `<MSwitch>` without `label`, so it has no accessible name even though the row shows a title (inferred from source: pkg:src/components/MSwitch.vue:233-264; pkg:src/components/MListItem.vue:540-541). Use the `MSwitch label` variant on screens where this matters.
 - `trailing-value` is a controlled value: you must write the new value back in `@update:trailing-value`, or the switch snaps back.
-- `MSegmentedButton` marks segments with `aria-pressed` inside a `role="group"`, not as radios (source: pkg:src/components/MSegmentedButton.vue:52-82). Give the group a heading near it so it has context. Its `v-model` value type follows the option values, so cast in the handler as above, or type the options.
+- `MSegmentedButton` marks segments with `aria-pressed` inside a `role="group"`, not as radios (source: pkg:src/components/MSegmentedButton.vue:53-83). Give the group a heading near it so it has context. Its `v-model` value type follows the option values, so cast in the handler as above, or type the options.
 - Do not store a setting in several places. A cookie read by the server avoids a flash of the wrong value, but then keep the object small (a cookie is sent with every request).
 - Reading a cookie default of `{}` and merging `DEFAULTS` at read time (as `useMySettings` does) means adding a new setting later does not break stored values.
 - Theme, palette and contrast belong to the library (`useTheme`, `useColorPalette`) and have their own storage: use the `theme-palette-contrast` recipe instead of duplicating them in this object.

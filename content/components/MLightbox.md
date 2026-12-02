@@ -19,17 +19,17 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:436"
-  - "lib@9a05736:CHANGELOG.md:465"
-  - "lib@9a05736:CHANGELOG.md:598"
-  - "lib@9a05736:CHANGELOG.md:930-935"
-  - "docs@51b7fdc:src/pages/components/data-display/MLightbox.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:574"
+  - "lib@5999b7c:CHANGELOG.md:603"
+  - "lib@5999b7c:CHANGELOG.md:736"
+  - "lib@5999b7c:CHANGELOG.md:1068-1073"
+  - "docs@b784151:src/pages/components/data-display/MLightbox.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MLightbox` is a full-screen, gesture-driven image viewer (`Teleport` to `body`) supporting explicit `items` or auto-detected `<img>` elements in its default slot, spring-animated container-transform opening from thumbnails, swipe navigation, pinch/wheel/double-tap zoom, and drag-to-dismiss (source: pkg:src/components/MLightbox.vue:2-28; lib@9a05736:CHANGELOG.md:598).
+`MLightbox` is a full-screen, gesture-driven image viewer (`Teleport` to `body`) supporting explicit `items` or auto-detected `<img>` elements in its default slot, spring-animated container-transform opening from thumbnails, swipe navigation, pinch/wheel/double-tap zoom, and drag-to-dismiss (source: pkg:src/components/MLightbox.vue:2-28; lib@5999b7c:CHANGELOG.md:736).
 
 ## Usage
 
@@ -57,7 +57,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 ## Behavior
 
 - **Auto-scan vs explicit `items`**: omitting `items` scans `<img>` children (using `currentSrc || src`, `alt`, and `dataset.caption || title`) and attaches `cursor: zoom-in` and click handlers; `data-lightbox="false"` opts an image out (source: pkg:src/components/MLightbox.vue:750-768; pkg:src/__tests__/MLightbox.test.ts:86-110).
-- **Container-transform open/close**: when opened from a scanned `<img>` or `open(index, sourceEl)`, `MLightbox` computes the thumbnail's rect, crop (`clip-path: inset(...)`), and border radius, springing from the thumbnail into the stage and back on close; without an origin element, it scales and fades (source: pkg:src/components/MLightbox.vue:226-240; pkg:src/components/MLightbox.vue:268-288; pkg:src/__tests__/MLightbox.test.ts:436-459).
+- **Container-transform open/close**: when opened from a scanned `<img>` or `open(index, sourceEl)`, `MLightbox` computes the thumbnail's rect, crop (`clip-path: inset(...)`), and border radius, springing from the thumbnail into the stage and back on close; without an origin element, it scales and fades (source: pkg:src/components/MLightbox.vue:226-240; pkg:src/components/MLightbox.vue:262-288; pkg:src/__tests__/MLightbox.test.ts:436-459).
 - **Gestures & zoom**:
   - **Swipe / drag**: horizontal drag switches images past 25% of stage width (capped at 120px) or velocity > 500 px/s, respecting `loop` (resists 0.3× past non-looping ends). Vertical drag (or horizontal when single image) enters dismiss mode, fading the backdrop and closing beyond 120px or 800 px/s (source: pkg:src/components/MLightbox.vue:541-557; pkg:src/components/MLightbox.vue:625-648; pkg:src/__tests__/MLightbox.test.ts:148-185; pkg:src/__tests__/MLightbox.test.ts:233-254).
   - **Zoom (`zoom`, `maxZoom`)**: double-tap/double-click toggles 2.5× zoom (clamped to `maxZoom`, default `4`) around the tapped point; two-finger pinch, mouse wheel / trackpad `ctrl+wheel`, and `+`/`=`/`-`/`0` keys also zoom, and single-pointer dragging pans within image bounds while zoomed (source: pkg:src/components/MLightbox.vue:428-487; pkg:src/components/MLightbox.vue:520-616; pkg:src/components/MLightbox.vue:685-687; pkg:src/__tests__/MLightbox.test.ts:256-287; pkg:src/__tests__/MLightbox.test.ts:368-434).
@@ -67,7 +67,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## Styling
 
-- **Persistent dark chrome**: uses `bg-black`, `text-white`, and dark gradient bars intentionally (not theme `bg-scrim` or surface tokens) so photos appear on a neutral dark stage regardless of app palette (source: pkg:src/components/MLightbox.vue:814-819; lib@9a05736:CHANGELOG.md:850).
+- **Persistent dark chrome**: uses `bg-black`, `text-white`, and dark gradient bars intentionally (not theme `bg-scrim` or surface tokens) so photos appear on a neutral dark stage regardless of app palette (source: pkg:src/components/MLightbox.vue:814-819; lib@5999b7c:CHANGELOG.md:988).
 - **Image corners**: `rounded` (default `true`) applies `rounded-2xl` (and interpolates `16px` radius during container transform); set `:rounded="false"` for sharp edges (source: pkg:src/components/MLightbox.vue:234; pkg:src/components/MLightbox.vue:847).
 - **Attribute fallthrough**: `$attrs` are bound onto the `<div class="contents">` slot wrapper (source: pkg:src/components/MLightbox.vue:43; pkg:src/components/MLightbox.vue:806).
 
@@ -80,7 +80,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## SSR / Nuxt
 
-- **Caveats**: renders only the default slot on the server (never teleports the dialog during SSR). When `modelValue` starts as `true` and `createM3UI({ isHydrating })` indicates hydration, opening is deferred until mounted on the client so server and initial client HTML match (source: pkg:src/components/MLightbox.vue:350-358; lib@9a05736:CHANGELOG.md:465; pkg:src/__tests__/ssr.test.ts:55; pkg:src/__tests__/ssr.test.ts:79-82).
+- **Caveats**: renders only the default slot on the server (never teleports the dialog during SSR). When `modelValue` starts as `true` and `createM3UI({ isHydrating })` indicates hydration, opening is deferred until mounted on the client so server and initial client HTML match (source: pkg:src/components/MLightbox.vue:350-358; lib@5999b7c:CHANGELOG.md:603; pkg:src/__tests__/ssr.test.ts:55; pkg:src/__tests__/ssr.test.ts:79-82).
 - **Nuxt**: auto-imported as `<MLightbox>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -185,10 +185,15 @@ function download(item: PhotoItem) {
 
 - **Auto-scan is disabled when `items` is passed**: `scan()` exits early if `props.items` is defined, so clicking `<img>` elements inside the default slot will not open the viewer when using `:items="..."`; wire click handlers or call `open(index, el)` yourself (source: pkg:src/components/MLightbox.vue:750-751).
 - **Single-image click delay when `zoom` is enabled**: single taps wait `260` ms before toggling the chrome bars (or closing on backdrop tap) so double-tap zoom can be detected; disabling `:zoom="false"` removes the delay (source: pkg:src/components/MLightbox.vue:673-677).
-- **No `class` styling on the modal overlay**: `$attrs` go onto the `<div class="contents">` slot wrapper rather than the teleported dialog (source: pkg:src/components/MLightbox.vue:806-813).
+- **No `class` styling on the modal overlay**: `inheritAttrs` is `false` and `$attrs` go onto the `<div class="contents">` slot wrapper rather than the teleported dialog. That wrapper is `display: contents`, so a `class` such as `w-64` or `bg-surface` on `<MLightbox>` has no visible box to act on (source: pkg:src/components/MLightbox.vue:43; pkg:src/components/MLightbox.vue:806-813).
+- **Auto-scan overwrites `onclick` and `cursor` on your images**: `scan()` assigns `img.onclick` (replacing any existing property handler, and calling `preventDefault()` so an `<a>` around the image does not navigate) and sets `style.cursor = 'zoom-in'`. It runs once on mount and again from a `MutationObserver` (child list, subtree, `src` attribute) only; it never runs on the server, so scanned images are not clickable until hydration (source: pkg:src/components/MLightbox.vue:750-775).
+- **Open on first render needs `isHydrating`**: with SSR the viewer is closed in the server HTML. A `v-model` that is already `true` on the first client render opens in `setup` unless `createM3UI({ isHydrating })` reports hydration, and the teleported dialog then mounts during hydration (mismatch). `@m3ui-vue/nuxt` wires `isHydrating`; a hand-rolled `createSSRApp` must do it, or start `v-model` as `false` and set it in `onMounted` (source: pkg:src/components/MLightbox.vue:350-358; nuxt:dist/runtime/plugin.js:40).
+- **Document-wide keys while open**: `ArrowLeft`/`ArrowRight`, `+`/`=`/`-`/`0` are listened on `document` and `preventDefault()`ed, so they also fire when focus sits in an input behind the viewer (only `Tab` is trapped, and only among the viewer's own buttons) (source: pkg:src/components/MLightbox.vue:682-701).
+- **`aria-label` of the dialog comes from the data**: it is `alt`, else `caption`, else the position label of the current item, so give every item an `alt` (source: pkg:src/components/MLightbox.vue:817).
+- **Thumbnails are cropped squares**: `showThumbnails` renders 56 px (`h-14 w-14`) `object-cover` buttons with an empty `alt`; the accessible name is `item.alt` or the "item n of m" locale string. The strip is only shown with 2 or more items (source: pkg:src/components/MLightbox.vue:898-915).
 - **`actions` slot buttons sit on a dark stage**: style custom `#actions` icons in light/white color (e.g. `style="color: #fff"`), because theme `on-surface` may be dark in light mode while the lightbox backdrop is always hex #000 (inferred from source: pkg:src/components/MLightbox.vue:868; pkg:src/components/MLightbox.vue:871-873).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MLightbox.vue and https://m3ui.dev/components/data-display/mlightbox
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MLightbox.vue and https://m3ui.dev/components/data-display/mlightbox
 - Used by example apps: `chat`, `feed`, `files`, `mail`, `store` (https://m3ui.dev/examples).

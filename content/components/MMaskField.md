@@ -16,8 +16,8 @@ sources:
   - "pkg:src/components/MMaskField.vue:176-187"
   - "pkg:src/components/MMaskField.vue:191-241"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:278"
-  - "docs@51b7fdc:src/pages/components/inputs/MMaskField.vue"
+  - "lib@5999b7c:CHANGELOG.md:416"
+  - "docs@b784151:src/pages/components/inputs/MMaskField.vue"
 verified: { by: "c01-inputs-fields", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -41,7 +41,7 @@ formatted text, literals included.
 - International phone numbers with a country and E.164 output: `MPhoneInput`. Card numbers with brand detection and
   checksums: `MCreditCardInput`.
 - A quantity: `MNumberField`. A real date or time: `MDatePicker`, `MTimePicker`.
-- There is no validation: the mask only shapes the text. Check completeness yourself.
+- The mask does not check completeness (a partly typed "12/0" is a valid model value), but the field has the shared validation props `rules`, `required`, `validateOn` (default `blur`), `validateDebounce`, `name`, `error` (boolean or message) and `errorLabel`: add a rule that compares the length of `modelValue` with the mask length (source: pkg:src/components/MMaskField.vue:41-54; pkg:src/components/MMaskField.vue:82-98).
 
 ## Anatomy and variants
 
@@ -66,15 +66,18 @@ formatted text, literals included.
   frame, so a digit that the mask rejects does not linger (source: pkg:src/components/MMaskField.vue:109-111).
 - **debounce** and **clearable** work as in `MTextField`; the clear button also cancels a pending `debounced`
   (source: pkg:src/components/MMaskField.vue:75; pkg:src/components/MMaskField.vue:77; pkg:src/components/MMaskField.vue:228-235).
-- **Exposed**: `inputEl`, `focus()`, `blur()`, `select()`, `setSelectionRange()` (source: pkg:src/components/MMaskField.vue:176-187; lib@9a05736:CHANGELOG.md:278).
+- **Exposed**: `inputEl`, `focus()`, `blur()`, `select()`, `setSelectionRange()` (source: pkg:src/components/MMaskField.vue:176-187; lib@5999b7c:CHANGELOG.md:416).
 - A `modelValue` set from outside is shown as it is and is not re-masked until the user types (inferred from source:
   pkg:src/components/MMaskField.vue:214).
+- `blur` has no payload and fires when focus leaves the root; `validate()`/`resetValidation()` plus `inputEl`, `focus()`, `blur()`, `select()` and `setSelectionRange()` are exposed. `name` is not rendered on the `<input>` (it only registers the field in `MForm`) and `required` sets the native attribute plus an asterisk (source: pkg:src/components/MMaskField.vue:99-102; pkg:src/components/MMaskField.vue:212-227; pkg:src/components/MMaskField.vue:249-259).
+- After each input the visible text is rewritten in a `requestAnimationFrame` (`inputEl.value = masked`) so the DOM value follows the mask even when the parent does not change the model; the caret is not restored, so editing in the middle of the text jumps the caret to the end (source: pkg:src/components/MMaskField.vue:138-148).
 
 ## Styling
 
 - Identical to `MTextField`: M3 tokens inside the component, `variant`, `error`, `disabled`, `fieldBg` for the outlined
   label cut-out (source: pkg:src/components/MMaskField.vue:132-173).
 - `class` and `style` go to the root `<div>`, not to the input (inferred from source: pkg:src/components/MMaskField.vue:191).
+- Layout contract: root `div.flex.flex-col.gap-1` (gets `class`/`style`, fills a block parent), `h-14 w-full` input, floating label `truncate`d, clear button at `end-3` (the input reserves `pe-12` only while `clearable`) (source: pkg:src/components/MMaskField.vue:169-179; pkg:src/components/MMaskField.vue:231-278).
 
 ## Accessibility
 
@@ -89,6 +92,7 @@ formatted text, literals included.
 
 Renders the same HTML on the server; the animation-frame rewrite runs only in the browser after typing
 (source: pkg:src/components/MMaskField.vue:109-111). Auto-imported in Nuxt as `<MMaskField>`.
+- `requestAnimationFrame` is only called from the input and keydown handlers, never during setup or render. Ids come from `useId()` (stable in Nuxt) (source: pkg:src/components/MMaskField.vue:104; pkg:src/components/MMaskField.vue:145; pkg:src/components/MMaskField.vue:159).
 
 ## Examples
 
@@ -203,5 +207,5 @@ const phone = defineModel<string>({ default: '' })
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mmaskfield
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MMaskField.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MMaskField.vue
 - Used by example apps: store.

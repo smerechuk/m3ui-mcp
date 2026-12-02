@@ -12,8 +12,8 @@ sources:
   - "pkg:src/plugin.ts"
   - "pkg:src/__tests__/useColorPalette.test.ts"
   - "pkg:src/__tests__/dynamicColor.test.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/PalettesPage.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/PalettesPage.vue"
   - "https://m3ui.dev/styles/palettes.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
@@ -31,7 +31,7 @@ The shared array of every colour palette as `{ id, label, seed }`: the 40 built-
 ## Behavior
 
 - It has 40 entries before any custom ones and each entry has `id`, `label` and `seed` (source: pkg:src/__tests__/useColorPalette.test.ts:23-33).
-- `createM3UI({ customPalettes })` mutates this array in place: a new `id` is pushed, the same `id` as an existing palette replaces it at its index. The change is global to the JS realm, not per app instance (source: pkg:src/plugin.ts:143-147).
+- `createM3UI({ customPalettes })` mutates this array in place: a new `id` is pushed, the same `id` as an existing palette replaces it at its index. The change is global to the JS realm, not per app instance (source: pkg:src/plugin.ts:160-164).
 - A custom palette without its own `[data-palette='<id>']` CSS gets its scheme generated from `seed` when selected; one with CSS keeps it (source: pkg:src/composables/useColorPalette.ts:217-226; pkg:src/__tests__/dynamicColor.test.ts:91-113).
 - The `PaletteId` type lists only the built-in ids, derived from the same constant; accepted values for setters are `PaletteId | (string & {})`, so custom ids type-check (source: pkg:src/composables/useColorPalette.ts:60-61; pkg:src/composables/useColorPalette.ts:277).
 
@@ -88,7 +88,7 @@ const neutral = computed(() => palettes.filter((p) => chroma(p.seed) < 24))
 
 ### Advanced: register a brand palette before the app mounts
 
-`customPalettes` is the supported way to add entries; this is the same thing done by hand, which also shows that the array is shared (source: pkg:src/plugin.ts:143-147).
+`customPalettes` is the supported way to add entries; this is the same thing done by hand, which also shows that the array is shared (source: pkg:src/plugin.ts:160-164).
 
 ```ts
 // main.ts
@@ -108,9 +108,9 @@ app.mount('#app')
 
 - The array is mutable and shared: do not `push` or `splice` it from components; use `createM3UI({ customPalettes })` (inferred from source: pkg:src/composables/useColorPalette.ts:64).
 - A custom palette's `label` and `seed` are required by the `Palette` interface, so a picker can always render a swatch (source: pkg:src/composables/useColorPalette.ts:7-15).
-- On the server, custom palettes are registered by `createM3UI` on install, once per process, so with several `createApp` calls (one per request) the same `id` is simply replaced (inferred from source: pkg:src/plugin.ts:143-147).
+- On the server, custom palettes are registered by `createM3UI` on install, once per process, so with several `createApp` calls (one per request) the same `id` is simply replaced (inferred from source: pkg:src/plugin.ts:160-164).
 
 ## Demo
 
 - Docs page: https://m3ui.dev/styles/palettes.md
-- Source: docs@51b7fdc:src/pages/PalettesPage.vue
+- Source: docs@b784151:src/pages/PalettesPage.vue

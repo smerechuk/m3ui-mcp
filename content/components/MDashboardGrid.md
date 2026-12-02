@@ -1,20 +1,18 @@
 ---
 name: MDashboardGrid
-category: undocumented
+category: layout
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
-ssr: ok
+ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MDashboardGrid }
 related: [MStack, MSplitter]
 keywords: [dashboard, widget, grid, drag, resize, layout, responsive, spring, rearrange, dashboard grid, kafelki, pulpit nawigacyjny, układ, przeciąganie, zmiana rozmiaru, widżet]
 sources:
   - "pkg:dist/api.json"
-verified:
-  by: "B8"
-  at: "2026-11-29"
-  method: "inferred"
+  - "pkg:src/components/MDashboardGrid.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -38,6 +36,16 @@ verified:
 
 Slot `#item { item, dragging, resizing }` fills each widget's content.
 
+## Styling
+
+- Root: `<div class="m3-dashboard-grid relative">` with an inline pixel `height` computed from the layout (rows * `rowHeight` + gaps); it is a plain block `div` that fills its parent's width, so give the parent the width and let the grid grow in height. `class`, `style` and attrs fall through to the root; do not set `height` yourself (source: pkg:src/components/MDashboardGrid.vue:332).
+- Widget boxes are absolutely moved with `transform: translate(...)` and explicit pixel `width`/`height` from the measured column width; do not put margins on the `#item` slot root, size it `h-full w-full min-w-0` (source: pkg:src/components/MDashboardGrid.vue:53-57; pkg:src/components/MDashboardGrid.vue:340-365).
+
+## SSR / Nuxt
+
+- **Items are not rendered on the server.** The measured width starts at `0` and the editable grid renders only only once the width is non-zero; the width is read from `clientWidth` in `onMounted`. The server HTML and the first client render (hydration) therefore contain only the empty root `<div>`, and widgets appear after mount, so the area has no content and zero height until then. There is no hydration mismatch (both sides render the empty root), but the frontmatter `ssr` is `caveats`, not `ok` (source: pkg:src/components/MDashboardGrid.vue:43-44; pkg:src/components/MDashboardGrid.vue:299-312; pkg:src/components/MDashboardGrid.vue:340).
+- Reserve space with a `min-h-*` on the parent or render a skeleton until `onMounted`; `window.matchMedia` is read only inside the animation function and is guarded with `typeof window` (source: pkg:src/components/MDashboardGrid.vue:136).
+- Below `breakpoint` (default 600px, measured on the grid's own width, not the viewport) the grid stacks the widgets in one column ordered by `y` then `x`, and editing is turned off (`canEdit` is false) (source: pkg:src/components/MDashboardGrid.vue:44-45; pkg:src/components/MDashboardGrid.vue:334-337; pkg:src/components/MDashboardGrid.vue:328).
 ## Examples
 
 ### Example 1

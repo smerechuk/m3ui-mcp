@@ -1,6 +1,6 @@
 ---
 name: MCameraCapture
-category: undocumented
+category: media
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
@@ -11,10 +11,12 @@ related: [MQRScanner, MFileUpload, MAudioRecorder]
 keywords: [camera, photo, capture, selfie, picture, front camera, back camera, aparat, zdjęcie, robienie zdjęć, przechwytywanie obrazu, kamera]
 sources:
   - "pkg:dist/api.json"
+  - "pkg:src/components/MCameraCapture.vue:1-156"
+  - "pkg:src/composables/_useCamera.ts:1-66"
 verified:
-  by: "B8"
-  at: "2026-11-29"
-  method: "inferred"
+  by: "R2"
+  at: "2026-12-02"
+  method: source-read
 ---
 
 ## Summary
@@ -50,6 +52,14 @@ verified:
 **Events**: `capture({ blob, dataUrl, width, height })` when the photo is used; `error('denied' | 'unavailable' | 'unsupported' | 'failed')` on failure.
 
 Exposed: `start()`, `stop()`, `capture()`.
+
+## Styling
+
+- **Layout**: root is `m3-camera relative overflow-hidden rounded-xl bg-[#000] text-[#fff]` with inline `aspect-ratio` from `aspect` (default `4 / 3`); the `<video>`, the used-photo `<img>` and the overlays are `absolute inset-0 object-cover`, so width comes from the parent and height from the ratio. The selfie camera previews mirrored (`-scale-x-100` on the video only); the captured photo is not mirrored (source: pkg:src/components/MCameraCapture.vue:65-66; pkg:src/components/MCameraCapture.vue:109-120).
+
+## SSR / Nuxt
+
+- No `<ClientOnly>` is needed: setup touches no browser API (`navigator.mediaDevices` is read inside `start()`), the first render on server and client is the `idle` state with a start button, and `autostart` only runs in `onMounted`. `getUserMedia` requires a secure context (https or localhost); all tracks are stopped on unmount (source: pkg:src/components/MCameraCapture.vue:96; pkg:src/composables/_useCamera.ts:26-31; pkg:src/composables/_useCamera.ts:63).
 
 ## Examples
 
@@ -110,6 +120,8 @@ const photo = ref<string | null>(null)
 - Not SSR-compatible: use `<ClientOnly>` in Nuxt.
 - The camera is stopped automatically on unmount — no need to clean up manually.
 - For mobile warehouse or logistics apps, combine with `MQRScanner` for barcode reading or `MCameraCapture` for label photos.
+- **`v-model` is set only on "Use photo"**: taking the picture only fills the internal `shot` (preview paused); `update:modelValue` and `capture` fire when the user confirms, and `Retake` emits `update:modelValue` with `null`. `modelValue` is a data URL (potentially several MB for `png`), while the `capture` event also carries the `Blob` (source: pkg:src/components/MCameraCapture.vue:68-94).
+- **Camera errors map to four kinds**: `NotAllowedError`/`SecurityError` become `denied`; `NotFoundError`/`OverconstrainedError`/`NotReadableError` become `unavailable`; a missing `navigator.mediaDevices.getUserMedia` becomes `unsupported`; anything else is `failed` (source: pkg:src/composables/_useCamera.ts:26-31; pkg:src/composables/_useCamera.ts:52-58).
 
 ## Demo
 

@@ -10,26 +10,28 @@ nuxt: { autoImport: true, name: MSignaturePad }
 related: [MCertificate, MDrawCanvas, MImageCropper, MFileUpload]
 keywords: [signature, signature pad, sign, handwriting, canvas, draw, proof of delivery, acceptance, podpis, pole podpisu, odręczny podpis, potwierdzenie odbioru, odbiór, rysowanie, płótno]
 sources:
-  - "pkg:src/components/MSignaturePad.vue:1-153"
+  - "pkg:src/components/MSignaturePad.vue:1-218"
   - "pkg:src/__tests__/MSignaturePad.test.ts:14-62"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:109"
-  - "lib@9a05736:CHANGELOG.md:957"
-  - "docs@51b7fdc:src/pages/components/inputs/MSignaturePad.vue"
-verified: { by: "c02-inputs-controls", at: "2026-11-26", method: "test-read" }
+  - "lib@5999b7c:CHANGELOG.md:247"
+  - "lib@5999b7c:CHANGELOG.md:1095"
+  - "docs@b784151:src/pages/components/inputs/MSignaturePad.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-A bordered canvas that records pointer strokes (mouse, pen or touch) as a signature. There is no v-model: you read the result from the `@end`
-and `@change` events (a PNG data URL) or through the exposed `clear`, `undo`, `isEmpty` and `toDataURL`.
+A bordered canvas that records pointer strokes (mouse, pen or touch) as a signature. There is no v-model: you read the
+result from the `@end` and `@change` events (a PNG data URL) or through the exposed `clear`, `undo`, `isEmpty` and
+`toDataURL`. Inside an `MForm` it is a field whose value is the PNG data URL (`null` while empty), so `required`, `rules`
+and `name` work (source: pkg:src/components/MSignaturePad.vue:2-12; pkg:src/components/MSignaturePad.vue:64-82).
 
 ## Usage
 
 ### When to use
 
 - Capturing a handwritten signature or acknowledgement, for example a receipt of goods or a delivery handover, saved as an image.
-- Feeding a signature image into `MCertificate`, which accepts images produced this way (source: lib@9a05736:CHANGELOG.md:109).
+- Feeding a signature image into `MCertificate`, which accepts images produced this way (source: lib@5999b7c:CHANGELOG.md:247).
 
 ### When not to use
 
@@ -39,50 +41,66 @@ and `@change` events (a PNG data URL) or through the exposed `clear`, `undo`, `i
 
 ## Anatomy and variants
 
-- One `<canvas>` in a container with a border; `width` (default 400) and `height` (default 200) are the canvas size in px
-  (source: pkg:src/components/MSignaturePad.vue:136-152).
-- `variant`: `outlined` (default, rounded border) or `filled` (filled bottom-border field look) (source: pkg:src/components/MSignaturePad.vue:128-133).
-- `color` (stroke, default black), `lineWidth` (2.5) and `background` (default white) are plain CSS color strings and a number; the background is painted into the canvas, so it is part of the
-  exported image (source: pkg:src/components/MSignaturePad.vue:53-74).
-- `disabled` blocks drawing, dims the pad to 38% and changes the cursor (source: pkg:src/components/MSignaturePad.vue:81-83; pkg:src/components/MSignaturePad.vue:139; pkg:src/__tests__/MSignaturePad.test.ts:51-57).
+- Two roots (a fragment): a `<div class="inline-block touch-none">` pad that holds one `<canvas>`, and, only when there is an error, a
+  `<p role="alert" class="mt-1 text-body-small text-error">` after it. `inheritAttrs` is `false` and `$attrs` (so `class` and `style`)
+  go on the pad `<div>`, not on the canvas and not on the message (source: pkg:src/components/MSignaturePad.vue:59-60;
+  pkg:src/components/MSignaturePad.vue:196-218).
+- `width` (default 400) and `height` (default 200) are the canvas size in px, set as the canvas attributes (source: pkg:src/components/MSignaturePad.vue:19-22;
+  pkg:src/components/MSignaturePad.vue:203-206).
+- `variant`: `outlined` (default, `rounded-sm border`) or `filled` (`bg-surface-container-highest`, bottom border only); the border turns `error`
+  colour in the error state (source: pkg:src/components/MSignaturePad.vue:188-193).
+- `color` (stroke, default black), `lineWidth` (2.5) and `background` (default white) are plain CSS color strings and a number; the background is
+  painted into the canvas, so it is part of the exported image (source: pkg:src/components/MSignaturePad.vue:23-28; pkg:src/components/MSignaturePad.vue:98-110).
+- `disabled` (or a disabled `MForm`) blocks drawing, dims the pad to 38% and shows `cursor-not-allowed`; otherwise the cursor is a crosshair
+  (source: pkg:src/components/MSignaturePad.vue:83-84; pkg:src/components/MSignaturePad.vue:127; pkg:src/components/MSignaturePad.vue:201).
 
 ## Behavior
 
-- **Drawing**: a press starts a stroke and sets pointer capture; moves add points and redraw the whole canvas; `pointerup` or `pointerleave` ends the stroke. Because the pointer is captured
-  from the press, a browser fires `pointerleave` only after release, so a drag that leaves the pad keeps adding points (outside the canvas bounds) until the finger or mouse is lifted
-  (inferred from source: pkg:src/components/MSignaturePad.vue:81-101; pkg:src/components/MSignaturePad.vue:149-150). This also follows the browser's pointer-capture rules. There is no `pointercancel` handler.
-- **Events**: `@begin` on the first press of a stroke; `@end` after each stroke with a PNG data URL; `@change` with the same data URL alongside `@end` and also after `undo()`
-  (source: pkg:src/components/MSignaturePad.vue:84-87; pkg:src/components/MSignaturePad.vue:95-112; pkg:src/__tests__/MSignaturePad.test.ts:25-33).
-- **Exposed methods**: `clear()` removes all strokes; `undo()` removes the last stroke; `isEmpty()` says whether there are strokes; `toDataURL(type?, quality?)` exports the canvas, PNG by default
-  (source: pkg:src/components/MSignaturePad.vue:103-126; pkg:src/__tests__/MSignaturePad.test.ts:34-62).
-- **Redraw**: changing `color`, `background` or `lineWidth` repaints all existing strokes with the new values; strokes do not remember their own color
-  (inferred from source: pkg:src/components/MSignaturePad.vue:45; pkg:src/components/MSignaturePad.vue:122).
-- **Touch**: the container is `touch-none`, so drawing on a touch screen does not scroll the page (source: pkg:src/components/MSignaturePad.vue:138).
-- **Strokes shorter than two points** (a single tap) are not drawn, although they count as a stroke for `isEmpty()` (source: pkg:src/components/MSignaturePad.vue:67-68; pkg:src/components/MSignaturePad.vue:47).
+- **Drawing**: a press starts a stroke and sets pointer capture; moves add points and redraw the whole canvas; `pointerup` or `pointerleave` ends the stroke.
+  With capture, `pointerleave` fires only after release, so a drag that leaves the pad keeps adding points (outside the canvas bounds) until the
+  finger or mouse is lifted. There is no `pointercancel` handler (inferred from source: pkg:src/components/MSignaturePad.vue:126-149; pkg:src/components/MSignaturePad.vue:211-214).
+- **Events**: `@begin` on the press of each stroke (not only the first); `@end` after each stroke with a PNG data URL; `@change` with the same data URL alongside
+  `@end` and also after `undo()` (source: pkg:src/components/MSignaturePad.vue:6-8; pkg:src/components/MSignaturePad.vue:62; pkg:src/components/MSignaturePad.vue:126-163;
+  pkg:src/__tests__/MSignaturePad.test.ts:25-33).
+- **Exposed methods**: `clear()` removes all strokes (emits nothing); `undo()` removes the last stroke and emits `change` (with a blank-image data URL when it
+  removed the last stroke); `isEmpty()` says whether there are strokes; `toDataURL(type?, quality?)` exports the canvas, PNG by default; `validate()` and
+  `resetValidation()` (source: pkg:src/components/MSignaturePad.vue:151-186; pkg:src/__tests__/MSignaturePad.test.ts:34-62).
+- **Validation**: the validated value is the data URL of the last finished stroke, `null` when empty. A finished stroke counts as leaving the field, so with
+  the default `validateOn` the error appears after the first stroke or after clearing; `MForm` reset calls `clear()`; the message is linked with
+  `aria-describedby` and `aria-invalid` on the canvas (source: pkg:src/components/MSignaturePad.vue:64-85; pkg:src/components/MSignaturePad.vue:147-148;
+  pkg:src/components/MSignaturePad.vue:207-210).
+- **Redraw**: changing `color`, `background` or `lineWidth` repaints all existing strokes with the new values; strokes do not remember their own color.
+  Changing `width` or `height` is not watched (see Pitfalls) (source: pkg:src/components/MSignaturePad.vue:107-118; pkg:src/components/MSignaturePad.vue:173).
+- **Touch**: the pad is `touch-none`, so drawing on a touch screen does not scroll the page, and a swipe that starts on the pad cannot scroll it
+  (source: pkg:src/components/MSignaturePad.vue:200).
+- **Strokes shorter than two points** (a single tap) are not drawn, although they count as a stroke for `isEmpty()` (source: pkg:src/components/MSignaturePad.vue:113;
+  pkg:src/components/MSignaturePad.vue:129; pkg:src/components/MSignaturePad.vue:92).
+- **`focus` of a failed form**: the canvas takes no focus, so an `MForm` scrolls the pad into view instead (source: pkg:src/components/MSignaturePad.vue:77-78).
 
 ## Styling
 
-- Container classes follow `variant`; `color`, `background` and `lineWidth` set the look of the strokes. These are the only appearance props (source: pkg:src/components/MSignaturePad.vue:128-133).
+- Container classes follow `variant`; `color`, `background` and `lineWidth` set the look of the strokes. These are the only appearance props (source: pkg:src/components/MSignaturePad.vue:188-193).
 - The pad has a fixed pixel size and is `inline-block`; it does not stretch to its parent. For a fluid layout wrap it and measure the container to set `width`
-  (source: pkg:src/components/MSignaturePad.vue:138; pkg:src/components/MSignaturePad.vue:143).
+  (source: pkg:src/components/MSignaturePad.vue:200; pkg:src/components/MSignaturePad.vue:205).
 - Do not scale the canvas with CSS (`w-full` or a transform): points are taken as pointer position minus the canvas's rectangle without scaling to the canvas resolution, so strokes would
-  land off the finger (inferred from source: pkg:src/components/MSignaturePad.vue:76-79).
-- There is no device-pixel-ratio handling; on high-density screens the line is rendered at the CSS size and may look soft (inferred from source: pkg:src/components/MSignaturePad.vue:141-144).
+  land off the finger (inferred from source: pkg:src/components/MSignaturePad.vue:121-124).
+- There is no device-pixel-ratio handling; on high-density screens the line is rendered at the CSS size and may look soft (inferred from source: pkg:src/components/MSignaturePad.vue:203-206).
 
 ## Accessibility
 
-- The canvas has `role="img"` and a fixed English `aria-label` "Signature pad", not taken from `M3Locale`; there is no keyboard way to draw (source: pkg:src/components/MSignaturePad.vue:145-146).
+- The canvas has `role="img"` and a fixed English `aria-label` "Signature pad", not taken from `M3Locale`; there is no keyboard way to draw (source: pkg:src/components/MSignaturePad.vue:207-208).
   Signing is a pointer-only task: offer an alternative (typing a name, a confirmation checkbox) where accessibility is required.
-- Put buttons for "Wyczyść" and "Cofnij" (clear and undo) next to the pad, as native buttons; the component has none (source: pkg:src/components/MSignaturePad.vue:126).
-- Provide a visible label such as "Podpis odbiorcy" above the pad.
+- The error message is `role="alert"` and the canvas gets `aria-invalid` and `aria-describedby` (source: pkg:src/components/MSignaturePad.vue:209-210; pkg:src/components/MSignaturePad.vue:217).
+- Put buttons for "Wyczyść" and "Cofnij" (clear and undo) next to the pad, as native buttons; the component has none (source: pkg:src/components/MSignaturePad.vue:177-181).
+- Provide a visible label such as "Podpis odbiorcy" above the pad; the pad has no label or `hint` prop.
 
 ## SSR / Nuxt
 
-- The canvas is drawn in a mounted hook, so the server renders an empty canvas element; all methods return empty results until the client has mounted
-  (source: pkg:src/components/MSignaturePad.vue:44; pkg:src/components/MSignaturePad.vue:124).
-- Call `toDataURL`, `undo` and `clear` only from client code (event handlers).
+- Hydration-safe: the server and the client render the same `<canvas width height>` (no `Date`, `Math.random` or `window` in setup); the drawing happens in
+  `onMounted`, so the server HTML has an empty canvas and every method returns an empty result until the client has mounted
+  (source: pkg:src/components/MSignaturePad.vue:94-96; pkg:src/components/MSignaturePad.vue:175).
+- Call `toDataURL`, `undo` and `clear` only from client code (event handlers); `toDataURL` returns `''` when the canvas is not mounted (source: pkg:src/components/MSignaturePad.vue:169-171).
 - Nuxt: auto-registered as `<MSignaturePad>`.
-
 ## Examples
 
 ### Minimal
@@ -215,23 +233,27 @@ function confirm() {
 
 ## Pitfalls
 
-- `clear()` emits no event. After clearing, `@change` does not fire, so update your own state (the examples reset flags in the handler)
-  (source: pkg:src/components/MSignaturePad.vue:103-106; pkg:src/components/MSignaturePad.vue:108-112).
+- `clear()` emits no event. After clearing, `@change` does not fire, so update your own state (the examples reset flags in the handler). In an `MForm` the
+  field's value does become `null` (source: pkg:src/components/MSignaturePad.vue:151-155).
 - `isEmpty()` turns false on the first press and true again only when `clear()` or `undo()` removes every stroke; a single tap counts as a stroke although nothing is drawn, so a "signed" check can pass on an empty-looking pad
-  (inferred from source: pkg:src/components/MSignaturePad.vue:47; pkg:src/components/MSignaturePad.vue:67-68).
-- Changing `width` or `height` after drawing resets the canvas bitmap without a redraw: the strokes are kept in memory but the pad looks empty until the next stroke or style change
-  (inferred from source: pkg:src/components/MSignaturePad.vue:122; pkg:src/components/MSignaturePad.vue:141-144). Decide the size before the user starts signing.
+  (source: pkg:src/components/MSignaturePad.vue:92; pkg:src/components/MSignaturePad.vue:113; pkg:src/components/MSignaturePad.vue:129).
+- Changing `width` or `height` after drawing clears the canvas bitmap (a browser rule for canvas size changes) and nothing redraws it: the watcher covers only `color`, `background`
+  and `lineWidth`, so the strokes stay in memory but the pad looks empty until the next stroke or style change, while the validation value still holds the old image
+  (source: pkg:src/components/MSignaturePad.vue:173; pkg:src/components/MSignaturePad.vue:203-206). Decide the size before the user starts signing, and `clear()` when you must resize.
 - Do not resize with CSS (see Styling); set `width` and `height` instead.
 - `pointerleave` is wired to end the stroke, but with pointer capture it does not fire while the button or finger is still down, so a stroke dragged out of the pad continues outside it
   and ends on release; there is also no `pointercancel` handler, so an interrupted touch can leave the stroke open until the next pointer event
-  (inferred from source: pkg:src/components/MSignaturePad.vue:86; pkg:src/components/MSignaturePad.vue:147-150). The capture behavior is the browser's pointer-capture rule.
-- The exported PNG includes `background`; with the default it is opaque white (source: pkg:src/components/MSignaturePad.vue:58-60).
+  (source: pkg:src/components/MSignaturePad.vue:131; pkg:src/components/MSignaturePad.vue:211-214).
+- `class` and attributes go to the pad `<div>`; the error `<p>` is a sibling outside it, so a width class on the pad does not constrain the message, and a v-if/`v-show`
+  is not applied to the error (source: pkg:src/components/MSignaturePad.vue:196-217).
+- The exported PNG includes `background`; with the default it is opaque white; use `background="transparent"` for a transparent PNG (source: pkg:src/components/MSignaturePad.vue:104-105).
+- `required` needs a stroke, not a visible mark: a tap counts, and `undo()` back to no strokes makes the value `null` again (source: pkg:src/components/MSignaturePad.vue:161).
 - The English `aria-label` and the lack of keyboard input make it unsuitable as the only way to confirm something where accessibility is required.
-- Data URLs are large (tens to hundreds of KB); upload as a file instead of storing it in a database text field or in local state that persists.
+- Data URLs are large (tens to hundreds of KB) and `@end` and `@change` each build one on every stroke; upload as a file instead of storing it in a database text field
+  or in local state that persists.
 - There is no two-way binding: do not bind `modelValue`; read the value from events (source: pkg:dist/api.json).
-
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/msignaturepad
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MSignaturePad.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MSignaturePad.vue
 - No example app in the docs registry uses it.

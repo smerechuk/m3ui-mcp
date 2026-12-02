@@ -13,10 +13,10 @@ sources:
   - "pkg:src/composables/_effectCanvas.ts"
   - "pkg:src/__tests__/useReactions.test.ts"
   - "pkg:src/index.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useReactions.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useReactions.vue"
   - "https://m3ui.dev/composables/usereactions.md"
-verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -159,8 +159,9 @@ function markDone(e: MouseEvent) {
 - Under reduced motion it only fades in place: nothing is lost, but nothing floats either.
 - A component instance is not a valid origin: pass the element (`$el`), the event or a point (source: pkg:src/composables/_effectCanvas.ts:93-108).
 - The layer is `overflow: hidden` on the viewport, so a reaction near the top edge is cut off as it rises (inferred from source: pkg:src/composables/useReactions.ts:33).
+- Reaction elements are plain `<span>`s appended to `document.body` (through the fixed layer) and styled with inline CSS, so they are not part of the Vue tree and are never touched by hydration (source: pkg:src/composables/useReactions.ts:29-36; pkg:src/composables/useReactions.ts:83-92).
 - Many rapid taps create many elements at once (each lives about 2 s); keep `count` low for a tap handler that can repeat quickly (inferred from source: pkg:src/composables/useReactions.ts:82-114).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useReactions.vue ; site: https://m3ui.dev/composables/usereactions. Added in 1.2.2 (source: lib@9a05736:CHANGELOG.md:287).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useReactions.vue ; site: https://m3ui.dev/composables/usereactions. Added in 1.2.2 (source: lib@5999b7c:CHANGELOG.md:425).

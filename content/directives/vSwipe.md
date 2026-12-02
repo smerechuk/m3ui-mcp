@@ -8,18 +8,18 @@ related: [MSwipeToDismiss, vLongPress, MCarousel, MTabs]
 keywords: [swipe, swipe gesture, flick, drag gesture, touch gesture, swipe left, swipe right, swipe up, swipe down, touch-action, pan-y, przesunięcie palcem, gest, machnięcie, przeciągnięcie, przesuń w lewo, przesuń w prawo, v-swipe]
 sources:
   - "pkg:src/directives/vSwipe.ts:1-197"
-  - "pkg:src/plugin.ts:134"
+  - "pkg:src/plugin.ts:149"
   - "pkg:src/__tests__/vSwipe.test.ts:30-93"
   - "nuxt:dist/runtime/plugin.js:40"
-  - "lib@9a05736:CHANGELOG.md:329"
-  - "docs@51b7fdc:src/pages/directives/v-swipe.vue"
+  - "lib@5999b7c:CHANGELOG.md:467"
+  - "docs@b784151:src/pages/directives/v-swipe.vue"
   - "https://m3.material.io/foundations/interaction/gestures"
 verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 ---
 
 ## Summary
 
-`v-swipe` calls handlers when an element is swiped left, right, up or down, past a distance `threshold` or when flicked faster than `velocity`. It sets the element's `touch-action` from the directions you listen to and swallows the click a swipe ends in (source: pkg:src/directives/vSwipe.ts:87-93). Added in 1.2.0 (source: lib@9a05736:CHANGELOG.md:329).
+`v-swipe` calls handlers when an element is swiped left, right, up or down, past a distance `threshold` or when flicked faster than `velocity`. It sets the element's `touch-action` from the directions you listen to and swallows the click a swipe ends in (source: pkg:src/directives/vSwipe.ts:87-93). Added in 1.2.0 (source: lib@5999b7c:CHANGELOG.md:467).
 
 ## Usage
 
@@ -30,7 +30,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 
 ### When not to use
 
-- Swipe-to-dismiss list items with animation, background and threshold built in: use `MSwipeToDismiss` (source: docs@51b7fdc:src/pages/directives/v-swipe.vue).
+- Swipe-to-dismiss list items with animation, background and threshold built in: use `MSwipeToDismiss` (source: docs@b784151:src/pages/directives/v-swipe.vue).
 - As the only way to reach an action (M3 gestures guidance: https://m3.material.io/foundations/interaction/gestures).
 
 ### Value
@@ -63,7 +63,7 @@ A handler `(info: SwipeInfo) => void` for any direction (`info.direction` says w
 ## SSR / Nuxt
 
 - Works in `mounted` only; the host's `touch-action` is applied on the client (source: pkg:src/directives/vSwipe.ts:177-180).
-- Registered globally by the Nuxt module's plugin; no import (source: nuxt:dist/runtime/plugin.js:40; pkg:src/plugin.ts:134).
+- Registered globally by the Nuxt module's plugin; no import (source: nuxt:dist/runtime/plugin.js:40; pkg:src/plugin.ts:149).
 
 ## Examples
 
@@ -208,8 +208,8 @@ const move = (step: number) => {
 - `touch-action` is set inline, replacing one set by your classes on the same element (inferred from source: pkg:src/directives/vSwipe.ts:72).
 - The swipe must start on the element: it listens for `pointerdown` on the host, not on children outside it (source: pkg:src/directives/vSwipe.ts:179).
 - A swipe in a direction that has no handler and no `handler` fallback still locks the axis, moves `onMove` and swallows the click (inferred from source: pkg:src/directives/vSwipe.ts:112-128; pkg:src/directives/vSwipe.ts:155-158).
-- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@51b7fdc:src/pages/directives/v-swipe.vue).
+- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@b784151:src/pages/directives/v-swipe.vue).
 
 ## Demo
 
-https://m3ui.dev/directives/v-swipe (source: docs@51b7fdc:src/pages/directives/v-swipe.vue)
+https://m3ui.dev/directives/v-swipe (source: docs@b784151:src/pages/directives/v-swipe.vue)

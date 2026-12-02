@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MLoadingOverlay.vue"
   - "pkg:src/components/MSpinner.vue"
   - "pkg:src/components/MDialog.vue"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/overlays/MLoadingOverlay.vue"
-verified: { by: "B4", at: "2026-11-26", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/overlays/MLoadingOverlay.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -49,7 +49,7 @@ A spinner with optional text that either covers a block of content (the `#conten
 
 - `visible` is required and controls the overlay. There is no model and no events (source: pkg:src/components/MLoadingOverlay.vue:13-16).
 - The component does not disable the covered content: the overlay layer catches pointer events, but keyboard focus can still reach controls under it (inferred from source: pkg:src/components/MLoadingOverlay.vue:58-62).
-- Attributes (`class`, `style`, `id`, `data-*`, `aria-*`) go to the root: in fullscreen mode to the overlay layer itself; in inline mode to the wrapper (`inheritAttrs: false` with attribute fallthrough bound by hand) (source: pkg:src/components/MLoadingOverlay.vue:11; pkg:src/components/MLoadingOverlay.vue:38; pkg:src/components/MLoadingOverlay.vue:49; lib@9a05736:CHANGELOG.md:608).
+- Attributes (`class`, `style`, `id`, `data-*`, `aria-*`) go to the root: in fullscreen mode to the overlay layer itself; in inline mode to the wrapper (`inheritAttrs: false` with attribute fallthrough bound by hand) (source: pkg:src/components/MLoadingOverlay.vue:11; pkg:src/components/MLoadingOverlay.vue:38; pkg:src/components/MLoadingOverlay.vue:49; lib@5999b7c:CHANGELOG.md:746).
 - In fullscreen mode there is no Escape handling, scroll lock or focus trap (inferred from source: pkg:src/components/MLoadingOverlay.vue:27-47).
 
 ## Styling
@@ -170,9 +170,12 @@ const { status } = await useFetch('/api/orders')
 - In inline mode the wrapper is `relative` with no height of its own: give it a size by `class` when the content is empty or small, or the spinner has no room (inferred from source: pkg:src/components/MLoadingOverlay.vue:49-60).
 - A visible full-screen overlay does not stop keyboard use of the page below; do not rely on it to prevent double submits, disable the action too (inferred from source: pkg:src/components/MLoadingOverlay.vue:36-47).
 - The overlay is not an M3 component and has no progress value: for long operations with known progress use `MProgressBar` (source: pkg:src/components/MLoadingOverlay.vue:42).
+- There is no scroll lock in `fullscreen` mode: the overlay is `fixed inset-0` but not a scroll container, so wheel and touch scrolling chain to the page underneath. Pair it with your own lock if the page must not move (source: pkg:src/components/MLoadingOverlay.vue:36-40).
+- Both overlay layers have no `role` or `aria-live`; only the inner spinner announces itself (`role="status"`). `text` is a separate `<p>` that is not read as part of that status (source: pkg:src/components/MLoadingOverlay.vue:42-43; pkg:src/components/MLoadingOverlay.vue:63-64; pkg:src/components/MSpinner.vue:72-73).
+- In inline mode the translucent layer needs a container with a shape to look right: `rounded-[inherit]` copies the radius of the wrapper, so put `rounded-*` on `<MLoadingOverlay class="...">`, not on the slotted child (source: pkg:src/components/MLoadingOverlay.vue:49; pkg:src/components/MLoadingOverlay.vue:60).
 - In `fullscreen` mode attributes land on the overlay layer, not on a wrapper; there is no root element in the page flow (source: pkg:src/components/MLoadingOverlay.vue:36-39).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/overlays/MLoadingOverlay.vue; site: https://m3ui.dev/components/overlays/mloadingoverlay.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/overlays/MLoadingOverlay.vue; site: https://m3ui.dev/components/overlays/mloadingoverlay.
 - No example app uses it (checked `src/examples`).

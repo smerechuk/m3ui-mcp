@@ -115,18 +115,19 @@ sources:
   - "https://m3.material.io/foundations/layout/understanding-layout/overview"
   - "pkg:src/composables/useWindowSizeClass.ts:5-27"
   - "pkg:src/composables/useWindowSizeClass.ts:35-111"
-  - "pkg:src/components/MListDetail.vue:1-70"
-  - "pkg:src/components/MSupportingPane.vue:1-50"
+  - "pkg:src/components/MListDetail.vue:1-159"
+  - "pkg:src/styles/theme.css:94-114"
+  - "pkg:src/components/MSupportingPane.vue:1-102"
   - "pkg:src/components/MNavigationSuite.vue:62-68"
   - "pkg:src/components/MResponsive.vue:10-17"
   - "pkg:src/composables/viewportHints.ts:17-56"
   - "pkg:src/__tests__/adaptiveLayouts.test.ts"
-  - "nuxt:dist/module.d.mts:40-59"
+  - "nuxt:dist/module.d.mts:41-60"
   - "pkg:README.md"
   - "pkg:dist/api.json"
 verified:
-  by: "A3"
-  at: "2026-11-26"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -150,20 +151,20 @@ with an element it tracks that element (source: pkg:src/composables/useWindowSiz
 
 ### measure-the-container
 
-Both adaptive layout components say they "measure their own width" (source: pkg:src/components/MListDetail.vue:1-10;
-pkg:src/components/MSupportingPane.vue:1-10), so one in a 700px column of a wide window behaves as medium.
+Both adaptive layout components say they "measure their own width" (source: pkg:src/components/MListDetail.vue:1-11;
+pkg:src/components/MSupportingPane.vue:1-12), so one in a 700px column of a wide window behaves as medium.
 
 ### list-detail
 
 Compact: one pane; medium: one recommended or two; expanded and up: two (source:
 https://m3.material.io/foundations/layout/canonical-examples/list-detail). `MListDetail` is two-pane for widthClass
-other than compact and medium, i.e. from 840 (source: pkg:src/components/MListDetail.vue:39-42); medium always gets one
-pane here (inferred from source: pkg:src/components/MListDetail.vue:40). The hidden pane is `inert` and both stay mounted
-so the list keeps its scroll position (source: pkg:src/components/MListDetail.vue:47-67).
+other than compact and medium, i.e. from 840 (source: pkg:src/components/MListDetail.vue:59-62); medium always gets one
+pane here (inferred from source: pkg:src/components/MListDetail.vue:60). The hidden pane is `inert` and both stay mounted
+so the list keeps its scroll position (source: pkg:src/components/MListDetail.vue:100-140).
 
 ### supporting-pane
 
-From 840 beside, otherwise below or in a sheet (source: pkg:src/components/MSupportingPane.vue:1-50).
+From 840 beside, otherwise below or in a sheet (source: pkg:src/components/MSupportingPane.vue:1-102).
 
 ### navigation-follows-width
 
@@ -179,7 +180,7 @@ pkg:src/composables/useWindowSizeClass.ts:14-19).
 ### server-render-at-real-size
 
 Without a known size, SSR renders compact (source: pkg:src/composables/useWindowSizeClass.ts:60-65); the module's
-`cookies` and `viewportHints` options fix that (source: nuxt:dist/module.d.mts:40-59;
+`cookies` and `viewportHints` options fix that (source: nuxt:dist/module.d.mts:41-60;
 pkg:src/composables/viewportHints.ts:17-56).
 
 ### shell-slots
@@ -212,6 +213,30 @@ const open = ref(false)
 
 Check the exact slot props with `get_component MListDetail`. Use `widthClass` in script to choose structure
 (`MDataTable` versus a card list), and `MResponsive` for fixed show/hide.
+
+### Spacing scale (`space-*`, since 1.10.0)
+
+`theme.css` defines M3's measurement scale on the 8dp grid as `--spacing-space-*` variables inside `@theme`, so Tailwind
+builds every spacing utility from them, next to its own numeric scale (`p-4` still works). `space-100` is 8px
+(source: pkg:src/styles/theme.css:94-114).
+
+| Step | `0` | `25` | `50` | `75` | `100` | `125` | `150` | `175` | `200` | `250` | `300` | `400` | `450` | `500` | `600` | `700` | `800` | `900` |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| px | 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 20 | 24 | 32 | 36 | 40 | 48 | 56 | 64 | 72 |
+
+(source: pkg:src/styles/theme.css:97-114)
+
+Use them in markup as `p-space-200`, `gap-space-100`, `ms-space-300`, `size-space-600`, `mt-space-0`, or in your own
+CSS as `var(--spacing-space-200)`. Checked with Tailwind 4.3.5: `p-space-200`, `gap-space-100`, `ms-space-100`,
+`size-space-600`, `w-space-600`, `h-space-600`, `min-h-space-600`, `top-space-100`, `-mt-space-100`, `space-y-space-100`
+and `translate-x-space-100` all compile to `var(--spacing-space-*)`. The steps are not contiguous (there is no 350,
+550 or 650); an unlisted step such as `p-space-350` generates nothing. The library's own components do not use the scale
+yet (no `*-space-N` class in `src/components`), so adopting it only affects your markup.
+The M3 24dp pane gutter of `MListDetail` and `MSupportingPane` is a plain `gap-6` (source: pkg:src/components/MListDetail.vue:106).
+
+`MListDetail` also has a third `#extra` pane (`showExtra`, `extraWidth`): beside list and detail from 1200px, in the
+list's place from 840px, alone below that; and `resizable` with `anchors` and `resizeKey`, which keeps the resized width
+in localStorage and resizes the list only (source: pkg:src/components/MListDetail.vue:12; pkg:src/components/MListDetail.vue:30-45; pkg:src/components/MListDetail.vue:68-79).
 
 ## Application guide
 

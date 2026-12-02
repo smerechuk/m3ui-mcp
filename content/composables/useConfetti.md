@@ -13,10 +13,10 @@ sources:
   - "pkg:src/composables/_effectCanvas.ts"
   - "pkg:src/__tests__/useConfetti.test.ts"
   - "pkg:src/index.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useConfetti.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useConfetti.vue"
   - "https://m3ui.dev/composables/useconfetti.md"
-verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -171,8 +171,10 @@ function onBasketDone(e: MouseEvent) {
 - Endless (`Infinity`) rains need their stop function (see Advanced).
 - A single burst cannot be stopped; pieces live a few seconds.
 - Piece colours are read from `--color-*` at the origin; passing plain `colors` bypasses theme adaptation.
+- After an `await` inside the handler `event.currentTarget` is `null`, so the colour lookup falls back to `event.target` (still inside the same `MScheme` subtree, so colours stay right); the pointer position is still read from the event (source: pkg:src/composables/_effectCanvas.ts:96-102).
+- Without an origin (`fire({ count })`) the colours are read on `<html>`, so an `MScheme` wrapper has no effect; pass an element or event as the origin for scheme colours (source: pkg:src/composables/_effectCanvas.ts:107-108).
 - The effect needs a 2D canvas context; if the browser returns none, nothing is drawn (source: pkg:src/composables/_effectCanvas.ts:29-33).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useConfetti.vue ; site: https://m3ui.dev/composables/useconfetti. Added in 1.1.3, `duration` in 1.2.2 (source: lib@9a05736:CHANGELOG.md:394; lib@9a05736:CHANGELOG.md:285).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useConfetti.vue ; site: https://m3ui.dev/composables/useconfetti. Added in 1.1.3, `duration` in 1.2.2 (source: lib@5999b7c:CHANGELOG.md:532; lib@5999b7c:CHANGELOG.md:423).

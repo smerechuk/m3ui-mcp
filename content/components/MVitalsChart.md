@@ -15,17 +15,17 @@ sources:
   - "pkg:src/__tests__/MVitalsChart.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/advanced/MVitalsChart.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/advanced/MVitalsChart.vue"
 verified:
-  by: "B5"
-  at: "2026-11-28"
-  method: source-read
+  by: "R2"
+  at: "2026-12-02"
+  method: "source-read"
 ---
 
 ## Summary
 
-`MVitalsChart` renders a clinical vitals flowsheet in plain SVG: one row per vital sign over a shared time axis, with green normal-range bands, error-colored out-of-range markers and High/Low badges, paired high/low bars for blood pressure, and a synchronized crosshair across every row (source: pkg:src/components/MVitalsChart.vue:29-36; lib@9a05736:CHANGELOG.md:106).
+`MVitalsChart` renders a clinical vitals flowsheet in plain SVG: one row per vital sign over a shared time axis, with green normal-range bands, error-colored out-of-range markers and High/Low badges, paired high/low bars for blood pressure, and a synchronized crosshair across every row (source: pkg:src/components/MVitalsChart.vue:29-36; lib@5999b7c:CHANGELOG.md:244).
 
 ## Usage
 
@@ -55,7 +55,7 @@ verified:
 - Pair readings (`value: [systolic, diastolic]`) draw vertical capped bars between the two values plus two connecting lines at 50% opacity, and format values as `a/b` (source: pkg:src/components/MVitalsChart.vue:136-160; pkg:src/components/MVitalsChart.vue:256-261; pkg:src/__tests__/MVitalsChart.test.ts:19-20).
 - Status evaluation compares each value against `normal` (using `[min1, max1]` and `[min2, max2]` when two bands are given): readings outside the band render in `var(--color-error)` and show a High/Low badge (`high` wins if a pair has one value high and one low) (source: pkg:src/components/MVitalsChart.vue:122-134; pkg:src/components/MVitalsChart.vue:230-241).
 - Hovering or tapping any row snaps the synchronized crosshair to the nearest recorded timestamp across all series, emits `hover` with the epoch ms timestamp (or `null` on mouse leave / `Escape`), and updates every row's readout to the latest reading at or before that timestamp (source: pkg:src/components/MVitalsChart.vue:165-186; pkg:src/__tests__/MVitalsChart.test.ts:32-43).
-- When no series has any readings, the component renders the localized `vitalsNoData` empty state (`"No readings"`) (source: pkg:src/components/MVitalsChart.vue:216; pkg:src/composables/useLocale.ts:1168-1171).
+- When no series has any readings, the component renders the localized `vitalsNoData` empty state (`"No readings"`) (source: pkg:src/components/MVitalsChart.vue:216; pkg:src/composables/useLocale.ts:1194-1197).
 
 ## Styling
 
@@ -66,12 +66,12 @@ verified:
 
 - Root `<div>` has `tabindex="0"` and handles `ArrowLeft`, `ArrowRight`, and `Escape` to move or dismiss the shared crosshair; focus outline uses `.m3-vitals:focus-visible` (`3px solid var(--color-secondary)`) (source: pkg:src/components/MVitalsChart.vue:187-195; pkg:src/components/MVitalsChart.vue:213-214; pkg:src/components/MVitalsChart.vue:298-302).
 - Row plots and the time axis `<svg>` elements have `aria-hidden="true"`, while row labels, values, and High/Low badges remain visible DOM text; the root does not set a container `role` or `aria-label` (source: pkg:src/components/MVitalsChart.vue:228-241; pkg:src/components/MVitalsChart.vue:249; pkg:src/components/MVitalsChart.vue:278).
-- Locale strings `vitalsNormal`, `vitalsHigh`, `vitalsLow`, and `vitalsNoData` and `Intl` date/number formatters read `useLocale()` (source: pkg:src/components/MVitalsChart.vue:38-40; pkg:src/components/MVitalsChart.vue:137; pkg:src/components/MVitalsChart.vue:200-202; pkg:src/components/MVitalsChart.vue:240; pkg:src/components/MVitalsChart.vue:290; pkg:src/composables/useLocale.ts:1168-1171).
+- Locale strings `vitalsNormal`, `vitalsHigh`, `vitalsLow`, and `vitalsNoData` and `Intl` date/number formatters read `useLocale()` (source: pkg:src/components/MVitalsChart.vue:38-40; pkg:src/components/MVitalsChart.vue:137; pkg:src/components/MVitalsChart.vue:200-202; pkg:src/components/MVitalsChart.vue:240; pkg:src/components/MVitalsChart.vue:290; pkg:src/composables/useLocale.ts:1194-1197).
 
 ## SSR / Nuxt
 
 - Safe for SSR: renders full HTML and SVG using a default `width` of `640`, then updates `width` via `ResizeObserver` on mount (source: pkg:src/components/MVitalsChart.vue:60-70; pkg:src/__tests__/ssr.test.ts:38; pkg:src/__tests__/ssr.test.ts:65-77).
-- Nuxt: auto-imported as `<MVitalsChart>` with no optional peer dependencies (source: nuxt:dist/module.mjs:52-57).
+- Nuxt: auto-imported as `<MVitalsChart>` with no optional peer dependencies (source: nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -241,6 +241,8 @@ const series = [
 
 ## Pitfalls
 
+- **Time-axis labels depend on the time zone, a hydration risk**: the ticks use `Intl.DateTimeFormat(locale.lang, ...)` without a `timeZone` option (hour:minute for spans up to 2 days, otherwise day and month), so server and browser zones give different SVG text and Vue reports a mismatch. Render the chart client-only (`<ClientOnly>`) when the readings carry real timestamps (source: pkg:src/components/MVitalsChart.vue:197-202; pkg:src/components/MVitalsChart.vue:278).
+- **Width is measured, not CSS**: the plot svgs get pixel widths from the root's `clientWidth` (initial 640) and a `ResizeObserver`; below 480px the rows stack. In a flex or grid parent add `min-w-0` to the wrapper so the fixed-width svg does not stop it from shrinking (inferred from source: pkg:src/components/MVitalsChart.vue:59-72; pkg:src/components/MVitalsChart.vue:245).
 - Do not mix scalar (`number`) and pair (`[number, number]`) readings inside the same `VitalSeries`: if any reading in a series is an array, the renderer assumes every reading in that series has a two-element array `value` (source: pkg:src/components/MVitalsChart.vue:145-150).
 - `from` and `to` change the visible X-axis scale, but readings outside `[from, to]` are not filtered out before plotting and can draw beyond the plot edges (inferred from source: pkg:src/components/MVitalsChart.vue:86-91; pkg:src/components/MVitalsChart.vue:245).
 - When every series has an empty `data` array, `MVitalsChart` replaces all rows with a single `vitalsNoData` paragraph instead of drawing empty axes (source: pkg:src/components/MVitalsChart.vue:216).
@@ -248,4 +250,4 @@ const series = [
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/advanced/MVitalsChart.vue and https://m3ui.dev/components/advanced/mvitalschart
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MVitalsChart.vue and https://m3ui.dev/components/advanced/mvitalschart

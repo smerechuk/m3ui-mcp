@@ -13,14 +13,14 @@ sources:
   - "pkg:src/components/MDragDropList.vue:1-560"
   - "pkg:src/__tests__/MDragDropList.test.ts:30-194"
   - "pkg:src/composables/useLocale.ts:197-201"
-  - "pkg:src/composables/useLocale.ts:792-796"
+  - "pkg:src/composables/useLocale.ts:818-822"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:352"
-  - "lib@9a05736:CHANGELOG.md:660-663"
-  - "lib@9a05736:CHANGELOG.md:679"
-  - "lib@9a05736:CHANGELOG.md:694-696"
-  - "docs@51b7fdc:src/pages/components/utility/MDragDropList.vue"
-verified: { by: "B5", at: "2026-11-28", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:490"
+  - "lib@5999b7c:CHANGELOG.md:798-801"
+  - "lib@5999b7c:CHANGELOG.md:817"
+  - "lib@5999b7c:CHANGELOG.md:832-834"
+  - "docs@b784151:src/pages/components/utility/MDragDropList.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -55,17 +55,17 @@ verified: { by: "B5", at: "2026-11-28", method: "source-read" }
 - Interactive child exemption: `pointerdown` originating inside `input, textarea, select, button, a, label, [contenteditable]` never starts a drag unless the press originates from a drag handle (source: pkg:src/components/MDragDropList.vue:173-180; pkg:src/__tests__/MDragDropList.test.ts:75-87).
 - Spring physics & FLIP: sibling displacement and drop settling run a `requestAnimationFrame()` spring (`dampingRatio: 0.9`, `stiffness: 700`) directly writing `style.transform`; before-update and updated lifecycle hooks also FLIP-animate external or keyboard array updates (source: pkg:src/components/MDragDropList.vue:68-79; pkg:src/components/MDragDropList.vue:139-167; pkg:src/components/MDragDropList.vue:327-353).
 - Events: dropping at a new index emits both `update:modelValue` (new reordered array) and `reorder` (`{ from, to, items }`) (source: pkg:src/components/MDragDropList.vue:306-312).
-- Keyboard reordering: pressing `Space` or `Enter` on a focused row (or handle) grabs it; `ArrowUp`/`ArrowDown` moves it one slot (emitting `update:modelValue` and `reorder` immediately per step while preserving focus); `Space`/`Enter` drops it; `Escape` stops propagation (so parent dialogs stay open) and restores the original pre-grab order (source: pkg:src/components/MDragDropList.vue:372-419; pkg:src/__tests__/MDragDropList.test.ts:105-131; lib@9a05736:CHANGELOG.md:352).
+- Keyboard reordering: pressing `Space` or `Enter` on a focused row (or handle) grabs it; `ArrowUp`/`ArrowDown` moves it one slot (emitting `update:modelValue` and `reorder` immediately per step while preserving focus); `Space`/`Enter` drops it; `Escape` stops propagation (so parent dialogs stay open) and restores the original pre-grab order (source: pkg:src/components/MDragDropList.vue:372-419; pkg:src/__tests__/MDragDropList.test.ts:105-131; lib@5999b7c:CHANGELOG.md:490).
 
 ## Styling
 
-- Put spacing classes such as `gap-2` on `<MDragDropList>` when using `bare`: the drag calculation measures element vertical offsets and heights between rows so gaps are included automatically in displacement math (source: pkg:src/components/MDragDropList.vue:211-213; lib@9a05736:CHANGELOG.md:661).
+- Put spacing classes such as `gap-2` on `<MDragDropList>` when using `bare`: the drag calculation measures element vertical offsets and heights between rows so gaps are included automatically in displacement math (source: pkg:src/components/MDragDropList.vue:211-213; lib@5999b7c:CHANGELOG.md:799).
 - Use the `#default` slot's `dragging` boolean to apply custom visual emphasis on lifted `bare` cards (source: pkg:src/components/MDragDropList.vue:539-544; pkg:src/__tests__/MDragDropList.test.ts:168-186).
 
 ## Accessibility
 
 - Uses `role="list"` and `role="listitem"`, `aria-grabbed` on non-handle rows, and `aria-pressed` / `aria-disabled` on handles (source: pkg:src/components/MDragDropList.vue:438-445; pkg:src/components/MDragDropList.vue:476-504).
-- Announces grab, move, drop, and cancel actions in an `aria-live="assertive"` region using five `M3Locale` keys: `reorderHandle`, `reorderGrabbed`, `reorderMoved`, `reorderDropped`, and `reorderCancelled` (with `{pos}` and `{total}` placeholders) (source: pkg:src/components/MDragDropList.vue:360-364; pkg:src/composables/useLocale.ts:197-201; pkg:src/composables/useLocale.ts:792-796).
+- Announces grab, move, drop, and cancel actions in an `aria-live="assertive"` region using five `M3Locale` keys: `reorderHandle`, `reorderGrabbed`, `reorderMoved`, `reorderDropped`, and `reorderCancelled` (with `{pos}` and `{total}` placeholders) (source: pkg:src/components/MDragDropList.vue:360-364; pkg:src/composables/useLocale.ts:197-201; pkg:src/composables/useLocale.ts:818-822).
 
 ## SSR / Nuxt
 
@@ -205,9 +205,11 @@ const steps = ref([
 - Every item in `modelValue` must have a unique `id` (`string | number`): Vue keys rows and the internal spring map by `item.id`, so duplicate IDs break animations and measurements (source: pkg:src/components/MDragDropList.vue:85-94; pkg:src/components/MDragDropList.vue:481).
 - When using `bare` together with `handle`, `MDragDropList` does **not** render its built-in handle button; you must bind the slot's handle attributes object onto your own focusable grip element with `v-bind`, otherwise neither pointer nor keyboard reordering can start (source: pkg:src/components/MDragDropList.vue:436-453; pkg:src/components/MDragDropList.vue:522-544; pkg:src/__tests__/MDragDropList.test.ts:168-192).
 - Touch drags without `handle` require a `350` ms long press; do not place scrollable horizontal widgets inside non-handle rows without accounting for `touch-pan-y` (source: pkg:src/components/MDragDropList.vue:198; pkg:src/components/MDragDropList.vue:494).
+- Dragging is vertical only and clamped to the list's own box (`tops`/`heights` measured once at activation); there is no auto-scroll, so in a long list inside a scrolling container the user cannot drag a row past the visible edge. Reorder long lists with the keyboard path or keep the list short per scroll area (source: pkg:src/components/MDragDropList.vue:204-221; pkg:src/components/MDragDropList.vue:240-254).
+- Row heights and offsets are read when the drag starts: changing `modelValue` (or row heights) while a drag is active breaks the displacement math, so apply external updates after the drop (inferred from source: pkg:src/components/MDragDropList.vue:209-214; pkg:src/components/MDragDropList.vue:328-334).
 - Keyboard handling ignores events when `e.target !== e.currentTarget`, so focus must be on the row (when `handle` is `false`) or on the handle element (when `handle` is `true`) (source: pkg:src/components/MDragDropList.vue:374).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/utility/MDragDropList.vue; site: https://m3ui.dev/components/utility/mdragdroplist.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MDragDropList.vue; site: https://m3ui.dev/components/utility/mdragdroplist.
 - Used by example apps: `music`, `photo` (https://m3ui.dev/examples).

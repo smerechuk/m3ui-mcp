@@ -12,21 +12,21 @@ nuxt: { autoImport: true, name: MMarkdown }
 related: [MCodeEditor, MRichTextEditor, MText]
 keywords: [markdown, markdown-it, highlight.js, documentation, readme, code block, syntax highlighting, copy code, renderowanie markdown, dokumentacja, podświetlanie składni, bloki kodu]
 sources:
-  - "pkg:src/components/MMarkdown.vue:1-290"
+  - "pkg:src/components/MMarkdown.vue:1-293"
   - "pkg:src/markdown.ts:1"
   - "pkg:src/__tests__/ssr.test.ts:89"
-  - "lib@9a05736:CHANGELOG.md:606"
-  - "lib@9a05736:CHANGELOG.md:719-722"
-  - "lib@9a05736:CHANGELOG.md:1280-1284"
+  - "lib@5999b7c:CHANGELOG.md:744"
+  - "lib@5999b7c:CHANGELOG.md:857-860"
+  - "lib@5999b7c:CHANGELOG.md:1418-1422"
   - "nuxt:dist/module.mjs:7-17"
-  - "nuxt:dist/module.mjs:52-57"
-  - "docs@51b7fdc:src/pages/components/editors/MMarkdown.vue"
-  - "docs@51b7fdc:src/examples/forge/components/CommentBox.vue:30"
-  - "docs@51b7fdc:src/examples/forge/components/ItemTimeline.vue:46"
+  - "nuxt:dist/module.mjs:56-61"
+  - "docs@b784151:src/pages/components/editors/MMarkdown.vue"
+  - "docs@b784151:src/examples/forge/components/CommentBox.vue:30"
+  - "docs@b784151:src/examples/forge/components/ItemTimeline.vue:46"
 verified:
-  by: "B5"
-  at: "2026-11-28"
-  method: "source-read"
+  by: "R2"
+  at: "2026-12-02"
+  method: source-read
 ---
 
 ## Summary
@@ -37,7 +37,7 @@ verified:
 
 ### When to use
 
-- Displaying READMEs, release notes, warehouse SOP guides, issue descriptions, or comments written in Markdown (source: docs@51b7fdc:src/examples/forge/components/ItemTimeline.vue:46).
+- Displaying READMEs, release notes, warehouse SOP guides, issue descriptions, or comments written in Markdown (source: docs@b784151:src/examples/forge/components/ItemTimeline.vue:46).
 - Technical snippets where fenced code blocks benefit from M3-themed syntax highlighting, highlighted line ranges, and copy buttons (source: pkg:src/components/MMarkdown.vue:22-93).
 
 ### When not to use
@@ -49,8 +49,8 @@ verified:
 ## Anatomy and variants
 
 - Root element: `<div class="m3-markdown text-body-large text-on-surface" v-html="rendered" @click="onContainerClick" />` (source: pkg:src/components/MMarkdown.vue:124).
-- Fenced code blocks (` ```lang copy {1,3-5} `): wrapped in `.m3-code-block` with an optional `.m3-code-copy` button in the top-right corner, `<pre><code>`, and `.m3-code-line` / `.m3-line-hl` spans when line ranges are specified (source: pkg:src/components/MMarkdown.vue:22-47; pkg:src/components/MMarkdown.vue:67-93; pkg:src/components/MMarkdown.vue:224-257).
-- Supported Markdown elements styled by scoped rules: `h1`–`h4`, `p`, `a`, `strong`, `em`, `ul`, `ol`, `blockquote`, inline `code`, `pre`, `hr`, `table`/`th`/`td`, and `img` (source: pkg:src/components/MMarkdown.vue:127-289).
+- Fenced code blocks (` ```lang copy {1,3-5} `): wrapped in `.m3-code-block` with an optional `.m3-code-copy` button in the top-right corner, `<pre><code>`, and `.m3-code-line` / `.m3-line-hl` spans when line ranges are specified (source: pkg:src/components/MMarkdown.vue:22-47; pkg:src/components/MMarkdown.vue:67-93; pkg:src/components/MMarkdown.vue:227-260).
+- Supported Markdown elements styled by scoped rules: `h1`–`h4`, `p`, `a`, `strong`, `em`, `ul`, `ol`, `blockquote`, inline `code`, `pre`, `hr`, `table`/`th`/`td`, and `img` (source: pkg:src/components/MMarkdown.vue:127-292).
 
 ## Behavior
 
@@ -63,19 +63,21 @@ verified:
 
 ## Styling
 
-- Typography and surfaces map to M3 tokens: headings use `--text-headline-large` through `--text-title-large`, links use `--color-primary`, blockquotes use `--color-surface-container` with a `--color-primary` left border, and code blocks use `--color-surface-container-highest` with `--color-outline-variant` (source: pkg:src/components/MMarkdown.vue:128-175).
-- Code fonts use `var(--font-mono, 'Roboto Mono', monospace)` (source: pkg:src/components/MMarkdown.vue:159-166).
-- `.hljs-*` classes are styled with the same M3 palette as `MCodeEditor` (`--color-primary`, `--color-tertiary`, `--color-error`, `--color-secondary`, `--color-outline`) (source: pkg:src/components/MMarkdown.vue:184-222).
+- Typography and surfaces map to M3 tokens: headings use `--text-headline-large` through `--text-title-large`, links use `--color-primary`, blockquotes use `--color-surface-container` with a `--color-primary` left border, and code blocks use `--color-surface-container-highest` with `--color-outline-variant` (source: pkg:src/components/MMarkdown.vue:128-178).
+- Code fonts use `var(--font-mono, 'Roboto Mono', monospace)` (source: pkg:src/components/MMarkdown.vue:162-169).
+- `.hljs-*` classes are styled with the same M3 palette as `MCodeEditor` (`--color-primary`, `--color-tertiary`, `--color-error`, `--color-secondary`, `--color-outline`) (source: pkg:src/components/MMarkdown.vue:187-225).
+- The root has no `inheritAttrs: false`, so `class`/`style`/attrs merge onto the single `.m3-markdown` div; the output is raw `v-html`, so any element you want to style inside needs a `:deep()` or global selector (scoped styles do not reach it) (source: pkg:src/components/MMarkdown.vue:123-125).
 
 ## Accessibility
 
-- Renders semantic HTML tags (`<h1>`–`<h4>`, `<ul>`, `<ol>`, `<blockquote>`, `<table>`, `<a>`) (source: pkg:src/components/MMarkdown.vue:128-289).
-- The fenced code copy button has `opacity: 0` until `.m3-code-block:hover`, with no focus-visible styling, so keyboard-only users cannot see focus on the copy button until hovered; it also uses `title="Copy"` without an `aria-label` (inferred from source: pkg:src/components/MMarkdown.vue:88-90; pkg:src/components/MMarkdown.vue:228-246).
+- Renders semantic HTML tags (`<h1>`–`<h4>`, `<ul>`, `<ol>`, `<blockquote>`, `<table>`, `<a>`) (source: pkg:src/components/MMarkdown.vue:128-292).
+- The fenced code copy button has `opacity: 0` until `.m3-code-block:hover`, with no focus-visible styling, so keyboard-only users cannot see focus on the copy button until hovered; it also uses `title="Copy"` without an `aria-label` (inferred from source: pkg:src/components/MMarkdown.vue:88-90; pkg:src/components/MMarkdown.vue:231-249).
 
 ## SSR / Nuxt
 
 - SSR caveats: `md` is initialized on client mount, so on the server `rendered` evaluates to an empty string (`<div class="m3-markdown text-body-large text-on-surface"></div>`) and the Markdown HTML appears only after client hydration (source: pkg:src/components/MMarkdown.vue:20; pkg:src/components/MMarkdown.vue:49-107; pkg:src/__tests__/ssr.test.ts:89).
-- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MMarkdown>` from `@m3ui-vue/m3ui-vue/markdown` when `markdown-it` is installed (`highlight.js` is optional) (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:52-57).
+- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MMarkdown>` from `@m3ui-vue/m3ui-vue/markdown` when `markdown-it` is installed (`highlight.js` is optional) (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:56-61).
+- No hydration mismatch and no `<ClientOnly>` needed: the root is a single `<div class="m3-markdown ..." v-html="rendered">` and `rendered` is `'` both on the server and on the first client render; the HTML appears after the dynamic `markdown-it` import resolves in `onMounted`, so the area is empty (zero height) until then and shifts the layout when it fills (source: pkg:src/components/MMarkdown.vue:44-48; pkg:src/components/MMarkdown.vue:107; pkg:src/components/MMarkdown.vue:123-125).
 
 ## Examples
 
@@ -163,8 +165,11 @@ const changelog = '## v1.4\n\n- Added batch picking\n- Improved label contrast'
 - All links—including relative paths or anchor links—receive `target="_blank" rel="noopener noreferrer"`, which opens them in a new tab (source: pkg:src/components/MMarkdown.vue:95-102).
 - The copy button uses `<span class="material-symbols-outlined">content_copy</span>` directly rather than `MIcon`, so the `material-symbols` font CSS must be loaded for the copy icon to render as a glyph instead of literal `"content_copy"` text (inferred from source: pkg:src/components/MMarkdown.vue:88-90).
 - `markdown-it` is required; `highlight.js` is optional and silently skipped if missing (source: pkg:src/components/MMarkdown.vue:50-56).
+- **Only common highlight.js languages**: code blocks are highlighted through `highlight.js/lib/common`, so languages outside that bundle render as plain escaped text even when `highlight.js` is installed; fence info supports `lang`, `copy` and `{1,3-5}` line highlights only (source: pkg:src/components/MMarkdown.vue:26-47; pkg:src/components/MMarkdown.vue:54-56; pkg:src/components/MMarkdown.vue:69-72).
+- **Missing `markdown-it` is not caught**: only the `highlight.js` import is wrapped in `try/catch`; a missing `markdown-it` rejects inside `onMounted` and the component stays permanently empty (source: pkg:src/components/MMarkdown.vue:49-57).
+- **Copy button label is not localized**: the injected button has a hardcoded `title="Copy"` and is not covered by `M3Locale` (source: pkg:src/components/MMarkdown.vue:88-90).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/editors/MMarkdown.vue and https://m3ui.dev/components/editors/mmarkdown
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/editors/MMarkdown.vue and https://m3ui.dev/components/editors/mmarkdown
 - Used by example apps: `forge` (https://m3ui.dev/examples/forge).

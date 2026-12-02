@@ -16,8 +16,8 @@ sources:
   - "pkg:src/composables/useColorPalette.ts:105-136"
   - "pkg:src/composables/useColorPalette.ts:217-242"
   - "pkg:src/composables/useColorPalette.ts:269-319"
-  - "pkg:src/plugin.ts:40-70"
-  - "pkg:src/components/MSegmentedButton.vue:52-82"
+  - "pkg:src/plugin.ts:41-71"
+  - "pkg:src/components/MSegmentedButton.vue:53-83"
   - "pkg:src/components/MColorPicker.vue:199"
   - "pkg:package.json:85-86"
   - "nuxt:dist/module.d.mts:23-59"
@@ -39,10 +39,10 @@ Do not build it for a single on/off dark mode toggle in a top bar (`useTheme().c
 
 - `useTheme()` (Nuxt: `useM3Theme()`): `theme` (`'light' | 'dark' | 'system'`) and `cycle()`. It toggles the `dark` class on `<html>` and stores the choice in localStorage and a cookie (source: pkg:src/composables/useTheme.ts:23-30; pkg:src/composables/useTheme.ts:56-62).
 - `useColorPalette()` (Nuxt: `useM3ColorPalette()`): `palette`, `palettes` (a list of `{ id, label, seed }`), `set(id)`, `setSeed(hex, options?)`, `seed`, `contrast`, `activeContrast`, `setContrast(level)`, `persistPalette`, `setPersistPalette(on)` (source: pkg:src/composables/useColorPalette.ts:269-319).
-- `MSegmentedButton`: three to four options of one choice; used for the theme and for the contrast level (source: pkg:src/components/MSegmentedButton.vue:52-82).
+- `MSegmentedButton`: three to four options of one choice; used for the theme and for the contrast level (source: pkg:src/components/MSegmentedButton.vue:53-83).
 - `MColorPicker`: the brand color field; it emits on every move of the pointer while picking (source: pkg:src/components/MColorPicker.vue:199).
 - `seedFromImage(file)`: a seed color from a logo, browser only. `useDebounce`: so a picker does not regenerate a scheme per pixel.
-- Module options in `nuxt.config.ts` (`m3ui`): `cookies` and `themeScript` (both default `true`), `palette`, `contrast`, `themeColor`, `persistPalette` (source: nuxt:dist/module.d.mts:23-59; pkg:src/plugin.ts:40-70).
+- Module options in `nuxt.config.ts` (`m3ui`): `cookies` and `themeScript` (both default `true`), `palette`, `contrast`, `themeColor`, `persistPalette` (source: nuxt:dist/module.d.mts:23-59; pkg:src/plugin.ts:41-71).
 
 ## M3 guideline
 
@@ -238,4 +238,4 @@ The same page in a column of `max-w-2xl`, six swatches per row. Next to the form
 - `contrast` can be `'system'`; use `activeContrast` for the level in effect. On the server `system` is read as standard, because the server cannot know the OS preference (source: pkg:src/composables/useColorPalette.ts:304-314).
 - `MSegmentedButton` emits the option value typed by its generic; cast in the handler as in the examples or type the options.
 - A palette swatch drawn with `:style` from `item.seed` is dynamic data, whereas UI styling throughout templates should use M3 semantic color tokens rather than hard-coded HEX literals.
-- `themeColor` is off by default and, when set, the library owns the `theme-color` meta tag (source: pkg:src/plugin.ts:60-67).
+- `themeColor` is off by default and, when set, the library owns the `theme-color` meta tag (source: pkg:src/plugin.ts:61-68).

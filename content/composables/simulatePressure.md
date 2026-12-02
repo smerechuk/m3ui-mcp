@@ -12,10 +12,10 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:55-61"
   - "pkg:src/components/MDrawCanvas.vue:229-236"
   - "pkg:src/draw.ts:6-24"
-  - "lib@9a05736:CHANGELOG.md:272"
-  - "lib@9a05736:CHANGELOG.md:274"
-  - "docs@51b7fdc:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:58-65"
+  - "lib@5999b7c:CHANGELOG.md:410"
+  - "lib@5999b7c:CHANGELOG.md:412"
+  - "docs@b784151:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:63-70"
 verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
 ---
 
@@ -36,7 +36,7 @@ A new array of the same length with `[x, y, pressure]`. Input pressure is ignore
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM: usable on the server and in tests. Not auto-imported in Nuxt (only `use*` names are): import it from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:58-65).
+Pure, no Vue, no DOM: usable on the server and in tests. Not auto-imported in Nuxt (only `use*` names are): import it from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:63-70).
 
 ## Behavior
 
@@ -137,4 +137,4 @@ function end() {
 
 ## Demo
 
-- No page of its own: see https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The canvas' pen behaviour is described in https://m3ui.dev/components/draw/mdrawcanvas.md (source: lib@9a05736:CHANGELOG.md:272).
+- No page of its own: see https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The canvas' pen behaviour is described in https://m3ui.dev/components/draw/mdrawcanvas.md (source: lib@5999b7c:CHANGELOG.md:410).

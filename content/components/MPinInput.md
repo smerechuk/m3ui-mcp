@@ -10,14 +10,14 @@ nuxt: { autoImport: true, name: MPinInput }
 related: [MTextField, MMaskField, MPosKeypad, MPasswordMeter]
 keywords: [pin, pin input, otp, one time code, verification code, code input, boxes, activation key, masked, kod pin, kod jednorazowy, kod weryfikacyjny, pola kodu, klucz aktywacyjny, ukryty kod]
 sources:
-  - "pkg:src/components/MPinInput.vue:1-225"
+  - "pkg:src/components/MPinInput.vue:1-226"
   - "pkg:src/__tests__/MPinInput.test.ts:6-138"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:29"
-  - "lib@9a05736:CHANGELOG.md:776"
-  - "lib@9a05736:CHANGELOG.md:944-947"
-  - "docs@51b7fdc:src/pages/components/inputs/MPinInput.vue"
-verified: { by: "c02-inputs-controls", at: "2026-11-26", method: "test-read" }
+  - "lib@5999b7c:CHANGELOG.md:167"
+  - "lib@5999b7c:CHANGELOG.md:914"
+  - "lib@5999b7c:CHANGELOG.md:1082-1085"
+  - "docs@b784151:src/pages/components/inputs/MPinInput.vue"
+verified: { by: "audit-1.10.1", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -41,54 +41,55 @@ empty box goes back, and pasting a full code fills every box. The value is a pla
 ## Anatomy and variants
 
 - `length` boxes (default 6), or `groups` such as `[3, 3]` (the length becomes the sum and `length` is ignored), with `separator`
-  text (default `-`) between groups (source: pkg:src/components/MPinInput.vue:53-66; pkg:src/components/MPinInput.vue:214-218; pkg:src/__tests__/MPinInput.test.ts:107-120).
+  text (default `-`) between groups (source: pkg:src/components/MPinInput.vue:54-67; pkg:src/components/MPinInput.vue:215-219; pkg:src/__tests__/MPinInput.test.ts:107-120).
 - `variant`: `filled` (default, bottom border) or `outlined` (full border); boxes are 56px high and 48px wide, shrinking in a narrow row
-  (source: pkg:src/components/MPinInput.vue:168-192; lib@9a05736:CHANGELOG.md:29).
-- `type`: `numeric` (default, digits only, numeric keyboard) or `alphanumeric` (letters and digits) (source: pkg:src/components/MPinInput.vue:76; pkg:src/components/MPinInput.vue:203).
-- `masked` renders each box as a password field (dots) (source: pkg:src/components/MPinInput.vue:202; pkg:src/__tests__/MPinInput.test.ts:102-106).
-- `error` switches colors to error; `errorLabel` (shown with `error`) or `hint` appears below the row (source: pkg:src/components/MPinInput.vue:174-190; pkg:src/components/MPinInput.vue:222-223).
-- `autoFocus` focuses the first box on mount (source: pkg:src/components/MPinInput.vue:160-166).
+  (source: pkg:src/components/MPinInput.vue:169-193; lib@5999b7c:CHANGELOG.md:167).
+- `type`: `numeric` (default, digits only, numeric keyboard) or `alphanumeric` (letters and digits) (source: pkg:src/components/MPinInput.vue:77; pkg:src/components/MPinInput.vue:204).
+- `masked` renders each box as a password field (dots) (source: pkg:src/components/MPinInput.vue:203; pkg:src/__tests__/MPinInput.test.ts:102-106).
+- `error` switches colors to error; `errorLabel` (shown with `error`) or `hint` appears below the row (source: pkg:src/components/MPinInput.vue:175-191; pkg:src/components/MPinInput.vue:223-224).
+- `autoFocus` focuses the first box on mount (source: pkg:src/components/MPinInput.vue:161-167).
 
 ## Behavior
 
-- **v-model** is a string; `update:modelValue` fires on every box change (source: pkg:src/components/MPinInput.vue:94-100).
+- **v-model** is a string; `update:modelValue` fires on every box change (source: pkg:src/components/MPinInput.vue:95-101).
 - **`complete`** fires once with the full string as soon as the value has exactly the full length and no empty slot, the natural place for
-  auto-submit (source: pkg:src/components/MPinInput.vue:94-100; pkg:src/__tests__/MPinInput.test.ts:49-55; pkg:src/__tests__/MPinInput.test.ts:121-131).
+  auto-submit (source: pkg:src/components/MPinInput.vue:95-101; pkg:src/__tests__/MPinInput.test.ts:49-55; pkg:src/__tests__/MPinInput.test.ts:121-131).
 - **Typing**: a character that fails the type filter is discarded and the box keeps its old character; an accepted one is stored and
   focus moves to the next box. Only the last typed character of a box is used, and focusing a box selects its content so typing replaces it
-  (source: pkg:src/components/MPinInput.vue:106-126; pkg:src/__tests__/MPinInput.test.ts:24-48).
+  (source: pkg:src/components/MPinInput.vue:107-127; pkg:src/__tests__/MPinInput.test.ts:24-48).
 - **Backspace** in an empty box clears the previous box and moves focus there; ArrowLeft and ArrowRight move focus between boxes
-  (source: pkg:src/components/MPinInput.vue:128-142; pkg:src/__tests__/MPinInput.test.ts:56-66).
+  (source: pkg:src/components/MPinInput.vue:129-143; pkg:src/__tests__/MPinInput.test.ts:56-66).
 - **Paste** takes the clipboard text, keeps only allowed characters and fills from the pasted-into box onward; focus goes after the last filled
-  box (source: pkg:src/components/MPinInput.vue:144-158; pkg:src/__tests__/MPinInput.test.ts:67-76).
+  box (source: pkg:src/components/MPinInput.vue:145-159; pkg:src/__tests__/MPinInput.test.ts:67-76).
 - **Gaps**: if the user fills a later box while an earlier one is empty, the value keeps the position with a NUL character (`\0`) for the empty slot,
-  and trailing empties are dropped (source: pkg:src/components/MPinInput.vue:78-92; pkg:src/__tests__/MPinInput.test.ts:77-101). Validate with a length check
+  and trailing empties are dropped (source: pkg:src/components/MPinInput.vue:79-93; pkg:src/__tests__/MPinInput.test.ts:77-101). Validate with a length check
   or by testing for NUL; `complete` never fires with a gap.
-- **Disabled** disables every box (source: pkg:src/components/MPinInput.vue:206; pkg:src/__tests__/MPinInput.test.ts:132-138).
-- **Autofill**: each box carries the one-time-code autocomplete hint and a maximum length of one character (source: pkg:src/components/MPinInput.vue:204-205).
+- **Right-to-left**: the group of boxes is forced to `dir="ltr"`, so the boxes keep their left-to-right order and ArrowLeft/ArrowRight keep their physical meaning on a `dir="rtl"` page, as codes are read left to right (since 1.9.0; source: pkg:src/components/MPinInput.vue:244; lib@5999b7c:CHANGELOG.md:54).
+- **Disabled** disables every box (source: pkg:src/components/MPinInput.vue:207; pkg:src/__tests__/MPinInput.test.ts:132-138).
+- **Autofill**: each box carries the one-time-code autocomplete hint and a maximum length of one character (source: pkg:src/components/MPinInput.vue:205-206).
 
 ## Styling
 
 - Colors come from M3 roles through classes (focus border `primary`, error `error`, text `on-surface`); pick `variant` and `error` rather than overriding
-  classes (source: pkg:src/components/MPinInput.vue:168-192).
+  classes (source: pkg:src/components/MPinInput.vue:169-193).
 - Layout: a column with a `role="group"` row (`gap-2`) and a text line below; place it in a container that allows the row to shrink, since boxes are
-  `shrink` with `min-w-0` (source: pkg:src/components/MPinInput.vue:196-197; pkg:src/components/MPinInput.vue:170-171).
-- `class` and other attributes land on the root column (inferred from source: pkg:src/components/MPinInput.vue:196).
+  `shrink` with `min-w-0` (source: pkg:src/components/MPinInput.vue:197-198; pkg:src/components/MPinInput.vue:171-172).
+- `class` and other attributes land on the root column (inferred from source: pkg:src/components/MPinInput.vue:197).
 
 ## Accessibility
 
-- The row is `role="group"` named by `label`; always set `label` (for example "Kod weryfikacyjny") (source: pkg:src/components/MPinInput.vue:197).
-- Each box has the English `aria-label` "Digit N of M", fixed in the template and not taken from `M3Locale` (source: pkg:src/components/MPinInput.vue:207).
+- The row is `role="group"` named by `label`; always set `label` (for example "Kod weryfikacyjny") (source: pkg:src/components/MPinInput.vue:198).
+- Each box has the English `aria-label` "Digit N of M", fixed in the template and not taken from `M3Locale` (source: pkg:src/components/MPinInput.vue:208).
   It cannot be replaced from outside; for Polish screen reader users this is a gap in the library; report it to the maintainers or wrap the boxes with your own labelled group.
-- Numeric type sets `inputmode="numeric"` so phones show a number pad (source: pkg:src/components/MPinInput.vue:203).
+- Numeric type sets `inputmode="numeric"` so phones show a number pad (source: pkg:src/components/MPinInput.vue:204).
 - `error` colors the boxes but the message is not linked with `aria-describedby`; the text under the row is plain
-  (inferred from source: pkg:src/components/MPinInput.vue:199-223).
-- Touch: each box is 48x56px (source: pkg:src/components/MPinInput.vue:171).
+  (inferred from source: pkg:src/components/MPinInput.vue:200-224).
+- Touch: each box is 48x56px (source: pkg:src/components/MPinInput.vue:172).
 
 ## SSR / Nuxt
 
 - Renders the boxes on the server from `modelValue`; focus handling uses the next tick and element refs, which are empty on the server and do nothing
-  there (inferred from source: pkg:src/components/MPinInput.vue:102-104; pkg:src/components/MPinInput.vue:160-166).
+  there (inferred from source: pkg:src/components/MPinInput.vue:103-105; pkg:src/components/MPinInput.vue:161-167).
 - Nuxt: auto-registered as `<MPinInput>`.
 
 ## Examples
@@ -119,7 +120,7 @@ const pin = ref('')
 const wrong = ref(false)
 
 function check(code: string) {
-  wrong.value = code !== '0000' // zastąp sprawdzeniem po stronie serwera
+  wrong.value = code !== '0000' // replace with a server-side check
 }
 </script>
 
@@ -206,20 +207,22 @@ async function verify(value: string) {
 ## Pitfalls
 
 - A gap (a skipped box) is stored as a NUL character inside the string, not as a space; check `value.length` and `\0` before using it
-  (source: pkg:src/components/MPinInput.vue:78-92).
+  (source: pkg:src/components/MPinInput.vue:79-93).
 - The "Digit N of M" box labels are English and fixed (see Accessibility).
 - No `name`, `required` or form participation: the boxes are not submitted by a native form; use v-model and `complete`
   (source: pkg:dist/api.json).
 - With `masked`, browsers and password managers may treat the boxes as password fields; the autocomplete hint stays one-time-code
-  (source: pkg:src/components/MPinInput.vue:202; pkg:src/components/MPinInput.vue:204).
-- Alphanumeric accepts only `a-z`, `A-Z` and `0-9`; case is kept, so normalize before comparing (source: pkg:src/components/MPinInput.vue:76).
+  (source: pkg:src/components/MPinInput.vue:203; pkg:src/components/MPinInput.vue:205).
+- Alphanumeric accepts only `a-z`, `A-Z` and `0-9`; case is kept, so normalize before comparing (source: pkg:src/components/MPinInput.vue:77).
 - Resetting the code: set `v-model` to an empty string; the boxes clear, but focus does not return to the first box on its own
-  (inferred from source: pkg:src/components/MPinInput.vue:83-86; pkg:src/components/MPinInput.vue:160-166).
-- `length` is ignored when `groups` is set (source: pkg:src/components/MPinInput.vue:53).
+  (inferred from source: pkg:src/components/MPinInput.vue:84-87; pkg:src/components/MPinInput.vue:161-167).
+- `length` is ignored when `groups` is set (source: pkg:src/components/MPinInput.vue:54).
 - A PIN entered on a shared screen should use `masked`, otherwise the digits stay visible in the boxes.
+- Validation props (`rules`, `required`, `validateOn` default `blur`, `validateDebounce`, `name`, `error`, `errorLabel`, `validate()`, `resetValidation()`, payload-less `blur`) exist, but the emptiness test for `required` compares the value length with the `length` prop, not with the sum of `groups`: with `groups` and the default `length` of 6, a 4-digit group layout `[2, 2]` is never "empty" once 6 characters, and a `[4, 4]` layout counts as filled at 6 of 8. Pass a matching `length` too (source: pkg:src/components/MPinInput.vue:41-47; pkg:src/components/MPinInput.vue:69; pkg:src/components/MPinInput.vue:100).
+- `name` is not rendered on the boxes (they are anonymous one-time-code inputs); the message `<p>` and `aria-describedby` are on every box, so a screen reader repeats the error on each (source: pkg:src/components/MPinInput.vue:246-257; pkg:src/components/MPinInput.vue:271).
 
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mpininput
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MPinInput.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MPinInput.vue
 - Used by example apps: travel (code entry in the trip view).

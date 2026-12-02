@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:68"
-  - "docs@51b7fdc:src/pages/components/data-display/MTypewriter.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:206"
+  - "docs@b784151:src/pages/components/data-display/MTypewriter.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MTypewriter` animates typing one phrase or cycling through `string[]` phrases behind a blinking caret, using `Intl.Segmenter` grapheme clusters, `smartBackspace` common-prefix erasing, viewport-triggered `IntersectionObserver` start, and reduced-motion whole-phrase swapping (source: pkg:src/components/MTypewriter.vue:2-12; lib@9a05736:CHANGELOG.md:68).
+`MTypewriter` animates typing one phrase or cycling through `string[]` phrases behind a blinking caret, using `Intl.Segmenter` grapheme clusters, `smartBackspace` common-prefix erasing, viewport-triggered `IntersectionObserver` start, and reduced-motion whole-phrase swapping (source: pkg:src/components/MTypewriter.vue:2-12; lib@5999b7c:CHANGELOG.md:206).
 
 ## Usage
 
@@ -63,7 +63,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## SSR / Nuxt
 
-- **Caveats**: renders `<component :is="tag">` with `.sr-only` text on the server (`ssr.test.ts` passes), while the visible `aria-hidden` span starts empty until mounted and client timers run (source: pkg:src/components/MTypewriter.vue:62-64; pkg:src/components/MTypewriter.vue:140-150; pkg:src/components/MTypewriter.vue:164-168; pkg:src/__tests__/ssr.test.ts:41).
+- **Caveats**: renders `<component :is="tag">` with `.sr-only` text on the server (`ssr.test.ts` passes), while the visible `aria-hidden` span starts empty until mounted and client timers run (source: pkg:src/components/MTypewriter.vue:62-64; pkg:src/components/MTypewriter.vue:140-150; pkg:src/components/MTypewriter.vue:164-168; pkg:src/__tests__/ssr.test.ts:45; pkg:src/__tests__/ssr.test.ts:71-84).
 - **Nuxt**: auto-imported as `<MTypewriter>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -152,9 +152,11 @@ function replay() {
 
 - **Single phrase vs `loop="false"` and `done`**: when `text` is a single string and `:loop="false"`, the last-phrase check succeeds so `done` is emitted; when `loop` is `true` (default), a single phrase stays typed without erasing or emitting `done` (source: pkg:src/components/MTypewriter.vue:96-103).
 - **Reduced motion swaps phrases using the `pause` timer**: `reduced` skips per-character timeouts but still emits `typed` and schedules `erase` after `pause` ms when multiple phrases are given (source: pkg:src/components/MTypewriter.vue:84-87; pkg:src/components/MTypewriter.vue:94-114).
+- **Visually empty until JavaScript runs**: the server HTML holds the phrases only in the `sr-only` span; the visible `aria-hidden` span is empty. Crawlers and screen readers see the text, but a sighted user with JS disabled, or a page whose hydration fails, sees nothing (a blank `h1`, for instance). Do not use it for the only visible copy of important content (source: pkg:src/components/MTypewriter.vue:62; pkg:src/components/MTypewriter.vue:165-166).
+- **`startOnVisible` and `text` changes**: until the element has intersected the viewport the animation is not `running`, so a changed `text` only takes effect when it starts; after that a `text` change restarts from the first phrase. With reduced motion read once at setup (not reactive), toggling the OS setting needs a reload (source: pkg:src/components/MTypewriter.vue:64; pkg:src/components/MTypewriter.vue:140-150; pkg:src/components/MTypewriter.vue:156).
 - **Layout shift in centered or multi-line headings**: because the visible span starts empty during SSR/initial mount and grows character by character, reserve `min-h-*` or left-align the container if layout stability matters (inferred from source: pkg:src/components/MTypewriter.vue:62; pkg:src/components/MTypewriter.vue:166).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MTypewriter.vue and https://m3ui.dev/components/data-display/mtypewriter
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MTypewriter.vue and https://m3ui.dev/components/data-display/mtypewriter
 - Used by example apps: none listed in the docs examples.

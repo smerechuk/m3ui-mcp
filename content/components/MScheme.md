@@ -18,10 +18,10 @@ sources:
   - "pkg:src/composables/useColorPalette.ts:7-75"
   - "pkg:src/__tests__/MScheme.test.ts:36-107"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:390"
-  - "docs@51b7fdc:src/pages/components/utility/MScheme.vue"
+  - "lib@5999b7c:CHANGELOG.md:528"
+  - "docs@b784151:src/pages/components/utility/MScheme.vue"
   - "https://m3.material.io/styles/color/dynamic-color/overview"
-verified: { by: "B5", at: "2026-11-28", method: "source-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -34,7 +34,7 @@ verified: { by: "B5", at: "2026-11-28", method: "source-read" }
 
 - Material You content-based theming where a card, hero section, or detail page adapts to an album cover, product photo, or item color (`image` or `seed`) (source: pkg:src/components/MScheme.vue:29-31; https://m3.material.io/styles/color/dynamic-color/overview).
 - Theme picker previews rendering swatches or mini UI cards for every built-in or custom palette (`palette`) in standard contrast (source: pkg:src/components/MScheme.vue:31; pkg:src/components/MScheme.vue:53-56).
-- Preserving a section's scoped scheme across an `MContainerTransform` transition (its cloned ghost copies `--*` custom properties from the origin) (source: lib@9a05736:CHANGELOG.md:365).
+- Preserving a section's scoped scheme across an `MContainerTransform` transition (its cloned ghost copies `--*` custom properties from the origin) (source: lib@5999b7c:CHANGELOG.md:503).
 
 ### When not to use
 
@@ -163,9 +163,11 @@ const extractedSeed = ref<string>()
 
 - `MScheme` sets `color: var(--color-on-surface)` but **no background**; if you render plain content inside `<MScheme seed="...">` without `bg-surface` / `bg-surface-container` or an `MCard`, text adopts the scoped `on-surface` color over the outer page's background, which can break contrast if the outer and inner themes diverge (source: pkg:src/components/MScheme.vue:33; pkg:src/components/MScheme.vue:158-160).
 - Cross-origin `image` URLs require CORS headers (`Access-Control-Allow-Origin`), otherwise `seedFromImage()` fails canvas readback and `MScheme` silently keeps the app's outer theme (source: pkg:src/components/MScheme.vue:48-49; pkg:src/components/MScheme.vue:104-106).
+- Hydration: for `palette="purple"` or a custom palette without CSS the server renders `data-palette="<id>"` (the watcher returns early without `document`), while the client's first render already resolved the palette seed and omits the attribute. Vue reports an attribute mismatch in development; render those cases inside `<ClientOnly>`, or give a `seed` instead, which renders no scheme attributes on either side (inferred from source: pkg:src/components/MScheme.vue:72-84; pkg:src/components/MScheme.vue:145-148).
+- Every `MScheme` with a different `seed|variant|contrast` generates a scheme (cached per key for the page's lifetime); do not feed it a continuously changing seed (a colour slider) without debouncing, or the cache grows and each value waits for an async build (source: pkg:src/components/MScheme.vue:111-128).
 - `variant` and `contrast` only take effect when generating a scheme (`seed`, `image`, `"purple"`, or custom CSS-less `palette`); they are ignored when `palette` resolves via CSS `data-palette` (source: pkg:src/components/MScheme.vue:53-55; pkg:src/components/MScheme.vue:84; pkg:src/components/MScheme.vue:133-139).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/utility/MScheme.vue; site: https://m3ui.dev/components/utility/mscheme.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MScheme.vue; site: https://m3ui.dev/components/utility/mscheme.
 - Used by example apps: `recipes` (https://m3ui.dev/examples).

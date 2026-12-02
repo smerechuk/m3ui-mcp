@@ -14,9 +14,9 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:1278"
-  - "docs@51b7fdc:src/pages/components/data-display/MEmoji.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:1416"
+  - "docs@b784151:src/pages/components/data-display/MEmoji.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -56,7 +56,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## SSR / Nuxt
 
-- **SSR safe**: pure template with no browser APIs or lifecycle hooks (source: pkg:src/components/MEmoji.vue:1-25; pkg:src/__tests__/ssr.test.ts:65-77).
+- **SSR safe**: pure template with no browser APIs or lifecycle hooks (source: pkg:src/components/MEmoji.vue:1-25; pkg:src/__tests__/ssr.test.ts:71-84).
 - **Nuxt**: auto-imported as `<MEmoji>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -115,9 +115,11 @@ const shipments = [
 ## Pitfalls
 
 - **`emoji` prop is required**: passing no `emoji` fails type checking; if you need a default `"😀"` button, use `MEmojiButton` (source: pkg:src/components/MEmoji.vue:8; pkg:dist/api.json).
+- **Size is inline and wins over classes**: `font-size`, `width` and `height` are written as inline style from `size`, so `text-xl`, `w-10` or `h-10` on the component have no effect; change `size` instead. The span has no `overflow-hidden`, so a wide ZWJ sequence or flag can spill outside the square (source: pkg:src/components/MEmoji.vue:19-24).
+- **`flagEmoji` is not a composable**: the helper used in the Advanced example is a plain function exported from `@m3ui-vue/m3ui-vue` (phone-number module), not auto-imported by Nuxt; import it as shown (source: pkg:src/index.ts:242).
 - **Large `size` clipping or OS glyph differences**: `width` and `height` equal `fontSize` with `leading-none`, and native emoji metrics vary slightly across Windows, macOS, Android, and Linux (inferred from source: pkg:src/components/MEmoji.vue:20-21).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MEmoji.vue and https://m3ui.dev/components/data-display/memoji
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MEmoji.vue and https://m3ui.dev/components/data-display/memoji
 - Used by example apps: none listed in the docs examples.

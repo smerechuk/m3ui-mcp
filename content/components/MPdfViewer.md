@@ -16,16 +16,16 @@ sources:
   - "pkg:src/composables/usePdf.ts:1-456"
   - "pkg:src/pdf.ts:1-15"
   - "pkg:src/__tests__/MPdfViewer.test.ts:1-235"
-  - "lib@9a05736:CHANGELOG.md:239"
-  - "lib@9a05736:CHANGELOG.md:250-252"
+  - "lib@5999b7c:CHANGELOG.md:377"
+  - "lib@5999b7c:CHANGELOG.md:388-390"
   - "nuxt:dist/module.mjs:7-17"
-  - "nuxt:dist/module.mjs:52-57"
-  - "docs@51b7fdc:src/pages/components/pdf/MPdfViewer.vue"
-  - "docs@51b7fdc:src/examples/files/components/Viewer.vue:56"
+  - "nuxt:dist/module.mjs:56-61"
+  - "docs@b784151:src/pages/components/pdf/MPdfViewer.vue"
+  - "docs@b784151:src/examples/files/components/Viewer.vue:56"
 verified:
-  by: "B5"
-  at: "2026-11-28"
-  method: "source-read"
+  by: "R2"
+  at: "2026-12-02"
+  method: source-read
 ---
 
 ## Summary
@@ -67,6 +67,7 @@ verified:
 - Chrome uses `bg-surface-container`, `bg-surface-container-highest` for page backdrop and inputs, `bg-inverse-surface` for the scroll page pill, and `bg-primary-container` for the annotate FAB (source: pkg:src/components/MPdfViewer.vue:840-1082).
 - Search hits tint with `--color-tertiary` (30%) and current hit with `--color-primary` (45%); highlights use `mix-blend-mode: multiply; opacity: 0.45` (source: pkg:src/components/MPdfViewer.vue:1223-1252).
 - Because `.m3-pdf-scroller` is `absolute inset-0` inside `.flex-1`, the root `<MPdfViewer>` MUST have an explicit height (for example `class="h-[640px]"` or `class="flex-1"` inside a sized flex parent) or it will collapse to 0px tall (inferred from source: pkg:src/components/MPdfViewer.vue:987-990; pkg:src/__tests__/MPdfViewer.test.ts:198-206).
+- **Root contract**: `inheritAttrs: false` with `$attrs` bound on one root `<div role="region" class="m3-pdf bg-surface-container text-on-surface">` (aria-label = document title or `locale.pdfViewer`). Its base-layer rule (`@layer base`) is `position: relative; display: flex; flex-direction: column; overflow: hidden`, so your own utility classes (`absolute inset-0`, `hidden`, `h-full`) win over it; the toolbar is `h-16 shrink-0` and the body is `min-h-0 flex-1`, so the viewer fills whatever height you give the root (source: pkg:src/components/MPdfViewer.vue:112; pkg:src/components/MPdfViewer.vue:834-841; pkg:src/components/MPdfViewer.vue:918; pkg:src/components/MPdfViewer.vue:1190-1200).
 
 ## Accessibility
 
@@ -76,7 +77,9 @@ verified:
 ## SSR / Nuxt
 
 - SSR caveats: `usePdf` immediately returns when `typeof window === 'undefined'`, and `coarse` checks `typeof window !== 'undefined'`; on the server `MPdfViewer` renders only the toolbar shell and `#empty` slot without loading `pdfjs-dist` (source: pkg:src/components/MPdfViewer.vue:681; pkg:src/composables/usePdf.ts:192-195).
-- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MPdfViewer>` from `@m3ui-vue/m3ui-vue/pdf` only when `pdfjs-dist` is installed; call `setPdfWorker()` in a client plugin for off-thread parsing (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:52-57; pkg:src/composables/usePdf.ts:106-124).
+- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MPdfViewer>` from `@m3ui-vue/m3ui-vue/pdf` only when `pdfjs-dist` is installed; call `setPdfWorker()` in a client plugin for off-thread parsing (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:56-61; pkg:src/composables/usePdf.ts:106-124).
+- Client-only work is confined to `onMounted` (wheel listener, `ResizeObserver`, `fullscreenchange`) and to `usePdf`, which does nothing when `window` is undefined, so the server and the first client render match (toolbar plus `#empty`/blank body) and no `<ClientOnly>` is needed; `pdfjs-dist` is loaded with a dynamic `import()` on the first document, so it stays out of the initial bundle (source: pkg:src/components/MPdfViewer.vue:773-803; pkg:src/composables/usePdf.ts:114-121; pkg:src/composables/usePdf.ts:192-195).
+- In Nuxt the worker is not set up for you (`mapWorker` is MapLibre-only): call `setPdfWorker(workerUrl)` from a client plugin, with `import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'`, or pass `worker-src`; otherwise `loadPdfjs` imports the worker on the main thread (source: pkg:src/composables/usePdf.ts:58-61; pkg:src/composables/usePdf.ts:106-121; nuxt:dist/module.mjs:72-86).
 
 ## Examples
 
@@ -196,5 +199,5 @@ const page = ref(1)
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/pdf/MPdfViewer.vue and https://m3ui.dev/components/pdf/mpdfviewer
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/pdf/MPdfViewer.vue and https://m3ui.dev/components/pdf/mpdfviewer
 - Used by example apps: `files` (https://m3ui.dev/examples/files).

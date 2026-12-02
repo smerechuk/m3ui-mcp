@@ -17,8 +17,8 @@ sources:
   - "pkg:src/styles/theme.css"
   - "pkg:src/__tests__/useTheme.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useTheme.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useTheme.vue"
   - "https://m3ui.dev/composables/usetheme.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
@@ -46,8 +46,8 @@ Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'da
 - In the browser the stored theme is applied as soon as the module loads, before any component mounts and without animation (source: pkg:src/composables/useTheme.ts:38-39).
 - Each `useTheme()` call registers a `watchEffect` that writes the value to `localStorage` and to the cookie (the cookie only when `cookies` is enabled), and applies it; later changes that flip light/dark go through the theme transition (source: pkg:src/composables/useTheme.ts:30-32; pkg:src/composables/useTheme.ts:56-62; pkg:src/composables/_ssrState.ts:75-80).
 - While `theme` is `system`, a `prefers-color-scheme` listener re-applies it on OS changes. The listener is added in `onMounted` and removed in `onUnmounted`, so call the composable from a component's `setup` (source: pkg:src/composables/useTheme.ts:50-65).
-- On the server nothing is read or applied: with no `initialState` the returned ref is the shared module ref (`'system'`); with `createM3UI({ initialState: { theme } })` the server returns that theme, and during hydration the first render uses it too, then switches to the live value once mounted (source: pkg:src/composables/useTheme.ts:10-15; pkg:src/composables/useTheme.ts:73-74; pkg:src/composables/_ssrState.ts:26-41; pkg:src/__tests__/ssr.test.ts:130-134).
-- In Nuxt, `themeInitScript` (module option `themeScript`, default on) puts the `dark` class on `<html>` before the first paint, so the page does not flash light (source: nuxt:dist/module.mjs:30; nuxt:dist/runtime/plugin.js:41-49).
+- On the server nothing is read or applied: with no `initialState` the returned ref is the shared module ref (`'system'`); with `createM3UI({ initialState: { theme } })` the server returns that theme, and during hydration the first render uses it too, then switches to the live value once mounted (source: pkg:src/composables/useTheme.ts:10-15; pkg:src/composables/useTheme.ts:73-74; pkg:src/composables/_ssrState.ts:26-41; pkg:src/__tests__/ssr.test.ts:136-140).
+- In Nuxt, `themeInitScript` (module option `themeScript`, default on) puts the `dark` class on `<html>` before the first paint, so the page does not flash light (source: nuxt:dist/module.mjs:31; nuxt:dist/runtime/plugin.js:41-49).
 
 ## Behavior
 
@@ -160,10 +160,10 @@ const { theme, cycle } = useTheme()
 
 - The value is global: two components that call `useTheme()` always agree, and a second call does not reset anything (source: pkg:src/composables/useTheme.ts:22).
 - `theme` is the user's choice, not the effective mode. Checking `theme.value === 'dark'` is wrong for a user on `system` with a dark OS (source: pkg:src/composables/useTheme.ts:26-28).
-- On the server `theme` is `'system'` unless `initialState.theme` is given (Nuxt does that when `cookies` is on, which is its default), so markup that depends on the exact value can mismatch if cookies are off (source: pkg:src/composables/useTheme.ts:15; nuxt:dist/module.mjs:28; nuxt:dist/runtime/plugin.js:29-34).
+- On the server `theme` is `'system'` unless `initialState.theme` is given (Nuxt does that when `cookies` is on, which is its default), so markup that depends on the exact value can mismatch if cookies are off (source: pkg:src/composables/useTheme.ts:15; nuxt:dist/module.mjs:29; nuxt:dist/runtime/plugin.js:29-34).
 - Calling `useTheme()` outside a component adds the `onMounted` and `onUnmounted` hooks with no active instance (inferred from source: pkg:src/composables/useTheme.ts:64-65).
 
 ## Demo
 
 - Docs page: https://m3ui.dev/composables/usetheme.md
-- Source: docs@51b7fdc:src/pages/composables/useTheme.vue
+- Source: docs@b784151:src/pages/composables/useTheme.vue

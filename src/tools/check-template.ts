@@ -31,13 +31,18 @@ const NATIVE_EVENTS = new Set([
 ])
 
 /** Patterns exposed in the package source; api.json cannot encode names that depend on columns, steps, or node types. */
-const DYNAMIC_SLOTS: Record<string, RegExp[]> = {
+export const DYNAMIC_SLOTS: Record<string, RegExp[]> = {
   MDataTable: [/^cell-.+$/],
   MTable: [/^cell-.+$/],
   MTreeTable: [/^cell-.+$/],
   MVirtualTable: [/^cell-.+$/],
+  MGantt: [/^cell-.+$/],
+  MFormRenderer: [/^field-.+$/],
+  MTimeline: [/^item-\d+$/],
   MStepper: [/^step-\d+$/],
   MFlow: [/^edge-.+$/, /^node-.+$/],
+  // MTree forwards every slot to its recursive nodes (_MTreeNode renders `label` and `trailing`); api.json lists none.
+  MTree: [/^(label|trailing)$/],
 }
 
 function hasSlot(c: ComponentRecord, name: string): boolean {
@@ -184,6 +189,42 @@ function checkProps(run: Run, el: ElNode, c: ComponentRecord, tag: string) {
   }
 }
 
+/** `true` when the attribute or binding is present and not a literal false; the literal value (or null for a dynamic one) is returned in `value`. */
+function propState(el: ElNode, name: string): { present: boolean, value: string | null } {
+  for (const p of el.props) {
+    if (p.type === 6) {
+      const a = p as AttrNode
+      if (compareKey(a.name) === compareKey(name)) return { present: true, value: a.value ? a.value.content : '' }
+    } else {
+      const d = p as DirNode
+      if (d.name === 'bind' && d.arg && staticArg(d) !== null && compareKey(staticArg(d)!) === compareKey(name)) {
+        return { present: true, value: literalString(simpleExp(d.exp)) ?? simpleExp(d.exp) ?? null }
+      }
+    }
+  }
+  return { present: false, value: null }
+}
+
+const isFalse = (s: { present: boolean, value: string | null }) => !s.present || s.value === 'false'
+
+/**
+ * Library behaviours that api.json cannot express and that break at run time (found by reading the 1.10.1 source; each rule
+ * names the card with the details). They are warnings: the template is valid, the result is not what it looks like.
+ */
+function checkHazards(run: Run, el: ElNode, c: ComponentRecord, tag: string, mode: 'nuxt' | 'vue') {
+  // Grouped expressive menus re-render their VNodes through `<component :is="() => group">`: Nuxt SSR reports a hydration mismatch (MMenu card, Pitfalls).
+  if ((c.name === 'MMenu' || c.name === 'MContextMenu') && mode === 'nuxt' && propState(el, 'variant').value === 'expressive') {
+    const gapped = [...walkElements(el.children)].find(child => child.tagType === 1 && tagToPascal(child.tag) === 'MMenuDivider' && !isFalse(propState(child, 'gap')))
+    if (gapped) {
+      push(run, gapped, 'warning', 'ssr-hydration-risk', `<MMenuDivider gap> inside ${tag} variant="expressive" makes the menu render its groups through a render function: a Nuxt project reported "Hydration node mismatch" after the first click (the exact cause is not confirmed).`, 'Use a plain <MMenuDivider /> (no gap) or variant="standard"; see get_component MMenu, Pitfalls.', 'MMenuDivider')
+    }
+  }
+  // An untyped MChip is one <button> when clickable, and removable adds a second <button> inside it: invalid HTML, the parser closes the outer one while hydrating.
+  if (c.name === 'MChip' && !propState(el, 'type').present && !isFalse(propState(el, 'clickable')) && !isFalse(propState(el, 'removable'))) {
+    push(run, el, 'warning', 'nested-interactive', `${tag} with both clickable and removable renders a <button> inside a <button> (invalid HTML; hydration mismatch in SSR).`, 'Use type="input" (separate remove button) or drop clickable.', tag)
+  }
+}
+
 function pushSlot(run: Run, node: { loc: { start: { line: number, column: number } } }, c: ComponentRecord, tag: string, name: string) {
   const near = closest(name, c.api.slots.map(s => s.name), 2)
   push(run, node, 'warning', 'unknown-slot', `${tag} has no slot "${name}". Slots: ${c.api.slots.map(s => s.name).join(', ') || 'none'}.`, near.length ? `Did you mean: ${near.join(', ')}?` : null, tag)
@@ -256,6 +297,7 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
       push(run, el, 'error', 'missing-import', `${tag} is used in the template but ${c.name} is not imported.`, `import { ${c.name}${tag === c.name ? '' : ` as ${tag}`} } from '${c.entry}'`, tag)
     }
     checkProps(run, el, c, tag)
+    checkHazards(run, el, c, tag, mode)
   }
 
   // Composables in the script: Vue names vs Nuxt aliases (useM3*).
@@ -303,7 +345,7 @@ export default defineTool({
   name: 'check_template',
   title: 'Check a Vue template against the M3UI API',
   description:
-    'Validate Vue SFC or template snippets against the real M3UI API before you show them: unknown components, unknown props, events and slots, values outside a prop\'s string union (e.g. variant="solid"), missing required props, wrong v-model, missing or wrong import entry point (`@m3ui-vue/m3ui-vue/chart`, …), Vue vs Nuxt composable names. Parsed with @vue/compiler-sfc; offline. Run it on every screen you write, fix the errors and run it again.',
+    'Validate Vue SFC or template snippets against the real M3UI API before you show them: unknown components, unknown props, events and slots, values outside a prop\'s string union (e.g. variant="solid"), missing required props, wrong v-model, missing or wrong import entry point (`@m3ui-vue/m3ui-vue/chart`, …), Vue vs Nuxt composable names, and a few known run-time hazards that are valid templates (SSR hydration mismatch of a grouped expressive MMenu, a clickable removable MChip). Parsed with @vue/compiler-sfc; offline. Run it on every screen you write, fix the errors and run it again.',
   shape: {
     code: z.string().min(1).describe('Vue SFC (<template>/<script setup>) or a template fragment such as "<MButton variant=\\"filled\\">Save</MButton>".'),
     target: z.enum(['auto', 'vue', 'nuxt']).optional().describe('"vue": explicit imports required; "nuxt": auto-imports + useM3* composables. Default "auto": detects Nuxt from <!-- nuxt -->, useM3*, or Nuxt tags/macros, otherwise checks as Vue (skipping import checks on bare <template> fragments without <script>).'),

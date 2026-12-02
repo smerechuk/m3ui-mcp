@@ -7,7 +7,7 @@ import { normalize } from '../text.ts'
 import { defineTool } from '../tool.ts'
 import type { TokenRecord } from '../types.ts'
 
-const SEARCHABLE_GROUPS = ['color', 'typescale', 'radius', 'elevation', 'easing', 'duration'] as const
+const SEARCHABLE_GROUPS = ['color', 'typescale', 'radius', 'elevation', 'easing', 'duration', 'spacing'] as const
 
 /**
  * Query vocabulary (PL/EN → words from M3 role names). Search aid only: makes no claims about the API; results always
@@ -35,6 +35,7 @@ const VOCABULARY: [RegExp, string][] = [
   [/\b(cien\w*|unies\w*|elevation|shadow|glebi\w*|depth)\b/, 'elevation shadow'],
   [/\b(animac\w*|ruch\w*|przejsc\w*|motion|transition|easing|krzyw\w*)\b/, 'easing emphasized standard'],
   [/\b(czas\w*|dlugosc\w*|duration|szybk\w*|fast|wolno|slow)\b/, 'duration short medium long'],
+  [/\b(odstep\w*|spacing|space|gap|padding|margin|margines\w*|wciecie|wciec\w*)\b/, 'space spacing'],
   [/\b(zaznacz\w*|wybran\w*|selected|active|aktywn\w*)\b/, 'container secondary-container'],
 ]
 

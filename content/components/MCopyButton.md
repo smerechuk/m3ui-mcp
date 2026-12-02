@@ -16,11 +16,11 @@ sources:
   - "pkg:src/components/MIconButton.vue:228-246"
   - "pkg:src/__tests__/MCopyButton.test.ts:5-49"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:949"
-  - "docs@51b7fdc:src/pages/components/buttons/MCopyButton.vue"
+  - "lib@5999b7c:CHANGELOG.md:1087"
+  - "docs@b784151:src/pages/components/buttons/MCopyButton.vue"
 verified:
-  by: "B4"
-  at: "2026-11-26"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -168,8 +168,11 @@ defineProps<{ orderNumber: string }>()
 - Only `string` values are copied; convert numbers, dates and objects yourself (source: pkg:src/components/MCopyButton.vue:13-14).
 - On insecure origins (HTTP on a LAN address for a warehouse tablet, for example) the Clipboard API is unavailable and every click emits `error`: handle that event (inferred from source: pkg:src/components/MCopyButton.vue:55; pkg:src/components/MCopyButton.vue:60-62).
 - Not forwarded: `color`, `contentColor`, `iconSize`, `to`, `checked`; the success state is shown only by the icon and the accessible name (source: pkg:src/components/MCopyButton.vue:68-77).
+- `click` is not a declared emit, so a parent `@click` on `MCopyButton` falls through to the inner `MIconButton` root and runs in addition to the copy handler (it fires even while `disabled` is false but before the async copy has finished, and regardless of whether the copy succeeds). Use `@copied` / `@error` for logic that depends on the result. `class` and other attributes also fall through to the `<button>` (source: pkg:src/components/MCopyButton.vue:47; pkg:src/components/MCopyButton.vue:68-77).
+- The accessible name is `label` ("Copy") or `copiedLabel` ("Copied") in English by default; they are not taken from `M3Locale`, so pass Polish strings (`label="Kopiuj"`, `copied-label="Skopiowano"`) (source: pkg:src/components/MCopyButton.vue:37-38; pkg:src/components/MCopyButton.vue:71).
+- Layout is that of `MIconButton`: an inline-flex `shrink-0` square with inline `width`/`height` from `size`; `w-*` classes do not resize it (source: pkg:src/components/MIconButton.vue:166-168; pkg:src/components/MIconButton.vue:237).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MCopyButton.vue and https://m3ui.dev/components/buttons/mcopybutton
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/buttons/MCopyButton.vue and https://m3ui.dev/components/buttons/mcopybutton
 - Used by the example apps flick and forge: https://m3ui.dev/examples

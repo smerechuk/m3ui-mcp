@@ -16,15 +16,15 @@ sources:
   - "pkg:src/components/MBottomSheetScaffold.vue"
   - "pkg:src/__tests__/MBottomSheetScaffold.test.ts"
   - "pkg:src/composables/_useSpring.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/overlays/MBottomSheetScaffold.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/overlays/MBottomSheetScaffold.vue"
   - "https://m3.material.io/components/bottom-sheets/overview"
-verified: { by: "B4", at: "2026-11-26", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-A screen layout with M3's standard (non-modal) bottom sheet, a port of Compose's `BottomSheetScaffold`: a top bar, the main content, and a sheet that sits over the bottom of the content without a scrim, peeking out when partially expanded while the content stays usable (source: pkg:src/components/MBottomSheetScaffold.vue:2-14; lib@9a05736:CHANGELOG.md:501).
+A screen layout with M3's standard (non-modal) bottom sheet, a port of Compose's `BottomSheetScaffold`: a top bar, the main content, and a sheet that sits over the bottom of the content without a scrim, peeking out when partially expanded while the content stays usable (source: pkg:src/components/MBottomSheetScaffold.vue:2-14; lib@5999b7c:CHANGELOG.md:639).
 
 ## Usage
 
@@ -36,7 +36,7 @@ A screen layout with M3's standard (non-modal) bottom sheet, a port of Compose's
 ### When not to use
 
 - A sheet that blocks the screen behind a scrim and goes away after a choice: `MBottomSheet` (the modal sheet).
-- A wide window: the sheet is at most 640px wide and centred; use `MSupportingPane` or `MListDetail`, which place the second pane beside the first (source: pkg:src/components/MBottomSheetScaffold.vue:30-31; lib@9a05736:CHANGELOG.md:639).
+- A wide window: the sheet is at most 640px wide and centred; use `MSupportingPane` or `MListDetail`, which place the second pane beside the first (source: pkg:src/components/MBottomSheetScaffold.vue:30-31; lib@5999b7c:CHANGELOG.md:777).
 - A one-off short decision: `MDialog`.
 
 ## Anatomy and variants
@@ -74,7 +74,8 @@ A screen layout with M3's standard (non-modal) bottom sheet, a port of Compose's
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MBottomSheetScaffold>`. On the server the sheet renders at its initial position without a transform; measurement, `ResizeObserver` and animation-frame callbacks run only after mount, so on first paint the sheet can sit one frame at the wrong offset (inferred from source: pkg:src/components/MBottomSheetScaffold.vue:153-161; pkg:src/components/MBottomSheetScaffold.vue:257-266).
+- Auto-imported as `<MBottomSheetScaffold>`. The sheet's `translateY` is written by script after mount (`measure()` in `onMounted`); the server markup has no transform, which is the expanded position at the bottom of the screen. A server-rendered page therefore shows the sheet fully expanded (up to the root's height, with its content area still `overflow-y-hidden`) until hydration moves it to `partial`; this is a visible jump, not one frame, on a slow connection. The `ResizeObserver` and animation-frame callbacks also run only after mount (inferred from source: pkg:src/components/MBottomSheetScaffold.vue:82-87; pkg:src/components/MBottomSheetScaffold.vue:153-161; pkg:src/components/MBottomSheetScaffold.vue:257-266).
+- To avoid the jump, render the scaffold on the client only (`<ClientOnly>` with a placeholder, or `v-if` after mount), or hide the sheet with CSS until mounted (inferred from source: pkg:src/components/MBottomSheetScaffold.vue:286-291).
 - The initial `v-model` should be the same on server and client.
 
 ## Examples
@@ -196,15 +197,17 @@ const state = ref<'hidden' | 'partial' | 'expanded'>('partial')
 
 ## Pitfalls
 
+- `class` on `<MBottomSheetScaffold>` falls through to the root `<div>`, which already has `h-full`; a second `h-*` class competes with it by stylesheet order, not by position. Size the parent instead (a wrapper with `h-dvh`) (source: pkg:src/components/MBottomSheetScaffold.vue:276).
+- The scaffold's main content area (`overflow-auto`, padded by `peekHeight`) keeps scrolling while the sheet is partial, but the last `peekHeight` px of the screen are covered by the sheet only if the sheet is exactly that tall: a sheet taller than the screen is `max-h-full` and its content scrolls inside once expanded (source: pkg:src/components/MBottomSheetScaffold.vue:280-282; pkg:src/components/MBottomSheetScaffold.vue:289; pkg:src/components/MBottomSheetScaffold.vue:312).
 - No height on the parent: the root is `h-full`, so a parent without a height collapses the screen and the sheet (source: pkg:src/components/MBottomSheetScaffold.vue:276).
 - The default value of `v-model` is `partial`, not `hidden`; a hidden sheet needs `skipHiddenState` set to false, otherwise the requested `hidden` falls back to `partial` (source: pkg:src/components/MBottomSheetScaffold.vue:33-36; pkg:src/components/MBottomSheetScaffold.vue:59-65; pkg:src/__tests__/MBottomSheetScaffold.test.ts:67-75).
 - Native scrolling of the sheet is off until it is fully expanded, and the sheet is `touch-none`: put scrollable lists in `#sheet` and expect that the first drag moves the sheet rather than the list (source: pkg:src/components/MBottomSheetScaffold.vue:84-86; pkg:src/components/MBottomSheetScaffold.vue:290).
 - Do not use the sheet as a modal: there is no scrim, no Escape and no focus trap (see Behavior and Accessibility).
 - Large `peekHeight` (taller than the sheet's content) removes the partial state, so the handle toggles expanded and hidden/none (source: pkg:src/components/MBottomSheetScaffold.vue:54).
 - A 28px top corner and elevation 1 follow Compose's `SheetBottomTokens`; the web spec may differ slightly (source: pkg:src/components/MBottomSheetScaffold.vue:284).
-- The upstream changelog records a 120Hz drag fix for this sheet; avoid adding `touch-action` rules on elements inside the sheet that allow vertical panning (source: lib@9a05736:CHANGELOG.md:490).
+- The upstream changelog records a 120Hz drag fix for this sheet; avoid adding `touch-action` rules on elements inside the sheet that allow vertical panning (source: lib@5999b7c:CHANGELOG.md:628).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/overlays/MBottomSheetScaffold.vue; site: https://m3ui.dev/components/overlays/mbottomsheetscaffold.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/overlays/MBottomSheetScaffold.vue; site: https://m3ui.dev/components/overlays/mbottomsheetscaffold.
 - No example app uses it (checked `src/examples`).

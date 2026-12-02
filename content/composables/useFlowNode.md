@@ -8,19 +8,20 @@ since: "1.3.0"
 related: [useFlow, MFlow, MFlowNode, MFlowHandle]
 keywords: [flow node, node state, selected, dragging, custom node, node slot, inject, current node, węzeł, stan węzła, zaznaczony, przeciągany, własny węzeł, bieżący węzeł]
 sources:
+  - "pkg:src/composables/_flowSlot.ts"
   - "pkg:src/composables/useFlow.ts"
   - "pkg:src/components/_MFlowNodeShell.vue"
   - "pkg:src/components/MFlowNode.vue"
   - "pkg:src/components/MFlowHandle.vue"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useFlow.vue"
-  - "docs@51b7fdc:src/examples/circuits/components/PartView.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useFlow.vue"
+  - "docs@b784151:src/examples/circuits/components/PartView.vue"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/components/MFlow.vue"
-  - "docs@51b7fdc:src/pages/NuxtPage.vue"
-verified: { by: "v05-flow", at: "2026-11-28", method: "source-read" }
+  - "docs@b784151:src/pages/NuxtPage.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -52,13 +53,15 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "source-read" }
 - A plain `inject` with a `null` default: call it in `setup` of a descendant of the node, no cleanup needed (source: pkg:src/composables/useFlow.ts:290-292).
 - The state is provided by the node shell around every node; it is fixed to one node for the life of the component, because `id` is read once from the props when the shell is created (source: pkg:src/components/_MFlowNodeShell.vue:16-22).
 - SSR: `inject` works on the server. Positions and sizes are measured only after mount, and nothing is being dragged yet, so `dragging` is `false` on the server; `selected` follows the canvas selection, which starts from the `selection` prop of `MFlow` (empty unless you pass one) (inferred from source: pkg:src/components/MFlow.vue:271; pkg:src/components/_MFlowNodeShell.vue:20-21; pkg:src/components/_MFlowNodeShell.vue:60).
-- Nuxt: auto-imported as `useM3FlowNode`, from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:62-64; docs@51b7fdc:src/pages/NuxtPage.vue).
+- Nuxt: auto-imported as `useM3FlowNode`, from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:67-69; docs@b784151:src/pages/NuxtPage.vue).
 
 ## Behavior
 
 - `node` is a computed over the shell's `node` prop, so it follows replacements of the node object (a drag, `updateNode`) while `id` stays put (source: pkg:src/components/_MFlowNodeShell.vue:16-22).
+- The shell around a node is a `div.m3-flow-node` that is `absolute top-0 left-0`, moved with an inline `transform: translate(x, y)`, with `tabindex="0"`, `role="group"` and an `aria-label` from `data.label` or the id. It gets an inline `width` / `height` only from `node.width` / `node.height` (or the measured size of a `group`); otherwise your slot content decides the size, which `MFlow` measures with a `ResizeObserver`. The wrapper shrinks to its content (it is absolutely positioned), so give your content its own width (for example `w-48`) or set `node.width`; a percentage width on the content has no definite parent to resolve against (inferred from the classes) (source: pkg:src/components/_MFlowNodeShell.vue:26-31; pkg:src/components/_MFlowNodeShell.vue:65-84; pkg:src/components/MFlow.vue:2253-2259).
+- The slot function is called through a functional component (`SlotOutlet`), so a `#node-<type>` slot re-renders when `node`, `selected` or `dragging` change, not only when your own state changes (source: pkg:src/composables/_flowSlot.ts:5-6; pkg:src/components/_MFlowNodeShell.vue:84).
 - `selected` reflects the canvas selection (`selectedNodes.has(id)`), `dragging` reflects `isLifted(id)` (source: pkg:src/components/_MFlowNodeShell.vue:20-21).
-- A component that can live both in a node and in a panel can branch on the result: take the node when present, call `useFlow()` for canvas actions. The `circuits` app of the docs does exactly this (source: docs@51b7fdc:src/examples/circuits/components/PartView.vue:41-42).
+- A component that can live both in a node and in a panel can branch on the result: take the node when present, call `useFlow()` for canvas actions. The `circuits` app of the docs does exactly this (source: docs@b784151:src/examples/circuits/components/PartView.vue:41-42).
 
 ## Examples
 
@@ -163,4 +166,4 @@ const node = useM3FlowNode()
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/circuits/components/PartView.vue (the `circuits` example uses it); site: https://m3ui.dev/composables/useflow (`useFlowNode` is described on the `useFlow` page).
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/examples/circuits/components/PartView.vue (the `circuits` example uses it); site: https://m3ui.dev/composables/useflow (`useFlowNode` is described on the `useFlow` page).

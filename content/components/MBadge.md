@@ -17,23 +17,23 @@ sources:
   - "pkg:src/components/MNavigationBar.vue"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:800"
-  - "docs@51b7fdc:src/pages/components/data-display/MBadge.vue"
-  - "docs@51b7fdc:src/examples/registry.ts"
+  - "lib@5999b7c:CHANGELOG.md:938"
+  - "docs@b784151:src/pages/components/data-display/MBadge.vue"
+  - "docs@b784151:src/examples/registry.ts"
   - "https://m3.material.io/components/badges"
-verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "source-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MBadge` wraps an element (the default slot) and overlays a small count or dot on one of its corners. It is the M3 badge: a 6 px dot or a 16 px pill with a number, in `error` colour by default (source: pkg:src/components/MBadge.vue:2-6; pkg:src/components/MBadge.vue:68-83; https://m3.material.io/components/badges).
+`MBadge` wraps an element (the default slot) and overlays a small count or dot on one of its corners. It is the M3 badge: a 6 px dot or a 16 px pill with a number, in `error` colour by default (source: pkg:src/components/MBadge.vue:2-6; pkg:src/components/MBadge.vue:77-92; https://m3.material.io/components/badges).
 
 ## Usage
 
 ### When to use
 
-- An unread or pending count on an icon button, avatar or navigation item: `count` (source: pkg:src/components/MBadge.vue:14-15).
-- A silent "something new" marker: `dot` (source: pkg:src/components/MBadge.vue:16-17).
+- An unread or pending count on an icon button, avatar or navigation item: `count` (source: pkg:src/components/MBadge.vue:16-17).
+- A silent "something new" marker: `dot` (source: pkg:src/components/MBadge.vue:18-19).
 
 ### When not to use
 
@@ -43,34 +43,37 @@ verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "source-read" 
 
 ## Anatomy and variants
 
-- A wrapper `span.relative.inline-flex` around the slot, plus an absolutely positioned round badge (source: pkg:src/components/MBadge.vue:69-82).
-- Size: with `dot`, or no label, 6 px (`h-1.5 w-1.5`); a label of one or two characters 16 px square; three or more characters (`99+`) a 16 px tall pill with `min-w-4 px-1`; text is `label-small` (source: pkg:src/components/MBadge.vue:76; lib@9a05736:CHANGELOG.md:800).
-- `color`: `error` (default), `primary`, `secondary`, `tertiary`, each with its `on-*` text colour. There is no `success` (source: pkg:src/components/MBadge.vue:19; pkg:src/components/MBadge.vue:42-47).
-- `position`: `top-right` (default), `top-left`, `bottom-right`, `bottom-left`. `overlap`: `edge` (default: the badge centre sits on the corner), `inside` (25% in), `outside` (25% out) (source: pkg:src/components/MBadge.vue:9-10; pkg:src/components/MBadge.vue:49-65).
+- A wrapper `span.relative.inline-flex` around the slot, plus an absolutely positioned round badge (source: pkg:src/components/MBadge.vue:78-91).
+- Size: with `dot`, or no label, 6 px (`h-1.5 w-1.5`); a label of one or two characters 16 px square; three or more characters (`99+`) a 16 px tall pill with `min-w-4 px-1`; text is `label-small` (source: pkg:src/components/MBadge.vue:85; lib@5999b7c:CHANGELOG.md:938).
+- `color`: `error` (default), `primary`, `secondary`, `tertiary`, each with its `on-*` text colour. There is no `success` (source: pkg:src/components/MBadge.vue:21; pkg:src/components/MBadge.vue:44-49).
+- `position`: `top-end` (default), `top-start`, `bottom-end`, `bottom-start` follow the reading direction (they swap sides on a `dir="rtl"` page); `top-right`, `top-left`, `bottom-right`, `bottom-left` stay physical. `overlap`: `edge` (default: the badge centre sits on the corner), `inside` (25% in), `outside` (25% out) (source: pkg:src/components/MBadge.vue:9-12; pkg:src/components/MBadge.vue:51-74).
 
 ## Behavior
 
-- **Visibility.** Shown when `dot` is set, or when `count` is a number greater than 0. `count` of 0, a negative number or `undefined` hides the badge entirely (source: pkg:src/components/MBadge.vue:35).
-- **Label.** `count` above `max` (default 99) shows `"{max}+"`, otherwise the number. With `dot` there is no label, even if `count` is set (source: pkg:src/components/MBadge.vue:37-40).
-- **Position maths.** The badge is anchored by `top/right/bottom/left` equal to the overlap offset and shifted by `translate` of ±50% (source: pkg:src/components/MBadge.vue:49-65).
+- **Visibility.** Shown when `dot` is set, or when `count` is a number greater than 0. `count` of 0, a negative number or `undefined` hides the badge entirely (source: pkg:src/components/MBadge.vue:37).
+- **Label.** `count` above `max` (default 99) shows `"{max}+"`, otherwise the number. With `dot` there is no label, even if `count` is set (source: pkg:src/components/MBadge.vue:39-42).
+- **Position maths.** The badge is anchored by `top/right/bottom/left` equal to the overlap offset and shifted by `translate` of ±50%; the `start`/`end` corners use `inset-inline-*` and multiply the shift by `--m3-dir`, so they flip in right-to-left (source: pkg:src/components/MBadge.vue:51-74).
 - Purely visual: no events, no state (source: pkg:dist/api.json).
 
 ## Styling
 
-- Colours are theme roles (`error` / `on-error` etc.), so dark mode and palette changes apply (source: pkg:src/components/MBadge.vue:42-47).
-- `class` goes to the wrapper `span`; use it for layout of the wrapped element (inferred from source: pkg:src/components/MBadge.vue:69).
-- The size, shape and text style follow the M3 badge tokens; do not override them (source: lib@9a05736:CHANGELOG.md:800).
+- Colours are theme roles (`error` / `on-error` etc.), so dark mode and palette changes apply (source: pkg:src/components/MBadge.vue:44-49).
+- `class` goes to the wrapper `span`; use it for layout of the wrapped element (inferred from source: pkg:src/components/MBadge.vue:78).
+- The wrapper is `relative inline-flex` and the badge is `absolute` with no `pointer-events-none`: the wrapped element does not stretch to `w-full` of a parent, an ancestor with `overflow-hidden` clips the badge (it is centred on the corner by default, `overlap="edge"`), and the badge part outside the child still catches pointer events (source: pkg:src/components/MBadge.vue:51-74; pkg:src/components/MBadge.vue:78-90).
+- Size is `h-1.5 w-1.5` for a dot, `h-4 w-4` for one or two characters and `h-4 min-w-4 px-1` for longer labels; `max` counts characters of the number, so `99+` is a three-character pill (source: pkg:src/components/MBadge.vue:85).
+- `count` is not validated: a non-integer or `NaN` is rendered as text, and `NaN > 0` is false so it hides the badge (source: pkg:src/components/MBadge.vue:37-42).
+- The size, shape and text style follow the M3 badge tokens; do not override them (source: lib@5999b7c:CHANGELOG.md:938).
 
 ## Accessibility
 
-- The badge has no role, label or live region. A number is read after the wrapped element's text as a bare digit; a dot is not announced at all (inferred from source: pkg:src/components/MBadge.vue:71-81).
-- Put the meaning on the control: `MIconButton label="Powiadomienia, 5 nowych"` (the count in the accessible name), and keep it in sync with `count` (source: pkg:src/components/MBadge.vue:71-81).
+- The badge has no role, label or live region. A number is read after the wrapped element's text as a bare digit; a dot is not announced at all (inferred from source: pkg:src/components/MBadge.vue:80-90).
+- Put the meaning on the control: `MIconButton label="Powiadomienia, 5 nowych"` (the count in the accessible name), and keep it in sync with `count` (source: pkg:src/components/MBadge.vue:80-90).
 - Colour alone (`error` red) is not the only cue: the number or the dot's presence also conveys it.
-- The 6 px dot and 16 px pill are not tap targets: the wrapped control keeps its own 48 px target (source: pkg:src/components/MBadge.vue:76).
+- The 6 px dot and 16 px pill are not tap targets: the wrapped control keeps its own 48 px target (source: pkg:src/components/MBadge.vue:85).
 
 ## SSR / Nuxt
 
-- Pure template; same on server and client (source: pkg:src/components/MBadge.vue:7-83).
+- Pure template; same on server and client (source: pkg:src/components/MBadge.vue:7-92).
 - Auto-imported as `<MBadge>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -120,7 +123,7 @@ const label = computed(() => (unread.value > 0 ? `Konto, ${unread.value} nowych`
 </script>
 
 <template>
-  <MBadge :count="unread" position="bottom-right" overlap="inside" color="secondary" role="img" :aria-label="label">
+  <MBadge :count="unread" position="bottom-end" overlap="inside" color="secondary" role="img" :aria-label="label">
     <MAvatar name="Anna Nowak" :size="48" aria-hidden="true" />
   </MBadge>
   <button type="button" @click="unread++">Dodaj</button>
@@ -146,15 +149,15 @@ const label = computed(() => (props.problems ? `Problemy z zamówieniami: ${prop
 
 ## Pitfalls
 
-- `count="0"` hides the badge; to show a zero use `dot` or text (source: pkg:src/components/MBadge.vue:35).
-- `dot` wins over `count`: the number disappears (source: pkg:src/components/MBadge.vue:38).
-- A colour outside `error`, `primary`, `secondary`, `tertiary` (for example a success tone) is not in the union and renders without a background class (inferred from source: pkg:src/components/MBadge.vue:42-47; pkg:src/components/MBadge.vue:74-75).
-- The badge sits over the corner of the wrapped content and is not `pointer-events-none`: on a very small control the badge area may capture taps meant for the control (inferred from source: pkg:src/components/MBadge.vue:71-79).
-- The wrapper is `inline-flex`; wrapping a block-level element changes its width to its content (inferred from source: pkg:src/components/MBadge.vue:69).
-- `aria-label` on `MBadge` labels the wrapper span, which has no role; label the wrapped control instead (inferred from source: pkg:src/components/MBadge.vue:69).
-- Earlier versions drew a 10 px dot and a 20 px pill; ignore workarounds sized for those (source: lib@9a05736:CHANGELOG.md:800).
+- `count="0"` hides the badge; to show a zero use `dot` or text (source: pkg:src/components/MBadge.vue:37).
+- `dot` wins over `count`: the number disappears (source: pkg:src/components/MBadge.vue:40).
+- A colour outside `error`, `primary`, `secondary`, `tertiary` (for example a success tone) is not in the union and renders without a background class (inferred from source: pkg:src/components/MBadge.vue:44-49; pkg:src/components/MBadge.vue:83-84).
+- The badge sits over the corner of the wrapped content and is not `pointer-events-none`: on a very small control the badge area may capture taps meant for the control (inferred from source: pkg:src/components/MBadge.vue:80-88).
+- The wrapper is `inline-flex`; wrapping a block-level element changes its width to its content (inferred from source: pkg:src/components/MBadge.vue:78).
+- `aria-label` on `MBadge` labels the wrapper span, which has no role; label the wrapped control instead (inferred from source: pkg:src/components/MBadge.vue:78).
+- Earlier versions drew a 10 px dot and a 20 px pill; ignore workarounds sized for those (source: lib@5999b7c:CHANGELOG.md:938).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MBadge.vue; site: https://m3ui.dev/components/data-display/mbadge.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MBadge.vue; site: https://m3ui.dev/components/data-display/mbadge.
 - Example application using `MBadge`: store (upstream `src/examples/store`).

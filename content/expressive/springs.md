@@ -75,12 +75,12 @@ sources:
   - "pkg:src/composables/motion.ts:1-31"
   - "pkg:src/composables/_useSpring.ts:1-78"
   - "pkg:src/composables/_springAnimation.ts:20-74"
-  - "pkg:src/components/MTransition.vue:44-48"
+  - "pkg:src/components/MTransition.vue:45-49"
   - "pkg:src/composables/useScrollReveal.ts:51-60"
   - "pkg:src/components/MToolbar.vue:129"
   - "pkg:src/components/MAnimatedNumber.vue:182"
   - "pkg:src/__tests__/motion.test.ts"
-  - "pkg:src/index.ts:44-45"
+  - "pkg:src/index.ts:46-47"
   - "pkg:src/components/MShape.vue"
 verified:
   by: "A3"
@@ -94,7 +94,7 @@ Spatial specs animate position, orientation, size and shape and overshoot; effec
 without overshoot (source: https://m3.material.io/blog/m3-expressive-motion-theming). Each comes as default, fast and
 slow (source: https://m3.material.io/styles/motion/overview/how-it-works). M3UI exports the values from Compose's
 tokens as `motionSprings` (source: pkg:src/composables/motion.ts:9-31) and a public `useSpring` (source:
-pkg:src/index.ts:44-45).
+pkg:src/index.ts:46-47).
 
 ## Principles
 
@@ -119,7 +119,7 @@ The values (source: pkg:src/composables/motion.ts:14-31):
 ### choose-scheme-once
 
 M3UI components do not read a global scheme: most use Standard (source: pkg:src/composables/_useSpring.ts:10-17;
-pkg:src/components/MNavigationDrawer.vue:218-219), `MToolbar` Expressive fast spatial (source:
+pkg:src/components/MNavigationDrawer.vue:230-231), `MToolbar` Expressive fast spatial (source:
 pkg:src/components/MToolbar.vue:129), `MShape` Expressive default spatial (source: pkg:src/components/MShape.vue:58-66),
 `MAnimatedNumber` Standard slow spatial unless its `spring` prop is set (source:
 pkg:src/components/MAnimatedNumber.vue:182). You cannot switch the whole library to Expressive; you can for your own
@@ -139,7 +139,7 @@ See motion for the CSS tokens.
 
 ### animate-transform-not-layout
 
-Views in `MTransition` play sampled springs as Web Animations (source: pkg:src/components/MTransition.vue:44-48).
+Views in `MTransition` play sampled springs as Web Animations (source: pkg:src/components/MTransition.vue:45-49).
 
 ## In M3UI
 

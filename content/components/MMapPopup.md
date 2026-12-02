@@ -18,13 +18,13 @@ sources:
   - "pkg:src/__tests__/MMap.test.ts:220-244"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:441"
-  - "lib@9a05736:CHANGELOG.md:450"
-  - "docs@51b7fdc:src/pages/components/map/MMapPopup.vue"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:579"
+  - "lib@5999b7c:CHANGELOG.md:588"
+  - "docs@b784151:src/pages/components/map/MMapPopup.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -49,7 +49,7 @@ verified:
 
 - Portal wrapper: renders `<div class="hidden">` containing an inner `<div ref="content" v-bind="$attrs">` (`inheritAttrs: false`) whose DOM element is moved into MapLibre's popup container via `popup.setDOMContent()` (source: pkg:src/components/MMapPopup.vue:15; pkg:src/components/MMapPopup.vue:66; pkg:src/components/MMapPopup.vue:97-102).
 - `open` (default `true`): `v-model:open` controls visibility; `closeButton` (default `true`) shows the top-right dismiss button; `closeOnClick` (default `true`) closes the popup when clicking the map canvas (source: pkg:src/components/MMapPopup.vue:21-26; pkg:src/components/MMapPopup.vue:37).
-- Positioning: `anchor` lets MapLibre auto-pick the side with room by default; `offset` defaults to `undefined` (tip touches `lngLat`) and accepts a number, `[x, y]`, or MapLibre's per-side `Offset` map; `maxWidth` defaults to `'320px'` (source: pkg:src/components/MMapPopup.vue:27-37; pkg:src/__tests__/MMap.test.ts:233-234; lib@9a05736:CHANGELOG.md:441).
+- Positioning: `anchor` lets MapLibre auto-pick the side with room by default; `offset` defaults to `undefined` (tip touches `lngLat`) and accepts a number, `[x, y]`, or MapLibre's per-side `Offset` map; `maxWidth` defaults to `'320px'` (source: pkg:src/components/MMapPopup.vue:27-37; pkg:src/__tests__/MMap.test.ts:233-234; lib@5999b7c:CHANGELOG.md:579).
 
 ## Behavior
 
@@ -72,7 +72,7 @@ verified:
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapPopup` calls `useMap()`, which throws outside `<MMap>`, while inside `<MMap>` it never mounts during SSR because `<MMap>` renders its default slot only after `map` loads on the client (source: pkg:src/components/MMapPopup.vue:43; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapPopup>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:52-57).
+- Nuxt auto-imports `<MMapPopup>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -206,7 +206,8 @@ const open = ref(true)
 - **`closeButton`, `closeOnClick`, and `anchor` are mount-only**: only `open`, `lngLat`, `maxWidth`, and `offset` are watched after the `ml.Popup` instance is created (source: pkg:src/components/MMapPopup.vue:57-83).
 - **`closeOnClick` defaults to `true`**: a click on the map closes an open popup, and `MMapPopup` then emits `update:open` with `false`, so a bound `v-model:open` follows; set `:close-on-click="false"` when you want to close it only from your own UI (as in the Advanced example). Whether MapLibre dismisses before or after your own `@click` handler runs is `maplibre-gl` behavior that M3UI neither wraps nor tests, so reopen from a handler only after trying it in your app (source: pkg:src/components/MMapPopup.vue:37; pkg:src/components/MMapPopup.vue:59; pkg:src/components/MMapPopup.vue:67-69).
 - **Must sit inside `<MMap>`**: rendering `MMapPopup` outside `<MMap>` throws from `useMap()` (source: pkg:src/components/MMapPopup.vue:43; pkg:src/composables/useMap.ts:100).
+- **Content is moved out of its Vue parent**: the slot is rendered in a `<div class="hidden">` and its inner element is re-parented into MapLibre's popup by `setDOMContent`; `class`/`style` you pass land on that inner element (inside `.maplibregl-popup-content`), not on the popup root. `open` defaults to `true`, so a `<MMapPopup>` without `v-model:open` is visible as soon as the map is ready (source: pkg:src/components/MMapPopup.vue:15-16; pkg:src/components/MMapPopup.vue:35; pkg:src/components/MMapPopup.vue:56-72; pkg:src/components/MMapPopup.vue:96-102).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/map/MMapPopup.vue and https://m3ui.dev/components/map/mmappopup
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/map/MMapPopup.vue and https://m3ui.dev/components/map/mmappopup

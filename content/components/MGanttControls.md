@@ -16,13 +16,13 @@ sources:
   - "pkg:src/components/MResourceTimeline.vue:852-868"
   - "pkg:src/__tests__/MGantt.test.ts:199-207"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:35-43"
-  - "lib@9a05736:CHANGELOG.md:267"
-  - "docs@51b7fdc:src/pages/components/gantt/MGanttControls.vue"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:173-181"
+  - "lib@5999b7c:CHANGELOG.md:405"
+  - "docs@b784151:src/pages/components/gantt/MGanttControls.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -34,7 +34,7 @@ verified:
 
 ### When to use
 
-- Placed in the default slot of `MGantt` or `MResourceTimeline` whenever users need quick switching between time scales, zoom/fit controls, jump-to-today, tree/group folding, or undo/redo buttons (source: pkg:src/components/MGanttControls.vue:39-104; docs@51b7fdc:src/pages/components/gantt/MGanttControls.vue).
+- Placed in the default slot of `MGantt` or `MResourceTimeline` whenever users need quick switching between time scales, zoom/fit controls, jump-to-today, tree/group folding, or undo/redo buttons (source: pkg:src/components/MGanttControls.vue:39-104; docs@b784151:src/pages/components/gantt/MGanttControls.vue).
 - Customizing the toolbar with extra filters or "Add" buttons in `#default` (start) or `#end` (right-aligned) (source: pkg:src/components/MGanttControls.vue:75; pkg:src/components/MGanttControls.vue:102-103).
 
 ### When not to use
@@ -69,7 +69,7 @@ verified:
 ## SSR / Nuxt
 
 - Renders cleanly on SSR inside `<MGantt>` or `<MResourceTimeline>`; `window.matchMedia` is checked only inside the mount hook, defaulting button size to `sm` on the server (source: pkg:src/components/MGanttControls.vue:52-61).
-- Auto-imported in Nuxt as `<MGanttControls>` from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:52-57).
+- Auto-imported in Nuxt as `<MGanttControls>` from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -148,11 +148,14 @@ const tasks = ref([
 
 ## Pitfalls
 
+- **Touch sizing is applied after mount**: the server renders `sm` buttons; on `(pointer: coarse)` devices they switch to 48px in `onMounted`, so the bar grows once after hydration (no mismatch, but a small layout shift) (source: pkg:src/components/MGanttControls.vue:51-61).
+- **Layout**: root is `div.flex.flex-wrap.items-center.gap-2.border-b.px-3.py-2`; the default slot goes before the scale selector, `#end` after a `flex-1` spacer. `class` falls through to the root. Unlike `MFlowControls` it is a normal-flow bar, not an overlay: place it in the host's default slot and it takes its own row (source: pkg:src/components/MGanttControls.vue:66-104).
+- **Buttons disappear by state, not only by prop**: the fold button needs `gantt.foldable`, undo/redo are hidden when the host is `readonly`, and the list button needs the host's `hasList`; a prop set to `true` does not force them (source: pkg:src/components/MGanttControls.vue:62; pkg:src/components/MGanttControls.vue:90-97).
 - Rendering `MGanttControls` outside `<MGantt>` or `<MResourceTimeline>` throws immediately during setup (source: pkg:src/components/MGanttControls.vue:39-40).
 - On `MResourceTimeline`, the `list` button never renders even when `:list="true"` because `MResourceTimeline` does not expose `hasList` or `setGridCollapsed` on `TIMELINE_CONTROLS_KEY` (source: pkg:src/components/MGanttControls.vue:62; pkg:src/components/MResourceTimeline.vue:852-868).
 - Pass `:scales="[]"` rather than omitting `scales` when you want to hide the scale segmented control (source: pkg:src/components/MGanttControls.vue:30; pkg:src/components/MGanttControls.vue:77).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/gantt/MGanttControls.vue; site: https://m3ui.dev/components/gantt/mganttcontrols.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/gantt/MGanttControls.vue; site: https://m3ui.dev/components/gantt/mganttcontrols.
 - Example apps that use it: `roadmap`, `shifts` (https://m3ui.dev/examples).

@@ -12,16 +12,16 @@ keywords: [json viewer, json tree, inspector, collapsible, read only, debug, pay
 sources:
   - "pkg:src/components/MJsonViewer.vue:1-129"
   - "pkg:src/composables/useLocale.ts:173-174"
-  - "pkg:src/composables/useLocale.ts:768-769"
+  - "pkg:src/composables/useLocale.ts:794-795"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
-  - "lib@9a05736:CHANGELOG.md:844"
-  - "lib@9a05736:CHANGELOG.md:1033"
-  - "nuxt:dist/module.mjs:52-57"
-  - "docs@51b7fdc:src/pages/components/editors/MJsonViewer.vue"
-  - "docs@51b7fdc:src/examples/forge/views/ActionsTab.vue:84"
+  - "lib@5999b7c:CHANGELOG.md:982"
+  - "lib@5999b7c:CHANGELOG.md:1171"
+  - "nuxt:dist/module.mjs:56-61"
+  - "docs@b784151:src/pages/components/editors/MJsonViewer.vue"
+  - "docs@b784151:src/examples/forge/views/ActionsTab.vue:84"
 verified:
-  by: "B5"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: "source-read"
 ---
 
@@ -33,7 +33,7 @@ verified:
 
 ### When to use
 
-- Inspecting API responses, webhook event payloads, audit diffs, or diagnostic state in admin panels without pulling in CodeMirror (zero extra peer dependencies, shipped in the main `@m3ui-vue/m3ui-vue` entry) (source: pkg:src/components/MJsonViewer.vue:1-129; docs@51b7fdc:src/examples/forge/views/ActionsTab.vue:84).
+- Inspecting API responses, webhook event payloads, audit diffs, or diagnostic state in admin panels without pulling in CodeMirror (zero extra peer dependencies, shipped in the main `@m3ui-vue/m3ui-vue` entry) (source: pkg:src/components/MJsonViewer.vue:1-129; docs@b784151:src/examples/forge/views/ActionsTab.vue:84).
 
 ### When not to use
 
@@ -67,7 +67,7 @@ verified:
 ## SSR / Nuxt
 
 - Fully SSR-safe: pure Vue template with no `window`, `document`, or async client dependencies; renders the initially expanded tree on the server (source: pkg:src/components/MJsonViewer.vue:1-129; pkg:src/__tests__/ssr.test.ts:65-77).
-- Nuxt: auto-imported as `<MJsonViewer>` from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:52-57).
+- Nuxt: auto-imported as `<MJsonViewer>` from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -173,9 +173,14 @@ const diagnostics = {
 
 - `expanded` is initialized once via `ref(props._depth < props.expandDepth)`: changing `expandDepth` after mount has no effect unless you force a re-mount with `:key` as shown in the advanced example (source: pkg:src/components/MJsonViewer.vue:38).
 - Very large payloads (thousands of keys or deeply nested arrays) render synchronously in the DOM when expanded, with no virtualization or search filter (inferred from source: pkg:src/components/MJsonViewer.vue:103-120).
+- **`Date`, `Map`, `Set` and class instances show as `{ 0 fields }`**: any non-null `typeof === 'object'` that is not an array is treated as a plain object and listed with `Object.entries`, which is empty for those types. Serialize first (`JSON.parse(JSON.stringify(x))`, or `toISOString()` for dates). `bigint`, `symbol` and functions are formatted with `String()` and stay in the primitive branch (source: pkg:src/components/MJsonViewer.vue:40-56; pkg:src/components/MJsonViewer.vue:73-78).
+- **Long values are not wrapped or truncated**: each row is `flex items-start` with the key `shrink-0`, the value span has no `break-words`/`truncate`, and string values are shown raw inside quotes (inner quotes are not escaped). A long unbroken string (a URL or base64 blob) overflows the card horizontally; wrap the viewer in a container with `overflow-x-auto`. The viewer is forced `dir="ltr"` and monospace (source: pkg:src/components/MJsonViewer.vue:82; pkg:src/components/MJsonViewer.vue:104-118).
+- **Expanded state is per node and keyed by entry key**: replacing `data` keeps the open/closed state of nodes whose key path still exists, and new ones follow `expandDepth` (source: pkg:src/components/MJsonViewer.vue:38; pkg:src/components/MJsonViewer.vue:104).
+- **Circular references**: the tree renders lazily (children only when expanded), so a cyclic object does not crash on mount, but expanding it never ends (source: pkg:src/components/MJsonViewer.vue:103-116).
+- `class` falls through to the single root `div` (the bordered card only at `_depth === 0`, so `class="max-h-96 overflow-auto"` works for a scrollable viewer) (source: pkg:src/components/MJsonViewer.vue:82).
 - `_depth` is marked internal in the component source for recursive instances (omitted from `dist/api.json`); do not pass it in application templates (source: pkg:src/components/MJsonViewer.vue:26-27).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/editors/MJsonViewer.vue and https://m3ui.dev/components/editors/mjsonviewer
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/editors/MJsonViewer.vue and https://m3ui.dev/components/editors/mjsonviewer
 - Used by example apps: `forge` (https://m3ui.dev/examples/forge).

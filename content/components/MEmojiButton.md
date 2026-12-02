@@ -15,9 +15,9 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:1278"
-  - "docs@51b7fdc:src/pages/components/data-display/MEmojiButton.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:1416"
+  - "docs@b784151:src/pages/components/data-display/MEmojiButton.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -50,7 +50,8 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## Styling
 
-- **Sizing**: controlled via `size` (number in px; default `28`, button box becomes `size + 12` px). Override or supplement with classes on the root `<button>` (source: pkg:src/components/MEmojiButton.vue:15-16; pkg:src/components/MEmojiButton.vue:62).
+- **Sizing**: controlled via `size` (number in px; default `28`, button box becomes `size + 12` px). `width`, `height` and `font-size` are inline style, so size utilities (`w-10`, `text-xl`) on the component do not win; use `size`. Classes still work for margin, colour or `hover:` states, and `class` and attributes fall through to the root `<button>` (source: pkg:src/components/MEmojiButton.vue:15-16; pkg:src/components/MEmojiButton.vue:62).
+- **Focus and state**: the button has no state layer or custom focus ring, only a hover scale (`hover:scale-110`, `active:scale-95`) and the browser's default focus outline; the hover scale also applies when `disabled` (source: pkg:src/components/MEmojiButton.vue:60-61).
 - **Disabled state**: adds `cursor-not-allowed opacity-38` and the native `disabled` attribute (source: pkg:src/components/MEmojiButton.vue:61; pkg:src/components/MEmojiButton.vue:64).
 
 ## Accessibility
@@ -61,7 +62,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## SSR / Nuxt
 
-- **SSR safe**: renders the initial `emoji` deterministically on the server; `randomEmoji` runs only inside `mouseenter` (source: pkg:src/components/MEmojiButton.vue:33-46; pkg:src/__tests__/ssr.test.ts:65-77).
+- **SSR safe**: renders the initial `emoji` deterministically on the server; `randomEmoji` runs only inside `mouseenter` (source: pkg:src/components/MEmojiButton.vue:33-46; pkg:src/__tests__/ssr.test.ts:71-84).
 - **Nuxt**: auto-imported as `<MEmojiButton>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -125,10 +126,12 @@ function appendEmoji(emoji: string) {
 ## Pitfalls
 
 - **`emoji` prop is not reactive after mount**: `displayed` copies `props.emoji` once via `ref(props.emoji)`, so updating `:emoji` later has no effect (source: pkg:src/components/MEmojiButton.vue:33).
+- **Touch taps can emit a random emoji**: with `randomOnHover` on (the default), browsers emulate `mouseenter` before the `click` of a tap, so `displayed` changes to a random emoji just before `click` fires and the payload is that random emoji, not the one you passed. For a fixed reaction button on a phone set `:random-on-hover="false"` (inferred from source: pkg:src/components/MEmojiButton.vue:43-46; pkg:src/components/MEmojiButton.vue:51-54; pkg:src/components/MEmojiButton.vue:65).
+- **`aria-label` goes stale**: the label interpolates the `emoji` prop, not the displayed emoji, so after hover cycling the screen reader still announces the original one (source: pkg:src/components/MEmojiButton.vue:63).
 - **`click` event shadows native `MouseEvent`**: `@click` emits the `emoji: string` payload directly, not a `MouseEvent` (source: pkg:src/components/MEmojiButton.vue:29-31; pkg:src/components/MEmojiButton.vue:53).
 - **Unknown `category` silently falls back to `allEmojis`**: valid category IDs are `'smileys'`, `'gestures'`, `'people'`, `'animals'`, `'nature'`, `'food'`, `'activities'`, `'travel'`, `'objects'`, `'symbols'`, and `'flags'` (source: pkg:src/components/MEmojiButton.vue:35-41; pkg:src/data/emojis.ts:12-24).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MEmojiButton.vue and https://m3ui.dev/components/data-display/memojibutton
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MEmojiButton.vue and https://m3ui.dev/components/data-display/memojibutton
 - Used by example apps: `feed` (https://m3ui.dev/examples).

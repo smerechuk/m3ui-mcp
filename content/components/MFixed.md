@@ -14,9 +14,9 @@ sources:
   - "pkg:src/components/MAbsolute.vue"
   - "pkg:src/components/MOverlay.vue"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/layout/MFixed.vue"
-verified: { by: "B3", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/layout/MFixed.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -28,7 +28,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ### When to use
 
 - Pinning a floating `MFab`, connection status pill, or bottom action bar to a viewport corner regardless of scroll position (source: pkg:src/components/MFixed.vue:3-4).
-- Anchoring a fixed top banner or offline alert centered horizontally with `placement="top-center"` and `offsetY` (source: docs@51b7fdc:src/pages/components/layout/MFixed.vue:37-39).
+- Anchoring a fixed top banner or offline alert centered horizontally with `placement="top-center"` and `offsetY` (source: docs@b784151:src/pages/components/layout/MFixed.vue:37-39).
 
 ### When not to use
 
@@ -135,8 +135,9 @@ const emit = defineEmits<{ complete: [] }>()
 - If any ancestor has a CSS `transform`, `filter`, `perspective`, or `contain: paint`, the browser anchors `position: fixed` to that ancestor instead of the viewport; unlike `MOverlay`, `MFixed` does not `<Teleport to="body">` (source: pkg:src/components/MFixed.vue:79-82).
 - Leaving `placement` and all edge props unset produces `position: fixed` with no offsets, which keeps the element at its static layout coordinates while scrolled; always pass `placement`, `inset`, or at least one edge prop (source: pkg:src/components/MFixed.vue:68-75).
 - Default `zIndex: 50` puts `MFixed` at the same z-index as `MOverlay` and `MDialog`; lower `zIndex` (for example `:z-index="30"`) on persistent page chrome so modals stay above it (source: pkg:src/components/MFixed.vue:34; pkg:src/components/MOverlay.vue:35).
+- Precedence is `inset`, then `placement`, then manual `top`/`right`/`bottom`/`left`: when `placement` is set the manual edges are ignored, and when `inset` is true everything else except `zIndex` is ignored. A `placement` with a centred axis writes an inline `transform` (`translate(-50%, -50%)`, `translateX(-50%)` or `translateY(-50%)`), so a `-translate-*`, `scale-*` or `rotate-*` class on the same element is overridden, and an ancestor with `transform`/`filter` makes `fixed` relative to that ancestor instead of the viewport (source: pkg:src/components/MFixed.vue:42-76).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MFixed.vue; site: https://m3ui.dev/components/layout/mfixed.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MFixed.vue; site: https://m3ui.dev/components/layout/mfixed.
 - Example apps: none in `m3ui-vue-docs`.

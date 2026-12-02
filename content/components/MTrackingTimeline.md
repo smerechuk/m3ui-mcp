@@ -1,20 +1,17 @@
 ---
 name: MTrackingTimeline
-category: undocumented
+category: data-display
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.7.0"
-ssr: ok
+ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MTrackingTimeline }
 related: [MMapRoute, MTimeline, MCollapse, MProgressBar]
 keywords: [tracking, delivery, timeline, order status, shipment, ride, eta, arrival, steps, progress, śledzenie, dostawa, oś czasu, status zamówienia, przesyłka, przyjazd, kroki, postęp]
 sources:
   - "pkg:dist/api.json"
-verified:
-  by: "B8"
-  at: "2026-11-29"
-  method: "inferred"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -110,6 +107,7 @@ const steps = ref([
 - `eta` can be a `Date`, a Unix timestamp in ms, or an ISO string; the component computes "N min" from `Date.now()` and refreshes every 30 s.
 - `status="delayed"` turns the ETA amber and shows a "Delayed" chip; `status="canceled"` stops all animation.
 - The expandable details section uses `MCollapse`, so it respects `prefers-reduced-motion`.
+- **Hydration mismatch.** Step times, the `etaLine` and the "N min" countdown use `Intl.DateTimeFormat` / `Intl.NumberFormat` and `Date.now()` during render, so a server in another time zone prints different clock times than the browser, and the remaining minutes can differ by one. The 15 s refresh timer starts in `onMounted` only. Render the component inside `<ClientOnly>` when `eta` or step `time` values are shown (source: pkg:src/components/MTrackingTimeline.vue:82-93; pkg:src/components/MTrackingTimeline.vue:96-113).
 
 ## Demo
 

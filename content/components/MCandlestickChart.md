@@ -15,17 +15,17 @@ sources:
   - "pkg:src/__tests__/MCandlestickChart.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/advanced/MCandlestickChart.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/advanced/MCandlestickChart.vue"
 verified:
-  by: "B5"
-  at: "2026-11-28"
-  method: source-read
+  by: "R2"
+  at: "2026-12-02"
+  method: "source-read"
 ---
 
 ## Summary
 
-`MCandlestickChart` draws an interactive OHLC candlestick chart in plain SVG with no external chart library, including optional volume bars, simple moving averages, a last-price line, a live-updating OHLC legend, pan/zoom gestures, and a keyboard-navigable crosshair (source: pkg:src/components/MCandlestickChart.vue:16-24; lib@9a05736:CHANGELOG.md:98).
+`MCandlestickChart` draws an interactive OHLC candlestick chart in plain SVG with no external chart library, including optional volume bars, simple moving averages, a last-price line, a live-updating OHLC legend, pan/zoom gestures, and a keyboard-navigable crosshair (source: pkg:src/components/MCandlestickChart.vue:16-24; lib@5999b7c:CHANGELOG.md:236).
 
 ## Usage
 
@@ -60,7 +60,7 @@ verified:
 - Panning and zooming: drag horizontally (3px threshold on touch), scroll horizontally on a trackpad, or use `Ctrl`/`Meta` + wheel or two-finger pinch to zoom anchored at the pointer position (source: pkg:src/components/MCandlestickChart.vue:288-349; pkg:src/__tests__/MCandlestickChart.test.ts:49-58).
 - Appending new candles to `data` advances the visible window automatically if the last candle was in view (`right >= before - 0.5`), otherwise leaves the scrolled history position undisturbed (source: pkg:src/components/MCandlestickChart.vue:107-110; pkg:src/__tests__/MCandlestickChart.test.ts:60-65).
 - Calling exposed `reset()` restores the visible count to `visible` and jumps back to the latest candles (source: pkg:src/components/MCandlestickChart.vue:378-385).
-- Legend labels (`chartOpen`, `chartHigh`, `chartLow`, `chartClose`, `chartVolume`) and date/number formatting read `useLocale()` (source: pkg:src/components/MCandlestickChart.vue:26-28; pkg:src/components/MCandlestickChart.vue:206; pkg:src/components/MCandlestickChart.vue:224; pkg:src/components/MCandlestickChart.vue:460-465; pkg:src/composables/useLocale.ts:1105-1109).
+- Legend labels (`chartOpen`, `chartHigh`, `chartLow`, `chartClose`, `chartVolume`) and date/number formatting read `useLocale()` (source: pkg:src/components/MCandlestickChart.vue:26-28; pkg:src/components/MCandlestickChart.vue:206; pkg:src/components/MCandlestickChart.vue:224; pkg:src/components/MCandlestickChart.vue:460-465; pkg:src/composables/useLocale.ts:1131-1135).
 
 ## Styling
 
@@ -77,7 +77,7 @@ verified:
 ## SSR / Nuxt
 
 - Safe for SSR: renders full SVG markup using an initial `width` of `600`, then measures the element's client width and attaches `ResizeObserver` and the wheel listener on mount (source: pkg:src/components/MCandlestickChart.vue:73-83; pkg:src/components/MCandlestickChart.vue:369; pkg:src/__tests__/ssr.test.ts:35; pkg:src/__tests__/ssr.test.ts:65-77).
-- Nuxt: auto-imported as `<MCandlestickChart>` with no optional peer dependencies (source: nuxt:dist/module.mjs:52-57).
+- Nuxt: auto-imported as `<MCandlestickChart>` with no optional peer dependencies (source: nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -223,6 +223,8 @@ const candles = [
 
 ## Pitfalls
 
+- **Time-axis labels depend on the time zone, a hydration risk**: ticks and the crosshair label are formatted with `Intl.DateTimeFormat(locale.lang, ...)` and no `timeZone` option, so the server's zone (often UTC) and the browser's zone produce different text in the SSR `<text>` ticks and Vue logs a text mismatch. Wrap the chart in `<ClientOnly>` (or render it after mount) when `data` has intraday times (source: pkg:src/components/MCandlestickChart.vue:222-230; pkg:src/components/MCandlestickChart.vue:448).
+- **Width is measured, not CSS**: the `<svg>` gets a pixel `width` equal to the root's measured width (initial 600, then `clientWidth` and a `ResizeObserver`). In a flex or grid parent give the chart's wrapper `min-w-0` (and a definite width), otherwise the fixed-width svg stops the box from shrinking when the window narrows (inferred from source: pkg:src/components/MCandlestickChart.vue:72-83; pkg:src/components/MCandlestickChart.vue:403).
 - `data` must be sorted oldest first; `MCandlestickChart` slices by array index and derives period duration from the first two items (`data[1].time - data[0].time`) (source: pkg:src/components/MCandlestickChart.vue:33; pkg:src/components/MCandlestickChart.vue:121-124; pkg:src/components/MCandlestickChart.vue:218-221).
 - `height` is a `number` in pixels (default `320`), unlike `MChart`'s CSS string `height` (source: pkg:src/components/MCandlestickChart.vue:35; pkg:src/components/MCandlestickChart.vue:392).
 - `visible` only initializes the window size on setup and inside `reset()`; changing `:visible` dynamically later does not resize the active viewport (inferred from source: pkg:src/components/MCandlestickChart.vue:93; pkg:src/components/MCandlestickChart.vue:381).
@@ -231,4 +233,4 @@ const candles = [
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/advanced/MCandlestickChart.vue and https://m3ui.dev/components/advanced/mcandlestickchart
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MCandlestickChart.vue and https://m3ui.dev/components/advanced/mcandlestickchart

@@ -13,17 +13,17 @@ sources:
   - "pkg:src/components/MMortgageCalculator.vue:1-258"
   - "pkg:src/composables/mortgage.ts:1-70"
   - "pkg:src/__tests__/MMortgageCalculator.test.ts:15-49"
-  - "pkg:src/composables/useLocale.ts:536-550"
-  - "pkg:src/composables/useLocale.ts:1114-1128"
+  - "pkg:src/composables/useLocale.ts:562-576"
+  - "pkg:src/composables/useLocale.ts:1140-1154"
   - "pkg:src/__tests__/ssr.test.ts:37"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:52-56"
-  - "lib@9a05736:CHANGELOG.md:102"
-  - "docs@51b7fdc:src/pages/components/advanced/MMortgageCalculator.vue"
+  - "nuxt:dist/module.mjs:56-60"
+  - "lib@5999b7c:CHANGELOG.md:240"
+  - "docs@b784151:src/pages/components/advanced/MMortgageCalculator.vue"
 verified:
-  by: "B5"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: "source-read"
 ---
 
@@ -40,7 +40,7 @@ verified:
 
 ### When not to use
 
-- Pure backend/headless amortization math without UI: call the exported `amortize()` function directly (source: pkg:src/composables/mortgage.ts:42-70; lib@9a05736:CHANGELOG.md:102).
+- Pure backend/headless amortization math without UI: call the exported `amortize()` function directly (source: pkg:src/composables/mortgage.ts:42-70; lib@5999b7c:CHANGELOG.md:240).
 - Arbitrary multi-series financial charts: use `MChart`.
 
 ## Anatomy and variants
@@ -64,18 +64,18 @@ verified:
 ## Styling
 
 - Uses Tailwind container queries (two-column `2xl` container grid on `.m3-mortgage`) so layout responds to parent container width rather than only viewport breakpoints (source: pkg:src/components/MMortgageCalculator.vue:113-114).
-- Uses M3 tokens `--color-primary`, `--color-tertiary` in the SVG donut, `bg-surface-container`, `bg-surface-container-high`, `bg-secondary-container text-on-secondary-container`, and `border-outline-variant` (source: pkg:src/components/MMortgageCalculator.vue:170-255).
+- Uses M3 tokens `--color-primary`, `--color-tertiary` in the SVG donut, `bg-surface-container`, `bg-surface-container-high`, `bg-secondary-container text-on-secondary-container`, and `border-outline-variant` (source: pkg:src/components/MMortgageCalculator.vue:183-255).
 
 ## Accessibility
 
 - Term chips use `role="radiogroup"` with an aria-label from `mortgageTerm` and `role="radio"` with aria-checked; the down-payment `MSlider` sets an aria-label from `mortgageDown` (source: pkg:src/components/MMortgageCalculator.vue:145; pkg:src/components/MMortgageCalculator.vue:162-169).
 - The decorative SVG donut has `aria-hidden="true"`, and the schedule toggle `MButton` exposes aria-expanded (source: pkg:src/components/MMortgageCalculator.vue:199; pkg:src/components/MMortgageCalculator.vue:226).
-- Reads `useLocale()` keys (`mortgagePrice`, `mortgageDown`, `mortgageRate`, `mortgageTerm`, `mortgageYears`, `mortgageLoan`, `mortgageMonthly`, `mortgageFirstPayment`, `mortgageLastPayment`, `mortgagePrincipal`, `mortgageInterest`, `mortgageTotal`, plus schedule headers) (source: pkg:src/composables/useLocale.ts:536-550; pkg:src/composables/useLocale.ts:1114-1128).
+- Reads `useLocale()` keys (`mortgagePrice`, `mortgageDown`, `mortgageRate`, `mortgageTerm`, `mortgageYears`, `mortgageLoan`, `mortgageMonthly`, `mortgageFirstPayment`, `mortgageLastPayment`, `mortgagePrincipal`, `mortgageInterest`, `mortgageTotal`, plus schedule headers) (source: pkg:src/composables/useLocale.ts:562-576; pkg:src/composables/useLocale.ts:1140-1154).
 
 ## SSR / Nuxt
 
 - Renders cleanly on SSR (`ssr.test.ts` mounts it with `{ modelValue: { price: 100, down: 10, rate: 5, years: 10 } }`) with no browser-only setup dependencies (source: pkg:src/__tests__/ssr.test.ts:37; pkg:src/__tests__/ssr.test.ts:65-77).
-- Auto-imported in Nuxt as `<MMortgageCalculator>` (source: nuxt:dist/module.mjs:52-56).
+- Auto-imported in Nuxt as `<MMortgageCalculator>` (source: nuxt:dist/module.mjs:56-60).
 
 ## Examples
 
@@ -170,6 +170,10 @@ const calcRef = ref<{ loan: number; monthly: number } | null>(null)
 
 ## Pitfalls
 
+- **Fully controlled**: there is no internal copy of the input. Every edit only emits `update:modelValue` with `{ ...modelValue, ...patch }`, so without `v-model` the fields snap back and the result never changes. Editing `price` also clamps `down` to the new price; editing `down` is clamped to `price` (source: pkg:src/components/MMortgageCalculator.vue:64-68; pkg:src/components/MMortgageCalculator.vue:124; pkg:src/components/MMortgageCalculator.vue:137).
+- **Layout reacts to the container, the schedule's bar to the viewport**: the root is a container-query host and the two columns start at the 2xl container width (42rem); inside the schedule table the balance bar uses the viewport `sm:` breakpoint (`hidden sm:block`), not the container (source: pkg:src/components/MMortgageCalculator.vue:113-114; pkg:src/components/MMortgageCalculator.vue:246).
+- **Not everything is localized**: money and counts use `Intl.NumberFormat(locale.lang)`, but the down payment hint is `downPercent.toFixed(1) + '%'` with a dot decimal separator. `extras` rows are keyed by `label`, so two extras with the same label share a key (source: pkg:src/components/MMortgageCalculator.vue:134; pkg:src/components/MMortgageCalculator.vue:191).
+- **`readonly` hides the inputs entirely** (the whole input column is skipped), leaving only the summary and the schedule; the donut and schedule are `aria-hidden`/plain table respectively, with no chart text alternative besides the figures beside it (source: pkg:src/components/MMortgageCalculator.vue:115; pkg:src/components/MMortgageCalculator.vue:199).
 - `down` in `MortgageInput` is a currency amount, **not** a percentage—converting the slider back to money rounds to the nearest integer (`Math.round(price * pct / 100)`) (source: pkg:src/components/MMortgageCalculator.vue:5-7; pkg:src/components/MMortgageCalculator.vue:146).
 - Notice the default `variant` is `'outlined'`, even though its doc comment mentions "the default filled or outlined"; pass `variant="filled"` explicitly if you want filled fields (source: pkg:src/components/MMortgageCalculator.vue:47-58).
 - `scheduleOpen` is read only once to seed internal state (`ref(props.scheduleOpen)`); changing `:schedule-open` dynamically after mount has no effect (source: pkg:src/components/MMortgageCalculator.vue:107).
@@ -177,5 +181,5 @@ const calcRef = ref<{ loan: number; monthly: number } | null>(null)
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/advanced/MMortgageCalculator.vue and https://m3ui.dev/components/advanced/mmortgagecalculator
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MMortgageCalculator.vue and https://m3ui.dev/components/advanced/mmortgagecalculator
 - No example app in `src/examples` uses `MMortgageCalculator`.

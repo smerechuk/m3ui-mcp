@@ -12,16 +12,16 @@ keywords: [navigation bar, bottom navigation, bottom nav, tab bar, mobile naviga
 sources:
   - "pkg:src/components/MNavigationBar.vue:1-64"
   - "pkg:src/components/MShortNavigationBar.vue:13-23"
-  - "pkg:src/index.ts:313"
-  - "pkg:src/components/MBadge.vue:35"
+  - "pkg:src/index.ts:325"
+  - "pkg:src/components/MBadge.vue:37"
   - "pkg:src/components/MBottomAppBar.vue:162"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:769"
-  - "lib@9a05736:CHANGELOG.md:783-784"
-  - "docs@51b7fdc:src/pages/components/navigation/MNavigationBar.vue"
-  - "docs@51b7fdc:src/examples/registry.ts"
+  - "lib@5999b7c:CHANGELOG.md:907"
+  - "lib@5999b7c:CHANGELOG.md:921-922"
+  - "docs@b784151:src/pages/components/navigation/MNavigationBar.vue"
+  - "docs@b784151:src/examples/registry.ts"
   - "https://m3.material.io/components/navigation-bar/overview"
-verified: { by: "B4", at: "2026-11-26", method: "source-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -47,7 +47,7 @@ over a label, with count or dot badges, controlled by `v-model` (source: pkg:src
 - Root `<nav>`: `h-20` (80px), `w-full`, `bg-surface-container`, a top `border-outline-variant` border and `shadow-elevation-2`, items `justify-around` (source: pkg:src/components/MNavigationBar.vue:29).
 - One `<button type="button">` per item filling an equal share (`flex-1`), icon pill above a `label-medium` label (source: pkg:src/components/MNavigationBar.vue:30-62).
 - Item (`NavBarItem`, a type exported from the package): `value`, `label`, `icon` (a Material Symbols name), optional `badge` (a number shown as a count) and badgeDot field (a dot). `badge` wins when both are given (source: pkg:src/components/MNavigationBar.vue:10-16; pkg:src/components/MNavigationBar.vue:46-52).
-- Selected: a 64px-wide pill on `secondary-container` with `on-secondary-container` icon and a `secondary` label. Unselected: the pill has width 0 and grows to 64px with an 8% `on-surface` layer on hover, with an `on-surface-variant` icon and label (source: pkg:src/components/MNavigationBar.vue:38-60; lib@9a05736:CHANGELOG.md:783).
+- Selected: a 64px-wide pill on `secondary-container` with `on-secondary-container` icon and a `secondary` label. Unselected: the pill has width 0 and grows to 64px with an 8% `on-surface` layer on hover, with an `on-surface-variant` icon and label (source: pkg:src/components/MNavigationBar.vue:38-60; lib@5999b7c:CHANGELOG.md:921).
 - No `disabled` item and no `to` link: items are only selectable buttons (source: pkg:src/components/MNavigationBar.vue:10-16).
 
 ## Behavior
@@ -61,7 +61,7 @@ over a label, with count or dot badges, controlled by `v-model` (source: pkg:src
 
 - Colours are fixed roles (container, secondary container, on-surface variants); the bar takes no `color` prop. Override only through the theme tokens (palette, dark mode), not with classes on the pill (source: pkg:src/components/MNavigationBar.vue:29-60).
 - `class`, `style` and other attributes land on the root `<nav>` (single root) (inferred from source: pkg:src/components/MNavigationBar.vue:29).
-- Heights and pill sizes are tokens (80px bar, 64x32 pill); the Expressive 64px bar is a separate component, not a prop here (source: lib@9a05736:CHANGELOG.md:769).
+- Heights and pill sizes are tokens (80px bar, 64x32 pill); the Expressive 64px bar is a separate component, not a prop here (source: lib@5999b7c:CHANGELOG.md:907).
 - Keep three to five items: the equal split gives each item `1/n` of the width and a long label is not truncated (the label span has no `truncate`), so six items on a 360px phone wrap or crowd (inferred from source: pkg:src/components/MNavigationBar.vue:34; pkg:src/components/MNavigationBar.vue:56-61).
 
 ## Accessibility
@@ -75,7 +75,7 @@ over a label, with count or dot badges, controlled by `v-model` (source: pkg:src
 
 ## SSR / Nuxt
 
-A pure render of its props, identical on server and client; nothing touches `window`. Auto-imported as `<MNavigationBar>`; the `NavBarItem` type is exported from `@m3ui-vue/m3ui-vue` although the generated `api.json` type list omits it (source: pkg:src/index.ts:313; pkg:src/components/MNavigationBar.vue:7-25).
+A pure render of its props, identical on server and client; nothing touches `window`. Auto-imported as `<MNavigationBar>`; the `NavBarItem` type is exported from `@m3ui-vue/m3ui-vue` although the generated `api.json` type list omits it (source: pkg:src/index.ts:325; pkg:src/components/MNavigationBar.vue:7-25).
 
 ## Examples
 
@@ -189,13 +189,14 @@ const active = computed(() => items.find((i) => route.path.startsWith(String(i.v
 
 - There is no `to`: items cannot be links, so middle-click and "open in new tab" do not work and the active route is not announced. Use `MShortNavigationBar` when you need links (source: pkg:src/components/MShortNavigationBar.vue:20-22; pkg:src/components/MNavigationBar.vue:10-16).
 - `v-model` must match an item `value` exactly; a value that matches none leaves every item unselected (inferred from source: pkg:src/components/MNavigationBar.vue:41; pkg:src/components/MNavigationBar.vue:58).
-- `badge: 0` shows nothing (`MBadge` renders a count only above 0) and, because `badge` is checked first, it also suppresses badgeDot on that item; pass `undefined` rather than `0` when you want the dot (source: pkg:src/components/MNavigationBar.vue:46-52; pkg:src/components/MBadge.vue:35).
+- `badge: 0` shows nothing (`MBadge` renders a count only above 0) and, because `badge` is checked first, it also suppresses badgeDot on that item; pass `undefined` rather than `0` when you want the dot (source: pkg:src/components/MNavigationBar.vue:46-52; pkg:src/components/MBadge.vue:37).
 - The bar is `w-full` with a fixed height: inside a flex row it needs its own width, and on a tablet it spreads a handful of items across the whole width. Switch to a rail from the medium window class up (see the adaptive layout guideline).
 - Items without enough label space wrap; keep labels to one short word (inferred from source: pkg:src/components/MNavigationBar.vue:56-61).
 - Do not rely on the hover growth of the pill on touch devices; the selected pill is the only visible state there (inferred from source: pkg:src/components/MNavigationBar.vue:43).
+- The root `<nav>` receives `class` and attrs (no `inheritAttrs: false`). Buttons are `flex-1` without `min-w-0` and the label span has no `truncate`, so a long unbreakable word widens its own button instead of being ellipsised; there is no safe-area padding, and the hover pill (`group-hover:w-16`) shows on inactive items (source: pkg:src/components/MNavigationBar.vue:29-61).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/navigation/MNavigationBar.vue
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/navigation/MNavigationBar.vue
 - Site: https://m3ui.dev/components/navigation/mnavigationbar (Markdown: https://m3ui.dev/components/navigation/mnavigationbar.md)
-- Example apps that use it: travel (docs@51b7fdc:src/examples/registry.ts).
+- Example apps that use it: travel (docs@b784151:src/examples/registry.ts).

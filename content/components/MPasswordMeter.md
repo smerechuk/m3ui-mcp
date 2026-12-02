@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MPasswordMeter.vue:1-63"
   - "pkg:src/__tests__/MPasswordMeter.test.ts:6-43"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:950"
-  - "docs@51b7fdc:src/pages/components/inputs/MPasswordMeter.vue"
-verified: { by: "c02-inputs-controls", at: "2026-11-26", method: "test-read" }
+  - "lib@5999b7c:CHANGELOG.md:1088"
+  - "docs@b784151:src/pages/components/inputs/MPasswordMeter.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -178,8 +178,13 @@ const labels = ['Bardzo słabe', 'Słabe', 'Średnie', 'Dobre', 'Silne']
 - `labels` must have five entries; a shorter array leaves higher levels without a label (source: pkg:src/components/MPasswordMeter.vue:46).
 - Not announced to assistive technology (see Accessibility).
 
+- The root is `<div class="flex flex-col gap-1">`, so `class` and attributes fall through to it; the bar has no fixed width and takes the width of its container (source: pkg:src/components/MPasswordMeter.vue:52-60).
+- `value` is required and must be a string: `undefined` or `null` throws on `value.length`, so bind `password ?? ''` (source: pkg:src/components/MPasswordMeter.vue:13; pkg:src/components/MPasswordMeter.vue:37).
+- Hydration is safe: the markup is a pure function of `value`, `labels` and `minLength` (source: pkg:src/components/MPasswordMeter.vue:37-46).
+- A `minLength` of 8 awards the "long" points at 8 and 12 characters; a larger value (for example 12) moves them to 12 and 16, so lowering it makes weak passwords score higher (source: pkg:src/components/MPasswordMeter.vue:29-30).
+
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mpasswordmeter
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MPasswordMeter.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MPasswordMeter.vue
 - No example app in the docs registry uses it.

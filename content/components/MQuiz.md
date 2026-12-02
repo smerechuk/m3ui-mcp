@@ -12,17 +12,17 @@ keywords: [quiz, assessment, test, questionnaire, onboarding, exam, scoring, tes
 sources:
   - "pkg:src/components/MQuiz.vue:1-531"
   - "pkg:src/__tests__/MQuiz.test.ts:8-104"
-  - "pkg:src/composables/useLocale.ts:598-617"
-  - "pkg:src/composables/useLocale.ts:1172-1191"
+  - "pkg:src/composables/useLocale.ts:624-643"
+  - "pkg:src/composables/useLocale.ts:1198-1235"
   - "pkg:src/__tests__/ssr.test.ts:43"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:52-56"
-  - "lib@9a05736:CHANGELOG.md:108"
-  - "docs@51b7fdc:src/pages/components/advanced/MQuiz.vue"
+  - "nuxt:dist/module.mjs:56-60"
+  - "lib@5999b7c:CHANGELOG.md:246"
+  - "docs@b784151:src/pages/components/advanced/MQuiz.vue"
 verified:
-  by: "B5"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: "source-read"
 ---
 
@@ -71,13 +71,13 @@ verified:
 
 - Uses `role="progressbar"` (`aria-valuenow`, `aria-valuemin`, `aria-valuemax`), `role="timer"` with localized aria-label, `role="radiogroup"` / `role="radio"` (`single` and `truefalse`), `role="group"` / `role="checkbox"` (`multiple`) with `aria-checked`, `role="status"` on the immediate feedback box, and aria-label attributes on order move buttons and text input (source: pkg:src/components/MQuiz.vue:304-410).
 - Question images render with an empty alt attribute (purely decorative relative to the prompt heading) (source: pkg:src/components/MQuiz.vue:318).
-- Uses locale keys `quizCheck`..`quizReview` (source: pkg:src/composables/useLocale.ts:598-617; pkg:src/composables/useLocale.ts:1172-1191).
+- Uses locale keys `quizCheck`..`quizReview` (source: pkg:src/composables/useLocale.ts:624-643; pkg:src/composables/useLocale.ts:1198-1235).
 
 ## SSR / Nuxt
 
-- Renders on SSR (`ssr.test.ts` mounts `MQuiz` with a `single` question); the countdown interval timer only runs when `timeLimit` is set and is cleaned up before unmount (source: pkg:src/__tests__/ssr.test.ts:43; pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/components/MQuiz.vue:230-242).
+- Renders on SSR (`ssr.test.ts` mounts `MQuiz` with a `single` question); the countdown interval is created only when `timeLimit` is set, but it is created during server setup too and `onBeforeUnmount` never runs on the server, so an SSR render with `timeLimit` leaves a live `setInterval` behind (see Pitfalls); render such a quiz client-only (source: pkg:src/__tests__/ssr.test.ts:43; pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/components/MQuiz.vue:230-242).
 - When `shuffle`, `shuffleOptions`, or `type: 'order'` is used, `setup()` calls `Math.random()` inside the immediate watcher during SSR, which can produce a different order on client hydration unless rendered client-only or without shuffling on initial SSR render (inferred from source: pkg:src/components/MQuiz.vue:90-125; pkg:src/components/MQuiz.vue:248).
-- Auto-imported in Nuxt as `<MQuiz>` (source: nuxt:dist/module.mjs:52-56).
+- Auto-imported in Nuxt as `<MQuiz>` (source: nuxt:dist/module.mjs:56-60).
 
 ## Examples
 
@@ -221,10 +221,12 @@ const questions = [
 ## Pitfalls
 
 - `order` questions do **not** take an `answer` property: `options` itself must be supplied in the correct sequence, and `MQuiz` treats indices `[0, 1, ..., n-1]` as the solution (source: pkg:src/components/MQuiz.vue:7; pkg:src/components/MQuiz.vue:150).
+- **The countdown counts ticks, not wall time**: it subtracts 1 every `setInterval` tick, so a background tab (browsers throttle timers) or a busy main thread makes the quiz last longer than `timeLimit` seconds; it is not paused when the tab is hidden (source: pkg:src/components/MQuiz.vue:237-240).
+- **Option keys are the index `i`** and answers are keyed by `String(question.id)`: two questions with the same `id` share one answer slot and checked state (source: pkg:src/components/MQuiz.vue:129; pkg:src/components/MQuiz.vue:349).
 - The `timeLimit` countdown interval starts immediately inside `setup()` (via the immediate watcher on `questions`), even during SSR setup (`startTimer()` runs synchronously); in SSR apps with `timeLimit`, consider mounting client-only or resetting via `restart()` (inferred from source: pkg:src/components/MQuiz.vue:230-248).
 - Watching `props.questions` is shallow (`watch(() => props.questions, setup, { immediate: true })`): mutating the array in place will not restart the quiz, whereas replacing the array reference resets all answers and restarts the timer (source: pkg:src/components/MQuiz.vue:248).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/advanced/MQuiz.vue and https://m3ui.dev/components/advanced/mquiz
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MQuiz.vue and https://m3ui.dev/components/advanced/mquiz
 - No example app in `src/examples` uses `MQuiz`.

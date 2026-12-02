@@ -1,6 +1,6 @@
 # m3ui-mcp
 
-A local MCP server (stdio) with a complete, verified knowledge base for **`@m3ui-vue/m3ui-vue` (1.8.1)**, the optional **`@m3ui-vue/nuxt` (0.5.3)** module, and **Material Design 3** / **M3 Expressive** guidelines — designed for any **Vue 3** project (Vite, SPA, SSR, Astro) or **Nuxt 3/4**.
+A local MCP server (stdio) with a complete, verified knowledge base for **`@m3ui-vue/m3ui-vue` (1.10.1)**, the optional **`@m3ui-vue/nuxt` (0.7.0)** module, and **Material Design 3** / **M3 Expressive** guidelines — designed for any **Vue 3** project (Vite, SPA, SSR, Astro) or **Nuxt 3/4**.
 
 Search supports both **English and Polish** — queries, synonyms, stemming and stop-words work in either language.
 
@@ -47,6 +47,21 @@ The server works offline on `data/*.json` files (except `get_demo_source`, which
     }
   }
   ```
+
+- **Kiro / Kiro Crew, Cursor, other clients with an `mcp.json` (Windows paths use forward slashes):**
+  ```json
+  {
+    "mcpServers": {
+      "m3ui": {
+        "command": "node",
+        "args": ["C:/path/to/m3ui-mcp/src/server.ts"]
+      }
+    }
+  }
+  ```
+  Run `npm ci` in the repository first: the server needs its `node_modules`, and a client that starts it from a fresh
+  checkout otherwise fails silently with a missing-module error. Check the setup with
+  `node src/server.ts` (it waits on stdin: stop it with Ctrl+C) and the client's tool list (20 tools).
 
 ## MCP tools
 

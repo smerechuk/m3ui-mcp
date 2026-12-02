@@ -25,13 +25,13 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts:51-795"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:116-126"
-  - "lib@9a05736:CHANGELOG.md:189-199"
-  - "lib@9a05736:CHANGELOG.md:255-260"
-  - "docs@51b7fdc:src/pages/components/flow/MFlow.vue"
+  - "lib@5999b7c:CHANGELOG.md:254-264"
+  - "lib@5999b7c:CHANGELOG.md:327-337"
+  - "lib@5999b7c:CHANGELOG.md:393-398"
+  - "docs@b784151:src/pages/components/flow/MFlow.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -43,7 +43,7 @@ verified:
 
 ### When to use
 
-- Automation builders, state machines, org charts, routing pipelines, or warehouse pick-path / conveyor flow visualizers where nodes connect by handles (source: pkg:src/components/MFlow.vue:14-27; docs@51b7fdc:src/pages/components/flow/MFlow.vue).
+- Automation builders, state machines, org charts, routing pipelines, or warehouse pick-path / conveyor flow visualizers where nodes connect by handles (source: pkg:src/components/MFlow.vue:14-27; docs@b784151:src/pages/components/flow/MFlow.vue).
 - Graphs that benefit from built-in undo/redo, copy/paste, marquee selection, edge splicing (`insertOnEdge`), or automatic `layout` (`tree`, `layered`, or a custom function) (source: pkg:src/components/MFlow.vue:150-165; pkg:src/components/MFlow.vue:1051-1065).
 
 ### When not to use
@@ -85,7 +85,9 @@ verified:
 
 - Marked `ssr: caveats`: `MFlow` initializes `ready` to `false` so the viewport layer renders with `visibility: hidden` until mount runs `ResizeObserver`, node measurement, initial `layout`, and `fitView` (source: pkg:src/components/MFlow.vue:260; pkg:src/components/MFlow.vue:2246-2266; pkg:src/components/MFlow.vue:2309).
 - When `background` is not `"none"`, the SVG pattern `id` is generated with `Math.random()`, which produces a different attribute value between SSR and client hydration (inferred from source: pkg:src/components/MFlow.vue:2166; pkg:src/components/MFlow.vue:2298-2303).
-- Auto-imported in Nuxt as `<MFlow>` from `@m3ui-vue/m3ui-vue/flow` with no external peer dependencies (source: nuxt:dist/module.mjs:52-57).
+- Auto-imported in Nuxt as `<MFlow>` from `@m3ui-vue/m3ui-vue/flow` with no external peer dependencies (source: nuxt:dist/module.mjs:56-61).
+- **Hydration**: the root is `role="application" tabindex="0"` and the viewport layer is `visibility: hidden` until `ready`, but nodes and edges are still rendered in SSR HTML at their stored positions (unmeasured, with viewport `x/y/zoom` from the `viewport` prop or defaults). The background pattern `<pattern id>` and the `url(#id)` fill that references it come from `Math.random()` at module/setup time, so SSR and client HTML differ in that attribute (a dev-mode `Hydration attribute mismatch` warning, the DOM keeps the server id and still renders). For clean hydration wrap `<MFlow>` in `<ClientOnly>` or set `background="none"` (source: pkg:src/components/MFlow.vue:2166; pkg:src/components/MFlow.vue:2296-2309).
+- Without a prerendered size, `size` is `0x0` until `onMounted` reads `clientWidth/clientHeight`, so `fitView` and `fit()` calls made before mount are no-ops (`if (!b || !size.value.width ...) return`); use the `init` event (fired after initial layout and `fitView`) for programmatic viewport work (source: pkg:src/components/MFlow.vue:911; pkg:src/components/MFlow.vue:2246-2266).
 
 ## Examples
 
@@ -197,8 +199,11 @@ function guardDelete(items: { nodes: unknown[]; edges: unknown[] }) {
 - `MFlow` suppresses the browser's native context menu by default (`nativeContextMenu` is `false`), except on form inputs inside nodes; listen to `node-contextmenu`, `edge-contextmenu`, or `pane-contextmenu` for custom menus (source: pkg:src/components/MFlow.vue:1523-1535; pkg:src/__tests__/MFlow.test.ts:784-795).
 - `node-<type>`, `edge-<type>`, and `edge-label` are dynamic slot names resolved via `useSlots()` rather than `<slot>` tags, so `api.json` only lists `default` and `empty` (source: pkg:src/components/MFlow.vue:806-807; pkg:src/components/MFlow.vue:2324; pkg:dist/api.json).
 - Clicking the delete button on a selected edge is ignored for mouse/touch `click` events (`detail >= 1`) and handled on `pointerdown` instead, so the tap that selects the edge does not immediately delete it (source: pkg:src/components/_MFlowEdgeLabel.vue:16-20; pkg:src/__tests__/MFlow.test.ts:330-337).
+- **Generated ids are random**: edges created by dragging a connection, and nodes/edges created by paste or duplicate, get ids like `e-x7k2q9a` from `Math.random()` unless you pass the `getId` prop; `addNodes`/`addEdges` use the ids you give. Ids therefore differ between runs, so use `getId` when you persist or diff the graph (source: pkg:src/components/MFlow.vue:8; pkg:src/components/MFlow.vue:266; pkg:src/components/MFlow.vue:1035-1043; pkg:src/components/MFlow.vue:2078).
+- **Root swallows wheel/touch gestures**: the non-passive `wheel` listener calls `preventDefault()` for every wheel event over the canvas (pan with the plain wheel, or zoom with Ctrl/Meta or `wheel="zoom"`), except over panels or inside `[data-flow-nowheel]`, and `.m3-flow` sets `touch-action: none`, so the page cannot scroll while the pointer is over the flow; the root is also `select-none` and a focusable `role="application"` (source: pkg:src/components/MFlow.vue:1486-1503; pkg:src/components/MFlow.vue:2248; pkg:src/components/MFlow.vue:2280-2288; pkg:src/components/MFlow.vue:2362-2369).
+- **`fitView` defaults to `false`**: the default viewport is `0,0` at zoom 1, so nodes positioned far from the origin appear off-screen until you enable `fit-view` or call `fitView()` (source: pkg:src/components/MFlow.vue:111; pkg:src/components/MFlow.vue:198; pkg:src/components/MFlow.vue:2263).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow.
 - Example apps that use it: `automations`, `circuits`, `maxflow`, `org` (https://m3ui.dev/examples).

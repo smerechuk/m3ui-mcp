@@ -14,14 +14,14 @@ sources:
   - "pkg:src/__tests__/MEmojiSelector.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
 ## Summary
 
-`withSkinTone(emoji, tone)` returns the emoji with a Fitzpatrick skin tone applied (`tone` 1 to 5, light to dark), or the emoji unchanged when `tone` is 0 or out of range, or when the emoji does not take a tone. `MEmojiSelector` uses it for its tone picker and for showing every toneable emoji in the chosen tone (source: pkg:src/data/emojis.ts:32-39; pkg:src/components/MEmojiSelector.vue:108; pkg:src/__tests__/MEmojiSelector.test.ts:93-103).
+`withSkinTone(emoji, tone)` returns the emoji with a Fitzpatrick skin tone applied (`tone` 1 to 5, light to dark), or the emoji unchanged when `tone` is 0 or out of range, or when the emoji does not take a tone. `MEmojiSelector` uses it for its tone picker and for showing every toneable emoji in the chosen tone (source: pkg:src/data/emojis.ts:32-39; pkg:src/components/MEmojiSelector.vue:110; pkg:src/__tests__/MEmojiSelector.test.ts:93-103).
 
 ## Usage
 
@@ -35,7 +35,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous, no browser APIs; same result on the server and the client. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:302; nuxt:dist/module.mjs:60-64).
+Pure and synchronous, no browser APIs; same result on the server and the client. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:314; nuxt:dist/module.mjs:65-69).
 
 ## Behavior
 
@@ -115,8 +115,8 @@ const toneable = gestures.filter((e) => toneableEmojis.has(e)).length
 - A tone does not apply to every emoji: ask `toneableEmojis` when you must show or hide a control (source: pkg:src/data/emojis.ts:26-35).
 - The toned result has no variation selector (`'☝️'` with tone 3 is `'☝🏽'`), so compare toned strings produced by `withSkinTone`, not hand-typed ones (source: pkg:src/__tests__/MEmojiSelector.test.ts:111-112).
 - `MEmojiSelector` already stores the chosen tone under `m3-emoji-tone` in `localStorage` (with the `storagePrefix` of `createM3UI` in front, if one is set); do not duplicate that unless you build your own picker (source: pkg:src/__tests__/MEmojiSelector.test.ts:102).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:60-64).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MEmojiSelector.vue (the component the helper belongs to). Exported with the skin-tone feature in 0.9.0 (source: lib@9a05736:CHANGELOG.md:588).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MEmojiSelector.vue (the component the helper belongs to). Exported with the skin-tone feature in 0.9.0 (source: lib@5999b7c:CHANGELOG.md:726).

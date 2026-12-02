@@ -18,13 +18,13 @@ sources:
   - "pkg:src/components/MSelect.vue:233-305"
   - "pkg:src/components/MSelect.vue:309-419"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:80"
-  - "lib@9a05736:CHANGELOG.md:352"
-  - "lib@9a05736:CHANGELOG.md:404-405"
-  - "lib@9a05736:CHANGELOG.md:436"
-  - "lib@9a05736:CHANGELOG.md:759"
-  - "lib@9a05736:CHANGELOG.md:781"
-  - "docs@51b7fdc:src/pages/components/inputs/MSelect.vue"
+  - "lib@5999b7c:CHANGELOG.md:218"
+  - "lib@5999b7c:CHANGELOG.md:490"
+  - "lib@5999b7c:CHANGELOG.md:542-543"
+  - "lib@5999b7c:CHANGELOG.md:574"
+  - "lib@5999b7c:CHANGELOG.md:897"
+  - "lib@5999b7c:CHANGELOG.md:919"
+  - "docs@b784151:src/pages/components/inputs/MSelect.vue"
   - "https://m3.material.io/components/menus/overview"
 verified: { by: "c01-inputs-fields", at: "2026-11-26", method: "source-read" }
 ---
@@ -72,29 +72,29 @@ centered dialog ("modal"). The options are an array of `{ label, value, disabled
   (source: pkg:src/components/MSelect.vue:91-95). `null`, `undefined` and the empty string count as "no value"; `0` and
   `false` are real values (source: pkg:src/components/MSelect.vue:97).
 - **v-model** emits the option's `value` on selection; the clear button (`clearable`) emits `null`
-  (source: pkg:src/components/MSelect.vue:126-131; pkg:src/components/MSelect.vue:285; lib@9a05736:CHANGELOG.md:80).
+  (source: pkg:src/components/MSelect.vue:126-131; pkg:src/components/MSelect.vue:285; lib@5999b7c:CHANGELOG.md:218).
 - **Opening**: click, Enter or Space on the trigger toggles it; clicking outside or Escape closes it
   (source: pkg:src/components/MSelect.vue:116-124; pkg:src/components/MSelect.vue:133-136; pkg:src/components/MSelect.vue:144-152).
 - **Arrow keys while open change the value immediately**: ArrowDown and ArrowUp emit the next or previous enabled option
   and wrap around; they do not just move a highlight, and Enter then closes the list (source: pkg:src/components/MSelect.vue:153-165).
   There is no Home, End or type-ahead (source: pkg:src/components/MSelect.vue:144-166).
 - **Escape stack**: Escape that closes the list stops the event so a dialog around the select stays open; the modal mode
-  joins the library's Escape stack (source: pkg:src/components/MSelect.vue:145-151; pkg:src/components/MSelect.vue:170; lib@9a05736:CHANGELOG.md:352).
-- **Scrolling closes the docked list**: any scroll outside the panel closes it, which includes page scroll on a phone
-  (source: pkg:src/components/MSelect.vue:138-142; pkg:src/components/MSelect.vue:174-177).
-- **Position** is computed once when it opens; the panel does not follow the field if the layout moves
-  (source: pkg:src/components/MSelect.vue:103-124).
-- **Modal** locks page scroll while open (a counted lock shared by all modal surfaces) (source: pkg:src/components/MSelect.vue:168; lib@9a05736:CHANGELOG.md:436).
+  joins the library's Escape stack (source: pkg:src/components/MSelect.vue:145-151; pkg:src/components/MSelect.vue:170; lib@5999b7c:CHANGELOG.md:490).
+- **The docked list follows its field**: `useFollowAnchor` re-places the panel on capture-phase `scroll` (outside the panel), `resize`, `visualViewport` changes and a `ResizeObserver` on the field, once per animation frame. It closes only when the field itself is scrolled out of view or hidden by a clipping ancestor, or is disconnected (and then blurs the focused element inside it). Page scroll alone does not close it (source: pkg:src/components/MSelect.vue:172; pkg:src/composables/_useFollowAnchor.ts:8-97).
+- **Position**: below the field (fixed, `rect.bottom + 4`), or above when there is less than the list height (at most 240px) below and more above; width equals the field. It is recomputed by the follow-anchor logic above (source: pkg:src/components/MSelect.vue:136-147).
+- **Modal** locks page scroll while open (a counted lock shared by all modal surfaces) (source: pkg:src/components/MSelect.vue:168; lib@5999b7c:CHANGELOG.md:574).
 - **Empty `options`** shows `noResultsText`, defaulting to the locale key `noResults` (source: pkg:src/components/MSelect.vue:101; pkg:src/components/MSelect.vue:352-357).
 - **Attributes**: the root is a fragment (field plus a teleport), so the component forwards `class`, `style` and other
-  attributes to the field `<div>` (source: pkg:src/components/MSelect.vue:22-24; pkg:src/components/MSelect.vue:233; lib@9a05736:CHANGELOG.md:759).
+  attributes to the field `<div>` (source: pkg:src/components/MSelect.vue:22-24; pkg:src/components/MSelect.vue:233; lib@5999b7c:CHANGELOG.md:897).
+- Validation: `rules`, `required`, `validateOn` (default `blur`), `validateDebounce`, `name`, `error` (boolean or message), `errorLabel`; the component emits `blur` when focus leaves the field (and the docked list is closed: the check is skipped while `open` is true) and exposes `validate()` / `resetValidation()`. `name` is **not** rendered into the DOM: the trigger is a `<div role="combobox">`, so there is no native `<select>` / form value and no native form submission; `name` only registers the field in `MForm` (source: pkg:src/components/MSelect.vue:88-101; pkg:src/components/MSelect.vue:267-270; pkg:src/components/MSelect.vue:294-312).
+- The `blur` event takes no payload here (unlike `MTextField`, whose `blur` carries the `FocusEvent`) (source: pkg:src/components/MSelect.vue:85).
+- The docked list closes on `mousedown` outside the field and panel (document listener), not on `click` (source: pkg:src/components/MSelect.vue:166-169; pkg:src/components/MSelect.vue:204-209).
 
 ## Styling
 
 - Field and panel use M3 tokens (`surface-container-highest`, `surface-container`, `secondary-container`, `primary`,
   `error`, scrim at 32%) inside the component (source: pkg:src/components/MSelect.vue:186-229; pkg:src/components/MSelect.vue:324-340; pkg:src/components/MSelect.vue:365).
-- Size the field with a class on the component (`class="w-64"` is forwarded to the field `<div>`): without it the width
-  follows the content, including the selected label's length (source: pkg:src/components/MSelect.vue:233; lib@9a05736:CHANGELOG.md:759).
+- Size the field with a class on the component (`class="w-64"` is forwarded to the root `<div class="flex flex-col gap-1">`, which also holds the hint/error `<p>`). The root is block-level, so in normal block flow it fills the parent; as an item of a flex row its width follows the content, including the selected label's length, until you give it `w-*` or `flex-1 min-w-0`. The trigger is `flex w-full min-w-0` and the selected text is `truncate`d, so a long label is cut with an ellipsis (and gets a `title` on hover) instead of growing the field (source: pkg:src/components/MSelect.vue:217; pkg:src/components/MSelect.vue:274; pkg:src/components/MSelect.vue:313; pkg:src/composables/_fieldLayout.ts:37).
 - The docked panel sits at `z-500` and the modal at `z-50`, the same level as `MDialog`, so check stacking when
   opening a modal select over another overlay (inferred from source: pkg:src/components/MSelect.vue:324; pkg:src/components/MSelect.vue:365).
 - `fieldBg` fixes the outlined label cut-out on unusual backgrounds (source: pkg:src/components/MSelect.vue:54-57).
@@ -103,20 +103,22 @@ centered dialog ("modal"). The options are an array of `{ label, value, disabled
 
 - The trigger is `role="combobox"` with `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls` when open,
   `aria-labelledby` from the label, `aria-required`, `aria-invalid` and `aria-disabled`; it is focusable (tabindex 0)
-  (source: pkg:src/components/MSelect.vue:253-264; lib@9a05736:CHANGELOG.md:404).
+  (source: pkg:src/components/MSelect.vue:253-264; lib@5999b7c:CHANGELOG.md:542).
 - The list is `role="listbox"` of `role="option"` with `aria-selected` and `aria-disabled`; the modal is a labelled
   `role="dialog"` with `aria-modal` (source: pkg:src/components/MSelect.vue:320-333; pkg:src/components/MSelect.vue:368-390).
 - `aria-activedescendant` points at the selected option, not at a highlighted one (source: pkg:src/components/MSelect.vue:260).
 - Focus from the keyboard shows the M3 focused field (2dp primary indicator) instead of the browser outline
-  (source: pkg:src/components/MSelect.vue:82-85; lib@9a05736:CHANGELOG.md:405).
+  (source: pkg:src/components/MSelect.vue:82-85; lib@5999b7c:CHANGELOG.md:543).
 - Clear and close buttons are named from the locale keys `clear` and `close` (source: pkg:src/components/MSelect.vue:281; pkg:src/components/MSelect.vue:377).
-- The error text is a plain `<p>` without `role="alert"` (inferred from source: pkg:src/components/MSelect.vue:304).
+- The error text is a `<p role="alert">` and the trigger has `aria-describedby` to the error or hint `<p>`; the hint `<p>` has no role (source: pkg:src/components/MSelect.vue:297; pkg:src/components/MSelect.vue:346-347).
 
 ## SSR / Nuxt
 
 The closed field renders on the server; the panel and modal sit behind `v-if` inside a `Teleport to="body"` and are only
 rendered after the user opens them. Its document and scroll listeners are added after mount (source: pkg:src/components/MSelect.vue:174-177;
 pkg:src/components/MSelect.vue:309-319). Auto-imported in Nuxt as `<MSelect>`.
+- Ids (`id`, `-label`, `-list`, `-opt-N`) derive from `useId()`, stable across server and client. The field `<div>` gets an inline `--field-bg` style for the outlined variant that is `var(--color-surface)` on the server and refined after mount (source: pkg:src/components/MSelect.vue:107-111; pkg:src/components/MSelect.vue:279).
+- `modalOpen` / `open` start false and are changed only by user events, so the Teleport is empty during hydration; the component is a fragment (field root + Teleport) with `inheritAttrs: false` and `$attrs` bound to the field root (source: pkg:src/components/MSelect.vue:27; pkg:src/components/MSelect.vue:274; pkg:src/components/MSelect.vue:351).
 
 ## Examples
 
@@ -230,7 +232,7 @@ const statusId = defineModel<number | null>({ default: null })
   navigation) runs for every step; apply the choice on a button or on closing (source: pkg:src/components/MSelect.vue:153-165).
 - A model value that is not in `options` still counts as set (the label floats) but shows an empty text; reset it when
   the list changes (inferred from source: pkg:src/components/MSelect.vue:97-100; pkg:src/components/MSelect.vue:271).
-- Page scroll closes the docked list; on touch screens prefer `mode="modal"` (source: pkg:src/components/MSelect.vue:138-142).
+- The docked panel is `position: fixed` and re-placed on scroll, but is closed when the field scrolls out of its scroll container; on phones `mode="modal"` is still the more comfortable choice (source: pkg:src/composables/_useFollowAnchor.ts:8-60).
 - Only `null`, `undefined` and `''` read as "no value" (the field shows no text and its label stays down); `0` and `false`
   are real values. An option whose value is `''` can be chosen and gets its check mark in the list, but the field then
   looks empty, so do not use `''` for a real choice (source: pkg:src/components/MSelect.vue:79; pkg:src/components/MSelect.vue:97;
@@ -239,10 +241,12 @@ const statusId = defineModel<number | null>({ default: null })
   (source: pkg:src/components/MSelect.vue:91-95).
 - The option key is the array index; reordering a list while it is open can reuse the wrong row (inferred from source:
   pkg:src/components/MSelect.vue:330).
-- Before 1.4.1 the clear button emitted `undefined`; it now emits `null` (source: lib@9a05736:CHANGELOG.md:80).
+- Before 1.4.1 the clear button emitted `undefined`; it now emits `null` (source: lib@5999b7c:CHANGELOG.md:218).
+- The modal list shows no search field and the docked list is capped at `max-h-60` (240px) and scrolls; for long lists use `MAutocomplete`. The `placeholder` prop is the dialog title fallback only (source: pkg:src/components/MSelect.vue:366; pkg:src/components/MSelect.vue:418).
+
 
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mselect
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MSelect.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MSelect.vue
 - Used by example apps: automations, circuits, floor, maxflow, photo, roadmap, shifts, store, travel.

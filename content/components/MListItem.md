@@ -21,17 +21,17 @@ sources:
   - "pkg:src/__tests__/MListItemShape.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:69-72"
-  - "lib@9a05736:CHANGELOG.md:376"
-  - "lib@9a05736:CHANGELOG.md:562"
-  - "docs@51b7fdc:src/pages/components/data-display/MList.vue"
+  - "lib@5999b7c:CHANGELOG.md:207-210"
+  - "lib@5999b7c:CHANGELOG.md:514"
+  - "lib@5999b7c:CHANGELOG.md:700"
+  - "docs@b784151:src/pages/components/data-display/MList.vue"
   - "https://m3.material.io/components/lists"
-verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MListItem` is one row of an `MList`: a headline with optional overline, supporting text and description, a leading icon, avatar, image or checkbox, and trailing text, icon, switch or checkbox. Depending on its props it is a plain list item, a button, a link, a listbox option or an expandable header (source: pkg:src/components/MListItem.vue:118-129; pkg:src/components/MListItem.vue:330-340). Use it only inside an `MList` or `MListGroup`; without a list it falls back to default settings (source: pkg:src/components/MListItem.vue:98-108).
+`MListItem` is one row of an `MList`: a headline with optional overline, supporting text and description, a leading icon, avatar, image or checkbox, and trailing text, icon, switch or checkbox. Depending on its props it is a plain list item, a button, a link, a listbox option or an expandable header (source: pkg:src/components/MListItem.vue:131-142; pkg:src/components/MListItem.vue:365-376). Use it only inside an `MList` or `MListGroup`; without a list it falls back to default settings (source: pkg:src/components/MListItem.vue:99-116).
 
 ## Usage
 
@@ -45,60 +45,61 @@ verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "test-read" }
 ### When not to use
 
 - Rows with several columns of data or sorting: `MDataTable`.
-- Rows whose content is mostly custom (a thumbnail, three buttons, a progress bar): use `MCard` per row, or the default slot of `MListItem` (source: pkg:src/components/MListItem.vue:461-469).
+- Rows whose content is mostly custom (a thumbnail, three buttons, a progress bar): use `MCard` per row, or the default slot of `MListItem` (source: pkg:src/components/MListItem.vue:521-529).
 - A menu item inside `MMenu`: `MMenuItem`.
-- Rows with a trailing action that must stay a separate tap target on a phone: keep one primary action per row; extra controls go in `trailing`, where pressing them does not darken or morph the row. A click on such a control still bubbles to the row's `@click` (and selects it in a selectable list) unless you stop it (`@click.stop` on the control); only an expandable header ignores clicks that start on a nested control (source: pkg:src/components/MListItem.vue:253-266; pkg:src/components/MListItem.vue:310-322).
+- Rows with a trailing action that must stay a separate tap target on a phone: keep one primary action per row; extra controls go in `trailing`, where pressing them does not darken or morph the row. A click on such a control still bubbles to the row's `@click` (and selects it in a selectable list) unless you stop it (`@click.stop` on the control); only an expandable header ignores clicks that start on a nested control (source: pkg:src/components/MListItem.vue:275-288; pkg:src/components/MListItem.vue:332-349).
 
 ## Anatomy and variants
 
-Parts left to right: state layer, optional divider line, leading, text column (overline, headline, supporting text, description), trailing (source: pkg:src/components/MListItem.vue:418-487).
+Parts left to right: state layer, optional divider line, leading, text column (overline, headline, supporting text, description), trailing (source: pkg:src/components/MListItem.vue:456-547).
 
 | Part | Props that fill it | Notes |
 |---|---|---|
-| Headline | `title` | `text-body-large`, truncated (one line) (source: pkg:src/components/MListItem.vue:462) |
-| Overline | `overline` or `#overline` | `text-label-small`, above the headline (source: pkg:src/components/MListItem.vue:458-460) |
-| Supporting text | `subtitle` | shown from 2 lines up; truncated in two-line rows, wraps in three-line rows (source: pkg:src/components/MListItem.vue:463-465) |
-| Description | `description` | shown only in three-line rows, clamped to 2 lines (source: pkg:src/components/MListItem.vue:466-468) |
-| Leading | `leading` (`icon`, `avatar`, `checkbox`, `radio`, `image`, `icon-container`) or `icon` / `avatarName` / `image` | resolved automatically from the props that are set (source: pkg:src/components/MListItem.vue:148-154) |
-| Trailing | `trailing` (`icon`, `text`, `switch`, `checkbox`) or `trailingIcon` / `trailingText` | resolved automatically (source: pkg:src/components/MListItem.vue:156-162) |
+| Headline | `title` | `text-body-large`, truncated (one line) (source: pkg:src/components/MListItem.vue:522) |
+| Overline | `overline` or `#overline` | `text-label-small`, above the headline (source: pkg:src/components/MListItem.vue:518-520) |
+| Supporting text | `subtitle` | shown from 2 lines up; truncated in two-line rows, wraps in three-line rows (source: pkg:src/components/MListItem.vue:523-525) |
+| Description | `description` | shown only in three-line rows, clamped to 2 lines (source: pkg:src/components/MListItem.vue:526-528) |
+| Leading | `leading` (`icon`, `avatar`, `checkbox`, `radio`, `image`, `icon-container`) or `icon` / `avatarName` / `image` | resolved automatically from the props that are set (source: pkg:src/components/MListItem.vue:170-176) |
+| Trailing | `trailing` (`icon`, `text`, `switch`, `checkbox`) or `trailingIcon` / `trailingText` | resolved automatically (source: pkg:src/components/MListItem.vue:178-184) |
 
-- **Lines** (`lines`, else the list's `lines`, else detected): a `description`, or `overline` together with `subtitle`, makes 3 lines; a `subtitle` or `overline` alone makes 2; otherwise 1 (source: pkg:src/components/MListItem.vue:110-116). Minimum heights are 56, 72 and 88 dp (source: pkg:src/components/MListItem.vue:183-186).
-- **Leading kinds**: `icon` is 24 px in `on-surface-variant`; `icon-container` is a 40 px circle in the chosen role colour (`iconContainerColor`: primary, secondary, tertiary, error, success); `avatar` is a 40 px `MAvatar` with initials from `avatarName`; `image` is a 56 px square with `rounded-md` and an empty alternative text; `checkbox` shows the row's selected state (source: pkg:src/components/MListItem.vue:433-454; pkg:src/components/MListItem.vue:164-170).
-- **Row kinds**: option (selectable list and a `value`, not a link or expandable), button (clickable or has a click listener), link (`href` renders `a`, `to` renders `router-link`), plain list item, expandable header (source: pkg:src/components/MListItem.vue:118-129; pkg:src/components/MListItem.vue:280-285).
-- **States**: `active` forces the selected look (`bg-secondary-container`), `disabled` sets 38% opacity and blocks pointer events (source: pkg:src/components/MListItem.vue:197-200).
-- **Expressive shape morph**: corners spring from 4 px at rest to 8 px on hover, 16 px on press, keyboard focus or selection; segmented lists round the outer corners of each run to 16 px (source: pkg:src/components/MListItem.vue:203-249; pkg:src/__tests__/MListItemShape.test.ts:21-44).
+- **Lines** (`lines`, else the list's `lines`, else detected): a `description`, or `overline` together with `subtitle`, makes 3 lines; a `subtitle` or `overline` alone makes 2; otherwise 1 (source: pkg:src/components/MListItem.vue:123-129). Minimum heights are 56, 72 and 88 dp (source: pkg:src/components/MListItem.vue:205-208).
+- **Leading kinds**: `icon` is 24 px in `on-surface-variant`; `icon-container` is a 40 px circle in the chosen role colour (`iconContainerColor`: primary, secondary, tertiary, error, success); `avatar` is a 40 px `MAvatar` with initials from `avatarName`; `image` is a 56 px square with `rounded-md` and an empty alternative text; `checkbox` shows the row's selected state (source: pkg:src/components/MListItem.vue:471-514; pkg:src/components/MListItem.vue:186-192).
+- **Row kinds**: option (selectable list and a `value`, not a link or expandable), button (clickable or has a click listener), link (`href` renders `a`, `to` renders `router-link`), plain list item, expandable header (source: pkg:src/components/MListItem.vue:131-142; pkg:src/components/MListItem.vue:302-307).
+- **States**: `active` forces the selected look (`bg-secondary-container`), `disabled` sets 38% opacity and blocks pointer events (source: pkg:src/components/MListItem.vue:219-222).
+- **Expressive shape morph**: corners spring from 4 px at rest to 8 px on hover, 16 px on press, keyboard focus or selection; segmented lists round the outer corners of each run to 16 px (source: pkg:src/components/MListItem.vue:225-271; pkg:src/__tests__/MListItemShape.test.ts:21-44).
 
 ## Behavior
 
-- **Click.** `click` fires for clickable rows, option rows and expandable headers; on an expandable header it comes after `update:expanded` (the component's JSDoc says "right before it toggles", but the code toggles and emits `update:expanded` first); a disabled row emits nothing (source: pkg:src/components/MListItem.vue:303-322).
-- **Keyboard.** A clickable non-link row is a `div role="button"` with `tabindex="0"` inside an `li`; Enter and Space activate it. Links stay `a` elements inside an `li` and keep their link role (source: pkg:src/__tests__/MListKeyboard.test.ts:56-75; pkg:src/components/MListItem.vue:135-140). Keys only act when the row itself has focus, not a control inside it (source: pkg:src/components/MListItem.vue:137).
-- **Selection.** In a `selectable` `MList` a row with `value` calls the list's `select`; `active` is true when `value` equals the list's `selected` (source: pkg:src/components/MListItem.vue:142-146; pkg:src/components/MListItem.vue:318-320).
-- **Expandable.** `expandable` renders an `li` with a header `role="button"` (`aria-expanded`, `aria-controls`) and the `children` slot in a collapse transition (300 ms open, 250 ms close, grid-rows animation). Enter/Space toggle it. `expanded` is a v-model; without it the row keeps its own state, and a change of the prop is followed (source: pkg:src/components/MListItem.vue:94-96; pkg:src/components/MListItem.vue:296-308; pkg:src/components/MListItem.vue:388-394; pkg:src/__tests__/MListItemExpandable.test.ts:19-48).
-- **Controls inside the row.** A button, link or input in `#trailing` or `#leading` has its own hover and press: pressing it neither darkens nor morphs the row, and on an expandable header a switch in `#trailing` does not toggle the row (source: pkg:src/components/MListItem.vue:253-266; pkg:src/__tests__/MListItemNestedControl.test.ts:22-76; lib@9a05736:CHANGELOG.md:72).
-- **Trailing switch or checkbox** (`trailing="switch"` / `"checkbox"`): emits `update:trailingValue` with the inverted value; the row keeps no state, so bind `trailingValue` (source: pkg:src/components/MListItem.vue:324-326; pkg:src/components/MListItem.vue:480-485).
-- **Indent.** `indent` sets the left padding of the expanded children (number = px, or a CSS length); the default is 2rem (source: pkg:src/__tests__/MListItemNestedControl.test.ts:78-87; pkg:src/components/MListItem.vue:499-503).
+- **Click.** `click` fires for clickable rows, option rows and expandable headers; on an expandable header it comes after `update:expanded` (the component's JSDoc says "right before it toggles", but the code toggles and emits `update:expanded` first); a disabled row emits nothing (source: pkg:src/components/MListItem.vue:325-349).
+- **Keyboard.** A clickable non-link row is a `div role="button"` with `tabindex="0"` inside an `li`; Enter and Space activate it. Links stay `a` elements inside an `li` and keep their link role (source: pkg:src/__tests__/MListKeyboard.test.ts:56-75; pkg:src/components/MListItem.vue:150-161). Keys only act when the row itself has focus, not a control inside it (source: pkg:src/components/MListItem.vue:152).
+- **Selection.** In a `selectable` `MList` a row with `value` calls the list's `select`; `active` is true when `value` equals the list's `selected` (source: pkg:src/components/MListItem.vue:163-168; pkg:src/components/MListItem.vue:345-347).
+- **Expandable.** `expandable` renders an `li` with a header `role="button"` (`aria-expanded`, `aria-controls`) and the `children` slot in a collapse transition (300 ms open, 250 ms close, grid-rows animation). Enter/Space toggle it. `expanded` is a v-model; without it the row keeps its own state, and a change of the prop is followed (source: pkg:src/components/MListItem.vue:95-97; pkg:src/components/MListItem.vue:318-330; pkg:src/components/MListItem.vue:424-430; pkg:src/__tests__/MListItemExpandable.test.ts:19-48).
+- **Controls inside the row.** A button, link or input in `#trailing` or `#leading` has its own hover and press: pressing it neither darkens nor morphs the row, and on an expandable header a switch in `#trailing` does not toggle the row (source: pkg:src/components/MListItem.vue:275-288; pkg:src/__tests__/MListItemNestedControl.test.ts:22-76; lib@5999b7c:CHANGELOG.md:210).
+- **Trailing switch or checkbox** (`trailing="switch"` / `"checkbox"`): emits `update:trailingValue` with the inverted value; the row keeps no state, so bind `trailingValue` (source: pkg:src/components/MListItem.vue:359-361; pkg:src/components/MListItem.vue:540-545).
+- **Indent.** `indent` sets the left padding of the expanded children (number = px, or a CSS length); the default is 2rem (source: pkg:src/__tests__/MListItemNestedControl.test.ts:78-87; pkg:src/components/MListItem.vue:559-563).
 
 ## Styling
 
-- Text colours: headline `on-surface`; overline, supporting text and icons `on-surface-variant`; all become `on-secondary-container` while active (source: pkg:src/components/MListItem.vue:177-179).
-- The `class` and any other attribute you pass go to the row element (the one that looks like the item), not to the `li` wrapper around a button or link row (source: pkg:src/components/MListItem.vue:89; pkg:src/__tests__/MListKeyboard.test.ts:85-89).
-- Corner radius is written inline by the spring, so `rounded-*` classes on a row do not apply; shape is not configurable per row except through list kind (`nav` keeps the pill) (inferred from source: pkg:src/components/MListItem.vue:245-249).
-- Replace parts with slots when the props are not enough: `#leading`, `#overline`, the default slot (replaces headline, supporting text and description together), `#trailing` (source: pkg:src/components/MListItem.vue:433-486).
-- Dividers come from the list (`dividers`), not from the row (source: pkg:src/components/MListItem.vue:425-431).
+- Text colours: headline `on-surface`; overline, supporting text and icons `on-surface-variant`; all become `on-secondary-container` while active (source: pkg:src/components/MListItem.vue:199-201).
+- The `class` and any other attribute you pass go to the row element (the one that looks like the item), not to the `li` wrapper around a button or link row (source: pkg:src/components/MListItem.vue:90; pkg:src/__tests__/MListKeyboard.test.ts:85-89). `inheritAttrs` is off. Exception: on an `expandable` item the attrs (`class`, `style`, `id`, listeners) go to the outer `li` that holds the header row and the children, so a `bg-*` or padding class there also covers the children and does not style the header row (source: pkg:src/components/MListItem.vue:90; pkg:src/components/MListItem.vue:365).
+- The row is `flex w-full items-center gap-4 px-4` with a `min-w-0 flex-1` text column: long titles truncate, and `#leading` / `#trailing` content shrinks unless it has `shrink-0` (source: pkg:src/components/MListItem.vue:211-216; pkg:src/components/MListItem.vue:456-519).
+- Corner radius is written inline by the spring, so `rounded-*` classes on a row do not apply; shape is not configurable per row except through list kind (`nav` keeps the pill) (inferred from source: pkg:src/components/MListItem.vue:267-271).
+- Replace parts with slots when the props are not enough: `#leading`, `#overline`, the default slot (replaces headline, supporting text and description together), `#trailing` (source: pkg:src/components/MListItem.vue:471-546).
+- Dividers come from the list (`dividers`), not from the row (source: pkg:src/components/MListItem.vue:463-469).
 
 ## Accessibility
 
-- Role per kind: `option` with `aria-selected` and `tabindex` 0 for the active one, -1 for others; `button` with `tabindex` 0 (-1 when disabled); `listitem` for plain rows; links keep the native `a` role (source: pkg:src/components/MListItem.vue:125-134; pkg:src/components/MListItem.vue:402-406).
-- Disabled option and button rows get `aria-disabled="true"` (source: pkg:src/components/MListItem.vue:406). A disabled plain row only dims.
-- The expandable header announces `aria-expanded` and points to the children with `aria-controls`; the chevron icon is decorative (source: pkg:src/components/MListItem.vue:332-337; pkg:src/__tests__/MListItemExpandable.test.ts:20-28).
-- The leading `image` has an empty alternative text (decorative). If the picture carries information, put it in the text or use `#leading` with your own `img` and `alt` (source: pkg:src/components/MListItem.vue:449).
-- The avatar shows initials only; screen readers read the letters. Keep the person's name in `title` (source: pkg:src/components/MListItem.vue:446).
-- Active, `nav` and selected rows differ only visually unless the list is a listbox. Add `aria-current="page"` yourself for the current destination (inferred from source: pkg:src/components/MListItem.vue:402-406).
+- Role per kind: `option` with `aria-selected` and `tabindex` 0 for the active one, -1 for others; `button` with `tabindex` 0 (-1 when disabled); `listitem` for plain rows; links keep the native `a` role (source: pkg:src/components/MListItem.vue:138-149; pkg:src/components/MListItem.vue:439-444).
+- Disabled option and button rows get `aria-disabled="true"` (source: pkg:src/components/MListItem.vue:444). A disabled plain row only dims.
+- The expandable header announces `aria-expanded` and points to the children with `aria-controls`; the chevron icon is decorative (source: pkg:src/components/MListItem.vue:367-373; pkg:src/__tests__/MListItemExpandable.test.ts:20-28).
+- The leading `image` has an empty alternative text (decorative). If the picture carries information, put it in the text or use `#leading` with your own `img` and `alt` (source: pkg:src/components/MListItem.vue:509).
+- The avatar shows initials only; screen readers read the letters. Keep the person's name in `title` (source: pkg:src/components/MListItem.vue:506).
+- Active, `nav` and selected rows differ only visually unless the list is a listbox. Add `aria-current="page"` yourself for the current destination (inferred from source: pkg:src/components/MListItem.vue:439-444).
 
 ## SSR / Nuxt
 
-- Renders on the server. Row corner radii, the segmented run position and the state layer opacity depend on client state and pointer events, so the first server paint has square corners and is corrected after hydration (inferred from source: pkg:src/components/MListItem.vue:228-249).
-- `to` renders the global `router-link` component: needs Vue Router (always present in Nuxt); in a plain Vue app without a router, use `href` (source: pkg:src/components/MListItem.vue:280-285).
+- Renders on the server. Row corner radii, the segmented run position and the state layer opacity depend on client state and pointer events, so the first server paint has square corners and is corrected after hydration (inferred from source: pkg:src/components/MListItem.vue:250-271).
+- `to` renders the global `router-link` component: needs Vue Router (always present in Nuxt); in a plain Vue app without a router, use `href` (source: pkg:src/components/MListItem.vue:302-307).
 - Auto-imported as `<MListItem>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -210,15 +211,15 @@ When space is short, truncate long labels with an ellipsis (`truncate`) while ke
 
 ## Pitfalls
 
-- `leading="radio"` is in the type but has no template branch: nothing is drawn. Use the `#leading` slot with `MRadio`, or a selectable list (source: pkg:src/components/MListItem.vue:433-454; pkg:dist/api.json).
-- `lines="1"` (also from the list) hides `subtitle`; `description` appears only with 3 lines. A `description` raises the detected line count to 3 by itself, so it shows unless `lines` (or the list's `lines`) is 1 or 2, which hides it (source: pkg:src/components/MListItem.vue:110-116; pkg:src/components/MListItem.vue:463-466).
-- On an `expandable` row only `icon`, the `#leading` slot, the `#trailing` slot and the chevron are drawn: `avatarName`, `image`, `trailingIcon`, `trailingText` and `trailing` kinds are ignored (inferred from source: pkg:src/components/MListItem.vue:359-385).
-- Children of an expandable row are not a nested `ul`: nested `MListItem`s render as list items inside a `div`, so assistive technology does not announce a sub-list (inferred from source: pkg:src/components/MListItem.vue:388-394).
-- Without `v-model:trailingValue` a trailing switch never changes: it shows `trailingValue` and only emits (source: pkg:src/components/MListItem.vue:480-485).
-- `to` with no router logs "Failed to resolve component: router-link" (inferred from source: pkg:src/components/MListItem.vue:283).
-- Before 1.1.4 keyboard users could not reach clickable rows; do not copy old workarounds with extra `tabindex` (source: lib@9a05736:CHANGELOG.md:385).
+- `leading="radio"` is in the type but has no template branch: nothing is drawn. Use the `#leading` slot with `MRadio`, or a selectable list (source: pkg:src/components/MListItem.vue:471-514; pkg:dist/api.json).
+- `lines="1"` (also from the list) hides `subtitle`; `description` appears only with 3 lines. A `description` raises the detected line count to 3 by itself, so it shows unless `lines` (or the list's `lines`) is 1 or 2, which hides it (source: pkg:src/components/MListItem.vue:123-129; pkg:src/components/MListItem.vue:523-526).
+- On an `expandable` row only `icon`, the `#leading` slot, the `#trailing` slot and the chevron are drawn: `avatarName`, `image`, `trailingIcon`, `trailingText` and `trailing` kinds are ignored (inferred from source: pkg:src/components/MListItem.vue:395-421).
+- Children of an expandable row are not a nested `ul`: nested `MListItem`s render as list items inside a `div`, so assistive technology does not announce a sub-list (inferred from source: pkg:src/components/MListItem.vue:424-430).
+- Without `v-model:trailingValue` a trailing switch never changes: it shows `trailingValue` and only emits (source: pkg:src/components/MListItem.vue:540-545).
+- `to` with no router logs "Failed to resolve component: router-link" (inferred from source: pkg:src/components/MListItem.vue:305).
+- Before 1.1.4 keyboard users could not reach clickable rows; do not copy old workarounds with extra `tabindex` (source: lib@5999b7c:CHANGELOG.md:523).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MList.vue (the page that documents `MList`, `MListItem`, `MListSubheader` and `MListGroup`); site: https://m3ui.dev/components/data-display/mlist.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MList.vue (the page that documents `MList`, `MListItem`, `MListSubheader` and `MListGroup`); site: https://m3ui.dev/components/data-display/mlist.
 - Example applications using `MListItem`: flick, music, org, photo, recipes, travel.

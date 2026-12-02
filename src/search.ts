@@ -295,6 +295,22 @@ export class SearchEngine {
       }
     }
 
+    // A run of 2-4 words that spells a name inside a longer query (“pull to refresh list” → MPullToRefresh, “use toast hook” → useToast).
+    const plainWords = words.map(w => w.toLowerCase().replace(/[^a-z0-9]/g, '')).filter(Boolean)
+    if (plainWords.length > 2) {
+      for (let len = 2; len <= Math.min(4, plainWords.length - 1); len++) {
+        for (let start = 0; start + len <= plainWords.length; start++) {
+          const key = plainWords.slice(start, start + len).join('')
+          for (const k of [`m${key}`, `use${key}`, key]) {
+            for (const doc of p.byLowerName.get(k) ?? []) {
+              if (doc.kind === 'icon' || doc.kind === 'token' || doc.kind === 'spec' || scores.get(doc.id)?.match === 'exact') continue
+              bump(doc, 3000 - KIND_PRIORITY[doc.kind] * 10, 'alias')
+            }
+          }
+        }
+      }
+    }
+
     // 3. Full text + 4. synonyms.
     const searchOpts = {
       boost: { name: 5, title: 3, keywords: 3, summary: 1.5, text: 1 },

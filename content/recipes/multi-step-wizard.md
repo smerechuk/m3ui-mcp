@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MStepper.vue:71-173"
   - "pkg:dist/api.json"
 verified:
-  by: "B8"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -135,6 +135,9 @@ Keep `direction="horizontal"` inside a centered `max-w-2xl` container with `line
 
 ## Pitfalls
 
-- `MStepper` has no slots for step body panels (`api.json` lists `slots: []`): render the step content outside `MStepper` driven by `v-model` (source: pkg:dist/api.json).
-- `MStepper` renders step labels as clickable `<div>` elements without `button` semantics or keyboard handlers when `linear="false"`: keep `linear="true"` and rely on explicit `MButton` controls for keyboard navigation (source: pkg:src/components/MStepper.vue:53-59).
-- `StepItem.error` only paints the step circle red (`bg-error text-on-error`) — pair it with `MAlert` or field-level `error` props so screen readers receive the error message (source: pkg:src/components/MStepper.vue:36-41; pkg:src/components/MStepper.vue:60-66).
+- `MStepper` has no declared slots (`api.json` lists `slots: []`), but the vertical layout renders a dynamic slot named `step-<index>` (`step-0`, `step-1`, ...) under the label of the active step only; that name is not in the generated API table. In the horizontal layout there is no slot at all, so render the step content outside `MStepper`, driven by `v-model` (source: pkg:dist/api.json; pkg:src/components/MStepper.vue:165-168).
+- The word shown under a step with `optional: true` is hard-coded as "Opcional" (Spanish/Portuguese) in both layouts and does not follow the locale. In a Polish app put "(opcjonalnie)" in `label` or `description` and leave `optional` unset (source: pkg:src/components/MStepper.vue:91-93; pkg:src/components/MStepper.vue:161-163).
+- `error: true` wins over `active` and `completed` in the circle, so a step in error shows `priority_high` instead of its number or check. Clear `error` as soon as the step validates, and note that later steps are not marked `completed` while an earlier one is in error (they follow the index, not the error) (source: pkg:src/components/MStepper.vue:34-39).
+- The stepper root has no `role`, `aria-current` or step count: a screen reader hears plain text labels. Add a visible "Krok 2 z 3" heading or an `aria-live` text outside the stepper, and in the horizontal layout long labels wrap inside their column (`text-center`, no truncation) and narrow the connector lines (source: pkg:src/components/MStepper.vue:50-60; pkg:src/components/MStepper.vue:77-95).
+- `MStepper` renders step labels as clickable `<div>` elements without `button` semantics or keyboard handlers when `linear="false"`: keep `linear="true"` and rely on explicit `MButton` controls for keyboard navigation (source: pkg:src/components/MStepper.vue:54-60).
+- `StepItem.error` only paints the step circle red (`bg-error text-on-error`) — pair it with `MAlert` or field-level `error` props so screen readers receive the error message (source: pkg:src/components/MStepper.vue:36-41; pkg:src/components/MStepper.vue:63-69).

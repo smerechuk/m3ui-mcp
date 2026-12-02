@@ -13,18 +13,18 @@ sources:
   - "pkg:src/data/emojis.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/inputs/MPhoneInput.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/inputs/MPhoneInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 ---
 
 ## Summary
 
-`flagEmoji(iso2)` returns the flag emoji of a two-letter country code by turning each letter into a Unicode regional-indicator symbol: `flagEmoji('PL')` is the Polish flag. `MPhoneInput` uses it for its country button and list (source: pkg:src/composables/phoneNumber.ts:134-137; pkg:src/components/MPhoneInput.vue:389; pkg:src/components/MPhoneInput.vue:467).
+`flagEmoji(iso2)` returns the flag emoji of a two-letter country code by turning each letter into a Unicode regional-indicator symbol: `flagEmoji('PL')` is the Polish flag. `MPhoneInput` uses it for its country button and list (source: pkg:src/composables/phoneNumber.ts:134-137; pkg:src/components/MPhoneInput.vue:390; pkg:src/components/MPhoneInput.vue:468).
 
 ## Usage
 
-- Use it for decoration next to a country name; mark it `aria-hidden="true"`, as `MPhoneInput` does, because the name carries the meaning (source: pkg:src/components/MPhoneInput.vue:389).
+- Use it for decoration next to a country name; mark it `aria-hidden="true"`, as `MPhoneInput` does, because the name carries the meaning (source: pkg:src/components/MPhoneInput.vue:390).
 - Input is an ISO 3166-1 alpha-2 code in any case; it is upper-cased first (source: pkg:src/composables/phoneNumber.ts:136).
 - It is not tied to phones: any alpha-2 code works, the function just builds the emoji (inferred from source: pkg:src/composables/phoneNumber.ts:135-137).
 - For a full emoji picker with the flags category, see `MEmojiSelector` (flags are the last category of `emojiCategories`) (source: pkg:src/data/emojis.ts:12-24).
@@ -35,7 +35,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous, so server and client produce the same string. Whether it displays as a flag depends on the device's emoji font. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:200; nuxt:dist/module.mjs:60-64).
+Pure and synchronous, so server and client produce the same string. Whether it displays as a flag depends on the device's emoji font. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:202; nuxt:dist/module.mjs:65-69).
 
 ## Behavior
 
@@ -97,15 +97,15 @@ const flag = computed(() => (props.showFlag === false ? '' : flagEmoji(props.iso
 
 ### Scenario: practical usage
 
-Flags are decoration only; always keep the country name (or the code) as visible text alongside them, or disable flags when plain text is preferred. `MPhoneInput` has a `flags` prop to turn them off (source: pkg:src/components/MPhoneInput.vue:389).
+Flags are decoration only; always keep the country name (or the code) as visible text alongside them, or disable flags when plain text is preferred. `MPhoneInput` has a `flags` prop to turn them off (source: pkg:src/components/MPhoneInput.vue:390).
 
 ## Pitfalls
 
 - Platforms without flag glyphs (notably Windows) draw the pair as two letters (a platform behavior, not part of the library; inferred from source: pkg:src/composables/phoneNumber.ts:136). Never rely on the flag alone to convey the country.
 - The result is two code points, not one: do not slice it as a character in an app that counts characters, use `[...flag]` (source: pkg:src/composables/phoneNumber.ts:136).
 - Not every flag in the Unicode set is a two-letter code (England and Scotland are tag sequences, the pirate flag a ZWJ sequence); `flagEmoji` only builds regional-indicator flags (source: pkg:src/composables/phoneNumber.ts:134-137).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:60-64).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@9a05736:CHANGELOG.md:67).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@5999b7c:CHANGELOG.md:205).

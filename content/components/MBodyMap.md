@@ -15,17 +15,17 @@ sources:
   - "pkg:src/__tests__/MBodyMap.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/advanced/MBodyMap.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/advanced/MBodyMap.vue"
 verified:
-  by: "B5"
-  at: "2026-11-28"
-  method: source-read
+  by: "R2"
+  at: "2026-12-02"
+  method: "source-read"
 ---
 
 ## Summary
 
-`MBodyMap` renders interactive front and back human body silhouettes in SVG where clicking or pressing keys cycles anatomical regions through configurable severity `levels` (1 by default, or multi-level scales such as mild → moderate → severe), with patient-oriented left/right sides and localized region names (source: pkg:src/components/MBodyMap.vue:17-29; lib@9a05736:CHANGELOG.md:104).
+`MBodyMap` renders interactive front and back human body silhouettes in SVG where clicking or pressing keys cycles anatomical regions through configurable severity `levels` (1 by default, or multi-level scales such as mild → moderate → severe), with patient-oriented left/right sides and localized region names (source: pkg:src/components/MBodyMap.vue:17-29; lib@5999b7c:CHANGELOG.md:242).
 
 ## Usage
 
@@ -56,7 +56,7 @@ verified:
 - Sides follow the patient's anatomy: on the front view, the patient's `right` sits on the viewer's left (`x < 100`); on the back view, the patient's `left` sits on the viewer's left (source: pkg:src/components/MBodyMap.vue:19; pkg:src/components/MBodyMap.vue:121-123; pkg:src/__tests__/MBodyMap.test.ts:18-25).
 - Clicking an enabled region advances its level by `1` modulo `levels + 1`; returning to `0` deletes the key from the emitted `modelValue` object and emits `select` with `{ id, label, view, level }` (source: pkg:src/components/MBodyMap.vue:165-176; pkg:src/__tests__/MBodyMap.test.ts:28-49).
 - The legend is rendered whenever `levels > 1 || !!levelLabels?.length` (source: pkg:src/components/MBodyMap.vue:197; pkg:src/components/MBodyMap.vue:232).
-- Region names and front/back view titles come from `useLocale()` (`bodyFront`, `bodyBack`, `bodyRight`, `bodyLeft`, `bodyRear`, and `body*` part keys) (source: pkg:src/components/MBodyMap.vue:107-112; pkg:src/composables/useLocale.ts:1129-1150).
+- Region names and front/back view titles come from `useLocale()` (`bodyFront`, `bodyBack`, `bodyRight`, `bodyLeft`, `bodyRear`, and `body*` part keys) (source: pkg:src/components/MBodyMap.vue:107-112; pkg:src/composables/useLocale.ts:1155-1176).
 
 ## Styling
 
@@ -73,7 +73,7 @@ verified:
 ## SSR / Nuxt
 
 - Safe for SSR: renders complete SVG silhouettes, ARIA attributes, and legend purely from props and `useLocale()` without browser APIs (source: pkg:src/components/MBodyMap.vue:30-33; pkg:src/components/MBodyMap.vue:200-241; pkg:src/__tests__/ssr.test.ts:65-77).
-- Nuxt: auto-imported as `<MBodyMap>` with no optional peer dependencies (source: nuxt:dist/module.mjs:52-57).
+- Nuxt: auto-imported as `<MBodyMap>` with no optional peer dependencies (source: nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -169,10 +169,13 @@ const injuries = ref<Record<string, number>>({})
 ## Pitfalls
 
 - `BodyRegion`'s TypeScript doc comment mentions a `region` slot, but `MBodyMap` only implements `#legend` — there is no `region` slot in the component template (source: pkg:src/components/MBodyMap.vue:5; pkg:src/components/MBodyMap.vue:200-241).
+- **Capped at 14rem per body**: each `<figure>` is `min-w-0 max-w-56 flex-1` and the svg `w-full`, so a view never grows beyond 224px wide however large the container is (two views side by side: about 450px). `class` on `<MBodyMap>` lands on the root `div` and cannot lift that cap; override with a CSS rule on `.m3-body-map figure` if you need a bigger figure (source: pkg:src/components/MBodyMap.vue:201-204).
+- **Many tab stops**: every enabled region is `tabindex="0"` (about two dozen per view, doubled with `view="both"`); `readonly` and `disabledRegions` set `tabindex="-1"` and `aria-disabled`, so a read-only map is skipped by Tab but still readable by screen readers (source: pkg:src/components/MBodyMap.vue:161-163; pkg:src/components/MBodyMap.vue:214-218).
+- **Back-view ids are prefixed `back-`**: a region id is `<kebab part>[-right|-left]`, and on the back view `back-` is prepended (for example `back-head`, `back-glute-left`, but `glute` parts exist only on the back). Front and back marks of the same body part are therefore separate keys in `modelValue`; labels of non-back-only parts on the back get the locale's "rear" wording (source: pkg:src/components/MBodyMap.vue:96-117).
 - `disabledRegions` only blocks clicks and keystrokes; any region ID already present in `modelValue` still renders filled with its level color (source: pkg:src/components/MBodyMap.vue:161-166; pkg:src/components/MBodyMap.vue:213).
 - When `levels` exceeds `9`, digit-key shortcuts (`0`–`9`) can only select levels up to `9`; higher levels require clicking or pressing `Enter`/`Space` (source: pkg:src/components/MBodyMap.vue:185-188).
 - Setting `levels: 1` together with `levelLabels` renders the legend, yet the region `aria-label` omits the level name whenever `levels === 1` (source: pkg:src/components/MBodyMap.vue:191-197).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/advanced/MBodyMap.vue and https://m3ui.dev/components/advanced/mbodymap
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MBodyMap.vue and https://m3ui.dev/components/advanced/mbodymap

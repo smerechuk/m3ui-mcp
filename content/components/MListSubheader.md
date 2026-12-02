@@ -20,9 +20,9 @@ sources:
   - "pkg:src/__tests__/MListItemShape.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "docs@51b7fdc:src/pages/components/data-display/MList.vue"
+  - "docs@b784151:src/pages/components/data-display/MList.vue"
   - "https://m3.material.io/components/lists"
-verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -45,19 +45,19 @@ verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "test-read" }
 ## Anatomy and variants
 
 - Root `li`: `px-4 pt-4 pb-2`, `text-label-medium`, `font-medium`, `text-on-surface-variant`, `role="presentation"` (source: pkg:src/components/MListSubheader.vue:17-21).
-- `inset` adds `pl-16` so the text lines up with rows that have a leading icon or avatar (source: pkg:src/components/MListSubheader.vue:19).
+- `inset` adds `ps-16` (a logical start padding that flips in RTL, 64 px) so the text lines up with rows that have a leading icon or avatar (source: pkg:src/components/MListSubheader.vue:19).
 - The default slot is the content: text, or text with a small count (source: pkg:src/components/MListSubheader.vue:22).
 
 ## Behavior
 
 - Static: no state, no events, no keyboard interaction (source: pkg:src/components/MListSubheader.vue:7-24).
 - In a segmented list it is "any other child" and therefore closes the previous run and opens a new one; the test gives rows 16/4/16 px corners around it (source: pkg:src/__tests__/MListItemShape.test.ts:46-68).
-- Selection and arrow navigation in a listbox ignore it, because only `[role="option"]` rows take part (source: pkg:src/components/MList.vue:56-57).
+- Selection and arrow navigation in a listbox ignore it, because only `[role="option"]` rows take part (source: pkg:src/components/MList.vue:200-201).
 
 ## Styling
 
 - Colours and size are fixed; add a `class` for spacing only. The attribute falls to the root `li` (inferred from source: pkg:src/components/MListSubheader.vue:17).
-- A subheader has no background; inside a segmented list it sits on whatever is behind the list (the list has no background of its own), between the rounded blocks (source: pkg:src/components/MList.vue:78-87).
+- A subheader has no background; inside a segmented list it sits on whatever is behind the list (the list has no background of its own), between the rounded blocks (source: pkg:src/components/MList.vue:227-236).
 
 ## Accessibility
 
@@ -152,5 +152,5 @@ defineProps<{ baskets: { id: string; name: string }[] }>()
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MList.vue ("Dense & Sections" and "Navigation List" demos); site: https://m3ui.dev/components/data-display/mlist.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MList.vue ("Dense & Sections" and "Navigation List" demos); site: https://m3ui.dev/components/data-display/mlist.
 - No example application uses it.

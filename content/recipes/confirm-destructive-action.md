@@ -22,8 +22,8 @@ sources:
   - "pkg:src/components/MBottomSheet.vue:1-6"
   - "pkg:src/components/MBottomSheet.vue:213"
 verified:
-  by: "B8"
-  at: "2026-11-26"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -239,6 +239,8 @@ The same component works unchanged: the box stays 384 px wide in the middle of t
 - `MConfirmDialog` passes only `closable` to `MDialog`, so it has no `persistent`. Escape and a click on the scrim still emit `update:modelValue(false)` while `loading` is true (inferred from source: pkg:src/components/MConfirmDialog.vue:46-52; pkg:src/components/MDialog.vue:86-89). Guard the setter, as the first example does, or the user can dismiss a request that is still running.
 - `closable` only hides the header X button (source: pkg:src/components/MDialog.vue:185-187); with `persistent` on a custom `MDialog` the X disappears and Escape and the scrim stop closing, so you must provide a cancel button.
 - The dialog is teleported with `z-50`; toasts are `z-300` and sheets `z-200` (inferred from source: pkg:src/components/MDialog.vue:148; pkg:src/components/MBottomSheet.vue:213). A toast therefore shows above the dialog, which is fine for errors but covers the buttons on a short phone.
+- A confirmation opened from inside an `MBottomSheet` (for example "Delete" on a row in a sheet) renders behind the sheet: the dialog layer is `z-50` and the sheet layer `z-200`. Close the sheet first, then open the dialog, or confirm inside the sheet (source: pkg:src/components/MDialog.vue:148; pkg:src/components/MBottomSheet.vue:214).
+- `MDialog` and `MConfirmDialog` always render a `Teleport to="body"`, and the box is part of the first render when `modelValue` is already `true`. A dialog that is open on load (a "resume?" prompt driven by route state or a stored value) is therefore not in the Nuxt server HTML and can warn on hydration: open it in `onMounted`, or wrap it in `<ClientOnly>`. The examples above start closed and are safe (source: pkg:src/components/MDialog.vue:112-134; pkg:src/components/MDialog.vue:142-148).
 - A scan from a hardware scanner is a stream of key presses. If a scan field stays focused behind the dialog, a scan can land in it. Stop listening to the scanner while a confirmation is open.
 - Use a module-level `shallowRef` (or `useState` with serializable data only) for the promise state. `useState` with a function inside breaks SSR payload serialization.
 - The message is a plain string (`message: string`); line breaks and markup are not rendered. Put anything richer in a custom `MDialog` body.

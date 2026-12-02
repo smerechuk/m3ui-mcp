@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/mortgage.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/advanced/MMortgageCalculator.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/advanced/MMortgageCalculator.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -35,7 +35,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous, no browser APIs, safe on the server. A 30-year monthly loan builds 360 rows (cheap), but wrap it in `computed` so it is not rebuilt on every render. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/__tests__/mortgage.test.ts:5-8; pkg:src/index.ts:221; nuxt:dist/module.mjs:60-64).
+Pure and synchronous, no browser APIs, safe on the server. A 30-year monthly loan builds 360 rows (cheap), but wrap it in `computed` so it is not rebuilt on every render. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/__tests__/mortgage.test.ts:5-8; pkg:src/index.ts:233; nuxt:dist/module.mjs:65-69).
 
 ## Behavior
 
@@ -139,8 +139,8 @@ For an instalment plan or lease breakdown in a billing or admin panel, `amortize
 - No input checks: a negative rate or `NaN` produces odd results rather than an error (inferred from source: pkg:src/composables/mortgage.ts:42-62).
 - The result's `payments` is an array of 360 objects for a 30-year loan; slice or fold it before rendering if the table must stay short (source: pkg:src/__tests__/mortgage.test.ts:5-8).
 - `MMortgageCalculator` folds payments by year assuming 12 per year; if you pass `periodsPerYear` other than 12 to `amortize`, fold by `periodsPerYear` yourself (source: pkg:src/components/MMortgageCalculator.vue:80-90).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:60-64).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/advanced/MMortgageCalculator.vue (the component the function belongs to). Added in 1.4.0 (source: lib@9a05736:CHANGELOG.md:102).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MMortgageCalculator.vue (the component the function belongs to). Added in 1.4.0 (source: lib@5999b7c:CHANGELOG.md:240).

@@ -17,10 +17,10 @@ sources:
   - "material-web@875a8b6:tokens/versions/v0_192/_md-comp-circular-progress-indicator.scss"
   - "https://m3.material.io/components/progress-indicators"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MProgressBar.vue:8-30"
-  - "pkg:src/components/MProgressBar.vue:206-250"
+  - "pkg:src/components/MProgressBar.vue:9-31"
+  - "pkg:src/components/MProgressBar.vue:362-407"
   - "pkg:src/components/MCircleProgressBar.vue:12-45"
-  - "pkg:src/components/MCircleProgressBar.vue:260-270"
+  - "pkg:src/components/MCircleProgressBar.vue:306-316"
   - "pkg:src/components/MLoadingIndicator.vue:185-195"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
@@ -53,14 +53,14 @@ describing what is loading; announcements of value changes depend on the screen 
 
 - `MProgressBar`: `value` (0–100; omit for indeterminate), `indeterminate`, `color` (`primary`, `secondary`,
   `tertiary`, `error`, or a colour), `trackColor`, `variant` (`linear` default | `wavy`), `label`, `thickness`
-  (default 4) (source: pkg:src/components/MProgressBar.vue:8-30). The value is clamped to 0–100 and
+  (default 4) (source: pkg:src/components/MProgressBar.vue:9-31). The value is clamped to 0–100 and
   eased on animation frames; the track starts a 4dp gap after the active bar.
 - `MCircleProgressBar`: `value`, `indeterminate`, `color`, `trackColor`, `variant` (`wavy` default | `circle`),
   `label`, `size` (default 48 wavy, 40 circle), `thickness` (default 4); default slot centres content (otherwise a
   percentage label) (source: pkg:src/components/MCircleProgressBar.vue:12-45).
 - Both carry `role="progressbar"` with `aria-valuemin="0"`, `aria-valuemax="100"` and `aria-valuenow` (omitted when
-  indeterminate) (source: pkg:src/components/MProgressBar.vue:216-219 and
-  pkg:src/components/MCircleProgressBar.vue:266-268). `label` is rendered as visible `label-small` text above the bar
+  indeterminate) (source: pkg:src/components/MProgressBar.vue:372-375 and
+  pkg:src/components/MCircleProgressBar.vue:312-314). `label` is rendered as visible `label-small` text above the bar
   and is **not** wired as `aria-label` on the progressbar element (inferred from source).
 - `MLoadingIndicator` is the Expressive morphing-shape spinner with `role="status"` and `aria-label` (default
   locale "loading") (source: pkg:src/components/MLoadingIndicator.vue:192-193).

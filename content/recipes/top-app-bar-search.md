@@ -19,8 +19,8 @@ sources:
   - "pkg:src/components/MTopAppBar.vue:34-60"
   - "pkg:src/composables/useDebounce.ts:3-24"
 verified:
-  by: "B8"
-  at: "2026-11-26"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -196,4 +196,7 @@ Switch to `search-variant="docked"`: the bar stays in place and the results open
 - The docked variant closes on every page scroll that does not start inside its panel; do not use it on a screen where the list under it keeps auto-scrolling.
 - `navigationLabel` defaults to the locale's "Menu". Set it when the icon is `arrow_back` (source: pkg:src/components/MTopAppBar.vue:34-60).
 - `scrollBehavior` values other than `pinned` make the bar sticky over the content: it must be the first child of the scrolling element (or of the page) (source: pkg:src/components/MTopAppBar.vue:34-60).
+- The collapsed search input opens the expanded view on `focus`, not only on click: tabbing through the page with the keyboard lands in the bar and opens it (full screen, with scroll lock) at once, and Escape closes it again. Keep the bar early in the tab order or accept that; there is no prop to open on Enter only (source: pkg:src/components/MSearchBar.vue:103-108; pkg:src/components/MSearchBar.vue:188).
+- The expanded panel (full screen, contained and docked) is teleported to `<body>` and rendered as soon as `expanded` is true. With `v-model:expanded` starting as `true` (a search-first screen) the teleport content is part of the first render and not of the Nuxt server HTML, which can warn on hydration; start it `false` and set it in `onMounted`. The collapsed bar renders normally on the server (source: pkg:src/components/MSearchBar.vue:84; pkg:src/components/MSearchBar.vue:205-208).
+- `MAppBarWithSearch` is a `<header class="w-full">`, so `class` lands on it; with a `scrollBehavior` set it gets `overflow-hidden`, and `enter-always` makes it `sticky top-0 z-10` and resizes its height inline while scrolling. It listens for `scroll` on `window` (or on `scrollTarget`, an element or selector resolved in `onMounted`) and detaches on unmount (source: pkg:src/components/MAppBarWithSearch.vue:156-186; pkg:src/components/MAppBarWithSearch.vue:190-198).
 - `MSearchBar` and `MAppBarWithSearch` render `role="searchbox"` on the input, but nothing announces the result count (inferred from source: pkg:src/components/MSearchBar.vue:181-185). Add a `role="status"` line with the count as in `list-search-empty-state`.

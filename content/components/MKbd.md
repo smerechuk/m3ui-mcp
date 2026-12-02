@@ -14,12 +14,12 @@ sources:
   - "pkg:src/__tests__/MKbd.test.ts:5-33"
   - "pkg:src/__tests__/ssr.test.ts:29"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:958"
-  - "docs@51b7fdc:src/pages/components/layout/MKbd.vue"
-  - "docs@51b7fdc:src/examples/dashboard/components/TopBar.vue:32"
-  - "docs@51b7fdc:src/examples/mail/components/ShortcutsDialog.vue:20"
-  - "docs@51b7fdc:src/examples/photo/components/ShortcutsDialog.vue:32-38"
-verified: { by: "B3", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:1096"
+  - "docs@b784151:src/pages/components/layout/MKbd.vue"
+  - "docs@b784151:src/examples/dashboard/components/TopBar.vue:32"
+  - "docs@b784151:src/examples/mail/components/ShortcutsDialog.vue:20"
+  - "docs@b784151:src/examples/photo/components/ShortcutsDialog.vue:32-38"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -30,7 +30,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Displaying shortcut hints inside command palette triggers (`MCommandPalette`, `MSpotlightSearch`), tooltips (`MTooltip`), menus or keyboard-shortcut cheat sheets paired with `MHotkeys` (source: pkg:src/components/MKbd.vue:3-4; docs@51b7fdc:src/examples/dashboard/components/TopBar.vue:32; docs@51b7fdc:src/examples/mail/components/ShortcutsDialog.vue:20).
+- Displaying shortcut hints inside command palette triggers (`MCommandPalette`, `MSpotlightSearch`), tooltips (`MTooltip`), menus or keyboard-shortcut cheat sheets paired with `MHotkeys` (source: pkg:src/components/MKbd.vue:3-4; docs@b784151:src/examples/dashboard/components/TopBar.vue:32; docs@b784151:src/examples/mail/components/ShortcutsDialog.vue:20).
 
 ### When not to use
 
@@ -148,5 +148,5 @@ function formatKeys(combo: string): string[] {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MKbd.vue and https://m3ui.dev/components/layout/mkbd
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MKbd.vue and https://m3ui.dev/components/layout/mkbd
 - Used by example apps: `dashboard`, `mail`, `photo` (https://m3ui.dev/examples).

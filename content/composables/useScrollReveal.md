@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/motion.ts"
   - "pkg:src/__tests__/useScrollReveal.test.ts"
   - "pkg:src/index.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useScrollReveal.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useScrollReveal.vue"
   - "https://m3.material.io/styles/motion/overview/how-it-works"
   - "https://m3ui.dev/composables/usescrollreveal.md"
 verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-read" }
@@ -22,7 +22,7 @@ verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-r
 
 ## Summary
 
-Fades elements in (optionally sliding up, sideways or growing) as they scroll into view, on Material 3 springs played as compositor animations, cascading when several enter together; the composable form of the `v-reveal` directive (source: pkg:src/composables/useScrollReveal.ts:125-130; lib@9a05736:CHANGELOG.md:320).
+Fades elements in (optionally sliding up, sideways or growing) as they scroll into view, on Material 3 springs played as compositor animations, cascading when several enter together; the composable form of the `v-reveal` directive (source: pkg:src/composables/useScrollReveal.ts:125-130; lib@5999b7c:CHANGELOG.md:458).
 
 ## Usage
 
@@ -175,4 +175,4 @@ useScrollReveal(cards, { effect: 'fade', speed: 'fast', stagger: 40 })
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useScrollReveal.vue ; site: https://m3ui.dev/composables/usescrollreveal.
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useScrollReveal.vue ; site: https://m3ui.dev/composables/usescrollreveal.

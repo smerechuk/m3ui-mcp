@@ -21,26 +21,23 @@ sources:
   - "pkg:src/components/MFab.vue:282-363"
   - "pkg:src/components/MFab.vue:366-451"
   - "pkg:src/components/MFab.vue:453-486"
-  - "pkg:src/components/MIcon.vue:20-26"
+  - "pkg:src/components/MIcon.vue:31-38"
   - "pkg:src/__tests__/MFab.test.ts:9-91"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:372"
-  - "lib@9a05736:CHANGELOG.md:461"
-  - "lib@9a05736:CHANGELOG.md:462"
-  - "lib@9a05736:CHANGELOG.md:498"
-  - "lib@9a05736:CHANGELOG.md:499"
-  - "lib@9a05736:CHANGELOG.md:515"
-  - "lib@9a05736:CHANGELOG.md:608"
-  - "lib@9a05736:CHANGELOG.md:828"
-  - "lib@9a05736:CHANGELOG.md:835"
+  - "lib@5999b7c:CHANGELOG.md:510"
+  - "lib@5999b7c:CHANGELOG.md:599"
+  - "lib@5999b7c:CHANGELOG.md:600"
+  - "lib@5999b7c:CHANGELOG.md:636"
+  - "lib@5999b7c:CHANGELOG.md:637"
+  - "lib@5999b7c:CHANGELOG.md:653"
+  - "lib@5999b7c:CHANGELOG.md:746"
+  - "lib@5999b7c:CHANGELOG.md:966"
+  - "lib@5999b7c:CHANGELOG.md:973"
   - "material-web@875a8b6:docs/components/fab.md:129-150"
   - "https://m3.material.io/components/floating-action-button/overview"
   - "https://m3.material.io/components/floating-action-button/guidelines"
-  - "docs@51b7fdc:src/pages/components/buttons/MFab.vue"
-verified:
-  by: "B4"
-  at: "2026-11-26"
-  method: source-read
+  - "docs@b784151:src/pages/components/buttons/MFab.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -65,10 +62,10 @@ verified:
 
 - Wrapper `div` (receives attributes) around the FAB `<button>` (or `RouterLink` with `to`); the speed-dial items (always in the DOM, hidden until open) and the content panel (only while open) are teleported to `body` (source: pkg:src/components/MFab.vue:366-451).
 - `size` for the plain FAB: `small` 40px, `regular` 56px (default), `medium` 80px, `large` 96px, with icons of 24, 24, 28 and 32px (source: pkg:src/components/MFab.vue:128-147).
-- With `label` the FAB is extended and `size` selects the extended tier: `regular` 56px tall with a label-large label (min width 80px), `small` 56px with title-medium, `medium` 80px with title-large, `large` 96px with headline-small (source: pkg:src/components/MFab.vue:118-126; lib@9a05736:CHANGELOG.md:499).
-- `color`: `primary` (default, the **container** role: `primary-container` with `on-primary-container`), `secondary`, `tertiary`, `surface` (`surface-container-high` with a `primary` icon). Inside `MBottomAppBar` the default is `secondary` and the FAB is flat; in the fab slot of an `MToolbar` the toolbar sets size, color and elevation (source: pkg:src/components/MFab.vue:100-112; lib@9a05736:CHANGELOG.md:372; lib@9a05736:CHANGELOG.md:515).
-- Elevation: level 3 at rest, 4 on hover (level 2 and 3 in a toolbar) (source: pkg:src/components/MFab.vue:374; lib@9a05736:CHANGELOG.md:835).
-- `expanded` (default `true`): `false` collapses an extended FAB to a plain square, fading the label and shrinking the width on springs (source: pkg:src/components/MFab.vue:159-205; lib@9a05736:CHANGELOG.md:498).
+- With `label` the FAB is extended and `size` selects the extended tier: `regular` 56px tall with a label-large label (min width 80px), `small` 56px with title-medium, `medium` 80px with title-large, `large` 96px with headline-small (source: pkg:src/components/MFab.vue:118-126; lib@5999b7c:CHANGELOG.md:637).
+- `color`: `primary` (default, the **container** role: `primary-container` with `on-primary-container`), `secondary`, `tertiary`, `surface` (`surface-container-high` with a `primary` icon). Inside `MBottomAppBar` the default is `secondary` and the FAB is flat; in the fab slot of an `MToolbar` the toolbar sets size, color and elevation (source: pkg:src/components/MFab.vue:100-112; lib@5999b7c:CHANGELOG.md:510; lib@5999b7c:CHANGELOG.md:653).
+- Elevation: level 3 at rest, 4 on hover (level 2 and 3 in a toolbar) (source: pkg:src/components/MFab.vue:374; lib@5999b7c:CHANGELOG.md:973).
+- `expanded` (default `true`): `false` collapses an extended FAB to a plain square, fading the label and shrinking the width on springs (source: pkg:src/components/MFab.vue:159-205; lib@5999b7c:CHANGELOG.md:636).
 - Speed dial: `items` (`SpeedDialItem`: `icon`, optional `label`, `to`, onClick) with `direction` `up` (default), `down`, `left`, `right` or `radial` (source: pkg:src/components/MFab.vue:15-20; pkg:src/components/MFab.vue:207-272).
 - Content panel: the `content` slot (binding `close()`), anchored to the FAB by `direction` (`up` or `down` also by `align` `start` or `end`), optional `scrim`, and `contentTransition` `scale` (default), `fade` or `none` (source: pkg:src/components/MFab.vue:282-323; pkg:src/components/MFab.vue:433-449).
 
@@ -86,14 +83,14 @@ verified:
 
 ## Styling
 
-- Attribute inheritance is off and attributes go to the **wrapper** div, not to the button. That wrapper already has `relative` in its class list, so a position utility such as `fixed` on `MFab` can lose to it: place the FAB with a parent element instead (source: pkg:src/components/MFab.vue:22; pkg:src/components/MFab.vue:367; lib@9a05736:CHANGELOG.md:608) (inferred from source: pkg:src/components/MFab.vue:367).
+- Attribute inheritance is off and attributes go to the **wrapper** div, not to the button. That wrapper already has `relative` in its class list, so a position utility such as `fixed` on `MFab` can lose to it: place the FAB with a parent element instead (source: pkg:src/components/MFab.vue:22; pkg:src/components/MFab.vue:367; lib@5999b7c:CHANGELOG.md:746) (inferred from source: pkg:src/components/MFab.vue:367).
 - Colors, sizes, radii and elevation are fixed by `color` and `size`; avoid overriding them with classes. For a solid `primary` FAB there is no option: the container roles are used for every color (source: pkg:src/components/MFab.vue:107-112).
 - The panel in the `content` slot is unstyled and floats above the page: give it a surface, radius and elevation yourself (source: pkg:src/components/MFab.vue:441-448).
 - Press ripple via `v-ripple`; `rippleColor` applies to the main button and to speed-dial items (source: pkg:src/components/MFab.vue:378; pkg:src/components/MFab.vue:421).
 
 ## Accessibility
 
-- An **icon-only FAB has no accessible name**: the icon is `aria-hidden` and `aria-label` is only set from `label` when the label is hidden (collapsed or in a toolbar). An `aria-label` you pass lands on the wrapper div, not on the button (source: pkg:src/components/MFab.vue:367; pkg:src/components/MFab.vue:376; pkg:src/components/MIcon.vue:20-26).
+- An **icon-only FAB has no accessible name**: the icon is `aria-hidden` and `aria-label` is only set from `label` when the label is hidden (collapsed or in a toolbar). An `aria-label` you pass lands on the wrapper div, not on the button (source: pkg:src/components/MFab.vue:367; pkg:src/components/MFab.vue:376; pkg:src/components/MIcon.vue:31-38).
 - Ways to get a name: use the extended form (`label`, visible text), or pass `label` with `:expanded="false"`, which renders a plain-looking square FAB with `aria-label` set (inferred from source: pkg:src/components/MFab.vue:126; pkg:src/components/MFab.vue:164-177; pkg:src/components/MFab.vue:376; pkg:src/__tests__/MFab.test.ts:29-37).
 - Speed-dial item buttons contain only an icon, and their visible label is a sibling element, so they have no accessible name either: prefer `MFabMenu` when labels matter (inferred from source: pkg:src/components/MFab.vue:407-425).
 - No `aria-expanded` or `aria-haspopup` on the FAB, no `role` on the panel (inferred from source: pkg:src/components/MFab.vue:368-380).
@@ -102,7 +99,9 @@ verified:
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MFab>`. An extended FAB that starts collapsed renders collapsed on the server (width and hidden label are written inline) and hydrates without mismatch (source: pkg:src/components/MFab.vue:166-177; pkg:src/__tests__/MFab.test.ts:53-90; lib@9a05736:CHANGELOG.md:461).
+- Auto-imported as `<MFab>`. An extended FAB that starts collapsed renders collapsed on the server (width and hidden label are written inline) and hydrates without mismatch (source: pkg:src/components/MFab.vue:166-177; pkg:src/__tests__/MFab.test.ts:53-90; lib@5999b7c:CHANGELOG.md:599).
+- **Hydration (Nuxt) risk for `items`**: the speed-dial items are rendered even while closed (a `v-for` under `hasItems`, not behind v-if="open"), and they sit inside `<Teleport to="body">`. Nuxt documents SSR support for teleports to the #teleports target only, and client-side support for other targets through `<ClientOnly>` (source: https://nuxt.com/docs/4.x/api/components/teleports; pkg:src/components/MFab.vue:398-427). A FAB with `items` in a server-rendered Nuxt page can therefore log a hydration warning for the teleported items; wrap that `MFab` in `<ClientOnly>` (give the wrapper the FAB's size as a fallback to avoid layout shift) or render it from `onMounted`. A FAB without `items` and without a `content` slot renders only the inline wrapper `div` and button.
+- Setup and render use no `Date`, `Math.random`, `window` or `navigator`; `itemStyle()` reads the FAB's rect only when it exists (`null` before mount returns a hidden fixed style), and the document and scroll listeners and the `IntersectionObserver` are created in `onMounted` (source: pkg:src/components/MFab.vue:210-217; pkg:src/components/MFab.vue:347-358).
 - The speed-dial items and the panel are `Teleport to="body"`. The panel exists only while open. The speed-dial items are rendered even when closed, as `position: fixed` elements with `opacity: 0` and `pointer-events: none`, and on the server without coordinates, because the FAB's rect is unknown until mount (source: pkg:src/components/MFab.vue:210-217; pkg:src/components/MFab.vue:398-427; pkg:src/components/MFab.vue:441-448).
 
 ## Examples
@@ -219,10 +218,10 @@ defineEmits<{ create: [] }>()
 - `direction="radial"` is for `items`; for the `content` panel only `up`, `down`, `left` and `right` have a position, and `align` applies to `up` and `down` (source: pkg:src/components/MFab.vue:284-312).
 - The panel and items are positioned once when opened (fixed coordinates from the FAB's rect): a FAB that moves while open (animations, resize) leaves them behind (inferred from source: pkg:src/components/MFab.vue:210-218; pkg:src/components/MFab.vue:284-312; pkg:src/components/MFab.vue:325-328).
 - `aria-label` and `data-*` attributes go to the wrapper; there is no way to put `aria-label` on the inner button (source: pkg:src/components/MFab.vue:22; pkg:src/components/MFab.vue:367).
-- `color="primary"` is the container color, not the solid primary of Material Web's Expressive tokens; there is no solid-primary FAB (source: pkg:src/components/MFab.vue:107-112; lib@9a05736:CHANGELOG.md:835).
-- Size `medium` (80px) exists in the library but `MFabMenu` has no `medium` size (source: pkg:src/components/MFab.vue:41; lib@9a05736:CHANGELOG.md:828).
+- `color="primary"` is the container color, not the solid primary of Material Web's Expressive tokens; there is no solid-primary FAB (source: pkg:src/components/MFab.vue:107-112; lib@5999b7c:CHANGELOG.md:973).
+- Size `medium` (80px) exists in the library but `MFabMenu` has no `medium` size (source: pkg:src/components/MFab.vue:41; lib@5999b7c:CHANGELOG.md:966).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MFab.vue and https://m3ui.dev/components/buttons/mfab
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/buttons/MFab.vue and https://m3ui.dev/components/buttons/mfab
 - Used by the example apps automations, feed, mail, orvian and recipes: https://m3ui.dev/examples

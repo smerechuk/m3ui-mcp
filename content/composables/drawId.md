@@ -13,9 +13,9 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:305"
   - "pkg:src/components/MDrawCanvas.vue:414"
   - "pkg:src/components/MDrawCanvas.vue:566"
-  - "lib@9a05736:CHANGELOG.md:274"
-  - "docs@51b7fdc:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:58-65"
+  - "lib@5999b7c:CHANGELOG.md:412"
+  - "docs@b784151:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:63-70"
 verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
 ---
 
@@ -36,7 +36,7 @@ A string like `dm3x9k2a0`: the letter `d`, `Date.now().toString(36)`, then a mod
 
 ## Lifecycle and SSR
 
-Pure apart from a module-level counter, no DOM. Safe on the server, but the counter is per module instance: separate server and browser bundles, or several tabs, do not share it (inferred from source: pkg:src/composables/drawGeometry.ts:52). Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: nuxt:dist/module.mjs:58-65).
+Pure apart from a module-level counter, no DOM. Safe on the server, but the counter is per module instance: separate server and browser bundles, or several tabs, do not share it (inferred from source: pkg:src/composables/drawGeometry.ts:52). Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: nuxt:dist/module.mjs:63-70).
 
 ## Behavior
 
@@ -133,4 +133,4 @@ function more() {
 
 ## Demo
 
-- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@9a05736:CHANGELOG.md:274).
+- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@5999b7c:CHANGELOG.md:412).

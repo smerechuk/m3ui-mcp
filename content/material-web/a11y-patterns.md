@@ -29,8 +29,8 @@ sources:
   - "pkg:src/composables/_useMenuNav.ts"
   - "pkg:src/composables/_tooltipTrigger.ts"
   - "pkg:src/components/MDialog.vue:104-160"
-  - "pkg:src/components/MMenu.vue:285-375"
-  - "pkg:src/components/MList.vue:50-87"
+  - "pkg:src/components/MMenu.vue:294-388"
+  - "pkg:src/components/MList.vue:64-236"
   - "pkg:src/components/MSelect.vue:143-170"
   - "pkg:src/components/MLightbox.vue:690-705"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
@@ -75,7 +75,7 @@ group.
 M3UI:
 
 - `MList` with `selectable` is a real listbox with one Tab stop and ArrowUp/Down, Home, End (no wrap)
-  (source: pkg:src/components/MList.vue:50-87). Other lists have no roving.
+  (source: pkg:src/components/MList.vue:64-236). Other lists have no roving.
 - `MTabs`, `MSegmentedButton` and `MButtonGroup` render ordinary buttons (the last two inside `role="group"`, with
   `aria-pressed`): **every** control is a Tab stop and arrow keys do nothing (inferred from source: no arrow handlers
   in these templates).
@@ -94,7 +94,7 @@ Material Web menus combine the list controller with:
   (source: material-web@875a8b6:menu/internal/menu.ts:273-322, material-web@875a8b6:menu/internal/menu.ts:545-625 and
   material-web@875a8b6:menu/internal/submenu/sub-menu.ts:340-410).
 
-M3UI's `MMenu` (source: pkg:src/components/MMenu.vue:285-375):
+M3UI's `MMenu` (source: pkg:src/components/MMenu.vue:294-388):
 
 - focuses the first item on open; **document-level** ArrowUp/ArrowDown move focus with wrap; outside `mousedown` and any
   scroll outside the menu close it; Escape closes through the stack (a pushed submenu first steps back);

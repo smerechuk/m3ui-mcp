@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "source": "pkg:src/composables/useLocale.ts:912",
+ "source": "pkg:src/composables/useLocale.ts:938",
  "keys": [
   {
    "key": "lang",
@@ -13,6 +13,7 @@
     "MCalendarHeatmap",
     "MCandlestickChart",
     "MCertificate",
+    "MCommentThread",
     "MCountdown",
     "MCountrySelect",
     "MCronField",
@@ -114,6 +115,7 @@
     "MMultiSelect",
     "MNotificationCenter",
     "MPdfViewer",
+    "MScaffold",
     "MSearchBar",
     "MSearchField",
     "MSelect",
@@ -135,6 +137,7 @@
    "pl": null,
    "usedBy": [
     "MColorPickerModal",
+    "MCommentThread",
     "MConfirmDialog",
     "MDatePickerModal",
     "MDateRangePickerModal",
@@ -184,6 +187,7 @@
    "pl": null,
    "usedBy": [
     "MAppBarWithSearch",
+    "MReactions",
     "MSplitButton",
     "MTopAppBar",
     "MVideoPlayer"
@@ -234,6 +238,7 @@
    "en": "more",
    "pl": null,
    "usedBy": [
+    "MAvatarGroup",
     "MCalendar",
     "MTimeline"
    ]
@@ -1044,6 +1049,7 @@
    "en": "Italic",
    "pl": null,
    "usedBy": [
+    "MCodeEditor",
     "MRichTextEditor"
    ]
   },
@@ -2228,6 +2234,131 @@
    "pl": null,
    "usedBy": [
     "MFormBuilder"
+   ]
+  },
+  {
+   "key": "codeCopy",
+   "en": "Copy code",
+   "pl": null,
+   "usedBy": [
+    "MCodeEditor"
+   ]
+  },
+  {
+   "key": "codeCopied",
+   "en": "Copied",
+   "pl": null,
+   "usedBy": [
+    "MCodeEditor"
+   ]
+  },
+  {
+   "key": "paneResize",
+   "en": "Resize panes",
+   "pl": null,
+   "usedBy": [
+    "MListDetail",
+    "MSupportingPane"
+   ]
+  },
+  {
+   "key": "commentPlaceholder",
+   "en": "Add a comment…",
+   "pl": null,
+   "usedBy": [
+    "MCommentThread"
+   ]
+  },
+  {
+   "key": "commentReplyTo",
+   "en": "Reply to {name}…",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "commentReply",
+   "en": "Reply",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "commentEdit",
+   "en": "Edit",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "commentDelete",
+   "en": "Delete",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "commentSave",
+   "en": "Save",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "commentSend",
+   "en": "Send",
+   "pl": null,
+   "usedBy": [
+    "MCommentThread"
+   ]
+  },
+  {
+   "key": "commentEdited",
+   "en": "edited",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "commentActions",
+   "en": "Comment actions",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "commentShowReply",
+   "en": "View 1 reply",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "commentShowReplies",
+   "en": "View {count} replies",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "commentHideReplies",
+   "en": "Hide replies",
+   "pl": null,
+   "usedBy": []
+  },
+  {
+   "key": "reactionAdd",
+   "en": "Add reaction",
+   "pl": null,
+   "usedBy": [
+    "MReactions"
+   ]
+  },
+  {
+   "key": "reactionCount",
+   "en": "{emoji}: {count}",
+   "pl": null,
+   "usedBy": [
+    "MReactions"
+   ]
+  },
+  {
+   "key": "avatarGroupMore",
+   "en": "{count} more",
+   "pl": null,
+   "usedBy": [
+    "MAvatarGroup"
    ]
   },
   {
@@ -6240,6 +6371,11 @@
   {
    "name": "koLocale",
    "lang": "ko",
+   "entry": "@m3ui-vue/m3ui-vue/locales"
+  },
+  {
+   "name": "arLocale",
+   "lang": "ar",
    "entry": "@m3ui-vue/m3ui-vue/locales"
   }
  ]

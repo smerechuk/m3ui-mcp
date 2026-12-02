@@ -3,22 +3,23 @@ name: useGantt
 kind: composable
 entry: "@m3ui-vue/m3ui-vue/gantt"
 nuxt: { autoImport: true, name: useM3Gantt }
-ssr: ok
+ssr: caveats
 since: "1.3.0"
 related: [MGantt, MGanttControls, useResourceTimeline, scheduleTasks, criticalPath, rollupSummaries]
 keywords: [gantt, chart state, controls, injection, undo, redo, zoom, scroll to task, selection, add task, link tasks, template ref, stan wykresu, sterowanie wykresem, cofnij, ponów, zaznaczenie, dodaj zadanie, ścieżka krytyczna]
 sources:
+  - "pkg:src/composables/_useTimeAxis.ts"
   - "pkg:src/composables/useGantt.ts"
   - "pkg:src/components/MGantt.vue"
   - "pkg:src/components/MGanttControls.vue"
   - "pkg:src/components/MResourceTimeline.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:268"
-  - "docs@51b7fdc:src/pages/composables/useGantt.vue"
-  - "docs@51b7fdc:src/components/demos/GanttStatusBar.vue"
+  - "lib@5999b7c:CHANGELOG.md:406"
+  - "docs@b784151:src/pages/composables/useGantt.vue"
+  - "docs@b784151:src/components/demos/GanttStatusBar.vue"
   - "https://m3ui.dev/composables/usegantt.md"
-verified: { by: "v06-gantt", at: "2026-11-28", method: "source-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -29,7 +30,7 @@ Injects the enclosing `<MGantt>`'s state and controls (`GanttContext`) into a co
 
 - Use it for your own panels inside the chart: a status strip, extra toolbar buttons, a task editor that reads the selection and calls `updateTask`. The chart gives the same object three ways: this composable (from a descendant), the default slot prop `{ gantt }`, and the template ref (`defineExpose`) (source: pkg:src/components/MGantt.vue:1328; pkg:src/components/MGantt.vue:1296; pkg:src/components/MGantt.vue:1323).
 - From the component that renders `<MGantt>` itself the composable cannot work, because the chart is the provider and that component is its parent: use the template ref or `<MGantt v-slot="{ gantt }">` there (inferred from source: pkg:src/components/MGantt.vue:1296; pkg:src/composables/useGantt.ts:101-103).
-- Through the template ref the refs are unwrapped (`chart.value.tasks` is an array); from the composable they are `ComputedRef`s (`gantt.tasks.value`) (source: docs@51b7fdc:src/pages/composables/useGantt.vue:43-45; pkg:src/composables/useGantt.ts:23-67).
+- Through the template ref the refs are unwrapped (`chart.value.tasks` is an array); from the composable they are `ComputedRef`s (`gantt.tasks.value`) (source: docs@b784151:src/pages/composables/useGantt.vue:43-45; pkg:src/composables/useGantt.ts:23-67).
 - `MGanttControls` is built on the same state through a second injection key, which `MResourceTimeline` provides too; this composable is MGantt-only (source: pkg:src/components/MGanttControls.vue:39-41; pkg:src/components/MGantt.vue:1297-1303).
 
 ## Returns
@@ -46,7 +47,9 @@ Grouped; the exact signature is generated from the library.
 - It is a plain `inject`: call it synchronously in `setup` of a descendant, before any `await`; outside setup Vue warns and the error above is thrown (checked by running: the `[Vue warn]` and the error text) (source: pkg:src/composables/useGantt.ts:101-103).
 - No side effects and nothing to clean up; the chart owns the state. History is kept in the chart and capped at 100 steps (source: pkg:src/components/MGantt.vue:155-160).
 - On the server it works the same as long as the chart is rendered above; the pixel-based helpers (`dateAt`, `scrollTo*`, `fit`) are for the browser after mount (inferred from source: pkg:src/components/MGantt.vue:614-618; pkg:src/components/MGantt.vue:300-302).
-- Nuxt: auto-imported as `useM3Gantt` (source: nuxt:dist/module.mjs:61-64).
+- Hydration: the chart reads the clock in setup. The today line comes from `Date.now()` taken when the axis is created (a different instant on the server and in the browser), and the extent of an empty chart is today too. Without `today` the line's `left` can differ between server HTML and client render; pass a fixed `today` string (or `:today="null"` to hide the line) for markup that is stable across SSR, and render the chart inside `<ClientOnly>` if it must show the real "now". Short dates in the task list add the year only when it differs from `new Date().getFullYear()` (source: pkg:src/composables/_useTimeAxis.ts:50-55; pkg:src/components/MGantt.vue:93-94; pkg:src/components/MGantt.vue:277; pkg:src/components/MGantt.vue:1047-1054) (inferred: the mismatch itself was not run).
+- The context is built in setup and holds no timers; the chart removes its own listeners in `onBeforeUnmount`, and the axis clears its 60 s "now" interval and `ResizeObserver` (source: pkg:src/components/MGantt.vue:1315-1321; pkg:src/composables/_useTimeAxis.ts:210-224).
+- Nuxt: auto-imported as `useM3Gantt` (source: nuxt:dist/module.mjs:66-69).
 
 ## Behavior
 
@@ -54,7 +57,7 @@ Grouped; the exact signature is generated from the library.
 - `updateTask(id, patch)` takes a partial task or a function `(task) => task`; with `schedule="auto"` it then re-runs `scheduleTasks` (source: pkg:src/components/MGantt.vue:588-592).
 - `addTasks(tasks, { after })` inserts after a task and its whole subtree, or appends; it does not re-run the scheduler (source: pkg:src/components/MGantt.vue:576-587).
 - `removeTasks(ids)` also removes children and the dependencies pointing at removed tasks, asks `beforeDelete` first, skips tasks with `deletable: false` and emits `delete`; it is `async` at runtime although typed `void` (source: pkg:src/components/MGantt.vue:593-610).
-- `link(from, to, type?, lag?)` makes `to` depend on `from`, and quietly does nothing when the link is not allowed: same task, a task and its descendants, a duplicate, a cycle, a task with `linkable: false`, or a `readonly` chart; it emits `link` on success (source: pkg:src/components/MGantt.vue:540-575).
+- `link(from, to, type?, lag?)` makes `to` depend on `from`, and quietly does nothing when the link is not allowed: same task, a task and its descendants, a duplicate, a cycle, a task with `linkable: false`, or a `readonly` chart; it emits `link` on success (source: pkg:src/components/MGantt.vue:554-572).
 - `schedule(options)` runs `scheduleTasks` once with the chart's `calendar`, merged with `options` (source: pkg:src/components/MGantt.vue:611-613).
 - `scrollToTask(id)` unfolds the collapsed parents that hide the task, then scrolls row and bar into view (smoothly unless reduced motion is asked) (source: pkg:src/components/MGantt.vue:309-332).
 - `criticalPath` is always computed, so reading it does not require the `critical-path` prop (source: pkg:src/components/MGantt.vue:342-343).
@@ -225,5 +228,5 @@ const slack = computed(() => (zone.value ? gantt.criticalPath.value.slack[zone.v
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useGantt.vue ; site: https://m3ui.dev/composables/usegantt.
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useGantt.vue ; site: https://m3ui.dev/composables/usegantt.
 - Example apps that use it: none (checked in the `roadmap` and `shifts` sources).

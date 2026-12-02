@@ -16,8 +16,8 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
   - "pkg:src/__tests__/MShape.test.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/layout/MShape.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/layout/MShape.vue"
   - "https://m3ui.dev/components/layout/mshape.md"
   - "https://m3.material.io/styles/shape/overview-principles"
   - "pkg:dist/index.d.ts"
@@ -26,12 +26,12 @@ verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "source-re
 
 ## Summary
 
-The array of the 35 shape names `MShape` accepts (`'Circle'`, `'Cookie9Sided'`, `'Heart'`, ...), re-exported from the `shape-morph` dependency: the Material 3 Expressive shape set (source: pkg:src/components/MShape.vue:1-3; pkg:src/components/MShape.vue:6-8; pkg:src/index.ts:251).
+The array of the 35 shape names `MShape` accepts (`'Circle'`, `'Cookie9Sided'`, `'Heart'`, ...), re-exported from the `shape-morph` dependency: the Material 3 Expressive shape set (source: pkg:src/components/MShape.vue:1-3; pkg:src/components/MShape.vue:6-8; pkg:src/index.ts:263).
 
 ## Usage
 
-- Use it to build a shape picker, to pick a shape by index or by hash, or to type your own mapping, instead of copying the names (source: docs@51b7fdc:src/pages/components/layout/MShape.vue:23).
-- The same names are valid for `useConfetti`'s `shapes`, `v-sparkle`'s `shapes` and a firework burst's `shape`, so a list built from it works there too (source: pkg:src/composables/useConfetti.ts:12; pkg:src/directives/vSparkle.ts:16-17; lib@9a05736:CHANGELOG.md:394).
+- Use it to build a shape picker, to pick a shape by index or by hash, or to type your own mapping, instead of copying the names (source: docs@b784151:src/pages/components/layout/MShape.vue:23).
+- The same names are valid for `useConfetti`'s `shapes`, `v-sparkle`'s `shapes` and a firework burst's `shape`, so a list built from it works there too (source: pkg:src/composables/useConfetti.ts:12; pkg:src/directives/vSparkle.ts:16-17; lib@5999b7c:CHANGELOG.md:532).
 - M3 principle behind it: the expanded shape family and morphing between shapes (https://m3.material.io/styles/shape/overview-principles). M3UI implements it as `MShape`; app-wide corner radii are a separate scale (`rounded-*` tokens), see `get_guideline` for shape.
 
 ### Names
@@ -40,12 +40,12 @@ The array of the 35 shape names `MShape` accepts (`'Circle'`, `'Cookie9Sided'`, 
 
 ## Returns
 
-A constant array of string literals. The element type is the union accepted by `MShape`'s `shape` prop. The package exports that union as the type `ShapeName` (`import type { ShapeName } from '@m3ui-vue/m3ui-vue'`; it is a re-export, so it is not listed in `api.json` `types`); `(typeof shapeNames)[number]` is the same type (source: pkg:src/index.ts:252; pkg:dist/index.d.ts:240; pkg:src/components/MShape.vue:15; pkg:src/components/MShape.vue:20-23).
+A constant array of string literals. The element type is the union accepted by `MShape`'s `shape` prop. The package exports that union as the type `ShapeName` (`import type { ShapeName } from '@m3ui-vue/m3ui-vue'`; it is a re-export, so it is not listed in `api.json` `types`); `(typeof shapeNames)[number]` is the same type (source: pkg:src/index.ts:264; pkg:dist/index.d.ts:240; pkg:src/components/MShape.vue:15; pkg:src/components/MShape.vue:20-23).
 
 ## Behavior
 
 - It is the same array `shape-morph` exports; nothing is added or filtered by M3UI (source: pkg:src/components/MShape.vue:1-3).
-- `shape-morph` is a hard runtime dependency (`^0.4.0`) of the main entry, a small port of androidx `graphics-shapes` (source: pkg:package.json:278; lib@9a05736:CHANGELOG.md:768).
+- `shape-morph` is a hard runtime dependency (`^0.4.0`) of the main entry, a small port of androidx `graphics-shapes` (source: pkg:package.json:278; lib@5999b7c:CHANGELOG.md:906).
 - Changing `MShape`'s `shape` between two names spring-morphs between them; the list order has no meaning for morphing (source: pkg:src/components/MShape.vue:72-93).
 
 ## Examples
@@ -123,7 +123,7 @@ const total = shapeNames.length
 </template>
 ```
 
-`MShape` is auto-imported in Nuxt (every component is); `shapeNames` is a constant and is not (source: nuxt:dist/module.mjs:59-64).
+`MShape` is auto-imported in Nuxt (every component is); `shapeNames` is a constant and is not (source: nuxt:dist/module.mjs:64-69).
 
 ### Scenario: a distinct marker per picking zone
 
@@ -154,9 +154,9 @@ defineProps<{ zones: { code: string; shape: Name }[] }>()
 - Do not rely on array order or index for stored data: a library update can add shapes. Store the name (inferred from source: pkg:src/components/MShape.vue:1-3).
 - `MShape` takes its colour from `fill` or `currentColor`, so use a `text-*` class; a `bg-*` class has no effect on it (source: pkg:src/components/MShape.vue:24-29).
 - Shape alone should not carry meaning for accessibility; keep a text label next to it (inferred from source: pkg:src/components/MShape.vue:20-23).
-- Import it from `@m3ui-vue/m3ui-vue`; there is no separate entry (source: pkg:src/index.ts:251-252).
+- Import it from `@m3ui-vue/m3ui-vue`; there is no separate entry (source: pkg:src/index.ts:263-264).
 
 ## Demo
 
 - Docs: https://m3ui.dev/components/layout/mshape.md
-- Source: docs@51b7fdc:src/pages/components/layout/MShape.vue
+- Source: docs@b784151:src/pages/components/layout/MShape.vue

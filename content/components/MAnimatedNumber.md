@@ -4,7 +4,7 @@ category: data-display
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.1.3"
-ssr: ok
+ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MAnimatedNumber }
 related: [MCountdown, MRelativeTime, MStatCard, MSparkline, motionSprings]
@@ -16,12 +16,12 @@ sources:
   - "pkg:src/composables/motion.ts:14-31"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:373"
-  - "lib@9a05736:CHANGELOG.md:378"
-  - "lib@9a05736:CHANGELOG.md:391"
-  - "docs@51b7fdc:src/pages/components/data-display/MAnimatedNumber.vue"
-  - "docs@51b7fdc:src/examples/registry.ts"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:511"
+  - "lib@5999b7c:CHANGELOG.md:516"
+  - "lib@5999b7c:CHANGELOG.md:529"
+  - "docs@b784151:src/pages/components/data-display/MAnimatedNumber.vue"
+  - "docs@b784151:src/examples/registry.ts"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -32,7 +32,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Live counters, totals, KPI figures, timer readouts or progress quantities that update frequently and benefit from smooth digit transitions (source: pkg:src/components/MAnimatedNumber.vue:15-35; docs@51b7fdc:src/pages/components/data-display/MAnimatedNumber.vue).
+- Live counters, totals, KPI figures, timer readouts or progress quantities that update frequently and benefit from smooth digit transitions (source: pkg:src/components/MAnimatedNumber.vue:15-35; docs@b784151:src/pages/components/data-display/MAnimatedNumber.vue).
 - Currency, percentage, unit or compact-notation numbers formatted via `Intl.NumberFormat` in the app's locale (source: pkg:src/components/MAnimatedNumber.vue:22-31; pkg:src/__tests__/MAnimatedNumber.test.ts:68-81).
 - Elapsed or remaining durations in seconds formatted as `m:ss` or `h:mm:ss` (`type="duration"`), or live clock/date displays (`type="datetime"` or `Date` value) (source: pkg:src/components/MAnimatedNumber.vue:47-67; pkg:src/__tests__/MAnimatedNumber.test.ts:105-127).
 
@@ -73,7 +73,8 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 ## SSR / Nuxt
 
 - Renders the exact initial digit transforms on the server via initial inline styles (`translateY(-<digit>lh)`) and avoids DOM/browser APIs until mount (`window.matchMedia` is checked only when defined inside post-watch updates) (source: pkg:src/components/MAnimatedNumber.vue:139; pkg:src/components/MAnimatedNumber.vue:156-167; pkg:src/__tests__/ssr.test.ts:65-77).
-- Auto-imported in Nuxt as `<MAnimatedNumber>` (source: nuxt:dist/module.mjs:52-56).
+- Auto-imported in Nuxt as `<MAnimatedNumber>` (source: nuxt:dist/module.mjs:56-60).
+- `format` is passed to `Intl.NumberFormat` / `Intl.DateTimeFormat` with the active locale during render. In `datetime` mode (and any clock-like value) the text depends on the host time zone, so a server in another zone mismatches the browser; the Node ICU data must also match the locale you ask for (source: pkg:src/components/MAnimatedNumber.vue:63-81).
 
 ## Examples
 
@@ -192,5 +193,5 @@ const totalLines = 42
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MAnimatedNumber.vue and https://m3ui.dev/components/data-display/manimatednumber
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MAnimatedNumber.vue and https://m3ui.dev/components/data-display/manimatednumber
 - Used by example apps: maxflow, recipes (https://m3ui.dev/examples).

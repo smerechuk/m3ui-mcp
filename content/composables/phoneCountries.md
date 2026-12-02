@@ -14,20 +14,20 @@ sources:
   - "pkg:src/__tests__/MPhoneInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/inputs/MPhoneInput.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/inputs/MPhoneInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 ---
 
 ## Summary
 
-`phoneCountries()` returns every country the phone helpers know as `PhoneCountry` objects: `iso2` code, calling code (`dial`, no `+`) and the national `masks`. It is the data under `MPhoneInput`'s country selector, for pickers and tables of your own (source: pkg:src/composables/phoneNumber.ts:10-17; pkg:src/composables/phoneNumber.ts:33-36; pkg:src/components/MPhoneInput.vue:225-228).
+`phoneCountries()` returns every country the phone helpers know as `PhoneCountry` objects: `iso2` code, calling code (`dial`, no `+`) and the national `masks`. It is the data under `MPhoneInput`'s country selector, for pickers and tables of your own (source: pkg:src/composables/phoneNumber.ts:10-17; pkg:src/composables/phoneNumber.ts:33-36; pkg:src/components/MPhoneInput.vue:226-229).
 
 ## Usage
 
-- Use it to build a custom country select, to restrict countries to a short list, or to map a calling code to countries. For the common case use `MPhoneInput` with its `countries` and `preferred` props (source: pkg:src/components/MPhoneInput.vue:224-228).
-- **Names are not in the data.** Get them from `Intl.DisplayNames` in the language of your app, as `MPhoneInput` does; fall back to the ISO code when `Intl.DisplayNames` is unavailable (source: pkg:src/data/phone-countries.ts:1-6; pkg:src/components/MPhoneInput.vue:206-218).
-- Combine with `flagEmoji(iso2)` for a flag next to each name (source: pkg:src/components/MPhoneInput.vue:389).
+- Use it to build a custom country select, to restrict countries to a short list, or to map a calling code to countries. For the common case use `MPhoneInput` with its `countries` and `preferred` props (source: pkg:src/components/MPhoneInput.vue:225-229).
+- **Names are not in the data.** Get them from `Intl.DisplayNames` in the language of your app, as `MPhoneInput` does; fall back to the ISO code when `Intl.DisplayNames` is unavailable (source: pkg:src/data/phone-countries.ts:1-6; pkg:src/components/MPhoneInput.vue:207-219).
+- Combine with `flagEmoji(iso2)` for a flag next to each name (source: pkg:src/components/MPhoneInput.vue:390).
 
 ## Returns
 
@@ -43,14 +43,14 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous; the table is built when the module loads. Safe on the server and the client, so a country list rendered on the server matches the client. Names from `Intl` depend on the runtime's ICU data: compare the two before relying on identical text (inferred from source: pkg:src/components/MPhoneInput.vue:206-218). Not auto-imported in Nuxt (source: pkg:src/index.ts:200; nuxt:dist/module.mjs:60-64).
+Pure and synchronous; the table is built when the module loads. Safe on the server and the client, so a country list rendered on the server matches the client. Names from `Intl` depend on the runtime's ICU data: compare the two before relying on identical text (inferred from source: pkg:src/components/MPhoneInput.vue:207-219). Not auto-imported in Nuxt (source: pkg:src/index.ts:202; nuxt:dist/module.mjs:65-69).
 
 ## Behavior
 
 - Where several countries share a calling code (`+1`, `+7`, `+44`, `+61`), the first listed is the one a pasted number lands on in `parsePhone` (source: pkg:src/data/phone-countries.ts:1-6; pkg:src/composables/phoneNumber.ts:64).
 - At 1.6.0 the table lists about 240 countries and territories, a bit over 50 of them with masks (counted by running the data; may change in new versions) (inferred from source: pkg:src/data/phone-countries.ts:10-62).
 - Poland has the single mask `### ### ###` (source: pkg:src/data/phone-countries.ts:23).
-- `MPhoneInput` sorts its list by localized name and pins `preferred` countries first (source: pkg:src/components/MPhoneInput.vue:225-230; pkg:src/__tests__/MPhoneInput.test.ts:76-82).
+- `MPhoneInput` sorts its list by localized name and pins `preferred` countries first (source: pkg:src/components/MPhoneInput.vue:226-231; pkg:src/__tests__/MPhoneInput.test.ts:76-82).
 
 ## Examples
 
@@ -123,8 +123,8 @@ Prefer `MPhoneInput` with `countries` set to the markets the company serves. The
 - The order is not alphabetical, and not stable between library versions; sort by a localized name for display (inferred from source: pkg:src/composables/phoneNumber.ts:34-36).
 - Mutating the returned objects (for example `masks`) changes what the parsing helpers use (inferred from source: pkg:src/composables/phoneNumber.ts:25-31).
 - The `iso2` values are upper case; compare with `toUpperCase()` input (source: pkg:src/composables/phoneNumber.ts:38-40).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:60-64).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@9a05736:CHANGELOG.md:67).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@5999b7c:CHANGELOG.md:205).

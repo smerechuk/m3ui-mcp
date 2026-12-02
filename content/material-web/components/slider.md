@@ -24,10 +24,10 @@ sources:
   - "material-web@875a8b6:labs/gb/components/slider/slider-element.ts:110-149"
   - "material-web@875a8b6:labs/gb/components/slider/slider.ts:13-16"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MSlider.vue:183-188"
-  - "pkg:src/components/MSlider.vue:320-342"
-  - "pkg:src/components/MSlider.vue:566-573"
-  - "pkg:src/components/MSlider.vue:739-748"
+  - "pkg:src/components/MSlider.vue:184-189"
+  - "pkg:src/components/MSlider.vue:323-345"
+  - "pkg:src/components/MSlider.vue:576-583"
+  - "pkg:src/components/MSlider.vue:749-758"
   - "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-slider-*.scss"
   - "pkg:src/components/MSlider.vue"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
@@ -70,15 +70,15 @@ material-web@875a8b6:labs/gb/components/slider/slider.ts:13-16).
 (`standard | range | centered`), `orientation`, `size` (`xs…xl`, default `xs`), `stops`, `showValue`, `showTooltip`,
 `label`, `icon`, `thumbIcon`, `color`, `fillColor`, `thumbColor`, `disabled` (source: pkg:dist/api.json). It is a
 custom `role="slider"` element with `aria-valuenow/min/max` (range: `role="group"` with two slider thumbs named by the
-locale `sliderRangeStart`/`sliderRangeEnd`) (source: pkg:src/components/MSlider.vue:566-573,739-746).
+locale `sliderRangeStart`/`sliderRangeEnd`) (source: pkg:src/components/MSlider.vue:576-583,739-746).
 
 ## Differences
 
 | Topic | Material Web | M3UI |
 |---|---|---|
 | Implementation | native range input(s) | custom element with ARIA slider role |
-| Keyboard | native: arrows, Page Up/Down, Home/End | Arrows ±`step`, Home/End (pkg:src/components/MSlider.vue:320-342); no Page Up/Down (inferred from source) |
-| Size tokens | latest: track 16/24/40/56/96, handle 44/44/44/68/108 | track 16/28/54/72/96, thumb 44/40/62/78/98 (pkg:src/components/MSlider.vue:183-188): only xs and xl tracks match MW latest |
+| Keyboard | native: arrows, Page Up/Down, Home/End | Arrows ±`step`, Home/End (pkg:src/components/MSlider.vue:323-345); no Page Up/Down (inferred from source) |
+| Size tokens | latest: track 16/24/40/56/96, handle 44/44/44/68/108 | track 16/28/54/72/96, thumb 44/40/62/78/98 (pkg:src/components/MSlider.vue:184-189): only xs and xl tracks match MW latest |
 | Range naming | `aria-label-start/-end`, `aria-valuetext-*` | locale strings for the two thumbs; no value-text props (api.json) |
 | Value label | `labeled` + `value-label` | `showTooltip` (while dragging), `showValue` (beside the label) |
 | Forms | `name` / `name-start` / `name-end` | v-model only |

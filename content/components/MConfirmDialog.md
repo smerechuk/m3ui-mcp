@@ -17,10 +17,10 @@ sources:
   - "pkg:src/components/MDialog.vue"
   - "pkg:src/__tests__/MConfirmDialog.test.ts"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/feedback/MConfirmDialog.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/feedback/MConfirmDialog.vue"
   - "https://m3.material.io/components/dialogs/overview"
-verified: { by: "c13-feedback", at: "2026-11-26", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -67,7 +67,8 @@ A ready "are you sure?" dialog on top of `MDialog`: title, one message string, a
 
 ## SSR / Nuxt
 
-- Same as `MDialog`: Teleport to `body`, safe with the dialog open on the server (source: pkg:src/components/MDialog.vue:112-117; lib@9a05736:CHANGELOG.md:410).
+- Same as `MDialog`: the root is `<Teleport to="body">`, and the library guards its client-only measuring so an open dialog does not throw on the server (source: pkg:src/components/MDialog.vue:112-117; pkg:src/components/MDialog.vue:142; lib@5999b7c:CHANGELOG.md:548).
+- In Nuxt, "does not throw" is not "hydrates cleanly": Nuxt supports SSR only for teleports whose target is its own teleport element (the Nuxt `<Teleport>` docs say so), and the library's teleport target is `body`, which the Nuxt module does not map (it has no teleport handling). A dialog that is already open at first render (`modelValue` true on load, for example from a query parameter) therefore has no server HTML and the client reports a Teleport hydration mismatch. Open it after mount (set the flag in `onMounted`, or in a click handler) or wrap it in `<ClientOnly>` (source: pkg:src/components/MDialog.vue:142-147; https://nuxt.com/docs/4.x/api/components/teleports).
 - Auto-imported as `<MConfirmDialog>`.
 
 ## Examples
@@ -211,5 +212,5 @@ const emit = defineEmits<{ release: [] }>()
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/feedback/MConfirmDialog.vue; site: https://m3ui.dev/components/feedback/mconfirmdialog.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/feedback/MConfirmDialog.vue; site: https://m3ui.dev/components/feedback/mconfirmdialog.
 - Example apps that use it: `photo`, `travel` (https://m3ui.dev/examples).

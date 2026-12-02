@@ -12,12 +12,12 @@ keywords: [subtitle, secondary text, muted text, caption, body text, description
 sources:
   - "pkg:src/components/MSubtitle.vue:1-38"
   - "pkg:src/components/MText.vue:49-51"
-  - "pkg:src/styles/theme.css:149-153"
+  - "pkg:src/styles/theme.css:183-189"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:1293"
-  - "docs@51b7fdc:src/pages/components/layout/MSubtitle.vue"
-verified: { by: "B3", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:1431"
+  - "docs@b784151:src/pages/components/layout/MSubtitle.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -40,9 +40,9 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 - Renders `MText` forwarding `variant`, `color`, `align` and `truncate` with the `default` slot (source: pkg:src/components/MSubtitle.vue:34-37).
 - `size`:
-  - `large` (default) → `MText.variant="body-large"` (`<p>`, 16px) (source: pkg:src/components/MSubtitle.vue:22-29; pkg:src/components/MText.vue:49; pkg:src/styles/theme.css:149).
-  - `medium` → `MText.variant="body-medium"` (`<p>`, 14px) (source: pkg:src/components/MSubtitle.vue:27; pkg:src/components/MText.vue:50; pkg:src/styles/theme.css:151).
-  - `small` → `MText.variant="body-small"` (`<p>`, 12px) (source: pkg:src/components/MSubtitle.vue:28; pkg:src/components/MText.vue:51; pkg:src/styles/theme.css:153).
+  - `large` (default) → `MText.variant="body-large"` (`<p>`, 16px) (source: pkg:src/components/MSubtitle.vue:22-29; pkg:src/components/MText.vue:49; pkg:src/styles/theme.css:183).
+  - `medium` → `MText.variant="body-medium"` (`<p>`, 14px) (source: pkg:src/components/MSubtitle.vue:27; pkg:src/components/MText.vue:50; pkg:src/styles/theme.css:186).
+  - `small` → `MText.variant="body-small"` (`<p>`, 12px) (source: pkg:src/components/MSubtitle.vue:28; pkg:src/components/MText.vue:51; pkg:src/styles/theme.css:189).
 - `color`: defaults to `'on-surface-variant'`, also accepts `'on-surface'`, `'primary'`, `'secondary'`, `'tertiary'`, `'error'`, `'inherit'` (source: pkg:src/components/MSubtitle.vue:16; pkg:src/components/MSubtitle.vue:22).
 - `align`: `'left'`, `'center'`, `'right'`; `truncate`: `boolean` (source: pkg:src/components/MSubtitle.vue:18-20).
 
@@ -134,8 +134,10 @@ const props = defineProps<{
 ## Pitfalls
 
 - `MSubtitle` always renders a block `<p>` element (via `MText`'s `body-*` default) and does not declare `tag`, `lines` or `weight` in its props: use `MText` directly when you need an inline `<span>` or multi-line clamping (source: pkg:src/components/MSubtitle.vue:12-36; pkg:src/components/MText.vue:49-51; pkg:dist/api.json).
+- `align="right"` produces `text-end` (logical), not `text-right`: in a right-to-left page it aligns left (source: pkg:src/components/MText.vue:91-95).
+- `MSubtitle` declares no `tag`, `lines` or `weight` props, but its only root is `MText`, so undeclared attributes fall through to `MText` and reach its props at runtime (a `tag`, `lines` or `weight` attribute written on the subtitle). They are not in `api.json`, so with `strictTemplates` the type checker may reject them; if so, use `MText` directly (inferred from source: pkg:src/components/MSubtitle.vue:34-37; pkg:src/components/MText.vue:16-37).
 - `align` has no default in `MSubtitle`, so `MText`'s `align="left"` fallback applies, which emits no CSS alignment class and does not override an ancestor's `text-center` or `text-right` (source: pkg:src/components/MSubtitle.vue:22; pkg:src/components/MText.vue:91-95).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MSubtitle.vue and https://m3ui.dev/components/layout/msubtitle
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MSubtitle.vue and https://m3ui.dev/components/layout/msubtitle

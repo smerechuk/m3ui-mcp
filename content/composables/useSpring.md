@@ -14,17 +14,17 @@ sources:
   - "pkg:src/__tests__/motion.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useSpring.vue"
-  - "docs@51b7fdc:src/pages/MotionPage.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useSpring.vue"
+  - "docs@b784151:src/pages/MotionPage.vue"
   - "https://m3.material.io/styles/motion/overview/how-it-works"
   - "https://m3ui.dev/composables/usespring.md"
-verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-Springs a list of numbers toward a target: `useSpring(target, apply, spec?)` reads `target()` reactively and, whenever it changes, steps the values with spring physics and calls `apply(values)` once per animation frame, so you can write widths, radii, offsets or a counter to the DOM. It is the loop the library's own components use for shape and size changes, made public in 1.0.0 (source: pkg:src/composables/_useSpring.ts:1-6; pkg:src/composables/_useSpring.ts:21-77; lib@9a05736:CHANGELOG.md:507).
+Springs a list of numbers toward a target: `useSpring(target, apply, spec?)` reads `target()` reactively and, whenever it changes, steps the values with spring physics and calls `apply(values)` once per animation frame, so you can write widths, radii, offsets or a counter to the DOM. It is the loop the library's own components use for shape and size changes, made public in 1.0.0 (source: pkg:src/composables/_useSpring.ts:1-6; pkg:src/composables/_useSpring.ts:21-77; lib@5999b7c:CHANGELOG.md:645).
 
 ## Usage
 
@@ -44,7 +44,7 @@ Springs a list of numbers toward a target: `useSpring(target, apply, spec?)` rea
 - A change starts the loop only when the joined values differ: it watches `target().join(',')`. Once running, the loop reads `target()` each frame, so a new target is followed without restarting and keeps the current velocity (source: pkg:src/composables/_useSpring.ts:31-34; pkg:src/composables/_useSpring.ts:73).
 - If `target()` returns a different number of values, the spring jumps to the new array with zero velocity instead of animating (source: pkg:src/composables/_useSpring.ts:34-38).
 - Nothing runs on the server: no `requestAnimationFrame`, `onMounted` does not fire; `apply` is only called in the browser. Apply the first value in the template (or CSS) for the server markup if it matters, because the DOM write happens after mount (inferred from source: pkg:src/composables/_useSpring.ts:73-75).
-- Nuxt: auto-imported as `useM3Spring`. `motionSprings` is not auto-imported (only `use*` names are): import it from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:62).
+- Nuxt: auto-imported as `useM3Spring`. `motionSprings` is not auto-imported (only `use*` names are): import it from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:67).
 
 ## Behavior
 
@@ -214,7 +214,9 @@ Where the count changes often and must be exact for reading (a scan counter), a 
 - Reduced motion is your responsibility (see Behavior).
 - Must be called during `setup`; it cannot be created lazily in an event handler without an instance (inferred from source: pkg:src/composables/_useSpring.ts:73-75).
 - Avoid driving layout properties (width, height) of many elements per frame; prefer `transform`.
+- `target()` runs once during `setup` (to seed the values), so on the server too: it must only read refs and props, never `el.offsetWidth` or `window` (source: pkg:src/composables/_useSpring.ts:26).
+- The watcher is not immediate: the first `apply` happens in `onMounted` with the initial values, never during SSR, so server markup shows whatever the template or CSS says (source: pkg:src/composables/_useSpring.ts:73-74).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useSpring.vue ; site: https://m3ui.dev/composables/usespring. The motion overview page is `src/pages/MotionPage.vue` (source: docs@51b7fdc:src/pages/MotionPage.vue). Made public in 1.0.0 (source: lib@9a05736:CHANGELOG.md:507).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useSpring.vue ; site: https://m3ui.dev/composables/usespring. The motion overview page is `src/pages/MotionPage.vue` (source: docs@b784151:src/pages/MotionPage.vue). Made public in 1.0.0 (source: lib@5999b7c:CHANGELOG.md:645).

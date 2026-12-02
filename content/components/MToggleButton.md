@@ -18,22 +18,22 @@ sources:
   - "pkg:src/components/MToggleButton.vue:109-172"
   - "pkg:src/components/MToggleButton.vue:175-193"
   - "pkg:src/__tests__/MToggleButton.test.ts:5-26"
-  - "pkg:src/directives/vRipple.ts:36-65"
+  - "pkg:src/directives/vRipple.ts:41-78"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:770"
+  - "lib@5999b7c:CHANGELOG.md:908"
   - "material-web@875a8b6:docs/components/button.md:65-260"
   - "https://m3.material.io/components/buttons/overview"
   - "https://m3.material.io/components/buttons/guidelines"
-  - "docs@51b7fdc:src/pages/components/buttons/MToggleButton.vue"
+  - "docs@b784151:src/pages/components/buttons/MToggleButton.vue"
 verified:
-  by: "B4"
-  at: "2026-11-26"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
 ## Summary
 
-`MToggleButton` is M3 Expressive's standalone toggle button: one labelled button that is either checked or not, with colors per state and a shape that morphs between a pill and a rounder-square form on a spring (source: pkg:src/components/MToggleButton.vue:14-34; lib@9a05736:CHANGELOG.md:770).
+`MToggleButton` is M3 Expressive's standalone toggle button: one labelled button that is either checked or not, with colors per state and a shape that morphs between a pill and a rounder-square form on a spring (source: pkg:src/components/MToggleButton.vue:14-34; lib@5999b7c:CHANGELOG.md:908).
 
 ## Usage
 
@@ -55,7 +55,7 @@ verified:
 - Root `<button>` with an optional leading `MIcon` and the default slot as label; no `loading`, `color`, `shape` or `iconFilled` props (source: pkg:src/components/MToggleButton.vue:14-34; pkg:src/components/MToggleButton.vue:176-192).
 - `variant` (default `filled`) uses `MButton`'s naming but not its colors. Unchecked, then checked: filled `surface-container` then `primary`; tonal `secondary-container` then `secondary`; elevated `surface-container-low` then `primary` (both with elevation 1); outlined has an `outline-variant` border, then a solid `inverse-surface` fill with no border. There is no `text` variant (source: pkg:src/components/MToggleButton.vue:72-99).
 - `size`: the same five tiers as `MButton` (xs 32px to xl 136px, default `sm` at 40px), with the same heights, icon sizes and gaps (source: pkg:src/components/MToggleButton.vue:53-62).
-- Shape: resting pill, checked rounder-square (radius 12px at xs and sm, 16px at md, 28px at lg and xl), pressed smaller still (8, 6, 12, 16 and 16px by tier) (source: pkg:src/components/MToggleButton.vue:53-59).
+- Shape: resting pill, checked rounder-square (radius 12px at xs and sm, 16px at md, 28px at lg and xl), pressed smaller still (8, 8, 12, 16 and 16px for xs, sm, md, lg and xl) (source: pkg:src/components/MToggleButton.vue:53-59).
 
 ## Behavior
 
@@ -64,7 +64,7 @@ verified:
 - `aria-pressed` mirrors `checked` (source: pkg:src/components/MToggleButton.vue:180; pkg:src/__tests__/MToggleButton.test.ts:6-9).
 - Pressed state starts on `pointerdown` and ends on `pointerup`, `pointerleave` or `pointercancel` (source: pkg:src/components/MToggleButton.vue:112-116; pkg:src/components/MToggleButton.vue:184-187).
 - The radius runs on its own animation-frame spring (stiffness 1400, damping ratio 0.9, the Standard FastSpatial scheme) toward the pill, checked or pressed radius, and is written to the element's inline `border-radius` (source: pkg:src/components/MToggleButton.vue:130-172).
-- Press ripple via `v-ripple`; `rippleColor` overrides its color (source: pkg:src/components/MToggleButton.vue:183; pkg:src/directives/vRipple.ts:36-65).
+- Press ripple via `v-ripple`; `rippleColor` overrides its color (source: pkg:src/components/MToggleButton.vue:183; pkg:src/directives/vRipple.ts:41-78).
 
 ## Styling
 
@@ -72,6 +72,7 @@ verified:
 - Shape is controlled by the spring through inline `border-radius`; a `rounded-*` class you add is overridden once the component is mounted (inferred from source: pkg:src/components/MToggleButton.vue:142-144; pkg:src/components/MToggleButton.vue:171).
 - Disabled: content at 38% on-surface, container at 10% (outlined unchecked dims its border instead) (source: pkg:src/components/MToggleButton.vue:104-107).
 - `class` falls through to the root, so layout classes such as `w-full` work (inferred from source: pkg:src/components/MToggleButton.vue:176-192).
+- Layout contract: same as `MButton`: `inline-flex ... whitespace-nowrap overflow-hidden`, fixed tier height (`h-8` to `h-[136px]`) and horizontal padding (`px-3` to `px-16`), content-wide, no `shrink-0`/`min-w-0`/`truncate`. A long label is not wrapped and is clipped at the pill edge in a narrow flex cell; the button has no default width. `class` and `@click` fall through to the root `<button>` because the only declared emit is `update:checked`, so a parent `@click` also fires (source: pkg:src/components/MToggleButton.vue:36; pkg:src/components/MToggleButton.vue:62-70; pkg:src/components/MToggleButton.vue:176-192).
 
 ## Accessibility
 
@@ -184,5 +185,5 @@ const onlyUnpicked = defineModel<boolean>('onlyUnpicked', { default: false })
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MToggleButton.vue and https://m3ui.dev/components/buttons/mtogglebutton
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/buttons/MToggleButton.vue and https://m3ui.dev/components/buttons/mtogglebutton
 - Used by the example apps feed and photo: https://m3ui.dev/examples

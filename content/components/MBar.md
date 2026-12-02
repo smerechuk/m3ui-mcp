@@ -11,9 +11,9 @@ related: [MWindow, MTopAppBar, MAppBar, MToolbar, MIconButton]
 keywords: [title bar, electron, frameless window, window controls, minimize maximize close, drag region, desktop app, app region, pasek tytułu, okno aplikacji, przyciski okna, aplikacja desktopowa, przeciąganie okna, ramka okna]
 sources:
   - "pkg:src/components/MBar.vue"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/overlays/MBar.vue"
-verified: { by: "B4", at: "2026-11-26", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/overlays/MBar.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -57,7 +57,7 @@ A draggable title bar for frameless Electron windows (`frame: false`). It only d
 
 ## Accessibility
 
-- The control buttons have `aria-label` "Minimize", "Maximize" or "Restore", and "Close". The strings are fixed English text, not taken from `M3Locale` (searched the file for locale usage; the keys `windowMinimize`, `windowMaximize` and `windowRestore` belong to `MWindow`) (inferred from source: pkg:src/components/MBar.vue:127-153; lib@9a05736:CHANGELOG.md:631).
+- The control buttons have `aria-label` "Minimize", "Maximize" or "Restore", and "Close". The strings are fixed English text, not taken from `M3Locale` (searched the file for locale usage; the keys `windowMinimize`, `windowMaximize` and `windowRestore` belong to `MWindow`) (inferred from source: pkg:src/components/MBar.vue:127-153; lib@5999b7c:CHANGELOG.md:769).
 - Control buttons are 46 by 36 px by default, a pointer-oriented size, not a touch target (source: pkg:src/components/MBar.vue:159-165).
 - Do not put the bar's `title` in the only accessible name of the window: set `document.title` in the app (inferred from source: pkg:src/components/MBar.vue:88-154).
 
@@ -169,6 +169,9 @@ const maximized = ref(false)
 ## Pitfalls
 
 - Clicking the buttons does nothing to the OS window until you handle the events; `maximized` does not change by itself (source: pkg:src/components/MBar.vue:3-4; pkg:src/components/MBar.vue:35).
+- The `dblclick` handler on the root does not check the event target. A double-click on the minimize, maximize or any slotted button also emits `maximize` (on top of two `click` events), so a fast double-click on `minimize` emits `minimize` twice and then `maximize`. Set `:double-click-maximize="false"` and handle the title area's double-click yourself if that matters, or make your handlers idempotent (source: pkg:src/components/MBar.vue:76-78; pkg:src/components/MBar.vue:86; pkg:src/components/MBar.vue:126-153).
+- The title area is `flex ... truncate`: `overflow: hidden` and `white-space: nowrap` apply, but `text-overflow: ellipsis` does not render on a flex container's text, so a long title is cut off at the edge without an ellipsis (inferred from source: pkg:src/components/MBar.vue:104-109; pkg:src/components/MBar.vue:111-116).
+- The root has a fixed inline `height` (the `height` prop, 36px), so an `h-*` class on `<MBar>` loses to it; the root is also `w-full shrink-0` and sets `user-select: none` (`select-none`) for everything inside, including slotted text fields unless they re-enable selection (source: pkg:src/components/MBar.vue:82-86).
 - Content placed in the default or trailing slot is `no-drag`, but anything you add outside those slots is not; extra markup inside the title slot is draggable and may swallow clicks (inferred from source: pkg:src/components/MBar.vue:104-125).
 - With `titleAlign="center"` the title layer is `pointer-events-none`; interactive content there will not receive clicks, use the default slot instead (source: pkg:src/components/MBar.vue:113).
 - The props `controls`, `minimizable`, `maximizable` and `closable` are deliberately `undefined` by default: pass `:controls="false"` to hide the group, an omitted value falls back to the platform rule (source: pkg:src/components/MBar.vue:46-53).
@@ -176,5 +179,5 @@ const maximized = ref(false)
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/overlays/MBar.vue; site: https://m3ui.dev/components/overlays/mbar.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/overlays/MBar.vue; site: https://m3ui.dev/components/overlays/mbar.
 - No example app uses it (checked `src/examples`).
