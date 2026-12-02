@@ -22,13 +22,13 @@ sources:
   - "pkg:src/__tests__/MMap.test.ts:246-292"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:343"
-  - "lib@9a05736:CHANGELOG.md:450"
-  - "docs@51b7fdc:src/pages/components/map/MMapGeoJson.vue"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:481"
+  - "lib@5999b7c:CHANGELOG.md:588"
+  - "docs@b784151:src/pages/components/map/MMapGeoJson.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -80,7 +80,7 @@ verified:
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapGeoJson` calls `useMap()`, which throws outside `<MMap>`, while inside `<MMap>` it never executes during SSR because `<MMap>` waits for client `map` readiness before mounting its default slot (source: pkg:src/components/MMapGeoJson.vue:45; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapGeoJson>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:52-57).
+- Nuxt auto-imports `<MMapGeoJson>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -246,10 +246,13 @@ const geojsonUrl = '/api/warehouse-zones.geojson'
 
 ## Pitfalls
 
+- **`click` fires once per layer under the pointer**: it is registered with `map.on('click', layerId, ...)` for every layer, so with the default fill + line layers a click on a polygon edge can emit twice (one event per layer; `e.features` holds only that layer's features). Debounce, or pass one `layers` entry to receive a single event (inferred from MapLibre's layer-scoped listeners) (source: pkg:src/components/MMapGeoJson.vue:72; pkg:src/components/MMapGeoJson.vue:90-96).
+- **A `source` in your `layers` is overwritten**: every entry is spread and then forced to `source: <sourceId>` and gets the id `<sourceId>-<index>` when it has none; the type excludes `background` layers (source: pkg:src/components/MMapGeoJson.vue:19; pkg:src/components/MMapGeoJson.vue:65-67).
+- **No SSR concern, but it is client-only**: the template is empty and `MMap` mounts it only after `load`, so server HTML has nothing; any element you want in SSR markup must live outside `<MMap>` (source: pkg:src/components/MMapGeoJson.vue:135-136; pkg:src/components/MMap.vue:396).
 - **Replace `data` instead of mutating in place**: the watcher tracks `() => props.data` by reference (not deep), so mutating `features.push(...)` without assigning a new GeoJSON object will not call `setData()` (source: pkg:src/components/MMapGeoJson.vue:5; pkg:src/components/MMapGeoJson.vue:115).
 - **`id` and `sourceOptions` are mount-only**: changing `id` or `sourceOptions` after mount does not recreate the MapLibre source (source: pkg:src/components/MMapGeoJson.vue:44; pkg:src/components/MMapGeoJson.vue:102-105).
 - **Working with `MMapFilter` or `MMapIdentify`**: `MMapGeoJson` registers sources directly on MapLibre rather than into `MMap`'s `adapter` model; `MMapIdentify` and `MMapLayers` only inspect layers listed in `model`, whereas `MMapGeoJson` handles its own `click` event and `MMapFilter` can filter its layer IDs directly (inferred from source: pkg:src/components/MMapGeoJson.vue:72-96; pkg:src/components/MMapIdentify.vue:49; pkg:src/composables/useMapFilter.ts:18-26).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/map/MMapGeoJson.vue and https://m3ui.dev/components/map/mmapgeojson
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/map/MMapGeoJson.vue and https://m3ui.dev/components/map/mmapgeojson

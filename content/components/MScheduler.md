@@ -14,18 +14,18 @@ sources:
   - "pkg:src/__tests__/MScheduler.test.ts:14-122"
   - "pkg:src/composables/useLocale.ts:17-19"
   - "pkg:src/composables/useLocale.ts:100-102"
-  - "pkg:src/composables/useLocale.ts:636-638"
-  - "pkg:src/composables/useLocale.ts:701-703"
+  - "pkg:src/composables/useLocale.ts:662-664"
+  - "pkg:src/composables/useLocale.ts:727-729"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:52-56"
-  - "lib@9a05736:CHANGELOG.md:592-604"
-  - "lib@9a05736:CHANGELOG.md:755"
-  - "docs@51b7fdc:src/pages/components/advanced/MScheduler.vue"
+  - "nuxt:dist/module.mjs:56-60"
+  - "lib@5999b7c:CHANGELOG.md:730-742"
+  - "lib@5999b7c:CHANGELOG.md:893"
+  - "docs@b784151:src/pages/components/advanced/MScheduler.vue"
 verified:
-  by: "B5"
-  at: "2026-11-28"
-  method: "source-read"
+  by: "R2"
+  at: "2026-12-02"
+  method: source-read
 ---
 
 ## Summary
@@ -66,7 +66,8 @@ verified:
 ## Styling
 
 - Event `color` maps to M3 container tokens with a 3px colored left border: `primary` (default), `secondary`, `tertiary`, `error`, and `success` (source: pkg:src/components/MScheduler.vue:278-284; pkg:src/components/MScheduler.vue:356-357; pkg:src/components/MScheduler.vue:394-395).
-- Week view enforces `minmax(5.5rem, 1fr)` per day column inside an `overflow-auto` wrapper so narrow viewports scroll horizontally rather than collapsing columns (source: pkg:src/components/MScheduler.vue:178-180; pkg:src/components/MScheduler.vue:319-320; lib@9a05736:CHANGELOG.md:599).
+- Week view enforces `minmax(5.5rem, 1fr)` per day column inside an `overflow-auto` wrapper so narrow viewports scroll horizontally rather than collapsing columns (source: pkg:src/components/MScheduler.vue:178-180; pkg:src/components/MScheduler.vue:319-320; lib@5999b7c:CHANGELOG.md:737).
+- **Height contract**: root is `flex flex-col overflow-hidden rounded-lg border` and the grid sits in a `min-h-0 flex-1 overflow-auto` wrapper with the day-header row `sticky top-0`. With no height on the component the grid is `(endHour - startHour) * hourHeight` px tall (default 15 h x 56 px = 840 px) and never scrolls; give the root a fixed or constrained height (`class="h-[600px]"`, or `flex-1` in a flex column) to get internal scrolling with the sticky day headers. The inner `min-w-fit` block makes week view scroll horizontally once the 4rem time gutter plus 7 x 5.5rem columns do not fit (source: pkg:src/components/MScheduler.vue:178-181; pkg:src/components/MScheduler.vue:317-322).
 
 ## Accessibility
 
@@ -78,7 +79,7 @@ verified:
 
 - Renders on SSR without a DOM (`ssr.test.ts`); the live clock interval only runs inside the client mount hook (source: pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/components/MScheduler.vue:146).
 - When `date` is omitted, initial state uses `new Date()`, so pass an explicit `date` (`YYYY-MM-DD`) and `:now-indicator="false"` when strict SSR/client determinism across time zones is needed (inferred from source: pkg:src/components/MScheduler.vue:118; pkg:src/components/MScheduler.vue:144-148).
-- Auto-imported in Nuxt as `<MScheduler>` (source: nuxt:dist/module.mjs:52-56).
+- Auto-imported in Nuxt as `<MScheduler>` (source: nuxt:dist/module.mjs:56-60).
 
 ## Examples
 
@@ -178,8 +179,10 @@ const events = [
 - Date-only strings (`2026-11-27`) are parsed as local midnight, while timed strings without an offset (`2026-11-27T09:30`) also parse as local time; for `allDay: true` events `end` is **inclusive**, whereas for timed events `end` is **exclusive** (source: pkg:src/components/MScheduler.vue:23-28; pkg:src/components/MScheduler.vue:97-99; pkg:src/components/MScheduler.vue:201-203).
 - Timed events outside `[startHour, endHour]` are filtered out completely, while events that start earlier and overlap `[startHour, endHour]` are clipped at `startHour` (source: pkg:src/components/MScheduler.vue:235; pkg:src/components/MScheduler.vue:244-245; pkg:src/__tests__/MScheduler.test.ts:54-57).
 - `slotClick` emits whole integer `hour` values (`Math.floor`), ignoring minutes within the hour cell (source: pkg:src/components/MScheduler.vue:272-275).
+- **Hydration with `date` omitted**: `currentDate` and the `now` ref (also used for the today highlight and now indicator) are created from `new Date()` during setup, so a server and browser in different time zones can render different weeks or today columns; pass `date` explicitly and `:now-indicator="false"` when that matters (the interval itself starts only in `onMounted`) (source: pkg:src/components/MScheduler.vue:117-118; pkg:src/components/MScheduler.vue:144-148).
+- **Minimum sizes**: a timed event is treated as at least 15 minutes long and its block is at least 20 px high, so zero-length or very short events still show; events that cross midnight, or `allDay` events, are moved to the all-day row instead of the time grid (source: pkg:src/components/MScheduler.vue:183-189; pkg:src/components/MScheduler.vue:233; pkg:src/components/MScheduler.vue:246).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/advanced/MScheduler.vue and https://m3ui.dev/components/advanced/mscheduler
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MScheduler.vue and https://m3ui.dev/components/advanced/mscheduler
 - Used by example app: `travel` (https://m3ui.dev/examples).

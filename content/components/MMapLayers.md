@@ -23,14 +23,14 @@ sources:
   - "pkg:src/__tests__/MMapLayers.test.ts:192-228"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:333"
-  - "lib@9a05736:CHANGELOG.md:451"
-  - "docs@51b7fdc:src/pages/components/map/MMapLayers.vue"
-  - "docs@51b7fdc:src/examples/registry.ts:126"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:471"
+  - "lib@5999b7c:CHANGELOG.md:589"
+  - "docs@b784151:src/pages/components/map/MMapLayers.vue"
+  - "docs@b784151:src/examples/registry.ts:126"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -81,7 +81,7 @@ verified:
 ## SSR / Nuxt
 
 - Safe when nested inside `<MMap>` (deferred by `<slot v-if="map" />` until client mount) or when mounted externally with `:map="mapRef"`, where `useMapLayers(() => props.map)` receives a proxy context with an empty `model` and renders the `mapNoLayers` empty state on the server until the client map loads (source: pkg:src/components/MMapLayers.vue:33; pkg:src/composables/useMap.ts:58-80; pkg:src/components/MMap.vue:396).
-- Nuxt auto-imports `<MMapLayers>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:52-57).
+- Nuxt auto-imports `<MMapLayers>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -211,10 +211,13 @@ const drawerOpen = ref(true)
 ## Pitfalls
 
 - **Requires an `adapter` on `MMap`**: without an adapter prop (e.g. `genericAdapter` or `orvianAdapter()`), `model` is `undefined` and `MMapLayers` always displays the "No layers" empty state (source: pkg:src/components/MMap.vue:122-125; pkg:src/components/MMapLayers.vue:38-43; pkg:src/components/MMapLayers.vue:102-107).
+- **No size or scrolling of its own**: the root is `div.flex.flex-col.gap-3` with no width or height limit (`class` falls through to it), so a long list grows the container; put it in a panel with `overflow-y-auto` and a max height (`MWindow`, `MSideSheet`, or an `MMapControl` panel with `class="max-h-96 w-80"`) (source: pkg:src/components/MMapLayers.vue:63-65).
+- **Groups with no listed layers, or with no title match, vanish; collapsed groups are not keyboard-operable**: only groups with at least one matching listed layer render, and expanding or collapsing is a `@click` on a `div` (only the visibility button is focusable). Layer rows behave the same, so keyboard users cannot open the opacity slider of a collapsed layer (source: pkg:src/components/MMapLayers.vue:38-42; pkg:src/components/MMapLayers.vue:68-69).
+- **Outside `MMap` it first shows the "No layers" state**: with `:map`, the list is empty until the map has loaded and its adapter model exists, so the server and the first client render show the empty state and then switch (no hydration mismatch, but a visible flash) (source: pkg:src/components/MMapLayers.vue:33; pkg:src/components/MMapLayers.vue:102-107).
 - **Group badge counts all listed layers in the group**: while searching, `visibleCount(group.all) / group.all.length` reflects the entire group, not just the filtered rows matching the search query (source: pkg:src/components/MMapLayers.vue:40; pkg:src/components/MMapLayers.vue:82-84).
 - **Placed outside `<MMap>`, `:map` is required**: omitting `map` when `MMapLayers` is rendered outside `<MMap>` leaves `model` permanently `undefined` (source: pkg:src/components/MMapLayers.vue:27; pkg:src/components/MMapLayers.vue:33; pkg:src/composables/useMap.ts:58-80).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/map/MMapLayers.vue and https://m3ui.dev/components/map/mmaplayers
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/map/MMapLayers.vue and https://m3ui.dev/components/map/mmaplayers
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MHotkeys.vue:1-129"
   - "pkg:src/__tests__/MHotkeys.test.ts:12-57"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:583"
-  - "docs@51b7fdc:src/pages/components/utility/MHotkeys.vue"
-verified: { by: "B5", at: "2026-11-28", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:721"
+  - "docs@b784151:src/pages/components/utility/MHotkeys.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -184,9 +184,13 @@ const bindings = [
 - Single-key combos with `Shift` implicitly pressed (such as `?` on a US layout where `e.key === '?'` and `e.shiftKey === true`) fail exact modifier matching unless `shift+?` is used or `e.shiftKey` is false, because the matcher compares `e.shiftKey === wanted.shift` (source: pkg:src/components/MHotkeys.vue:62-66).
 - `MHotkeys` does not integrate with the library's modal Escape stack (`_useEscapeStack`): an `escape` binding on `MHotkeys` listens directly on `document` and may fire alongside or before a modal's own handler depending on listener registration order (inferred from source: pkg:src/components/MHotkeys.vue:86).
 - `showOverlay` uses `b.keys` as the `v-for` `:key`, so avoid duplicate `keys` strings in `bindings`; in addition, only the first matching non-disabled binding fires (source: pkg:src/components/MHotkeys.vue:73-83; pkg:src/components/MHotkeys.vue:110).
+- Key names are compared with `e.key.toLowerCase()` after splitting on `+` and trimming: write `escape`, `enter`, `arrowup`, `/`, not `esc` or `up`. The Space key (`e.key === ' '`) and the `+` key itself cannot be expressed, because the part is trimmed to an empty string or split away (source: pkg:src/components/MHotkeys.vue:47-49; pkg:src/components/MHotkeys.vue:59-66).
+- On macOS `alt+<letter>` produces another character in `e.key` (`alt+s` gives `ß`), so Alt combos with letters never match there; prefer `mod` or `shift` combos for letters (inferred from source: pkg:src/components/MHotkeys.vue:66).
+- The editable guard covers only `INPUT`, `TEXTAREA` and `contenteditable`: a bare-key binding still fires while a `<select>` or a button has focus, and during IME composition (source: pkg:src/components/MHotkeys.vue:70-77).
+- The overlay prints the key part as written after symbol replacement (`s` stays lower-case, `arrowup` becomes `↑`); `formatKey` replaces substrings, not whole words, so a part that merely contains `mod`, `alt` or `shift` is rewritten too (source: pkg:src/components/MHotkeys.vue:30-45).
 - In `showOverlay` mode, the list renders inline, not as a floating modal overlay — wrap it in `MDialog` or `MCard` when a popup cheatsheet is wanted (inferred from source: pkg:src/components/MHotkeys.vue:101-128).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/utility/MHotkeys.vue; site: https://m3ui.dev/components/utility/mhotkeys.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MHotkeys.vue; site: https://m3ui.dev/components/utility/mhotkeys.
 - Used by example apps: `photo` (https://m3ui.dev/examples).

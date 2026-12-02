@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/MBeforeAfter.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:101"
-  - "docs@51b7fdc:src/pages/components/data-display/MBeforeAfter.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:239"
+  - "docs@b784151:src/pages/components/data-display/MBeforeAfter.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MBeforeAfter` stacks two images (or arbitrary `#before` / `#after` slot content) and clips the "before" layer at a draggable split percentage (`0`–`100`), supporting horizontal or vertical orientation, optional mouse-hover tracking, and keyboard slider controls (source: pkg:src/components/MBeforeAfter.vue:2-15; lib@9a05736:CHANGELOG.md:101).
+`MBeforeAfter` stacks two images (or arbitrary `#before` / `#after` slot content) and clips the "before" layer at a draggable split percentage (`0`–`100`), supporting horizontal or vertical orientation, optional mouse-hover tracking, and keyboard slider controls (source: pkg:src/components/MBeforeAfter.vue:2-15; lib@5999b7c:CHANGELOG.md:239).
 
 ## Usage
 
@@ -62,7 +62,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## Accessibility
 
-- **ARIA slider**: the handle element exposes `role="slider"`, `aria-label` from `locale.compareSlider` (`"Comparison position"`), `aria-orientation` (`horizontal` | `vertical`), `aria-valuemin="0"`, `aria-valuemax="100"`, `aria-valuenow` (rounded integer), `aria-disabled` when disabled, and `tabindex="0"` when enabled (source: pkg:src/components/MBeforeAfter.vue:199-208; pkg:src/composables/useLocale.ts:1067).
+- **ARIA slider**: the handle element exposes `role="slider"`, `aria-label` from `locale.compareSlider` (`"Comparison position"`), `aria-orientation` (`horizontal` | `vertical`), `aria-valuemin="0"`, `aria-valuemax="100"`, `aria-valuenow` (rounded integer), `aria-disabled` when disabled, and `tabindex="0"` when enabled (source: pkg:src/components/MBeforeAfter.vue:199-208; pkg:src/composables/useLocale.ts:1093).
 - **Focus ring**: `.m3-before-after__handle:focus-visible > *` draws a 3px `var(--color-secondary)` outline with `2px` offset around the grip (source: pkg:src/components/MBeforeAfter.vue:233-236).
 - **Image alt text**: provide `beforeAlt` and `afterAlt` for informative images; otherwise they fall back to the label strings (source: pkg:src/components/MBeforeAfter.vue:165; pkg:src/components/MBeforeAfter.vue:172).
 
@@ -162,9 +162,11 @@ const split = ref(45)
 
 - **Collapsed box with custom slots and no `aspectRatio`**: when using `#before` and `#after` slots (or unloaded images) without `aspectRatio` or a CSS height class, the container has `0` height unless `#after` has intrinsic height (source: pkg:src/components/MBeforeAfter.vue:7-8; pkg:src/components/MBeforeAfter.vue:163).
 - **`hideHandle` hides keyboard focus ring visually**: setting `hideHandle` removes the default grip child inside `.m3-before-after__handle`, leaving no element for `:focus-visible > *` to outline unless you render your own `#handle` slot (inferred from source: pkg:src/components/MBeforeAfter.vue:213-221; pkg:src/components/MBeforeAfter.vue:233-236).
+- **`orientation="vertical"` traps vertical page scroll**: the root uses `touch-pan-x` when vertical (and `touch-pan-y` when horizontal), so a touch that starts on a vertical comparison cannot scroll the page up or down, only drag the split. On a phone keep a vertical comparison short or leave margin around it so users can start scrolling elsewhere (source: pkg:src/components/MBeforeAfter.vue:152).
+- **Pointer-down is cancelled on the whole root**: `pointerdown` calls `preventDefault()` and the root is `select-none`, so text or links placed inside the `#before` / `#after` slots cannot be selected or clicked normally while the component is enabled; only the handle takes keyboard focus. Use `disabled` to hand pointer behaviour back (source: pkg:src/components/MBeforeAfter.vue:95-104; pkg:src/components/MBeforeAfter.vue:150).
 - **`hover` does not emit `change`**: hovering with the mouse updates `v-model` (`update:modelValue`), whereas `change` is emitted only when a drag ends or a key is pressed (source: pkg:src/components/MBeforeAfter.vue:106-117; pkg:src/components/MBeforeAfter.vue:136).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MBeforeAfter.vue and https://m3ui.dev/components/data-display/mbeforeafter
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MBeforeAfter.vue and https://m3ui.dev/components/data-display/mbeforeafter
 - Used by example apps: none listed in the docs examples.

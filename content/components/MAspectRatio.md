@@ -12,8 +12,8 @@ keywords: [aspect ratio, media, image, video, container, crop, proportion, propo
 sources:
   - "pkg:src/components/MAspectRatio.vue"
   - "pkg:dist/api.json"
-  - "docs@51b7fdc:src/pages/components/layout/MAspectRatio.vue"
-verified: { by: "B3", at: "2026-11-27", method: "source-read" }
+  - "docs@b784151:src/pages/components/layout/MAspectRatio.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -24,7 +24,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Media previews (product photos, pallet damage snapshots, video streams, camera feeds) that must hold consistent card dimensions before or during image load (source: pkg:src/components/MAspectRatio.vue:3; docs@51b7fdc:src/pages/components/layout/MAspectRatio.vue:20-39).
+- Media previews (product photos, pallet damage snapshots, video streams, camera feeds) that must hold consistent card dimensions before or during image load (source: pkg:src/components/MAspectRatio.vue:3; docs@b784151:src/pages/components/layout/MAspectRatio.vue:20-39).
 - Combining a fixed ratio box with `MAbsolute` corner badges or overlays without needing a separate `MRelative` wrapper (since `MAspectRatio` already sets `relative overflow-hidden`) (source: pkg:src/components/MAspectRatio.vue:23).
 
 ### When not to use
@@ -45,8 +45,8 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 ## Styling
 
-- `MAspectRatio` does not constrain or scale its child element: give slotted `<img>` or `<video>` elements `class="h-full w-full object-cover"` (or `object-contain`) so they fill the box without stretching or overflowing (source: docs@51b7fdc:src/pages/components/layout/MAspectRatio.vue:25).
-- Add corner rounding (`class="rounded-xl"`) directly on `MAspectRatio`; `overflow-hidden` clips slotted media to the corners (source: pkg:src/components/MAspectRatio.vue:23; docs@51b7fdc:src/pages/components/layout/MAspectRatio.vue:32).
+- `MAspectRatio` does not constrain or scale its child element: give slotted `<img>` or `<video>` elements `class="h-full w-full object-cover"` (or `object-contain`) so they fill the box without stretching or overflowing (source: docs@b784151:src/pages/components/layout/MAspectRatio.vue:25).
+- Add corner rounding (`class="rounded-xl"`) directly on `MAspectRatio`; `overflow-hidden` clips slotted media to the corners (source: pkg:src/components/MAspectRatio.vue:23; docs@b784151:src/pages/components/layout/MAspectRatio.vue:32).
 
 ## Accessibility
 
@@ -137,11 +137,13 @@ const props = defineProps<{
 
 ## Pitfalls
 
-- Putting an `<img>` inside `MAspectRatio` without `class="h-full w-full object-cover"` (or `object-contain`) renders the image at its intrinsic size and clips or leaves blank gaps (source: pkg:src/components/MAspectRatio.vue:23; docs@51b7fdc:src/pages/components/layout/MAspectRatio.vue:25).
+- Putting an `<img>` inside `MAspectRatio` without `class="h-full w-full object-cover"` (or `object-contain`) renders the image at its intrinsic size and clips or leaves blank gaps (source: pkg:src/components/MAspectRatio.vue:23; docs@b784151:src/pages/components/layout/MAspectRatio.vue:25).
 - `MAspectRatio` sets `overflow-hidden`, so tooltips or badges extending outside its bounds will be clipped unless placed outside `MAspectRatio` (source: pkg:src/components/MAspectRatio.vue:23).
+- `ratio` is passed unchanged to CSS `aspect-ratio`, so a value that is not valid CSS (`"16:9"` instead of `"16/9"`) is dropped by the browser and the box collapses to its content height. The ratio is also ignored when a class gives the box both a width and a height (source: pkg:src/components/MAspectRatio.vue:17-19; pkg:src/components/MAspectRatio.vue:23).
+- Because of `overflow-hidden`, content taller than the ratio box cannot grow it (a plain `aspect-ratio` box would grow to fit its content); it is clipped (source: pkg:src/components/MAspectRatio.vue:23).
 - Inside a flex container where width is unconstrained, give `MAspectRatio` an explicit width (such as `class="w-48"` or `class="w-full"`) so CSS `aspect-ratio` can compute height from width.
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MAspectRatio.vue; site: https://m3ui.dev/components/layout/maspectratio.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MAspectRatio.vue; site: https://m3ui.dev/components/layout/maspectratio.
 - Used by example apps: `flick` (https://m3ui.dev/examples).

@@ -13,17 +13,17 @@ sources:
   - "pkg:src/components/MDrawCanvas.vue:622-682"
   - "pkg:src/draw.ts:1-25"
   - "pkg:src/__tests__/MDrawCanvas.test.ts"
-  - "nuxt:dist/module.mjs:58-65"
-  - "nuxt:README.md:91"
-  - "lib@9a05736:CHANGELOG.md:273"
-  - "docs@51b7fdc:src/pages/composables/useDrawing.vue"
+  - "nuxt:dist/module.mjs:63-70"
+  - "nuxt:README.md:92"
+  - "lib@5999b7c:CHANGELOG.md:411"
+  - "docs@b784151:src/pages/composables/useDrawing.vue"
   - "https://m3ui.dev/composables/usedrawing.md"
-verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-Returns the state and actions of the enclosing `MDrawCanvas` (tool, color, size, items, selection, layers, pages, zoom, undo/redo, export) so a toolbar or panel of your own, placed inside the canvas, can drive it. `MDrawToolbar` and `MDrawLayers` are built the same way (source: pkg:src/composables/useDrawing.ts:48-53; pkg:src/components/MDrawCanvas.vue:654-679; docs@51b7fdc:src/pages/composables/useDrawing.vue).
+Returns the state and actions of the enclosing `MDrawCanvas` (tool, color, size, items, selection, layers, pages, zoom, undo/redo, export) so a toolbar or panel of your own, placed inside the canvas, can drive it. `MDrawToolbar` and `MDrawLayers` are built the same way (source: pkg:src/composables/useDrawing.ts:48-53; pkg:src/components/MDrawCanvas.vue:654-679; docs@b784151:src/pages/composables/useDrawing.vue).
 
 ## Usage
 
@@ -34,7 +34,7 @@ Returns the state and actions of the enclosing `MDrawCanvas` (tool, color, size,
 
 ## Returns
 
-The object is a plain (non-reactive) container of refs and functions (`DrawContext`); in a template read refs with `.value` (source: pkg:src/composables/useDrawing.ts:17-44; docs@51b7fdc:src/pages/composables/useDrawing.vue).
+The object is a plain (non-reactive) container of refs and functions (`DrawContext`); in a template read refs with `.value` (source: pkg:src/composables/useDrawing.ts:17-44; docs@b784151:src/pages/composables/useDrawing.vue).
 
 | Field | Meaning |
 |---|---|
@@ -53,7 +53,7 @@ Type names: `DrawContext`, `DrawTool`, `DrawExportOptions`, all exported from `@
 - Throws `Error('useDrawing() must be called inside <MDrawCanvas>')` when there is no canvas above the caller, so a stray call fails at setup, not silently (source: pkg:src/composables/useDrawing.ts:50-52).
 - No own cleanup: the state belongs to the canvas and goes away with it.
 - SSR: the composable only injects, so it is safe wherever `MDrawCanvas` renders; the canvas measures its size in `onMounted` and `fitView()` does nothing until it has a size, so call view actions after mount (inferred from source: pkg:src/components/MDrawCanvas.vue:636-649; pkg:src/components/MDrawCanvas.vue:192-194). `exportPng` needs a browser (see `svgToPng`).
-- Nuxt: auto-imported as `useM3Drawing` (module option `composables`, default on, prefix `M3`). The `draw` entry point has no optional peer dependency, so nothing else is needed (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:58-65; nuxt:README.md:91).
+- Nuxt: auto-imported as `useM3Drawing` (module option `composables`, default on, prefix `M3`). The `draw` entry point has no optional peer dependency, so nothing else is needed (source: nuxt:dist/module.mjs:7-18; nuxt:dist/module.mjs:63-70; nuxt:README.md:92).
 
 ## Behavior
 
@@ -238,8 +238,12 @@ async function finish() {
 - `DrawContext` is not reactive as a whole: destructuring refs is fine, but in templates remember `.value` (`draw.tool.value`).
 - `items` is read-only (computed). Change the drawing through the canvas' `v-model` (or `clear()`, `undo()`).
 - `exportPng` returns a `Blob` and needs a browser; check `svgToPng` for what can fail.
+- `exportSvg()` without `mode="pages"` crops to the bounds of the items plus 16 units of padding, and an empty drawing gives a 1 x 1 SVG; `exportPng()` renders that SVG through an `<img>` and a canvas, so web fonts of the page are not available to text items (they use the computed `font-family` string of the canvas root, with the browser's fallback inside the image) (inferred from source: pkg:src/composables/drawGeometry.ts:381-405; pkg:src/components/MDrawCanvas.vue:622-634).
+- The canvas root is `div.m3-draw-canvas` with `select-none` and `touch-action: none` and no size of its own: it takes its size from the parent, and with zero width or height `fitView()` silently does nothing (source: pkg:src/components/MDrawCanvas.vue:192-194; pkg:src/components/MDrawCanvas.vue:684-691).
+- With `history` set to `false` the context's `canUndo` and `canRedo` stay `false` and `undo()` does nothing (source: pkg:src/components/MDrawCanvas.vue:137-143; pkg:src/components/MDrawCanvas.vue:671-672).
+- `clear()` removes only items that are editable: items on a hidden or locked layer stay, so a "clear all" button can leave a drawing that is not empty (source: pkg:src/components/MDrawCanvas.vue:131-132; pkg:src/components/MDrawCanvas.vue:160-163).
 - `DRAW_KEY` is not exported from the public entry point; do not inject it yourself (source: pkg:src/draw.ts:4-5).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useDrawing.vue ; site: https://m3ui.dev/composables/usedrawing. Added in 1.3.0 with the drawing family (source: lib@9a05736:CHANGELOG.md:273). Full app using the canvas: `sketchbook` example (https://m3ui.dev/examples/sketchbook).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useDrawing.vue ; site: https://m3ui.dev/composables/usedrawing. Added in 1.3.0 with the drawing family (source: lib@5999b7c:CHANGELOG.md:411). Full app using the canvas: `sketchbook` example (https://m3ui.dev/examples/sketchbook).

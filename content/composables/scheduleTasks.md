@@ -14,9 +14,9 @@ sources:
   - "pkg:src/components/MGantt.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:269"
-  - "docs@51b7fdc:src/pages/components/gantt/MGantt.vue"
-  - "docs@51b7fdc:src/examples/roadmap/useProject.ts"
+  - "lib@5999b7c:CHANGELOG.md:407"
+  - "docs@b784151:src/pages/components/gantt/MGantt.vue"
+  - "docs@b784151:src/examples/roadmap/useProject.ts"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---
@@ -36,7 +36,7 @@ Pure function that moves tasks so that every dependency holds, keeping each task
 
 - No Vue, DOM or timers: safe on the server and outside components (source: pkg:src/composables/ganttSchedule.ts:1-4).
 - Dates are read and written in local time (`YYYY-MM-DD` as local midnight), so the result depends on the runtime's time zone for datetimes (source: pkg:src/composables/_ganttTime.ts:17-31; pkg:src/composables/_ganttTime.ts:35-42).
-- Not auto-imported in Nuxt (the module only imports `use*` names); import it from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:61-64).
+- Not auto-imported in Nuxt (the module only imports `use*` names); import it from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:66-69).
 
 ## Behavior
 
@@ -191,5 +191,5 @@ const planned = computed(() => scheduleTasks(props.tasks, { calendar: calendar.v
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Functions list and the auto scheduling demo).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Functions list and the auto scheduling demo).
 - Example apps that use it: `roadmap` (https://m3ui.dev/examples/roadmap).

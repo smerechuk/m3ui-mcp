@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/ganttSchedule.test.ts"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:269"
-  - "docs@51b7fdc:src/pages/components/gantt/MGantt.vue"
+  - "lib@5999b7c:CHANGELOG.md:407"
+  - "docs@b784151:src/pages/components/gantt/MGantt.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---
@@ -32,7 +32,7 @@ Returns the date `n` working days after `date` (before it when `n` is negative) 
 ## Lifecycle and SSR
 
 - Synchronous and free of Vue, safe on the server (source: pkg:src/composables/ganttSchedule.ts:1-4).
-- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:61-64).
+- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:66-69).
 
 ## Behavior
 
@@ -145,5 +145,5 @@ const eta = computed(() => addWorkingDays(props.packedOn, props.transitDays, { h
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Functions list).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Functions list).
 - Example apps that use it: `roadmap` (https://m3ui.dev/examples/roadmap).

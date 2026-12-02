@@ -18,14 +18,14 @@ sources:
   - "pkg:src/__tests__/MMapTools.test.ts:198-234"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:455"
-  - "docs@51b7fdc:src/pages/components/map/MMapSearch.vue"
-  - "docs@51b7fdc:src/examples/orvian/OrvianExample.vue:79"
-  - "docs@51b7fdc:src/examples/registry.ts:126"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:593"
+  - "docs@b784151:src/pages/components/map/MMapSearch.vue"
+  - "docs@b784151:src/examples/orvian/OrvianExample.vue:79"
+  - "docs@b784151:src/examples/registry.ts:126"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -47,10 +47,10 @@ verified:
 
 ## Anatomy and variants
 
-- Corner container: `<MMapControl :position="position" :group="false">` wrapping an `<MCard variant="elevated" class="w-80 max-w-[calc(100vw-5rem)] overflow-hidden">` (default `position: 'top-left'`) (source: pkg:src/components/MMapSearch.vue:29; pkg:src/components/MMapSearch.vue:39; pkg:src/components/MMapSearch.vue:124-125).
-- Search bar form (`role="search"`): leading `search` `MIcon`, `<input type="search" enterkeyhint="search">` with localized `placeholder ?? t.mapSearchPlaces` (`"Search places"`), and trailing `MSpinner` (while `loading`) or clear `MIconButton` (`t.clearSearch`) when `query` is non-empty (source: pkg:src/components/MMapSearch.vue:126-140; pkg:src/composables/useLocale.ts:255).
-- Results dropdown: appears beneath a `border-outline-variant` divider when `open && searched && !loading`, rendering a scrollable `MList` (`max-h-72 overflow-y-auto`) of clickable `MListItem` rows with Material Symbols icons chosen from the result's `type` (for example `city` gives `location_city`, `road` gives `road`, `park` gives `park`, `restaurant` gives `restaurant`; any other or missing type gives `location_on`), or a `search_off` empty state (`t.noResults`) (source: pkg:src/components/MMapSearch.vue:112-119; pkg:src/components/MMapSearch.vue:141-154).
-- Result pin (`marker`, default `true`): renders an `<MMapMarker :lng-lat="picked.lngLat" />` once a result is selected until cleared (source: pkg:src/components/MMapSearch.vue:34-35; pkg:src/components/MMapSearch.vue:154).
+- Corner container: `<MMapControl :position="position" :group="false">` wrapping an `<MCard variant="elevated" class="w-80 max-w-[calc(100vw-5rem)] overflow-hidden">` (default `position: 'top-left'`) (source: pkg:src/components/MMapSearch.vue:29; pkg:src/components/MMapSearch.vue:39; pkg:src/components/MMapSearch.vue:116-117).
+- Search bar form (`role="search"`): leading `search` `MIcon`, `<input type="search" enterkeyhint="search">` with localized `placeholder ?? t.mapSearchPlaces` (`"Search places"`), and trailing `MSpinner` (while `loading`) or clear `MIconButton` (`t.clearSearch`) when `query` is non-empty (source: pkg:src/components/MMapSearch.vue:118-132; pkg:src/composables/useLocale.ts:255).
+- Results dropdown: appears beneath a `border-outline-variant` divider when `open && searched && !loading`, rendering a scrollable `MList` (`max-h-72 overflow-y-auto`) of clickable `MListItem` rows with Material Symbols icons chosen from the result's `type` (for example `city` gives `location_city`, `road` gives `road`, `park` gives `park`, `restaurant` gives `restaurant`; any other or missing type gives `location_on`), or a `search_off` empty state (`t.noResults`) (source: pkg:src/components/MMapSearch.vue:133-149).
+- Result pin (`marker`, default `true`): renders an `<MMapMarker :lng-lat="picked.lngLat" />` once a result is selected until cleared (source: pkg:src/components/MMapSearch.vue:34-35; pkg:src/components/MMapSearch.vue:152).
 
 ## Behavior
 
@@ -66,13 +66,13 @@ verified:
 
 ## Accessibility
 
-- Uses `<form role="search">`, an input of type search, `enterkeyhint="search"`, and explicit `aria-label` (`placeholder ?? t.mapSearchPlaces`) on the `<input>` (source: pkg:src/components/MMapSearch.vue:126-134).
-- Result rows use clickable `MListItem` buttons, and the clear button carries `t.clearSearch` as its `label` (source: pkg:src/components/MMapSearch.vue:139-151).
+- Uses `<form role="search">`, an input of type search, `enterkeyhint="search"`, and explicit `aria-label` (`placeholder ?? t.mapSearchPlaces`) on the `<input>` (source: pkg:src/components/MMapSearch.vue:118-129).
+- Result rows use clickable `MListItem` buttons, and the clear button carries `t.clearSearch` as its `label` (source: pkg:src/components/MMapSearch.vue:131-143).
 
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapSearch` calls `useMap()` without arguments, which throws outside `<MMap>`, while inside `<MMap>` it never mounts on the server because `<MMap>` gates its slot on a v-if over the map instance (source: pkg:src/components/MMapSearch.vue:45; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapSearch>` when `maplibre-gl` is installed; helper functions like `nominatimProvider()` are not `use*` composables so they must still be imported explicitly from `@m3ui-vue/m3ui-vue/map` when customized (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:52-65).
+- Nuxt auto-imports `<MMapSearch>` when `maplibre-gl` is installed; helper functions like `nominatimProvider()` are not `use*` composables so they must still be imported explicitly from `@m3ui-vue/m3ui-vue/map` when customized (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-69).
 
 ## Examples
 
@@ -183,9 +183,13 @@ const plProvider = nominatimProvider({ countryCodes: ['pl'], language: 'pl' })
 
 - **Do not enable `instant` with the default public Nominatim server**: OpenStreetMap's public Nominatim instance enforces a strict 1 request/second policy and prohibits search-as-you-type; keep `:instant="false"` (default) unless using your own geocoder (source: pkg:src/components/MMapSearch.vue:36-37; pkg:src/composables/mapSearch.ts:30-33).
 - **Provider errors are swallowed as empty results**: if `provider` rejects (for non-abort errors such as HTTP 429 or network failure), `MMapSearch` sets `results = []` and displays the "No results" empty state rather than surfacing an error message (source: pkg:src/components/MMapSearch.vue:65-75).
+- **`class`/`style` on `<MMapSearch>` do nothing visible**: there is no `inheritAttrs: false`, so attrs fall through to the root `div.hidden`, while the visible card lives in the `MMapControl` that MapLibre moves into the corner. The card is fixed at `w-80 max-w-[calc(100vw-5rem)]` and cannot be resized from outside (source: pkg:src/components/MMapSearch.vue:115-117).
+- **The results list does not close by itself**: there is no Escape or outside-press handler (the `MMapControl` outside-press logic only runs for a panel slot). The list closes on pick, on clear, and reopens on input focus only when a search has run and nothing is picked; typing without `instant` does not reopen it until Enter (source: pkg:src/components/MMapSearch.vue:78-94; pkg:src/components/MMapSearch.vue:128; pkg:src/components/MMapSearch.vue:133).
+- **Results are keyed by index and have no arrow-key navigation**: each row is a Tab stop; rows show only `r.label` (source: pkg:src/components/MMapSearch.vue:134-143).
+- **Client-only**: it mounts after the map's `load`, so nothing is rendered on the server (source: pkg:src/components/MMap.vue:396).
 - **Must sit inside `<MMap>`**: rendering `MMapSearch` outside `<MMap>` throws from `useMap()` (source: pkg:src/components/MMapSearch.vue:45; pkg:src/composables/useMap.ts:100).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/map/MMapSearch.vue and https://m3ui.dev/components/map/mmapsearch
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/map/MMapSearch.vue and https://m3ui.dev/components/map/mmapsearch
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

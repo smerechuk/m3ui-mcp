@@ -19,8 +19,8 @@ sources:
   - "material-web@875a8b6:labs/README.md:3-6"
   - "https://m3.material.io/components/navigation-rail"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MNavigationRail.vue:40-50"
-  - "pkg:src/components/MNavigationRail.vue:355-385"
+  - "pkg:src/components/MNavigationRail.vue:41-51"
+  - "pkg:src/components/MNavigationRail.vue:364-394"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -51,7 +51,7 @@ inspected lines; use a `<nav aria-label>` ancestor and links as items for page n
 - `MNavigationRail`: `v-model`, `items` (`NavRailItem[]`), `alignment` (`top` default | `bottom` | `center`), `expanded`
   (model), `modal`, `hideOnCollapse`; slot `fab`; events `update:modelValue`, `update:expanded` (source: pkg:dist/api.json).
 - Root `<nav>` (`w-20` = 80dp collapsed); items can be links (`to`) and take `badge` / `badgeDot` / `disabled`; the modal panel closes on scrim click,
-  Escape (through the Escape stack) or after picking an item (source: pkg:src/components/MNavigationRail.vue:46-47 and
+  Escape (through the Escape stack) or after picking an item (source: pkg:src/components/MNavigationRail.vue:47-48 and
   :358-359).
 
 ## Differences

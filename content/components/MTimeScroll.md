@@ -13,16 +13,16 @@ sources:
   - "pkg:src/components/MTimeScroll.vue:14-78"
   - "pkg:src/components/MTimeScroll.vue:80-161"
   - "pkg:src/components/MTimePickerModal.vue:431-433"
-  - "pkg:src/components/MScrollField.vue:12-32"
-  - "pkg:src/components/MScrollField.vue:257-260"
-  - "pkg:src/composables/useLocale.ts:672-674"
+  - "pkg:src/components/MScrollField.vue:12-35"
+  - "pkg:src/components/MScrollField.vue:260-263"
+  - "pkg:src/composables/useLocale.ts:698-700"
   - "pkg:src/__tests__/MTimeScroll.test.ts:6-44"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:430"
-  - "lib@9a05736:CHANGELOG.md:525-527"
-  - "docs@51b7fdc:src/pages/components/inputs/MTimeScroll.vue"
-verified: { by: "B1", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:568"
+  - "lib@5999b7c:CHANGELOG.md:663-665"
+  - "docs@b784151:src/pages/components/inputs/MTimeScroll.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -33,7 +33,7 @@ M3 Expressive's scrolling time picker (ported from Compose `TimeScroll`): two en
 
 ### When to use
 
-- Touch-friendly inline time selection inside a sheet, card, or custom dialog where dragging hour and minute wheels feels natural and live `HH:MM` updates are wanted (source: pkg:src/components/MTimeScroll.vue:3-6; lib@9a05736:CHANGELOG.md:525).
+- Touch-friendly inline time selection inside a sheet, card, or custom dialog where dragging hour and minute wheels feels natural and live `HH:MM` updates are wanted (source: pkg:src/components/MTimeScroll.vue:3-6; lib@5999b7c:CHANGELOG.md:663).
 - Inside `MTimePickerModal` automatically when `MTimePickerModal.mode="scroll"` is passed (source: pkg:src/components/MTimePickerModal.vue:431-433).
 
 ### When not to use
@@ -58,20 +58,23 @@ M3 Expressive's scrolling time picker (ported from Compose `TimeScroll`): two en
 
 ## Styling
 
-- Each `MScrollField` uses its built-in spring-animated typography and `surface-container-lowest` box (`w-[100px]`, `height: 120`) (source: pkg:src/components/MTimeScroll.vue:108-132; pkg:src/components/MScrollField.vue:75-90).
-- The active AM/PM button uses `bg-primary-container font-bold text-on-primary-container`; the inactive one uses `bg-surface-container-lowest text-on-surface-variant`, with 8%/12% hover/active state-layer overlays (source: pkg:src/components/MTimeScroll.vue:147-150).
+- Each `MScrollField` uses its built-in spring-animated typography and `surface-container-lowest` box (`w-[100px]`, `height: 120`) (source: pkg:src/components/MTimeScroll.vue:108-132; pkg:src/components/MScrollField.vue:78-93).
+- The active AM/PM button uses `bg-primary-container font-bold text-on-primary-container`; the inactive one uses `bg-surface-container-lowest text-on-surface-variant`, with 8%/10% hover/active state-layer overlays (12% active before 1.10.0) (source: pkg:src/components/MTimeScroll.vue:147-150).
 - `disabled` dims the separator and AM/PM buttons (`opacity-38`) and disables both wheels (source: pkg:src/components/MTimeScroll.vue:114-146).
 
 ## Accessibility
 
-- Hour and minute `MScrollField` wheels receive accessible labels `locale.timeHourSelection` and `locale.timeMinuteSelection` (`role="slider"` with `aria-valuetext` inside `MScrollField`) (source: pkg:src/components/MTimeScroll.vue:113; pkg:src/components/MTimeScroll.vue:128; pkg:src/composables/useLocale.ts:672-673).
-- The AM/PM toggle is a `role="radiogroup"` (`aria-label` from `locale.timePeriodToggle`) containing two `role="radio"` buttons with `aria-checked`, labeled via `Intl.DateTimeFormat(locale.lang, { hour: 'numeric', hour12: true })` (source: pkg:src/components/MTimeScroll.vue:81-92; pkg:src/components/MTimeScroll.vue:133-159; pkg:src/composables/useLocale.ts:674).
+- Hour and minute `MScrollField` wheels receive accessible labels `locale.timeHourSelection` and `locale.timeMinuteSelection` (`role="slider"` with `aria-valuetext` inside `MScrollField`) (source: pkg:src/components/MTimeScroll.vue:113; pkg:src/components/MTimeScroll.vue:128; pkg:src/composables/useLocale.ts:698-699).
+- The AM/PM toggle is a `role="radiogroup"` (`aria-label` from `locale.timePeriodToggle`) containing two `role="radio"` buttons with `aria-checked`, labeled via `Intl.DateTimeFormat(locale.lang, { hour: 'numeric', hour12: true })` (source: pkg:src/components/MTimeScroll.vue:81-92; pkg:src/components/MTimeScroll.vue:133-159; pkg:src/composables/useLocale.ts:700).
 - Root sets `aria-disabled` when `disabled` is true (source: pkg:src/components/MTimeScroll.vue:107).
+- Each wheel is a `role="slider"` that handles only ArrowUp and ArrowDown (one item per press, wrapping), the mouse wheel and drag; there is no Home/End/PageUp/PageDown or Left/Right handling. The wheel calls `preventDefault()` on `wheel` events and sets `touch-none`, so the page does not scroll while the pointer or a finger is on a wheel (source: pkg:src/components/MScrollField.vue:242-258; pkg:src/components/MScrollField.vue:282-290).
 
 ## SSR / Nuxt
 
 - Auto-imported as `<MTimeScroll>` in Nuxt and renders without error in Node SSR (source: pkg:src/__tests__/ssr.test.ts:65-77).
-- Because the inner `MScrollField` wheels position items with `style.transform` after mount and the AM/PM pill spring applies `borderRadius` on the client, wrap in `<ClientOnly>` in Nuxt if avoiding unpositioned first-paint frames matters (inferred from source: pkg:src/components/MTimeScroll.vue:99-103; pkg:src/components/MScrollField.vue:257-260).
+- **Hydration**: not a mismatch risk. Setup is deterministic (no `Date`, `Math.random` or browser globals; `Intl` only formats fixed dates for the AM/PM labels), and the wheel items get their `translateY` from `style.transform` set by JavaScript in `onMounted`, which is not part of the rendered vnode style, so server and client markup agree (source: pkg:src/components/MTimeScroll.vue:33-47; pkg:src/components/MTimeScroll.vue:81-92; pkg:src/components/MScrollField.vue:78-83; pkg:src/components/MScrollField.vue:260-263).
+- **First paint**: until mount the 7 item rows of each wheel (`absolute inset-x-0 top-0`, no transform yet) all sit on top of each other at the top edge, so the server-rendered HTML shows overlapped digits and an unrounded AM/PM pair for a moment (inferred from source: pkg:src/components/MScrollField.vue:59-66; pkg:src/components/MScrollField.vue:301-311).
+- Because the inner `MScrollField` wheels position items with `style.transform` after mount and the AM/PM pill spring applies `borderRadius` on the client, wrap in `<ClientOnly>` in Nuxt if avoiding unpositioned first-paint frames matters (inferred from source: pkg:src/components/MTimeScroll.vue:99-103; pkg:src/components/MScrollField.vue:260-263).
 
 ## Examples
 
@@ -160,4 +163,4 @@ const alarmTime = ref<string | null>('16:00')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MTimeScroll.vue; site: https://m3ui.dev/components/inputs/mtimescroll.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MTimeScroll.vue; site: https://m3ui.dev/components/inputs/mtimescroll.

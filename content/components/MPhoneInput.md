@@ -4,117 +4,145 @@ category: inputs
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.4.2"
-ssr: caveats
+ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MPhoneInput }
-related: [MTextField, MMaskField, MCreditCardInput, MSelect, formatPhone, isValidPhone, parsePhone]
+related: [MTextField, MMaskField, MCreditCardInput, MSelect, MForm, formatPhone, isValidPhone, parsePhone]
 keywords: [phone input, phone number, telephone, country code, calling code, e164, flag, country selector, international, pole telefonu, numer telefonu, telefon, kierunkowy, kraj, flaga, międzynarodowy, sms, kontakt]
 sources:
-  - "pkg:src/components/MPhoneInput.vue:1-81"
-  - "pkg:src/components/MPhoneInput.vue:84-192"
-  - "pkg:src/components/MPhoneInput.vue:194-334"
-  - "pkg:src/components/MPhoneInput.vue:337-475"
-  - "pkg:src/composables/phoneNumber.ts:1-135"
+  - "pkg:src/components/MPhoneInput.vue:1-127"
+  - "pkg:src/components/MPhoneInput.vue:157-226"
+  - "pkg:src/components/MPhoneInput.vue:241-360"
+  - "pkg:src/components/MPhoneInput.vue:373-515"
+  - "pkg:src/composables/phoneNumber.ts:1-137"
   - "pkg:src/data/phone-countries.ts:23"
   - "pkg:src/__tests__/MPhoneInput.test.ts:9-97"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:67"
-  - "docs@51b7fdc:src/pages/components/inputs/MPhoneInput.vue"
-verified: { by: "c01-inputs-fields", at: "2026-11-26", method: "test-read" }
+  - "lib@5999b7c:CHANGELOG.md:205"
+  - "docs@b784151:src/pages/components/inputs/MPhoneInput.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
 A phone number field with a country selector (flag, calling code, searchable list of countries named by `Intl`). The
 number is formatted with the country's mask while typed and bound as E.164 (`+48123456789`) or `null`, ready for an API
-or an SMS provider. A full international number typed or pasted switches the country.
+or an SMS provider. A full international number typed or pasted switches the country. It takes part in `MForm`
+validation like the other fields.
 
 ## Usage
 
 ### When to use
 
 - Collecting a contact phone number that must be stored in one canonical, international form (source: pkg:src/components/MPhoneInput.vue:2-8).
-- Any screen where the country can vary: the selector, the preferred countries (`preferred`) and the allowed countries
-  (`countries`) shape the list (source: pkg:src/components/MPhoneInput.vue:43-46).
+- Any screen where the country can vary: the selector, the pinned countries (`preferred`) and the allowed countries
+  (`countries`) shape the list (source: pkg:src/components/MPhoneInput.vue:44-51).
 
 ### When not to use
 
 - A national number in a fixed shape with no country: `MMaskField` with a custom pattern.
 - A display of a stored number: use the exported helpers `formatPhone`, `isValidPhone`, `parsePhone`, `phoneCountries`
-  and `flagEmoji` (source: lib@9a05736:CHANGELOG.md:67).
+  and `flagEmoji` (source: lib@5999b7c:CHANGELOG.md:205; pkg:src/composables/phoneNumber.ts:121-137).
 - Not libphonenumber: masks exist for the most used countries and the rest follow plain E.164 length rules, so it cannot
   tell mobile from landline or reject unassigned prefixes (source: pkg:src/composables/phoneNumber.ts:3-8).
 
 ## Anatomy and variants
 
-- A `filled` or `outlined` field made of a country button (flag emoji, `+` code, arrow), the number input and a floating
-  label, with `hint` or an error text below (source: pkg:src/components/MPhoneInput.vue:337-415).
-- The country list is a teleported menu surface (`surface-container`, elevation 2, at least 280px wide, up to 360px
-  high) with a search field, optional pinned countries followed by a separator, and every country with flag, name and
-  code (source: pkg:src/components/MPhoneInput.vue:247-257; pkg:src/components/MPhoneInput.vue:417-475).
-- `flags` false hides flag emoji; the `#flag` slot (receives `iso2`) replaces them with images, useful on Windows, which
-  has no flag emoji (source: pkg:src/components/MPhoneInput.vue:9-10; pkg:src/components/MPhoneInput.vue:63-64).
+- Root: `<div class="m3-phone-input flex flex-col gap-1">`. It has no `inheritAttrs: false`, so `class`, `style` and other
+  attributes fall through to this root, not to the `<input>` (source: pkg:src/components/MPhoneInput.vue:374).
+- Inside it, a `h-14` field row (`filled`: rounded top corners, bottom border; `outlined`: `mt-2` and a full border)
+  holds a floating `<label>` (`truncate`, always floated because the calling code is always visible), the country
+  button (`m3-phone-country`: flag, `+code`, arrow) and an `<input type="tel" class="min-w-0 flex-1">`. A `hint` or an
+  error `<p>` sits below (source: pkg:src/components/MPhoneInput.vue:375-451).
+- The label of the outlined variant is cut out of the border with a `--field-bg` background (`fieldBg` overrides the
+  auto-detected colour) and limited to `max-w-[calc(100%-1.5rem)]` (source: pkg:src/components/MPhoneInput.vue:397-405).
+- The country list is a menu surface (`surface-container`, elevation 2, `rounded-xs`, up to `min(360px, 100vh-16px)`
+  high, at least 280px wide, `fixed z-500`) teleported to `body`, with a search field, optional pinned countries followed
+  by a separator, and every country with flag, truncated name and code (source: pkg:src/components/MPhoneInput.vue:281-291;
+  pkg:src/components/MPhoneInput.vue:454-514).
+- `flags` false hides the flag emoji. The `#flag` slot (receives `iso2`) replaces them and is rendered both on the button
+  and in every list row, so use a small inline element; useful on Windows, which has no flag emoji
+  (source: pkg:src/components/MPhoneInput.vue:9-10; pkg:src/components/MPhoneInput.vue:424-426; pkg:src/components/MPhoneInput.vue:502-504).
 - Poland uses the mask `### ### ###` (9 digits) (source: pkg:src/data/phone-countries.ts:23).
 
 ## Behavior
 
 - **Value**: `update:modelValue` carries E.164 (`+` calling code and the national digits) or `null` when empty
-  (source: pkg:src/components/MPhoneInput.vue:100; pkg:src/composables/phoneNumber.ts:117-119; pkg:src/__tests__/MPhoneInput.test.ts:38-44).
-- **Typing**: input is reduced to digits, a leading trunk zero is dropped (except for Italy and a few others), the total
-  is capped at 15 digits including the calling code, and the text is reformatted with the caret kept after the same digit
-  (source: pkg:src/components/MPhoneInput.vue:136-175; pkg:src/composables/phoneNumber.ts:42-50).
+  (source: pkg:src/components/MPhoneInput.vue:114; pkg:src/composables/phoneNumber.ts:116-119; pkg:src/__tests__/MPhoneInput.test.ts:38-44).
+- **Typing**: input is reduced to digits, a leading trunk zero is dropped (except for Italy, the Vatican and San Marino),
+  the total is capped at 15 digits including the calling code, and the text is reformatted with the caret kept after the
+  same digit (source: pkg:src/components/MPhoneInput.vue:149-188; pkg:src/composables/phoneNumber.ts:42-50).
 - **International input**: text starting with `+` or `00` is parsed and the country changes to the one that owns the
-  calling code; for shared codes (+1) the current country wins if it has that code (source: pkg:src/components/MPhoneInput.vue:147-157;
-  pkg:src/composables/phoneNumber.ts:52-56; pkg:src/__tests__/MPhoneInput.test.ts:52-57).
+  calling code; for shared codes (+1) the current country wins if it has that code. Unparseable text empties the
+  number (source: pkg:src/components/MPhoneInput.vue:157-171; pkg:src/composables/phoneNumber.ts:52-68; pkg:src/__tests__/MPhoneInput.test.ts:52-57).
 - **Backspace after a separator** deletes the digit before it instead of a separator the mask would restore
-  (source: pkg:src/components/MPhoneInput.vue:177-188; pkg:src/__tests__/MPhoneInput.test.ts:59-67).
-- **Country**: `v-model:country` is the ISO code. When `country` is not set, the field starts on the country of the
-  number, else `defaultCountry`, else the region of the app locale, else US, and it emits `update:country` during setup
-  with that choice (source: pkg:src/components/MPhoneInput.vue:85-101; pkg:src/components/MPhoneInput.vue:114-115).
-- **Changing the country** keeps the typed digits and emits the new E.164 (source: pkg:src/components/MPhoneInput.vue:117-123).
-- **Validation**: a number is valid when its digit count fits one of its country's masks (and it starts with the mask's
+  (source: pkg:src/components/MPhoneInput.vue:190-201; pkg:src/__tests__/MPhoneInput.test.ts:59-67).
+- **Initial country**, in order: `country`, the country of the bound number, `defaultCountry`, the region of the app
+  locale (the `locale` prop, else the locale given to `createM3UI`, default `en`, which resolves to US), else US.
+  `navigator.language` is read only when that locale has no usable region. The browser language is therefore NOT used by
+  default: with the default `en` locale every visitor starts on US unless you pass `country`/`defaultCountry`. When
+  `country` is not set the field emits `update:country` during setup with the chosen country (source: pkg:src/components/MPhoneInput.vue:99-111;
+  pkg:src/components/MPhoneInput.vue:128-129; pkg:src/composables/useLocale.ts:938-939).
+- **Changing the country** keeps the typed digits (re-normalised for the new country) and emits the new E.164. A `country`
+  prop change is followed through `watch` (source: pkg:src/components/MPhoneInput.vue:117; pkg:src/components/MPhoneInput.vue:131-137).
+- **External model changes** re-parse the number and may switch the country and emit `update:country`
+  (source: pkg:src/components/MPhoneInput.vue:118-126).
+- **Validity**: a number is valid when its digit count fits one of its country's masks (and starts with the mask's
   leading digits, if any); a country without masks needs at least 4 national digits, and the calling code plus the
-  digits at most 15 (the file comment says "4 to 14", which is only true for one-digit calling codes)
-  (source: pkg:src/composables/phoneNumber.ts:3-8; pkg:src/composables/phoneNumber.ts:110-114). `update:valid` fires whenever validity
-  changes, including once at setup (source: pkg:src/components/MPhoneInput.vue:113).
-- **Error display**: with `validate` (default true) an "Incomplete phone number" error (locale key `phoneInvalid`) shows
-  after the input is left, only when there are digits and they are not valid; `errorLabel` overrides the text and
-  `error` forces the error state (source: pkg:src/components/MPhoneInput.vue:190-192; pkg:src/__tests__/MPhoneInput.test.ts:69-74).
-- **Country list**: opens from the button; the search box is focused and matches the translated name (accent-insensitive),
-  the ISO code or the calling code; ArrowUp / ArrowDown move, Enter chooses, Tab or Escape closes
-  (source: pkg:src/components/MPhoneInput.vue:221-240; pkg:src/components/MPhoneInput.vue:259-302).
-- **External model changes** re-parse the number and may switch the country (source: pkg:src/components/MPhoneInput.vue:104-112).
-- **Exposed**: `focus()` and `valid` (source: pkg:src/components/MPhoneInput.vue:330-334).
-- Country names come from `Intl.DisplayNames` in the `locale` prop or the app locale (source: pkg:src/components/MPhoneInput.vue:80; pkg:src/components/MPhoneInput.vue:207-220).
+  digits at most 15 (the file comment says "4 to 14", which only holds for one-digit calling codes)
+  (source: pkg:src/composables/phoneNumber.ts:70-73; pkg:src/composables/phoneNumber.ts:109-114). `update:valid` fires whenever
+  validity changes, including once at setup (`immediate`), so an empty field starts as `false` (source: pkg:src/components/MPhoneInput.vue:127).
+- **Validation and form**: the built-in "Incomplete phone number" check (locale key `phoneInvalid`, or `errorLabel`) is one
+  more rule appended after your `rules`; it applies with `validate` (default true) only when there are digits.
+  `validateOn` (default: on leaving the field), `validateDebounce`, `name` and `disabled` work as in `MTextField` and
+  inside an `MForm`; rules run on the E.164 value (source: pkg:src/components/MPhoneInput.vue:59-65; pkg:src/components/MPhoneInput.vue:203-225).
+- **`required`** always draws the red asterisk, but it only blocks anything inside an `MForm` or when `rules` is set
+  (source: pkg:src/components/MPhoneInput.vue:210-211; pkg:src/components/MPhoneInput.vue:408).
+- **Country list**: opens from the button (`openList` focuses the search box); the search matches the translated name
+  (accent-insensitive), the ISO code or the calling code; ArrowUp / ArrowDown move, Enter chooses, Tab closes without
+  moving focus back, Escape closes and refocuses the button (source: pkg:src/components/MPhoneInput.vue:241-274;
+  pkg:src/components/MPhoneInput.vue:293-336).
+- **`countries`** only filters the list; it does not stop `country`, `defaultCountry` or a pasted international number
+  from selecting a country outside it (source: pkg:src/components/MPhoneInput.vue:257-263; pkg:src/components/MPhoneInput.vue:110-111).
+- **Events**: `update:modelValue`, `update:country`, `update:valid` and `blur` (focus left the field and its open list)
+  (source: pkg:src/components/MPhoneInput.vue:86-91; pkg:src/components/MPhoneInput.vue:357-360).
+- **Exposed**: `focus()`, `validate()`, `resetValidation()` and `valid` (source: pkg:src/components/MPhoneInput.vue:362-370).
+- Country names come from `Intl.DisplayNames` in the `locale` prop or the app locale (source: pkg:src/components/MPhoneInput.vue:94; pkg:src/components/MPhoneInput.vue:241-255).
 
 ## Styling
 
-- Same field chrome as `MTextField` (filled or outlined with `fieldBg` for the label cut-out), with the country button
-  inside the field on the left (source: pkg:src/components/MPhoneInput.vue:337-392).
-- The input has a real placeholder, by default an example number in the country's mask (digits 1 to 9); set
-  `placeholder` to override (source: pkg:src/components/MPhoneInput.vue:126-130; pkg:src/components/MPhoneInput.vue:404).
-- The list is `z-500` and follows scroll and resize while open (source: pkg:src/components/MPhoneInput.vue:309-322; pkg:src/components/MPhoneInput.vue:428).
-- `class` and `style` go to the root `<div>` (inferred from source: pkg:src/components/MPhoneInput.vue:338).
+- Same field chrome as `MTextField` (filled or outlined, `fieldBg` for the label cut-out), with the country button
+  inside the field on the left (`ms-1`, `shrink-0`) (source: pkg:src/components/MPhoneInput.vue:375-415).
+- The input has a real placeholder, by default an example number in the country's first mask (digits 1 to 9); set
+  `placeholder` to override (source: pkg:src/components/MPhoneInput.vue:140-144; pkg:src/components/MPhoneInput.vue:440).
+- Error state colours the border, label and caret with `error`; disabled uses `on-surface` at 38% (source: pkg:src/components/MPhoneInput.vue:379-396; pkg:src/components/MPhoneInput.vue:444).
+- The list is `z-500` and follows scroll and resize while open, and closes when the field scrolls out of sight
+  (source: pkg:src/components/MPhoneInput.vue:343-344; pkg:src/components/MPhoneInput.vue:464).
 
 ## Accessibility
 
 - The country button is named "Country: <name> +<code>" (locale key `phoneCountry`) with `aria-haspopup="listbox"`,
-  `aria-expanded` and `aria-controls`; the search box is a combobox named by the locale key `phoneSearchCountry`, with
-  `aria-activedescendant`; the list is a `listbox` of options with `aria-selected`
-  (source: pkg:src/components/MPhoneInput.vue:382-385; pkg:src/components/MPhoneInput.vue:438-456).
-- The input is a telephone-type input with `inputmode` tel, `autocomplete` tel and `aria-invalid` in the error state
-  (source: pkg:src/components/MPhoneInput.vue:398-405). Unlike `MTextField`, the error text is not linked by `aria-describedby`.
-- Flags are `aria-hidden`; the name and code carry the meaning (source: pkg:src/components/MPhoneInput.vue:389; pkg:src/components/MPhoneInput.vue:467).
+  `aria-expanded` and `aria-controls`; the search box is a combobox named by `phoneSearchCountry` with
+  `aria-activedescendant`; the list is a `listbox` of options with `aria-selected` (source: pkg:src/components/MPhoneInput.vue:412-423;
+  pkg:src/components/MPhoneInput.vue:470-492).
+- The input is a telephone-type input with `inputmode` tel, `autocomplete` tel, `aria-invalid` in the error state and
+  `aria-describedby` pointing at the hint or the error text. The error `<p>` has `role="alert"` (source: pkg:src/components/MPhoneInput.vue:431-451).
+- Flags are `aria-hidden`; the name and code carry the meaning (source: pkg:src/components/MPhoneInput.vue:425; pkg:src/components/MPhoneInput.vue:503).
 - The list joins the Escape stack, so Escape closes only the list and returns focus to the button
-  (source: pkg:src/components/MPhoneInput.vue:270-274; pkg:src/components/MPhoneInput.vue:302).
+  (source: pkg:src/components/MPhoneInput.vue:304-308; pkg:src/components/MPhoneInput.vue:336).
 
 ## SSR / Nuxt
 
-The initial country is chosen at setup from `country`, the number, `defaultCountry`, then the locale region; it reads
-`navigator.language` only when the locale gives no usable region, so the server and the browser can pick different
-countries in that case and cause a hydration mismatch (inferred from source: pkg:src/components/MPhoneInput.vue:85-98).
-Pass `country` (or `defaultCountry`) explicitly in Nuxt. The country list renders only after opening, in a
-`Teleport to="body"`. Auto-imported as `<MPhoneInput>`.
+Safe for SSR and hydration. Setup reads `navigator` only behind a `typeof navigator !== 'undefined'` guard and only as a
+fallback after the app locale, which always resolves (default `en` gives US), so server and browser pick the same
+country unless the locale itself is not a valid region-bearing tag. `Intl.DisplayNames` and `Intl.Locale` get the same
+inputs on both sides. The country list (v-if="open" inside `Teleport to="body"`) and its document listeners exist only
+after the user opens it, and `useFollowAnchor` attaches its `window` listeners only while open
+(source: pkg:src/components/MPhoneInput.vue:99-111; pkg:src/components/MPhoneInput.vue:344-351; pkg:src/components/MPhoneInput.vue:454-462;
+pkg:src/composables/_useFollowAnchor.ts:81-107). Because the browser language is not used, a Nuxt app that wants the visitor's
+country must pass `country` or `defaultCountry` itself (for example from a request header). Auto-imported as `<MPhoneInput>`.
+
+- **Nuxt and `Teleport to="body"`**: Nuxt documents SSR support for teleports to the #teleports target only, and expects `<ClientOnly>` for other targets such as `body` (source: https://nuxt.com/docs/4.x/api/components/teleports). While the teleported part is closed (v-if) there is nothing to hydrate, but if a hydration warning ever names the teleport (for example after opening it before hydration finishes), wrap the component in `<ClientOnly>`.
 
 ## Examples
 
@@ -208,27 +236,34 @@ const emit = defineEmits<{ valid: [ok: boolean] }>()
 
 ## Pitfalls
 
+- The browser language does not choose the country. With the default `en` app locale the field starts on US for every
+  visitor; pass `country` or `defaultCountry` (or set the app locale to a regional tag such as `pl-PL`)
+  (source: pkg:src/components/MPhoneInput.vue:99-111; pkg:src/composables/useLocale.ts:938-939).
 - The bound value is E.164 with the country code, not what is shown: show it with `formatPhone` (it takes `prefer` for
-  shared codes) (source: pkg:src/composables/phoneNumber.ts:121-127).
+  shared codes) (source: pkg:src/composables/phoneNumber.ts:121-126).
 - `update:valid` is `false` for an empty field, so an optional phone must not be treated as a failure when empty; check
-  the model for `null` first (source: pkg:src/composables/phoneNumber.ts:110-112; pkg:src/components/MPhoneInput.vue:113).
+  the model for `null` first (source: pkg:src/composables/phoneNumber.ts:110-111; pkg:src/components/MPhoneInput.vue:127).
 - Listen to validity with `@update:valid`. `valid` is an exposed member, not a declared prop, so a two-way binding on
-  it would also pass a stray `valid` attribute to the root element (inferred from source: pkg:src/components/MPhoneInput.vue:73-77;
-  pkg:src/components/MPhoneInput.vue:330-334).
+  it would also pass a stray `valid` attribute to the root element (inferred from source: pkg:src/components/MPhoneInput.vue:38-84;
+  pkg:src/components/MPhoneInput.vue:362-370).
 - The component emits `update:country` and `update:valid` during setup; a parent that reacts to them (a dirty flag, a
-  request) must ignore the first call (source: pkg:src/components/MPhoneInput.vue:113-115).
-- Setting `country` to an unknown ISO code is ignored and the field stays on the previous country, falling back to US
-  at the start (source: pkg:src/components/MPhoneInput.vue:98; pkg:src/components/MPhoneInput.vue:117-119).
+  request) must ignore the first call (source: pkg:src/components/MPhoneInput.vue:127-129).
+- Setting `country` to an unknown ISO code is ignored on later changes; at the start the field shows US data for it
+  (source: pkg:src/components/MPhoneInput.vue:112; pkg:src/components/MPhoneInput.vue:131-133).
 - A national number typed without `+` or `00` is read as belonging to the selected country: leading zeros are removed
-  and only digits are kept, so pasting "0048 ..." is international but "048 ..." is not (source: pkg:src/components/MPhoneInput.vue:147-161;
-  pkg:src/composables/phoneNumber.ts:46-49).
+  and only digits are kept, so pasting "0048 ..." is international but "048 ..." is not (source: pkg:src/components/MPhoneInput.vue:157-175;
+  pkg:src/composables/phoneNumber.ts:45-50).
 - A number longer than the country's masks is accepted up to 15 digits and shown after the longest mask, but it is
-  reported as invalid (source: pkg:src/composables/phoneNumber.ts:91-115).
-- The error shows only after blur. Use `error` and `errorLabel` for your own submit-time check (source: pkg:src/components/MPhoneInput.vue:190-192).
-- `validate` false removes the built-in "incomplete" error but not the `update:valid` event (source: pkg:src/components/MPhoneInput.vue:113; pkg:src/components/MPhoneInput.vue:190).
+  reported as invalid (source: pkg:src/composables/phoneNumber.ts:91-114).
+- `required` alone, outside an `MForm` and without `rules`, only adds the asterisk; nothing blocks an empty value
+  (source: pkg:src/components/MPhoneInput.vue:210-211).
+- `validate` false removes the built-in "incomplete" error but not the `update:valid` event
+  (source: pkg:src/components/MPhoneInput.vue:127; pkg:src/components/MPhoneInput.vue:204).
+- The `#flag` slot renders on the button and in each list row; a heavy component there is repeated for every country
+  (source: pkg:src/components/MPhoneInput.vue:424-426; pkg:src/components/MPhoneInput.vue:502-504).
 
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mphoneinput
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MPhoneInput.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MPhoneInput.vue
 - Used by example apps: none in the registry.

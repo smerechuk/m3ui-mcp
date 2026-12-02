@@ -9,11 +9,11 @@ keywords: [tooltip, hint, label on hover, plain tooltip, icon button label, long
 sources:
   - "pkg:src/directives/vTooltip.ts:1-128"
   - "pkg:src/composables/_tooltipTrigger.ts:1-184"
-  - "pkg:src/plugin.ts:130"
+  - "pkg:src/plugin.ts:145"
   - "pkg:src/__tests__/vTooltip.test.ts:28-95"
   - "nuxt:dist/runtime/plugin.js:40"
-  - "lib@9a05736:CHANGELOG.md:325"
-  - "docs@51b7fdc:src/pages/directives/v-tooltip.vue"
+  - "lib@5999b7c:CHANGELOG.md:463"
+  - "docs@b784151:src/pages/directives/v-tooltip.vue"
   - "https://m3.material.io/components/tooltips/overview"
   - "pkg:src/directives/vLongPress.ts"
 verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
@@ -21,7 +21,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 
 ## Summary
 
-`v-tooltip` shows `MTooltip`'s plain tooltip for any element without wrapping it in a component. Input handling is shared with `MTooltip` through the internal trigger (source: pkg:src/directives/vTooltip.ts:2; pkg:src/directives/vTooltip.ts:24; pkg:src/composables/_tooltipTrigger.ts:1-9). Added in 1.2.0 (source: lib@9a05736:CHANGELOG.md:325).
+`v-tooltip` shows `MTooltip`'s plain tooltip for any element without wrapping it in a component. Input handling is shared with `MTooltip` through the internal trigger (source: pkg:src/directives/vTooltip.ts:2; pkg:src/directives/vTooltip.ts:24; pkg:src/composables/_tooltipTrigger.ts:1-9). Added in 1.2.0 (source: lib@5999b7c:CHANGELOG.md:463).
 
 ## Usage
 
@@ -32,7 +32,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 
 ### When not to use
 
-- Rich tooltips (title, body, actions): use `MTooltip` with `rich` (source: docs@51b7fdc:src/pages/directives/v-tooltip.vue).
+- Rich tooltips (title, body, actions): use `MTooltip` with `rich` (source: docs@b784151:src/pages/directives/v-tooltip.vue).
 - As the only accessible name of an icon-only control: the tooltip is a description (`aria-describedby`), not a name; keep an accessible name (`MIconButton` takes it as `label`, which becomes its `aria-label`; source: pkg:src/components/MIconButton.vue:17-18; pkg:src/components/MIconButton.vue:233) (inferred from source: pkg:src/directives/vTooltip.ts:57; pkg:src/directives/vTooltip.ts:74-78).
 - Essential information on touch devices: it needs a 500 ms long press there.
 
@@ -61,7 +61,7 @@ A string (the text), or `{ text?, placement?, delay?, disabled? }`; `placement` 
 ## SSR / Nuxt
 
 - Everything happens in `mounted`; nothing is rendered on the server (source: pkg:src/directives/vTooltip.ts:93-108).
-- Registered globally by the Nuxt module's plugin; no import (source: nuxt:dist/runtime/plugin.js:40; pkg:src/plugin.ts:130).
+- Registered globally by the Nuxt module's plugin; no import (source: nuxt:dist/runtime/plugin.js:40; pkg:src/plugin.ts:145).
 
 ## Examples
 
@@ -148,11 +148,11 @@ defineProps<{ name: string }>()
 
 ## Pitfalls
 
-- Text only: there is no slot or HTML; for anything richer use `MTooltip` (source: pkg:src/directives/vTooltip.ts:53; docs@51b7fdc:src/pages/directives/v-tooltip.vue).
+- Text only: there is no slot or HTML; for anything richer use `MTooltip` (source: pkg:src/directives/vTooltip.ts:53; docs@b784151:src/pages/directives/v-tooltip.vue).
 - Combining with `v-long-press` on the same element: both listen to the same touch long press, and each swallows the click that follows it (inferred from source: pkg:src/composables/_tooltipTrigger.ts:127-133; pkg:src/directives/vLongPress.ts:100-106).
-- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@51b7fdc:src/pages/directives/v-tooltip.vue).
+- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@b784151:src/pages/directives/v-tooltip.vue).
 - Tooltip `z-index` is `z-400` (class on the tooltip); a layer above that covers it (source: pkg:src/directives/vTooltip.ts:25).
 
 ## Demo
 
-https://m3ui.dev/directives/v-tooltip (source: docs@51b7fdc:src/pages/directives/v-tooltip.vue)
+https://m3ui.dev/directives/v-tooltip (source: docs@b784151:src/pages/directives/v-tooltip.vue)

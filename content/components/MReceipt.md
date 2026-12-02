@@ -4,7 +4,7 @@ category: data-display
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.4.0"
-ssr: ok
+ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MReceipt }
 related: [MOrderTicket, MTicket, MCertificate, MQRCode, MBarcode, MPosKeypad]
@@ -15,12 +15,12 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:33"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:src/composables/_printElement.ts:1-36"
-  - "pkg:src/composables/useLocale.ts:1084-1087"
+  - "pkg:src/composables/useLocale.ts:1110-1113"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:91"
-  - "docs@51b7fdc:src/pages/components/data-display/MReceipt.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:229"
+  - "docs@b784151:src/pages/components/data-display/MReceipt.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -31,7 +31,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Point-of-sale receipts, warehouse packing summaries, return slips or printable order cost breakdowns (source: pkg:src/components/MReceipt.vue:32-34; docs@51b7fdc:src/pages/components/data-display/MReceipt.vue).
+- Point-of-sale receipts, warehouse packing summaries, return slips or printable order cost breakdowns (source: pkg:src/components/MReceipt.vue:32-34; docs@b784151:src/pages/components/data-display/MReceipt.vue).
 - Receipts requiring sequential percentage/fixed discounts and added or tax-included (`included: true`) VAT calculations (source: pkg:src/components/MReceipt.vue:11-21; pkg:src/__tests__/MReceipt.test.ts:20-37).
 
 ### When not to use
@@ -67,7 +67,8 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 ## SSR / Nuxt
 
 - Renders cleanly on SSR (`ssr.test.ts` renders `{ items: [{ name: 'Coffee', price: 2 }] }`); `print()` runs only when called on the client (source: pkg:src/__tests__/ssr.test.ts:33; pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/composables/_printElement.ts:7).
-- Auto-imported in Nuxt as `<MReceipt>` (source: nuxt:dist/module.mjs:52-56).
+- Auto-imported in Nuxt as `<MReceipt>` (source: nuxt:dist/module.mjs:56-60).
+- **Time zone.** `date` is formatted with `dateStyle: 'short'` and `timeStyle: 'short'` in the host time zone, so server and browser print different clock times unless both run in the same zone; money and quantities use `Intl.NumberFormat` with the active locale, which must match on both sides (source: pkg:src/components/MReceipt.vue:104-120).
 
 ## Examples
 
@@ -184,4 +185,4 @@ const slipRef = ref<{ print: () => void; totals: { total: number } } | null>(nul
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MReceipt.vue and https://m3ui.dev/components/data-display/mreceipt
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MReceipt.vue and https://m3ui.dev/components/data-display/mreceipt

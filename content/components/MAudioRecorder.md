@@ -1,6 +1,6 @@
 ---
 name: MAudioRecorder
-category: undocumented
+category: media
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
@@ -11,10 +11,11 @@ related: [MCameraCapture, MFileUpload]
 keywords: [audio, recorder, voice, microphone, waveform, recording, voice note, nagrywanie, mikrofon, notatka głosowa, fala dźwiękowa, nagranie audio]
 sources:
   - "pkg:dist/api.json"
+  - "pkg:src/components/MAudioRecorder.vue:1-334"
 verified:
-  by: "B8"
-  at: "2026-11-29"
-  method: "inferred"
+  by: "R2"
+  at: "2026-12-02"
+  method: source-read
 ---
 
 ## Summary
@@ -47,6 +48,14 @@ verified:
 **Events**: `record({ blob, url, duration, mimeType, peaks })` when the recording is used; `error('denied' | 'unavailable' | 'unsupported' | 'failed')` when the microphone fails.
 
 Exposed: `start()`, `stop()`, `pause()`, `resume()`, `discard()`.
+
+## Styling
+
+- **Layout**: the single root is `m3-audio-recorder flex min-h-14 items-center gap-2 rounded-full bg-surface-container-high` (a pill that fills the width of its parent as a block flex container); `class`/`style` fall through to it (source: pkg:src/components/MAudioRecorder.vue:271-272).
+
+## SSR / Nuxt
+
+- No `<ClientOnly>` is needed: `navigator`, `MediaRecorder`, `AudioContext` and `getUserMedia` are touched only inside `start()` (after a click), with `typeof` guards, and the initial state is `idle` on both server and client. Support is detected at click time (`unsupported` error if there is no `getUserMedia` or `MediaRecorder`), so Safari-less or http pages only learn after the press (source: pkg:src/components/MAudioRecorder.vue:57; pkg:src/components/MAudioRecorder.vue:112-114; pkg:src/components/MAudioRecorder.vue:135).
 
 ## Examples
 
@@ -106,6 +115,7 @@ function onRecord(r: { url: string; duration: number }) {
 - The component handles the denied/unavailable permission state with a user-visible message; handle the `error` event for custom error UI.
 - The `peaks` array in the recording output can be passed directly to `MAudioPlayer`-compatible waveform displays.
 - Not SSR-compatible: render it only client-side (`<ClientOnly>` in Nuxt).
+- **Container format varies by browser**: the recorder picks the first supported type from `mimeType`, `audio/webm;codecs=opus`, `audio/mp4`, `audio/ogg;codecs=opus`, `audio/webm`, so the resulting `Blob` is WebM/Opus on Chromium/Firefox and MP4 on Safari; do not assume `.webm` when uploading (source: pkg:src/components/MAudioRecorder.vue:79-83).
 
 ## Demo
 

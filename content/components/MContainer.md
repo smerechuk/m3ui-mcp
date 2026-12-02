@@ -13,7 +13,7 @@ sources:
   - "pkg:src/components/MContainer.vue"
   - "pkg:src/styles/theme.css"
   - "pkg:dist/api.json"
-  - "docs@51b7fdc:src/pages/components/layout/MContainer.vue"
+  - "docs@b784151:src/pages/components/layout/MContainer.vue"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 
@@ -25,7 +25,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Bounding main page body content (forms, settings, dashboard sections) to a readable maximum width with consistent side gutters (source: pkg:src/components/MContainer.vue:3; docs@51b7fdc:src/pages/components/layout/MContainer.vue:23-37).
+- Bounding main page body content (forms, settings, dashboard sections) to a readable maximum width with consistent side gutters (source: pkg:src/components/MContainer.vue:3; docs@b784151:src/pages/components/layout/MContainer.vue:23-37).
 - Full-width sections that still keep responsive horizontal gutters (`fluid` with `padding` true) (source: pkg:src/components/MContainer.vue:33-38).
 
 ### When not to use
@@ -128,10 +128,10 @@ const props = defineProps<{
 
 ## Pitfalls
 
-- `maxWidth` emits `max-w-screen-*` classes (`max-w-screen-xs`, `max-w-screen-sm`, …), and the library's `theme.css` does not define `--breakpoint-xs` (source: pkg:src/components/MContainer.vue:23-31; pkg:src/styles/theme.css:10-224). Unless your project defines `--breakpoint-xs`, `max-width="xs"` has no max-width constraint in Tailwind v4 — use `sm` or a `max-w-*` utility in `class` if you need an extra-narrow container.
+- `maxWidth` emits `max-w-screen-*` classes (`max-w-screen-xs`, `max-w-screen-sm`, …), and the library's `theme.css` does not define `--breakpoint-xs` (source: pkg:src/components/MContainer.vue:23-31; pkg:src/styles/theme.css:13-264). Unless your project defines `--breakpoint-xs`, `max-width="xs"` has no max-width constraint in Tailwind v4 — use `sm` or a `max-w-*` utility in `class` if you need an extra-narrow container.
 - `centered` and `padding` both default to `true`, so nesting two `<MContainer>` components doubles horizontal padding (`px-4 sm:px-6 lg:px-8`); pass `:padding="false"` on inner containers (source: pkg:src/components/MContainer.vue:20; pkg:src/components/MContainer.vue:37).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MContainer.vue; site: https://m3ui.dev/components/layout/mcontainer.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MContainer.vue; site: https://m3ui.dev/components/layout/mcontainer.
 - Example apps: none in `m3ui-vue-docs`.

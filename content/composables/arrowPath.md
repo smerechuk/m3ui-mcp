@@ -38,7 +38,7 @@ A `string` for the `d` attribute. Open: `M<ax>,<ay> L<x>,<y> L<bx>,<by>`; closed
 ## Lifecycle and SSR
 
 - A pure function, safe on the server (source: pkg:src/composables/flowPaths.ts:1-3).
-- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:62-64).
+- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:67-69).
 
 ## Behavior
 
@@ -160,4 +160,4 @@ const head = arrowPath(40, 20, 0, 10, true)
 
 ## Demo
 
-- No demo page of its own; see the edge options on the MFlow page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.
+- No demo page of its own; see the edge options on the MFlow page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.

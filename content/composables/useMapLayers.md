@@ -15,10 +15,10 @@ sources:
   - "pkg:src/__tests__/MMapLayers.test.ts"
   - "pkg:src/map.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useMapLayers.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useMapLayers.vue"
   - "https://m3ui.dev/composables/usemaplayers.md"
-verified: { by: "v04-map-media-pdf", at: "2026-11-28", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -50,7 +50,7 @@ Reads the layers of the enclosing `MMap` as its `adapter` describes them and giv
 - Safe to call during setup: all fields are computed over `MMap`'s context, and the map itself is created only in the browser, so on the server there are no layers (source: pkg:src/composables/useMapLayers.ts:55-58; pkg:src/components/MMap.vue:282-285).
 - Visibility and opacity are read from the map on every `style.load` (`readLayerState`), so a style switch resets the panel to what the new style says (source: pkg:src/composables/useMapLayers.ts:31-44; pkg:src/components/MMap.vue:121-126).
 - No listeners to clean up: it holds only computed values and writes to the map on demand (inferred from source: pkg:src/composables/useMapLayers.ts:52-128).
-- Nuxt: auto-imported as `useM3MapLayers` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:59-64).
+- Nuxt: auto-imported as `useM3MapLayers` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:64-69).
 
 ## Behavior
 
@@ -188,9 +188,10 @@ const { layers, isVisible, toggle } = useM3MapLayers()
 - Only the `OPACITY` types respond to `setOpacity`; on a `background` layer the stored number changes but the map does not (source: pkg:src/composables/useMapLayers.ts:9-18; pkg:src/composables/useMapLayers.ts:79-85).
 - `isVisible` returns `true` for an id unknown to the state, including a layer that does not exist in the style (source: pkg:src/composables/useMapLayers.ts:60-62).
 - Calls before the map exists only update the stored state; the map is touched only when `map.value` has the layer (source: pkg:src/composables/useMapLayers.ts:64-69).
+- `setVisible` / `setOpacity` write to `state` even for an id that has no layer in the style, so `isVisible` then returns that value although nothing changed on the map; and the whole state is replaced from the map on the next `style.load` (source: pkg:src/composables/useMapLayers.ts:64-69; pkg:src/composables/useMapLayers.ts:42-43).
 - Throws outside `MMap` when no map is passed (source: pkg:src/composables/useMapLayers.ts:54).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useMapLayers.vue ; site: https://m3ui.dev/composables/usemaplayers.
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useMapLayers.vue ; site: https://m3ui.dev/composables/usemaplayers.
 - Example app: `orvian` (https://m3ui.dev/examples/orvian).

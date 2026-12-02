@@ -18,17 +18,17 @@ sources:
   - "pkg:src/components/MDatePickerModal.vue:168-272"
   - "pkg:src/components/MDialog.vue:51-67"
   - "pkg:src/composables/_useCalendarMonth.ts:24-103"
-  - "pkg:src/composables/useLocale.ts:657-670"
+  - "pkg:src/composables/useLocale.ts:683-696"
   - "pkg:src/__tests__/pickerModals.test.ts:20-112"
   - "pkg:src/__tests__/calendarMonth.test.ts:49-117"
   - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:64"
-  - "lib@9a05736:CHANGELOG.md:429-430"
-  - "lib@9a05736:CHANGELOG.md:1152"
-  - "docs@51b7fdc:src/pages/components/inputs/MDatePickerModal.vue"
+  - "lib@5999b7c:CHANGELOG.md:202"
+  - "lib@5999b7c:CHANGELOG.md:567-568"
+  - "lib@5999b7c:CHANGELOG.md:1290"
+  - "docs@b784151:src/pages/components/inputs/MDatePickerModal.vue"
   - "https://m3.material.io/components/date-pickers/overview"
-verified: { by: "B1", at: "2026-11-27", method: "source-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -71,11 +71,17 @@ A centered modal date picker built on `MDialog` (`bare`), combining a calendar m
 
 - Exposes `role="dialog"`, `aria-modal="true"`, and `aria-label` from `title || locale.selectDate` via `MDialog` (source: pkg:src/components/MDatePickerModal.vue:169; pkg:src/__tests__/pickerModals.test.ts:27-35).
 - The input-mode toggle `MIconButton` uses `locale.dateToggleInput` / `locale.dateToggleCalendar`, and the month/year switcher and year grid (`role="radiogroup"`) support full arrow-key navigation (source: pkg:src/components/MDatePickerModal.vue:179-248; pkg:src/__tests__/calendarMonth.test.ts:81-117).
-- In input mode, the `<label>` is not linked to the `<input>` via `for`/`id` (inferred from source: pkg:src/components/MDatePickerModal.vue:254-263).
+- In input mode, the `<label>` is not linked to the `<input>` via `for`/`id` (source: pkg:src/components/MDatePickerModal.vue:254-263).
+- The day cells are plain `<button>`s whose only name is the day number: no `aria-label` with the full date, no `aria-pressed`/`aria-selected`, no arrow-key navigation between days (Tab visits each enabled day); only the year grid has arrow-key navigation (source: pkg:src/components/MDatePickerModal.vue:217-237; pkg:src/components/_MYearGrid.vue:43-53).
+- Neither `MDialog` nor the picker moves focus into the dialog on open or restores it on close (there is no focus code in `MDialog`); only opening the year grid focuses a year (source: pkg:src/components/MDialog.vue:112-134; pkg:src/components/_MYearGrid.vue:33-41).
 
 ## SSR / Nuxt
 
 - Auto-imported as `<MDatePickerModal>` in Nuxt. Passes SSR tests both closed and with `show: true` without touching browser globals before mount (source: pkg:src/__tests__/ssr.test.ts:54-82).
+- **Hydration risk checked: not a problem while closed.** Setup calls `new Date()` (`viewDate`, `todayIso`) and `Intl.DateTimeFormat`, but `MDialog` renders its content with v-if="modelValue" inside `<Teleport to="body">`, so a closed picker outputs no markup that could differ between server and client (source: pkg:src/components/MDatePickerModal.vue:58; pkg:src/components/MDatePickerModal.vue:93; pkg:src/components/MDialog.vue:142-147). Keep `show` false on the server and set it from a click or `onMounted`.
+- If `show` is already `true` during SSR, the calendar (today's circle, the month on view, `Intl` names) is built from the server's clock and is teleported to `body`, which is not part of the app's own markup, so expect a mismatch or a missing dialog; open it after mount instead (source: pkg:src/components/MDialog.vue:141-147).
+
+- **Nuxt and `Teleport to="body"`**: Nuxt documents SSR support for teleports to the #teleports target only, and expects `<ClientOnly>` for other targets such as `body` (source: https://nuxt.com/docs/4.x/api/components/teleports). While the teleported part is closed (v-if) there is nothing to hydrate, but if a hydration warning ever names the teleport (for example after opening it before hydration finishes), wrap the component in `<ClientOnly>`.
 
 ## Examples
 
@@ -186,4 +192,4 @@ const waveDate = ref<string | null>('2026-11-28')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MDatePickerModal.vue; site: https://m3ui.dev/components/inputs/mdatepickermodal.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MDatePickerModal.vue; site: https://m3ui.dev/components/inputs/mdatepickermodal.

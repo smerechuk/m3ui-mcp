@@ -13,11 +13,11 @@ sources:
   - "pkg:src/__tests__/usePdf.test.ts"
   - "pkg:src/pdf.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/usePdf.vue"
-  - "docs@51b7fdc:src/examples/files/components/Thumb.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/usePdf.vue"
+  - "docs@b784151:src/examples/files/components/Thumb.vue"
   - "https://m3ui.dev/composables/usepdf.md"
-verified: { by: "v04-map-media-pdf", at: "2026-11-28", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -26,7 +26,7 @@ Loads a PDF with pdf.js (from a URL, bytes or a `File` / `Blob`) and exposes loa
 
 ## Usage
 
-- Use it for a viewer of your own, a thumbnail grid or a search over documents; `MPdfViewer` is built on it (source: pkg:src/composables/usePdf.ts:141-145; pkg:src/components/MPdfViewer.vue:179).
+- Use it for a viewer of your own, a thumbnail grid or a search over documents; `MPdfViewer` is built on it (source: pkg:src/composables/usePdf.ts:141-145; pkg:src/components/MPdfViewer.vue:182).
 - Signature: `usePdf(src, options?)`; `src` is a value, ref or getter of `PdfSource` (`string | URL | Uint8Array | ArrayBuffer | Blob`), or `null` / `undefined` for nothing (source: pkg:src/composables/usePdf.ts:9-10; pkg:src/composables/usePdf.ts:152).
 - Options: `password` (a value, ref or getter, tried first), `withCredentials` (cookies for a cross-origin URL), `workerSrc` (the worker URL; otherwise `setPdfWorker`) (source: pkg:src/composables/usePdf.ts:52-63).
 - Needs `pdfjs-dist` installed (optional peer) and, for non-blocking parsing, a worker: see `setPdfWorker` (source: pkg:src/components/MPdfViewer.vue:86).
@@ -49,7 +49,8 @@ Loads a PDF with pdf.js (from a URL, bytes or a `File` / `Blob`) and exposes loa
 - Nothing loads on the server: `load` returns early when `window` is undefined, and pdf.js is imported dynamically in the browser. `doc` stays `null` there (source: pkg:src/composables/usePdf.ts:192-195; pkg:src/composables/usePdf.ts:114-124).
 - It watches `src` immediately; a new source cancels the old load (a generation counter), destroys the old loading task, revokes thumbnail URLs and clears pages, outline and metadata; `null` clears everything (source: pkg:src/composables/usePdf.ts:171-189; pkg:src/composables/usePdf.ts:425; pkg:src/__tests__/usePdf.test.ts:78-93).
 - Cleanup via `onScopeDispose` when there is a current effect scope (component setup or `effectScope`): it bumps the generation and resets (source: pkg:src/composables/usePdf.ts:427-432).
-- Nuxt: auto-imported as `useM3Pdf`, only when `pdfjs-dist` can be resolved (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:59-64).
+- Hydration: the `src` watcher is immediate, so on the client `load()` already sets `loading = true` during `setup` (before the first `await`), while on the server it stays `false` and `doc` is `null`. A template that renders a spinner or skeleton from `loading` therefore differs between the server HTML and the first client render: show it only after mount (a `mounted` flag) or inside `<ClientOnly>` (source: pkg:src/composables/usePdf.ts:187-196; pkg:src/composables/usePdf.ts:425).
+- Nuxt: auto-imported as `useM3Pdf`, only when `pdfjs-dist` can be resolved (source: nuxt:dist/module.mjs:7-18; nuxt:dist/module.mjs:64-69).
 
 ## Behavior
 
@@ -195,10 +196,12 @@ const pdf = useM3Pdf(() => props.src)
 - Thumbnails are object URLs owned by the composable: do not revoke them, and do not keep them after `src` changes (they are revoked on reset) (source: pkg:src/composables/usePdf.ts:171-173).
 - `search` reads text layers only: a scanned PDF without text returns no matches (inferred from source: pkg:src/composables/usePdf.ts:316-326).
 - `print` and `download` build a blob from `getData()`, the document's bytes as pdf.js holds them; for an encrypted file the copy may still be encrypted and the browser's own viewer may ask for the password again (not verified here), and some browsers need a user gesture (inferred from source: pkg:src/composables/usePdf.ts:372-415).
+- `pageText(n)`, `thumbnail(n)` and `search()` need `doc`: before it is set they reject with `No document loaded`, and the rejected promise stays in the per-document cache (`texts` / `thumbs`) until the next reset, so a later call for the same page keeps failing. Call them only after `doc.value` is set (for example in a `watch` on `doc`) (source: pkg:src/composables/usePdf.ts:306-310; pkg:src/composables/usePdf.ts:312-331; pkg:src/composables/usePdf.ts:351-369).
+- The pdf.js module and its worker setting are loaded once per page: `loadPdfjs` keeps the first promise, so a `workerSrc` option passed by a later `usePdf` call is ignored. Set the worker once with `setPdfWorker()` before the first load (source: pkg:src/composables/usePdf.ts:104-124).
 - Creating the composable inside a function, not setup, leaves it without scope cleanup (source: pkg:src/composables/usePdf.ts:427-432).
 - Passing a plain `string` loads one document; pass a ref or getter if the source changes (source: pkg:src/composables/usePdf.ts:425).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/usePdf.vue ; site: https://m3ui.dev/composables/usepdf.
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/usePdf.vue ; site: https://m3ui.dev/composables/usepdf.
 - Example app `files` renders a PDF's first page as a thumbnail with this composable: https://m3ui.dev/examples/files.

@@ -20,10 +20,10 @@ sources:
   - "material-web@875a8b6:tokens/versions/v0_192/_md-comp-list.scss"
   - "https://m3.material.io/components/lists"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MList.vue:50-87"
-  - "pkg:src/components/MListItem.vue:125-139"
-  - "pkg:src/components/MListItem.vue:185-194"
-  - "pkg:src/components/MListItem.vue:330-410"
+  - "pkg:src/components/MList.vue:64-236"
+  - "pkg:src/components/MListItem.vue:138-160"
+  - "pkg:src/components/MListItem.vue:207-216"
+  - "pkg:src/components/MListItem.vue:365-448"
   - "material-web@875a8b6:labs/gb/components/all.ts"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
@@ -71,17 +71,17 @@ Labs gb also has `md-gb-list` and `md-gb-list-item` on the latest (Expressive) t
 - `MList`: `dense`, `dividers` (`boolean | 'inset'`), `nav`, `segmented`, `selectable`, `selected` (model),
   `lines` (1 | 2 | 3) (source: pkg:dist/api.json). `selectable` turns the list into a `listbox`
   (`role="listbox"`) with options, one Tab stop (selected or first), ArrowUp/Down, Home, End and Enter/Space
-  (source: pkg:src/components/MList.vue:50-87). Otherwise `role="list"`.
+  (source: pkg:src/components/MList.vue:64-236). Otherwise `role="list"`.
 - `MListItem`: `title`, `overline`, `subtitle`, `description`, `lines`, `icon`, `leading`, `avatarName`, `image`,
   `iconContainerColor`, `trailingIcon`, `trailingText`, `trailing`, `trailingValue` (model), `value`, `active`,
   `disabled`, `clickable`, `href`, `to`, `expandable`, `expanded` (model), `indent`; events `click`,
   `update:expanded`, `update:trailingValue`; slots `leading`, `overline`, `default`, `trailing`, `children`
   (source: pkg:dist/api.json). Min heights `min-h-14` (56dp), `min-h-18` (72dp), `min-h-22` (88dp)
-  (source: pkg:src/components/MListItem.vue:185).
+  (source: pkg:src/components/MListItem.vue:207).
 - Row semantics: option (inside a selectable list with `value`), `button` (clickable or with a click listener),
   link (`href`/`to`, rendered as a link), otherwise `listitem`; expandable rows are `role="button"` with
-  `aria-expanded` and `aria-controls` (source: pkg:src/components/MListItem.vue:125-139 and
-  pkg:src/components/MListItem.vue:330-340). Enter and Space activate buttons and options.
+  `aria-expanded` and `aria-controls` (source: pkg:src/components/MListItem.vue:138-160 and
+  pkg:src/components/MListItem.vue:365-376). Enter and Space activate buttons and options.
 - `MListGroup` and `MListSubheader` group rows; in a `segmented` list each group is a rounded run with a 2dp gap.
 
 ## Differences

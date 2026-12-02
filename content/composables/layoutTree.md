@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/examples/org/OrgExample.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/examples/org/OrgExample.vue"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/composables/flowFormats.ts"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
@@ -41,7 +41,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Lifecycle and SSR
 
 - A pure function: no Vue, no DOM; safe on the server and in workers (source: pkg:src/composables/flowLayout.ts:1-5).
-- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:62-64).
+- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:67-69).
 - Without `sizes` it assumes 180 x 60 per node. On the server nothing is measured, so compute with sizes that match what you render (inferred from source: pkg:src/composables/flowLayout.ts:67-72).
 
 ## Behavior
@@ -189,4 +189,4 @@ const graph = computed(() => {
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/flow/MFlow.vue (layouts); site: https://m3ui.dev/components/flow/mflow. The `org` example uses `layout="tree"` with `layoutOptions` (source: docs@51b7fdc:src/examples/org/OrgExample.vue:128-129); the `automations` example uses `layoutLayered` (see that card).
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/flow/MFlow.vue (layouts); site: https://m3ui.dev/components/flow/mflow. The `org` example uses `layout="tree"` with `layoutOptions` (source: docs@b784151:src/examples/org/OrgExample.vue:128-129); the `automations` example uses `layoutLayered` (see that card).

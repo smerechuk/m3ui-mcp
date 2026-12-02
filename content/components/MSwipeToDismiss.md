@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MSwipeToDismiss.vue:1-247"
   - "pkg:src/__tests__/MSwipeToDismiss.test.ts:15-104"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:547"
-  - "docs@51b7fdc:src/pages/components/utility/MSwipeToDismiss.vue"
-verified: { by: "B5", at: "2026-11-28", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:685"
+  - "docs@b784151:src/pages/components/utility/MSwipeToDismiss.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -221,9 +221,12 @@ const status = ref<'settled' | 'start-to-end' | 'end-to-start'>('settled')
 
 - Foreground content must have an opaque background (like `bg-surface` on `MListItem` or `MCard`); otherwise the `#background` slot bleeds through at rest (inferred from source: pkg:src/components/MSwipeToDismiss.vue:240-245).
 - Once dismissed (`'start-to-end'` or `'end-to-start'`), pointer gestures are intentionally disabled until `modelValue` returns to `'settled'` or `reset()` is called—users cannot swipe an already-dismissed row back by hand (source: pkg:src/components/MSwipeToDismiss.vue:5; pkg:src/components/MSwipeToDismiss.vue:119-120).
+- "Controlled" means an `onUpdate:modelValue` listener is present on the component (`v-model` or `@update:model-value`). With only `:model-value="x"` it behaves uncontrolled: it keeps its own settled state and does not snap back when your handler refuses the change (source: pkg:src/components/MSwipeToDismiss.vue:44-45; pkg:src/components/MSwipeToDismiss.vue:99).
+- The swipe starts from a `pointerdown` anywhere in the row, including on buttons and inputs inside `#default`, and works with a mouse too; after a completed drag one click is swallowed through a flag that is cleared only by the next `click`. When the browser sends no click after a touch drag (it usually does not), that flag stays set and the next real tap on the row after `reset()` is swallowed once; keep controls outside the row's drag area or accept the first tap being lost (inferred from source: pkg:src/components/MSwipeToDismiss.vue:116-129; pkg:src/components/MSwipeToDismiss.vue:155-162; pkg:src/components/MSwipeToDismiss.vue:204-210).
+- The root is `overflow-hidden` with `touch-pan-y`; a focus ring or shadow on the row that extends past the root's box is clipped (source: pkg:src/components/MSwipeToDismiss.vue:239-245).
 - `MSwipeToDismiss` does **not** remove the item from your list or collapse its height automatically; remove the item or reset `v-model` in `@dismiss` (source: pkg:src/components/MSwipeToDismiss.vue:5-6).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/utility/MSwipeToDismiss.vue; site: https://m3ui.dev/components/utility/mswipetodismiss.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MSwipeToDismiss.vue; site: https://m3ui.dev/components/utility/mswipetodismiss.
 - Used by example apps: `flick`, `mail`, `recipes` (https://m3ui.dev/examples).

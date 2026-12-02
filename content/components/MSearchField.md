@@ -17,10 +17,10 @@ sources:
   - "pkg:src/components/MSearchField.vue:92-141"
   - "pkg:src/__tests__/MSearchField.test.ts:6-71"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:314"
-  - "docs@51b7fdc:src/pages/components/inputs/MSearchField.vue"
+  - "lib@5999b7c:CHANGELOG.md:452"
+  - "docs@b784151:src/pages/components/inputs/MSearchField.vue"
   - "https://m3.material.io/components/search/overview"
-verified: { by: "c01-inputs-fields", at: "2026-11-26", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -53,7 +53,7 @@ the field: it never expands into a results view (that is `MSearchBar`). Event `s
   height (source: pkg:src/components/MSearchField.vue:32-33; pkg:src/components/MSearchField.vue:59; pkg:src/components/MSearchField.vue:138-140).
 - Default look: `surface-container-high` background, fully rounded, 16px horizontal padding, 12px gap, in the base layer
   so any of your own `bg-*`, `rounded-*`, `px-*`, `gap-*` or `h-*` classes win
-  (source: pkg:src/components/MSearchField.vue:129-141; lib@9a05736:CHANGELOG.md:314).
+  (source: pkg:src/components/MSearchField.vue:129-141; lib@5999b7c:CHANGELOG.md:452).
 - `icon` is the leading Material Symbol (default `search`); an empty string removes it. With the `#leading` slot the
   slot replaces the icon and the padding becomes 8px so a 40px icon button lines up with the default icon position
   (source: pkg:src/components/MSearchField.vue:30-31; pkg:src/components/MSearchField.vue:98-100; pkg:src/components/MSearchField.vue:137).
@@ -98,9 +98,14 @@ the field: it never expands into a results view (that is `MSearchBar`). Event `s
 - The native WebKit cancel button is hidden, so only the library's clear button shows (source: pkg:src/components/MSearchField.vue:109).
 - Do not announce results through this component: update a visible count or a live region next to the list yourself.
 
+- **Layout**: the root is `<label class="m3-search-field flex min-w-0 items-center text-on-surface ...">`, so it fills the parent's width like a block (add `max-w-*` on it to limit); the input is `min-w-0 flex-1` and the clear button and `#trailing` content are `shrink-0`. Because the slots live inside the `<label>`, a click on non-interactive slot content focuses the input; put real buttons there, as the leading and trailing slots are meant for (source: pkg:src/components/MSearchField.vue:93-125).
+- **No validation, no form field role**: it has no `rules`, `name` prop or `MForm` registration; `name`, `required`, `maxlength` and `autocomplete` pass through as attributes to the `<input>`, and `required` adds no asterisk (source: pkg:src/components/MSearchField.vue:22-55; pkg:src/components/MSearchField.vue:111).
+- **`modelValue` is optional** (default `''`); the field is controlled, so without `v-model` typing does not change what the input shows (source: pkg:src/components/MSearchField.vue:25; pkg:src/components/MSearchField.vue:103; pkg:src/components/MSearchField.vue:61-63).
+- **The value does not render a clear button when empty or disabled**, and the clear button is a a plain button (type button), so it never submits a surrounding form (source: pkg:src/components/MSearchField.vue:115-118).
+
 ## SSR / Nuxt
 
-Renders the same HTML on the server; there are no browser-only calls at setup (source: pkg:src/components/MSearchField.vue:57-80).
+Hydration-safe: renders the same HTML on the server; setup uses only `useLocale()` and `useAttrs()`, with no `Date`, `window` or `navigator`, and the `<input>` ref is touched only in event handlers (source: pkg:src/components/MSearchField.vue:49-80).
 Auto-imported in Nuxt as `<MSearchField>`.
 
 ## Examples
@@ -212,5 +217,5 @@ const query = defineModel<string>({ default: '' })
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/msearchfield
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MSearchField.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MSearchField.vue
 - Used by example apps: chat, desktop, feed, files, forge, mail, music, org, store.

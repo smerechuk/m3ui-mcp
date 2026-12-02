@@ -12,9 +12,9 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:342-358"
   - "pkg:src/composables/drawGeometry.ts:381-388"
   - "pkg:src/__tests__/drawGeometry.test.ts:50-57"
-  - "lib@9a05736:CHANGELOG.md:274"
-  - "docs@51b7fdc:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:58-65"
+  - "lib@5999b7c:CHANGELOG.md:412"
+  - "docs@b784151:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:63-70"
   - "pkg:src/components/MDrawCanvas.vue:622-624"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
@@ -35,7 +35,7 @@ A markup string. Insert it with `v-html` inside an `<svg>` or concatenate it int
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM; safe on the server and during SSR. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:58-65).
+Pure, no Vue, no DOM; safe on the server and during SSR. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:63-70).
 
 ## Behavior
 
@@ -134,4 +134,4 @@ const markup = itemSvg(label) // "A &amp; B" is escaped
 
 ## Demo
 
-- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@9a05736:CHANGELOG.md:274).
+- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@5999b7c:CHANGELOG.md:412).

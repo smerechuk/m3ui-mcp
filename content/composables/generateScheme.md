@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MScheme.vue"
   - "pkg:src/__tests__/dynamicColor.test.ts"
   - "pkg:src/__tests__/MScheme.test.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/PalettesPage.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/PalettesPage.vue"
   - "https://m3ui.dev/styles/palettes.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
@@ -133,4 +133,4 @@ export async function brandCss(seed: string) {
 ## Demo
 
 - Docs: https://m3ui.dev/styles/palettes.md
-- Source: docs@51b7fdc:src/pages/PalettesPage.vue
+- Source: docs@b784151:src/pages/PalettesPage.vue

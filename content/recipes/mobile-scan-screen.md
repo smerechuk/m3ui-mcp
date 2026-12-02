@@ -12,19 +12,19 @@ sources:
   - "https://m3.material.io/foundations/accessible-design/accessibility-basics"
   - "https://m3.material.io/components/buttons/guidelines"
   - "pkg:src/components/MTopAppBar.vue:34-60"
-  - "pkg:src/components/MIcon.vue:1-27"
+  - "pkg:src/components/MIcon.vue:1-39"
   - "pkg:src/components/MButton.vue:36-47"
   - "pkg:src/components/MButton.vue:136-146"
-  - "pkg:src/components/MTextField.vue:140-160"
+  - "pkg:src/components/MTextField.vue:191-210"
   - "pkg:src/components/MBottomSheet.vue:24-32"
   - "pkg:src/components/MBottomSheet.vue:51-55"
-  - "pkg:src/components/MProgressBar.vue:214-222"
+  - "pkg:src/components/MProgressBar.vue:370-378"
   - "pkg:src/components/MAlert.vue:70-82"
-  - "pkg:src/styles/theme.css:51-52"
-  - "pkg:src/styles/theme.css:254-255"
+  - "pkg:src/styles/theme.css:54-55"
+  - "pkg:src/styles/theme.css:294-295"
 verified:
-  by: "B8"
-  at: "2026-11-27"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -38,9 +38,9 @@ Do not use it as a general list screen. If the person must also browse many item
 
 - `MTopAppBar` (`variant: 'small'`): the title and a back arrow; set `navigation-label` (source: pkg:src/components/MTopAppBar.vue:34-60).
 - `MCard` (`variant: 'filled'`): the "scan this now" block; a plain `div` with container tokens for the result block.
-- `MIcon`: result icons; decorative by default, so the text carries the meaning (source: pkg:src/components/MIcon.vue:1-27).
-- `MProgressBar` (`value`, `label`): "3 of 12"; it renders `role="progressbar"` with `aria-valuenow` (source: pkg:src/components/MProgressBar.vue:214-222).
-- `MTextField`: the field a hardware reader types into and the manual fallback. Its element and `focus()` are exposed (`inputEl`, `focus`, `select`) (source: pkg:src/components/MTextField.vue:151-160).
+- `MIcon`: result icons; decorative by default, so the text carries the meaning (source: pkg:src/components/MIcon.vue:1-39).
+- `MProgressBar` (`value`, `label`): "3 of 12"; it renders `role="progressbar"` with `aria-valuenow` (source: pkg:src/components/MProgressBar.vue:370-378).
+- `MTextField`: the field a hardware reader types into and the manual fallback. Its element and `focus()` are exposed (`inputEl`, `focus`, `select`) (source: pkg:src/components/MTextField.vue:191-210).
 - `MButton` with `size="md"` (56 px, `text-title-medium`): the only large action; the sizes are `xs` 32, `sm` 40, `md` 56, `lg` 96, `xl` 136 px, and the default `sm` is below a 44 px glove target (source: pkg:src/components/MButton.vue:36-47; pkg:src/components/MButton.vue:136-146).
 - `MBottomSheet` with `max-height="92vh"`: hosts the camera view; `fullHeight` is deprecated in favour of `max-height` (source: pkg:src/components/MBottomSheet.vue:24-32).
 - `MList` and `MListItem`: the last few scans.
@@ -250,9 +250,11 @@ On a tablet (600 px and up) put the list of lines in a second column and keep th
 
 - A hardware reader types into whatever has focus. After the result, the camera sheet closing or a dialog, focus must return to the field (`nextTick` then `focus()`); `MDialog` does not manage focus, so a scan can land in a field behind it (see gaps.md, section "Focus management in modals"). Disable the field (`blocked`) while a dialog or the sheet is open.
 - `MTextField` does not pass `inputmode`, `enterkeyhint` or `aria-label` to its `<input>` and has no `placeholder` prop; the second example sets them on `inputEl` after mount (see gaps.md, section "Text field attributes do not reach the input"). A label is required.
-- `@keydown.enter` on `MTextField` works because the event bubbles to the component's root element; it is not a declared event of the component (inferred from source: pkg:src/components/MTextField.vue:140-160).
+- `@keydown.enter` on `MTextField` works because the event bubbles to the component's root element; it is not a declared event of the component (inferred from source: pkg:src/components/MTextField.vue:87; pkg:src/components/MTextField.vue:191-210).
 - `MAlert` has no `role`; for a result that must be announced use your own `role="alert"` (errors) or `role="status"` (the rest), as above (inferred from source: pkg:src/components/MAlert.vue:70-82).
 - There is no warning color role. Do not invent one with a literal color in the template; use `tertiary-container` plus an icon and text, or add the token in `main.css` (see gaps.md).
 - `MBottomSheet` with `fullHeight` is deprecated; use `max-height="92vh"`. The sheet is for the camera view only; a sheet inside a sheet is hard to close on a phone.
+- The result box is one element whose `role` flips between `alert` and `status` and whose text changes. A live region is announced reliably when it is inserted, not when its role changes, and two identical wrong scans in a row produce the same text and no new announcement. Add `:key="counter"` (a number you increase on every scan) to the result box so each scan inserts a fresh element.
+- `MDialog` and `MBottomSheet` render their content through `Teleport to="body"`, and `MDialog` renders it on the first render when `modelValue` starts as `true`. For a scan screen that opens a confirmation dialog on load (for example a "resume session" prompt), set the flag in `onMounted` so the server HTML and the first client render match (source: pkg:src/components/MDialog.vue:106-147; pkg:src/components/MBottomSheet.vue:212).
 - A camera stream reports the same code on every frame. Count one reading once (ignore the same code for a second or two) or one product becomes five pieces; a reader or typed code needs no such guard.
 - Do not rely on sound alone in a warehouse; it is often too loud to hear. Sound and vibration are options, the visual answer is not.

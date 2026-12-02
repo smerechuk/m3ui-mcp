@@ -14,11 +14,11 @@ sources:
   - "pkg:src/components/MGantt.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:269"
-  - "docs@51b7fdc:src/pages/components/gantt/MGantt.vue"
-  - "docs@51b7fdc:src/pages/composables/useGantt.vue"
+  - "lib@5999b7c:CHANGELOG.md:407"
+  - "docs@b784151:src/pages/components/gantt/MGantt.vue"
+  - "docs@b784151:src/pages/composables/useGantt.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
-  - "docs@51b7fdc:src/examples/roadmap/RoadmapExample.vue"
+  - "docs@b784151:src/examples/roadmap/RoadmapExample.vue"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -30,7 +30,7 @@ Pure function that returns the critical path over the tasks' current dates: the 
 
 - Use it for "when does the plan really end and what must not slip" outside a chart (a KPI, a warning, a server check). Inside a chart, `useGantt().criticalPath` already holds the same result, computed over the chart's rolled-up tasks, whether or not the chart highlights it (source: pkg:src/components/MGantt.vue:342-343; pkg:src/components/MGantt.vue:1290).
 - `<MGantt critical-path>` only highlights the tasks and dependencies; the slack values also feed the bar tooltip, which shows them only while `critical-path` is on (source: pkg:src/components/MGantt.vue:342; pkg:src/components/MGantt.vue:1670-1671; pkg:src/__tests__/MGantt.test.ts:114-124).
-- It reads dates as they are. It does not reschedule: run `scheduleTasks` first if dependencies may be violated (the MGantt demo page's "without the chart" snippet does this order; the roadmap example calls `criticalPath` on `rollupSummaries` output instead) (source: pkg:src/composables/ganttSchedule.ts:322-324; docs@51b7fdc:src/pages/components/gantt/MGantt.vue:230-234; docs@51b7fdc:src/examples/roadmap/RoadmapExample.vue:59).
+- It reads dates as they are. It does not reschedule: run `scheduleTasks` first if dependencies may be violated (the MGantt demo page's "without the chart" snippet does this order; the roadmap example calls `criticalPath` on `rollupSummaries` output instead) (source: pkg:src/composables/ganttSchedule.ts:322-324; docs@b784151:src/pages/components/gantt/MGantt.vue:230-234; docs@b784151:src/examples/roadmap/RoadmapExample.vue:59).
 
 ## Returns
 
@@ -44,7 +44,7 @@ Pure function that returns the critical path over the tasks' current dates: the 
 ## Lifecycle and SSR
 
 - Pure and synchronous: safe on the server and in workers (source: pkg:src/composables/ganttSchedule.ts:1-4).
-- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:61-64).
+- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:66-69).
 
 ## Behavior
 
@@ -171,5 +171,5 @@ const finish = computed(() => criticalPath(props.tasks, { calendar: {} }).finish
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt.
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt.
 - Example apps that use it: `roadmap` (https://m3ui.dev/examples/roadmap).

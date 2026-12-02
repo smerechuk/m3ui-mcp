@@ -16,8 +16,8 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/runtime/plugin.js"
   - "nuxt:README.md"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/NuxtPage.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/NuxtPage.vue"
   - "https://m3ui.dev/getting-started/nuxt.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
@@ -29,7 +29,7 @@ Works out, from a request's headers, the window size the server should render th
 ## Usage
 
 - Use it in a custom SSR entry (Vite SSR, Express, Hono). In Nuxt the module calls it for you (source: nuxt:dist/runtime/plugin.js:15-19).
-- It matters for `MNavigationSuite`, `MListDetail`, `MSupportingPane` and `useWindowSizeClass()`: they measure their own size, which a server cannot, so without a viewport they render compact on the server and then switch once mounted (source: pkg:src/plugin.ts:93-96; nuxt:README.md:156-162).
+- It matters for `MNavigationSuite`, `MListDetail`, `MSupportingPane` and `useWindowSizeClass()`: they measure their own size, which a server cannot, so without a viewport they render compact on the server and then switch once mounted (source: pkg:src/plugin.ts:94-97; nuxt:README.md:159-165).
 - Sources, in priority order (source: pkg:src/composables/viewportHints.ts:59-64; pkg:src/__tests__/viewportHints.test.ts:11-18):
   1. The `m3-viewport` cookie (`<width>x<height>`), written by the browser when `createM3UI({ cookies: true })` is on: any visit after the first.
   2. Chromium's viewport client hints `Sec-CH-Viewport-Width` and `Sec-CH-Viewport-Height`, once the server asked for them with `VIEWPORT_HINTS`. Older Chromium sends only the width: the height is then `width * 2.2` below 600 px, else `width * 0.625`, rounded.
@@ -55,7 +55,7 @@ The device guess uses fixed sizes (source: pkg:src/composables/viewportHints.ts:
 
 - Server-side only in practice: it is a pure function of the headers and never touches `window` or `document`. It accepts a fetch `Headers` or a plain object (Node, h3) and matches header names case-insensitively (source: pkg:src/composables/viewportHints.ts:3-32; pkg:src/__tests__/viewportHints.test.ts:31-36).
 - Sizes must be finite, positive and below 20 000; anything else (a garbled cookie such as `wide`) is ignored and the next source is tried (source: pkg:src/composables/viewportHints.ts:34-43; pkg:src/__tests__/viewportHints.test.ts:33).
-- The server size is only the first paint: after hydration the layouts measure and settle on the exact size. A layout placed in a narrower column than the window corrects itself on the client (source: nuxt:README.md:156-162).
+- The server size is only the first paint: after hydration the layouts measure and settle on the exact size. A layout placed in a narrower column than the window corrects itself on the client (source: nuxt:README.md:159-165).
 
 ## Behavior
 
@@ -90,7 +90,7 @@ export async function render(request: Request): Promise<string> {
 }
 ```
 
-With a desktop size the suite renders a rail beside the content; with `undefined` it renders a bar under it (source: pkg:src/__tests__/ssr.test.ts:154-159).
+With a desktop size the suite renders a rail beside the content; with `undefined` it renders a bar under it (source: pkg:src/__tests__/ssr.test.ts:160-165).
 
 ### Advanced: exact size on the first visit with client hints, and a prefix
 
@@ -130,7 +130,7 @@ The module reads the cookie or the headers on the server (`fromHeaders(useReques
 
 ### Scenario: the worker app on a scanner phone
 
-Phones should get their compact layout from the first byte. Keep `cookies: true` (the default guess already treats a mobile user agent as 412 x 915) and turn `viewportHints` on only if a wrong first paint is visible on tablets (source: nuxt:README.md:156-162).
+Phones should get their compact layout from the first byte. Keep `cookies: true` (the default guess already treats a mobile user agent as 412 x 915) and turn `viewportHints` on only if a wrong first paint is visible on tablets (source: nuxt:README.md:159-165).
 
 ```vue
 <!-- nuxt -->
@@ -147,13 +147,13 @@ const { widthClass, heightClass } = useM3WindowSizeClass()
 ## Pitfalls
 
 - Needs `cookies: true` on the plugin for anything beyond the device guess and the hints: without it no `m3-viewport` cookie is ever written (source: pkg:src/composables/_ssrState.ts:55-58).
-- Forgetting the same `storagePrefix` makes it read the unprefixed cookie of another app (source: pkg:src/composables/viewportHints.ts:36-37; pkg:src/plugin.ts:84-88).
-- The guess is a size standing for a device kind, not a measurement: a desktop browser in a narrow window is rendered as 1280 x 800 on the first visit and corrected on the client (source: nuxt:README.md:156-162).
+- Forgetting the same `storagePrefix` makes it read the unprefixed cookie of another app (source: pkg:src/composables/viewportHints.ts:36-37; pkg:src/plugin.ts:85-89).
+- The guess is a size standing for a device kind, not a measurement: a desktop browser in a narrow window is rendered as 1280 x 800 on the first visit and corrected on the client (source: nuxt:README.md:159-165).
 - Client hints are Chromium only; Safari and Firefox fall back to the guess (source: pkg:src/composables/viewportHints.ts:12-13; pkg:src/composables/viewportHints.ts:80).
-- Client hints cost one repeated first request (`Critical-CH`); this is why the Nuxt option `viewportHints` is off by default (source: nuxt:README.md:108; pkg:src/composables/viewportHints.ts:14-16).
+- Client hints cost one repeated first request (`Critical-CH`); this is why the Nuxt option `viewportHints` is off by default (source: nuxt:README.md:109; pkg:src/composables/viewportHints.ts:14-16).
 - It does not set any response header; use `VIEWPORT_HINTS` for that (source: pkg:src/composables/viewportHints.ts:17).
 
 ## Demo
 
 - Docs: https://m3ui.dev/getting-started/nuxt.md
-- Source: docs@51b7fdc:src/pages/NuxtPage.vue
+- Source: docs@b784151:src/pages/NuxtPage.vue

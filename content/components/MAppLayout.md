@@ -13,11 +13,11 @@ sources:
   - "pkg:src/components/MAppLayout.vue"
   - "pkg:src/components/MTopAppBar.vue:57-58"
   - "pkg:src/components/MTopAppBar.vue:192-194"
-  - "lib@9a05736:CHANGELOG.md:1209"
-  - "lib@9a05736:CHANGELOG.md:1224"
-  - "lib@9a05736:CHANGELOG.md:1295"
-  - "docs@51b7fdc:src/pages/components/layout/MAppLayout.vue"
-verified: { by: "B3", at: "2026-11-26", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:1347"
+  - "lib@5999b7c:CHANGELOG.md:1362"
+  - "lib@5999b7c:CHANGELOG.md:1433"
+  - "docs@b784151:src/pages/components/layout/MAppLayout.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -44,7 +44,7 @@ A plain flex shell for a whole screen: an optional drawer beside a column made o
 - Root: a `div` with `flex w-full overflow-hidden bg-surface text-on-surface` and an inline `height` (source: pkg:src/components/MAppLayout.vue:20-26).
 - `drawer` slot: rendered in an `<aside class="shrink-0">` only when the slot is given; the width is whatever the slotted component has (source: pkg:src/components/MAppLayout.vue:28-30).
 - Main column: `relative flex min-w-0 flex-1 flex-col`, holding `header` (`<header>`, `shrink-0`), the default slot in `<main class="min-h-0 flex-1 overflow-y-auto">`, `footer` (`<footer>`, `shrink-0`) and the `fab` slot (source: pkg:src/components/MAppLayout.vue:33-51).
-- `drawerRight` puts the drawer after the main column with the CSS `order` classes `order-2` and `order-1` (source: pkg:src/components/MAppLayout.vue:28; pkg:src/components/MAppLayout.vue:33; lib@9a05736:CHANGELOG.md:1209).
+- `drawerRight` puts the drawer after the main column with the CSS `order` classes `order-2` and `order-1` (source: pkg:src/components/MAppLayout.vue:28; pkg:src/components/MAppLayout.vue:33; lib@5999b7c:CHANGELOG.md:1347).
 - `height`: any CSS length; default `100dvh` (a falsy value also gives `100dvh`). `100%` fits the parent (source: pkg:src/components/MAppLayout.vue:20-22).
 - The `<aside>`, `<header>` and `<footer>` wrappers exist only for the slots you fill, so an empty region takes no space (source: pkg:src/components/MAppLayout.vue:28; pkg:src/components/MAppLayout.vue:35; pkg:src/components/MAppLayout.vue:45).
 
@@ -54,12 +54,15 @@ A plain flex shell for a whole screen: an optional drawer beside a column made o
 - The scroll behavior of `MTopAppBar` listens to `window` unless you set `MTopAppBar.scrollTarget` (source: pkg:src/components/MTopAppBar.vue:192-194). Inside `MAppLayout` the scroller is `<main>`, so pass a selector such as `main` or the element, or the bar will not react (inferred from source: pkg:src/components/MAppLayout.vue:40).
 - No state, events or exposed members: it never opens, closes or collapses the drawer. Drive `MNavigationDrawer` yourself (its model and `MNavigationDrawer.collapsed`) (source: pkg:src/components/MAppLayout.vue:11-24).
 - Not responsive: the drawer slot is shown whenever it is filled. To hide it on a small window, render the slot conditionally (`<template v-if="wide" #drawer>`) or use a modal `MNavigationDrawer` (inferred from source: pkg:src/components/MAppLayout.vue:28).
-- The `fab` slot is output as is, inside the `relative` main column and outside `<main>`; it is not positioned for you. Wrap the button in `MAbsolute` (for example `MAbsolute.placement=bottom-right`) so it floats over the content instead of becoming a flex item (source: pkg:src/components/MAppLayout.vue:49-50; docs@51b7fdc:src/pages/components/layout/MAppLayout.vue:48).
+- The `fab` slot is output as is, inside the `relative` main column and outside `<main>`; it is not positioned for you. Wrap the button in `MAbsolute` (for example `MAbsolute.placement=bottom-right`) so it floats over the content instead of becoming a flex item (source: pkg:src/components/MAppLayout.vue:49-50; docs@b784151:src/pages/components/layout/MAppLayout.vue:48).
 
 ## Styling
 
 - Colours come from roles: `bg-surface text-on-surface` on the root. Give each child its own surface (`MNavigationDrawer` is `bg-surface` inline, a top app bar uses its own container colour) instead of recolouring the shell (source: pkg:src/components/MAppLayout.vue:26).
 - Sizes: set `height` or an ancestor height; there is no width prop. Put `class` on the root for margins or borders (attributes fall through to the single root element) (inferred from source: pkg:src/components/MAppLayout.vue:25-26).
+- The height is an inline `style` (`height: 100dvh` unless `height` is given), so a utility class such as `h-screen`, `h-full` or `h-[600px]` on `<MAppLayout>` loses to it. Use the `height` prop; `min-h-*`/`max-h-*` classes still apply (source: pkg:src/components/MAppLayout.vue:20-22; pkg:src/components/MAppLayout.vue:26).
+- `<main>` has `overflow-y-auto` and no `overflow-x` value, which CSS then computes as `auto` too: content wider than the main column (a wide table) scrolls horizontally inside `<main>`, not on the page, because the root is `overflow-hidden` (inferred from source: pkg:src/components/MAppLayout.vue:26; pkg:src/components/MAppLayout.vue:40).
+- `<main>` is not `relative`; the nearest positioned ancestor for `MAbsolute` content placed in the default slot is the main column (`relative`), which does not scroll with the content, so an `MAbsolute` in the default slot stays put while `<main>` scrolls (inferred from source: pkg:src/components/MAppLayout.vue:33; pkg:src/components/MAppLayout.vue:40).
 - Do not add `overflow-*` or `height` classes on `<main>`: you cannot reach it, and the shell depends on `min-h-0 flex-1` to let only the content scroll.
 
 ## Accessibility
@@ -216,10 +219,10 @@ Mobile or narrow-screen layouts that adapt between bottom bars and rails should 
 - `MTopAppBar` scroll effects do nothing until `scrollTarget` points at the `<main>` (see Behavior).
 - `fab` content is not positioned; without `MAbsolute` (or your own `absolute` classes) it lands in the flow after the footer (source: pkg:src/components/MAppLayout.vue:49-50).
 - The drawer is not hidden on a small window and the shell has no breakpoint; a sidebar beside the content on a phone eats most of the width. Use `MNavigationSuite` for responsive navigation or a modal drawer (inferred from source: pkg:src/components/MAppLayout.vue:28).
-- Drawer width was once ignored when set by a prop; fixed in 0.2.4. The width belongs to the drawer component, not to the layout (source: lib@9a05736:CHANGELOG.md:1224).
+- Drawer width was once ignored when set by a prop; fixed in 0.2.4. The width belongs to the drawer component, not to the layout (source: lib@5999b7c:CHANGELOG.md:1362).
 - `MAppLayout` does not remember the sidebar width or collapsed state; persist them in your app state or storage if needed.
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MAppLayout.vue; site: https://m3ui.dev/components/layout/mapplayout.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MAppLayout.vue; site: https://m3ui.dev/components/layout/mapplayout.
 - No example app uses it directly.

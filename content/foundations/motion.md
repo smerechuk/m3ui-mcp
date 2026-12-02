@@ -145,16 +145,16 @@ sources:
   - "https://m3.material.io/styles/motion/transitions/applying-transitions"
   - "https://m3.material.io/foundations/usability/overview"
   - "https://m3.material.io/styles/motion/transitions/applying-transitions"
-  - "pkg:src/styles/theme.css:91-118"
+  - "pkg:src/styles/theme.css:116-143"
   - "pkg:src/composables/motion.ts:1-73"
   - "pkg:src/__tests__/motion.test.ts"
-  - "pkg:src/components/MTransition.vue:15"
+  - "pkg:src/components/MTransition.vue:16"
   - "pkg:src/components/MContainerTransform.vue:33"
   - "pkg:src/composables/useScrollReveal.ts:51-127"
   - "pkg:src/components/MLoadingIndicator.vue:156-180"
   - "pkg:src/__tests__/MTransition.test.ts"
   - "pkg:src/composables/_useSpring.ts:10-78"
-  - "pkg:src/components/MWindow.vue:742"
+  - "pkg:src/components/MWindow.vue:743"
   - "pkg:src/components/MShape.vue:59-89"
 verified:
   by: "A3"
@@ -168,7 +168,7 @@ M3's motion system is physics-based: **motion schemes** (expressive, standard) o
 (position, size, shape) and **effects** (color, opacity), each fast/default/slow (source:
 https://m3.material.io/styles/motion/overview/how-it-works). Easing and duration tokens remain for CSS and simple
 tweens (source: https://m3.material.io/styles/motion/easing-and-duration/tokens-specs). M3UI has both: CSS
-`--ease-*` / `--duration-*` (source: pkg:src/styles/theme.css:91-118), the same values in JS (`motionEasings`,
+`--ease-*` / `--duration-*` (source: pkg:src/styles/theme.css:116-143), the same values in JS (`motionEasings`,
 `motionDurations`, `cubicBezier`) and spring specs (`motionSprings`, `useSpring`) (source: pkg:src/composables/motion.ts:1-73).
 Spring details are in the springs guideline.
 
@@ -188,7 +188,7 @@ Suggested defaults: emphasized 500ms (on screen), emphasized decelerate 400ms (e
 https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration). On the web the full
 emphasized curve is a path that CSS cannot express; M3 suggests standard as the CSS fallback
 (source: https://m3.material.io/styles/motion/easing-and-duration/tokens-specs), and M3UI's `--ease-emphasized`
-indeed equals `--ease-standard`, `cubic-bezier(0.2, 0, 0, 1)` (source: pkg:src/styles/theme.css:94-97).
+indeed equals `--ease-standard`, `cubic-bezier(0.2, 0, 0, 1)` (source: pkg:src/styles/theme.css:119-122).
 
 ### enter-exit-asymmetry
 
@@ -199,7 +199,7 @@ Entering: decelerate to rest; exiting for good: accelerate away, shorter
 
 Container transform, shared axis, fade through and fade (source:
 https://m3.material.io/styles/motion/transitions/applying-transitions). `MTransition` implements shared-axis and
-fade-through (source: pkg:src/components/MTransition.vue:15; pkg:src/__tests__/MTransition.test.ts);
+fade-through (source: pkg:src/components/MTransition.vue:16; pkg:src/__tests__/MTransition.test.ts);
 `MContainerTransform` + `useContainerTransform` the container transform (source:
 pkg:src/components/MContainerTransform.vue:33). Plain fade is a Vue `<Transition>` with the tokens.
 
@@ -228,7 +228,7 @@ setting itself (inferred from source: pkg:src/composables/_useSpring.ts:21-78).
 - View transitions: `<MTransition type="shared-axis" :reverse="goingBack">`; route changes between unrelated tabs:
   `type="fade-through"`.
 - `MWindow` and context menus use emphasized-decelerate open / accelerate close internally
-  (source: pkg:src/components/MWindow.vue:742).
+  (source: pkg:src/components/MWindow.vue:743).
 
 ## Application guide
 

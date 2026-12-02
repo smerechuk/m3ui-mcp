@@ -14,15 +14,15 @@ sources:
   - "pkg:src/composables/useMediaPlayer.ts:1-406"
   - "pkg:src/media.ts:1-5"
   - "pkg:src/__tests__/MVideoPlayer.test.ts:1-201"
-  - "lib@9a05736:CHANGELOG.md:245"
+  - "lib@5999b7c:CHANGELOG.md:383"
   - "nuxt:dist/module.mjs:7-17"
-  - "nuxt:dist/module.mjs:52-57"
-  - "docs@51b7fdc:src/pages/components/media/MVideoPlayer.vue"
-  - "docs@51b7fdc:src/examples/files/components/Viewer.vue:70"
+  - "nuxt:dist/module.mjs:56-61"
+  - "docs@b784151:src/pages/components/media/MVideoPlayer.vue"
+  - "docs@b784151:src/examples/files/components/Viewer.vue:70"
 verified:
-  by: "B5"
-  at: "2026-11-28"
-  method: "source-read"
+  by: "R2"
+  at: "2026-12-02"
+  method: source-read
 ---
 
 ## Summary
@@ -71,7 +71,7 @@ verified:
 ## SSR / Nuxt
 
 - SSR-safe: `ResizeObserver`, `document.pictureInPictureEnabled`, `fullscreenchange` listeners, and HLS initialization run on client mount; `useMediaPlayer` guards browser globals (source: pkg:src/components/MVideoPlayer.vue:472-492; pkg:src/composables/useMediaPlayer.ts:85-86).
-- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MVideoPlayer>` from `@m3ui-vue/m3ui-vue/media` with no required peer dependencies (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:52-57).
+- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MVideoPlayer>` from `@m3ui-vue/m3ui-vue/media` with no required peer dependencies (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -183,8 +183,10 @@ const playing = ref(false)
 - `player` is read once at setup and is not reactive to prop replacement (source: pkg:src/components/MVideoPlayer.vue:103-104; pkg:src/components/MVideoPlayer.vue:182).
 - Fullscreen calls `document.documentElement.requestFullscreen()` and puts `fixed inset-0 z-400` on the player so teleported `MMenu` popups stay visible above the video; on iPhone Safari without element Fullscreen API, it delegates to `video.webkitEnterFullscreen()`, where custom slots and menus are not shown (source: pkg:src/components/MVideoPlayer.vue:317-335).
 - In `object-contain` mode, if the video's natural aspect ratio is within 2% of the box ratio, `MVideoPlayer` automatically switches to `object-cover` to avoid sub-pixel black bars along rounded corners (source: pkg:src/components/MVideoPlayer.vue:534-547).
+- **`hls.js` is not a peer dependency**: HLS on browsers without native HLS (everything but Safari) only works if you install `hls.js` yourself and pass `:hls="() => import('hls.js')"`; without the prop an `.m3u8` source is left to the browser and fails silently on Chromium/Firefox. It is a lazy import, so it never enters the bundle otherwise (source: pkg:src/components/MVideoPlayer.vue:60; pkg:src/components/MVideoPlayer.vue:142-143; pkg:src/components/MVideoPlayer.vue:403-411).
+- **Responsive controls flip after mount**: `width` starts at `640` (so `compact`, below 480 px, is false on the server and on the first client render) and is replaced by the real width in `onMounted`; on narrow screens the compact control layout appears one frame later (no hydration mismatch). Size comes from the parent width and the inline `aspect-ratio` (default `16/9`); a fixed height class competes with it (source: pkg:src/components/MVideoPlayer.vue:157; pkg:src/components/MVideoPlayer.vue:220-221; pkg:src/components/MVideoPlayer.vue:472-475; pkg:src/components/MVideoPlayer.vue:557-559).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/media/MVideoPlayer.vue and https://m3ui.dev/components/media/mvideoplayer
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/media/MVideoPlayer.vue and https://m3ui.dev/components/media/mvideoplayer
 - Used by example apps: `files` (https://m3ui.dev/examples/files).

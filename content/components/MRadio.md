@@ -13,15 +13,15 @@ nuxt: { autoImport: true, name: MRadio }
 related: [MRadioGroup, MCheckbox, MSegmentedButton, MSelect]
 keywords: [radio, radio button, single choice, option, one of many, custom layout, przycisk radio, wybór jednej opcji, opcja, pojedynczy wybór, własny układ]
 sources:
-  - "pkg:src/components/MRadio.vue:1-144"
-  - "pkg:src/components/MRadioGroup.vue:1-52"
+  - "pkg:src/components/MRadio.vue:1-156"
+  - "pkg:src/components/MRadioGroup.vue:1-113"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:798"
-  - "lib@9a05736:CHANGELOG.md:824"
-  - "lib@9a05736:CHANGELOG.md:854"
-  - "docs@51b7fdc:src/pages/components/inputs/MRadioGroup.vue"
+  - "lib@5999b7c:CHANGELOG.md:936"
+  - "lib@5999b7c:CHANGELOG.md:962"
+  - "lib@5999b7c:CHANGELOG.md:992"
+  - "docs@b784151:src/pages/components/inputs/MRadioGroup.vue"
   - "https://m3.material.io/components/radio-button"
-verified: { by: "c02-inputs-controls", at: "2026-11-26", method: "source-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -38,7 +38,7 @@ selecting it sets the shared v-model to that `value`.
 
 ### When not to use
 
-- A plain list of options: `MRadioGroup` renders the radios, the label and the layout for you (source: pkg:src/components/MRadioGroup.vue:40-50).
+- A plain list of options: `MRadioGroup` renders the radios, the label, the layout, the `radiogroup` role and `MForm` validation (`rules`, `required`, `name`) for you (source: pkg:src/components/MRadioGroup.vue:83-112).
 - More than about five options or little space: `MSelect`; two to five mutually exclusive actions in a row: `MSegmentedButton`.
 - Several independent choices: `MCheckbox`.
 - M3 guidance: https://m3.material.io/components/radio-button
@@ -46,53 +46,56 @@ selecting it sets the shared v-model to that `value`.
 ## Anatomy and variants
 
 - A 20px SVG ring (r=8, stroke 2) with an inner dot (r=4.5) that scales in, inside a 40px circular state layer
-  (source: pkg:src/components/MRadio.vue:75; pkg:src/components/MRadio.vue:104-125).
+  (source: pkg:src/components/MRadio.vue:80; pkg:src/components/MRadio.vue:116-137).
 - `color`: `primary` (default), `secondary`, `tertiary`, `error`: the color of the selected ring and dot
-  (source: pkg:src/components/MRadio.vue:31-36).
+  (source: pkg:src/components/MRadio.vue:32-37).
 - Unselected ring is `on-surface-variant` and darkens to `on-surface` on hover, press and keyboard focus
-  (source: pkg:src/components/MRadio.vue:55-59).
+  (source: pkg:src/components/MRadio.vue:59-63).
 
 ## Behavior
 
 - **Selection is by identity**: a radio is checked when `modelValue === value` (strict equality), so object values must be the
-  same reference and `1` does not match `'1'` (source: pkg:src/components/MRadio.vue:28).
+  same reference and `1` does not match `'1'` (source: pkg:src/components/MRadio.vue:29).
 - **v-model**: the native `change` event emits `update:modelValue` with `value`. A radio that is already selected emits
-  nothing, because the browser fires no change for it (inferred from source: pkg:src/components/MRadio.vue:83-90).
+  nothing, because the browser fires no change for it (inferred from source: pkg:src/components/MRadio.vue:88-95).
 - **Not grouped natively**: the input has no `name` attribute, so the browser treats each radio as its own group. Every
   radio is a Tab stop and the arrow keys do not move the selection; exclusivity comes only from the shared v-model
-  (inferred from source: pkg:src/components/MRadio.vue:83-90).
+  (inferred from source: pkg:src/components/MRadio.vue:88-95).
 - **Click target**: the row is a `<label for=id>` with an id from Vue's `useId`, so the text selects the radio too
-  (source: pkg:src/components/MRadio.vue:27; pkg:src/components/MRadio.vue:63-66).
+  (source: pkg:src/components/MRadio.vue:28; pkg:src/components/MRadio.vue:67-71).
 - **Disabled**: the native input is disabled and the whole row is drawn at 38% opacity; the state layer is not rendered
-  (source: pkg:src/components/MRadio.vue:66; pkg:src/components/MRadio.vue:88; pkg:src/components/MRadio.vue:92).
+  (source: pkg:src/components/MRadio.vue:71; pkg:src/components/MRadio.vue:93; pkg:src/components/MRadio.vue:97).
 - **Focus**: there is no ring; keyboard focus raises the state layer to 8% and darkens the unselected ring, following the
-  M3 radio tokens that define no focus indicator (source: pkg:src/components/MRadio.vue:69-73; pkg:src/components/MRadio.vue:93; lib@9a05736:CHANGELOG.md:824).
+  M3 radio tokens that define no focus indicator (source: pkg:src/components/MRadio.vue:74-78; pkg:src/components/MRadio.vue:98; lib@5999b7c:CHANGELOG.md:962).
 - No slots: the label is text only (`label` prop) (source: pkg:dist/api.json).
+- **Root and attributes**: the root is one `<label class="group inline-flex items-center gap-3 select-none">`, so `class`, `style` and other attributes (`data-*`, `aria-label`) fall through to the label, not to the `<input>`. The input is `sr-only` inside a 40px `-m-2.5` circle (source: pkg:src/components/MRadio.vue:67-72; pkg:src/components/MRadio.vue:80; pkg:src/components/MRadio.vue:88-95).
+- **No validation of its own**: `MRadio` has no `required`, `error`, `rules` or `name` (and does not register with an `MForm`); put it in an `MRadioGroup` for form validation (source: pkg:src/components/MRadio.vue:11-25).
+- **Re-clicking the selected radio** does nothing (no `change` event), so a radio cannot be used as a toggle off; a list that must allow "no choice" needs a separate "none" option or your own click handler (inferred from source: pkg:src/components/MRadio.vue:88-95).
 
 ## Styling
 
 - Colors are M3 roles through Tailwind utilities (`text-primary`, `bg-on-surface`, ...); change the role with `color`,
-  or retheme through the palette, not with per-instance classes (source: pkg:src/components/MRadio.vue:31-44).
+  or retheme through the palette, not with per-instance classes (source: pkg:src/components/MRadio.vue:32-48).
 - The dot animation is a scoped CSS rule (`m3-radio-dot`, 150 ms) with the transform origin pinned to the dot's own box
-  (source: pkg:src/components/MRadio.vue:134-143). It is not reachable from outside; do not override it.
+  (source: pkg:src/components/MRadio.vue:146-155). It is not reachable from outside; do not override it.
 - Spacing between the ring and text is `gap-3`; the 40px circle uses a negative margin so the visible ring aligns with
-  neighbors (source: pkg:src/components/MRadio.vue:65; pkg:src/components/MRadio.vue:75).
+  neighbors (source: pkg:src/components/MRadio.vue:70; pkg:src/components/MRadio.vue:80).
 
 ## Accessibility
 
 - A real `<input type="radio">` named by its `<label>` (the `label` prop). With no `label` the radio has no accessible
   name and there is no `ariaLabel` prop; attributes passed to `MRadio` land on the root label, not on the input
-  (inferred from source: pkg:src/components/MRadio.vue:63-90).
+  (inferred from source: pkg:src/components/MRadio.vue:67-95).
 - Without a shared `name`, screen readers do not announce "1 of 3" and arrow-key navigation inside the group does not
-  work (inferred from source: pkg:src/components/MRadio.vue:83-90). Wrap the radios in an element with
-  `role="radiogroup"` and an `aria-labelledby` pointing at a visible heading.
-- The ring SVG is `aria-hidden` (source: pkg:src/components/MRadio.vue:108).
-- Touch target is the 40px circle plus the clickable label (source: pkg:src/components/MRadio.vue:75).
+  work (inferred from source: pkg:src/components/MRadio.vue:88-95). `MRadioGroup` has the same limit for the radios (it does not pass a `name` to them), but it supplies the `role="radiogroup"` with `aria-label`; for loose `MRadio`s wrap them in an element with
+  `role="radiogroup"` and an `aria-labelledby` pointing at a visible heading (source: pkg:src/components/MRadioGroup.vue:84-93; pkg:src/components/MRadioGroup.vue:99-108).
+- The ring SVG is `aria-hidden` (source: pkg:src/components/MRadio.vue:120).
+- Touch target is the 40px circle plus the clickable label (source: pkg:src/components/MRadio.vue:80).
 
 ## SSR / Nuxt
 
 - Server and client render the same markup; the id comes from Vue's `useId`, which is stable across SSR and hydration
-  (source: pkg:src/components/MRadio.vue:8; pkg:src/components/MRadio.vue:27).
+  (source: pkg:src/components/MRadio.vue:8; pkg:src/components/MRadio.vue:28).
 - Nuxt: auto-registered as `<MRadio>`.
 
 ## Examples
@@ -193,16 +196,16 @@ const carrierId = defineModel<string | null>({ default: null })
 - No native grouping and no group role: add `role="radiogroup"` and a label yourself (see Accessibility), or use
   `MRadioGroup` (which also does not add the role, see its card).
 - Strict equality: a `v-model` of `'1'` and `value` of `1` never match; the radio stays unselected
-  (source: pkg:src/components/MRadio.vue:28).
+  (source: pkg:src/components/MRadio.vue:29).
 - `value` is required and `modelValue` is required: omitting either leaves every radio unselected or selected together
-  when both are `undefined` (inferred from source: pkg:src/components/MRadio.vue:11-15; pkg:src/components/MRadio.vue:28).
+  when both are `undefined` (inferred from source: pkg:src/components/MRadio.vue:12-16; pkg:src/components/MRadio.vue:29).
 - The component has no state of its own: without a parent that stores the emitted value, the selection never changes.
 - Disabled state dims the whole row including the text; do not add your own opacity on top
-  (source: pkg:src/components/MRadio.vue:66; lib@9a05736:CHANGELOG.md:798).
+  (source: pkg:src/components/MRadio.vue:71; lib@5999b7c:CHANGELOG.md:936).
 
 ## Demo
 
 - No demo page of its own: the docs repo has only the `MRadioGroup` page file (it shows `MRadioGroup` alone), while upstream's `llms.txt` generator lists `MRadio` as a separate entry hosted by the
   group page. m3ui.dev: https://m3ui.dev/components/inputs/mradio.md (the group demo: https://m3ui.dev/components/inputs/mradiogroup), GitHub:
-  https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MRadioGroup.vue
+  https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MRadioGroup.vue
 - Used by example apps (through `MRadioGroup`): forge, store.

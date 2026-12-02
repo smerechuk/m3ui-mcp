@@ -1,10 +1,10 @@
 ---
 name: MCountrySelect
-category: undocumented
+category: inputs
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
-ssr: ok
+ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MCountrySelect }
 related: [MPhoneInput, MTimezoneSelect, MAutocomplete]
@@ -12,8 +12,8 @@ keywords: [country, select, picker, flag, iso, alpha-2, international, kraj, wyb
 sources:
   - "pkg:dist/api.json"
 verified:
-  by: "B8"
-  at: "2026-11-29"
+  by: "R2"
+  at: "2026-12-02"
   method: "inferred"
 ---
 
@@ -47,6 +47,11 @@ verified:
 **`clearable`** (`boolean`): show a clear button.
 
 Supports `MForm` integration via `name`, `rules`, `validateOn`, `validateDebounce`, `required`.
+
+## SSR / Nuxt
+
+- The list is built by a `computed` in setup with `Intl.DisplayNames([lang, 'en'], { type: 'region' })` and sorted with `localeCompare`. The closed field shows the selected option's label (flag emoji plus localized name) in the server HTML, so the server's ICU data and the browser's must produce the same name, or hydration reports a text mismatch. Set the locale explicitly (`M3Locale.lang`) and use `<ClientOnly>` if a mismatch shows up (source: pkg:src/components/MCountrySelect.vue:58-79).
+- The countries come from the library's phone dataset (`PHONE_COUNTRIES`), not from a separate ISO 3166-1 list; `only` restricts and `preferred` pins countries to the top (source: pkg:src/components/MCountrySelect.vue:70-78).
 
 ## Examples
 

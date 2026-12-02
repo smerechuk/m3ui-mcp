@@ -17,9 +17,9 @@ sources:
   - "pkg:src/__tests__/MSpinner.test.ts"
   - "pkg:dist/api.json"
   - "pkg:src/components/MSnackbar.vue"
-  - "docs@51b7fdc:src/pages/components/feedback/MSpinner.vue"
+  - "docs@b784151:src/pages/components/feedback/MSpinner.vue"
   - "https://m3.material.io/components/progress-indicators/overview"
-verified: { by: "c13-feedback", at: "2026-11-26", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -146,5 +146,5 @@ defineProps<{ syncing: boolean }>()
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/feedback/MSpinner.vue; site: https://m3ui.dev/components/feedback/mspinner.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/feedback/MSpinner.vue; site: https://m3ui.dev/components/feedback/mspinner.
 - No example application uses it directly.

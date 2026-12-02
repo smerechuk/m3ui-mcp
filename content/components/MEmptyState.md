@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "docs@51b7fdc:src/pages/components/data-display/MEmptyState.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "docs@b784151:src/pages/components/data-display/MEmptyState.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -48,6 +48,8 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 ## Styling
 
 - **M3 tokens**: uses `bg-surface-container-high`, `text-on-surface-variant`, and `text-on-surface` (source: pkg:src/components/MEmptyState.vue:27-40).
+- **Fixed heading level and widths**: the title is always an `<h3>` (no `level` prop), so a page with no `h1`/`h2` above it gets a skipped heading level; the description is capped at `max-w-sm` (24 rem) and centred, while the title has no cap or truncation. The root is a block-level flex column with no `w-full`, so it fills its parent's width in a normal block or column-flex parent (source: pkg:src/components/MEmptyState.vue:22-44).
+- **Default padding is large**: `py-14` (56 px top and bottom) in the default size, so inside a short card or table cell use `compact` or a `class="py-6"` override (source: pkg:src/components/MEmptyState.vue:24).
 - **Spacing & width overrides**: `class` falls through to the root `<div>`, so vertical padding (`py-14` / `py-6`) or alignment can be adjusted directly (e.g. `class="py-8"`) (inferred from source: pkg:src/components/MEmptyState.vue:22-24).
 
 ## Accessibility
@@ -57,7 +59,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## SSR / Nuxt
 
-- **SSR safe**: pure template with zero browser APIs or lifecycle hooks (source: pkg:src/components/MEmptyState.vue:1-49; pkg:src/__tests__/ssr.test.ts:65-77).
+- **SSR safe**: pure template with zero browser APIs or lifecycle hooks (source: pkg:src/components/MEmptyState.vue:1-49; pkg:src/__tests__/ssr.test.ts:71-84).
 - **Nuxt**: auto-imported as `<MEmptyState>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -145,5 +147,5 @@ function reload() {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MEmptyState.vue and https://m3ui.dev/components/data-display/memptystate
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MEmptyState.vue and https://m3ui.dev/components/data-display/memptystate
 - Used by example apps: `feed`, `files`, `flick`, `forge`, `mail`, `music`, `recipes`, `travel` (https://m3ui.dev/examples).

@@ -16,9 +16,9 @@ sources:
   - "pkg:src/components/MMenuDivider.vue"
   - "pkg:src/components/MMenu.vue"
   - "pkg:src/components/MContextMenu.vue"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/navigation/MMenu.vue"
-verified: { by: "B4", at: "2026-11-26", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/navigation/MMenu.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -39,15 +39,15 @@ A thin separator between groups of items in an `MMenu` or `MContextMenu`. With `
 ## Anatomy and variants
 
 - Plain: an `<hr>` with `my-1 border-outline-variant` (source: pkg:src/components/MMenuDivider.vue:22).
-- `gap`: a marker the parent reads. In an expressive menu the parent cuts the slot at each gap divider and renders each group in its own 16dp-rounded, elevated box with a gap between them; the divider itself is not drawn. In a standard menu, or with `gap` off, it is a normal line (source: pkg:src/components/MMenu.vue:59-79; pkg:src/components/MMenu.vue:421-428; pkg:src/components/MMenuDivider.vue:8-15).
+- `gap`: a marker the parent reads. In an expressive menu the parent cuts the slot at each gap divider and renders each group in its own 16dp-rounded, elevated box with a gap between them; the divider itself is not drawn. In a standard menu, or with `gap` off, it is a normal line (source: pkg:src/components/MMenu.vue:58-67; pkg:src/components/MMenu.vue:435-442; pkg:src/components/MMenuDivider.vue:8-15).
 
 ## Behavior
 
 - The component has no logic: `gap` is declared as a prop but the template never uses it. The effect comes from the parent's slot inspection (source: pkg:src/components/MMenuDivider.vue:6-23).
-- Detection compares the vnode type with `MMenuDivider` and accepts `gap` as `''` (bare attribute), `true` or `'true'`. Fragments (a `v-for`, a `<template v-if>`) are flattened first (source: pkg:src/components/MMenu.vue:47-63).
-- Groups with no items are dropped, so a leading, trailing or doubled gap divider adds no empty box (source: pkg:src/components/MMenu.vue:77).
-- A grouped menu has no shared panel shadow or background: each group box carries its own `bg-surface-container` and elevation (source: pkg:src/components/MMenu.vue:383-399; pkg:src/components/MMenu.vue:422-428).
-- In a `MContextMenu` the grouping logic is the same code (copied into that file) (source: pkg:src/components/MContextMenu.vue:46-77; pkg:src/components/MContextMenu.vue:370-376).
+- Detection lives in `splitMenuGroups` (shared by `MMenu`, `MContextMenu` and `MMenuItem` flyouts): it compares the vnode type with the imported `MMenuDivider` and accepts `gap` as `''` (bare attribute), `true` or `'true'`. Fragments (a `v-for`, a `<template v-if>`) are flattened first (source: pkg:src/composables/_menuGroups.ts:4-16; pkg:src/composables/_menuGroups.ts:24-31).
+- Groups with no items are dropped, so a leading, trailing or doubled gap divider adds no empty box (source: pkg:src/components/MMenu.vue:65).
+- A grouped menu has no shared panel shadow or background: each group box carries its own `bg-surface-container` and elevation (source: pkg:src/components/MMenu.vue:396-412; pkg:src/components/MMenu.vue:436-442).
+- In a `MContextMenu` and in flyout submenus of an expressive `MMenuItem` the grouping uses the same `splitMenuGroups` function (source: pkg:src/components/MContextMenu.vue:55-59; pkg:src/components/MContextMenu.vue:357-362; pkg:src/components/MMenuItem.vue:130-131).
 
 ## Styling
 
@@ -60,7 +60,10 @@ A thin separator between groups of items in an `MMenu` or `MContextMenu`. With `
 
 ## SSR / Nuxt
 
-- A static element rendered inside an opened menu; no browser access. Auto-imported as `<MMenuDivider>`.
+- The divider itself is a static `<hr>`; no browser access. Auto-imported as `<MMenuDivider>` (source: pkg:src/components/MMenuDivider.vue:20-22).
+- **Hydration hazard of `gap`.** The component is never rendered where the gap is a marker: `MMenu` calls the slot inside a `computed`, drops every gap divider VNode and renders each remaining group through `<component :is="() => group" />`, a new inline function (so a new component type) on every render of the menu. The group content is therefore unmounted and mounted again whenever the menu re-renders (open, position update, submenu navigation). The reported `Hydration node mismatch` after the first click (Nuxt, even inside `<ClientOnly>`) could not be reproduced by reading the source because the panel is not in the server HTML; this buffering is the only matching mechanism. See the `MMenu` card, SSR / Nuxt (source: pkg:src/components/MMenu.vue:63-67; pkg:src/components/MMenu.vue:436-441).
+- **Safe workaround.** Use `<MMenuDivider />` without `gap` (plain `<hr>`, slot rendered directly) or a standard menu. A plain divider in an expressive menu stays inside one group (source: pkg:src/components/MMenu.vue:443; pkg:src/composables/_menuGroups.ts:20-23).
+- The same hazard applies to every consumer of `splitMenuGroups`: `MMenu`, `MContextMenu` and flyout submenus in `MMenuItem`. No other grouped component in the library buffers VNodes this way except as noted in `MStack`.
 
 ## Examples
 
@@ -144,9 +147,10 @@ const groups = [
 ## Pitfalls
 
 - `gap` does nothing in a standard menu: you get an ordinary line. Set the expressive variant on the menu, not on the divider.
-- A gap divider hidden inside your own wrapper component is not seen, because only direct vnodes of the slot (and fragments) are compared; keep dividers as direct children (source: pkg:src/components/MMenu.vue:59-63).
-- Many gap groups make a menu taller, because each group is a separate box with margins; on a phone keep to two or three groups (inferred from source: pkg:src/components/MMenu.vue:422-428).
+- A gap divider hidden inside your own wrapper component is not seen, because only direct vnodes of the slot (and fragments) are compared; keep dividers as direct children. `<LazyMMenuDivider>` (Nuxt lazy component) is a different type and is not recognised either (source: pkg:src/composables/_menuGroups.ts:12-16).
+- `gap` is declared but unused in the divider's own template (a prop declared with no template use), so passing `gap` as a dynamic expression only works when it evaluates to `true`/`''`/`'true'`.
+- Many gap groups make a menu taller, because each group is a separate box with margins; on a phone keep to two or three groups (inferred from source: pkg:src/components/MMenu.vue:436-442).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/navigation/MMenu.vue (hosts this component); site: https://m3ui.dev/components/navigation/mmenu (there is no separate `mmenudivider` page).
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/navigation/MMenu.vue (hosts this component); site: https://m3ui.dev/components/navigation/mmenu (there is no separate `mmenudivider` page).

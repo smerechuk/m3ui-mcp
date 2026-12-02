@@ -1,6 +1,6 @@
 ---
 name: MFormBuilder
-category: undocumented
+category: inputs
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.8.0"
@@ -12,8 +12,8 @@ keywords: [form builder, form designer, drag and drop, no code, low code, schema
 sources:
   - "pkg:dist/api.json"
 verified:
-  by: "B8"
-  at: "2026-11-29"
+  by: "R2"
+  at: "2026-12-02"
   method: "inferred"
 ---
 
@@ -35,7 +35,20 @@ verified:
 ## Behavior
 `modelValue`: `FormSchema` (default `{ fields: [] }`) — the form being designed. Emits `update:modelValue` on every change. `types`: `FormFieldType[]` — which field types appear in the palette and in what order; all are shown by default.
 
-Exposed: `add(type)` to append a field of the given type programmatically; `select(index)` to focus a field in the editor.
+Exposed: `add(type)` to add a field of the given type programmatically (inserted after the selected field, at the end when none is selected); `select(index)` to focus a field in the editor.
+
+- The schema is rebuilt from `modelValue` only when it is not the object the builder emitted last; every edit emits a new `FormSchema` and drops a property that became empty. Changing a label renames `name` automatically while the name still equals the slug of the old label; names stay unique with a numeric suffix (source: pkg:src/components/MFormBuilder.vue:63-130).
+- Options of `select`, `radio` and `autocomplete` are edited as text, one per line; `label=value` sets a separate value (numeric values become numbers). Only the first `visibleWhen` condition (with `equals`) is editable (source: pkg:src/components/MFormBuilder.vue:160-208).
+- The settings pane edits label, description (headings), name, required, placeholder, hint, options, min/max/step, `minLength`/`maxLength`, `pattern` with `patternMessage`, rows, width and one `visibleWhen` condition. `default`, `icon`, `disabled` and custom `rules` have no UI; keys in a stored schema are preserved (the edit merges the patch) but cannot be changed there (source: pkg:src/components/MFormBuilder.vue:115-130; pkg:src/components/MFormBuilder.vue:317-360).
+
+## Styling
+
+- Layout contract: the root is `div.m3-form-builder` with a container-query class, `rounded-xl border border-outline-variant bg-surface`, and an unscoped base-layer rule makes it `display: flex; flex-direction: column; overflow: hidden`. The panes are `min-h-0 flex-1`, so they scroll internally only when the parent gives the builder a definite height (for example `h-[640px]`); in an auto-height parent it grows with its content. `class`/`style` fall through to that root (source: pkg:src/components/MFormBuilder.vue:246-256; pkg:src/components/MFormBuilder.vue:274-276; pkg:src/components/MFormBuilder.vue:405-416).
+- The three editor columns (palette 13rem, field list, settings 19rem) appear only when the builder's own width reaches the 3xl container size (48rem); narrower, the panes stack. It is a container query, not a viewport breakpoint (source: pkg:src/components/MFormBuilder.vue:256-259; pkg:src/components/MFormBuilder.vue:311).
+
+## SSR / Nuxt
+
+- No browser API runs in setup or render; the clipboard is used only in the JSON-tab copy handler (inside try/catch). Field ids come from a per-instance counter starting at 0, the same on server and client (source: pkg:src/components/MFormBuilder.vue:63-71; pkg:src/components/MFormBuilder.vue:219-225).
 
 ## Examples
 

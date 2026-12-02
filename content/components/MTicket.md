@@ -12,12 +12,12 @@ keywords: [ticket, boarding pass, stub, perforated, route, voucher, event pass, 
 sources:
   - "pkg:src/components/MTicket.vue:1-209"
   - "pkg:src/__tests__/MTicket.test.ts:5-38"
-  - "pkg:src/__tests__/ssr.test.ts:65-77"
+  - "pkg:src/__tests__/ssr.test.ts:71-84"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:95"
-  - "docs@51b7fdc:src/pages/components/data-display/MTicket.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:233"
+  - "docs@b784151:src/pages/components/data-display/MTicket.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -28,7 +28,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Boarding passes, courier/dispatch route cards, event passes, vouchers or warehouse transfer manifests with a scannable `MQRCode` or `MBarcode` in `#stub` (source: pkg:src/components/MTicket.vue:23-29; docs@51b7fdc:src/pages/components/data-display/MTicket.vue).
+- Boarding passes, courier/dispatch route cards, event passes, vouchers or warehouse transfer manifests with a scannable `MQRCode` or `MBarcode` in `#stub` (source: pkg:src/components/MTicket.vue:23-29; docs@b784151:src/pages/components/data-display/MTicket.vue).
 - Transfer tickets showing origin (`from`) and destination (`to`) hub codes alongside structured `fields` (dock, carrier, weight, gate) (source: pkg:src/components/MTicket.vue:3-18; pkg:src/components/MTicket.vue:99-123).
 
 ### When not to use
@@ -65,8 +65,8 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## SSR / Nuxt
 
-- Renders cleanly on SSR without DOM APIs (`ssr.test.ts` passes) (source: pkg:src/__tests__/ssr.test.ts:65-77).
-- Auto-imported in Nuxt as `<MTicket>` (source: nuxt:dist/module.mjs:52-56).
+- Renders cleanly on SSR without DOM APIs (`ssr.test.ts` passes) (source: pkg:src/__tests__/ssr.test.ts:71-84).
+- Auto-imported in Nuxt as `<MTicket>` (source: nuxt:dist/module.mjs:56-60).
 
 ## Examples
 
@@ -164,6 +164,8 @@ const props = defineProps<{
 
 ## Pitfalls
 
+- `color="warning"` (or `info`, or any other role-like word) is not a role: it is used as a CSS colour string, which is invalid, so the band gets no background but still gets white text (a fixed hex ffffff) on the near-white `bg-surface-container-lowest` card and the title becomes unreadable. The role list is exactly `primary`, `secondary`, `tertiary`, `error`, `success`. For a themed warning band pass `color="var(--color-warning)"` after defining that role yourself (see the `color` foundation card); the text is then white, so check its contrast in both themes (source: pkg:src/components/MTicket.vue:34; pkg:src/components/MTicket.vue:71-75).
+- The horizontal layout does not collapse on narrow screens: `flex-row` with a fixed `10rem` stub leaves a 360 px phone about 200 px for the main part (the `truncate` fields and route names clip). Pick `orientation="vertical"` for phones (the prop is not responsive; deciding it from `matchMedia` during setup causes a hydration mismatch, so set it after mount) (source: pkg:src/components/MTicket.vue:83; pkg:src/components/MTicket.vue:130; pkg:src/components/MTicket.vue:150-152).
 - `stubSize` applies only in `orientation="horizontal"` (in `vertical` orientation the stub always spans full width) (source: pkg:src/components/MTicket.vue:56-57; pkg:src/components/MTicket.vue:150-152).
 - Passing a light custom CSS `color` (other than the five M3 roles) pairs it with hardcoded white (#fff) band text, which can cause low contrast; customize `#header` when using light custom backgrounds (source: pkg:src/components/MTicket.vue:71-75).
 - `filter: drop-shadow(...)` creates a stacking context and can appear slightly clipped if an ancestor has `overflow: hidden` with zero padding (inferred from source: pkg:src/components/MTicket.vue:139-141).
@@ -171,4 +173,4 @@ const props = defineProps<{
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MTicket.vue and https://m3ui.dev/components/data-display/mticket
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MTicket.vue and https://m3ui.dev/components/data-display/mticket

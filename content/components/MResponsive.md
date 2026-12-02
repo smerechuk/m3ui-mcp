@@ -12,8 +12,8 @@ keywords: [responsive, breakpoint, show hide, visibility by screen size, tailwin
 sources:
   - "pkg:src/components/MResponsive.vue:1-57"
   - "pkg:src/styles/theme.css:2"
-  - "docs@51b7fdc:src/pages/components/layout/MResponsive.vue"
-verified: { by: "B3", at: "2026-11-27", method: "source-read" }
+  - "docs@b784151:src/pages/components/layout/MResponsive.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -163,5 +163,5 @@ const rows = [
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MResponsive.vue; site: https://m3ui.dev/components/layout/mresponsive.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MResponsive.vue; site: https://m3ui.dev/components/layout/mresponsive.
 - No example app uses it.

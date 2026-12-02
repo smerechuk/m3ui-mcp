@@ -13,11 +13,11 @@ sources:
   - "pkg:src/composables/_containerTransform.ts"
   - "pkg:src/__tests__/MContainerTransform.test.ts"
   - "pkg:src/index.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useContainerTransform.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useContainerTransform.vue"
   - "https://m3.material.io/styles/motion/transitions/transition-patterns"
   - "https://m3ui.dev/composables/usecontainertransform.md"
-verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -211,6 +211,8 @@ const detail = useContainerTransform<OrderSummary>()
 
 ## Pitfalls
 
+- Create the controller inside `setup` (or a component-scoped composable), not at module level: it is plain state, so a module-level controller is shared by every server request in SSR, and its `isOpen` and `item` would leak between users (source: pkg:src/composables/useContainerTransform.ts:42-58).
+- `open()` on a controller that is already open only replaces `item` and `source`: the expanded view does not play a new transform, and the first source stays hidden until the view closes. Call `close()` before opening another element (inferred from source: pkg:src/components/MContainerTransform.vue:229-237; pkg:src/composables/useContainerTransform.ts:50-54).
 - The controller does not render anything; the `MContainerTransform` that reads it must be mounted, or `open` changes state with nothing to show.
 - One controller drives one `MContainerTransform`; use separate controllers for separate expanded views (inferred from source: pkg:src/components/MContainerTransform.vue:55-56).
 - The origin must be the element you want to grow: `open($event)` uses `currentTarget`, so for a wrapper component the click handler's target is the component root. In a nested handler use `open(el)` with the element explicitly (source: pkg:src/composables/useContainerTransform.ts:20-29).
@@ -220,4 +222,4 @@ const detail = useContainerTransform<OrderSummary>()
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useContainerTransform.vue ; site: https://m3ui.dev/composables/usecontainertransform. Added in 1.1.4 (source: lib@9a05736:CHANGELOG.md:366).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useContainerTransform.vue ; site: https://m3ui.dev/composables/usecontainertransform. Added in 1.1.4 (source: lib@5999b7c:CHANGELOG.md:504).

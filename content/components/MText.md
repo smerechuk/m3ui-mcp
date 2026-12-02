@@ -11,13 +11,13 @@ related: [MTitle, MSubtitle, MSection, MTypewriter]
 keywords: [text, typography, type scale, display, headline, title, body, label, truncate, line clamp, semantic tag, tekst, typografia, nagłówek, przycinanie, skala typograficzna]
 sources:
   - "pkg:src/components/MText.vue:1-122"
-  - "pkg:src/styles/theme.css:127-162"
+  - "pkg:src/styles/theme.css:152-202"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:1293"
-  - "docs@51b7fdc:src/pages/components/layout/MText.vue"
+  - "lib@5999b7c:CHANGELOG.md:1431"
+  - "docs@b784151:src/pages/components/layout/MText.vue"
   - "https://m3.material.io/styles/typography/overview"
-verified: { by: "B3", at: "2026-11-27", method: "source-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -48,7 +48,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
   - `label-large`, `label-medium`, `label-small` → `span` (source: pkg:src/components/MText.vue:52-54).
 - `tag`: explicit HTML tag string overriding the auto-selected tag (source: pkg:src/components/MText.vue:24; pkg:src/components/MText.vue:106).
 - `color`: `'inherit'` (default), `'on-surface'`, `'on-surface-variant'`, `'primary'`, `'secondary'`, `'tertiary'`, `'error'` (source: pkg:src/components/MText.vue:26; pkg:src/components/MText.vue:36; pkg:src/components/MText.vue:75-83).
-- `align`: `'left'` (default, maps to `''`), `'center'` (`text-center`), `'right'` (`text-right`) (source: pkg:src/components/MText.vue:28; pkg:src/components/MText.vue:36; pkg:src/components/MText.vue:91-95).
+- `align`: `'left'` (default, maps to `''`), `'center'` (`text-center`), `'right'` (`text-end`, a logical alignment: it sits on the left in a right-to-left page) (source: pkg:src/components/MText.vue:28; pkg:src/components/MText.vue:36; pkg:src/components/MText.vue:91-95).
 - `weight`: optional override `'regular'` (`font-normal`), `'medium'` (`font-medium`), `'bold'` (`font-bold`) (source: pkg:src/components/MText.vue:34; pkg:src/components/MText.vue:85-89).
 - `truncate`: adds `truncate` (single-line ellipsis); `lines`: `1 | 2 | 3 | 4 | 5 | 6` adds `line-clamp-1`..`line-clamp-6` (source: pkg:src/components/MText.vue:30-32; pkg:src/components/MText.vue:97-115).
 
@@ -59,7 +59,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 ## Styling
 
-- Typography sizes and line-heights come from the M3 theme tokens (`--text-display-large` through `--text-label-small`) in `theme.css` (source: pkg:src/styles/theme.css:127-162; pkg:src/components/MText.vue:57-73).
+- Typography sizes and line-heights come from the M3 theme tokens (`--text-display-large` through `--text-label-small`) in `theme.css` (source: pkg:src/styles/theme.css:152-202; pkg:src/components/MText.vue:57-73).
 - `color` defaults to `'inherit'`, so `MText` adopts its container's text color (such as `text-on-primary-container` inside a tinted box) unless explicitly overridden (source: pkg:src/components/MText.vue:36; pkg:src/components/MText.vue:82).
 - `MText` uses base type-scale classes (`text-<variant>`), not the `-emphasized` variants; pass `weight="medium"` or `weight="bold"` when emphasis is needed (source: pkg:src/components/MText.vue:57-73; pkg:src/components/MText.vue:85-89).
 
@@ -158,8 +158,10 @@ const samples: {
 - `align="left"` maps to an empty class string `''`, not `text-left`: if an ancestor has `text-center`, `text-right` or RTL alignment, `align="left"` will not override it; pass `class="text-left"` if you need to force left alignment (source: pkg:src/components/MText.vue:91-95).
 - Combining `truncate` and `lines` does not work as expected because `truncate` forces `white-space: nowrap`, preventing multi-line wrapping for `line-clamp-*`; use one or the other (inferred from source: pkg:src/components/MText.vue:113-114).
 - `truncate` (`white-space: nowrap; overflow: hidden`) has no effect on `<span>` (`label-*` variants) unless the element is given `block` or `inline-block` and a constrained width, because `display: inline` ignores width/overflow (inferred from source: pkg:src/components/MText.vue:52-54; pkg:src/components/MText.vue:113).
+- `truncate` and `lines` only clip when the element has a bounded width. Inside a flex row the text element needs `min-w-0` (`class="min-w-0"`), otherwise its min-content width stretches the parent instead of ellipsizing. `lines` uses `line-clamp-*`, which Tailwind implements with `display: -webkit-box`, so a `display` class passed on the same element conflicts with it (source: pkg:src/components/MText.vue:97-115; pkg:src/components/MText.vue:119).
+- `class`, `id` and other attributes fall through to the single rendered element; `class` is merged after the generated classes, so `text-*` utilities passed by you compete with the variant and colour classes by stylesheet order, not by position (source: pkg:src/components/MText.vue:108-121).
 - Multiple `<MText variant="headline-large">` or `<MText variant="display-large">` instances on one page emit multiple `<h1>` elements unless `tag` is overridden (source: pkg:src/components/MText.vue:40; pkg:src/components/MText.vue:43).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MText.vue and https://m3ui.dev/components/layout/mtext
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MText.vue and https://m3ui.dev/components/layout/mtext

@@ -4,7 +4,7 @@ category: data-display
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.4.2"
-ssr: ok
+ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MCalendarHeatmap }
 related: [MCalendar, MDatePicker, MSparkline, MStatCard, MTooltip]
@@ -15,12 +15,12 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:39"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:src/composables/_useCalendarMonth.ts:19-22"
-  - "pkg:src/composables/useLocale.ts:663-664"
+  - "pkg:src/composables/useLocale.ts:689-690"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:65"
-  - "docs@51b7fdc:src/pages/components/data-display/MCalendarHeatmap.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:203"
+  - "docs@b784151:src/pages/components/data-display/MCalendarHeatmap.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -31,7 +31,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Visualizing daily volume across weeks or a year: shipped orders per day, picking throughput, scan errors or operator attendance (docs@51b7fdc:src/pages/components/data-display/MCalendarHeatmap.vue).
+- Visualizing daily volume across weeks or a year: shipped orders per day, picking throughput, scan errors or operator attendance (docs@b784151:src/pages/components/data-display/MCalendarHeatmap.vue).
 - Interactive day drill-down where clicking or keyboard-navigating to a day filters a daily log via `v-model` / `@select` (source: pkg:src/components/MCalendarHeatmap.vue:23-24; pkg:src/__tests__/MCalendarHeatmap.test.ts:34-55).
 
 ### When not to use
@@ -58,7 +58,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 ## Styling
 
 - `color` accepts M3 roles (`primary`, `secondary`, `tertiary`, `error`, `success`, `on-surface`, `on-surface-variant`, `outline`, `inverse-primary`) or any CSS color string (source: pkg:src/components/MCalendarHeatmap.vue:93-94).
-- Each in-range cell exposes `data-date="YYYY-MM-DD"` and `data-level="<0..levels-1>"` for custom CSS selectors (source: pkg:src/components/MCalendarHeatmap.vue:290-291; lib@9a05736:CHANGELOG.md:65).
+- Each in-range cell exposes `data-date="YYYY-MM-DD"` and `data-level="<0..levels-1>"` for custom CSS selectors (source: pkg:src/components/MCalendarHeatmap.vue:290-291; lib@5999b7c:CHANGELOG.md:203).
 - Hover adds a 1px inset `on-surface` border (`38%`), keyboard focus-visible shows a 2px `secondary` ring, and the selected cell (`modelValue`) gets a 2px `on-surface` ring (source: pkg:src/components/MCalendarHeatmap.vue:339-348).
 
 ## Accessibility
@@ -71,7 +71,8 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 ## SSR / Nuxt
 
 - Renders cleanly on SSR when `end` is provided or deterministic (`ssr.test.ts` passes `{ data: { '2026-11-20': 3 }, end: '2026-11-21' }`); on client mount it only adjusts horizontal scroll to the latest week (source: pkg:src/components/MCalendarHeatmap.vue:250-253; pkg:src/__tests__/ssr.test.ts:39; pkg:src/__tests__/ssr.test.ts:65-77).
-- Auto-imported in Nuxt as `<MCalendarHeatmap>` (source: nuxt:dist/module.mjs:52-56).
+- Auto-imported in Nuxt as `<MCalendarHeatmap>` (source: nuxt:dist/module.mjs:56-60).
+- **Hydration mismatch without `end`.** The visible range ends at `new Date()` when `end` is omitted, and cell dates and month / weekday labels are built from local-time `Date` objects and `Intl`, so a server in another time zone (or a render across midnight) produces a different grid than the browser. Always pass `end` (and `start` or `weeks`) from a value both sides share (source: pkg:src/components/MCalendarHeatmap.vue:107-110; pkg:src/components/MCalendarHeatmap.vue:139-181).
 
 ## Examples
 
@@ -175,4 +176,4 @@ const pickedDay = ref<string | null>(null)
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MCalendarHeatmap.vue and https://m3ui.dev/components/data-display/mcalendarheatmap
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MCalendarHeatmap.vue and https://m3ui.dev/components/data-display/mcalendarheatmap

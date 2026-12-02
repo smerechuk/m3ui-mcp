@@ -14,8 +14,8 @@ sources:
   - "pkg:src/components/MBottomSheet.vue:2-12"
   - "pkg:src/components/MBottomSheet.vue:22-52"
   - "pkg:src/components/MBottomSheet.vue:210-281"
-  - "pkg:src/components/MListItem.vue:45-51"
-  - "pkg:src/components/MListItem.vue:183-186"
+  - "pkg:src/components/MListItem.vue:46-52"
+  - "pkg:src/components/MListItem.vue:205-208"
   - "pkg:src/components/MDialog.vue:145-150"
   - "pkg:src/components/MSnackbar.vue:24"
 verified:
@@ -33,7 +33,7 @@ On a wide window replace it with a menu (`MMenu`) for actions or a side sheet (`
 ## Components
 
 - `MBottomSheet`: `v-model`, `title`, `maxHeight` (default 60vh), `partial` (opens a tall sheet partly expanded, then drag up), `v-model:expanded`; slots `default` (scrollable) and `actions` (a bordered footer). It is teleported to the body, capped at 640 px wide with 28 px top corners, closes on scrim click, drag down, Escape and the title's close button (source: pkg:src/components/MBottomSheet.vue:2-12; pkg:src/components/MBottomSheet.vue:22-52; pkg:src/components/MBottomSheet.vue:210-281).
-- `MList` and `MListItem`: the action rows; `icon`, `title`, `@click`. An item with `leading="icon-container"` and `iconContainerColor="error"` marks the destructive one (source: pkg:src/components/MListItem.vue:45-51).
+- `MList` and `MListItem`: the action rows; `icon`, `title`, `@click`. An item with `leading="icon-container"` and `iconContainerColor="error"` marks the destructive one (source: pkg:src/components/MListItem.vue:46-52).
 - `MMenu` with `MMenuItem` (`danger`): the wide-window equivalent. `MSideSheet`: a panel from the right edge for forms, with `title`, `width`, slots `header`, `default`, `actions`.
 - `useWindowSizeClass()` (Nuxt: `useM3WindowSizeClass`): chooses sheet or menu. `useToast`: the result of an action.
 
@@ -179,7 +179,7 @@ const open = ref(false)
 
 ## Phone
 
-The sheet is as wide as the screen up to 640 px, rows are 56 px high with one line (source: pkg:src/components/MListItem.vue:183-186), and the drag handle area is 48 px high at the top (source: pkg:src/components/MBottomSheet.vue:210-281). Put the most frequent action first and the destructive one last, with the error color. Keep the list to about five rows; for longer content set `partial` so it opens half-high and drags up. Close the sheet before starting the action: a confirmation dialog opened while the sheet is still open appears under it.
+The sheet is as wide as the screen up to 640 px, rows are 56 px high with one line (source: pkg:src/components/MListItem.vue:205-208), and the drag handle area is 48 px high at the top (source: pkg:src/components/MBottomSheet.vue:210-281). Put the most frequent action first and the destructive one last, with the error color. Keep the list to about five rows; for longer content set `partial` so it opens half-high and drags up. Close the sheet before starting the action: a confirmation dialog opened while the sheet is still open appears under it.
 
 ## Wide window
 

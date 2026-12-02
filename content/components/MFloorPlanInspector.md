@@ -16,15 +16,15 @@ sources:
   - "pkg:src/composables/useFloorPlan.ts:58-77"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:157-168"
-  - "lib@9a05736:CHANGELOG.md:204"
-  - "lib@9a05736:CHANGELOG.md:218"
-  - "docs@51b7fdc:src/pages/components/floorplan/MFloorPlanInspector.vue"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:295-306"
+  - "lib@5999b7c:CHANGELOG.md:342"
+  - "lib@5999b7c:CHANGELOG.md:356"
+  - "docs@b784151:src/pages/components/floorplan/MFloorPlanInspector.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
-  method: source-read
+  by: "R2"
+  at: "2026-12-02"
+  method: "source-read"
 ---
 
 ## Summary
@@ -35,7 +35,7 @@ verified:
 
 ### When to use
 
-- Layout-editing screens where users need numeric or text control over table labels, seat counts, zone colors, wall thickness, or custom `data` fields alongside direct canvas manipulation (source: pkg:src/components/MFloorPlanInspector.vue:82-182; docs@51b7fdc:src/pages/components/floorplan/MFloorPlanInspector.vue).
+- Layout-editing screens where users need numeric or text control over table labels, seat counts, zone colors, wall thickness, or custom `data` fields alongside direct canvas manipulation (source: pkg:src/components/MFloorPlanInspector.vue:82-182; docs@b784151:src/pages/components/floorplan/MFloorPlanInspector.vue).
 - Can sit inside `MFloorPlan`'s overlay slot (`overlay`) (injecting `FLOOR_PLAN_KEY` automatically) or anywhere outside via `:plan="planRef"` (source: pkg:src/components/MFloorPlanInspector.vue:27-45).
 
 ### When not to use
@@ -60,7 +60,7 @@ verified:
 
 ## Styling
 
-- Root `.m3-floor-plan-inspector` is a vertical flex column (`flex flex-col gap-3`) with responsive `auto-fit` two-column grids (`minmax(9rem, 1fr)`) so paired inputs stack cleanly in narrow sidebars (source: pkg:src/components/MFloorPlanInspector.vue:80-97; lib@9a05736:CHANGELOG.md:204).
+- Root `.m3-floor-plan-inspector` is a vertical flex column (`flex flex-col gap-3`) with responsive `auto-fit` two-column grids (`minmax(9rem, 1fr)`) so paired inputs stack cleanly in narrow sidebars (source: pkg:src/components/MFloorPlanInspector.vue:80-97; lib@5999b7c:CHANGELOG.md:342).
 
 ## Accessibility
 
@@ -69,7 +69,7 @@ verified:
 ## SSR / Nuxt
 
 - Renders safely on SSR (covered by the library SSR test suite); renders empty when `plan` is `null` before template ref hydration on the client (source: pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/components/MFloorPlanInspector.vue:80).
-- Auto-imported in Nuxt as `<MFloorPlanInspector>` from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:52-57).
+- Auto-imported in Nuxt as `<MFloorPlanInspector>` from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -157,11 +157,15 @@ const tables = ref([
 
 ## Pitfalls
 
+- **No size or surface of its own**: the root is `div.m3-floor-plan-inspector.flex.flex-col.gap-3` with no width, background or scroll; put it in a sized panel (`MSideSheet`, a `w-72` column). Number fields sit in `grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]`, so a panel narrower than about 19rem stacks them in one column (source: pkg:src/components/MFloorPlanInspector.vue:80-94).
+- **Selection priority**: a table panel shows only when nothing is `picked` and exactly one table is selected; when several tables are selected only the count, `#tables` slot, merge/duplicate/delete are shown; zone, wall and decor panels appear only for the `picked` item. Anything else shows `#empty` (default "nothing picked" text) (source: pkg:src/components/MFloorPlanInspector.vue:48-59; pkg:src/components/MFloorPlanInspector.vue:180-182).
+- **Zone colors are role names or CSS colors**: defaults are `secondary, tertiary, primary, success, error`; the swatch resolves a name from the roles set `primary, secondary, tertiary, error, success, surface` to `var(--color-<name>)`, anything else is used as a literal CSS color. There is no `warning` role in the theme, so pass a literal color (source: pkg:src/components/MFloorPlanInspector.vue:36; pkg:src/components/MFloorPlanInspector.vue:65-66).
+- **Wall delete picks first**: its delete button sets `ctx.picked` to the wall and then calls `removeSelected()` (source: pkg:src/components/MFloorPlanInspector.vue:159).
 - Outside `MFloorPlan`'s overlay slot, `MFloorPlanInspector` renders nothing until `:plan` receives a non-null `MFloorPlan` template ref or `FloorPlanContext` (source: pkg:src/components/MFloorPlanInspector.vue:40-45; pkg:src/components/MFloorPlanInspector.vue:80).
 - When placed inside the overlay slot, wrap the inspector in an element with `@pointerdown.stop` so interacting with inspector inputs or buttons does not trigger canvas pan or marquee selection underneath (inferred from source: pkg:src/components/MFloorPlan.vue:1291-1304).
 - Changing `seats` or `shape` resets `width` and `height` to `undefined` so the table recalculates its automatic dimensions (source: pkg:src/components/MFloorPlanInspector.vue:86; pkg:src/components/MFloorPlanInspector.vue:92).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/floorplan/MFloorPlanInspector.vue; site: https://m3ui.dev/components/floorplan/mfloorplaninspector.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/floorplan/MFloorPlanInspector.vue; site: https://m3ui.dev/components/floorplan/mfloorplaninspector.
 - No standalone example app uses `MFloorPlanInspector` directly (`floor` builds its own sheets around `MFloorPlan`).

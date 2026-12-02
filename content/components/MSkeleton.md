@@ -17,15 +17,15 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:311"
-  - "lib@9a05736:CHANGELOG.md:356"
-  - "docs@51b7fdc:src/pages/components/data-display/MSkeleton.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:449"
+  - "lib@5999b7c:CHANGELOG.md:494"
+  - "docs@b784151:src/pages/components/data-display/MSkeleton.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MSkeleton` renders loading placeholder shapes (`text`, `circular`, `rectangular`, `rounded`) with `pulse`, `wave`, or `none` animation, configurable `lines` for text blocks, and an M3 shape `radius` step (`none`, `xs`–`xl`, `full`, or any CSS length) (source: pkg:src/components/MSkeleton.vue:2-35; lib@9a05736:CHANGELOG.md:311).
+`MSkeleton` renders loading placeholder shapes (`text`, `circular`, `rectangular`, `rounded`) with `pulse`, `wave`, or `none` animation, configurable `lines` for text blocks, and an M3 shape `radius` step (`none`, `xs`–`xl`, `full`, or any CSS length) (source: pkg:src/components/MSkeleton.vue:2-35; lib@5999b7c:CHANGELOG.md:449).
 
 ## Usage
 
@@ -52,7 +52,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 ## Behavior
 
 - **Pure CSS / template component**: declares no events, slots, or exposed methods (source: pkg:src/components/MSkeleton.vue:7-60; pkg:dist/api.json).
-- **Base-layer defaults**: default `width`, `height`, and `border-radius` live in `@layer base` (`.m3-skeleton*`), so Tailwind utilities like `w-40`, `aspect-video`, or `rounded-xl` override them without `!` (source: pkg:src/components/MSkeleton.vue:62-70; pkg:src/__tests__/MSkeleton.test.ts:9-17; lib@9a05736:CHANGELOG.md:356).
+- **Base-layer defaults**: default `width`, `height`, and `border-radius` live in `@layer base` (`.m3-skeleton*`), so Tailwind utilities like `w-40`, `aspect-video`, or `rounded-xl` override them without `!` (source: pkg:src/components/MSkeleton.vue:62-70; pkg:src/__tests__/MSkeleton.test.ts:9-17; lib@5999b7c:CHANGELOG.md:494).
 
 ## Styling
 
@@ -62,11 +62,11 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 ## Accessibility
 
 - **No built-in `aria-busy` or `role="status"`**: `MSkeleton` renders plain `<div>` elements with no ARIA attributes of its own; add `aria-busy="true"` on the loading container or `aria-hidden="true"` on decorative skeletons, and pair with an accessible loading announcement when appropriate (inferred from source: pkg:src/components/MSkeleton.vue:38-60). Compare with the `v-skeleton` directive, which sets `aria-busy="true"` automatically (source: pkg:src/directives/vSkeleton.ts:32).
-- **Reduced motion**: `animate-pulse` respects Tailwind's `prefers-reduced-motion` media query, whereas the scoped `.skeleton-wave::after` animation in MSkeleton.vue does not include a `@media (prefers-reduced-motion: reduce)` rule (unlike `v-skeleton` in `theme.css`) (inferred from source: pkg:src/components/MSkeleton.vue:72-90; pkg:src/styles/theme.css:433).
+- **Reduced motion**: neither animation of the component stops under `prefers-reduced-motion`. The pulse is the plain Tailwind `animate-pulse` class (no `motion-safe:` / `motion-reduce:` variant on it), and the scoped `.skeleton-wave::after` rule has no `@media (prefers-reduced-motion: reduce)` block. Only the `v-skeleton` directive has that rule in `theme.css`. Pass `animation="none"` when the user prefers reduced motion (`matchMedia('(prefers-reduced-motion: reduce)')` read on the client) or add `class="motion-reduce:animate-none"` for pulse (inferred from source: pkg:src/components/MSkeleton.vue:45; pkg:src/components/MSkeleton.vue:56; pkg:src/components/MSkeleton.vue:78-89; pkg:src/styles/theme.css:482-484).
 
 ## SSR / Nuxt
 
-- **SSR safe**: pure template + computed CSS style object; renders identically on server and client (source: pkg:src/components/MSkeleton.vue:1-90; pkg:src/__tests__/ssr.test.ts:65-77).
+- **SSR safe**: pure template + computed CSS style object; renders identically on server and client (source: pkg:src/components/MSkeleton.vue:1-90; pkg:src/__tests__/ssr.test.ts:71-84).
 - **Nuxt**: auto-imported as `<MSkeleton>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -148,9 +148,11 @@ onMounted(() => {
 
 - **`variant="rectangular"` still has an 8px corner radius by default**: `.m3-skeleton` sets `border-radius: var(--radius-sm)` and `.m3-skeleton-rectangular` does not reset it; pass `radius="none"` when you want sharp 0px corners (source: pkg:src/components/MSkeleton.vue:65; pkg:src/components/MSkeleton.vue:30-34).
 - **Multi-line `MSkeleton` template starts with an HTML comment and uses a `<div>` wrapper**: `class` attributes fall through to the outer flex `<div>` when `lines > 1` (not to individual line bars), and `lines` is ignored for `circular`, `rectangular`, and `rounded` variants (source: pkg:src/components/MSkeleton.vue:39-59; pkg:src/__tests__/MSkeleton.test.ts:5).
+- **`height` and `variant` are ignored for multi-line text**: with `variant="text"` and `lines > 1` every bar is a fixed `h-3.5` (14 px); the `height` prop is not read, and `class` sizes the wrapper, not the bars. `radius` and `width` do apply to the bars (source: pkg:src/components/MSkeleton.vue:40-47).
+- **`wave` animation on a multi-line text skeleton**: the bars carry `skeleton-wave` individually, so each bar shimmers on its own rather than one sweep over the block (source: pkg:src/components/MSkeleton.vue:44-46).
 - **`MSkeleton` vs `v-skeleton` directive**: if you already have the component markup and want zero layout shift, `v-skeleton` keeps the real elements' exact dimensions instead of guessing `width`/`height` on `MSkeleton` (source: pkg:src/directives/vSkeleton.ts:60-65).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MSkeleton.vue and https://m3ui.dev/components/data-display/mskeleton
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MSkeleton.vue and https://m3ui.dev/components/data-display/mskeleton
 - Used by example apps: `feed`, `flick`, `forge` (https://m3ui.dev/examples).

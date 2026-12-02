@@ -1,6 +1,6 @@
 ---
 name: MFormRenderer
-category: undocumented
+category: inputs
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.8.0"
@@ -12,8 +12,8 @@ keywords: [form renderer, schema form, json form, dynamic form, form schema, sch
 sources:
   - "pkg:dist/api.json"
 verified:
-  by: "B8"
-  at: "2026-11-29"
+  by: "R2"
+  at: "2026-12-02"
   method: "inferred"
 ---
 
@@ -40,6 +40,15 @@ verified:
 Events: `submit(values)` fires when the form passes validation; `invalid(errors)` when it doesn't. `update:modelValue` on every change.
 
 Slot `#actions { reset }` replaces the default submit/reset buttons. Exposed: `validate(names?, opts?)`, `resetValidation(names?)`, `values`.
+
+- Layout contract: the root is `MForm` with the class `m3-form-renderer` plus a container-query class (the `<form>` is a container-query container) and a `grid grid-cols-12 gap-x-4 gap-y-5`. `width` maps to `col-span-12` and, from a container width of 32rem (lg) up, `half` = 6, `third` = 4, `two-thirds` = 8 columns: the breakpoint depends on the form's own width, not on the viewport, so a half-width field inside a narrow sidebar stays full width. Every control gets `class="w-full"` (source: pkg:src/components/MFormRenderer.vue:206-211; pkg:src/components/MFormRenderer.vue:273-312).
+- Control mapping: `number` uses `MNumberField` (min/max/step), `select`/`autocomplete` get `clearable` when the field is not `required`, `textarea` is a multiline auto-growing `MTextField`, `date`, `time` and `phone` drop the leading icon, `rating` renders its label above the control and passes `aria-label`, `email`/`url` add the `email()`/`url()` rules, `pattern` and `minLength`/`maxLength` build rules (an invalid regex string is silently ignored) (source: pkg:src/components/MFormRenderer.vue:213-251; pkg:src/components/MFormRenderer.vue:301-304).
+- `number` fields start as `null` and `select`/`radio`/`date`/`time` as `null`, text-like as `''`, `checkbox`/`switch` as `false`, `rating` as 0, `slider` as `min` or 0 (unless `default`) (source: pkg:src/components/MFormRenderer.vue:90-97).
+
+## SSR / Nuxt
+
+- `<component :is>` receives the imported component objects (`MTextField`, `MSelect`, ...) from a static `switch`, not functions or VNodes, so SSR and hydration are stable. `seed()` runs in setup and can emit `update:modelValue` during setup (to add missing keys with their defaults), also on the server (source: pkg:src/components/MFormRenderer.vue:181-197; pkg:src/components/MFormRenderer.vue:226-251).
+- Nothing reads browser APIs while rendering; the container queries are CSS only (source: pkg:src/components/MFormRenderer.vue:273-312).
 
 ## Examples
 
@@ -106,7 +115,10 @@ const values = ref<Record<string, unknown>>({})
 ```
 
 ## Pitfalls
-- `visibleWhen` takes `{ field, operator, value }` where `operator` is `'equals'`, `'notEquals'`, `'in'`, or `'filled'`. Hidden fields contribute no value to the submit payload.
+- `visibleWhen` takes one condition or an array (all must hold) of `{ field, equals?, notEquals?, in?, filled? }`: there is no `operator`/`value` pair. `filled: true` means the other field is not `null`, `''`, `false` or an empty array. Hidden fields are not rendered (so they are not registered with `MForm` and are not validated) and are left out of the `submit` payload, but their values stay in `modelValue` (source: pkg:src/components/MFormRenderer.vue:18-29; pkg:src/components/MFormRenderer.vue:100-114; pkg:src/components/MFormRenderer.vue:255-260).
+- A field with `type` other than `heading`/`divider` needs a `name`: the value map, the `v-model` binding and the slot name all use it. Without `name` the value is read from `local[undefined]` and the field is not part of `submit` (source: pkg:src/components/MFormRenderer.vue:183-186; pkg:src/components/MFormRenderer.vue:258; pkg:src/components/MFormRenderer.vue:294-312).
+- `submit` returns a flat `Record<name, value>` taken from `local` (no dotted-name nesting, no schema output as in `MForm`): a field named `address.city` yields the key `"address.city"` (source: pkg:src/components/MFormRenderer.vue:255-260; pkg:src/components/MForm.vue:153-163).
+- The `#field-{name}` slot gets `{ field, value, update }`; the slot replaces the control, so validation only exists if the control you put there is itself an M3UI field with a `name` inside the same `MForm`, or you validate on your own (source: pkg:src/components/MFormRenderer.vue:295-300).
 - `MFormBuilder` produces the same `FormSchema` that `MFormRenderer` consumes — store one, render the other.
 - For fields not in the standard palette, replace a field slot with `#field-{name}` to render a fully custom control while keeping the form's validation wiring.
 

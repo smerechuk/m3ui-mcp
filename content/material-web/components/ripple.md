@@ -19,7 +19,7 @@ sources:
   - "material-web@875a8b6:tokens/versions/v0_192/_md-sys-state.scss:18-20"
   - "https://m3.material.io/foundations/interaction/states/overview"
   - "pkg:dist/api.json"
-  - "pkg:src/directives/vRipple.ts:1-70"
+  - "pkg:src/directives/vRipple.ts:1-83"
   - "pkg:src/directives/vStateLayer.ts:1-50"
   - "material-web@875a8b6:ripple/internal/_ripple.scss"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
@@ -56,7 +56,7 @@ not an animated ripple from a pointer position.
 - `v-ripple`: `v-ripple`, `v-ripple="false"`, `v-ripple="'#e91e63'"`, `v-ripple="{ disabled, color }"`. On
   `pointerdown` it creates a clipped layer (`border-radius: inherit`) with a circle of `2 × max(width, height)`
   centred on the pointer, removed on `animationend`; colour defaults to `currentColor`; a static element is made
-  `position: relative` (source: pkg:src/directives/vRipple.ts:20-70).
+  `position: relative` (source: pkg:src/directives/vRipple.ts:24-83).
 - `v-state-layer`: `v-state-layer`, `false`, a colour or `{ disabled, color, dragged }`; hover 8%, keyboard focus 10%,
   press 10%, dragged 16% (source: pkg:src/directives/vStateLayer.ts:1-50).
 - Both are registered globally by `createM3UI()`; M3UI's own buttons, list rows and chips already apply them.

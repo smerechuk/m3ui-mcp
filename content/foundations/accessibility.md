@@ -112,18 +112,18 @@ sources:
   - "pkg:src/components/MButton.vue:139-143"
   - "pkg:src/components/MButtonGroup.vue:90-94"
   - "pkg:src/components/MTopAppBar.vue:250-255"
-  - "pkg:src/components/MCheckbox.vue:50-58"
+  - "pkg:src/components/MCheckbox.vue:53-61"
   - "pkg:src/components/MDialog.vue:100-110"
   - "pkg:src/components/MDialog.vue:156-158"
   - "pkg:src/components/MMenu.vue"
   - "pkg:src/components/MAlert.vue:36-46"
-  - "pkg:src/components/MChip.vue:40"
+  - "pkg:src/components/MChip.vue:41"
   - "pkg:src/composables/_useEscapeStack.ts:1-35"
   - "pkg:src/components/MContainerTransform.vue:182-201"
   - "pkg:src/composables/useConfetti.ts:118"
   - "pkg:src/composables/useScrollReveal.ts:51"
   - "pkg:src/components/MAnimatedNumber.vue:139-213"
-  - "pkg:src/composables/useLocale.ts:625-640"
+  - "pkg:src/composables/useLocale.ts:651-666"
   - "pkg:src/__tests__/MDialog.test.ts"
   - "pkg:src/components/MIcon.vue"
   - "pkg:src/components/MTransition.vue"
@@ -147,7 +147,7 @@ target expansion** for small buttons and **no focus management in `MDialog`**.
 
 `MButton` is 32/40/56/96/136px high by tier (source: pkg:src/components/MButton.vue:139-143); `MIconButton` has no
 invisible expansion, as the library's own comment says (source: pkg:src/components/MTopAppBar.vue:250-255).
-`MCheckbox` keeps a 40px state layer around an 18px box (source: pkg:src/components/MCheckbox.vue:50-58), which is below
+`MCheckbox` keeps a 40px state layer around an 18px box (source: pkg:src/components/MCheckbox.vue:53-61), which is below
 48. Button groups: M3 asks 48x48 per button (source: https://m3.material.io/components/button-groups/accessibility);
 `MButtonGroup` heights are 32/40/56/64/80 (source: pkg:src/components/MButtonGroup.vue:90-94).
 
@@ -163,8 +163,8 @@ pkg:src/components/MMenu.vue); verify custom compositions by tabbing through the
 
 ### name-every-control
 
-`MIcon` is `aria-hidden` unless `label` is set (source: pkg:src/components/MIcon.vue:27). Strings read by screen
-readers inside components come from `M3Locale` (source: pkg:src/composables/useLocale.ts:625-640); an untranslated
+`MIcon` is `aria-hidden` unless `label` is set (source: pkg:src/components/MIcon.vue:39). Strings read by screen
+readers inside components come from `M3Locale` (source: pkg:src/composables/useLocale.ts:651-666); an untranslated
 locale reads English labels.
 
 ### modal-focus-and-escape
@@ -179,7 +179,7 @@ pkg:src/components/MContainerTransform.vue:182-201). Check this with a keyboard 
 
 Honoured by `useScrollReveal`, confetti and friends, `MAnimatedNumber`, `MTabs`, sheets, menus and
 `MContainerTransform` (source: pkg:src/composables/useScrollReveal.ts:51; pkg:src/composables/useConfetti.ts:118;
-pkg:src/components/MAnimatedNumber.vue:213; pkg:src/components/MTabs.vue:114). `MTransition` and the public `useSpring`
+pkg:src/components/MAnimatedNumber.vue:213; pkg:src/components/MTabs.vue:117). `MTransition` and the public `useSpring`
 do not check it themselves (inferred from source: pkg:src/components/MTransition.vue).
 
 ### dont-rely-on-color-alone

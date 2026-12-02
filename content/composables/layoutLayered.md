@@ -13,11 +13,11 @@ sources:
   - "pkg:src/__tests__/flowLayout.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/examples/automations/useWorkflow.ts"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/examples/automations/useWorkflow.ts"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/composables/flowFormats.ts"
-  - "docs@51b7fdc:src/examples/automations/README.md"
+  - "docs@b784151:src/examples/automations/README.md"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -40,7 +40,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Lifecycle and SSR
 
 - A pure function; safe on the server and in workers (source: pkg:src/composables/flowLayout.ts:1-5).
-- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:62-64).
+- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:67-69).
 - It is deterministic for the same input (fixed number of sweeps: 4 crossing-reduction rounds, 3 relaxation rounds) (inferred from source: pkg:src/composables/flowLayout.ts:262; pkg:src/composables/flowLayout.ts:288-291).
 
 ## Behavior
@@ -196,4 +196,4 @@ const graph = computed(() => {
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. The `automations` example places its starting steps with it and offers a "tidy up" button (source: docs@51b7fdc:src/examples/automations/useWorkflow.ts:49-50; docs@51b7fdc:src/examples/automations/README.md:33).
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. The `automations` example places its starting steps with it and offers a "tidy up" button (source: docs@b784151:src/examples/automations/useWorkflow.ts:49-50; docs@b784151:src/examples/automations/README.md:33).

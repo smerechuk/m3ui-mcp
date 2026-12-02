@@ -11,8 +11,8 @@ sources:
   - "pkg:src/composables/useDevice.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:src/composables/useWindowSizeClass.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useDevice.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useDevice.vue"
   - "https://m3ui.dev/composables/usedevice.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
@@ -23,8 +23,8 @@ Returns `{ isMobile }`, a shared ref that is true while `window.innerWidth` is b
 
 ## Usage
 
-- A quick "is this a phone-width window" flag. It is a width test, not device detection: a desktop browser in a narrow window is `isMobile` too (source: pkg:src/composables/useDevice.ts:9; docs@51b7fdc:src/pages/composables/useDevice.vue:25-26).
-- The breakpoint is fixed at 768 px and cannot be configured (source: pkg:src/composables/useDevice.ts:3; docs@51b7fdc:src/pages/composables/useDevice.vue:59-61).
+- A quick "is this a phone-width window" flag. It is a width test, not device detection: a desktop browser in a narrow window is `isMobile` too (source: pkg:src/composables/useDevice.ts:9; docs@b784151:src/pages/composables/useDevice.vue:25-26).
+- The breakpoint is fixed at 768 px and cannot be configured (source: pkg:src/composables/useDevice.ts:3; docs@b784151:src/pages/composables/useDevice.vue:59-61).
 - For layouts that follow Material 3 (compact below 600, medium below 840, ...), prefer `useWindowSizeClass()`: it has real M3 classes, a height axis, element-size mode and server rendering with a known viewport. `useDevice` has none of those and does not match M3's 600 px compact boundary (source: pkg:src/composables/useWindowSizeClass.ts:13-19; pkg:src/composables/useDevice.ts:3).
 
 ## Returns
@@ -35,7 +35,7 @@ Returns `{ isMobile }`, a shared ref that is true while `window.innerWidth` is b
 
 - The ref starts `false`. It is set from `window.innerWidth` in `onMounted` of the first active caller, and kept current by one `resize` listener (source: pkg:src/composables/useDevice.ts:5-17).
 - Callers are counted: the listener is removed in `onUnmounted` of the last one. A caller that mounts afterwards attaches it again and reads the width afresh (source: pkg:src/composables/useDevice.ts:14-25).
-- On the server it never runs `update`, so `isMobile` stays `false` there. The library tests that it works in `setup` under server rendering (source: pkg:src/composables/useDevice.ts:12-19; pkg:src/__tests__/ssr.test.ts:178-188).
+- On the server it never runs `update`, so `isMobile` stays `false` there. The library tests that it works in `setup` under server rendering (source: pkg:src/composables/useDevice.ts:12-19; pkg:src/__tests__/ssr.test.ts:184-194).
 - It has no `initialState` or hydration handling: a phone gets `false` in the server HTML and `true` right after mount, so markup that depends on it changes once mounted (inferred from source: pkg:src/composables/useDevice.ts:12-19).
 - Call it in `setup` (it registers `onMounted` and `onUnmounted`) (source: pkg:src/composables/useDevice.ts:13-26).
 
@@ -148,4 +148,4 @@ Use it for non-structural touches like this; for the layout itself use `useWindo
 ## Demo
 
 - Docs: https://m3ui.dev/composables/usedevice.md
-- Source: docs@51b7fdc:src/pages/composables/useDevice.vue
+- Source: docs@b784151:src/pages/composables/useDevice.vue

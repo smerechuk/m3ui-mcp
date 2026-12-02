@@ -10,14 +10,14 @@ keywords: [list detail, master detail, two pane, split view, adaptive, order det
 sources:
   - "https://m3.material.io/foundations/layout/canonical-examples/list-detail"
   - "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"
-  - "pkg:src/components/MListDetail.vue:2-12"
-  - "pkg:src/components/MListDetail.vue:23-49"
-  - "pkg:src/components/MListDetail.vue:38-42"
-  - "pkg:src/components/MListDetail.vue:46-69"
-  - "pkg:src/components/MListDetail.vue:52-73"
-  - "pkg:src/components/MListDetail.vue:75-113"
-  - "pkg:src/components/MList.vue:44-70"
-  - "pkg:src/components/MListItem.vue:312-323"
+  - "pkg:src/components/MListDetail.vue:2-16"
+  - "pkg:src/components/MListDetail.vue:30-102"
+  - "pkg:src/components/MListDetail.vue:58-62"
+  - "pkg:src/components/MListDetail.vue:99-142"
+  - "pkg:src/components/MListDetail.vue:105-159"
+  - "pkg:src/components/MListDetail.vue:161-199"
+  - "pkg:src/components/MList.vue:58-219"
+  - "pkg:src/components/MListItem.vue:334-350"
   - "pkg:src/components/MTopAppBar.vue:34-40"
   - "pkg:src/__tests__/adaptiveLayouts.test.ts"
 verified:
@@ -34,14 +34,14 @@ It is not for a list whose items open a page of their own with unrelated navigat
 
 ## Components
 
-- `MListDetail`: the layout. Prop `showDetail` (`v-model:show-detail`), `listWidth`. Slots `list` (props `{ twoPane }`) and `detail` (props `{ twoPane, back }`). It measures its own width: two panes from 840 px (the expanded size class), one pane below; the list is 360 px wide, 412 px from the large class. It has no default size, so give it a height (source: pkg:src/components/MListDetail.vue:2-12; pkg:src/components/MListDetail.vue:23-49).
-- `MList` with `selectable` and `selected`: a listbox with arrow keys and Home/End; `MListItem` takes a `value` and emits the list's `update:selected` on every click, also on the item already selected (source: pkg:src/components/MList.vue:44-70; pkg:src/components/MListItem.vue:312-323).
+- `MListDetail`: the layout. Prop `showDetail` (`v-model:show-detail`), `listWidth`; since 1.10.0 also `resizable` (drag handle, `anchors`, `resizeKey`, `resize` event) and a third pane (`#extra`, `v-model:show-extra`). Slots `list` (props `{ twoPane }`) and `detail` (props `{ twoPane, back }`). It measures its own width: two panes from 840 px (the expanded size class), one pane below; the list is 360 px wide, 412 px from the large class. It has no default size, so give it a height (source: pkg:src/components/MListDetail.vue:2-16; pkg:src/components/MListDetail.vue:30-102).
+- `MList` with `selectable` and `selected`: a listbox with arrow keys and Home/End; `MListItem` takes a `value` and emits the list's `update:selected` on every click, also on the item already selected (source: pkg:src/components/MList.vue:58-219; pkg:src/components/MListItem.vue:334-350).
 - `MTopAppBar`: the detail's bar with a back arrow when only one pane shows. `navigation-label` must be set, because the default label says "Menu" (source: pkg:src/components/MTopAppBar.vue:34-40).
 - `MCard`, `MEmptyState`, `MButton`: the detail's content and the "nothing selected" state.
 
 ## M3 guideline
 
-List-detail shows one pane on compact windows, either the list or the detail with a way back, and two panes side by side from the expanded class; on medium either works but one pane is recommended (source: https://m3.material.io/foundations/layout/canonical-examples/list-detail). M3UI follows it exactly: two panes from 840 px, one below, so a 768 px tablet gets one pane (source: pkg:src/components/MListDetail.vue:38-42; https://m3.material.io/foundations/layout/applying-layout/window-size-classes). Because the component classifies its own box, it adapts inside a column, a dialog or a split-screen window, not only for the physical screen.
+List-detail shows one pane on compact windows, either the list or the detail with a way back, and two panes side by side from the expanded class; on medium either works but one pane is recommended (source: https://m3.material.io/foundations/layout/canonical-examples/list-detail). M3UI follows it exactly: two panes from 840 px, one below, so a 768 px tablet gets one pane (source: pkg:src/components/MListDetail.vue:58-62; https://m3.material.io/foundations/layout/applying-layout/window-size-classes). Because the component classifies its own box, it adapts inside a column, a dialog or a split-screen window, not only for the physical screen.
 
 ## Code
 
@@ -166,7 +166,7 @@ function select(value: string | number | null) {
 
 ## Phone
 
-One pane. The list fills the screen, a tap on a row slides the detail in over it (400 ms transform, no motion when the user asks for reduced motion), and the detail's top bar shows the back arrow when `twoPane` is false (source: pkg:src/components/MListDetail.vue:75-113). Both panes stay mounted: the list keeps its scroll position and the detail its state; the hidden pane is `inert` and `aria-hidden`, so focus and screen readers cannot reach it (source: pkg:src/components/MListDetail.vue:46-69). Selecting in the URL (first example) makes the system back gesture close the detail, which users expect.
+One pane. The list fills the screen, a tap on a row slides the detail in over it (400 ms transform, no motion when the user asks for reduced motion), and the detail's top bar shows the back arrow when `twoPane` is false (source: pkg:src/components/MListDetail.vue:161-199). Both panes stay mounted: the list keeps its scroll position and the detail its state; the hidden pane is `inert` and `aria-hidden`, so focus and screen readers cannot reach it (source: pkg:src/components/MListDetail.vue:99-142). Selecting in the URL (first example) makes the system back gesture close the detail, which users expect.
 
 ## Wide window
 
@@ -174,11 +174,11 @@ From 840 px both panes show with a 24 px gap, the list at 360 px (412 px from 12
 
 ## Pitfalls
 
-- The component has no default size. Without a height (`h-dvh`, or a parent with a height) nothing scrolls and the panes collapse (source: pkg:src/components/MListDetail.vue:2-12).
+- The component has no default size. Without a height (`h-dvh`, or a parent with a height) nothing scrolls and the panes collapse (source: pkg:src/components/MListDetail.vue:2-16).
 - Both panes are always rendered. A heavy detail (map, PDF, chart) is mounted while hidden; guard it with `v-if="current"` as in the example.
 - In two-pane mode `showDetail` is irrelevant, so the detail must be able to render with nothing selected. Do not derive "is anything selected" from `showDetail`.
 - `back()` only emits `update:showDetail(false)`; it does not clear your selection. Decide whether the row stays highlighted after returning (the example keeps it until the URL changes).
-- A selectable `MList` emits `update:selected` also when the already selected row is clicked (source: pkg:src/components/MListItem.vue:312-323), so `watch(selected)` misses that click and a returning user cannot reopen the same row. Handle `@update:selected` as in the examples.
+- A selectable `MList` emits `update:selected` also when the already selected row is clicked (source: pkg:src/components/MListItem.vue:334-350), so `watch(selected)` misses that click and a returning user cannot reopen the same row. Handle `@update:selected` as in the examples.
 - The detail slot is scrolled by `MListDetail` itself (`overflow-auto`); do not add a second scroll container with `h-screen` inside it.
 - `useDevice().isMobile` follows a separate 768 px rule. Do not combine it with `twoPane` in the same layout (see the `layout-adaptive` guideline).
-- Tablets of 768 px (portrait) are medium: one pane. There is no prop that forces two panes (only `listWidth` exists), so either accept the single pane and test it, or build the two-pane layout yourself with `useWindowSizeClass`.
+- Tablets of 768 px (portrait) are medium: one pane. There is no prop that forces two panes (only `listWidth` and `resizable` exist, and neither forces it), so either accept the single pane and test it, or build the two-pane layout yourself with `useWindowSizeClass`.

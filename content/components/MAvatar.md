@@ -14,11 +14,11 @@ sources:
   - "pkg:src/components/MListItem.vue"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:843"
-  - "lib@9a05736:CHANGELOG.md:1221"
-  - "docs@51b7fdc:src/pages/components/data-display/MAvatar.vue"
-  - "docs@51b7fdc:src/examples/registry.ts"
-verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:981"
+  - "lib@5999b7c:CHANGELOG.md:1359"
+  - "docs@b784151:src/pages/components/data-display/MAvatar.vue"
+  - "docs@b784151:src/examples/registry.ts"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -49,12 +49,14 @@ verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "source-read" 
 - Purely presentational: no events, no slots, no click handling (source: pkg:dist/api.json; pkg:src/components/MAvatar.vue:28-35).
 - When it must be clickable, wrap it in a `button` of your own; the avatar itself is not focusable (inferred from source: pkg:src/components/MAvatar.vue:29-34).
 - The initials use the first UTF-16 code unit of a word, so a name that starts with an emoji or another character outside the basic plane yields a broken half character (inferred from source: pkg:src/components/MAvatar.vue:20-21).
-- Within `MListItem` the `avatarName` prop renders the same kind of initials circle in the leading position (source: pkg:src/components/MListItem.vue:446).
+- Within `MListItem` the `avatarName` prop renders the same kind of initials circle in the leading position (source: pkg:src/components/MListItem.vue:506).
 
 ## Styling
 
 - Colour comes from `primary-container` / `on-primary-container`, so it follows the theme and dark mode (source: pkg:src/components/MAvatar.vue:30).
 - Pass `class` for margin or `-ml-2 ring-2 ring-surface` to stack avatars (inferred from source: pkg:src/components/MAvatar.vue:29).
+- The root is `inline-flex shrink-0` with inline `width`, `height` and `font-size` from `size`; inline styles beat `w-*` / `h-*` / `text-*` classes, so size it only through `size` (source: pkg:src/components/MAvatar.vue:29-31).
+- It has no `overflow-hidden`, no `truncate` and no image: initials are at most two letters (first and last word), or `fallback`, or `?` (source: pkg:src/components/MAvatar.vue:17-25).
 - For a different colour per person use your own element; do not fight the fixed background with `bg-*` classes (they compete with the built-in `bg-primary-container`) (inferred from source: pkg:src/components/MAvatar.vue:30).
 
 ## Accessibility
@@ -144,12 +146,12 @@ defineProps<{ picker: string }>()
 
 ## Pitfalls
 
-- Looking for an image prop: there is none. An old changelog entry mentions an image fallback, but the current source has no image at all, and a later entry confirms there is no image-source prop (source: lib@9a05736:CHANGELOG.md:1221; lib@9a05736:CHANGELOG.md:843; pkg:src/components/MAvatar.vue:2-5).
+- Looking for an image prop: there is none. An old changelog entry mentions an image fallback, but the current source has no image at all, and a later entry confirms there is no image-source prop (source: lib@5999b7c:CHANGELOG.md:1359; lib@5999b7c:CHANGELOG.md:981; pkg:src/components/MAvatar.vue:2-5).
 - `fallback` is used only when `name` is missing or gives no initials; it never shows next to initials (source: pkg:src/components/MAvatar.vue:17-25).
 - `size` is a number of pixels, not a Tailwind class or a string like `"lg"` (source: pkg:src/components/MAvatar.vue:13-15).
 - A name that is only whitespace falls through to `fallback` or `?` (source: pkg:src/components/MAvatar.vue:19-22).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MAvatar.vue; site: https://m3ui.dev/components/data-display/mavatar.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MAvatar.vue; site: https://m3ui.dev/components/data-display/mavatar.
 - Example applications using `MAvatar`: chat, dashboard, desktop, feed, flick, forge, mail, org, roadmap, shifts, store (upstream `src/examples`).

@@ -12,16 +12,16 @@ keywords: [odontogram, dental chart, teeth, fdi, universal, tooth surface, stoma
 sources:
   - "pkg:src/components/MOdontogram.vue:1-462"
   - "pkg:src/__tests__/MOdontogram.test.ts:20-93"
-  - "pkg:src/composables/useLocale.ts:575-591"
-  - "pkg:src/composables/useLocale.ts:1151-1167"
+  - "pkg:src/composables/useLocale.ts:601-617"
+  - "pkg:src/composables/useLocale.ts:1177-1193"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:52-56"
-  - "lib@9a05736:CHANGELOG.md:105"
-  - "docs@51b7fdc:src/pages/components/advanced/MOdontogram.vue"
+  - "nuxt:dist/module.mjs:56-60"
+  - "lib@5999b7c:CHANGELOG.md:243"
+  - "docs@b784151:src/pages/components/advanced/MOdontogram.vue"
 verified:
-  by: "B5"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: "source-read"
 ---
 
@@ -67,12 +67,12 @@ verified:
 - SVG uses `role="grid"`, two `role="row"` arch groups (`odontoUpper` / `odontoLower`), and `role="gridcell"` per tooth with roving `tabindex` (`0` on active tooth, `-1` on others) (source: pkg:src/components/MOdontogram.vue:329-345).
 - Each tooth computes a descriptive `aria-label` listing the tooth number plus every charted condition and surface (e.g. `"Tooth 18, Occlusal: Caries, Mesial: Caries"`) (source: pkg:src/components/MOdontogram.vue:281-287; pkg:src/__tests__/MOdontogram.test.ts:83).
 - Keyboard controls on a focused tooth: `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown` move focus between teeth, `M`/`D`/`B`/`V`/`L`/`P`/`O`/`I` chart the corresponding surface, `Enter`/`Space` toggles whole-tooth conditions, and `Delete`/`Backspace` clears the tooth (source: pkg:src/components/MOdontogram.vue:248-279; pkg:src/__tests__/MOdontogram.test.ts:77-86).
-- Uses locale keys `odontoTooth`..`odontoEraser` (source: pkg:src/composables/useLocale.ts:575-591; pkg:src/composables/useLocale.ts:1151-1167).
+- Uses locale keys `odontoTooth`..`odontoEraser` (source: pkg:src/composables/useLocale.ts:601-617; pkg:src/composables/useLocale.ts:1177-1193).
 
 ## SSR / Nuxt
 
 - Renders cleanly on SSR (`ssr.test.ts`); `document` is touched only when moving focus inside the keydown handler (source: pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/components/MOdontogram.vue:278).
-- Auto-imported in Nuxt as `<MOdontogram>` (source: nuxt:dist/module.mjs:52-56).
+- Auto-imported in Nuxt as `<MOdontogram>` (source: nuxt:dist/module.mjs:56-60).
 
 ## Examples
 
@@ -176,11 +176,13 @@ const conditions = [
 
 ## Pitfalls
 
+- **Minimum width 34rem, scroll inside**: the svg is `block w-full min-w-[34rem]` (544px) in an `overflow-x-auto` wrapper, so on a phone the chart scrolls sideways instead of shrinking, and the tooth numbers (10px text) stay tiny; put the tool palette (which wraps) above it and give the component the full width (source: pkg:src/components/MOdontogram.vue:328-329).
+- **Surfaces are pointer-only, teeth are keyboard-focusable**: the polygons and the occlusal rect have click handlers but no `tabindex`; keyboard users focus the tooth (`gridcell`, roving tabindex, focus ring on the number pill) and use the surface letters. Arrow keys move linearly through teeth: right/left by index (wrapping from the upper row into the lower), up/down by one row length (source: pkg:src/components/MOdontogram.vue:250-279; pkg:src/components/MOdontogram.vue:337-346; pkg:src/components/MOdontogram.vue:378-396).
 - Keys in `modelValue` are tooth **labels** in the active `numbering` scheme (`"18"` in FDI, `"1"` or `"A"` in Universal); switching `numbering` or `dentition` does not automatically migrate existing keys in `modelValue` (source: pkg:src/components/MOdontogram.vue:11-12; pkg:src/components/MOdontogram.vue:188-209).
 - Custom `conditions` with `scope: 'tooth'` only get specialized root/cross/circle SVG drawings for the five built-in keys (`missing`, `extraction`, `crown`, "rootCanal", `implant`); any other key draws a rectangular outline around the tooth (source: pkg:src/components/MOdontogram.vue:14-17; pkg:src/components/MOdontogram.vue:398-415).
 - Surface keyboard shortcuts (`m`, `d`, `b`, `v`, `l`, `p`, `o`, `i`) call the surface handler directly: if a whole-tooth tool is selected, pressing a surface letter still charts the whole tooth (source: pkg:src/components/MOdontogram.vue:222-225; pkg:src/components/MOdontogram.vue:269-272).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/advanced/MOdontogram.vue and https://m3ui.dev/components/advanced/modontogram
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MOdontogram.vue and https://m3ui.dev/components/advanced/modontogram
 - No example app in `src/examples` uses `MOdontogram`.

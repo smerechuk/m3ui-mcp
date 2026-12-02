@@ -11,8 +11,8 @@ sources:
   - "pkg:src/composables/dynamicColor.ts"
   - "pkg:src/components/MScheme.vue"
   - "pkg:src/__tests__/MScheme.test.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/utility/MScheme.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/utility/MScheme.vue"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
 
@@ -123,4 +123,4 @@ async function fromLogo() {
 
 ## Demo
 
-- Image seeds in a scoped scheme: docs@51b7fdc:src/pages/components/utility/MScheme.vue
+- Image seeds in a scoped scheme: docs@b784151:src/pages/components/utility/MScheme.vue

@@ -1,6 +1,6 @@
 ---
 name: MPdfSigner
-category: undocumented
+category: pdf
 entry: "@m3ui-vue/m3ui-vue/pdf-sign"
 m3: null
 since: "1.8.0"
@@ -11,10 +11,14 @@ related: [MPdfViewer, MSignaturePad]
 keywords: [pdf, sign, signature, esign, e-signature, fill pdf, pdf fields, digital signature, signing flow, pdf signer, podpisywanie pdf, podpis elektroniczny, wypełnianie pdf, pola pdf, podpis]
 sources:
   - "pkg:dist/api.json"
+  - "pkg:src/components/MPdfSigner.vue:1-433"
+  - "pkg:src/composables/pdfSign.ts:1-141"
+  - "pkg:src/pdf-sign.ts:1-5"
+  - "nuxt:dist/module.mjs:1-128"
 verified:
-  by: "B8"
-  at: "2026-11-29"
-  method: "inferred"
+  by: "R2"
+  at: "2026-12-02"
+  method: source-read
 ---
 
 ## Summary
@@ -40,6 +44,15 @@ verified:
 Events: `finish()` — the user pressed Finish; call `save()` here. `complete()` — all required fields are filled. `update:fields(fields)`.
 
 Exposed: `save(options?)` → `Promise<Uint8Array>` — the signed PDF; `next()` — scroll to the next empty required field; `complete: boolean`.
+
+## Styling
+
+- **Layout contract**: the root is `<div class="m3-pdf-signer">` with the fallthrough attributes (`inheritAttrs: false`, bound with `$attrs` on that root); its base-layer rule is `display: flex; flex-direction: column; overflow: hidden`. A `shrink-0` toolbar sits above an `MPdfViewer` with `min-h-0 flex-1`, and the viewer's scroller is `absolute inset-0`, so the signer needs a definite height (`class="h-[640px]"`, or `flex-1` in a sized flex parent) or the document area collapses to 0 (source: pkg:src/components/MPdfSigner.vue:30; pkg:src/components/MPdfSigner.vue:295-296; pkg:src/components/MPdfSigner.vue:310-314; pkg:src/components/MPdfSigner.vue:400-407).
+
+## SSR / Nuxt
+
+- No `<ClientOnly>` required for correctness: pdf.js loads lazily through `MPdfViewer` (nothing on the server), the signature pad and canvas work happen in event handlers, and `pdf-lib` is a dynamic `import()` inside `signPdf`, so it is fetched only when `save()` is called. A missing `pdf-lib` therefore surfaces only at save time; in Nuxt the `/pdf-sign` components are registered only when `pdf-lib` resolves, while `pdfjs-dist` is not checked (source: pkg:src/composables/pdfSign.ts:105-108; pkg:src/components/MPdfSigner.vue:310-317; nuxt:dist/module.mjs:16-17; nuxt:dist/module.mjs:51-56).
+- Set the pdf.js worker once with `setPdfWorker()` from `@m3ui-vue/m3ui-vue/pdf` in a client plugin, or pass `worker-src` (forwarded to the inner viewer); Nuxt's `mapWorker` option does not cover pdf.js (source: pkg:src/components/MPdfSigner.vue:48-49; pkg:src/components/MPdfSigner.vue:313).
 
 ## Examples
 
@@ -125,7 +138,8 @@ function onComplete() {
 - Import from `@m3ui-vue/m3ui-vue/pdf-sign` (not `/pdf`). The `/pdf` entry point provides only `MPdfViewer` and `usePdf` and does not require `pdf-lib`.
 - `signPdf(bytes, fields)` is a standalone function for server-side or headless use (Node.js).
 - In `mode="prepare"`, the sender places fields; store `fields` and load them for each signer later with `mode="sign"`.
-- `shownToUser(fields)` returns only the fields visible to a given signer. `fieldMissing(fields)` lists unfilled required fields. `isComplete(fields)` returns true when all required fields are filled.
+- The `/pdf-sign` entry exports `MPdfSigner`, `signPdf`, `shownToUser` and `fieldMissing`. `fieldMissing(field)` takes ONE `PdfSignField` and is true when that field is required (by default `signature` and `initials` are) and has no `value`; `shownToUser(rect, box, rotate)` is a geometry helper (maps a fraction rect into the rotated page box), not a per-signer filter. There is no `isComplete` export: read the exposed `complete` boolean (source: pkg:src/composables/pdfSign.ts:26; pkg:src/composables/pdfSign.ts:35; pkg:src/pdf-sign.ts:1-3; pkg:src/components/MPdfSigner.vue:282-291).
+- **Field coordinates are fractions of the page**: `x`, `y`, `width` and `height` are 0-1 fractions, so fields stay aligned when the view is zoomed or rotated; fields of another `signer` are shown dimmed (`opacity-40`) and are not activatable (source: pkg:src/components/MPdfSigner.vue:36-41; pkg:src/components/MPdfSigner.vue:325-331).
 
 ## Demo
 

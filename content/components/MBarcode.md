@@ -15,11 +15,11 @@ sources:
   - "pkg:src/__tests__/MBarcode.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/advanced/MBarcode.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/advanced/MBarcode.vue"
 verified:
-  by: "B5"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -32,7 +32,7 @@ verified:
 ### When to use
 
 - Printable shipping labels, warehouse shelf tags, bin codes, SKU badges, and EAN/UPC product barcodes that optical or camera scanners must read (source: pkg:src/components/MBarcode.vue:16; pkg:src/components/MBarcode.vue:56-68).
-- Separate bundle entry: importing from `@m3ui-vue/m3ui-vue/barcode` keeps `jsbarcode` out of the main bundle (source: pkg:src/barcode.ts:1; lib@9a05736:CHANGELOG.md:959).
+- Separate bundle entry: importing from `@m3ui-vue/m3ui-vue/barcode` keeps `jsbarcode` out of the main bundle (source: pkg:src/barcode.ts:1; lib@5999b7c:CHANGELOG.md:1097).
 
 ### When not to use
 
@@ -41,7 +41,7 @@ verified:
 
 ## Anatomy and variants
 
-- Multi-root template: renders `<div v-if="error">` (containing the `#error` slot) and `<svg v-show="!error">` with `defineOptions({ inheritAttrs: false })` forwarding `$attrs` onto whichever element is currently visible (source: pkg:src/components/MBarcode.vue:10; pkg:src/components/MBarcode.vue:72-77; lib@9a05736:CHANGELOG.md:608).
+- Multi-root template: renders `<div v-if="error">` (containing the `#error` slot) and `<svg v-show="!error">` with `defineOptions({ inheritAttrs: false })` forwarding `$attrs` onto whichever element is currently visible (source: pkg:src/components/MBarcode.vue:10; pkg:src/components/MBarcode.vue:72-77; lib@5999b7c:CHANGELOG.md:746).
 - `value` (required): string payload to encode (source: pkg:src/components/MBarcode.vue:15).
 - `format`: `JsBarcode` symbology string, defaulting to `'CODE128'` (source: pkg:src/components/MBarcode.vue:17; pkg:src/components/MBarcode.vue:36).
 - `width` (`2` px narrowest bar), `height` (`80` px bar height), `margin` (`10` px quiet zone), and `fontSize` (`20`) configure SVG geometry (source: pkg:src/components/MBarcode.vue:19-44).
@@ -60,7 +60,7 @@ verified:
 
 - Bar and background colors default to high-contrast black (#000000) on white (#ffffff) rather than M3 surface tokens so optical scanners work reliably even in dark mode (inferred from source: pkg:src/components/MBarcode.vue:40-41).
 - The fallback error container uses `flex items-center justify-center text-body-small text-error` (source: pkg:src/components/MBarcode.vue:73).
-- Attributes such as `class`, `style`, and `id` pass through to the visible `<svg>` (or the error `<div>` when invalid) (source: pkg:src/components/MBarcode.vue:10; pkg:src/components/MBarcode.vue:73-76; lib@9a05736:CHANGELOG.md:608).
+- Attributes such as `class`, `style`, and `id` pass through to the visible `<svg>` (or the error `<div>` when invalid) (source: pkg:src/components/MBarcode.vue:10; pkg:src/components/MBarcode.vue:73-76; lib@5999b7c:CHANGELOG.md:746).
 
 ## Accessibility
 
@@ -70,7 +70,7 @@ verified:
 ## SSR / Nuxt
 
 - Caveats on SSR: `watchEffect(..., { flush: 'post' })` does not run on the server, so SSR outputs an empty `<svg role="img">` element until hydrated on the client (`ssr.test.ts` confirms rendering succeeds without error) (source: pkg:src/components/MBarcode.vue:53-69; pkg:src/__tests__/ssr.test.ts:93).
-- Nuxt: auto-imported as `<MBarcode>` from `@m3ui-vue/m3ui-vue/barcode`, **only if** `jsbarcode` is resolvable in Nuxt's `nuxt.options.modulesDir`; otherwise `@m3ui-vue/nuxt` skips registering it (source: nuxt:dist/module.mjs:14; nuxt:dist/module.mjs:46-56).
+- Nuxt: auto-imported as `<MBarcode>` from `@m3ui-vue/m3ui-vue/barcode`, **only if** `jsbarcode` is resolvable in Nuxt's `nuxt.options.modulesDir`; otherwise `@m3ui-vue/nuxt` skips registering it (source: nuxt:dist/module.mjs:14; nuxt:dist/module.mjs:50-60).
 
 ## Examples
 
@@ -172,12 +172,16 @@ const props = defineProps<{
 
 ## Pitfalls
 
-- `MBarcode` requires `jsbarcode` as a peer dependency; without it, importing `@m3ui-vue/m3ui-vue/barcode` fails at bundle/runtime (source: pkg:src/components/MBarcode.vue:8; lib@9a05736:CHANGELOG.md:959).
+- `MBarcode` requires `jsbarcode` as a peer dependency; without it, importing `@m3ui-vue/m3ui-vue/barcode` fails at bundle/runtime (source: pkg:src/components/MBarcode.vue:8; lib@5999b7c:CHANGELOG.md:1097).
 - In SSR HTML, the `<svg>` has no child bar `<rect>` elements until the post-flush `watchEffect(..., { flush: 'post' })` runs on the client (source: pkg:src/components/MBarcode.vue:53-69).
 - When `displayValue` is `true` (the default), `jsbarcode` uses a 2D `<canvas>` context to measure text width; unit tests in environments without canvas support (such as `happy-dom`) must pass `:display-value="false"` (source: pkg:src/__tests__/MBarcode.test.ts:6-8).
+- **Not verifiable against the library here**: `jsbarcode` is not installed in this checkout's `node_modules`, so the claims about what `JsBarcode` does internally (measuring text with a canvas, throwing for an unknown `format`, the pixel `width`/`height` it writes on the `<svg>`) come from the component source and the unit test only, not from `jsbarcode`'s code. Everything about the component itself (watchEffect, error slot, attrs routing, SSR output) is read from `MBarcode.vue` (source: pkg:src/components/MBarcode.vue:8; pkg:src/components/MBarcode.vue:53-69).
+- **Errors thrown by `JsBarcode` are not caught**: the effect only handles `valid(false)`; an exception from the library inside `watchEffect` propagates to Vue's error handler (a console error, and `error` is not set, so the empty `<svg>` stays visible) (source: pkg:src/components/MBarcode.vue:53-69).
 - Passing an unsupported `format` string can cause `JsBarcode` to throw instead of invoking `valid(false)` (inferred from source: pkg:src/components/MBarcode.vue:56-68).
 - Do not override `background` to a dark surface color if physical laser or camera scanners will read the screen — keep dark bars on a white quiet zone (inferred from source: pkg:src/components/MBarcode.vue:40-41).
+- **Fragment root and `inheritAttrs: false`**: the template is `<div>` (error) plus `<svg>` (bars), and attributes are bound to the error div when invalid and to the svg otherwise, so a `class` passed to `<MBarcode>` always applies to whichever one is current; the bars `<svg>` stays in the DOM hidden with `v-show` while an error shows (source: pkg:src/components/MBarcode.vue:10; pkg:src/components/MBarcode.vue:72-76).
+- **Not SSR-rendered**: `JsBarcode` is called in a post-flush `watchEffect` that needs the mounted `<svg>`, so the server (and the first client paint) emits an empty `<svg role="img">`; there is no hydration mismatch, but nothing is visible until mount (source: pkg:src/components/MBarcode.vue:53-69).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/advanced/MBarcode.vue and https://m3ui.dev/components/advanced/mbarcode
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MBarcode.vue and https://m3ui.dev/components/advanced/mbarcode

@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/themeInitScript.test.ts"
   - "nuxt:dist/runtime/plugin.js"
   - "nuxt:README.md"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/NuxtPage.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/NuxtPage.vue"
   - "https://m3ui.dev/getting-started/nuxt.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
@@ -26,7 +26,7 @@ Returns a string of plain ES5 JavaScript to inline in `<head>` of a server-rende
 
 ## Usage
 
-- Use it on a custom SSR setup (Vite SSR, Express, Hono...). In Nuxt you do not call it: `@m3ui-vue/nuxt` inlines it for you through `useHead` with `tagPriority: 'critical'` whenever the `themeScript` option is on, which is the default (source: nuxt:dist/runtime/plugin.js:41-49; nuxt:README.md:109).
+- Use it on a custom SSR setup (Vite SSR, Express, Hono...). In Nuxt you do not call it: `@m3ui-vue/nuxt` inlines it for you through `useHead` with `tagPriority: 'critical'` whenever the `themeScript` option is on, which is the default (source: nuxt:dist/runtime/plugin.js:41-49; nuxt:README.md:110).
 - Pass it the same options as `createM3UI`: `palette`, `contrast`, `persistPalette` and `storagePrefix`. It then reproduces what `useTheme` and `useColorPalette` would decide once they load (source: pkg:src/composables/themeInitScript.ts:4-13; pkg:src/composables/themeInitScript.ts:15-22).
 - It only sets `<html>` state; it does not write storage or cookies and does not touch `createM3UI` (inferred from source: pkg:src/composables/themeInitScript.ts:37-53).
 
@@ -46,7 +46,7 @@ A string `(function(o){...})({...})` (an immediately invoked function with the o
 
 ## Behavior
 
-- Reading falls back to a cookie of the same name when `localStorage` has no value, so a choice stored only in a cookie counts (a server can set `m3-theme` to apply a theme saved in a user account). `localStorage` wins when it has a value, and the generated-palette CSS is never read from a cookie (source: pkg:src/composables/themeInitScript.ts:39-40; pkg:src/__tests__/themeInitScript.test.ts:105-121; nuxt:README.md:151-155).
+- Reading falls back to a cookie of the same name when `localStorage` has no value, so a choice stored only in a cookie counts (a server can set `m3-theme` to apply a theme saved in a user account). `localStorage` wins when it has a value, and the generated-palette CSS is never read from a cookie (source: pkg:src/composables/themeInitScript.ts:39-40; pkg:src/__tests__/themeInitScript.test.ts:105-121; nuxt:README.md:154-158).
 - A blocked or throwing `localStorage` does not break the script; the defaults are used (source: pkg:src/composables/themeInitScript.ts:40; pkg:src/__tests__/themeInitScript.test.ts:123-127).
 - The options are inlined as JSON with every `<` escaped as `\u003c`, so a value cannot close the script tag (source: pkg:src/composables/themeInitScript.ts:35; pkg:src/__tests__/themeInitScript.test.ts:129-131).
 - A first-visit `palette` default is used only when nothing is stored; a stored palette wins (source: pkg:src/__tests__/themeInitScript.test.ts:45-51).
@@ -125,12 +125,12 @@ const { theme } = useM3Theme()
 ## Pitfalls
 
 - Passing different options than `createM3UI`: the script paints one palette and the plugin switches to another once the app loads, which is a visible flash (source: pkg:src/composables/themeInitScript.ts:19-22).
-- A `seed` default cannot be generated this early: on the first visit the page shows the baseline palette until the app loads; later visits use the cached CSS (source: pkg:src/composables/themeInitScript.ts:20-21; nuxt:README.md:165-166).
+- A `seed` default cannot be generated this early: on the first visit the page shows the baseline palette until the app loads; later visits use the cached CSS (source: pkg:src/composables/themeInitScript.ts:20-21; nuxt:README.md:168-169).
 - Calling it in Nuxt in addition to the module's own `themeScript` duplicates the script (inferred from source: nuxt:dist/runtime/plugin.js:41-49).
 - Forgetting `storagePrefix` when the plugin has one: the script reads `m3-theme` instead of `admin-m3-theme` and applies another app's choice (source: pkg:src/__tests__/themeInitScript.test.ts:53-61).
-- With the `system` theme or contrast the server cannot know the result; only the browser decides, which is exactly what this script does before paint (nuxt:README.md:149-153).
+- With the `system` theme or contrast the server cannot know the result; only the browser decides, which is exactly what this script does before paint (nuxt:README.md:152-156).
 
 ## Demo
 
 - Docs: https://m3ui.dev/getting-started/nuxt.md
-- Source: docs@51b7fdc:src/pages/NuxtPage.vue
+- Source: docs@b784151:src/pages/NuxtPage.vue

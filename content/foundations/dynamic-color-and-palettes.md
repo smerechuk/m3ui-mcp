@@ -103,13 +103,13 @@ sources:
   - "pkg:src/composables/dynamicColor.ts:6-130"
   - "pkg:src/composables/useColorPalette.ts:7-80"
   - "pkg:src/composables/useColorPalette.ts:269-320"
-  - "pkg:src/plugin.ts:27-67"
+  - "pkg:src/plugin.ts:28-68"
   - "pkg:src/components/MScheme.vue:46-60"
   - "pkg:src/__tests__/dynamicColor.test.ts"
   - "pkg:src/__tests__/MScheme.test.ts"
   - "pkg:src/__tests__/useColorPalette.test.ts"
   - "pkg:src/styles/palettes.css:1-60"
-  - "pkg:README.md:373-430"
+  - "pkg:README.md:375-432"
   - "pkg:src/composables/themeInitScript.ts"
 verified:
   by: "A3"
@@ -166,14 +166,14 @@ and stays as themed (source: pkg:src/composables/dynamicColor.ts:31). M3UI does 
 
 A curated set of palettes is the safe option when free choice would break brand
 (source: https://m3.material.io/styles/color/static/baseline). Custom palettes go through `customPalettes`; an entry
-without its own `[data-palette]` CSS is generated from its `seed` (source: pkg:src/plugin.ts:27-67;
+without its own `[data-palette]` CSS is generated from its `seed` (source: pkg:src/plugin.ts:28-68;
 pkg:src/composables/useColorPalette.ts:7-20).
 
 ### theme-color-meta
 
 Android extends the scheme to system UI (source: https://m3.material.io/styles/color/dynamic/user-generated-source).
 On the web the closest equivalent is `<meta name="theme-color">`, which `themeColor` keeps in sync
-(source: pkg:src/plugin.ts:58-67).
+(source: pkg:src/plugin.ts:59-68).
 
 ## In M3UI
 
@@ -183,7 +183,7 @@ On the web the closest equivalent is `<meta name="theme-color">`, which `themeCo
   `contrast`, `setContrast()`, `persistPalette`.
 - Subtree: `<MScheme seed="#…">`, `<MScheme image="…">`, `<MScheme palette="teal">`, with `variant` and `contrast`.
 - CSS order: `tailwindcss` → `@m3ui-vue/m3ui-vue/theme` → `/palettes` → (`/palettes-contrast`) → `/styles`
-  (source: pkg:README.md:88-100; pkg:README.md:373-384). The Nuxt module adds `styles` itself (`css: true`).
+  (source: pkg:README.md:88-100; pkg:README.md:375-386). The Nuxt module adds `styles` itself (`css: true`).
 - Persistence: the library stores palette/seed/contrast in localStorage (and cookies with `cookies: true`), keyed
   with `storagePrefix` (source: pkg:src/composables/useColorPalette.ts:76-100).
 
@@ -200,8 +200,8 @@ On the web the closest equivalent is `<meta name="theme-color">`, which `themeCo
 
 - A `seed` default cannot be generated before first paint: the first visit shows the baseline until the app loads;
   later visits use the cached CSS (source: pkg:src/composables/themeInitScript.ts:27).
-- `palette` and `seed` both set: `palette` wins (source: pkg:src/plugin.ts:44-52).
+- `palette` and `seed` both set: `palette` wins (source: pkg:src/plugin.ts:45-53).
 - Medium/high contrast for built-in palettes needs `@m3ui-vue/m3ui-vue/palettes-contrast` (~27 KB gzipped); seed
-  palettes are regenerated instead (source: pkg:README.md:373-384).
+  palettes are regenerated instead (source: pkg:README.md:375-386).
 - `seedFromImage` with a cross-origin image without CORS cannot read the canvas.
 - The library manages its own `localStorage`/cookie persistence when enabled; avoid mirroring palette state into a second custom store unless syncing to a backend profile.

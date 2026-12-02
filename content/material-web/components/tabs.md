@@ -21,9 +21,9 @@ sources:
   - "material-web@875a8b6:tokens/versions/v0_192/_md-comp-secondary-navigation-tab.scss"
   - "https://m3.material.io/components/tabs"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MTabs.vue:11-40"
-  - "pkg:src/components/MTabs.vue:160-170"
-  - "pkg:src/components/MTabs.vue:250-319"
+  - "pkg:src/components/MTabs.vue:12-41"
+  - "pkg:src/components/MTabs.vue:163-173"
+  - "pkg:src/components/MTabs.vue:253-322"
   - "material-web@875a8b6:labs/gb/components/all.ts"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
@@ -68,13 +68,13 @@ Labs gb has `md-gb-tabs` and `md-gb-tab` on the latest tokens (source: material-
 
 - `MTabs`: `v-model`, `tabs` (`{ value, label, icon?, disabled? }[]`), `variant` (`primary` | `secondary`, default
   `primary`), `scrollable`, `iconPosition` (`top` | `leading`) (source: pkg:dist/api.json). Default icon position is
-  `top` for primary and `leading` for secondary (source: pkg:src/components/MTabs.vue:38).
+  `top` for primary and `leading` for secondary (source: pkg:src/components/MTabs.vue:39).
 - Template: a row of `<button type="button">` elements, 48dp (64dp with a stacked icon), `title-small` text, `px-4`
   (leading icon) or `px-6` (stacked), indicator `h-[3px] bg-primary` that follows the active tab on two independent
   springs (offset and width); the primary indicator has rounded top corners, the secondary does not
-  (source: pkg:src/components/MTabs.vue:250-319).
+  (source: pkg:src/components/MTabs.vue:253-322).
 - Scrollable bars re-centre the active tab and stop doing so once the user scrolls the row by hand
-  (source: pkg:src/components/MTabs.vue:160-170).
+  (source: pkg:src/components/MTabs.vue:163-173).
 - The template has **no** `role="tablist"`, `role="tab"`, `aria-selected` or `aria-controls`, and no arrow-key handler
   (the only key handling marks the row as manually scrolled) (inferred from source).
 

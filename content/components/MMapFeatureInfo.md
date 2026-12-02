@@ -18,13 +18,13 @@ sources:
   - "pkg:src/__tests__/MMapLayers.test.ts:236-264"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:451"
-  - "docs@51b7fdc:src/pages/components/map/MMapFeatureInfo.vue"
-  - "docs@51b7fdc:src/examples/orvian/OrvianExample.vue:102"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:589"
+  - "docs@b784151:src/pages/components/map/MMapFeatureInfo.vue"
+  - "docs@b784151:src/examples/orvian/OrvianExample.vue:102"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -36,7 +36,7 @@ verified:
 
 ### When to use
 
-- Displaying click-to-identify results from `MMapIdentify`'s `identify` event (with the `popup` prop of `MMapIdentify` set to false) inside a floating `MWindow`, `MSideSheet`, or `MBottomSheet` instead of a map popup (source: pkg:src/components/MMapFeatureInfo.vue:4-5; docs@51b7fdc:src/examples/orvian/OrvianExample.vue:82-103).
+- Displaying click-to-identify results from `MMapIdentify`'s `identify` event (with the `popup` prop of `MMapIdentify` set to false) inside a floating `MWindow`, `MSideSheet`, or `MBottomSheet` instead of a map popup (source: pkg:src/components/MMapFeatureInfo.vue:4-5; docs@b784151:src/examples/orvian/OrvianExample.vue:82-103).
 - Customizing how specific field values (links, status badges, clickable IDs) appear inside `MMapIdentify`'s default popup or external panel via the `#value` slot (source: pkg:src/components/MMapFeatureInfo.vue:7; pkg:src/components/MMapFeatureInfo.vue:32-36).
 
 ### When not to use
@@ -54,7 +54,7 @@ verified:
 
 - Purely presentational: `MMapFeatureInfo` does not call `useMap()` or touch `maplibre-gl` directly, rendering synchronously from the `results` prop (source: pkg:src/components/MMapFeatureInfo.vue:9-19).
 - Empty `results` renders an empty `<div class="flex flex-col gap-2"></div>` container with no empty-state placeholder (source: pkg:src/components/MMapFeatureInfo.vue:22-23).
-- `MMapIdentify` embeds `<MMapFeatureInfo :results="results" />` as the default fallback inside its popup slot (source: pkg:src/components/MMapIdentify.vue:98-100).
+- `MMapIdentify` embeds `<MMapFeatureInfo :results="results" />` as the default fallback inside its popup slot (source: pkg:src/components/MMapIdentify.vue:96-102).
 
 ## Styling
 
@@ -69,7 +69,7 @@ verified:
 ## SSR / Nuxt
 
 - Fully SSR-safe: renders plain semantic HTML from `results` with no `window`, `document`, or `maplibre-gl` runtime imports (source: pkg:src/components/MMapFeatureInfo.vue:1-41).
-- Nuxt auto-imports `<MMapFeatureInfo>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:52-57).
+- Nuxt auto-imports `<MMapFeatureInfo>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -197,9 +197,11 @@ function onIdentify(found: MapIdentifyResult[]) {
 ## Pitfalls
 
 - **Values are rendered strictly as text by default**: `MMapFeatureInfo` escapes URLs or HTML strings as plain text; use the `#value` slot to turn URLs into links (source: pkg:src/components/MMapFeatureInfo.vue:5; pkg:src/components/MMapFeatureInfo.vue:32-33).
+- **A `#value` slot replaces the empty-value fallback too**: the "Not available" text is the slot's default content, so with your own `#value` you must handle `field.value === ''` yourself. `field.value` is always a pre-formatted `string` from the adapter (source: pkg:src/components/MMapFeatureInfo.vue:32-35; pkg:src/composables/mapAdapters.ts:194-199).
+- **Cards are keyed by index and the root is a plain `div`**: `class`/`style` on `<MMapFeatureInfo>` land on `div.flex.flex-col.gap-2` (single root); it has no scroll or max height of its own, and long values wrap (`break-words`) rather than truncate. Inside `MMapIdentify`'s popup the popup's `max-width` is `360px` (source: pkg:src/components/MMapFeatureInfo.vue:22-33; pkg:src/components/MMapIdentify.vue:96).
 - **No built-in empty state**: when `results` is `[]`, `MMapFeatureInfo` renders an empty container; guard it with a v-if on the results length and `MEmptyState` in external panels (source: pkg:src/components/MMapFeatureInfo.vue:22-23).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/map/MMapFeatureInfo.vue and https://m3ui.dev/components/map/mmapfeatureinfo
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/map/MMapFeatureInfo.vue and https://m3ui.dev/components/map/mmapfeatureinfo
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

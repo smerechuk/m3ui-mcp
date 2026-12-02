@@ -8,12 +8,12 @@ patterns: [multi-step-checkout, step-validation, filters-pane-or-sheet, supporti
 relevance: high
 source:
   path: "src/examples/store"
-  github: "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/store"
+  github: "https://github.com/SrWither/m3ui-vue-docs/tree/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/examples/store"
   site: "https://m3ui.dev/examples/store"
 keywords: [store, shop, checkout, stepper, supporting pane, filters, validation, mask field, sklep, koszyk, kreator, filtry, walidacja formularza, zamówienie]
 sources:
-  - "docs@51b7fdc:src/examples/store/README.md"
-  - "docs@51b7fdc:src/examples/registry.ts:102-110"
+  - "docs@b784151:src/examples/store/README.md"
+  - "docs@b784151:src/examples/registry.ts:102-110"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -24,20 +24,20 @@ verified:
 
 ## Summary
 
-A home-goods shop from browsing to checkout: a hero carousel, filters beside the grid (in a sheet on phones), product pages with a gallery and reviews, a cart with coupons and a four-step checkout with validated forms. (source: docs@51b7fdc:src/examples/store/README.md:23-32; docs@51b7fdc:src/examples/registry.ts:102-110)
+A home-goods shop from browsing to checkout: a hero carousel, filters beside the grid (in a sheet on phones), product pages with a gallery and reviews, a cart with coupons and a four-step checkout with validated forms. (source: docs@b784151:src/examples/store/README.md:23-32; docs@b784151:src/examples/registry.ts:102-110)
 
 ## What it shows
 
-- Filters from one `MSupportingPane` with `single-pane="sheet"`: a pane beside the grid on wide windows, a bottom sheet on phones. (source: docs@51b7fdc:src/examples/store/README.md:23-32)
-- A four-step checkout in `MStepper`: each step is validated when Continue is pressed, errors show on the fields and on the step, and completed steps can be revisited from the stepper or from the review's Edit buttons. (source: docs@51b7fdc:src/examples/store/README.md:23-32)
-- Forms from `MTextField`, `MMaskField`, `MSelect`, `MRadioGroup` and `MNumberField`; the finish is an `MResult` screen. (source: docs@51b7fdc:src/examples/registry.ts:102-110)
-- Product pictures generated per product and color, three views in `MLightbox`, a cart with coupon codes and a shipping threshold. (source: docs@51b7fdc:src/examples/store/README.md:23-32)
+- Filters from one `MSupportingPane` with `single-pane="sheet"`: a pane beside the grid on wide windows, a bottom sheet on phones. (source: docs@b784151:src/examples/store/README.md:23-32)
+- A four-step checkout in `MStepper`: each step is validated when Continue is pressed, errors show on the fields and on the step, and completed steps can be revisited from the stepper or from the review's Edit buttons. (source: docs@b784151:src/examples/store/README.md:23-32)
+- Forms from `MTextField`, `MMaskField`, `MSelect`, `MRadioGroup` and `MNumberField`; the finish is an `MResult` screen. (source: docs@b784151:src/examples/registry.ts:102-110)
+- Product pictures generated per product and color, three views in `MLightbox`, a cart with coupon codes and a shipping threshold. (source: docs@b784151:src/examples/store/README.md:23-32)
 
 ## Patterns worth reusing
 
-- Validate a step on Continue, not on every keystroke, and mark the failed step in the stepper. (source: docs@51b7fdc:src/examples/store/README.md:23-32)
-- One component that is a side pane or a sheet by window size, instead of two implementations. (source: docs@51b7fdc:src/examples/store/README.md:23-32)
-- A "fill with test data" shortcut for demos; do not carry it into production screens. (source: docs@51b7fdc:src/examples/store/README.md:23-32)
+- Validate a step on Continue, not on every keystroke, and mark the failed step in the stepper. (source: docs@b784151:src/examples/store/README.md:23-32)
+- One component that is a side pane or a sheet by window size, instead of two implementations. (source: docs@b784151:src/examples/store/README.md:23-32)
+- A "fill with test data" shortcut for demos; do not carry it into production screens. (source: docs@b784151:src/examples/store/README.md:23-32)
 
 ## Use cases
 
@@ -45,6 +45,6 @@ High. The wizard with per-step validation is the model for any multi-step flow, 
 
 ## Links
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/store (docs@51b7fdc, no license: read it there or with get_demo_source, do not copy it into this repository)
+- Source: https://github.com/SrWither/m3ui-vue-docs/tree/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/examples/store (docs@b784151, no license: read it there or with get_demo_source, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/store
-- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/store/README.md
+- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/examples/store/README.md

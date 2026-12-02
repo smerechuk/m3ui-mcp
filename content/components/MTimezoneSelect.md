@@ -1,10 +1,10 @@
 ---
 name: MTimezoneSelect
-category: undocumented
+category: inputs
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
-ssr: ok
+ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MTimezoneSelect }
 related: [MCountrySelect, MDatePicker, MAutocomplete]
@@ -12,8 +12,8 @@ keywords: [timezone, time zone, iana, utc, offset, picker, select, strefa czasow
 sources:
   - "pkg:dist/api.json"
 verified:
-  by: "B8"
-  at: "2026-11-29"
+  by: "R2"
+  at: "2026-12-02"
   method: "inferred"
 ---
 
@@ -45,6 +45,11 @@ verified:
 Supports `MForm` integration via `name`, `rules`, `validateOn`, `validateDebounce`, `required`.
 
 Offsets shown are today's — they move with daylight saving time.
+
+## SSR / Nuxt
+
+- `options` is a `computed` that calls `new Date()` and `Intl.supportedValuesOf('timeZone')` during render, and the closed field shows the selected zone's label ("UTC+01:00 · Warsaw") in the server HTML. Server and browser can differ in time zone data (zone names, offsets near a DST change), so the label can mismatch on hydration; use `<ClientOnly>` if you see it. `detect` runs in `onMounted` only, so the server HTML never contains a detected zone (source: pkg:src/components/MTimezoneSelect.vue:58-106).
+- It is a thin wrapper over `MAutocomplete` (with the `schedule` leading icon): layout, keyboard and docked/modal behavior are those of `MAutocomplete`; `blur` has no payload; `required`, `rules`, `validateOn`, `name`, `error`, `errorLabel` are forwarded (source: pkg:src/components/MTimezoneSelect.vue:109-129).
 
 ## Examples
 

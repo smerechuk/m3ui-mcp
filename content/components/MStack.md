@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MStack.vue:1-79"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "docs@51b7fdc:src/pages/components/layout/MStack.vue"
-verified: { by: "B3", at: "2026-11-27", method: "source-read" }
+  - "docs@b784151:src/pages/components/layout/MStack.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -46,7 +46,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 - When `divider` is `false`, `<slot />` renders normally with `gap-*` (source: pkg:src/components/MStack.vue:58; pkg:src/components/MStack.vue:77).
 - When `divider` is `true`, `gap` is suppressed (`!props.divider && gapClasses[props.gap]`) and children are rendered one by one via `<component :is="_" />` from `$slots.default?.()` with `<div role="separator" />` inserted at `i > 0` (source: pkg:src/components/MStack.vue:58; pkg:src/components/MStack.vue:71-76).
-- Because the separator `<div>` has no margin or padding classes, adjacent items sit flush against the 1px line unless the child items add their own padding or margin (source: pkg:src/components/MStack.vue:64-66; docs@51b7fdc:src/pages/components/layout/MStack.vue:73-77).
+- Because the separator `<div>` has no margin or padding classes, adjacent items sit flush against the 1px line unless the child items add their own padding or margin (source: pkg:src/components/MStack.vue:64-66; docs@b784151:src/pages/components/layout/MStack.vue:73-77).
 
 ## Styling
 
@@ -147,7 +147,8 @@ const props = defineProps<{
 - `divider` iterates the top-level array returned by `$slots.default?.()` without flattening Fragments or filtering comment nodes: a `v-for` inside `<MStack divider>` becomes a single Fragment VNode (no dividers between loop items), and a conditional `v-if` evaluating to `false` produces an extra separator next to an empty comment node (inferred from source: pkg:src/components/MStack.vue:72-75).
 - `gap` is ignored whenever `divider` is `true`, and the inserted divider has zero margin (`h-px w-full` or `w-px self-stretch`): add padding to child items so text does not touch the line (source: pkg:src/components/MStack.vue:58; pkg:src/components/MStack.vue:64-66).
 - Unlike `MFlex`, `MStack` only accepts `column` and `row` for `direction` (no `row-reverse` or `column-reverse`) (source: pkg:src/components/MStack.vue:12; pkg:src/components/MStack.vue:57).
+- Hydration/SSR: only `divider` mode buffers VNodes (the slot is called in the render function and every VNode is re-rendered through `<component :is="_" />`; Vue clones a VNode passed as the type, so it is safe as long as the slot output is the same on server and client). Anything that makes it differ (a `v-if` on `Date.now()`, `Math.random()`, `window.*`, or `useId`-based children) breaks hydration the same way as elsewhere; a falsy `v-if` child is a comment VNode and still gets a separator before it, so the server and client count the same only if the condition is the same. The root is a plain `<div>` (`flex` or `inline-flex`, no `w-full`, no min-width, no `overflow`), so `class`, `style` and attrs fall through to it; children do not shrink below content unless you add `min-w-0` (source: pkg:src/components/MStack.vue:55-62; pkg:src/components/MStack.vue:70-78).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MStack.vue and https://m3ui.dev/components/layout/mstack
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MStack.vue and https://m3ui.dev/components/layout/mstack

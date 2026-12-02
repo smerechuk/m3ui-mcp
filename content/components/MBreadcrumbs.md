@@ -12,9 +12,9 @@ keywords: [breadcrumbs, breadcrumb, trail, path, hierarchy, location, okruszki, 
 sources:
   - "pkg:src/components/MBreadcrumbs.vue"
   - "pkg:dist/index.d.ts"
-  - "docs@51b7fdc:src/pages/components/navigation/MBreadcrumbs.vue"
-  - "lib@9a05736:CHANGELOG.md"
-verified: { by: "B4", at: "2026-11-26", method: "source-read" }
+  - "docs@b784151:src/pages/components/navigation/MBreadcrumbs.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -163,5 +163,5 @@ const items = [
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/navigation/MBreadcrumbs.vue; site: https://m3ui.dev/components/navigation/mbreadcrumbs.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/navigation/MBreadcrumbs.vue; site: https://m3ui.dev/components/navigation/mbreadcrumbs.
 - Example apps that use it: `desktop`, `files`, `forge` (https://m3ui.dev/examples).

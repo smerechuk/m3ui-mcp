@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MEmojiSelector.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 ---
 
@@ -36,7 +36,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 ## Lifecycle and SSR
 
 - **Not deterministic**: the server and the browser would choose different emoji, so calling it during server render produces a hydration mismatch. Call it in `onMounted`, in an event handler, or use a seeded pick (see `allEmojis`, advanced example) (inferred from source: pkg:src/data/emojis.ts:44-45).
-- No other side effects or browser APIs. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:302; nuxt:dist/module.mjs:60-64).
+- No other side effects or browser APIs. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:314; nuxt:dist/module.mjs:65-69).
 
 ## Behavior
 
@@ -111,8 +111,8 @@ Do not use random emoji to signal status on warehouse screens; use `useToast` te
 - Hydration mismatch when used during server rendering (see above).
 - `randomEmoji([])` returns `undefined` (inferred from source: pkg:src/data/emojis.ts:43-46).
 - The pool may include glyphs a device cannot draw (Emoji 15 on old systems).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:60-64).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MEmojiSelector.vue (the component the data belongs to). `MEmojiButton` is the in-library use (source: pkg:src/components/MEmojiButton.vue:44-46).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MEmojiSelector.vue (the component the data belongs to). `MEmojiButton` is the in-library use (source: pkg:src/components/MEmojiButton.vue:44-46).

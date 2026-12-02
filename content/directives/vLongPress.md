@@ -8,11 +8,11 @@ related: [vTooltip, vSwipe, MSwipeToDismiss, MTooltip]
 keywords: [long press, press and hold, hold, touch and hold, context action, secondary action, haptic, vibrate, data-long-pressing, długie przytrzymanie, przytrzymaj, akcja kontekstowa, dodatkowa akcja, wibracja, dotyk, v-long-press]
 sources:
   - "pkg:src/directives/vLongPress.ts:1-134"
-  - "pkg:src/plugin.ts:133"
+  - "pkg:src/plugin.ts:148"
   - "pkg:src/__tests__/vLongPress.test.ts:20-81"
   - "nuxt:dist/runtime/plugin.js:40"
-  - "lib@9a05736:CHANGELOG.md:328"
-  - "docs@51b7fdc:src/pages/directives/v-long-press.vue"
+  - "lib@5999b7c:CHANGELOG.md:466"
+  - "docs@b784151:src/pages/directives/v-long-press.vue"
   - "https://m3.material.io/foundations/interaction/gestures"
   - "pkg:src/composables/_tooltipTrigger.ts"
 verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
@@ -20,7 +20,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 
 ## Summary
 
-`v-long-press` calls a handler when the element is pressed and held, with a finger, a pen or the mouse. After it fires, the click the press ends in and the browser's own long-press menu are swallowed, so a long-pressed button does not also click (source: pkg:src/directives/vLongPress.ts:49-56). Added in 1.2.0 (source: lib@9a05736:CHANGELOG.md:328).
+`v-long-press` calls a handler when the element is pressed and held, with a finger, a pen or the mouse. After it fires, the click the press ends in and the browser's own long-press menu are swallowed, so a long-pressed button does not also click (source: pkg:src/directives/vLongPress.ts:49-56). Added in 1.2.0 (source: lib@5999b7c:CHANGELOG.md:466).
 
 ## Usage
 
@@ -57,7 +57,7 @@ A handler `(event: PointerEvent) => void`, or `{ handler?, duration?, tolerance?
 ## SSR / Nuxt
 
 - Works in `mounted` with `window` and `navigator` accessed only inside handlers; nothing renders on the server (source: pkg:src/directives/vLongPress.ts:58-117).
-- Registered globally by the Nuxt module's plugin; no import (source: nuxt:dist/runtime/plugin.js:40; pkg:src/plugin.ts:133).
+- Registered globally by the Nuxt module's plugin; no import (source: nuxt:dist/runtime/plugin.js:40; pkg:src/plugin.ts:148).
 
 ## Examples
 
@@ -170,9 +170,9 @@ async function copySku() {
 
 - Once it fires, the click is swallowed, including clicks meant for children of the host (capture on the host) (inferred from source: pkg:src/directives/vLongPress.ts:101-106; pkg:src/directives/vLongPress.ts:115).
 - Tooltip and long press both use a 500 ms hold on touch; combining `v-tooltip` and `v-long-press` on one element makes a hold both show the tooltip and run the handler (inferred from source: pkg:src/directives/vLongPress.ts:64-87; pkg:src/composables/_tooltipTrigger.ts:13; pkg:src/composables/_tooltipTrigger.ts:85-102).
-- Scrolling over a list of long-pressable items does not trigger them, because the finger moves past the tolerance (source: docs@51b7fdc:src/pages/directives/v-long-press.vue).
-- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@51b7fdc:src/pages/directives/v-long-press.vue).
+- Scrolling over a list of long-pressable items does not trigger them, because the finger moves past the tolerance (source: docs@b784151:src/pages/directives/v-long-press.vue).
+- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@b784151:src/pages/directives/v-long-press.vue).
 
 ## Demo
 
-https://m3ui.dev/directives/v-long-press (source: docs@51b7fdc:src/pages/directives/v-long-press.vue)
+https://m3ui.dev/directives/v-long-press (source: docs@b784151:src/pages/directives/v-long-press.vue)

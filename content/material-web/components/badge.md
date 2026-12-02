@@ -17,7 +17,7 @@ sources:
   - "material-web@875a8b6:labs/README.md:3-6"
   - "https://m3.material.io/components/badges"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MBadge.vue:1-80"
+  - "pkg:src/components/MBadge.vue:1-89"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -47,7 +47,7 @@ Not interactive and has no role or label. A numeric badge must be exposed to ass
   `position` (`top-right` default, `top-left`, `bottom-right`, `bottom-left`), `overlap` (`edge` default | `inside` |
   `outside`); default slot is the element the badge overlays (source: pkg:dist/api.json).
 - Hidden when `count` is 0 or undefined and `dot` is false; shows `max+` above the limit; dot is `h-1.5 w-1.5` (6px),
-  count badge `h-4` (16px) with `min-w-4` and `px-1` for 3+ characters (source: pkg:src/components/MBadge.vue:70-80).
+  count badge `h-4` (16px) with `min-w-4` and `px-1` for 3+ characters (source: pkg:src/components/MBadge.vue:79-89).
 - No `role`, `aria-label` or live region in the template (inferred from source).
 - `MNavigationBar` and `MNavigationRail` items take `badge` / `badgeDot` and wrap the icon in `MBadge`.
 

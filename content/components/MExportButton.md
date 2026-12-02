@@ -15,14 +15,14 @@ sources:
   - "pkg:src/components/MExportButton.vue:84-88"
   - "pkg:src/components/MButton.vue:189-209"
   - "pkg:src/components/MButton.vue:138-144"
-  - "pkg:src/components/MIcon.vue:20-26"
+  - "pkg:src/components/MIcon.vue:31-38"
   - "pkg:src/__tests__/MExportButton.test.ts:10-63"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:956"
-  - "docs@51b7fdc:src/pages/components/buttons/MExportButton.vue"
+  - "lib@5999b7c:CHANGELOG.md:1094"
+  - "docs@b784151:src/pages/components/buttons/MExportButton.vue"
 verified:
-  by: "B4"
-  at: "2026-11-26"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -64,7 +64,7 @@ verified:
 
 ## Accessibility
 
-- The accessible name is the label or slot text; the icon is decorative (source: pkg:src/components/MExportButton.vue:85-87; pkg:src/components/MIcon.vue:20-26).
+- The accessible name is the label or slot text; the icon is decorative (source: pkg:src/components/MExportButton.vue:85-87; pkg:src/components/MIcon.vue:31-38).
 - The download gives no in-page feedback: show your own status from `exported` and `error`, for people who cannot see the browser's download UI (source: pkg:src/components/MExportButton.vue:41).
 - Size `sm` (40px) is below the 48dp touch target, see `MButton` (inferred from source: pkg:src/components/MButton.vue:138-144).
 
@@ -162,8 +162,12 @@ const records = computed(() =>
 - The CSV uses a comma and has no byte order mark. Excel in locales that use a semicolon list separator (Polish, German) may show everything in one column and may mis-decode accents; there is no prop for a separator or BOM, so build such files yourself (inferred from source: pkg:src/components/MExportButton.vue:48-75).
 - `exported` carries the filename **with** its extension although the `filename` prop is given without one (source: pkg:src/components/MExportButton.vue:71; pkg:src/components/MExportButton.vue:77; pkg:src/__tests__/MExportButton.test.ts:45-49).
 - Clicking with empty `data` still downloads an empty file: disable the button yourself (source: pkg:src/components/MExportButton.vue:48-50; pkg:src/components/MExportButton.vue:68-81).
+- `click` is not a declared emit: a parent `@click` falls through to the `MButton` root and also runs on every click, even with empty `data`; listen to `@exported` / `@error` instead. Because `MButton` renders a plain button type it never submits a surrounding form (source: pkg:src/components/MExportButton.vue:41; pkg:src/components/MExportButton.vue:85-87).
+- CSV is not protected against spreadsheet formula injection: a cell whose text starts with `=`, `+`, `-` or `@` is written unchanged, and Excel will evaluate it. Sanitise user-entered values before exporting (source: pkg:src/components/MExportButton.vue:43-46).
+- The default `label` is the English "Export" and is not read from `M3Locale`; pass the slot or `label` in Polish (source: pkg:src/components/MExportButton.vue:33; pkg:src/components/MExportButton.vue:86).
+- Layout is that of `MButton` (`inline-flex whitespace-nowrap overflow-hidden`, fixed tier height, not full-width) (source: pkg:src/components/MButton.vue:99-101).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MExportButton.vue and https://m3ui.dev/components/buttons/mexportbutton
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/buttons/MExportButton.vue and https://m3ui.dev/components/buttons/mexportbutton
 - Used by the example app dashboard (orders table toolbar): https://m3ui.dev/examples

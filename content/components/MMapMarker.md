@@ -18,13 +18,13 @@ sources:
   - "pkg:src/__tests__/MMap.test.ts:178-218"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:440"
-  - "lib@9a05736:CHANGELOG.md:450"
-  - "docs@51b7fdc:src/pages/components/map/MMapMarker.vue"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:578"
+  - "lib@5999b7c:CHANGELOG.md:588"
+  - "docs@b784151:src/pages/components/map/MMapMarker.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -54,7 +54,7 @@ verified:
 ## Behavior
 
 - On `onReady`, `MMapMarker` constructs `ml.Marker`, calls `setLngLat(props.lngLat).addTo(map)`, attaches a native `click` listener that re-emits `click`, and listens for `dragend` to emit `update:lngLat` with `[lng, lat]` (source: pkg:src/components/MMapMarker.vue:54-79; pkg:src/__tests__/MMap.test.ts:209-217).
-- Pin tip placement: when `anchor` and `offset` are omitted on the default pin, MapLibre's own default placement (centered with `[0, -14]` offset) aligns the pin's tip directly on `lngLat` (source: pkg:src/components/MMapMarker.vue:29-33; pkg:src/components/MMapMarker.vue:59-61; pkg:src/composables/_mapPin.ts:1-12; lib@9a05736:CHANGELOG.md:440).
+- Pin tip placement: when `anchor` and `offset` are omitted on the default pin, MapLibre's own default placement (centered with `[0, -14]` offset) aligns the pin's tip directly on `lngLat` (source: pkg:src/components/MMapMarker.vue:29-33; pkg:src/components/MMapMarker.vue:59-61; pkg:src/composables/_mapPin.ts:1-12; lib@5999b7c:CHANGELOG.md:578).
 - Reactive updates: `lngLat` (compared by `join(',')`), `draggable`, `rotation`, and `offset` (falling back to `[0, 0]` for custom elements or `PIN_OFFSET` `[0, -14]` for pins when cleared) update the existing `Marker` instance in place (source: pkg:src/components/MMapMarker.vue:81-85).
 - Cleanup: `onBeforeUnmount` removes the `click` listener, the attached popup, and the marker from the map (source: pkg:src/components/MMapMarker.vue:87-91).
 - Exposes `marker()` returning the underlying `Maplibre.Marker | undefined` (source: pkg:src/components/MMapMarker.vue:93-96).
@@ -72,7 +72,7 @@ verified:
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapMarker` calls `useMap()`, which throws outside `<MMap>`, while inside `<MMap>` it is skipped during SSR because `<MMap>` gates its slot on a v-if over the map instance (source: pkg:src/components/MMapMarker.vue:49; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapMarker>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:52-57).
+- Nuxt auto-imports `<MMapMarker>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -196,7 +196,9 @@ const dock = ref<[number, number]>([18.6466, 54.352])
 - **`color` and `anchor` are read only on mount**: `MMapMarker` watches `lngLat`, `draggable`, `rotation`, and `offset`, but does not react to dynamic changes in `color` or `anchor`, nor dynamic appearance/removal of `#default` or `#popup` slots after mount (source: pkg:src/components/MMapMarker.vue:54-85).
 - **Do not pass `anchor="bottom"` to the default pin**: MapLibre's default pin is already placed with its tip on `lngLat`; forcing `anchor="bottom"` shifts the pin upward above the coordinate (source: pkg:src/components/MMapMarker.vue:59-60; pkg:src/composables/_mapPin.ts:1-4; pkg:src/__tests__/MMap.test.ts:194-205).
 - **Must be mounted inside `<MMap>`**: rendering `MMapMarker` outside `<MMap>` throws from `useMap()` (source: pkg:src/components/MMapMarker.vue:49; pkg:src/composables/useMap.ts:100).
+- **`class`/`style`/`aria-*` are silently dropped on the default pin**: the `$attrs` binding is on the `.m3-map-marker` element, which exists only under a `v-if` on `$slots.default`; without a `#default` slot, MapLibre builds its own SVG pin and the attributes you pass go nowhere (the outer wrapper is `<div class="hidden">`). Use `color`, or provide `#default` content (source: pkg:src/components/MMapMarker.vue:17-18; pkg:src/components/MMapMarker.vue:98-105).
+- **Slot content is mounted in a hidden wrapper, then moved by MapLibre**: `#default` and `#popup` are rendered by Vue inside `<div class="hidden">` and re-parented into the marker/popup in `onReady`; the wrapper decision (`custom = !!slots.default && !!content.value`) is made once, so toggling the `#default` slot later does not switch between pin and custom marker (source: pkg:src/components/MMapMarker.vue:49-71; pkg:src/components/MMapMarker.vue:98-107).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/map/MMapMarker.vue and https://m3ui.dev/components/map/mmapmarker
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/map/MMapMarker.vue and https://m3ui.dev/components/map/mmapmarker

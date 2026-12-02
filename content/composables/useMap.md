@@ -18,10 +18,10 @@ sources:
   - "pkg:src/components/MMapIdentify.vue"
   - "pkg:src/map.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useMap.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useMap.vue"
   - "https://m3ui.dev/composables/usemap.md"
-verified: { by: "v04-map-media-pdf", at: "2026-11-28", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -42,7 +42,7 @@ Gives a component inside `MMap` (or beside it, when handed the `MMap`) the MapLi
 | `map` | Computed `Map` from maplibre-gl, `undefined` until `MMap` has created it and never set on the server (source: pkg:src/composables/useMap.ts:28-29; pkg:src/composables/useMap.ts:144) |
 | `maplibre` | Computed `maplibre-gl` module (`Marker`, `Popup`, `LngLatBounds`...), loaded together with the map so nothing imports it on the server (source: pkg:src/composables/useMap.ts:30-31) |
 | `styleVersion` | Counter bumped on every `style.load`; watch it to re-add what you added at runtime (source: pkg:src/composables/useMap.ts:32-33) |
-| `activeTool` | Writable `Ref<string \| null>` naming the tool that owns map clicks; `MMapMeasure` sets `'measure'` and `MMapIdentify` stays quiet while it is non-null (source: pkg:src/composables/useMap.ts:38-42; pkg:src/components/MMapIdentify.vue:45-47) |
+| `activeTool` | Writable `Ref<string \| null>` naming the tool that owns map clicks; `MMapMeasure` sets `'measure'` and `MMapIdentify` stays quiet while it is non-null (source: pkg:src/composables/useMap.ts:38-42; pkg:src/components/MMapIdentify.vue:38-47) |
 | `onReady(fn)` | Runs `fn(map, maplibre)` once the map exists, immediately if it already does; inside a component it never runs before the component is mounted (source: pkg:src/composables/useMap.ts:104-121) |
 | `on(type, listener)` | `map.on(type, listener)` once ready, removed on unmount (source: pkg:src/composables/useMap.ts:123-129) |
 | `onLayer(type, layerId, listener)` | `map.on(type, layerId, listener)`; `e.features` holds the features under the pointer; keyed by layer id, so it survives a style change (source: pkg:src/composables/useMap.ts:131-140) |
@@ -53,7 +53,7 @@ Gives a component inside `MMap` (or beside it, when handed the `MMap`) the MapLi
 - Listeners are collected in a cleanup list that runs in `onBeforeUnmount` of the calling component, only if called inside a component instance (source: pkg:src/composables/useMap.ts:101-102; pkg:src/__tests__/MMap.test.ts:406-434).
 - `MMap` lets child components clean up before it removes the map, so listeners are not removed from an already destroyed map when you leave the page (source: pkg:src/__tests__/MMap.test.ts:294-308).
 - `map` and `maplibre` are `computed`, not `readonly()`, because `readonly()` is deep and a proxied MapLibre `Map` breaks (source: pkg:src/composables/useMap.ts:142-145).
-- Nuxt: auto-imported as `useM3Map`, but only when `maplibre-gl` can be resolved (the module skips composables of an entry whose optional peer is missing) (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:59-64).
+- Nuxt: auto-imported as `useM3Map`, but only when `maplibre-gl` can be resolved (the module skips composables of an entry whose optional peer is missing) (source: nuxt:dist/module.mjs:7-18; nuxt:dist/module.mjs:64-69).
 
 ## Behavior
 
@@ -214,11 +214,11 @@ onLayer('click', 'parcels-fill', (e) => {
 - `map.value` is `undefined` during setup and on the server; do work in `onReady`, `on` or `onLayer`, or guard (source: pkg:src/composables/useMap.ts:28-29).
 - Listeners registered straight on `map.value` (not through `on` / `onLayer`) are not cleaned up for you; use the helpers, or remove them yourself (inferred from source: pkg:src/composables/useMap.ts:101-140).
 - Adding a source or layer without checking `getSource` / `getLayer` fails once a style switch has carried your layer over: MapLibre's `addSource` throws "already exists" and `addLayer` reports the same as an error event (MapLibre behavior, not stated in the package; the carrying is inferred from source: pkg:src/composables/_mapStyle.ts:3-11; pkg:src/composables/_mapStyle.ts:31-45).
-- MapLibre paint properties need plain colors; a CSS variable such as `var(--color-primary)` does not work in `paint`. Read the theme tokens yourself and re-read them when the theme changes (source: docs@51b7fdc:src/pages/composables/useMap.vue).
+- MapLibre paint properties need plain colors; a CSS variable such as `var(--color-primary)` does not work in `paint`. Read the theme tokens yourself and re-read them when the theme changes (source: docs@b784151:src/pages/composables/useMap.vue).
 - `MMap` needs an explicit height, and with maplibre-gl 6 under a bundler a worker URL (`setMapWorker`), or the map stays blank (source: pkg:src/components/MMap.vue:8-10).
 - The `MapSource` argument is a template ref or its `context`, not the MapLibre `Map` (source: pkg:src/composables/useMap.ts:48-52).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useMap.vue ; site: https://m3ui.dev/composables/usemap.
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useMap.vue ; site: https://m3ui.dev/composables/usemap.
 - Example app using the map family: `orvian` (https://m3ui.dev/examples/orvian).

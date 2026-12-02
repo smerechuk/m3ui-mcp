@@ -1,20 +1,17 @@
 ---
 name: MNotificationCenter
-category: undocumented
+category: feedback
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
-ssr: ok
+ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MNotificationCenter }
 related: [useToast, MTimeline]
 keywords: [notifications, inbox, unread, mark as read, dismiss, swipe, notification center, bell, alerts, powiadomienia, skrzynka odbiorcza, nieprzeczytane, oznacz jako przeczytane, odrzuć]
 sources:
   - "pkg:dist/api.json"
-verified:
-  by: "B8"
-  at: "2026-11-29"
-  method: "inferred"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -103,6 +100,7 @@ function dismissAll() { notifications.value = [] }
 - `MNotificationCenter` does not float; wrap it in `MMenu` (attached to a bell `MIconButton`) or use it as a full-width panel in a drawer.
 - For programmatic toasts, use `useToast()` — that composable does not interact with this component.
 - The relative time display (`"5 min ago"`, `"Yesterday"`) uses `Intl.RelativeTimeFormat` and refreshes automatically; it respects the app's locale set via `createM3UI({ locale })`.
+- **Hydration mismatch.** Day grouping ("Today" / "Yesterday" / weekday) and the per-item relative time are computed during render with `new Date()`, `Date.now()` and `Intl` in the host time zone, so server and browser can group the same notification differently near midnight or in another time zone, and "5 min ago" can differ between the two renders (source: pkg:src/components/MNotificationCenter.vue:65-94).
 
 ## Demo
 

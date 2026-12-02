@@ -37,8 +37,8 @@
    "sections": {
     "summary": "Material Web is the most complete public reference for M3 interaction accessibility: every interactive component has a\ntested keyboard model and native roles. M3UI implements the visuals and the common modal behaviours (Escape, scroll\nlock, outside click) and, in places, only a subset of the rest. This page lists the patterns, how Material Web does each,\nand what M3UI does, based on source. Where M3UI has no handling, add it in the app; do not assume it exists.\n\nThe internal composables named below (`_useEscapeStack`, `_useScrollLock`, `_useMenuNav`, `_tooltipTrigger`) are\n**not exported** from `@m3ui-vue/m3ui-vue`; they show how components behave, they cannot be imported.",
     "1-focus-ring-keyboard-only-indicator": "| | Material Web | M3UI |\n|---|---|---|\n| Mechanism | `md-focus-ring` element; shown on `focusin` when the control matches `:focus-visible`; hidden on `focusout` and `pointerdown` | `v-focus-ring` directive sets `data-m3-focus-ring`; a CSS rule draws the outline on `:focus-visible` |\n| Look | 3dp `secondary`, 2dp outward, animated through 8dp | 3dp `secondary`, 2dp offset (`inset` = −3dp), static |\n| Descendants | attach to another control | `within` shows it when a child has keyboard focus |\n| Components | built into each | mixed: `v-focus-ring`, or component-specific `ring-2 ring-secondary` classes |\n\nRule: never show the ring for mouse or touch focus; never remove it without an equal indicator. Details in\n`components/focus-ring.md`. A custom clickable `div` needs `tabindex=\"0\"`, a role, a key handler and `v-focus-ring`.",
-    "2-roving-tabindex-one-tab-stop-arrows-inside": "Material Web composites keep exactly one `tabindex=0` item and the rest at `-1`; arrows move the stop, Tab leaves the\ngroup.\n\n- **List** (`ListController`): ArrowDown/ArrowRight next, ArrowUp/ArrowLeft previous (swapped in RTL), Home first, End\n  last, wrap by default; disabled and `text` items are skipped (source:\n  material-web@875a8b6:list/internal/list-controller.ts:160-200).\n- **Tabs**: ArrowLeft/Right with wrap, Home/End; focus moves first, selection follows on Enter/Space or\n  immediately with `auto-activate`; blur returns the stop to the selected tab\n  (source: material-web@875a8b6:tabs/internal/tabs.ts:229-300).\n- **Chip set**: ArrowLeft/Right, Home/End; chips with a trailing action are navigated action by action (source: material-web@875a8b6:chips/internal/chip-set.ts:30-90).\n- **Radio group**: native `input type=radio` semantics (arrows move and select inside a `name` group).\n\nM3UI:\n\n- `MList` with `selectable` is a real listbox with one Tab stop and ArrowUp/Down, Home, End (no wrap)\n  (source: pkg:src/components/MList.vue:50-87). Other lists have no roving.\n- `MTabs`, `MSegmentedButton` and `MButtonGroup` render ordinary buttons (the last two inside `role=\"group\"`, with\n  `aria-pressed`): **every** control is a Tab stop and arrow keys do nothing (inferred from source: no arrow handlers\n  in these templates).\n- `MRadioGroup`: see `components/radio.md`.",
-    "3-menu-and-list-navigation": "Material Web menus combine the list controller with:\n\n- `role=\"menu\"`, items `menuitem` / `option`; closed menu `aria-hidden`;\n- **typeahead** (buffer 200ms, Space is part of a query once typing began, Enter/Escape never), matching the item text or\n  `typeahead-text`;\n- focus **returned** to the previously focused element on close (`skip-restore-focus` opts out), and menu closes when\n  focus leaves (`stay-open-on-focusout` opts out);\n- sub-menus: ArrowRight opens (Left in RTL), ArrowLeft or Escape closes one level; hover opens after 400ms\n  (source: material-web@875a8b6:menu/internal/menu.ts:273-322, material-web@875a8b6:menu/internal/menu.ts:545-625 and\n  material-web@875a8b6:menu/internal/submenu/sub-menu.ts:340-410).\n\nM3UI's `MMenu` (source: pkg:src/components/MMenu.vue:285-375):\n\n- focuses the first item on open; **document-level** ArrowUp/ArrowDown move focus with wrap; outside `mousedown` and any\n  scroll outside the menu close it; Escape closes through the stack (a pushed submenu first steps back);\n- no `role=\"menu\"`, no typeahead, no Home/End, no focus return to the trigger, no arrow-key submenu opening (inferred\n  from source);\n- `submenuMode=\"push\"` uses a shared-axis slide and swipe-back on touch (`_useMenuNav`), height following the level on a\n  spring.\n\nTo add: `aria-haspopup` and `aria-expanded` on the trigger, focus back to the trigger on close.",
+    "2-roving-tabindex-one-tab-stop-arrows-inside": "Material Web composites keep exactly one `tabindex=0` item and the rest at `-1`; arrows move the stop, Tab leaves the\ngroup.\n\n- **List** (`ListController`): ArrowDown/ArrowRight next, ArrowUp/ArrowLeft previous (swapped in RTL), Home first, End\n  last, wrap by default; disabled and `text` items are skipped (source:\n  material-web@875a8b6:list/internal/list-controller.ts:160-200).\n- **Tabs**: ArrowLeft/Right with wrap, Home/End; focus moves first, selection follows on Enter/Space or\n  immediately with `auto-activate`; blur returns the stop to the selected tab\n  (source: material-web@875a8b6:tabs/internal/tabs.ts:229-300).\n- **Chip set**: ArrowLeft/Right, Home/End; chips with a trailing action are navigated action by action (source: material-web@875a8b6:chips/internal/chip-set.ts:30-90).\n- **Radio group**: native `input type=radio` semantics (arrows move and select inside a `name` group).\n\nM3UI:\n\n- `MList` with `selectable` is a real listbox with one Tab stop and ArrowUp/Down, Home, End (no wrap)\n  (source: pkg:src/components/MList.vue:64-236). Other lists have no roving.\n- `MTabs`, `MSegmentedButton` and `MButtonGroup` render ordinary buttons (the last two inside `role=\"group\"`, with\n  `aria-pressed`): **every** control is a Tab stop and arrow keys do nothing (inferred from source: no arrow handlers\n  in these templates).\n- `MRadioGroup`: see `components/radio.md`.",
+    "3-menu-and-list-navigation": "Material Web menus combine the list controller with:\n\n- `role=\"menu\"`, items `menuitem` / `option`; closed menu `aria-hidden`;\n- **typeahead** (buffer 200ms, Space is part of a query once typing began, Enter/Escape never), matching the item text or\n  `typeahead-text`;\n- focus **returned** to the previously focused element on close (`skip-restore-focus` opts out), and menu closes when\n  focus leaves (`stay-open-on-focusout` opts out);\n- sub-menus: ArrowRight opens (Left in RTL), ArrowLeft or Escape closes one level; hover opens after 400ms\n  (source: material-web@875a8b6:menu/internal/menu.ts:273-322, material-web@875a8b6:menu/internal/menu.ts:545-625 and\n  material-web@875a8b6:menu/internal/submenu/sub-menu.ts:340-410).\n\nM3UI's `MMenu` (source: pkg:src/components/MMenu.vue:294-388):\n\n- focuses the first item on open; **document-level** ArrowUp/ArrowDown move focus with wrap; outside `mousedown` and any\n  scroll outside the menu close it; Escape closes through the stack (a pushed submenu first steps back);\n- no `role=\"menu\"`, no typeahead, no Home/End, no focus return to the trigger, no arrow-key submenu opening (inferred\n  from source);\n- `submenuMode=\"push\"` uses a shared-axis slide and swipe-back on touch (`_useMenuNav`), height following the level on a\n  spring.\n\nTo add: `aria-haspopup` and `aria-expanded` on the trigger, focus back to the trigger on close.",
     "4-dialog": "Material Web: native `<dialog>` + `showModal()` makes the rest of the page inert; first focusable child (or\n`[autofocus]`) gets focus; **two sentinel elements** wrap the content and redirect Tab/Shift+Tab to the last or first\nfocusable child, including when focus comes from outside the window; `aria-labelledby` the headline, `type=\"alert\"` →\n`role=\"alertdialog\"`; Escape and scrim click dispatch a cancelable `cancel`; focus returns to the opener (native)\n(source: material-web@875a8b6:dialog/internal/dialog.ts:176-252; material-web@875a8b6:dialog/internal/dialog.ts:279-330; material-web@875a8b6:dialog/internal/dialog.ts:405-425; material-web@875a8b6:dialog/internal/dialog.ts:513-560).\n\nM3UI `MDialog`:\n\n- `role=\"dialog\"`, `aria-modal=\"true\"`, `aria-labelledby` title; Teleport to `body`\n  (source: pkg:src/components/MDialog.vue:142-160).\n- `_useScrollLock`: counted `body { overflow: hidden }`, so stacked modals unlock only when the last closes.\n- `_useEscapeStack`: one document `keydown` listener, Escape goes to the **top** surface only and is\n  `preventDefault`ed; a `persistent` dialog on top takes it and does nothing\n  (source: pkg:src/composables/_useEscapeStack.ts). `MSelect` stops Escape propagation while its list is open so the\n  dialog around it stays.\n- **No focus trap and no initial/return focus** in `MDialog.vue` (inferred: no focus handling in the file). Only\n  `MLightbox` implements Tab cycling (`trapFocus`, source: pkg:src/components/MLightbox.vue:690-705).\n- `inert` appears on `MToolbar`, `MListDetail` and `MContainerTransform` (for hidden parts), not on the page behind a\n  dialog.\n\nPattern to add in the app for a dialog on touch or keyboard stations: on open move focus to the primary control (or the\ntitle), restore focus to the opener on close, and either trap Tab or make the background `inert`.",
     "5-select-and-combobox": "Material Web `md-select`: `role=\"combobox\"` field with `aria-expanded`, `aria-controls`, a `role=\"listbox\"` menu with\n`role=\"option\"` items; Space/Enter/ArrowDown open, Home/End open on first/last; typeahead on a closed select;\n`aria-live=\"polite\"` on the label while typing (source: material-web@875a8b6:select/internal/select.ts:390-410,\n:515-570). M3UI `MSelect` has the combobox/listbox attributes (including `aria-activedescendant`) but arrows **change\nthe value immediately**, no Home/End or typeahead (source: pkg:src/components/MSelect.vue:143-170).",
     "6-tooltips": "M3UI's `_tooltipTrigger` (shared by `MTooltip` and `v-tooltip`): hover after `delay` (default 600ms), long press on\ntouch (500ms) that swallows the click, hide 1500ms after the finger lifts, **keyboard focus only** (`:focus-visible`),\nEscape hides (and stops propagation so a dialog stays), scroll hides; a rich tooltip closes 120ms after the pointer\nleaves (source: pkg:src/composables/_tooltipTrigger.ts). Material Web stable has no tooltip component. Tooltips must\nnot be the only carrier of a name: icon buttons need `aria-label`.",
@@ -112,43 +112,43 @@
     },
     {
      "ref": "pkg:src/directives/vFocusRing.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/directives/vFocusRing.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/directives/vFocusRing.ts"
     },
     {
      "ref": "pkg:src/composables/_useEscapeStack.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/composables/_useEscapeStack.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useEscapeStack.ts"
     },
     {
      "ref": "pkg:src/composables/_useScrollLock.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/composables/_useScrollLock.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useScrollLock.ts"
     },
     {
      "ref": "pkg:src/composables/_useMenuNav.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/composables/_useMenuNav.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useMenuNav.ts"
     },
     {
      "ref": "pkg:src/composables/_tooltipTrigger.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/composables/_tooltipTrigger.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_tooltipTrigger.ts"
     },
     {
      "ref": "pkg:src/components/MDialog.vue:104-160",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MDialog.vue#L104-L160"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MDialog.vue#L104-L160"
     },
     {
-     "ref": "pkg:src/components/MMenu.vue:285-375",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MMenu.vue#L285-L375"
+     "ref": "pkg:src/components/MMenu.vue:294-388",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MMenu.vue#L294-L388"
     },
     {
-     "ref": "pkg:src/components/MList.vue:50-87",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MList.vue#L50-L87"
+     "ref": "pkg:src/components/MList.vue:64-236",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MList.vue#L64-L236"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:143-170",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSelect.vue#L143-L170"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSelect.vue#L143-L170"
     },
     {
      "ref": "pkg:src/components/MLightbox.vue:690-705",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MLightbox.vue#L690-L705"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MLightbox.vue#L690-L705"
     }
    ],
    "verified": {
@@ -233,11 +233,11 @@
     },
     {
      "ref": "pkg:src/components/MTopAppBar.vue:60-120",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MTopAppBar.vue#L60-L120"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTopAppBar.vue#L60-L120"
     },
     {
      "ref": "pkg:src/components/MTopAppBar.vue:230-260",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MTopAppBar.vue#L230-L260"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTopAppBar.vue#L230-L260"
     }
    ],
    "verified": {
@@ -283,7 +283,7 @@
     "summary": "A badge shows a status dot or a short count on an icon or avatar. In Material Web it lives in `labs/` (experimental) and\nhas a single `value` property; an Expressive `md-gb-badge` exists in `labs/gb`.",
     "material-web-spec": "- `md-badge` with an empty `value` is a **small** badge: 6px circle (`size` token); with a `value` it becomes **large**:\n  16px high, minimum 16px wide, `0 4px` padding, label-small (source:\n  material-web@875a8b6:labs/badge/internal/_badge.scss:40-75 and\n  material-web@875a8b6:tokens/versions/v0_192/_md-comp-badge.scss).\n- Colours `error` background, `on-error` label (large), shape `corner-full`.\n- API: `value` only. Position is the author's job (absolute inside a `position: relative` icon wrapper).\n- Labs warning: experimental, may break without a major version (source: material-web@875a8b6:labs/README.md:3-6).",
     "keyboard-and-aria": "Not interactive and has no role or label. A numeric badge must be exposed to assistive technology by the **parent**\n(for example `aria-label=\"Inbox, 3 unread\"`).",
-    "m3ui-counterpart": "- `MBadge`: `count`, `dot`, `color` (`error` default | `primary` | `secondary` | `tertiary`), `max` (default 99),\n  `position` (`top-right` default, `top-left`, `bottom-right`, `bottom-left`), `overlap` (`edge` default | `inside` |\n  `outside`); default slot is the element the badge overlays (source: pkg:dist/api.json).\n- Hidden when `count` is 0 or undefined and `dot` is false; shows `max+` above the limit; dot is `h-1.5 w-1.5` (6px),\n  count badge `h-4` (16px) with `min-w-4` and `px-1` for 3+ characters (source: pkg:src/components/MBadge.vue:70-80).\n- No `role`, `aria-label` or live region in the template (inferred from source).\n- `MNavigationBar` and `MNavigationRail` items take `badge` / `badgeDot` and wrap the icon in `MBadge`.",
+    "m3ui-counterpart": "- `MBadge`: `count`, `dot`, `color` (`error` default | `primary` | `secondary` | `tertiary`), `max` (default 99),\n  `position` (`top-right` default, `top-left`, `bottom-right`, `bottom-left`), `overlap` (`edge` default | `inside` |\n  `outside`); default slot is the element the badge overlays (source: pkg:dist/api.json).\n- Hidden when `count` is 0 or undefined and `dot` is false; shows `max+` above the limit; dot is `h-1.5 w-1.5` (6px),\n  count badge `h-4` (16px) with `min-w-4` and `px-1` for 3+ characters (source: pkg:src/components/MBadge.vue:79-89).\n- No `role`, `aria-label` or live region in the template (inferred from source).\n- `MNavigationBar` and `MNavigationRail` items take `badge` / `badgeDot` and wrap the icon in `MBadge`.",
     "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Content | `value` string | `count` number only (`max+` cap), or `dot` |\n| Wrapping | sibling positioned by the author | `MBadge` wraps the target (slot) and positions the badge |\n| Position | author CSS | `position` + `overlap` |\n| Colour | `error` only (tokens) | `color`: 4 roles |\n| Cap | none | `max` (99) |\n| ARIA | none | none |",
     "practical-notes": "Use `MBadge` for open-order counts on navigation items; put the count in the parent's accessible name too, because the\nbadge adds no text for screen readers. Strings such as \"Pilne\" do not fit `count`; use a `MChip` for text status."
    },
@@ -313,8 +313,8 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MBadge.vue:1-80",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MBadge.vue#L1-L80"
+     "ref": "pkg:src/components/MBadge.vue:1-89",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MBadge.vue#L1-L89"
     }
    ],
    "verified": {
@@ -440,11 +440,11 @@
     },
     {
      "ref": "pkg:src/components/MButton.vue:15-209",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MButton.vue#L15-L209"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MButton.vue#L15-L209"
     },
     {
      "ref": "pkg:src/components/MToggleButton.vue:179-180",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MToggleButton.vue#L179-L180"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MToggleButton.vue#L179-L180"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-button-*.scss",
@@ -534,7 +534,7 @@
     },
     {
      "ref": "pkg:src/components/MButtonGroup.vue:200-240",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MButtonGroup.vue#L200-L240"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MButtonGroup.vue#L200-L240"
     }
    ],
    "verified": {
@@ -584,8 +584,8 @@
     "summary": "Cards group related content on one surface. Material Web provides only the surface, in three variants, as labs\nelements; M3UI's `MCard` is a richer component with an optional interactive mode.",
     "material-web-spec": "| Variant | Container colour | Elevation | Outline |\n|---|---|---|---|\n| elevated | `surface-container-low` | level1 | none |\n| filled | `surface-container-highest` | level0 | none |\n| outlined | `surface` | level0 | 1px `outline-variant` |\n\nAll three: shape `corner-medium` (12dp), shadow colour `shadow`, icon colour `primary` (source:\nmaterial-web@875a8b6:tokens/versions/v0_192/_md-comp-elevated-card.scss, `-filled-card.scss`, `-outlined-card.scss`).\nCards have a default slot only; padding, media and actions are the author's CSS. Hover, focus and pressed layers exist\nas tokens (the element is not interactive by itself). `md-gb-card` is the Expressive version in `labs/gb`.",
     "keyboard-and-aria": "A card is a plain container with no role. If the whole card is a control, make it a real `<a>` or `<button>` (or add\n`role`, `tabindex`, key handling) yourself. Labs warning: experimental (source: material-web@875a8b6:labs/README.md:3-6).",
-    "m3ui-counterpart": "- `MCard`: `variant` (`elevated` default | `filled` | `outlined`), `clickable`, `elevated`, `disabled`, `image`,\n  `imageAlt`, `imageHeight`, `title`, `subtitle`; slots `media`, `header`, `default`, `actions` (source:\n  pkg:dist/api.json).\n- Elevated: `bg-surface-container-low shadow-elevation-1`, hover `shadow-elevation-2` (source:\n  pkg:src/components/MCard.vue:84,101).\n- `clickable` makes the root `role=\"button\"` with `tabindex`, Enter/Space handling and `aria-disabled` (source:\n  pkg:src/components/MCard.vue:117-143); focus ring `ring-2 ring-secondary`.\n- `MStatCard` is the dashboard card (value, delta).",
-    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Structure | default slot only | `media`, `header`, `default`, `actions`, or `title`/`subtitle`/`image` props |\n| Interactive card | author builds it | `clickable` (`role=\"button\"`, keys) |\n| Disabled | none | `disabled` |\n| Corner radius | 12dp (`corner-medium`) | 12dp (`rounded-md`, pkg:src/components/MCard.vue:133) |\n| Status | labs, experimental | stable |",
+    "m3ui-counterpart": "- `MCard`: `variant` (`elevated` default | `filled` | `outlined`), `clickable`, `elevated`, `disabled`, `image`,\n  `imageAlt`, `imageHeight`, `title`, `subtitle`; slots `media`, `header`, `default`, `actions` (source:\n  pkg:dist/api.json).\n- Elevated: `bg-surface-container-low shadow-elevation-1`, hover `shadow-elevation-2` (source:\n  pkg:src/components/MCard.vue:85,101).\n- `clickable` makes the root `role=\"button\"` with `tabindex`, Enter/Space handling and `aria-disabled` (source:\n  pkg:src/components/MCard.vue:118-145); focus ring `ring-2 ring-secondary`.\n- `MStatCard` is the dashboard card (value, delta).",
+    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Structure | default slot only | `media`, `header`, `default`, `actions`, or `title`/`subtitle`/`image` props |\n| Interactive card | author builds it | `clickable` (`role=\"button\"`, keys) |\n| Disabled | none | `disabled` |\n| Corner radius | 12dp (`corner-medium`) | 12dp (`rounded-md`, pkg:src/components/MCard.vue:135) |\n| Status | labs, experimental | stable |",
     "practical-notes": "Order cards on the list screen: `MCard variant=\"outlined\" clickable` gives a real keyboard target. Do not put another\ninteractive control (button, switch) inside a clickable card without checking event bubbling."
    },
    "sources": [
@@ -622,8 +622,8 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MCard.vue:80-145",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MCard.vue#L80-L145"
+     "ref": "pkg:src/components/MCard.vue:81-147",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MCard.vue#L81-L147"
     }
    ],
    "verified": {
@@ -669,8 +669,8 @@
     "summary": "A checkbox selects zero or more options or toggles one setting that applies on save. Both libraries wrap a native\n`<input type=\"checkbox\">`; Material Web also makes the host a form-associated element with constraint validation.",
     "material-web-spec": "- Container 18×18px, corner 2px, unselected outline 2px `on-surface-variant`, selected container `primary`; state\n  layer 40px (source: material-web@875a8b6:tokens/versions/v0_192/_md-comp-checkbox.scss).\n- Touch target 48×48px; margin `max(0, (48px − 18px) / 2)` around the box\n  (source: material-web@875a8b6:checkbox/internal/_checkbox.scss:62-79).\n- `indeterminate`: sets the native `.indeterminate` and `aria-checked=\"mixed\"`\n  (source: material-web@875a8b6:checkbox/internal/checkbox.ts:144-153).\n- Forms: `name`, `value` (default `'on'`), `required`, `checkValidity()`, `reportValidity()`,\n  `setCustomValidity()`, form reset/restore callbacks (source: material-web@875a8b6:checkbox/internal/checkbox.ts:69-84;\n  material-web@875a8b6:docs/components/checkbox.md:168-218).\n- Events: `input` (composed) and a re-dispatched `change` (source: material-web@875a8b6:checkbox/internal/checkbox.ts:174-178).",
     "keyboard-and-aria": "Space toggles (native). Material Web notes that checkboxes are **not** labelled by a wrapping `<label>` and always\nneed `aria-label` (source: material-web@875a8b6:docs/components/checkbox.md:104-122).",
-    "m3ui-counterpart": "`MCheckbox`: `v-model` (boolean), `indeterminate`, `disabled`, `label` (or default slot), `color`\n(`primary | secondary | tertiary | error`), `ariaLabel` (source: pkg:dist/api.json). The native input sits inside a\n`<label>`, so the visible label names it (source: pkg:src/components/MCheckbox.vue:51-77).",
-    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Labelling | needs `aria-label` (shadow DOM) | wrapping `<label>` works; `ariaLabel` for label-less use (list rows, table rows) |\n| Indeterminate for AT | native `indeterminate` + `aria-checked=\"mixed\"` | visual only: icon `remove` and checked colours (pkg:src/components/MCheckbox.vue:90-110); the input gets no `indeterminate` or `aria-checked` (inferred from source: pkg:src/components/MCheckbox.vue:71-77), so screen readers announce \"not checked\" |\n| Forms | form-associated (`name`, `value`, `required`, validity API) | no `name`, `value` or `required` props: v-model only (api.json) |\n| Touch target | 48px | 40px circle (`h-10 w-10`, pkg:src/components/MCheckbox.vue:60) plus the label text, which is clickable |\n| Focus | md-focus-ring 3px | `peer-focus-visible:ring-2 ring-secondary` (2px, pkg:src/components/MCheckbox.vue:92-95) |\n| Colours | `primary` (themeable via tokens) | `color` prop with 4 roles (library extension) |",
+    "m3ui-counterpart": "`MCheckbox`: `v-model` (boolean), `indeterminate`, `disabled`, `label` (or default slot), `color`\n(`primary | secondary | tertiary | error`), `ariaLabel` (source: pkg:dist/api.json). The native input sits inside a\n`<label>`, so the visible label names it (source: pkg:src/components/MCheckbox.vue:54-80).",
+    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Labelling | needs `aria-label` (shadow DOM) | wrapping `<label>` works; `ariaLabel` for label-less use (list rows, table rows) |\n| Indeterminate for AT | native `indeterminate` + `aria-checked=\"mixed\"` | visual only: icon `remove` and checked colours (pkg:src/components/MCheckbox.vue:93-114); the input gets no `indeterminate` or `aria-checked` (inferred from source: pkg:src/components/MCheckbox.vue:74-80), so screen readers announce \"not checked\" |\n| Forms | form-associated (`name`, `value`, `required`, validity API) | no `name`, `value` or `required` props: v-model only (api.json) |\n| Touch target | 48px | 40px circle (`h-10 w-10`, pkg:src/components/MCheckbox.vue:63) plus the label text, which is clickable |\n| Focus | md-focus-ring 3px | `peer-focus-visible:ring-2 ring-secondary` (2px, pkg:src/components/MCheckbox.vue:95-98) |\n| Colours | `primary` (themeable via tokens) | `color` prop with 4 roles (library extension) |",
     "practical-notes": "For \"select all\" in manager tables, set `indeterminate` and also put the state in text (for example \"3 of 10\nselected\") because the mixed state is not announced. Multi-select of order lines on the phone: prefer the whole row as\nthe target (`MListItem` with a trailing checkbox) over the 40px box."
    },
    "sources": [
@@ -695,8 +695,8 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MCheckbox.vue:51-112",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MCheckbox.vue#L51-L112"
+     "ref": "pkg:src/components/MCheckbox.vue:54-116",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MCheckbox.vue#L54-L116"
     }
    ],
    "verified": {
@@ -751,7 +751,7 @@
     "material-web-spec": "- Types: **assist** (action, may be a link, `elevated`), **filter** (toggle, `selected`, optional `removable`),\n  **input** (entered value, `avatar`, `remove-only`, always removable), **suggestion** (dynamic suggestion)\n  (source: material-web@875a8b6:docs/components/chip.md:49-59,199-345).\n- Size: container height 32px, shape `corner-small` (8px), label `label-large`\n  (source: material-web@875a8b6:tokens/versions/v0_192/_md-comp-filter-chip.scss; material-web@875a8b6:tokens/versions/v0_192/_md-comp-assist-chip.scss).\n- `soft-disabled`: focusable but disabled (`aria-disabled`); `always-focusable` is deprecated in its favour\n  (source: material-web@875a8b6:chips/internal/chip.ts:47-59).\n- Expressive gb chip (`md-gb-chip`): colours `elevated | filled | outlined | tonal`, types\n  `action | filter | toggle | link` (source: material-web@875a8b6:labs/gb/components/chip/chip.ts:18-29).",
     "keyboard-and-aria": "- `md-chip-set` has `role=\"toolbar\"`, keeps **one tab stop** for the whole set and moves focus with Left/Right\n  (RTL-aware) and Home/End (source: material-web@875a8b6:chips/internal/chip-set.ts:30-90). Label the set with\n  `aria-label` or `aria-labelledby` (source: material-web@875a8b6:docs/components/chip.md:160-175).\n- Filter chips are toggle buttons with `aria-pressed` (source: material-web@875a8b6:chips/internal/filter-chip.ts:64).\n- Multi-action chips (removable filter, input): Left/Right first move between the primary action and the remove\n  button inside the chip, then leave the chip to the set (source: material-web@875a8b6:chips/internal/multi-action-chip.ts:81-110).\n  The remove button is labelled \"Remove\" + chip label via `aria-labelledby`, or `aria-label-remove`\n  (source: material-web@875a8b6:chips/internal/trailing-icons.ts:28-42).",
     "m3ui-counterpart": "`MChip`: `type` (`assist | filter | input | suggestion`, or none for the library's tone chip), `tone`, `selected`\n(`v-model:selected`), `removable` (emits `remove`), `clickable`, `disabled`, `icon`, `trailingIcon`, `elevated`,\nslot `avatar` (source: pkg:dist/api.json). For entering several values in a field use `MTagInput`.",
-    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Grouping | `md-chip-set` required for keyboard behaviour | no chip set: lay chips out with flex; each interactive chip is its own tab stop (inferred from source: pkg:src/components/MChip.vue) |\n| Roving focus | yes (Left/Right/Home/End) | no |\n| Filter state | `selected`, `aria-pressed` | `v-model:selected`, `aria-pressed` when selectable (pkg:src/components/MChip.vue:206) |\n| Remove button name | \"Remove\" + chip label | locale `remove` only (pkg:src/components/MChip.vue:229,258): with several chips every remove button has the same name |\n| Soft-disabled | yes | no |\n| Focus indicator | md-focus-ring (3px) | `ring-2 ring-inset ring-secondary` (2px inside, pkg:src/components/MChip.vue:189,196) |\n| Non-interactive chip | — (all chips are interactive) | without `clickable`/`type` the chip renders as a plain `<span>` (api.json description of `clickable`) |\n| Expressive | gb: elevated/filled/outlined/tonal, toggle, link | `MChip` morphs shape when selected (api.json: `selected` description) |",
+    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Grouping | `md-chip-set` required for keyboard behaviour | no chip set: lay chips out with flex; each interactive chip is its own tab stop (inferred from source: pkg:src/components/MChip.vue) |\n| Roving focus | yes (Left/Right/Home/End) | no |\n| Filter state | `selected`, `aria-pressed` | `v-model:selected`, `aria-pressed` when selectable (pkg:src/components/MChip.vue:208) |\n| Remove button name | \"Remove\" + chip label | locale `remove` only (pkg:src/components/MChip.vue:231,258): with several chips every remove button has the same name |\n| Soft-disabled | yes | no |\n| Focus indicator | md-focus-ring (3px) | `ring-2 ring-inset ring-secondary` (2px inside, pkg:src/components/MChip.vue:190,196) |\n| Non-interactive chip | — (all chips are interactive) | without `clickable`/`type` the chip renders as a plain `<span>` (api.json description of `clickable`) |\n| Expressive | gb: elevated/filled/outlined/tonal, toggle, link | `MChip` morphs shape when selected (api.json: `selected` description) |",
     "practical-notes": "Status filters in the manager's order list map to filter chips. Group them in a container with\n`role=\"group\"` and an `aria-label` (M3UI does not do it for you), and give removable chips distinct names if they\nmust be removed by keyboard or screen reader."
    },
    "sources": [
@@ -800,8 +800,8 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MChip.vue:189-258",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MChip.vue#L189-L258"
+     "ref": "pkg:src/components/MChip.vue:190-261",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MChip.vue#L190-L261"
     },
     {
      "ref": "material-web@875a8b6:docs/components/chip.md",
@@ -909,23 +909,23 @@
     },
     {
      "ref": "pkg:src/components/MDialog.vue:36-63",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MDialog.vue#L36-L63"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MDialog.vue#L36-L63"
     },
     {
      "ref": "pkg:src/components/MDialog.vue:104-109",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MDialog.vue#L104-L109"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MDialog.vue#L104-L109"
     },
     {
      "ref": "pkg:src/components/MDialog.vue:142-160",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MDialog.vue#L142-L160"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MDialog.vue#L142-L160"
     },
     {
      "ref": "pkg:src/composables/_useEscapeStack.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/composables/_useEscapeStack.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useEscapeStack.ts"
     },
     {
      "ref": "pkg:src/composables/_useScrollLock.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/composables/_useScrollLock.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useScrollLock.ts"
     }
    ],
    "verified": {
@@ -1003,7 +1003,7 @@
     },
     {
      "ref": "pkg:src/components/MDivider.vue:1-32",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MDivider.vue#L1-L32"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MDivider.vue#L1-L32"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
@@ -1200,11 +1200,11 @@
     },
     {
      "ref": "pkg:src/components/MFab.vue:38-160",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MFab.vue#L38-L160"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MFab.vue#L38-L160"
     },
     {
      "ref": "pkg:src/components/MFab.vue:372-376",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MFab.vue#L372-L376"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MFab.vue#L372-L376"
     }
    ],
    "verified": {
@@ -1291,7 +1291,7 @@
     },
     {
      "ref": "pkg:src/components/MTextField.vue:90-110",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MTextField.vue#L90-L110"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTextField.vue#L90-L110"
     }
    ],
    "verified": {
@@ -1337,7 +1337,7 @@
     "summary": "The focus ring is the visible marker of keyboard focus. Material Web ships it as a small element placed inside a\n`position: relative` control; M3UI applies the same visual with a directive and a CSS outline.",
     "material-web-spec": "- **Attachment** (source: material-web@875a8b6:docs/components/focus-ring.md:20-60): as a child of the control\n  (`<button style=\"position: relative\"><md-focus-ring></md-focus-ring></button>`), with `for=\"control-id\"`, or\n  imperatively with `ring.attach(control)` / `detach()`.\n- **Visibility.** The ring listens for `focusin`, `focusout` and `pointerdown` on the control: it is `visible` after\n  `focusin` only when the control matches `:focus-visible`, and hides on `focusout` and `pointerdown` (source:\n  material-web@875a8b6:focus/internal/focus-ring.ts:70-92). So it never shows for mouse or touch focus.\n- **Tokens** (source: material-web@875a8b6:tokens/_md-comp-focus-ring.scss:40-55): `--md-focus-ring-color`\n  (`secondary`), `--md-focus-ring-width` 3px, `--md-focus-ring-active-width` 8px (peak of the animation),\n  `--md-focus-ring-outward-offset` 2px, `--md-focus-ring-inward-offset` 0px, `--md-focus-ring-shape` (default\n  `corner-full`; match it to the control's radius), `--md-focus-ring-duration` 600ms (`duration-long4`). Set the\n  duration to `0s` to disable the animation.\n- `inward` makes the ring animate inwards (useful for list items); the ring outline uses\n  `outline-offset` and an outward or inward grow-then-shrink animation.\n- `prefers-reduced-motion` turns the animation off (source: material-web@875a8b6:focus/internal/_focus-ring.scss:108).",
     "keyboard-and-aria": "Purely visual. The host is `aria-hidden=\"true\"` so VoiceOver does not create a group around it\n(source: material-web@875a8b6:focus/internal/focus-ring.ts:66-68). Never remove the ring without an equal\nalternative: WCAG 2.4.7 requires a visible focus.",
-    "m3ui-counterpart": "- `vFocusRing` directive, registered globally as `v-focus-ring` by `createM3UI()` (or imported): `v-focus-ring`,\n  `v-focus-ring=\"false\"`, `v-focus-ring=\"'#e91e63'\"`, or `{ disabled, color, inset, within }` (source:\n  pkg:src/directives/vFocusRing.ts:1-50).\n- Visual: a `3px solid` outline in `secondary` (`--m3-focus-ring-color`) with a 2px offset, on `:focus-visible` only;\n  `inset` moves the ring to `-3px` for elements clipped by a parent; `within` also shows while a descendant has\n  keyboard focus. It wins over an `outline-none` utility on the same element\n  (source: pkg:src/styles/theme.css:392-398).\n- Many components draw their own ring instead (for example `peer-focus-visible:ring-2 ring-secondary` on `MSwitch`,\n  `focus-visible:ring-2 ring-inset ring-secondary` on `MMenuItem`).",
+    "m3ui-counterpart": "- `vFocusRing` directive, registered globally as `v-focus-ring` by `createM3UI()` (or imported): `v-focus-ring`,\n  `v-focus-ring=\"false\"`, `v-focus-ring=\"'#e91e63'\"`, or `{ disabled, color, inset, within }` (source:\n  pkg:src/directives/vFocusRing.ts:1-50).\n- Visual: a `3px solid` outline in `secondary` (`--m3-focus-ring-color`) with a 2px offset, on `:focus-visible` only;\n  `inset` moves the ring to `-3px` for elements clipped by a parent; `within` also shows while a descendant has\n  keyboard focus. It wins over an `outline-none` utility on the same element\n  (source: pkg:src/styles/theme.css:442-448).\n- Many components draw their own ring instead (for example `peer-focus-visible:ring-2 ring-secondary` on `MSwitch`,\n  `focus-visible:ring-2 ring-inset ring-secondary` on `MMenuItem`).",
     "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Form | element `md-focus-ring` | directive / outline |\n| Width | 3px (animates via 8px) | 3px, static |\n| Offset | outward 2px, inward 0 (`inward` attribute) | 2px outward; `inset` = −3px |\n| Animation | 600ms grow-shrink | none |\n| Shape | `--md-focus-ring-shape` (default full) | follows element's `border-radius` (outline) |\n| Trigger | `:focus-visible` (via script) | `:focus-visible` (CSS) |\n| Descendant focus | `for` / `attach` to another control | `within` option |\n| Colour | `--md-focus-ring-color` | `--m3-focus-ring-color` or directive colour |\n| In-component rings | uniform | component-specific ring classes (`ring-2 ring-secondary`) |",
     "practical-notes": "Put `v-focus-ring` on any custom clickable `div` (scanner buttons, order cards) that has a `tabindex`; native\nbuttons from M3UI already have a ring. Keep `outline-none` off the element: the directive overrides it, but a class like\n`focus:outline-none` on a parent does not help for children."
    },
@@ -1368,11 +1368,11 @@
     },
     {
      "ref": "pkg:src/directives/vFocusRing.ts:1-50",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/directives/vFocusRing.ts#L1-L50"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/directives/vFocusRing.ts#L1-L50"
     },
     {
-     "ref": "pkg:src/styles/theme.css:392-398",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/styles/theme.css#L392-L398"
+     "ref": "pkg:src/styles/theme.css:442-448",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L442-L448"
     }
    ],
    "verified": {
@@ -1419,7 +1419,7 @@
     "summary": "`md-icon` is a thin wrapper that sizes and aligns whatever icon you slot: a Material Symbols ligature name, a code\npoint, or an inline `<svg>`. Most Material Web components accept icons through `slot=\"icon\"`, `slot=\"start\"` etc.",
     "material-web-spec": "- Tokens: `--md-icon-size` 24px, `--md-icon-font` `'Material Symbols Outlined'` (source:\n  material-web@875a8b6:tokens/_md-comp-icon.scss:15-30). Colour is `inherit`; `font-variation-settings` is `inherit`.\n- Styles: `inline-flex`, centred, `line-height: 1`, font weight 400, `overflow: hidden` so an unloaded ligature does not\n  show its text, `letter-spacing: normal` (source: material-web@875a8b6:icon/internal/_icon.scss:28-55).\n- Styles Outlined (default), Rounded (`--md-icon-font: 'Material Symbols Rounded'`) and Sharp (set `font-family`); the\n  font is not bundled, load it from Google Fonts. Axes: weight and optical size are automatic; `fill` and `grade` are\n  set by `font-variation-settings: 'FILL' 1`.\n- Icon-only components such as `md-icon-button` size and place the icon themselves.",
     "keyboard-and-aria": "Not interactive. On connect the element sets `aria-hidden=\"true\"`, unless the author wrote `aria-hidden=\"false\"`, which\nmakes it announced (source: material-web@875a8b6:icon/internal/icon.ts:19-28). The component docs say icons given by\nname are announced; the code hides them by default, so rely on the code and give a name where the icon alone carries\nmeaning: `<span aria-label>` around a code point, `aria-label` on an `<svg>`\n(source: material-web@875a8b6:docs/components/icon.md).",
-    "m3ui-counterpart": "- `MIcon`: `name` (Material Symbols name), `size` (default 24), `filled` (default false), `label` (source:\n  pkg:dist/api.json). It renders `<span class=\"material-symbols-outlined leading-none\">` containing the name; `filled`\n  sets `'FILL' 1`; `size` sets `font-size` in px (source: pkg:src/components/MIcon.vue:15-27).\n- With `label` the span gets `role=\"img\"` and `aria-label`; without it, `aria-hidden=\"true\"`: decorative by default.\n- Props named `icon`, `leadingIcon`, `navigationIcon` on other components take the same Material Symbols name.",
+    "m3ui-counterpart": "- `MIcon`: `name` (Material Symbols name), `size` (default 24), `filled` (default false), `label` (source:\n  pkg:dist/api.json). It renders `<span class=\"material-symbols-outlined leading-none\">` containing the name; `filled`\n  sets `'FILL' 1`; `size` sets `font-size` in px (source: pkg:src/components/MIcon.vue:22-39).\n- With `label` the span gets `role=\"img\"` and `aria-label`; without it, `aria-hidden=\"true\"`: decorative by default.\n- Props named `icon`, `leadingIcon`, `navigationIcon` on other components take the same Material Symbols name.",
     "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Content | slotted ligature, code point or SVG | `name` prop (ligature only) |\n| SVG icons | supported | not supported by `MIcon` |\n| Size | `--md-icon-size` (24px) | `size` prop (number, px) |\n| Fill | `font-variation-settings` | `filled` prop |\n| Font | `--md-icon-font` (Outlined / Rounded / Sharp) | `material-symbols-outlined` class (Outlined) |\n| Colour | inherits `color` | inherits the surrounding text colour |\n| Accessible name | `aria-label` by hand; `aria-hidden` default true | `label` prop → `role=\"img\"` |\n| Overflow guard | `overflow: hidden` until the font loads | none in the template (inferred): the ligature text can show before the font loads |",
     "practical-notes": "Use `MIcon` with a `label` only for icons that carry meaning alone (a status icon with no text); next to text leave it\ndecorative. Load the Material Symbols Outlined font before first paint on scanner screens, or icon names appear as text."
    },
@@ -1449,8 +1449,8 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MIcon.vue:1-27",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MIcon.vue#L1-L27"
+     "ref": "pkg:src/components/MIcon.vue:1-39",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MIcon.vue#L1-L39"
     }
    ],
    "verified": {
@@ -1557,11 +1557,11 @@
     },
     {
      "ref": "pkg:src/components/MIconButton.vue:99-116",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MIconButton.vue#L99-L116"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MIconButton.vue#L99-L116"
     },
     {
      "ref": "pkg:src/components/MIconButton.vue:233-237",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MIconButton.vue#L233-L237"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MIconButton.vue#L233-L237"
     }
    ],
    "verified": {
@@ -1619,7 +1619,7 @@
     "summary": "`md-list` is a `role=\"list\"` container whose `md-list-item` children render as `li`, `a` or `button` depending on\n`type` (`text` default, `button`, `link`). It provides rows of one, two or three lines with leading and trailing\ncontent. M3UI covers the same visual ground and adds expandable rows, segmented lists, selectable (listbox) lists and\nbuilt-in trailing checkbox/switch.\n\nLabs gb also has `md-gb-list` and `md-gb-list-item` on the latest (Expressive) tokens; they are not detailed here (source: material-web@875a8b6:labs/gb/components/all.ts).",
     "material-web-spec": "- **Row height** (`list-item` tokens): one-line min 56px, two-line 72px, three-line 88px; `top-space` and\n  `bottom-space` 12px, `leading-space` and `trailing-space` 16px\n  (source: material-web@875a8b6:tokens/versions/v0_192/_md-comp-list.scss and\n  material-web@875a8b6:list/internal/listitem/_list-item.scss:116-125).\n- **Leading media.** Avatar (`primary-container` / `on-primary-container`, `corner-full`), image 56×56px, video\n  100×56px (small) or 100×69px (large), icon `on-surface-variant`.\n- **Colours.** Container `surface`, elevation `level0`, label `on-surface`, supporting text and overline\n  `on-surface-variant`; hover 8%, focus and pressed 12% state layers (v0_192 values; see `tokens.md`), dragged\n  container `level4`; disabled label 30% and icons 38% opacity.\n- **Dividers.** `md-divider` between items with `divider-leading-space` and `divider-trailing-space` 16px (use the\n  `inset` attribute of `md-divider`).\n- **Slots of `md-list-item`:** `start`, `end`, `overline`, `headline` (or default), `supporting-text`,\n  `trailing-supporting-text` (source: material-web@875a8b6:list/internal/listitem/list-item.ts:203-205).\n- **Attributes.** `type`, `href`, `target`, `disabled`; no selection state (use `md-menu-item type=\"option\"` or build\n  with checkboxes in the `start` or `end` slot).",
     "keyboard-and-aria": "- `md-list` gets `role=\"list\"`; every row gets `role=\"listitem\"` regardless of `type`, \"until the browser can announce\n  button and link inside list items\" (source: material-web@875a8b6:list/internal/listitem/list-item.ts:143 and the\n  TODO above it).\n- Roving tabindex: only the active interactive item has `tabindex=0`; text rows and disabled rows have `-1`\n  (source: material-web@875a8b6:list/internal/list.ts:37-58).\n- **ArrowDown / ArrowRight** next, **ArrowUp / ArrowLeft** previous (swapped in RTL), **Home** first, **End** last,\n  wrapping at the ends by default (source: material-web@875a8b6:list/internal/list-controller.ts:160-200 and\n  material-web@875a8b6:list/internal/list-controller.ts:112). Only non-disabled, non-`text` items are reachable.",
-    "m3ui-counterpart": "- `MList`: `dense`, `dividers` (`boolean | 'inset'`), `nav`, `segmented`, `selectable`, `selected` (model),\n  `lines` (1 | 2 | 3) (source: pkg:dist/api.json). `selectable` turns the list into a `listbox`\n  (`role=\"listbox\"`) with options, one Tab stop (selected or first), ArrowUp/Down, Home, End and Enter/Space\n  (source: pkg:src/components/MList.vue:50-87). Otherwise `role=\"list\"`.\n- `MListItem`: `title`, `overline`, `subtitle`, `description`, `lines`, `icon`, `leading`, `avatarName`, `image`,\n  `iconContainerColor`, `trailingIcon`, `trailingText`, `trailing`, `trailingValue` (model), `value`, `active`,\n  `disabled`, `clickable`, `href`, `to`, `expandable`, `expanded` (model), `indent`; events `click`,\n  `update:expanded`, `update:trailingValue`; slots `leading`, `overline`, `default`, `trailing`, `children`\n  (source: pkg:dist/api.json). Min heights `min-h-14` (56dp), `min-h-18` (72dp), `min-h-22` (88dp)\n  (source: pkg:src/components/MListItem.vue:185).\n- Row semantics: option (inside a selectable list with `value`), `button` (clickable or with a click listener),\n  link (`href`/`to`, rendered as a link), otherwise `listitem`; expandable rows are `role=\"button\"` with\n  `aria-expanded` and `aria-controls` (source: pkg:src/components/MListItem.vue:125-139 and\n  pkg:src/components/MListItem.vue:330-340). Enter and Space activate buttons and options.\n- `MListGroup` and `MListSubheader` group rows; in a `segmented` list each group is a rounded run with a 2dp gap.",
+    "m3ui-counterpart": "- `MList`: `dense`, `dividers` (`boolean | 'inset'`), `nav`, `segmented`, `selectable`, `selected` (model),\n  `lines` (1 | 2 | 3) (source: pkg:dist/api.json). `selectable` turns the list into a `listbox`\n  (`role=\"listbox\"`) with options, one Tab stop (selected or first), ArrowUp/Down, Home, End and Enter/Space\n  (source: pkg:src/components/MList.vue:64-236). Otherwise `role=\"list\"`.\n- `MListItem`: `title`, `overline`, `subtitle`, `description`, `lines`, `icon`, `leading`, `avatarName`, `image`,\n  `iconContainerColor`, `trailingIcon`, `trailingText`, `trailing`, `trailingValue` (model), `value`, `active`,\n  `disabled`, `clickable`, `href`, `to`, `expandable`, `expanded` (model), `indent`; events `click`,\n  `update:expanded`, `update:trailingValue`; slots `leading`, `overline`, `default`, `trailing`, `children`\n  (source: pkg:dist/api.json). Min heights `min-h-14` (56dp), `min-h-18` (72dp), `min-h-22` (88dp)\n  (source: pkg:src/components/MListItem.vue:207).\n- Row semantics: option (inside a selectable list with `value`), `button` (clickable or with a click listener),\n  link (`href`/`to`, rendered as a link), otherwise `listitem`; expandable rows are `role=\"button\"` with\n  `aria-expanded` and `aria-controls` (source: pkg:src/components/MListItem.vue:138-160 and\n  pkg:src/components/MListItem.vue:365-376). Enter and Space activate buttons and options.\n- `MListGroup` and `MListSubheader` group rows; in a `segmented` list each group is a rounded run with a 2dp gap.",
     "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Row heights | 56 / 72 / 88px | `min-h-14` / `min-h-18` / `min-h-22` (same dp), `dense` shrinks |\n| Row element | `li`, `button` or `a`, all `role=\"listitem\"` | `li`, `div role=button`, link, `role=option` as needed |\n| Arrow navigation | arrows Left/Right and Up/Down, Home/End, wrap, all interactive items | only in `selectable` lists (Up/Down, Home/End, no wrap); other lists use plain Tab |\n| Selection | none | `selectable` + `selected` v-model, `active` |\n| Expansion | none | `expandable` / `expanded` / `children` slot, `indent` |\n| Trailing controls | any element in `end` | `trailing` = `icon | text | switch | checkbox` (switch and checkbox bind `trailingValue`) |\n| Leading media | slot `start` (avatar, image, video) | `leading` = `icon | avatar | checkbox | radio | image | icon-container` (`avatarName`, `image` 56×56 `rounded-md`, `iconContainerColor`) |\n| Dividers | separate `md-divider` | `dividers` prop (`inset` variant) |\n| Segmented groups | no (not in v0_192) | `segmented`, `MListGroup` |\n| Subheaders | none | `MListSubheader` |\n| Text slots | `headline`, `supporting-text`, `trailing-supporting-text`, `overline` | `title`, `subtitle`, `description`, `overline`, `trailingText` |",
     "practical-notes": "Order and basket lists are `MList` with `lines=\"2\"`; mark a row interactive with `clickable` or a `click` listener so it\ngets `role=\"button\"` and a Tab stop. For a \"pick one\" list prefer `selectable` (real listbox keyboard) over rows with\nradio buttons. Do not copy Material Web `type=\"button\"` or `slot=\"headline\"`: they do not exist in M3UI."
    },
@@ -1661,20 +1661,20 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MList.vue:50-87",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MList.vue#L50-L87"
+     "ref": "pkg:src/components/MList.vue:64-236",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MList.vue#L64-L236"
     },
     {
-     "ref": "pkg:src/components/MListItem.vue:125-139",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MListItem.vue#L125-L139"
+     "ref": "pkg:src/components/MListItem.vue:138-160",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MListItem.vue#L138-L160"
     },
     {
-     "ref": "pkg:src/components/MListItem.vue:185-194",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MListItem.vue#L185-L194"
+     "ref": "pkg:src/components/MListItem.vue:207-216",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MListItem.vue#L207-L216"
     },
     {
-     "ref": "pkg:src/components/MListItem.vue:330-410",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MListItem.vue#L330-L410"
+     "ref": "pkg:src/components/MListItem.vue:365-448",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MListItem.vue#L365-L448"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
@@ -1737,7 +1737,7 @@
     "summary": "`md-menu` is a popup surface positioned against an anchor element. It is a real ARIA `menu`: items are in a roving\ntabindex, arrow keys wrap, typing jumps to a matching item, Escape and focus leaving close it, and focus returns to the\nelement that had it before opening. `md-sub-menu` nests menus. M3UI's `MMenu` covers positioning, submenus and Escape,\nbut has less keyboard and ARIA machinery.\n\nLabs gb adds `md-gb-menu`, `md-gb-menu-group` and `md-gb-menu-item` (the Expressive menu, comparable to M3UI's `variant=\"expressive\"`); they are not detailed here (source: material-web@875a8b6:labs/gb/components/all.ts).",
     "material-web-spec": "- **Surface.** `container-color` `surface-container`, elevation `level2`, shape `corner-extra-small` (4dp), min-width\n  112px (source: material-web@875a8b6:menu/internal/_menu.scss:44 and\n  material-web@875a8b6:tokens/versions/v0_192/_md-comp-menu.scss).\n- **Items.** `md-menu-item` takes its tokens from list-item: min-height 56px one-line (72px two-line), 12px top and\n  bottom padding, 16px leading and trailing space, 16px gap, label body-large (source:\n  material-web@875a8b6:menu/internal/menuitem/_menu-item.scss:84-114 and\n  material-web@875a8b6:tokens/_md-comp-menu-item.scss:75-97). Slots: `headline`, `supporting-text`,\n  `trailing-supporting-text`, `start`, `end`. Selected item (`selected`, shown while a submenu is open) uses\n  `secondary-container` / `on-secondary-container`.\n- **Attributes (menu).** `anchor` (id) or `anchorElement`, `positioning` (`absolute` default, `fixed`, `document`,\n  `popover`), `anchor-corner` (default `end-start`), `menu-corner` (default `start-start`), `x-offset`, `y-offset`,\n  `no-horizontal-flip`, `no-vertical-flip`, `quick`, `open`, `has-overflow`, `typeahead-delay` (200ms),\n  `stay-open-on-outside-click`, `stay-open-on-focusout`, `skip-restore-focus`, `default-focus`\n  (`first-item` default, `last-item`, `list-root`, `none`), `no-navigation-wrap`. Events: `opening`, `opened`, `closing`, `closed`.\n- **Attributes (item).** `type` (`menuitem` default, `option`, `button`, `link`), `href`, `target`, `disabled`,\n  `keep-open`, `selected`, `typeahead-text`. Event `close-menu` bubbles and composes.\n- **Sub-menu.** `md-sub-menu` wraps an `md-menu-item slot=\"item\"` and an `md-menu slot=\"menu\"`; `hover-open-delay`\n  and `hover-close-delay` default to 400ms; `anchor-corner` `start-end`\n  (source: material-web@875a8b6:menu/internal/submenu/sub-menu.ts:56).",
     "keyboard-and-aria": "- Host gets `role=\"menu\"`; items get `role=\"menuitem\"` (or `option` with `type=\"option\"`)\n  (source: material-web@875a8b6:menu/internal/menu.ts:366 and\n  material-web@875a8b6:menu/internal/controllers/menuItemController.ts:186). Closed menus are `aria-hidden`.\n  Non-item children must be `role=\"none\"`; dividers need `role=\"separator\"` and `tabindex=\"-1\"`.\n- **Arrow Up/Down** move between enabled items and **wrap** (`no-navigation-wrap` turns wrapping off); **Home/End** go to\n  the first or last item (source: material-web@875a8b6:menu/internal/menu.ts:273-322). **Typeahead** matches the item\n  text, `Space` is part of the query once typing started.\n- **Enter / Space** activate and close unless `keep-open`; **Escape** closes (one level for submenus).\n- **Sub-menus:** ArrowRight (ArrowLeft in RTL) opens and focuses the first item, ArrowLeft (ArrowRight in RTL) closes\n  and returns to the parent item (source: material-web@875a8b6:menu/internal/submenu/sub-menu.ts:386-408).\n- **Focus-out** closes the menu unless focus moved inside it or the anchor was clicked\n  (source: material-web@875a8b6:menu/internal/menu.ts:545-580). On close, focus **returns** to the previously focused\n  element (source: material-web@875a8b6:menu/internal/menu.ts:604). The trigger button is not managed: authors add\n  `aria-haspopup`, `aria-expanded` and the click or keyboard handler.",
-    "m3ui-counterpart": "- `MMenu`: `align` (`right` | `left`), `submenuMode` (`flyout` default | `push`), `variant` (`standard` |\n  `expressive`); slots `trigger` (slot prop `open`) and `default` (source: pkg:dist/api.json). The panel is Teleported\n  to `body` and positioned by the component.\n- `MMenuItem`: `icon`, `shortcut`, `to`, `disabled`, `danger`, `keepOpen`, `selected`, `checked` (model),\n  `selectedIcon`; events `click`, `update:checked`; slots `icon`, `default`, `children` (a submenu).\n  `MMenuDivider` has `gap`. `MContextMenu` is the same at the cursor (source: pkg:dist/api.json).\n- Keyboard: opening focuses the first item; document-level ArrowDown and ArrowUp move focus with wrap; Escape through\n  the stack (a pushed submenu steps back first); outside `mousedown` and scrolling outside close\n  (source: pkg:src/components/MMenu.vue:285-375).\n- ARIA: `role` only on selectable items (`menuitemradio`, or `menuitemcheckbox` when `checked`), `aria-checked`,\n  `aria-haspopup=\"menu\"` and `aria-expanded` on items with children\n  (source: pkg:src/components/MMenuItem.vue:223-240). The panel and plain items have **no** `role=\"menu\"` /\n  `menuitem` in the template (inferred from source).\n- Push mode: submenus replace the panel content with a shared-axis slide and swipe-back on touch\n  (source: pkg:src/composables/_useMenuNav.ts).",
+    "m3ui-counterpart": "- `MMenu`: `align` (`right` | `left`), `submenuMode` (`flyout` default | `push`), `variant` (`standard` |\n  `expressive`); slots `trigger` (slot prop `open`) and `default` (source: pkg:dist/api.json). The panel is Teleported\n  to `body` and positioned by the component.\n- `MMenuItem`: `icon`, `shortcut`, `to`, `disabled`, `danger`, `keepOpen`, `selected`, `checked` (model),\n  `selectedIcon`; events `click`, `update:checked`; slots `icon`, `default`, `children` (a submenu).\n  `MMenuDivider` has `gap`. `MContextMenu` is the same at the cursor (source: pkg:dist/api.json).\n- Keyboard: opening focuses the first item; document-level ArrowDown and ArrowUp move focus with wrap; Escape through\n  the stack (a pushed submenu steps back first); outside `mousedown` and scrolling outside close\n  (source: pkg:src/components/MMenu.vue:294-388).\n- ARIA: `role` only on selectable items (`menuitemradio`, or `menuitemcheckbox` when `checked`), `aria-checked`,\n  `aria-haspopup=\"menu\"` and `aria-expanded` on items with children\n  (source: pkg:src/components/MMenuItem.vue:247-268). The panel and plain items have **no** `role=\"menu\"` /\n  `menuitem` in the template (inferred from source).\n- Push mode: submenus replace the panel content with a shared-axis slide and swipe-back on touch\n  (source: pkg:src/composables/_useMenuNav.ts).",
     "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Roles | `menu` + `menuitem`/`option`, closed menu `aria-hidden` | none on the panel or plain items; `menuitemradio/checkbox` only for selectable items |\n| Tab stop | roving tabindex (`tabindex` 0 on the active item) | ordinary buttons, first item focused on open |\n| Arrows | Up/Down wrap, Home/End | Up/Down wrap; no Home/End |\n| Typeahead | yes (`typeahead-delay`) | none (`typeahead` appears in no component) |\n| Focus return | to previous element (`skip-restore-focus` opts out) | not handled by the menu (inferred from source) |\n| Focus-out | closes unless focus stays inside | closes on outside `mousedown` and scroll, not on Tab |\n| Submenu keys | ArrowRight/Left, hover delay 400ms | click or hover (flyout), back header (push); no arrow-key opening found |\n| Anchoring | `anchor`, 4 `positioning` modes, corners, offsets, flip | trigger slot, `align`; Teleport to body, flips above when needed |\n| Variant | one | `standard` and `expressive` (16dp corners, `MMenuDivider gap`) |\n| Selected item | `secondary-container` | `tertiary-container` / `on-tertiary-container` |\n| Link items | `href` / `target` | `to` (router link) |\n| Disabled | `disabled` | `disabled` + 38% opacity |",
     "practical-notes": "Warehouse actions menus (sorting, \"Więcej\") can use `MMenu` with plain `MMenuItem`s; touch is the main input, so\nmissing typeahead and Home/End matter little. For keyboard users add `aria-haspopup=\"menu\"` and `aria-expanded` on the\ntrigger button yourself, because the trigger is a bare `div` wrapper with a click handler. Choose `submenuMode=\"push\"`\non phones so nested menus do not overflow the viewport."
    },
@@ -1803,20 +1803,20 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MMenu.vue:285-375",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MMenu.vue#L285-L375"
+     "ref": "pkg:src/components/MMenu.vue:294-388",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MMenu.vue#L294-L388"
     },
     {
-     "ref": "pkg:src/components/MMenuItem.vue:215-245",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MMenuItem.vue#L215-L245"
+     "ref": "pkg:src/components/MMenuItem.vue:238-273",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MMenuItem.vue#L238-L273"
     },
     {
      "ref": "pkg:src/composables/_useMenuNav.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/composables/_useMenuNav.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useMenuNav.ts"
     },
     {
      "ref": "pkg:src/composables/_useEscapeStack.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/composables/_useEscapeStack.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useEscapeStack.ts"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
@@ -1871,7 +1871,7 @@
     "summary": "The rail holds three to seven destinations on medium and large screens. The Expressive rail can expand into a wider\ndrawer-like panel. Stable Material Web has no rail; `md-gb-nav-rail` is in labs gb.",
     "material-web-spec": "- Container width 96px; expanded width between 220px and 360px; item container height 64px, active indicator 56×32px,\n  expanded items have 20px leading and trailing space (source:\n  material-web@875a8b6:labs/gb/components/navrail/_nav-rail-tokens.scss).\n- `md-gb-nav-rail`: `expanded`, `collapsible` (adds a built-in menu button), `modal`, `alignment` (`top` | `center` |\n  `bottom`), `item-layout` (`vertical` | `horizontal`), `selected-index`; slots default (items) and `header` (menu button\n  or FAB); events `change`, `toggle` (source: material-web@875a8b6:labs/gb/components/navrail/nav-rail-element.ts:129-182).\n- `md-gb-nav-rail-item`: `label`, `badge`, `disabled`, `item-layout`, selected state (`aria-selected`).",
     "keyboard-and-aria": "The built-in toggle button has `aria-label` (expand/collapse) and `aria-expanded`; items are marked with\n`aria-selected` for styling (source: material-web@875a8b6:labs/gb/components/navrail/nav-rail-element.ts:248-253 and\nmaterial-web@875a8b6:labs/gb/components/navrail/nav-rail-item-element.ts:64-78). No role is set on the rail in the\ninspected lines; use a `<nav aria-label>` ancestor and links as items for page navigation.",
-    "m3ui-counterpart": "- `MNavigationRail`: `v-model`, `items` (`NavRailItem[]`), `alignment` (`top` default | `bottom` | `center`), `expanded`\n  (model), `modal`, `hideOnCollapse`; slot `fab`; events `update:modelValue`, `update:expanded` (source: pkg:dist/api.json).\n- Root `<nav>` (`w-20` = 80dp collapsed); items can be links (`to`) and take `badge` / `badgeDot` / `disabled`; the modal panel closes on scrim click,\n  Escape (through the Escape stack) or after picking an item (source: pkg:src/components/MNavigationRail.vue:46-47 and\n  :358-359).",
+    "m3ui-counterpart": "- `MNavigationRail`: `v-model`, `items` (`NavRailItem[]`), `alignment` (`top` default | `bottom` | `center`), `expanded`\n  (model), `modal`, `hideOnCollapse`; slot `fab`; events `update:modelValue`, `update:expanded` (source: pkg:dist/api.json).\n- Root `<nav>` (`w-20` = 80dp collapsed); items can be links (`to`) and take `badge` / `badgeDot` / `disabled`; the modal panel closes on scrim click,\n  Escape (through the Escape stack) or after picking an item (source: pkg:src/components/MNavigationRail.vue:47-48 and\n  :358-359).",
     "differences": "| Topic | Material Web (labs gb) | M3UI |\n|---|---|---|\n| Width | 96px collapsed | `w-20` (80dp) collapsed |\n| Items | `md-gb-nav-rail-item` children | `items` array |\n| Expand | `expanded`, `collapsible` button | `expanded` model, slot-driven toggle |\n| Modal | `modal` | `modal` + `hideOnCollapse`, Escape via stack |\n| FAB / header | `header` slot | `fab` slot |\n| Layout | `item-layout` vertical/horizontal | follows expanded state |\n| Roles | toggle `aria-expanded`; items `aria-selected` | `nav` element; see `navigation-bar.md` for item ARIA |\n| Status | labs | stable |",
     "practical-notes": "The admin layout (`/admin`) on tablets in landscape uses `MNavigationRail`; keep the destination count at seven or fewer\nand put the page-level action in the `fab` slot."
    },
@@ -1909,12 +1909,12 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MNavigationRail.vue:40-50",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MNavigationRail.vue#L40-L50"
+     "ref": "pkg:src/components/MNavigationRail.vue:41-51",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MNavigationRail.vue#L41-L51"
     },
     {
-     "ref": "pkg:src/components/MNavigationRail.vue:355-385",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MNavigationRail.vue#L355-L385"
+     "ref": "pkg:src/components/MNavigationRail.vue:364-394",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MNavigationRail.vue#L364-L394"
     }
    ],
    "verified": {
@@ -2002,7 +2002,7 @@
     },
     {
      "ref": "pkg:src/components/MNavigationBar.vue:1-64",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MNavigationBar.vue#L1-L64"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MNavigationBar.vue#L1-L64"
     }
    ],
    "verified": {
@@ -2051,7 +2051,7 @@
     "summary": "The drawer holds destinations for large or tablet layouts, or slides over the content as a modal on compact screens.\nIn Material Web labs it is only the container: you slot your own items (for example `md-list`).",
     "material-web-spec": "- Container width 360px, height 100%; modal container `surface-container-low` with elevation `level1`; standard\n  container `surface`, `level0`; shape `corner-large-end` (16dp on the far side), bottom variant `corner-large-top`\n  (source: material-web@875a8b6:tokens/versions/v0_192/_md-comp-navigation-drawer.scss).\n- Active item indicator 336px × 56px, `corner-full`, `secondary-container`; active icon and label\n  `on-secondary-container`, inactive `on-surface-variant`, headline `on-surface-variant`.\n- Elements: `md-navigation-drawer` (`opened`, `pivot` `start` | `end`) and `md-navigation-drawer-modal` (same plus scrim\n  and Escape).\n- The item component of the spec (`md-navigation-drawer-item`) is not part of the pinned labs; there is no item\n  element.",
     "keyboard-and-aria": "Both render `role=\"dialog\"` with `aria-expanded`, `aria-hidden`, `aria-label`, `aria-modal`. The modal version closes on\nEscape (`event.code === 'Escape'`) and on a scrim click, which toggles `opened`; there is no focus trap and no focus\nmanagement in the element (source: material-web@875a8b6:labs/navigationdrawer/internal/navigation-drawer-modal.ts:36-92\nand material-web@875a8b6:labs/navigationdrawer/internal/navigation-drawer.ts:34-42).",
-    "m3ui-counterpart": "- `MNavigationDrawer`: `v-model` (open), `selected`, `sections` (`DrawerSection[]` with grouped, nestable, badge-able\n  items), `title`, `modal` (default true), `collapsed`, `collapsedLabels`, `width` (default 22.5rem = 360px), `side`\n  (`left` default | `right` | `top` | `bottom`), `swipeEnabled`, `expandSelected`, `accordion`; events\n  `update:modelValue`, `select`; slots `header`, `default`, `toggle` (source: pkg:dist/api.json and\n  pkg:src/components/MNavigationDrawer.vue:60-75).\n- Modal: Teleported, scrim, swipe toward its edge to close, counted scroll lock (source:\n  pkg:src/components/MNavigationDrawer.vue:200-210). Collapsed width is 72px.\n- The file has no Escape handler, no `role=\"dialog\"` and no `aria-modal` (searched `Escape`, `useEscapeStack`, `role=`,\n  `aria-`; only `aria-hidden` on icons) (inferred from source).",
+    "m3ui-counterpart": "- `MNavigationDrawer`: `v-model` (open), `selected`, `sections` (`DrawerSection[]` with grouped, nestable, badge-able\n  items), `title`, `modal` (default true), `collapsed`, `collapsedLabels`, `width` (default 22.5rem = 360px), `side`\n  (`left` default | `right` | `top` | `bottom`), `swipeEnabled`, `expandSelected`, `accordion`; events\n  `update:modelValue`, `select`; slots `header`, `default`, `toggle` (source: pkg:dist/api.json and\n  pkg:src/components/MNavigationDrawer.vue:63-79).\n- Modal: Teleported, scrim, swipe toward its edge to close, counted scroll lock (source:\n  pkg:src/components/MNavigationDrawer.vue:212-222). Collapsed width is 72px.\n- The file has no Escape handler, no `role=\"dialog\"` and no `aria-modal` (searched `Escape`, `useEscapeStack`, `role=`,\n  `aria-`; only `aria-hidden` on icons) (inferred from source).",
     "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Content | any slotted content | `sections` data + `header` slot |\n| Variants | standard and modal elements | `modal` prop, `collapsed` rail-like mode, 4 sides |\n| Width | 360px | 360px default, `width` prop, collapsed 72px |\n| Close with Escape | modal: yes | none found (inferred) |\n| Roles | `role=\"dialog\"`, `aria-modal` | none found (inferred) |\n| Focus management | none | none |\n| Swipe to close | none | `swipeEnabled` |\n| Nested items | author builds | built in, `accordion`, `expandSelected` |\n| Status | labs | stable |",
     "practical-notes": "The admin sidebar (`/admin`) is a permanent drawer or rail: use `MNavigationDrawer` with `:modal=\"false\"`. On phones\n`modal` drawers need an Escape alternative: the page cannot rely on keyboard dismissal."
    },
@@ -2081,16 +2081,16 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MNavigationDrawer.vue:60-75",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MNavigationDrawer.vue#L60-L75"
+     "ref": "pkg:src/components/MNavigationDrawer.vue:63-79",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MNavigationDrawer.vue#L63-L79"
     },
     {
-     "ref": "pkg:src/components/MNavigationDrawer.vue:200-210",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MNavigationDrawer.vue#L200-L210"
+     "ref": "pkg:src/components/MNavigationDrawer.vue:212-222",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MNavigationDrawer.vue#L212-L222"
     },
     {
-     "ref": "pkg:src/components/MNavigationDrawer.vue:488-505",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MNavigationDrawer.vue#L488-L505"
+     "ref": "pkg:src/components/MNavigationDrawer.vue:500-517",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MNavigationDrawer.vue#L500-L517"
     }
    ],
    "verified": {
@@ -2255,7 +2255,7 @@
     "summary": "Both Material Web indicators share one base class with `value`, `max`, `indeterminate` and `four-color`, and render\n`role=\"progressbar\"`. Stable Material Web only has the classic flat indicators; the Expressive wavy forms and the\nshape-morphing loading indicator exist only in M3UI.",
     "material-web-spec": "- **Linear**: active indicator and track both 4px high, `corner-none`; indicator `primary`, track\n  `surface-container-highest` (source: material-web@875a8b6:tokens/versions/v0_192/_md-comp-linear-progress-indicator.scss).\n- **Circular**: 48px, 4px stroke, indicator `primary`, no track (source:\n  material-web@875a8b6:tokens/versions/v0_192/_md-comp-circular-progress-indicator.scss).\n- **Four-colour** indeterminate cycles `primary`, `primary-container`, `tertiary`, `tertiary-container`.\n- **API.** `value` (0 to `max`), `max` (default 1), `indeterminate`, `four-color`. Value is a fraction of `max`, not a\n  percentage (source: material-web@875a8b6:progress/internal/progress.ts:22-40).\n- Colours and size are set with `--md-linear-progress-*` and `--md-circular-progress-*` tokens.",
     "keyboard-and-aria": "Not focusable. The inner element has `role=\"progressbar\"`, `aria-valuemin=\"0\"`, `aria-valuemax=max`,\n`aria-valuenow=value` (omitted when indeterminate), and forwards `aria-label` / `aria-description` set on the host\n(source: material-web@875a8b6:progress/internal/progress.ts:44-55). Always give an `aria-label`\ndescribing what is loading; announcements of value changes depend on the screen reader.",
-    "m3ui-counterpart": "- `MProgressBar`: `value` (0–100; omit for indeterminate), `indeterminate`, `color` (`primary`, `secondary`,\n  `tertiary`, `error`, or a colour), `trackColor`, `variant` (`linear` default | `wavy`), `label`, `thickness`\n  (default 4) (source: pkg:src/components/MProgressBar.vue:8-30). The value is clamped to 0–100 and\n  eased on animation frames; the track starts a 4dp gap after the active bar.\n- `MCircleProgressBar`: `value`, `indeterminate`, `color`, `trackColor`, `variant` (`wavy` default | `circle`),\n  `label`, `size` (default 48 wavy, 40 circle), `thickness` (default 4); default slot centres content (otherwise a\n  percentage label) (source: pkg:src/components/MCircleProgressBar.vue:12-45).\n- Both carry `role=\"progressbar\"` with `aria-valuemin=\"0\"`, `aria-valuemax=\"100\"` and `aria-valuenow` (omitted when\n  indeterminate) (source: pkg:src/components/MProgressBar.vue:216-219 and\n  pkg:src/components/MCircleProgressBar.vue:266-268). `label` is rendered as visible `label-small` text above the bar\n  and is **not** wired as `aria-label` on the progressbar element (inferred from source).\n- `MLoadingIndicator` is the Expressive morphing-shape spinner with `role=\"status\"` and `aria-label` (default\n  locale \"loading\") (source: pkg:src/components/MLoadingIndicator.vue:192-193).",
+    "m3ui-counterpart": "- `MProgressBar`: `value` (0–100; omit for indeterminate), `indeterminate`, `color` (`primary`, `secondary`,\n  `tertiary`, `error`, or a colour), `trackColor`, `variant` (`linear` default | `wavy`), `label`, `thickness`\n  (default 4) (source: pkg:src/components/MProgressBar.vue:9-31). The value is clamped to 0–100 and\n  eased on animation frames; the track starts a 4dp gap after the active bar.\n- `MCircleProgressBar`: `value`, `indeterminate`, `color`, `trackColor`, `variant` (`wavy` default | `circle`),\n  `label`, `size` (default 48 wavy, 40 circle), `thickness` (default 4); default slot centres content (otherwise a\n  percentage label) (source: pkg:src/components/MCircleProgressBar.vue:12-45).\n- Both carry `role=\"progressbar\"` with `aria-valuemin=\"0\"`, `aria-valuemax=\"100\"` and `aria-valuenow` (omitted when\n  indeterminate) (source: pkg:src/components/MProgressBar.vue:372-375 and\n  pkg:src/components/MCircleProgressBar.vue:312-314). `label` is rendered as visible `label-small` text above the bar\n  and is **not** wired as `aria-label` on the progressbar element (inferred from source).\n- `MLoadingIndicator` is the Expressive morphing-shape spinner with `role=\"status\"` and `aria-label` (default\n  locale \"loading\") (source: pkg:src/components/MLoadingIndicator.vue:192-193).",
     "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Value range | `value` / `max` (fraction, default `max` 1) | 0–100, no `max` |\n| Indeterminate | `indeterminate` only | `indeterminate` or omit `value` |\n| Four-colour | `four-color` | none |\n| Wavy (Expressive) | not in stable | `variant=\"wavy\"` (default for the circle) |\n| Colour | CSS tokens only | `color` prop (4 roles or a colour), `trackColor` |\n| Linear track | flat, flush with the indicator | 4dp gap between bar and track |\n| Circular size | 48px | 48 (wavy) or 40 (circle), `size` prop |\n| Thickness | 4px token | `thickness` prop (default 4) |\n| Name for assistive tech | `aria-label` on the element | `label` shows text only; add `aria-label` via attrs (the root is a `div`, so check where it lands) |\n| Loading shape | none | `MLoadingIndicator` (`role=\"status\"`) |",
     "practical-notes": "For synchronisation and scan upload use `MProgressBar` with a real `value`; for \"waiting for Base\" use the indeterminate\nform. Pair either with a text status line (\"Wysyłanie…\") because the progressbar name is not set from `label`.\nPrefer `variant=\"linear\"` in dense tables and the wavy forms in empty states."
    },
@@ -2285,24 +2285,24 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MProgressBar.vue:8-30",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MProgressBar.vue#L8-L30"
+     "ref": "pkg:src/components/MProgressBar.vue:9-31",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MProgressBar.vue#L9-L31"
     },
     {
-     "ref": "pkg:src/components/MProgressBar.vue:206-250",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MProgressBar.vue#L206-L250"
+     "ref": "pkg:src/components/MProgressBar.vue:362-407",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MProgressBar.vue#L362-L407"
     },
     {
      "ref": "pkg:src/components/MCircleProgressBar.vue:12-45",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MCircleProgressBar.vue#L12-L45"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MCircleProgressBar.vue#L12-L45"
     },
     {
-     "ref": "pkg:src/components/MCircleProgressBar.vue:260-270",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MCircleProgressBar.vue#L260-L270"
+     "ref": "pkg:src/components/MCircleProgressBar.vue:306-316",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MCircleProgressBar.vue#L306-L316"
     },
     {
      "ref": "pkg:src/components/MLoadingIndicator.vue:185-195",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MLoadingIndicator.vue#L185-L195"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MLoadingIndicator.vue#L185-L195"
     }
    ],
    "verified": {
@@ -2349,7 +2349,7 @@
     "material-web-spec": "- Icon 20px, state layer 40px, selected `primary`, unselected `on-surface-variant`\n  (source: material-web@875a8b6:tokens/versions/v0_192/_md-comp-radio-button.scss); touch target 48×48px\n  (source: material-web@875a8b6:radio/internal/_radio.scss:63-95).\n- Host has `role=\"radio\"` through `ElementInternals` (source: material-web@875a8b6:radio/internal/radio.ts:93).\n- Forms: `name`, `value` (default `'on'`), `required` (any required radio makes the group required)\n  (source: material-web@875a8b6:radio/internal/radio.ts:76-84).",
     "keyboard-and-aria": "- **Single-selection controller**: radios with the same `name` share one tab stop (the checked one, else the first);\n  Arrow Up/Left and Down/Right move **and check** the previous/next sibling, wrapping, RTL-aware\n  (source: material-web@875a8b6:radio/internal/single-selection-controller.ts:147-215).\n- Put radios in `role=\"radiogroup\"` labelled with `aria-label`/`aria-labelledby`; radios are not labelled by\n  `<label>` and need `aria-label` (source: material-web@875a8b6:docs/components/radio.md:100-130).",
     "m3ui-counterpart": "- `MRadio`: `v-model` (shared value), `value`, `label`, `disabled`, `color` (source: pkg:dist/api.json).\n- `MRadioGroup`: `v-model`, `options`, `label`, `direction` (`row | column`), `disabled`, `color`\n  (source: pkg:dist/api.json).",
-    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Grouping | same `name` → one tab stop, arrow keys | the native `<input type=\"radio\">` has **no `name`** (pkg:src/components/MRadio.vue:83-89): each radio is its own group, so every radio is a Tab stop and arrow keys do not move the selection (inferred from source; native radio behaviour) |\n| Group role | author adds `role=\"radiogroup\"` | `MRadioGroup` renders a `<div>` and a `<span>` label, no `role=\"radiogroup\"` and no `aria-labelledby` (pkg:src/components/MRadioGroup.vue:33-50) |\n| Labelling | `aria-label` needed | wrapping `<label>` names each radio |\n| Forms | `name`, `value`, `required` | v-model only; values may be any type |\n| Touch target | 48px | 40px (`h-10 w-10`, pkg:src/components/MRadio.vue:75) plus the clickable label |\n| Focus | md-focus-ring | state layer at 8% on keyboard focus, no ring (pkg:src/components/MRadio.vue:69-73,93) |",
+    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Grouping | same `name` → one tab stop, arrow keys | the native `<input type=\"radio\">` has **no `name`** (pkg:src/components/MRadio.vue:88-94): each radio is its own group, so every radio is a Tab stop and arrow keys do not move the selection (inferred from source; native radio behaviour) |\n| Group role | author adds `role=\"radiogroup\"` | `MRadioGroup` renders a `<div>` and a `<span>` label, no `role=\"radiogroup\"` and no `aria-labelledby` (pkg:src/components/MRadioGroup.vue:33-50) |\n| Labelling | `aria-label` needed | wrapping `<label>` names each radio |\n| Forms | `name`, `value`, `required` | v-model only; values may be any type |\n| Touch target | 48px | 40px (`h-10 w-10`, pkg:src/components/MRadio.vue:80) plus the clickable label |\n| Focus | md-focus-ring | state layer at 8% on keyboard focus, no ring (pkg:src/components/MRadio.vue:74-78,93) |",
     "practical-notes": "For choices such as packaging type or carrier, wrap `MRadioGroup` in an element with `role=\"radiogroup\"` and\n`aria-labelledby` pointing at a visible heading. With more than 5 options or little space use `MSelect` or\n`MSegmentedButton`."
    },
    "sources": [
@@ -2378,12 +2378,12 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MRadio.vue:63-108",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MRadio.vue#L63-L108"
+     "ref": "pkg:src/components/MRadio.vue:67-120",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MRadio.vue#L67-L120"
     },
     {
      "ref": "pkg:src/components/MRadioGroup.vue:33-50",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MRadioGroup.vue#L33-L50"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MRadioGroup.vue#L33-L50"
     }
    ],
    "verified": {
@@ -2432,7 +2432,7 @@
     "summary": "`md-ripple` paints the two M3 interaction layers on a control: the **state layer** (a tint on hover and press) and the\n**ripple** (a growing circle from the press point). Material Web fuses both in one element; M3UI separates them into\n`v-ripple` and `v-state-layer`.",
     "material-web-spec": "- **Attachment** like the focus ring: child of a `position: relative` control, `for=\"id\"`, or `attach(control)`\n  (source: material-web@875a8b6:docs/components/ripple.md:14-50). `disabled` turns it off.\n- **Tokens** (source: material-web@875a8b6:tokens/_md-comp-ripple.scss:18-40): `--md-ripple-hover-color`\n  and `--md-ripple-pressed-color` (`on-surface`), `--md-ripple-hover-opacity` 0.08, `--md-ripple-pressed-opacity`\n  0.12 (stable v0_192 values, see `tokens.md`).\n- **Behaviour** (source: material-web@875a8b6:ripple/internal/ripple.ts:17-23 and\n  material-web@875a8b6:ripple/internal/ripple.ts:88): press grows over 450ms (`PRESS_GROW_MS`) from an initial scale\n  of 0.2, minimum visible press 225ms, ripple radius = hypotenuse of the box + 10px padding, soft edge for boxes\n  above 75px. On touch the ripple waits 150ms (`TOUCH_DELAY_MS`) so a scroll or swipe does not trigger it; a\n  `contextmenu` event and `pointercancel` end the press.\n- The ripple is bounded by the parent's border radius, has `pointer-events: none`, is `aria-hidden`, and is hidden when\n  `disabled` or in `forced-colors` mode (source: material-web@875a8b6:ripple/internal/_ripple.scss:33-45).",
     "keyboard-and-aria": "Decorative (`aria-hidden`). Keyboard activation (Enter on a button) is shown through the parent's pressed state,\nnot an animated ripple from a pointer position.",
-    "m3ui-counterpart": "- `v-ripple`: `v-ripple`, `v-ripple=\"false\"`, `v-ripple=\"'#e91e63'\"`, `v-ripple=\"{ disabled, color }\"`. On\n  `pointerdown` it creates a clipped layer (`border-radius: inherit`) with a circle of `2 × max(width, height)`\n  centred on the pointer, removed on `animationend`; colour defaults to `currentColor`; a static element is made\n  `position: relative` (source: pkg:src/directives/vRipple.ts:20-70).\n- `v-state-layer`: `v-state-layer`, `false`, a colour or `{ disabled, color, dragged }`; hover 8%, keyboard focus 10%,\n  press 10%, dragged 16% (source: pkg:src/directives/vStateLayer.ts:1-50).\n- Both are registered globally by `createM3UI()`; M3UI's own buttons, list rows and chips already apply them.",
+    "m3ui-counterpart": "- `v-ripple`: `v-ripple`, `v-ripple=\"false\"`, `v-ripple=\"'#e91e63'\"`, `v-ripple=\"{ disabled, color }\"`. On\n  `pointerdown` it creates a clipped layer (`border-radius: inherit`) with a circle of `2 × max(width, height)`\n  centred on the pointer, removed on `animationend`; colour defaults to `currentColor`; a static element is made\n  `position: relative` (source: pkg:src/directives/vRipple.ts:24-83).\n- `v-state-layer`: `v-state-layer`, `false`, a colour or `{ disabled, color, dragged }`; hover 8%, keyboard focus 10%,\n  press 10%, dragged 16% (source: pkg:src/directives/vStateLayer.ts:1-50).\n- Both are registered globally by `createM3UI()`; M3UI's own buttons, list rows and chips already apply them.",
     "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Elements | one `md-ripple` (state layer + ripple) | two directives: `v-ripple` and `v-state-layer` |\n| Hover / focus / pressed | 8% / 12% / 12% (v0_192) | 8% / 10% / 10%, dragged 16% |\n| Touch delay | 150ms hold before ripple | no delay (starts on `pointerdown`) |\n| Minimum duration | 225ms | one CSS animation, removed on end |\n| Keyboard | no ripple; state layer on focus | no ripple; state layer on focus-visible |\n| Attachment | child, `for`, `attach()` | attribute on the element |\n| Colour | token per state | `currentColor` or any colour |\n| Disabled | `disabled` | `v-ripple=\"false\"` / `{ disabled }` |",
     "practical-notes": "Keep the ripple on touch targets (rows, tiles) and avoid it on the scanner input. On a custom `div` add\n`v-ripple v-state-layer v-focus-ring` together to get the three states a native M3UI button has."
    },
@@ -2470,12 +2470,12 @@
      "url": null
     },
     {
-     "ref": "pkg:src/directives/vRipple.ts:1-70",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/directives/vRipple.ts#L1-L70"
+     "ref": "pkg:src/directives/vRipple.ts:1-83",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/directives/vRipple.ts#L1-L83"
     },
     {
      "ref": "pkg:src/directives/vStateLayer.ts:1-50",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/directives/vStateLayer.ts#L1-L50"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/directives/vStateLayer.ts#L1-L50"
     },
     {
      "ref": "material-web@875a8b6:ripple/internal/_ripple.scss",
@@ -2528,8 +2528,8 @@
     "summary": "Segmented buttons let the user pick one or several of two to five related options. Material Web has only the outlined\nform in labs; the M3 Expressive successor is the connected **button group** (`md-gb-button-group`, labs/gb).",
     "material-web-spec": "- Container height 40px, shape `corner-full` on the set, 1px `outline` between segments; selected container\n  `secondary-container` with `on-secondary-container` label and icon; unselected label `on-surface` (source:\n  material-web@875a8b6:tokens/versions/v0_192/_md-comp-outlined-segmented-button.scss).\n- `md-outlined-segmented-button`: `label`, `selected`, `disabled`, `no-checkmark`, `has-icon`, slot `icon`; a check mark\n  replaces the icon (or leads the label) when selected unless `no-checkmark`\n  (source: material-web@875a8b6:labs/segmentedbutton/internal/segmented-button.ts:30-34; material-web@875a8b6:labs/segmentedbutton/internal/segmented-button.ts:124-150).\n- `md-outlined-segmented-button-set`: `multiselect` (default single); event `segmented-button-set-selection`\n  (detail `button`, `selected`, `index`) (source:\n  material-web@875a8b6:labs/segmentedbuttonset/internal/segmented-button-set.ts:22-28).",
     "keyboard-and-aria": "The set is `role=\"group\"` (+ `aria-label`); each segment is a button with `aria-pressed` = `selected`\n(source: material-web@875a8b6:labs/segmentedbuttonset/internal/segmented-button-set.ts:104-107 and\nmaterial-web@875a8b6:labs/segmentedbutton/internal/segmented-button.ts:82). Each segment is its own Tab stop and\nSpace/Enter toggles; there are no arrow keys (no handler in the sources). Always label the group with `aria-label`.",
-    "m3ui-counterpart": "- `MSegmentedButton`: `v-model` (value or array), `options` (`{ value, label, icon?, disabled? }[]`), `multiSelect`,\n  `density` (`default` | `compact` | `comfortable`), `color` (`primary` default | `secondary` | `tertiary`) (source:\n  pkg:dist/api.json and pkg:src/components/MSegmentedButton.vue:3-12).\n- Root `inline-flex rounded-full border border-outline` with `role=\"group\"`; segments are `<button type=\"button\">` with\n  `aria-pressed`, `h-10 px-6` (default), `h-8 px-3` (compact), `h-10 px-4` (comfortable); selected background is\n  `primary-container` by default (source: pkg:src/components/MSegmentedButton.vue:52-90).\n- `MButtonGroup` is the Expressive version (`variant` `standard` | `connected`, `size` xs–xl, `selectionRequired`,\n  `multiSelect`); `MToggleButton` a single toggle.",
-    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Authoring | child elements + set | `options` array |\n| Selected colour | `secondary-container` | `primary-container` by default; `color` prop for secondary/tertiary |\n| Check mark | shown when selected (`no-checkmark` hides) | check icon (18) always shown when selected, replaces the option icon; no way to hide it (pkg:src/components/MSegmentedButton.vue:81-87) |\n| Height | 40px | 40dp default, 32dp compact |\n| Single select | `aria-pressed` buttons (no radio semantics) | same (`aria-pressed`) |\n| Group name | `aria-label` on set | author adds `aria-label` through attrs |\n| Keyboard | Tab per segment | Tab per segment |\n| Density | none | `density` |\n| Status | labs | stable |",
+    "m3ui-counterpart": "- `MSegmentedButton`: `v-model` (value or array), `options` (`{ value, label, icon?, disabled? }[]`), `multiSelect`,\n  `density` (`default` | `compact` | `comfortable`), `color` (`primary` default | `secondary` | `tertiary`) (source:\n  pkg:dist/api.json and pkg:src/components/MSegmentedButton.vue:3-12).\n- Root `inline-flex rounded-full border border-outline` with `role=\"group\"`; segments are `<button type=\"button\">` with\n  `aria-pressed`, `h-10 px-6` (default), `h-8 px-3` (compact), `h-10 px-4` (comfortable); selected background is\n  `primary-container` by default (source: pkg:src/components/MSegmentedButton.vue:53-91).\n- `MButtonGroup` is the Expressive version (`variant` `standard` | `connected`, `size` xs–xl, `selectionRequired`,\n  `multiSelect`); `MToggleButton` a single toggle.",
+    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Authoring | child elements + set | `options` array |\n| Selected colour | `secondary-container` | `primary-container` by default; `color` prop for secondary/tertiary |\n| Check mark | shown when selected (`no-checkmark` hides) | check icon (18) always shown when selected, replaces the option icon; no way to hide it (pkg:src/components/MSegmentedButton.vue:82-88) |\n| Height | 40px | 40dp default, 32dp compact |\n| Single select | `aria-pressed` buttons (no radio semantics) | same (`aria-pressed`) |\n| Group name | `aria-label` on set | author adds `aria-label` through attrs |\n| Keyboard | Tab per segment | Tab per segment |\n| Density | none | `density` |\n| Status | labs | stable |",
     "practical-notes": "Use `MSegmentedButton` for view filters (Wszystkie / Do zebrania / Do spakowania). Because the semantics are\n`aria-pressed`, label the group (\"Filtr zamówień\") and do not rely on arrow keys."
    },
    "sources": [
@@ -2558,8 +2558,8 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MSegmentedButton.vue:1-90",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSegmentedButton.vue#L1-L90"
+     "ref": "pkg:src/components/MSegmentedButton.vue:1-91",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSegmentedButton.vue#L1-L91"
     }
    ],
    "verified": {
@@ -2657,23 +2657,23 @@
     },
     {
      "ref": "pkg:src/components/MSelect.vue:28-70",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSelect.vue#L28-L70"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSelect.vue#L28-L70"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:143-170",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSelect.vue#L143-L170"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSelect.vue#L143-L170"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:245-270",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSelect.vue#L245-L270"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSelect.vue#L245-L270"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:318-340",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSelect.vue#L318-L340"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSelect.vue#L318-L340"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:362-392",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSelect.vue#L362-L392"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSelect.vue#L362-L392"
     }
    ],
    "verified": {
@@ -2721,8 +2721,8 @@
    "sections": {
     "summary": "A slider picks a value or a range from a continuous or stepped scale. Stable Material Web still ships the\npre-Expressive look; its labs `md-gb-slider` and the latest tokens follow M3 Expressive, which M3UI's `MSlider` also\nimplements (bar thumb, thick rounded track with a gap, sizes xs–xl).",
     "material-web-spec": "**Stable `md-slider`** (v0_192 tokens): active and inactive track 4px, round handle 20×20px, state layer 40px, value\nlabel container 28px (source: material-web@875a8b6:tokens/versions/v0_192/_md-comp-slider.scss). Attributes: `min`\n(0), `max` (100), `value`, `range` with `value-start`/`value-end`, `step` (1), `ticks`, `labeled`, `value-label`\n(`-start`, `-end`), `aria-label-start/-end`, `aria-valuetext-start/-end`, `name-start/-end`\n(source: material-web@875a8b6:docs/components/slider.md:161-219). Built on native `<input type=\"range\">`\n(source: material-web@875a8b6:slider/internal/slider.ts:468), so keyboard behaviour (arrows, Page Up/Down, Home/End)\nand form participation come from the platform.\n\n**Expressive** (tokens latest): handle 4×44px bar (`corner-full`), track heights per size:\n\n| Size | Track | Track outer corner | Handle height |\n|---|---|---|---|\n| xsmall | 16px | 8px | 44px |\n| small | 24px | 8px | 44px |\n| medium | 40px | 12px | 44px |\n| large | 56px | 16px | 68px |\n| xlarge | 96px | 28px | 108px |\n\n(source: material-web@875a8b6:tokens/versions/latest/sass/_md-comp-slider-*.scss). `md-gb-slider` adds `size`\n(`xs…xl`, default `xs`), `orientation` (`horizontal | vertical`), `range`, `centered`, `ticks`, `labeled`\n(source: material-web@875a8b6:labs/gb/components/slider/slider-element.ts:110-149;\nmaterial-web@875a8b6:labs/gb/components/slider/slider.ts:13-16).",
-    "m3ui-counterpart": "`MSlider`: `v-model` (number or `[number, number]` for range), `min`, `max`, `step`, `variant`\n(`standard | range | centered`), `orientation`, `size` (`xs…xl`, default `xs`), `stops`, `showValue`, `showTooltip`,\n`label`, `icon`, `thumbIcon`, `color`, `fillColor`, `thumbColor`, `disabled` (source: pkg:dist/api.json). It is a\ncustom `role=\"slider\"` element with `aria-valuenow/min/max` (range: `role=\"group\"` with two slider thumbs named by the\nlocale `sliderRangeStart`/`sliderRangeEnd`) (source: pkg:src/components/MSlider.vue:566-573,739-746).",
-    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Implementation | native range input(s) | custom element with ARIA slider role |\n| Keyboard | native: arrows, Page Up/Down, Home/End | Arrows ±`step`, Home/End (pkg:src/components/MSlider.vue:320-342); no Page Up/Down (inferred from source) |\n| Size tokens | latest: track 16/24/40/56/96, handle 44/44/44/68/108 | track 16/28/54/72/96, thumb 44/40/62/78/98 (pkg:src/components/MSlider.vue:183-188): only xs and xl tracks match MW latest |\n| Range naming | `aria-label-start/-end`, `aria-valuetext-*` | locale strings for the two thumbs; no value-text props (api.json) |\n| Value label | `labeled` + `value-label` | `showTooltip` (while dragging), `showValue` (beside the label) |\n| Forms | `name` / `name-start` / `name-end` | v-model only |\n| Centered variant | gb `centered` | `variant=\"centered\"` |\n| Icons | — | `icon` (inset, hides as the fill reaches it), `thumbIcon` |\n\nThe size-table mismatch is recorded as a source disagreement: Material Web latest tokens (design system 34.0.21) and\nM3UI's per-size table give different track and thumb dimensions for sm, md and lg.",
+    "m3ui-counterpart": "`MSlider`: `v-model` (number or `[number, number]` for range), `min`, `max`, `step`, `variant`\n(`standard | range | centered`), `orientation`, `size` (`xs…xl`, default `xs`), `stops`, `showValue`, `showTooltip`,\n`label`, `icon`, `thumbIcon`, `color`, `fillColor`, `thumbColor`, `disabled` (source: pkg:dist/api.json). It is a\ncustom `role=\"slider\"` element with `aria-valuenow/min/max` (range: `role=\"group\"` with two slider thumbs named by the\nlocale `sliderRangeStart`/`sliderRangeEnd`) (source: pkg:src/components/MSlider.vue:576-583,739-746).",
+    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Implementation | native range input(s) | custom element with ARIA slider role |\n| Keyboard | native: arrows, Page Up/Down, Home/End | Arrows ±`step`, Home/End (pkg:src/components/MSlider.vue:323-345); no Page Up/Down (inferred from source) |\n| Size tokens | latest: track 16/24/40/56/96, handle 44/44/44/68/108 | track 16/28/54/72/96, thumb 44/40/62/78/98 (pkg:src/components/MSlider.vue:184-189): only xs and xl tracks match MW latest |\n| Range naming | `aria-label-start/-end`, `aria-valuetext-*` | locale strings for the two thumbs; no value-text props (api.json) |\n| Value label | `labeled` + `value-label` | `showTooltip` (while dragging), `showValue` (beside the label) |\n| Forms | `name` / `name-start` / `name-end` | v-model only |\n| Centered variant | gb `centered` | `variant=\"centered\"` |\n| Icons | — | `icon` (inset, hides as the fill reaches it), `thumbIcon` |\n\nThe size-table mismatch is recorded as a source disagreement: Material Web latest tokens (design system 34.0.21) and\nM3UI's per-size table give different track and thumb dimensions for sm, md and lg.",
     "practical-notes": "Sliders are rare in a warehouse flow; quantities should be typed or stepped (`MNumberField`), not dragged."
    },
    "sources": [
@@ -2779,20 +2779,20 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MSlider.vue:183-188",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSlider.vue#L183-L188"
+     "ref": "pkg:src/components/MSlider.vue:184-189",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSlider.vue#L184-L189"
     },
     {
-     "ref": "pkg:src/components/MSlider.vue:320-342",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSlider.vue#L320-L342"
+     "ref": "pkg:src/components/MSlider.vue:323-345",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSlider.vue#L323-L345"
     },
     {
-     "ref": "pkg:src/components/MSlider.vue:566-573",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSlider.vue#L566-L573"
+     "ref": "pkg:src/components/MSlider.vue:576-583",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSlider.vue#L576-L583"
     },
     {
-     "ref": "pkg:src/components/MSlider.vue:739-748",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSlider.vue#L739-L748"
+     "ref": "pkg:src/components/MSlider.vue:749-758",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSlider.vue#L749-L758"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-slider-*.scss",
@@ -2800,7 +2800,7 @@
     },
     {
      "ref": "pkg:src/components/MSlider.vue",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSlider.vue"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSlider.vue"
     }
    ],
    "verified": {
@@ -2880,11 +2880,11 @@
     },
     {
      "ref": "pkg:src/composables/useToast.ts:9-95",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/composables/useToast.ts#L9-L95"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useToast.ts#L9-L95"
     },
     {
      "ref": "pkg:src/components/MSnackbar.vue:41-160",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSnackbar.vue#L41-L160"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSnackbar.vue#L41-L160"
     }
    ],
    "verified": {
@@ -2979,7 +2979,7 @@
     "summary": "A split button pairs a primary action with a menu of alternatives. The labs gb element only lays out and styles two\nbuttons you provide; the menu is a native popover.",
     "material-web-spec": "- `color`: `filled` (default) | `elevated` | `tonal` | `outlined`; `size`: `xs` | `sm` (default) | `md` | `lg` | `xl`;\n  `selected` is set automatically while the trailing button's popover is open (the arrow rotates) (source:\n  material-web@875a8b6:labs/gb/components/splitbutton/split-button-element.ts:77-79 and :124-130).\n- Slots: `leading` (a `<button>` for the main action), `trailing` (a `<button>` for the menu, with `popovertarget`),\n  default (the popover menu, for example `md-gb-menu`). CSS parts `split-btn`, `leading-btn`, `trailing-btn`.\n- Geometry: 2px between the buttons (`--between-space`), outer corners fully round (container height / 2), inner corner\n  size per button size (`corner-xs`, `-sm`, `-md`); leading and trailing paddings per size\n  (for example 12/10px, 13/13px, 16/12px) (source: material-web@875a8b6:labs/gb/components/splitbutton/_split-button-tokens.scss).",
     "keyboard-and-aria": "Both buttons are native and so are Tab stops; the popover API handles open, Escape (light dismiss) and focus return.\nGive the leading button a text label and the trailing one `aria-label=\"More options\"`; the element does not add either\n(source: material-web@875a8b6:labs/gb/components/splitbutton/split-button-element.ts:22-40).",
-    "m3ui-counterpart": "- `MSplitButton`: `label`, `icon`, `variant` (`elevated` | `filled` | `outlined` | `tonal` default), `color`, `size` (xs–xl,\n  `sm` default), `disabled`, `items` (`SplitButtonItem[]`), `rippleColor`; event `click` (main action); slot `menu`\n  (source: pkg:dist/api.json).\n- The toggle button has `aria-label` from the locale (\"menu\"), `aria-haspopup=\"menu\"` and `aria-expanded`\n  (source: pkg:src/components/MSplitButton.vue:208). Shapes use asymmetric radii (outer `r`, inner `ri`) per size.",
+    "m3ui-counterpart": "- `MSplitButton`: `label`, `icon`, `variant` (`elevated` | `filled` | `outlined` | `tonal` default), `color`, `size` (xs–xl,\n  `sm` default), `disabled`, `items` (`SplitButtonItem[]`), `rippleColor`; event `click` (main action); slot `menu`\n  (source: pkg:dist/api.json).\n- The toggle button has `aria-label` from the locale (\"menu\"), `aria-haspopup=\"menu\"` and `aria-expanded`\n  (source: pkg:src/components/MSplitButton.vue:209). Shapes use asymmetric radii (outer `r`, inner `ri`) per size.",
     "differences": "| Topic | Material Web (labs gb) | M3UI |\n|---|---|---|\n| Authoring | two slotted native buttons + popover | `label` / `icon` + `items` (or `menu` slot) |\n| Default colour | `filled` | `tonal` |\n| Menu | native popover (`popovertarget`) | M3UI menu opened by the toggle |\n| Toggle ARIA | author supplies | `aria-label`, `aria-haspopup=\"menu\"`, `aria-expanded` built in |\n| Selected arrow | automatic from popover `toggle` | follows `open` |\n| Status | labs | stable |",
     "practical-notes": "`MSplitButton` fits \"Spakuj\" + alternatives (\"Spakuj i drukuj\"). Pass the main action as `@click` and the others in\n`items`; the toggle already announces a menu to screen readers."
    },
@@ -3009,12 +3009,12 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MSplitButton.vue:15-30",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSplitButton.vue#L15-L30"
+     "ref": "pkg:src/components/MSplitButton.vue:16-31",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSplitButton.vue#L16-L31"
     },
     {
-     "ref": "pkg:src/components/MSplitButton.vue:195-230",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSplitButton.vue#L195-L230"
+     "ref": "pkg:src/components/MSplitButton.vue:196-231",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSplitButton.vue#L196-L231"
     }
    ],
    "verified": {
@@ -3058,9 +3058,9 @@
     "summary": "A switch turns one setting on or off immediately. Material Web renders `<input type=\"checkbox\" role=\"switch\">`;\nM3UI renders `<input type=\"checkbox\">` without the switch role.",
     "material-web-spec": "- Track 52×32px, `corner-full`, outline 2px `outline` when unselected; unselected track\n  `surface-container-highest`, selected track `primary`\n  (source: material-web@875a8b6:tokens/versions/v0_192/_md-comp-switch.scss).\n- Handle: 16px unselected, 24px selected or with an icon, 28px pressed; state layer 40px\n  (source: material-web@875a8b6:tokens/versions/v0_192/_md-comp-switch.scss).\n- Touch target: vertical margin `max(0, (48px − 32px) / 2)` (source: material-web@875a8b6:switch/internal/_switch.scss:49).\n- `icons` shows both icons, `show-only-selected-icon` only the check (source: material-web@875a8b6:switch/internal/switch.ts:61-73).\n- Forms: `selected`, `name`, `value` (default `'on'`), `required`\n  (source: material-web@875a8b6:switch/internal/switch.ts:61-87).",
     "keyboard-and-aria": "Space toggles; the input has `role=\"switch\"` (source: material-web@875a8b6:switch/internal/switch.ts:128-134), so\nscreen readers say \"switch, on/off\". Switches are not labelled by `<label>` and need `aria-label`\n(source: material-web@875a8b6:docs/components/switch.md:111-129).",
-    "m3ui-counterpart": "`MSwitch`: `v-model`, `disabled`, `label`, `color` (`primary | secondary | tertiary | error`), `icon` (check in the\nhandle while on, default `true`) (source: pkg:dist/api.json). Track `h-8 w-[52px]` with a 2px border\n(source: pkg:src/components/MSwitch.vue:131).",
-    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Role | `role=\"switch\"` | plain checkbox (no `role`, pkg:src/components/MSwitch.vue:134-140): announced as \"checkbox, checked\" (inferred from source) |\n| Icons | `icons` (both), `show-only-selected-icon` | `icon` boolean: check only; no \"off\" icon |\n| Default icon | none | check icon shown by default (`icon` default `true`) |\n| Forms | `name`, `value`, `required` | v-model only |\n| Labelling | `aria-label` needed | wrapping `<label>` with `label` text |\n| Focus | md-focus-ring | `peer-focus-visible:ring-2 ring-secondary` on a 40px circle around the handle (pkg:src/components/MSwitch.vue:151) |",
-    "practical-notes": "Settings such as \"Dźwięk po skanie\" fit a switch. The internal input cannot be given `role=\"switch\"` from outside\n(attributes on `MSwitch` land on the root `<label>`, inferred from source: pkg:src/components/MSwitch.vue:121); keep\nthe label self-explanatory so the checkbox announcement is still clear."
+    "m3ui-counterpart": "`MSwitch`: `v-model`, `disabled`, `label`, `color` (`primary | secondary | tertiary | error`), `icon` (check in the\nhandle while on, default `true`) (source: pkg:dist/api.json). Track `h-8 w-[52px]` with a 2px border\n(source: pkg:src/components/MSwitch.vue:202).",
+    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Role | `role=\"switch\"` | plain checkbox (no `role`, pkg:src/components/MSwitch.vue:205-210): announced as \"checkbox, checked\" (inferred from source) |\n| Icons | `icons` (both), `show-only-selected-icon` | `icon` boolean: check only; no \"off\" icon |\n| Default icon | none | check icon shown by default (`icon` default `true`) |\n| Forms | `name`, `value`, `required` | v-model only |\n| Labelling | `aria-label` needed | wrapping `<label>` with `label` text |\n| Focus | md-focus-ring | `peer-focus-visible:ring-2 ring-secondary` on a 40px circle around the handle (pkg:src/components/MSwitch.vue:220) |",
+    "practical-notes": "Settings such as \"Dźwięk po skanie\" fit a switch. The internal input cannot be given `role=\"switch\"` from outside\n(attributes on `MSwitch` land on the root `<label>`, inferred from source: pkg:src/components/MSwitch.vue:126); keep\nthe label self-explanatory so the checkbox announcement is still clear."
    },
    "sources": [
     {
@@ -3084,8 +3084,8 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MSwitch.vue:121-155",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSwitch.vue#L121-L155"
+     "ref": "pkg:src/components/MSwitch.vue:126-224",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSwitch.vue#L126-L224"
     }
    ],
    "verified": {
@@ -3138,7 +3138,7 @@
     "summary": "`md-tabs` is a `tablist` of `md-primary-tab` or `md-secondary-tab` elements. It owns selection, the moving indicator,\nscrolling of an overflowing bar and keyboard navigation. Tab panels are plain elements you wire with `aria-controls`.\nM3UI's `MTabs` renders the same two looks from a `tabs` array but as plain buttons.\n\nLabs gb has `md-gb-tabs` and `md-gb-tab` on the latest tokens (source: material-web@875a8b6:labs/gb/components/all.ts); the stable elements are described below.",
     "material-web-spec": "- **Primary tab**: container height 48px, 64px when icon and label are stacked (`with-icon-and-label-text-container-height`);\n  active indicator 3px tall with `3px 3px 0 0` radius in `primary`; active label and icon `primary`, inactive\n  `on-surface-variant`; container `surface`, elevation `level0`\n  (source: material-web@875a8b6:tokens/versions/v0_192/_md-comp-primary-navigation-tab.scss). `inline-icon` puts the icon\n  next to the label.\n- **Secondary tab**: height 48px, indicator 2px `primary` across the tab, active label `on-surface`, inactive\n  `on-surface-variant` (source: material-web@875a8b6:tokens/versions/v0_192/_md-comp-secondary-navigation-tab.scss).\n- **Tab padding** `0 16px`, title-small label type, ripple hover 8% and pressed 12% (v0_192) (source:\n  material-web@875a8b6:tabs/internal/_tab.scss:15-40). A bar that overflows scrolls horizontally with smooth\n  scrolling and a hidden scrollbar; the active tab is scrolled into view.\n- **API.** `md-tabs`: `active-tab-index`, `activeTab`, `tabs`, `auto-activate`, `scrollToTab(tab)`, event `change`\n  (bubbles). Tab: `active`, `selected`, `inline-icon` (primary), `has-icon`, `icon-only` (SSR hints), slot `icon`.",
     "keyboard-and-aria": "- `md-tabs` has `role=\"tablist\"`, each tab `role=\"tab\"` (`aria-selected` set from `active`, tab.ts:117) (source:\n  material-web@875a8b6:tabs/internal/tabs.ts:120 and material-web@875a8b6:tabs/internal/tab.ts:84).\n- **ArrowLeft / ArrowRight** move focus (swapped in RTL) and **wrap**; **Home / End** go to the first and last tab. By\n  default focus moves without selecting; **Enter / Space** select. With `auto-activate` selecting follows focus\n  (source: material-web@875a8b6:tabs/internal/tabs.ts:229-290).\n- Only the active tab is in the tab order (roving tabindex); when focus leaves the bar it returns to the selected tab\n  (source: material-web@875a8b6:tabs/internal/tabs.ts:289).\n- Author duties: `aria-label` on `md-tabs` and on icon-only tabs; each tab references a `role=\"tabpanel\"` with\n  `aria-controls`, and the panel is labelled with `aria-labelledby` pointing at the tab; inactive panels `hidden`\n  (source: material-web@875a8b6:docs/components/tabs.md).",
-    "m3ui-counterpart": "- `MTabs`: `v-model`, `tabs` (`{ value, label, icon?, disabled? }[]`), `variant` (`primary` | `secondary`, default\n  `primary`), `scrollable`, `iconPosition` (`top` | `leading`) (source: pkg:dist/api.json). Default icon position is\n  `top` for primary and `leading` for secondary (source: pkg:src/components/MTabs.vue:38).\n- Template: a row of `<button type=\"button\">` elements, 48dp (64dp with a stacked icon), `title-small` text, `px-4`\n  (leading icon) or `px-6` (stacked), indicator `h-[3px] bg-primary` that follows the active tab on two independent\n  springs (offset and width); the primary indicator has rounded top corners, the secondary does not\n  (source: pkg:src/components/MTabs.vue:250-319).\n- Scrollable bars re-centre the active tab and stop doing so once the user scrolls the row by hand\n  (source: pkg:src/components/MTabs.vue:160-170).\n- The template has **no** `role=\"tablist\"`, `role=\"tab\"`, `aria-selected` or `aria-controls`, and no arrow-key handler\n  (the only key handling marks the row as manually scrolled) (inferred from source).",
+    "m3ui-counterpart": "- `MTabs`: `v-model`, `tabs` (`{ value, label, icon?, disabled? }[]`), `variant` (`primary` | `secondary`, default\n  `primary`), `scrollable`, `iconPosition` (`top` | `leading`) (source: pkg:dist/api.json). Default icon position is\n  `top` for primary and `leading` for secondary (source: pkg:src/components/MTabs.vue:39).\n- Template: a row of `<button type=\"button\">` elements, 48dp (64dp with a stacked icon), `title-small` text, `px-4`\n  (leading icon) or `px-6` (stacked), indicator `h-[3px] bg-primary` that follows the active tab on two independent\n  springs (offset and width); the primary indicator has rounded top corners, the secondary does not\n  (source: pkg:src/components/MTabs.vue:253-322).\n- Scrollable bars re-centre the active tab and stop doing so once the user scrolls the row by hand\n  (source: pkg:src/components/MTabs.vue:163-173).\n- The template has **no** `role=\"tablist\"`, `role=\"tab\"`, `aria-selected` or `aria-controls`, and no arrow-key handler\n  (the only key handling marks the row as manually scrolled) (inferred from source).",
     "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Roles | `tablist` / `tab`, `aria-selected` | none: buttons in a `div` |\n| Tab stops | one (roving) | every enabled tab is a Tab stop |\n| Arrow keys, Home/End | yes, wrap | none |\n| `auto-activate` | optional | not applicable: Enter/Space/click activate (buttons) |\n| Panels | author wires `aria-controls` / `tabpanel` | not provided; you render the content for `v-model` |\n| Secondary indicator | 2px | 3px (`h-[3px]`) |\n| Tab padding | 16px each side | 16px (leading icon) or 24px (stacked) |\n| Icon slot | `slot=\"icon\"` (any element) | `icon` = Material Symbol name |\n| Indicator motion | CSS animation | springs (offset and width) |\n| Scrolling | smooth, hidden scrollbar | `scrollable`, re-centres active tab |\n| Disabled | `disabled` on tab | `tab.disabled`, label at 38% opacity |\n| Focus ring | md-focus-ring | `focus-visible:outline-none` on buttons; no ring class in the template (inferred) |",
     "practical-notes": "Use `MTabs` for station views (Zbieranie, Pakowanie). Because it does not expose tab roles, wrap the panel region with\nyour own `role=\"tabpanel\"` and `aria-label` if screen readers matter, and do not rely on arrow keys on desktop. On\ntouch, `scrollable` keeps labels at full width instead of truncating them."
    },
@@ -3184,16 +3184,16 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MTabs.vue:11-40",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MTabs.vue#L11-L40"
+     "ref": "pkg:src/components/MTabs.vue:12-41",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTabs.vue#L12-L41"
     },
     {
-     "ref": "pkg:src/components/MTabs.vue:160-170",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MTabs.vue#L160-L170"
+     "ref": "pkg:src/components/MTabs.vue:163-173",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTabs.vue#L163-L173"
     },
     {
-     "ref": "pkg:src/components/MTabs.vue:250-319",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MTabs.vue#L250-L319"
+     "ref": "pkg:src/components/MTabs.vue:253-322",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTabs.vue#L253-L322"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
@@ -3305,11 +3305,11 @@
     },
     {
      "ref": "pkg:src/components/MTextField.vue:107-139",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MTextField.vue#L107-L139"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTextField.vue#L107-L139"
     },
     {
      "ref": "pkg:src/components/MTextField.vue:165-235",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MTextField.vue#L165-L235"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTextField.vue#L165-L235"
     },
     {
      "ref": "material-web@875a8b6:textfield/internal/text-field.ts",
@@ -3354,13 +3354,13 @@
     "zaokrąglenie"
    ],
    "sections": {
-    "summary": "Material Web names its design tokens `md.sys.<group>.<name>` (CSS: `--md-sys-<group>-<name>`). M3UI exposes the same\nroles as Tailwind v4 theme variables (`--color-*`, `--text-*`, `--radius-*`, `--shadow-*`, `--ease-*`, `--duration-*`)\nand therefore as utilities (`bg-primary`, `text-title-medium`, `rounded-xl`, `shadow-elevation-2`, `ease-emphasized`)\n(source: pkg:src/styles/theme.css:10-224; pkg:dist/api.json). This page lists the mapping and every difference.\n`tokens.json` (generated by `gen-tokens.ts` in this folder) holds all values side by side.\n\nTwo Material Web token sets matter (see `overview.md`):\n\n- **latest** (`tokens/versions/latest/sass`, Expressive, design system 34.0.21): used by `labs/gb` and by this page.\n- **v0_192** (pre-Expressive): what the stable `md-*` components compile with. Where v0_192 differs it is noted.",
-    "color": "Rule of thumb: `md.sys.color.<role>` = M3UI `--color-<role>` = utilities `bg-<role>`, `text-<role>`,\n`border-<role>` (and any other Tailwind color utility). Role names are identical for all 48 roles M3UI has.\n\n| Role group | MW roles | M3UI | Status (light / dark, standard contrast) |\n|---|---|---|---|\n| Accent | primary, on-primary, primary-container, secondary…, tertiary…, error… | same names | equal except `on-*-container` in light (below) |\n| Fixed accents | primary-fixed, primary-fixed-dim, on-primary-fixed, on-primary-fixed-variant (and secondary/tertiary) | same names | equal |\n| Surfaces | surface, surface-dim, surface-bright, surface-container-lowest … -highest, surface-variant, background | same names | containers and dim equal; `surface`, `surface-bright`, `background` differ in light |\n| Content on surfaces | on-surface, on-surface-variant, on-background | same names | `on-surface`, `on-background` differ by one hex step |\n| Outline | outline, outline-variant | same names | equal |\n| Inverse | inverse-surface, inverse-on-surface, inverse-primary | same names | inverse-surface / inverse-on-surface differ by one hex step |\n| Misc | shadow, scrim | same names | equal |\n| `surface-tint` | `md.sys.color.surface-tint` (= primary) | **none** | missing in M3UI (`api.json theme.colors` has no `surface-tint`); M3UI elevation is shadow + container color only |\n| — | — | `success`, `on-success`, `success-container`, `on-success-container` | **M3UI only** (library extension, not an M3 role) |\n\nExact differences in the **default (purple baseline) scheme**:\n\n| Role | MW latest light | M3UI light | MW latest dark | M3UI dark | Note |\n|---|---|---|---|---|---|\n| on-primary-container | `#4f378b` (primary30) | `#21005d` | `#eaddff` | `#eaddff` | Expressive moved light `on-*-container` from tone 10 to tone 30; M3UI keeps tone 10, like MW v0_192 (`primary10`) |\n| on-secondary-container | `#4a4458` (secondary30) | `#1d192b` | equal | equal | same reason |\n| on-tertiary-container | `#633b48` (tertiary30) | `#31111d` | equal | equal | same reason |\n| on-error-container | `#8c1d18` (error30) | `#410e0b` | equal | equal | same reason |\n| surface, surface-bright, background | `#fef7ff` (neutral98) | `#fffbfe` | equal | equal | M3UI uses the older baseline neutral 98 |\n| on-surface, on-background | `#1d1b20` (neutral10) | `#1c1b1f` | `#e6e0e9` | `#e6e1e5` | older baseline hex |\n| inverse-surface | `#322f35` | `#313033` | `#e6e0e9` | `#e6e1e5` | older baseline hex |\n| inverse-on-surface | `#f5eff7` | `#f4eff4` | `#322f35` | `#313033` | older baseline hex |\n\nThe hex differences are visually negligible; the `on-*-container` tone is not (darker text on containers in M3UI).\nWhen a design is checked against current M3 Expressive values, use MW latest; when it must match M3UI, use M3UI.\nDark scheme: M3UI applies it with the `.dark` class (source: pkg:src/styles/theme.css:229-279); MW with separate\n`__dark` token files.\n\n**Contrast schemes.** MW latest ships static medium and high contrast schemes built from fixed palette tones\n(`_md-sys-color__medium-contrast.scss`, `__high-contrast.scss`, `__dark__*`). M3UI ships generated contrast palettes\nselected with `data-contrast=\"medium\" | \"high\"` on `<html>` (source: pkg:src/styles/palettes-contrast.css:1-10).\nThey differ for most roles (for example light medium-contrast `primary`: MW `#4f378b`, M3UI `#3e2578`); `tokens.json`\nlists every value per scheme. Neither is \"the\" spec value: M3 contrast levels are computed per scheme.\n\n**Palettes.** MW stable does not support `--md-ref-palette-*` custom properties\n(source: material-web@875a8b6:docs/theming/README.md:70); M3UI has 40 named palettes (`api.json theme.palettes`)\nand dynamic color (`generateScheme`, `seedFromImage`). There is no MW equivalent of M3UI palettes.",
-    "typescale": "| MW token | M3UI class | Size / line height | MW weight | MW tracking | M3UI sets |\n|---|---|---|---|---|---|\n| display-large | `text-display-large` | 3.5625rem / 4rem | 400 | -0.015625rem | size + line height only |\n| display-medium / -small | `text-display-medium` / `-small` | 2.8125 / 3.25, 2.25 / 2.75 rem | 400 | 0 | size + line height |\n| headline-large / -medium / -small | `text-headline-*` | 2 / 2.5, 1.75 / 2.25, 1.5 / 2 rem | 400 | 0 | size + line height |\n| title-large | `text-title-large` | 1.375 / 1.75 rem | 400 | 0 | size + line height |\n| title-medium | `text-title-medium` | 1 / 1.5 rem | **500** | 0.009375rem | size + line height |\n| title-small | `text-title-small` | 0.875 / 1.25 rem | **500** | 0.00625rem | size + line height |\n| body-large / -medium / -small | `text-body-*` | 1 / 1.5, 0.875 / 1.25, 0.75 / 1 rem | 400 | 0.03125, 0.015625, 0.025 rem | size + line height |\n| label-large / -medium / -small | `text-label-*` | 0.875 / 1.25, 0.75 / 1, 0.6875 / 1 rem | **500** | 0.00625, 0.03125, 0.03125 rem | size + line height |\n| emphasized.* (15 roles) | `text-<role>-emphasized` | same sizes | 500 (display, headline, title-large, body), 700 (title-medium/small, label) | as baseline | size, line height, **weight and letter-spacing** |\n\nDifferences:\n\n1. **Baseline M3UI `text-*` classes set only font size and line height** (source: pkg:src/styles/theme.css:127-161).\n   M3 weight (500 for title-medium/small and label-*) and tracking are not applied by the class: components add\n   `font-medium` themselves (e.g. `MButton`'s base class, pkg:src/components/MButton.vue:100). In your own markup write\n   `text-label-large font-medium` when you need the M3 label style. The body tracking (0.03125rem for body-large) is\n   never applied.\n2. Emphasized set: sizes, line heights and weights equal MW; tracking differs for `display-large-emphasized`\n   (MW -0.015625rem, M3UI 0) and `body-large-emphasized` (MW 0.03125rem, M3UI 0.00937rem); title-medium and\n   body-medium emphasized tracking are rounded (< 0.0001rem) (source: pkg:src/styles/theme.css:163-223).\n3. Font: MW `md.ref.typeface.brand` = `plain` = Roboto, weights 400/500/700\n   (source: material-web@875a8b6:tokens/versions/latest/sass/_md-ref-typeface.scss). M3UI: `--font-sans` =\n   `'Roboto', system-ui, …` (source: pkg:src/styles/theme.css:11); there is no separate brand/plain family.\n4. MW labs gb Tailwind theme names its utilities `typescale-<role>-<sm|md|lg>` (e.g. `typescale-label-lg`); M3UI uses\n   `text-<role>-<small|medium|large>`. Do not mix them.",
-    "shape": "| MW token | Value | M3UI | Status |\n|---|---|---|---|\n| corner-none | 0 | `rounded-none` (Tailwind default) | equal |\n| corner-extra-small | 4px | `rounded-xs` (`--radius-xs`) | equal |\n| corner-extra-small-top | 4px 4px 0 0 | `rounded-t-xs` | composed (used by `MTextField` filled) |\n| corner-small | 8px | `rounded-sm` | equal |\n| corner-medium | 12px | `rounded-md` | equal |\n| corner-large | 16px | `rounded-lg` | equal |\n| corner-large-top / -start / -end | 16px on two corners | `rounded-t-lg`, `rounded-s-lg`, `rounded-e-lg` | composed from Tailwind side utilities |\n| corner-large-increased | 20px | `rounded-lg-increased` | equal (Expressive) |\n| corner-extra-large | 28px | `rounded-xl` (`--radius-xl`) | equal |\n| corner-extra-large-top | 28px 28px 0 0 | `rounded-t-xl` | composed |\n| corner-extra-large-increased | 32px | `rounded-xl-increased` | equal (Expressive) |\n| corner-extra-extra-large | 48px | `rounded-xxl` | equal (Expressive) |\n| corner-full | 9999px (gb CSS: `50cqmin`) | `rounded-full` (Tailwind default) | equivalent |\n\nPitfalls:\n\n- **Tailwind names are not portable.** MW labs gb `tailwind.scss` maps `--radius-xl` to `lg-increased` (20px),\n  `--radius-2xl` to `xl` (28px), `--radius-3xl` to `xl-increased`, `--radius-4xl` to `xxl`\n  (source: material-web@875a8b6:labs/gb/styles/tailwind.scss:210-217). In M3UI `rounded-xl` is 28px and `rounded-2xl`\n  / `rounded-3xl` keep Tailwind's own 16px / 24px (comment at pkg:src/styles/theme.css:85-89). A class copied from MW\n  Tailwind markup renders a different radius in M3UI.\n- M3UI has no shape tokens for the shape-morph library (M3 Expressive \"shapes\" such as cookie or sunny live in\n  `MShape` / `shapeNames`, not in the radius scale).",
-    "elevation": "| MW token | dp | M3UI | Note |\n|---|---|---|---|\n| level0 | 0 | none (`shadow-none`) | no M3UI token |\n| level1 | 1 | `shadow-elevation-1` | same two-layer shadow as MW gb `--md-sys-elevation-shadow-1` |\n| level2 | 3 | `shadow-elevation-2` | same |\n| level3 | 6 | `shadow-elevation-3` | same |\n| level4 | 8 | `shadow-elevation-4` | same |\n| level5 | 12 | `shadow-elevation-5` | same |\n\nShadow geometry (offsets, blur, spread, 30% + 15% alpha) is identical to MW labs gb `md-elevation-tokens.scss`; MW\nderives the colour from `md.sys.color.shadow`, M3UI hard-codes black (`rgb(0 0 0 / …)`,\nsource: pkg:src/styles/theme.css:121-125). Stable `<md-elevation>` computes the same shadows from a numeric\n`--md-elevation-level`. MW has `surface-tint-color` (tonal elevation) tokens; M3UI has none and expresses depth with\n`surface-container-*` roles.",
-    "motion": "| MW token | Value | M3UI |\n|---|---|---|\n| duration-short1 … short4 | 50, 100, 150, 200 ms | `--duration-short-1` … `-4` (use `duration-(--duration-short-2)`) |\n| duration-medium1 … medium4 | 250 … 400 ms | `--duration-medium-1` … `-4` |\n| duration-long1 … long4 | 450 … 600 ms | `--duration-long-1` … `-4` |\n| duration-extra-long1 … 4 | 700 … 1000 ms | `--duration-extra-long-1` … `-4` |\n| easing-standard | cubic-bezier(0.2, 0, 0, 1) | `ease-standard` |\n| easing-emphasized | alias of easing-standard | `ease-emphasized` (same curve) |\n| easing-standard-accelerate / -decelerate | (0.3,0,1,1) / (0,0,0,1) | `ease-standard-accelerate` / `-decelerate` |\n| easing-emphasized-accelerate / -decelerate | (0.3,0,0.8,0.15) / (0.05,0.7,0.1,1) | `ease-emphasized-accelerate` / `-decelerate` |\n| easing-legacy (+ accelerate/decelerate) | (0.4,0,0.2,1) … | `ease-legacy` … |\n| easing-linear | (0,0,1,1) | Tailwind `ease-linear`; JS `motionEasings.linear` |\n| spring-fast-spatial | damping 0.9, stiffness 1400 | `motionSprings.standard.fastSpatial` |\n| spring-default-spatial | 0.9 / 700 | `motionSprings.standard.defaultSpatial` |\n| spring-slow-spatial | 0.9 / 300 | `motionSprings.standard.slowSpatial` |\n| spring-fast / default / slow-effects | 1 / 3800, 1 / 1600, 1 / 800 | `motionSprings.standard.fastEffects` … |\n\nAll 16 durations, 9 easings and 6 springs are equal (source: pkg:src/styles/theme.css:94-118;\npkg:src/composables/motion.ts:14-52). Notes:\n\n- Duration names differ in spelling: MW `duration-medium2`, M3UI `--duration-medium-2`.\n- Durations are CSS variables only (no `duration-medium-2` utility); write `duration-(--duration-medium-2)`.\n- MW latest only has the **standard** spring scheme. M3UI also exports `motionSprings.expressive` (spatial springs\n  0.6/800, 0.8/380, 0.8/200) which has no MW token.\n- Stable MWC does not expose motion as CSS custom properties (source: material-web@875a8b6:docs/theming/README.md:117);\n  labs gb emits `--md-sys-motion-easing-*` and `--md-sys-motion-duration-*` only.",
-    "state": "| MW token | latest | v0_192 (stable md-*) | M3UI |\n|---|---|---|---|\n| hover-state-layer-opacity | 0.08 | 0.08 | 0.08 (`.m3-state-layer`, `v-state-layer`; component classes `hover:…opacity-[0.08]`) |\n| focus-state-layer-opacity | 0.1 | 0.12 | 0.1 in `v-state-layer`; 0.08 in MSwitch/MRadio/MCheckbox (`peer-focus-visible:opacity-[0.08]`) |\n| pressed-state-layer-opacity | 0.1 | 0.12 | 0.1 in `v-state-layer`; **0.12** in MButton, MSwitch, MRadio (`active:…opacity-[0.12]`) |\n| dragged-state-layer-opacity | 0.16 | 0.16 | 0.16 (`[data-m3-state-layer='dragged']`) |\n| disabled opacity | content 0.38 | 0.38 | `text-on-surface/38`; containers `bg-on-surface/10` (MButton) |\n| focus-indicator thickness / outer-offset / inner-offset | 3px / 2px / -3px | — | `v-focus-ring`: 3px outline, 2px offset, `inset` -3px (source: pkg:src/styles/theme.css:392-398). Most components draw a **2px** `ring-2 ring-secondary` instead (see `a11y-patterns.md`) |\n\nSource for M3UI values: pkg:src/styles/theme.css:373-390 (state layer), pkg:src/components/MButton.vue:105,\npkg:src/components/MSwitch.vue:145, pkg:src/components/MRadio.vue:93.",
+    "summary": "Material Web names its design tokens `md.sys.<group>.<name>` (CSS: `--md-sys-<group>-<name>`). M3UI exposes the same\nroles as Tailwind v4 theme variables (`--color-*`, `--text-*`, `--radius-*`, `--shadow-*`, `--ease-*`, `--duration-*`)\nand therefore as utilities (`bg-primary`, `text-title-medium`, `rounded-xl`, `shadow-elevation-2`, `ease-emphasized`)\n(source: pkg:src/styles/theme.css:13-264; pkg:dist/api.json). This page lists the mapping and every difference.\n`tokens.json` (generated by `gen-tokens.ts` in this folder) holds all values side by side.\n\nTwo Material Web token sets matter (see `overview.md`):\n\n- **latest** (`tokens/versions/latest/sass`, Expressive, design system 34.0.21): used by `labs/gb` and by this page.\n- **v0_192** (pre-Expressive): what the stable `md-*` components compile with. Where v0_192 differs it is noted.",
+    "color": "Rule of thumb: `md.sys.color.<role>` = M3UI `--color-<role>` = utilities `bg-<role>`, `text-<role>`,\n`border-<role>` (and any other Tailwind color utility). Role names are identical for all 48 roles M3UI has.\n\n| Role group | MW roles | M3UI | Status (light / dark, standard contrast) |\n|---|---|---|---|\n| Accent | primary, on-primary, primary-container, secondary…, tertiary…, error… | same names | equal except `on-*-container` in light (below) |\n| Fixed accents | primary-fixed, primary-fixed-dim, on-primary-fixed, on-primary-fixed-variant (and secondary/tertiary) | same names | equal |\n| Surfaces | surface, surface-dim, surface-bright, surface-container-lowest … -highest, surface-variant, background | same names | containers and dim equal; `surface`, `surface-bright`, `background` differ in light |\n| Content on surfaces | on-surface, on-surface-variant, on-background | same names | `on-surface`, `on-background` differ by one hex step |\n| Outline | outline, outline-variant | same names | equal |\n| Inverse | inverse-surface, inverse-on-surface, inverse-primary | same names | inverse-surface / inverse-on-surface differ by one hex step |\n| Misc | shadow, scrim | same names | equal |\n| `surface-tint` | `md.sys.color.surface-tint` (= primary) | **none** | missing in M3UI (`api.json theme.colors` has no `surface-tint`); M3UI elevation is shadow + container color only |\n| — | — | `success`, `on-success`, `success-container`, `on-success-container` | **M3UI only** (library extension, not an M3 role) |\n\nExact differences in the **default (purple baseline) scheme**:\n\n| Role | MW latest light | M3UI light | MW latest dark | M3UI dark | Note |\n|---|---|---|---|---|---|\n| on-primary-container | `#4f378b` (primary30) | `#21005d` | `#eaddff` | `#eaddff` | Expressive moved light `on-*-container` from tone 10 to tone 30; M3UI keeps tone 10, like MW v0_192 (`primary10`) |\n| on-secondary-container | `#4a4458` (secondary30) | `#1d192b` | equal | equal | same reason |\n| on-tertiary-container | `#633b48` (tertiary30) | `#31111d` | equal | equal | same reason |\n| on-error-container | `#8c1d18` (error30) | `#410e0b` | equal | equal | same reason |\n| surface, surface-bright, background | `#fef7ff` (neutral98) | `#fffbfe` | equal | equal | M3UI uses the older baseline neutral 98 |\n| on-surface, on-background | `#1d1b20` (neutral10) | `#1c1b1f` | `#e6e0e9` | `#e6e1e5` | older baseline hex |\n| inverse-surface | `#322f35` | `#313033` | `#e6e0e9` | `#e6e1e5` | older baseline hex |\n| inverse-on-surface | `#f5eff7` | `#f4eff4` | `#322f35` | `#313033` | older baseline hex |\n\nThe hex differences are visually negligible; the `on-*-container` tone is not (darker text on containers in M3UI).\nWhen a design is checked against current M3 Expressive values, use MW latest; when it must match M3UI, use M3UI.\nDark scheme: M3UI applies it with the `.dark` class (source: pkg:src/styles/theme.css:269-319); MW with separate\n`__dark` token files.\n\n**Contrast schemes.** MW latest ships static medium and high contrast schemes built from fixed palette tones\n(`_md-sys-color__medium-contrast.scss`, `__high-contrast.scss`, `__dark__*`). M3UI ships generated contrast palettes\nselected with `data-contrast=\"medium\" | \"high\"` on `<html>` (source: pkg:src/styles/palettes-contrast.css:1-10).\nThey differ for most roles (for example light medium-contrast `primary`: MW `#4f378b`, M3UI `#3e2578`); `tokens.json`\nlists every value per scheme. Neither is \"the\" spec value: M3 contrast levels are computed per scheme.\n\n**Palettes.** MW stable does not support `--md-ref-palette-*` custom properties\n(source: material-web@875a8b6:docs/theming/README.md:70); M3UI has 40 named palettes (`api.json theme.palettes`)\nand dynamic color (`generateScheme`, `seedFromImage`). There is no MW equivalent of M3UI palettes.",
+    "typescale": "| MW token | M3UI class | Size / line height | MW weight | MW tracking | M3UI sets |\n|---|---|---|---|---|---|\n| display-large | `text-display-large` | 3.5625rem / 4rem | 400 | -0.015625rem | size + line height only |\n| display-medium / -small | `text-display-medium` / `-small` | 2.8125 / 3.25, 2.25 / 2.75 rem | 400 | 0 | size + line height |\n| headline-large / -medium / -small | `text-headline-*` | 2 / 2.5, 1.75 / 2.25, 1.5 / 2 rem | 400 | 0 | size + line height |\n| title-large | `text-title-large` | 1.375 / 1.75 rem | 400 | 0 | size + line height |\n| title-medium | `text-title-medium` | 1 / 1.5 rem | **500** | 0.009375rem | size + line height |\n| title-small | `text-title-small` | 0.875 / 1.25 rem | **500** | 0.00625rem | size + line height |\n| body-large / -medium / -small | `text-body-*` | 1 / 1.5, 0.875 / 1.25, 0.75 / 1 rem | 400 | 0.03125, 0.015625, 0.025 rem | size + line height |\n| label-large / -medium / -small | `text-label-*` | 0.875 / 1.25, 0.75 / 1, 0.6875 / 1 rem | **500** | 0.00625, 0.03125, 0.03125 rem | size + line height |\n| emphasized.* (15 roles) | `text-<role>-emphasized` | same sizes | 500 (display, headline, title-large, body), 700 (title-medium/small, label) | as baseline | size, line height, **weight and letter-spacing** |\n\nDifferences:\n\n1. **Baseline M3UI `text-*` classes set only font size and line height** (source: pkg:src/styles/theme.css:152-200).\n   M3 weight (500 for title-medium/small and label-*) and tracking are not applied by the class: components add\n   `font-medium` themselves (e.g. `MButton`'s base class, pkg:src/components/MButton.vue:100). In your own markup write\n   `text-label-large font-medium` when you need the M3 label style. The body tracking (0.03125rem for body-large) is\n   never applied.\n2. Emphasized set: sizes, line heights and weights equal MW; tracking differs for `display-large-emphasized`\n   (MW -0.015625rem, M3UI 0) and `body-large-emphasized` (MW 0.03125rem, M3UI 0.00937rem); title-medium and\n   body-medium emphasized tracking are rounded (< 0.0001rem) (source: pkg:src/styles/theme.css:203-263).\n3. Font: MW `md.ref.typeface.brand` = `plain` = Roboto, weights 400/500/700\n   (source: material-web@875a8b6:tokens/versions/latest/sass/_md-ref-typeface.scss). M3UI: `--font-sans` =\n   `'Roboto', system-ui, …` (source: pkg:src/styles/theme.css:14); there is no separate brand/plain family.\n4. MW labs gb Tailwind theme names its utilities `typescale-<role>-<sm|md|lg>` (e.g. `typescale-label-lg`); M3UI uses\n   `text-<role>-<small|medium|large>`. Do not mix them.",
+    "shape": "| MW token | Value | M3UI | Status |\n|---|---|---|---|\n| corner-none | 0 | `rounded-none` (Tailwind default) | equal |\n| corner-extra-small | 4px | `rounded-xs` (`--radius-xs`) | equal |\n| corner-extra-small-top | 4px 4px 0 0 | `rounded-t-xs` | composed (used by `MTextField` filled) |\n| corner-small | 8px | `rounded-sm` | equal |\n| corner-medium | 12px | `rounded-md` | equal |\n| corner-large | 16px | `rounded-lg` | equal |\n| corner-large-top / -start / -end | 16px on two corners | `rounded-t-lg`, `rounded-s-lg`, `rounded-e-lg` | composed from Tailwind side utilities |\n| corner-large-increased | 20px | `rounded-lg-increased` | equal (Expressive) |\n| corner-extra-large | 28px | `rounded-xl` (`--radius-xl`) | equal |\n| corner-extra-large-top | 28px 28px 0 0 | `rounded-t-xl` | composed |\n| corner-extra-large-increased | 32px | `rounded-xl-increased` | equal (Expressive) |\n| corner-extra-extra-large | 48px | `rounded-xxl` | equal (Expressive) |\n| corner-full | 9999px (gb CSS: `50cqmin`) | `rounded-full` (Tailwind default) | equivalent |\n\nPitfalls:\n\n- **Tailwind names are not portable.** MW labs gb `tailwind.scss` maps `--radius-xl` to `lg-increased` (20px),\n  `--radius-2xl` to `xl` (28px), `--radius-3xl` to `xl-increased`, `--radius-4xl` to `xxl`\n  (source: material-web@875a8b6:labs/gb/styles/tailwind.scss:210-217). In M3UI `rounded-xl` is 28px and `rounded-2xl`\n  / `rounded-3xl` keep Tailwind's own 16px / 24px (comment at pkg:src/styles/theme.css:88-92). A class copied from MW\n  Tailwind markup renders a different radius in M3UI.\n- M3UI has no shape tokens for the shape-morph library (M3 Expressive \"shapes\" such as cookie or sunny live in\n  `MShape` / `shapeNames`, not in the radius scale).",
+    "elevation": "| MW token | dp | M3UI | Note |\n|---|---|---|---|\n| level0 | 0 | none (`shadow-none`) | no M3UI token |\n| level1 | 1 | `shadow-elevation-1` | same two-layer shadow as MW gb `--md-sys-elevation-shadow-1` |\n| level2 | 3 | `shadow-elevation-2` | same |\n| level3 | 6 | `shadow-elevation-3` | same |\n| level4 | 8 | `shadow-elevation-4` | same |\n| level5 | 12 | `shadow-elevation-5` | same |\n\nShadow geometry (offsets, blur, spread, 30% + 15% alpha) is identical to MW labs gb `md-elevation-tokens.scss`; MW\nderives the colour from `md.sys.color.shadow`, M3UI hard-codes black (`rgb(0 0 0 / …)`,\nsource: pkg:src/styles/theme.css:146-150). Stable `<md-elevation>` computes the same shadows from a numeric\n`--md-elevation-level`. MW has `surface-tint-color` (tonal elevation) tokens; M3UI has none and expresses depth with\n`surface-container-*` roles.",
+    "motion": "| MW token | Value | M3UI |\n|---|---|---|\n| duration-short1 … short4 | 50, 100, 150, 200 ms | `--duration-short-1` … `-4` (use `duration-(--duration-short-2)`) |\n| duration-medium1 … medium4 | 250 … 400 ms | `--duration-medium-1` … `-4` |\n| duration-long1 … long4 | 450 … 600 ms | `--duration-long-1` … `-4` |\n| duration-extra-long1 … 4 | 700 … 1000 ms | `--duration-extra-long-1` … `-4` |\n| easing-standard | cubic-bezier(0.2, 0, 0, 1) | `ease-standard` |\n| easing-emphasized | alias of easing-standard | `ease-emphasized` (same curve) |\n| easing-standard-accelerate / -decelerate | (0.3,0,1,1) / (0,0,0,1) | `ease-standard-accelerate` / `-decelerate` |\n| easing-emphasized-accelerate / -decelerate | (0.3,0,0.8,0.15) / (0.05,0.7,0.1,1) | `ease-emphasized-accelerate` / `-decelerate` |\n| easing-legacy (+ accelerate/decelerate) | (0.4,0,0.2,1) … | `ease-legacy` … |\n| easing-linear | (0,0,1,1) | Tailwind `ease-linear`; JS `motionEasings.linear` |\n| spring-fast-spatial | damping 0.9, stiffness 1400 | `motionSprings.standard.fastSpatial` |\n| spring-default-spatial | 0.9 / 700 | `motionSprings.standard.defaultSpatial` |\n| spring-slow-spatial | 0.9 / 300 | `motionSprings.standard.slowSpatial` |\n| spring-fast / default / slow-effects | 1 / 3800, 1 / 1600, 1 / 800 | `motionSprings.standard.fastEffects` … |\n\nAll 16 durations, 9 easings and 6 springs are equal (source: pkg:src/styles/theme.css:119-143;\npkg:src/composables/motion.ts:14-52). Notes:\n\n- Duration names differ in spelling: MW `duration-medium2`, M3UI `--duration-medium-2`.\n- Durations are CSS variables only (no `duration-medium-2` utility); write `duration-(--duration-medium-2)`.\n- MW latest only has the **standard** spring scheme. M3UI also exports `motionSprings.expressive` (spatial springs\n  0.6/800, 0.8/380, 0.8/200) which has no MW token.\n- Stable MWC does not expose motion as CSS custom properties (source: material-web@875a8b6:docs/theming/README.md:117);\n  labs gb emits `--md-sys-motion-easing-*` and `--md-sys-motion-duration-*` only.",
+    "state": "| MW token | latest | v0_192 (stable md-*) | M3UI |\n|---|---|---|---|\n| hover-state-layer-opacity | 0.08 | 0.08 | 0.08 (`.m3-state-layer`, `v-state-layer`; component classes `hover:…opacity-[0.08]`) |\n| focus-state-layer-opacity | 0.1 | 0.12 | 0.1 in `v-state-layer`; 0.08 in MSwitch/MRadio/MCheckbox (`peer-focus-visible:opacity-[0.08]`) |\n| pressed-state-layer-opacity | 0.1 | 0.12 | 0.1 in `v-state-layer`; **0.12** in MButton, MSwitch, MRadio (`active:…opacity-[0.12]`) |\n| dragged-state-layer-opacity | 0.16 | 0.16 | 0.16 (`[data-m3-state-layer='dragged']`) |\n| disabled opacity | content 0.38 | 0.38 | `text-on-surface/38`; containers `bg-on-surface/10` (MButton) |\n| focus-indicator thickness / outer-offset / inner-offset | 3px / 2px / -3px | — | `v-focus-ring`: 3px outline, 2px offset, `inset` -3px (source: pkg:src/styles/theme.css:442-448). Most components draw a **2px** `ring-2 ring-secondary` instead (see `a11y-patterns.md`) |\n\nSource for M3UI values: pkg:src/styles/theme.css:423-440 (state layer), pkg:src/components/MButton.vue:105,\npkg:src/components/MSwitch.vue:214, pkg:src/components/MRadio.vue:98.",
     "not-in-m3ui": "| MW token group | What it is | M3UI |\n|---|---|---|\n| `md.sys.space.*` (labs gb `md-space-tokens.scss`: unit 8px, steps 0 … 900) | Expressive spacing scale | none: Tailwind's default spacing (4px steps) |\n| `md.sys.color.surface-tint` | tonal elevation colour | none |\n| `md.ref.palette.*` as CSS | reference tones | none (palettes are full schemes; `generateScheme` computes roles) |\n| Breakpoints in labs gb Tailwind (600 / 840 / 1200 / 1600) | window size classes | Tailwind breakpoints unchanged; window classes in JS: `useWindowSizeClass` uses the same bounds 600 / 840 / 1200 / 1600 (source: pkg:src/composables/useWindowSizeClass.ts:7-17) |",
     "regenerating-tokens-json": "```sh\nnode content/material-web/gen-tokens.ts            # pinned SHA from SOURCE.md\nnode content/material-web/gen-tokens.ts <new-sha>  # after refreshing the clone\n```\n\nThe script reads `.cache/material-web/tokens/versions/{latest,v0_192}` and the installed M3UI\n(`src/styles/theme.css`, `src/styles/palettes-contrast.css`, `src/composables/motion.ts`, `dist/api.json`), sorts every\nkey and writes the same bytes for the same inputs."
    },
@@ -3442,32 +3442,32 @@
      "url": null
     },
     {
-     "ref": "pkg:src/styles/theme.css:10-224",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/styles/theme.css#L10-L224"
+     "ref": "pkg:src/styles/theme.css:13-264",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L13-L264"
     },
     {
-     "ref": "pkg:src/styles/theme.css:229-279",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/styles/theme.css#L229-L279"
+     "ref": "pkg:src/styles/theme.css:269-319",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L269-L319"
     },
     {
-     "ref": "pkg:src/styles/theme.css:373-390",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/styles/theme.css#L373-L390"
+     "ref": "pkg:src/styles/theme.css:423-440",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L423-L440"
     },
     {
-     "ref": "pkg:src/styles/theme.css:392-398",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/styles/theme.css#L392-L398"
+     "ref": "pkg:src/styles/theme.css:442-448",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L442-L448"
     },
     {
      "ref": "pkg:src/styles/palettes-contrast.css:1-10",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/styles/palettes-contrast.css#L1-L10"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/palettes-contrast.css#L1-L10"
     },
     {
      "ref": "pkg:src/composables/motion.ts:14-52",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/composables/motion.ts#L14-L52"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/motion.ts#L14-L52"
     },
     {
      "ref": "pkg:src/composables/useWindowSizeClass.ts:7-17",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/composables/useWindowSizeClass.ts#L7-L17"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useWindowSizeClass.ts#L7-L17"
     }
    ],
    "verified": {
@@ -3548,11 +3548,11 @@
     },
     {
      "ref": "pkg:src/components/MToolbar.vue:250-320",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MToolbar.vue#L250-L320"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MToolbar.vue#L250-L320"
     },
     {
      "ref": "pkg:src/components/MToolbar.vue",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MToolbar.vue"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MToolbar.vue"
     }
    ],
    "verified": {

@@ -13,14 +13,14 @@ sources:
   - "pkg:src/components/MSearchField.vue:2-14"
   - "pkg:src/components/MSearchField.vue:27-44"
   - "pkg:src/components/MSearchField.vue:138-140"
-  - "pkg:src/components/MList.vue:9-30"
-  - "pkg:src/components/MListItem.vue:183-186"
+  - "pkg:src/components/MList.vue:15-42"
+  - "pkg:src/components/MListItem.vue:205-208"
   - "pkg:src/components/MEmptyState.vue:8-20"
   - "pkg:src/components/MSkeleton.vue:7-23"
   - "pkg:src/composables/useDebounce.ts:3-24"
 verified:
-  by: "B8"
-  at: "2026-11-26"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -33,7 +33,7 @@ For a search that opens a separate results view or overlay (a global search in t
 ## Components
 
 - `MSearchField`: a pill search input that filters in place. Sizes `sm` 40, `md` 48, `lg` 56 px (default `lg`), `clearable`, and Escape empties it (`clearOnEscape`). Events: `update:modelValue` on every keystroke, `search` on Enter, `clear`. Every attribute except `class` and `style` goes to the inner `<input>`, so `inputmode`, `enterkeyhint`, `name` and `aria-*` work here (source: pkg:src/components/MSearchField.vue:2-14; pkg:src/components/MSearchField.vue:27-44; pkg:src/components/MSearchField.vue:138-140).
-- `MList` and `MListItem`: rows of 56, 72 or 88 px for one, two or three lines (source: pkg:src/components/MListItem.vue:183-186). `lines` on the list sets the default for its rows, `dividers` draws separators, `to` makes a row a link.
+- `MList` and `MListItem`: rows of 56, 72 or 88 px for one, two or three lines (source: pkg:src/components/MListItem.vue:205-208). `lines` on the list sets the default for its rows, `dividers` draws separators, `to` makes a row a link.
 - `MEmptyState`: icon, `title`, `description` and an `actions` slot (source: pkg:src/components/MEmptyState.vue:8-20).
 - `MSkeleton`: placeholders while loading; `variant` `text`, `circular`, `rectangular`, `rounded`, `lines`, `animation` (source: pkg:src/components/MSkeleton.vue:7-23).
 - `useDebounce(fn, ms)` (Nuxt: `useM3Debounce`): for a search that goes to the server.
@@ -81,7 +81,7 @@ const visible = computed(() => {
       />
     </div>
 
-    <!-- Liczba wyników dla czytnika ekranu: lista zmienia się podczas pisania. -->
+    <!-- Result count for the screen reader: the list changes while typing. -->
     <p class="sr-only" role="status">{{ query ? `Wyników: ${visible.length}` : '' }}</p>
 
     <div class="min-h-0 flex-1 overflow-auto" :aria-busy="pending">
@@ -204,4 +204,6 @@ Cap the field at about 28 rem (`max-w-md`) next to filters instead of stretching
 - A skeleton has no accessibility semantics of its own (inferred from source: pkg:src/components/MSkeleton.vue:7-23). Mark the container `aria-busy` and keep a text status for screen readers.
 - Show the skeleton only for the first load (`pending && !orders.length`). On a refresh keep the old rows and show a small progress indicator, or the list flickers.
 - Both empty states need an action. "Brak wyników" without "Wyczyść wyszukiwanie" leaves a user on a gloved phone with a small clear icon inside the field.
+- `MSearchField` renders a `<label>` as its root (`class` and `style` go there, every other attribute and listener goes to the `<input type="search">`), so a click anywhere on the pill focuses the input, and the `search` event fires on Enter only. `enterkeyhint="search"` is already set on the input; `inputmode` and `name` come from your attributes. The pill is `display: flex` with no width of its own, so it fills its parent: cap it with `max-w-*` (source: pkg:src/components/MSearchField.vue:20; pkg:src/components/MSearchField.vue:50-55; pkg:src/components/MSearchField.vue:93-114).
+- `MSkeleton` has `lines` (a multi-line text block whose last line is 60 % wide), `animation` (`pulse`, `wave`, `none`) and `radius`, and its base-layer size rule lets `w-*`, `h-*`, `aspect-*` and `rounded-*` classes win. It renders plain `<div>`s with no `aria-hidden`, which is harmless but means a screen reader gets no loading text: keep the `aria-busy` container or a visible status line (source: pkg:src/components/MSkeleton.vue:7-23; pkg:src/components/MSkeleton.vue:62-69).
 - `useDebounce` registers `onBeforeUnmount(cancel)` itself and fixes `ms` at creation, so call it once in `setup`, never inside a handler or watcher (source: pkg:src/composables/useDebounce.ts:3-24).

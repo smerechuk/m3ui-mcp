@@ -14,15 +14,15 @@ sources:
   - "pkg:src/composables/useMediaPlayer.ts:1-406"
   - "pkg:src/media.ts:1-5"
   - "pkg:src/__tests__/MAudioPlayer.test.ts:1-75"
-  - "lib@9a05736:CHANGELOG.md:246"
+  - "lib@5999b7c:CHANGELOG.md:384"
   - "nuxt:dist/module.mjs:7-17"
-  - "nuxt:dist/module.mjs:52-57"
+  - "nuxt:dist/module.mjs:56-61"
   - "pkg:src/components/MVideoPlayer.vue:485-491"
-  - "docs@51b7fdc:src/pages/components/media/MAudioPlayer.vue"
-  - "docs@51b7fdc:src/examples/files/components/Viewer.vue:88"
+  - "docs@b784151:src/pages/components/media/MAudioPlayer.vue"
+  - "docs@b784151:src/examples/files/components/Viewer.vue:88"
 verified:
-  by: "B5"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: "source-read"
 ---
 
@@ -72,7 +72,7 @@ verified:
 ## SSR / Nuxt
 
 - SSR-safe: `useMediaPlayer` guards `window`, `performance`, and `navigator.mediaSession` checks, and `<audio>` renders purely as markup on the server (source: pkg:src/composables/useMediaPlayer.ts:85-86; pkg:src/composables/useMediaPlayer.ts:279-285).
-- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MAudioPlayer>` from `@m3ui-vue/m3ui-vue/media` with no extra peer packages required (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:52-57).
+- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MAudioPlayer>` from `@m3ui-vue/m3ui-vue/media` with no extra peer packages required (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -208,9 +208,14 @@ const playing = ref(false)
 - `shuffle` and `repeat` are hidden unless explicitly passed (`!== undefined`), and `MAudioPlayer` does not manage a queue—you must track order and handle `@previous`, `@next`, and `@ended` (source: pkg:src/components/MAudioPlayer.vue:6-10; pkg:src/components/MAudioPlayer.vue:266-287).
 - Passing `player` reads the prop once at setup; swapping the `MediaPlayer` object reference later has no effect (source: pkg:src/components/MAudioPlayer.vue:48-49; pkg:src/components/MAudioPlayer.vue:111).
 - `autoplay` with sound is blocked by browsers prior to a user gesture; unlike `MVideoPlayer`, `MAudioPlayer` does not automatically fall back to muted autoplay when blocked (source: pkg:src/components/MAudioPlayer.vue:157; pkg:src/components/MVideoPlayer.vue:485-491).
+- **Two-way `currentTime` has a 0.5 s dead zone**: the component emits `update:currentTime` on every media time update and only seeks when the bound value differs from the player's by more than 0.5 s, so writing back the emitted value is safe, but programmatic seeks of less than half a second are ignored (source: pkg:src/components/MAudioPlayer.vue:135; pkg:src/components/MAudioPlayer.vue:140).
+- **`playing` is applied after mount**: `playing: true` or `autoplay` starts playback in `onMounted` (client only, subject to the browser's autoplay policy); the `playing` watcher has no `immediate`, so the initial value of the prop is applied only through that mount hook (source: pkg:src/components/MAudioPlayer.vue:134; pkg:src/components/MAudioPlayer.vue:155-158).
+- **The mini card is always clickable-looking**: it carries `cursor-pointer` even when you do not listen to `click`, and a click on the artwork or text (anything except `button`, `a`, `[role=slider]`) emits `click` (source: pkg:src/components/MAudioPlayer.vue:198-200; pkg:src/components/MAudioPlayer.vue:210).
+- **The hidden audio element is not configurable**: it is a plain `<audio>` with metadata preloading and `<source>` children, with no controls attribute or cross-origin setting and no way to set other attributes; cross-origin files that need CORS (for example for a Web Audio analyser) must be handled with your own element and `useMediaPlayer()` (source: pkg:src/components/MAudioPlayer.vue:230; pkg:src/components/MAudioPlayer.vue:304).
+- **Long titles are truncated, not wrapped**: `title` and `artist` are `truncate` in a `min-w-0 flex-1` column in both variants (source: pkg:src/components/MAudioPlayer.vue:219-221; pkg:src/components/MAudioPlayer.vue:245-247).
 - In `standard` mode, the volume `MSlider` is hidden on containers narrower than the sm container breakpoint (`hidden w-28`), leaving only the mute toggle button on narrow screens (source: pkg:src/components/MAudioPlayer.vue:301).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/media/MAudioPlayer.vue and https://m3ui.dev/components/media/maudioplayer
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/media/MAudioPlayer.vue and https://m3ui.dev/components/media/maudioplayer
 - Used by example apps: `files` (https://m3ui.dev/examples/files).

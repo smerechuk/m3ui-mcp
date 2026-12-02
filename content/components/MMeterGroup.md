@@ -14,12 +14,12 @@ sources:
   - "pkg:src/__tests__/MMeterGroup.test.ts:11-43"
   - "pkg:src/__tests__/ssr.test.ts:40"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
-  - "pkg:src/composables/useLocale.ts:665-666"
+  - "pkg:src/composables/useLocale.ts:691-692"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:66"
-  - "docs@51b7fdc:src/pages/components/data-display/MMeterGroup.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:204"
+  - "docs@b784151:src/pages/components/data-display/MMeterGroup.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -68,8 +68,8 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## SSR / Nuxt
 
-- Renders cleanly in SSR (`ssr.test.ts` renders `{ items: [{ label: 'A', value: 1 }], max: 4 }`); `typeof window !== 'undefined'` guards the `prefers-reduced-motion` media query, and `window.requestAnimationFrame` runs only on client mount (source: pkg:src/components/MMeterGroup.vue:101-105; pkg:src/__tests__/ssr.test.ts:40; pkg:src/__tests__/ssr.test.ts:65-77).
-- Auto-imported in Nuxt as `<MMeterGroup>` (source: nuxt:dist/module.mjs:52-56).
+- Renders cleanly in SSR (`ssr.test.ts` renders `{ items: [{ label: 'A', value: 1 }], max: 4 }`); `typeof window !== 'undefined'` guards the `prefers-reduced-motion` media query, and `window.requestAnimationFrame` runs only on client mount (source: pkg:src/components/MMeterGroup.vue:101-105; pkg:src/__tests__/ssr.test.ts:44; pkg:src/__tests__/ssr.test.ts:71-84).
+- Auto-imported in Nuxt as `<MMeterGroup>` (source: nuxt:dist/module.mjs:56-60).
 
 ## Examples
 
@@ -165,8 +165,12 @@ const bins = [
 - Header summary text (`meterUsedOf`, e.g. `"{used} of {max}"`) and default remaining label (`meterRemaining`) come from `useLocale()` (`t`), whereas `locale` prop only formats numbers via `Intl.NumberFormat` (source: pkg:src/components/MMeterGroup.vue:64-65; pkg:src/components/MMeterGroup.vue:79-80; pkg:src/components/MMeterGroup.vue:109-113).
 - When `items` sum exceeds `max`, `MMeterGroup` rescales segments to fit `used` without clipping or showing an error indicator, and sets remaining to `0` (source: pkg:src/components/MMeterGroup.vue:76-77; pkg:src/__tests__/MMeterGroup.test.ts:28-30).
 - Segments with `value <= 0` are omitted from the bar (`share > 0` filter) while still appearing in the legend with value `0` (source: pkg:src/components/MMeterGroup.vue:86-90; pkg:src/components/MMeterGroup.vue:152-169).
+- Reduced motion plus SSR can leave the bar empty: `shown` is initialised in setup from `matchMedia('(prefers-reduced-motion: reduce)')`, which is always false on the server, so the server HTML has every segment at `width: 0px`. On a client with reduced motion enabled `shown` starts `true`, the hydration render differs only in the inline `width`, and Vue does not repair attribute mismatches while hydrating, so the segments can stay at 0 width (the bar looks empty until the component is re-rendered with new items). Render the meter client-only (`<ClientOnly>`) or pass `:animate="false"` (both server and client then start at the final width) when SSR and reduced-motion users matter (inferred from source: pkg:src/components/MMeterGroup.vue:101-105; pkg:src/components/MMeterGroup.vue:142).
+- The default colour cycle is `primary`, `tertiary`, `secondary`, `error`, `success`: a meter with four or more parts and no `color` paints the fourth part red (`error`) even though nothing is wrong. Set `color` on every item (source: pkg:src/components/MMeterGroup.vue:68-72).
+- The role list for `item.color` is fixed (see Styling). `error-container`, `success-container` and any other role name outside that list are not mapped, so they are written as a raw CSS colour and are invalid; use `var(--color-error-container)` explicitly. There is no `warning` role: use `color: 'var(--color-warning)'` after defining it yourself (see the `color` foundation card) (source: pkg:src/components/MMeterGroup.vue:67-72).
+- The remaining track is always `bg-secondary-container`; there is no `trackColor` (source: pkg:src/components/MMeterGroup.vue:147).
 - Clicking the "Remaining" legend entry or remaining background track does not emit `select` (only `items` entries emit `select`) (source: pkg:src/components/MMeterGroup.vue:147; pkg:src/components/MMeterGroup.vue:170-176).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MMeterGroup.vue and https://m3ui.dev/components/data-display/mmetergroup
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MMeterGroup.vue and https://m3ui.dev/components/data-display/mmetergroup

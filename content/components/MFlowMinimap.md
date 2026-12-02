@@ -15,11 +15,11 @@ sources:
   - "pkg:src/composables/useFlow.ts:283-287"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:257"
-  - "docs@51b7fdc:src/pages/components/flow/MFlowMinimap.vue"
+  - "lib@5999b7c:CHANGELOG.md:395"
+  - "docs@b784151:src/pages/components/flow/MFlowMinimap.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -31,7 +31,7 @@ verified:
 
 ### When to use
 
-- Large `MFlow` graphs that extend beyond the visible canvas, so users can see their position and jump across clusters quickly (source: pkg:src/components/MFlowMinimap.vue:33-62; docs@51b7fdc:src/pages/components/flow/MFlowMinimap.vue).
+- Large `MFlow` graphs that extend beyond the visible canvas, so users can see their position and jump across clusters quickly (source: pkg:src/components/MFlowMinimap.vue:33-62; docs@b784151:src/pages/components/flow/MFlowMinimap.vue).
 - Workflows where status colors on the minimap (`nodeColor`) help spot running, blocked, or error nodes at a glance (source: pkg:src/components/MFlowMinimap.vue:15-16; pkg:src/components/MFlowMinimap.vue:124-127).
 
 ### When not to use
@@ -66,7 +66,7 @@ verified:
 ## SSR / Nuxt
 
 - Renders safely on SSR inside `<MFlow>`; initial node blocks are empty until `MFlow` mounts and measures nodes on the client (source: pkg:src/components/MFlowMinimap.vue:33-41).
-- Auto-imported in Nuxt as `<MFlowMinimap>` from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:52-57).
+- Auto-imported in Nuxt as `<MFlowMinimap>` from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -152,8 +152,13 @@ const edges = ref([
 - `MFlowMinimap` throws `useFlow() must be called inside <MFlow>` when rendered outside `MFlow` (source: pkg:src/composables/useFlow.ts:283-286).
 - `nodeColor` is ignored for `type: 'group'` nodes, which always render as `fill-none stroke-outline-variant` outlines so child nodes inside them stay visible (source: pkg:src/components/MFlowMinimap.vue:124-127).
 - Returning a non-CSS color role name like `'primary'` from `nodeColor` will not resolve to a token; pass a CSS color or `var(--color-primary)` (source: pkg:src/components/MFlowMinimap.vue:127).
+- **Fixed pixel size, not responsive**: the SVG gets `width`/`height` attributes (default 200 by 140) and the wrapper is `absolute z-20 m-4 overflow-hidden`, so it never shrinks on a narrow canvas; on a phone-width flow pass smaller `width`/`height` or hide it with `v-if`. Only the graph's aspect is fitted (viewBox is rescaled to the same aspect with 10% margin) (source: pkg:src/components/MFlowMinimap.vue:56-61; pkg:src/components/MFlowMinimap.vue:97-106).
+- **Only measured nodes appear**: a node is drawn when `getSize` reports width and height above 0, so nodes with `hidden: true`, or not yet measured (before `MFlow` mounts, or all of them during SSR), are missing; the server markup is just the frame, the dimming path and the viewport rectangle. No hydration mismatch comes from it (source: pkg:src/components/MFlowMinimap.vue:33-41; pkg:src/components/MFlowMinimap.vue:130-131).
+- **Edges, node labels and node content are not drawn**: only one rect per node. Selected nodes use `fill-primary` unless `nodeColor` returns a color for them, which then also applies to selected nodes (source: pkg:src/components/MFlowMinimap.vue:124-127).
+- **The wheel zooms the flow, not the page**: `@wheel.stop.prevent` on the wrapper blocks page scroll while the pointer is over it, and `zoomable` only switches the handler's effect off, not the `preventDefault`; a click or drag also recentres with `setCenter` (animated on press, not while dragging) (source: pkg:src/components/MFlowMinimap.vue:74-93; pkg:src/components/MFlowMinimap.vue:100).
+- **Same corner conflicts as `MFlowControls`**: the minimap defaults to `bottom-right`, the controls bar to `bottom-left`; both are `absolute m-4` over the canvas (source: pkg:src/components/MFlowMinimap.vue:22; pkg:src/components/MFlowMinimap.vue:98).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/flow/MFlowMinimap.vue; site: https://m3ui.dev/components/flow/mflowminimap.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/flow/MFlowMinimap.vue; site: https://m3ui.dev/components/flow/mflowminimap.
 - Example apps that use it: `automations`, `circuits`, `org` (https://m3ui.dev/examples).

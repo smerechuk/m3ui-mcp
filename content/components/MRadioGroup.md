@@ -14,10 +14,10 @@ related: [MRadio, MSegmentedButton, MSelect, MCheckbox]
 keywords: [radio group, radio buttons, single choice, options, one of many, row, column, grupa radio, wybór jednej opcji, opcje, lista opcji, poziomo, pionowo]
 sources:
   - "pkg:src/components/MRadioGroup.vue:1-52"
-  - "pkg:src/components/MRadio.vue:1-144"
+  - "pkg:src/components/MRadio.vue:1-156"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:854"
-  - "docs@51b7fdc:src/pages/components/inputs/MRadioGroup.vue"
+  - "lib@5999b7c:CHANGELOG.md:992"
+  - "docs@b784151:src/pages/components/inputs/MRadioGroup.vue"
   - "https://m3.material.io/components/radio-button"
 verified: { by: "c02-inputs-controls", at: "2026-11-26", method: "source-read" }
 ---
@@ -55,13 +55,15 @@ a column or row layout.
 - **v-model**: the group passes `modelValue` down and re-emits the radios' `update:modelValue` with the chosen option's
   `value` (source: pkg:src/components/MRadioGroup.vue:43; pkg:src/components/MRadioGroup.vue:48).
 - **Identity comparison**: each radio is selected when `modelValue === option.value` (strict equality)
-  (source: pkg:src/components/MRadio.vue:28).
+  (source: pkg:src/components/MRadio.vue:29).
 - **Keys**: rows are keyed by `String(opt.value)`, so option values must have distinct string forms
   (source: pkg:src/components/MRadioGroup.vue:42).
 - **Disabled**: `disabled || !!opt.disabled` per option (source: pkg:src/components/MRadioGroup.vue:47).
 - **Keyboard**: inherited from `MRadio`: native radios without a shared `name`, so each is a Tab stop and arrows do not move
-  the selection (inferred from source: pkg:src/components/MRadio.vue:83-90).
+  the selection (inferred from source: pkg:src/components/MRadio.vue:88-95).
 - No slots and no events other than `update:modelValue` (source: pkg:dist/api.json).
+- Validation: `rules`, `required`, `validateOn` (default `blur`), `validateDebounce`, `name`, `error` (boolean or message), `errorLabel`, `validate()` and `resetValidation()`. `blur` has no payload and fires when focus leaves the group. `required` fails while `modelValue` is `null`/`undefined`/`'`; `name` registers the field in `MForm` only. A group-level `disabled` (or disabled `MForm`) disables every radio (source: pkg:src/components/MRadioGroup.vue:35-73; pkg:src/components/MRadioGroup.vue:106).
+- Options are keyed by `String(opt.value)`: duplicate values (or objects, all `[object Object]`) produce duplicate keys; use primitive ids as option values (source: pkg:src/components/MRadioGroup.vue:101).
 
 ## Styling
 
@@ -69,20 +71,18 @@ a column or row layout.
   options, `gap-4` between options) (source: pkg:src/components/MRadioGroup.vue:34-39).
 - Pass `class` to place the group; it lands on the root `div` (inferred from source: pkg:src/components/MRadioGroup.vue:34).
 - Per-radio appearance (state layer, dot) is described on `MRadio`.
+- Layout contract: root `div.flex.flex-col.gap-2` (single root, so `class`, `style` and attributes fall through to it), then a `div.flex.gap-4` that is `flex-col` or `flex-row flex-wrap`. Each `MRadio` is `inline-flex` and content-wide with a `shrink-0` 40px circle and a text span that wraps; the `-m-2.5` on the circle makes the hover area overhang by 10px (source: pkg:src/components/MRadioGroup.vue:84-98; pkg:src/components/MRadio.vue:67-80; pkg:src/components/MRadio.vue:142).
 
 ## Accessibility
 
-- The group renders no `role="radiogroup"` and the label is a plain `span` with no `aria-labelledby` link
-  (source: pkg:src/components/MRadioGroup.vue:34-35). Screen readers announce each radio by its own label only.
-- Fix from outside: wrap the component in an element with `role="radiogroup"` and `aria-labelledby` pointing at a
-  visible heading, and omit `label` to avoid reading the title twice.
+- The root `div` has `role="radiogroup"`, `aria-label` taken from the `label` prop, `aria-required` when `required`, `aria-invalid` while an error is shown and `aria-describedby` to the error `<p role="alert">`. The visible label `span` itself is not linked by `aria-labelledby`; without a `label` the group has no accessible name, so pass an ARIA label attribute (it falls through to the root `div`, but is overridden by the component's own binding when `label` is set) (source: pkg:src/components/MRadioGroup.vue:84-94; pkg:src/components/MRadioGroup.vue:110-111).
 - No native `name`, so no "1 of 3" announcement and no arrow-key navigation inside the group
-  (inferred from source: pkg:src/components/MRadio.vue:83-90).
-- Touch target per option: 40px circle plus the clickable label text (source: pkg:src/components/MRadio.vue:75).
+  (inferred from source: pkg:src/components/MRadio.vue:88-95).
+- Touch target per option: 40px circle plus the clickable label text (source: pkg:src/components/MRadio.vue:80).
 
 ## SSR / Nuxt
 
-- Pure render of `MRadio`s; ids come from `useId` and are SSR-stable (source: pkg:src/components/MRadio.vue:27).
+- Pure render of `MRadio`s; ids come from `useId` and are SSR-stable (source: pkg:src/components/MRadio.vue:28).
 - Nuxt: auto-registered as `<MRadioGroup>`.
 
 ## Examples
@@ -182,16 +182,16 @@ const options = computed(() =>
 ## Pitfalls
 
 - Typing `value` as a number and storing the model as a string (or the reverse) leaves nothing selected; keep both the
-  same type (source: pkg:src/components/MRadio.vue:28).
+  same type (source: pkg:src/components/MRadio.vue:29).
 - Two options whose values stringify the same (for example `1` and `'1'`, or two plain objects) collide on the Vue key
   and render incorrectly (inferred from source: pkg:src/components/MRadioGroup.vue:42).
 - Object values must be the same references the model holds; rebuilding the options array with new objects on every
-  render breaks the selected state (inferred from source: pkg:src/components/MRadio.vue:28).
-- The `label` prop is only visual; it is not an accessible group name (see Accessibility).
+  render breaks the selected state (inferred from source: pkg:src/components/MRadio.vue:29).
+- The `label` prop is both the visible title and the group's `aria-label`; the `name` prop is NOT passed to the radios, so there is still no native radio grouping (source: pkg:src/components/MRadioGroup.vue:45; pkg:src/components/MRadioGroup.vue:99-108).
 - `options` is required and `v-model` is required; an empty `options` array renders only the label.
 
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mradiogroup
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MRadioGroup.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MRadioGroup.vue
 - Used by example apps: forge (settings code), store (checkout).

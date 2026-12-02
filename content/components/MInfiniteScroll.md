@@ -12,10 +12,10 @@ keywords: [infinite scroll, pagination, load more, lazy load, intersection obser
 sources:
   - "pkg:src/components/MInfiniteScroll.vue:1-89"
   - "pkg:src/composables/useLocale.ts:137-138"
-  - "pkg:src/composables/useLocale.ts:735-736"
+  - "pkg:src/composables/useLocale.ts:761-762"
   - "pkg:dist/api.json"
-  - "docs@51b7fdc:src/pages/components/utility/MInfiniteScroll.vue"
-verified: { by: "B5", at: "2026-11-28", method: "source-read" }
+  - "docs@b784151:src/pages/components/utility/MInfiniteScroll.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -27,7 +27,7 @@ verified: { by: "B5", at: "2026-11-28", method: "source-read" }
 ### When to use
 
 - Feeds, activity logs, or long warehouse movement histories where additional pages append automatically on scroll (source: pkg:src/components/MInfiniteScroll.vue:3-4).
-- Nested scrollable containers or document-level scrolling where the caller controls `loading` and `ended` props in response to `@load` (source: pkg:src/components/MInfiniteScroll.vue:20-32; pkg:src/components/MInfiniteScroll.vue:50-58).
+- Document-level scrolling (where `threshold` pre-loads before the end) or a nested scroll box (where the load fires when the sentinel becomes visible, see Pitfalls), with the caller controlling `loading` and `ended` in response to `@load` (source: pkg:src/components/MInfiniteScroll.vue:20-32; pkg:src/components/MInfiniteScroll.vue:50-58).
 
 ### When not to use
 
@@ -57,7 +57,7 @@ verified: { by: "B5", at: "2026-11-28", method: "source-read" }
 ## Accessibility
 
 - Default loading state renders `MSpinner`, which carries `role="status"` with the locale's loading label (source: pkg:src/components/MInfiniteScroll.vue:77).
-- Locale keys used: `loadingMore` and `noMoreItems` (source: pkg:src/composables/useLocale.ts:137-138; pkg:src/composables/useLocale.ts:735-736).
+- Locale keys used: `loadingMore` and `noMoreItems` (source: pkg:src/composables/useLocale.ts:137-138; pkg:src/composables/useLocale.ts:761-762).
 - When using `#idle` for a manual "Load more" fallback button, users on tall screens can still trigger loading even if the sentinel never exits the viewport (inferred from source: pkg:src/components/MInfiniteScroll.vue:86).
 
 ## SSR / Nuxt
@@ -223,11 +223,13 @@ const ended = ref(true)
 
 ## Pitfalls
 
+- The observer has no `root` (the viewport), and `rootMargin` only grows the viewport's box. For a list inside your own `overflow-y-auto` box the `threshold` does not pre-trigger: the load fires when the sentinel is actually visible inside that box (the scroll container clips it first). Use `threshold` for page scrolling; for a nested box make the sentinel reachable earlier yourself (for example load when the previous page is half read, or `#idle` button) (inferred from source: pkg:src/components/MInfiniteScroll.vue:50-58).
+- `MInfiniteScroll` is not itself scrollable and renders the sentinel after the default slot with `py-4`: the slot content and the sentinel must be in the same scrolling parent, and an empty list with `ended` false shows only the sentinel and fires `load` at once (source: pkg:src/components/MInfiniteScroll.vue:70-88).
 - Setting `threshold` dynamically after mount does **not** recreate the `IntersectionObserver`, because `watch` only observes `[props.disabled, props.ended]` (source: pkg:src/components/MInfiniteScroll.vue:65).
 - Always set `loading` to `true` synchronously at the start of your `@load` handler and restore it in `finally`: otherwise a failed request can leave `loading` stuck `true`, or multiple rapid intersections can trigger duplicate fetches (inferred from source: pkg:src/components/MInfiniteScroll.vue:53-55).
 - If the initial page of items is shorter than the viewport/scroll container, the sentinel stays visible after `@load` resolves and `IntersectionObserver` will not fire a second time on its own; provide a manual `#idle` button or ensure the initial fetch fills the viewport (inferred from source: pkg:src/components/MInfiniteScroll.vue:50-61).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/utility/MInfiniteScroll.vue; site: https://m3ui.dev/components/utility/minfinitescroll.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MInfiniteScroll.vue; site: https://m3ui.dev/components/utility/minfinitescroll.
 - Used by example apps: `feed` (https://m3ui.dev/examples).

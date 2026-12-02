@@ -14,9 +14,9 @@ sources:
   - "pkg:src/components/MText.vue:9-14"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:1293"
-  - "docs@51b7fdc:src/pages/components/layout/MSection.vue"
-verified: { by: "B3", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:1431"
+  - "docs@b784151:src/pages/components/layout/MSection.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -157,10 +157,13 @@ import { MSection, MText, MButton, MGrid, MBox } from '@m3ui-vue/m3ui-vue'
 
 ## Pitfalls
 
+- The `gap` applies to every direct child of the `<section>` flex column: the header block and each top-level node you put in the default slot. Several sibling elements in the slot are spaced by `gap` from each other too, and a `v-for` list becomes spaced items; wrap the body in one element when you want a single block (source: pkg:src/components/MSection.vue:61-77).
+- `divider` is drawn inside the header block, so it also disappears when the header block is not rendered (no `title`, `subtitle`, `#title` or `#actions`) (source: pkg:src/components/MSection.vue:62-75).
+- The header's left column is a plain `<div>` with no `min-w-0` and the title `<p>` is not truncated; long titles wrap and push `#actions` to the right edge (source: pkg:src/components/MSection.vue:63-73).
 - Passing only `#subtitle` (without `title`, `subtitle` prop, `#title` or `#actions`) renders nothing for the header because the `v-if` guard omits `$slots.subtitle` (source: pkg:src/components/MSection.vue:62).
 - Because `#actions` sits inside `flex items-start justify-between` without `gap` or `flex-wrap`, a long title and wide action buttons can touch or overflow on narrow phone screens unless you give the title container `min-w-0` or wrap actions appropriately (inferred from source: pkg:src/components/MSection.vue:63-73).
 - `title` renders `<p>` instead of a heading tag (`<h2>`, `<h3>`), so document outlines and screen-reader heading shortcuts miss `MSection` titles unless you supply a heading element in `#title` (source: pkg:src/components/MSection.vue:66).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MSection.vue and https://m3ui.dev/components/layout/msection
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MSection.vue and https://m3ui.dev/components/layout/msection

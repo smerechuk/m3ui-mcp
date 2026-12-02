@@ -18,11 +18,11 @@ sources:
   - "pkg:src/__tests__/hydration.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/runtime/plugin.js"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useWindowSizeClass.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useWindowSizeClass.vue"
   - "https://m3ui.dev/composables/usewindowsizeclass.md"
   - "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"
-verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -33,7 +33,7 @@ Reactive Material 3 window size classes: `width` and `height` in px plus `widthC
 
 - Use it to decide how many panes or which navigation a screen shows, by M3 class instead of one mobile/desktop breakpoint (M3 rule: https://m3.material.io/foundations/layout/applying-layout/window-size-classes).
 - Without an argument it follows the browser window. With an element ref or getter it follows that element, so a component adapts to the space it actually gets (a column, a dialog, a resizable panel); the adaptive layouts do exactly this with their own root (source: pkg:src/composables/useWindowSizeClass.ts:43-49; pkg:src/components/MNavigationSuite.vue:59-60).
-- Before writing your own switch, check the ready-made ones: `MNavigationSuite` picks bar, landscape bar or rail; `MListDetail` and `MSupportingPane` go to two panes from `expanded` (source: pkg:src/components/MNavigationSuite.vue:62-67; pkg:src/components/MListDetail.vue:38-40; pkg:src/components/MSupportingPane.vue:42-44).
+- Before writing your own switch, check the ready-made ones: `MNavigationSuite` picks bar, landscape bar or rail; `MListDetail` and `MSupportingPane` go to two panes from `expanded` (source: pkg:src/components/MNavigationSuite.vue:62-67; pkg:src/components/MListDetail.vue:58-60; pkg:src/components/MSupportingPane.vue:62-64).
 - For a plain width test outside a component use `widthSizeClass(px)` / `heightSizeClass(px)` (see those cards). `useDevice` is a simpler, older `< 768 px` flag.
 
 ### Classes
@@ -56,7 +56,7 @@ Breakpoints come from androidx `WindowSizeClass`; CSS px stand in for dp (source
 
 - Window mode shares two module-level refs and one `resize` listener across all callers. The listener is added in the first `onMounted` (which also reads the window once) and removed when the last caller unmounts (source: pkg:src/composables/useWindowSizeClass.ts:34-41; pkg:src/composables/useWindowSizeClass.ts:74-82).
 - Element mode observes the element with a `ResizeObserver` from `onMounted` on (it re-observes when the ref or getter changes) and measures `offsetWidth` and `offsetHeight` (border box, so padding counts as it does for the window). Without `ResizeObserver` or without an element the values stay as they were (source: pkg:src/composables/useWindowSizeClass.ts:83-104).
-- Server: there is no window. The first value is the `initialState.viewport` given to `createM3UI` (from `viewportFromHeaders`), or `0 x 0`, which classifies as `compact` for both width and height (source: pkg:src/composables/useWindowSizeClass.ts:53-59; pkg:src/__tests__/ssr.test.ts:162-171). Classifying 0 gives `compact` (inferred from source: pkg:src/composables/useWindowSizeClass.ts:13-25).
+- Server: there is no window. The first value is the `initialState.viewport` given to `createM3UI` (from `viewportFromHeaders`), or `0 x 0`, which classifies as `compact` for both width and height (source: pkg:src/composables/useWindowSizeClass.ts:53-59; pkg:src/__tests__/ssr.test.ts:168-177). Classifying 0 gives `compact` (inferred from source: pkg:src/composables/useWindowSizeClass.ts:13-25).
 - Hydration: when `createM3UI({ isHydrating })` says the app is hydrating, the first client frame uses the server's value so the markup matches, and the real size is applied once mounted. Without `isHydrating` the first client render starts from the real window size (source: pkg:src/composables/useWindowSizeClass.ts:55-66; pkg:src/__tests__/hydration.test.ts:77-118).
 - Must be called in `setup` (it registers `onMounted` and `onUnmounted`) (source: pkg:src/composables/useWindowSizeClass.ts:74-82).
 
@@ -65,7 +65,7 @@ Breakpoints come from androidx `WindowSizeClass`; CSS px stand in for dp (source
 - With an element, until it is measured the value starts from the window size (client) or the server's viewport, so the first paint is usually right (source: pkg:src/composables/useWindowSizeClass.ts:84-86).
 - A cookie-fed viewport gives the right layout from the first server byte on, with no hydration warning and no compact flash (source: pkg:src/__tests__/hydration.test.ts:77-106).
 - `MNavigationSuite` in `auto`: compact width gives the short bar, compact height (a phone in landscape) gives the short bar with icons beside labels, anything else a rail (source: pkg:src/components/MNavigationSuite.vue:62-67; pkg:src/__tests__/adaptiveLayouts.test.ts:58-75).
-- `MListDetail` and `MSupportingPane` show two panes when the width class is neither compact nor medium (from 840 px) and widen the second pane from 360 to 412 px in `large` and `extra-large` (source: pkg:src/components/MListDetail.vue:38-43; pkg:src/components/MSupportingPane.vue:42-47; pkg:src/__tests__/adaptiveLayouts.test.ts:99-108).
+- `MListDetail` and `MSupportingPane` show two panes when the width class is neither compact nor medium (from 840 px) and widen the second pane from 360 to 412 px in `large` and `extra-large` (source: pkg:src/components/MListDetail.vue:58-63; pkg:src/components/MSupportingPane.vue:62-67; pkg:src/__tests__/adaptiveLayouts.test.ts:99-108).
 
 ## Examples
 
@@ -180,5 +180,5 @@ const emit = defineEmits<{ scan: [] }>()
 ## Demo
 
 - Docs: https://m3ui.dev/composables/usewindowsizeclass.md
-- Source: docs@51b7fdc:src/pages/composables/useWindowSizeClass.vue
-- Used by many example apps, for instance docs@51b7fdc:src/examples/dashboard/DashboardExample.vue and docs@51b7fdc:src/examples/mail/MailExample.vue.
+- Source: docs@b784151:src/pages/composables/useWindowSizeClass.vue
+- Used by many example apps, for instance docs@b784151:src/examples/dashboard/DashboardExample.vue and docs@b784151:src/examples/mail/MailExample.vue.

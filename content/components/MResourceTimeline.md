@@ -19,13 +19,13 @@ sources:
   - "pkg:src/composables/useResourceTimeline.ts:1-76"
   - "pkg:src/__tests__/MResourceTimeline.test.ts:38-118"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:37-49"
-  - "lib@9a05736:CHANGELOG.md:266"
-  - "docs@51b7fdc:src/pages/components/gantt/MResourceTimeline.vue"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:175-187"
+  - "lib@5999b7c:CHANGELOG.md:404"
+  - "docs@b784151:src/pages/components/gantt/MResourceTimeline.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -37,7 +37,7 @@ verified:
 
 ### When to use
 
-- Shift planning, dock/gate booking calendars, packing station assignments, or table reservation timelines where multiple bookings belong to resources and overlaps must be stacked or prevented (source: pkg:src/components/MResourceTimeline.vue:3-13; docs@51b7fdc:src/pages/components/gantt/MResourceTimeline.vue).
+- Shift planning, dock/gate booking calendars, packing station assignments, or table reservation timelines where multiple bookings belong to resources and overlaps must be stacked or prevented (source: pkg:src/components/MResourceTimeline.vue:3-13; docs@b784151:src/pages/components/gantt/MResourceTimeline.vue).
 - Interactive drag-to-create time ranges (`creatable` emitting `create`), cross-resource reassignment, and `workHours` / `calendar` shading (source: pkg:src/components/MResourceTimeline.vue:60-70).
 
 ### When not to use
@@ -63,6 +63,7 @@ verified:
 
 - Set an explicit height (for example `h-[460px]`) on `<MResourceTimeline>` so the internal scroller constrains height and row/event virtualization works (inferred from source: pkg:src/components/MResourceTimeline.vue:890-900).
 - Booking tones (`primary`, `secondary`, `tertiary`, `error`, `success`, `neutral`) resolve from `event.color` first, falling back to `resource.color`, then `primary` (source: pkg:src/components/MResourceTimeline.vue:800-809).
+- **Height contract**: same as `MGantt`: the root is `m3-resource-timeline flex flex-col overflow-hidden rounded-md` with a `min-h-0 flex-1` scroller; without a height on the root it grows to its content and never scrolls vertically, so give it `h-[460px]` (or `flex-1 min-h-0` in a sized flex parent) for the sticky header and vertical scroll. The default slot receives `{ timeline }` and renders above the scroller (the place for controls) (source: pkg:src/components/MResourceTimeline.vue:890-892).
 
 ## Accessibility
 
@@ -72,7 +73,8 @@ verified:
 ## SSR / Nuxt
 
 - Marked `ssr: caveats`: `extent` and the current-time line default to `Date.now()` when `start` / `now` are omitted, and initial horizontal scroll runs on mount (source: pkg:src/components/MResourceTimeline.vue:273; pkg:src/components/MResourceTimeline.vue:870-878).
-- Auto-imported in Nuxt as `<MResourceTimeline>` from `@m3ui-vue/m3ui-vue/gantt` with no external peer dependencies (source: nuxt:dist/module.mjs:52-57).
+- Auto-imported in Nuxt as `<MResourceTimeline>` from `@m3ui-vue/m3ui-vue/gantt` with no external peer dependencies (source: nuxt:dist/module.mjs:56-61).
+- No `<ClientOnly>` is required: browser-only work (non-passive `touchmove` listener and the initial `scrollLeft` jump to `start`, today or the first event) is in `onMounted`, so the server HTML starts at scroll 0; pass `start` (and `now`) explicitly so server and client agree on the extent and the now line across time zones (source: pkg:src/components/MResourceTimeline.vue:870-878; pkg:src/components/MResourceTimeline.vue:273).
 
 ## Examples
 
@@ -188,5 +190,5 @@ const conflictMsg = ref('')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/gantt/MResourceTimeline.vue; site: https://m3ui.dev/components/gantt/mresourcetimeline.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/gantt/MResourceTimeline.vue; site: https://m3ui.dev/components/gantt/mresourcetimeline.
 - Example apps that use it: `shifts` (https://m3ui.dev/examples).

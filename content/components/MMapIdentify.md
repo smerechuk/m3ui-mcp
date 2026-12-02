@@ -24,16 +24,16 @@ sources:
   - "pkg:src/__tests__/MMapTools.test.ts:155-164"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:440"
-  - "lib@9a05736:CHANGELOG.md:451"
-  - "lib@9a05736:CHANGELOG.md:453"
-  - "docs@51b7fdc:src/pages/components/map/MMapIdentify.vue"
-  - "docs@51b7fdc:src/examples/orvian/OrvianExample.vue:82"
-  - "docs@51b7fdc:src/examples/registry.ts:126"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:578"
+  - "lib@5999b7c:CHANGELOG.md:589"
+  - "lib@5999b7c:CHANGELOG.md:591"
+  - "docs@b784151:src/pages/components/map/MMapIdentify.vue"
+  - "docs@b784151:src/examples/orvian/OrvianExample.vue:82"
+  - "docs@b784151:src/examples/registry.ts:126"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -45,7 +45,7 @@ verified:
 
 ### When to use
 
-- Letting users click vector or GeoJSON features in a styled `MMap` to inspect formatted attributes in a popup (`popup: true`) or external panel (`:popup="false"` with `@identify` + `MMapFeatureInfo`) (source: pkg:src/components/MMapIdentify.vue:3-6; docs@51b7fdc:src/examples/orvian/OrvianExample.vue:82-103).
+- Letting users click vector or GeoJSON features in a styled `MMap` to inspect formatted attributes in a popup (`popup: true`) or external panel (`:popup="false"` with `@identify` + `MMapFeatureInfo`) (source: pkg:src/components/MMapIdentify.vue:3-6; docs@b784151:src/examples/orvian/OrvianExample.vue:82-103).
 - Respecting `MMap`'s `activeTool` coordination so inspecting features automatically yields while drawing or measuring (source: pkg:src/components/MMapIdentify.vue:27; pkg:src/components/MMapIdentify.vue:46-47; pkg:src/__tests__/MMapTools.test.ts:155-164).
 
 ### When not to use
@@ -79,7 +79,7 @@ verified:
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapIdentify` calls `useMap()` and `useMapLayers()` without arguments, which throw outside `<MMap>`, while inside `<MMap>` it never mounts during SSR because `<MMap>` gates its slot on a v-if over the map instance (source: pkg:src/components/MMapIdentify.vue:38-39; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapIdentify>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:52-57).
+- Nuxt auto-imports `<MMapIdentify>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -219,10 +219,14 @@ function onIdentify(found: MapIdentifyResult[]) {
 ## Pitfalls
 
 - **Requires an `adapter` on `MMap`**: without `adapter` (e.g. `genericAdapter` or `orvianAdapter()`), `model` is `undefined` and `identifyFeatures()` always returns `[]` (source: pkg:src/components/MMap.vue:122-125; pkg:src/composables/mapAdapters.ts:194-196).
+- **With `:popup="false"` the marker stays until you call `close()`**: `open` becomes `true` when a click finds results and is reset only by an empty click, `enabled` going false, the popup's own close, or the exposed `close()`. When your `MWindow`/`MSideSheet` closes, call `identifyRef.value?.close()` or the pin remains on the map (source: pkg:src/components/MMapIdentify.vue:43-58; pkg:src/components/MMapIdentify.vue:89; pkg:src/components/MMapIdentify.vue:95).
+- **`class`/`style` land on the scrolling content div, not on the popup**: the popup content is `div.max-h-80.overflow-y-auto` (320px, scrolls) with `$attrs` bound to it (`inheritAttrs: false`), inside a popup whose `max-width` is `360px`; a `class="max-h-none"` removes the cap. The root `div.hidden` itself gets nothing (source: pkg:src/components/MMapIdentify.vue:21-22; pkg:src/components/MMapIdentify.vue:94-97).
+- **Other click handlers still run**: `MMapIdentify` listens to the map's generic `click`, so `MMapGeoJson` `@click`, `MMap` `@click` and the popup all fire on the same click; only `activeTool` (for example while `MMapMeasure` measures) or `enabled: false` pause it (source: pkg:src/components/MMapIdentify.vue:45-47).
+- **Pointer only**: the trigger is a map click at pixel coordinates; there is no keyboard way to identify a place (source: pkg:src/components/MMapIdentify.vue:45-53).
 - **Features with empty properties are skipped**: `identifyFeatures()` omits any feature whose formatted `fields` list ends up empty after `INTERNAL_KEYS`, `exclude`, and `hidden` filtering (source: pkg:src/composables/mapAdapters.ts:201-206).
 - **Must sit inside `<MMap>`**: rendering `MMapIdentify` outside `<MMap>` throws from `useMap()` (source: pkg:src/components/MMapIdentify.vue:38; pkg:src/composables/useMap.ts:100).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/map/MMapIdentify.vue and https://m3ui.dev/components/map/mmapidentify
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/map/MMapIdentify.vue and https://m3ui.dev/components/map/mmapidentify
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

@@ -19,10 +19,10 @@ sources:
   - "pkg:src/__tests__/MListItemShape.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:393"
-  - "docs@51b7fdc:src/pages/components/data-display/MList.vue"
+  - "lib@5999b7c:CHANGELOG.md:531"
+  - "docs@b784151:src/pages/components/data-display/MList.vue"
   - "https://m3.material.io/components/lists"
-verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -47,14 +47,14 @@ verified: { by: "c04-data-lists-cards", at: "2026-11-27", method: "test-read" }
 
 - `li role="none"` wrapper, an optional title `div`, then a nested `ul role="list"` with the rows (source: pkg:src/components/MListGroup.vue:36-54).
 - The title (`title` prop or `#title` slot) uses `text-label-medium`, `font-medium`, `on-surface-variant`, `px-4 pb-2`; top padding is `pt-4` in a flat list and `pt-2` in a segmented one (source: pkg:src/components/MListGroup.vue:37-44).
-- `inset` adds `pl-16` to align the title with rows that have a leading icon (source: pkg:src/components/MListGroup.vue:41).
-- In a segmented list each group's first and last row take the 16 px outer corners and the rest 4 px; the group is set apart from its neighbours by 10 px plus the list's 2 px gap (12 px) (source: pkg:src/__tests__/MListItemShape.test.ts:70-86; pkg:src/components/MListGroup.vue:57-65; lib@9a05736:CHANGELOG.md:393).
+- `inset` adds `ps-16` (logical start padding, 64 px, flips in RTL) to align the title with rows that have a leading icon (source: pkg:src/components/MListGroup.vue:41).
+- In a segmented list each group's first and last row take the 16 px outer corners and the rest 4 px; the group is set apart from its neighbours by 10 px plus the list's 2 px gap (12 px) (source: pkg:src/__tests__/MListItemShape.test.ts:70-86; pkg:src/components/MListGroup.vue:57-65; lib@5999b7c:CHANGELOG.md:531).
 - With `nav` or `segmented` the inner list has `gap-0.5` (source: pkg:src/components/MListGroup.vue:50).
 
 ## Behavior
 
 - The group re-provides the list's settings to its rows with its own segment measurement, so `dense`, `dividers`, `nav` and the list's selection still reach the rows (source: pkg:src/components/MListGroup.vue:24-28; pkg:src/__tests__/MListItemShape.test.ts:88-102).
-- Selection and the listbox keyboard work across groups: the list collects all `[role="option"]` rows inside it, in document order (source: pkg:src/components/MList.vue:54-67).
+- Selection and the listbox keyboard work across groups: the list collects all `[role="option"]` rows inside it, in document order (source: pkg:src/components/MList.vue:198-216).
 - The 10 px separation is a CSS rule in the `components` layer, so a margin utility on the group wins (source: pkg:src/components/MListGroup.vue:57-65).
 
 ## Styling
@@ -168,9 +168,9 @@ defineProps<{ today: Collection[]; earlier: Collection[] }>()
 - `MListGroup` is for `MListItem` children; a group inside a group is not styled for nesting (the inner title has the same fixed classes) (inferred from source: pkg:src/components/MListGroup.vue:36-55).
 - Without a title the nested list has no accessible name and screen readers announce an anonymous list (source: pkg:src/components/MListGroup.vue:48).
 - Spacing between groups only applies in a `segmented` list; in a flat list groups follow each other with just the title's top padding (source: pkg:src/components/MListGroup.vue:36; pkg:src/components/MListGroup.vue:57-65).
-- Before 1.1.3 there was no group component: splitting segmented runs needed an empty element between items (source: lib@9a05736:CHANGELOG.md:393).
+- Before 1.1.3 there was no group component: splitting segmented runs needed an empty element between items (source: lib@5999b7c:CHANGELOG.md:531).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MList.vue (documents `MList` and its parts); site: https://m3ui.dev/components/data-display/mlist.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MList.vue (documents `MList` and its parts); site: https://m3ui.dev/components/data-display/mlist.
 - No example application uses it (the docs demo "Settings Screen" does).

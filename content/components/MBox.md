@@ -12,9 +12,9 @@ keywords: [box, surface, container, padding, radius, elevation, shadow, border, 
 sources:
   - "pkg:src/components/MBox.vue"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/layout/MBox.vue"
-verified: { by: "B3", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/layout/MBox.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -40,7 +40,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 - `surface` (optional, unset by default): pairs background and foreground text classes — `default` (`bg-surface text-on-surface`), `container`, `container-low`, `container-high`, `container-highest` (`text-on-surface`), `primary-container`, `secondary-container`, `tertiary-container`, and `inverse` (`bg-inverse-surface text-inverse-on-surface`) (source: pkg:src/components/MBox.vue:28-38).
 - `padding`: `none` (default, `''`), `xs` (`p-1`), `sm` (`p-2`), `md` (`p-4`), `lg` (`p-6`), `xl` (`p-8`) (source: pkg:src/components/MBox.vue:40-47).
 - `rounded`: `none` (default, `''`), `sm` (`rounded-sm`), `md` (`rounded-md`), `lg` (`rounded-lg`), `xl` (`rounded-xl`), `full` (`rounded-full`) (source: pkg:src/components/MBox.vue:49-56).
-- `elevation`: `0` (default, `''`) through `5` (`shadow-elevation-1` to `shadow-elevation-5`) (source: pkg:src/components/MBox.vue:58-65; lib@9a05736:CHANGELOG.md:552).
+- `elevation`: `0` (default, `''`) through `5` (`shadow-elevation-1` to `shadow-elevation-5`) (source: pkg:src/components/MBox.vue:58-65; lib@5999b7c:CHANGELOG.md:690).
 - `border`: boolean (default `false`); when `true`, adds `border border-outline-variant` (source: pkg:src/components/MBox.vue:21-25; pkg:src/components/MBox.vue:72).
 
 ## Behavior
@@ -136,5 +136,5 @@ const props = defineProps<{
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MBox.vue; site: https://m3ui.dev/components/layout/mbox.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MBox.vue; site: https://m3ui.dev/components/layout/mbox.
 - Example apps: none in `m3ui-vue-docs`.

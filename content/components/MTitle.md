@@ -12,12 +12,12 @@ keywords: [title, heading, headline, h1, h2, h3, typography, nagłówek, tytuł,
 sources:
   - "pkg:src/components/MTitle.vue:1-38"
   - "pkg:src/components/MText.vue:39-45"
-  - "pkg:src/styles/theme.css:135-148"
+  - "pkg:src/styles/theme.css:163-182"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:1293"
-  - "docs@51b7fdc:src/pages/components/layout/MTitle.vue"
-verified: { by: "B3", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:1431"
+  - "docs@b784151:src/pages/components/layout/MTitle.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -28,7 +28,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Screen, page or major section headings where `headline-large` (32px), `headline-medium` (28px) or `headline-small` (24px) at `font-medium` matches the hierarchy (source: pkg:src/components/MTitle.vue:25-36; pkg:src/styles/theme.css:135-140).
+- Screen, page or major section headings where `headline-large` (32px), `headline-medium` (28px) or `headline-small` (24px) at `font-medium` matches the hierarchy (source: pkg:src/components/MTitle.vue:25-36; pkg:src/styles/theme.css:163-170).
 
 ### When not to use
 
@@ -128,10 +128,12 @@ import { MTitle, MSubtitle, MCard } from '@m3ui-vue/m3ui-vue'
 
 ## Pitfalls
 
-- Despite the name `MTitle`, `size` maps to M3's `headline-*` tokens (24–32px) rather than `title-*` (14–22px); for `title-large`/`title-medium`/`title-small` use `MText` (source: pkg:src/components/MTitle.vue:25-29; pkg:src/styles/theme.css:135-148).
+- Despite the name `MTitle`, `size` maps to M3's `headline-*` tokens (24–32px) rather than `title-*` (14–22px); for `title-large`/`title-medium`/`title-small` use `MText` (source: pkg:src/components/MTitle.vue:25-29; pkg:src/styles/theme.css:163-182).
 - Because `MTitle` couples `size` to `<h1>`/`<h2>`/`<h3>` and does not declare a `tag` prop in its API, using two `<MTitle size="large">` headings on the same page produces two `<h1>` elements (source: pkg:src/components/MTitle.vue:12-21; pkg:src/components/MText.vue:43-45; pkg:dist/api.json).
+- `align="right"` produces `text-end` (logical), not `text-right`: in a right-to-left page it aligns left (source: pkg:src/components/MText.vue:91-95).
+- `MTitle` declares no `tag`, `lines` or `weight` props, but its only root is `MText`, so undeclared attributes fall through to `MText` and reach its props at runtime (a `tag`, `lines` or `weight` attribute written on the title); a fallthrough `weight` replaces the fixed `medium`. They are not in `api.json`, so with `strictTemplates` the type checker may reject them; if so, use `MText` directly (inferred from source: pkg:src/components/MTitle.vue:34-37; pkg:src/components/MText.vue:16-37).
 - `align` has no default in `MTitle`, so `MText`'s default `align="left"` applies (which emits no CSS class and will not override an inherited `text-center`) (source: pkg:src/components/MTitle.vue:22; pkg:src/components/MText.vue:91-95).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MTitle.vue and https://m3ui.dev/components/layout/mtitle
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MTitle.vue and https://m3ui.dev/components/layout/mtitle

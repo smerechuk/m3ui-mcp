@@ -21,14 +21,14 @@ sources:
   - "pkg:src/__tests__/MMapLayers.test.ts:192-228"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:52-57"
-  - "lib@9a05736:CHANGELOG.md:333"
-  - "lib@9a05736:CHANGELOG.md:451"
-  - "docs@51b7fdc:src/pages/components/map/MMapBaseLayers.vue"
-  - "docs@51b7fdc:src/examples/registry.ts:126"
+  - "nuxt:dist/module.mjs:56-61"
+  - "lib@5999b7c:CHANGELOG.md:471"
+  - "lib@5999b7c:CHANGELOG.md:589"
+  - "docs@b784151:src/pages/components/map/MMapBaseLayers.vue"
+  - "docs@b784151:src/examples/registry.ts:126"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -51,10 +51,10 @@ verified:
 
 ## Anatomy and variants
 
-- Root element: `role="radiogroup"` flex container with `gap-2`; horizontal wrapping row (`flex-row flex-wrap`) by default, or column (`flex-col`) when `vertical` is `true` (source: pkg:src/components/MMapBaseLayers.vue:20; pkg:src/components/MMapBaseLayers.vue:34).
-- Base layer buttons: one 48x48px (`size-12`) circular `<button type="button" role="radio">` per `baseLayers` entry, showing either an `<img>` thumbnail (`layer.base.image`) or a fallback `map` `MIcon` (source: pkg:src/components/MMapBaseLayers.vue:35-49).
-- "No base layer" option (`none`, default `true`): appends a circular radio button with `layers_clear` icon that sets `baseLayer` to `null` (hiding all base layers) (source: pkg:src/components/MMapBaseLayers.vue:18; pkg:src/components/MMapBaseLayers.vue:50-62; pkg:src/composables/useMapLayers.ts:108-110).
-- `imageBase` (default `""`): prepended to relative `layer.base.image` paths, while full URLs starting with `http:`, `https:`, `data:`, or `//` are used verbatim (source: pkg:src/components/MMapBaseLayers.vue:15-16; pkg:src/components/MMapBaseLayers.vue:30; pkg:src/__tests__/MMapLayers.test.ts:181-183).
+- Root element: `role="radiogroup"` flex container with `gap-2`; horizontal wrapping row (`flex-row flex-wrap`) by default, or column (`flex-col`) when `vertical` is `true` (source: pkg:src/components/MMapBaseLayers.vue:21; pkg:src/components/MMapBaseLayers.vue:35).
+- Base layer buttons: one 48x48px (`size-12`) circular `<button type="button" role="radio">` per `baseLayers` entry, showing either an `<img>` thumbnail (`layer.base.image`) or a fallback `map` `MIcon` (source: pkg:src/components/MMapBaseLayers.vue:37-50).
+- "No base layer" option (`none`, default `true`): appends a circular radio button with `layers_clear` icon that sets `baseLayer` to `null` (hiding all base layers) (source: pkg:src/components/MMapBaseLayers.vue:19; pkg:src/components/MMapBaseLayers.vue:51-63; pkg:src/composables/useMapLayers.ts:108-110).
+- `imageBase` (default `""`): prepended to relative `layer.base.image` paths, while full URLs starting with `http:`, `https:`, `data:`, or `//` are used verbatim (source: pkg:src/components/MMapBaseLayers.vue:16-17; pkg:src/components/MMapBaseLayers.vue:31; pkg:src/__tests__/MMapLayers.test.ts:181-183).
 
 ## Behavior
 
@@ -64,18 +64,18 @@ verified:
 
 ## Styling
 
-- Active thumbnails receive `border-primary` and full color; inactive thumbnails use `border-transparent` and `.m3-map-base:not(.m3-map-base--active) img { filter: grayscale(1) opacity(0.6) }`, with a `hover:scale-110` transition (source: pkg:src/components/MMapBaseLayers.vue:40-41; pkg:src/components/MMapBaseLayers.vue:68-70).
-- Renders only the thumbnail buttons with no outer card background; wrap in `MMapControl` (with `MMapControl.group` disabled), `MCard`, or `MWindow` for surface elevation (source: pkg:src/components/MMapBaseLayers.vue:4-6; pkg:src/components/MMapBaseLayers.vue:34).
+- Active thumbnails receive `border-primary` and full color; inactive thumbnails use `border-transparent` and `.m3-map-base:not(.m3-map-base--active) img { filter: grayscale(1) opacity(0.6) }`, with a `hover:scale-110` transition (source: pkg:src/components/MMapBaseLayers.vue:41-42; pkg:src/components/MMapBaseLayers.vue:67-71).
+- Renders only the thumbnail buttons with no outer card background; wrap in `MMapControl` (with `MMapControl.group` disabled), `MCard`, or `MWindow` for surface elevation (source: pkg:src/components/MMapBaseLayers.vue:4-6; pkg:src/components/MMapBaseLayers.vue:35).
 
 ## Accessibility
 
-- Uses `role="radiogroup"` on the container and `role="radio"` with `aria-checked` and `aria-label` (the layer `title` or `t.mapNoBaseLayer`) on each button (source: pkg:src/components/MMapBaseLayers.vue:34-59).
+- Uses `role="radiogroup"` on the container and `role="radio"` with `aria-checked` and `aria-label` (the layer `title` or `t.mapNoBaseLayer`) on each button (source: pkg:src/components/MMapBaseLayers.vue:35-60).
 - Thumbnail `<img>` elements use an empty `alt` attribute because the parent button already carries the accessible name (source: pkg:src/components/MMapBaseLayers.vue:47).
 
 ## SSR / Nuxt
 
-- Safe inside `<MMap>` (deferred until client mount) and outside `<MMap>` with the `map` prop, where `baseLayers` starts empty on the server and renders only the "No base layer" button (if `none` is `true`) until the client map loads (source: pkg:src/components/MMapBaseLayers.vue:28; pkg:src/components/MMapBaseLayers.vue:35-62; pkg:src/composables/useMap.ts:58-80).
-- Nuxt auto-imports `<MMapBaseLayers>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:52-57).
+- Safe inside `<MMap>` (deferred until client mount) and outside `<MMap>` with the `map` prop, where `baseLayers` starts empty on the server and renders only the "No base layer" button (if `none` is `true`) until the client map loads (source: pkg:src/components/MMapBaseLayers.vue:28; pkg:src/components/MMapBaseLayers.vue:37-63; pkg:src/composables/useMap.ts:58-80).
+- Nuxt auto-imports `<MMapBaseLayers>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -188,9 +188,12 @@ const adapter = orvianAdapter()
 
 - **`genericAdapter` provides no base layers**: `genericAdapter` never sets `base` on any layer (its layer objects have no `base` key), so you need `orvianAdapter()` (with `metadata.isbaselayer: true` on `raster` layers) or a custom `MapAdapter` that populates `base` (source: pkg:src/composables/mapAdapters.ts:69-82; pkg:src/composables/mapAdapters.ts:128-135).
 - **Do not wrap inside `MMapControl` with `group` enabled**: `MMapControl.group` (enabled by default) forces 40x40px square button styling onto `<button>` elements; always set `MMapControl.group` to `false` when putting `MMapBaseLayers` in `MMapControl` (source: pkg:src/components/MMapBaseLayers.vue:4-5; pkg:src/components/MMap.vue:452-459).
-- **Pass `map` when placed outside `<MMap>`**: without `map`, `MMapBaseLayers` renders outside `<MMap>` with an empty `baseLayers` array (source: pkg:src/components/MMapBaseLayers.vue:22; pkg:src/components/MMapBaseLayers.vue:28).
+- **No keyboard radio behaviour**: the buttons carry `role="radio"` but there is no roving tabindex or arrow-key handling, so every thumbnail (and "no base layer") is its own Tab stop and Space/Enter selects. The `radiogroup` has no accessible name; wrap it in a labelled region or add `aria-label` via a parent (attrs fall through to the root `div`, which is the only root) (source: pkg:src/components/MMapBaseLayers.vue:35-60).
+- **Fixed 48px thumbnails, wrap and clip**: each button is `size-12 shrink-0 rounded-full overflow-hidden` with the image `object-cover`; the horizontal row is `flex-wrap`, so inside a narrow `MMapControl` it wraps to several rows instead of overflowing, and `vertical` never wraps (source: pkg:src/components/MMapBaseLayers.vue:35-47).
+- **Layers without `base.image` show a generic `map` icon**, and the tooltip/`aria-label` text is `layer.title` (the adapter's title) (source: pkg:src/components/MMapBaseLayers.vue:37-48).
+- **Pass `map` when placed outside `<MMap>`**: without `map`, `MMapBaseLayers` renders outside `<MMap>` with an empty `baseLayers` array (source: pkg:src/components/MMapBaseLayers.vue:23; pkg:src/components/MMapBaseLayers.vue:29).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/map/MMapBaseLayers.vue and https://m3ui.dev/components/map/mmapbaselayers
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/map/MMapBaseLayers.vue and https://m3ui.dev/components/map/mmapbaselayers
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

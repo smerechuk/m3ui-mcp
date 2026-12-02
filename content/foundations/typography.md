@@ -159,9 +159,9 @@ sources:
   - "https://m3.material.io/styles/typography/type-scale-tokens"
   - "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-sys-typescale.scss"
   - "https://m3.material.io/blog/building-with-m3-expressive"
-  - "pkg:src/styles/theme.css:11-12"
-  - "pkg:src/styles/theme.css:127-223"
-  - "pkg:src/styles/theme.css:298-300"
+  - "pkg:src/styles/theme.css:14-15"
+  - "pkg:src/styles/theme.css:152-263"
+  - "pkg:src/styles/theme.css:348-350"
   - "pkg:src/components/MText.vue:9-37"
   - "pkg:src/components/MText.vue:39-74"
   - "pkg:README.md:69-86"
@@ -178,7 +178,7 @@ M3 has one type scale with two sets: **15 baseline** styles and **15 emphasized*
 Label Small; emphasized styles came with M3 Expressive, keep the size and raise the weight
 (source: https://m3.material.io/styles/typography/type-scale-tokens). M3UI defines all 30 as `--text-*` theme
 variables, so `text-title-medium` or `text-title-medium-emphasized` set size, line height and (for emphasized)
-weight and tracking in one class (source: pkg:src/styles/theme.css:127-223).
+weight and tracking in one class (source: pkg:src/styles/theme.css:152-263).
 
 ## Principles
 
@@ -186,14 +186,14 @@ weight and tracking in one class (source: pkg:src/styles/theme.css:127-223).
 
 Display, headline, title, body and label each have a job (source: https://m3.material.io/styles/typography/applying-type).
 `MText` renders the 15 baseline styles with a semantic tag picked from the role (source: pkg:src/components/MText.vue:9-74);
-`body` defaults to `text-body-large` (source: pkg:src/styles/theme.css:298-300).
+`body` defaults to `text-body-large` (source: pkg:src/styles/theme.css:348-350).
 
 ### emphasized-for-emphasis
 
 Use emphasized styles for selection, actions, headlines and editorial treatments, together with baseline styles
 (source: https://m3.material.io/styles/typography/type-scale-tokens; https://m3.material.io/blog/building-with-m3-expressive).
 M3UI's emphasized tokens carry `--font-weight` 500 (display, headline, title-large, body) or 700 (title-medium/small,
-label) and their own letter spacing (source: pkg:src/styles/theme.css:163-223).
+label) and their own letter spacing (source: pkg:src/styles/theme.css:203-263).
 
 ### components-default-baseline
 
@@ -213,7 +213,7 @@ Hierarchy comes from a few distinct styles plus weight and color (source: https:
 
 M3 lets display and headline use a **brand** typeface and body and label a **plain** one; Roboto is the default
 for both (source: https://m3.material.io/styles/typography/type-scale-tokens). M3UI has
-one text font token, `--font-sans`, plus `--font-mono` (source: pkg:src/styles/theme.css:11-12); override it after
+one text font token, `--font-sans`, plus `--font-mono` (source: pkg:src/styles/theme.css:14-15); override it after
 importing the theme and load the font yourself (source: pkg:README.md:69-86).
 
 ### truncate-with-care
@@ -225,7 +225,7 @@ Prefer wrapping; when truncating, keep the full value reachable
 
 - Utilities: `text-{display,headline,title,body,label}-{large,medium,small}` and the same with `-emphasized`.
 - Baseline tokens in `theme.css` set size and line height only; weight comes from components (e.g. `MButton` adds
-  `font-medium`) or from `MText.weight` (inferred from source: pkg:src/styles/theme.css:127-161).
+  `font-medium`) or from `MText.weight` (inferred from source: pkg:src/styles/theme.css:152-200).
 - `MTitle` (headline sizes, medium weight) and `MSubtitle` (body sizes, `on-surface-variant`) are thin wrappers of `MText`.
 - Button sizes pick their label style per tier: xs/sm `label-large`, md `title-medium`, lg `headline-small`,
   xl `headline-large` (source: pkg:src/components/MButton.vue:139-143).
@@ -246,5 +246,5 @@ Prefer wrapping; when truncating, keep the full value reachable
 - Baseline `title-medium`, `title-small` and `label-*` use weight 500 in M3 (source:
   https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-sys-typescale.scss).
   M3UI's baseline tokens set no weight, so plain `text-label-large` renders at the inherited weight; add `font-medium`
-  (inferred from source: pkg:src/styles/theme.css:142-161).
+  (inferred from source: pkg:src/styles/theme.css:173-200).
 - Roboto is not bundled; without loading it text falls back to `system-ui` (source: pkg:README.md:69).

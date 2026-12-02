@@ -21,12 +21,12 @@ sources:
   - "pkg:src/components/MFlowNode.vue:84-85"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:191"
-  - "lib@9a05736:CHANGELOG.md:257"
-  - "docs@51b7fdc:src/pages/components/flow/MFlowHandle.vue"
+  - "lib@5999b7c:CHANGELOG.md:329"
+  - "lib@5999b7c:CHANGELOG.md:395"
+  - "docs@b784151:src/pages/components/flow/MFlowHandle.vue"
 verified:
-  by: "B6"
-  at: "2026-11-28"
+  by: "R2"
+  at: "2026-12-02"
   method: source-read
 ---
 
@@ -38,7 +38,7 @@ verified:
 
 ### When to use
 
-- Custom nodes rendered in `MFlow`'s `node-<type>` slot that need typed inputs/outputs, multiple handles per side (with distinct `id`s), or custom handle placement (source: pkg:src/components/MFlowHandle.vue:3-22; docs@51b7fdc:src/pages/components/flow/MFlowHandle.vue).
+- Custom nodes rendered in `MFlow`'s `node-<type>` slot that need typed inputs/outputs, multiple handles per side (with distinct `id`s), or custom handle placement (source: pkg:src/components/MFlowHandle.vue:3-22; docs@b784151:src/pages/components/flow/MFlowHandle.vue).
 - Junction or hub nodes using `position="auto"` so each connected edge enters or leaves from whichever side faces its opposite endpoint (source: pkg:src/components/MFlowHandle.vue:13-14; pkg:src/__tests__/MFlow.test.ts:512-536).
 
 ### When not to use
@@ -73,7 +73,7 @@ verified:
 ## SSR / Nuxt
 
 - Safe for SSR: measurement and registration happen strictly inside the client mount lifecycle (source: pkg:src/components/MFlowHandle.vue:40-45).
-- Auto-imported in Nuxt as `<MFlowHandle>` from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:52-57).
+- Auto-imported in Nuxt as `<MFlowHandle>` from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:56-61).
 
 ## Examples
 
@@ -93,7 +93,7 @@ const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b' }])
 
 <template>
   <MFlow v-model:nodes="nodes" v-model:edges="edges" class="h-64 rounded-xl border border-outline-variant">
-    <template #['node-box']="{ data }">
+    <template #node-box="{ data }">
       <div class="relative rounded-md border border-outline-variant bg-surface px-4 py-3 text-body-medium">
         {{ data.label }}
         <MFlowHandle type="target" position="left" />
@@ -133,7 +133,7 @@ function onlySingleOutgoing(c: FlowConnection) {
     :is-valid-connection="onlySingleOutgoing"
     class="h-72 rounded-xl border border-outline-variant"
   >
-    <template #['node-gate']="{ data, selected }">
+    <template #node-gate="{ data, selected }">
       <section
         class="w-44 overflow-hidden rounded-lg border-2 bg-surface"
         :class="selected ? 'border-secondary' : 'border-transparent shadow-elevation-1'"
@@ -175,7 +175,7 @@ const edges = ref([
 
 <template>
   <MFlow v-model:nodes="nodes" v-model:edges="edges" class="h-72 rounded-xl border border-outline-variant">
-    <template #['node-junction']="{ selected }">
+    <template #node-junction="{ selected }">
       <div
         class="relative size-6 rounded-full border-2 bg-surface"
         :class="selected ? 'border-primary' : 'border-outline'"
@@ -192,9 +192,14 @@ const edges = ref([
 
 - `MFlowHandle` relies on CSS absolute positioning inside a positioned parent (`relative`). If its parent wrapper is static, the handle will align to the outer `.m3-flow-node` instead of the intended row (source: pkg:src/components/MFlowHandle.vue:32-38; pkg:src/components/MFlowHandle.vue:51).
 - When a node has multiple handles of the same `type`, every handle must have a unique `id`; without it, handle lookup falls back to the first matching handle (source: pkg:src/components/MFlow.vue:629-630).
-- On tiny junction nodes covered by a handle, a connectable handle captures pointerdown for connections instead of node dragging; set `:connectable="!selected"` when you want a selected junction to be draggable (source: pkg:src/components/MFlow.vue:1190-1208; docs@51b7fdc:src/pages/components/flow/MFlowHandle.vue:31).
+- **A wrong `sourceHandle`/`targetHandle` is silent**: the edge looks up the handle by `id` among the node's handles of that `type`, and when none matches it uses the first one instead of failing, so a typo draws the edge to the wrong port (source: pkg:src/components/MFlow.vue:626-630).
+- **`type` defaults to `"source"`**: a node meant to receive edges needs `type="target"` explicitly; two bare `<MFlowHandle />` are two outputs (source: pkg:src/components/MFlowHandle.vue:17-19).
+- **`id` is not a DOM id**: the prop is rendered as `data-handle-id` (used by connection hit-testing); do not query it with an id selector. The registration key is `<nodeId>:<handle id>:<type>`, so the same `id` is allowed on a source and a target handle of one node (source: pkg:src/components/MFlowHandle.vue:29; pkg:src/components/MFlowHandle.vue:57-58).
+- **Handles inside `data-flow-nodrag` or interactive elements still work**: connection start is checked on the handle before the node-drag filter, but only when `data-flow-connectable="true"`, i.e. `connectable`, `MFlow`'s `nodesConnectable` and the node's `connectable !== false` all allow it. `MFlow`'s effective `nodesConnectable` is `props.nodesConnectable && !locked`, so the lock button of `MFlowControls` hides all handles (`opacity-0`) and stops connecting (source: pkg:src/components/MFlowHandle.vue:28; pkg:src/components/MFlow.vue:325; pkg:src/components/MFlow.vue:1190-1210).
+- **No SSR risk from the handle itself**: its classes depend only on injected state, with no random ids; registration (`getBoundingClientRect`) runs in `onMounted`. The random-id hydration warning belongs to the `MFlow` background pattern, not to handles (source: pkg:src/components/MFlowHandle.vue:40-45; pkg:src/components/MFlow.vue:2166).
+- On tiny junction nodes covered by a handle, a connectable handle captures pointerdown for connections instead of node dragging; set `:connectable="!selected"` when you want a selected junction to be draggable (source: pkg:src/components/MFlow.vue:1190-1208; docs@b784151:src/pages/components/flow/MFlowHandle.vue:31).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/flow/MFlowHandle.vue; site: https://m3ui.dev/components/flow/mflowhandle.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/flow/MFlowHandle.vue; site: https://m3ui.dev/components/flow/mflowhandle.
 - Example apps that use it: `automations`, `circuits` (https://m3ui.dev/examples).

@@ -13,10 +13,10 @@ sources:
   - "pkg:src/components/MNumberField.vue:16-110"
   - "pkg:src/components/MNumberField.vue:155-227"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:80"
-  - "lib@9a05736:CHANGELOG.md:278"
-  - "lib@9a05736:CHANGELOG.md:1059"
-  - "docs@51b7fdc:src/pages/components/inputs/MNumberField.vue"
+  - "lib@5999b7c:CHANGELOG.md:218"
+  - "lib@5999b7c:CHANGELOG.md:416"
+  - "lib@5999b7c:CHANGELOG.md:1197"
+  - "docs@b784151:src/pages/components/inputs/MNumberField.vue"
 verified: { by: "c01-inputs-fields", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -65,9 +65,11 @@ stepping. The bound value is a number, or `null` when the field is empty.
 - **debounce**: `debounced` fires `debounce` ms after typing stops, and also after stepper clicks and arrow keys; v-model
   itself is never delayed (source: pkg:src/components/MNumberField.vue:67; pkg:src/components/MNumberField.vue:81-103).
 - **Exposed**: `inputEl`, `focus()`, `blur()`, `select()`; there is no `setSelectionRange()` on this field
-  (source: pkg:src/components/MNumberField.vue:155-164; lib@9a05736:CHANGELOG.md:278).
+  (source: pkg:src/components/MNumberField.vue:155-164; lib@5999b7c:CHANGELOG.md:416).
 - **Attributes**: the root is a `<div>`; `class`, `style` and other attributes land on it, not on the input
   (inferred from source: pkg:src/components/MNumberField.vue:167-168).
+- Validation: `rules`, `required`, `validateOn` (default `blur`), `validateDebounce`, `name`, `error` (boolean or message), `errorLabel`, `validate()` and `resetValidation()`; `blur` has no payload. `name` is not rendered on the `<input>` (the input is a native number input with only min, max and step attributes), it registers the field with `MForm`. `required` means a non-null value; a rule gets the clamped number, never the raw text (source: pkg:src/components/MNumberField.vue:21-62; pkg:src/components/MNumberField.vue:76-96; pkg:src/components/MNumberField.vue:226-238).
+- Non-numeric text and exponent forms are controlled by the browser's native number input: `Number(raw)` NaN results are ignored (no emit), so the visible text and the model can differ until the next valid input (source: pkg:src/components/MNumberField.vue:113-126).
 
 ## Styling
 
@@ -84,13 +86,13 @@ stepping. The bound value is a number, or `null` when the field is empty.
 - The two buttons are `MIconButton`s with fixed English names "Decrease" and "Increase": they are not taken from
   `M3Locale`, so a Polish interface announces them in English (source: pkg:src/components/MNumberField.vue:208-209).
   Replace them with the `stepper` set to false and your own labelled buttons when the names matter.
-- Error text is a plain `<p>` without `aria-invalid` or `aria-describedby` (inferred from source:
-  pkg:src/components/MNumberField.vue:186-203; pkg:src/components/MNumberField.vue:213).
+- The input has `aria-invalid` while an error is shown and `aria-describedby` pointing to the error/hint `<p>`; the error `<p>` is `role="alert"` (source: pkg:src/components/MNumberField.vue:226-229; pkg:src/components/MNumberField.vue:255-256).
 
 ## SSR / Nuxt
 
 Renders the same HTML on the server (source: pkg:src/components/MNumberField.vue:167-216). In Nuxt it is auto-imported
 as `<MNumberField>`.
+- The input id and the message id are generated with `useId()` (stable in Nuxt); validation runs in `onMounted`, so no error text is rendered on the server. `useFieldBg` only refines the outlined `--field-bg` after mount (source: pkg:src/components/MNumberField.vue:98-101; pkg:src/composables/_useFieldValidation.ts:200).
 
 ## Examples
 
@@ -207,13 +209,13 @@ const short = computed(() => picked.value !== null && picked.value < props.expec
 - `null` is a real value: a `required` field still emits `null` when emptied; check it yourself. The `required` prop
   only adds the asterisk and the native attribute (source: pkg:src/components/MNumberField.vue:192; pkg:src/components/MNumberField.vue:204).
 - Emptying the field gives `null`, not `undefined`, so a JSON body keeps the key; `MSelect` and `MAutocomplete` were
-  aligned to the same rule (source: lib@9a05736:CHANGELOG.md:80).
-- `error` is a boolean; put the message in `errorLabel` (source: lib@9a05736:CHANGELOG.md:1059).
+  aligned to the same rule (source: lib@5999b7c:CHANGELOG.md:218).
+- `error` is a boolean; put the message in `errorLabel` (source: lib@5999b7c:CHANGELOG.md:1197).
 - Locale and browser quirks of `<input type="number">` apply, such as a decimal comma versus point depending on the
   browser's language (inferred from source: pkg:src/components/MNumberField.vue:189).
 
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mnumberfield
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MNumberField.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MNumberField.vue
 - Used by example apps: circuits, floor, maxflow, store, travel.

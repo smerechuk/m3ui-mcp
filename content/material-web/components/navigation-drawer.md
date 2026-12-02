@@ -17,9 +17,9 @@ sources:
   - "material-web@875a8b6:labs/README.md:3-6"
   - "https://m3.material.io/components/navigation-drawer"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MNavigationDrawer.vue:60-75"
-  - "pkg:src/components/MNavigationDrawer.vue:200-210"
-  - "pkg:src/components/MNavigationDrawer.vue:488-505"
+  - "pkg:src/components/MNavigationDrawer.vue:63-79"
+  - "pkg:src/components/MNavigationDrawer.vue:212-222"
+  - "pkg:src/components/MNavigationDrawer.vue:500-517"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -53,9 +53,9 @@ and material-web@875a8b6:labs/navigationdrawer/internal/navigation-drawer.ts:34-
   items), `title`, `modal` (default true), `collapsed`, `collapsedLabels`, `width` (default 22.5rem = 360px), `side`
   (`left` default | `right` | `top` | `bottom`), `swipeEnabled`, `expandSelected`, `accordion`; events
   `update:modelValue`, `select`; slots `header`, `default`, `toggle` (source: pkg:dist/api.json and
-  pkg:src/components/MNavigationDrawer.vue:60-75).
+  pkg:src/components/MNavigationDrawer.vue:63-79).
 - Modal: Teleported, scrim, swipe toward its edge to close, counted scroll lock (source:
-  pkg:src/components/MNavigationDrawer.vue:200-210). Collapsed width is 72px.
+  pkg:src/components/MNavigationDrawer.vue:212-222). Collapsed width is 72px.
 - The file has no Escape handler, no `role="dialog"` and no `aria-modal` (searched `Escape`, `useEscapeStack`, `role=`,
   `aria-`; only `aria-hidden` on icons) (inferred from source).
 

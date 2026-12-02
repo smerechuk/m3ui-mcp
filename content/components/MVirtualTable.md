@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MVirtualTable.vue"
   - "pkg:src/components/MTable.vue"
   - "pkg:src/__tests__/ssr.test.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/components/tables/MVirtualTable.vue"
-verified: { by: "B4", at: "2026-11-27", method: "test-read" }
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/components/tables/MVirtualTable.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -193,10 +193,11 @@ const rows = Array.from({ length: 2000 }, (_, i) => ({ id: i, name: `Pozycja ${i
 - `maxHeight` is a maximum: with few rows the body shrinks to `rows × rowHeight`; with many it scrolls inside the table, not the page. Use a viewport-relative value such as `60vh` for a full-screen list (source: pkg:src/components/MVirtualTable.vue:127-133).
 - The header is outside the scroll body, so with a classic (non-overlay) scrollbar the columns can be a few pixels out of line with the body, because the body loses width to the scrollbar (inferred from source: pkg:src/components/MVirtualTable.vue:103-131).
 - No horizontal scroll: columns share the available width, so many columns on a narrow screen are squeezed and truncated. Give columns `width` values and keep their number small (inferred from source: pkg:src/components/MVirtualTable.vue:104-108; pkg:src/components/MVirtualTable.vue:145-147).
+- The footer count is `rows.length.toLocaleString()` with no locale argument, so it uses the runtime's default locale: Node on the server and the browser's language on the client can format 12 000 differently (`12,000` or `12 000`), which gives a hydration text mismatch in Nuxt for large tables; hide the footer or render the table in `<ClientOnly>` (source: pkg:src/components/MVirtualTable.vue:158-164).
 - Rows without a unique `rowKey` value fall back to the row index as key, which breaks row reuse after sorting (source: pkg:src/components/MVirtualTable.vue:136).
 - Sorting copies and sorts the full array on each toggle; with hundreds of thousands of rows sort on your side and pass the result (source: pkg:src/components/MVirtualTable.vue:54-61).
 - `rowClick` also fires for clicks on controls inside cell slots; stop the click event in them (source: pkg:src/components/MVirtualTable.vue:140).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/tables/MVirtualTable.vue; site: https://m3ui.dev/components/tables/mvirtualtable.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/tables/MVirtualTable.vue; site: https://m3ui.dev/components/tables/mvirtualtable.

@@ -16,10 +16,10 @@ sources:
   - "pkg:src/plugin.ts"
   - "pkg:src/__tests__/useColorPalette.test.ts"
   - "pkg:src/__tests__/dynamicColor.test.ts"
-  - "lib@9a05736:CHANGELOG.md"
-  - "docs@51b7fdc:src/pages/composables/useColorPalette.vue"
+  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@b784151:src/pages/composables/useColorPalette.vue"
   - "https://m3ui.dev/composables/usecolorpalette.md"
-verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -172,7 +172,7 @@ const { palette, set, setContrast } = useM3ColorPalette()
 
 ### Scenario: company brand colour from a seed
 
-A company-wide brand colour that a user's stored choice cannot override: pass `seed` with `persistPalette: false` to `createM3UI` (see that card), and let a settings screen try other colours with `setSeed`. With persistence off those changes last only for the session (source: pkg:src/plugin.ts:151-154; pkg:src/composables/useColorPalette.ts:373-376).
+A company-wide brand colour that a user's stored choice cannot override: pass `seed` with `persistPalette: false` to `createM3UI` (see that card), and let a settings screen try other colours with `setSeed`. With persistence off those changes last only for the session (source: pkg:src/plugin.ts:168-171; pkg:src/composables/useColorPalette.ts:373-376).
 
 ```vue
 <script setup lang="ts">
@@ -196,11 +196,12 @@ const valid = () => /^#[0-9a-fA-F]{6}$/.test(brand.value)
 - `setSeed` and `set` of a generated custom palette are asynchronous: the attribute changes when the CSS is ready, so do not read the new palette right after calling `set()` for a custom palette (source: pkg:src/composables/useColorPalette.ts:217-226; pkg:src/composables/useColorPalette.ts:277-279).
 - Medium and high contrast of built-in palettes do nothing without the `palettes-contrast` stylesheet (source: pkg:src/composables/useColorPalette.ts:106-109).
 - A first-visit default from `createM3UI` never overrides a returning user's stored palette unless `persistPalette: false` (see `createM3UI`) (source: pkg:src/composables/useColorPalette.ts:360-370).
+- **Hydration mismatch without `initialState`**: the module reads `localStorage` when it is first imported (`ref(read(PALETTE_KEY) ?? 'purple')`), so on the client `palette` already holds the stored choice on the first render, while a server that has no `createM3UI({ initialState })` renders `'purple'` (the refs it returns are then the shared module refs, not per-request values). A picker that renders `palette` (selected swatch, `aria-checked`) mismatches on hydration. `@m3ui-vue/nuxt` avoids it (its `cookies` option, on by default, builds `initialState` from the palette and contrast cookies); a hand-rolled SSR app needs `cookies: true` plus `initialState` from the request, or must render the picker in `<ClientOnly>` (source: pkg:src/composables/useColorPalette.ts:84-110; pkg:src/composables/useColorPalette.ts:304-318; pkg:src/composables/_ssrState.ts:26-41; nuxt:dist/runtime/plugin.js:29-34).
 - With a seed default, the server and the first paint still show the baseline: a seed cannot be generated before the app loads; later visits use the cached CSS (source: pkg:src/composables/themeInitScript.ts:15-21).
 - With persistence off (`setPersistPalette(false)` or `createM3UI({ persistPalette: false })`) neither the palette id nor the generated CSS is stored, so a reload starts from the plugin defaults (inferred from source: pkg:src/composables/useColorPalette.ts:199-203; pkg:src/composables/useColorPalette.ts:209).
 
 ## Demo
 
 - Docs page: https://m3ui.dev/composables/usecolorpalette.md
-- Palette generator demo: docs@51b7fdc:src/pages/PalettesPage.vue
-- Source: docs@51b7fdc:src/pages/composables/useColorPalette.vue
+- Palette generator demo: docs@b784151:src/pages/PalettesPage.vue
+- Source: docs@b784151:src/pages/composables/useColorPalette.vue

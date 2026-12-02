@@ -12,15 +12,15 @@ keywords: [sparkline, trend chart, mini chart, svg chart, line chart, area chart
 sources:
   - "pkg:src/components/MSparkline.vue:1-250"
   - "pkg:src/__tests__/MSparkline.test.ts:28-96"
-  - "pkg:src/__tests__/ssr.test.ts:49"
-  - "pkg:src/__tests__/ssr.test.ts:65-77"
+  - "pkg:src/__tests__/ssr.test.ts:53"
+  - "pkg:src/__tests__/ssr.test.ts:71-84"
   - "pkg:src/composables/_useSpring.ts:17-78"
-  - "pkg:src/composables/useLocale.ts:814"
+  - "pkg:src/composables/useLocale.ts:840"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@9a05736:CHANGELOG.md:395"
-  - "docs@51b7fdc:src/pages/components/data-display/MSparkline.vue"
-verified: { by: "B2", at: "2026-11-27", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:533"
+  - "docs@b784151:src/pages/components/data-display/MSparkline.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -31,7 +31,7 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Compact trend indicators next to KPI values, inside `MStatCard.footer`, or in dense `MDataTable` rows (source: pkg:src/components/MSparkline.vue:3-4; docs@51b7fdc:src/pages/components/data-display/MSparkline.vue).
+- Compact trend indicators next to KPI values, inside `MStatCard.footer`, or in dense `MDataTable` rows (source: pkg:src/components/MSparkline.vue:3-4; docs@b784151:src/pages/components/data-display/MSparkline.vue).
 - Line/area trajectories with optional target `baseline`, or compact bar comparisons (including negative values relative to zero) (source: pkg:src/components/MSparkline.vue:19-33; pkg:src/__tests__/MSparkline.test.ts:63-73).
 
 ### When not to use
@@ -65,14 +65,14 @@ verified: { by: "B2", at: "2026-11-27", method: "source-read" }
 
 ## Accessibility
 
-- Exposes `role="img"` and an `aria-label` formatted from `t.sparklineSummary` (`"From {first} to {last}, low {min}, high {max}"` in the app's locale with up to 2 fraction digits), or the custom `label` prop (source: pkg:src/components/MSparkline.vue:173-183; pkg:src/components/MSparkline.vue:188; pkg:src/composables/useLocale.ts:814; pkg:src/__tests__/MSparkline.test.ts:28-38).
+- Exposes `role="img"` and an `aria-label` formatted from `t.sparklineSummary` (`"From {first} to {last}, low {min}, high {max}"` in the app's locale with up to 2 fraction digits), or the custom `label` prop (source: pkg:src/components/MSparkline.vue:173-183; pkg:src/components/MSparkline.vue:188; pkg:src/composables/useLocale.ts:840; pkg:src/__tests__/MSparkline.test.ts:28-38).
 - The `<svg>` itself is `aria-hidden="true"` (source: pkg:src/components/MSparkline.vue:189).
 - `interactive` uses pointer events (`pointermove` / `pointerleave`) with no keyboard cursor navigation (source: pkg:src/components/MSparkline.vue:188).
 
 ## SSR / Nuxt
 
-- Renders on the server with the default `96×28` dimensions (`ssr.test.ts` renders `{ data: [3, 1, 4, 1, 5] }`) and resizes via `ResizeObserver` on client mount (source: pkg:src/components/MSparkline.vue:51-64; pkg:src/__tests__/ssr.test.ts:49; pkg:src/__tests__/ssr.test.ts:65-77).
-- Auto-imported in Nuxt as `<MSparkline>` (source: nuxt:dist/module.mjs:52-56).
+- Renders on the server with the default `96×28` dimensions (`ssr.test.ts` renders `{ data: [3, 1, 4, 1, 5] }`) and resizes via `ResizeObserver` on client mount (source: pkg:src/components/MSparkline.vue:51-64; pkg:src/__tests__/ssr.test.ts:53; pkg:src/__tests__/ssr.test.ts:71-84).
+- Auto-imported in Nuxt as `<MSparkline>` (source: nuxt:dist/module.mjs:56-60).
 
 ## Examples
 
@@ -150,6 +150,10 @@ const props = defineProps<{
 
 ## Pitfalls
 
+- `color` role names are a fixed list (`primary`, `secondary`, `tertiary`, `error`, `success`, `on-surface`, `on-surface-variant`, `outline`, `inverse-primary`). `warning`, `info` and `*-container` names are not in it, so they are used as raw CSS colours and are invalid (the line or bars disappear). For a themed warning pass `color="var(--color-warning)"` after defining that role yourself (see the `color` foundation card); any `var(--color-...)` works because the value is used unchanged as `stroke` / `fill` (source: pkg:src/components/MSparkline.vue:46-47; pkg:src/components/MSparkline.vue:215; pkg:src/components/MSparkline.vue:221).
+- A box wider than the default is drawn at `96 x 28` on the server and during hydration, then redrawn at its real size in `onMounted` (width and height are reactive refs), so a `class="w-full"` sparkline visibly grows after load; reserve the space with the size classes so only the drawing, not the layout, changes. This is not a hydration mismatch because the server and first client render both use 96 x 28 (source: pkg:src/components/MSparkline.vue:51-63; pkg:src/components/MSparkline.vue:189).
+- `interactive` on a touch screen: the component sets no `touch-action`, so a finger dragging across it scrolls the page and the browser fires `pointercancel`, not a stream of `pointermove`; `hover` is effectively mouse and pen only unless you add `touch-none` to the root (source: pkg:src/components/MSparkline.vue:188).
+- A single data point draws no line (a one-point path is only `M`), only the dot when `showLast` is on; an empty `data` draws nothing and gets an empty `aria-label` (source: pkg:src/components/MSparkline.vue:95; pkg:src/components/MSparkline.vue:176).
 - `type="bar"` draws `0` horizontal padding (`pad = 0`), whereas `line` and `area` reserve edge padding for `strokeWidth` and the endpoint dot; bar charts do not show the `showLast` dot (source: pkg:src/components/MSparkline.vue:87; pkg:src/components/MSparkline.vue:171).
 - `interactive` relies exclusively on pointer events (`pointermove` / `pointerleave`) and does not accept keyboard focus or arrow navigation (source: pkg:src/components/MSparkline.vue:155-188).
 - If the element is mounted inside a hidden container (`display: none`, where `clientWidth === 0`), `ResizeObserver` clamps `width` and `height` to `1` until the container becomes visible (source: pkg:src/components/MSparkline.vue:56-62).
@@ -157,4 +161,4 @@ const props = defineProps<{
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MSparkline.vue and https://m3ui.dev/components/data-display/msparkline
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MSparkline.vue and https://m3ui.dev/components/data-display/msparkline

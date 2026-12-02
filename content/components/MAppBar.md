@@ -14,9 +14,9 @@ sources:
   - "pkg:src/components/MIconButton.vue:17-33"
   - "pkg:src/components/MTopAppBar.vue:234"
   - "pkg:dist/api.json"
-  - "lib@9a05736:CHANGELOG.md:831"
-  - "docs@51b7fdc:src/pages/components/navigation/MAppBar.vue"
-verified: { by: "B4", at: "2026-11-26", method: "source-read" }
+  - "lib@5999b7c:CHANGELOG.md:969"
+  - "docs@b784151:src/pages/components/navigation/MAppBar.vue"
+verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
@@ -53,7 +53,7 @@ has no scroll behaviour, no title typography and no navigation button of its own
 
 - Purely presentational: no state, no events, no two-way binding, no scroll handling (inferred from source: pkg:src/components/MAppBar.vue:10-58).
 - The default slot content is not styled as a title: put your own `text-title-large` element in it (the demo does the
-  same: docs@51b7fdc:src/pages/components/navigation/MAppBar.vue).
+  same: docs@b784151:src/pages/components/navigation/MAppBar.vue).
 - `class`, `style` and other attributes fall through to the root `<div>` (single root; inferred from source: pkg:src/components/MAppBar.vue:30).
 
 ## Styling
@@ -61,7 +61,7 @@ has no scroll behaviour, no title typography and no navigation button of its own
 - Colours, height and shadow come only from the props above; the bar is `w-full`. To change them from outside use a
   class on the component (it lands on the root) rather than copying the markup.
 - With a coloured bar the icon buttons in the slots keep their own colour (the default `MIconButton` tone is
-  `on-surface-variant`, source: lib@9a05736:CHANGELOG.md:831): set `MIconButton.contentColor` (an M3 role such as `on-primary`, or any CSS
+  `on-surface-variant`, source: lib@5999b7c:CHANGELOG.md:969): set `MIconButton.contentColor` (an M3 role such as `on-primary`, or any CSS
   colour) on the button (source: pkg:src/components/MIconButton.vue:29-32; pkg:src/components/MIconButton.vue:73-77).
 
 ## Accessibility
@@ -168,9 +168,10 @@ const open = defineModel<boolean>('open', { default: false })
 - Coloured variants do not recolour slot content; see Styling.
 - For a real top-of-screen bar that reacts to scrolling, switching to `MTopAppBar` later changes the root to `<header>`
   and the title to an `<h1>`; re-check your CSS selectors (source: pkg:src/components/MTopAppBar.vue:234).
+- The default slot box is `flex flex-1 items-center overflow-hidden` with no `truncate`: a long title is clipped without an ellipsis unless you put `truncate` on your own element (a flex child needs `min-w-0` too). The bar is not sticky or fixed: root is a plain `w-full` div, so add `sticky top-0 z-10` yourself; `dense` makes the inner row `h-12`, otherwise `h-16` (source: pkg:src/components/MAppBar.vue:30-50).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/navigation/MAppBar.vue
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/navigation/MAppBar.vue
 - Site: https://m3ui.dev/components/navigation/mappbar (Markdown: https://m3ui.dev/components/navigation/mappbar.md)
-- Not used by any of the 22 example apps (inferred from a search of `src/examples` at docs@51b7fdc).
+- Not used by any of the 22 example apps (inferred from a search of `src/examples` at docs@b784151).
