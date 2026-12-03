@@ -145,7 +145,7 @@ sources:
   - "https://m3.material.io/styles/motion/transitions/applying-transitions"
   - "https://m3.material.io/foundations/usability/overview"
   - "https://m3.material.io/styles/motion/transitions/applying-transitions"
-  - "pkg:src/styles/theme.css:116-143"
+  - "pkg:src/styles/theme.css:119-146"
   - "pkg:src/composables/motion.ts:1-73"
   - "pkg:src/__tests__/motion.test.ts"
   - "pkg:src/components/MTransition.vue:16"
@@ -168,7 +168,7 @@ M3's motion system is physics-based: **motion schemes** (expressive, standard) o
 (position, size, shape) and **effects** (color, opacity), each fast/default/slow (source:
 https://m3.material.io/styles/motion/overview/how-it-works). Easing and duration tokens remain for CSS and simple
 tweens (source: https://m3.material.io/styles/motion/easing-and-duration/tokens-specs). M3UI has both: CSS
-`--ease-*` / `--duration-*` (source: pkg:src/styles/theme.css:116-143), the same values in JS (`motionEasings`,
+`--ease-*` / `--duration-*` (source: pkg:src/styles/theme.css:119-146), the same values in JS (`motionEasings`,
 `motionDurations`, `cubicBezier`) and spring specs (`motionSprings`, `useSpring`) (source: pkg:src/composables/motion.ts:1-73).
 Spring details are in the springs guideline.
 
@@ -188,7 +188,7 @@ Suggested defaults: emphasized 500ms (on screen), emphasized decelerate 400ms (e
 https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration). On the web the full
 emphasized curve is a path that CSS cannot express; M3 suggests standard as the CSS fallback
 (source: https://m3.material.io/styles/motion/easing-and-duration/tokens-specs), and M3UI's `--ease-emphasized`
-indeed equals `--ease-standard`, `cubic-bezier(0.2, 0, 0, 1)` (source: pkg:src/styles/theme.css:119-122).
+indeed equals `--ease-standard`, `cubic-bezier(0.2, 0, 0, 1)` (source: pkg:src/styles/theme.css:122-125).
 
 ### enter-exit-asymmetry
 

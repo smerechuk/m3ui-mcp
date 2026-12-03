@@ -18,6 +18,8 @@ sources:
   - "pkg:src/components/MContextMenu.vue"
   - "lib@5999b7c:CHANGELOG.md"
   - "docs@b784151:src/pages/components/navigation/MMenu.vue"
+  - "pkg:src/composables/_menuGroups.ts:24-31"
+  - "pkg:src/components/MMenuItem.vue:130-131"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

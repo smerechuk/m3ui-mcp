@@ -20,8 +20,9 @@ sources:
   - "pkg:src/components/MBottomSheet.vue:51-55"
   - "pkg:src/components/MProgressBar.vue:370-378"
   - "pkg:src/components/MAlert.vue:70-82"
-  - "pkg:src/styles/theme.css:54-55"
-  - "pkg:src/styles/theme.css:294-295"
+  - "pkg:src/styles/theme.css:57-58"
+  - "pkg:src/styles/theme.css:297-298"
+  - "pkg:src/components/MDialog.vue:106-147"
 verified:
   by: "R2"
   at: "2026-12-02"

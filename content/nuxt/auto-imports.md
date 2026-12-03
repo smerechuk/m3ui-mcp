@@ -33,7 +33,7 @@ Components are registered globally by their library name (`<MButton>`, `<MDataTa
 
 ### Components
 
-Every entry of `components` in `api.json` is registered with `addComponent({ name, export: name, filePath: entry })`, where `entry` is the package or subpath the component comes from (source: nuxt:dist/module.mjs:58-61). In library 1.10.1 that is 240 components: 200 from the main entry and 40 from subpaths (source: pkg:dist/api.json).
+Every entry of `components` in `api.json` is registered with `addComponent({ name, export: name, filePath: entry })`, where `entry` is the package or subpath the component comes from (source: nuxt:dist/module.mjs:58-61). In library 1.10.2 that is 240 components: 200 from the main entry and 40 from subpaths (source: pkg:dist/api.json).
 
 Entry points whose underlying package is optional are registered only when that package resolves from the app, otherwise the tag is an unknown component instead of a failing import (source: nuxt:dist/module.mjs:5-18; nuxtrepo@24c58d9:CHANGELOG.md:32-35):
 
@@ -54,7 +54,7 @@ The subpaths `/media`, `/flow`, `/gantt` and `/draw` have no peer package and ar
 
 ### Composables
 
-Only values whose name matches `use` plus a capital letter are registered, as `use` + prefix + the rest of the name; the default prefix is `M3` (source: nuxt:dist/module.mjs:63-70). In library 1.10.1 that is 30 composables:
+Only values whose name matches `use` plus a capital letter are registered, as `use` + prefix + the rest of the name; the default prefix is `M3` (source: nuxt:dist/module.mjs:63-70). In library 1.10.2 that is 30 composables:
 
 | Entry point | Auto-imported as |
 |---|---|

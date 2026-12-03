@@ -28,6 +28,8 @@ sources:
   - "lib@5999b7c:CHANGELOG.md:1252"
   - "docs@b784151:src/pages/components/inputs/MTextField.vue"
   - "https://m3.material.io/components/text-fields/overview"
+  - "pkg:src/composables/_useFieldValidation.ts:93-250"
+  - "pkg:src/composables/_fieldLayout.ts:82-117"
 verified: { by: "c01-inputs-fields", at: "2026-11-26", method: "source-read" }
 ---
 

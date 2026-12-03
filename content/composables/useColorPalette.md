@@ -19,6 +19,7 @@ sources:
   - "lib@5999b7c:CHANGELOG.md"
   - "docs@b784151:src/pages/composables/useColorPalette.vue"
   - "https://m3ui.dev/composables/usecolorpalette.md"
+  - "nuxt:dist/runtime/plugin.js:29-34"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

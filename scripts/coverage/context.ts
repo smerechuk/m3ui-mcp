@@ -30,7 +30,10 @@ export const EXPECTED_IDS: Record<string, string[]> = {
     'interaction-states', 'accessibility', 'dark-mode-and-contrast', 'i18n',
   ],
   expressive: ['principles', 'emphasis-and-hierarchy', 'shape-morph', 'springs', 'expressive-components', 'when-not-to'],
-  nuxt: ['module-options', 'ssr-and-hydration', 'cookies-and-theme-script', 'auto-imports', 'i18n-auto', 'pitfalls'],
+  nuxt: [
+    'module-options', 'ssr-and-hydration', 'cookies-and-theme-script', 'auto-imports', 'i18n-auto', 'pitfalls',
+    'optional-peers', 'fonts-and-icons', 'server-state', 'app-structure',
+  ],
   recipes: [
     'form-validation', 'confirm-destructive-action', 'snackbar-undo', 'list-search-empty-state', 'data-table',
     'list-detail-adaptive', 'adaptive-navigation', 'top-app-bar-search', 'bottom-sheet-actions', 'fab-and-fab-menu',
@@ -79,7 +82,7 @@ export const KNOWN_EXTERNAL_USE = new Set((
 export const KNOWN_WEB_IDENTIFIERS = new Set((
   'onMounted onUnmounted onBeforeUnmount onBeforeUpdate onUpdated onActivated markRaw '
   + 'requestAnimationFrame setAttribute matchMedia clearTimeout setTimeout preventDefault offsetWidth offsetHeight scrollTop currentColor '
-  + 'beforeEach afterEach onError jumpTo doubleClickZoom'
+  + 'beforeEach afterEach onError jumpTo doubleClickZoom createSSRApp strictTemplates peerDependencies peerDependenciesMeta'
 ).split(' '))
 
 export const normEvent = (name: string): string =>
@@ -135,10 +138,14 @@ export function createContext(paths: Paths, built: BuiltResult): CoverageContext
 
   const cssVars = new Set<string>()
   const cssClasses = new Set<string>(['dark'])
+  // camelCase names present in the package source (internal composables, helpers, component state, options it
+  // passes to Tiptap or MapLibre, browser APIs it calls), so prose explaining internals is checked against the code
+  const srcDeclared: string[] = []
   for (const rel of walkSrc(paths.pkg)) {
     const text = readText(path.join(paths.pkg, ...rel.split('/')))
     for (const m of text.matchAll(/(--[a-z][\w-]*)/g)) if (!m[1]!.endsWith('-')) cssVars.add(m[1]!)
     if (rel.endsWith('.css')) for (const m of text.matchAll(/\.([a-z][\w-]*)/g)) cssClasses.add(m[1]!)
+    else for (const m of text.matchAll(/\b([a-z]+[A-Z][A-Za-z0-9]*)\b/g)) srcDeclared.push(m[1]!)
   }
   for (const u of p1.theme.utilities) cssClasses.add(u.name)
 
@@ -176,6 +183,7 @@ export function createContext(paths: Paths, built: BuiltResult): CoverageContext
     ...api.types.flatMap((t) => [...t.source.matchAll(/^\s*(?:readonly\s+)?(\w+)\??\s*[:(]/gm)].map((m) => m[1]!)),
     ...api.values.flatMap((v) => [...v.signature.matchAll(/(\w+)\??\s*:/g)].map((m) => m[1]!)),
     ...dtsIdentifiers,
+    ...srcDeclared,
   ])
 
   const gapAnchors = content.gaps ? anchorsOf(content.gaps.text) : new Set<string>()

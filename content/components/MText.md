@@ -11,7 +11,7 @@ related: [MTitle, MSubtitle, MSection, MTypewriter]
 keywords: [text, typography, type scale, display, headline, title, body, label, truncate, line clamp, semantic tag, tekst, typografia, nagłówek, przycinanie, skala typograficzna]
 sources:
   - "pkg:src/components/MText.vue:1-122"
-  - "pkg:src/styles/theme.css:152-202"
+  - "pkg:src/styles/theme.css:155-205"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "lib@5999b7c:CHANGELOG.md:1431"
@@ -59,7 +59,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Styling
 
-- Typography sizes and line-heights come from the M3 theme tokens (`--text-display-large` through `--text-label-small`) in `theme.css` (source: pkg:src/styles/theme.css:152-202; pkg:src/components/MText.vue:57-73).
+- Typography sizes and line-heights come from the M3 theme tokens (`--text-display-large` through `--text-label-small`) in `theme.css` (source: pkg:src/styles/theme.css:155-205; pkg:src/components/MText.vue:57-73).
 - `color` defaults to `'inherit'`, so `MText` adopts its container's text color (such as `text-on-primary-container` inside a tinted box) unless explicitly overridden (source: pkg:src/components/MText.vue:36; pkg:src/components/MText.vue:82).
 - `MText` uses base type-scale classes (`text-<variant>`), not the `-emphasized` variants; pass `weight="medium"` or `weight="bold"` when emphasis is needed (source: pkg:src/components/MText.vue:57-73; pkg:src/components/MText.vue:85-89).
 

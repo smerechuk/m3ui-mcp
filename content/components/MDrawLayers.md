@@ -16,6 +16,7 @@ sources:
   - "nuxt:dist/module.mjs:56-61"
   - "lib@5999b7c:CHANGELOG.md:411"
   - "docs@b784151:src/pages/components/draw/MDrawLayers.vue"
+  - "pkg:src/composables/drawGeometry.ts:53"
 verified:
   by: "R2"
   at: "2026-12-02"

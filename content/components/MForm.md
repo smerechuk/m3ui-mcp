@@ -11,6 +11,9 @@ related: [MTextField, MSelect, MCheckbox, MFormRenderer, MFormBuilder]
 keywords: [form, validation, submit, rules, schema, zod, valibot, standard schema, required, mform, walidacja, formularz, sprawdzanie danych, walidator, reguły walidacji, schemat walidacji]
 sources:
   - "pkg:dist/api.json"
+  - "pkg:src/components/MForm.vue:153-168"
+  - "pkg:src/composables/_useFieldValidation.ts:119"
+  - "pkg:src/components/MButton.vue:64"
 verified:
   by: "R2"
   at: "2026-12-02"

@@ -32,7 +32,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@m3ui-vue/m3ui-vue": "^1.10.1",
+    "@m3ui-vue/m3ui-vue": "^1.10.2",
     "@m3ui-vue/nuxt": "0.7.0",
     "@types/node": "24.19.4",
     "@vitest/coverage-v8": "^5.1.2",

@@ -19,6 +19,8 @@ sources:
   - "pkg:dist/api.json"
   - "lib@5999b7c:CHANGELOG.md:228"
   - "docs@b784151:src/pages/components/inputs/MProductConfigurator.vue"
+  - "pkg:src/directives/vRipple.ts:31-33"
+  - "pkg:src/directives/vTooltip.ts:45-49"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

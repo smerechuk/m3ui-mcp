@@ -14,6 +14,7 @@ sources:
   - "pkg:src/plugin.ts:27-113"
   - "pkg:src/composables/themeInitScript.ts:15-54"
   - "nuxtrepo@24c58d9:CHANGELOG.md:8-75"
+  - "pkg:src/locales/ar.ts:4-6"
 verified:
   by: "R2"
   at: "2026-12-02"

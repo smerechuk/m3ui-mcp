@@ -94,7 +94,7 @@ sources:
   - "pkg:src/components/MIconButton.vue:233"
   - "pkg:src/components/MTopAppBar.vue:250-255"
   - "pkg:src/components/MButton.vue:139-143"
-  - "pkg:src/styles/theme.css:354-368"
+  - "pkg:src/styles/theme.css:357-371"
   - "pkg:README.md:33-66"
   - "nuxt:README.md:52"
 verified:
@@ -110,7 +110,7 @@ https://m3.material.io/styles/icons/applying-icons). The standard size is 24dp (
 https://m3.material.io/styles/icons/designing-icons). M3UI draws every icon through `MIcon`, which writes the glyph name
 into a span with the `material-symbols-outlined` class (source: pkg:src/components/MIcon.vue:1-39). The package ships
 the CSS rule but **not** the font file: you load `Material Symbols Outlined` and Roboto yourself, from the Google Fonts
-CDN or self-hosted with the `material-symbols` package (source: pkg:README.md:33-66; pkg:src/styles/theme.css:354-368).
+CDN or self-hosted with the `material-symbols` package (source: pkg:README.md:33-66; pkg:src/styles/theme.css:357-371).
 The Nuxt module has the same requirement (source: nuxt:README.md:52).
 
 ## Principles
@@ -119,7 +119,7 @@ The Nuxt module has the same requirement (source: nuxt:README.md:52).
 
 One font, four axes; tune them instead of mixing sets (source: https://m3.material.io/styles/icons/applying-icons).
 `MIcon` only exposes `size` and `filled` (source: pkg:src/components/MIcon.vue:15-28). To change weight, grade or optical
-size, set `font-variation-settings` on a wrapper (inferred from source: pkg:src/styles/theme.css:354-368); the CDN URL
+size, set `font-variation-settings` on a wrapper (inferred from source: pkg:src/styles/theme.css:357-371); the CDN URL
 in the README requests all four axes (source: pkg:README.md:41).
 
 ### default-size-24

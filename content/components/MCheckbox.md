@@ -20,6 +20,7 @@ sources:
   - "lib@5999b7c:CHANGELOG.md:989-993"
   - "docs@b784151:src/pages/components/inputs/MCheckbox.vue"
   - "https://m3.material.io/components/checkbox"
+  - "pkg:src/composables/_useFieldValidation.ts:200"
 verified: { by: "c02-inputs-controls", at: "2026-11-26", method: "source-read" }
 ---
 

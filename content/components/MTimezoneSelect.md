@@ -11,6 +11,7 @@ related: [MCountrySelect, MDatePicker, MAutocomplete]
 keywords: [timezone, time zone, iana, utc, offset, picker, select, strefa czasowa, wybór strefy, utc offset, czas lokalny]
 sources:
   - "pkg:dist/api.json"
+  - "pkg:src/components/MTimezoneSelect.vue:58-106"
 verified:
   by: "R2"
   at: "2026-12-02"

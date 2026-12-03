@@ -37,6 +37,7 @@ sources:
   - "https://m3.material.io/components/floating-action-button/overview"
   - "https://m3.material.io/components/floating-action-button/guidelines"
   - "docs@b784151:src/pages/components/buttons/MFab.vue"
+  - "https://nuxt.com/docs/4.x/api/components/teleports"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

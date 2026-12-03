@@ -12,7 +12,7 @@ keywords: [subtitle, secondary text, muted text, caption, body text, description
 sources:
   - "pkg:src/components/MSubtitle.vue:1-38"
   - "pkg:src/components/MText.vue:49-51"
-  - "pkg:src/styles/theme.css:183-189"
+  - "pkg:src/styles/theme.css:186-192"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "lib@5999b7c:CHANGELOG.md:1431"
@@ -40,9 +40,9 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - Renders `MText` forwarding `variant`, `color`, `align` and `truncate` with the `default` slot (source: pkg:src/components/MSubtitle.vue:34-37).
 - `size`:
-  - `large` (default) → `MText.variant="body-large"` (`<p>`, 16px) (source: pkg:src/components/MSubtitle.vue:22-29; pkg:src/components/MText.vue:49; pkg:src/styles/theme.css:183).
-  - `medium` → `MText.variant="body-medium"` (`<p>`, 14px) (source: pkg:src/components/MSubtitle.vue:27; pkg:src/components/MText.vue:50; pkg:src/styles/theme.css:186).
-  - `small` → `MText.variant="body-small"` (`<p>`, 12px) (source: pkg:src/components/MSubtitle.vue:28; pkg:src/components/MText.vue:51; pkg:src/styles/theme.css:189).
+  - `large` (default) → `MText.variant="body-large"` (`<p>`, 16px) (source: pkg:src/components/MSubtitle.vue:22-29; pkg:src/components/MText.vue:49; pkg:src/styles/theme.css:186).
+  - `medium` → `MText.variant="body-medium"` (`<p>`, 14px) (source: pkg:src/components/MSubtitle.vue:27; pkg:src/components/MText.vue:50; pkg:src/styles/theme.css:189).
+  - `small` → `MText.variant="body-small"` (`<p>`, 12px) (source: pkg:src/components/MSubtitle.vue:28; pkg:src/components/MText.vue:51; pkg:src/styles/theme.css:192).
 - `color`: defaults to `'on-surface-variant'`, also accepts `'on-surface'`, `'primary'`, `'secondary'`, `'tertiary'`, `'error'`, `'inherit'` (source: pkg:src/components/MSubtitle.vue:16; pkg:src/components/MSubtitle.vue:22).
 - `align`: `'left'`, `'center'`, `'right'`; `truncate`: `boolean` (source: pkg:src/components/MSubtitle.vue:18-20).
 

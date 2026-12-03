@@ -95,7 +95,7 @@ sources:
   - "https://m3.material.io/styles/elevation/overview"
   - "https://m3.material.io/styles/elevation/applying-elevation"
   - "https://m3.material.io/styles/elevation/tokens"
-  - "pkg:src/styles/theme.css:145-150"
+  - "pkg:src/styles/theme.css:148-153"
   - "pkg:src/components/MCard.vue:80-104"
   - "pkg:src/components/MButton.vue:158-184"
   - "pkg:src/components/MTopAppBar.vue:44"
@@ -110,7 +110,7 @@ verified:
 
 Elevation is the z-distance between surfaces, in six levels; tokens carry no shadow or color, each platform decides
 how to render them, and M3 prefers tonal surface color over shadows (source: https://m3.material.io/styles/elevation/overview).
-M3UI renders levels 1-5 as `shadow-elevation-*` utilities (source: pkg:src/styles/theme.css:145-150) and its components
+M3UI renders levels 1-5 as `shadow-elevation-*` utilities (source: pkg:src/styles/theme.css:148-153) and its components
 pick their own level and hover/press behavior.
 
 ## Principles
@@ -151,7 +151,7 @@ Modals dim the page behind them (source: https://m3.material.io/styles/elevation
 
 - `shadow-elevation-1` … `shadow-elevation-5`; `shadow-none` for level 0.
 - In dark mode the shadows stay black (`--color-shadow` is black in both themes); tonal containers do the visible work
-  (source: pkg:src/styles/theme.css:75; pkg:src/styles/theme.css:315).
+  (source: pkg:src/styles/theme.css:78; pkg:src/styles/theme.css:318).
 - `data-scrolled:` variant from `v-scroll-elevation` lets you add your own shadow while scrolled.
 
 ## Application guide

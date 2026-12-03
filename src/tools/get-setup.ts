@@ -189,7 +189,7 @@ export default defineTool({
     'How to install and configure M3UI in either plain Vue 3 (`target: "vue"`, e.g. Vite, SPA, SSR: CSS import order, createM3UI options, explicit imports, self-hosted Material Symbols fonts, SSR hydration, optional subpath entry points, M3Locale presets) or Nuxt 3/4 (`target: "nuxt"`: @m3ui-vue/nuxt module options, useM3* auto-imports, cookies, themeScript, SSR). Omit `target` for a quick framework overview. Use `topic` to inspect a specific guide or option.',
   shape: {
     target: z.enum(['vue', 'nuxt']).optional().describe('"vue" for Vue 3 (Vite / SPA / SSR) or "nuxt" for @m3ui-vue/nuxt. Omit for an overview.'),
-    topic: z.string().optional().describe('Topic id or option name (Vue: "css", "plugin", "fonts", "ssr"; Nuxt: doc id like "cookies", "themeScript", or any `m3ui.*` option).'),
+    topic: z.string().optional().describe('Topic id or option name (Vue: "css", "plugin", "fonts", "ssr"; Nuxt: doc id like "module-options", "ssr-and-hydration", "cookies-and-theme-script", "auto-imports", "i18n-auto", "pitfalls", "optional-peers", "fonts-and-icons", "server-state", "app-structure", or any `m3ui.*` option).'),
     sections: z.array(z.enum(['vueTopics', 'nuxtDocs'])).optional().describe('Overview sections to return after a truncated JSON response.'),
     optionLimit: z.number().int().min(1).max(1000).optional().describe('Maximum Nuxt options in JSON after a truncated response.'),
     ...commonShape

@@ -326,6 +326,87 @@
  },
  "docs": [
   {
+   "id": "app-structure",
+   "title": "App structure in Nuxt: app.vue, layouts, navigation and links",
+   "titlePl": "Struktura aplikacji w Nuxt: app.vue, layouty, nawigacja i linki",
+   "summary": "Where the app frame goes in a Nuxt app (MNavigationSuite or MScaffold in a layout, MPageProgress once in app.vue), how navigation items with `to` become RouterLinks through Nuxt's router, and why the route, not v-model, should drive the selected destination.",
+   "keywords": [
+    "nuxt",
+    "nuxt module",
+    "moduł nuxt",
+    "m3ui nuxt",
+    "app.vue",
+    "layout",
+    "nuxtlayout",
+    "nuxtpage",
+    "nuxtlink",
+    "routerlink",
+    "navigation",
+    "navigation suite",
+    "scaffold",
+    "useroute",
+    "links",
+    "struktura aplikacji",
+    "układ",
+    "nawigacja",
+    "linki",
+    "szkielet aplikacji"
+   ],
+   "options": [
+    "cookies",
+    "viewportHints"
+   ],
+   "sections": {
+    "summary": "Put the app frame (`MNavigationSuite` for adaptive bottom-bar/rail navigation, or `MScaffold` for a top bar, bottom bar and FAB) in a Nuxt layout, and keep `app.vue` to `NuxtLayout` + `NuxtPage` plus app-wide pieces such as `MPageProgress`. Navigation items with `to` render as `RouterLink`, which in Nuxt is the app's router, so links work without `NuxtLink` (source: pkg:src/composables/_useItemLink.ts:12-18).",
+    "details": "### Links\n\n- Navigation items (`MNavigationSuite`, `MNavigationRail`, `MShortNavigationBar`) with `to` render a `RouterLink` when the app has vue-router, a plain `<a href>` without it, and a `<button>` without `to` (source: pkg:src/composables/_useItemLink.ts:12-18). Nuxt installs vue-router, so `to` gives real links (middle-click, new tab, `aria-current`).\n- `MButton` also accepts `to` (string or route object) for a link styled as a button.\n- These are `RouterLink`s, not `NuxtLink`s: Nuxt's link prefetching does not apply to them. Where prefetching matters, wrap your own markup in `<NuxtLink>`.\n\n### The selected destination\n\nDerive the selected item from `useRoute()` and pass it as `:model-value`; let `to` do the navigation. A `v-model` kept in a separate ref drifts from the URL after back/forward navigation or a direct link.\n\n### Adaptive layouts on the server\n\n`MNavigationSuite`, `MListDetail` and `MSupportingPane` choose their layout from the window size. The module gives the server that size from the `m3-viewport` cookie (or client hints, or a device guess) and hands it to the library as `initialState.viewport` (source: nuxt:dist/runtime/plugin.js:15-19; nuxt:dist/runtime/plugin.js:29-40), so keep `cookies` on. See `get_setup({\"target\":\"nuxt\",\"topic\":\"ssr-and-hydration\"})`.\n\n### App-wide pieces\n\n- `MPageProgress` once, in `app.vue` (it wires itself to the router on mount; source: pkg:src/components/MPageProgress.vue:34-44).\n- Toasts need no host component: `useM3Toast()` mounts its own (see topic `server-state` for where to call it).",
+    "examples": "### app.vue\n\n```vue\n<!-- nuxt -->\n<template>\n  <MPageProgress />\n  <NuxtLayout>\n    <NuxtPage />\n  </NuxtLayout>\n</template>\n```\n\n### layouts/default.vue with adaptive navigation\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst route = useRoute()\n\nconst items = [\n  { value: '/orders', label: 'Zamówienia', icon: 'receipt_long', to: '/orders' },\n  { value: '/pick', label: 'Zbieranie', icon: 'shopping_basket', to: '/pick' },\n  { value: '/settings', label: 'Ustawienia', icon: 'settings', to: '/settings' },\n]\n\n// The route decides the selected destination; `to` navigates\nconst current = computed(() => items.find((i) => route.path.startsWith(i.value))?.value ?? '')\n</script>\n\n<template>\n  <MNavigationSuite :model-value=\"current\" :items=\"items\" class=\"h-dvh\">\n    <slot />\n  </MNavigationSuite>\n</template>\n```\n\n### A page with its own top app bar\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\ndefinePageMeta({ layout: 'default' })\n</script>\n\n<template>\n  <MScaffold class=\"h-full\">\n    <template #topBar=\"{ scrollTarget }\">\n      <MTopAppBar title=\"Zamówienia\" scroll-behavior=\"enter-always\" :scroll-target=\"scrollTarget\" />\n    </template>\n    <div class=\"p-4\">\n      <p class=\"text-body-large\">Lista zamówień</p>\n    </div>\n  </MScaffold>\n</template>\n```",
+    "pitfalls": "- `MNavigationSuite` and `MScaffold` have no size of their own: give the outer one the screen height (`class=\"h-dvh\"`), and the inner one `h-full`.\n- A layout that branches on the window size in its own template (not through the adaptive components) renders compact on the server on a first visit; prefer the adaptive components, which get the cookie or guessed size.\n- Two progress drivers (`MPageProgress` with `auto` and a `page:start` plugin) fight over the same shared bar."
+   },
+   "examples": [
+    {
+     "title": "app.vue",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<template>\n  <MPageProgress />\n  <NuxtLayout>\n    <NuxtPage />\n  </NuxtLayout>\n</template>"
+    },
+    {
+     "title": "layouts/default.vue with adaptive navigation",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst route = useRoute()\n\nconst items = [\n  { value: '/orders', label: 'Zamówienia', icon: 'receipt_long', to: '/orders' },\n  { value: '/pick', label: 'Zbieranie', icon: 'shopping_basket', to: '/pick' },\n  { value: '/settings', label: 'Ustawienia', icon: 'settings', to: '/settings' },\n]\n\n// The route decides the selected destination; `to` navigates\nconst current = computed(() => items.find((i) => route.path.startsWith(i.value))?.value ?? '')\n</script>\n\n<template>\n  <MNavigationSuite :model-value=\"current\" :items=\"items\" class=\"h-dvh\">\n    <slot />\n  </MNavigationSuite>\n</template>"
+    },
+    {
+     "title": "A page with its own top app bar",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\ndefinePageMeta({ layout: 'default' })\n</script>\n\n<template>\n  <MScaffold class=\"h-full\">\n    <template #topBar=\"{ scrollTarget }\">\n      <MTopAppBar title=\"Zamówienia\" scroll-behavior=\"enter-always\" :scroll-target=\"scrollTarget\" />\n    </template>\n    <div class=\"p-4\">\n      <p class=\"text-body-large\">Lista zamówień</p>\n    </div>\n  </MScaffold>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/composables/_useItemLink.ts:12-18",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useItemLink.ts#L12-L18"
+    },
+    {
+     "ref": "pkg:src/components/MPageProgress.vue:34-44",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MPageProgress.vue#L34-L44"
+    },
+    {
+     "ref": "nuxt:dist/runtime/plugin.js:15-19",
+     "url": "node_modules/@m3ui-vue/nuxt/dist/runtime/plugin.js"
+    },
+    {
+     "ref": "nuxt:dist/runtime/plugin.js:29-40",
+     "url": "node_modules/@m3ui-vue/nuxt/dist/runtime/plugin.js"
+    }
+   ],
+   "verified": {
+    "by": "nuxt-coverage",
+    "at": "2026-12-03",
+    "method": "source-read"
+   }
+  },
+  {
    "id": "auto-imports",
    "title": "Auto-imports: components and useM3* composables",
    "titlePl": "Automatyczne importy: komponenty i composables useM3*",
@@ -351,7 +432,7 @@
    ],
    "sections": {
     "summary": "Components are registered globally by their library name (`<MButton>`, `<MDataTable>`) and each one is bundled only where it is used. Composables are registered with a prefix so they cannot clash with other modules: `useTheme` becomes `useM3Theme`. The module reads the list from the library's own `dist/api.json`, so a library update adds new components and composables without a module update (source: nuxt:dist/module.mjs:42-70; nuxt:README.md:55-95; nuxtrepo@24c58d9:CHANGELOG.md:25-30).",
-    "details": "### Components\n\nEvery entry of `components` in `api.json` is registered with `addComponent({ name, export: name, filePath: entry })`, where `entry` is the package or subpath the component comes from (source: nuxt:dist/module.mjs:58-61). In library 1.10.1 that is 240 components: 200 from the main entry and 40 from subpaths (source: pkg:dist/api.json).\n\nEntry points whose underlying package is optional are registered only when that package resolves from the app, otherwise the tag is an unknown component instead of a failing import (source: nuxt:dist/module.mjs:5-18; nuxtrepo@24c58d9:CHANGELOG.md:32-35):\n\n| Entry point | Peer package | Components |\n|---|---|---|\n| `/chart` | `chart.js` | `MChart` |\n| `/code-editor` | `codemirror` | `MCodeEditor`, `MJsonEditor` |\n| `/markdown` | `markdown-it` | `MMarkdown` |\n| `/rich-text-editor` | `@tiptap/vue-3` | `MRichTextEditor` |\n| `/terminal` | `@xterm/xterm` | `MTerminal` |\n| `/qrcode` | `qrcode-generator` | `MQRCode` |\n| `/barcode` | `jsbarcode` | `MBarcode` |\n| `/map` | `maplibre-gl` | `MMap` and the other 16 map components |\n| `/pdf` | `pdfjs-dist` | `MPdfViewer` |\n| `/pdf-sign` | `pdf-lib` | `MPdfSigner` (also loads `pdfjs-dist`, which the module does not check) |\n\nThe subpaths `/media`, `/flow`, `/gantt` and `/draw` have no peer package and are always registered. The module checks only the main package of each entry, while the library declares more optional peers: `MChart` also loads `vue-chartjs`, the rich text editor several `@tiptap/*` extensions, the code editor several `@codemirror/*` packages and the terminal `@xterm/addon-fit` (source: pkg:package.json:112-210; pkg:src/components/MChart.vue:103-106; docs@b784151:src/examples/dashboard/README.md:25-27). With only the main package installed the component is registered, and the missing import fails when the component loads (inferred from source: pkg:src/components/MChart.vue:103-106).\n\n### Composables\n\nOnly values whose name matches `use` plus a capital letter are registered, as `use` + prefix + the rest of the name; the default prefix is `M3` (source: nuxt:dist/module.mjs:63-70). In library 1.10.1 that is 30 composables:\n\n| Entry point | Auto-imported as |\n|---|---|\n| main | `useM3Theme`, `useM3ColorPalette`, `useM3Undo`, `useM3Confetti`, `useM3Fireworks`, `useM3Reactions`, `useM3ContainerTransform`, `useM3Toast`, `useM3FieldBg`, `useM3Locale`, `useM3Device`, `useM3AutoGrow`, `useM3ThemeTokens`, `useM3ScrollReveal`, `useM3WindowSizeClass`, `useM3Notification`, `useM3Debounce`, `useM3PageProgress`, `useM3Spring`, `useM3FloorPlan` |\n| `/map` (needs `maplibre-gl`) | `useM3Map`, `useM3MapLayers`, `useM3MapFilter` |\n| `/pdf` (needs `pdfjs-dist`) | `useM3Pdf` |\n| `/media` | `useM3MediaPlayer` |\n| `/flow` | `useM3Flow`, `useM3FlowNode` |\n| `/gantt` | `useM3Gantt`, `useM3ResourceTimeline` |\n| `/draw` | `useM3Drawing` |\n\n(source: pkg:dist/api.json; nuxt:README.md:73-93; nuxtrepo@24c58d9:CHANGELOG.md:12)\n\n### What is not auto-imported\n\nThe other 141 non-directive, non-`use*` values (functions and constants such as `palettes`, `generateScheme`, `seedFromImage`, `motionSprings`, `fireConfetti`, `luhnCheck`, `formatPhone`, `toDrawSvg`, `createM3UI`, `themeInitScript`) and every type must be imported from `@m3ui-vue/m3ui-vue` or its subpath as usual (source: nuxt:README.md:95; nuxt:dist/module.mjs:66-67).\n\nThe eleven directives (`v-ripple`, `v-tooltip`, `v-reveal`, `v-state-layer`, `v-focus-ring`, `v-scroll-elevation`, `v-long-press`, `v-swipe`, `v-click-outside`, `v-skeleton`, `v-sparkle`) are not imports at all: the plugin registers them globally on the Vue app, so they work in any template (source: pkg:src/plugin.ts:141-152; nuxt:dist/runtime/plugin.js:40).\n\n### Switching it off or renaming\n\n- `components: false` registers no components; import them from the package yourself.\n- `composables: false` registers no composables; import `useTheme` and the rest yourself.\n- `composables: { prefix: 'X' }` gives `useXTheme`; an object without `prefix` gives no prefix at all (`useTheme`), while `true` gives `M3`.\n\n(source: nuxt:dist/module.d.mts:30-39; nuxt:dist/module.mjs:58-69)\n\n- When local components are registered with `pathPrefix: false`, avoid naming app components with an `M` + uppercase prefix (e.g. `MButton`), or they may collide with M3UI auto-imports (inferred from source: nuxt:dist/module.mjs:60).",
+    "details": "### Components\n\nEvery entry of `components` in `api.json` is registered with `addComponent({ name, export: name, filePath: entry })`, where `entry` is the package or subpath the component comes from (source: nuxt:dist/module.mjs:58-61). In library 1.10.2 that is 240 components: 200 from the main entry and 40 from subpaths (source: pkg:dist/api.json).\n\nEntry points whose underlying package is optional are registered only when that package resolves from the app, otherwise the tag is an unknown component instead of a failing import (source: nuxt:dist/module.mjs:5-18; nuxtrepo@24c58d9:CHANGELOG.md:32-35):\n\n| Entry point | Peer package | Components |\n|---|---|---|\n| `/chart` | `chart.js` | `MChart` |\n| `/code-editor` | `codemirror` | `MCodeEditor`, `MJsonEditor` |\n| `/markdown` | `markdown-it` | `MMarkdown` |\n| `/rich-text-editor` | `@tiptap/vue-3` | `MRichTextEditor` |\n| `/terminal` | `@xterm/xterm` | `MTerminal` |\n| `/qrcode` | `qrcode-generator` | `MQRCode` |\n| `/barcode` | `jsbarcode` | `MBarcode` |\n| `/map` | `maplibre-gl` | `MMap` and the other 16 map components |\n| `/pdf` | `pdfjs-dist` | `MPdfViewer` |\n| `/pdf-sign` | `pdf-lib` | `MPdfSigner` (also loads `pdfjs-dist`, which the module does not check) |\n\nThe subpaths `/media`, `/flow`, `/gantt` and `/draw` have no peer package and are always registered. The module checks only the main package of each entry, while the library declares more optional peers: `MChart` also loads `vue-chartjs`, the rich text editor several `@tiptap/*` extensions, the code editor several `@codemirror/*` packages and the terminal `@xterm/addon-fit` (source: pkg:package.json:112-210; pkg:src/components/MChart.vue:103-106; docs@b784151:src/examples/dashboard/README.md:25-27). With only the main package installed the component is registered, and the missing import fails when the component loads (inferred from source: pkg:src/components/MChart.vue:103-106).\n\n### Composables\n\nOnly values whose name matches `use` plus a capital letter are registered, as `use` + prefix + the rest of the name; the default prefix is `M3` (source: nuxt:dist/module.mjs:63-70). In library 1.10.2 that is 30 composables:\n\n| Entry point | Auto-imported as |\n|---|---|\n| main | `useM3Theme`, `useM3ColorPalette`, `useM3Undo`, `useM3Confetti`, `useM3Fireworks`, `useM3Reactions`, `useM3ContainerTransform`, `useM3Toast`, `useM3FieldBg`, `useM3Locale`, `useM3Device`, `useM3AutoGrow`, `useM3ThemeTokens`, `useM3ScrollReveal`, `useM3WindowSizeClass`, `useM3Notification`, `useM3Debounce`, `useM3PageProgress`, `useM3Spring`, `useM3FloorPlan` |\n| `/map` (needs `maplibre-gl`) | `useM3Map`, `useM3MapLayers`, `useM3MapFilter` |\n| `/pdf` (needs `pdfjs-dist`) | `useM3Pdf` |\n| `/media` | `useM3MediaPlayer` |\n| `/flow` | `useM3Flow`, `useM3FlowNode` |\n| `/gantt` | `useM3Gantt`, `useM3ResourceTimeline` |\n| `/draw` | `useM3Drawing` |\n\n(source: pkg:dist/api.json; nuxt:README.md:73-93; nuxtrepo@24c58d9:CHANGELOG.md:12)\n\n### What is not auto-imported\n\nThe other 141 non-directive, non-`use*` values (functions and constants such as `palettes`, `generateScheme`, `seedFromImage`, `motionSprings`, `fireConfetti`, `luhnCheck`, `formatPhone`, `toDrawSvg`, `createM3UI`, `themeInitScript`) and every type must be imported from `@m3ui-vue/m3ui-vue` or its subpath as usual (source: nuxt:README.md:95; nuxt:dist/module.mjs:66-67).\n\nThe eleven directives (`v-ripple`, `v-tooltip`, `v-reveal`, `v-state-layer`, `v-focus-ring`, `v-scroll-elevation`, `v-long-press`, `v-swipe`, `v-click-outside`, `v-skeleton`, `v-sparkle`) are not imports at all: the plugin registers them globally on the Vue app, so they work in any template (source: pkg:src/plugin.ts:141-152; nuxt:dist/runtime/plugin.js:40).\n\n### Switching it off or renaming\n\n- `components: false` registers no components; import them from the package yourself.\n- `composables: false` registers no composables; import `useTheme` and the rest yourself.\n- `composables: { prefix: 'X' }` gives `useXTheme`; an object without `prefix` gives no prefix at all (`useTheme`), while `true` gives `M3`.\n\n(source: nuxt:dist/module.d.mts:30-39; nuxt:dist/module.mjs:58-69)\n\n- When local components are registered with `pathPrefix: false`, avoid naming app components with an `M` + uppercase prefix (e.g. `MButton`), or they may collide with M3UI auto-imports (inferred from source: nuxt:dist/module.mjs:60).",
     "examples": "### Components and a composable without imports\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst toast = useM3Toast()\nconst query = ref('')\n</script>\n\n<template>\n  <MSearchField v-model=\"query\" />\n  <MButton @click=\"toast.success('Saved')\">Save</MButton>\n</template>\n```\n\n### The same in plain Vue, with explicit imports\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MButton, MSearchField, useToast } from '@m3ui-vue/m3ui-vue'\n\nconst toast = useToast()\nconst query = ref('')\n</script>\n\n<template>\n  <MSearchField v-model=\"query\" />\n  <MButton @click=\"toast.success('Saved')\">Save</MButton>\n</template>\n```\n\n### Functions are still imported\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nimport { palettes } from '@m3ui-vue/m3ui-vue'\n\nconst ids = palettes.map(palette => palette.id)\n</script>\n\n<template>\n  <p>{{ ids.length }} palettes</p>\n</template>\n```",
     "pitfalls": "- A tag of an optional entry (for example `MMap` or `MPdfViewer`) renders as an unknown element when its peer package is missing; install the peer, do not import the component by hand (source: nuxt:dist/module.mjs:50-56).\n- `useM3Pdf`, `useM3Map`, `useM3MapLayers` and `useM3MapFilter` exist only with their peers too (source: nuxt:dist/module.mjs:67; nuxtrepo@24c58d9:CHANGELOG.md:53).\n- Do not write `useTheme()` in a Nuxt page expecting an auto-import: with the default prefix only `useM3Theme()` exists (source: nuxt:dist/module.mjs:69).\n- Auto-imports are resolved at build time from the installed library's `api.json`; after upgrading the library restart the dev server so the new names appear (inferred from source: nuxt:dist/module.mjs:42-70)."
    },
@@ -531,6 +612,92 @@
    }
   },
   {
+   "id": "fonts-and-icons",
+   "title": "Fonts and icons in Nuxt: Roboto and Material Symbols",
+   "titlePl": "Fonty i ikony w Nuxt: Roboto i Material Symbols",
+   "summary": "The library ships the CSS rule for icons but no font files: a Nuxt app loads Material Symbols Outlined (and optionally Roboto) itself, either from Google Fonts in app.head.link or self-hosted through the css array, and can swap the text font with the --font-sans token.",
+   "keywords": [
+    "nuxt",
+    "nuxt module",
+    "moduł nuxt",
+    "m3ui nuxt",
+    "fonts",
+    "icons",
+    "material symbols",
+    "roboto",
+    "fontsource",
+    "google fonts",
+    "self-hosted",
+    "offline",
+    "pwa",
+    "app.head",
+    "font-sans",
+    "fonty",
+    "ikony",
+    "czcionka",
+    "krój",
+    "bez sieci"
+   ],
+   "options": [
+    "css"
+   ],
+   "sections": {
+    "summary": "`MIcon` and every `icon` prop only apply the `material-symbols-outlined` class; the font itself is not bundled (source: pkg:README.md:33-35; pkg:src/styles/theme.css:360-374). The module adds the components' stylesheet but no fonts, and its README sends you to the library's font section (source: nuxt:README.md:52-53). Without the icon font, icon names show up as plain words (\"home\", \"delete\").",
+    "details": "### Two ways to load Material Symbols\n\n- **Google Fonts link** (simplest): one stylesheet link for Roboto, Roboto Mono and Material Symbols Outlined with its variable axes (source: pkg:README.md:37-44). In Nuxt it goes in `app.head.link` of `nuxt.config.ts`.\n- **Self-hosted** (offline, PWA, strict CSP, no third-party requests): install `material-symbols` (an optional peer of the library) and import `material-symbols/outlined.css` (source: pkg:README.md:46-56). In Nuxt add it to the `css` array or `@import` it from your main stylesheet. An installable app that must open without network should self-host: a CDN font is not in the app's cache on a first offline start.\n\n### Text font\n\n- Roboto is optional: `--font-sans` falls back to `system-ui` (source: pkg:src/styles/theme.css:17-18; pkg:README.md:71). Self-host it with `@fontsource/roboto` and `@fontsource/roboto-mono` (source: pkg:README.md:56-69).\n- Another typeface: override `--font-sans` / `--font-mono` in `@theme` after the theme import and load the font yourself (source: pkg:README.md:73-82). A Nuxt fonts module can provide the files; the library only reads the two tokens.\n\n### Order in the stylesheet\n\nKeep the order the setup asks for (Tailwind, theme, palettes, then your overrides); font `@import`s go at the top of the file because CSS ignores an `@import` that follows other rules. See `get_setup({\"target\":\"nuxt\"})`.",
+    "examples": "### Google Fonts in nuxt.config\n\n```ts\n// nuxt.config.ts\nimport tailwindcss from '@tailwindcss/vite'\n\nexport default defineNuxtConfig({\n  modules: ['@m3ui-vue/nuxt'],\n  css: ['~/assets/css/main.css'],\n  vite: { plugins: [tailwindcss()] },\n  app: {\n    head: {\n      link: [\n        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },\n        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },\n        {\n          rel: 'stylesheet',\n          href: 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap',\n        },\n      ],\n    },\n  },\n})\n```\n\n### Self-hosted (offline-ready)\n\n```bash\nnpm i material-symbols @fontsource/roboto @fontsource/roboto-mono\n```\n\n```css\n/* assets/css/main.css */\n@import 'material-symbols/outlined.css';\n@import '@fontsource/roboto/400.css';\n@import '@fontsource/roboto/500.css';\n@import '@fontsource/roboto/700.css';\n@import '@fontsource/roboto-mono/400.css';\n@import 'tailwindcss';\n@import '@m3ui-vue/m3ui-vue/theme';\n@import '@m3ui-vue/m3ui-vue/palettes';\n```\n\n### Icons in a template\n\n```vue\n<!-- nuxt -->\n<template>\n  <MIcon name=\"inventory_2\" />\n  <MButton icon=\"barcode_scanner\">Skanuj</MButton>\n</template>\n```",
+    "pitfalls": "- Words instead of icons: the Material Symbols font is not loaded (no link, no `material-symbols` import), or a CSP blocks `fonts.gstatic.com`.\n- Icon names are Material Symbols names (`inventory_2`), not Lucide or Heroicons names; find them with `search_icons`.\n- `@import` of fonts placed after other rules is ignored by the browser.\n- A PWA that should work offline needs the self-hosted variant (or the CDN files in its service-worker cache)."
+   },
+   "examples": [
+    {
+     "title": "Google Fonts in nuxt.config",
+     "lang": "ts",
+     "nuxt": false,
+     "code": "// nuxt.config.ts\nimport tailwindcss from '@tailwindcss/vite'\n\nexport default defineNuxtConfig({\n  modules: ['@m3ui-vue/nuxt'],\n  css: ['~/assets/css/main.css'],\n  vite: { plugins: [tailwindcss()] },\n  app: {\n    head: {\n      link: [\n        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },\n        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },\n        {\n          rel: 'stylesheet',\n          href: 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap',\n        },\n      ],\n    },\n  },\n})"
+    },
+    {
+     "title": "Self-hosted (offline-ready)",
+     "lang": "bash",
+     "nuxt": false,
+     "code": "npm i material-symbols @fontsource/roboto @fontsource/roboto-mono"
+    },
+    {
+     "title": "Self-hosted (offline-ready)",
+     "lang": "css",
+     "nuxt": false,
+     "code": "/* assets/css/main.css */\n@import 'material-symbols/outlined.css';\n@import '@fontsource/roboto/400.css';\n@import '@fontsource/roboto/500.css';\n@import '@fontsource/roboto/700.css';\n@import '@fontsource/roboto-mono/400.css';\n@import 'tailwindcss';\n@import '@m3ui-vue/m3ui-vue/theme';\n@import '@m3ui-vue/m3ui-vue/palettes';"
+    },
+    {
+     "title": "Icons in a template",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<template>\n  <MIcon name=\"inventory_2\" />\n  <MButton icon=\"barcode_scanner\">Skanuj</MButton>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:README.md:33-89",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/README.md#L33-L89"
+    },
+    {
+     "ref": "pkg:src/styles/theme.css:17-18",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L17-L18"
+    },
+    {
+     "ref": "pkg:src/styles/theme.css:360-374",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L360-L374"
+    },
+    {
+     "ref": "nuxt:README.md:52-53",
+     "url": "node_modules/@m3ui-vue/nuxt/README.md"
+    }
+   ],
+   "verified": {
+    "by": "nuxt-coverage",
+    "at": "2026-12-03",
+    "method": "source-read"
+   }
+  },
+  {
    "id": "i18n-auto",
    "title": "Built-in text and locale: 'auto' with @nuxtjs/i18n",
    "titlePl": "Teksty wbudowane i język: 'auto' z @nuxtjs/i18n",
@@ -637,6 +804,10 @@
     {
      "ref": "issue:SrWither/m3ui-vue#1",
      "url": "https://github.com/SrWither/m3ui-vue/issues/1"
+    },
+    {
+     "ref": "pkg:src/locales/ar.ts:4-6",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/locales/ar.ts#L4-L6"
     }
    ],
    "verified": {
@@ -738,11 +909,101 @@
     {
      "ref": "nuxtrepo@24c58d9:CHANGELOG.md:8-75",
      "url": "https://github.com/SrWither/m3ui-vue-nuxt/blob/24c58d9d4a587a769fff3035bf5689552d6c2c87/CHANGELOG.md#L8-L75"
+    },
+    {
+     "ref": "pkg:src/locales/ar.ts:4-6",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/locales/ar.ts#L4-L6"
     }
    ],
    "verified": {
     "by": "R2",
     "at": "2026-12-02",
+    "method": "source-read"
+   }
+  },
+  {
+   "id": "optional-peers",
+   "title": "Optional entry points in Nuxt: maps, charts, PDF, editors",
+   "titlePl": "Opcjonalne punkty wejścia w Nuxt: mapy, wykresy, PDF, edytory",
+   "summary": "The module auto-imports a component or composable of an optional entry point (chart, map, pdf, code-editor…) only when its peer package resolves at build time; otherwise the whole entry point is skipped and the tag renders as an unknown element. Workers for maps and PDFs are set in client plugins.",
+   "keywords": [
+    "nuxt",
+    "nuxt module",
+    "moduł nuxt",
+    "m3ui nuxt",
+    "optional",
+    "peer dependency",
+    "chart.js",
+    "maplibre-gl",
+    "pdfjs-dist",
+    "codemirror",
+    "tiptap",
+    "worker",
+    "mapworker",
+    "setpdfworker",
+    "restart",
+    "unknown element",
+    "zależność opcjonalna",
+    "mapa",
+    "wykres",
+    "pdf"
+   ],
+   "options": [
+    "components",
+    "composables",
+    "mapWorker"
+   ],
+   "sections": {
+    "summary": "Heavy components live in their own entry points (`@m3ui-vue/m3ui-vue/chart`, `/map`, `/pdf`, `/pdf-sign`, `/code-editor`, `/markdown`, `/rich-text-editor`, `/terminal`, `/qrcode`, `/barcode`), each tied to one peer package. The Nuxt module registers them only when that package is installed in the app (source: nuxt:dist/module.mjs:7-18; nuxt:dist/module.mjs:50-62). Nothing fails at build time when it is missing: the tag simply stays an unknown element, so a blank `<MChart>` or `<MMap>` usually means the peer is not installed.",
+    "details": "### Which package unlocks which entry point\n\nThe module checks exactly one package per entry point (source: nuxt:dist/module.mjs:7-18):\n\n| Entry point | Package the module looks for |\n|---|---|\n| `@m3ui-vue/m3ui-vue/chart` | `chart.js` |\n| `@m3ui-vue/m3ui-vue/code-editor` | `codemirror` |\n| `@m3ui-vue/m3ui-vue/markdown` | `markdown-it` |\n| `@m3ui-vue/m3ui-vue/rich-text-editor` | `@tiptap/vue-3` |\n| `@m3ui-vue/m3ui-vue/terminal` | `@xterm/xterm` |\n| `@m3ui-vue/m3ui-vue/qrcode` | `qrcode-generator` |\n| `@m3ui-vue/m3ui-vue/barcode` | `jsbarcode` |\n| `@m3ui-vue/m3ui-vue/map` | `maplibre-gl` |\n| `@m3ui-vue/m3ui-vue/pdf` | `pdfjs-dist` |\n| `@m3ui-vue/m3ui-vue/pdf-sign` | `pdf-lib` |\n\nAn entry point may need more packages than the one the module looks for (for example the components' own peer list in their cards: `get_component` shows `peerDependencies`). Install everything the card lists; the module's check is only the switch for auto-import.\n\n### What is skipped\n\n- Components: every component whose `import` is an optional entry point is skipped when the package does not resolve (source: nuxt:dist/module.mjs:57-62).\n- Composables: the same check applies to the `use*` values of that entry point, so `useM3Map`, `useM3MapLayers`, `useM3MapFilter` or `useM3Pdf` do not exist either (source: nuxt:dist/module.mjs:63-70). Calling them gives \"useM3Map is not defined\" at run time.\n- The check runs once while Nuxt builds (`tryResolveModule` from the app's `modulesDir`), so after `npm i maplibre-gl` restart `nuxt dev` (source: nuxt:dist/module.mjs:50-56).\n\n### Workers\n\n- **Map (maplibre-gl 6):** with `mapWorker: true` (default) the module emits the worker file and adds a client plugin that calls `setMapWorker()`; maplibre-gl 5 needs nothing (source: nuxt:dist/module.mjs:72-87). Set `mapWorker: false` only when you call `setMapWorker()` yourself.\n- **PDF:** the module does not set the pdf.js worker. Call `setPdfWorker()` from `@m3ui-vue/m3ui-vue/pdf` in a client plugin; without it pdf.js parses on the main thread (source: pkg:src/composables/usePdf.ts:107-109). Details: `get_composable` setPdfWorker.\n\n### Explicit imports still work\n\nTurning auto-import off (`components: false`) or importing from the entry point by hand (`import { MChart } from '@m3ui-vue/m3ui-vue/chart'`) bypasses the module's check; a missing peer then fails loudly at build time instead of rendering nothing.",
+    "examples": "### Installing a chart and using it without imports\n\n```bash\nnpm i chart.js vue-chartjs\n```\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst { data } = await useFetch('/api/stats/daily')\nconst labels = computed(() => data.value?.map((d: { day: string }) => d.day) ?? [])\nconst values = computed(() => data.value?.map((d: { count: number }) => d.count) ?? [])\n</script>\n\n<template>\n  <MChart\n    type=\"bar\"\n    :data=\"{ labels, datasets: [{ label: 'Zamówienia', data: values }] }\"\n  />\n</template>\n```\n\n### The pdf.js worker in a client plugin\n\n```ts\n// plugins/pdf-worker.client.ts\nimport { setPdfWorker } from '@m3ui-vue/m3ui-vue/pdf'\nimport workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'\n\nexport default defineNuxtPlugin(() => {\n  setPdfWorker(workerSrc)\n})\n```",
+    "pitfalls": "- A component of an optional entry point renders as nothing and Vue warns \"Failed to resolve component\": the peer is missing or `nuxt dev` was not restarted after installing it.\n- `useM3Map()` / `useM3Pdf()` \"is not defined\": same cause; the composables follow the components.\n- `check_template` in Nuxt mode adds an info line (`nuxt-optional-peer`) for every optional entry point a template uses, as a reminder.\n- `mapWorker` covers maplibre-gl only; PDFs need their own `setPdfWorker()` plugin."
+   },
+   "examples": [
+    {
+     "title": "Installing a chart and using it without imports",
+     "lang": "bash",
+     "nuxt": false,
+     "code": "npm i chart.js vue-chartjs"
+    },
+    {
+     "title": "Installing a chart and using it without imports",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst { data } = await useFetch('/api/stats/daily')\nconst labels = computed(() => data.value?.map((d: { day: string }) => d.day) ?? [])\nconst values = computed(() => data.value?.map((d: { count: number }) => d.count) ?? [])\n</script>\n\n<template>\n  <MChart\n    type=\"bar\"\n    :data=\"{ labels, datasets: [{ label: 'Zamówienia', data: values }] }\"\n  />\n</template>"
+    },
+    {
+     "title": "The pdf.js worker in a client plugin",
+     "lang": "ts",
+     "nuxt": false,
+     "code": "// plugins/pdf-worker.client.ts\nimport { setPdfWorker } from '@m3ui-vue/m3ui-vue/pdf'\nimport workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'\n\nexport default defineNuxtPlugin(() => {\n  setPdfWorker(workerSrc)\n})"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "nuxt:dist/module.mjs:7-18",
+     "url": "node_modules/@m3ui-vue/nuxt/dist/module.mjs"
+    },
+    {
+     "ref": "nuxt:dist/module.mjs:50-70",
+     "url": "node_modules/@m3ui-vue/nuxt/dist/module.mjs"
+    },
+    {
+     "ref": "nuxt:dist/module.mjs:72-87",
+     "url": "node_modules/@m3ui-vue/nuxt/dist/module.mjs"
+    },
+    {
+     "ref": "nuxt:README.md:97-112",
+     "url": "node_modules/@m3ui-vue/nuxt/README.md"
+    },
+    {
+     "ref": "pkg:src/composables/usePdf.ts:107-109",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/usePdf.ts#L107-L109"
+    }
+   ],
+   "verified": {
+    "by": "nuxt-coverage",
+    "at": "2026-12-03",
     "method": "source-read"
    }
   },
@@ -842,11 +1103,111 @@
     {
      "ref": "issue:SrWither/m3ui-vue#1",
      "url": "https://github.com/SrWither/m3ui-vue/issues/1"
+    },
+    {
+     "ref": "nuxt:dist/module.d.mts:67-72",
+     "url": "node_modules/@m3ui-vue/nuxt/dist/module.d.mts"
+    },
+    {
+     "ref": "pkg:src/locales/ar.ts:4-6",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/locales/ar.ts#L4-L6"
     }
    ],
    "verified": {
     "by": "R2",
     "at": "2026-12-02",
+    "method": "source-read"
+   }
+  },
+  {
+   "id": "server-state",
+   "title": "Shared state on the server: toasts, notifications, page progress",
+   "titlePl": "Stan współdzielony na serwerze: toasty, powiadomienia, pasek postępu",
+   "summary": "useM3Toast, useM3Notification, useM3PageProgress and the effect composables keep module-level state that every server request shares. Call their actions in the browser only (event handlers, onMounted, client plugins, import.meta.client), never during server rendering, in server middleware or in a fetch hook that also runs on the server.",
+   "keywords": [
+    "nuxt",
+    "nuxt module",
+    "moduł nuxt",
+    "m3ui nuxt",
+    "ssr",
+    "shared state",
+    "cross-request",
+    "toast",
+    "notification",
+    "page progress",
+    "middleware",
+    "plugin",
+    "import.meta.client",
+    "onmounted",
+    "usefetch",
+    "page:start",
+    "stan współdzielony",
+    "toast na serwerze",
+    "pasek ładowania",
+    "wyciek między żądaniami"
+   ],
+   "options": [
+    "composables"
+   ],
+   "sections": {
+    "summary": "A few composables keep their state in module-level variables, so on a Node server one list is shared by every request. The theme composables handle this themselves (they report the request's initial state on the server; source: pkg:src/composables/_ssrState.ts:26-41). The message and progress composables do not: calling their actions while the server renders a page pushes into the shared list and starts server timers, and the next request's HTML may render it. Show messages and drive progress from the browser only.",
+    "details": "### Which composables are affected\n\n| Nuxt name | Module-level state | What happens on the server |\n|---|---|---|\n| `useM3Toast` | `toasts`, `timers`, `nextId` (source: pkg:src/composables/useToast.ts:23-28) | `show()` skips mounting the host (no `document`) but still pushes the toast and starts its `setTimeout` (source: pkg:src/composables/useToast.ts:30-37; pkg:src/composables/useToast.ts:53-81) |\n| `useM3Notification` | `notifications`, `timers` (source: pkg:src/composables/useNotification.ts:23-37) | same arrangement as toasts |\n| `useM3PageProgress` | `progress`, `isActive`, timers (source: pkg:src/composables/usePageProgress.ts:3-7) | `start()` sets `isActive` and an interval that only `set()` or `done()` clears (source: pkg:src/composables/usePageProgress.ts:15-23) |\n\nCalling `useM3Toast()` itself in `setup` is safe; it only returns the shared helpers. The problem is calling `success()`, `error()`, `start()` and the like while the server renders.\n\n### Where server code runs in Nuxt\n\nOn the first request these run on the server as well as in the browser: `<script setup>` top level, `useAsyncData` / `useFetch` handlers and their `onResponse*` hooks, route middleware (`middleware/*.ts`), and universal plugins (`plugins/*.ts` without `.client`). `server/` code (API routes, server middleware) never runs in the browser at all.\n\n### Safe places\n\n- Event handlers (`@click`, `@submit`) and `onMounted`: browser only.\n- Client plugins (`plugins/*.client.ts`) and `if (import.meta.client) { … }` blocks.\n- Nuxt app hooks registered in a client plugin, for example `page:start` and `page:finish` for a progress bar (source: https://nuxt.com/docs/api/advanced/hooks).\n- `MPageProgress` with `auto` (default) is already safe: it registers its router guards in `onMounted` (source: pkg:src/components/MPageProgress.vue:34-44). Place it once in `app.vue` or a layout.",
+    "examples": "### Error toast from a fetch, browser only\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst toast = useM3Toast()\n\nconst { data, refresh } = await useFetch('/api/orders', {\n  onResponseError({ response }) {\n    // This hook also runs on the server during the first render: only the browser shows toasts\n    if (import.meta.client) toast.error(`Nie udało się pobrać zamówień (${response.status})`)\n  },\n})\n\nasync function retry() {\n  await refresh()\n  toast.success('Odświeżono')\n}\n</script>\n\n<template>\n  <MButton icon=\"refresh\" @click=\"retry\">Odśwież</MButton>\n  <pre>{{ data }}</pre>\n</template>\n```\n\n### Page progress driven by Nuxt hooks\n\n```ts\n// plugins/page-progress.client.ts\nexport default defineNuxtPlugin((nuxtApp) => {\n  const progress = useM3PageProgress()\n  nuxtApp.hook('page:start', () => progress.start())\n  nuxtApp.hook('page:finish', () => progress.done())\n})\n```\n\n```vue\n<!-- nuxt -->\n<template>\n  <MPageProgress :auto=\"false\" />\n  <NuxtLayout>\n    <NuxtPage />\n  </NuxtLayout>\n</template>\n```",
+    "pitfalls": "- A toast shown from `<script setup>` top level appears for another user's request, or after a delay on the next page: move it to `onMounted`, a handler, or guard it with `import.meta.client`.\n- `useM3PageProgress().start()` in route middleware runs on the server on the first request and leaves a server interval running until `done()`; use a client plugin with `page:start` / `page:finish` or `MPageProgress` with `auto`.\n- Do not combine `MPageProgress` `auto` with your own `page:start` plugin: both drive the same shared bar.\n- `server/api` handlers cannot show toasts at all; return an error status and show the toast in the client."
+   },
+   "examples": [
+    {
+     "title": "Error toast from a fetch, browser only",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nconst toast = useM3Toast()\n\nconst { data, refresh } = await useFetch('/api/orders', {\n  onResponseError({ response }) {\n    // This hook also runs on the server during the first render: only the browser shows toasts\n    if (import.meta.client) toast.error(`Nie udało się pobrać zamówień (${response.status})`)\n  },\n})\n\nasync function retry() {\n  await refresh()\n  toast.success('Odświeżono')\n}\n</script>\n\n<template>\n  <MButton icon=\"refresh\" @click=\"retry\">Odśwież</MButton>\n  <pre>{{ data }}</pre>\n</template>"
+    },
+    {
+     "title": "Page progress driven by Nuxt hooks",
+     "lang": "ts",
+     "nuxt": false,
+     "code": "// plugins/page-progress.client.ts\nexport default defineNuxtPlugin((nuxtApp) => {\n  const progress = useM3PageProgress()\n  nuxtApp.hook('page:start', () => progress.start())\n  nuxtApp.hook('page:finish', () => progress.done())\n})"
+    },
+    {
+     "title": "Page progress driven by Nuxt hooks",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<template>\n  <MPageProgress :auto=\"false\" />\n  <NuxtLayout>\n    <NuxtPage />\n  </NuxtLayout>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/composables/useToast.ts:23-37",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useToast.ts#L23-L37"
+    },
+    {
+     "ref": "pkg:src/composables/useToast.ts:53-81",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useToast.ts#L53-L81"
+    },
+    {
+     "ref": "pkg:src/composables/useNotification.ts:23-37",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useNotification.ts#L23-L37"
+    },
+    {
+     "ref": "pkg:src/composables/usePageProgress.ts:3-23",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/usePageProgress.ts#L3-L23"
+    },
+    {
+     "ref": "pkg:src/components/MPageProgress.vue:34-44",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MPageProgress.vue#L34-L44"
+    },
+    {
+     "ref": "pkg:src/composables/_ssrState.ts:26-41",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_ssrState.ts#L26-L41"
+    },
+    {
+     "ref": "https://nuxt.com/docs/api/advanced/hooks",
+     "url": "https://nuxt.com/docs/api/advanced/hooks"
+    }
+   ],
+   "verified": {
+    "by": "nuxt-coverage",
+    "at": "2026-12-03",
     "method": "source-read"
    }
   },

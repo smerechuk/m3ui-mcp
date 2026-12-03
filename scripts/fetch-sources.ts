@@ -28,7 +28,8 @@ const SKIP_ISSUES = args.has('--skip-issues')
 interface Repo {
   id: string
   url: string
-  pin: 'head' | { pkg: string }
+  /** head: newest commit; pkg: the tag of the installed version; sha: a fixed commit the content was written against */
+  pin: 'head' | { pkg: string } | { sha: string; version: string }
   license: string
 }
 
@@ -44,6 +45,8 @@ const REPOS: Repo[] = [
   { id: 'm3ui-vue-docs', url: 'https://github.com/SrWither/m3ui-vue-docs.git', pin: 'head', license: 'none' },
   { id: 'm3ui-vue', url: 'https://github.com/SrWither/m3ui-vue.git', pin: { pkg: '@m3ui-vue/m3ui-vue' }, license: 'MIT' },
   { id: 'm3ui-vue-nuxt', url: 'https://github.com/SrWither/m3ui-vue-nuxt.git', pin: { pkg: '@m3ui-vue/nuxt' }, license: 'MIT' },
+  // content/material-web cites this commit (also in content/material-web/tokens.json); moving it means re-checking those cards
+  { id: 'material-web', url: 'https://github.com/material-components/material-web.git', pin: { sha: '875a8b6b8827de2efdd51fc0c387c90b9954404a', version: '2.5.0' }, license: 'Apache-2.0' },
 ]
 
 const DOWNLOADS: Download[] = [
@@ -98,6 +101,7 @@ function resolveRemote(repo: Repo): { ref: string; sha: string; version?: string
     const out = execFileSync('git', ['ls-remote', repo.url, 'HEAD'], { encoding: 'utf8' })
     return { ref: 'HEAD', sha: out.split(/\s+/)[0]! }
   }
+  if ('sha' in repo.pin) return { ref: repo.pin.sha, sha: repo.pin.sha, version: repo.pin.version }
   const version = installedVersion(repo.pin.pkg)
   const tag = `v${version}`
   const out = execFileSync('git', ['ls-remote', repo.url, `refs/tags/${tag}`, `refs/tags/${tag}^{}`], { encoding: 'utf8' })
@@ -187,8 +191,8 @@ async function main(): Promise<void> {
     let pin: { ref: string; sha: string; version?: string }
     if (update || !old) pin = resolveRemote(repo)
     else pin = { ref: old.ref, sha: old.sha, version: old.version }
-    if (!update && old && repo.pin !== 'head') {
-      const v = installedVersion((repo.pin as { pkg: string }).pkg)
+    if (!update && old && repo.pin !== 'head' && 'pkg' in repo.pin) {
+      const v = installedVersion(repo.pin.pkg)
       if (old.version !== v) {
         console.warn(`  UWAGA ${repo.id}: lock przypina ${old.version}, zainstalowano ${v}. Uruchom z --update.`)
         drift = true

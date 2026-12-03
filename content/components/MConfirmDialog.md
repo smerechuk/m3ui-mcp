@@ -20,6 +20,7 @@ sources:
   - "lib@5999b7c:CHANGELOG.md"
   - "docs@b784151:src/pages/components/feedback/MConfirmDialog.vue"
   - "https://m3.material.io/components/dialogs/overview"
+  - "https://nuxt.com/docs/4.x/api/components/teleports"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "packages": {
-  "@m3ui-vue/m3ui-vue": "1.10.1",
+  "@m3ui-vue/m3ui-vue": "1.10.2",
   "@m3ui-vue/nuxt": "0.7.0"
  },
  "repositories": {
@@ -27,21 +27,21 @@
   "specs": 36,
   "mdElements": 80,
   "icons": 3944,
-  "searchDocuments": 4853
+  "searchDocuments": 4857
  },
  "files": {
-  "components.json": "25122b75641ce6b4c77ae0dff1591376279b65d6e37fc4ef69f5bd92809e9d28",
-  "examples.json": "66c0fe2d7c17bcbd245e6b775972be0673d32a9188e4b130217de359d950dab6",
-  "guidelines.json": "a3047e9543a6b43b4cb3ecdd9402782022a26643597f78504c85958eae464f63",
+  "components.json": "06508e9901f3805be88f1a75aea3438821c7443e8134b60e428a0a3f402d6020",
+  "examples.json": "0aa68d8354f1fa9612be7f05b628c3da38290145d9f7f722ea72b9f51a22f2af",
+  "guidelines.json": "8cfe9654b8d4d20a195418c64b298fdda388268f0d212f205936017aebc6ba7c",
   "icons.json": "f84907760c0bf7120571bbfe8c8dd0e0378fe473903320f3ce9daff62593a561",
   "locale.json": "760ed7aefb3f4906887b263a03cbe45bad47c15f2cd158b5b03bb3fbf4cfec0c",
   "md-tokens.json": "f7bcbe3daf83f935e6110737fd1e53c2bf759846c42dfc2c2454757ef4f69ce7",
-  "nuxt.json": "032fe418a5c9d43e64678b87f3fe93d40a8c391a2e2a3e81ea450e2f02da3ed4",
-  "recipes.json": "8cada9a230dfc7eec13e73196d72b5b96eb4b46e80eb8e179d539483cf746e07",
-  "search-index.json": "5c0d61c95621db25e7572fe8e8801a27c777d44148cd88bbd375084fb2b6c3cf",
-  "specs.json": "7e0484a5de04b9e5649649bf0061559dc99398a93f1ccaf1799d29cf529240af",
-  "tokens.json": "882cadbe77e68279657a2d36db9b085df98c88276e10140bce0db3299b549465",
+  "nuxt.json": "b50f6b5384aa0159a8dbfcdf580e9f78ba6f1bbb56d01607634a2ba829979bb2",
+  "recipes.json": "07947ab5465702b0a3590cab80315b8e805ac8eb9331f6317993b11a0df584bb",
+  "search-index.json": "20ac83757f2f2c78362a55c47f74462a91367c87dc54b18dd93a056f8b8805a0",
+  "specs.json": "fb50c5ad8dfd05d8a5dfc61bb4563cf59fbc386e05186712228b5fa5f0e99bfe",
+  "tokens.json": "ae0a0b733a5a178423287e1eb9b6eb4a0528947c61b5f1bd1979d65a20897efc",
   "types.json": "790f3cafad3dcade51396f202c58fa0e76714a735895ae406fdcf21f7f561212",
-  "values.json": "3e2200f9b06741a3667a52871a147f92a909621ffbeff7ed35f0c1465b92cbd4"
+  "values.json": "eccbb318166372fd27b257b93a9adb52c26b1c2dae7b3b3790e57748de280a6e"
  }
 }

@@ -98,7 +98,7 @@ sources:
   - "pkg:src/directives/vLongPress.ts:49-56"
   - "pkg:src/directives/vSwipe.ts:17-40"
   - "pkg:src/directives/vScrollElevation.ts:1-34"
-  - "pkg:src/styles/theme.css:401-448"
+  - "pkg:src/styles/theme.css:404-451"
   - "pkg:src/components/MButton.vue:102-105"
   - "pkg:src/__tests__/vStateLayer.test.ts"
   - "pkg:src/__tests__/vRipple.test.ts"
@@ -115,7 +115,7 @@ verified:
 A state layer is a translucent cover in the content color: hover +8%, focus +10%, press +10%, drag +16% (source:
 https://m3.material.io/foundations/interaction/states/state-layers). M3UI implements it as the `v-state-layer`
 directive, with the opacities in `theme.css` (source: pkg:src/directives/vStateLayer.ts:30-43;
-pkg:src/styles/theme.css:423-440). The press ripple is `v-ripple` (source: pkg:src/directives/vRipple.ts:53-73) and the
+pkg:src/styles/theme.css:426-443). The press ripple is `v-ripple` (source: pkg:src/directives/vRipple.ts:53-73) and the
 focus indicator `v-focus-ring`, 3dp in `secondary`, only on `:focus-visible` (source:
 pkg:src/directives/vFocusRing.ts:35-41). All three are registered globally by `createM3UI()`; without the plugin import
 `vStateLayer`, `vRipple`, `vFocusRing`.
@@ -127,30 +127,30 @@ pkg:src/directives/vFocusRing.ts:35-41). All three are registered globally by `c
 The directive keeps only the marker attribute in step; the opacities are CSS (source:
 pkg:src/directives/vStateLayer.ts:30-35). Measured differences in the library: `MButton` presses at 10% and its hover
 at 8% via a `before:` layer (source: pkg:src/components/MButton.vue:105), and `v-state-layer` presses at 10% as well (source:
-pkg:src/styles/theme.css:435-438); both follow the spec. Tests cover the marker behaviour (source:
+pkg:src/styles/theme.css:438-441); both follow the spec. Tests cover the marker behaviour (source:
 pkg:src/__tests__/vStateLayer.test.ts).
 
 ### disabled-looks-disabled
 
 Disabled `MButton`: text `on-surface/38`, container `on-surface/10` (source: pkg:src/components/MButton.vue:102-120).
-The directive gives no layer to `:disabled` and `aria-disabled="true"` hosts (source: pkg:src/styles/theme.css:440).
+The directive gives no layer to `:disabled` and `aria-disabled="true"` hosts (source: pkg:src/styles/theme.css:443).
 
 ### ripple-on-press
 
 The ripple needs only a positioned host (set automatically) because it uses its own clipping layer (source:
-pkg:src/directives/vRipple.ts:25-40; pkg:src/styles/theme.css:402-421). Only the primary pointer button spawns it
+pkg:src/directives/vRipple.ts:25-40; pkg:src/styles/theme.css:405-424). Only the primary pointer button spawns it
 (source: pkg:src/directives/vRipple.ts:63).
 
 ### visible-keyboard-focus
 
 M3 requires focus rings on interactive elements (source: https://m3.material.io/components/app-bars/accessibility).
-`v-focus-ring` is an outline, so it follows corners and takes no layout space (source: pkg:src/styles/theme.css:442-448).
+`v-focus-ring` is an outline, so it follows corners and takes no layout space (source: pkg:src/styles/theme.css:445-451).
 Some components use their own ring instead: the bottom sheet handle draws `ring-2 ring-secondary` (source:
 pkg:src/components/MBottomSheet.vue:234); add `v-focus-ring` to custom clickable elements.
 
 ### no-hover-on-touch
 
-Hover is gated by `@media (hover: hover)` (source: pkg:src/styles/theme.css:423-436).
+Hover is gated by `@media (hover: hover)` (source: pkg:src/styles/theme.css:426-439).
 
 ### gestures-need-alternatives
 

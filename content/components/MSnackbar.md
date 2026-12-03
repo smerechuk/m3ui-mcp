@@ -20,6 +20,8 @@ sources:
   - "docs@b784151:src/pages/composables/useToast.vue"
   - "docs@b784151:scripts/generate-llms.mjs"
   - "https://m3.material.io/components/snackbar"
+  - "pkg:src/styles/theme.css:5"
+  - "pkg:src/components/MAlert.vue:40-44"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

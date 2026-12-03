@@ -18,6 +18,7 @@ sources:
   - "lib@5999b7c:CHANGELOG.md:795-797"
   - "lib@5999b7c:CHANGELOG.md:829-831"
   - "docs@b784151:src/pages/components/utility/MFileUpload.vue"
+  - "pkg:src/styles/theme.css:55"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -58,7 +59,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - Drop zone and file rows use M3 surface and outline tokens (`border-outline-variant`, `bg-surface-container-lowest`, `bg-surface-container`, `bg-primary-container/20`, `text-success`, `text-error`) (source: pkg:src/components/MFileUpload.vue:227-236; pkg:src/components/MFileUpload.vue:287-314).
 - Root wrapper is a single `flex flex-col gap-3` `<div>`; fallthrough classes apply to the outer wrapper (source: pkg:src/components/MFileUpload.vue:217).
-- `text-success` for a finished row uses the library's `success` colour role; the palette has `--color-success` but no `warning` role (source: pkg:src/components/MFileUpload.vue:313; pkg:src/styles/theme.css:52).
+- `text-success` for a finished row uses the library's `success` colour role; the palette has `--color-success` but no `warning` role (source: pkg:src/components/MFileUpload.vue:313; pkg:src/styles/theme.css:55).
 - Override `#dropzone` to customize the icon/text prompt inside the drop box while preserving click and drag-and-drop handlers (source: pkg:src/components/MFileUpload.vue:251-262).
 
 ## Accessibility

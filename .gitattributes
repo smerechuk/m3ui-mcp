@@ -1,0 +1,3 @@
+# Text files always use LF: build-index writes LF and `--check` compares bytes,
+# so a CRLF checkout (core.autocrlf=true on Windows) would make data/ look stale.
+* text=auto eol=lf

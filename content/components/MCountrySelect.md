@@ -11,6 +11,7 @@ related: [MPhoneInput, MTimezoneSelect, MAutocomplete]
 keywords: [country, select, picker, flag, iso, alpha-2, international, kraj, wybór kraju, flaga, lista krajów, numer kierunkowy]
 sources:
   - "pkg:dist/api.json"
+  - "pkg:src/components/MCountrySelect.vue:58-79"
 verified:
   by: "R2"
   at: "2026-12-02"

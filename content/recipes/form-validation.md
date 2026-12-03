@@ -18,6 +18,7 @@ sources:
   - "pkg:src/components/MButton.vue:194-197"
   - "pkg:src/components/MAlert.vue:58-70"
   - "pkg:src/components/MCheckbox.vue:29-37"
+  - "pkg:src/components/MSwitch.vue:262-263"
 verified:
   by: "R2"
   at: "2026-12-02"

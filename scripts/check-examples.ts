@@ -254,6 +254,8 @@ ${compEntries}
   }
 }
 declare global {
+  // Nuxt adds these to import.meta (build-time flags)
+  interface ImportMeta { client: boolean, server: boolean, dev: boolean }
   const ref: typeof import('vue')['ref']
   const shallowRef: typeof import('vue')['shallowRef']
   const computed: typeof import('vue')['computed']
@@ -312,7 +314,7 @@ declare global {
     error: import('vue').Ref<any>
     refresh: () => Promise<void>
   }
-  function useFetch<T = any>(url: any, opts?: Record<string, any>): {
+  function useFetch<T = any>(url: any, opts?: { onResponseError?: (ctx: { response: { status: number, _data?: any } }) => void, onRequestError?: (ctx: { error: Error }) => void, [k: string]: any }): {
     data: import('vue').Ref<T | null>
     pending: import('vue').Ref<boolean>
     status: import('vue').Ref<'idle' | 'pending' | 'success' | 'error'>

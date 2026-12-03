@@ -30,6 +30,7 @@ sources:
   - "nuxt:dist/module.mjs:56-61"
   - "docs@b784151:src/pages/components/editors/MRichTextEditor.vue"
   - "docs@b784151:src/examples/mail/components/Composer.vue:135"
+  - "pkg:src/components/MDialog.vue:142"
 verified:
   by: "R2"
   at: "2026-12-02"

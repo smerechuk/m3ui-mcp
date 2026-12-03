@@ -656,6 +656,10 @@
     {
      "ref": "docs@b784151:src/pages/components/feedback/MAlert.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/feedback/MAlert.vue"
+    },
+    {
+     "ref": "pkg:src/components/MSnackbar.vue:50-60",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSnackbar.vue#L50-L60"
     }
    ],
    "verified": {
@@ -2023,7 +2027,7 @@
    "description": "Records a voice note with the microphone: a record button, a live waveform and timer while recording (pause, resume, stop, discard), then the recording to play back (play / pause over its own waveform) and use or discard. The recording comes out as a `Blob` with its duration and waveform peaks (`record`, `v-model`), in the format the browser records (WebM/Opus in Chrome and Firefox, MP4/AAC in Safari). `maxDuration` stops it by itself. The microphone is only on while recording. A denied permission or a missing microphone says so. Needs a secure page (https or localhost).",
    "m3": null,
    "since": "1.6.1",
-   "ssr": "client-only",
+   "ssr": "caveats",
    "peerDependencies": [],
    "nuxt": {
     "autoImport": true,
@@ -2539,6 +2543,10 @@
     {
      "ref": "https://m3.material.io/components/menus/overview",
      "url": "https://m3.material.io/components/menus/overview"
+    },
+    {
+     "ref": "pkg:src/composables/_useFollowAnchor.ts:8-97",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useFollowAnchor.ts#L8-L97"
     }
    ],
    "verified": {
@@ -2748,7 +2756,7 @@
     "summary": "A multi-month booking calendar for stays and rentals (`[checkIn, checkOut]` as `YYYY-MM-DD | null`), displaying per-night prices under each day, blocking booked nights while allowing morning check-out on the day a booked night starts, enforcing `minNights`/`maxNights`, and highlighting cheapest deals (source: pkg:src/components/MAvailabilityCalendar.vue:1-15; pkg:src/components/MAvailabilityCalendar.vue:106-234).",
     "usage": "### When to use\n\n- Booking hotels, cabins, apartments, or equipment rentals where each date's price and availability belong to the night starting on that day (source: pkg:src/components/MAvailabilityCalendar.vue:2-9).\n- Enforcing minimum/maximum night lengths, preventing stays from crossing booked nights, and totaling nightly rates automatically (source: pkg:src/components/MAvailabilityCalendar.vue:119-139; pkg:src/components/MAvailabilityCalendar.vue:211-229; pkg:src/__tests__/MAvailabilityCalendar.test.ts:38-70).\n\n### When not to use\n\n- Generic date-range filters without per-night semantics, nightly prices, or gap-blocking: use `MDateRangePicker` or `MDateRangePickerModal`.\n- Showing activity density over a past year without selection: use `MCalendarHeatmap`.",
     "anatomy": "- Responsive flex container rendering `months` (default `2`) side-by-side month grids (`min-w-64 flex-1`) with a shared previous-month button on the first month and next-month button on the last month (source: pkg:src/components/MAvailabilityCalendar.vue:42-43; pkg:src/components/MAvailabilityCalendar.vue:324-344).\n- Each day cell (`h-14`) contains a circular button (`h-12 max-w-12`) with the day number and compact formatted price (`Intl.NumberFormat`), styled by `DayState`: `start`, `end`, `range`, `preview`, `booked` (strikethrough), `disabled`, `available`, and `checkout-only` (4px `outline` dot at the bottom) (source: pkg:src/components/MAvailabilityCalendar.vue:143-159; pkg:src/components/MAvailabilityCalendar.vue:358-394; pkg:src/components/MAvailabilityCalendar.vue:453-461).\n- Optional footer (`!hideFooter`, customizable via `#footer`) showing the localized prompt (`availSelectCheckIn` / `availSelectCheckOut` + `availMinNights`) or night count and formatted `total`, plus a `Clear` text button when `start` is set (source: pkg:src/components/MAvailabilityCalendar.vue:236-244; pkg:src/components/MAvailabilityCalendar.vue:401-411).\n- Slots: `#day` receives `{ date, day, price, state }` inside each day `<button>`; `#footer` receives `{ start, end, nights, total, clear }` (source: pkg:src/components/MAvailabilityCalendar.vue:383; pkg:src/components/MAvailabilityCalendar.vue:402).",
-    "behavior": "- **Stay picking**: clicking an available day sets `[k, null]` (check-in validation verifies bounds, that the night is not booked, and that `minNights` consecutive free/in-bound nights fit starting from `k`). Once `start` is set without `end`, clicking a valid check-out day emits `[start, k]` on `update:modelValue` and `{ start, end, nights, total }` on `change`; clicking an earlier day (or clicking when a full range is already chosen) restarts with `[k, null]` (source: pkg:src/components/MAvailabilityCalendar.vue:119-139; pkg:src/components/MAvailabilityCalendar.vue:218-230; pkg:src/__tests__/MAvailabilityCalendar.test.ts:38-77).\n- **Check-out on booked start**: check-out requires `n >= minNights` (and `<= maxNights` if set) with no booked or out-of-bound night inside `start .. k - 1`, while night `k` itself may be booked (`checkout-only`) (source: pkg:src/components/MAvailabilityCalendar.vue:119-154; pkg:src/__tests__/MAvailabilityCalendar.test.ts:49-59).\n- **Deals and totals**: when `highlightDeals` is true and at least 4 pickable priced cells are visible in the current month panes, prices at or below the 25th percentile render in `text-success`; `nights` and `total` (sum of nightly `prices` from `start` through `end - 1`, rounded to 2 decimals) are exposed alongside `clear()` (source: pkg:src/components/MAvailabilityCalendar.vue:196-216; pkg:src/components/MAvailabilityCalendar.vue:319).\n- **First day of week and navigation**: `firstDayOfWeek` (`0`–`6`) defaults to the locale's week info (`Intl.Locale`, falling back to `0`); prev/next buttons clamp against `min` (defaulting to today) and `max` (source: pkg:src/components/MAvailabilityCalendar.vue:87-97; pkg:src/components/MAvailabilityCalendar.vue:257-268).\n\n- **Layout**: root is `<div class=\"m3-availability text-on-surface\">`; `class` and attributes fall through to it (no `inheritAttrs: false`). It has no fixed width: the months sit in a `flex flex-wrap gap-x-8 gap-y-4` row and each month is `min-w-64 flex-1`, so `months` panes wrap below 16rem each (source: pkg:src/components/MAvailabilityCalendar.vue:323-325).\n- **`disabled`** only makes `select()` a no-op and adds `aria-disabled` to day buttons; it does not dim the days or the Clear button, and hover/keyboard focus still work (source: pkg:src/components/MAvailabilityCalendar.vue:218-219; pkg:src/components/MAvailabilityCalendar.vue:376).\n- **Escape** on a focused day clears a pending check-in (`[null, null]`) (source: pkg:src/components/MAvailabilityCalendar.vue:301-304).\n- `text-success` for deals uses the library's `success` role, which exists in the theme (source: pkg:src/styles/theme.css:52; pkg:src/components/MAvailabilityCalendar.vue:390).",
+    "behavior": "- **Stay picking**: clicking an available day sets `[k, null]` (check-in validation verifies bounds, that the night is not booked, and that `minNights` consecutive free/in-bound nights fit starting from `k`). Once `start` is set without `end`, clicking a valid check-out day emits `[start, k]` on `update:modelValue` and `{ start, end, nights, total }` on `change`; clicking an earlier day (or clicking when a full range is already chosen) restarts with `[k, null]` (source: pkg:src/components/MAvailabilityCalendar.vue:119-139; pkg:src/components/MAvailabilityCalendar.vue:218-230; pkg:src/__tests__/MAvailabilityCalendar.test.ts:38-77).\n- **Check-out on booked start**: check-out requires `n >= minNights` (and `<= maxNights` if set) with no booked or out-of-bound night inside `start .. k - 1`, while night `k` itself may be booked (`checkout-only`) (source: pkg:src/components/MAvailabilityCalendar.vue:119-154; pkg:src/__tests__/MAvailabilityCalendar.test.ts:49-59).\n- **Deals and totals**: when `highlightDeals` is true and at least 4 pickable priced cells are visible in the current month panes, prices at or below the 25th percentile render in `text-success`; `nights` and `total` (sum of nightly `prices` from `start` through `end - 1`, rounded to 2 decimals) are exposed alongside `clear()` (source: pkg:src/components/MAvailabilityCalendar.vue:196-216; pkg:src/components/MAvailabilityCalendar.vue:319).\n- **First day of week and navigation**: `firstDayOfWeek` (`0`–`6`) defaults to the locale's week info (`Intl.Locale`, falling back to `0`); prev/next buttons clamp against `min` (defaulting to today) and `max` (source: pkg:src/components/MAvailabilityCalendar.vue:87-97; pkg:src/components/MAvailabilityCalendar.vue:257-268).\n\n- **Layout**: root is `<div class=\"m3-availability text-on-surface\">`; `class` and attributes fall through to it (no `inheritAttrs: false`). It has no fixed width: the months sit in a `flex flex-wrap gap-x-8 gap-y-4` row and each month is `min-w-64 flex-1`, so `months` panes wrap below 16rem each (source: pkg:src/components/MAvailabilityCalendar.vue:323-325).\n- **`disabled`** only makes `select()` a no-op and adds `aria-disabled` to day buttons; it does not dim the days or the Clear button, and hover/keyboard focus still work (source: pkg:src/components/MAvailabilityCalendar.vue:218-219; pkg:src/components/MAvailabilityCalendar.vue:376).\n- **Escape** on a focused day clears a pending check-in (`[null, null]`) (source: pkg:src/components/MAvailabilityCalendar.vue:301-304).\n- `text-success` for deals uses the library's `success` role, which exists in the theme (source: pkg:src/styles/theme.css:55; pkg:src/components/MAvailabilityCalendar.vue:390).",
     "styling": "- Uses global (unscoped) `.m3-availability*` classes with M3 CSS variables (`--color-secondary-container`, `--color-on-secondary-container`, `--color-on-surface`, `--color-secondary`, `--color-outline`) and Tailwind classes (`bg-primary`, `text-on-primary`, `text-success`) (source: pkg:src/components/MAvailabilityCalendar.vue:367-391; pkg:src/components/MAvailabilityCalendar.vue:415-462).\n- Range and preview bands are drawn via `::before` pseudo-elements behind the circular day buttons (`left: 50%` on `start`, `right: 50%` on `end`, hidden when `[data-lone]` is set) (source: pkg:src/components/MAvailabilityCalendar.vue:417-438).",
     "a11y": "- Uses `role=\"grid\"`, `role=\"row\"`, `role=\"columnheader\"` (full weekday `aria-label`), and `role=\"gridcell\"`, with `aria-pressed` and `aria-disabled` on day buttons and full localized `aria-label` (date, formatted price, check-in/check-out/unavailable status) (source: pkg:src/components/MAvailabilityCalendar.vue:246-254; pkg:src/components/MAvailabilityCalendar.vue:345-377).\n- Implements roving `tabindex` (`0` on the focused day, `-1` on others) with `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`, `PageUp`/`PageDown`, `Home`/`End` (week start/end), `Enter`/`Space` to select, and `Escape` to clear a pending check-in; moving focus past visible months scrolls the view automatically (source: pkg:src/components/MAvailabilityCalendar.vue:271-313; pkg:src/__tests__/MAvailabilityCalendar.test.ts:79-84).\n- Focus ring uses `3px solid var(--color-secondary)` on keyboard focus-visible (source: pkg:src/components/MAvailabilityCalendar.vue:449-452).",
     "ssr": "- Auto-imported as `<MAvailabilityCalendar>` in Nuxt and renders without a DOM in SSR tests (source: pkg:src/__tests__/ssr.test.ts:65-77).\n- **Hydration risk (confirmed from source)**: setup and render depend on the current date and on `Intl`. Without `min`, `minDate` is `key(new Date())`; it picks the first visible month, the `canPrev` clamp, which nights are `disabled` (`inBounds`) and the initial roving `tabindex` day, and the template bolds today's number with another `key(new Date())`. The server renders in the server's time zone and the client in the visitor's, and a prerendered or cached page is also a day old on the next day, so the grid, the `data-state` values and the `tabindex` can differ and the page hydrates with a mismatch (source: pkg:src/components/MAvailabilityCalendar.vue:87; pkg:src/components/MAvailabilityCalendar.vue:103-104; pkg:src/components/MAvailabilityCalendar.vue:271; pkg:src/components/MAvailabilityCalendar.vue:384).\n- Fix: pass an explicit `min` (`YYYY-MM-DD`) that is the same on both sides (a value from the server payload or `useState`), and, with a `modelValue`, the view starts on the month of the check-in so it is stable. The bold \"today\" number and the initial focus day still use the local `new Date()` (when `min` is set the focus day falls back to `min` only if today is out of bounds), so render the calendar inside `<ClientOnly>` when exact hydration matters (source: pkg:src/components/MAvailabilityCalendar.vue:103-104; pkg:src/components/MAvailabilityCalendar.vue:271; pkg:src/components/MAvailabilityCalendar.vue:384).\n- The first weekday comes from `Intl.Locale(...).getWeekInfo()` or `weekInfo` and falls back to Sunday (`0`) when the engine has neither; Node and the browser can differ here (older Node has no `getWeekInfo`, browsers do), which shifts the whole grid and mismatches. Set `first-day-of-week` explicitly in Nuxt (source: pkg:src/components/MAvailabilityCalendar.vue:89-97).\n- Month names, weekday names, day `aria-label` and prices use `Intl.DateTimeFormat` / `Intl.NumberFormat` with the app locale `lang` (not the browser's), so they match on both sides as long as the Node ICU data supports the locale (source: pkg:src/components/MAvailabilityCalendar.vue:179; pkg:src/components/MAvailabilityCalendar.vue:185-192; pkg:src/components/MAvailabilityCalendar.vue:204-209).",
@@ -2834,6 +2842,10 @@
     {
      "ref": "docs@b784151:src/pages/components/inputs/MAvailabilityCalendar.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MAvailabilityCalendar.vue"
+    },
+    {
+     "ref": "pkg:src/styles/theme.css:55",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L55"
     }
    ],
    "verified": {
@@ -6337,7 +6349,7 @@
    "description": "Takes a photo with the device's camera: a live preview, a shutter button, switching between the front and back cameras, and Retake / Use photo once taken. The photo comes out as a `Blob` and a data URL (`capture`), and as the v-model (the data URL). The camera starts on a button press (or `autostart`), and stops once the photo is used and when unmounted. A denied permission or a missing camera says so, with a button to try again. Needs a secure page (https or localhost).",
    "m3": null,
    "since": "1.6.1",
-   "ssr": "client-only",
+   "ssr": "caveats",
    "peerDependencies": [],
    "nuxt": {
     "autoImport": true,
@@ -8359,6 +8371,10 @@
     {
      "ref": "https://m3.material.io/components/checkbox",
      "url": "https://m3.material.io/components/checkbox"
+    },
+    {
+     "ref": "pkg:src/composables/_useFieldValidation.ts:200",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useFieldValidation.ts#L200"
     }
    ],
    "verified": {
@@ -9876,6 +9892,10 @@
     {
      "ref": "docs@b784151:src/pages/components/inputs/MColorPickerModal.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MColorPickerModal.vue"
+    },
+    {
+     "ref": "https://nuxt.com/docs/4.x/api/components/teleports",
+     "url": "https://nuxt.com/docs/4.x/api/components/teleports"
     }
    ],
    "verified": {
@@ -10549,6 +10569,10 @@
     {
      "ref": "https://m3.material.io/components/dialogs/overview",
      "url": "https://m3.material.io/components/dialogs/overview"
+    },
+    {
+     "ref": "https://nuxt.com/docs/4.x/api/components/teleports",
+     "url": "https://nuxt.com/docs/4.x/api/components/teleports"
     }
    ],
    "verified": {
@@ -10649,7 +10673,7 @@
     "a11y": "- Plain `<div>` with no landmark role; place `<main>` or `<section>` inside it (or wrap `MContainer` inside `<main>`) for landmark navigation (source: pkg:src/components/MContainer.vue:41-45).",
     "ssr": "- Pure computed class list with no client-only globals; SSR-safe (source: pkg:src/components/MContainer.vue:33-45).\n- Auto-imported in Nuxt as `<MContainer>` (source: pkg:dist/api.json).",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { MContainer } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MContainer>\n    <h1>Panel magazynu</h1>\n  </MContainer>\n</template>\n```\n\n### Typical: narrow form column vs fluid table header\n\n```vue\n<script setup lang=\"ts\">\nimport { MBox, MContainer, MText } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MContainer fluid class=\"py-4\">\n    <MBox surface=\"container-low\" padding=\"md\" rounded=\"lg\">\n      <MText variant=\"title-medium\">Szeroka tabela zamówień</MText>\n    </MBox>\n  </MContainer>\n\n  <MContainer max-width=\"md\" class=\"py-6\">\n    <MBox surface=\"container\" padding=\"lg\" rounded=\"xl\" border>\n      <MText variant=\"title-medium\">Ustawienia drukarki etykiet</MText>\n    </MBox>\n  </MContainer>\n</template>\n```\n\n### Advanced: responsive settings wrapper without outer padding on phone\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst props = defineProps<{\n  compact: boolean\n  title: string\n}>()\n</script>\n\n<template>\n  <MContainer\n    :max-width=\"props.compact ? 'full' : 'xl'\"\n    :centered=\"!props.compact\"\n    :padding=\"!props.compact\"\n    class=\"space-y-4 py-4\"\n  >\n    <MText variant=\"headline-small\">{{ props.title }}</MText>\n    <MBox surface=\"container-low\" padding=\"lg\" rounded=\"lg\" border>\n      <slot />\n    </MBox>\n  </MContainer>\n</template>\n```",
-    "pitfalls": "- `maxWidth` emits `max-w-screen-*` classes (`max-w-screen-xs`, `max-w-screen-sm`, …), and the library's `theme.css` does not define `--breakpoint-xs` (source: pkg:src/components/MContainer.vue:23-31; pkg:src/styles/theme.css:13-264). Unless your project defines `--breakpoint-xs`, `max-width=\"xs\"` has no max-width constraint in Tailwind v4 — use `sm` or a `max-w-*` utility in `class` if you need an extra-narrow container.\n- `centered` and `padding` both default to `true`, so nesting two `<MContainer>` components doubles horizontal padding (`px-4 sm:px-6 lg:px-8`); pass `:padding=\"false\"` on inner containers (source: pkg:src/components/MContainer.vue:20; pkg:src/components/MContainer.vue:37).",
+    "pitfalls": "- `maxWidth` emits `max-w-screen-*` classes (`max-w-screen-xs`, `max-w-screen-sm`, …), and the library's `theme.css` does not define `--breakpoint-xs` (source: pkg:src/components/MContainer.vue:23-31; pkg:src/styles/theme.css:16-267). Unless your project defines `--breakpoint-xs`, `max-width=\"xs\"` has no max-width constraint in Tailwind v4 — use `sm` or a `max-w-*` utility in `class` if you need an extra-narrow container.\n- `centered` and `padding` both default to `true`, so nesting two `<MContainer>` components doubles horizontal padding (`px-4 sm:px-6 lg:px-8`); pass `:padding=\"false\"` on inner containers (source: pkg:src/components/MContainer.vue:20; pkg:src/components/MContainer.vue:37).",
     "demo": "- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MContainer.vue; site: https://m3ui.dev/components/layout/mcontainer.\n- Example apps: none in `m3ui-vue-docs`."
    },
    "examples": [
@@ -11797,6 +11821,10 @@
     {
      "ref": "pkg:dist/api.json",
      "url": null
+    },
+    {
+     "ref": "pkg:src/components/MCountrySelect.vue:58-79",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MCountrySelect.vue#L58-L79"
     }
    ],
    "verified": {
@@ -12123,6 +12151,10 @@
     {
      "ref": "docs@b784151:src/pages/components/inputs/MCreditCardInput.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MCreditCardInput.vue"
+    },
+    {
+     "ref": "pkg:src/components/MTextField.vue:242-243",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTextField.vue#L242-L243"
     }
    ],
    "verified": {
@@ -13610,6 +13642,14 @@
     {
      "ref": "https://m3.material.io/components/date-pickers/overview",
      "url": "https://m3.material.io/components/date-pickers/overview"
+    },
+    {
+     "ref": "pkg:src/components/_MYearGrid.vue:43-53",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/_MYearGrid.vue#L43-L53"
+    },
+    {
+     "ref": "https://nuxt.com/docs/4.x/api/components/teleports",
+     "url": "https://nuxt.com/docs/4.x/api/components/teleports"
     }
    ],
    "verified": {
@@ -14232,6 +14272,14 @@
     {
      "ref": "https://m3.material.io/components/date-pickers/overview",
      "url": "https://m3.material.io/components/date-pickers/overview"
+    },
+    {
+     "ref": "pkg:src/components/_MYearGrid.vue:43-53",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/_MYearGrid.vue#L43-L53"
+    },
+    {
+     "ref": "https://nuxt.com/docs/4.x/api/components/teleports",
+     "url": "https://nuxt.com/docs/4.x/api/components/teleports"
     }
    ],
    "verified": {
@@ -15802,6 +15850,10 @@
     {
      "ref": "docs@b784151:src/pages/components/draw/MDrawLayers.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/draw/MDrawLayers.vue"
+    },
+    {
+     "ref": "pkg:src/composables/drawGeometry.ts:53",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/drawGeometry.ts#L53"
     }
    ],
    "verified": {
@@ -15974,6 +16026,14 @@
     {
      "ref": "docs@b784151:src/pages/components/draw/MDrawToolbar.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/draw/MDrawToolbar.vue"
+    },
+    {
+     "ref": "pkg:src/components/MMenu.vue:390",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MMenu.vue#L390"
+    },
+    {
+     "ref": "pkg:src/components/MTooltip.vue:79",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTooltip.vue#L79"
     }
    ],
    "verified": {
@@ -16110,6 +16170,10 @@
     {
      "ref": "docs@b784151:src/pages/components/data-display/MEmoji.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MEmoji.vue"
+    },
+    {
+     "ref": "pkg:src/index.ts:242",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/index.ts#L242"
     }
    ],
    "verified": {
@@ -17469,6 +17533,10 @@
     {
      "ref": "docs@b784151:src/pages/components/buttons/MFab.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/buttons/MFab.vue"
+    },
+    {
+     "ref": "https://nuxt.com/docs/4.x/api/components/teleports",
+     "url": "https://nuxt.com/docs/4.x/api/components/teleports"
     }
    ],
    "verified": {
@@ -17743,6 +17811,10 @@
     {
      "ref": "docs@b784151:src/pages/components/buttons/MFabMenu.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/buttons/MFabMenu.vue"
+    },
+    {
+     "ref": "https://nuxt.com/docs/4.x/api/components/teleports",
+     "url": "https://nuxt.com/docs/4.x/api/components/teleports"
     }
    ],
    "verified": {
@@ -17988,7 +18060,7 @@
     "usage": "### When to use\n\n- Uploading packing photos, damaged-parcel evidence, CSV/XML imports, or user avatars (optionally feeding the selected `File` into `MImageCropper`) (source: pkg:src/components/MFileUpload.vue:155-179; lib@5999b7c:CHANGELOG.md:415).\n- Tracking per-file upload progress or errors in place by mutating `entry.status` and `entry.progress` on the reactive objects emitted by `@select` or bound via `v-model` (source: pkg:src/components/MFileUpload.vue:166-174; pkg:src/__tests__/MFileUpload.test.ts:22-33).\n\n### When not to use\n\n- Cropping or rotating a selected image before upload: pair `MFileUpload` with `MImageCropper`.\n- Simple inline trigger without a drop zone or file list: trigger a hidden `<input type=\"file\">` from an `MButton`.",
     "anatomy": "- Drop zone (`div role=\"button\"`, `min-h-[160px]`, dashed `outline-variant` border, `surface-container-lowest` background, highlighted with `primary` while dragging, `error` border when invalid): displays a `cloud_upload` / `downloading` `MIcon`, `#dropzone` (defaulting to `dropText` + `selectText`, plus `accept` and `maxSize` hints), and opens a hidden `<input type=\"file\">` on click, Enter or Space (source: pkg:src/components/MFileUpload.vue:220-263; pkg:src/components/MFileUpload.vue:265-274).\n- File list (`TransitionGroup`): each `UploadFile` row renders a `40x40` thumbnail (`<img>` when `entry.preview` exists, otherwise a `description` `MIcon`), the truncated filename, formatted size (`B`, `KB`, `MB`), an inline primary progress bar when `status === 'uploading'`, a status indicator (`MSpinner`, `check_circle`, or `error`), and a remove `MIconButton` (source: pkg:src/components/MFileUpload.vue:279-318).\n- `#actions` slot: right-aligned row rendered below the list only while `files.length > 0`, receiving `{ files, clear }` (source: pkg:src/components/MFileUpload.vue:320-322; pkg:src/__tests__/MFileUpload.test.ts:57-69).\n- Controlled vs uncontrolled: bind `v-model` (`modelValue` / `update:modelValue`) to own the `UploadFile[]` array from the parent; omit it and the component manages its internal list while still exposing `files` and `clear()` via template ref. Controlled means `modelValue !== undefined` (source: pkg:src/components/MFileUpload.vue:87-94; pkg:src/components/MFileUpload.vue:206-213).\n- Form validation props: `required`, `rules`, `validateOn`, `validateDebounce`, `error` (boolean or message), `errorLabel` and `name` (the `name` goes on the hidden input). An error message is shown under the zone with `role=\"alert\"` (source: pkg:src/components/MFileUpload.vue:53-65; pkg:src/components/MFileUpload.vue:114-134; pkg:src/components/MFileUpload.vue:276).",
     "behavior": "- Filtering: dropped or picked files are filtered by `accept` (extension like `.png`, wildcard MIME like `image/*`, or exact MIME type) and `maxSize` (bytes); rejected files are silently omitted (source: pkg:src/components/MFileUpload.vue:136-147; pkg:src/components/MFileUpload.vue:155-161).\n- Single vs multiple: with `multiple` = `false` (default), accepting new files replaces the list with the first valid file; if all dropped/picked files are rejected, the existing file is kept intact. With `multiple`, new files are appended (source: pkg:src/components/MFileUpload.vue:177; lib@5999b7c:CHANGELOG.md:830).\n- Reactive entries: each accepted file is wrapped with `reactive()` (`{ file, id: crypto.randomUUID(), progress: 0, status: 'pending', preview }`), so mutating `entry.status` or `entry.progress` inside a `@select` handler immediately updates the rendered row (source: pkg:src/components/MFileUpload.vue:166-174; pkg:src/__tests__/MFileUpload.test.ts:22-33).\n- Preview URL cleanup: image files (`file.type.startsWith('image/')`) get a `URL.createObjectURL(file)` preview; preview URLs are revoked via `URL.revokeObjectURL` whenever an entry leaves `files` (remove button, `clear()`, or a parent `v-model` update), and on unmount when uncontrolled (source: pkg:src/components/MFileUpload.vue:98-109; pkg:src/__tests__/MFileUpload.test.ts:47-55).\n- Events: `@select` fires with the newly accepted `UploadFile[]` (which may be `[]` if all files were rejected); `@remove` fires with the removed `UploadFile` when a row's remove button is clicked; `@blur` fires when focus leaves the zone (source: pkg:src/components/MFileUpload.vue:73-78; pkg:src/components/MFileUpload.vue:131-134; pkg:src/components/MFileUpload.vue:177-196).\n- After a pick, the native input's value is reset, so choosing the same file again fires a new `change` (source: pkg:src/components/MFileUpload.vue:187-191).",
-    "styling": "- Drop zone and file rows use M3 surface and outline tokens (`border-outline-variant`, `bg-surface-container-lowest`, `bg-surface-container`, `bg-primary-container/20`, `text-success`, `text-error`) (source: pkg:src/components/MFileUpload.vue:227-236; pkg:src/components/MFileUpload.vue:287-314).\n- Root wrapper is a single `flex flex-col gap-3` `<div>`; fallthrough classes apply to the outer wrapper (source: pkg:src/components/MFileUpload.vue:217).\n- `text-success` for a finished row uses the library's `success` colour role; the palette has `--color-success` but no `warning` role (source: pkg:src/components/MFileUpload.vue:313; pkg:src/styles/theme.css:52).\n- Override `#dropzone` to customize the icon/text prompt inside the drop box while preserving click and drag-and-drop handlers (source: pkg:src/components/MFileUpload.vue:251-262).",
+    "styling": "- Drop zone and file rows use M3 surface and outline tokens (`border-outline-variant`, `bg-surface-container-lowest`, `bg-surface-container`, `bg-primary-container/20`, `text-success`, `text-error`) (source: pkg:src/components/MFileUpload.vue:227-236; pkg:src/components/MFileUpload.vue:287-314).\n- Root wrapper is a single `flex flex-col gap-3` `<div>`; fallthrough classes apply to the outer wrapper (source: pkg:src/components/MFileUpload.vue:217).\n- `text-success` for a finished row uses the library's `success` colour role; the palette has `--color-success` but no `warning` role (source: pkg:src/components/MFileUpload.vue:313; pkg:src/styles/theme.css:55).\n- Override `#dropzone` to customize the icon/text prompt inside the drop box while preserving click and drag-and-drop handlers (source: pkg:src/components/MFileUpload.vue:251-262).",
     "a11y": "- The zone is `role=\"button\"` with `tabindex=\"0\"` (`-1` when disabled), `aria-disabled`, `aria-invalid` and `aria-describedby` for the error; Enter and Space open the file dialog, so keyboard users can reach it without extra controls (source: pkg:src/components/MFileUpload.vue:220-245).\n- The zone has no accessible name beyond its text content (`dropText` + `selectText`); keep those texts meaningful when you override them or the `#dropzone` slot (source: pkg:src/components/MFileUpload.vue:251-262).\n- Uses `MIconButton` for removing files, named via `removeLabel` or `locale.remove` (source: pkg:src/components/MFileUpload.vue:316).\n- Locale keys used: `dropText`, `selectText`, `maxSizePrefix`, `remove` (source: pkg:src/composables/useLocale.ts:38-41; pkg:src/composables/useLocale.ts:678-681).",
     "ssr": "- Safe under SSR: `URL.createObjectURL`, `URL.revokeObjectURL` and `crypto.randomUUID` are only called inside client event handlers and cleanup watchers, never at setup or render (source: pkg:src/components/MFileUpload.vue:98-109; pkg:src/components/MFileUpload.vue:155-179).\n- `crypto.randomUUID` exists only in secure contexts (HTTPS or localhost): on a plain-HTTP intranet address a selected file throws in `processFiles` and nothing is added (inferred from source: pkg:src/components/MFileUpload.vue:169).\n- Auto-imported in Nuxt as `<MFileUpload>`.",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { MFileUpload } from '@m3ui-vue/m3ui-vue'\n\ntype SelectedFiles = Parameters<NonNullable<InstanceType<typeof MFileUpload>['$props']['onSelect']>>[0]\n\nfunction onSelect(files: SelectedFiles) {\n  console.log('Selected:', files.map((f) => f.file.name))\n}\n</script>\n\n<template>\n  <MFileUpload accept=\"image/*\" @select=\"onSelect\" />\n</template>\n```\n\n### Typical: progress tracking and actions slot\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MFileUpload, MButton } from '@m3ui-vue/m3ui-vue'\n\ntype UploadEntry = InstanceType<typeof MFileUpload>['files'][number]\n\nconst queue = ref<UploadEntry[]>([])\n\nasync function uploadAll() {\n  for (const entry of queue.value) {\n    if (entry.status === 'done') continue\n    entry.status = 'uploading'\n    entry.progress = 50\n    await new Promise((r) => setTimeout(r, 300))\n    entry.progress = 100\n    entry.status = 'done'\n  }\n}\n</script>\n\n<template>\n  <MFileUpload\n    v-model=\"queue\"\n    multiple\n    accept=\".pdf,.png,.jpg\"\n    :max-size=\"5 * 1024 * 1024\"\n  >\n    <template #actions=\"{ clear }\">\n      <MButton variant=\"text\" @click=\"clear\">Clear all</MButton>\n      <MButton icon=\"cloud_upload\" @click=\"uploadAll\">Upload</MButton>\n    </template>\n  </MFileUpload>\n</template>\n```\n\n### Advanced: parcel damage photos with ref clear()\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MFileUpload, MButton } from '@m3ui-vue/m3ui-vue'\n\ntype UploadEntry = InstanceType<typeof MFileUpload>['files'][number]\n\nconst uploader = ref<{ clear: () => void; files: UploadEntry[] } | null>(null)\n\nasync function handleSelect(accepted: UploadEntry[]) {\n  for (const entry of accepted) {\n    entry.status = 'uploading'\n    entry.progress = 65\n    await new Promise((r) => setTimeout(r, 400))\n    entry.progress = 100\n    entry.status = 'done'\n  }\n}\n</script>\n\n<template>\n  <MFileUpload\n    ref=\"uploader\"\n    multiple\n    accept=\"image/*\"\n    :max-size=\"10 * 1024 * 1024\"\n    drop-text=\"Upuść zdjęcia szkody lub\"\n    select-text=\"wybierz z urządzenia\"\n    max-size-prefix=\"Maks.\"\n    remove-label=\"Usuń zdjęcie\"\n    @select=\"handleSelect\"\n  >\n    <template #actions=\"{ files }\">\n      <MButton variant=\"outlined\" @click=\"uploader?.clear()\">\n        Wyczyść ({{ files.length }})\n      </MButton>\n    </template>\n  </MFileUpload>\n</template>\n```\n\n### Nuxt\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst files = ref([])\n</script>\n\n<template>\n  <MFileUpload\n    v-model=\"files\"\n    accept=\".csv\"\n    drop-text=\"Przeciągnij plik CSV lub\"\n    select-text=\"przeglądaj\"\n  />\n</template>\n```",
@@ -18063,6 +18135,10 @@
     {
      "ref": "docs@b784151:src/pages/components/utility/MFileUpload.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MFileUpload.vue"
+    },
+    {
+     "ref": "pkg:src/styles/theme.css:55",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L55"
     }
    ],
    "verified": {
@@ -19702,6 +19778,10 @@
     {
      "ref": "docs@b784151:src/pages/components/floorplan/MFloorPlanToolbar.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/floorplan/MFloorPlanToolbar.vue"
+    },
+    {
+     "ref": "pkg:src/components/MMenu.vue:390",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MMenu.vue#L390"
     }
    ],
    "verified": {
@@ -20698,6 +20778,10 @@
     {
      "ref": "docs@b784151:src/pages/components/flow/MFlowControls.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/flow/MFlowControls.vue"
+    },
+    {
+     "ref": "pkg:src/components/_MFlowNodeShell.vue:58",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/_MFlowNodeShell.vue#L58"
     }
    ],
    "verified": {
@@ -21622,6 +21706,18 @@
     {
      "ref": "pkg:dist/api.json",
      "url": null
+    },
+    {
+     "ref": "pkg:src/components/MForm.vue:153-168",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MForm.vue#L153-L168"
+    },
+    {
+     "ref": "pkg:src/composables/_useFieldValidation.ts:119",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useFieldValidation.ts#L119"
+    },
+    {
+     "ref": "pkg:src/components/MButton.vue:64",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MButton.vue#L64"
     }
    ],
    "verified": {
@@ -21751,6 +21847,10 @@
     {
      "ref": "pkg:dist/api.json",
      "url": null
+    },
+    {
+     "ref": "pkg:src/components/MFormBuilder.vue:63-130",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MFormBuilder.vue#L63-L130"
     }
    ],
    "verified": {
@@ -21971,6 +22071,14 @@
     {
      "ref": "pkg:dist/api.json",
      "url": null
+    },
+    {
+     "ref": "pkg:src/components/MFormRenderer.vue:206-211",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MFormRenderer.vue#L206-L211"
+    },
+    {
+     "ref": "pkg:src/components/MForm.vue:153-163",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MForm.vue#L153-L163"
     }
    ],
    "verified": {
@@ -23266,11 +23374,11 @@
    "sections": {
     "summary": "`MIcon` renders a Material Symbols Outlined glyph by name as a text ligature. Its colour follows the text colour, it is decorative (hidden from assistive technology) by default, and with `label` it becomes a named image (source: pkg:src/components/MIcon.vue:2-10; pkg:src/components/MIcon.vue:30-39).",
     "usage": "### When to use\n\n- An icon in your own markup: a status marker, a heading adornment, an icon beside text (source: pkg:src/components/MIcon.vue:11-23).\n- Where a library component has no `icon` prop for the place you need (source: pkg:dist/api.json).\n\n### When not to use\n\n- A tappable icon: `MIconButton` (48 px target, label, states). Most components take an `icon` prop with a Material Symbol name and render `MIcon` themselves, so use that prop instead of putting an `MIcon` inside (source: pkg:src/components/MListItem.vue:471-514).\n- A photo or logo: an `img`.\n- Choosing a symbol: ask `search_icons` for the name, then pass it as `name` (the font has no fallback for a wrong name).",
-    "anatomy": "- A single `span.material-symbols-outlined.leading-none` whose text is the symbol name; the font turns it into the glyph (source: pkg:src/components/MIcon.vue:31-38; pkg:src/styles/theme.css:357-372).\n- `size` is in px (default 24) and sets `font-size` inline (source: pkg:src/components/MIcon.vue:20-23; pkg:src/components/MIcon.vue:37).\n- `filled` sets the variation `'FILL' 1` (the Material Symbols fill axis), as M3 draws a selected icon: toggle it for selected state (source: pkg:src/components/MIcon.vue:19; pkg:src/components/MIcon.vue:37; lib@5999b7c:CHANGELOG.md:662).\n- `mirror` (since 1.9.0): in a right-to-left layout (`dir=\"rtl\"` on the page or any ancestor) the glyph is flipped horizontally. When `mirror` is not set, only the names in the library's `MIRRORED_ICONS` set (icons that point along the reading direction: arrows, chevrons, `send`, `undo`...) are mirrored; `:mirror=\"true\"` forces it for one icon, `:mirror=\"false\"` turns it off (source: pkg:src/components/MIcon.vue:7-9; pkg:src/components/MIcon.vue:23-27; pkg:src/components/MIcon.vue:33; lib@5999b7c:CHANGELOG.md:56).\n- Weight, grade and optical size are not exposed as props; the glyph uses the font's defaults for them (inferred from source: pkg:src/components/MIcon.vue:37).",
+    "anatomy": "- A single `span.material-symbols-outlined.leading-none` whose text is the symbol name; the font turns it into the glyph (source: pkg:src/components/MIcon.vue:31-38; pkg:src/styles/theme.css:360-375).\n- `size` is in px (default 24) and sets `font-size` inline (source: pkg:src/components/MIcon.vue:20-23; pkg:src/components/MIcon.vue:37).\n- `filled` sets the variation `'FILL' 1` (the Material Symbols fill axis), as M3 draws a selected icon: toggle it for selected state (source: pkg:src/components/MIcon.vue:19; pkg:src/components/MIcon.vue:37; lib@5999b7c:CHANGELOG.md:662).\n- `mirror` (since 1.9.0): in a right-to-left layout (`dir=\"rtl\"` on the page or any ancestor) the glyph is flipped horizontally. When `mirror` is not set, only the names in the library's `MIRRORED_ICONS` set (icons that point along the reading direction: arrows, chevrons, `send`, `undo`...) are mirrored; `:mirror=\"true\"` forces it for one icon, `:mirror=\"false\"` turns it off (source: pkg:src/components/MIcon.vue:7-9; pkg:src/components/MIcon.vue:23-27; pkg:src/components/MIcon.vue:33; lib@5999b7c:CHANGELOG.md:56).\n- Weight, grade and optical size are not exposed as props; the glyph uses the font's defaults for them (inferred from source: pkg:src/components/MIcon.vue:37).",
     "behavior": "- **Colour** is the current text colour (`currentColor`): set it with a `text-*` class on `MIcon` or a parent (source: pkg:src/components/MIcon.vue:2-4).\n- **Decorative by default.** Without `label` the span has `aria-hidden=\"true\"` and no role; with `label` it has `role=\"img\"` and `aria-label`, and no `aria-hidden` (source: pkg:src/components/MIcon.vue:34-36; pkg:src/__tests__/MIcon.test.ts:7-18).\n- No events, slots or state (source: pkg:dist/api.json).",
     "styling": "- Control size with the `size` prop, not with `text-*` classes: the inline `font-size` wins over a class (source: pkg:src/components/MIcon.vue:37).\n- Control colour with `text-primary`, `text-on-surface-variant` and other role classes so the icon follows the theme (source: pkg:src/components/MIcon.vue:2-4).\n- `leading-none` removes extra line height so the glyph sits tight in flex rows (source: pkg:src/components/MIcon.vue:32).\n- The root is an inline `span` (`material-symbols-outlined leading-none`) with no `shrink-0`: inside a flex row it can shrink and clip, so add `class=\"shrink-0\"` as the library's own components do. `class` and attrs fall through to it (source: pkg:src/components/MIcon.vue:31-38).\n- Directional icons (those in `MIRRORED_ICONS`, e.g. `arrow_back`, `chevron_right`) get `-scale-x-100` under `dir=\"rtl\"`; `mirror` forces it on or off (source: pkg:src/components/MIcon.vue:27; pkg:src/components/MIcon.vue:33).\n- The ligature text is the `name`: the layout width before the font loads is that of the raw word, so a late-loading font makes the layout jump (source: pkg:src/components/MIcon.vue:38).\n- Use `filled` for a selected or active state and outlined for the rest; do not mix fill randomly in one set (https://m3.material.io/styles/icons/overview).",
     "a11y": "- The glyph's text is its ligature name (\"arrow_drop_down\"), which a screen reader would read aloud; therefore the library hides it by default (source: pkg:src/components/MIcon.vue:3-5; pkg:src/__tests__/MIcon.test.ts:6-11; lib@5999b7c:CHANGELOG.md:538).\n- If the icon conveys something that no text next to it says (a warning, a status), give it `label` (translated) (source: pkg:src/components/MIcon.vue:21-22; lib@5999b7c:CHANGELOG.md:534).\n- If text or a labelled parent says the same, leave the icon decorative.\n- An icon beside text still needs its own contrast: use a role colour with at least 3:1 against the background (the WCAG 1.4.11 non-text contrast limit, not a statement from the M3 icons page).",
-    "ssr": "- Renders on the server as a span with the ligature name as text. The library ships the CSS rule but not the font file: until `Material Symbols Outlined` loads (or if it is missing), the page shows the raw name (for example `settings`) instead of a glyph. Load the font in `<head>` (link or self-hosted `material-symbols`) as the README says (source: pkg:README.md:35-56; nuxt:README.md:52; pkg:src/styles/theme.css:357-359).\n- Auto-imported as `<MIcon>` (source: nuxt:dist/module.mjs).",
+    "ssr": "- Renders on the server as a span with the ligature name as text. The library ships the CSS rule but not the font file: until `Material Symbols Outlined` loads (or if it is missing), the page shows the raw name (for example `settings`) instead of a glyph. Load the font in `<head>` (link or self-hosted `material-symbols`) as the README says (source: pkg:README.md:35-56; nuxt:README.md:52; pkg:src/styles/theme.css:360-362).\n- Auto-imported as `<MIcon>` (source: nuxt:dist/module.mjs).",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { MIcon } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MIcon name=\"inventory_2\" />\n</template>\n```\n\n### Typical: icon in text with colour and size\n\n```vue\n<script setup lang=\"ts\">\nimport { MIcon } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <p class=\"flex items-center gap-2 text-body-large text-on-surface\">\n    <MIcon name=\"warning\" :size=\"20\" class=\"text-error\" />\n    Brakuje towaru na lokalizacji\n  </p>\n</template>\n```\n\n### Advanced: selected state with `filled` and an icon with a meaning of its own\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MIcon } from '@m3ui-vue/m3ui-vue'\n\nconst starred = ref(false)\n</script>\n\n<template>\n  <div class=\"flex items-center gap-4\">\n    <button type=\"button\" :aria-pressed=\"starred\" aria-label=\"Oznacz jako ważne\" @click=\"starred = !starred\">\n      <MIcon name=\"star\" :filled=\"starred\" :class=\"starred ? 'text-primary' : 'text-on-surface-variant'\" />\n    </button>\n    <MIcon name=\"cloud_off\" label=\"Brak połączenia z Base\" class=\"text-error\" />\n  </div>\n</template>\n```\n\n### Mirroring in right-to-left layouts\n\n```vue\n<script setup lang=\"ts\">\nimport { MIcon } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <div class=\"flex items-center gap-3\">\n    <!-- mirrored automatically on a dir=\"rtl\" page: it points along the reading direction -->\n    <MIcon name=\"arrow_forward\" />\n    <!-- a play triangle should keep its direction, a logo-like glyph should not flip -->\n    <MIcon name=\"play_arrow\" :mirror=\"false\" />\n    <!-- not in the default set, but this one is directional in our product -->\n    <MIcon name=\"call_made\" mirror />\n  </div>\n</template>\n```\n\n### Scenario: sync status icon beside a heading (Nuxt)\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\ndefineProps<{ ok: boolean }>()\n</script>\n\n<template>\n  <h2 class=\"flex items-center gap-2 text-title-large text-on-surface\">\n    <MIcon\n      :name=\"ok ? 'cloud_done' : 'cloud_off'\"\n      :label=\"ok ? 'Synchronizacja działa' : 'Synchronizacja wstrzymana'\"\n      :class=\"ok ? 'text-primary' : 'text-error'\"\n    />\n    Base\n  </h2>\n</template>\n```",
     "pitfalls": "- Using `MIcon` as a button: it has no focus, no key handling, no label by default (source: pkg:src/components/MIcon.vue:31-38).\n- A wrong or misspelled `name` renders as plain text, not an error (inferred from source: pkg:src/components/MIcon.vue:38).\n- Without the font the layout shows long names such as `arrow_drop_down` and can break the row; load the font before first paint (source: pkg:README.md:35-56).\n- Giving `label` to an icon that sits next to the same text makes screen readers say it twice (source: pkg:src/components/MIcon.vue:21-22).\n- Before the change in the changelog every icon was announced by name; old code that adds `aria-hidden` by hand is now redundant (source: lib@5999b7c:CHANGELOG.md:538).\n- A `text-*` size class (for example `text-2xl`) does not change the size: use `size` (source: pkg:src/components/MIcon.vue:37).",
     "demo": "- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MIcon.vue; site: https://m3ui.dev/components/data-display/micon.\n- Example applications using `MIcon`: automations, chat, circuits, dashboard, desktop, feed, files, flick, floor, forge, mail, maxflow, music, org, orvian, photo, recipes, roadmap, shifts, sketchbook, store, travel (upstream `src/examples`)."
@@ -25342,6 +25450,10 @@
     {
      "ref": "docs@b784151:src/pages/components/data-display/MLightbox.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MLightbox.vue"
+    },
+    {
+     "ref": "nuxt:dist/runtime/plugin.js:40",
+     "url": "node_modules/@m3ui-vue/nuxt/dist/runtime/plugin.js"
     }
    ],
    "verified": {
@@ -25771,8 +25883,8 @@
    "sections": {
     "summary": "M3's list-detail layout: a list of items and the details of the selected one. From 840px both panes sit side by side; below that one pane shows, with the detail sliding over the list and back on `back()` (source: pkg:src/components/MListDetail.vue:2-16; lib@5999b7c:CHANGELOG.md:776).",
     "usage": "### When to use\n\n- Master-detail views such as an order list with order details across desktop dashboards and tablet screens: one component for compact screens (one pane) and wider viewports (two panes).\n- Inbox, contacts, files: any master-detail where the detail is a destination on a phone.\n- Inside a column, a dialog or a card: it measures itself, not the window (source: pkg:src/components/MListDetail.vue:58-60).\n\n### When not to use\n\n- A main area with a side panel that is secondary (summary, tools, comments): `MSupportingPane`. In list-detail both panes are equal destinations; in supporting-pane the second one can be dropped.\n- Panes with free-form drag resizing, a minimum width per pane or a vertical split: `MSplitter`. `MListDetail` resizes only the list pane, and only to its `anchors` (see `resizable`).\n- A simple list whose detail opens in a dialog or a bottom sheet: `MList` plus `MDialog` or `MBottomSheet`.",
-    "anatomy": "- Root: `div` with `relative flex overflow-hidden`, plus `gap-6` (24px spacer) in two-pane mode; with `resizable` the spacer is the drag handle instead of the gap. It has no size of its own: give it a height (`class=\"h-dvh\"` or `h-full` in a sized parent) so each pane scrolls on its own (source: pkg:src/components/MListDetail.vue:106-107).\n- Two panes (width class expanded and up, 840px): the list pane is `shrink-0` with the width `listWidth`, default `360px`, `412px` from the large class (1200px); the detail pane takes the rest. Both panes are `overflow-auto` (source: pkg:src/components/MListDetail.vue:60-63; pkg:src/components/MListDetail.vue:108-112; pkg:src/__tests__/adaptiveLayouts.test.ts:99-108).\n- One pane (compact and medium width, under 840px): both panes are `absolute inset-0`; `showDetail` decides which is visible. The hidden one is moved aside (list: `translateX(-12%)`, detail: `translateX(100%)`, mirrored for `dir=\"rtl\"`), made `opacity: 0`, `visibility: hidden`, `inert` and `aria-hidden` (source: pkg:src/components/MListDetail.vue:99-102; pkg:src/components/MListDetail.vue:161-192).\n- Slot scope: `list` gets `{ twoPane }`; `detail` gets `{ twoPane, back }`; `extra` gets `{ twoPane, close }` (source: pkg:src/components/MListDetail.vue:49-55).\n- `resizable` (since 1.10.0): in two-pane mode a 24px `role=\"separator\"` drag handle sits between the list and the detail. Dragging it resizes the list, and on release the list settles to the closest of `anchors` (px numbers or `'NN%'` of the space; default `[0, 360, 412, '50%', '100%']`), or to the closest anchor in the fling's direction when flung faster than 200 px/s. `0` hides the list and `'100%'` the detail. A tap or Enter on the handle goes to the next wider anchor; the `resize` event is emitted with the anchor it settled to. `resizeKey` stores the anchor in `localStorage` as `m3-pane-<key>`; without it a resize lasts until reload (source: pkg:src/components/MListDetail.vue:39-47; pkg:src/components/MListDetail.vue:81-97; pkg:src/components/MListDetail.vue:118-136; pkg:src/composables/_usePaneResize.ts:4-18; pkg:src/composables/_usePaneResize.ts:103-125; lib@5999b7c:CHANGELOG.md:32).\n- Third pane, slot `extra` (since 1.10.0): shown while `showExtra` is `true` (`v-model:show-extra`; `close()` emits `update:showExtra` with `false`). From 1200px (large) it sits beside the list and the detail; at 840-1199px it takes the list's place (the list is hidden); below 840px it takes the whole space. Its width is `extraWidth` (default 360px, 412px from the large class) (source: pkg:src/components/MListDetail.vue:33-36; pkg:src/components/MListDetail.vue:68-79; pkg:src/components/MListDetail.vue:145-157; lib@5999b7c:CHANGELOG.md:33).",
-    "behavior": "- v-model: `showDetail` (`v-model:show-detail`), default `false`. In one pane it chooses the visible pane; in two panes it is ignored, both panes are shown (source: pkg:src/components/MListDetail.vue:30-39; pkg:src/components/MListDetail.vue:101-102).\n- Opening a detail is your job: set `showDetail` to `true` in the list's click handler. `back()` only emits `update:showDetail` with `false`; it does not change anything when you do not bind the model (source: pkg:src/components/MListDetail.vue:65; pkg:src/__tests__/adaptiveLayouts.test.ts:110-123).\n- Both panes stay mounted in one-pane mode, so the list keeps its scroll position and the detail its state; only visibility changes (source: pkg:src/components/MListDetail.vue:99-100).\n- The pane that is hidden is `inert`, so focus cannot reach it and it is hidden from assistive technology (source: pkg:src/components/MListDetail.vue:113-114; pkg:src/__tests__/adaptiveLayouts.test.ts:110-122).\n- Motion: the slide is a 0.4s `cubic-bezier(0.2, 0, 0, 1)` transform with a 0.2s fade, and `visibility` flips at the end of a hide so the pane fades first. Under `prefers-reduced-motion: reduce` only `visibility` transitions, so the panes switch without sliding (source: pkg:src/components/MListDetail.vue:161-199).\n- The selected item in the list is not tracked here; keep the selected id in your state and highlight it with `MListItem.active` yourself (inferred from source: pkg:src/components/MListDetail.vue:30-55).\n- Resize keyboard (handle focused): Left/Right arrows (swapped on a `dir=\"rtl\"` page) step to the next narrower or wider anchor, Home and End go to the first and last, Enter and Space go to the next wider anchor and wrap to the narrowest after the widest. The list collapsed to `0` becomes `invisible` and the detail collapsed by `'100%'` likewise (source: pkg:src/composables/_usePaneResize.ts:246-261; pkg:src/components/MListDetail.vue:96-97; pkg:src/components/MListDetail.vue:111; pkg:src/components/MListDetail.vue:139).\n- The size is measured on the root with a `ResizeObserver`, so resizing a window or a container switches between one and two panes live; the wide-to-narrow switch keeps `showDetail` as it was (inferred from source: pkg:src/components/MListDetail.vue:58-102).",
+    "anatomy": "- Root: `div` with `relative flex overflow-hidden`, plus `gap-6` (24px spacer) in two-pane mode; with `resizable` the spacer is the drag handle instead of the gap. It has no size of its own: give it a height (`class=\"h-dvh\"` or `h-full` in a sized parent) so each pane scrolls on its own (source: pkg:src/components/MListDetail.vue:106-107).\n- Two panes (width class expanded and up, 840px): the list pane is `shrink-0` with the width `listWidth`, default `360px`, `412px` from the large class (1200px); the detail pane takes the rest. Both panes are `overflow-auto` (source: pkg:src/components/MListDetail.vue:60-63; pkg:src/components/MListDetail.vue:108-112; pkg:src/__tests__/adaptiveLayouts.test.ts:99-108).\n- One pane (compact and medium width, under 840px): both panes are `absolute inset-0`; `showDetail` decides which is visible. The hidden one is moved aside (list: `translateX(-12%)`, detail: `translateX(100%)`, both multiplied by `--m3-dir`, so they mirror on a `dir=\"rtl\"` page whatever its `lang`; since 1.10.2), made `opacity: 0`, `visibility: hidden`, `inert` and `aria-hidden` (source: pkg:src/components/MListDetail.vue:99-102; pkg:src/components/MListDetail.vue:161-186).\n- Slot scope: `list` gets `{ twoPane }`; `detail` gets `{ twoPane, back }`; `extra` gets `{ twoPane, close }` (source: pkg:src/components/MListDetail.vue:49-55).\n- `resizable` (since 1.10.0): in two-pane mode a 24px `role=\"separator\"` drag handle sits between the list and the detail. Dragging it resizes the list, and on release the list settles to the closest of `anchors` (px numbers or `'NN%'` of the space; default `[0, 360, 412, '50%', '100%']`), or to the closest anchor in the fling's direction when flung faster than 200 px/s. `0` hides the list and `'100%'` the detail. A tap or Enter on the handle goes to the next wider anchor; the `resize` event is emitted with the anchor it settled to. `resizeKey` stores the anchor in `localStorage` as `m3-pane-<key>`; without it a resize lasts until reload (source: pkg:src/components/MListDetail.vue:39-47; pkg:src/components/MListDetail.vue:81-97; pkg:src/components/MListDetail.vue:118-136; pkg:src/composables/_usePaneResize.ts:4-18; pkg:src/composables/_usePaneResize.ts:103-125; lib@5999b7c:CHANGELOG.md:32).\n- Third pane, slot `extra` (since 1.10.0): shown while `showExtra` is `true` (`v-model:show-extra`; `close()` emits `update:showExtra` with `false`). From 1200px (large) it sits beside the list and the detail; at 840-1199px it takes the list's place (the list is hidden); below 840px it takes the whole space. Its width is `extraWidth` (default 360px, 412px from the large class) (source: pkg:src/components/MListDetail.vue:33-36; pkg:src/components/MListDetail.vue:68-79; pkg:src/components/MListDetail.vue:145-157; lib@5999b7c:CHANGELOG.md:33).",
+    "behavior": "- v-model: `showDetail` (`v-model:show-detail`), default `false`. In one pane it chooses the visible pane; in two panes it is ignored, both panes are shown (source: pkg:src/components/MListDetail.vue:30-39; pkg:src/components/MListDetail.vue:101-102).\n- Opening a detail is your job: set `showDetail` to `true` in the list's click handler. `back()` only emits `update:showDetail` with `false`; it does not change anything when you do not bind the model (source: pkg:src/components/MListDetail.vue:65; pkg:src/__tests__/adaptiveLayouts.test.ts:110-123).\n- Both panes stay mounted in one-pane mode, so the list keeps its scroll position and the detail its state; only visibility changes (source: pkg:src/components/MListDetail.vue:99-100).\n- The pane that is hidden is `inert`, so focus cannot reach it and it is hidden from assistive technology (source: pkg:src/components/MListDetail.vue:113-114; pkg:src/__tests__/adaptiveLayouts.test.ts:110-122).\n- Motion: the slide is a 0.4s `cubic-bezier(0.2, 0, 0, 1)` transform with a 0.2s fade, and `visibility` flips at the end of a hide so the pane fades first. Under `prefers-reduced-motion: reduce` only `visibility` transitions, so the panes switch without sliding (source: pkg:src/components/MListDetail.vue:161-193).\n- The selected item in the list is not tracked here; keep the selected id in your state and highlight it with `MListItem.active` yourself (inferred from source: pkg:src/components/MListDetail.vue:30-55).\n- Resize keyboard (handle focused): Left/Right arrows (swapped on a `dir=\"rtl\"` page) step to the next narrower or wider anchor, Home and End go to the first and last, Enter and Space go to the next wider anchor and wrap to the narrowest after the widest. The list collapsed to `0` becomes `invisible` and the detail collapsed by `'100%'` likewise (source: pkg:src/composables/_usePaneResize.ts:246-261; pkg:src/components/MListDetail.vue:96-97; pkg:src/components/MListDetail.vue:111; pkg:src/components/MListDetail.vue:139).\n- The size is measured on the root with a `ResizeObserver`, so resizing a window or a container switches between one and two panes live; the wide-to-narrow switch keeps `showDetail` as it was (inferred from source: pkg:src/components/MListDetail.vue:58-102).",
     "styling": "- No colours are applied: the panes are transparent. Give the root a surface (`class=\"h-dvh bg-surface text-on-surface\"`), and give the list or detail content its own container colour if M3 asks for one (source: pkg:src/components/MListDetail.vue:106).\n- `listWidth` takes any CSS width string (`\"220px\"`, `\"30%\"`) and is the starting width of the list when `resizable`; the spacer between panes is fixed at 24px (`gap-6`, or the drag handle) (source: pkg:src/components/MListDetail.vue:37-38; pkg:src/components/MListDetail.vue:106).\n- Do not set `overflow` or `position` on the panes: the component controls both, and the one-pane slide depends on `absolute inset-0` (source: pkg:src/components/MListDetail.vue:108-111).",
     "a11y": "- Hidden pane: `inert` plus `aria-hidden=\"true\"`; the visible one has no extra roles. Add landmarks yourself (`<nav aria-label>` or a list role in the list slot, `<article>` or `<main>` in the detail) (source: pkg:src/components/MListDetail.vue:113-114; pkg:src/components/MListDetail.vue:141-142).\n- Show a back button in the detail only when `!twoPane`, and give it an accessible name (`MIconButton` with `aria-label`, or `MTopAppBar` using its `navigationIcon` and `navigationLabel` props) (source: pkg:src/components/MListDetail.vue:11).\n- When the detail opens in one pane, focus is not moved for you; move it to the detail heading in your own handler if screen reader users need it (inferred from source: pkg:src/components/MListDetail.vue:65-102).\n- Resize handle: `role=\"separator\"`, `tabindex=\"0\"`, `aria-orientation=\"vertical\"`, `aria-valuenow` (the handle position, 0-100), `aria-valuemin` 0 and `aria-valuemax` 100, labelled with the `paneResize` locale string (translate it) (source: pkg:src/components/MListDetail.vue:118-131; lib@5999b7c:CHANGELOG.md:32).\n- Reduced motion is respected through CSS (see Behavior); a settled resize then jumps to the anchor without the spring (source: pkg:src/composables/_usePaneResize.ts:127-137).",
     "ssr": "- Auto-imported as `<MListDetail>`.\n- On the server and while hydrating it renders for the viewport in `initialState`: the `m3-viewport` cookie (module option `cookies`, default `true`, any visit after the first), the client hints (only with `viewportHints`), or on a first visit a size standing for the kind of device (phone 412x915, tablet 820x1180, desktop 1280x800). Without any of them it renders for width 0, which is compact: one pane. After mount it measures and switches to two panes on a wide window (source: pkg:src/composables/useWindowSizeClass.ts:53-60; pkg:src/composables/viewportHints.ts:21-52; pkg:src/composables/viewportHints.ts:71-79; nuxt:dist/runtime/plugin.js:15-18; nuxt:dist/module.d.mts:41-54; nuxt:README.md:155-163; lib@5999b7c:CHANGELOG.md:610).\n- A tablet held upright is guessed at 820px, which is still one pane (under 840px); on a first visit it can therefore show one pane and then switch to two once measured. Keep the one-pane and two-pane list styles visually similar to avoid a jump.\n- Since 1.0.2 the first client frame matches the server HTML; older versions broke hydration (source: lib@5999b7c:CHANGELOG.md:610).",
@@ -25849,8 +25961,8 @@
      "url": "node_modules/@m3ui-vue/nuxt/dist/module.d.mts"
     },
     {
-     "ref": "pkg:src/components/MListDetail.vue:161-199",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MListDetail.vue#L161-L199"
+     "ref": "pkg:src/components/MListDetail.vue:161-193",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MListDetail.vue#L161-L193"
     },
     {
      "ref": "pkg:src/composables/useWindowSizeClass.ts:9-26",
@@ -27763,6 +27875,10 @@
     {
      "ref": "pkg:dist/api.json",
      "url": null
+    },
+    {
+     "ref": "pkg:src/components/MMap.vue:325-330",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MMap.vue#L325-L330"
     }
    ],
    "verified": {
@@ -28169,6 +28285,14 @@
     {
      "ref": "pkg:dist/api.json",
      "url": null
+    },
+    {
+     "ref": "pkg:src/components/MMap.vue:396",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MMap.vue#L396"
+    },
+    {
+     "ref": "pkg:src/components/MMapIdentify.vue:47",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MMapIdentify.vue#L47"
     }
    ],
    "verified": {
@@ -29836,6 +29960,10 @@
     {
      "ref": "docs@b784151:src/examples/registry.ts:126",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/examples/registry.ts#L126"
+    },
+    {
+     "ref": "pkg:src/components/MMapIdentify.vue:47",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MMapIdentify.vue#L47"
     }
    ],
    "verified": {
@@ -30367,6 +30495,10 @@
     {
      "ref": "pkg:dist/api.json",
      "url": null
+    },
+    {
+     "ref": "pkg:src/components/MMap.vue:396",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MMap.vue#L396"
     }
    ],
    "verified": {
@@ -31594,6 +31726,10 @@
     {
      "ref": "docs@b784151:src/pages/components/inputs/MMentionField.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MMentionField.vue"
+    },
+    {
+     "ref": "https://nuxt.com/docs/4.x/api/components/teleports",
+     "url": "https://nuxt.com/docs/4.x/api/components/teleports"
     }
    ],
    "verified": {
@@ -31814,6 +31950,14 @@
     {
      "ref": "https://m3.material.io/components/menus/overview",
      "url": "https://m3.material.io/components/menus/overview"
+    },
+    {
+     "ref": "pkg:src/components/MContextMenu.vue:357-362",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MContextMenu.vue#L357-L362"
+    },
+    {
+     "ref": "pkg:src/composables/_menuGroups.ts:12-16",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_menuGroups.ts#L12-L16"
     }
    ],
    "verified": {
@@ -31952,6 +32096,14 @@
     {
      "ref": "docs@b784151:src/pages/components/navigation/MMenu.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/navigation/MMenu.vue"
+    },
+    {
+     "ref": "pkg:src/composables/_menuGroups.ts:24-31",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_menuGroups.ts#L24-L31"
+    },
+    {
+     "ref": "pkg:src/components/MMenuItem.vue:130-131",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MMenuItem.vue#L130-L131"
     }
    ],
    "verified": {
@@ -33063,6 +33215,10 @@
     {
      "ref": "https://m3.material.io/components/menus/overview",
      "url": "https://m3.material.io/components/menus/overview"
+    },
+    {
+     "ref": "pkg:src/composables/_useFollowAnchor.ts:8-97",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useFollowAnchor.ts#L8-L97"
     }
    ],
    "verified": {
@@ -33438,6 +33594,10 @@
     {
      "ref": "https://m3.material.io/components/menus/overview",
      "url": "https://m3.material.io/components/menus/overview"
+    },
+    {
+     "ref": "pkg:src/composables/_useFollowAnchor.ts:8-97",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useFollowAnchor.ts#L8-L97"
     }
    ],
    "verified": {
@@ -33904,6 +34064,10 @@
     {
      "ref": "https://m3.material.io/components/navigation-drawer/overview",
      "url": "https://m3.material.io/components/navigation-drawer/overview"
+    },
+    {
+     "ref": "pkg:src/directives/vTooltip.ts:40-58",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/directives/vTooltip.ts#L40-L58"
     }
    ],
    "verified": {
@@ -34567,6 +34731,10 @@
     {
      "ref": "pkg:dist/api.json",
      "url": null
+    },
+    {
+     "ref": "pkg:src/components/MNotificationCenter.vue:65-94",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MNotificationCenter.vue#L65-L94"
     }
    ],
    "verified": {
@@ -34905,6 +35073,10 @@
     {
      "ref": "docs@b784151:src/pages/components/inputs/MNumberField.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MNumberField.vue"
+    },
+    {
+     "ref": "pkg:src/composables/_useFieldValidation.ts:200",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useFieldValidation.ts#L200"
     }
    ],
    "verified": {
@@ -36299,7 +36471,7 @@
    "description": "Sign and fill a PDF: fields placed on its pages (signature, initials, name, date, text, checkbox) that the signer fills in order, a signature drawn with a finger or mouse or typed, adopted once and reused for every signature field, and `save()` to get the PDF with everything written into it. In `prepare` mode the sender places the fields instead: add, drag, resize, mark required. Fields are plain JSON (`v-model:fields`, positions as fractions of the page), so a backend can store them and send them to each signer (`signer` picks whose fields are active). Built on MPdfViewer (zoom, search, thumbnails) and MSignaturePad. Writing the PDF needs `pdf-lib`. A visual signature, as e-signature flows show and print; for a certificate-based digital signature (PAdES), sign the saved file on your server. Available from the `/pdf-sign` entry point (it needs `pdfjs-dist` and `pdf-lib`). Not an M3 spec component.",
    "m3": null,
    "since": "1.8.0",
-   "ssr": "client-only",
+   "ssr": "caveats",
    "peerDependencies": [
     "pdfjs-dist",
     "pdf-lib"
@@ -37287,6 +37459,14 @@
     {
      "ref": "docs@b784151:src/pages/components/inputs/MPhoneInput.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MPhoneInput.vue"
+    },
+    {
+     "ref": "https://nuxt.com/docs/4.x/api/components/teleports",
+     "url": "https://nuxt.com/docs/4.x/api/components/teleports"
+    },
+    {
+     "ref": "pkg:src/composables/useLocale.ts:938-939",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useLocale.ts#L938-L939"
     }
    ],
    "verified": {
@@ -38156,6 +38336,14 @@
     {
      "ref": "docs@b784151:src/pages/components/inputs/MProductConfigurator.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MProductConfigurator.vue"
+    },
+    {
+     "ref": "pkg:src/directives/vRipple.ts:31-33",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/directives/vRipple.ts#L31-L33"
+    },
+    {
+     "ref": "pkg:src/directives/vTooltip.ts:45-49",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/directives/vTooltip.ts#L45-L49"
     }
    ],
    "verified": {
@@ -38281,7 +38469,7 @@
     "a11y": "- Both variants set `role=\"progressbar\"` with `aria-valuemin=\"0\"`, `aria-valuemax=\"100\"` and `aria-valuenow` (omitted when indeterminate) (source: pkg:src/components/MProgressBar.vue:372-375; pkg:src/components/MProgressBar.vue:401-404).\n- There is no `aria-label` or `aria-labelledby`, and `label` is not connected to the bar, so a screen reader announces an unnamed progress bar. Pass `aria-label` as a fallthrough attribute: attribute inheritance is not disabled, so it lands on the root `div`, not on the element carrying the role. Treat the accessible name as a known gap and keep the surrounding text meaningful (searched the file for `aria-label` and `aria-labelledby`: none) (inferred from source: pkg:src/components/MProgressBar.vue:362-375).\n- Reduced motion: a `prefers-reduced-motion: reduce` rule stops the CSS indeterminate animation of the linear variant; the `requestAnimationFrame` animations of the wavy variant (determinate and indeterminate) do not check the preference (source: pkg:src/components/MProgressBar.vue:466-470); the file has no `matchMedia` call.\n- Do not convey state by colour alone; pair `error` colour with text (https://m3.material.io/components/progress-indicators/overview).",
     "ssr": "- Auto-imported as `<MProgressBar>` (source: pkg:dist/api.json).\n- Linear: pure template, same markup on server and client (inferred from source: pkg:src/components/MProgressBar.vue:367-393).\n- Wavy: the animation (determinate or indeterminate) starts in `onMounted`; the server HTML has an empty wave path and a clip-path of `inset(0 100% 0 0)`, so the active wave appears only after hydration (source: pkg:src/components/MProgressBar.vue:145; pkg:src/components/MProgressBar.vue:340-344; pkg:src/components/MProgressBar.vue:409-413). Hence `ssr: caveats`.\n- No peer dependencies.",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { MProgressBar } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MProgressBar :value=\"40\" />\n</template>\n```\n\n### Typical: label, colour and count conversion\n\n```vue\n<script setup lang=\"ts\">\nimport { computed } from 'vue'\nimport { MProgressBar } from '@m3ui-vue/m3ui-vue'\n\nconst props = defineProps<{ done: number; total: number }>()\n\n// value is a percentage 0-100, not a fraction\nconst percent = computed(() => (props.total > 0 ? (props.done / props.total) * 100 : 0))\n</script>\n\n<template>\n  <!-- the name goes on a wrapper: an aria-label on MProgressBar lands on its root div, which has no role -->\n  <div class=\"w-full max-w-sm\" role=\"group\" aria-label=\"Postęp zbierania\">\n    <MProgressBar\n      :value=\"percent\"\n      color=\"secondary\"\n      :label=\"`${done} z ${total} pozycji`\"\n    />\n  </div>\n</template>\n```\n\n### Advanced: wavy bar for a long task, switching to indeterminate\n\n```vue\n<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { MProgressBar, MButton } from '@m3ui-vue/m3ui-vue'\n\nconst percent = ref<number | undefined>(undefined) // undefined = unknown length\nconst running = ref(false)\n\nasync function run(upload: (onProgress: (p: number) => void) => Promise<void>) {\n  running.value = true\n  percent.value = undefined\n  try {\n    await upload((p) => { percent.value = p })\n  } finally {\n    running.value = false\n    percent.value = undefined\n  }\n}\n\nconst bar = computed(() => ({\n  variant: 'wavy' as const,\n  value: percent.value,\n  color: 'primary' as const,\n}))\n</script>\n\n<template>\n  <div class=\"flex w-full max-w-md flex-col gap-3\">\n    <MProgressBar v-if=\"running\" v-bind=\"bar\" label=\"Wysyłanie pliku\" />\n    <MButton variant=\"filled\" :disabled=\"running\" @click=\"run(async () => {})\">Wyślij</MButton>\n  </div>\n</template>\n```\n\n### Over a photo: CSS colour and translucent track\n\n```vue\n<script setup lang=\"ts\">\nimport { MProgressBar } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MProgressBar :value=\"65\" color=\"#fff\" track-color=\"rgb(255 255 255 / 0.35)\" />\n</template>\n```\n\n### Scenario: progress of a picking list on the phone\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst props = defineProps<{ collected: number; total: number }>()\nconst percent = computed(() => (props.total ? (props.collected / props.total) * 100 : 0))\n</script>\n\n<template>\n  <div role=\"group\" aria-label=\"Postęp zbierania\">\n    <MProgressBar :value=\"percent\" :label=\"`Zebrano ${collected} z ${total}`\" />\n  </div>\n</template>\n```",
-    "pitfalls": "- `value` is 0–100; passing `0.4` shows 0.4%. Convert fractions yourself (source: pkg:src/components/MProgressBar.vue:10-11; pkg:src/components/MProgressBar.vue:29).\n- Omitting `value` silently makes the bar indeterminate, including while a computed value is briefly `undefined` (source: pkg:src/components/MProgressBar.vue:28).\n- The wavy wave hides at 100% and at or below 10%, so a nearly complete wavy bar looks flat; this is the animation, not a bug (source: pkg:src/components/MProgressBar.vue:304-312).\n- Height is not exactly `thickness` for `wavy`; reserve `thickness + 5` px or the layout will jump when you swap variants (source: pkg:src/components/MProgressBar.vue:54-55).\n- The indeterminate wavy lines are drawn from the measured width of the root; `thickness` sets both the stroke and the gap to the track (`4px + thickness` clear space around the lines) (inferred from source: pkg:src/components/MProgressBar.vue:209-235).\n- The determinate wavy wave is 1600px wide, enough for typical containers; wider containers would show the end of the wave. The indeterminate lines follow the real width (inferred from source: pkg:src/components/MProgressBar.vue:45-57; pkg:src/components/MProgressBar.vue:212).\n- A wavy bar that switches from indeterminate to a `value` waits for the running lines to leave the track (up to about 1.2 s at normal speed) before it grows; a value set at the same time is not visible until then (inferred from source: pkg:src/components/MProgressBar.vue:69-75; pkg:src/components/MProgressBar.vue:176-183).\n- Two different `@keyframes m3-progress-indeterminate` exist: the component's own (`left: -40%` to `100%`, in `dist/styles.css`) and one in `src/styles/theme.css` (`left: -50%` to `110%` with a pause, exported as `@m3ui-vue/m3ui-vue/theme`). When an app loads both, the one declared later wins, so the indeterminate linear motion can differ from this card (source: pkg:src/components/MProgressBar.vue:461-464; pkg:src/styles/theme.css:388-392; pkg:package.json:83-84).\n- `MProgressBar` tests cover colour handling only; the wave animation and thresholds are not under test (source: pkg:src/__tests__/MProgressBar.test.ts:12-42).\n- History: before 0.8.0 the linear variant had no gap between bar and track and wavy defaulted to thickness 3; code copied from older docs may assume that (source: lib@5999b7c:CHANGELOG.md:977).",
+    "pitfalls": "- `value` is 0–100; passing `0.4` shows 0.4%. Convert fractions yourself (source: pkg:src/components/MProgressBar.vue:10-11; pkg:src/components/MProgressBar.vue:29).\n- Omitting `value` silently makes the bar indeterminate, including while a computed value is briefly `undefined` (source: pkg:src/components/MProgressBar.vue:28).\n- The wavy wave hides at 100% and at or below 10%, so a nearly complete wavy bar looks flat; this is the animation, not a bug (source: pkg:src/components/MProgressBar.vue:304-312).\n- Height is not exactly `thickness` for `wavy`; reserve `thickness + 5` px or the layout will jump when you swap variants (source: pkg:src/components/MProgressBar.vue:54-55).\n- The indeterminate wavy lines are drawn from the measured width of the root; `thickness` sets both the stroke and the gap to the track (`4px + thickness` clear space around the lines) (inferred from source: pkg:src/components/MProgressBar.vue:209-235).\n- The determinate wavy wave is 1600px wide, enough for typical containers; wider containers would show the end of the wave. The indeterminate lines follow the real width (inferred from source: pkg:src/components/MProgressBar.vue:45-57; pkg:src/components/MProgressBar.vue:212).\n- A wavy bar that switches from indeterminate to a `value` waits for the running lines to leave the track (up to about 1.2 s at normal speed) before it grows; a value set at the same time is not visible until then (inferred from source: pkg:src/components/MProgressBar.vue:69-75; pkg:src/components/MProgressBar.vue:176-183).\n- Two different `@keyframes m3-progress-indeterminate` exist: the component's own (`left: -40%` to `100%`, in `dist/styles.css`) and one in `src/styles/theme.css` (`left: -50%` to `110%` with a pause, exported as `@m3ui-vue/m3ui-vue/theme`). When an app loads both, the one declared later wins, so the indeterminate linear motion can differ from this card (source: pkg:src/components/MProgressBar.vue:461-464; pkg:src/styles/theme.css:391-395; pkg:package.json:83-84).\n- `MProgressBar` tests cover colour handling only; the wave animation and thresholds are not under test (source: pkg:src/__tests__/MProgressBar.test.ts:12-42).\n- History: before 0.8.0 the linear variant had no gap between bar and track and wavy defaulted to thickness 3; code copied from older docs may assume that (source: lib@5999b7c:CHANGELOG.md:977).",
     "demo": "- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/feedback/MProgressBar.vue; site: https://m3ui.dev/components/feedback/mprogressbar.\n- Example apps that use it: `dashboard`, `desktop`, `feed`, `files`, `maxflow`, `recipes`, `roadmap` (https://m3ui.dev/examples)."
    },
    "examples": [
@@ -38342,8 +38530,8 @@
      "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/__tests__/MProgressBar.test.ts"
     },
     {
-     "ref": "pkg:src/styles/theme.css:388",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L388"
+     "ref": "pkg:src/styles/theme.css:391",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L391"
     },
     {
      "ref": "pkg:package.json:83-84",
@@ -39922,6 +40110,10 @@
     {
      "ref": "docs@b784151:src/pages/components/inputs/MRating.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MRating.vue"
+    },
+    {
+     "ref": "pkg:src/composables/_useFieldValidation.ts:96",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useFieldValidation.ts#L96"
     }
    ],
    "verified": {
@@ -40098,6 +40290,10 @@
     {
      "ref": "docs@b784151:src/pages/components/data-display/MReactions.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MReactions.vue"
+    },
+    {
+     "ref": "pkg:src/components/MEmojiSelector.vue:94-110",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MEmojiSelector.vue#L94-L110"
     }
    ],
    "verified": {
@@ -41719,6 +41915,10 @@
     {
      "ref": "docs@b784151:src/examples/mail/components/Composer.vue:135",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/examples/mail/components/Composer.vue#L135"
+    },
+    {
+     "ref": "pkg:src/components/MDialog.vue:142",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MDialog.vue#L142"
     }
    ],
    "verified": {
@@ -42713,8 +42913,8 @@
    },
    "sections": {
     "summary": "`MScrollable` constrains scrolling in `vertical`, `horizontal` or `both` directions with optional `height` and `maxHeight`, and can replace the native scrollbar with either no scrollbar (`scrollbar=\"none\"`) or Material 3's thin 4px visual-only scroll indicator (`scrollbar=\"indicator\"`) or, since 1.10.0, its 8dp interactive scrollbar (`scrollbar=\"interactive\"`, Compose's `Modifier.interactiveScrollbar`), both of which fade out after scrolling stops (source: pkg:src/components/MScrollable.vue:1-31; pkg:src/components/MScrollable.vue:305-335; lib@5999b7c:CHANGELOG.md:20; lib@5999b7c:CHANGELOG.md:694).",
-    "usage": "### When to use\n\n- Scrollable panes inside cards, side panels, drawers or horizontal chip/card strips that need an explicit height or horizontal overflow rule (inferred from source: pkg:src/components/MScrollable.vue:13-30).\n- Touch-first or clean UI regions where you want Compose's `Modifier.nonInteractiveScrollbar` 4px fading indicator instead of a thick desktop scrollbar (`scrollbar=\"indicator\"`) (source: pkg:src/components/MScrollable.vue:4-5; pkg:src/components/MScrollable.vue:21-28).\n\n### When not to use\n\n- Containers where users expect to drag the scrollbar thumb with a mouse: use `scrollbar=\"interactive\"` or `native`. `scrollbar=\"indicator\"` sets `pointer-events: none` and cannot be dragged (source: pkg:src/components/MScrollable.vue:312-323).\n- Infinite loading lists or pull-to-refresh feeds that need scroll callbacks: use `MInfiniteScroll` or `MPullToRefresh`.\n- Simply hiding a scrollbar on an existing element: `theme.css` provides the `scrollbar-none` utility class directly (source: pkg:src/styles/theme.css:502-507; lib@5999b7c:CHANGELOG.md:650).",
-    "anatomy": "- Root element: a `<div>` with `:class` and `:style` (`height`, `maxHeight`) and a passive `@scroll` listener, containing the `default` slot (source: pkg:src/components/MScrollable.vue:269-302).\n- `direction`:\n  - `vertical` (default): `overflow-y-auto overflow-x-hidden` (source: pkg:src/components/MScrollable.vue:30; pkg:src/components/MScrollable.vue:34).\n  - `horizontal`: `overflow-x-auto overflow-y-hidden` (source: pkg:src/components/MScrollable.vue:35).\n  - `both`: `overflow-auto` (source: pkg:src/components/MScrollable.vue:36).\n- `scrollbar`:\n  - `native` (default): uses the browser scrollbar (styled thin by `theme.css` base layer) (source: pkg:src/components/MScrollable.vue:30; pkg:src/styles/theme.css:376-383).\n  - `indicator`: hides the native scrollbar (`m3-scrollable-hidden`) and renders a track `<span aria-hidden=\"true\" class=\"m3-scrollable-track\">` with a `m3-scrollable-thumb` inside it, for the vertical and/or horizontal axis depending on `direction` (source: pkg:src/components/MScrollable.vue:41; pkg:src/components/MScrollable.vue:61-62; pkg:src/components/MScrollable.vue:272-292).\n  - `interactive` (since 1.10.0): the same hidden native scrollbar, with M3's 8dp scrollbar drawn on each needed axis. The track takes pointer events: drag the thumb, or press the track to jump so the thumb centers on the press and keep dragging once the thumb is under the pointer. Hovering the track keeps it visible and it is not faded while pressed. Touch cannot wake a faded-out interactive scrollbar. The thumb is `outline` at 70% idle, 80% hovered and 95% pressed (source: pkg:src/components/MScrollable.vue:21-26; pkg:src/components/MScrollable.vue:159-247; pkg:src/components/MScrollable.vue:272-301; pkg:src/components/MScrollable.vue:320-323; lib@5999b7c:CHANGELOG.md:20).\n  - `none`: applies `m3-scrollable-hidden` (`scrollbar-width: none` and `::-webkit-scrollbar { display: none }`) with no thumb elements (source: pkg:src/components/MScrollable.vue:41; pkg:src/components/MScrollable.vue:306-311).\n- `scrollbarFade`: with `scrollbar=\"indicator\"` or `\"interactive\"`, defaults to `true` (fades out after scrolling stops; `false` keeps the indicator visible) (source: pkg:src/components/MScrollable.vue:28-30; pkg:src/components/MScrollable.vue:68).",
+    "usage": "### When to use\n\n- Scrollable panes inside cards, side panels, drawers or horizontal chip/card strips that need an explicit height or horizontal overflow rule (inferred from source: pkg:src/components/MScrollable.vue:13-30).\n- Touch-first or clean UI regions where you want Compose's `Modifier.nonInteractiveScrollbar` 4px fading indicator instead of a thick desktop scrollbar (`scrollbar=\"indicator\"`) (source: pkg:src/components/MScrollable.vue:4-5; pkg:src/components/MScrollable.vue:21-28).\n\n### When not to use\n\n- Containers where users expect to drag the scrollbar thumb with a mouse: use `scrollbar=\"interactive\"` or `native`. `scrollbar=\"indicator\"` sets `pointer-events: none` and cannot be dragged (source: pkg:src/components/MScrollable.vue:312-323).\n- Infinite loading lists or pull-to-refresh feeds that need scroll callbacks: use `MInfiniteScroll` or `MPullToRefresh`.\n- Simply hiding a scrollbar on an existing element: `theme.css` provides the `scrollbar-none` utility class directly (source: pkg:src/styles/theme.css:505-510; lib@5999b7c:CHANGELOG.md:650).",
+    "anatomy": "- Root element: a `<div>` with `:class` and `:style` (`height`, `maxHeight`) and a passive `@scroll` listener, containing the `default` slot (source: pkg:src/components/MScrollable.vue:269-302).\n- `direction`:\n  - `vertical` (default): `overflow-y-auto overflow-x-hidden` (source: pkg:src/components/MScrollable.vue:30; pkg:src/components/MScrollable.vue:34).\n  - `horizontal`: `overflow-x-auto overflow-y-hidden` (source: pkg:src/components/MScrollable.vue:35).\n  - `both`: `overflow-auto` (source: pkg:src/components/MScrollable.vue:36).\n- `scrollbar`:\n  - `native` (default): uses the browser scrollbar (styled thin by `theme.css` base layer) (source: pkg:src/components/MScrollable.vue:30; pkg:src/styles/theme.css:379-386).\n  - `indicator`: hides the native scrollbar (`m3-scrollable-hidden`) and renders a track `<span aria-hidden=\"true\" class=\"m3-scrollable-track\">` with a `m3-scrollable-thumb` inside it, for the vertical and/or horizontal axis depending on `direction` (source: pkg:src/components/MScrollable.vue:41; pkg:src/components/MScrollable.vue:61-62; pkg:src/components/MScrollable.vue:272-292).\n  - `interactive` (since 1.10.0): the same hidden native scrollbar, with M3's 8dp scrollbar drawn on each needed axis. The track takes pointer events: drag the thumb, or press the track to jump so the thumb centers on the press and keep dragging once the thumb is under the pointer. Hovering the track keeps it visible and it is not faded while pressed. Touch cannot wake a faded-out interactive scrollbar. The thumb is `outline` at 70% idle, 80% hovered and 95% pressed (source: pkg:src/components/MScrollable.vue:21-26; pkg:src/components/MScrollable.vue:159-247; pkg:src/components/MScrollable.vue:272-301; pkg:src/components/MScrollable.vue:320-323; lib@5999b7c:CHANGELOG.md:20).\n  - `none`: applies `m3-scrollable-hidden` (`scrollbar-width: none` and `::-webkit-scrollbar { display: none }`) with no thumb elements (source: pkg:src/components/MScrollable.vue:41; pkg:src/components/MScrollable.vue:306-311).\n- `scrollbarFade`: with `scrollbar=\"indicator\"` or `\"interactive\"`, defaults to `true` (fades out after scrolling stops; `false` keeps the indicator visible) (source: pkg:src/components/MScrollable.vue:28-30; pkg:src/components/MScrollable.vue:68).",
     "behavior": "- Thumb sizing: the thickness is `4`px for `indicator` and `8`px for `interactive` (with a `2`px cross-axis inset), `MAIN_INSET` is `2`px at each end of the track, `MIN_LENGTH` is `24`px, and `MAX_FRACTION` is `0.9` of the track. When `content <= viewport` or the track is shorter than `24`px, `display: none` hides the thumb (source: pkg:src/components/MScrollable.vue:49-52; pkg:src/components/MScrollable.vue:78-99; pkg:src/__tests__/MScrollable.test.ts:15-97).\n- Fade timing (`indicator` and `interactive`): scrolling sets opacity to `1` immediately; `400`ms (`FADE_DELAY`) after the last scroll event, `fadeOut()` animates opacity from `1` to `0` over `250`ms (`FADE_DURATION`) using Compose's default easing (`cubic-bezier(0.4, 0, 0.2, 1)`) via animation frames (source: pkg:src/components/MScrollable.vue:53-54; pkg:src/components/MScrollable.vue:138-157; pkg:src/composables/_useSpring.ts:81).\n- Thumb positioning: the track `<span>` lives inside the scrolling container, so `draw()` translates it by the horizontal and vertical scroll offsets (the vertical track sits at the end edge, mirrored on RTL) and the thumb by its offset along the track (source: pkg:src/components/MScrollable.vue:100-123; pkg:src/__tests__/MScrollable.test.ts:35-36).\n- Resize handling: on mount, a `ResizeObserver` watches the root element and its first child element to recalculate thumb sizes (source: pkg:src/components/MScrollable.vue:249-257).\n- RTL support: the mount hook reads `direction === 'rtl'` from computed style; the vertical track sits on the left edge and the horizontal thumb mirrors its offset, using the absolute horizontal scroll distance; pointer positions on the horizontal track are mirrored as well (source: pkg:src/components/MScrollable.vue:91-92; pkg:src/components/MScrollable.vue:115-121; pkg:src/components/MScrollable.vue:164-169; pkg:src/components/MScrollable.vue:180; pkg:src/components/MScrollable.vue:252).",
     "styling": "- Thumbs are styled in an unscoped `<style>` block (`.m3-scrollable-thumb`) with `border-radius: 9999px` and `color-mix(in srgb, var(--color-outline) var(--m3-thumb-alpha, 70%), transparent)`; the interactive scrollbar sets `--m3-thumb-alpha` to 70, 80 or 95 percent (source: pkg:src/components/MScrollable.vue:312-319).\n- `height` and `maxHeight` accept any CSS length (`\"300px\"`, `\"20rem\"`, `\"50vh\"`). Without them, constrain the container via `class` (such as `flex-1 min-h-0` inside a flex column) so overflow occurs (inferred from source: pkg:src/components/MScrollable.vue:44-47).",
     "a11y": "- The scrollbar tracks carry `aria-hidden=\"true\"`; with `indicator` they have `pointer-events: none`, with `interactive` they take pointer events (`touch-action: none`) but are not keyboard-operable or announced, so scrolling stays native via wheel, touch and keyboard (source: pkg:src/components/MScrollable.vue:272-292; pkg:src/components/MScrollable.vue:316).\n- The root `<div>` has no `tabindex=\"0\"`, so keyboard users can scroll it with arrow/Page keys only if focus lands on a focusable child inside or if you pass `tabindex=\"0\"` on the component (inferred from source: pkg:src/components/MScrollable.vue:270).",
@@ -42775,12 +42975,12 @@
      "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/__tests__/ssr.test.ts#L65-L77"
     },
     {
-     "ref": "pkg:src/styles/theme.css:376-383",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L376-L383"
+     "ref": "pkg:src/styles/theme.css:379-386",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L379-L386"
     },
     {
-     "ref": "pkg:src/styles/theme.css:502-507",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L502-L507"
+     "ref": "pkg:src/styles/theme.css:505-510",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L505-L510"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -44428,6 +44628,10 @@
     {
      "ref": "docs@b784151:src/pages/components/buttons/MSegmentedButton.vue",
      "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/buttons/MSegmentedButton.vue"
+    },
+    {
+     "ref": "pkg:src/composables/_useFieldValidation.ts:51-62",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useFieldValidation.ts#L51-L62"
     }
    ],
    "verified": {
@@ -44780,6 +44984,14 @@
     {
      "ref": "https://m3.material.io/components/menus/overview",
      "url": "https://m3.material.io/components/menus/overview"
+    },
+    {
+     "ref": "pkg:src/composables/_useFollowAnchor.ts:8-97",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useFollowAnchor.ts#L8-L97"
+    },
+    {
+     "ref": "pkg:src/composables/_fieldLayout.ts:37",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_fieldLayout.ts#L37"
     }
    ],
    "verified": {
@@ -46275,7 +46487,7 @@
     "anatomy": "- **Variants (`variant`)**:\n  - `text` (default): `14px` tall (`h-3.5` / `.m3-skeleton-text`) pill (`9999px` radius). When `lines > 1`, renders a vertical stack (`gap-2.5`) where every line is `width ?? '100%'` except the last line at `60%` width (source: pkg:src/components/MSkeleton.vue:40-48; pkg:src/components/MSkeleton.vue:67).\n  - `circular`: `40×40` px circle (`9999px` radius) by default (source: pkg:src/components/MSkeleton.vue:68).\n  - `rectangular`: `100% × 100px` box with `--radius-sm` (8px) default corner from `.m3-skeleton` (source: pkg:src/components/MSkeleton.vue:65).\n  - `rounded`: `100% × 100px` box with `--radius-lg` (16px) default corner (source: pkg:src/components/MSkeleton.vue:66).\n- **Animations (`animation`)**: `pulse` (default, Tailwind `animate-pulse`), `wave` (`.skeleton-wave` sliding linear gradient pseudo-element over 1.8s), or `none` (static tint) (source: pkg:src/components/MSkeleton.vue:45; pkg:src/components/MSkeleton.vue:56; pkg:src/components/MSkeleton.vue:73-89).\n- **`radius`**: maps `'none'` to `'0'`, `'full'` to `'9999px'`, `'xs' | 'sm' | 'md' | 'lg' | 'xl'` to `var(--radius-<step>)`, and any other string verbatim as CSS `border-radius` (source: pkg:src/components/MSkeleton.vue:30-35; pkg:src/__tests__/MSkeleton.test.ts:25-37).",
     "behavior": "- **Pure CSS / template component**: declares no events, slots, or exposed methods (source: pkg:src/components/MSkeleton.vue:7-60; pkg:dist/api.json).\n- **Base-layer defaults**: default `width`, `height`, and `border-radius` live in `@layer base` (`.m3-skeleton*`), so Tailwind utilities like `w-40`, `aspect-video`, or `rounded-xl` override them without `!` (source: pkg:src/components/MSkeleton.vue:62-70; pkg:src/__tests__/MSkeleton.test.ts:9-17; lib@5999b7c:CHANGELOG.md:494).",
     "styling": "- **Tint & shimmer**: uses `bg-on-surface/10` for the base placeholder and `var(--color-on-surface)` at `0.06` opacity for the wave shimmer, adapting automatically to light/dark themes (source: pkg:src/components/MSkeleton.vue:44; pkg:src/components/MSkeleton.vue:53; pkg:src/components/MSkeleton.vue:86-87).\n- **Multi-line width quirk**: when `variant=\"text\"` and `lines > 1`, `:style=\"{ width: i === lines ? '60%' : (width ?? '100%') }\"` applies `width` to every line except the last; pass `class` to size the outer flex wrapper instead if you want the last line to be 60% of a narrower block (inferred from source: pkg:src/components/MSkeleton.vue:40-47).",
-    "a11y": "- **No built-in `aria-busy` or `role=\"status\"`**: `MSkeleton` renders plain `<div>` elements with no ARIA attributes of its own; add `aria-busy=\"true\"` on the loading container or `aria-hidden=\"true\"` on decorative skeletons, and pair with an accessible loading announcement when appropriate (inferred from source: pkg:src/components/MSkeleton.vue:38-60). Compare with the `v-skeleton` directive, which sets `aria-busy=\"true\"` automatically (source: pkg:src/directives/vSkeleton.ts:32).\n- **Reduced motion**: neither animation of the component stops under `prefers-reduced-motion`. The pulse is the plain Tailwind `animate-pulse` class (no `motion-safe:` / `motion-reduce:` variant on it), and the scoped `.skeleton-wave::after` rule has no `@media (prefers-reduced-motion: reduce)` block. Only the `v-skeleton` directive has that rule in `theme.css`. Pass `animation=\"none\"` when the user prefers reduced motion (`matchMedia('(prefers-reduced-motion: reduce)')` read on the client) or add `class=\"motion-reduce:animate-none\"` for pulse (inferred from source: pkg:src/components/MSkeleton.vue:45; pkg:src/components/MSkeleton.vue:56; pkg:src/components/MSkeleton.vue:78-89; pkg:src/styles/theme.css:482-484).",
+    "a11y": "- **No built-in `aria-busy` or `role=\"status\"`**: `MSkeleton` renders plain `<div>` elements with no ARIA attributes of its own; add `aria-busy=\"true\"` on the loading container or `aria-hidden=\"true\"` on decorative skeletons, and pair with an accessible loading announcement when appropriate (inferred from source: pkg:src/components/MSkeleton.vue:38-60). Compare with the `v-skeleton` directive, which sets `aria-busy=\"true\"` automatically (source: pkg:src/directives/vSkeleton.ts:32).\n- **Reduced motion**: neither animation of the component stops under `prefers-reduced-motion`. The pulse is the plain Tailwind `animate-pulse` class (no `motion-safe:` / `motion-reduce:` variant on it), and the scoped `.skeleton-wave::after` rule has no `@media (prefers-reduced-motion: reduce)` block. Only the `v-skeleton` directive has that rule in `theme.css`. Pass `animation=\"none\"` when the user prefers reduced motion (`matchMedia('(prefers-reduced-motion: reduce)')` read on the client) or add `class=\"motion-reduce:animate-none\"` for pulse (inferred from source: pkg:src/components/MSkeleton.vue:45; pkg:src/components/MSkeleton.vue:56; pkg:src/components/MSkeleton.vue:78-89; pkg:src/styles/theme.css:485-487).",
     "ssr": "- **SSR safe**: pure template + computed CSS style object; renders identically on server and client (source: pkg:src/components/MSkeleton.vue:1-90; pkg:src/__tests__/ssr.test.ts:71-84).\n- **Nuxt**: auto-imported as `<MSkeleton>` (source: nuxt:dist/module.mjs).",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { MSkeleton } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MSkeleton :lines=\"3\" />\n</template>\n```\n\n### Typical: card skeleton matching avatar, text lines and media\n\n```vue\n<script setup lang=\"ts\">\nimport { MCard, MSkeleton } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MCard variant=\"outlined\" class=\"max-w-sm p-4\" aria-busy=\"true\">\n    <div class=\"flex items-center gap-3\">\n      <MSkeleton variant=\"circular\" width=\"44px\" height=\"44px\" animation=\"wave\" />\n      <div class=\"flex-1 space-y-2\">\n        <MSkeleton variant=\"text\" width=\"55%\" animation=\"wave\" />\n        <MSkeleton variant=\"text\" width=\"35%\" animation=\"wave\" />\n      </div>\n    </div>\n    <MSkeleton variant=\"rounded\" radius=\"md\" height=\"auto\" class=\"mt-4 aspect-video\" animation=\"wave\" />\n    <MSkeleton :lines=\"2\" animation=\"wave\" class=\"mt-4\" />\n  </MCard>\n</template>\n```\n\n### Advanced: picking list skeleton vs loaded rows\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\ninterface OrderRow { id: string; number: string; zone: string }\n\nconst loading = ref(true)\nconst orders = ref<OrderRow[]>([])\n\nonMounted(() => {\n  setTimeout(() => {\n    orders.value = [\n      { id: '1', number: 'ZAM-1042', zone: 'Strefa A' },\n      { id: '2', number: 'ZAM-1043', zone: 'Strefa B' },\n    ]\n    loading.value = false\n  }, 500)\n})\n</script>\n\n<template>\n  <div class=\"space-y-3\" :aria-busy=\"loading || undefined\">\n    <template v-if=\"loading\">\n      <div v-for=\"n in 4\" :key=\"n\" class=\"flex items-center gap-3 rounded-xl border border-outline-variant p-3\">\n        <MSkeleton variant=\"rounded\" radius=\"sm\" width=\"40px\" height=\"40px\" />\n        <div class=\"flex-1\">\n          <MSkeleton :lines=\"2\" />\n        </div>\n        <MSkeleton variant=\"rounded\" radius=\"full\" width=\"72px\" height=\"28px\" />\n      </div>\n    </template>\n    <MList v-else>\n      <MListItem v-for=\"o in orders\" :key=\"o.id\" :title=\"o.number\" :subtitle=\"o.zone\" />\n    </MList>\n  </div>\n</template>\n```",
     "pitfalls": "- **`variant=\"rectangular\"` still has an 8px corner radius by default**: `.m3-skeleton` sets `border-radius: var(--radius-sm)` and `.m3-skeleton-rectangular` does not reset it; pass `radius=\"none\"` when you want sharp 0px corners (source: pkg:src/components/MSkeleton.vue:65; pkg:src/components/MSkeleton.vue:30-34).\n- **Multi-line `MSkeleton` template starts with an HTML comment and uses a `<div>` wrapper**: `class` attributes fall through to the outer flex `<div>` when `lines > 1` (not to individual line bars), and `lines` is ignored for `circular`, `rectangular`, and `rounded` variants (source: pkg:src/components/MSkeleton.vue:39-59; pkg:src/__tests__/MSkeleton.test.ts:5).\n- **`height` and `variant` are ignored for multi-line text**: with `variant=\"text\"` and `lines > 1` every bar is a fixed `h-3.5` (14 px); the `height` prop is not read, and `class` sizes the wrapper, not the bars. `radius` and `width` do apply to the bars (source: pkg:src/components/MSkeleton.vue:40-47).\n- **`wave` animation on a multi-line text skeleton**: the bars carry `skeleton-wave` individually, so each bar shimmers on its own rather than one sweep over the block (source: pkg:src/components/MSkeleton.vue:44-46).\n- **`MSkeleton` vs `v-skeleton` directive**: if you already have the component markup and want zero layout shift, `v-skeleton` keeps the real elements' exact dimensions instead of guessing `width`/`height` on `MSkeleton` (source: pkg:src/directives/vSkeleton.ts:60-65).",
@@ -46867,6 +47079,14 @@
     {
      "ref": "https://m3.material.io/components/snackbar",
      "url": "https://m3.material.io/components/snackbar"
+    },
+    {
+     "ref": "pkg:src/styles/theme.css:5",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L5"
+    },
+    {
+     "ref": "pkg:src/components/MAlert.vue:40-44",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MAlert.vue#L40-L44"
     }
    ],
    "verified": {
@@ -49125,7 +49345,7 @@
    "sections": {
     "summary": "`MSubtitle` is a thin wrapper around `MText` for secondary descriptions, mapping `size` (`large`, `medium`, `small`) to Material 3 `body-large`, `body-medium` and `body-small` (`<p>` elements) and defaulting `color` to `'on-surface-variant'` (source: pkg:src/components/MSubtitle.vue:1-38; pkg:src/components/MText.vue:49-51).",
     "usage": "### When to use\n\n- Helper text or secondary descriptions paired directly under `MTitle` or a section heading (inferred from source: pkg:src/components/MSubtitle.vue:1-38).\n- Muted body paragraphs where `on-surface-variant` is the desired default without repeating `body-*` variant and `MText.color=\"on-surface-variant\"` (source: pkg:src/components/MSubtitle.vue:22-36).\n\n### When not to use\n\n- Inline metadata badges or button labels (`label-*`, `<span>`): `MSubtitle` renders a block `<p>` element via `MText` (`body-*`); use `MText` with `MText.variant=\"label-medium\"` or `MText.tag=\"span\"`.\n- Multi-line clamped summaries (`lines`) or explicit font weights (`weight`): `MSubtitle` does not declare `lines`, `weight` or `tag` props (`api.json`); use `MText` directly.",
-    "anatomy": "- Renders `MText` forwarding `variant`, `color`, `align` and `truncate` with the `default` slot (source: pkg:src/components/MSubtitle.vue:34-37).\n- `size`:\n  - `large` (default) → `MText.variant=\"body-large\"` (`<p>`, 16px) (source: pkg:src/components/MSubtitle.vue:22-29; pkg:src/components/MText.vue:49; pkg:src/styles/theme.css:183).\n  - `medium` → `MText.variant=\"body-medium\"` (`<p>`, 14px) (source: pkg:src/components/MSubtitle.vue:27; pkg:src/components/MText.vue:50; pkg:src/styles/theme.css:186).\n  - `small` → `MText.variant=\"body-small\"` (`<p>`, 12px) (source: pkg:src/components/MSubtitle.vue:28; pkg:src/components/MText.vue:51; pkg:src/styles/theme.css:189).\n- `color`: defaults to `'on-surface-variant'`, also accepts `'on-surface'`, `'primary'`, `'secondary'`, `'tertiary'`, `'error'`, `'inherit'` (source: pkg:src/components/MSubtitle.vue:16; pkg:src/components/MSubtitle.vue:22).\n- `align`: `'left'`, `'center'`, `'right'`; `truncate`: `boolean` (source: pkg:src/components/MSubtitle.vue:18-20).",
+    "anatomy": "- Renders `MText` forwarding `variant`, `color`, `align` and `truncate` with the `default` slot (source: pkg:src/components/MSubtitle.vue:34-37).\n- `size`:\n  - `large` (default) → `MText.variant=\"body-large\"` (`<p>`, 16px) (source: pkg:src/components/MSubtitle.vue:22-29; pkg:src/components/MText.vue:49; pkg:src/styles/theme.css:186).\n  - `medium` → `MText.variant=\"body-medium\"` (`<p>`, 14px) (source: pkg:src/components/MSubtitle.vue:27; pkg:src/components/MText.vue:50; pkg:src/styles/theme.css:189).\n  - `small` → `MText.variant=\"body-small\"` (`<p>`, 12px) (source: pkg:src/components/MSubtitle.vue:28; pkg:src/components/MText.vue:51; pkg:src/styles/theme.css:192).\n- `color`: defaults to `'on-surface-variant'`, also accepts `'on-surface'`, `'primary'`, `'secondary'`, `'tertiary'`, `'error'`, `'inherit'` (source: pkg:src/components/MSubtitle.vue:16; pkg:src/components/MSubtitle.vue:22).\n- `align`: `'left'`, `'center'`, `'right'`; `truncate`: `boolean` (source: pkg:src/components/MSubtitle.vue:18-20).",
     "behavior": "- Pure stateless wrapper mapping `size` to `body-*` and forwarding `color`, `align` and `truncate` to `MText`; no events or exposed members (source: pkg:src/components/MSubtitle.vue:11-37; pkg:dist/api.json).",
     "styling": "- Uses `text-on-surface-variant` by default, which automatically adjusts between light and dark themes (source: pkg:src/components/MSubtitle.vue:22; pkg:src/components/MText.vue:77).\n- Attributes such as `class` and `id` fall through via `MText` to the rendered `<p>` tag (inferred from source: pkg:src/components/MSubtitle.vue:35; pkg:src/components/MText.vue:119).",
     "a11y": "- Renders a `<p>` element (via `MText`'s `body-*` mapping), not a heading tag (`<h2>`–`<h6>`), so screen-reader heading navigation skips subtitles as expected (source: pkg:src/components/MSubtitle.vue:25-36; pkg:src/components/MText.vue:49-51).\n- `on-surface-variant` maintains M3 contrast against `surface` and `surface-container-*` backgrounds; avoid placing it on saturated container backgrounds without checking contrast (inferred from source: pkg:src/components/MSubtitle.vue:22).",
@@ -49178,8 +49398,8 @@
      "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MText.vue#L49-L51"
     },
     {
-     "ref": "pkg:src/styles/theme.css:183-189",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L183-L189"
+     "ref": "pkg:src/styles/theme.css:186-192",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L186-L192"
     },
     {
      "ref": "pkg:src/__tests__/ssr.test.ts:65-77",
@@ -51139,7 +51359,7 @@
     "usage": "### When to use\n\n- Rendering Material 3 type-scale roles cleanly without manually pairing `text-*` tokens with semantic tags (`<h1>`–`<h3>`, `<p>`, `<span>`) (source: pkg:src/components/MText.vue:39-73).\n- Cards, list rows or warehouse status tiles that need single-line ellipsis (`truncate`) or 1–6 line clamping (`lines`) (source: pkg:src/components/MText.vue:30-32; pkg:src/components/MText.vue:97-115).\n\n### When not to use\n\n- Standard three-tier screen headings (`headline-large`/`medium`/`small` at medium weight): `MTitle` is a shorthand wrapper.\n- Standard muted body subtitles (`on-surface-variant`): `MSubtitle` is a shorthand wrapper.\n- Animated character-by-character text reveal: use `MTypewriter`.",
     "anatomy": "- Root element: dynamic `<component :is=\"resolvedTag\" :class=\"classes\">` rendering the `default` slot (source: pkg:src/components/MText.vue:106-121).\n- `variant` (`TextVariant`, default `'body-medium'`) and auto-selected `tag`:\n  - `display-large` → `h1`, `display-medium` → `h2`, `display-small` → `h3` (source: pkg:src/components/MText.vue:39-42).\n  - `headline-large` → `h1`, `headline-medium` → `h2`, `headline-small` → `h3` (source: pkg:src/components/MText.vue:43-45).\n  - `title-large`, `title-medium`, `title-small` → `p` (source: pkg:src/components/MText.vue:46-48).\n  - `body-large`, `body-medium`, `body-small` → `p` (source: pkg:src/components/MText.vue:49-51).\n  - `label-large`, `label-medium`, `label-small` → `span` (source: pkg:src/components/MText.vue:52-54).\n- `tag`: explicit HTML tag string overriding the auto-selected tag (source: pkg:src/components/MText.vue:24; pkg:src/components/MText.vue:106).\n- `color`: `'inherit'` (default), `'on-surface'`, `'on-surface-variant'`, `'primary'`, `'secondary'`, `'tertiary'`, `'error'` (source: pkg:src/components/MText.vue:26; pkg:src/components/MText.vue:36; pkg:src/components/MText.vue:75-83).\n- `align`: `'left'` (default, maps to `''`), `'center'` (`text-center`), `'right'` (`text-end`, a logical alignment: it sits on the left in a right-to-left page) (source: pkg:src/components/MText.vue:28; pkg:src/components/MText.vue:36; pkg:src/components/MText.vue:91-95).\n- `weight`: optional override `'regular'` (`font-normal`), `'medium'` (`font-medium`), `'bold'` (`font-bold`) (source: pkg:src/components/MText.vue:34; pkg:src/components/MText.vue:85-89).\n- `truncate`: adds `truncate` (single-line ellipsis); `lines`: `1 | 2 | 3 | 4 | 5 | 6` adds `line-clamp-1`..`line-clamp-6` (source: pkg:src/components/MText.vue:30-32; pkg:src/components/MText.vue:97-115).",
     "behavior": "- Purely declarative computed tag and class list; no state, events or exposed members (source: pkg:src/components/MText.vue:7-116; pkg:dist/api.json).\n- The resolved HTML tag falls back to the variant's default tag whenever `tag` is falsy or omitted (source: pkg:src/components/MText.vue:106).",
-    "styling": "- Typography sizes and line-heights come from the M3 theme tokens (`--text-display-large` through `--text-label-small`) in `theme.css` (source: pkg:src/styles/theme.css:152-202; pkg:src/components/MText.vue:57-73).\n- `color` defaults to `'inherit'`, so `MText` adopts its container's text color (such as `text-on-primary-container` inside a tinted box) unless explicitly overridden (source: pkg:src/components/MText.vue:36; pkg:src/components/MText.vue:82).\n- `MText` uses base type-scale classes (`text-<variant>`), not the `-emphasized` variants; pass `weight=\"medium\"` or `weight=\"bold\"` when emphasis is needed (source: pkg:src/components/MText.vue:57-73; pkg:src/components/MText.vue:85-89).",
+    "styling": "- Typography sizes and line-heights come from the M3 theme tokens (`--text-display-large` through `--text-label-small`) in `theme.css` (source: pkg:src/styles/theme.css:155-205; pkg:src/components/MText.vue:57-73).\n- `color` defaults to `'inherit'`, so `MText` adopts its container's text color (such as `text-on-primary-container` inside a tinted box) unless explicitly overridden (source: pkg:src/components/MText.vue:36; pkg:src/components/MText.vue:82).\n- `MText` uses base type-scale classes (`text-<variant>`), not the `-emphasized` variants; pass `weight=\"medium\"` or `weight=\"bold\"` when emphasis is needed (source: pkg:src/components/MText.vue:57-73; pkg:src/components/MText.vue:85-89).",
     "a11y": "- Auto-selected tags couple visual scale with heading level (`display-large`/`headline-large` → `h1`, `*-medium` → `h2`, `*-small` → `h3`) (source: pkg:src/components/MText.vue:39-45).\n- When heading hierarchy differs from visual size (e.g. a small card heading that must be `<h2>` or a large display KPI that is not a heading), pass `tag=\"h2\"` or `tag=\"p\"` explicitly (inferred from source: pkg:src/components/MText.vue:24; pkg:src/components/MText.vue:106).\n- Conversely, `title-*` variants default to `<p>`, so section headers styled as `title-large` need `tag=\"h2\"` or `tag=\"h3\"` to appear in the document outline (source: pkg:src/components/MText.vue:46-48).",
     "ssr": "- Auto-imported as `<MText>` in Nuxt. Renders pure HTML elements and Tailwind classes with no DOM or `window` usage; identical on server and client (source: pkg:src/components/MText.vue:106-121; pkg:src/__tests__/ssr.test.ts:65-77).",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { MText } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MText variant=\"body-large\">Zeskanuj kod kreskowy produktu, aby kontynuować.</MText>\n</template>\n```\n\n### Typical: semantic heading override, color roles and truncation\n\n```vue\n<script setup lang=\"ts\">\nimport { MText } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <div class=\"max-w-xs space-y-2 rounded-lg bg-surface-container p-4\">\n    <MText variant=\"title-medium\" tag=\"h2\" weight=\"medium\">\n      Zamówienie #PL-90412\n    </MText>\n    <MText variant=\"body-medium\" color=\"on-surface-variant\" truncate>\n      Bardzo długa nazwa produktu z wieloma wariantami magazynowymi\n    </MText>\n    <MText variant=\"label-small\" color=\"error\" weight=\"bold\">\n      Wymagana kontrola wagi\n    </MText>\n  </div>\n</template>\n```\n\n### Advanced: typed `TextVariant` scale preview and multi-line clamping\n\n```vue\n<script setup lang=\"ts\">\nimport { MText } from '@m3ui-vue/m3ui-vue'\n\nconst samples: {\n  variant: 'display-small' | 'headline-small' | 'title-medium' | 'label-large'\n  tag?: string\n  label: string\n}[] = [\n  { variant: 'display-small', tag: 'p', label: '142 paczki' },\n  { variant: 'headline-small', tag: 'h2', label: 'Strefa wysyłki B' },\n  { variant: 'title-medium', tag: 'h3', label: 'Priorytet ekspresowy' },\n  { variant: 'label-large', label: 'INPOST-PACZKOMAT' },\n]\n</script>\n\n<template>\n  <div class=\"max-w-sm space-y-3\">\n    <div v-for=\"item in samples\" :key=\"item.variant\">\n      <MText :variant=\"item.variant\" :tag=\"item.tag\">{{ item.label }}</MText>\n    </div>\n    <MText variant=\"body-small\" color=\"on-surface-variant\" :lines=\"2\">\n      Instrukcja pakowania: umieść wkład chłodzący na dnie kartonu, owiń szkło folią bąbelkową i naklej etykietę ostrzegawczą na górnej klapie.\n    </MText>\n  </div>\n</template>\n```\n\n### Nuxt\n\n```vue\n<!-- nuxt -->\n<template>\n  <div class=\"space-y-1\">\n    <MText variant=\"headline-medium\" tag=\"h1\" weight=\"medium\">Panel magazynu</MText>\n    <MText variant=\"body-medium\" color=\"on-surface-variant\" align=\"left\">\n      Zmiana poranna: 06:00–14:00\n    </MText>\n  </div>\n</template>\n```",
@@ -51186,8 +51406,8 @@
      "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MText.vue#L1-L122"
     },
     {
-     "ref": "pkg:src/styles/theme.css:152-202",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L152-L202"
+     "ref": "pkg:src/styles/theme.css:155-205",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L155-L205"
     },
     {
      "ref": "pkg:src/__tests__/ssr.test.ts:65-77",
@@ -51638,6 +51858,14 @@
     {
      "ref": "https://m3.material.io/components/text-fields/overview",
      "url": "https://m3.material.io/components/text-fields/overview"
+    },
+    {
+     "ref": "pkg:src/composables/_useFieldValidation.ts:93-250",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useFieldValidation.ts#L93-L250"
+    },
+    {
+     "ref": "pkg:src/composables/_fieldLayout.ts:82-117",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_fieldLayout.ts#L82-L117"
     }
    ],
    "verified": {
@@ -52430,6 +52658,10 @@
     {
      "ref": "https://m3.material.io/components/time-pickers/overview",
      "url": "https://m3.material.io/components/time-pickers/overview"
+    },
+    {
+     "ref": "https://nuxt.com/docs/4.x/api/components/teleports",
+     "url": "https://nuxt.com/docs/4.x/api/components/teleports"
     }
    ],
    "verified": {
@@ -53129,6 +53361,10 @@
     {
      "ref": "pkg:dist/api.json",
      "url": null
+    },
+    {
+     "ref": "pkg:src/components/MTimezoneSelect.vue:58-106",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTimezoneSelect.vue#L58-L106"
     }
    ],
    "verified": {
@@ -53219,14 +53455,14 @@
    },
    "sections": {
     "summary": "`MTitle` is a thin wrapper around `MText` that renders medium-weight Material 3 `headline-*` headings in three sizes: `large` (`headline-large`, `<h1>`), `medium` (`headline-medium`, `<h2>`) and `small` (`headline-small`, `<h3>`) (source: pkg:src/components/MTitle.vue:1-38; pkg:src/components/MText.vue:43-45).",
-    "usage": "### When to use\n\n- Screen, page or major section headings where `headline-large` (32px), `headline-medium` (28px) or `headline-small` (24px) at `font-medium` matches the hierarchy (source: pkg:src/components/MTitle.vue:25-36; pkg:src/styles/theme.css:163-170).\n\n### When not to use\n\n- Smaller card or dialog titles (`title-large`, `title-medium`, `title-small`) or display hero numerals (`display-*`): use `MText` directly.\n- Headings that need an explicit HTML tag differing from the `h1`/`h2`/`h3` mapping, multi-line clamping (`lines`) or bold/regular weight: `MTitle` does not declare `tag`, `lines` or `weight` props (`api.json`); use `MText` directly (source: pkg:dist/api.json).\n- Muted secondary descriptions below a heading: use `MSubtitle`.",
+    "usage": "### When to use\n\n- Screen, page or major section headings where `headline-large` (32px), `headline-medium` (28px) or `headline-small` (24px) at `font-medium` matches the hierarchy (source: pkg:src/components/MTitle.vue:25-36; pkg:src/styles/theme.css:166-173).\n\n### When not to use\n\n- Smaller card or dialog titles (`title-large`, `title-medium`, `title-small`) or display hero numerals (`display-*`): use `MText` directly.\n- Headings that need an explicit HTML tag differing from the `h1`/`h2`/`h3` mapping, multi-line clamping (`lines`) or bold/regular weight: `MTitle` does not declare `tag`, `lines` or `weight` props (`api.json`); use `MText` directly (source: pkg:dist/api.json).\n- Muted secondary descriptions below a heading: use `MSubtitle`.",
     "anatomy": "- Renders `MText` with `MText.weight=\"medium\"`, forwarding `variant`, `color`, `align` and `truncate` and the `default` slot (source: pkg:src/components/MTitle.vue:34-37).\n- `size`:\n  - `large` (default) → `MText.variant=\"headline-large\"` (renders `<h1>`, 32px) (source: pkg:src/components/MTitle.vue:22-29; pkg:src/components/MText.vue:43).\n  - `medium` → `MText.variant=\"headline-medium\"` (renders `<h2>`, 28px) (source: pkg:src/components/MTitle.vue:27; pkg:src/components/MText.vue:44).\n  - `small` → `MText.variant=\"headline-small\"` (renders `<h3>`, 24px) (source: pkg:src/components/MTitle.vue:28; pkg:src/components/MText.vue:45).\n- `color`: `'inherit'` (default), `'on-surface'`, `'on-surface-variant'`, `'primary'`, `'secondary'`, `'tertiary'`, `'error'` (source: pkg:src/components/MTitle.vue:16; pkg:src/components/MTitle.vue:22).\n- `align`: `'left'`, `'center'`, `'right'`; `truncate`: `boolean` (source: pkg:src/components/MTitle.vue:18-20).",
     "behavior": "- Pure stateless wrapper forwarding `size`-mapped `variant`, fixed `MText.weight=\"medium\"`, `color`, `align` and `truncate` to `MText`; no emits or exposed members (source: pkg:src/components/MTitle.vue:11-37; pkg:dist/api.json).",
     "styling": "- Always applies `font-medium` via `MText.weight=\"medium\"` and defaults `color` to `'inherit'` (source: pkg:src/components/MTitle.vue:22; pkg:src/components/MTitle.vue:35).\n- Attributes such as `class` and `id` fall through via `MText` to the underlying heading element (inferred from source: pkg:src/components/MTitle.vue:35; pkg:src/components/MText.vue:119).",
     "a11y": "- `size=\"large\"` renders `<h1>`, `size=\"medium\"` renders `<h2>` and `size=\"small\"` renders `<h3>` (source: pkg:src/components/MTitle.vue:25-35; pkg:src/components/MText.vue:43-45).\n- Keep one `size=\"large\"` (`<h1>`) per view and avoid skipping from `<h1>` (`large`) straight to `<h3>` (`small`) without an intervening `<h2>` (inferred from source: pkg:src/components/MTitle.vue:25-29; pkg:src/components/MText.vue:43-45).",
     "ssr": "- Auto-imported as `<MTitle>` in Nuxt. Pure semantic heading markup with no browser APIs; renders identically on server and client (source: pkg:src/components/MTitle.vue:34-37; pkg:src/__tests__/ssr.test.ts:65-77).",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { MTitle } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MTitle>Wydania magazynowe</MTitle>\n</template>\n```\n\n### Typical: page heading paired with subtitle\n\n```vue\n<script setup lang=\"ts\">\nimport { MTitle, MSubtitle } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <header class=\"space-y-1\">\n    <MTitle size=\"large\">Stanowisko pakowania #03</MTitle>\n    <MSubtitle size=\"medium\">Zeskanuj koszyk lub numer zamówienia, aby rozpocząć.</MSubtitle>\n  </header>\n</template>\n```\n\n### Advanced: heading hierarchy across sections with truncation and color\n\n```vue\n<script setup lang=\"ts\">\nimport { MTitle, MSubtitle, MCard } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <div class=\"max-w-lg space-y-6\">\n    <div>\n      <MTitle size=\"large\">Raport dzienny</MTitle>\n      <MSubtitle size=\"large\">Podsumowanie zmian z 27.11.2026</MSubtitle>\n    </div>\n\n    <MCard variant=\"outlined\" class=\"space-y-3 p-4\">\n      <MTitle size=\"medium\" color=\"primary\">Zmiana poranna</MTitle>\n      <MTitle size=\"small\" truncate>\n        Kolejka pilnych przesyłek kurierskich do odbioru przed 13:00\n      </MTitle>\n    </MCard>\n  </div>\n</template>\n```\n\n### Nuxt\n\n```vue\n<!-- nuxt -->\n<template>\n  <MTitle size=\"medium\" align=\"center\">Lista kompletacji</MTitle>\n</template>\n```",
-    "pitfalls": "- Despite the name `MTitle`, `size` maps to M3's `headline-*` tokens (24–32px) rather than `title-*` (14–22px); for `title-large`/`title-medium`/`title-small` use `MText` (source: pkg:src/components/MTitle.vue:25-29; pkg:src/styles/theme.css:163-182).\n- Because `MTitle` couples `size` to `<h1>`/`<h2>`/`<h3>` and does not declare a `tag` prop in its API, using two `<MTitle size=\"large\">` headings on the same page produces two `<h1>` elements (source: pkg:src/components/MTitle.vue:12-21; pkg:src/components/MText.vue:43-45; pkg:dist/api.json).\n- `align=\"right\"` produces `text-end` (logical), not `text-right`: in a right-to-left page it aligns left (source: pkg:src/components/MText.vue:91-95).\n- `MTitle` declares no `tag`, `lines` or `weight` props, but its only root is `MText`, so undeclared attributes fall through to `MText` and reach its props at runtime (a `tag`, `lines` or `weight` attribute written on the title); a fallthrough `weight` replaces the fixed `medium`. They are not in `api.json`, so with `strictTemplates` the type checker may reject them; if so, use `MText` directly (inferred from source: pkg:src/components/MTitle.vue:34-37; pkg:src/components/MText.vue:16-37).\n- `align` has no default in `MTitle`, so `MText`'s default `align=\"left\"` applies (which emits no CSS class and will not override an inherited `text-center`) (source: pkg:src/components/MTitle.vue:22; pkg:src/components/MText.vue:91-95).",
+    "pitfalls": "- Despite the name `MTitle`, `size` maps to M3's `headline-*` tokens (24–32px) rather than `title-*` (14–22px); for `title-large`/`title-medium`/`title-small` use `MText` (source: pkg:src/components/MTitle.vue:25-29; pkg:src/styles/theme.css:166-185).\n- Because `MTitle` couples `size` to `<h1>`/`<h2>`/`<h3>` and does not declare a `tag` prop in its API, using two `<MTitle size=\"large\">` headings on the same page produces two `<h1>` elements (source: pkg:src/components/MTitle.vue:12-21; pkg:src/components/MText.vue:43-45; pkg:dist/api.json).\n- `align=\"right\"` produces `text-end` (logical), not `text-right`: in a right-to-left page it aligns left (source: pkg:src/components/MText.vue:91-95).\n- `MTitle` declares no `tag`, `lines` or `weight` props, but its only root is `MText`, so undeclared attributes fall through to `MText` and reach its props at runtime (a `tag`, `lines` or `weight` attribute written on the title); a fallthrough `weight` replaces the fixed `medium`. They are not in `api.json`, so with `strictTemplates` the type checker may reject them; if so, use `MText` directly (inferred from source: pkg:src/components/MTitle.vue:34-37; pkg:src/components/MText.vue:16-37).\n- `align` has no default in `MTitle`, so `MText`'s default `align=\"left\"` applies (which emits no CSS class and will not override an inherited `text-center`) (source: pkg:src/components/MTitle.vue:22; pkg:src/components/MText.vue:91-95).",
     "demo": "- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MTitle.vue and https://m3ui.dev/components/layout/mtitle"
    },
    "examples": [
@@ -53273,8 +53509,8 @@
      "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MText.vue#L39-L45"
     },
     {
-     "ref": "pkg:src/styles/theme.css:163-182",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L163-L182"
+     "ref": "pkg:src/styles/theme.css:166-185",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L166-L185"
     },
     {
      "ref": "pkg:src/__tests__/ssr.test.ts:65-77",
@@ -54686,6 +54922,10 @@
     {
      "ref": "pkg:dist/api.json",
      "url": null
+    },
+    {
+     "ref": "pkg:src/components/MTrackingTimeline.vue:82-93",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTrackingTimeline.vue#L82-L93"
     }
    ],
    "verified": {
@@ -54879,7 +55119,7 @@
     "usage": "### When to use\n\n- Assigning permissions, warehouse zones, printers, or carrier services between an available pool and an active list (source: pkg:src/components/MTransferList.vue:13-15).\n- Large pick-lists where users benefit from independent search per pane (`filterable`) and bulk \"move selected\" / \"move all\" actions (source: pkg:src/components/MTransferList.vue:44; pkg:src/components/MTransferList.vue:134-151).\n\n### When not to use\n\n- Compact multi-choice inside a form field: use `MMultiSelect` or `MMultiAutocomplete`.\n- Reordering items within a single list: use `MDragDropList`.\n- Simple flat lists without two-pane transfer: use `MList`.",
     "anatomy": "- Responsive container query wrapper: places the source pane, 4 transfer `MIconButton`s (`moveAllRight`, `moveRight`, `moveLeft`, `moveAllLeft`), and target pane side by side above the `xl` container width (`36rem`), and stacks them vertically below it with buttons rotated 90 degrees (source: pkg:src/components/MTransferList.vue:169-233; lib@5999b7c:CHANGELOG.md:818).\n- Each pane: `surface-container-low` rounded card (`rounded-lg`) containing a header (`MCheckbox` select-all with `indeterminate` state, title, `checked/total` counter), optional pill search bar (`filterable`), fixed-height scrollable list (`listHeight`, default `\"280px\"`), and empty state (`#source-empty` / `#target-empty`, or default icon + `emptyText ?? locale.noItems`) (source: pkg:src/components/MTransferList.vue:176-196; pkg:src/components/_MTransferPane.vue:88-218).\n- Row rendering: standard rows (`bare` = `false`) render `MCheckbox` plus optional round `item.icon` badge, `item.label`, and `item.description` (or `#item` replacing icon and text while keeping the checkbox and `bg-secondary-container` checked highlight); `bare` = `true` omits the checkbox, padding, min-height, and background so `#item` draws the whole row (source: pkg:src/components/MTransferList.vue:60-64; pkg:src/components/_MTransferPane.vue:141-206).\n- `MTransferList` is generic (`T extends TransferItem`), so `#item` receives your full item type `{ item, checked, side, toggle, move }` (source: pkg:src/components/MTransferList.vue:11; pkg:src/components/MTransferList.vue:77-87; pkg:src/__tests__/MTransferList.test.ts:104-112).",
     "behavior": "- Partitioning: the source list shows `items` whose `value` is not in `modelValue` (filtered by the source search query), and the target list shows `items` whose `value` is in `modelValue` (filtered by the target search query) (source: pkg:src/components/MTransferList.vue:105-113).\n- Search & select-all: `filterable` matches case-insensitively against both `item.label` and `item.description`; header select-all toggles only the currently visible (filtered) items in that pane (source: pkg:src/components/MTransferList.vue:99-127; pkg:src/__tests__/MTransferList.test.ts:43-58).\n- Moving items: transfer buttons move checked or all **visible** items and clear that pane's checked set; double-clicking a row or pressing `Enter` moves that single item immediately (source: pkg:src/components/MTransferList.vue:134-165; pkg:src/__tests__/MTransferList.test.ts:60-67).\n- Interactive elements inside `#item`: clicks and `Enter` on `button`, `a`, `select`, `textarea`, `[contenteditable]`, `[data-transfer-action]`, and non-checkbox `input` elements inside a row keep their own handlers instead of toggling or moving the row (source: pkg:src/components/_MTransferPane.vue:65-78; pkg:src/__tests__/MTransferList.test.ts:114-128).\n- Leaving-row animation pinning: snapshots row offsets before DOM updates and pins leaving `<li>` elements before leave transitions so multi-item moves animate smoothly without stacking on top of each other (source: pkg:src/components/_MTransferPane.vue:51-61; pkg:src/__tests__/MTransferList.test.ts:77-102).",
-    "styling": "- Uses M3 surface and selection roles: `bg-surface-container-low` panes, `bg-surface-container-high` search pill, `bg-secondary-container` + `text-on-secondary-container` checked rows, `MIconButton.variant=\"tonal\"` for move-selected buttons, and `MIconButton.variant=\"outlined\"` for move-all buttons (source: pkg:src/components/MTransferList.vue:200-231; pkg:src/components/_MTransferPane.vue:88-202).\n- `listHeight` sets the inline `height` of both list scroll regions so both panes stay equal height (source: pkg:src/components/MTransferList.vue:58; pkg:src/components/_MTransferPane.vue:130).\n- Animations honor `prefers-reduced-motion: reduce` (source: pkg:src/components/_MTransferPane.vue:257-266).",
+    "styling": "- Uses M3 surface and selection roles: `bg-surface-container-low` panes, `bg-surface-container-high` search pill, `bg-secondary-container` + `text-on-secondary-container` checked rows, `MIconButton.variant=\"tonal\"` for move-selected buttons, and `MIconButton.variant=\"outlined\"` for move-all buttons (source: pkg:src/components/MTransferList.vue:200-231; pkg:src/components/_MTransferPane.vue:88-202).\n- `listHeight` sets the inline `height` of both list scroll regions so both panes stay equal height (source: pkg:src/components/MTransferList.vue:58; pkg:src/components/_MTransferPane.vue:130).\n- Animations honor `prefers-reduced-motion: reduce` (source: pkg:src/components/_MTransferPane.vue:251-260).",
     "a11y": "- Header and standard rows use `MCheckbox` with `aria-label` set from `selectAll` / `item.label` (source: pkg:src/components/_MTransferPane.vue:91-97; pkg:src/components/_MTransferPane.vue:169-174).\n- In `bare` mode, each `<li>` sets `tabindex=\"0\"`, `role=\"checkbox\"`, `aria-checked`, and `aria-label` from `item.label`, with `Space` toggling check and `Enter` moving the item (source: pkg:src/components/_MTransferPane.vue:79-84; pkg:src/components/_MTransferPane.vue:145-152; pkg:src/__tests__/MTransferList.test.ts:130-148).\n- Transfer buttons receive accessible labels via `moveAllRightLabel`, `moveRightLabel`, `moveLeftLabel`, and `moveAllLeftLabel` (falling back to `M3Locale` keys `moveAllRight`, `moveRight`, `moveLeft`, `moveAllLeft`, alongside `available`, `selected`, `noItems`, `search`, `selectAll`, and `clearSearch`) (source: pkg:src/components/MTransferList.vue:177-230; pkg:src/composables/useLocale.ts:747-753; pkg:src/composables/useLocale.ts:825-826).",
     "ssr": "- Safe under SSR: DOM measurement and leaving-row pinning only run on client updates, and the container-query layout is pure CSS (source: pkg:src/components/MTransferList.vue:174; pkg:src/components/_MTransferPane.vue:51-61).\n- Auto-imported in Nuxt as `<MTransferList>`.",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MTransferList } from '@m3ui-vue/m3ui-vue'\n\nconst items = [\n  { value: 'a', label: 'Zone A' },\n  { value: 'b', label: 'Zone B' },\n  { value: 'c', label: 'Zone C' },\n]\nconst selected = ref<Array<string | number>>(['b'])\n</script>\n\n<template>\n  <MTransferList v-model=\"selected\" :items=\"items\" />\n</template>\n```\n\n### Typical: filterable with descriptions and custom titles\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MTransferList } from '@m3ui-vue/m3ui-vue'\n\nconst printers = [\n  { value: 'z1', label: 'Zebra ZD421', description: 'Station 1 · USB', icon: 'print' },\n  { value: 'z2', label: 'Zebra ZT231', description: 'Station 2 · LAN', icon: 'print' },\n  { value: 'b1', label: 'Brother QL-820', description: 'Returns desk', icon: 'print' },\n]\nconst assigned = ref<Array<string | number>>(['z1'])\n</script>\n\n<template>\n  <MTransferList\n    v-model=\"assigned\"\n    :items=\"printers\"\n    filterable\n    source-title=\"Available printers\"\n    target-title=\"Assigned to station\"\n    list-height=\"240px\"\n  />\n</template>\n```\n\n### Advanced: bare custom rows with extra item metadata and actions\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MTransferList, MCard, MChip, MIconButton } from '@m3ui-vue/m3ui-vue'\n\ninterface ZoneItem {\n  value: string | number\n  label: string\n  description: string\n  capacity: number\n}\n\nconst zones: ZoneItem[] = [\n  { value: 'A1', label: 'Regał A1', description: 'Drobnica', capacity: 80 },\n  { value: 'B2', label: 'Regał B2', description: 'Gabaryty', capacity: 35 },\n  { value: 'C1', label: 'Regał C1', description: 'Chłodnia', capacity: 60 },\n]\nconst activeZones = ref<Array<string | number>>(['A1'])\n</script>\n\n<template>\n  <MTransferList\n    v-model=\"activeZones\"\n    :items=\"zones\"\n    bare\n    filterable\n    source-title=\"Wszystkie strefy\"\n    target-title=\"Aktywne dla pracownika\"\n    search-placeholder=\"Szukaj strefy\"\n  >\n    <template #item=\"{ item, checked, side, move }\">\n      <MCard\n        :variant=\"checked ? 'filled' : 'outlined'\"\n        class=\"flex items-center justify-between gap-3 px-3 py-2\"\n      >\n        <div class=\"min-w-0\">\n          <p class=\"truncate text-body-medium font-medium\">{{ item.label }}</p>\n          <p class=\"truncate text-body-small text-on-surface-variant\">{{ item.description }}</p>\n        </div>\n        <div class=\"flex items-center gap-2\">\n          <MChip>{{ item.capacity }}%</MChip>\n          <MIconButton\n            :icon=\"side === 'source' ? 'arrow_forward' : 'arrow_back'\"\n            :label=\"side === 'source' ? 'Dodaj' : 'Usuń'\"\n            size=\"sm\"\n            @click=\"move\"\n          />\n        </div>\n      </MCard>\n    </template>\n    <template #target-empty>\n      <p class=\"text-body-small text-on-surface-variant\">Brak przypisanych stref</p>\n    </template>\n  </MTransferList>\n</template>\n```\n\n### Nuxt\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst roles = [\n  { value: 'pick', label: 'Kompletacja' },\n  { value: 'pack', label: 'Pakowanie' },\n  { value: 'admin', label: 'Kierownik' },\n]\nconst granted = ref<Array<string | number>>(['pick'])\n</script>\n\n<template>\n  <MTransferList\n    v-model=\"granted\"\n    :items=\"roles\"\n    source-title=\"Dostępne role\"\n    target-title=\"Nadane role\"\n  />\n</template>\n```",
@@ -54926,8 +55166,8 @@
      "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTransferList.vue#L1-L257"
     },
     {
-     "ref": "pkg:src/components/_MTransferPane.vue:1-267",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/_MTransferPane.vue#L1-L267"
+     "ref": "pkg:src/components/_MTransferPane.vue:1-261",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/_MTransferPane.vue#L1-L261"
     },
     {
      "ref": "pkg:src/__tests__/MTransferList.test.ts:24-149",

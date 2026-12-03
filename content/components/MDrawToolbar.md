@@ -17,6 +17,8 @@ sources:
   - "nuxt:dist/module.mjs:56-61"
   - "lib@5999b7c:CHANGELOG.md:411"
   - "docs@b784151:src/pages/components/draw/MDrawToolbar.vue"
+  - "pkg:src/components/MMenu.vue:390"
+  - "pkg:src/components/MTooltip.vue:79"
 verified:
   by: "R2"
   at: "2026-12-02"

@@ -224,6 +224,10 @@ export function jsonPartsResult(
     data = base
     for (const part of included) data = apply(data, part)
   }
+  // Metadata plus the pagination footer alone can exceed a small limit: say so instead of breaking it
+  if (size(data, continuation) > maxChars) {
+    return errorResult('json', 'too_large', `The JSON metadata for ${kind} with its pagination exceeds maxChars=${maxChars}. Raise maxChars.`)
+  }
   return jsonResult(kind, data, continuation)
 }
 

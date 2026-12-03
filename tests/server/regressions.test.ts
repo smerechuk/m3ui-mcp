@@ -86,10 +86,15 @@ describe('limity JSON i ich kolejne wywołania', () => {
   }
 
   it('get_recipe nie dołącza kodu pominiętej sekcji w examples', () => {
-    const parsed = invokeNext(getRecipe, { id: 'form-validation', format: 'json', maxChars: 3000 })
+    const parsed = invokeNext(getRecipe, { id: 'form-validation', format: 'json', maxChars: 4000 })
     expect(parsed.data.code).toBeUndefined()
     expect(parsed.data.examples).toBeUndefined()
     expect(parsed.truncated.omitted).toContain('code')
+  })
+  it('get_recipe przy zbyt małym limicie zwraca jawny too_large zamiast przekroczyć limit', () => {
+    const result = call(getRecipe, { id: 'form-validation', format: 'json', maxChars: 2500 }, ctx)
+    expect(result.text.length).toBeLessThanOrEqual(2500)
+    if (result.isError) expect(JSON.parse(result.text).error.code).toBe('too_large')
   })
   it('get_type zachowuje limit lub zwraca jawny too_large', () => {
     const result = call(getType, { name: 'M3Locale', format: 'json', maxChars: 1000 }, ctx)

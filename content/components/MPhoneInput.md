@@ -20,6 +20,8 @@ sources:
   - "pkg:dist/api.json"
   - "lib@5999b7c:CHANGELOG.md:205"
   - "docs@b784151:src/pages/components/inputs/MPhoneInput.vue"
+  - "https://nuxt.com/docs/4.x/api/components/teleports"
+  - "pkg:src/composables/useLocale.ts:938-939"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

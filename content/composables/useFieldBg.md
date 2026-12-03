@@ -53,7 +53,7 @@ Finds the colour behind a form field and exposes it as the CSS variable `--field
 ### Styling
 
 - Consume it as `bg-[var(--field-bg)]` on the label (the library does this in `MPhoneInput`), with a `px-1` patch so the border is cut around the text (source: pkg:src/components/MPhoneInput.vue:404).
-- `theme.css` declares a default `--field-bg: var(--color-surface)` (source: pkg:src/styles/theme.css:327).
+- `theme.css` declares a default `--field-bg: var(--color-surface)` (source: pkg:src/styles/theme.css:330).
 - `MCard` sets `--field-bg` for its variant (`elevated` → `surface-container-low`, `filled` → `surface-container-highest`, `outlined` → `surface`), although fields inside still detect their own (source: pkg:src/components/MCard.vue:49-55; pkg:src/components/MCard.vue:141).
 
 ## Examples

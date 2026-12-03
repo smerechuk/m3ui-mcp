@@ -25,6 +25,7 @@ sources:
   - "lib@5999b7c:CHANGELOG.md:897"
   - "docs@b784151:src/pages/components/inputs/MAutocomplete.vue"
   - "https://m3.material.io/components/menus/overview"
+  - "pkg:src/composables/_useFollowAnchor.ts:8-97"
 verified: { by: "c01-inputs-fields", at: "2026-11-26", method: "source-read" }
 ---
 

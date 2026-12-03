@@ -11,6 +11,7 @@ related: [useToast, MTimeline]
 keywords: [notifications, inbox, unread, mark as read, dismiss, swipe, notification center, bell, alerts, powiadomienia, skrzynka odbiorcza, nieprzeczytane, oznacz jako przeczytane, odrzuć]
 sources:
   - "pkg:dist/api.json"
+  - "pkg:src/components/MNotificationCenter.vue:65-94"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

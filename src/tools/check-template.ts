@@ -264,6 +264,13 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
   const nuxtDetected = hasNuxtSignals(code, parsed.script)
   const mode: 'nuxt' | 'vue' = target !== 'auto' ? target : nuxtDetected ? 'nuxt' : 'vue'
 
+  // Elements already wrapped in <ClientOnly>: client-only components are fine there.
+  const insideClientOnly = new Set<ElNode>()
+  for (const el of walkElements(parsed.nodes)) {
+    if (tagToPascal(el.tag) === 'ClientOnly') for (const inner of walkElements(el.children)) insideClientOnly.add(inner)
+  }
+  const peerNoted = new Set<string>()
+
   const used = new Set<string>()
   for (const el of walkElements(parsed.nodes)) {
     if (el.tagType !== 1) continue
@@ -289,6 +296,19 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
     used.add(c.name)
     run.tagsSeen.set(c.name, (run.tagsSeen.get(c.name) ?? 0) + 1)
     if (c.entry !== MAIN_ENTRY) run.entriesNeeded.add(c.entry)
+    if (mode === 'nuxt') {
+      // The module registers a component of an optional entry point only when its peer package resolves at build time
+      // (@m3ui-vue/nuxt dist/module.mjs: OPTIONAL_ENTRIES, isAvailable); otherwise the tag stays an unknown element.
+      if (c.entry !== MAIN_ENTRY && c.peerDependencies.length && !peerNoted.has(c.entry)) {
+        peerNoted.add(c.entry)
+        push(run, el, 'info', 'nuxt-optional-peer', `In Nuxt, ${c.name} (${c.entry}) is auto-imported only when ${c.peerDependencies.join(', ')} is installed in the app; without it the module skips the whole entry point and <${tag}> renders as an unknown element.`, `npm i ${c.peerDependencies.join(' ')} and restart nuxt dev (the module checks at build time); see get_setup({"target":"nuxt","topic":"optional-peers"}).`, tag)
+      }
+      // MQRScanner differs between server and client only when no `detector` is passed (MQRScanner.vue: `supported` reads window.BarcodeDetector).
+      const ssrSafe = c.name === 'MQRScanner' && propState(el, 'detector').present
+      if (c.ssr === 'client-only' && !ssrSafe && !insideClientOnly.has(el)) {
+        push(run, el, 'warning', 'ssr-client-only', `${tag} is marked client-only: rendered on the server it can produce different HTML from the first client render (hydration mismatch).`, `Wrap it in <ClientOnly> or read get_component({"name":"${c.name}","sections":["ssr"]}) for the exact condition.`, tag)
+      }
+    }
     const from = imported.get(tag) ?? (/^M[A-Z]/.test(tag) ? imported.get(c.name) : undefined)
     if (from && from !== c.entry) {
       push(run, el, 'error', 'wrong-entry', `${c.name} is exported from "${c.entry}", not "${from}".`, `import { ${c.name}${tag === c.name ? '' : ` as ${tag}`} } from '${c.entry}'`, tag)
@@ -304,6 +324,8 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
   if (parsed.scriptBlocks.length) {
     const values = store.valueMap()
     const lowerValues = store.valueMapLower()
+    const nuxtAliases = new Map<string, string>()
+    for (const v of values.values()) if (v.kind === 'composable' && v.nuxt?.name) nuxtAliases.set(v.nuxt.name, v.name)
     const seen = new Set<string>()
     for (const block of parsed.scriptBlocks) {
       for (const m of block.content.matchAll(/\b(use[A-Z][A-Za-z0-9]*)\s*\(/g)) {
@@ -323,6 +345,9 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
           if (canon && canon.kind === 'composable') {
             run.issues.push({ severity: 'error', code: 'vue-nuxt-composable', line, column, tag: null, message: `${name}() is a Nuxt auto-import alias and is not exported directly for Vue.`, suggestion: `import { ${canon.name} } from '${canon.entry}' and call ${canon.name}()` })
           }
+        } else if (!v && mode === 'nuxt' && /^useM3[A-Z]/.test(name) && !nuxtAliases.has(name)) {
+          const near = closest(name, nuxtAliases.keys(), 3)
+          run.issues.push({ severity: 'error', code: 'unknown-composable', line, column, tag: null, message: `${name}() is not a composable the module auto-imports (no use${name.slice(5)} in ${MAIN_ENTRY}, or its optional peer is missing).`, suggestion: near.length ? `Did you mean: ${near.map(n => `${n}()`).join(', ')}?` : 'list_composables lists the composables with their Nuxt names.' })
         } else if (v && v.kind === 'composable' && mode === 'nuxt' && v.nuxt?.name && v.nuxt.name !== name) {
           run.issues.push({ severity: 'warning', code: 'nuxt-composable-name', line, column, tag: null, message: `In Nuxt the module auto-imports ${name} as ${v.nuxt.name}().`, suggestion: `Use ${v.nuxt.name}() (or import { ${name} } from '${v.entry}').` })
         }
@@ -345,7 +370,7 @@ export default defineTool({
   name: 'check_template',
   title: 'Check a Vue template against the M3UI API',
   description:
-    'Validate Vue SFC or template snippets against the real M3UI API before you show them: unknown components, unknown props, events and slots, values outside a prop\'s string union (e.g. variant="solid"), missing required props, wrong v-model, missing or wrong import entry point (`@m3ui-vue/m3ui-vue/chart`, …), Vue vs Nuxt composable names, and a few known run-time hazards that are valid templates (SSR hydration mismatch of a grouped expressive MMenu, a clickable removable MChip). Parsed with @vue/compiler-sfc; offline. Run it on every screen you write, fix the errors and run it again.',
+    'Validate Vue SFC or template snippets against the real M3UI API before you show them: unknown components, unknown props, events and slots, values outside a prop\'s string union (e.g. variant="solid"), missing required props, wrong v-model, missing or wrong import entry point (`@m3ui-vue/m3ui-vue/chart`, …), Vue vs Nuxt composable names (unknown useM3* aliases), Nuxt-only checks (optional-entry components that the module registers only with their peer package installed, client-only components outside <ClientOnly>), and a few known run-time hazards that are valid templates (SSR hydration mismatch of a grouped expressive MMenu, a clickable removable MChip). Parsed with @vue/compiler-sfc; offline. Run it on every screen you write, fix the errors and run it again.',
   shape: {
     code: z.string().min(1).describe('Vue SFC (<template>/<script setup>) or a template fragment such as "<MButton variant=\\"filled\\">Save</MButton>".'),
     target: z.enum(['auto', 'vue', 'nuxt']).optional().describe('"vue": explicit imports required; "nuxt": auto-imports + useM3* composables. Default "auto": detects Nuxt from <!-- nuxt -->, useM3*, or Nuxt tags/macros, otherwise checks as Vue (skipping import checks on bare <template> fragments without <script>).'),

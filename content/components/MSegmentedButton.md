@@ -26,6 +26,7 @@ sources:
   - "https://m3.material.io/components/segmented-buttons/overview"
   - "https://m3.material.io/components/button-groups/overview"
   - "docs@b784151:src/pages/components/buttons/MSegmentedButton.vue"
+  - "pkg:src/composables/_useFieldValidation.ts:51-62"
 verified:
   by: "R2"
   at: "2026-12-02"

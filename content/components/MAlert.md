@@ -14,6 +14,7 @@ sources:
   - "pkg:src/__tests__/MAlert.test.ts"
   - "pkg:dist/api.json"
   - "docs@b784151:src/pages/components/feedback/MAlert.vue"
+  - "pkg:src/components/MSnackbar.vue:50-60"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

@@ -21,6 +21,7 @@ sources:
   - "pkg:dist/api.json"
   - "lib@5999b7c:CHANGELOG.md:232"
   - "docs@b784151:src/pages/components/inputs/MAvailabilityCalendar.vue"
+  - "pkg:src/styles/theme.css:55"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -57,7 +58,7 @@ A multi-month booking calendar for stays and rentals (`[checkIn, checkOut]` as `
 - **Layout**: root is `<div class="m3-availability text-on-surface">`; `class` and attributes fall through to it (no `inheritAttrs: false`). It has no fixed width: the months sit in a `flex flex-wrap gap-x-8 gap-y-4` row and each month is `min-w-64 flex-1`, so `months` panes wrap below 16rem each (source: pkg:src/components/MAvailabilityCalendar.vue:323-325).
 - **`disabled`** only makes `select()` a no-op and adds `aria-disabled` to day buttons; it does not dim the days or the Clear button, and hover/keyboard focus still work (source: pkg:src/components/MAvailabilityCalendar.vue:218-219; pkg:src/components/MAvailabilityCalendar.vue:376).
 - **Escape** on a focused day clears a pending check-in (`[null, null]`) (source: pkg:src/components/MAvailabilityCalendar.vue:301-304).
-- `text-success` for deals uses the library's `success` role, which exists in the theme (source: pkg:src/styles/theme.css:52; pkg:src/components/MAvailabilityCalendar.vue:390).
+- `text-success` for deals uses the library's `success` role, which exists in the theme (source: pkg:src/styles/theme.css:55; pkg:src/components/MAvailabilityCalendar.vue:390).
 
 ## Styling
 

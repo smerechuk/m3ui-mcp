@@ -19,6 +19,8 @@ sources:
   - "pkg:src/plugin.ts:167-179"
   - "nuxtrepo@24c58d9:CHANGELOG.md:8-75"
   - "issue:SrWither/m3ui-vue#1"
+  - "nuxt:dist/module.d.mts:67-72"
+  - "pkg:src/locales/ar.ts:4-6"
 verified:
   by: "R2"
   at: "2026-12-02"

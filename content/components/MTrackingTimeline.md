@@ -11,6 +11,7 @@ related: [MMapRoute, MTimeline, MCollapse, MProgressBar]
 keywords: [tracking, delivery, timeline, order status, shipment, ride, eta, arrival, steps, progress, śledzenie, dostawa, oś czasu, status zamówienia, przesyłka, przyjazd, kroki, postęp]
 sources:
   - "pkg:dist/api.json"
+  - "pkg:src/components/MTrackingTimeline.vue:82-93"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

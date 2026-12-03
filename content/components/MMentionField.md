@@ -18,6 +18,7 @@ sources:
   - "pkg:dist/api.json"
   - "lib@5999b7c:CHANGELOG.md:136"
   - "docs@b784151:src/pages/components/inputs/MMentionField.vue"
+  - "https://nuxt.com/docs/4.x/api/components/teleports"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

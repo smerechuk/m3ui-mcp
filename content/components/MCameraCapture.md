@@ -4,7 +4,7 @@ category: media
 entry: "@m3ui-vue/m3ui-vue"
 m3: null
 since: "1.6.1"
-ssr: client-only
+ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MCameraCapture }
 related: [MQRScanner, MFileUpload, MAudioRecorder]

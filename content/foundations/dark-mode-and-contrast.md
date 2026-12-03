@@ -75,8 +75,8 @@ sources:
   - "https://m3.material.io/styles/color/system/how-the-system-works"
   - "https://m3.material.io/styles/color/system/overview"
   - "https://m3.material.io/foundations/designing/color-contrast"
-  - "pkg:src/styles/theme.css:265-272"
-  - "pkg:src/styles/theme.css:325-350"
+  - "pkg:src/styles/theme.css:268-275"
+  - "pkg:src/styles/theme.css:328-353"
   - "pkg:src/composables/useTheme.ts:9-75"
   - "pkg:src/composables/useColorPalette.ts:105-136"
   - "pkg:src/composables/useColorPalette.ts:296-316"
@@ -100,7 +100,7 @@ verified:
 Colour roles come in light and dark, and independently in three contrast levels: standard, medium (minimum 3:1) and
 high (7:1); high contrast applies to content in a card, not to the card container (source:
 https://m3.material.io/styles/color/system/how-the-system-works). In M3UI dark mode is the `dark` class on `<html>`
-(source: pkg:src/composables/useTheme.ts:23-30; pkg:src/styles/theme.css:269) and contrast is `data-contrast` on `<html>`
+(source: pkg:src/composables/useTheme.ts:23-30; pkg:src/styles/theme.css:272) and contrast is `data-contrast` on `<html>`
 (source: pkg:src/composables/useColorPalette.ts:133-137). The theme switch animates the colour tokens for 250ms, or just
 applies at once under reduced motion (source: pkg:src/composables/_themeTransition.ts:40-46).
 
@@ -108,8 +108,8 @@ applies at once under reduced motion (source: pkg:src/composables/_themeTransiti
 
 ### both-schemes-from-roles
 
-Roles are `@theme` variables; `.dark` and palette files redefine them (source: pkg:src/styles/theme.css:265-272).
-`color-scheme` is set to light or dark so native controls follow (source: pkg:src/styles/theme.css:329-346).
+Roles are `@theme` variables; `.dark` and palette files redefine them (source: pkg:src/styles/theme.css:268-275).
+`color-scheme` is set to light or dark so native controls follow (source: pkg:src/styles/theme.css:332-349).
 
 ### follow-system-by-default
 

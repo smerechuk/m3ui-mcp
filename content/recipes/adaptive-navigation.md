@@ -22,6 +22,7 @@ sources:
   - "pkg:src/components/MAppLayout.vue:2-12"
   - "pkg:src/composables/_useItemLink.ts:1-19"
   - "pkg:src/__tests__/adaptiveLayouts.test.ts"
+  - "pkg:src/components/MNavigationRail.vue:107-115"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -190,6 +191,6 @@ At 600 px and wider the suite shows a rail. From 840 px prefer `rail-expanded` (
 - An inline `MNavigationDrawer` has width 0 while `modelValue` is false. For a persistent sidebar pass `:model-value="true"` (source: pkg:src/components/MNavigationDrawer.vue:642-658). Selecting an item closes only the modal variant (source: pkg:src/components/MNavigationDrawer.vue:152-162).
 - `MNavigationDrawer` takes `selected` as a separate prop and emits `select`; it is not a `v-model` selection like the bar and rail (`v-model` is its open state).
 - The `MTopAppBar` navigation button is labelled "Menu" by default; set `navigation-label` when the icon is a back arrow, and do not render the icon at all when the drawer is persistent.
-- Still true in 1.10.1: the collapsed rail (`w-20`, 80 px) draws each label in an absolutely positioned `w-14 truncate text-center` span (56 px), so a long label such as "Pakowanie" ends in an ellipsis; use `layout="rail-expanded"` (or `expanded` on `MNavigationRail`), which sizes the rail to the longest label between 220 and 360 px (source: pkg:src/components/MNavigationRail.vue:107-115; pkg:src/components/MNavigationRail.vue:390; pkg:src/components/MNavigationRail.vue:507-515). If you patch it in CSS, the label is a direct child of the item, which is a `<button>` without `to` and an `<a>` / `RouterLink` with it, so match `nav span.w-14.truncate`, not `nav a > ...` (source: pkg:src/composables/_useItemLink.ts:15-17). Test longer labels at 600 to 839 px.
+- Still true in 1.10.2: the collapsed rail (`w-20`, 80 px) draws each label in an absolutely positioned `w-14 truncate text-center` span (56 px), so a long label such as "Pakowanie" ends in an ellipsis; use `layout="rail-expanded"` (or `expanded` on `MNavigationRail`), which sizes the rail to the longest label between 220 and 360 px (source: pkg:src/components/MNavigationRail.vue:107-115; pkg:src/components/MNavigationRail.vue:390; pkg:src/components/MNavigationRail.vue:507-515). If you patch it in CSS, the label is a direct child of the item, which is a `<button>` without `to` and an `<a>` / `RouterLink` with it, so match `nav span.w-14.truncate`, not `nav a > ...` (source: pkg:src/composables/_useItemLink.ts:15-17). Test longer labels at 600 to 839 px.
 - `MNavigationSuite` root is `flex overflow-hidden`; the content sits in its own `overflow-auto` box, so window scrolling does not apply inside it and the root needs a height (source: pkg:src/components/MNavigationSuite.vue:73; pkg:src/components/MNavigationSuite.vue:87-90).
 - Do not use `useDevice().isMobile` to choose the navigation: it is a separate 768 px rule and disagrees with the size classes in the 600 to 840 px band.

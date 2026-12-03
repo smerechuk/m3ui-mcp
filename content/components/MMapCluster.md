@@ -13,6 +13,7 @@ sources:
   - "pkg:src/components/MMapCluster.vue:1-295"
   - "pkg:src/composables/useLocale.ts:1151"
   - "pkg:dist/api.json"
+  - "pkg:src/components/MMap.vue:325-330"
 verified:
   by: "R2"
   at: "2026-12-02"

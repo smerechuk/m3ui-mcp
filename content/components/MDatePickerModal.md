@@ -28,6 +28,8 @@ sources:
   - "lib@5999b7c:CHANGELOG.md:1290"
   - "docs@b784151:src/pages/components/inputs/MDatePickerModal.vue"
   - "https://m3.material.io/components/date-pickers/overview"
+  - "pkg:src/components/_MYearGrid.vue:43-53"
+  - "https://nuxt.com/docs/4.x/api/components/teleports"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

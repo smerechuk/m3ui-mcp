@@ -15,7 +15,7 @@ sources:
   - "pkg:src/components/MListDetail.vue:58-62"
   - "pkg:src/components/MListDetail.vue:99-142"
   - "pkg:src/components/MListDetail.vue:105-159"
-  - "pkg:src/components/MListDetail.vue:161-199"
+  - "pkg:src/components/MListDetail.vue:161-193"
   - "pkg:src/components/MList.vue:58-219"
   - "pkg:src/components/MListItem.vue:334-350"
   - "pkg:src/components/MTopAppBar.vue:34-40"
@@ -166,7 +166,7 @@ function select(value: string | number | null) {
 
 ## Phone
 
-One pane. The list fills the screen, a tap on a row slides the detail in over it (400 ms transform, no motion when the user asks for reduced motion), and the detail's top bar shows the back arrow when `twoPane` is false (source: pkg:src/components/MListDetail.vue:161-199). Both panes stay mounted: the list keeps its scroll position and the detail its state; the hidden pane is `inert` and `aria-hidden`, so focus and screen readers cannot reach it (source: pkg:src/components/MListDetail.vue:99-142). Selecting in the URL (first example) makes the system back gesture close the detail, which users expect.
+One pane. The list fills the screen, a tap on a row slides the detail in over it (400 ms transform, no motion when the user asks for reduced motion), and the detail's top bar shows the back arrow when `twoPane` is false (source: pkg:src/components/MListDetail.vue:161-193). Both panes stay mounted: the list keeps its scroll position and the detail its state; the hidden pane is `inert` and `aria-hidden`, so focus and screen readers cannot reach it (source: pkg:src/components/MListDetail.vue:99-142). Selecting in the URL (first example) makes the system back gesture close the detail, which users expect.
 
 ## Wide window
 

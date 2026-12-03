@@ -20,6 +20,7 @@ sources:
   - "lib@5999b7c:CHANGELOG.md:168"
   - "lib@5999b7c:CHANGELOG.md:235"
   - "docs@b784151:src/pages/components/inputs/MCreditCardInput.vue"
+  - "pkg:src/components/MTextField.vue:242-243"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

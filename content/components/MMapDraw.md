@@ -12,6 +12,8 @@ keywords: [map draw, geojson, draw shapes, polygon, line, point, map editor, vec
 sources:
   - "pkg:src/components/MMapDraw.vue:1-602"
   - "pkg:dist/api.json"
+  - "pkg:src/components/MMap.vue:396"
+  - "pkg:src/components/MMapIdentify.vue:47"
 verified:
   by: "R2"
   at: "2026-12-02"

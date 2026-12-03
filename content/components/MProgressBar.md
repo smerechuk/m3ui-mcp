@@ -15,7 +15,7 @@ keywords: [progress bar, linear progress, determinate, indeterminate, wavy, load
 sources:
   - "pkg:src/components/MProgressBar.vue"
   - "pkg:src/__tests__/MProgressBar.test.ts"
-  - "pkg:src/styles/theme.css:388"
+  - "pkg:src/styles/theme.css:391"
   - "pkg:package.json:83-84"
   - "pkg:dist/api.json"
   - "lib@5999b7c:CHANGELOG.md"
@@ -199,7 +199,7 @@ const percent = computed(() => (props.total ? (props.collected / props.total) * 
 - The indeterminate wavy lines are drawn from the measured width of the root; `thickness` sets both the stroke and the gap to the track (`4px + thickness` clear space around the lines) (inferred from source: pkg:src/components/MProgressBar.vue:209-235).
 - The determinate wavy wave is 1600px wide, enough for typical containers; wider containers would show the end of the wave. The indeterminate lines follow the real width (inferred from source: pkg:src/components/MProgressBar.vue:45-57; pkg:src/components/MProgressBar.vue:212).
 - A wavy bar that switches from indeterminate to a `value` waits for the running lines to leave the track (up to about 1.2 s at normal speed) before it grows; a value set at the same time is not visible until then (inferred from source: pkg:src/components/MProgressBar.vue:69-75; pkg:src/components/MProgressBar.vue:176-183).
-- Two different `@keyframes m3-progress-indeterminate` exist: the component's own (`left: -40%` to `100%`, in `dist/styles.css`) and one in `src/styles/theme.css` (`left: -50%` to `110%` with a pause, exported as `@m3ui-vue/m3ui-vue/theme`). When an app loads both, the one declared later wins, so the indeterminate linear motion can differ from this card (source: pkg:src/components/MProgressBar.vue:461-464; pkg:src/styles/theme.css:388-392; pkg:package.json:83-84).
+- Two different `@keyframes m3-progress-indeterminate` exist: the component's own (`left: -40%` to `100%`, in `dist/styles.css`) and one in `src/styles/theme.css` (`left: -50%` to `110%` with a pause, exported as `@m3ui-vue/m3ui-vue/theme`). When an app loads both, the one declared later wins, so the indeterminate linear motion can differ from this card (source: pkg:src/components/MProgressBar.vue:461-464; pkg:src/styles/theme.css:391-395; pkg:package.json:83-84).
 - `MProgressBar` tests cover colour handling only; the wave animation and thresholds are not under test (source: pkg:src/__tests__/MProgressBar.test.ts:12-42).
 - History: before 0.8.0 the linear variant had no gap between bar and track and wavy defaulted to thickness 3; code copied from older docs may assume that (source: lib@5999b7c:CHANGELOG.md:977).
 

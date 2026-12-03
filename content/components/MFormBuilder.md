@@ -11,6 +11,7 @@ related: [MFormRenderer, MForm]
 keywords: [form builder, form designer, drag and drop, no code, low code, schema, visual editor, kreator formularzy, projektant formularzy, przeciągnij i upuść, bez kodu, edytor wizualny]
 sources:
   - "pkg:dist/api.json"
+  - "pkg:src/components/MFormBuilder.vue:63-130"
 verified:
   by: "R2"
   at: "2026-12-02"

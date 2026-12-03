@@ -11,6 +11,8 @@ related: [MFormBuilder, MForm, MTextField, MSelect]
 keywords: [form renderer, schema form, json form, dynamic form, form schema, schema-driven, low code, formularz dynamiczny, schemat formularza, formularz z json, generator formularza]
 sources:
   - "pkg:dist/api.json"
+  - "pkg:src/components/MFormRenderer.vue:206-211"
+  - "pkg:src/components/MForm.vue:153-163"
 verified:
   by: "R2"
   at: "2026-12-02"

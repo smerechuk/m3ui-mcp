@@ -13,6 +13,7 @@ sources:
   - "pkg:src/components/MMapRoute.vue:1-524"
   - "pkg:src/composables/mapRouting.ts:1-55"
   - "pkg:dist/api.json"
+  - "pkg:src/components/MMap.vue:396"
 verified:
   by: "R2"
   at: "2026-12-02"

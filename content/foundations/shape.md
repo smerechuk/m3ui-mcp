@@ -110,7 +110,7 @@ sources:
   - "https://m3.material.io/styles/shape/corner-radius-scale"
   - "https://m3.material.io/styles/shape/overview-principles"
   - "https://m3.material.io/blog/building-with-m3-expressive"
-  - "pkg:src/styles/theme.css:82-92"
+  - "pkg:src/styles/theme.css:85-95"
   - "pkg:src/components/MButton.vue:139-157"
   - "pkg:src/components/MButtonGroup.vue:124-146"
   - "pkg:src/components/MShape.vue:23"
@@ -130,14 +130,14 @@ extra-large-increased (32dp) and extra-extra-large (48dp), and "full" became a t
 (source: https://m3.material.io/styles/shape/corner-radius-scale; https://m3.material.io/styles/shape/overview-principles).
 Expressive also added **35 abstract shapes** that can morph into each other (see shape-morph). M3UI defines the scale
 as `--radius-*` variables (Tailwind `rounded-*`), deliberately avoiding Tailwind's own `2xl`/`3xl` names
-(source: pkg:src/styles/theme.css:82-92), and the shapes as `MShape` (source: pkg:src/components/MShape.vue:23).
+(source: pkg:src/styles/theme.css:85-95), and the shapes as `MShape` (source: pkg:src/components/MShape.vue:23).
 
 ## Principles
 
 ### radius-scale
 
 Use the named steps; M3UI's mapping is xs 4, sm 8, md 12, lg 16, lg-increased 20, xl 28, xl-increased 32, xxl 48
-(source: pkg:src/styles/theme.css:82-92). Note the naming shift: M3 "medium" = `rounded-md`, M3 "extra large" =
+(source: pkg:src/styles/theme.css:85-95). Note the naming shift: M3 "medium" = `rounded-md`, M3 "extra large" =
 `rounded-xl`, M3 "extra extra large" = `rounded-xxl`.
 
 ### size-scales-roundness
@@ -185,7 +185,7 @@ The Expressive tactics warn that small shapes can make essential actions look le
 ## Pitfalls
 
 - Tailwind's default `rounded-2xl` (16px) and `rounded-3xl` (24px) still exist and are not M3 steps; M3UI kept them
-  unchanged (source: pkg:src/styles/theme.css:88-89).
+  unchanged (source: pkg:src/styles/theme.css:91-92).
 - `MShape` with `bg-*` on the element does not color the shape; use `fill` (SVG fill) for an empty decorative shape.
 - Squared `MButton` is a resting shape; the press squish of M3 Expressive buttons is not implemented on `MButton`
   (see shape-morph).

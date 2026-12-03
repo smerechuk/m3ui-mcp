@@ -29,6 +29,7 @@ sources:
   - "docs@b784151:src/pages/components/map/MMapMeasure.vue"
   - "docs@b784151:src/examples/orvian/OrvianExample.vue:80"
   - "docs@b784151:src/examples/registry.ts:126"
+  - "pkg:src/components/MMapIdentify.vue:47"
 verified:
   by: "R2"
   at: "2026-12-02"

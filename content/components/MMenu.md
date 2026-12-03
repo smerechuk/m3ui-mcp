@@ -21,6 +21,8 @@ sources:
   - "lib@5999b7c:CHANGELOG.md"
   - "docs@b784151:src/pages/components/navigation/MMenu.vue"
   - "https://m3.material.io/components/menus/overview"
+  - "pkg:src/components/MContextMenu.vue:357-362"
+  - "pkg:src/composables/_menuGroups.ts:12-16"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

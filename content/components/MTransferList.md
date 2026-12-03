@@ -11,7 +11,7 @@ related: [MCheckbox, MIconButton, MMultiSelect, MDragDropList, MList]
 keywords: [transfer list, dual list, shuttle, pick list, move items, assign, lista transferowa, dwie listy, przenoszenie elementów, przypisywanie]
 sources:
   - "pkg:src/components/MTransferList.vue:1-257"
-  - "pkg:src/components/_MTransferPane.vue:1-267"
+  - "pkg:src/components/_MTransferPane.vue:1-261"
   - "pkg:src/__tests__/MTransferList.test.ts:24-149"
   - "pkg:src/composables/useLocale.ts:121-127"
   - "pkg:src/composables/useLocale.ts:204-205"
@@ -62,7 +62,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - Uses M3 surface and selection roles: `bg-surface-container-low` panes, `bg-surface-container-high` search pill, `bg-secondary-container` + `text-on-secondary-container` checked rows, `MIconButton.variant="tonal"` for move-selected buttons, and `MIconButton.variant="outlined"` for move-all buttons (source: pkg:src/components/MTransferList.vue:200-231; pkg:src/components/_MTransferPane.vue:88-202).
 - `listHeight` sets the inline `height` of both list scroll regions so both panes stay equal height (source: pkg:src/components/MTransferList.vue:58; pkg:src/components/_MTransferPane.vue:130).
-- Animations honor `prefers-reduced-motion: reduce` (source: pkg:src/components/_MTransferPane.vue:257-266).
+- Animations honor `prefers-reduced-motion: reduce` (source: pkg:src/components/_MTransferPane.vue:251-260).
 
 ## Accessibility
 

@@ -8,7 +8,7 @@ related: [MSkeleton, MProgressBar, MLoadingIndicator, MCard, MAvatar]
 keywords: [skeleton, loading placeholder, loading state, shimmer, pulse, wave, aria-busy, content placeholder, skeleton screen, szkielet ładowania, placeholder ładowania, stan ładowania, animacja fali, ładowanie danych, v-skeleton]
 sources:
   - "pkg:src/directives/vSkeleton.ts:1-87"
-  - "pkg:src/styles/theme.css:450-485"
+  - "pkg:src/styles/theme.css:453-488"
   - "pkg:src/plugin.ts:151"
   - "pkg:src/__tests__/vSkeleton.test.ts:13-48"
   - "nuxt:dist/runtime/plugin.js:40"
@@ -39,18 +39,18 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 
 ## Behavior
 
-- While loading the host gets `data-m3-skeleton="<animation>"` and `aria-busy="true"`; the look comes from `theme.css`, unlayered so it beats the element's own `bg-*`, `text-*`, `border-*` and `shadow-*` utilities: background `on-surface` at 10%, transparent border and text colour, no shadow, `pointer-events: none`, `user-select: none` (source: pkg:src/directives/vSkeleton.ts:28-32; pkg:src/styles/theme.css:450-459).
-- Direct children keep their layout but become `visibility: hidden`: the content still sizes the placeholder. An empty element has no size, so give it stand-in text such as `{{ user?.name ?? 'Ładowanie' }}` or a size (source: pkg:src/styles/theme.css:460; pkg:src/__tests__/vSkeleton.test.ts:43-48; docs@b784151:src/pages/directives/v-skeleton.vue).
-- `pulse` fades opacity to 50% and back over 2 s, `wave` adds a `.m3-skeleton-shimmer` span (appended as the last child) with a 1.8 s sweep, `none` is static (source: pkg:src/styles/theme.css:461-481; pkg:src/directives/vSkeleton.ts:33-46).
+- While loading the host gets `data-m3-skeleton="<animation>"` and `aria-busy="true"`; the look comes from `theme.css`, unlayered so it beats the element's own `bg-*`, `text-*`, `border-*` and `shadow-*` utilities: background `on-surface` at 10%, transparent border and text colour, no shadow, `pointer-events: none`, `user-select: none` (source: pkg:src/directives/vSkeleton.ts:28-32; pkg:src/styles/theme.css:453-462).
+- Direct children keep their layout but become `visibility: hidden`: the content still sizes the placeholder. An empty element has no size, so give it stand-in text such as `{{ user?.name ?? 'Ładowanie' }}` or a size (source: pkg:src/styles/theme.css:463; pkg:src/__tests__/vSkeleton.test.ts:43-48; docs@b784151:src/pages/directives/v-skeleton.vue).
+- `pulse` fades opacity to 50% and back over 2 s, `wave` adds a `.m3-skeleton-shimmer` span (appended as the last child) with a 1.8 s sweep, `none` is static (source: pkg:src/styles/theme.css:464-484; pkg:src/directives/vSkeleton.ts:33-46).
 - `wave` makes a statically positioned host `position: relative` (only if it was not already positioned) and restores that when loading ends (source: pkg:src/directives/vSkeleton.ts:34-38; pkg:src/directives/vSkeleton.ts:53-56; pkg:src/__tests__/vSkeleton.test.ts:26-41).
 - Corners come from the element: `rounded-full` on a line of text gives the pill of `MSkeleton`'s text variant (source: docs@b784151:src/pages/directives/v-skeleton.vue).
 - When `loading` turns false everything is removed: attribute, `aria-busy`, shimmer, inline position (source: pkg:src/directives/vSkeleton.ts:49-57; pkg:src/__tests__/vSkeleton.test.ts:13-24).
 
 ## Accessibility
 
-- `aria-busy="true"` marks the element while loading; the hidden content is not exposed while `visibility: hidden`, so the placeholder reads as busy, not as stand-in text (source: pkg:src/directives/vSkeleton.ts:32; pkg:src/styles/theme.css:460).
+- `aria-busy="true"` marks the element while loading; the hidden content is not exposed while `visibility: hidden`, so the placeholder reads as busy, not as stand-in text (source: pkg:src/directives/vSkeleton.ts:32; pkg:src/styles/theme.css:463).
 - Clearing removes `aria-busy` unconditionally; if you set it yourself on the same element it is lost (inferred from source: pkg:src/directives/vSkeleton.ts:51).
-- The animations (`pulse`, `wave`) are stopped under `prefers-reduced-motion`; the tint still shows (source: pkg:src/styles/theme.css:482-484).
+- The animations (`pulse`, `wave`) are stopped under `prefers-reduced-motion`; the tint still shows (source: pkg:src/styles/theme.css:485-487).
 - Announce the end of loading yourself (a live region) where it matters; the directive does not (inferred from source: pkg:src/directives/vSkeleton.ts:28-47).
 
 ## SSR / Nuxt
@@ -146,9 +146,9 @@ defineProps<{ loading: boolean, number?: string, status?: string }>()
 ## Pitfalls
 
 - The content stays in the layout and in the DOM, only invisible: stand-in text is what sizes it (source: docs@b784151:src/pages/directives/v-skeleton.vue; pkg:src/__tests__/vSkeleton.test.ts:43-48).
-- While loading, the element's background, text colour, border and shadow give way to the placeholder, and it ignores the pointer, so do not put the only control of a screen under `v-skeleton` (source: pkg:src/styles/theme.css:450-459).
+- While loading, the element's background, text colour, border and shadow give way to the placeholder, and it ignores the pointer, so do not put the only control of a screen under `v-skeleton` (source: pkg:src/styles/theme.css:453-462).
 - Inline text that should be only as wide as itself needs an inline element or a parent with `items-start`; a block `p` stretches (source: docs@b784151:src/pages/directives/v-skeleton.vue).
-- Only direct children are hidden by the `> :not(.m3-skeleton-shimmer)` rule; descendants are hidden through inherited `visibility` unless they set their own (inferred from source: pkg:src/styles/theme.css:460).
+- Only direct children are hidden by the `> :not(.m3-skeleton-shimmer)` rule; descendants are hidden through inherited `visibility` unless they set their own (inferred from source: pkg:src/styles/theme.css:463).
 - On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@b784151:src/pages/directives/v-skeleton.vue).
 
 ## Demo

@@ -20,6 +20,7 @@ sources:
   - "lib@5999b7c:CHANGELOG.md:349"
   - "lib@5999b7c:CHANGELOG.md:355"
   - "docs@b784151:src/pages/components/floorplan/MFloorPlanToolbar.vue"
+  - "pkg:src/components/MMenu.vue:390"
 verified:
   by: "R2"
   at: "2026-12-02"

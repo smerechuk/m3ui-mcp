@@ -20,6 +20,7 @@ sources:
   - "nuxtrepo@24c58d9:test/i18n.test.ts:5-18"
   - "nuxtrepo@24c58d9:CHANGELOG.md:55-62"
   - "issue:SrWither/m3ui-vue#1"
+  - "pkg:src/locales/ar.ts:4-6"
 verified:
   by: "R2"
   at: "2026-12-02"

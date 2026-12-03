@@ -128,7 +128,7 @@ const props = defineProps<{
 
 ## Pitfalls
 
-- `maxWidth` emits `max-w-screen-*` classes (`max-w-screen-xs`, `max-w-screen-sm`, …), and the library's `theme.css` does not define `--breakpoint-xs` (source: pkg:src/components/MContainer.vue:23-31; pkg:src/styles/theme.css:13-264). Unless your project defines `--breakpoint-xs`, `max-width="xs"` has no max-width constraint in Tailwind v4 — use `sm` or a `max-w-*` utility in `class` if you need an extra-narrow container.
+- `maxWidth` emits `max-w-screen-*` classes (`max-w-screen-xs`, `max-w-screen-sm`, …), and the library's `theme.css` does not define `--breakpoint-xs` (source: pkg:src/components/MContainer.vue:23-31; pkg:src/styles/theme.css:16-267). Unless your project defines `--breakpoint-xs`, `max-width="xs"` has no max-width constraint in Tailwind v4 — use `sm` or a `max-w-*` utility in `class` if you need an extra-narrow container.
 - `centered` and `padding` both default to `true`, so nesting two `<MContainer>` components doubles horizontal padding (`px-4 sm:px-6 lg:px-8`); pass `:padding="false"` on inner containers (source: pkg:src/components/MContainer.vue:20; pkg:src/components/MContainer.vue:37).
 
 ## Demo

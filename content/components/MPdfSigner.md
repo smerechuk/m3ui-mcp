@@ -4,7 +4,7 @@ category: pdf
 entry: "@m3ui-vue/m3ui-vue/pdf-sign"
 m3: null
 since: "1.8.0"
-ssr: client-only
+ssr: caveats
 peerDependencies: [pdfjs-dist, pdf-lib]
 nuxt: { autoImport: true, name: MPdfSigner }
 related: [MPdfViewer, MSignaturePad]

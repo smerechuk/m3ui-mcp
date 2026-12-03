@@ -18,6 +18,7 @@ sources:
   - "nuxt:dist/module.mjs"
   - "lib@5999b7c:CHANGELOG.md:395"
   - "docs@b784151:src/pages/components/flow/MFlowControls.vue"
+  - "pkg:src/components/_MFlowNodeShell.vue:58"
 verified:
   by: "R2"
   at: "2026-12-02"

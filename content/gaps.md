@@ -1,6 +1,6 @@
-# Gaps and limitations of `@m3ui-vue/m3ui-vue` 1.10.1
+# Gaps and limitations of `@m3ui-vue/m3ui-vue` 1.10.2
 
-What `@m3ui-vue/m3ui-vue` 1.10.1 (and `@m3ui-vue/nuxt` 0.7.0) does not provide directly, or implements differently from common Vue 3 / Nuxt and Material Design 3 expectations — with verified workarounds. Gaps are derived from the package source code.
+What `@m3ui-vue/m3ui-vue` 1.10.2 (and `@m3ui-vue/nuxt` 0.7.0) does not provide directly, or implements differently from common Vue 3 / Nuxt and Material Design 3 expectations — with verified workarounds. Gaps are derived from the package source code.
 
 ## Most important practical limitations
 
@@ -26,7 +26,7 @@ Workaround: the field exposes `inputEl` (the `<input>` or `<textarea>` element),
 <a id="warning-color-role"></a>
 ## No warning color role
 
-The theme has the status roles `error` (generated from seeds) and `success` (a fixed green, never regenerated, light and dark in `theme.css`), plus surfaces; `warning` and `info` do not exist. `MAlert` of type `warning` uses the `tertiary-container` role, so it is not amber on most palettes, and its `info` is `primary-container`. `MSnackbar` (and so `useToast`) paints `success` and `warning` with hardcoded hex values, ignoring the theme and the `success` role. (source: pkg:src/styles/theme.css:52-55; pkg:src/composables/dynamicColor.ts:30-47; pkg:src/components/MSnackbar.vue:61-78) `MChip` accepts tones `neutral`, `primary`, `success`, `error`, `tertiary` and `secondary`; a custom color is produced by appending an alpha channel to the string (`tone` + `22`), so it must be a literal CSS color — `var(--x)` breaks the background. `MButton` accepts any CSS color string for `color`, but it only sets four variables on that button instance (`--color-primary` = the color, `--color-on-primary` = `#ffffff`, `--color-primary-container` = the color + `33`, `--color-on-primary-container` = the color), so the string must also be a literal hex color (`rgb(...)`, a named color or `var(--x)` break the `33` alpha suffix) and the on-color is a fixed white. (source: pkg:src/components/MAlert.vue:45-50; pkg:src/components/MSnackbar.vue:70-77; pkg:src/components/MChip.vue:69-75; pkg:src/components/MButton.vue:79-87; pkg:src/styles/theme.css:292-295)
+The theme has the status roles `error` (generated from seeds) and `success` (a fixed green, never regenerated, light and dark in `theme.css`), plus surfaces; `warning` and `info` do not exist. `MAlert` of type `warning` uses the `tertiary-container` role, so it is not amber on most palettes, and its `info` is `primary-container`. `MSnackbar` (and so `useToast`) paints `success` and `warning` with hardcoded hex values, ignoring the theme and the `success` role. (source: pkg:src/styles/theme.css:55-58; pkg:src/composables/dynamicColor.ts:30-47; pkg:src/components/MSnackbar.vue:61-78) `MChip` accepts tones `neutral`, `primary`, `success`, `error`, `tertiary` and `secondary`; a custom color is produced by appending an alpha channel to the string (`tone` + `22`), so it must be a literal CSS color — `var(--x)` breaks the background. `MButton` accepts any CSS color string for `color`, but it only sets four variables on that button instance (`--color-primary` = the color, `--color-on-primary` = `#ffffff`, `--color-primary-container` = the color + `33`, `--color-on-primary-container` = the color), so the string must also be a literal hex color (`rgb(...)`, a named color or `var(--x)` break the `33` alpha suffix) and the on-color is a fixed white. (source: pkg:src/components/MAlert.vue:45-50; pkg:src/components/MSnackbar.vue:70-77; pkg:src/components/MChip.vue:69-75; pkg:src/components/MButton.vue:79-87; pkg:src/styles/theme.css:295-298)
 
 Workaround: define custom tokens `--color-warning`, `--color-on-warning`, `--color-warning-container`, `--color-on-warning-container` in the main CSS file (inside `@theme`, with a `.dark` override block) so that `bg-warning-container` and `text-on-warning-container` utility classes work. Checked with Tailwind 4.3.5; full CSS, contrast ratios and side effects are in `foundations/color`. Side effects: palettes and seeds never change it, components (`MAlert`, `MChip` tones, `MStatCard`, toasts) do not know it, and in Chromium it does not fade during a theme switch (the switch animates a fixed token list). (source: pkg:src/composables/_themeTransition.ts:12-19)
 
@@ -131,7 +131,7 @@ There is no global icon-name mapping object like `app.config.ts`: theming relies
 
 # Gaps against M3 and M3 Expressive guidelines
 
-The following entries are flagged by the guideline cards in `foundations/` and `expressive/` (the `gap` field). They cover mechanisms the library does not implement, or implements only partially, in version 1.10.1.
+The following entries are flagged by the guideline cards in `foundations/` and `expressive/` (the `gap` field). They cover mechanisms the library does not implement, or implements only partially, in version 1.10.2.
 
 <a id="app-motion-scheme"></a>
 ## Application-wide motion scheme
@@ -141,7 +141,7 @@ M3 Expressive recommends choosing one motion scheme (expressive with springs, or
 <a id="reduced-motion-springs"></a>
 ## Reduced motion (prefers-reduced-motion)
 
-Support for the "reduce motion" setting is partial: a `prefersReducedMotion` helper exists in the spring animations and rules are present in `theme.css`, and several components (`MTabs`, `MProgressBar`, `MSpinner`, `MLoadingIndicator`, `MListDetail`) have their own rules. There is no single global option to enforce reduced motion independently of the OS setting; manually test screens with animations (e.g. confetti, shape morphing) with `prefers-reduced-motion` enabled. (source: pkg:src/composables/_springAnimation.ts:73-74; pkg:src/styles/theme.css:482)
+Support for the "reduce motion" setting is partial: a `prefersReducedMotion` helper exists in the spring animations and rules are present in `theme.css`, and several components (`MTabs`, `MProgressBar`, `MSpinner`, `MLoadingIndicator`, `MListDetail`) have their own rules. There is no single global option to enforce reduced motion independently of the OS setting; manually test screens with animations (e.g. confetti, shape morphing) with `prefers-reduced-motion` enabled. (source: pkg:src/composables/_springAnimation.ts:73-74; pkg:src/styles/theme.css:485)
 
 <a id="brand-typeface-token"></a>
 ## Separate brand typeface for headings
@@ -161,7 +161,7 @@ The `*-emphasized` tokens exist as classes (`text-title-large-emphasized` and th
 <a id="focus-ring-variants"></a>
 ## Focus indicator
 
-The `v-focus-ring` directive draws a 3 px outline in `secondary` color on keyboard focus, with options `inset`, `within`, `color` and `disabled`; 59 component files in the library use their own `focus-visible` rules, so the outline appearance may differ. Workaround: apply `v-focus-ring` on custom interactive elements, and unify the color with `--m3-focus-ring-color`. (source: pkg:src/styles/theme.css:442-450)
+The `v-focus-ring` directive draws a 3 px outline in `secondary` color on keyboard focus, with options `inset`, `within`, `color` and `disabled`; 59 component files in the library use their own `focus-visible` rules, so the outline appearance may differ. Workaround: apply `v-focus-ring` on custom interactive elements, and unify the color with `--m3-focus-ring-color`. (source: pkg:src/styles/theme.css:445-453)
 
 <a id="icon-button-width"></a>
 ## Icon button width
@@ -186,17 +186,17 @@ The Material Symbols variable font has weight, fill, grade and optical-size axes
 <a id="state-layer-opacity-drift"></a>
 ## State layer opacity consistency
 
-The `v-state-layer` directive applies the standard M3 opacities (hover 8%, focus 10%, press 10%, drag 16%; the pressed layer was 12% before 1.10.0), while individual library components sometimes use different modifiers (`/4`, `/8`, `/12`, `/20`). Use `v-state-layer` on custom interactive elements. (source: pkg:src/styles/theme.css:423-438)
+The `v-state-layer` directive applies the standard M3 opacities (hover 8%, focus 10%, press 10%, drag 16%; the pressed layer was 12% before 1.10.0), while individual library components sometimes use different modifiers (`/4`, `/8`, `/12`, `/20`). Use `v-state-layer` on custom interactive elements. (source: pkg:src/styles/theme.css:426-441)
 
 <a id="static-color-harmonization"></a>
 ## Static colors are not harmonized to the palette
 
-In M3UI the `success` extension is not generated from a seed (`generateScheme`) nor harmonized with the palette; the `warning` role is absent (see [No warning color role](#warning-color)). Define custom status colors in CSS and verify their contrast in both light and dark mode. (source: pkg:src/styles/theme.css:52-55)
+In M3UI the `success` extension is not generated from a seed (`generateScheme`) nor harmonized with the palette; the `warning` role is absent (see [No warning color role](#warning-color)). Define custom status colors in CSS and verify their contrast in both light and dark mode. (source: pkg:src/styles/theme.css:55-58)
 
 <a id="ssr-first-render-values"></a>
 ## Values that differ between server and first client render
 
-Found while re-reading the composables against 1.10.1; each is a hydration or flash risk in Nuxt, none is fixed by the module:
+Found while re-reading the composables against 1.10.2; each is a hydration or flash risk in Nuxt, none is fixed by the module:
 
 - `useDevice().isMobile` is `false` on the server and until `onMounted`, and ignores `initialState`; a phone gets desktop markup first. Use `useWindowSizeClass()` (fed by the viewport cookie) instead. (source: pkg:src/composables/useDevice.ts:5-19)
 - `useThemeTokens()` returns empty strings on the server but reads `getComputedStyle` in the browser during setup, so anything rendered from it into HTML mismatches on hydration; use it only in client-only output. (source: pkg:src/composables/useThemeTokens.ts:59-64)

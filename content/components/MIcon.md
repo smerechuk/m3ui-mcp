@@ -49,7 +49,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Anatomy and variants
 
-- A single `span.material-symbols-outlined.leading-none` whose text is the symbol name; the font turns it into the glyph (source: pkg:src/components/MIcon.vue:31-38; pkg:src/styles/theme.css:357-372).
+- A single `span.material-symbols-outlined.leading-none` whose text is the symbol name; the font turns it into the glyph (source: pkg:src/components/MIcon.vue:31-38; pkg:src/styles/theme.css:360-375).
 - `size` is in px (default 24) and sets `font-size` inline (source: pkg:src/components/MIcon.vue:20-23; pkg:src/components/MIcon.vue:37).
 - `filled` sets the variation `'FILL' 1` (the Material Symbols fill axis), as M3 draws a selected icon: toggle it for selected state (source: pkg:src/components/MIcon.vue:19; pkg:src/components/MIcon.vue:37; lib@5999b7c:CHANGELOG.md:662).
 - `mirror` (since 1.9.0): in a right-to-left layout (`dir="rtl"` on the page or any ancestor) the glyph is flipped horizontally. When `mirror` is not set, only the names in the library's `MIRRORED_ICONS` set (icons that point along the reading direction: arrows, chevrons, `send`, `undo`...) are mirrored; `:mirror="true"` forces it for one icon, `:mirror="false"` turns it off (source: pkg:src/components/MIcon.vue:7-9; pkg:src/components/MIcon.vue:23-27; pkg:src/components/MIcon.vue:33; lib@5999b7c:CHANGELOG.md:56).
@@ -80,7 +80,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## SSR / Nuxt
 
-- Renders on the server as a span with the ligature name as text. The library ships the CSS rule but not the font file: until `Material Symbols Outlined` loads (or if it is missing), the page shows the raw name (for example `settings`) instead of a glyph. Load the font in `<head>` (link or self-hosted `material-symbols`) as the README says (source: pkg:README.md:35-56; nuxt:README.md:52; pkg:src/styles/theme.css:357-359).
+- Renders on the server as a span with the ligature name as text. The library ships the CSS rule but not the font file: until `Material Symbols Outlined` loads (or if it is missing), the page shows the raw name (for example `settings`) instead of a glyph. Load the font in `<head>` (link or self-hosted `material-symbols`) as the README says (source: pkg:README.md:35-56; nuxt:README.md:52; pkg:src/styles/theme.css:360-362).
 - Auto-imported as `<MIcon>` (source: nuxt:dist/module.mjs).
 
 ## Examples

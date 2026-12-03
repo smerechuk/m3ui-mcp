@@ -21,6 +21,7 @@ sources:
   - "pkg:src/components/MPullToRefresh.vue:2-37"
   - "pkg:src/components/MPageProgress.vue:50-62"
   - "pkg:src/components/MButton.vue:194-206"
+  - "pkg:src/composables/usePageProgress.ts:3-23"
 verified:
   by: "R2"
   at: "2026-12-02"

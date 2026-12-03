@@ -16,6 +16,7 @@ sources:
   - "lib@5999b7c:CHANGELOG.md:812-814"
   - "lib@5999b7c:CHANGELOG.md:823-824"
   - "docs@b784151:src/pages/components/inputs/MRating.vue"
+  - "pkg:src/composables/_useFieldValidation.ts:96"
 verified: { by: "c02-inputs-controls", at: "2026-11-26", method: "test-read" }
 ---
 

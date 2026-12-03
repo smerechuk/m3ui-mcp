@@ -2,7 +2,7 @@
 id: store
 title: "Store"
 uses: [MStepper, MTextField, MMaskField, MSelect, MRadioGroup, MSimpleCarousel, MSupportingPane, MSideSheet, MLightbox, MRating, MResult]
-components: [MAvatar, MBadge, MButton, MCheckbox, MChip, MIcon, MIconButton, MLightbox, MLoadingIndicator, MMaskField, MNumberField, MRadioGroup, MRating, MResult, MSearchField, MSegmentedButton, MSelect, MSideSheet, MSimpleCarousel, MSlider, MStepper, MSupportingPane, MSwitch, MTextField, MTooltip]
+components: [MAvatar, MBadge, MButton, MCheckbox, MChip, MForm, MIcon, MIconButton, MLightbox, MLoadingIndicator, MMaskField, MNumberField, MRadioGroup, MRating, MResult, MSearchField, MSegmentedButton, MSelect, MSideSheet, MSimpleCarousel, MSlider, MStepper, MSupportingPane, MSwitch, MTextField, MTooltip]
 composables: [useToast]
 patterns: [multi-step-checkout, step-validation, filters-pane-or-sheet, supporting-pane, mask-field, gallery-lightbox, result-screen]
 relevance: high
