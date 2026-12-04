@@ -1,25 +1,35 @@
 // Internal list and card tools for screen recipes (public get_recipe in public.ts).
 import { z } from 'zod'
 import type { Part } from '../format.ts'
-import { joinParts, list, notFound, sourcesLine, text } from '../format.ts'
+import { callString, joinParts, list, notFound, sourcesLine, text } from '../format.ts'
+import type { SearchHit } from '../search.ts'
 import { closest } from '../text.ts'
 import type { Context } from '../tool.ts'
 import { defineTool, findById, sectionBody, sectionTitle } from '../tool.ts'
-import type { RecipeRecord } from '../types.ts'
 
 const RECIPE_SECTIONS = ['when', 'components', 'guideline', 'code', 'phone', 'wide', 'pitfalls'] as const
 // Default order (no `sections`): the code and its pitfalls come right after "when", so the first page of a long recipe
 // holds what an agent needs to start (in card order the code sat behind three descriptive sections).
 const RECIPE_DEFAULT_ORDER: readonly string[] = ['when', 'code', 'pitfalls', 'components', 'phone', 'wide', 'guideline']
 
-/** A recipe by id or title; otherwise the best search hit, marked so the answer says it was not an exact match. */
-function findRecipe(ctx: Context, id: string): { recipe: RecipeRecord, searched: boolean } | undefined {
-  const items = ctx.store.recipes()
-  const direct = findById(items, id, (r) => r.id, (r) => [r.title])
-  if (direct) return { recipe: direct, searched: false }
-  const hit = ctx.engine.search(id, { kind: 'recipe', limit: 1 })[0]
-  const recipe = hit ? items.find((r) => r.id === hit.name) : undefined
-  return recipe ? { recipe, searched: true } : undefined
+/**
+ * No recipe with this id: a short list of candidates instead of the whole best hit. Stage 6 showed search scores do
+ * not tell a fitting recipe from an unrelated one ("editor toolbar" scored higher for the FAB recipe than "delete
+ * confirmation" for its own), and a full unrelated recipe (7k characters) misled more than it helped. The agent picks
+ * from the recipes and the components that match the description.
+ */
+function candidates(ctx: Context, query: string) {
+  const recipes = ctx.engine.search(query, { kind: 'recipe', limit: 3 })
+  const components = ctx.engine.search(query, { kind: 'component', limit: 6 })
+  const examples = ctx.engine.search(query, { kind: 'example', limit: 2 })
+  if (!recipes.length && !components.length && !examples.length) return null
+  const line = (h: SearchHit) => `- **${h.kind === 'component' ? h.name : (h.title ?? h.name)}**: ${h.summary || '—'} → ${callString(h.next)}`
+  const lines = [`# No recipe "${query}"`, '', 'No recipe has this id. Candidates for the description: open the one that fits, or build the screen from the components (get_api) when none does.']
+  if (recipes.length) lines.push('', '## Recipes', '', ...recipes.map(line))
+  if (components.length) lines.push('', '## Components', '', ...components.map(line))
+  if (examples.length) lines.push('', '## Example apps', '', ...examples.map(line))
+  lines.push('', 'All recipes: get_recipe() without an id.')
+  return lines.join('\n')
 }
 
 export const listRecipes = defineTool({
@@ -50,11 +60,11 @@ export const getRecipe = defineTool({
     sections: z.array(z.enum(RECIPE_SECTIONS)).optional(),
   },
   handler(args, ctx) {
-    const found = findRecipe(ctx, args.id)
-    if (!found) return notFound(args.id, closest(args.id, ctx.store.recipes().map((x) => x.id), 3), 'get_recipe without an id lists them.')
-    const r = found.recipe
-    // "login" has no recipe of its own: say that the page shown is the closest one, not the one asked for
-    const searchNote = found.searched ? `No recipe with id "${args.id}"; the closest match is shown. Other recipes: get_recipe().` : null
+    const r = findById(ctx.store.recipes(), args.id, (x) => x.id, (x) => [x.title])
+    if (!r) {
+      const md = candidates(ctx, args.id)
+      return md ? text(md) : notFound(args.id, closest(args.id, ctx.store.recipes().map((x) => x.id), 3), 'get_recipe without an id lists them.')
+    }
     const requested = args.sections?.length ? new Set(args.sections) : null
     const keys = requested ? RECIPE_SECTIONS.filter(k => requested.has(k)) : [...RECIPE_DEFAULT_ORDER]
     const parts: Part[] = []
@@ -65,7 +75,6 @@ export const getRecipe = defineTool({
     }
     const head = [
       `# ${r.title}`,
-      ...(searchNote ? [`> ${searchNote}`] : []),
       `id: \`${r.id}\` · devices: ${r.devices.join(', ')} · components: ${list(r.components)}${r.composables?.length ? ` · composables: ${r.composables.join(', ')}` : ''}${r.guidelines?.length ? ` · guidelines: ${r.guidelines.join(', ')}` : ''}`,
     ].join('\n')
     return text([head, joinParts(parts), sourcesLine(r.sources)].filter(Boolean).join('\n\n'))

@@ -23,7 +23,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Summary
 
-A row of tab buttons that switches between sibling views, with an indicator that slides under the active tab on two independent springs. It only renders the row: the content of each tab is yours (source: pkg:src/components/MTabs.vue:253-321).
+A row of tab buttons that switches between sibling views, with an indicator that slides under the active tab on two independent springs. It only renders the row: there is no panel component or panel slot, so show the content of each tab yourself with `v-if` or `v-show` on the v-model value (source: pkg:src/components/MTabs.vue:253-321).
 
 ## Usage
 

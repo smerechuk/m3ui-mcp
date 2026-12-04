@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { DYNAMIC_SLOTS } from '../../src/tools/check-template.ts'
+import { DYNAMIC_SLOTS } from '../../src/dynamic-slots.ts'
 import { ROOT } from './helpers.ts'
 
 const componentsDir = path.join(ROOT, 'node_modules/@m3ui-vue/m3ui-vue/src/components')
@@ -20,7 +20,7 @@ describe.skipIf(!fs.existsSync(componentsDir))('check_template: dynamic slots', 
     }
     // MFlow builds node-<type> and edge-<type> from slots[...]; the others are listed explicitly.
     const missing = found.filter((name) => !(name in DYNAMIC_SLOTS))
-    expect(missing, `add these components to DYNAMIC_SLOTS in src/tools/check-template.ts: ${missing.join(', ')}`).toEqual([])
+    expect(missing, `add these components to DYNAMIC_SLOTS in src/dynamic-slots.ts: ${missing.join(', ')}`).toEqual([])
   })
 
   it('does not keep entries for components that no longer exist', () => {

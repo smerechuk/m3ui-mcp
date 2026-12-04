@@ -72,6 +72,8 @@ export interface ComponentRecord {
     exposed: ApiExposed[]
     types: ApiTypeRef[]
     models: string[]
+    /** Where undeclared attributes and native listeners (`@click`) land: `<button>`, a component name; null when unknown or dropped. */
+    attrsTarget?: string | null
   }
   sections: Sections | null
   examples: CodeExample[] | null

@@ -6,6 +6,7 @@ import { closest, kebab, looseKey } from '../text.ts'
 import type { Context } from '../tool.ts'
 import { MAIN_ENTRY, defineTool } from '../tool.ts'
 import type { ComponentRecord } from '../types.ts'
+import { DYNAMIC_SLOTS } from '../dynamic-slots.ts'
 
 type Severity = 'error' | 'warning' | 'info'
 
@@ -30,25 +31,9 @@ const NATIVE_EVENTS = new Set([
   'dragstart', 'dragend', 'dragover', 'drop', 'animationend', 'transitionend'
 ])
 
-/** Patterns exposed in the package source; api.json cannot encode names that depend on columns, steps, or node types. */
-// Each entry cites the code that names the slot at run time: check-coverage pins those lines (refs.lock.json), so a
-// library update that renames or drops such a slot shows up as "ref-drift" instead of a silent false negative.
-export const DYNAMIC_SLOTS: Record<string, RegExp[]> = {
-  MDataTable: [/^cell-.+$/], // source: pkg:src/components/MDataTable.vue:559
-  MTable: [/^cell-.+$/], // source: pkg:src/components/MTable.vue:433
-  MTreeTable: [/^cell-.+$/], // source: pkg:src/components/MTreeTable.vue:158,163
-  MVirtualTable: [/^cell-.+$/], // source: pkg:src/components/MVirtualTable.vue:149
-  MGantt: [/^cell-.+$/], // source: pkg:src/components/MGantt.vue:1429
-  MFormRenderer: [/^field-.+$/], // source: pkg:src/components/MFormRenderer.vue:296
-  MTimeline: [/^item-\d+$/], // source: pkg:src/components/MTimeline.vue:95
-  MStepper: [/^step-\d+$/], // source: pkg:src/components/MStepper.vue:166-167
-  MFlow: [/^edge-.+$/, /^node-.+$/], // source: pkg:src/components/MFlow.vue:41-42
-  // MTree forwards every slot to its recursive nodes (_MTreeNode renders `label` and `trailing`); api.json lists none.
-  MTree: [/^(label|trailing)$/], // source: pkg:src/components/_MTreeNode.vue:134; pkg:src/components/_MTreeNode.vue:146
-}
 
 function hasSlot(c: ComponentRecord, name: string): boolean {
-  return c.api.slots.some(s => s.name === name) || (DYNAMIC_SLOTS[c.name] ?? []).some(re => re.test(name))
+  return c.api.slots.some(s => s.name === name) || (DYNAMIC_SLOTS[c.name] ?? []).some(s => s.re.test(name))
 }
 
 function modelNames(c: ComponentRecord): Map<string, string> {
@@ -147,6 +132,8 @@ function checkProps(run: Run, el: ElNode, c: ComponentRecord, tag: string) {
       const upd = /^update:(.+)$/.exec(name)
       if (upd && models.has(compareKey(upd[1]!))) continue
       if (NATIVE_EVENTS.has(name)) {
+        // Lands on a known root element (MButton: <button>): plain Vue, nothing to report
+        if (c.api.attrsTarget) continue
         push(run, p, 'info', 'native-event', `${tag} does not declare "${name}"; it works only as a native DOM listener falling through to the root element.`, null, tag)
         continue
       }

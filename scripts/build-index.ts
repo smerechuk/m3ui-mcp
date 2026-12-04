@@ -16,6 +16,7 @@ import crypto from 'node:crypto'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import YAML from 'yaml'
 import ts from 'typescript'
+import { parse as parseSfc } from '@vue/compiler-sfc'
 import { CATEGORIES } from '../src/categories.ts'
 
 export const TOOL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -61,6 +62,58 @@ function tidyExposedType(type: string): string {
     if (/^\s*[\w$]+\?: /.test(out.slice(j + 1, i))) out = out.slice(0, i) + out.slice(i + marker.length)
   }
   return out.replace(/=> void \| undefined$/, '=> void')
+}
+
+/**
+ * Where attributes and native listeners not declared by a component land (Vue attribute fallthrough): `<button>` for a
+ * native root, `MTextField` for a component root, the element with `v-bind="$attrs"` when `inheritAttrs: false`, or
+ * null when they are dropped (several roots and no `$attrs`). get_api shows it under Events, so `@click` on MButton is
+ * not a mystery; check_template warns only when a native listener would be dropped.
+ */
+export function attrsTarget(sfc: string): string | null {
+  const { descriptor } = parseSfc(sfc)
+  const ast = descriptor.template?.ast
+  if (!ast) return null
+  const script = `${descriptor.script?.content ?? ''}\n${descriptor.scriptSetup?.content ?? ''}`
+  const elements = (nodes: readonly any[]) => nodes.filter((n) => n.type === 1)
+  const directive = (n: any, name: string) => n.props?.find((p: any) => p.type === 7 && p.name === name)
+  const bindsAttrs = (n: any) => n.props?.some((p: any) => p.type === 7 && p.name === 'bind' && !p.arg && /\$attrs/.test(p.exp?.content ?? ''))
+  const find = (nodes: readonly any[]): any => {
+    for (const n of elements(nodes)) {
+      if (bindsAttrs(n)) return n
+      const inner = find(n.children ?? [])
+      if (inner) return inner
+    }
+    return null
+  }
+  const label = (n: any): string | null => {
+    if (['Transition', 'KeepAlive', 'Teleport', 'transition', 'keep-alive', 'teleport'].includes(n.tag)) {
+      const kids = elements(n.children ?? []).filter((k) => !directive(k, 'else') && !directive(k, 'else-if'))
+      return kids.length === 1 ? label(kids[0]) : null
+    }
+    if (n.tag === 'slot' || n.tag === 'template') return null
+    if (n.tag === 'component') {
+      // <component :is="tag"> with `const tag = computed(() => props.to ? 'RouterLink' : 'button')`: the native tag named there
+      const is = n.props?.find((p: any) => p.type === 7 && p.name === 'bind' && p.arg?.content === 'is')?.exp?.content
+      const decl = is && new RegExp(`\\b${is.replace(/[^\w$]/g, '')}\\s*=([^\\n]*)`).exec(script)?.[1]
+      const tag = decl && /'([a-z][a-z0-9]*)'/.exec(decl)?.[1]
+      return tag ? `<${tag}>` : null
+    }
+    return /^[a-z]/.test(n.tag) && !n.tag.includes('-') ? `<${n.tag}>` : n.tag
+  }
+  if (/inheritAttrs\s*:\s*false/.test(script)) {
+    const target = find(ast.children)
+    return target ? label(target) : null
+  }
+  const roots = elements(ast.children).filter((n) => !directive(n, 'else') && !directive(n, 'else-if'))
+  if (roots.length === 1) return label(roots[0])
+  const target = find(ast.children)
+  return target ? label(target) : null
+}
+
+function sfcTarget(pkgDir: string, component: string): string | null {
+  const file = path.join(pkgDir, 'src', 'components', `${component}.vue`)
+  return fs.existsSync(file) ? attrsTarget(fs.readFileSync(file, 'utf8')) : null
 }
 
 /**
@@ -951,7 +1004,8 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
           ...c.types.map((t: any) => ({ name: t.name, source: t.source })),
           ...extraTypes(c, new Set([...apiTypeNames, ...c.types.map((t: any) => t.name)]), internal),
         ],
-        models: c.props.filter((p: any) => p.model).map((p: any) => p.name)
+        models: c.props.filter((p: any) => p.model).map((p: any) => p.name),
+        attrsTarget: sfcTarget(paths.pkg, c.name),
       },
       sections: card ? { ...card.sectionValues } : Object.fromEntries(SECTION_SPECS['component']!.headings.map(([, k]: [string, string]) => [k, null])),
       examples: card ? examplesOut(card.examples) : [],

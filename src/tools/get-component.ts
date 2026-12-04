@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { Part } from '../format.ts'
 import { code, joinParts, notFound, sourcesLine, table, withData } from '../format.ts'
+import { DYNAMIC_SLOTS } from '../dynamic-slots.ts'
 import { aliasUnion } from '../template.ts'
 import { defineTool, findComponent, findValue, sectionBody, sectionTitle, suggestComponents } from '../tool.ts'
 import type { ComponentRecord } from '../types.ts'
@@ -71,21 +72,24 @@ export function propsData(c: ComponentRecord, lookup?: (name: string) => string 
 export function apiParts(c: ComponentRecord, lookup?: (name: string) => string | undefined): Part[] {
   const parts: Part[] = []
   if (c.api.props.length) parts.push({ key: 'props', markdown: propsTable(c, lookup) })
-  if (c.api.events.length) {
-    parts.push({
-      key: 'events',
-      markdown: `### Events\n\n${table(
-        ['Event', 'Payload', 'Description'],
-        c.api.events.map((e) => [code(e.name), code(e.args), e.description]),
-      )}`,
-    })
+  // Native DOM listeners (@click on MButton) are not component events: say where they land so they are no mystery
+  const target = c.api.attrsTarget
+  const where = target?.startsWith('<') ? `root \`${target}\` element` : `root component \`${target}\``
+  const native = target ? `Native DOM events not listed here (\`@click\`, \`@keydown\`, …) fall through to the ${where} and work as usual.` : null
+  if (c.api.events.length || native) {
+    const rows = c.api.events.length
+      ? table(['Event', 'Payload', 'Description'], c.api.events.map((e) => [code(e.name), code(e.args), e.description]))
+      : 'No component events.'
+    parts.push({ key: 'events', markdown: `### Events\n\n${rows}${native ? `\n\n${native}` : ''}` })
   }
-  if (c.api.slots.length) {
+  // Slots named at run time (`#cell-status` on MDataTable) are missing from api.json: list them with the declared ones
+  const slots = [...c.api.slots, ...(DYNAMIC_SLOTS[c.name] ?? []).filter((d) => !c.api.slots.some((s) => s.name === d.name))]
+  if (slots.length) {
     parts.push({
       key: 'slots',
       markdown: `### Slots\n\n${table(
         ['Slot', 'Bindings', 'Description'],
-        c.api.slots.map((s) => [code(s.name), code(s.bindings), s.description]),
+        slots.map((s) => [code(s.name), code(s.bindings), s.description]),
       )}`,
     })
   }
@@ -225,7 +229,7 @@ export default defineTool({
       ssr: c.ssr ?? null,
       nuxt: c.nuxt ?? null,
       peerDependencies: c.peerDependencies ?? [],
-      api: { props: propsData(c, lookup), models: c.api.models ?? [], events: c.api.events, slots: c.api.slots, exposed: c.api.exposed ?? [] },
+      api: { props: propsData(c, lookup), models: c.api.models ?? [], events: c.api.events, slots: [...c.api.slots, ...(DYNAMIC_SLOTS[c.name] ?? []).filter((d) => !c.api.slots.some((s) => s.name === d.name)).map(({ name, bindings, description }) => ({ name, bindings, description }))], exposed: c.api.exposed ?? [], attrsTarget: c.api.attrsTarget ?? null },
       sections: parts.map((p) => p.key),
     })
   },

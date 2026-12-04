@@ -25,7 +25,7 @@ Makes any `<textarea>` as tall as its text, between `minRows` and `maxRows`, scr
 ## Usage
 
 - For a multi-line `MTextField` do not call it yourself: set `multiline`, `autoGrow`, `rows` (the minimum) and `maxRows`; the field calls this composable (source: pkg:src/components/MTextField.vue:82-86; pkg:src/__tests__/useAutoGrow.test.ts:85-102).
-- Use the composable for a raw `<textarea>` of your own: a chat composer, a comment box, a notes field styled with your classes (source: pkg:src/composables/useAutoGrow.ts:15-19).
+- Use the composable for a raw `<textarea>` of your own styled with your classes. For a library-styled field (label, outline, hint, error) use `MTextField` with `multiline` and `autoGrow` instead: it grows the same way (source: pkg:src/composables/useAutoGrow.ts:15-19).
 - `target` is a ref, a getter or an element; `null` or `undefined` detaches it (the textarea goes back to its own height) (source: pkg:src/composables/useAutoGrow.ts:21; pkg:src/composables/useAutoGrow.ts:47-56).
 
 ## Returns

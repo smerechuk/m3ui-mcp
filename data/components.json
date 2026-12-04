@@ -133,7 +133,8 @@
       "source": "export type Placement =\n  | 'top-left' | 'top-center' | 'top-right'\n  | 'center-left' | 'center' | 'center-right'\n  | 'bottom-left' | 'bottom-center' | 'bottom-right'"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MAbsolute` wraps content in a `<div>` with inline `position: absolute` styles, supporting preset 9-point `placement` shortcuts, per-axis offsets (`offsetX`, `offsetY`), manual edge coordinates (`top`, `right`, `bottom`, `left`), full-bleed `inset`, and `zIndex` (source: pkg:src/components/MAbsolute.vue:15-89).",
@@ -417,7 +418,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MAddressField` is an address search field for forms — no map required. It looks places up through a `MapSearchProvider` (OpenStreetMap's Nominatim by default, or any custom function) and shows results under the field to pick one. The picked place (`{ label, lngLat, bbox, type }`) is the `v-model`; editing the text afterwards clears it. Enter searches in default mode; `instant` mode searches while typing (debounced, for providers that allow it — Nominatim's public server does not). Arrow keys move through results, Enter picks, Escape closes. Available from the `/map` entry point (source: pkg:dist/api.json).",
@@ -574,7 +576,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "An inline banner for contextual status messages in four tones (info, success, warning, error), with an optional title, close button and action row. It is part of the page flow, not an overlay (source: pkg:src/components/MAlert.vue:58-85).",
@@ -738,7 +741,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<span>"
    },
    "sections": {
     "summary": "`MAnimatedNumber` renders a number, time or duration whose digits roll vertically on a spring when the value changes, like an odometer (source: pkg:src/components/MAnimatedNumber.vue:2-7). Each digit animates in its own column (rolling forward when increasing and backward when decreasing), while newly appearing or disappearing digits animate their column width (source: pkg:src/components/MAnimatedNumber.vue:205-228; pkg:src/components/MAnimatedNumber.vue:312-320). Not an M3 spec component (source: pkg:src/components/MAnimatedNumber.vue:7).",
@@ -927,7 +931,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A plain slot-based bar with a leading, a default and a trailing area, in a 64px or 48px row. It is not an M3 component: it\nhas no scroll behaviour, no title typography and no navigation button of its own (source: pkg:src/components/MAppBar.vue:2-9).",
@@ -1197,7 +1202,8 @@
     "models": [
      "modelValue",
      "expanded"
-    ]
+    ],
+    "attrsTarget": "<header>"
    },
    "sections": {
     "summary": "A top app bar whose title is a search bar: a navigation icon, a centred search pill and actions in one 64px row, with the\nsearch opening full screen by default. It is Compose's `AppBarWithSearch`, and with `transparent` its `TopSearchBar`\n(source: pkg:src/components/MAppBarWithSearch.vue:2-5; lib@63e26b0:CHANGELOG.md:647).",
@@ -1375,7 +1381,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A plain flex shell for a whole screen: an optional drawer beside a column made of an optional header, a scrolling content area, an optional footer and a slot for floating elements. It carries no logic and no breakpoints (source: pkg:src/components/MAppLayout.vue:2-10; pkg:src/components/MAppLayout.vue:26-52).",
@@ -1511,7 +1518,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MAspectRatio` locks a container's width-to-height proportions by setting CSS `aspect-ratio` via `ratio` (default `'16/9'`) on a `<div class=\"relative overflow-hidden\">` wrapper (source: pkg:src/components/MAspectRatio.vue:2-26).",
@@ -1870,7 +1878,8 @@
      "muted",
      "shuffle",
      "repeat"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MAudioPlayer` is an audio player (not an M3 spec component) in two variants: `mini` (a port of Media3's Compose Material3 `MiniController` card with artwork, title/artist, previous/play/next, and a thin bottom progress line) and `standard` (a full bar with `MSeekBar`, shuffle, repeat, playback speed menu, and volume slider). It plays `src`/`sources` in a hidden `<audio>` element, runs an internal clock with `duration`, or attaches to an external `MediaPlayer` from `useMediaPlayer()` (source: pkg:src/components/MAudioPlayer.vue:1-20; pkg:src/components/MAudioPlayer.vue:204-308).",
@@ -2096,7 +2105,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MAudioRecorder` records voice notes with the microphone: a record button, a live animated waveform and timer while recording (pause, resume, stop, discard), then playback over its own waveform (play / pause). The recording comes out as `{ blob, url, duration, mimeType, peaks }` via the `record` event and `v-model`. Records in WebM/Opus (Chrome/Firefox) or MP4/AAC (Safari). The microphone is on only while recording. Needs a secure page (https or localhost) (source: pkg:dist/api.json).",
@@ -2385,7 +2395,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "Like `MSelect`, but the field is a text input: type to filter the options, move with the arrow keys and press Enter to\nchoose one. The value is one option value; free text is never accepted as a value.",
@@ -2683,7 +2694,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A multi-month booking calendar for stays and rentals (`[checkIn, checkOut]` as `YYYY-MM-DD | null`), displaying per-night prices under each day, blocking booked nights while allowing morning check-out on the day a booked night starts, enforcing `minNights`/`maxNights`, and highlighting cheapest deals (source: pkg:src/components/MAvailabilityCalendar.vue:1-15; pkg:src/components/MAvailabilityCalendar.vue:106-234).",
@@ -2848,7 +2860,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MAvatar` is a circle with up to two initials extracted from a name. It has no image source: it never shows a photo, only initials or a fallback text (source: pkg:src/components/MAvatar.vue:2-5; pkg:src/components/MAvatar.vue:28-35). It is a library component without an M3 counterpart.",
@@ -3040,7 +3053,8 @@
       "source": "export interface AvatarGroupItem {\n  /** The person's name: the tooltip, the initials without a photo, and the alt text */\n  name: string\n  /** Photo URL; without it, initials */\n  src?: string\n  /** Presence dot: online (green), away, busy (red) or offline */\n  status?: 'online' | 'away' | 'busy' | 'offline'\n  /** Container color of the initials (defaults to one picked from the name) */\n  color?: 'primary' | 'secondary' | 'tertiary'\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MAvatarGroup` shows a stack of overlapping avatars for the people on something (a document's editors, a chat's members, who is here now), with an optional presence dot on each and a \"+N\" for the rest. Hovering or focusing the stack spreads it out, and each avatar names its person in a tooltip. (source: pkg:src/components/MAvatarGroup.vue:2-10; lib@63e26b0:CHANGELOG.md:35)",
@@ -3224,7 +3238,8 @@
       "source": "export type BadgeOverlap = 'inside' | 'outside' | 'edge'"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<span>"
    },
    "sections": {
     "summary": "`MBadge` wraps an element (the default slot) and overlays a small count or dot on one of its corners. It is the M3 badge: a 6 px dot or a 16 px pill with a number, in `error` colour by default (source: pkg:src/components/MBadge.vue:2-6; pkg:src/components/MBadge.vue:77-92; https://m3.material.io/components/badges).",
@@ -3478,7 +3493,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A draggable title bar for frameless Electron windows (`frame: false`). It only draws the bar and emits `minimize`, `maximize` and `close`; your app must forward them to the real OS window over IPC (source: pkg:src/components/MBar.vue:2-14).",
@@ -3673,7 +3689,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MBarcode` renders a 1D barcode (`CODE128`, `EAN13`, `EAN8`, `UPC`, `CODE39`, `ITF14`, `MSI`, `pharmacode`, `codabar`) as an inline `<svg>` using `jsbarcode`, exported from the dedicated `@m3ui-vue/m3ui-vue/barcode` entry point (source: pkg:src/barcode.ts:1; pkg:src/components/MBarcode.vue:3-45).",
@@ -3927,7 +3944,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MBeforeAfter` stacks two images (or arbitrary `#before` / `#after` slot content) and clips the \"before\" layer at a draggable split percentage (`0`–`100`), supporting horizontal or vertical orientation, optional mouse-hover tracking, and keyboard slider controls (source: pkg:src/components/MBeforeAfter.vue:2-15; lib@63e26b0:CHANGELOG.md:244).",
@@ -4131,7 +4149,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MBodyMap` renders interactive front and back human body silhouettes in SVG where clicking or pressing keys cycles anatomical regions through configurable severity `levels` (1 by default, or multi-level scales such as mild → moderate → severe), with patient-oriented left/right sides and localized region names (source: pkg:src/components/MBodyMap.vue:17-29; lib@63e26b0:CHANGELOG.md:247).",
@@ -4311,7 +4330,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "M3's bottom app bar, ported from Compose's `BottomAppBar`: a few key actions at the bottom of a small screen with an optional\nFAB at the end, in a standard 80px bar or Expressive's shorter flexible 64px bar (source: pkg:src/components/MBottomAppBar.vue:2-11).",
@@ -4533,7 +4553,8 @@
     "models": [
      "modelValue",
      "expanded"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A modal sheet that slides up from the bottom over a scrim, with a drag handle, an optional title row, a scrolling body and an optional actions strip. It can open partially expanded and be dragged to full height (source: pkg:src/components/MBottomSheet.vue:2-14).",
@@ -4746,7 +4767,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A screen layout with M3's standard (non-modal) bottom sheet, a port of Compose's `BottomSheetScaffold`: a top bar, the main content, and a sheet that sits over the bottom of the content without a scrim, peeking out when partially expanded while the content stays usable (source: pkg:src/components/MBottomSheetScaffold.vue:2-14; lib@63e26b0:CHANGELOG.md:644).",
@@ -4926,7 +4948,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": null
    },
    "sections": {
     "summary": "`MBox` is a polymorphic surface building block (`tag`, default `div`) that maps M3 `surface` color pairs, `padding` steps (`none` to `xl`), `rounded` tokens (`none` to `full`), `elevation` shadows (`0` to `5`), and optional `border` onto utility classes (source: pkg:src/components/MBox.vue:2-80).",
@@ -5056,7 +5079,8 @@
       "source": "export interface BreadcrumbItem {\n  label: string\n  icon?: string\n  to?: string\n  disabled?: boolean\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<nav>"
    },
    "sections": {
     "summary": "A horizontal trail of the current page's ancestors, each a button except the last item (the current page), which is plain text. It does not navigate by itself: it emits `select` and you route (source: pkg:src/components/MBreadcrumbs.vue:26-58).",
@@ -5288,7 +5312,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<button>"
    },
    "sections": {
     "summary": "`MButton` is the standard M3 text button: five variants (filled, tonal, outlined, text, elevated), five Expressive size tiers (xs to xl), a pill or squared shape, an optional leading or trailing icon, a loading state and optional router-link rendering (source: pkg:src/components/MButton.vue:15-71).",
@@ -5557,7 +5582,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MButtonGroup` is M3 Expressive's button group: related toggleable buttons that share selection state, either separated (`standard`) or joined into one pill (`connected`), with single or multiple selection of values of any type, and shapes that morph as buttons are selected and pressed (source: pkg:src/components/MButtonGroup.vue:22-48; lib@63e26b0:CHANGELOG.md:707).",
@@ -5789,7 +5815,8 @@
       "source": "export interface CalendarEvent {\n  id: string | number\n  title: string\n  date: string\n  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success'\n  icon?: string\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MCalendar` renders a fixed 6-week (42-cell) monthly calendar grid with month navigation, a \"Today\" button, localized weekday/month headers via `Intl.DateTimeFormat`, and up to two clickable color-coded `CalendarEvent` pills per day (source: pkg:src/components/MCalendar.vue:13-60; pkg:src/components/MCalendar.vue:76-106; pkg:src/components/MCalendar.vue:178-196). Not an M3 spec component.",
@@ -6090,7 +6117,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MCalendarHeatmap` renders daily activity counts as a scrollable grid of week columns and 7 weekday rows, tinting each day across discrete `levels` relative to `max` or the busiest day in the range (source: pkg:src/components/MCalendarHeatmap.vue:21-25; pkg:src/components/MCalendarHeatmap.vue:120-154). Month and weekday labels come from `Intl.DateTimeFormat`, hovering or focusing a cell displays a tooltip, and clicking or pressing Enter/Space selects a day via `v-model` and `select` (source: pkg:src/components/MCalendarHeatmap.vue:157-248). Not an M3 spec component.",
@@ -6319,7 +6347,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MCameraCapture` takes a photo with the device's camera: a live preview, a shutter button, front/back camera switch, and Retake / Use photo once taken. The photo comes out as a `Blob` and a data URL via the `capture` event and `v-model` (the data URL). The camera starts on a button press or with `autostart`, stops when the photo is used, and when unmounted. Handles denied/unavailable camera with a retry button. Needs https or localhost (source: pkg:dist/api.json).",
@@ -6523,7 +6552,8 @@
       "source": "/** One period of an `MCandlestickChart`. */\nexport interface Candle {\n  /** Start of the period (Date, ISO string or epoch ms) */\n  time: Date | string | number\n  open: number\n  high: number\n  low: number\n  close: number\n  volume?: number\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MCandlestickChart` draws an interactive OHLC candlestick chart in plain SVG with no external chart library, including optional volume bars, simple moving averages, a last-price line, a live-updating OHLC legend, pan/zoom gestures, and a keyboard-navigable crosshair (source: pkg:src/components/MCandlestickChart.vue:16-24; lib@63e26b0:CHANGELOG.md:241).",
@@ -6748,7 +6778,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MCard` is a rounded surface that groups related content: three M3 variants (`elevated`, `filled`, `outlined`), an optional header image or media slot, a title and subtitle block, free content, and a right-aligned action row. With `clickable` the whole card becomes a keyboard-reachable button (source: pkg:src/components/MCard.vue:1-10; pkg:src/components/MCard.vue:132-171).",
@@ -7019,7 +7050,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MCarousel` is the Material 3 carousel implementing the four M3 layouts (`multi-browse`, `uncontained`, `hero`, `full-screen`) using Compose Material 3's keyline strategy: items share a uniform focal box size and are visually masked and translated via `clip-path` and `transform` as you scroll (source: pkg:src/components/MCarousel.vue:13-42; lib@63e26b0:CHANGELOG.md:743).",
@@ -7176,7 +7208,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MCenter` centers its default slot both horizontally and vertically inside a `<div>` using `flex items-center justify-center` (or `inline-flex` when `inline` is `true`) (source: pkg:src/components/MCenter.vue:2-27).",
@@ -7403,7 +7436,8 @@
       "source": "/** A signature line of an `MCertificate`. */\nexport interface CertificateSignature {\n  name: string\n  /** e.g. \"Course director\" */\n  role?: string\n  /** Image of the signature (a URL or a data URL, e.g. from MSignaturePad), drawn over the line */\n  image?: string\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MCertificate` renders a printable certificate or diploma that maintains an A4 aspect ratio (`landscape` or `portrait`) at any container width, scaling typography and spacing proportionally via CSS container query units (`cqw`) (source: pkg:src/components/MCertificate.vue:14-18; pkg:src/components/MCertificate.vue:93; pkg:src/components/MCertificate.vue:156-160). It offers three visual variants (`classic`, `modern`, `minimal`), date formatting, signature lines with optional images, a rosette seal, verification code, and an exposed `print()` method that prints only the certificate on an A4 page (source: pkg:src/components/MCertificate.vue:32-85). Not an M3 spec component.",
@@ -7587,7 +7621,8 @@
       "source": "type ChartType = 'line' | 'bar' | 'pie' | 'doughnut' | 'radar'"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MChart` is a Chart.js wrapper exported from `@m3ui-vue/m3ui-vue/chart` that supports `line`, `bar`, `pie`, `doughnut`, and `radar` charts while automatically syncing dataset colors, axes, gridlines, legend, tooltips, and typography with the active M3 theme (source: pkg:src/chart.ts:1; pkg:src/components/MChart.vue:3-61).",
@@ -7598,7 +7633,7 @@
     "a11y": "- Chart.js renders onto a `<canvas>` element without built-in screen-reader text or keyboard data-point navigation; pair charts with a descriptive heading, summary KPIs (`MStatCard`), or a tabular alternative (`MDataTable`) for screen-reader users (inferred from source: pkg:src/components/MChart.vue:215-221).\n- Pass `aria-label` or `role` on `<MChart>` to label the outer container, or configure `options.plugins.title` for a visible chart title (inferred from source: pkg:src/components/MChart.vue:119; pkg:src/components/MChart.vue:215).",
     "ssr": "- Safe for SSR: `useThemeTokens` returns empty strings and font resolution falls back to `'Roboto', system-ui, sans-serif` when `document` is `undefined`; Chart.js is only imported during mount, so the server renders only the sized outer `<div>` (source: pkg:src/components/MChart.vue:54-56; pkg:src/components/MChart.vue:99-106; pkg:src/components/MChart.vue:215-221; pkg:src/composables/useThemeTokens.ts:64; pkg:src/__tests__/ssr.test.ts:86).\n- Nuxt: auto-imported as `<MChart>` from `@m3ui-vue/m3ui-vue/chart`, **only if** `chart.js` is resolvable in Nuxt's `nuxt.options.modulesDir`; otherwise `@m3ui-vue/nuxt` skips registering it (source: nuxt:dist/module.mjs:8; nuxt:dist/module.mjs:50-60).",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { MChart } from '@m3ui-vue/m3ui-vue/chart'\n\nconst data = {\n  labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],\n  datasets: [{ label: 'Orders', data: [42, 58, 51, 64, 79] }],\n}\n</script>\n\n<template>\n  <MChart type=\"bar\" :data=\"data\" />\n</template>\n```\n\n### Typical: multi-series line chart with M3 role colors\n\n```vue\n<script setup lang=\"ts\">\nimport { MChart } from '@m3ui-vue/m3ui-vue/chart'\n\nconst data = {\n  labels: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6'],\n  datasets: [\n    { label: 'Picked', data: [410, 480, 455, 530, 590, 620], tension: 0.35 },\n    { label: 'Packed', data: [395, 470, 440, 515, 575, 610], tension: 0.35 },\n    { label: 'Returns', data: [18, 22, 15, 19, 14, 12], tension: 0.35 },\n  ],\n}\n</script>\n\n<template>\n  <MChart\n    type=\"line\"\n    :data=\"data\"\n    :colors=\"['primary', 'tertiary', 'error']\"\n    height=\"320px\"\n  />\n</template>\n```\n\n### Advanced: doughnut breakdown with Chart.js options\n\n```vue\n<script setup lang=\"ts\">\nimport { MChart } from '@m3ui-vue/m3ui-vue/chart'\n\nconst data = {\n  labels: ['Courier', 'Locker', 'Pickup', 'Pallet'],\n  datasets: [{ data: [54, 28, 11, 7], borderWidth: 3 }],\n}\n\nconst options = {\n  cutout: '65%',\n  plugins: {\n    legend: { position: 'bottom' as const },\n    title: { display: true, text: 'Shipments by channel (%)' },\n  },\n}\n</script>\n\n<template>\n  <MChart\n    type=\"doughnut\"\n    :data=\"data\"\n    :colors=\"['primary', 'secondary', 'tertiary', 'outline']\"\n    :options=\"options\"\n    height=\"280px\"\n  />\n</template>\n```\n\n### Scenario: daily picking throughput in manager panel\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst props = defineProps<{\n  days: string[]\n  picked: number[]\n  target: number[]\n}>()\n\nconst data = computed(() => ({\n  labels: props.days,\n  datasets: [\n    { label: 'Zebrane pozycje', data: props.picked, borderRadius: 6 },\n    { label: 'Cel dzienny', data: props.target, type: 'line', tension: 0.2 },\n  ],\n}))\n\nconst options = {\n  plugins: { legend: { position: 'top' as const } },\n  scales: { y: { beginAtZero: true } },\n}\n</script>\n\n<template>\n  <MChart\n    type=\"bar\"\n    :data=\"data\"\n    :options=\"options\"\n    :colors=\"['primary', 'tertiary']\"\n    height=\"280px\"\n  />\n</template>\n```",
-    "pitfalls": "- Installing only `@m3ui-vue/m3ui-vue` is not enough: both `chart.js` and `vue-chartjs` must be installed as peer dependencies, or the dynamic `import()` during client mount fails and the container stays blank (source: pkg:src/components/MChart.vue:103-106).\n- In Nuxt, `@m3ui-vue/nuxt` checks only `chart.js` before registering `MChart`, so missing `vue-chartjs` still fails at runtime on mount (inferred from source: nuxt:dist/module.mjs:8; nuxt:dist/module.mjs:50-60; pkg:src/components/MChart.vue:105).\n- Only the 11 Chart.js modules listed in `MChart` are registered (for example, `TimeScale` or `LogarithmicScale` are not registered); using unregistered Chart.js scale types or controllers requires registering them manually via `chart.js` (source: pkg:src/components/MChart.vue:108-120).\n- Only the 17 role names listed in `ROLES` inside `MChart` are resolved to theme tokens; other M3 token names (e.g. `on-primary` or `surface-container-high`) are passed through literally as invalid CSS colors to Canvas 2D (inferred from source: pkg:src/components/MChart.vue:43-50).\n- Switching `type` at runtime between `pie`/`doughnut` and Cartesian charts (`line`/`bar`) keeps any `scales` you manually passed in `options`, because `MChart` only skips generating default `scales` for `pie`/`doughnut` (inferred from source: pkg:src/components/MChart.vue:172-198).\n- **`height` is an inline style on the root, so it beats a `h-*` class**: the wrapper is `<div class=\"rounded-lg border ... p-4\" :style=\"{ height }\">` and has no `inheritAttrs: false`, so `class`/`style` from the parent merge onto it, but an inline `style=\"height: ...\"` prop value always wins over a Tailwind height class; set the `height` prop instead. With `maintainAspectRatio: false` and Tailwind border-box sizing, the 16px padding and 1px border are inside that height (source: pkg:src/components/MChart.vue:23-33; pkg:src/components/MChart.vue:144-145; pkg:src/components/MChart.vue:215).\n- **No placeholder before mount**: on the server and until both `chart.js` and `vue-chartjs` finish importing, the wrapper renders empty (a `v-if` on `ready && chartComponent`), so there is no hydration mismatch and no `<ClientOnly>` is needed, but the box shows blank for a moment (source: pkg:src/components/MChart.vue:216-221).\n- **`height` is an inline style on the root, so it beats a `h-*` class**: the wrapper is `<div class=\"rounded-lg border ... p-4\" :style=\"{ height }\">` and has no `inheritAttrs: false`, so `class`/`style` from the parent merge onto it, but the inline height from the `height` prop (default `300px`) wins over a Tailwind height class; set the `height` prop instead. With `maintainAspectRatio: false` and Tailwind border-box sizing, the 16px padding and 1px border are inside that height (source: pkg:src/components/MChart.vue:23-33; pkg:src/components/MChart.vue:144-145; pkg:src/components/MChart.vue:215).\n- **No placeholder before mount**: on the server and until both `chart.js` and `vue-chartjs` finish importing, the wrapper renders empty (a `v-if` on `ready && chartComponent`), so there is no hydration mismatch and no `<ClientOnly>` is needed, but the box shows blank for a moment (source: pkg:src/components/MChart.vue:216-221).",
+    "pitfalls": "- Installing only `@m3ui-vue/m3ui-vue` is not enough: both `chart.js` and `vue-chartjs` must be installed as peer dependencies, or the dynamic `import()` during client mount fails and the container stays blank (source: pkg:src/components/MChart.vue:103-106).\n- In Nuxt, `@m3ui-vue/nuxt` checks only `chart.js` before registering `MChart`, so missing `vue-chartjs` still fails at runtime on mount (inferred from source: nuxt:dist/module.mjs:8; nuxt:dist/module.mjs:50-60; pkg:src/components/MChart.vue:105).\n- Only the 11 Chart.js modules listed in `MChart` are registered (for example, `TimeScale` or `LogarithmicScale` are not registered); using unregistered Chart.js scale types or controllers requires registering them manually via `chart.js` (source: pkg:src/components/MChart.vue:108-120).\n- Only the 17 role names listed in `ROLES` inside `MChart` are resolved to theme tokens; other M3 token names (e.g. `on-primary` or `surface-container-high`) are passed through literally as invalid CSS colors to Canvas 2D (inferred from source: pkg:src/components/MChart.vue:43-50).\n- Switching `type` at runtime between `pie`/`doughnut` and Cartesian charts (`line`/`bar`) keeps any `scales` you manually passed in `options`, because `MChart` only skips generating default `scales` for `pie`/`doughnut` (inferred from source: pkg:src/components/MChart.vue:172-198).\n- **`height` is an inline style on the root, so it beats a `h-*` class**: the wrapper is `<div class=\"rounded-lg border ... p-4\" :style=\"{ height }\">` and has no `inheritAttrs: false`, so `class`/`style` from the parent merge onto it, but the inline height from the `height` prop (default `300px`) wins over a Tailwind height class; set the `height` prop instead. With `maintainAspectRatio: false` and Tailwind border-box sizing, the 16px padding and 1px border are inside that height (source: pkg:src/components/MChart.vue:23-33; pkg:src/components/MChart.vue:144-145; pkg:src/components/MChart.vue:215).\n- **No placeholder before mount**: on the server and until both `chart.js` and `vue-chartjs` finish importing, the wrapper renders empty (a `v-if` on `ready && chartComponent`), so there is no hydration mismatch and no `<ClientOnly>` is needed, but the box shows blank for a moment (source: pkg:src/components/MChart.vue:216-221).",
     "demo": "- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MChart.vue and https://m3ui.dev/components/advanced/mchart\n- Used by example apps: `dashboard` (https://m3ui.dev/examples)."
    },
    "examples": [
@@ -7813,7 +7848,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MChatBubble` renders a received (`side=\"left\"`) or sent (`side=\"right\"`) chat message bubble with optional sender name and `MAvatar` (left side), timestamp, delivery/read checkmarks (right side), color theme (`primary`, `secondary`, `tertiary`), corner tail, custom `#default` slot, and live `typing` (`text` or `audio`) indicators (source: pkg:src/components/MChatBubble.vue:2-40; pkg:src/components/MChatBubble.vue:108-162).",
@@ -8085,7 +8121,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<label>"
    },
    "sections": {
     "summary": "A boolean checkbox with a checked, an indeterminate and a disabled state, four color roles and a label (prop or slot),\nbuilt on a native `<input type=\"checkbox\">` hidden inside a wrapping `<label>`.",
@@ -8334,7 +8371,8 @@
     "types": [],
     "models": [
      "selected"
-    ]
+    ],
+    "attrsTarget": "<span>"
    },
    "sections": {
     "summary": "`MChip` is a compact 32 px element with two modes. Without `type` it is a generic tone-coloured label (a status, a tag) that is a `span`, or a `button` with `clickable`. With `type` (`assist`, `filter`, `input`, `suggestion`) it is one of M3's four chips: always interactive, styled by the spec (source: pkg:src/components/MChip.vue:2-12; pkg:src/components/MChip.vue:193-267).",
@@ -8562,7 +8600,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A ring-shaped progress indicator: a smooth `circle` arc or the Expressive `wavy` ring that bumps like a wave and relaxes to a circle near 0% and 100%; determinate with a percentage label, indeterminate as a spinning arc, with optional centred content and a text label (source: pkg:src/components/MCircleProgressBar.vue:2-7; pkg:src/components/MCircleProgressBar.vue:10-34).",
@@ -8871,7 +8910,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MCodeEditor` is a syntax-highlighted code editor built on CodeMirror 6, featuring a header bar with the active language label, an `#actions` slot, a built-in copy button, optional line numbers, word wrapping, and M3-themed light or One Dark highlighting (source: pkg:src/components/MCodeEditor.vue:1-61; pkg:src/components/MCodeEditor.vue:275-308).",
@@ -9049,7 +9089,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MCollapse` shows and hides its content with a smooth height animation (grid-rows 0fr → 1fr, M3's emphasized easing curve). While closed the content is `inert`: no Tab stop, invisible to screen readers. `MExpansionPanel` uses it internally; reach for it in your own \"show more\" or accordion patterns (source: pkg:dist/api.json).",
@@ -9307,7 +9348,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "An outlined 56px field with a color swatch preview that opens a teleported dropdown color picker featuring a 2D saturation/brightness area, hue and optional alpha sliders, browser `EyeDropper`, HEX/RGB/HSL inputs, shared recent colors in browser storage, and morphing preset swatches, updating `v-model` live while picking (source: pkg:src/components/MColorPicker.vue:1-8; pkg:src/components/MColorPicker.vue:135-204; pkg:src/components/_MColorPanel.vue:241-402).",
@@ -9543,7 +9585,8 @@
     "models": [
      "modelValue",
      "show"
-    ]
+    ],
+    "attrsTarget": "MDialog"
    },
    "sections": {
     "summary": "A modal color picker built on `MDialog` (max width 328px, with `MDialog.closable` set to false), holding the user's changes in a local draft next to an original-color preview until confirmed with Confirm, while Cancel, Escape, or scrim click discards the draft (source: pkg:src/components/MColorPickerModal.vue:1-10; pkg:src/components/MColorPickerModal.vue:50-88; pkg:src/__tests__/MColorPicker.test.ts:111-141).",
@@ -9792,7 +9835,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MCommandPalette` is a teleported modal overlay (`v-model`) for executing grouped `CommandItem` actions using substring filtering, arrow-key/Enter navigation, Escape dismissal, and a global `Cmd/Ctrl+<hotkey>` toggle (`k` by default) (source: pkg:src/components/MCommandPalette.vue:18-55; pkg:src/components/MCommandPalette.vue:61-147). Not an M3 spec component.",
@@ -10039,7 +10083,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<section>"
    },
    "sections": {
     "summary": "`MCommentThread` renders a comment section: comments with nested replies along a thread line, a box for a new comment, Reply, emoji reactions (`MReactions`) and, on your own comments, Edit and Delete. It does not change your data: it emits what the user did and you update `comments`. It is not an M3 spec component. (source: pkg:src/components/MCommentThread.vue:2-14; lib@63e26b0:CHANGELOG.md:33)",
@@ -10243,7 +10288,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "MDialog"
    },
    "sections": {
     "summary": "A ready \"are you sure?\" dialog on top of `MDialog`: title, one message string, a text Cancel button and a filled Confirm button, with a `danger` colour and a `loading` state (source: pkg:src/components/MConfirmDialog.vue:45-62).",
@@ -10411,7 +10457,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MContainer` constrains page or section content width with `w-full`, a `maxWidth` breakpoint class (default `lg`), optional horizontal centering (`centered`, default `true`), and responsive horizontal padding (`padding`, default `true`) (source: pkg:src/components/MContainer.vue:2-45).",
@@ -10603,7 +10650,8 @@
     "types": [],
     "models": [
      "open"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MContainerTransform` implements Material's container transform motion pattern: a trigger element (card, list row, image, or FAB) morphs its bounds, corner radius, and surface into an expanded view and shrinks back on close (source: pkg:src/components/MContainerTransform.vue:3-8). It supports inline single-trigger usage via `#default` and `#expanded` slots or multi-trigger grids via a `useContainerTransform()` `controller` (source: pkg:src/components/MContainerTransform.vue:7-11; pkg:src/composables/useContainerTransform.ts:31-41).",
@@ -10790,7 +10838,8 @@
      }
     ],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A menu that opens at the pointer on right-click inside the element you put in its `trigger` slot. It uses the same `MMenuItem`, `MMenuDivider`, variants and submenu modes as `MMenu`; only the anchor differs (source: pkg:src/components/MContextMenu.vue:2-9; pkg:src/components/MContextMenu.vue:306-310).",
@@ -11006,7 +11055,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "MIconButton"
    },
    "sections": {
     "summary": "`MCopyButton` is an `MIconButton` that copies the `value` prop to the clipboard on click and shows a check mark (and a \"Copied\" accessible name) for `resetDelay` milliseconds, emitting `copied` on success and `error` when the browser refuses (source: pkg:src/components/MCopyButton.vue:1-8; pkg:src/components/MCopyButton.vue:47-65).",
@@ -11236,7 +11286,8 @@
       "source": "/** What the default slot receives: the time left, split into the units shown */\nexport interface CountdownParts {\n  days: number\n  hours: number\n  minutes: number\n  seconds: number\n  /** Milliseconds left (0 once finished) */\n  total: number\n  finished: boolean\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MCountdown` counts down to a target `Date`, timestamp or date string using `MAnimatedNumber` rolling digits, rendered either in `boxes` or `inline` (source: pkg:src/components/MCountdown.vue:18-26; pkg:src/components/MCountdown.vue:168-190). Unit labels are localized via `Intl.NumberFormat`, omitted units fold into the next larger shown unit, and all units share a single second-aligned timer (source: pkg:src/components/MCountdown.vue:78-146). Not an M3 spec component (inferred from source: pkg:src/components/MCountdown.vue:18-20).",
@@ -11499,7 +11550,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "MAutocomplete"
    },
    "sections": {
     "summary": "`MCountrySelect` is a searchable country picker: every ISO 3166-1 country, named in the app's language using the browser's `Intl.DisplayNames`, with its flag emoji. The `v-model` is the ISO alpha-2 code (`'PL'`, `'DE'`, `'US'`). Built on `MAutocomplete`, sharing its look and keyboard behaviour. The same country list as `MPhoneInput` (source: pkg:dist/api.json).",
@@ -11781,7 +11833,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "Card payment fields: number, expiry, security code and optionally the cardholder's name, with a live card preview that\nflips while the security code is typed. It groups the number as the card network prints it, detects the network from\nthe first digits and checks every field. It only collects and validates what is typed: it never tokenizes or sends\nanything (source: pkg:src/components/MCreditCardInput.vue:14-22). It behaves as one field in an `MForm`.",
@@ -12051,7 +12104,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MCronField` is a cron expression editor for scheduling forms: common schedule presets as filter chips (every N minutes,\nhourly, daily, weekly, monthly) with their controls, plus a text field for anything else. A sentence describes what the\nexpression means (\"At 09:00, Monday to Friday\") and the next scheduled runs are listed. Only valid expressions reach\n`v-model` (source: pkg:src/components/MCronField.vue:2-10).\n\nThe parsing helpers are exported on their own: `parseCron`, `isValidCron`, `describeCron(expression, locale)` and\n`nextCronRuns(expression, count, from)` (source: pkg:src/composables/cron.ts:62-123; pkg:src/composables/cron.ts:144-179).",
@@ -12253,7 +12307,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MDashboardGrid` is a drag-to-rearrange widget grid. Drag a widget to move it (others make room, everything floats up to fill gaps); drag its corner handle to resize it — all animated with springs. Touch: a long press picks up a widget so the page keeps scrolling normally. Keyboard: Space to pick up/drop, arrows to move, Shift+arrows to resize, Escape to cancel; accessible to screen readers. The layout (`{ id, x, y, w, h }` in grid cells) is the `v-model`. Below `breakpoint` (the grid's own width), widgets stack in a single column. Layout helpers `moveItem`, `compactLayout`, `normalizeLayout`, `layoutRows`, and `clampItem` are exported for programmatic manipulation.",
@@ -12644,7 +12699,8 @@
     "models": [
      "modelValue",
      "page"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "The feature-rich table: everything `MTable` does (sort, search, paging, checkbox selection, `serverSide` mode) plus resizable and hideable columns, striped and dense rows, a sticky header, expandable detail rows, a reserved minimum height, a record counter and a CSV export button (source: pkg:src/components/MDataTable.vue:2-5; pkg:src/components/MDataTable.vue:46-125).",
@@ -12958,7 +13014,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "An outlined 56px field that opens a teleported dropdown calendar to pick a single `YYYY-MM-DD` date, with `min`/`max` clamping, a month/year grid switcher and locale-aware formatting (source: pkg:src/components/MDatePicker.vue:19-110; pkg:src/components/MDatePicker.vue:171-280).",
@@ -13227,7 +13284,8 @@
     "models": [
      "modelValue",
      "show"
-    ]
+    ],
+    "attrsTarget": "MDialog"
    },
    "sections": {
     "summary": "A centered modal date picker built on `MDialog` (`bare`), combining a calendar month/year grid with a locale-ordered keyboard text-input mode and explicit Cancel/OK confirmation (source: pkg:src/components/MDatePickerModal.vue:1-8; pkg:src/components/MDatePickerModal.vue:168-272).",
@@ -13587,7 +13645,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "An outlined 56px field that opens a teleported dropdown calendar for picking a `DateRange` (`{ start, end }` as `YYYY-MM-DD | null`), with hover range preview, `min`/`max` bounds, and a month/year grid (source: pkg:src/components/MDateRangePicker.vue:19-63; pkg:src/components/MDateRangePicker.vue:111-146).",
@@ -13847,7 +13906,8 @@
     "models": [
      "modelValue",
      "show"
-    ]
+    ],
+    "attrsTarget": "MDialog"
    },
    "sections": {
     "summary": "A centered modal date range picker built on `MDialog` (`bare`), holding draft `start` and `end` dates inside clickable header cards until both endpoints are selected and confirmed with OK (source: pkg:src/components/MDateRangePickerModal.vue:1-8; pkg:src/components/MDateRangePickerModal.vue:149-247).",
@@ -14120,7 +14180,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "The generic M3 modal: a Teleported scrim plus a centred card (or a full-screen sheet) with title, body, optional icon and an actions row. It handles Escape, page scroll lock and enter/leave animation, and owns no focus handling (source: pkg:src/components/MDialog.vue:3-13; pkg:src/components/MDialog.vue:141-259).",
@@ -14371,7 +14432,8 @@
     "types": [],
     "models": [
      "mode"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MDiffViewer` shows what changed between two texts: side by side or unified, with changed words highlighted inside changed lines, line numbers, added/removed counts, and long unchanged stretches folded behind \"Show N unchanged lines\". No dependencies — uses its own Myers line and word diff algorithm. Below `breakpoint` (its own width) the split view switches to unified (source: pkg:dist/api.json).\n\nCovered helpers: `diffLines(a, b)`, `diffWords(a, b)`, `diffStats(a, b)` — importable standalone for server-side use.",
@@ -14504,7 +14566,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MDivider` is a 1 px separator line in `outline-variant`: horizontal (optionally with a centred label or an inset) or vertical (source: pkg:src/components/MDivider.vue:2-4; pkg:src/components/MDivider.vue:15-31).",
@@ -14686,7 +14749,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MDragDropList` renders a vertical reorderable list driven by `v-model` (`DragDropItem[]`) and a `#default` row slot (source: pkg:src/components/MDragDropList.vue:3-13). Built on Pointer Events rather than HTML5 drag-and-drop, it supports mouse, touch (long-press on whole rows or immediate drag from `handle`), and keyboard reordering while springing sibling rows smoothly out of the way (source: pkg:src/components/MDragDropList.vue:64-79; pkg:src/components/MDragDropList.vue:176-202).",
@@ -14839,7 +14903,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<span>"
    },
    "sections": {
     "summary": "M3's drag handle: the capsule users drag to resize or move something, such as the divider between two panes. It is a port of Compose's `VerticalDragHandle`. It only draws the handle and its pressed or dragged look; the dragging is done by the parent (`MSplitter` uses it) (source: pkg:src/components/MDragHandle.vue:2-6; lib@63e26b0:CHANGELOG.md:697).",
@@ -15299,7 +15364,8 @@
      "pages",
      "selection",
      "viewport"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MDrawCanvas` is an interactive vector drawing surface supporting pressure-sensitive pens, stroke-splitting and whole-item erasers, geometric shapes, inline multi-line text, lasso selection with move/scale transforms, layered visibility/locking, pan and pinch zoom, and SVG/PNG export (source: pkg:src/components/MDrawCanvas.vue:1-16; pkg:src/components/MDrawCanvas.vue:620-682).",
@@ -15429,7 +15495,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MDrawLayers` is a floating layers panel for `MDrawCanvas` (placed in its default slot) that lets users select the active drawing layer, toggle visibility and locking, double-click to rename, reorder stacking order, and add or delete layers (source: pkg:src/components/MDrawLayers.vue:1-114).",
@@ -15597,7 +15664,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MDrawToolbar` is a floating M3 pill toolbar for `MDrawCanvas` (placed in its default slot) with grouped tool buttons and dropdowns (select, pan, pens, erasers, shapes with fill toggle, text), color swatches, an optional `MColorPickerModal` button, stroke sizes, undo/redo, and contextual delete (source: pkg:src/components/MDrawToolbar.vue:1-171).",
@@ -15744,7 +15812,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<span>"
    },
    "sections": {
     "summary": "`MEmoji` displays a single emoji character inside a square inline-flex `<span>` sized in pixels (`size`, default `24`), optionally exposing `role=\"img\"` and `aria-label` when `label` is provided (source: pkg:src/components/MEmoji.vue:2-24).",
@@ -15912,7 +15981,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<button>"
    },
    "sections": {
     "summary": "`MEmojiButton` is a circular `<button type=\"button\">` that renders an emoji, optionally randomizes it on `mouseenter` (Discord-style) from all emojis or a single `category`, and emits `click` with the currently displayed emoji (source: pkg:src/components/MEmojiButton.vue:2-7; pkg:src/components/MEmojiButton.vue:33-70).",
@@ -16115,7 +16185,8 @@
      }
     ],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MEmojiSelector` is an Android/Gboard-style Unicode Emoji 15.0 picker with a sticky category bar, localStorage-backed recently used emojis, lazy-loaded CLDR localized + English search, Fitzpatrick skin-tone variants, hovered/focused preview footer, and roving keyboard navigation (source: pkg:src/components/MEmojiSelector.vue:2-17; lib@63e26b0:CHANGELOG.md:740).",
@@ -16291,7 +16362,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MEmptyState` is a centered placeholder for empty lists, search results, or panels, displaying a circular Material Symbol `icon` (`\"inbox\"` by default), a required `title`, an optional `description`, an `#actions` slot, and a `compact` size option (source: pkg:src/components/MEmptyState.vue:2-49).",
@@ -16526,7 +16598,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A single collapsible section: a header button (icon, title, subtitle, chevron) and a body that opens with a height animation. It works with `v-model` or on its own state when `modelValue` is omitted (source: pkg:src/components/MExpansionPanel.vue:2-9; pkg:src/components/MExpansionPanel.vue:33-43).",
@@ -16725,7 +16798,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "MButton"
    },
    "sections": {
     "summary": "`MExportButton` is an `MButton` that serializes the `data` array (objects) to CSV or JSON on click and triggers a real browser file download, with no extra dependencies; it emits `exported` or `error` (source: pkg:src/components/MExportButton.vue:1-8; pkg:src/components/MExportButton.vue:68-81).",
@@ -16991,7 +17065,8 @@
       "source": "export interface SpeedDialItem {\n  icon: string\n  label?: string\n  to?: string | Record<string, any>\n  onClick?: () => void\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MFab` is the Floating Action Button for a screen's one primary action: a plain icon FAB, an extended FAB with a label (which can collapse to an icon), a speed dial of small items (`items`), or a custom anchored panel in the `content` slot (source: pkg:src/components/MFab.vue:1-9; pkg:src/components/MFab.vue:24-85).",
@@ -17288,7 +17363,8 @@
       "source": "export interface FabMenuItem {\n  icon: string\n  label: string\n  to?: string | Record<string, any>\n  onClick?: () => void\n  disabled?: boolean\n  /** Overrides the menu's own `color` for just this row. */\n  color?: 'primary' | 'secondary' | 'tertiary' | 'surface'\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "MFab"
    },
    "sections": {
     "summary": "`MFabMenu` is the M3 Expressive FAB menu: a FAB that opens a list of labelled icon pills, revealed one by one from the item nearest the FAB. It is a thin wrapper over `MFab`'s `content` slot, so opening, closing, the 45-degree icon turn, outside click and scroll-away are inherited from `MFab` (source: pkg:src/components/MFabMenu.vue:1-8; pkg:src/components/MFabMenu.vue:100-141; lib@63e26b0:CHANGELOG.md:1017).",
@@ -17651,7 +17727,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MFileUpload` provides a click-and-drop file selection zone with image thumbnails, formatted file sizes, per-file upload progress bars, and status indicators (`pending`, `uploading`, `done`, `error`) (source: pkg:src/components/MFileUpload.vue:24-30; pkg:src/components/MFileUpload.vue:284-318). It handles client-side file selection and preview lifecycle only; your code drives actual HTTP uploads and updates each `UploadFile`'s `status` and `progress` (source: pkg:src/components/MFileUpload.vue:155-179).",
@@ -17821,7 +17898,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MFilterBuilder` is a visual filter editor: rows of field · operator · value conditions, combined with AND/OR, with optional nested groups (up to `maxDepth` levels). Each field's `type` (`text`, `number`, `date`, `select`, `boolean`) determines its operators and its value input. The filter is a plain JSON tree (`FilterGroup`) that is the `v-model`; `filterRows(rows, filter, fields)` applies it to any array of objects, or forward it to a server. Rules still being filled in match everything. The layout responds to the grid's own width (rows wrap when narrow). Exported helpers: `createFilter`, `createRule`, `createGroup`, `operatorsFor`, `countRules`, `isComplete`, `matchesFilter`, `filterRows` and the `FILTER_OPERATORS` table (source: pkg:src/index.ts:353-354). `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` are `MFormRenderer` helpers for form schemas, not filter helpers (source: pkg:src/index.ts:144).",
@@ -18016,7 +18094,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MFixed` pins its default slot to the browser viewport using `position: fixed` and shares the same `placement`, `offset`, `offsetX`, `offsetY`, edge, `inset`, and `zIndex` props as `MAbsolute`, defaulting `zIndex` to `50` (source: pkg:src/components/MFixed.vue:2-35).",
@@ -18185,7 +18264,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MFlex` is a prop-driven wrapper around a single `<div>` with Tailwind CSS flexbox utilities for `direction`, cross-axis `align`, main-axis `justify`, `gap`, `wrap` and `inline` (source: pkg:src/components/MFlex.vue:1-74).",
@@ -18857,7 +18937,8 @@
      "tool",
      "picked",
      "zoom"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MFloorPlan` renders a responsive floor plan scaled from logical plan units (`width` × `height`) to the container width, supporting both interactive layout editing (tables, rectangular and polygon zones, multi-segment walls, architectural decor with doors/windows, rotation, resize, snapping, undo/redo, SVG/PNG export) and live operational/service mode (status colors, badges, seat clicks, table merges, and party transfer) (source: pkg:src/components/MFloorPlan.vue:100-115; pkg:src/components/MFloorPlan.vue:1866-2223).",
@@ -19074,7 +19155,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MFloorPlanInspector` is a contextual property editor for `MFloorPlan` that edits whichever item is currently selected or picked: a single table (label, seats, shape, width/height, rotation, split merge), multiple tables (merge), a zone (label, color swatch, rectangular dimensions, corner removal), a wall (thickness, corner removal), or a decor item (label, size, rotation, door flip), with per-kind extension slots and an `#empty` slot (source: pkg:src/components/MFloorPlanInspector.vue:1-184).",
@@ -19264,7 +19346,8 @@
       "source": "/** A table offered by the toolbar's Add a table menu */\nexport type FloorTablePreset = Partial<FloorTable> & { name?: string }"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MFloorPlanToolbar` is an editing toolbar for `MFloorPlan` (auto-injected inside the overlay slot or bound via `:plan`) providing tool switching (`select`, `wall`, `area`, `polygon`), in-progress wall/polygon finish & cancel buttons, Add Table and Add Decor menus, duplicate, delete, undo/redo, and `#default` / `#end` extension slots (source: pkg:src/components/MFloorPlanToolbar.vue:1-129).",
@@ -20026,7 +20109,8 @@
      "viewport",
      "selection",
      "locked"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MFlow` is an interactive node-and-edge canvas built with M3 surfaces, spring animations, and a Vue Flow / React Flow-style model API (source: pkg:src/components/MFlow.vue:14-38). It renders draggable nodes (cards, circles, groups, or custom slots), curved or orthogonal edges with markers and labels, pan/zoom gestures, alignment guides, undo/redo history, and optional automatic tree or layered layouts (source: pkg:src/components/MFlow.vue:93-221).",
@@ -20259,7 +20343,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MFlowControls` is a floating M3 toolbar placed inside `MFlow`'s default slot to control zoom, fit-to-view, lock state, optional undo/redo history, and contextual deletion of selected nodes or edges (source: pkg:src/components/MFlowControls.vue:1-75).",
@@ -20419,7 +20504,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MFlowHandle` defines a connection port inside an `MFlow` node (`MFlowNode` or a custom node template) (source: pkg:src/components/MFlowHandle.vue:1-6). It registers its measured DOM position with `MFlow` so edges and connection previews snap accurately to its center and rim (source: pkg:src/components/MFlowHandle.vue:40-45; pkg:src/components/MFlow.vue:554-561).",
@@ -20613,7 +20699,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MFlowMinimap` renders a live SVG overview inside `MFlow`'s default slot, showing visible nodes as scaled rectangles and outlining the active viewport area with click/drag panning and wheel zooming (source: pkg:src/components/MFlowMinimap.vue:1-134).",
@@ -20812,7 +20899,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MFlowNode` is the default M3 card used by `MFlow` for `default`, `input`, and `output` nodes, and is also exported so custom `node-<type>` templates can reuse its card styling, icon container, header slots, and automatic source/target `MFlowHandle` placement (source: pkg:src/components/MFlowNode.vue:1-98; pkg:src/components/_MFlowNodeShell.vue:32-38).",
@@ -20979,7 +21067,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<footer>"
    },
    "sections": {
     "summary": "A page footer built from four optional slots: brand, main content, social links and a bottom bar for copyright or legal links, on a chosen surface colour with responsive horizontal padding (source: pkg:src/components/MFooter.vue:2-9; pkg:src/components/MFooter.vue:29-59).",
@@ -21193,7 +21282,8 @@
      }
     ],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<form>"
    },
    "sections": {
     "summary": "`MForm` is a `<form>` wrapper that connects M3UI fields for validation: each field registers via its `name` prop and checks its `rules` on blur (or `input`/`submit` via `validateOn`). `submit` fires only when all fields pass, with the values by name; `invalid` fires when it doesn't, focusing the first error field. A whole-form `schema` (zod, valibot, arktype — any Standard Schema) validates the whole object. Outside errors (a server's 422) are passed via `errors` and clear as the user edits that field (source: pkg:dist/api.json).\n\nCovered built-in rules (all from `@m3ui-vue/m3ui-vue`): `required()`, `email()`, `url()`, `minLength(n)`, `maxLength(n)`, `min(n)`, `max(n)`, `pattern(re)`, `sameAs(fieldName)`, `isEmpty()`. All except `required` pass on empty values (optional fields stay optional). Last argument of each rule is an optional custom message.\n\nEvery M3UI form field (`MTextField`, `MSelect`, `MCheckbox`, `MSwitch`, `MRadioGroup`, `MDatePicker`, `MSlider`, `MRating`, `MSignaturePad`, `MFileUpload`, `MRichTextEditor`, etc.) participates when it has a `name` prop.",
@@ -21331,7 +21421,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MFormBuilder` is a visual drag-and-drop form designer. Add fields from a palette (after the currently selected one), drag them into order, and edit each field's label, name, required flag, placeholder, help text, choices, width (`full`, `half`, `third`, `two-thirds`), length and pattern rules, and `visibleWhen` conditions. The Preview tab renders the form with `MFormRenderer` and shows what it would submit. The `v-model` is a `FormSchema` (plain JSON), the same type `MFormRenderer` uses: store it in a database, send it to a backend, or render it anywhere. Not an M3 spec component.",
@@ -21551,7 +21642,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "MForm"
    },
    "sections": {
     "summary": "`MFormRenderer` renders a form from a `FormSchema` (plain JSON): text, email, password, phone, long text, number, select, searchable list, radio, checkbox, switch, date, time, slider, rating, and phone-with-country fields, plus headings and dividers. Fields lay out in responsive rows by their `width` (`full`, `half`, `third`, `two-thirds`; they stack on narrow forms). Validation is wired through `MForm` (`required`, `minLength`/`maxLength`, `pattern`, email/url by type, plus custom `rules`). Fields can be shown conditionally with `visibleWhen` (`equals`, `notEquals`, `in`, `filled`); hidden fields are neither validated nor submitted. Build schemas by hand, load them from a backend, or use `MFormBuilder` as a no-code designer. The `v-model` holds the current field values.",
@@ -21675,7 +21767,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A box that fills the whole viewport, or its nearest positioned parent with `fixed=false`: `position: fixed` or `absolute`, `inset: 0` and a `z-index` (source: pkg:src/components/MFullscreen.vue:2-4; pkg:src/components/MFullscreen.vue:20-24).",
@@ -22168,7 +22261,8 @@
      "collapsed",
      "gridWidth",
      "gridCollapsed"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MGantt` renders an interactive Gantt chart pairing a virtualized hierarchical task tree (`columns`, collapsible summaries, inline rename, drag reorder) with a zoomable timeline of task bars, milestones, summary brackets, dependency arrows, baselines, and critical-path highlighting (source: pkg:src/components/MGantt.vue:1-37; pkg:src/components/MGantt.vue:1326-1678).",
@@ -22389,7 +22483,8 @@
       "source": "// src/composables/_ganttTime.ts (internal, not exported)\nexport type TimeUnit = 'hour' | 'day' | 'week' | 'month' | 'quarter' | 'year'"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MGanttControls` is the shared toolbar for `MGantt` and `MResourceTimeline` (placed in their default slot), offering a task-list visibility toggle (`MGantt`), scale segmented button, zoom in/out, fit-all, scroll-to-today, expand/collapse-all, and undo/redo actions (source: pkg:src/components/MGanttControls.vue:1-105).",
@@ -22582,7 +22677,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MGrid` is a responsive CSS Grid container wrapping a single `<div>` with discrete column counts (`1`–`6` or `12`) at the base size and at Tailwind breakpoints `sm`, `md`, `lg` and `xl`, plus `gap` and `alignItems` (source: pkg:src/components/MGrid.vue:1-111).",
@@ -22710,7 +22806,8 @@
       "source": "export interface HotkeyBinding {\n  keys: string\n  label: string\n  handler: () => void\n  group?: string\n  disabled?: boolean\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MHotkeys` registers global `document` `keydown` shortcuts while mounted and can optionally render a grouped shortcut reference list when `showOverlay` is `true` (source: pkg:src/components/MHotkeys.vue:3-5; pkg:src/components/MHotkeys.vue:86-129). It normalizes cross-platform `mod` combos (`Meta` on Apple platforms, `Ctrl` elsewhere) and suppresses single-key shortcuts while typing in form fields (source: pkg:src/components/MHotkeys.vue:28-84).",
@@ -22873,7 +22970,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<span>"
    },
    "sections": {
     "summary": "`MIcon` renders a Material Symbols Outlined glyph by name as a text ligature. Its colour follows the text colour, it is decorative (hidden from assistive technology) by default, and with `label` it becomes a named image (source: pkg:src/components/MIcon.vue:2-10; pkg:src/components/MIcon.vue:30-39).",
@@ -23180,7 +23278,8 @@
     "types": [],
     "models": [
      "checked"
-    ]
+    ],
+    "attrsTarget": "<button>"
    },
    "sections": {
     "summary": "`MIconButton` is a button that shows only a Material Symbol icon, in four variants (standard, filled, tonal, outlined) and the same five Expressive size tiers as `MButton`. Give it `checked` and it becomes M3's icon toggle button with a shape morph and a filled icon (source: pkg:src/components/MIconButton.vue:13-65; lib@63e26b0:CHANGELOG.md:666).",
@@ -23565,7 +23664,8 @@
      "aspect",
      "rotation",
      "flipped"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MImageCropper` displays an image inside a responsive stage with a draggable and resizable crop frame, rule-of-thirds guides, rectangular or circular mask (`shape=\"circle\"`), quarter-turn rotation (`v-model:rotation`), horizontal flip (`v-model:flipped`), aspect ratio presets (`aspects`, `v-model:aspect`), and canvas/blob export via exposed `toCanvas()` and `toBlob()` methods (source: pkg:src/components/MImageCropper.vue:3-20; pkg:src/components/MImageCropper.vue:39-82; pkg:src/components/MImageCropper.vue:437).",
@@ -23761,7 +23861,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MInfiniteScroll` wraps a list and places an `IntersectionObserver` sentinel at the bottom that emits `@load` when scrolled within `threshold` pixels, rendering localized loading and end-of-list states (source: pkg:src/components/MInfiniteScroll.vue:3-11; pkg:src/components/MInfiniteScroll.vue:46-88).",
@@ -24018,7 +24119,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MJsonEditor` wraps `MCodeEditor` in `json` mode, serializing `modelValue` for editing, validating every keystroke with `JSON.parse()`, displaying a valid/invalid status pill and parse error message, and providing Format and Minify buttons in the header bar (source: pkg:src/components/MJsonEditor.vue:1-157).",
@@ -24191,7 +24293,8 @@
       "source": "export interface JsonViewerLabels {\n  elements?: string\n  fields?: string\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MJsonViewer` is a lightweight, read-only recursive tree view for inspecting any JSON-compatible value (objects, arrays, and primitives) with expandable branches, type-based M3 token coloring, and configurable initial expand depth (source: pkg:src/components/MJsonViewer.vue:1-129).",
@@ -24383,7 +24486,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MKanban` is a pointer-driven, spring-animated Kanban board (`v-model` over `KanbanColumn[]`) supporting mouse drag, touch long-press drag, keyboard card reordering across columns, FLIP layout animations, horizontal auto-scroll near board edges, WIP `limit` indicators, and slots for cards, column headers, and column footers (source: pkg:src/components/MKanban.vue:1-56; pkg:src/__tests__/MKanban.test.ts:48-150). Not an M3 spec component.",
@@ -24548,7 +24652,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<span>"
    },
    "sections": {
     "summary": "`MKbd` is a purely presentational component that renders a keyboard shortcut as styled `<kbd>` chips joined by an `aria-hidden` `separator` (default `'+'`), accepting either a `'+'`-delimited string or a `string[]` via the required `keys` prop in three sizes (`sm`, `md`, `lg`) (source: pkg:src/components/MKbd.vue:1-42; pkg:src/__tests__/MKbd.test.ts:5-32).",
@@ -24813,7 +24918,8 @@
     "models": [
      "modelValue",
      "index"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MLightbox` is a full-screen, gesture-driven image viewer (`Teleport` to `body`) supporting explicit `items` or auto-detected `<img>` elements in its default slot, spring-animated container-transform opening from thumbnails, swipe navigation, pinch/wheel/double-tap zoom, and drag-to-dismiss (source: pkg:src/components/MLightbox.vue:2-28; lib@63e26b0:CHANGELOG.md:741).",
@@ -25081,7 +25187,8 @@
      "selected",
      "checked",
      "selectionMode"
-    ]
+    ],
+    "attrsTarget": "<ul>"
    },
    "sections": {
     "summary": "`MList` is the vertical container of a list: it renders a `ul`, shares its look settings (dense, dividers, nav pill, segmented, line count) with the `MListItem` rows inside it, and with `selectable` turns into a single-choice listbox bound with `v-model:selected`, or with `multiSelect` into M3's multi-select list with a selection mode bound with `v-model:checked` (source: pkg:src/components/MList.vue:56-195; pkg:src/components/MList.vue:236-247). The rows, headings and groups are separate components: `MListItem`, `MListSubheader`, `MListGroup`.",
@@ -25329,7 +25436,8 @@
     "models": [
      "showDetail",
      "showExtra"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "M3's list-detail layout: a list of items and the details of the selected one. From 840px both panes sit side by side; below that one pane shows, with the detail sliding over the list and back on `back()` (source: pkg:src/components/MListDetail.vue:2-16; lib@63e26b0:CHANGELOG.md:781).",
@@ -25522,7 +25630,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<li>"
    },
    "sections": {
     "summary": "`MListGroup` groups several `MListItem` rows inside an `MList` under an optional title. In a segmented list each group becomes a rounded run of its own, like the grouped cards of a settings screen; elsewhere it only titles and groups its rows. Assistive technology announces it as a nested list named by its title (source: pkg:src/components/MListGroup.vue:2-10; pkg:src/components/MListGroup.vue:36-55).",
@@ -25902,7 +26011,8 @@
     "models": [
      "trailingValue",
      "expanded"
-    ]
+    ],
+    "attrsTarget": "<li>"
    },
    "sections": {
     "summary": "`MListItem` is one row of an `MList`: a headline with optional overline, supporting text and description, a leading icon, avatar, image or checkbox, and trailing text, icon, switch or checkbox. Depending on its props it is a plain list item, a button, a link, a listbox option or an expandable header (source: pkg:src/components/MListItem.vue:131-142; pkg:src/components/MListItem.vue:365-376). Use it only inside an `MList` or `MListGroup`; without a list it falls back to default settings (source: pkg:src/components/MListItem.vue:99-116).",
@@ -26072,7 +26182,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<li>"
    },
    "sections": {
     "summary": "`MListSubheader` is a small visual heading inside an `MList` that labels the rows following it. It is one `li` with `role=\"presentation\"`, so it is purely visual: it neither names a group nor appears in the accessibility tree as a heading (source: pkg:src/components/MListSubheader.vue:16-24).",
@@ -26240,7 +26351,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<span>"
    },
    "sections": {
     "summary": "The M3 Expressive loading indicator: a filled shape that keeps morphing through seven rounded shapes while it rotates, for waits of unknown length. It comes plain or on a filled circle (`contained`) (source: pkg:src/components/MLoadingIndicator.vue:2-6; pkg:src/components/MLoadingIndicator.vue:71-73).",
@@ -26412,7 +26524,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A spinner with optional text that either covers a block of content (the `#content` slot is layered under it) or the whole viewport (`fullscreen`), on a translucent blurred or opaque surface (source: pkg:src/components/MLoadingOverlay.vue:2-8).",
@@ -26730,7 +26843,8 @@
      "zoom",
      "bearing",
      "pitch"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMap` is a MapLibre GL wrapper exported from `@m3ui-vue/m3ui-vue/map` (not an M3 spec component) that styles MapLibre's controls, popups, attribution, and default markers with M3 tokens and Material Symbols icons, localizes MapLibre UI strings via `M3Locale`, exposes reactive viewport `v-model:*` bindings and local storage view persistence, and provides `MapContext` for child map components and `useMap()` (source: pkg:src/components/MMap.vue:2-20; pkg:src/components/MMap.vue:118-119; pkg:src/map.ts:1-8; lib@63e26b0:CHANGELOG.md:593).",
@@ -26944,7 +27058,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMapBaseLayers` renders a mutually exclusive radio group of circular base-map thumbnails (plus an optional \"No base layer\" button) derived from `MMap`'s `adapter` model via `useMapLayers()`, working inside an `MMap` container (`MMapControl` or `MFab`) or externally via the `map` prop (source: pkg:src/components/MMapBaseLayers.vue:3-7; pkg:src/components/MMapBaseLayers.vue:28-64; pkg:src/composables/useMapLayers.ts:103-110).",
@@ -27228,7 +27343,8 @@
       "source": "// src/components/MMapGeoJson.vue (internal, not exported)\nexport type MapGeoJsonLayer = DistributiveOmit<Exclude<Maplibre.LayerSpecification, Maplibre.BackgroundLayerSpecification>, 'id' | 'source'> & { id?: string }"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": null
    },
    "sections": {
     "summary": "`MMapCluster` groups many GeoJSON point features on an `MMap` into M3 count bubbles using MapLibre's built-in clustering. Bubbles grow with their count (32, 40, 48, 56 px) and split as you zoom in; clicking or pressing Enter on one zooms in until it splits. Unclustered single points are drawn as circles of the same theme color (or with custom `pointLayers`). Bubbles are HTML `<button>` elements rendered through `<Teleport>` into MapLibre `Marker` elements, in the app's type scale, Tab-reachable, no glyph font needed in the map style. The `#cluster` slot replaces the whole bubble; `cluster-click` gives `{ id, count, lngLat, zoomIn, leaves }`. Available from the `/map` entry point (requires `maplibre-gl`) (source: pkg:src/components/MMapCluster.vue:2-12; pkg:src/components/MMapCluster.vue:89-98; pkg:src/components/MMapCluster.vue:272-294).",
@@ -27392,7 +27508,8 @@
     ],
     "models": [
      "expanded"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMapControl` registers a custom MapLibre `IControl` inside one of an `MMap`'s corners (`top-left`, `top-right`, `bottom-left`, `bottom-right`), styled either as a MapLibre-matching M3 control group or as an unstyled container, and optionally expands in place into a `#panel` slot with an M3 spring size transition (source: pkg:src/components/MMapControl.vue:2-13; pkg:src/components/MMapControl.vue:128-174; lib@63e26b0:CHANGELOG.md:567).",
@@ -27641,7 +27758,8 @@
     "models": [
      "modelValue",
      "mode"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMapDraw` lets users draw and edit points, lines, and polygons on an `MMap` as a GeoJSON `FeatureCollection` (the `v-model`). Drawing: click to add vertices (a live preview follows the pointer), then double-click, Enter, or Escape to finish; click the first vertex to close a polygon; Backspace removes the last vertex. Editing: click a shape to select it, drag a vertex to move it, drag a midpoint to add a new vertex, double-click a vertex to delete it, or press Delete to remove the whole shape. While drawing or dragging, `MMapIdentify` suspends its click handling. Features keep their `properties`; those without an `id` get one automatically. Available from the `/map` entry point (requires `maplibre-gl`).",
@@ -27761,7 +27879,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMapFeatureInfo` renders a vertical stack of M3 cards for `MapIdentifyResult[]` items produced by `MMapIdentify` or `identifyFeatures()`, displaying each feature's layer title header and formatted key-value `<dl>` list with a `#value` slot for custom field rendering (source: pkg:src/components/MMapFeatureInfo.vue:3-8; pkg:src/components/MMapFeatureInfo.vue:21-40; pkg:src/composables/mapAdapters.ts:179-208).",
@@ -27959,7 +28078,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMapFilter` renders a wrapping row of M3 filter `MChip` toggles for a single property of one `MMap` layer, combining selected values with the layer's original MapLibre filter via `useMapFilter()`, auto-discovering distinct values from loaded features when `values` is omitted, and working either inside `<MMap>` or externally via `map` (source: pkg:src/components/MMapFilter.vue:3-8; pkg:src/components/MMapFilter.vue:31-82; pkg:src/composables/useMapFilter.ts:14-45).",
@@ -28180,7 +28300,8 @@
       "source": "/** A layer of `MMapGeoJson`: any MapLibre layer without its `source` (and `id`, made up when left out). */\nexport type MapGeoJsonLayer = DistributiveOmit<Exclude<Maplibre.LayerSpecification, Maplibre.BackgroundLayerSpecification>, 'id' | 'source'> & { id?: string }"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": null
    },
    "sections": {
     "summary": "`MMapGeoJson` registers a MapLibre `geojson` source (from an inline object or URL) and its layers inside an `MMap`, generating default theme-colored `fill`, `line`, and `circle` layers that update on palette or light/dark theme changes, or accepting custom `layers` definitions, with reactive `data` updates, click events, layer ordering (`before`), and automatic restoration after style switches (source: pkg:src/components/MMapGeoJson.vue:3-9; pkg:src/components/MMapGeoJson.vue:50-119; pkg:src/__tests__/MMap.test.ts:246-292).",
@@ -28365,7 +28486,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMapHover` displays a non-blocking M3 popup following the pointer over `MMap` layers whose `adapter` model defines `hover.fields`, controlled by `v-model` and optionally adding its own on/off toggle button (`ads_click` icon) inside an `MMapControl` (source: pkg:src/components/MMapHover.vue:3-8; pkg:src/components/MMapHover.vue:37-131; pkg:src/__tests__/MMapLayers.test.ts:274-301).",
@@ -28568,7 +28690,8 @@
      }
     ],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMapIdentify` adds click-to-identify inspection to an `MMap` with an `adapter`: clicking the map queries all identifiable layers at the clicked point via `identifyFeatures()`, drops an optional `MMapMarker`, opens an optional `MMapPopup` displaying `MMapFeatureInfo` (or a custom default slot), changes the pointer cursor over identifiable layers, and pauses automatically while another tool such as `MMapMeasure` owns map clicks (source: pkg:src/components/MMapIdentify.vue:3-10; pkg:src/components/MMapIdentify.vue:45-103; pkg:src/__tests__/MMapLayers.test.ts:253-271).",
@@ -28779,7 +28902,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMapLayers` renders the layer management UI for an `MMap` configured with an `adapter`, including a live title search field, collapsible layer groups with visible/total badges and three-state (`visible`, `partial`, `hidden`) toggles, per-layer visibility and child-layer propagation, opacity sliders, descriptions, legend images, download links, and an `#actions` slot, working either inside `<MMap>` or in an external panel via `map` (source: pkg:src/components/MMapLayers.vue:3-10; pkg:src/components/MMapLayers.vue:20-108; pkg:src/components/_MMapLayerItem.vue:17-76).",
@@ -29023,7 +29147,8 @@
     "types": [],
     "models": [
      "lngLat"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMapMarker` places a MapLibre `Marker` inside an `MMap` at `lngLat` (`[lng, lat]`), rendering either MapLibre's default pin tinted with the M3 `primary` role (or a custom `color`) or custom HTML from the default slot, with optional dragging (`v-model:lngLat`) and an attached `#popup` slot that opens on click (source: pkg:src/components/MMapMarker.vue:3-11; pkg:src/components/MMapMarker.vue:54-75).",
@@ -29226,7 +29351,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMapMeasure` provides interactive geodesic distance and polygon area measuring inside an `MMap`, rendering a corner `MMapControl` (distance, area, clear), live pointer preview, theme-synced GeoJSON drawings, M3 chip labels per segment/total/area with individual delete buttons, editable vertices and midpoints on finished shapes, `v-model` and `change` reporting, and `activeTool` coordination so `MMapIdentify` waits during measurements (source: pkg:src/components/MMapMeasure.vue:3-12; pkg:src/components/MMapMeasure.vue:411-457; pkg:src/__tests__/MMapTools.test.ts:62-183).",
@@ -29476,7 +29602,8 @@
     "types": [],
     "models": [
      "open"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMapPopup` displays a MapLibre `Popup` inside an `MMap` at `lngLat` (`[lng, lat]`) controlled by `v-model:open`, rendering its default slot inside an M3-styled surface (`surface-container-high`, 16px corners, elevation 2) with configurable close button, map-click dismissal, anchor, offset, and `maxWidth` (source: pkg:src/components/MMapPopup.vue:3-9; pkg:src/components/MMapPopup.vue:55-71; pkg:src/components/MMap.vue:565-605).",
@@ -29823,7 +29950,8 @@
       "source": "// src/composables/_mapGeometry.ts (internal, not exported)\nexport type LngLat = [number, number]"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": null
    },
    "sections": {
     "summary": "`MMapRoute` renders a delivery or trip route on an `MMap`: the road geometry (from your routing service, or straight lines between stops), the travelled portion solid and the remaining portion dotted in theme colors, a marker per stop (filled once the vehicle passes), and a vehicle that moves along the road when its position changes. Drive the vehicle with `progress` (0–1 of route length) or `vehicle` (a live `[lng, lat]` GPS position that is snapped to the nearest point). `osrmRouteProvider()` fetches roads via OSRM and can be replaced with any `MapRouteProvider` function. Available from the `/map` entry point (requires `maplibre-gl`).",
@@ -29986,7 +30114,8 @@
       "source": "// src/components/MMap.vue (internal, not exported)\nexport type MapControlPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMapSearch` adds a place-search `MCard` inside a corner `MMapControl` of an `MMap`, querying OpenStreetMap Nominatim (`nominatimProvider()`) or a custom `MapSearchProvider` on Enter (or debounced while typing with `instant`), flying to or fitting the picked result's bounding box, optionally dropping an `MMapMarker`, and emitting `select` (source: pkg:src/components/MMapSearch.vue:3-8; pkg:src/components/MMapSearch.vue:46-154; pkg:src/__tests__/MMapTools.test.ts:198-233).",
@@ -30160,7 +30289,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMarkdown` renders Markdown strings as M3-styled HTML using `markdown-it` with optional `highlight.js` syntax coloring, fenced code block line highlighting (`{1,3-5}`), and an optional hover copy button (`copy`) (source: pkg:src/components/MMarkdown.vue:1-125).",
@@ -30502,7 +30632,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A text field that formats digits as they are typed through a mask: a built-in preset name (`credit-card`, `phone`,\n`date`, `time`, `cpf`, `cnpj`, `zip`) or your own pattern in which `#` stands for a digit. The bound value is the\nformatted text, literals included.",
@@ -30676,7 +30807,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMasonry` arranges direct child elements into columns by placing each next child into the shortest column using absolute positioning, recalculating on container resize (`ResizeObserver`), window resize, prop changes and default-slot updates (source: pkg:src/components/MMasonry.vue:1-98).",
@@ -31010,7 +31142,8 @@
     "models": [
      "modelValue",
      "mentions"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMentionField` is a text field (multi-line by default) that opens a pick list at the caret when you type a trigger\ncharacter (`@`, `#`, or any character configured in `sources`). Items come from a static array or an async\n`search(query, signal)` function (debounced, aborted when replaced). Arrow keys move, Enter or Tab picks, Escape closes.\nThe text is the `v-model`, plain; the picked items still present in it are `v-model:mentions` with their ids. Built on\n`MTextField` (source: pkg:src/components/MMentionField.vue:2-15).",
@@ -31208,7 +31341,8 @@
      }
     ],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A dropdown menu opened by clicking a trigger you provide in the `trigger` slot. The panel is Teleported to `<body>` and holds `MMenuItem`s and `MMenuDivider`s; items can open nested submenus through their children slot (source: pkg:src/components/MMenu.vue:386-393).",
@@ -31371,7 +31505,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<hr>"
    },
    "sections": {
     "summary": "A thin separator between groups of items in an `MMenu` or `MContextMenu`. With `gap` in an expressive menu it instead splits the panel into separate rounded boxes (source: pkg:src/components/MMenuDivider.vue:2-5; pkg:src/components/MMenuDivider.vue:21-23).",
@@ -31609,7 +31744,8 @@
     "types": [],
     "models": [
      "checked"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "One row of an `MMenu` or `MContextMenu`: an optional leading icon, a label, an optional shortcut hint, and a trailing chevron when it holds a submenu. It can also be a radio-like choice (`selected`) or a checkbox-like setting (`checked`) (source: pkg:src/components/MMenuItem.vue:231-293).",
@@ -31881,7 +32017,8 @@
       "source": "/** One part of the meter */\nexport interface MeterItem {\n  label: string\n  value: number\n  /** An M3 color role (`primary`, `tertiary`...) or any CSS color; defaults to the next of a set of roles */\n  color?: string\n  /** Material Symbol shown in the legend instead of the color dot */\n  icon?: string\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMeterGroup` displays multiple named values sharing a single horizontal bar—such as storage usage, bin capacity or order status breakdown—using M3 linear progress track gaps between colored segments (source: pkg:src/components/MMeterGroup.vue:15-19; pkg:src/components/MMeterGroup.vue:129-148). An optional header summarizes used vs. `max`, a legend lists values and optional percentage shares, and hovering or clicking segments and legend entries highlights or emits `select` (source: pkg:src/components/MMeterGroup.vue:122-177). Not an M3 spec component.",
@@ -32103,7 +32240,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MMortgageCalculator` computes and displays a mortgage or installment loan breakdown (`v-model` over `MortgageInput`: `{ price, down, rate, years }`): monthly payment (including optional `extras`), principal vs. interest donut summary, and a collapsible yearly amortization schedule, supporting both `french` (fixed payment) and `german` (fixed principal) repayment systems via `amortize()` (source: pkg:src/components/MMortgageCalculator.vue:1-24; pkg:src/components/MMortgageCalculator.vue:70-109; pkg:src/composables/mortgage.ts:38-70). Not an M3 spec component.",
@@ -32443,7 +32581,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A multi-value autocomplete: chips for the chosen values and a text input inside the same field, a checkbox list that\nfilters as you type, Enter to toggle the highlighted option and Backspace to remove the last chip.",
@@ -32818,7 +32957,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A select that holds several values: the chosen options show as removable chips in the field (with a \"+N\" overflow), and\nthe list is a panel of checkbox rows with an optional search box, docked below the field or as a modal dialog.",
@@ -33002,7 +33142,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<nav>"
    },
    "sections": {
     "summary": "The classic M3 bottom navigation bar for phones: an 80px bar with up to a handful of destinations, each an icon in a pill\nover a label, with count or dot badges, controlled by `v-model` (source: pkg:src/components/MNavigationBar.vue:2-5).",
@@ -33288,7 +33429,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<nav>"
    },
    "sections": {
     "summary": "A drawer of grouped, nestable navigation items with badges. As a modal it slides over the page behind a scrim and can be swiped away; with `modal` false it is an inline sidebar in the layout that can collapse to an icon-only strip (source: pkg:src/components/MNavigationDrawer.vue:2-6).",
@@ -33506,7 +33648,8 @@
     "models": [
      "modelValue",
      "expanded"
-    ]
+    ],
+    "attrsTarget": "<nav>"
    },
    "sections": {
     "summary": "Compact vertical navigation for tablets and desktops: an 80px rail of icon-over-label items with a pill indicator, an\noptional wide state with the label beside the icon, and a modal (flyout) variant that opens the wide rail over the app\nwith a scrim, optionally sliding in from off-screen and swipeable (source: pkg:src/components/MNavigationRail.vue:2-10).",
@@ -33722,7 +33865,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "One navigation for every screen size, after Material 3's `NavigationSuiteScaffold`. You give it destinations and content; it renders a short bottom bar on a phone, the same bar with icons beside labels on a phone in landscape, and a navigation rail on a tablet or wider (source: pkg:src/components/MNavigationSuite.vue:62-69; lib@63e26b0:CHANGELOG.md:780).",
@@ -33972,7 +34116,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MNotificationCenter` is an inbox of notifications grouped by day (Today, Yesterday, then dates), newest first, with relative times in the app's language, unread items marked, an All / Unread filter, and Mark all as read. A click opens an item and marks it read; a sideways swipe, its dismiss button, or Delete dismisses it. The list is the `v-model`; reading and dismissing mutate it. Place it in a menu, a side sheet, or a full page — the component does not float on its own.",
@@ -34272,7 +34417,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A numeric text field (filled or outlined) with minus and plus buttons, `min` and `max` clamping and ArrowUp / ArrowDown\nstepping. The bound value is a number, or `null` when the field is empty.",
@@ -34504,7 +34650,8 @@
     "models": [
      "modelValue",
      "tool"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MOdontogram` is an interactive SVG dental chart (`v-model` over `OdontogramValue`) supporting 32 `permanent` or 20 `primary` teeth in `fdi` or `universal` numbering, five clickable anatomical surfaces per tooth (`mesial`, `distal`, `buccal`, `lingual`, `occlusal`), built-in and custom whole-tooth conditions (`crown`, \"rootCanal\", `implant`, `missing`, `extraction`, or custom outlines), an eraser mode, and full keyboard charting (source: pkg:src/components/MOdontogram.vue:1-40; pkg:src/__tests__/MOdontogram.test.ts:20-93). Not an M3 spec component.",
@@ -34734,7 +34881,8 @@
       "source": "/** A price level of an `MOrderBook`: `[price, size]`. */\nexport type OrderBookLevel = [price: number, size: number]"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MOrderBook` displays a live exchange order book of `bids` and `asks` with cumulative depth bars, running totals, configurable price-bucket grouping (`step`), last-price direction indicator, spread calculation, change-flash animations, and clickable price levels (source: pkg:src/components/MOrderBook.vue:8-15; lib@63e26b0:CHANGELOG.md:242).",
@@ -34983,7 +35131,8 @@
     ],
     "models": [
      "done"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MOrderTicket` renders an interactive fulfillment/kitchen ticket card showing a prominent order `number`, destination `title`, an aging elapsed timer (`warnAfter` / `lateAfter` header color transitions), itemized lines with quantities, modifiers (`+` / `−`) and notes, and optional `#actions` (source: pkg:src/components/MOrderTicket.vue:38-48; pkg:src/components/MOrderTicket.vue:136-204). Tapping any line toggles it in `v-model:done` and emits `complete` when the last pending line is checked; all mounted `MOrderTicket` instances share a single module-level 1-second clock (source: pkg:src/components/MOrderTicket.vue:17-33; pkg:src/components/MOrderTicket.vue:124-129). Not an M3 spec component.",
@@ -35168,7 +35317,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MOverlay` is a low-level full-screen overlay that teleports to `<body>`, renders an optional M3 scrim (`bg-scrim/32`), fades in and out via `<Transition appear>`, and exposes opt-in Escape stack handling (`closeOnEscape`) and counted page scroll locking (`lockScroll`) (source: pkg:src/components/MOverlay.vue:2-76).",
@@ -35324,7 +35474,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A thin bar fixed to the top or bottom edge of the viewport that shows page-level loading: it trickles forward when work starts and completes and fades out when it ends. It wires itself to vue-router navigation by default or is driven by hand through `usePageProgress()` (source: pkg:src/components/MPageProgress.vue:2-5).",
@@ -35478,7 +35629,8 @@
     "types": [],
     "models": [
      "page"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A compact pager: a range label (\"11–20 of 25\"), a page label (\"Page 2 of 3\") and previous/next icon buttons. It does not slice your data: you pass `page`, `perPage` and `total` and apply the page yourself (source: pkg:src/components/MPagination.vue:35-53).",
@@ -35630,7 +35782,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A five-segment bar and a label that rate a password from length and character variety (0 to 4) and emit the score, so you can\ngate a submit button on it. It displays and scores; it does not hold the password or validate it.",
@@ -35855,7 +36008,8 @@
     "types": [],
     "models": [
      "fields"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MPdfSigner` is a PDF signing and filling component built on `MPdfViewer` and `MSignaturePad`. Fields (signature, initials, name, date, text, checkbox) are placed on pages as fractions of the page size; in `mode=\"sign\"` the signer fills them in order (Next field, a count of what's missing, Finish). A signature drawn or typed is adopted once and reused for every signature field; date fields fill with today's date; `signerName` pre-fills name fields. `mode=\"prepare\"` lets the sender place fields: add, drag, resize, mark required. `save()` returns the PDF bytes with everything written via `pdf-lib`. `signPdf(bytes, fields)` does the same without rendering the component. Fields are plain JSON (`v-model:fields`), storable in a database and assignable to multiple signers via the `signer` prop. This is a visual e-signature (ink-on-paper style), not a certificate-based digital signature (PAdES). Available from the `/pdf-sign` entry point (requires both `pdfjs-dist` and `pdf-lib`).",
@@ -36235,7 +36389,8 @@
      "annotations",
      "tool",
      "sidebar"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MPdfViewer` is a `pdf.js`-powered PDF viewer (not an M3 spec component, modeled after Android's `PdfView` and Google Drive) featuring virtualized continuous vertical scrolling, selectable text, internal/external links, anchored zoom (`fit-width`, `fit-page`, numeric %, Ctrl+wheel, pinch, double-click), accent-insensitive text search, thumbnails/outline sidebar, password prompt for encrypted PDFs, and JSON-backed annotations (`highlight`, `note`, `ink`, `eraser`) (source: pkg:src/components/MPdfViewer.vue:77-95; pkg:src/components/MPdfViewer.vue:830-1176).",
@@ -36595,7 +36750,8 @@
     "models": [
      "modelValue",
      "country"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A phone number field with a country selector (flag, calling code, searchable list of countries named by `Intl`). The\nnumber is formatted with the country's mask while typed and bound as E.164 (`+48123456789`) or `null`, ready for an API\nor an SMS provider. A full international number typed or pasted switches the country. It takes part in `MForm`\nvalidation like the other fields.",
@@ -36717,6 +36873,7 @@
    "related": [
     "MTextField",
     "MMaskField",
+    "MCountdown",
     "MPosKeypad",
     "MPasswordMeter"
    ],
@@ -36911,7 +37068,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A row of single-character boxes for PIN, one-time and activation codes: typing advances to the next box, Backspace on an\nempty box goes back, and pasting a full code fills every box. The value is a plain string bound with v-model.",
@@ -37203,7 +37361,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A large touch keypad for amounts, quantities and PINs: it shows the value formatted (optionally as money), supports\ncash-register entry, quick-amount chips and a due/change line, and takes the physical keyboard too. The value is a plain\ndecimal string.",
@@ -37458,7 +37617,8 @@
     "models": [
      "modelValue",
      "quantity"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A product variant and add-on configurator supporting `single`, `multiple` (with `min`/`max`), and `quantity` option groups rendered as `list`, `chips`, or `swatches`, with dynamic cross-option `isAvailable` checks, live `unitPrice` and `total` calculation, a quantity stepper, and a validated add action (source: pkg:src/components/MProductConfigurator.vue:1-54; pkg:src/components/MProductConfigurator.vue:105-231).",
@@ -37657,7 +37817,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A horizontal progress bar that fills the width of its parent: determinate (`value` 0 to 100), indeterminate (no `value`, or `indeterminate`), in a flat `linear` style or the M3 Expressive `wavy` style, with an optional text label above it (source: pkg:src/components/MProgressBar.vue:2-5; pkg:src/components/MProgressBar.vue:8-26).",
@@ -37859,7 +38020,8 @@
      }
     ],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A wrapper that owns a vertical scroll container and lets the user drag down from its top (touch, mouse or pen) past a threshold to emit `refresh`, showing an `MLoadingIndicator` while `refreshing` is true (source: pkg:src/components/MPullToRefresh.vue:2-9; pkg:src/components/MPullToRefresh.vue:291-311).",
@@ -38060,7 +38222,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MQRCode` renders a crisp, inline SVG QR code using `qrcode-generator` from the dedicated `@m3ui-vue/m3ui-vue/qrcode` entry point, with configurable size, quiet-zone margin, error-correction level, outer corner rounding, and square or connected dot modules (source: pkg:src/qrcode.ts:1; pkg:src/components/MQRCode.vue:3-41).",
@@ -38297,7 +38460,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MQRScanner` reads QR codes and barcodes with the device's camera: a live preview with an M3-styled viewfinder that flashes on each read. Uses the browser's `BarcodeDetector` API (Chrome on Android/desktop, Edge, Samsung Internet; not Firefox or Safari desktop). Pass a custom `detector` function reading `ImageData` for broader support (jsQR, ZXing). The same code is not repeated for 2 seconds. `once` stops after the first read. Needs https or localhost (source: pkg:dist/api.json).",
@@ -38502,7 +38666,8 @@
       "source": "/** The outcome of a finished quiz. */\nexport interface QuizResult {\n  score: number\n  total: number\n  percent: number\n  /** Whether `percent` reached `passScore` (always true without one) */\n  passed: boolean\n  answers: Record<string, { value: QuizAnswer | undefined; correct: boolean }>\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MQuiz` is a multi-type interactive quiz runner (`single`, `multiple`, `truefalse`, `order`, and `text` questions) with a progress bar, optional countdown `timeLimit`, `immediate` or `end` feedback, optional `passScore` grading, per-question `review`, retry support, `#result` slot customization, and exposed `restart` / `result` handles (source: pkg:src/components/MQuiz.vue:1-88; pkg:src/components/MQuiz.vue:291; pkg:src/__tests__/MQuiz.test.ts:30-104). Not an M3 spec component.",
@@ -38680,7 +38845,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<label>"
    },
    "sections": {
     "summary": "A single radio button for when you lay out the options yourself: it is selected when `modelValue` equals its `value`, and\nselecting it sets the shared v-model to that `value`.",
@@ -38942,7 +39108,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A group of `MRadio` buttons built from an `options` array that share one selected value, with an optional group label and\na column or row layout.",
@@ -39205,7 +39372,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A star (or any Material Symbol icon) rating that can be set by click, drag or keyboard, or shown read-only with exact\nfractions such as an average of 4.3. It is not an M3 spec component; it is built from M3 primitives.",
@@ -39388,7 +39556,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MReactions` shows emoji reactions under a message, comment or post: a chip per emoji with its count, filled while you are one of the reactors, and a button opening quick reactions plus the full `MEmojiSelector`. Pressing a chip or picking an emoji toggles your reaction. Use `v-model` and it counts for you, or listen to `react` and update your own data. (source: pkg:src/components/MReactions.vue:2-10; lib@63e26b0:CHANGELOG.md:34)",
@@ -39623,7 +39792,8 @@
       "source": "/** A payment toward the total, e.g. `{ method: 'Cash', amount: 50 }`. Paying more than the total shows the change. */\nexport interface ReceiptPayment {\n  method: string\n  amount: number\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MReceipt` renders a thermal-printer style sales receipt or packing slip (`58mm`, `80mm` or `auto` width) with `zigzag` or `straight` edges, itemized quantities and notes, ordered discounts/taxes/tips (`adjustments`), payments with automatic change calculation, and exposed `print()` and `totals` (source: pkg:src/components/MReceipt.vue:32-39; pkg:src/components/MReceipt.vue:133-142). All monetary math runs in integer cents so totals never suffer from IEEE-754 floating-point drift (source: pkg:src/components/MReceipt.vue:75-103; pkg:src/__tests__/MReceipt.test.ts:11-18). Not an M3 spec component.",
@@ -39756,7 +39926,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MRelative` is a minimal wrapper that renders `<div class=\"relative\">` around its default slot so `MAbsolute` children position relative to it (source: pkg:src/components/MRelative.vue:2-13).",
@@ -39878,7 +40049,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<time>"
    },
    "sections": {
     "summary": "`MRelativeTime` formats a timestamp (`Date`, epoch milliseconds or ISO string) as auto-updating human-readable relative text (\"5 minutes ago\", \"in 2 hours\", \"now\") inside a semantic `<time>` element with the full localized date in `title` (source: pkg:src/components/MRelativeTime.vue:2-6; pkg:src/components/MRelativeTime.vue:72-74). It uses `Intl.RelativeTimeFormat` with `numeric: 'auto'` and automatically adapts its refresh interval to the age of the timestamp (source: pkg:src/components/MRelativeTime.vue:26-67). Not an M3 spec component.",
@@ -40379,7 +40551,8 @@
      "selection",
      "collapsed",
      "listWidth"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MResourceTimeline` displays one row per resource (people, loading docks, packing stations, tables, or machines) grouped under collapsible headers, with draggable and resizable bookings arranged into non-overlapping lanes and flagged when exceeding resource `capacity` (source: pkg:src/components/MResourceTimeline.vue:1-29; pkg:src/components/MResourceTimeline.vue:170-260).",
@@ -40558,7 +40731,8 @@
       "source": "type Breakpoint = 'sm-up' | 'md-up' | 'lg-up' | 'xl-up' | 'sm-down' | 'md-down' | 'lg-down' | 'xl-down'"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": null
    },
    "sections": {
     "summary": "Shows or hides its content at a breakpoint range with Tailwind's `hidden` and `block` utilities: pure CSS, no JavaScript and no resize listener (source: pkg:src/components/MResponsive.vue:2-5; pkg:src/components/MResponsive.vue:24-50).",
@@ -40700,7 +40874,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MResult` renders a centered outcome or HTTP status screen (`success`, `error`, `warning`, `info`, `404`, `403`, `500`) with a status-colored icon badge, locale-aware default title and description (overridable via `title`/`description`), an `#actions` row, and a `#default` extra slot (source: pkg:src/components/MResult.vue:2-86; lib@63e26b0:CHANGELOG.md:821).",
@@ -40964,7 +41139,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MRichTextEditor` is a WYSIWYG HTML editor built on Tiptap with a formatting toolbar (paragraph/heading menu, inline styles, highlight, lists, blockquote, inline code, text alignment, undo/redo, and link/image dialogs), `v-model` HTML synchronization, `fill` scroll layout, and per-instance `labels` overrides (source: pkg:src/components/MRichTextEditor.vue:1-116; pkg:src/components/MRichTextEditor.vue:291-361).",
@@ -41164,7 +41340,8 @@
       "source": "export type ScaffoldSnackbarResult = 'action' | 'dismissed'"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MScaffold` is M3's app frame (Compose's `Scaffold`): a top app bar, content that scrolls on its own between the bars, a bottom bar, a floating action button and a snackbar host, each in its place (source: pkg:src/components/MScaffold.vue:2-15; lib@63e26b0:CHANGELOG.md:31).",
@@ -41425,7 +41602,8 @@
     "models": [
      "view",
      "date"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MScheduler` renders a week or single-day time-grid calendar with minute-accurate event positioning, side-by-side column splitting for overlapping timed events, an all-day / multi-day bar row, a live current-time indicator, and `v-model:date` / `v-model:view` synchronization (source: pkg:src/components/MScheduler.vue:34-87; pkg:src/components/MScheduler.vue:183-266; pkg:src/__tests__/MScheduler.test.ts:35-87). Not an M3 spec component.",
@@ -41627,7 +41805,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": null
    },
    "sections": {
     "summary": "`MScheme` scopes a Material 3 color scheme to a subtree of the page—generated from a hex `seed`, extracted from the dominant color of an `image` URL, or applied from a built-in/custom `palette`—so every M3 token utility and nested component inside it adopts that scheme in light or dark mode without altering the rest of the app (source: pkg:src/components/MScheme.vue:29-38; pkg:src/components/MScheme.vue:142-152).",
@@ -41828,7 +42007,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "An endless vertical wheel for picking a number or one of a few options by scrolling: the item in the center is the\nselected one. It is the library's port of the Compose Material 3 Expressive `ScrollField`; two of them side by side make\na time picker (`MTimeScroll` does exactly that). The bound value is the index of the centered item.",
@@ -42022,7 +42202,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MScrollable` constrains scrolling in `vertical`, `horizontal` or `both` directions with optional `height` and `maxHeight`, and can replace the native scrollbar with either no scrollbar (`scrollbar=\"none\"`) or Material 3's thin 4px visual-only scroll indicator (`scrollbar=\"indicator\"`) or, since 1.10.0, its 8dp interactive scrollbar (`scrollbar=\"interactive\"`, Compose's `Modifier.interactiveScrollbar`), both of which fade out after scrolling stops (source: pkg:src/components/MScrollable.vue:1-31; pkg:src/components/MScrollable.vue:305-335; lib@63e26b0:CHANGELOG.md:25; lib@63e26b0:CHANGELOG.md:699).",
@@ -42279,7 +42460,8 @@
     "models": [
      "modelValue",
      "expanded"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A search field that rests as a 56px pill and, when focused, expands into a docked panel under the bar or a full-screen\nview, with your results in its default slot (source: pkg:src/components/MSearchBar.vue:2-15).",
@@ -42545,7 +42727,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": null
    },
    "sections": {
     "summary": "A pill-shaped search input in the M3 search bar colors and shape that filters a list, table or grid in place. It is just\nthe field: it never expands into a results view (that is `MSearchBar`). Event `search` fires on Enter.",
@@ -42845,7 +43028,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MSeatMap` renders an interactive seat-selection grid from ASCII `layout` strings (`_`/space for aisles or blank rows, category characters for seats), supporting `theater` (`F12`) and `plane` (`12C`) naming, `ltr`/`rtl` numbering, `occupied`/`blocked` states, `max` selection caps (with swap-on-click when `max: 1`), priced category legends, roving keyboard navigation, and `#seat` / `#legend` slots (source: pkg:src/components/MSeatMap.vue:1-109; pkg:src/__tests__/MSeatMap.test.ts:11-76). Not an M3 spec component.",
@@ -43036,7 +43220,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<section>"
    },
    "sections": {
     "summary": "`MSection` wraps a semantic `<section>` container with an optional header row (`title`, `subtitle`, `#actions` slot, or custom `#title` and `#subtitle` slots), an optional 1px bottom header `divider`, and configurable `gap` to the `default` slot content (source: pkg:src/components/MSection.vue:1-78).",
@@ -43350,7 +43535,8 @@
     "models": [
      "modelValue",
      "remaining"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A media seek bar: playback position on an M3-slider-style track with a buffered part, optional chapters, elapsed and\ntotal (or remaining) time and a time preview under the pointer; it keeps moving between your `modelValue` updates while\n`playing`. It is not an M3 spec component (it follows the M3 slider in its default look).",
@@ -43589,7 +43775,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MSegmentedButton` is a row of joined, outlined segments for choosing one or several options out of a small set, driven by an `options` array and a `v-model` (a value, or an array with `multiSelect`) (source: pkg:src/components/MSegmentedButton.vue:10-50).",
@@ -43940,7 +44127,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A single-value dropdown in the M3 text-field style: a 56px field that opens a listbox of options below it (\"docked\") or a\ncentered dialog (\"modal\"). The options are an array of `{ label, value, disabled? }` and the value can be of any type.",
@@ -44220,7 +44408,8 @@
       "source": "export type ShaderStatus = 'loading' | 'ready' | 'error' | 'fallback'"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MShader` renders custom fragment shaders onto a responsive `<canvas>`, using Shadertoy-style GLSL (`code`) on WebGL2 as the universal baseline and an optional WGSL module (`wgsl`) on WebGPU when supported, with automatic off-screen pausing, mouse/resolution/time uniforms, and imperative playback controls (source: pkg:src/components/MShader.vue:3-13; lib@63e26b0:CHANGELOG.md:1117-1119).",
@@ -44401,7 +44590,8 @@
       "source": null
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<span>"
    },
    "sections": {
     "summary": "Clips its content, or draws a solid filled shape when it has none, into one of Material 3's 35 named expressive shapes. Changing `shape` spring-morphs the outline instead of snapping (source: pkg:src/components/MShape.vue:6-10; lib@63e26b0:CHANGELOG.md:911).",
@@ -44599,7 +44789,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<nav>"
    },
    "sections": {
     "summary": "M3 Expressive's shorter navigation bar: 64px instead of the classic 80px, a separate component rather than a size variant,\nwith link items, disabled items, a centred arrangement for wider screens and an icon-beside-label layout\n(source: pkg:src/components/MShortNavigationBar.vue:2-5; lib@63e26b0:CHANGELOG.md:912).",
@@ -44799,7 +44990,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A modal panel that slides in from the end edge over a scrim (the right edge, or the left one on a `dir=\"rtl\"` page), with an optional header, a scrolling body and an optional actions strip. It closes on the scrim, the close button, Escape or a drag from its inner edge (the left one, or the right one on a `dir=\"rtl\"` page) (source: pkg:src/components/MSideSheet.vue:2-12; lib@63e26b0:CHANGELOG.md:59).",
@@ -45095,7 +45287,8 @@
      }
     ],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A bordered canvas that records pointer strokes (mouse, pen or touch) as a signature. There is no v-model: you read the\nresult from the `@end` and `@change` events (a PNG data URL) or through the exposed `clear`, `undo`, `isEmpty` and\n`toDataURL`. Inside an `MForm` it is a field whose value is the PNG data URL (`null` while empty), so `required`, `rules`\nand `name` work (source: pkg:src/components/MSignaturePad.vue:2-12; pkg:src/components/MSignaturePad.vue:64-82).",
@@ -45332,7 +45525,8 @@
       "source": "export interface SimpleCarouselItem {\n  src: string\n  alt?: string\n  label?: string\n  supportingText?: string\n  ratio?: number\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": null
    },
    "sections": {
     "summary": "`MSimpleCarousel` is a CSS `scroll-snap` image carousel with fixed-width layouts (`hero`, `multi-browse`, `uncontained`), hover-revealed previous/next arrow buttons, dot/pill indicators, keyboard arrow navigation, and optional autoplay (source: pkg:src/components/MSimpleCarousel.vue:2-9; pkg:src/components/MSimpleCarousel.vue:24-58).",
@@ -45503,7 +45697,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MSkeleton` renders loading placeholder shapes (`text`, `circular`, `rectangular`, `rounded`) with `pulse`, `wave`, or `none` animation, configurable `lines` for text blocks, and an M3 shape `radius` step (`none`, `xs`–`xl`, `full`, or any CSS length) (source: pkg:src/components/MSkeleton.vue:2-35; lib@63e26b0:CHANGELOG.md:454).",
@@ -45857,7 +46052,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "The M3 Expressive slider: a rounded track with a vertical bar thumb and a gap around it, in standard, centered or range\n(two thumbs) form, horizontal or vertical, five sizes, built as a custom element (not a native range input).",
@@ -46018,7 +46214,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "The visual host for toasts: `useToast()` mounts it once on `document.body` the first time a toast is shown, and it renders the stack with variants, an optional action, a close button, a countdown bar and a repeat counter. You normally never write `<MSnackbar>` yourself (source: pkg:src/components/MSnackbar.vue:2-5; pkg:src/composables/useToast.ts:30-37).",
@@ -46145,7 +46342,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MSpacer` renders an empty `<div class=\"flex-1\" />` to absorb remaining space inside a flex container (`MFlex`, `MStack`, or any `flex` parent) and push subsequent siblings to the opposite edge (source: pkg:src/components/MSpacer.vue:2-9).",
@@ -46348,7 +46546,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<span>"
    },
    "sections": {
     "summary": "`MSparkline` draws a lightweight SVG trend chart (`line`, `area` or `bar`) without any external chart dependency, designed to sit inline beside metrics in cards, tables or lists (source: pkg:src/components/MSparkline.vue:2-7). It measures its container via `ResizeObserver` so stroke widths, dots and bar corners stay unstretched, springs smoothly when `data` updates, and exposes an accessible numerical summary (source: pkg:src/components/MSparkline.vue:49-85; pkg:src/components/MSparkline.vue:173-189). Not an M3 spec component (source: pkg:src/components/MSparkline.vue:6).",
@@ -46506,7 +46705,8 @@
     "slots": [],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<span>"
    },
    "sections": {
     "summary": "A small, indeterminate loading ring that takes the current text colour: a plain rotating ring, or the Expressive wavy ring. For a bigger, shape-morphing indicator use `MLoadingIndicator` (source: pkg:src/components/MSpinner.vue:2-5).",
@@ -46708,7 +46908,8 @@
       "source": "export interface SplitButtonItem {\n  label: string\n  icon?: string\n  disabled?: boolean\n  onClick?: () => void\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MSplitButton` is a button split into a main action and a dropdown toggle: click the left part for the primary action (event `click`), click the arrow to open a menu of alternatives, given as `items` or as custom content in the `menu` slot (source: pkg:src/components/MSplitButton.vue:1-8; pkg:dist/api.json).",
@@ -46916,7 +47117,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "Two resizable panels divided by a draggable bar that carries M3's drag handle. Pointer drag moves the split; the bar is also a keyboard separator (source: pkg:src/components/MSplitter.vue:2-8; lib@63e26b0:CHANGELOG.md:698).",
@@ -47142,7 +47344,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MSpotlightSearch` is a teleported search overlay (`v-model`) built for external or async search: unlike `MCommandPalette`, it performs no filtering internally, emits debounced `@search` queries, renders caller-supplied `SpotlightResult[]` grouped by `category` with an optional `loading` spinner, and opens on a bare single-key `hotkey` (`/` by default) (source: pkg:src/components/MSpotlightSearch.vue:20-71; pkg:src/components/MSpotlightSearch.vue:80-163). Not an M3 spec component.",
@@ -47521,7 +47724,8 @@
     "models": [
      "modelValue",
      "columnWidths"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MSpreadsheet` is an editable spreadsheet grid: type into cells, select ranges (mouse or Shift+arrows), copy and paste to and from Excel and Google Sheets (tab-separated text, quoted cells with tabs and line breaks), drag the fill handle to copy or continue a series, formulas (`=SUM(A1:A10)`, `=IF(B2>0,\"yes\",\"no\")`, relative and `$`-locked references), Ctrl+Z undo/redo, frozen rows and columns, resizable columns. Only the rows in view (plus `overscan`) are rendered, so thousands of rows stay smooth; all columns are rendered (source: pkg:src/components/MSpreadsheet.vue:241-249; pkg:src/components/MSpreadsheet.vue:922-958). `v-model` is `SpreadsheetCell[][]` (`string | number | boolean | null`), cells as typed; a formula is a string starting with `=`; the computed values are shown, not stored (source: pkg:src/components/MSpreadsheet.vue:46-47; pkg:src/composables/spreadsheetFormula.ts:5). Not an M3 spec component.",
@@ -47688,7 +47892,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MStack` is a flexbox stack (vertical by default, `direction=\"column\"`, `gap=\"md\"`) with alignment, wrapping, `inline` mode and an optional `divider` prop that inserts 1px `outline-variant` separators between direct slot VNodes (source: pkg:src/components/MStack.vue:1-79).",
@@ -47859,7 +48064,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MStatCard` is a compact KPI card displaying a `title`, a prominent `value`, an optional Material Symbol `icon` inside a colored container, a percentage `trend` indicator with `trendLabel`, a loading skeleton state, and an optional `#footer` slot (source: pkg:src/components/MStatCard.vue:2-69). Built from M3 surface, outline and container color tokens rather than a standalone M3 spec component (inferred from source: pkg:src/components/MStatCard.vue:47-68).",
@@ -48022,7 +48228,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A step indicator for a multi-step flow: numbered circles joined by a connector, horizontal or vertical, with completed, active, error and inactive states. It shows where the user is; it does not hold the form data and has no Next/Back buttons (source: pkg:src/components/MStepper.vue:48-172).",
@@ -48151,7 +48358,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MSticky` wraps its default slot in a `<div>` with `position: sticky`, pinning content to `top` (default `0`) inside its scroll container at `zIndex` (default `40`) (source: pkg:src/components/MSticky.vue:2-34).",
@@ -48294,7 +48502,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "MText"
    },
    "sections": {
     "summary": "`MSubtitle` is a thin wrapper around `MText` for secondary descriptions, mapping `size` (`large`, `medium`, `small`) to Material 3 `body-large`, `body-medium` and `body-small` (`<p>` elements) and defaulting `color` to `'on-surface-variant'` (source: pkg:src/components/MSubtitle.vue:1-38; pkg:src/components/MText.vue:49-51).",
@@ -48528,7 +48737,8 @@
     "models": [
      "open",
      "showExtra"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "M3's supporting pane layout: the main content plus a narrower pane that supports it (summary, tools, filters, related items). From 840px the supporting pane sits beside the main one; below that it moves under it, or into a bottom sheet with `single-pane=\"sheet\"` (source: pkg:src/components/MSupportingPane.vue:2-15; lib@63e26b0:CHANGELOG.md:782).",
@@ -48769,7 +48979,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MSwipeToDismiss` is a Vue port of Jetpack Compose's `SwipeToDismissBox`: it wraps a row or card so users can swipe it horizontally (`start-to-end` or `end-to-start`) to reveal a `#background` action layer and dismiss it, staying dismissed until `v-model` returns to `'settled'` or `reset()` is called (source: pkg:src/components/MSwipeToDismiss.vue:3-14; pkg:src/components/MSwipeToDismiss.vue:230-246).",
@@ -49010,7 +49221,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<label>"
    },
    "sections": {
     "summary": "An on/off toggle with a 52x32 track and a thumb that grows when pressed, with an optional label, four color roles and\nan optional check icon in the thumb.",
@@ -49327,7 +49539,8 @@
     "models": [
      "modelValue",
      "page"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A plain data table with sortable columns, a built-in search box, client-side pagination, optional row selection with checkboxes, and a `serverSide` mode that hands search, sort and paging to your backend through the `fetch` event (source: pkg:src/components/MTable.vue:2-14).",
@@ -49528,10 +49741,11 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
-    "summary": "A row of tab buttons that switches between sibling views, with an indicator that slides under the active tab on two independent springs. It only renders the row: the content of each tab is yours (source: pkg:src/components/MTabs.vue:253-321).",
+    "summary": "A row of tab buttons that switches between sibling views, with an indicator that slides under the active tab on two independent springs. It only renders the row: there is no panel component or panel slot, so show the content of each tab yourself with `v-if` or `v-show` on the v-model value (source: pkg:src/components/MTabs.vue:253-321).",
     "usage": "### When to use\n\n- Two to five peer views of the same content on one screen (an order panel with \"Items / History / Notes\"). Fixed mode shares the width equally and is meant for 2-5 tabs (source: pkg:src/components/MTabs.vue:29).\n- Many sections with `scrollable`: tabs keep their natural width and the row scrolls, always keeping the active tab in view (source: pkg:src/components/MTabs.vue:29; pkg:src/components/MTabs.vue:104-121).\n- The component ports Compose Material 3's TabRow and ScrollableTabRow (source: pkg:src/components/MTabs.vue:29; pkg:src/components/MTabs.vue:55-63); spec page https://m3.material.io/components/tabs/overview. Treat tabs as views of one screen, not as app destinations (inferred from the `MNavigationBar` family existing for that role).\n\n### When not to use\n\n- App-level destinations: `MNavigationBar` (phone), `MNavigationRail` or `MNavigationDrawer` (wide windows).\n- A pill-shaped choice of a filter or mode: `MSegmentedButton` or `MChip` (`MTabs` has no pill variant).\n- A linear process: `MStepper`.",
     "anatomy": "- `variant=\"primary\"` (default): a 3px rounded indicator shorter than the tab (inset `min(20% of the tab width, 16px)` on both sides). `variant=\"secondary\"`: a full-width 3px underline, text-first (source: pkg:src/components/MTabs.vue:128-137; pkg:src/components/MTabs.vue:281-284; pkg:src/components/MTabs.vue:315-318).\n- Tab item: `{ value, label, icon?, disabled? }`; `value` is a string or number (source: pkg:src/components/MTabs.vue:12-17).\n- Icon position: `iconPosition=\"top\"` stacks the icon over the label in a 64px tab (default for primary), `\"leading\"` puts it beside the label in a 48px tab (default for secondary). Tabs without an icon are 48px (source: pkg:src/components/MTabs.vue:39; pkg:src/components/MTabs.vue:268; pkg:src/__tests__/MTabs.test.ts:14-32).\n- `scrollable=false` (default) is M3's fixed `TabRow`, `true` is `ScrollableTabRow` (source: pkg:src/components/MTabs.vue:29; lib@63e26b0:CHANGELOG.md:959).\n- The type `Tab` is declared inside the component and is not exported (source: pkg:src/components/MTabs.vue:12).",
     "behavior": "- `v-model` holds the active tab's `value`; the active tab is the one whose `value` is strictly equal (`===`) to it (source: pkg:src/components/MTabs.vue:269).\n- Clicking a non-disabled tab emits `update:modelValue` with its `value`; a disabled tab is a disabled `<button>` and emits nothing (source: pkg:src/components/MTabs.vue:248-250; pkg:src/components/MTabs.vue:275; pkg:src/__tests__/MTabs.test.ts:34-38).\n- The indicator's offset and width are two separate spring simulations (damping 0.9, stiffness 700, the M3 DefaultSpatial token) stepped on animation frames, so switching tabs quickly retargets with the velocity carried over. This is not a CSS transition (source: pkg:src/components/MTabs.vue:55-102).\n- On mount the indicator is placed without animation; later changes of `modelValue` animate (source: pkg:src/components/MTabs.vue:220-223; pkg:src/components/MTabs.vue:239).\n- It re-measures without animation when the row or a tab resizes, and again when `document.fonts` is ready, because a Material Symbols icon is as wide as its ligature name until the font loads (source: pkg:src/components/MTabs.vue:162-228; lib@63e26b0:CHANGELOG.md:197).\n- `scrollable`: on mount the row jumps to the active tab; when `modelValue` changes it scrolls smoothly (instantly with `prefers-reduced-motion`) so the tab is centred and clamped to the row's ends. Only the row scrolls, never the page. If the user scrolled the row by hand (wheel, touch, arrow/Home/End/PageUp/PageDown keys) it is not pulled back on a later resize, but the indicator still follows (source: pkg:src/components/MTabs.vue:104-121; pkg:src/components/MTabs.vue:167-181; pkg:src/__tests__/MTabs.test.ts:85-197).\n- A new `tabs` array reference (an inline literal re-created on every parent render) re-runs the animated update, which is a no-op when nothing moved. Hoisting the array is still cleaner (source: pkg:src/components/MTabs.vue:240-245; docs@a6d865f:src/pages/components/navigation/MTabs.vue).",
@@ -49854,7 +50068,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A field in which the user types free-form tags and adds each with Enter or a comma; the tags show as removable chips\ninside the field and the bound value is a `string[]`. Backspace on an empty input removes the last tag.",
@@ -50052,7 +50267,8 @@
      }
     ],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MTerminal` is a terminal emulator built on `@xterm/xterm` and `@xterm/addon-fit`, supporting read-only log output via `lines` or imperative `write`/`writeln`/`clear` methods, interactive keyboard input with `line` and `input` events, automatic container resizing, and live M3 theme/palette synchronization (source: pkg:src/components/MTerminal.vue:1-177).",
@@ -50258,7 +50474,8 @@
       "source": "export type TextVariant =\n  | 'display-large' | 'display-medium' | 'display-small'\n  | 'headline-large' | 'headline-medium' | 'headline-small'\n  | 'title-large' | 'title-medium' | 'title-small'\n  | 'body-large' | 'body-medium' | 'body-small'\n  | 'label-large' | 'label-medium' | 'label-small'"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": null
    },
    "sections": {
     "summary": "`MText` renders any of the 15 Material 3 typography scale variants (`display-*`, `headline-*`, `title-*`, `body-*`, `label-*`) with an automatically selected semantic HTML tag (`h1`–`h3`, `p`, or `span`), optional `tag` override, M3 color role, `align`, `weight`, single-line `truncate` and multi-line clamping (`lines`) (source: pkg:src/components/MText.vue:1-122).",
@@ -50633,7 +50850,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "The standard single- or multi-line text input in the filled or outlined M3 style, with a floating label, hint or error\ntext below, an optional leading icon, a clear button and a debounced change event. It wraps a native `<input>` (or a\n`<textarea>` with `multiline`). `MCreditCardInput` is built from four of these fields.",
@@ -50924,7 +51142,8 @@
       "source": "/** A label/value pair on an `MTicket`, e.g. `{ label: 'Gate', value: 'B12' }`. */\nexport interface TicketField {\n  label: string\n  value: string | number\n  /** Emphasizes the value (e.g. the seat or the gate) */\n  strong?: boolean\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MTicket` renders a card-like ticket with a colored header band, an optional `from` -> `to` route header, a responsive key/value `fields` grid, and an optional tear-off `#stub` separated by a dashed perforation line and semicircular radial-gradient cut-out notches (source: pkg:src/components/MTicket.vue:23-30; pkg:src/components/MTicket.vue:81-209). It supports both `horizontal` (side stub) and `vertical` (bottom stub) orientations (source: pkg:src/components/MTicket.vue:54-56; pkg:src/__tests__/MTicket.test.ts:30-37). Not an M3 spec component.",
@@ -51186,7 +51405,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "An outlined 56px field that opens a teleported dropdown grid to pick an `HH:MM` time in two steps (hours `00`–`23`, then minutes stepped by `minuteStep`), with live emission on hour selection, a clear button, and error/hint support (source: pkg:src/components/MTimePicker.vue:14-91; pkg:src/components/MTimePicker.vue:152-262).",
@@ -51414,7 +51634,8 @@
     "models": [
      "modelValue",
      "show"
-    ]
+    ],
+    "attrsTarget": "MDialog"
    },
    "sections": {
     "summary": "A centered modal time picker built on `MDialog` (`bare`), offering an interactive 12h/24h clock dial or M3 Expressive `MTimeScroll` wheels (`mode=\"scroll\"`), plus a keyboard input toggle and Cancel/OK confirmation (source: pkg:src/components/MTimePickerModal.vue:1-9; pkg:src/components/MTimePickerModal.vue:296-496).",
@@ -51631,7 +51852,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "M3 Expressive's scrolling time picker (ported from Compose `TimeScroll`): two endless 120px `MScrollField` wheels for hours and minutes plus a spring-morphed AM/PM toggle in 12-hour mode, emitting 24-hour `HH:MM` live as the wheels turn (source: pkg:src/components/MTimeScroll.vue:1-8; pkg:src/components/MTimeScroll.vue:106-160).",
@@ -51902,7 +52124,8 @@
     ],
     "models": [
      "expanded"
-    ]
+    ],
+    "attrsTarget": "<ol>"
    },
    "sections": {
     "summary": "`MTimeline` draws a list of dated events or steps as dots joined by a line: a single left-aligned column, an alternating left/right layout around a centre line, or a horizontal strip. With `current` (or per-item `status`) it becomes a progress tracker. It is a library component without an M3 counterpart (source: pkg:src/components/MTimeline.vue:225-413).",
@@ -52186,7 +52409,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "MAutocomplete"
    },
    "sections": {
     "summary": "`MTimezoneSelect` is a searchable time zone picker: every IANA time zone the browser knows (`Intl.supportedValuesOf('timeZone')`), labelled with its current UTC offset and city name (\"UTC−03:00 · Buenos Aires\"), sorted by offset. The `v-model` is the IANA name (`'Europe/Warsaw'`). `detect` auto-fills the user's own zone. Built on `MAutocomplete` (source: pkg:dist/api.json).",
@@ -52318,7 +52542,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "MText"
    },
    "sections": {
     "summary": "`MTitle` is a thin wrapper around `MText` that renders medium-weight Material 3 `headline-*` headings in three sizes: `large` (`headline-large`, `<h1>`), `medium` (`headline-medium`, `<h2>`) and `small` (`headline-small`, `<h3>`) (source: pkg:src/components/MTitle.vue:1-38; pkg:src/components/MText.vue:43-45).",
@@ -52506,7 +52731,8 @@
     "types": [],
     "models": [
      "checked"
-    ]
+    ],
+    "attrsTarget": "<button>"
    },
    "sections": {
     "summary": "`MToggleButton` is M3 Expressive's standalone toggle button: one labelled button that is either checked or not, with colors per state and a shape that morphs between a pill and a rounder-square form on a spring (source: pkg:src/components/MToggleButton.vue:14-34; lib@63e26b0:CHANGELOG.md:913).",
@@ -52745,7 +52971,8 @@
     "types": [],
     "models": [
      "expanded"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A container that groups icon buttons and actions: docked to an edge or floating as a rounded pill, horizontal or\nvertical, with an optional paired FAB. A floating toolbar can collapse, into its FAB or to its centre (source: pkg:src/components/MToolbar.vue:2-14).",
@@ -52945,7 +53172,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<span>"
    },
    "sections": {
     "summary": "Wraps one trigger element and shows a floating label on mouse hover, keyboard focus or a touch long press: plain text, or a rich card with title, content and action buttons (source: pkg:src/components/MTooltip.vue:2-8; pkg:src/composables/_tooltipTrigger.ts:1-9).",
@@ -53223,7 +53451,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<header>"
    },
    "sections": {
     "summary": "The page header: a navigation icon, a title and trailing actions in four layouts (center-aligned, small, medium, large),\noptionally M3 Expressive's flexible bars with a subtitle, and optionally reacting to the page's scroll\n(source: pkg:src/components/MTopAppBar.vue:2-6).",
@@ -53459,7 +53688,8 @@
     "models": [
      "modelValue",
      "step"
-    ]
+    ],
+    "attrsTarget": null
    },
    "sections": {
     "summary": "`MTour` guides users through a sequence of `TourStep` items, pointing a floating tooltip card with an arrow at each step's `target` element over a dimming scrim—or, in `interactive` mode, leaving the page usable with a pulsing highlight ring that tracks moving targets every animation frame (source: pkg:src/components/MTour.vue:3-19; pkg:src/components/MTour.vue:38-64).",
@@ -53706,7 +53936,8 @@
     ],
     "models": [
      "expanded"
-    ]
+    ],
+    "attrsTarget": "<section>"
    },
    "sections": {
     "summary": "`MTrackingTimeline` shows an order's journey for deliveries, rides, and shipments. The top area shows the current stage name and arrival time (\"12 min · Arrives 3:45 PM\", auto-updating). Below it, a row of stage icons joined by legs fills progressively as `stepProgress` advances (e.g. driven by `MMapRoute`'s `progress`). The current stage pulses. `delayed` tints everything amber; `canceled` stops all animation and grays out. A `details` section with each stage and its time opens below the icon row, collapsed by default (`v-model:expanded`). Built from M3 primitives (`MTimeline`, `MCollapse`, progress track). Not an M3 spec component.",
@@ -53938,7 +54169,8 @@
     ],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MTransferList` renders a responsive dual-pane shuttle list (`Available` and `Selected`) with `v-model` bound to the array of target `Value[]` IDs (`string | number`), per-pane select-all checkboxes, optional search filtering (`filterable`), animated row transitions, and full custom row support via `#item` and `bare` (source: pkg:src/components/MTransferList.vue:11-24; pkg:src/components/MTransferList.vue:34-69).",
@@ -54115,7 +54347,8 @@
     ],
     "exposed": [],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MTransition` implements Material 3's `shared-axis` (horizontal slide + fade for forward/back flows) and `fade-through` (fade-out then scale-in fade-in for unrelated destinations) view transitions, wrapping Vue's `<Transition :css=\"false\">` and playing sampled spring physics as compositor-driven Web Animations while both views overlap in a clipped single-cell CSS grid (source: pkg:src/components/MTransition.vue:3-10; pkg:src/components/MTransition.vue:45-149).",
@@ -54329,7 +54562,8 @@
     "models": [
      "selected",
      "checked"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MTree` shows hierarchical data as nested, expandable rows. It supports single-node selection (`v-model:selected`) and an optional checkbox mode with cascading selection (`v-model:checked`). It is a library component without an M3 counterpart (source: pkg:src/components/MTree.vue:1-10).",
@@ -54547,7 +54781,8 @@
       "source": "export interface TreeTableRow {\n  [key: string]: any\n  children?: TreeTableRow[]\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A table for hierarchical data: a row may carry a `children` array, and the first column shows the indentation and an expand or collapse chevron for it (source: pkg:src/components/MTreeTable.vue:2-5).",
@@ -54788,7 +55023,8 @@
      }
     ],
     "types": [],
-    "models": []
+    "models": [],
+    "attrsTarget": null
    },
    "sections": {
     "summary": "`MTypewriter` animates typing one phrase or cycling through `string[]` phrases behind a blinking caret, using `Intl.Segmenter` grapheme clusters, `smartBackspace` common-prefix erasing, viewport-triggered `IntersectionObserver` start, and reduced-motion whole-phrase swapping (source: pkg:src/components/MTypewriter.vue:2-12; lib@63e26b0:CHANGELOG.md:211).",
@@ -55229,7 +55465,8 @@
      "rate",
      "volume",
      "muted"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MVideoPlayer` is a Media3 Compose Material3-inspired video player with three control slots (`#top`, `#center`, `#bottom`), dark scrim overlays, morphing play/pause button, `MSeekBar` chapters, WebVTT subtitles, speed/quality settings `MMenu`, PiP, fullscreen, mouse/touch gestures, keyboard shortcuts, `#media` custom clock rendering, and optional `hls.js` streaming (source: pkg:src/components/MVideoPlayer.vue:1-74; pkg:src/components/MVideoPlayer.vue:550-821).",
@@ -55510,7 +55747,8 @@
      "selected",
      "checked",
      "selectionMode"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MVirtualList` is an `MList` that renders only the rows on screen plus a few around them, so thousands of items scroll smoothly. Row heights may differ: each row is measured once rendered, with `itemHeight` as the first guess (source: pkg:src/components/MVirtualList.vue:2-8; lib@63e26b0:CHANGELOG.md:32).",
@@ -55674,7 +55912,8 @@
       "source": "export interface VTableColumn {\n  key: string\n  label: string\n  width?: string\n  align?: 'left' | 'center' | 'right'\n  sortable?: boolean\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A table that renders only the rows in or near the viewport, so thousands of rows scroll smoothly without paging. It has sortable columns and a row-count footer, but no search, selection or pagination (source: pkg:src/components/MVirtualTable.vue:2-6).",
@@ -55849,7 +56088,8 @@
       "source": "/** One reading of a vital sign. A pair is a range reading such as blood pressure: `[systolic, diastolic]`. */\nexport interface VitalReading {\n  time: Date | string | number\n  value: number | [number, number]\n}"
      }
     ],
-    "models": []
+    "models": [],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "`MVitalsChart` renders a clinical vitals flowsheet in plain SVG: one row per vital sign over a shared time axis, with green normal-range bands, error-colored out-of-range markers and High/Low badges, paired high/low bars for blood pressure, and a synchronized crosshair across every row (source: pkg:src/components/MVitalsChart.vue:29-36; lib@63e26b0:CHANGELOG.md:249).",
@@ -56188,7 +56428,8 @@
     "types": [],
     "models": [
      "modelValue"
-    ]
+    ],
+    "attrsTarget": "<div>"
    },
    "sections": {
     "summary": "A floating, draggable, resizable window inside your app, for desktop-style multi-window UIs: drag from the title bar, resize from any edge or corner, minimize to the title bar, maximize to the container, and click to bring to front (source: pkg:src/components/MWindow.vue:13-20).",

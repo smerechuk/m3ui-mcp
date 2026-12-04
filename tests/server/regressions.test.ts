@@ -27,9 +27,9 @@ describe('regresje check_template na pełnych danych', () => {
   const check = (code: string) => call(checkTemplate, { code }, ctx).data
 
   it('błąd nie ginie za limitem przy wielu notatkach native-event (najpierw błędy, notatki zwinięte)', () => {
-    const buttons = Array.from({ length: 80 }, (_, i) => `  <MButton variant="text" @click="go(${i})">A${i}</MButton>`).join('\n')
+    const buttons = Array.from({ length: 80 }, (_, i) => `  <MText @click="go(${i})">A${i}</MText>`).join('\n')
     const code = `<script setup lang="ts">
-import { MButton } from '@m3ui-vue/m3ui-vue'
+import { MButton, MText } from '@m3ui-vue/m3ui-vue'
 function go(n: number) { return n }
 </script>
 <template>
@@ -485,10 +485,28 @@ describe('regresje rozpoznawania nazw', () => {
 describe('dopasowanie przepisu', () => {
   const ctx = createContext()
 
-  it('przepis znaleziony wyszukiwaniem mówi, że to najbliższe dopasowanie', () => {
-    const md = call(getRecipe, { id: 'login' }, ctx)
-    expect(md.text).toContain('No recipe with id "login"')
-    expect(call(getRecipe, { id: 'form-validation' }, ctx).text).not.toContain('closest match')
+  it('bez dokładnego dopasowania: krótka lista kandydatów zamiast całego niepowiązanego przepisu', () => {
+    const md = call(getRecipe, { id: 'editor toolbar with tooltips and menu' }, ctx).text
+    expect(md).toContain('# No recipe "editor toolbar with tooltips and menu"')
+    expect(md).toContain('get_api({"name":"MToolbar"})')
+    expect(md).not.toContain('## Code')
+    expect(md.length).toBeLessThan(5000)
+    expect(call(getRecipe, { id: 'login' }, ctx).text).toContain('get_recipe({"id":"form-validation"})')
+    expect(call(getRecipe, { id: 'form-validation' }, ctx).text).not.toContain('No recipe')
+  })
+
+  it('natywne @click na MButton: get_api mówi, dokąd trafia, a check_template nie zgłasza notatki', () => {
+    expect(call(getComponent, { name: 'MButton', sections: ['events'] }, ctx).text).toContain('fall through to the root `<button>` element')
+    const code = `<script setup lang="ts">
+import { MButton } from '@m3ui-vue/m3ui-vue'
+function go() {}
+</script>
+<template><MButton @click="go">A</MButton></template>`
+    expect(call(checkTemplate, { code }, ctx).data.issues).toEqual([])
+  })
+
+  it('sloty nazwane w czasie działania są w tabeli slotów get_api', () => {
+    expect(call(getComponent, { name: 'MDataTable', sections: ['slots'] }, ctx).text).toContain('| `cell-<key>` |')
   })
 })
 
