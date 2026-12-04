@@ -17,8 +17,8 @@ sources:
   - "pkg:src/styles/theme.css"
   - "pkg:src/__tests__/useTheme.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/composables/useTheme.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/composables/useTheme.vue"
   - "https://m3ui.dev/composables/usetheme.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
@@ -166,4 +166,4 @@ const { theme, cycle } = useTheme()
 ## Demo
 
 - Docs page: https://m3ui.dev/composables/usetheme.md
-- Source: docs@b784151:src/pages/composables/useTheme.vue
+- Source: docs@a6d865f:src/pages/composables/useTheme.vue

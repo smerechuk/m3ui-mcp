@@ -19,8 +19,8 @@ sources:
   - "pkg:src/composables/useLocale.ts:1236-1239"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:247"
-  - "docs@b784151:src/pages/components/data-display/MCertificate.vue"
+  - "lib@63e26b0:CHANGELOG.md:252"
+  - "docs@a6d865f:src/pages/components/data-display/MCertificate.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -32,7 +32,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Training completions, operator safety/forklift certifications, quality compliance awards or membership diplomas that work both as on-screen previews and A4 printouts (source: pkg:src/components/MCertificate.vue:14-17; docs@b784151:src/pages/components/data-display/MCertificate.vue).
+- Training completions, operator safety/forklift certifications, quality compliance awards or membership diplomas that work both as on-screen previews and A4 printouts (source: pkg:src/components/MCertificate.vue:14-17; docs@a6d865f:src/pages/components/data-display/MCertificate.vue).
 - Embedding digital signatures captured via `MSignaturePad` (`CertificateSignature.image`) or adding a verification `MQRCode` inside `#default` (source: pkg:src/components/MCertificate.vue:7-8; pkg:src/components/MCertificate.vue:21).
 
 ### When not to use
@@ -168,4 +168,4 @@ const props = defineProps<{
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MCertificate.vue and https://m3ui.dev/components/data-display/mcertificate
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MCertificate.vue and https://m3ui.dev/components/data-display/mcertificate

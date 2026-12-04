@@ -5,11 +5,13 @@ entry: "@m3ui-vue/m3ui-vue"
 nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.6.1"
-covers: [createRule, createGroup, operatorsFor, countRules, FILTER_OPERATORS, filterRows, matchesFilter, fieldVisible, isValueField, emptyValue, normalizeOptions, isComplete]
+covers: [createRule, createGroup, operatorsFor, countRules, FILTER_OPERATORS, filterRows, matchesFilter, isComplete]
 related: [MFilterBuilder, MForm]
 keywords: [filter, filter builder, createfilter, createrule, filterrows, matchesfilter, countrules, operatorsfor, filter_operators, filtr, budowniczy filtrów, filtrowanie wierszy]
 sources:
   - "pkg:dist/api.json"
+  - "pkg:src/composables/filterBuilder.ts:89-96"
+  - "pkg:src/index.ts:144"
 verified:
   by: "B8"
   at: "2026-11-29"
@@ -28,11 +30,9 @@ Helper functions for `MFilterBuilder`'s JSON filter model.
 - `FILTER_OPERATORS` — constant with all operator definitions.
 - `filterRows(rows, filter, fields)` — applies a filter to any array of rows.
 - `matchesFilter(row, filter, fields)` — tests a single row against a filter.
-- `fieldVisible(field, values)` — checks a field's `visibleWhen` condition against current form values (used by `MFormRenderer`).
-- `fieldMissing(fields, fieldName)` — checks for a missing required field.
-- `isValueField(field)` — narrows a `FormField` to a value-carrying field.
-- `emptyValue(field)` — returns the empty value for a form field type.
-- `normalizeOptions(options)` — normalizes `options` to `{ label, value }[]`.
+- `isComplete(rule)` — whether a rule takes part in filtering: valueless operators always, `between` with at least one end, others with a non-empty value; incomplete rules match everything (source: pkg:src/composables/filterBuilder.ts:89-96).
+
+The form-schema helpers `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` belong to `MFormRenderer`, not to the filter: see get_composable({"name":"fieldVisible"}).
 
 ## Examples
 

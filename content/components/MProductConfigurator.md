@@ -17,8 +17,8 @@ sources:
   - "pkg:src/__tests__/MProductConfigurator.test.ts:17-73"
   - "pkg:src/__tests__/ssr.test.ts:34"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:228"
-  - "docs@b784151:src/pages/components/inputs/MProductConfigurator.vue"
+  - "lib@63e26b0:CHANGELOG.md:233"
+  - "docs@a6d865f:src/pages/components/inputs/MProductConfigurator.vue"
   - "pkg:src/directives/vRipple.ts:31-33"
   - "pkg:src/directives/vTooltip.ts:45-49"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -286,4 +286,4 @@ const selection = ref<Record<string, string | string[] | Record<string, number> 
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MProductConfigurator.vue; site: https://m3ui.dev/components/inputs/mproductconfigurator.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MProductConfigurator.vue; site: https://m3ui.dev/components/inputs/mproductconfigurator.

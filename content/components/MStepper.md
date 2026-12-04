@@ -11,8 +11,8 @@ related: [MTimeline, MTabs, MProgressBar, MButton, MDialog]
 keywords: [stepper, wizard, steps, multi-step, progress steps, step indicator, checkout, kreator, kroki, wieloetapowy, etapy, wskaźnik kroków, krok po kroku, formularz wieloetapowy]
 sources:
   - "pkg:src/components/MStepper.vue"
-  - "docs@b784151:src/pages/components/navigation/MStepper.vue"
-  - "lib@5999b7c:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/navigation/MStepper.vue"
+  - "lib@63e26b0:CHANGELOG.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -51,7 +51,7 @@ A step indicator for a multi-step flow: numbered circles joined by a connector, 
 - `v-model` is the 0-based index of the active step. The component only changes it by click, and only when `linear` is `false` (source: pkg:src/components/MStepper.vue:41-45).
 - `linear` (default `true`): steps are not clickable, so only your code (Next/Back buttons) moves `modelValue`. `linear=false`: any step can be clicked and emits `update:modelValue` with its index, the active one included (it repeats the current value) (source: pkg:src/components/MStepper.vue:25-30; pkg:src/components/MStepper.vue:41-45).
 - Clickable area: the whole step in horizontal mode; in vertical mode the circle and the text column (source: pkg:src/components/MStepper.vue:56-60; pkg:src/components/MStepper.vue:126; pkg:src/components/MStepper.vue:143-147).
-- Vertical only: the slot `step-{i}` (`#step-0`, `#step-1`, ...) is rendered below the label of step `i` while that step is the active one, in a `mt-3` block. Horizontal mode ignores these slots (source: pkg:src/components/MStepper.vue:165-168). The slot does not appear in `api.json` (its `slots` list for `MStepper` is empty) because the name is dynamic; the demo documents it as `#step-{i}` (docs@b784151:src/pages/components/navigation/MStepper.vue).
+- Vertical only: the slot `step-{i}` (`#step-0`, `#step-1`, ...) is rendered below the label of step `i` while that step is the active one, in a `mt-3` block. Horizontal mode ignores these slots (source: pkg:src/components/MStepper.vue:165-168). The slot does not appear in `api.json` (its `slots` list for `MStepper` is empty) because the name is dynamic; the demo documents it as `#step-{i}` (docs@a6d865f:src/pages/components/navigation/MStepper.vue).
 - Nothing validates a transition: do the validation in your Next handler and set `error: true` on the failing step yourself.
 - A `modelValue` at or beyond `steps.length` marks every step completed (inferred from source: pkg:src/components/MStepper.vue:34-39).
 
@@ -173,7 +173,7 @@ const steps = [
 
 ## Pitfalls
 
-- `optional: true` prints the literal text "Opcional" (Spanish) in both directions; it is hardcoded, not read from the locale. The demo page describes it as "Optional", which is not what the code does. Do not use `optional` in a Polish UI; put "opcjonalny" in `description` instead (source: pkg:src/components/MStepper.vue:91-93; pkg:src/components/MStepper.vue:161-163; docs@b784151:src/pages/components/navigation/MStepper.vue).
+- `optional: true` prints the literal text "Opcional" (Spanish) in both directions; it is hardcoded, not read from the locale. The demo page describes it as "Optional", which is not what the code does. Do not use `optional` in a Polish UI; put "opcjonalny" in `description` instead (source: pkg:src/components/MStepper.vue:91-93; pkg:src/components/MStepper.vue:161-163; docs@a6d865f:src/pages/components/navigation/MStepper.vue).
 - `linear` defaults to `true`: clicking a step does nothing. If a click handler "does not fire", this is why.
 - The `step-{i}` slots exist only for `direction="vertical"`; a horizontal stepper renders no content, so show the active step's body yourself under it.
 - Steps are keyed by index; reordering or inserting steps keeps old DOM for the same positions (source: pkg:src/components/MStepper.vue:54; pkg:src/components/MStepper.vue:112).
@@ -181,5 +181,5 @@ const steps = [
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/navigation/MStepper.vue; site: https://m3ui.dev/components/navigation/mstepper.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MStepper.vue; site: https://m3ui.dev/components/navigation/mstepper.
 - Example apps that use it: `store` (https://m3ui.dev/examples/store).

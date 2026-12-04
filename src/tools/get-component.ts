@@ -3,6 +3,7 @@ import type { Part } from '../format.ts'
 import {
   code,
   commonShape,
+  fitMarkdown,
   fitParts,
   formatOf,
   jsonPartsResult,
@@ -14,6 +15,7 @@ import {
   text,
   truncationFooter,
 } from '../format.ts'
+import { aliasUnion } from '../template.ts'
 import { MAIN_ENTRY, defineTool, findComponent, sectionBody, sectionTitle, suggestComponents } from '../tool.ts'
 import type { ComponentRecord } from '../types.ts'
 
@@ -52,20 +54,36 @@ export function componentHeader(c: ComponentRecord): string {
   return lines.join('\n')
 }
 
-function propsTable(c: ComponentRecord): string {
+/** A prop type, with the values of a named string-union alias spelled out (`TextVariant` alone tells nothing). */
+function typeCell(type: string, lookup?: (name: string) => string | undefined): string {
+  const values = lookup ? aliasUnion(type, lookup) : null
+  if (!values) return code(type)
+  const shown = values.slice(0, 16).map((v) => `'${v}'`).join(' | ')
+  return `${code(type)}: ${code(values.length > 16 ? `${shown} | …` : shown)}`
+}
+
+function propsTable(c: ComponentRecord, lookup?: (name: string) => string | undefined): string {
   const models = new Set(c.api.models ?? [])
   const rows = c.api.props.map((p) => [
     `${code(p.name)}${p.model || models.has(p.name) ? ' (v-model)' : ''}${p.required ? ' (required)' : ''}`,
-    code(p.type),
+    typeCell(p.type, lookup),
     code(p.default),
     p.description,
   ])
   return `### Props\n\n${table(['Prop', 'Type', 'Default', 'Description'], rows)}`
 }
 
-export function apiParts(c: ComponentRecord): Part[] {
+/** `lookup` returns the source declaring a named type (component types first, then the library's), for typeCell. */
+export function apiParts(c: ComponentRecord, lookup?: (name: string) => string | undefined): Part[] {
   const parts: Part[] = []
-  if (c.api.props.length) parts.push({ key: 'props', markdown: propsTable(c), json: c.api.props })
+  if (c.api.props.length) {
+    // JSON gets the same expansion as the table: `values` for a prop typed with a string-union alias.
+    const json = c.api.props.map((p) => {
+      const values = lookup ? aliasUnion(p.type, lookup) : null
+      return values ? { ...p, values } : p
+    })
+    parts.push({ key: 'props', markdown: propsTable(c, lookup), json })
+  }
   if (c.api.events.length) {
     parts.push({
       key: 'events',
@@ -147,8 +165,23 @@ function curatedParts(c: ComponentRecord, keys: readonly string[]): Part[] {
   return parts
 }
 
+// Default (no `sections`): the API an agent needs to write code (props, events, slots), the summary, then the pitfalls,
+// before usage and the rest. In card order the pitfalls came last and were cut by the default maxChars in all but 5 of
+// 240 cards; this order keeps them in about 200. Exposed and types (also in get_type) come after.
+const DEFAULT_ORDER: readonly string[] = [
+  'props',
+  'events',
+  'slots',
+  'summary',
+  'pitfalls',
+  'usage',
+  'exposed',
+  'types',
+  ...COMPONENT_SECTIONS.filter((s) => !['api', 'summary', 'usage', 'pitfalls'].includes(s)),
+]
+
 function expandSections(requested: SectionKey[] | undefined): string[] {
-  if (!requested || requested.length === 0) return [...API_PARTS, ...COMPONENT_SECTIONS.filter((s) => s !== 'api')]
+  if (!requested || requested.length === 0) return [...DEFAULT_ORDER]
   const out: string[] = []
   for (const s of requested) {
     if (s === 'api') out.push(...API_PARTS)
@@ -169,7 +202,7 @@ export default defineTool({
     sections: z
       .array(z.enum(SECTION_ENUM))
       .optional()
-      .describe('Sections to return, in card order. Default: all (api first). "api" = props+events+slots+exposed+types.'),
+      .describe('Sections to return, in card order. Default: all, ordered props, events, slots, summary, pitfalls, usage, exposed, types, then the rest of the card. "api" = props+events+slots+exposed+types.'),
     ...commonShape,
   },
   handler(args, { store, engine }) {
@@ -181,10 +214,17 @@ export default defineTool({
     const keys = expandSections(args.sections)
     const apiKeys = keys.filter((k) => (API_PARTS as readonly string[]).includes(k))
     const parts: Part[] = []
-    const api = apiParts(c).filter((p) => apiKeys.includes(p.key))
+    const api = apiParts(c, (n) => c.api.types?.find((t) => t.name === n)?.source ?? store.typeMap().get(n)?.source).filter((p) => apiKeys.includes(p.key))
     if (api.length > 0) { const f = api[0]!; api[0] = { ...f, markdown: `## API\n\n${f.markdown}` } }
     parts.push(...api)
     parts.push(...curatedParts(c, keys.filter((k) => !apiKeys.includes(k))))
+    // Follow the order of `keys` (the default puts pitfalls before exposed/types); an API part that no longer
+    // follows another API part gets its own "## API: …" heading.
+    parts.sort((a, b) => keys.indexOf(a.key) - keys.indexOf(b.key))
+    const isApi = (p: Part | undefined) => !!p && (API_PARTS as readonly string[]).includes(p.key)
+    for (let i = 1; i < parts.length; i++) {
+      if (isApi(parts[i]) && !isApi(parts[i - 1])) parts[i] = { ...parts[i]!, markdown: parts[i]!.markdown.replace(/^### /, '## API: ') }
+    }
 
     const header = componentHeader(c)
     const sources = sourcesLine(c.sources)
@@ -221,22 +261,24 @@ export default defineTool({
       })
     }
 
-    const budget = max - header.length - sources.length - 260
-    const fit = fitParts(parts, budget, (p) => p.markdown.length)
-    let out = [header, ...fit.included.map((p) => p.markdown)].join('\n\n')
-    if (sources && fit.omitted.length === 0 && !fit.partial) out += `\n\n${sources}`
-    if (fit.partial || fit.omitted.length) {
-      const nextSections = fit.omitted.length ? fit.omitted : [fit.partial as string]
-      const next = { tool: 'get_component', args: { name: c.name, sections: nextSections } as Record<string, unknown> }
-      let note: string | undefined
-      if (fit.partial) {
-        const whole = parts.find((p) => p.key === fit.partial)
-        const need = Math.min(30000, (whole?.markdown.length ?? 0) + header.length + 600)
-        note = `Section "${fit.partial}" was cut; for all of it call get_component(${JSON.stringify({ name: c.name, sections: [fit.partial], maxChars: need })}).`
+    const build = (budget: number) => {
+      const fit = fitParts(parts, budget, (p) => p.markdown.length, { skip: !args.sections?.length })
+      let out = [header, ...fit.included.map((p) => p.markdown)].join('\n\n')
+      if (sources && fit.omitted.length === 0 && !fit.partial) out += `\n\n${sources}`
+      if (fit.partial || fit.omitted.length) {
+        const nextSections = fit.omitted.length ? fit.omitted : [fit.partial as string]
+        const next = { tool: 'get_component', args: { name: c.name, sections: nextSections } as Record<string, unknown> }
+        let note: string | undefined
+        if (fit.partial) {
+          const whole = parts.find((p) => p.key === fit.partial)
+          const need = Math.min(30000, (whole?.markdown.length ?? 0) + header.length + 600)
+          note = `Section "${fit.partial}" was cut; for all of it call get_component(${JSON.stringify({ name: c.name, sections: [fit.partial], maxChars: need })}).`
+        }
+        out += truncationFooter(fit.omittedChars, fit.omitted.length ? next : null, note)
       }
-      out += truncationFooter(fit.omittedChars, fit.omitted.length ? next : null, note)
+      return out
     }
-    return text(out)
+    return text(fitMarkdown(build, max, max - header.length - sources.length - 260))
   },
 })
 

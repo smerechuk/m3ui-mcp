@@ -75,7 +75,6 @@ const schema: FormSchema = {
 </template>
 ```
 
-
 ### Nuxt usage
 
 ```vue
@@ -93,7 +92,6 @@ const values = ref<Record<string, unknown>>({})
   <MFormRenderer :schema="schema" v-model="values" />
 </template>
 ```
-
 
 ### Submit with validation
 
@@ -126,4 +124,4 @@ const values = ref<Record<string, unknown>>({})
 
 ## Demo
 
-Component added in a recent release; demo page not yet available on m3ui.dev.
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MFormRenderer.vue and https://m3ui.dev/components/inputs/mformrenderer

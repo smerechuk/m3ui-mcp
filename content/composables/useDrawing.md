@@ -15,15 +15,15 @@ sources:
   - "pkg:src/__tests__/MDrawCanvas.test.ts"
   - "nuxt:dist/module.mjs:63-70"
   - "nuxt:README.md:92"
-  - "lib@5999b7c:CHANGELOG.md:411"
-  - "docs@b784151:src/pages/composables/useDrawing.vue"
+  - "lib@63e26b0:CHANGELOG.md:416"
+  - "docs@a6d865f:src/pages/composables/useDrawing.vue"
   - "https://m3ui.dev/composables/usedrawing.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-Returns the state and actions of the enclosing `MDrawCanvas` (tool, color, size, items, selection, layers, pages, zoom, undo/redo, export) so a toolbar or panel of your own, placed inside the canvas, can drive it. `MDrawToolbar` and `MDrawLayers` are built the same way (source: pkg:src/composables/useDrawing.ts:48-53; pkg:src/components/MDrawCanvas.vue:654-679; docs@b784151:src/pages/composables/useDrawing.vue).
+Returns the state and actions of the enclosing `MDrawCanvas` (tool, color, size, items, selection, layers, pages, zoom, undo/redo, export) so a toolbar or panel of your own, placed inside the canvas, can drive it. `MDrawToolbar` and `MDrawLayers` are built the same way (source: pkg:src/composables/useDrawing.ts:48-53; pkg:src/components/MDrawCanvas.vue:654-679; docs@a6d865f:src/pages/composables/useDrawing.vue).
 
 ## Usage
 
@@ -34,7 +34,7 @@ Returns the state and actions of the enclosing `MDrawCanvas` (tool, color, size,
 
 ## Returns
 
-The object is a plain (non-reactive) container of refs and functions (`DrawContext`); in a template read refs with `.value` (source: pkg:src/composables/useDrawing.ts:17-44; docs@b784151:src/pages/composables/useDrawing.vue).
+The object is a plain (non-reactive) container of refs and functions (`DrawContext`); in a template read refs with `.value` (source: pkg:src/composables/useDrawing.ts:17-44; docs@a6d865f:src/pages/composables/useDrawing.vue).
 
 | Field | Meaning |
 |---|---|
@@ -246,4 +246,4 @@ async function finish() {
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useDrawing.vue ; site: https://m3ui.dev/composables/usedrawing. Added in 1.3.0 with the drawing family (source: lib@5999b7c:CHANGELOG.md:411). Full app using the canvas: `sketchbook` example (https://m3ui.dev/examples/sketchbook).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useDrawing.vue ; site: https://m3ui.dev/composables/usedrawing. Added in 1.3.0 with the drawing family (source: lib@63e26b0:CHANGELOG.md:416). Full app using the canvas: `sketchbook` example (https://m3ui.dev/examples/sketchbook).

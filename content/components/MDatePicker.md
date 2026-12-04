@@ -32,11 +32,11 @@ sources:
   - "pkg:src/__tests__/fieldOverflow.test.ts:95-103"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:165"
-  - "lib@5999b7c:CHANGELOG.md:202"
-  - "lib@5999b7c:CHANGELOG.md:218"
-  - "lib@5999b7c:CHANGELOG.md:577-581"
-  - "docs@b784151:src/pages/components/inputs/MDatePicker.vue"
+  - "lib@63e26b0:CHANGELOG.md:170"
+  - "lib@63e26b0:CHANGELOG.md:207"
+  - "lib@63e26b0:CHANGELOG.md:223"
+  - "lib@63e26b0:CHANGELOG.md:582-586"
+  - "docs@a6d865f:src/pages/components/inputs/MDatePicker.vue"
   - "https://m3.material.io/components/date-pickers/overview"
 verified: { by: "B1", at: "2026-11-27", method: "source-read" }
 ---
@@ -69,7 +69,7 @@ An outlined 56px field that opens a teleported dropdown calendar to pick a singl
 ## Behavior
 
 - **Value format and display**: `modelValue` is an ISO `YYYY-MM-DD` string or `null`, parsed in local midnight (`T00:00:00`) and displayed via `Intl.DateTimeFormat(resolvedLocale, { day: 'numeric', month: 'short', year: 'numeric' })` (source: pkg:src/components/MDatePicker.vue:71-74; pkg:src/components/MDatePicker.vue:106-110).
-- **Picking and clearing**: clicking an enabled day emits `update:modelValue` with `day.iso` and closes the dropdown; clicking the trailing `close` icon emits `null` without opening the panel (source: pkg:src/components/MDatePicker.vue:96-104; pkg:src/components/MDatePicker.vue:186-192; lib@5999b7c:CHANGELOG.md:218).
+- **Picking and clearing**: clicking an enabled day emits `update:modelValue` with `day.iso` and closes the dropdown; clicking the trailing `close` icon emits `null` without opening the panel (source: pkg:src/components/MDatePicker.vue:96-104; pkg:src/components/MDatePicker.vue:186-192; lib@63e26b0:CHANGELOG.md:223).
 - **Month and year navigation**: stepping months moves through the 1st of each month so moving from the 31st never skips a month; picking a year keeps the current month (clamped inside `min`/`max` if needed), closes the year grid and returns focus to the month/year button (source: pkg:src/components/MDatePicker.vue:90-94; pkg:src/composables/_useCalendarMonth.ts:72-101; pkg:src/__tests__/calendarMonth.test.ts:34-42).
 - **Popup positioning and dismissal**: on open, the panel measures itself (`maxWidth: window.innerWidth - 16px`), aligns with the field's start/end edge or viewport edge, and flips above the field if there is not enough room below; it closes on outside `mousedown`, or when the field scrolls out of the visible area of its scroll container; while open it follows the field on scroll and resize (`useFollowAnchor`), so page scroll alone does not close it (source: pkg:src/components/MDatePicker.vue:115-159; pkg:src/composables/_popupPosition.ts:15-41; pkg:src/__tests__/popupPosition.test.ts:151-187).
 - Validation: `rules`, `required`, `validateOn` (default `blur`), `validateDebounce`, `name`, `error` (boolean or message), `errorLabel` and exposed `validate()` / `resetValidation()`. `blur` (no payload) is emitted when focus leaves the root while the panel is closed. `required` means a non-null `modelValue` and only applies inside `MForm` or with `rules`. `name` is not rendered in the DOM (the trigger is a `<button>`), it only registers the field in `MForm`. A rule failure is shown as `<p role="alert">` under the field and the trigger gets `aria-invalid` and `aria-describedby` (source: pkg:src/components/MDatePicker.vue:41-56; pkg:src/components/MDatePicker.vue:82-98; pkg:src/components/MDatePicker.vue:212-215; pkg:src/components/MDatePicker.vue:223-224; pkg:src/components/MDatePicker.vue:254).
@@ -195,5 +195,5 @@ const deadline = ref<string | null>(null)
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MDatePicker.vue; site: https://m3ui.dev/components/inputs/mdatepicker.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MDatePicker.vue; site: https://m3ui.dev/components/inputs/mdatepicker.
 - Used by example apps: `mail`, `roadmap`, `shifts` (https://m3ui.dev/examples).

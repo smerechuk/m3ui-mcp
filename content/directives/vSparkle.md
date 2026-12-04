@@ -11,8 +11,8 @@ sources:
   - "pkg:src/plugin.ts:152"
   - "pkg:src/__tests__/vSparkle.test.ts:25-83"
   - "nuxt:dist/runtime/plugin.js:40"
-  - "lib@5999b7c:CHANGELOG.md:426"
-  - "docs@b784151:src/pages/directives/v-sparkle.vue"
+  - "lib@63e26b0:CHANGELOG.md:431"
+  - "docs@a6d865f:src/pages/directives/v-sparkle.vue"
   - "pkg:src/components/MShape.vue"
   - "pkg:src/components/MButton.vue"
   - "pkg:src/components/MChip.vue"
@@ -21,7 +21,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 
 ## Summary
 
-`v-sparkle` makes little stars twinkle over an element to draw the eye to something new or special. They are drawn in a layer over the host, hidden from assistive technology, paused while the element is off screen or the tab is hidden, and absent under reduced motion (source: pkg:src/directives/vSparkle.ts:119-125). Added in 1.2.2 (source: lib@5999b7c:CHANGELOG.md:426).
+`v-sparkle` makes little stars twinkle over an element to draw the eye to something new or special. They are drawn in a layer over the host, hidden from assistive technology, paused while the element is off screen or the tab is hidden, and absent under reduced motion (source: pkg:src/directives/vSparkle.ts:119-125). Added in 1.2.2 (source: lib@63e26b0:CHANGELOG.md:431).
 
 ## Usage
 
@@ -156,9 +156,9 @@ defineProps<{ isNew: boolean }>()
 - Sparkles extend up to 10 to 15% past the host's edges (`overflow: visible` on the layer); an ancestor with `overflow: hidden` clips them, and so does the host itself when it has `overflow-hidden`: `MButton` and a typed `MChip` have it, so only the sparkles inside their box show (wrap them in an element with `v-sparkle` to let sparkles spill) (source: pkg:src/directives/vSparkle.ts:60; pkg:src/directives/vSparkle.ts:72; pkg:src/components/MButton.vue:101; pkg:src/components/MChip.vue:194-197).
 - The host is made `position: relative` inline at the first sparkle; with `trigger: 'hover'` that happens only on the first hover (source: pkg:src/directives/vSparkle.ts:53-57; pkg:src/__tests__/vSparkle.test.ts:47-58).
 - Shape names must be valid `ShapeName` values of `MShape` (`MShape` lists them, e.g. `'Heart'`, source: pkg:src/components/MShape.vue:22; the test uses `'Heart'`); an unknown name is a type error (source: pkg:src/directives/vSparkle.ts:17; pkg:src/directives/vSparkle.ts:35-39; pkg:src/__tests__/vSparkle.test.ts:63-70).
-- Default colours are CSS variables (`--color-primary`, `--color-tertiary`) resolved where the element is, so they follow its theme scope (source: pkg:src/directives/vSparkle.ts:65; docs@b784151:src/pages/directives/v-sparkle.vue).
+- Default colours are CSS variables (`--color-primary`, `--color-tertiary`) resolved where the element is, so they follow its theme scope (source: pkg:src/directives/vSparkle.ts:65; docs@a6d865f:src/pages/directives/v-sparkle.vue).
 - On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (inferred from source: pkg:src/directives/vSparkle.ts:126-128).
 
 ## Demo
 
-https://m3ui.dev/directives/v-sparkle (source: docs@b784151:src/pages/directives/v-sparkle.vue)
+https://m3ui.dev/directives/v-sparkle (source: docs@a6d865f:src/pages/directives/v-sparkle.vue)

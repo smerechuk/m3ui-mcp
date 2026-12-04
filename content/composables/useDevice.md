@@ -11,8 +11,8 @@ sources:
   - "pkg:src/composables/useDevice.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:src/composables/useWindowSizeClass.ts"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/composables/useDevice.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/composables/useDevice.vue"
   - "https://m3ui.dev/composables/usedevice.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
@@ -23,8 +23,8 @@ Returns `{ isMobile }`, a shared ref that is true while `window.innerWidth` is b
 
 ## Usage
 
-- A quick "is this a phone-width window" flag. It is a width test, not device detection: a desktop browser in a narrow window is `isMobile` too (source: pkg:src/composables/useDevice.ts:9; docs@b784151:src/pages/composables/useDevice.vue:25-26).
-- The breakpoint is fixed at 768 px and cannot be configured (source: pkg:src/composables/useDevice.ts:3; docs@b784151:src/pages/composables/useDevice.vue:59-61).
+- A quick "is this a phone-width window" flag. It is a width test, not device detection: a desktop browser in a narrow window is `isMobile` too (source: pkg:src/composables/useDevice.ts:9; docs@a6d865f:src/pages/composables/useDevice.vue:25-26).
+- The breakpoint is fixed at 768 px and cannot be configured (source: pkg:src/composables/useDevice.ts:3; docs@a6d865f:src/pages/composables/useDevice.vue:59-61).
 - For layouts that follow Material 3 (compact below 600, medium below 840, ...), prefer `useWindowSizeClass()`: it has real M3 classes, a height axis, element-size mode and server rendering with a known viewport. `useDevice` has none of those and does not match M3's 600 px compact boundary (source: pkg:src/composables/useWindowSizeClass.ts:13-19; pkg:src/composables/useDevice.ts:3).
 
 ## Returns
@@ -148,4 +148,4 @@ Use it for non-structural touches like this; for the layout itself use `useWindo
 ## Demo
 
 - Docs: https://m3ui.dev/composables/usedevice.md
-- Source: docs@b784151:src/pages/composables/useDevice.vue
+- Source: docs@a6d865f:src/pages/composables/useDevice.vue

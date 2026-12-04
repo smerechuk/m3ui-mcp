@@ -5,7 +5,7 @@ title: "When expression hurts: keep it calm"
 titlePl: "Kiedy ekspresja szkodzi: zachowaj spokój"
 summary: "Skip or dial down Expressive for dense data work, sensitive or high-stakes flows, familiar controls, repeated high-frequency tasks, low-end devices and users who prefer calm; use Standard springs, baseline type, small buttons and plain lists, which M3UI supports by default."
 summaryPl: "Pomiń lub osłab Expressive w gęstej pracy z danymi, delikatnych i ważnych przepływach, przy znanych kontrolkach, częstych zadaniach, słabych urządzeniach i dla użytkowników preferujących spokój; użyj sprężyn Standard, kroju bazowego, małych przycisków i zwykłych list, co M3UI wspiera domyślnie."
-keywords: [when not to, restraint, calm, dense, tables, admin, overuse, usability, performance, banking, sensitive, kiedy nie, umiar, spokój, gęste dane, tabele, panel kierownika, nadużycie, wydajność]
+keywords: [when not to, restraint, calm, dense, tables, admin, overuse, usability, performance, kiedy nie, kiedy nie używać, ekspresyjne animacje, umiar, spokój, gęste dane, tabele, panel kierownika, nadużycie, wydajność]
 principles:
   - id: dont-break-patterns
     statement: "Do not replace familiar patterns (vertical lists, labelled actions, standard navigation) with novel ones for the sake of style."

@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:206"
-  - "docs@b784151:src/pages/components/data-display/MTypewriter.vue"
+  - "lib@63e26b0:CHANGELOG.md:211"
+  - "docs@a6d865f:src/pages/components/data-display/MTypewriter.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MTypewriter` animates typing one phrase or cycling through `string[]` phrases behind a blinking caret, using `Intl.Segmenter` grapheme clusters, `smartBackspace` common-prefix erasing, viewport-triggered `IntersectionObserver` start, and reduced-motion whole-phrase swapping (source: pkg:src/components/MTypewriter.vue:2-12; lib@5999b7c:CHANGELOG.md:206).
+`MTypewriter` animates typing one phrase or cycling through `string[]` phrases behind a blinking caret, using `Intl.Segmenter` grapheme clusters, `smartBackspace` common-prefix erasing, viewport-triggered `IntersectionObserver` start, and reduced-motion whole-phrase swapping (source: pkg:src/components/MTypewriter.vue:2-12; lib@63e26b0:CHANGELOG.md:211).
 
 ## Usage
 
@@ -158,5 +158,5 @@ function replay() {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MTypewriter.vue and https://m3ui.dev/components/data-display/mtypewriter
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MTypewriter.vue and https://m3ui.dev/components/data-display/mtypewriter
 - Used by example apps: none listed in the docs examples.

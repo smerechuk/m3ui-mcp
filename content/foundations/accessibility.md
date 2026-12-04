@@ -5,7 +5,7 @@ title: "Accessibility: targets, contrast, focus, names, reduced motion"
 titlePl: "Dostępność: cele dotyku, kontrast, fokus, nazwy, ograniczony ruch"
 summary: "M3 asks for 48dp touch targets, 4.5:1 text contrast, visible focus, labelled icons and calm motion; M3UI covers contrast through roles and levels, focus and labels in components, but not 48dp expansion or dialog focus management, which you must add."
 summaryPl: "M3 wymaga celów dotyku 48dp, kontrastu tekstu 4,5:1, widocznego fokusa, opisanych ikon i spokojnego ruchu; M3UI zapewnia kontrast przez role i poziomy, fokus i etykiety w komponentach, ale nie rozszerza celów do 48dp ani nie zarządza fokusem w dialogach, to musisz dodać sam."
-keywords: [accessibility, a11y, touch target, 48dp, contrast, focus, aria, screen reader, keyboard, reduced motion, dialog, escape, dostępność, cel dotyku, kontrast, fokus, czytnik ekranu, klawiatura, ograniczenie ruchu, etykieta]
+keywords: [accessibility, a11y, touch target, 48dp, contrast, focus, aria, screen reader, keyboard, reduced motion, rozmiar dotyku, bezpieczne odstępy, dostępność, cel dotyku, kontrast, fokus, czytnik ekranu, klawiatura, ograniczenie ruchu, etykieta]
 principles:
   - id: touch-target-48
     statement: "Make every touch target at least 48x48dp, even when the visible control is smaller; larger when users are in a hurry or wear gloves."

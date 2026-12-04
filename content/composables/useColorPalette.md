@@ -16,8 +16,8 @@ sources:
   - "pkg:src/plugin.ts"
   - "pkg:src/__tests__/useColorPalette.test.ts"
   - "pkg:src/__tests__/dynamicColor.test.ts"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/composables/useColorPalette.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/composables/useColorPalette.vue"
   - "https://m3ui.dev/composables/usecolorpalette.md"
   - "nuxt:dist/runtime/plugin.js:29-34"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -204,5 +204,5 @@ const valid = () => /^#[0-9a-fA-F]{6}$/.test(brand.value)
 ## Demo
 
 - Docs page: https://m3ui.dev/composables/usecolorpalette.md
-- Palette generator demo: docs@b784151:src/pages/PalettesPage.vue
-- Source: docs@b784151:src/pages/composables/useColorPalette.vue
+- Palette generator demo: docs@a6d865f:src/pages/PalettesPage.vue
+- Source: docs@a6d865f:src/pages/composables/useColorPalette.vue

@@ -16,9 +16,9 @@ sources:
   - "pkg:src/components/MSnackbar.vue"
   - "pkg:src/composables/useToast.ts"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/composables/useToast.vue"
-  - "docs@b784151:scripts/generate-llms.mjs"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/composables/useToast.vue"
+  - "docs@a6d865f:scripts/generate-llms.mjs"
   - "https://m3.material.io/components/snackbar"
   - "pkg:src/styles/theme.css:5"
   - "pkg:src/components/MAlert.vue:40-44"
@@ -42,7 +42,7 @@ The visual host for toasts: `useToast()` mounts it once on `document.body` the f
 - Errors that must persist or block: `MAlert` (inline) or `MDialog`.
 - Several simultaneous long messages: `useNotification` (the notification host, a separate stack).
 - A message that needs a screen-reader announcement: see Accessibility; there is no live region.
-- The upstream docs host `MSnackbar` on the `useToast` page and the component has no demo page of its own, so the category `feedback` is assigned by this knowledge base (source: docs@b784151:scripts/generate-llms.mjs:246).
+- The upstream docs host `MSnackbar` on the `useToast` page and the component has no demo page of its own, so the category `feedback` is assigned by this knowledge base (source: docs@a6d865f:scripts/generate-llms.mjs:246).
 
 ## Anatomy and variants
 
@@ -65,12 +65,12 @@ The visual host for toasts: `useToast()` mounts it once on `document.body` the f
 - `icon: null` hides the icon; `icon: 'name'` replaces it (source: pkg:src/components/MSnackbar.vue:116-122; pkg:src/composables/useToast.ts:18).
 - Repeat counter: toasts with the same message and the same variant, without an action and not loading, merge into one toast with a badge (`count >= 2`) instead of stacking (source: pkg:src/components/MSnackbar.vue:100-107; pkg:src/composables/useToast.ts:62-75).
 - Countdown: a 2px bar at the bottom animates over `duration` ms (source: pkg:src/components/MSnackbar.vue:153-159).
-- The M3 Snackbar is a single colour, single-line surface; variants, the counter and the progress bar are library extensions, as the changelog states (source: lib@5999b7c:CHANGELOG.md:942).
+- The M3 Snackbar is a single colour, single-line surface; variants, the counter and the progress bar are library extensions, as the changelog states (source: lib@63e26b0:CHANGELOG.md:947).
 
 ## Behavior
 
 - The host is created lazily by the first `show()`: `createApp(...)` mounted on a `div#m3-toast-host` appended to `body`; it does nothing when `document` is undefined (source: pkg:src/composables/useToast.ts:24-37; pkg:src/composables/useToast.ts:58).
-- Because the host is a separate Vue app, it does not see your app's `provide`; the plugin registers the locale as an app-wide fallback so the close label follows `createM3UI({ locale })` (source: lib@5999b7c:CHANGELOG.md:719).
+- Because the host is a separate Vue app, it does not see your app's `provide`; the plugin registers the locale as an app-wide fallback so the close label follows `createM3UI({ locale })` (source: lib@63e26b0:CHANGELOG.md:724).
 - Default duration is 4000 ms, 6000 ms for `error`, and `0` means "stay" (always for `loading`) (source: pkg:src/composables/useToast.ts:78).
 - Pressing the action runs `onClick` and dismisses the toast; the close button dismisses only (source: pkg:src/components/MSnackbar.vue:132-137; pkg:src/components/MSnackbar.vue:147).
 - There is no pause on hover or focus and no Escape handler: timers are plain timeouts (source: pkg:src/composables/useToast.ts:80); the template has no keyboard handler (inferred from source: pkg:src/components/MSnackbar.vue:95-164).
@@ -208,7 +208,9 @@ defineExpose({ onScanRejected })
 - `loading` toasts stay until you `update` or `dismiss` them; forgetting the `catch` branch leaves a spinner on the screen forever (source: pkg:src/composables/useToast.ts:78; pkg:src/composables/useToast.ts:99-101).
 - Updating `loading: true` back on is not handled (the timer logic only runs when `loading` becomes false) (inferred from source: pkg:src/composables/useToast.ts:88-96).
 - Position is shared state: `position.value = ...` moves every toast of the app, not one (source: pkg:src/composables/useToast.ts:28).
+- The countdown bar shrinks toward the start edge: `origin-left`, and `m3-rtl:origin-right` on a right-to-left page (source: pkg:src/components/MSnackbar.vue:156).
+- Before 1.10.2 that direction followed the page's `lang`, not `dir`: Tailwind's lightningcss rewrote the `m3-rtl:` variant's `:dir(rtl)` into `:lang(ar)`, `:lang(he)`… checks, so a `dir="rtl"` page in another language was not mirrored. 1.10.2 matches the `dir` attribute; on an older version also set a right-to-left `lang` (source: pkg:src/styles/theme.css:6-11; lib@63e26b0:CHANGELOG.md:11; pkg:src/components/MSnackbar.vue:156).
 
 ## Demo
 
-- Hosted on the `useToast` page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useToast.vue; llms page: https://m3ui.dev/composables/msnackbar.md (source: docs@b784151:scripts/generate-llms.mjs:246).
+- Hosted on the `useToast` page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useToast.vue; llms page: https://m3ui.dev/composables/msnackbar.md (source: docs@a6d865f:scripts/generate-llms.mjs:246).

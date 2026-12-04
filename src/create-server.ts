@@ -70,7 +70,7 @@ function deviceAdvice(device: string | undefined): string {
 
 export function buildScreenPrompt(description: string, device?: string, framework?: 'vue' | 'nuxt'): string {
   const fwLine = framework === 'nuxt'
-    ? 'Target framework: Nuxt (auto-imports components and `useM3*` composables; functions, constants, and types still require explicit imports).'
+    ? 'Target framework: Nuxt (auto-imports components and `useM3*` composables; functions, constants, and types still require explicit imports). Before writing: get_setup({"target":"nuxt"}) for the module options; show toasts and drive progress only in the browser (topic "server-state"); charts, maps, PDF and editors render only when their peer package is installed (topic "optional-peers").'
     : framework === 'vue'
       ? 'Target framework: Vue 3 (explicit imports from `@m3ui-vue/m3ui-vue` or the component entry point; directives like `v-ripple` are registered globally if `createM3UI()` is installed).'
       : '5. Write the complete Vue SFC (`<script setup lang="ts">`; explicit imports from `@m3ui-vue/m3ui-vue` in plain Vue 3, or auto-imported components and `useM3*` composables in Nuxt).'

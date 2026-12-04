@@ -17,14 +17,14 @@ sources:
   - "pkg:src/__tests__/backlogComponents.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:28"
-  - "docs@b784151:src/pages/components/data-display/MCommentThread.vue"
+  - "lib@63e26b0:CHANGELOG.md:33"
+  - "docs@a6d865f:src/pages/components/data-display/MCommentThread.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MCommentThread` renders a comment section: comments with nested replies along a thread line, a box for a new comment, Reply, emoji reactions (`MReactions`) and, on your own comments, Edit and Delete. It does not change your data: it emits what the user did and you update `comments`. It is not an M3 spec component. (source: pkg:src/components/MCommentThread.vue:2-14; lib@5999b7c:CHANGELOG.md:28)
+`MCommentThread` renders a comment section: comments with nested replies along a thread line, a box for a new comment, Reply, emoji reactions (`MReactions`) and, on your own comments, Edit and Delete. It does not change your data: it emits what the user did and you update `comments`. It is not an M3 spec component. (source: pkg:src/components/MCommentThread.vue:2-14; lib@63e26b0:CHANGELOG.md:33)
 
 ## Usage
 
@@ -175,4 +175,4 @@ function onReact(comment: CommentItem, reactions: Reaction[]) {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MCommentThread.vue and https://m3ui.dev/components/data-display/mcommentthread
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MCommentThread.vue and https://m3ui.dev/components/data-display/mcommentthread

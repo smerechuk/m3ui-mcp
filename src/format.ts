@@ -119,10 +119,29 @@ export interface FitResult {
 }
 
 /**
+ * Builds a markdown response from a parts budget and shrinks the budget until the finished text (header, footer
+ * and its notes included) fits `maxChars`: footers vary in length, so a fixed reserve is not enough.
+ */
+export function fitMarkdown(build: (budget: number) => string, maxChars: number, firstBudget: number): string {
+  let budget = firstBudget
+  let out = build(budget)
+  for (let i = 0; i < 8 && out.length > maxChars && budget > 0; i++) {
+    budget = Math.max(0, budget - (out.length - maxChars) - 20)
+    out = build(budget)
+  }
+  return out.length > maxChars ? cutAtLine(out, maxChars - 8) : out
+}
+
+/**
  * Selects parts in order while they fit within the budget. The first part that doesn't fit when nothing has been
  * included yet is truncated (so the response is never empty); subsequent parts go to `omitted`.
  */
-export function fitParts(parts: Part[], budget: number, measure: (p: Part) => number): FitResult {
+/**
+ * Fits whole parts into `budget`, in order. By default the first part that does not fit ends the output (the rest is
+ * omitted, in order). With `skip`, a part that does not fit is omitted and smaller later parts are still tried, so a
+ * default view keeps short, important sections that follow a long one.
+ */
+export function fitParts(parts: Part[], budget: number, measure: (p: Part) => number, opts: { skip?: boolean } = {}): FitResult {
   const included: Part[] = []
   const omitted: string[] = []
   let used = 0
@@ -130,7 +149,7 @@ export function fitParts(parts: Part[], budget: number, measure: (p: Part) => nu
   let omittedChars = 0
   for (const part of parts) {
     const size = measure(part) + 2
-    if (omitted.length === 0 && used + size <= budget) {
+    if ((omitted.length === 0 || (opts.skip && included.length > 0)) && used + size <= budget) {
       included.push(part)
       used += size
       continue
@@ -250,7 +269,7 @@ export function jsonList<T>(
   let hi = items.length
   while (lo < hi) {
     const mid = Math.ceil((lo + hi) / 2)
-    const probe = JSON.stringify({ ok: true, kind, data: { ...meta, [listKey]: items.slice(0, mid) }, truncated: { omitted: [], next: next(mid) } }, null, 1)
+    const probe = JSON.stringify({ ok: true, kind, data: { ...meta, [listKey]: items.slice(0, mid), total: items.length }, truncated: { omitted: [`${listKey}[${mid}..${items.length - 1}]`], next: next(mid) } }, null, 1)
     if (probe.length <= maxChars) lo = mid
     else hi = mid - 1
   }

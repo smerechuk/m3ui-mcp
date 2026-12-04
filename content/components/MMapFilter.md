@@ -21,9 +21,9 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
   - "nuxt:dist/module.mjs:56-61"
-  - "lib@5999b7c:CHANGELOG.md:471"
-  - "lib@5999b7c:CHANGELOG.md:592"
-  - "docs@b784151:src/pages/components/map/MMapFilter.vue"
+  - "lib@63e26b0:CHANGELOG.md:476"
+  - "lib@63e26b0:CHANGELOG.md:597"
+  - "docs@a6d865f:src/pages/components/map/MMapFilter.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -200,4 +200,4 @@ const selected = ref<(string | number)[]>(['dock'])
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/map/MMapFilter.vue and https://m3ui.dev/components/map/mmapfilter
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapFilter.vue and https://m3ui.dev/components/map/mmapfilter

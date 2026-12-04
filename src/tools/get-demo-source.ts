@@ -54,19 +54,33 @@ export default defineTool({
     const source = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')
     const offset = Math.min(args.offset ?? 0, source.length)
     const notice = `Upstream demo page, ${DOCS_REPO}@${sha ? sha.slice(0, 7) : '?'}:${page}${host ? ` (hosted on ${host}'s page)` : ''}. No license: for reading only, do not copy it into the repository.`
-    const budget = Math.max(500, max - notice.length - 300)
-    let chunk = source.slice(offset, offset + budget)
-    if (offset + budget < source.length) {
-      const nl = chunk.lastIndexOf('\n')
-      if (nl > budget * 0.5) chunk = chunk.slice(0, nl + 1)
+    // Measures the finished response (JSON escaping and links included) and returns the longest page that fits
+    const render = (len: number) => {
+      let chunk = source.slice(offset, offset + len)
+      if (offset + len < source.length) {
+        const nl = chunk.lastIndexOf('\n')
+        if (nl > len * 0.5) chunk = chunk.slice(0, nl + 1)
+      }
+      const end = offset + chunk.length
+      const nextArgs = { component: name, offset: end, ...(format === 'json' ? { format } : {}), ...(args.maxChars ? { maxChars: args.maxChars } : {}) }
+      const next = end < source.length ? { tool: 'get_demo_source', args: nextArgs } : null
+      if (format === 'json') {
+        return jsonResult('demo-source', { name, page, sha, github, site, offset, length: source.length, source: chunk, notice }, next ? { omitted: [`source[${end}..${source.length}]`], next } : null)
+      }
+      let out = `# Demo: ${name}\n${notice}\n${github ? `GitHub: ${github}\n` : ''}\n\`\`\`vue\n${chunk.trimEnd()}\n\`\`\``
+      if (next) out += `\n\n---\nTruncated (${source.length - end} more chars). Next: ${callString(next)}`
+      return text(out)
     }
-    const end = offset + chunk.length
-    const next = end < source.length ? { tool: 'get_demo_source', args: { component: name, offset: end } } : null
-    if (format === 'json') {
-      return jsonResult('demo-source', { name, page, sha, github, site, offset, length: source.length, source: chunk, notice }, next ? { omitted: [`source[${end}..${source.length}]`], next } : null)
+    const fits = (len: number) => render(len).content[0]!.text.length <= max
+    let lo = 0
+    let hi = source.length - offset
+    if (fits(hi)) return render(hi)
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2)
+      if (fits(mid)) lo = mid
+      else hi = mid - 1
     }
-    let out = `# Demo: ${name}\n${notice}\n${github ? `GitHub: ${github}\n` : ''}\n\`\`\`vue\n${chunk.trimEnd()}\n\`\`\``
-    if (next) out += `\n\n---\nTruncated (${source.length - end} more chars). Next: ${callString(next)}`
-    return text(out)
+    if (lo === 0) return errorResult(format, 'too_large', `The demo page header for ${name} does not fit within maxChars=${max}. Raise maxChars.`)
+    return render(lo)
   },
 })

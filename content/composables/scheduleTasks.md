@@ -14,9 +14,9 @@ sources:
   - "pkg:src/components/MGantt.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:407"
-  - "docs@b784151:src/pages/components/gantt/MGantt.vue"
-  - "docs@b784151:src/examples/roadmap/useProject.ts"
+  - "lib@63e26b0:CHANGELOG.md:412"
+  - "docs@a6d865f:src/pages/components/gantt/MGantt.vue"
+  - "docs@a6d865f:src/examples/roadmap/useProject.ts"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---
@@ -191,5 +191,5 @@ const planned = computed(() => scheduleTasks(props.tasks, { calendar: calendar.v
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Functions list and the auto scheduling demo).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Functions list and the auto scheduling demo).
 - Example apps that use it: `roadmap` (https://m3ui.dev/examples/roadmap).

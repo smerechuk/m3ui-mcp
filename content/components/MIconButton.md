@@ -25,16 +25,16 @@ sources:
   - "pkg:src/__tests__/MIconButton.test.ts:61-92"
   - "pkg:src/__tests__/MCopyButton.test.ts:13-17"
   - "pkg:src/composables/_useSpring.ts:21-76"
-  - "lib@5999b7c:CHANGELOG.md:417"
-  - "lib@5999b7c:CHANGELOG.md:448"
-  - "lib@5999b7c:CHANGELOG.md:502"
-  - "lib@5999b7c:CHANGELOG.md:602"
-  - "lib@5999b7c:CHANGELOG.md:661"
-  - "lib@5999b7c:CHANGELOG.md:931"
+  - "lib@63e26b0:CHANGELOG.md:422"
+  - "lib@63e26b0:CHANGELOG.md:453"
+  - "lib@63e26b0:CHANGELOG.md:507"
+  - "lib@63e26b0:CHANGELOG.md:607"
+  - "lib@63e26b0:CHANGELOG.md:666"
+  - "lib@63e26b0:CHANGELOG.md:936"
   - "material-web@875a8b6:docs/components/icon-button.md:54-66"
   - "https://m3.material.io/components/icon-buttons/overview"
   - "https://m3.material.io/components/icon-buttons/guidelines"
-  - "docs@b784151:src/pages/components/buttons/MIconButton.vue"
+  - "docs@a6d865f:src/pages/components/buttons/MIconButton.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -43,7 +43,7 @@ verified:
 
 ## Summary
 
-`MIconButton` is a button that shows only a Material Symbol icon, in four variants (standard, filled, tonal, outlined) and the same five Expressive size tiers as `MButton`. Give it `checked` and it becomes M3's icon toggle button with a shape morph and a filled icon (source: pkg:src/components/MIconButton.vue:13-65; lib@5999b7c:CHANGELOG.md:661).
+`MIconButton` is a button that shows only a Material Symbol icon, in four variants (standard, filled, tonal, outlined) and the same five Expressive size tiers as `MButton`. Give it `checked` and it becomes M3's icon toggle button with a shape morph and a filled icon (source: pkg:src/components/MIconButton.vue:13-65; lib@63e26b0:CHANGELOG.md:666).
 
 ## Usage
 
@@ -63,7 +63,7 @@ verified:
 
 - Root: a square `<button>` (width = height = the tier size) with a state-layer overlay, ripple and one `MIcon` (source: pkg:src/components/MIconButton.vue:228-246).
 - `variant`: `standard` (default, `on-surface-variant` icon), `filled` (`primary` container), `tonal` (`secondary-container`), `outlined` (border follows the icon color). Icon buttons have no elevation in any variant (source: pkg:src/components/MIconButton.vue:209-224).
-- `size`: `xs` 32px, `sm` 40px (default), `md` 56px, `lg` 96px, `xl` 136px with icons of 20, 24, 24, 32 and 40px; or a **number** for a custom pixel box (icon = 55% of it unless `iconSize` is given) (source: pkg:src/components/MIconButton.vue:108-121; lib@5999b7c:CHANGELOG.md:417).
+- `size`: `xs` 32px, `sm` 40px (default), `md` 56px, `lg` 96px, `xl` 136px with icons of 20, 24, 24, 32 and 40px; or a **number** for a custom pixel box (icon = 55% of it unless `iconSize` is given) (source: pkg:src/components/MIconButton.vue:108-121; lib@63e26b0:CHANGELOG.md:422).
 - `shape`: `rounded` (pill) or `squared` (radius 12px for xs and sm, 16px md, 28px lg and xl; a custom pixel size uses 12px) (source: pkg:src/components/MIconButton.vue:108-121; pkg:src/components/MIconButton.vue:189).
 - Toggle (`checked` is a boolean): selected and unselected colors per variant. Unchecked filled is `surface-container`, checked filled `primary`; checked tonal is `secondary`; checked outlined is `inverse-surface` without a border; checked standard is `primary` (source: pkg:src/components/MIconButton.vue:194-207).
 - `checkedIcon` swaps the glyph while checked; the icon is drawn filled while checked, or always with `iconFilled` (source: pkg:src/components/MIconButton.vue:245).
@@ -89,7 +89,7 @@ verified:
 ## Accessibility
 
 - `label` becomes `aria-label`. Always set it: the glyph is rendered by `MIcon`, which is `aria-hidden`, so a button without `label` has no accessible name (source: pkg:src/components/MIconButton.vue:233; pkg:src/components/MIcon.vue:31-38).
-- `label` does not create a visible tooltip (it never sets `title`); wrap the button in `MTooltip` to show one (source: lib@5999b7c:CHANGELOG.md:602).
+- `label` does not create a visible tooltip (it never sets `title`); wrap the button in `MTooltip` to show one (source: lib@63e26b0:CHANGELOG.md:607).
 - A toggle exposes `aria-pressed` with the current boolean; a plain button has no `aria-pressed` (source: pkg:src/components/MIconButton.vue:234; pkg:src/__tests__/MIconButton.test.ts:6-19). One `label` serves both states: do not word it as an action that flips ("Włącz latarkę"), prefer a noun ("Latarka").
 - Touch target: the box is exactly the tier size, no invisible padding. `sm` (40px) is below 48dp; use `size="md"`, or a number such as `:size="48"` for toolbar-dense layouts (inferred from source: pkg:src/components/MIconButton.vue:108-121; pkg:src/components/MIconButton.vue:237; https://m3.material.io/components/icon-buttons/guidelines).
 - No focus classes: keyboard focus shows the browser's default outline unless you add `v-focus-ring` (inferred from source: pkg:src/components/MIconButton.vue:166-171).
@@ -198,12 +198,12 @@ const torch = defineModel<boolean>('torch', { default: false })
 - No `label` means no accessible name; the ligature text of the icon is hidden from assistive technology (source: pkg:src/components/MIcon.vue:31-38).
 - The button always renders the HTML attribute type=button, so it never submits a form and cannot be configured to (source: pkg:src/components/MIconButton.vue:232).
 - The button is always square: M3's narrow and wide icon-button widths are not implemented (source: pkg:src/components/MIconButton.vue:99-107).
-- The `size` tier values changed in the library once (md, lg and xl were 48, 56 and 64px before they were corrected to 56, 96 and 136px), so old screenshots or code that assumed the small values will look different (source: lib@5999b7c:CHANGELOG.md:931).
+- The `size` tier values changed in the library once (md, lg and xl were 48, 56 and 64px before they were corrected to 56, 96 and 136px), so old screenshots or code that assumed the small values will look different (source: lib@63e26b0:CHANGELOG.md:936).
 - The native button type is only set on the `<button>` root; with `to` (plain, non-toggle) the root is `RouterLink` and no `type` is rendered (source: pkg:src/components/MIconButton.vue:97; pkg:src/components/MIconButton.vue:231-232).
 - `disabled` together with `to` sets `disabled` on the link, which an anchor ignores; the click handler and ripple are off but the navigation still works (inferred from source: pkg:src/components/MIconButton.vue:235-238).
 - Class width overrides (`w-*`, `h-*`) have no effect: size is an inline style (source: pkg:src/components/MIconButton.vue:237).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/buttons/MIconButton.vue and https://m3ui.dev/components/buttons/miconbutton
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/buttons/MIconButton.vue and https://m3ui.dev/components/buttons/miconbutton
 - Used by almost every example app (automations, chat, circuits, dashboard, desktop, feed, files, flick, floor, forge, mail, maxflow, music, org, orvian, photo, recipes, roadmap, shifts, sketchbook, store, travel): https://m3ui.dev/examples

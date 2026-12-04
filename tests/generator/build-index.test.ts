@@ -249,7 +249,8 @@ describe('Material Web jako rodzaj "spec"', () => {
     expect(Object.keys(specs.items[0].sections)).toEqual(['summary', 'keyboard'])
     expect(specs.mapping).toEqual([{ md: 'md-demo-thing', spec: 'material-web-demo', status: 'stable', m3ui: ['MButton', 'MNoSuch'], note: null }])
     expect(r.warnings.some((w) => w.includes('"MNoSuch" is not in api.json'))).toBe(true)
-    expect(specs.items[0].sources[0].url).toBe('https://github.com/material-components/material-web/blob/875a8b6/README.md#L1-L3')
+    // Full SHA once SOURCES.lock.json pins material-web, the short one without it
+    expect(specs.items[0].sources[0].url).toMatch(/^https:\/\/github\.com\/material-components\/material-web\/blob\/875a8b6[0-9a-f]*\/README\.md#L1-L3$/)
     expect(JSON.parse(r.files.get('search-index.json')).documents.some((d) => d.id === 'spec:material-web-demo')).toBe(true)
   })
 })

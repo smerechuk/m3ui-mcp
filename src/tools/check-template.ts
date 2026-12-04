@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { commonShape, formatOf, jsonList, limitMarkdown, limitOf, text } from '../format.ts'
 import type { AttrNode, DirNode, ElNode } from '../template.ts'
-import { hasNuxtSignals, isElement, literalString, parseTemplate, scriptImports, simpleExp, staticArg, stringUnion, tagToPascal, walkElements } from '../template.ts'
+import { aliasUnion, hasNuxtSignals, isElement, literalString, parseTemplate, scriptImports, simpleExp, staticArg, stringUnion, tagToPascal, walkElements } from '../template.ts'
 import { closest, kebab, looseKey } from '../text.ts'
 import type { Context } from '../tool.ts'
 import { MAIN_ENTRY, defineTool } from '../tool.ts'
@@ -68,6 +68,8 @@ interface Run {
   tagsSeen: Map<string, number>
   missingImports: Map<string, string>
   entriesNeeded: Set<string>
+  /** Source of a named type (library types.json), for props typed with an alias of a string union. */
+  typeSource: (name: string) => string | undefined
 }
 
 function push(run: Run, el: ElNode | { loc: { start: { line: number, column: number } } }, severity: Severity, code: string, message: string, suggestion: string | null = null, tag: string | null = null) {
@@ -93,7 +95,7 @@ function checkBoundProp(
     return
   }
   given.add(compareKey(def.name))
-  const values = stringUnion(def.type)
+  const values = stringUnion(def.type) ?? aliasUnion(def.type, (n) => c.api.types?.find(t => t.name === n)?.source ?? run.typeSource(n))
   if (values && literalValue !== null && !values.includes(literalValue)) {
     push(run, node, 'error', 'bad-value', `${tag} prop "${def.name}" does not accept "${literalValue}". Allowed: ${values.join(', ')}.`, closest(literalValue, values, 1)[0] ?? null, tag)
   }
@@ -233,7 +235,7 @@ function pushSlot(run: Run, node: { loc: { start: { line: number, column: number
 export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt' | 'vue' = 'auto') {
   const store = ctx.store
   const parsed = parseTemplate(code)
-  const run: Run = { issues: [], tagsSeen: new Map(), missingImports: new Map(), entriesNeeded: new Set() }
+  const run: Run = { issues: [], tagsSeen: new Map(), missingImports: new Map(), entriesNeeded: new Set(), typeSource: (name) => store.typeMap().get(name)?.source }
   for (const e of parsed.errors) run.issues.push({ severity: 'error', code: 'syntax', line: e.line, column: e.column, tag: null, message: `Syntax: ${e.message}`, suggestion: null })
 
   const imports = scriptImports(parsed.script)
@@ -328,7 +330,8 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
     for (const v of values.values()) if (v.kind === 'composable' && v.nuxt?.name) nuxtAliases.set(v.nuxt.name, v.name)
     const seen = new Set<string>()
     for (const block of parsed.scriptBlocks) {
-      for (const m of block.content.matchAll(/\b(use[A-Z][A-Za-z0-9]*)\s*\(/g)) {
+      // A call written in a comment or a string ("defaults come from useLocale()") is text, not code
+      for (const m of codeOnly(block.content).matchAll(/\b(use[A-Z][A-Za-z0-9]*)\s*\(/g)) {
         const name = m[1]!
         if (seen.has(name) || imported.has(name)) continue
         seen.add(name)
@@ -364,7 +367,73 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
   return { mode, hasScript: parsed.hasScript, components: [...used].sort(), entriesNeeded: [...run.entriesNeeded].sort(), issues: run.issues, counts, parsedTemplate: parsed.hasTemplate || parsed.nodes.length > 0 }
 }
 
+/**
+ * Script with comments and string contents blanked (same length, newlines kept, so offsets and lines still match).
+ * `${…}` inside template literals stays: it is code. Regex literals are not recognized (a rare false positive).
+ */
+export function codeOnly(src: string): string {
+  const out = src.split('')
+  const blank = (from: number, to: number) => {
+    for (let k = from; k < to; k++) if (out[k] !== '\n') out[k] = ' '
+  }
+  let i = 0
+  const scanTemplate = (): void => {
+    // i is just after the opening backtick
+    let start = i
+    while (i < src.length) {
+      const ch = src[i]
+      if (ch === '\\') { i += 2; continue }
+      if (ch === '`') { blank(start, i); i++; return }
+      if (ch === '$' && src[i + 1] === '{') {
+        blank(start, i)
+        i += 2
+        scanCode('}')
+        start = i
+        continue
+      }
+      i++
+    }
+    blank(start, i)
+  }
+  const scanCode = (until: string | null): void => {
+    let depth = 0
+    while (i < src.length) {
+      const ch = src[i]!
+      const nx = src[i + 1]
+      if (ch === '/' && nx === '/') {
+        const end = src.indexOf('\n', i)
+        const stop = end < 0 ? src.length : end
+        blank(i, stop)
+        i = stop
+      } else if (ch === '/' && nx === '*') {
+        const end = src.indexOf('*/', i + 2)
+        const stop = end < 0 ? src.length : end + 2
+        blank(i, stop)
+        i = stop
+      } else if (ch === '"' || ch === "'") {
+        let j = i + 1
+        while (j < src.length && src[j] !== ch && src[j] !== '\n') j += src[j] === '\\' ? 2 : 1
+        blank(i + 1, j)
+        i = j + 1
+      } else if (ch === '`') {
+        i++
+        scanTemplate()
+      } else {
+        if (until && ch === '{') depth++
+        if (until && ch === '}') {
+          if (depth === 0) { i++; return }
+          depth--
+        }
+        i++
+      }
+    }
+  }
+  scanCode(null)
+  return out.join('')
+}
+
 const SEVERITY_LABEL: Record<Severity, string> = { error: 'ERROR', warning: 'WARN', info: 'INFO' }
+const SEVERITY_ORDER: Record<Severity, number> = { error: 0, warning: 1, info: 2 }
 
 export default defineTool({
   name: 'check_template',
@@ -380,8 +449,10 @@ export default defineTool({
     const format = formatOf(args)
     const r = checkTemplate(args.code, ctx, args.target ?? 'auto')
     const verdict = r.counts.error ? 'errors found' : r.counts.warning ? 'no errors, warnings to review' : 'ok'
+    // Errors first, then warnings, then notes (each by line), so a long list of notes never pushes an error past maxChars.
+    const issues = [...r.issues].sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] || a.line - b.line || a.column - b.column)
     if (format === 'json') {
-      return jsonList('template-check', { valid: r.counts.error === 0, verdict, mode: r.mode, counts: r.counts, components: r.components, entriesNeeded: r.entriesNeeded }, 'issues', r.issues, limitOf(args), () => null)
+      return jsonList('template-check', { valid: r.counts.error === 0, verdict, mode: r.mode, counts: r.counts, components: r.components, entriesNeeded: r.entriesNeeded }, 'issues', issues, limitOf(args), () => null)
     }
     const modeLabel = !r.hasScript && (args.target ?? 'auto') === 'auto' && r.mode === 'vue'
       ? 'Template fragment (no <script>)'
@@ -392,8 +463,21 @@ export default defineTool({
     if (r.entriesNeeded.length) lines.push(`Optional entry points used: ${r.entriesNeeded.join(', ')} (install their peer packages: get_setup).`)
     if (!r.parsedTemplate && !r.counts.error) lines.push('No <template> found: nothing to check.')
     lines.push('')
-    for (const i of r.issues) {
+    // Identical notes (e.g. @click on twenty MButtons) collapse into one line listing their positions.
+    const notes = new Map<string, { first: (typeof issues)[number], at: string[] }>()
+    for (const i of issues) {
+      if (i.severity === 'info') {
+        const key = `${i.code}\n${i.message}\n${i.suggestion ?? ''}`
+        const n = notes.get(key)
+        if (n) n.at.push(`L${i.line}:${i.column}`)
+        else notes.set(key, { first: i, at: [`L${i.line}:${i.column}`] })
+        continue
+      }
       lines.push(`- L${i.line}:${i.column} ${SEVERITY_LABEL[i.severity]} [${i.code}] ${i.message}${i.suggestion ? ` → ${i.suggestion}` : ''}`)
+    }
+    for (const { first: i, at } of notes.values()) {
+      const where = at.length > 1 ? `${at.length}× at ${at.slice(0, 12).join(', ')}${at.length > 12 ? ', …' : ''}` : at[0]
+      lines.push(`- ${where} ${SEVERITY_LABEL[i.severity]} [${i.code}] ${i.message}${i.suggestion ? ` → ${i.suggestion}` : ''}`)
     }
     if (!r.issues.length) lines.push('No problems found.')
     return text(limitMarkdown(lines.join('\n'), limitOf(args), null, 'Fix the first errors and run check_template again.'))

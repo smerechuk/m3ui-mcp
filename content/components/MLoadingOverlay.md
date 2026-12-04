@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MLoadingOverlay.vue"
   - "pkg:src/components/MSpinner.vue"
   - "pkg:src/components/MDialog.vue"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/overlays/MLoadingOverlay.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/overlays/MLoadingOverlay.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -49,7 +49,7 @@ A spinner with optional text that either covers a block of content (the `#conten
 
 - `visible` is required and controls the overlay. There is no model and no events (source: pkg:src/components/MLoadingOverlay.vue:13-16).
 - The component does not disable the covered content: the overlay layer catches pointer events, but keyboard focus can still reach controls under it (inferred from source: pkg:src/components/MLoadingOverlay.vue:58-62).
-- Attributes (`class`, `style`, `id`, `data-*`, `aria-*`) go to the root: in fullscreen mode to the overlay layer itself; in inline mode to the wrapper (`inheritAttrs: false` with attribute fallthrough bound by hand) (source: pkg:src/components/MLoadingOverlay.vue:11; pkg:src/components/MLoadingOverlay.vue:38; pkg:src/components/MLoadingOverlay.vue:49; lib@5999b7c:CHANGELOG.md:746).
+- Attributes (`class`, `style`, `id`, `data-*`, `aria-*`) go to the root: in fullscreen mode to the overlay layer itself; in inline mode to the wrapper (`inheritAttrs: false` with attribute fallthrough bound by hand) (source: pkg:src/components/MLoadingOverlay.vue:11; pkg:src/components/MLoadingOverlay.vue:38; pkg:src/components/MLoadingOverlay.vue:49; lib@63e26b0:CHANGELOG.md:751).
 - In fullscreen mode there is no Escape handling, scroll lock or focus trap (inferred from source: pkg:src/components/MLoadingOverlay.vue:27-47).
 
 ## Styling
@@ -177,5 +177,5 @@ const { status } = await useFetch('/api/orders')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/overlays/MLoadingOverlay.vue; site: https://m3ui.dev/components/overlays/mloadingoverlay.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/overlays/MLoadingOverlay.vue; site: https://m3ui.dev/components/overlays/mloadingoverlay.
 - No example app uses it (checked `src/examples`).

@@ -3,12 +3,12 @@
   "lockVersion": 1,
   "packages": {
     "@m3ui-vue/m3ui-vue": {
-      "version": "1.10.1",
+      "version": "1.10.2",
       "license": "MIT",
       "files": {
-        "package.json": "19fafac4c287754f8845ef0c762dcae3d16881d9ee77724bea080263998afff6",
-        "dist/api.json": "097e3d75fd11b2e1b789b0eb8edcb7b51015dc3efa8c13771865a51609cb103f",
-        "dist/API.md": "456d87fdce9abd476e1e713020eb6a8079b03ffe6ecdd0fa0efc23f2042a04a4",
+        "package.json": "1efb3f1ce65544c5a9b20f165f509ae13d73d0206309e06bf18ca9d988ef8cfd",
+        "dist/api.json": "b793d529b6c5b9410343ccea88e5fda0b216151c9aead9541b0e314c50b4c3a3",
+        "dist/API.md": "60b187427f406d856f370b8d6a3f8490f0d7253f30f1d524623b3d51d922d172",
         "dist/index.d.ts": "c0aa6adb35de413efb9f97447842a8953cd478e2c24e77229663e502ec02c531",
         "LICENSE": "9b51f45807ea6616603f19f3d08b12310b5c0598c53ca24709ffec58a662832a"
       }
@@ -30,19 +30,19 @@
     "m3ui-vue-docs": {
       "url": "https://github.com/SrWither/m3ui-vue-docs.git",
       "ref": "HEAD",
-      "sha": "b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa",
-      "commitDate": "2026-11-30T17:45:12-03:00",
-      "fetchedAt": "2026-12-02",
+      "sha": "a6d865f2c4f235613d39352357f1f063cdc67640",
+      "commitDate": "2026-12-03T16:10:18-03:00",
+      "fetchedAt": "2026-12-04",
       "license": "none",
       "cachePath": ".cache/m3ui-vue-docs"
     },
     "m3ui-vue": {
       "url": "https://github.com/SrWither/m3ui-vue.git",
-      "ref": "refs/tags/v1.10.1",
-      "sha": "5999b7c4ada3f96289397ed6d50550e564a0084b",
-      "version": "1.10.1",
-      "commitDate": "2026-11-30T17:30:17-03:00",
-      "fetchedAt": "2026-12-02",
+      "ref": "refs/tags/v1.10.2",
+      "sha": "63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3",
+      "version": "1.10.2",
+      "commitDate": "2026-12-02T14:02:55-03:00",
+      "fetchedAt": "2026-12-04",
       "license": "MIT",
       "cachePath": ".cache/m3ui-vue"
     },
@@ -52,33 +52,43 @@
       "sha": "24c58d9d4a587a769fff3035bf5689552d6c2c87",
       "version": "0.7.0",
       "commitDate": "2026-11-30T17:39:21-03:00",
-      "fetchedAt": "2026-12-02",
+      "fetchedAt": "2026-12-04",
       "license": "MIT",
       "cachePath": ".cache/m3ui-vue-nuxt"
+    },
+    "material-web": {
+      "url": "https://github.com/material-components/material-web.git",
+      "ref": "875a8b6b8827de2efdd51fc0c387c90b9954404a",
+      "sha": "875a8b6b8827de2efdd51fc0c387c90b9954404a",
+      "version": "2.5.0",
+      "commitDate": "2026-11-25T11:01:00-08:00",
+      "fetchedAt": "2026-12-04",
+      "license": "Apache-2.0",
+      "cachePath": ".cache/material-web"
     }
   },
   "downloads": {
     "llms.txt": {
       "url": "https://m3ui.dev/llms.txt",
-      "sha256": "dc0130e5a8361a5a81d00472f449b3243b567841700dd891e9ccaef4f61ac4d3",
-      "bytes": 60512,
-      "fetchedAt": "2026-12-02",
+      "sha256": "b1d48490f6bae51badc1004ea8247724814965643aeda181b85d68a8e3fe1e4d",
+      "bytes": 60665,
+      "fetchedAt": "2026-12-04",
       "license": "none (m3ui-vue-docs)",
       "cachePath": ".cache/downloads/llms.txt"
     },
     "llms-full.txt": {
       "url": "https://m3ui.dev/llms-full.txt",
-      "sha256": "12a077162b2ebf5290f734726d97307b0f88950f13aea384f4755e00c7159ef5",
-      "bytes": 852318,
-      "fetchedAt": "2026-12-02",
+      "sha256": "a1b9ad4e00c03b4982ae0bea18c3efce165cb082e363c49a7f35142d5ec5379f",
+      "bytes": 854436,
+      "fetchedAt": "2026-12-04",
       "license": "none (m3ui-vue-docs)",
       "cachePath": ".cache/downloads/llms-full.txt"
     },
     "material-symbols-metadata": {
       "url": "https://fonts.google.com/metadata/icons?key=material_symbols&incomplete=true",
-      "sha256": "eb2ce0f97708ac4c121060825b411f36252225b99500ed96657e090c5b16cf58",
-      "bytes": 5834673,
-      "fetchedAt": "2026-12-02",
+      "sha256": "7ce6289b3ef52e15e41ff95dc7369be5efc1b0f9d1b42a3e4d222a226fc27552",
+      "bytes": 5836667,
+      "fetchedAt": "2026-12-04",
       "license": "Apache-2.0 (Google Fonts / Material Symbols)",
       "cachePath": ".cache/downloads/material-symbols-metadata.json"
     }

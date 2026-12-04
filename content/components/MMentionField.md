@@ -16,8 +16,8 @@ sources:
   - "pkg:src/components/MMentionField.vue:323-388"
   - "pkg:src/__tests__/MMentionField.test.ts:53-163"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:136"
-  - "docs@b784151:src/pages/components/inputs/MMentionField.vue"
+  - "lib@63e26b0:CHANGELOG.md:141"
+  - "docs@a6d865f:src/pages/components/inputs/MMentionField.vue"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -241,5 +241,5 @@ const sources = [
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mmentionfield
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MMentionField.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MMentionField.vue
 - Used by example apps: none in the registry.

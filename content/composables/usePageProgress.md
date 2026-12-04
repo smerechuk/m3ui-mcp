@@ -12,8 +12,8 @@ sources:
   - "pkg:src/components/MPageProgress.vue"
   - "pkg:src/__tests__/usePageProgress.test.ts"
   - "pkg:src/index.ts"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/composables/usePageProgress.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/composables/usePageProgress.vue"
   - "https://m3ui.dev/composables/usepageprogress.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -174,4 +174,4 @@ router.onError(() => { done() })
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/usePageProgress.vue ; site: https://m3ui.dev/composables/usepageprogress. Introduced in 0.6.2 together with the `auto` prop (source: lib@5999b7c:CHANGELOG.md:1048-1049).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/usePageProgress.vue ; site: https://m3ui.dev/composables/usepageprogress. Introduced in 0.6.2 together with the `auto` prop (source: lib@63e26b0:CHANGELOG.md:1053-1054).

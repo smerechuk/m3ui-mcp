@@ -16,8 +16,8 @@ sources:
   - "pkg:dist/index.d.ts"
   - "pkg:src/composables/useLocale.ts"
   - "pkg:src/__tests__/ssr.test.ts"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/tables/MDataTable.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/tables/MDataTable.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -56,15 +56,15 @@ The feature-rich table: everything `MTable` does (sort, search, paging, checkbox
 
 ## Behavior
 
-- Sorting, searching, paging, selection and `rowClick` follow the same rules as `MTable`: sort cycles asc, desc, off with textual numeric-aware comparison; search matches the stringified values of the visible columns, so hidden columns are not searched; selection is by row object matched on `rowKey`, kept across pages; the header checkbox acts on the current page; a row click emits `rowClick` unless `selectOnRowClick` makes it toggle selection (source: pkg:src/components/MDataTable.vue:186-220; pkg:src/components/MDataTable.vue:271-289; pkg:src/components/MDataTable.vue:539; lib@5999b7c:CHANGELOG.md:852).
-- Server mode: rows are shown as given, `total` feeds the pager and the counter, and `fetch` carries `{ page, perPage, search, sortKey, sortDir }` once on mount and after each change of search, sort or page (source: pkg:src/components/MDataTable.vue:192-198; pkg:src/components/MDataTable.vue:233-269; lib@5999b7c:CHANGELOG.md:1395).
+- Sorting, searching, paging, selection and `rowClick` follow the same rules as `MTable`: sort cycles asc, desc, off with textual numeric-aware comparison; search matches the stringified values of the visible columns, so hidden columns are not searched; selection is by row object matched on `rowKey`, kept across pages; the header checkbox acts on the current page; a row click emits `rowClick` unless `selectOnRowClick` makes it toggle selection (source: pkg:src/components/MDataTable.vue:186-220; pkg:src/components/MDataTable.vue:271-289; pkg:src/components/MDataTable.vue:539; lib@63e26b0:CHANGELOG.md:857).
+- Server mode: rows are shown as given, `total` feeds the pager and the counter, and `fetch` carries `{ page, perPage, search, sortKey, sortDir }` once on mount and after each change of search, sort or page (source: pkg:src/components/MDataTable.vue:192-198; pkg:src/components/MDataTable.vue:233-269; lib@63e26b0:CHANGELOG.md:1400).
 - Expansion: open rows are tracked by `rowKey` in a set, so they stay open across sorting and paging. The panel animates its height over 250ms (`grid-template-rows` from `0fr` to `1fr`). The `#row-expand` content is rendered for every visible row, open or not (source: pkg:src/components/MDataTable.vue:291-297; pkg:src/components/MDataTable.vue:568-578; pkg:src/components/MDataTable.vue:595-607).
 - `checkboxes` (with `selectable`): `always` (default) shows every row checkbox; `hover` hides them while nothing is selected and shows a row's checkbox on hover or focus, and all of them once anything is selected; touch screens always show them (since 1.10.0; source: pkg:src/components/MDataTable.vue:54-68; pkg:src/components/MDataTable.vue:130; pkg:src/components/MDataTable.vue:277).
 - Column toggle: the icon button opens a small absolutely positioned list of checkboxes; it closes only by pressing the button again (no click-away or Escape handler in the file). Hidden state is per instance and not persisted (source: pkg:src/components/MDataTable.vue:178-180; pkg:src/components/MDataTable.vue:438-449) (inferred from source: pkg:src/components/MDataTable.vue:438-449).
 - Column resize: a 4px handle on the right edge of a `resizable` header; dragging uses pointer events on `window`, the starting width is 150px unless it was resized before, and the minimum is 60px. The width is applied as an inline pixel width; it is not persisted and there is no keyboard resize (source: pkg:src/components/MDataTable.vue:367-388; pkg:src/components/MDataTable.vue:406-410; pkg:src/components/MDataTable.vue:484-488).
-- Minimum height: `minHeight` (CSS value) is set on the table wrapper. While loading, the skeleton draws enough rows to fill it, capped at `perPage`, but only when the value is in `px` or `rem`; with any other unit, or none, it draws `perPage` rows. The empty state always keeps at least 200px, or the `minHeight` minus a header height when given in `px` or `rem` (source: pkg:src/components/MDataTable.vue:311-365; pkg:src/components/MDataTable.vue:455; lib@5999b7c:CHANGELOG.md:1138-1150).
+- Minimum height: `minHeight` (CSS value) is set on the table wrapper. While loading, the skeleton draws enough rows to fill it, capped at `perPage`, but only when the value is in `px` or `rem`; with any other unit, or none, it draws `perPage` rows. The empty state always keeps at least 200px, or the `minHeight` minus a header height when given in `px` or `rem` (source: pkg:src/components/MDataTable.vue:311-365; pkg:src/components/MDataTable.vue:455; lib@63e26b0:CHANGELOG.md:1143-1155).
 - Export: the button builds a CSV from the visible columns and all filtered and sorted rows (all pages in client mode, only the rows you passed in server mode), downloads it as `data.csv`, and quotes only values containing a comma or a quote (a value with a line break is not quoted). The file has no BOM, so Excel may misread non-ASCII text (source: pkg:src/components/MDataTable.vue:390-404).
-- Row-actions and row-expand slots are detected on every render, so they can appear and disappear (`v-if` on the template) (source: pkg:src/components/MDataTable.vue:161-171; lib@5999b7c:CHANGELOG.md:1121).
+- Row-actions and row-expand slots are detected on every render, so they can appear and disappear (`v-if` on the template) (source: pkg:src/components/MDataTable.vue:161-171; lib@63e26b0:CHANGELOG.md:1126).
 - Every visible row is in the DOM; there is no virtualization (source: pkg:src/components/MDataTable.vue:530-579).
 
 ## Styling
@@ -77,7 +77,7 @@ The feature-rich table: everything `MTable` does (sort, search, paging, checkbox
 
 - Native `<table>`, `<thead>`, `<th>`, `<td>`, so structure is exposed (source: pkg:src/components/MDataTable.vue:456-582).
 - Not provided: table caption or label, `aria-sort`, `aria-busy`, focusable sortable headers, keyboard row activation, keyboard column resize. Sorting and row clicks are mouse and touch only (inferred from source: pkg:src/components/MDataTable.vue:463-482; pkg:src/components/MDataTable.vue:531-540).
-- Icon buttons are named from the locale: clear search (`clearSearch`), column toggle (`columnsLabel` or `columns`), export (`exportLabel` or `exportCsv`), row expander (`expandLabel` or `expand`) (source: pkg:src/components/MDataTable.vue:424; pkg:src/components/MDataTable.vue:439; pkg:src/components/MDataTable.vue:451; pkg:src/components/MDataTable.vue:544; lib@5999b7c:CHANGELOG.md:541).
+- Icon buttons are named from the locale: clear search (`clearSearch`), column toggle (`columnsLabel` or `columns`), export (`exportLabel` or `exportCsv`), row expander (`expandLabel` or `expand`) (source: pkg:src/components/MDataTable.vue:424; pkg:src/components/MDataTable.vue:439; pkg:src/components/MDataTable.vue:451; pkg:src/components/MDataTable.vue:544; lib@63e26b0:CHANGELOG.md:546).
 - The expander has the same label open and closed and no `aria-expanded` (inferred from source: pkg:src/components/MDataTable.vue:542-549).
 - Checkboxes (header and rows, and in the column menu) are `MCheckbox` without their own label; the column menu rows wrap the text in a `<label>`, the table checkboxes do not (inferred from source: pkg:src/components/MDataTable.vue:441-447; pkg:src/components/MDataTable.vue:461; pkg:src/components/MDataTable.vue:552).
 - The search input has only a placeholder (source: pkg:src/components/MDataTable.vue:423).
@@ -297,5 +297,5 @@ const rows = [{ id: 1, name: 'Kubek', qty: 12 }]
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/tables/MDataTable.vue; site: https://m3ui.dev/components/tables/mdatatable.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/tables/MDataTable.vue; site: https://m3ui.dev/components/tables/mdatatable.
 - Example apps that use it: `dashboard` (https://m3ui.dev/examples).

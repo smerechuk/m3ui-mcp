@@ -13,7 +13,7 @@ sources:
   - "pkg:src/components/MGrid.vue:1-111"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "docs@b784151:src/pages/components/layout/MGrid.vue"
+  - "docs@a6d865f:src/pages/components/layout/MGrid.vue"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 
@@ -150,4 +150,4 @@ const note = ref('')
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MGrid.vue and https://m3ui.dev/components/layout/mgrid
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MGrid.vue and https://m3ui.dev/components/layout/mgrid

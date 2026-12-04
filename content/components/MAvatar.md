@@ -14,10 +14,10 @@ sources:
   - "pkg:src/components/MListItem.vue"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:981"
-  - "lib@5999b7c:CHANGELOG.md:1359"
-  - "docs@b784151:src/pages/components/data-display/MAvatar.vue"
-  - "docs@b784151:src/examples/registry.ts"
+  - "lib@63e26b0:CHANGELOG.md:986"
+  - "lib@63e26b0:CHANGELOG.md:1364"
+  - "docs@a6d865f:src/pages/components/data-display/MAvatar.vue"
+  - "docs@a6d865f:src/examples/registry.ts"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -146,12 +146,12 @@ defineProps<{ picker: string }>()
 
 ## Pitfalls
 
-- Looking for an image prop: there is none. An old changelog entry mentions an image fallback, but the current source has no image at all, and a later entry confirms there is no image-source prop (source: lib@5999b7c:CHANGELOG.md:1359; lib@5999b7c:CHANGELOG.md:981; pkg:src/components/MAvatar.vue:2-5).
+- Looking for an image prop: there is none. An old changelog entry mentions an image fallback, but the current source has no image at all, and a later entry confirms there is no image-source prop (source: lib@63e26b0:CHANGELOG.md:1364; lib@63e26b0:CHANGELOG.md:986; pkg:src/components/MAvatar.vue:2-5).
 - `fallback` is used only when `name` is missing or gives no initials; it never shows next to initials (source: pkg:src/components/MAvatar.vue:17-25).
 - `size` is a number of pixels, not a Tailwind class or a string like `"lg"` (source: pkg:src/components/MAvatar.vue:13-15).
 - A name that is only whitespace falls through to `fallback` or `?` (source: pkg:src/components/MAvatar.vue:19-22).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MAvatar.vue; site: https://m3ui.dev/components/data-display/mavatar.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MAvatar.vue; site: https://m3ui.dev/components/data-display/mavatar.
 - Example applications using `MAvatar`: chat, dashboard, desktop, feed, flick, forge, mail, org, roadmap, shifts, store (upstream `src/examples`).

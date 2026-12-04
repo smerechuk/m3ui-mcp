@@ -1,13 +1,16 @@
 // list_recipes and get_recipe (shared helper file; tools exported separately).
 import { z } from 'zod'
 import type { Part } from '../format.ts'
-import { commonShape, fitParts, formatOf, jsonList, jsonPartsResult, MAX_MAX_CHARS, limitMarkdown, limitOf, list, notFound, sourcesLine, text, truncationFooter } from '../format.ts'
+import { commonShape, fitMarkdown, fitParts, formatOf, jsonList, jsonPartsResult, MAX_MAX_CHARS, limitMarkdown, limitOf, list, notFound, sourcesLine, text, truncationFooter } from '../format.ts'
 import { closest } from '../text.ts'
 import type { Context } from '../tool.ts'
 import { defineTool, findById, sectionBody, sectionTitle } from '../tool.ts'
 import type { RecipeRecord } from '../types.ts'
 
 const RECIPE_SECTIONS = ['when', 'components', 'guideline', 'code', 'phone', 'wide', 'pitfalls'] as const
+// Default order (no `sections`): the code and its pitfalls come right after "when"; in card order the code sat behind three
+// descriptive sections and fitted the default maxChars in 4 of 18 recipes, the pitfalls in none.
+const RECIPE_DEFAULT_ORDER: readonly string[] = ['when', 'code', 'pitfalls', 'components', 'phone', 'wide', 'guideline']
 
 function findRecipe(ctx: Context, id: string): RecipeRecord | undefined {
   const items = ctx.store.recipes()
@@ -57,7 +60,7 @@ export const getRecipe = defineTool({
     const r = findRecipe(ctx, args.id)
     if (!r) return notFound(format, args.id, closest(args.id, ctx.store.recipes().map((x) => x.id), 3), 'Use list_recipes.')
     const requested = args.sections?.length ? new Set(args.sections) : null
-    const keys = requested ? RECIPE_SECTIONS.filter(k => requested.has(k)) : [...RECIPE_SECTIONS]
+    const keys = requested ? RECIPE_SECTIONS.filter(k => requested.has(k)) : [...RECIPE_DEFAULT_ORDER]
     const parts: Part[] = []
     for (const key of keys) {
       let md = r.sections?.[key] ? sectionBody(r.sections[key] as string) : null
@@ -76,12 +79,15 @@ export const getRecipe = defineTool({
       `id: \`${r.id}\` · devices: ${r.devices.join(', ')} · components: ${list(r.components)}${r.composables?.length ? ` · composables: ${r.composables.join(', ')}` : ''}${r.guidelines?.length ? ` · guidelines: ${r.guidelines.join(', ')}` : ''}`,
     ].join('\n')
     const sources = sourcesLine(r.sources)
-    const fit = fitParts(parts, max - head.length - sources.length - 260, (p) => p.markdown.length)
-    let out = [head, ...fit.included.map((p) => p.markdown)].join('\n\n')
-    if (sources && !fit.omitted.length && !fit.partial) out += `\n\n${sources}`
-    if (fit.omitted.length || fit.partial) {
-      out += truncationFooter(fit.omittedChars, fit.omitted.length ? { tool: 'get_recipe', args: { id: r.id, sections: fit.omitted } } : null, fit.partial ? `Section "${fit.partial}" was cut; raise maxChars.` : undefined)
+    const build = (budget: number) => {
+      const fit = fitParts(parts, budget, (p) => p.markdown.length, { skip: !requested })
+      let out = [head, ...fit.included.map((p) => p.markdown)].join('\n\n')
+      if (sources && !fit.omitted.length && !fit.partial) out += `\n\n${sources}`
+      if (fit.omitted.length || fit.partial) {
+        out += truncationFooter(fit.omittedChars, fit.omitted.length ? { tool: 'get_recipe', args: { id: r.id, sections: fit.omitted } } : null, fit.partial ? `Section "${fit.partial}" was cut; raise maxChars.` : undefined)
+      }
+      return out
     }
-    return text(out)
+    return text(fitMarkdown(build, max, max - head.length - sources.length - 260))
   },
 })

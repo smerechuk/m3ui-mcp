@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/motion.ts"
   - "pkg:src/__tests__/useScrollReveal.test.ts"
   - "pkg:src/index.ts"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/composables/useScrollReveal.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/composables/useScrollReveal.vue"
   - "https://m3.material.io/styles/motion/overview/how-it-works"
   - "https://m3ui.dev/composables/usescrollreveal.md"
 verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-read" }
@@ -22,7 +22,7 @@ verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-r
 
 ## Summary
 
-Fades elements in (optionally sliding up, sideways or growing) as they scroll into view, on Material 3 springs played as compositor animations, cascading when several enter together; the composable form of the `v-reveal` directive (source: pkg:src/composables/useScrollReveal.ts:125-130; lib@5999b7c:CHANGELOG.md:458).
+Fades elements in (optionally sliding up, sideways or growing) as they scroll into view, on Material 3 springs played as compositor animations, cascading when several enter together; the composable form of the `v-reveal` directive (source: pkg:src/composables/useScrollReveal.ts:125-130; lib@63e26b0:CHANGELOG.md:463).
 
 ## Usage
 
@@ -43,6 +43,7 @@ Options (`ScrollRevealOptions`) and defaults: `effect` `'fade-up'` (also `fade`,
 - The options are read once when the composable is called; changing them later has no effect, and whether reduced motion is on is also decided then (source: pkg:src/composables/useScrollReveal.ts:45-51; pkg:src/composables/useScrollReveal.ts:131).
 - Elements are attached after render (`flush: 'post'`); the target is watched, so elements added later (a `v-for` that grows) are observed and removed ones released. On unmount the observer is disconnected (source: pkg:src/composables/useScrollReveal.ts:136-145).
 - Nothing is hidden on the server, without `IntersectionObserver`, or with `prefers-reduced-motion: reduce`: the elements are simply there (source: pkg:src/composables/useScrollReveal.ts:85-87; pkg:src/composables/useScrollReveal.ts:107-111; pkg:src/__tests__/useScrollReveal.test.ts:74-82).
+- Server rendering throws `ReferenceError: Element is not defined` when the target resolves to anything truthy that is not an element, including an empty array: the immediate watcher runs once on the server and checks `instanceof Element`, which does not exist in Node. A single template ref is safe (it is `undefined` on the server); for arrays and getters return `null` until there are elements (source: pkg:src/composables/useScrollReveal.ts:133-144).
 - Hiding happens after mount, on the client. The server HTML shows the elements, so on a hydrated page the first paint can show them before they are hidden and revealed again (inferred from source: pkg:src/composables/useScrollReveal.ts:107-112; pkg:src/composables/useScrollReveal.ts:143).
 - Nuxt: auto-imported as `useM3ScrollReveal`. The `v-reveal` directive is registered by `createM3UI()`.
 
@@ -82,8 +83,9 @@ import { MCard, useScrollReveal } from '@m3ui-vue/m3ui-vue'
 const items = ref<HTMLElement[]>([])
 const orders = ['Zamówienie A', 'Zamówienie B', 'Zamówienie C', 'Zamówienie D']
 
-// the array filled by the v-for refs is watched, so rows added later are observed too
-useScrollReveal(items, { effect: 'fade-up', stagger: 50 })
+// the array filled by the v-for refs is watched, so rows added later are observed too;
+// null (not an empty array) until the rows exist keeps server rendering safe
+useScrollReveal(() => (items.value.length ? items.value : null), { effect: 'fade-up', stagger: 50 })
 </script>
 
 <template>
@@ -105,7 +107,7 @@ import { useScrollReveal } from '@m3ui-vue/m3ui-vue'
 const root = ref<HTMLElement>()
 
 // a getter: every direct child of the container, resolved after render
-const { stop } = useScrollReveal(() => (root.value ? [...root.value.children] : []), {
+const { stop } = useScrollReveal(() => (root.value ? [...root.value.children] : null), {
   effect: 'scale',
   scheme: 'expressive',
   speed: 'slow',
@@ -131,7 +133,7 @@ Note: after `stop()` elements that are currently hidden stay hidden (inferred fr
 <!-- nuxt -->
 <script setup lang="ts">
 const grid = ref<HTMLElement>()
-useM3ScrollReveal(() => (grid.value ? [...grid.value.children] : []), { stagger: 40 })
+useM3ScrollReveal(() => (grid.value ? [...grid.value.children] : null), { stagger: 40 })
 </script>
 
 <template>
@@ -153,7 +155,7 @@ import { MStatCard, useScrollReveal } from '@m3ui-vue/m3ui-vue'
 defineProps<{ stats: { label: string; value: number }[] }>()
 
 const cards = ref<HTMLElement[]>([])
-useScrollReveal(cards, { effect: 'fade', speed: 'fast', stagger: 40 })
+useScrollReveal(() => (cards.value.length ? cards.value : null), { effect: 'fade', speed: 'fast', stagger: 40 })
 </script>
 
 <template>
@@ -168,6 +170,7 @@ useScrollReveal(cards, { effect: 'fade', speed: 'fast', stagger: 40 })
 ## Pitfalls
 
 - `stop()` leaves unrevealed elements hidden (see Lifecycle).
+- SSR / Nuxt: an array or getter target that is an empty array on the server crashes the render with `Element is not defined`. Pass `() => (list.value.length ? list.value : null)` or make the getter return `null` instead of `[]` (source: pkg:src/composables/useScrollReveal.ts:133-134).
 - Do not combine with another transform or opacity animation on the same element: the reveal writes inline `opacity` and `transform` while hidden (source: pkg:src/composables/useScrollReveal.ts:37-38; pkg:src/composables/useScrollReveal.ts:82).
 - Options do not react to changes; create a new call (a new component or a keyed re-mount) to change them (inferred from source: pkg:src/composables/useScrollReveal.ts:45-47).
 - Elements in a large virtual list that mount constantly will each reveal; use it for static groups.
@@ -175,4 +178,4 @@ useScrollReveal(cards, { effect: 'fade', speed: 'fast', stagger: 40 })
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useScrollReveal.vue ; site: https://m3ui.dev/composables/usescrollreveal.
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useScrollReveal.vue ; site: https://m3ui.dev/composables/usescrollreveal.

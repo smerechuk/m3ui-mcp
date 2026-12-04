@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MVirtualTable.vue"
   - "pkg:src/components/MTable.vue"
   - "pkg:src/__tests__/ssr.test.ts"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/tables/MVirtualTable.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/tables/MVirtualTable.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -200,4 +200,4 @@ const rows = Array.from({ length: 2000 }, (_, i) => ({ id: i, name: `Pozycja ${i
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/tables/MVirtualTable.vue; site: https://m3ui.dev/components/tables/mvirtualtable.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/tables/MVirtualTable.vue; site: https://m3ui.dev/components/tables/mvirtualtable.

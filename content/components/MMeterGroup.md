@@ -17,8 +17,8 @@ sources:
   - "pkg:src/composables/useLocale.ts:691-692"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:204"
-  - "docs@b784151:src/pages/components/data-display/MMeterGroup.vue"
+  - "lib@63e26b0:CHANGELOG.md:209"
+  - "docs@a6d865f:src/pages/components/data-display/MMeterGroup.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -173,4 +173,4 @@ const bins = [
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MMeterGroup.vue and https://m3ui.dev/components/data-display/mmetergroup
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MMeterGroup.vue and https://m3ui.dev/components/data-display/mmetergroup

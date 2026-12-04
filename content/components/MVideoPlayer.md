@@ -14,11 +14,11 @@ sources:
   - "pkg:src/composables/useMediaPlayer.ts:1-406"
   - "pkg:src/media.ts:1-5"
   - "pkg:src/__tests__/MVideoPlayer.test.ts:1-201"
-  - "lib@5999b7c:CHANGELOG.md:383"
+  - "lib@63e26b0:CHANGELOG.md:388"
   - "nuxt:dist/module.mjs:7-17"
   - "nuxt:dist/module.mjs:56-61"
-  - "docs@b784151:src/pages/components/media/MVideoPlayer.vue"
-  - "docs@b784151:src/examples/files/components/Viewer.vue:70"
+  - "docs@a6d865f:src/pages/components/media/MVideoPlayer.vue"
+  - "docs@a6d865f:src/examples/files/components/Viewer.vue:70"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -188,5 +188,5 @@ const playing = ref(false)
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/media/MVideoPlayer.vue and https://m3ui.dev/components/media/mvideoplayer
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/media/MVideoPlayer.vue and https://m3ui.dev/components/media/mvideoplayer
 - Used by example apps: `files` (https://m3ui.dev/examples/files).

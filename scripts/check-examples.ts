@@ -5,7 +5,8 @@
 //   3. Generating temp files in .cache/examples-tmp/ + typecheck (vue-tsc / tsc) with Nuxt stub
 //   4. SSR rendering (renderToString + createM3UI) >= 25 component and recipe examples without Vue errors or warnings
 //
-// Usage: node scripts/check-examples.ts [--json] [--quiet]
+// Usage: node scripts/check-examples.ts [--json] [--quiet] [--ssr-all]
+//   --ssr-all   render every Vue block on the server (Nuxt ones with their auto-imports added), not one per selected file
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -701,20 +702,111 @@ const SSR_COMPONENT_CANDIDATES = [
   'components/MToolbar.md',
 ]
 
+const VUE_AUTO_IMPORTS = [
+  'ref', 'computed', 'reactive', 'readonly', 'watch', 'watchEffect', 'onMounted', 'onBeforeMount', 'onBeforeUnmount',
+  'onUnmounted', 'onUpdated', 'nextTick', 'shallowRef', 'shallowReactive', 'toRef', 'toRefs', 'toValue', 'unref', 'isRef',
+  'h', 'provide', 'inject', 'useTemplateRef', 'useId', 'useSlots', 'useAttrs', 'markRaw', 'triggerRef', 'customRef',
+  'defineComponent', 'effectScope', 'onScopeDispose',
+]
+const NUXT_STUB_NAMES = [
+  'useState', 'useHead', 'useSeoMeta', 'definePageMeta', 'useNuxtApp', 'useRuntimeConfig', 'navigateTo', 'useRoute',
+  'useRouter', 'useFetch', 'useLazyFetch', 'useAsyncData', '$fetch', 'useCookie', 'useRequestHeaders', 'callOnce',
+  'ClientOnly', 'NuxtLink', 'NuxtPage', 'NuxtLayout',
+]
+// Minimal server-side stand-ins for the Nuxt auto-imports the examples use (no real Nuxt app is started).
+const NUXT_STUBS = `import { defineComponent, h, ref } from 'vue'
+const states = new Map()
+export const useState = (key, init) => {
+  if (typeof key === 'function') { init = key; key = Symbol('state') }
+  if (!states.has(key)) states.set(key, ref(init ? init() : undefined))
+  return states.get(key)
+}
+export const useHead = () => {}
+export const useSeoMeta = () => {}
+export const definePageMeta = () => {}
+export const useNuxtApp = () => ({ isHydrating: false, $config: { public: {} }, hook() {}, provide() {} })
+export const useRuntimeConfig = () => ({ public: {} })
+export const navigateTo = async () => {}
+export const useRoute = () => ({ path: '/', fullPath: '/', hash: '', name: 'index', params: {}, query: {}, meta: {} })
+export const useRouter = () => ({ push: async () => {}, replace: async () => {}, back() {}, beforeEach: () => () => {}, afterEach: () => () => {}, onError: () => () => {}, currentRoute: ref(useRoute()) })
+export const useAsyncData = (...args) => {
+  const opts = args.find((a) => a && typeof a === 'object') ?? {}
+  return { data: ref(opts.default ? opts.default() : null), pending: ref(false), status: ref('success'), error: ref(null), refresh: async () => {}, execute: async () => {}, clear() {} }
+}
+export const useFetch = useAsyncData
+export const useLazyFetch = useAsyncData
+export const $fetch = async () => null
+export const useCookie = (_key, opts = {}) => ref(opts.default ? opts.default() : undefined)
+export const useRequestHeaders = () => ({})
+export const callOnce = async (key, fn) => { await (typeof key === 'function' ? key() : fn?.()) }
+export const ClientOnly = defineComponent({ setup(_, { slots }) { return () => slots.fallback?.() ?? slots.placeholder?.() ?? null } })
+export const NuxtPage = defineComponent({ setup() { return () => h('div', { 'data-nuxt-page': '' }) } })
+export const NuxtLayout = defineComponent({ setup(_, { slots }) { return () => slots.default?.() } })
+export const NuxtLink = defineComponent({ props: { to: null }, setup(p, { slots }) { return () => h('a', { href: typeof p.to === 'string' ? p.to : '#' }, slots.default?.()) } })
+`
+
+/**
+ * Turns a `<!-- nuxt -->` example into a plain SFC: adds the imports Nuxt would add (Vue APIs, M3UI components,
+ * `useM3*` composables) and points Nuxt's own auto-imports at server stand-ins.
+ */
+export function nuxtAsPlain(code: string, api: any, stubsUrl: string): string {
+  const declared = new Set<string>()
+  for (const m of code.matchAll(/\bimport\s*(?:type\s*)?\{([^}]*)\}/g)) {
+    for (const part of m[1]!.split(',')) {
+      const name = part.trim().split(/\s+as\s+/).pop()?.replace(/^type\s+/, '').trim()
+      if (name) declared.add(name)
+    }
+  }
+  for (const m of code.matchAll(/\bimport\s+([A-Za-z_$][\w$]*)\s+from/g)) declared.add(m[1]!)
+  for (const m of code.matchAll(/\b(?:const|let|var|function|class)\s+([A-Za-z_$][\w$]*)/g)) declared.add(m[1]!)
+  const has = (name: string) => !declared.has(name) && new RegExp(`(?<![\\w$.-])${name.replace('$', '\\$')}(?![\\w$-])`).test(code)
+  const kebab = (name: string) => name.replace(/\B([A-Z])/g, '-$1').toLowerCase() // same as Vue's hyphenate
+
+  const byEntry = new Map<string, string[]>()
+  const add = (entry: string, spec: string) => byEntry.set(entry, [...(byEntry.get(entry) ?? []), spec])
+  for (const c of api.components ?? []) {
+    if (!declared.has(c.name) && (has(c.name) || new RegExp(`<${kebab(c.name)}[\\s/>]`).test(code))) add(c.import, c.name)
+  }
+  for (const v of api.values ?? []) {
+    if (!/^use[A-Z]/.test(v.name)) continue
+    const alias = `useM3${v.name.slice(3)}`
+    if (has(alias)) add(v.import, `${v.name} as ${alias}`)
+  }
+  const vue = VUE_AUTO_IMPORTS.filter(has)
+  const nuxt = NUXT_STUB_NAMES.filter((n) => has(n) || (/^[A-Z]/.test(n) && new RegExp(`<${kebab(n)}[\\s/>]`).test(code)))
+  const lines = [
+    ...(vue.length ? [`import { ${vue.join(', ')} } from 'vue'`] : []),
+    ...(nuxt.length ? [`import { ${nuxt.join(', ')} } from '${stubsUrl}'`] : []),
+    ...[...byEntry].map(([entry, specs]) => `import { ${specs.join(', ')} } from '${entry}'`),
+  ]
+  const body = code.replace(/^\s*<!-- nuxt -->\s*\n/, '')
+  if (!lines.length) return body
+  const open = body.match(/<script\b[^>]*\bsetup\b[^>]*>/)
+  if (open) return body.replace(open[0], `${open[0]}\n${lines.join('\n')}`)
+  return `<script setup lang="ts">\n${lines.join('\n')}\n</script>\n${body}`
+}
+
 export async function ssrRenderExamples(blocks: any[], {
   tmpDir = path.join(TOOL_ROOT, '.cache', 'examples-tmp'),
+  all = false,
 } = {}): Promise<any> {
   const ssrDir = workspacePath(tmpDir, 'ssr')
   fs.rmSync(ssrDir, { recursive: true, force: true })
   fs.mkdirSync(ssrDir, { recursive: true })
+  // With --ssr-all the Nuxt examples are rendered too, with the auto-imports added (nuxtAsPlain).
+  const stubsFile = path.join(ssrDir, 'nuxt-stubs.mjs')
+  fs.writeFileSync(stubsFile, NUXT_STUBS)
+  const stubsUrl = pathToFileURL(stubsFile).href
+  const api = all ? JSON.parse(fs.readFileSync(path.join(TOOL_ROOT, 'node_modules', '@m3ui-vue', 'm3ui-vue', 'dist', 'api.json'), 'utf8')) : null
 
   const candidateSet = new Set(SSR_COMPONENT_CANDIDATES)
   const byFile = new Map<string, any>()
   for (const b of blocks) {
-    if (b.lang !== 'vue' || b.nuxt) continue
-    if (!candidateSet.has(b.file) && !b.file.startsWith('recipes/')) continue
+    if (b.lang !== 'vue' || (b.nuxt && !all)) continue
+    if (!all && !candidateSet.has(b.file) && !b.file.startsWith('recipes/')) continue
     if (/defineProps|defineModel|@vueuse|maplibre|pdfjs|xterm|codemirror|tiptap|chart\.js|vue-chartjs|jsbarcode|qrcode-generator|\.\//.test(b.code)) continue
-    if (!byFile.has(b.file)) byFile.set(b.file, b)
+    const key = all ? `${b.file}:${b.codeLine}` : b.file
+    if (!byFile.has(key)) byFile.set(key, b)
   }
 
   const results: any[] = []
@@ -722,9 +814,10 @@ export async function ssrRenderExamples(blocks: any[], {
   const selected = [...byFile.values()].sort((a, b) => cmp(a.file, b.file))
 
   for (const b of selected) {
-    const id = b.file.replace(/[^\w]/g, '_')
+    const id = `${b.file}${all ? `_${b.codeLine}` : ''}`.replace(/[^\w]/g, '_')
     try {
-      const { descriptor } = parseSfc(b.code, { filename: `${id}.vue` })
+      const source = b.nuxt ? nuxtAsPlain(b.code, api, stubsUrl) : b.code
+      const { descriptor } = parseSfc(source, { filename: `${id}.vue` })
       if (!descriptor.template) throw new Error('missing <template>')
       const script = descriptor.script || descriptor.scriptSetup
         ? compileScript(descriptor, { id, inlineTemplate: false })
@@ -790,7 +883,7 @@ export async function runExamplesCheck(options: Record<string, any> = {}): Promi
   const extracted = extractExampleBlocks(contentDir)
   const templates = checkVueTemplates(extracted.vueBlocks, { dataDir, cacheDir })
   const typecheck = typecheckExamples(extracted.blocks, { tmpDir })
-  const ssr = await ssrRenderExamples(extracted.blocks, { tmpDir })
+  const ssr = await ssrRenderExamples(extracted.blocks, { tmpDir, all: Boolean(options['ssrAll']) })
 
   const checkTemplateErrors = templates.sfcErrors.length + templates.errors.length
   const typecheckErrors = typecheck.diagnostics.length
@@ -837,15 +930,18 @@ async function main(): Promise<number> {
   const args = process.argv.slice(2)
   const json = args.includes('--json')
   const quiet = args.includes('--quiet')
-  const res = await runExamplesCheck()
+  const res = await runExamplesCheck({ ssrAll: args.includes('--ssr-all') })
   if (json) process.stdout.write(`${JSON.stringify(res, null, 1)}\n`)
   else console.log(formatHuman(res, { quiet }))
   return res.ok ? 0 : 1
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  // Exit explicitly once stdout is flushed: rendered examples can leave timers or intervals behind (setup code
+  // that runs on the server), which would otherwise keep the process alive forever after the report is printed.
+  const exit = (code: number) => process.stdout.write('', () => process.exit(code))
   main().then(
-    (code) => { process.exitCode = code },
-    (err) => { console.error(`check-examples: ${(err as Error)?.stack ?? err}`); process.exitCode = 2 },
+    exit,
+    (err) => { console.error(`check-examples: ${(err as Error)?.stack ?? err}`); exit(2) },
   )
 }

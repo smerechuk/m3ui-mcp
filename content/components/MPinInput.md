@@ -13,10 +13,10 @@ sources:
   - "pkg:src/components/MPinInput.vue:1-226"
   - "pkg:src/__tests__/MPinInput.test.ts:6-138"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:167"
-  - "lib@5999b7c:CHANGELOG.md:914"
-  - "lib@5999b7c:CHANGELOG.md:1082-1085"
-  - "docs@b784151:src/pages/components/inputs/MPinInput.vue"
+  - "lib@63e26b0:CHANGELOG.md:172"
+  - "lib@63e26b0:CHANGELOG.md:919"
+  - "lib@63e26b0:CHANGELOG.md:1087-1090"
+  - "docs@a6d865f:src/pages/components/inputs/MPinInput.vue"
 verified: { by: "audit-1.10.1", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -43,7 +43,7 @@ empty box goes back, and pasting a full code fills every box. The value is a pla
 - `length` boxes (default 6), or `groups` such as `[3, 3]` (the length becomes the sum and `length` is ignored), with `separator`
   text (default `-`) between groups (source: pkg:src/components/MPinInput.vue:54-67; pkg:src/components/MPinInput.vue:215-219; pkg:src/__tests__/MPinInput.test.ts:107-120).
 - `variant`: `filled` (default, bottom border) or `outlined` (full border); boxes are 56px high and 48px wide, shrinking in a narrow row
-  (source: pkg:src/components/MPinInput.vue:169-193; lib@5999b7c:CHANGELOG.md:167).
+  (source: pkg:src/components/MPinInput.vue:169-193; lib@63e26b0:CHANGELOG.md:172).
 - `type`: `numeric` (default, digits only, numeric keyboard) or `alphanumeric` (letters and digits) (source: pkg:src/components/MPinInput.vue:77; pkg:src/components/MPinInput.vue:204).
 - `masked` renders each box as a password field (dots) (source: pkg:src/components/MPinInput.vue:203; pkg:src/__tests__/MPinInput.test.ts:102-106).
 - `error` switches colors to error; `errorLabel` (shown with `error`) or `hint` appears below the row (source: pkg:src/components/MPinInput.vue:175-191; pkg:src/components/MPinInput.vue:223-224).
@@ -64,7 +64,7 @@ empty box goes back, and pasting a full code fills every box. The value is a pla
 - **Gaps**: if the user fills a later box while an earlier one is empty, the value keeps the position with a NUL character (`\0`) for the empty slot,
   and trailing empties are dropped (source: pkg:src/components/MPinInput.vue:79-93; pkg:src/__tests__/MPinInput.test.ts:77-101). Validate with a length check
   or by testing for NUL; `complete` never fires with a gap.
-- **Right-to-left**: the group of boxes is forced to `dir="ltr"`, so the boxes keep their left-to-right order and ArrowLeft/ArrowRight keep their physical meaning on a `dir="rtl"` page, as codes are read left to right (since 1.9.0; source: pkg:src/components/MPinInput.vue:244; lib@5999b7c:CHANGELOG.md:54).
+- **Right-to-left**: the group of boxes is forced to `dir="ltr"`, so the boxes keep their left-to-right order and ArrowLeft/ArrowRight keep their physical meaning on a `dir="rtl"` page, as codes are read left to right (since 1.9.0; source: pkg:src/components/MPinInput.vue:244; lib@63e26b0:CHANGELOG.md:59).
 - **Disabled** disables every box (source: pkg:src/components/MPinInput.vue:207; pkg:src/__tests__/MPinInput.test.ts:132-138).
 - **Autofill**: each box carries the one-time-code autocomplete hint and a maximum length of one character (source: pkg:src/components/MPinInput.vue:205-206).
 
@@ -224,5 +224,5 @@ async function verify(value: string) {
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mpininput
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MPinInput.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPinInput.vue
 - Used by example apps: travel (code entry in the trip view).

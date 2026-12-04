@@ -21,7 +21,7 @@ sources:
   - "pkg:src/composables/_storageKeys.ts"
   - "pkg:src/composables/_ssrState.ts"
   - "nuxt:dist/runtime/plugin.js:35-49"
-  - "lib@5999b7c:CHANGELOG.md:687-688"
+  - "lib@63e26b0:CHANGELOG.md:692-693"
   - "https://m3ui.dev/getting-started/setup.md"
   - "pkg:src/locales/index.ts"
 verified: { by: "audit-1.10.1", at: "2026-12-02", method: "source-read" }
@@ -50,8 +50,8 @@ The Vue plugin factory of M3UI: `app.use(createM3UI(options))` registers the 11 
 | `locale` | `Partial<M3Locale>` or a ref of it; provided to the app and registered as the fallback for `useToast` hosts (source: pkg:src/plugin.ts:190-193) |
 | `storagePrefix` | Prefix for every localStorage key and cookie (`admin` gives `admin-m3-theme`...) (source: pkg:src/plugin.ts:82-89) |
 | `cookies` | Mirrors theme, palette, contrast and the window size (`m3-viewport`) into cookies so a server can render for the user (source: pkg:src/plugin.ts:76-81) |
-| `dir` | `'ltr' \| 'rtl'`, since 1.9.0. Server-side rendering of a right-to-left app: the page's reading direction. The server has no page to read it from, so without it what is placed by the direction at render time (the edge `MNavigationDrawer` sits on) renders left to right there and jumps once hydrated. Not needed in an app rendered only in the browser, where components read `dir` from the page (source: pkg:src/plugin.ts:99-106; pkg:src/plugin.ts:157; lib@5999b7c:CHANGELOG.md:58) |
-| `ripple` | `false` turns the press ripple off everywhere (buttons, chips, cards, list and menu items, selection controls, `v-ripple`), leaving the state layer as the only press feedback; same as `data-m3-ripple="off"` on `<html>`. Since 1.10.0 (source: pkg:src/plugin.ts:107-112; pkg:src/plugin.ts:153; pkg:src/directives/vRipple.ts:50-51; lib@5999b7c:CHANGELOG.md:25) |
+| `dir` | `'ltr' \| 'rtl'`, since 1.9.0. Server-side rendering of a right-to-left app: the page's reading direction. The server has no page to read it from, so without it what is placed by the direction at render time (the edge `MNavigationDrawer` sits on) renders left to right there and jumps once hydrated. Not needed in an app rendered only in the browser, where components read `dir` from the page (source: pkg:src/plugin.ts:99-106; pkg:src/plugin.ts:157; lib@63e26b0:CHANGELOG.md:63) |
+| `ripple` | `false` turns the press ripple off everywhere (buttons, chips, cards, list and menu items, selection controls, `v-ripple`), leaving the state layer as the only press feedback; same as `data-m3-ripple="off"` on `<html>`. Since 1.10.0 (source: pkg:src/plugin.ts:107-112; pkg:src/plugin.ts:153; pkg:src/directives/vRipple.ts:50-51; lib@63e26b0:CHANGELOG.md:30) |
 | `initialState` + `isHydrating` | SSR: what the server knows (`theme`, `palette`, `contrast`, `viewport`) and whether the client is still hydrating (source: pkg:src/plugin.ts:69-98) |
 
 ## Lifecycle and SSR
@@ -64,11 +64,11 @@ The Vue plugin factory of M3UI: `app.use(createM3UI(options))` registers the 11 
 ## Behavior
 
 - `dir` is only provided to the app (`M3_DIR_KEY`); the plugin does not write `dir` on `<html>`. Set the attribute yourself (or use the Nuxt module's `dir` option, which sets `dir` on `<html>` and passes it here). A `dir` set on an inner element is still followed by layout (source: pkg:src/plugin.ts:99-106; pkg:src/plugin.ts:157; nuxt:dist/module.d.mts:66-72; nuxt:dist/module.mjs:40-41).
-- `ripple: false` sets `data-m3-ripple="off"` on `<html>` in the browser; the `v-ripple` directive checks that attribute on every press. Its options type is `RippleOptions` (`disabled`, `color`, and since 1.10.0 `layer` and `centered`), the value type `RippleValue` also accepts `true`, `false` or a CSS color string (source: pkg:src/plugin.ts:153; pkg:src/directives/vRipple.ts:3-16; pkg:src/directives/vRipple.ts:50-63; lib@5999b7c:CHANGELOG.md:24).
+- `ripple: false` sets `data-m3-ripple="off"` on `<html>` in the browser; the `v-ripple` directive checks that attribute on every press. Its options type is `RippleOptions` (`disabled`, `color`, and since 1.10.0 `layer` and `centered`), the value type `RippleValue` also accepts `true`, `false` or a CSS color string (source: pkg:src/plugin.ts:153; pkg:src/directives/vRipple.ts:3-16; pkg:src/directives/vRipple.ts:50-63; lib@63e26b0:CHANGELOG.md:29).
 
 - `palette: 'purple'` as a default is a no-op for the attribute: purple is the `:root` baseline and gets no `data-palette` (source: pkg:src/plugin.ts:175; pkg:src/__tests__/plugin.test.ts:30-34).
 - A palette the user already picked is never overwritten on boot (source: pkg:src/__tests__/plugin.test.ts:36-43).
-- `seed` generates the scheme asynchronously and caches the CSS so the next load does not flash the baseline; a named `palette` wins over `seed` on the first visit, while at runtime the last choice wins (source: lib@5999b7c:CHANGELOG.md:687; pkg:src/composables/useColorPalette.ts:229-236).
+- `seed` generates the scheme asynchronously and caches the CSS so the next load does not flash the baseline; a named `palette` wins over `seed` on the first visit, while at runtime the last choice wins (source: lib@63e26b0:CHANGELOG.md:692; pkg:src/composables/useColorPalette.ts:229-236).
 - `customPalettes` mutate the shared module-level `palettes` array, so they are global to the JS realm, not per app instance (inferred from source: pkg:src/plugin.ts:160-164).
 - `contrast` default is skipped when a contrast is already stored (unless persistence is off) (source: pkg:src/composables/useColorPalette.ts:379-382).
 
@@ -125,7 +125,7 @@ createApp({ render: () => h('div', 'Admin') })
 
 ### Right-to-left app with the Arabic preset and no ripple
 
-`dir` matters for server rendering; in a browser-only app the components read `dir` from the page. `arLocale` (since 1.9.0) is the bundled Arabic strings (source: pkg:src/locales/index.ts:1-9; lib@5999b7c:CHANGELOG.md:55).
+`dir` matters for server rendering; in a browser-only app the components read `dir` from the page. `arLocale` (since 1.9.0) is the bundled Arabic strings (source: pkg:src/locales/index.ts:1-9; lib@63e26b0:CHANGELOG.md:60).
 
 ```ts
 // main.ts
@@ -171,4 +171,4 @@ The module passes `cookies`, `initialState` and `isHydrating` itself (source: nu
 ## Demo
 
 - Setup: https://m3ui.dev/getting-started/setup.md
-- Docs page source: docs@b784151:src/pages/SetupPage.vue
+- Docs page source: docs@a6d865f:src/pages/SetupPage.vue

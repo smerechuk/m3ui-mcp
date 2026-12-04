@@ -36,6 +36,47 @@ export const GH = {
 
 export { CATEGORIES }
 
+/**
+ * vue-component-meta spells optional parameters and void returns of exposed functions with a redundant `| undefined`
+ * (`(options?: FocusOptions | undefined) => void | undefined`). An optional member already accepts undefined and a
+ * void result is not used, so both are dropped. A `| undefined` is removed only when it ends the type of a member
+ * written `name?:` at the same bracket depth, so required parameters and return types keep it.
+ */
+function tidyExposedType(type: string): string {
+  const marker = ' | undefined'
+  let out = type
+  for (let i = out.indexOf(marker); i !== -1; i = out.indexOf(marker, i + 1)) {
+    if (!/^[,;)}]/.test(out.slice(i + marker.length))) continue
+    // Walk back over the member's type to its `name?:` at the same depth.
+    let depth = 0
+    let j = i - 1
+    for (; j >= 0; j--) {
+      const ch = out[j]!
+      if (ch === '>' && out[j - 1] === '=') j--
+      else if (')}]>'.includes(ch)) depth++
+      else if ('({[<'.includes(ch)) {
+        if (depth === 0) break
+        depth--
+      } else if (depth === 0 && (ch === ',' || ch === ';')) break
+    }
+    if (/^\s*[\w$]+\?: /.test(out.slice(j + 1, i))) out = out.slice(0, i) + out.slice(i + marker.length)
+  }
+  return out.replace(/=> void \| undefined$/, '=> void')
+}
+
+/**
+ * An exposed template ref to a child component comes out of vue-component-meta as the child's whole expanded instance
+ * type (MPdfSigner.viewer: over 6000 characters of `$props`, `$emit`, `$options`). The declaration in the source,
+ * `const viewer = ref<InstanceType<typeof MPdfViewer>>()`, says the same in one line.
+ */
+export function exposedType(pkgDir: string, component: string, name: string, type: string): string {
+  if (!type.startsWith('({ $: ComponentInternalInstance')) return tidyExposedType(type)
+  const file = path.join(pkgDir, 'src', 'components', `${component}.vue`)
+  const src = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''
+  const decl = src.match(new RegExp(`const ${name} = (?:ref|shallowRef)<(InstanceType<typeof \\w+>)>\\(\\)`))
+  return decl ? `${decl[1]} | undefined` : tidyExposedType(type)
+}
+
 /** Categories assigned to components whose host page is not in pages/components. */
 export const LEADER_CATEGORIES: Record<string, string> = { MSnackbar: 'feedback' }
 
@@ -477,11 +518,46 @@ export function parseLiteral(src: string): any {
 }
 
 
+/**
+ * api.json gives an empty signature and description to values exported from a .vue file (1.10.2: the MFormRenderer
+ * helpers `isValueField`, `fieldVisible`, `emptyValue`, `normalizeOptions`), so they came out as constants with no
+ * type. Reads them from the declaration the package's src/index.ts re-exports: `export function name(…): T {` or
+ * `export const name = (…): T =>`, with the JSDoc above it as the description. Returns the values it filled.
+ */
+export function fillMissingSignatures(values: any[], pkgDir: string): string[] {
+  const missing = values.filter((v) => !v.signature)
+  if (!missing.length) return []
+  const index = path.join(pkgDir, 'src', 'index.ts')
+  if (!fs.existsSync(index)) return []
+  const fileOf = new Map<string, string>()
+  for (const m of fs.readFileSync(index, 'utf8').matchAll(/export\s*\{([^}]*)\}\s*from\s*'([^']+)'/g)) {
+    for (const part of m[1]!.split(',')) {
+      const name = part.trim().replace(/^type\s+/, '').split(/\s+as\s+/).pop()!.trim()
+      if (name) fileOf.set(name, path.join(pkgDir, 'src', m[2]!))
+    }
+  }
+  const filled: string[] = []
+  for (const v of missing) {
+    const file = fileOf.get(v.name)
+    if (!file || !fs.existsSync(file)) continue
+    const src = fs.readFileSync(file, 'utf8')
+    const fn = src.match(new RegExp(`(?:/\\*\\*((?:(?!\\*/)[^])*)\\*/\\s*)?export function ${v.name}(\\([^)]*\\)(?::\\s*[^{]+?)?)\\s*\\{`))
+    const arrow = src.match(new RegExp(`(?:/\\*\\*((?:(?!\\*/)[^])*)\\*/\\s*)?export const ${v.name} = (\\([^)]*\\)(?::\\s*[^=]+?)?)\\s*=>`))
+    const m = fn ?? arrow
+    if (!m) continue
+    v.signature = `${v.name}${m[2]!.trim()}`
+    if (!v.description && m[1]) v.description = m[1].replace(/^\s*\*\s?/gm, '').replace(/\s+/g, ' ').trim()
+    filled.push(v.name)
+  }
+  return filled
+}
+
 export function loadP1(paths: any): any {
   const pkgFile = (rel: string) => path.join(paths.pkg, ...rel.split('/'))
   const nuxtFile = (rel: string) => path.join(paths.nuxt, ...rel.split('/'))
   if (!exists(pkgFile('dist/api.json'))) throw new Error(`Missing ${LIB}/dist/api.json in ${paths.pkg}: run npm ci.`)
   const api = readJson(pkgFile('dist/api.json'))
+  fillMissingSignatures(api.values ?? [], paths.pkg)
   const pkgJson = readJson(pkgFile('package.json'))
 
   // Tokens
@@ -786,6 +862,36 @@ function verifiedOf(fm: any): any {
 const examplesOut = (examples: any[]): any[] => examples.map(e => ({ title: e.title, lang: e.lang, nuxt: e.nuxt, code: e.code }))
 
 /**
+ * One-line `export type X = …` declarations in the package's src/ that api.json does not list (they live in internal
+ * files such as src/composables/_useCamera.ts). A prop typed with one of them would otherwise show a bare name that
+ * get_type cannot open and whose union values check_template cannot see.
+ */
+function internalTypes(pkgDir: string): Map<string, string> {
+  const out = new Map<string, string>()
+  const walk = (dir: string) => {
+    if (!exists(dir)) return
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name)
+      if (e.isDirectory()) { if (e.name !== '__tests__') walk(p); continue }
+      if (!/\.(ts|vue)$/.test(e.name)) continue
+      for (const m of fs.readFileSync(p, 'utf8').matchAll(/^export type ([A-Z][\w$]*) = ([^\n]+)$/gm)) {
+        if (/[|=&,(<{[]\s*$/.test(m[2]!)) continue // continues on the next line: not a one-line declaration
+        if (!out.has(m[1]!)) out.set(m[1]!, `// ${path.relative(pkgDir, p).split(path.sep).join('/')} (internal, not exported)\nexport type ${m[1]} = ${m[2]!.trim()}`)
+      }
+    }
+  }
+  walk(path.join(pkgDir, 'src'))
+  return out
+}
+
+/** Internal types a component's props or events use, as extra entries for its api.types. */
+function extraTypes(c: any, known: Set<string>, internal: Map<string, string>): { name: string, source: string }[] {
+  const text = [...c.props.map((p: any) => p.type), ...c.events.map((e: any) => JSON.stringify(e.args ?? ''))].join(' ')
+  const names = new Set([...text.matchAll(/\b([A-Z][\w$]*)\b/g)].map((m) => m[1]!))
+  return [...names].filter((n) => !known.has(n) && internal.has(n)).sort().map((n) => ({ name: n, source: internal.get(n)! }))
+}
+
+/**
  * Builds all data/ files. Returns { files: Map<name, text>, warnings: string[], model }.
  * `model` holds the intermediate objects for check-coverage.
  */
@@ -809,6 +915,8 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
 
   // ── components.json
   const demos = computeDemos(api, cache, lock)
+  const internal = internalTypes(paths.pkg)
+  const apiTypeNames = new Set<string>(api.types.map((t: any) => t.name))
   const peerForEntry = (entry: string) => (p1.nuxt.optionalEntries[entry] ? [p1.nuxt.optionalEntries[entry]] : [])
   const components = sortBy(api.components, (c: any) => c.name).map((c: any) => {
     const card: any = componentCards.get(c.name)
@@ -837,8 +945,11 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
         props: c.props.map((p: any) => ({ name: p.name, type: p.type, required: p.required, default: p.default, description: p.description, model: p.model })),
         events: c.events.map((e: any) => ({ name: e.name, args: e.args, description: e.description })),
         slots: c.slots.map((s: any) => ({ name: s.name, bindings: s.bindings, description: s.description })),
-        exposed: c.exposed.map((x: any) => ({ name: x.name, type: x.type, description: x.description })),
-        types: c.types.map((t: any) => ({ name: t.name, source: t.source })),
+        exposed: c.exposed.map((x: any) => ({ name: x.name, type: exposedType(paths.pkg, c.name, x.name, x.type), description: x.description })),
+        types: [
+          ...c.types.map((t: any) => ({ name: t.name, source: t.source })),
+          ...extraTypes(c, new Set([...apiTypeNames, ...c.types.map((t: any) => t.name)]), internal),
+        ],
         models: c.props.filter((p: any) => p.model).map((p: any) => p.name)
       },
       sections: card ? { ...card.sectionValues } : Object.fromEntries(SECTION_SPECS['component']!.headings.map(([, k]: [string, string]) => [k, null])),
@@ -1151,8 +1262,10 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
     })
   }
   for (const t of types) {
-    const comment = (t.source.match(/^\s*\/\*\*([\s\S]*?)\*\//) ?? [])[1]?.replace(/^\s*\*\s?/gm, ' ') ?? ''
-    doc({ kind: 'type', name: t.name, title: t.name, summary: firstSentence(comment) || t.source.split('\n').find((l: string) => !/^\s*(\/\*\*|\*)/.test(l))?.trim().slice(0, 160) || '', entry: t.entry, text: [splitWords(t.name), comment] })
+    // A file's `//` header (about the whole module) can precede the type: skip it, the type's own doc comment follows
+    const own = t.source.replace(/^(?:\s*\/\/[^\n]*\n|\s*\n)+/, '')
+    const comment = (own.match(/^\s*\/\*\*([\s\S]*?)\*\//) ?? [])[1]?.replace(/^\s*\*\s?/gm, ' ') ?? ''
+    doc({ kind: 'type', name: t.name, title: t.name, summary: firstSentence(comment) || own.split('\n').find((l: string) => l.trim() && !/^\s*(\/\*\*|\*|\/\/)/.test(l))?.trim().slice(0, 160) || '', entry: t.entry, text: [splitWords(t.name), comment] })
   }
   for (const [group, list] of Object.entries(tokenGroups)) {
     for (const t of list) {

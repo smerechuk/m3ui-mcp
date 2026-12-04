@@ -18,8 +18,8 @@ sources:
   - "pkg:src/data/phone-countries.ts:23"
   - "pkg:src/__tests__/MPhoneInput.test.ts:9-97"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:205"
-  - "docs@b784151:src/pages/components/inputs/MPhoneInput.vue"
+  - "lib@63e26b0:CHANGELOG.md:210"
+  - "docs@a6d865f:src/pages/components/inputs/MPhoneInput.vue"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
   - "pkg:src/composables/useLocale.ts:938-939"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -44,7 +44,7 @@ validation like the other fields.
 
 - A national number in a fixed shape with no country: `MMaskField` with a custom pattern.
 - A display of a stored number: use the exported helpers `formatPhone`, `isValidPhone`, `parsePhone`, `phoneCountries`
-  and `flagEmoji` (source: lib@5999b7c:CHANGELOG.md:205; pkg:src/composables/phoneNumber.ts:121-137).
+  and `flagEmoji` (source: lib@63e26b0:CHANGELOG.md:210; pkg:src/composables/phoneNumber.ts:121-137).
 - Not libphonenumber: masks exist for the most used countries and the rest follow plain E.164 length rules, so it cannot
   tell mobile from landline or reject unassigned prefixes (source: pkg:src/composables/phoneNumber.ts:3-8).
 
@@ -267,5 +267,5 @@ const emit = defineEmits<{ valid: [ok: boolean] }>()
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mphoneinput
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MPhoneInput.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue
 - Used by example apps: none in the registry.

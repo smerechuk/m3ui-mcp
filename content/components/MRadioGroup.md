@@ -16,8 +16,8 @@ sources:
   - "pkg:src/components/MRadioGroup.vue:1-52"
   - "pkg:src/components/MRadio.vue:1-156"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:992"
-  - "docs@b784151:src/pages/components/inputs/MRadioGroup.vue"
+  - "lib@63e26b0:CHANGELOG.md:997"
+  - "docs@a6d865f:src/pages/components/inputs/MRadioGroup.vue"
   - "https://m3.material.io/components/radio-button"
 verified: { by: "c02-inputs-controls", at: "2026-11-26", method: "source-read" }
 ---
@@ -193,5 +193,5 @@ const options = computed(() =>
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mradiogroup
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MRadioGroup.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MRadioGroup.vue
 - Used by example apps: forge (settings code), store (checkout).

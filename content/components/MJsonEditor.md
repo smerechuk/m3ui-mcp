@@ -31,11 +31,11 @@ sources:
   - "pkg:src/composables/useLocale.ts:167-170"
   - "pkg:src/composables/useLocale.ts:789-792"
   - "pkg:src/__tests__/ssr.test.ts:88"
-  - "lib@5999b7c:CHANGELOG.md:982"
-  - "lib@5999b7c:CHANGELOG.md:1171-1172"
+  - "lib@63e26b0:CHANGELOG.md:987"
+  - "lib@63e26b0:CHANGELOG.md:1176-1177"
   - "nuxt:dist/module.mjs:7-17"
   - "nuxt:dist/module.mjs:56-61"
-  - "docs@b784151:src/pages/components/editors/MJsonEditor.vue"
+  - "docs@a6d865f:src/pages/components/editors/MJsonEditor.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -69,7 +69,7 @@ verified:
 
 - On initialization, the internal editor text is created via `JSON.stringify(props.modelValue, null, 2)` (source: pkg:src/components/MJsonEditor.vue:54).
 - On every text edit, `JSON.parse()` runs: when parsing succeeds, the parse error clears and `update:modelValue` emits the parsed value; when parsing throws, the error message is captured and `update:modelValue` is NOT emitted (so the parent model stays at the last valid JSON value) (source: pkg:src/components/MJsonEditor.vue:74-83).
-- Watching `props.modelValue` compares `JSON.stringify(current) === JSON.stringify(val)` before re-serializing the editor text, preventing external updates from overwriting freshly formatted or minified whitespace on round-trip (source: pkg:src/components/MJsonEditor.vue:59-72; lib@5999b7c:CHANGELOG.md:1172).
+- Watching `props.modelValue` compares `JSON.stringify(current) === JSON.stringify(val)` before re-serializing the editor text, preventing external updates from overwriting freshly formatted or minified whitespace on round-trip (source: pkg:src/components/MJsonEditor.vue:59-72; lib@63e26b0:CHANGELOG.md:1177).
 - Clicking Format re-serializes valid text with 2-space indentation (`JSON.stringify(parsed, null, 2)`) and emits `update:modelValue`; clicking Minify serializes without whitespace (`JSON.stringify(parsed)`). Both are no-ops while the editor text has a syntax error (source: pkg:src/components/MJsonEditor.vue:85-105).
 
 ## Styling
@@ -195,4 +195,4 @@ const settings = ref({ autoPrintLabels: true, printerDpi: 203 })
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/editors/MJsonEditor.vue and https://m3ui.dev/components/editors/mjsoneditor
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/editors/MJsonEditor.vue and https://m3ui.dev/components/editors/mjsoneditor

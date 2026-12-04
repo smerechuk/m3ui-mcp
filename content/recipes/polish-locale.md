@@ -8,7 +8,7 @@ composables: [useLocale, defaultLocale]
 guidelines: [i18n, accessibility]
 keywords: [polish, locale, i18n, translation, m3locale, pl, plural, language, lang, aria labels, polski, lokalizacja, tłumaczenie, liczba mnoga, język, teksty komponentów, odmiana, napisy]
 sources:
-  - "lib@5999b7c:CHANGELOG.md:28-32"
+  - "lib@63e26b0:CHANGELOG.md:33-37"
   - "https://m3.material.io/foundations/layout/bidirectionality-rtl"
   - "https://m3ui.dev/getting-started/i18n.md"
   - "pkg:src/composables/useLocale.ts:3-10"
@@ -288,7 +288,7 @@ The table footer and the pagination are the most visible library texts. `paginat
 - `MDataTable` and `MTable` append a literal English `s` to `selectedCount` and `recordCount` when the count is not 1 (`{{ selected.length }} {{ selectedText ?? locale.selectedCount }}{{ selected.length !== 1 ? 's' : '' }}`), so "zaznaczone" becomes "zaznaczones" (source: pkg:src/components/MDataTable.vue:431-434; pkg:src/components/MDataTable.vue:586-590). The `selected-text` and `records-text` props only replace the word, not the suffix. There is no setting for it; either hide the built-in count and show your own in the `toolbar` slot, or accept it. This is a library limit, not a locale mistake.
 - Templates are filled with `String.replace` of a string pattern, which replaces only the first occurrence of each placeholder (source: pkg:src/components/MPagination.vue:26-33; pkg:src/components/MTimeline.vue:126). Never repeat `{pos}` or `{total}` in one Polish sentence; the third test above checks it.
 - A message with a count in the middle of a sentence cannot be inflected ("{count} więcej wpisów" is wrong for 2 and 5). Put the count after a colon ("Pokaż więcej: {count}").
-- Missing keys fall back to English silently (`Object.assign(locale, defaultLocale, provided)`), so a new library version that adds keys leaves them English until you translate them (1.10.0 added 18: the `comment*` keys, `reactionAdd`, `reactionCount`, `avatarGroupMore`, `paneResize`, `codeCopy` and `codeCopied`); run the `defaultLocale` comparison when you update the library (source: pkg:src/composables/useLocale.ts:1749-1758; lib@5999b7c:CHANGELOG.md:28-32).
+- Missing keys fall back to English silently (`Object.assign(locale, defaultLocale, provided)`), so a new library version that adds keys leaves them English until you translate them (1.10.0 added 18: the `comment*` keys, `reactionAdd`, `reactionCount`, `avatarGroupMore`, `paneResize`, `codeCopy` and `codeCopied`); run the `defaultLocale` comparison when you update the library (source: pkg:src/composables/useLocale.ts:1749-1758; lib@63e26b0:CHANGELOG.md:33-37).
 - In Nuxt the object passes through module options, so keep values plain strings; a function or a ref there will not survive the build.
 - Forgetting `lang: 'pl'` leaves dates and relative times in English even though the buttons are Polish.
 - `'auto'` with `@nuxtjs/i18n` never selects Polish (there is no preset), and a preset code `'pl'` is not accepted by the type (source: nuxt:dist/module.d.mts:4-21).

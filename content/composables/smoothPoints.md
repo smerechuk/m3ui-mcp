@@ -11,8 +11,8 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:65-86"
   - "pkg:src/components/MDrawCanvas.vue:231-236"
   - "pkg:src/draw.ts:6-24"
-  - "lib@5999b7c:CHANGELOG.md:412"
-  - "docs@b784151:src/pages/components/draw/MDrawCanvas.vue"
+  - "lib@63e26b0:CHANGELOG.md:417"
+  - "docs@a6d865f:src/pages/components/draw/MDrawCanvas.vue"
   - "https://m3ui.dev/components/draw/mdrawcanvas.md"
   - "nuxt:dist/module.mjs:63-70"
 verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
@@ -159,4 +159,4 @@ const smooth = computed(() => smoothPoints(points.value))
 
 ## Demo
 
-- No page of its own: see the drawing demo https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Part of the geometry functions added in 1.3.0 (source: lib@5999b7c:CHANGELOG.md:412).
+- No page of its own: see the drawing demo https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Part of the geometry functions added in 1.3.0 (source: lib@63e26b0:CHANGELOG.md:417).

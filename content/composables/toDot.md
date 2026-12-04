@@ -12,7 +12,7 @@ sources:
   - "pkg:src/__tests__/flowFormats.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md"
+  - "lib@63e26b0:CHANGELOG.md"
   - "https://m3ui.dev/llms-full.txt"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ---
@@ -173,4 +173,4 @@ const text = toDot(
 
 ## Demo
 
-- No demo page of its own; described in the changelog entry of the flow family (source: lib@5999b7c:CHANGELOG.md:398). Site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.
+- No demo page of its own; described in the changelog entry of the flow family (source: lib@63e26b0:CHANGELOG.md:403). Site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.

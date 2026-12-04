@@ -7,6 +7,9 @@ import { defineTool, findById, sectionBody, sectionTitle } from '../tool.ts'
 import type { GuidelineRecord } from '../types.ts'
 
 const GUIDELINE_SECTIONS = ['reference', 'summary', 'principles', 'details', 'm3ui', 'guide', 'pitfalls', 'tokens'] as const
+// Default order (no `sections`): the short "In M3UI" and pitfalls come before the long "Principles in detail", which
+// used to fill the default maxChars so that neither was shown in any of the 18 guidelines.
+const GUIDELINE_DEFAULT_ORDER: readonly string[] = ['reference', 'summary', 'principles', 'm3ui', 'pitfalls', 'guide', 'tokens', 'details']
 
 export function findGuideline(ctx: Context, topic: string): GuidelineRecord | undefined {
   const items = ctx.store.guidelines()
@@ -64,7 +67,9 @@ function guidelineParts(g: GuidelineRecord, pl: boolean): Part[] {
 
 function renderGuideline(g: GuidelineRecord, opts: { pl: boolean; max: number; json: boolean; sections?: readonly string[] | undefined }) {
   const all = guidelineParts(g, opts.pl)
-  const parts = opts.sections?.length ? all.filter((p) => opts.sections?.includes(p.key)) : all
+  const parts = opts.sections?.length
+    ? all.filter((p) => opts.sections?.includes(p.key))
+    : [...all].sort((a, b) => GUIDELINE_DEFAULT_ORDER.indexOf(a.key) - GUIDELINE_DEFAULT_ORDER.indexOf(b.key))
   if (opts.json) {
     const base = { id: g.id, group: g.group, title: g.title, titlePl: g.titlePl ?? null, keywords: g.keywords, sources: g.sources, verified: g.verified ?? null }
     return jsonPartsResult('guideline', base, parts, opts.max, omitted => ({
@@ -74,7 +79,7 @@ function renderGuideline(g: GuidelineRecord, opts: { pl: boolean; max: number; j
   }
   const head = [`# ${opts.pl && g.titlePl ? g.titlePl : g.title}${g.titlePl && !opts.pl ? ` (${g.titlePl})` : ''}`, `${g.group} · id: ${code(g.id)}`].join('\n')
   const sources = sourcesLine(g.sources)
-  const fit = fitParts(parts, opts.max - head.length - sources.length - 260, (p) => p.markdown.length)
+  const fit = fitParts(parts, opts.max - head.length - sources.length - 260, (p) => p.markdown.length, { skip: !opts.sections?.length })
   let out = [head, ...fit.included.map((p) => p.markdown)].join('\n\n')
   if (sources && !fit.omitted.length && !fit.partial) out += `\n\n${sources}`
   if (fit.omitted.length || fit.partial) {

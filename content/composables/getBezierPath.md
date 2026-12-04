@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/flowLayout.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/flow/MFlow.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/flow/MFlow.vue"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/composables/useFlow.ts"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
@@ -172,9 +172,9 @@ const d = getBezierPath({ sourceX: 0, sourceY: 0, targetX: 120, targetY: 80 }).p
 - Defaults are `bottom` to `top`; for a left-to-right layout forgetting `sourcePosition: 'right'` and `targetPosition: 'left'` draws a vertical S curve (source: pkg:src/composables/flowPaths.ts:64-65).
 - Coordinates are **flow coordinates** (the same space as `node.position`), not page pixels; inside an `MFlow` slot use the `sourceX`... props the slot gives you (source: pkg:src/composables/flowPaths.ts:1-3; pkg:src/components/MFlow.vue:42).
 - `curvature` has no visible effect when the target is in front of the source: the control points then are at half the distance (source: pkg:src/composables/flowPaths.ts:49-51).
-- In a `#edge-<type>` slot the edge's hit area follows `pathType` (default `bezier`), not whatever you draw; set `pathType` to match your shape or clicks will miss the line (source: pkg:src/composables/useFlow.ts:75-79; lib@5999b7c:CHANGELOG.md:400).
+- In a `#edge-<type>` slot the edge's hit area follows `pathType` (default `bezier`), not whatever you draw; set `pathType` to match your shape or clicks will miss the line (source: pkg:src/composables/useFlow.ts:75-79; lib@63e26b0:CHANGELOG.md:405).
 - Edges that touch a `circle` node are drawn center to center (a `straight` unless the edge has a type) and do not go through this function's side logic (source: pkg:src/components/MFlow.vue:660-686).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/flow/MFlow.vue (edge types); site: https://m3ui.dev/components/flow/mflow. The function itself is listed in https://m3ui.dev/llms-full.txt.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue (edge types); site: https://m3ui.dev/components/flow/mflow. The function itself is listed in https://m3ui.dev/llms-full.txt.

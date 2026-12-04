@@ -385,11 +385,11 @@
    "sources": [
     {
      "ref": "pkg:src/composables/_useItemLink.ts:12-18",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useItemLink.ts#L12-L18"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_useItemLink.ts#L12-L18"
     },
     {
      "ref": "pkg:src/components/MPageProgress.vue:34-44",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MPageProgress.vue#L34-L44"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MPageProgress.vue#L34-L44"
     },
     {
      "ref": "nuxt:dist/runtime/plugin.js:15-19",
@@ -432,7 +432,7 @@
    ],
    "sections": {
     "summary": "Components are registered globally by their library name (`<MButton>`, `<MDataTable>`) and each one is bundled only where it is used. Composables are registered with a prefix so they cannot clash with other modules: `useTheme` becomes `useM3Theme`. The module reads the list from the library's own `dist/api.json`, so a library update adds new components and composables without a module update (source: nuxt:dist/module.mjs:42-70; nuxt:README.md:55-95; nuxtrepo@24c58d9:CHANGELOG.md:25-30).",
-    "details": "### Components\n\nEvery entry of `components` in `api.json` is registered with `addComponent({ name, export: name, filePath: entry })`, where `entry` is the package or subpath the component comes from (source: nuxt:dist/module.mjs:58-61). In library 1.10.2 that is 240 components: 200 from the main entry and 40 from subpaths (source: pkg:dist/api.json).\n\nEntry points whose underlying package is optional are registered only when that package resolves from the app, otherwise the tag is an unknown component instead of a failing import (source: nuxt:dist/module.mjs:5-18; nuxtrepo@24c58d9:CHANGELOG.md:32-35):\n\n| Entry point | Peer package | Components |\n|---|---|---|\n| `/chart` | `chart.js` | `MChart` |\n| `/code-editor` | `codemirror` | `MCodeEditor`, `MJsonEditor` |\n| `/markdown` | `markdown-it` | `MMarkdown` |\n| `/rich-text-editor` | `@tiptap/vue-3` | `MRichTextEditor` |\n| `/terminal` | `@xterm/xterm` | `MTerminal` |\n| `/qrcode` | `qrcode-generator` | `MQRCode` |\n| `/barcode` | `jsbarcode` | `MBarcode` |\n| `/map` | `maplibre-gl` | `MMap` and the other 16 map components |\n| `/pdf` | `pdfjs-dist` | `MPdfViewer` |\n| `/pdf-sign` | `pdf-lib` | `MPdfSigner` (also loads `pdfjs-dist`, which the module does not check) |\n\nThe subpaths `/media`, `/flow`, `/gantt` and `/draw` have no peer package and are always registered. The module checks only the main package of each entry, while the library declares more optional peers: `MChart` also loads `vue-chartjs`, the rich text editor several `@tiptap/*` extensions, the code editor several `@codemirror/*` packages and the terminal `@xterm/addon-fit` (source: pkg:package.json:112-210; pkg:src/components/MChart.vue:103-106; docs@b784151:src/examples/dashboard/README.md:25-27). With only the main package installed the component is registered, and the missing import fails when the component loads (inferred from source: pkg:src/components/MChart.vue:103-106).\n\n### Composables\n\nOnly values whose name matches `use` plus a capital letter are registered, as `use` + prefix + the rest of the name; the default prefix is `M3` (source: nuxt:dist/module.mjs:63-70). In library 1.10.2 that is 30 composables:\n\n| Entry point | Auto-imported as |\n|---|---|\n| main | `useM3Theme`, `useM3ColorPalette`, `useM3Undo`, `useM3Confetti`, `useM3Fireworks`, `useM3Reactions`, `useM3ContainerTransform`, `useM3Toast`, `useM3FieldBg`, `useM3Locale`, `useM3Device`, `useM3AutoGrow`, `useM3ThemeTokens`, `useM3ScrollReveal`, `useM3WindowSizeClass`, `useM3Notification`, `useM3Debounce`, `useM3PageProgress`, `useM3Spring`, `useM3FloorPlan` |\n| `/map` (needs `maplibre-gl`) | `useM3Map`, `useM3MapLayers`, `useM3MapFilter` |\n| `/pdf` (needs `pdfjs-dist`) | `useM3Pdf` |\n| `/media` | `useM3MediaPlayer` |\n| `/flow` | `useM3Flow`, `useM3FlowNode` |\n| `/gantt` | `useM3Gantt`, `useM3ResourceTimeline` |\n| `/draw` | `useM3Drawing` |\n\n(source: pkg:dist/api.json; nuxt:README.md:73-93; nuxtrepo@24c58d9:CHANGELOG.md:12)\n\n### What is not auto-imported\n\nThe other 141 non-directive, non-`use*` values (functions and constants such as `palettes`, `generateScheme`, `seedFromImage`, `motionSprings`, `fireConfetti`, `luhnCheck`, `formatPhone`, `toDrawSvg`, `createM3UI`, `themeInitScript`) and every type must be imported from `@m3ui-vue/m3ui-vue` or its subpath as usual (source: nuxt:README.md:95; nuxt:dist/module.mjs:66-67).\n\nThe eleven directives (`v-ripple`, `v-tooltip`, `v-reveal`, `v-state-layer`, `v-focus-ring`, `v-scroll-elevation`, `v-long-press`, `v-swipe`, `v-click-outside`, `v-skeleton`, `v-sparkle`) are not imports at all: the plugin registers them globally on the Vue app, so they work in any template (source: pkg:src/plugin.ts:141-152; nuxt:dist/runtime/plugin.js:40).\n\n### Switching it off or renaming\n\n- `components: false` registers no components; import them from the package yourself.\n- `composables: false` registers no composables; import `useTheme` and the rest yourself.\n- `composables: { prefix: 'X' }` gives `useXTheme`; an object without `prefix` gives no prefix at all (`useTheme`), while `true` gives `M3`.\n\n(source: nuxt:dist/module.d.mts:30-39; nuxt:dist/module.mjs:58-69)\n\n- When local components are registered with `pathPrefix: false`, avoid naming app components with an `M` + uppercase prefix (e.g. `MButton`), or they may collide with M3UI auto-imports (inferred from source: nuxt:dist/module.mjs:60).",
+    "details": "### Components\n\nEvery entry of `components` in `api.json` is registered with `addComponent({ name, export: name, filePath: entry })`, where `entry` is the package or subpath the component comes from (source: nuxt:dist/module.mjs:58-61). In library 1.10.2 that is 240 components: 200 from the main entry and 40 from subpaths (source: pkg:dist/api.json).\n\nEntry points whose underlying package is optional are registered only when that package resolves from the app, otherwise the tag is an unknown component instead of a failing import (source: nuxt:dist/module.mjs:5-18; nuxtrepo@24c58d9:CHANGELOG.md:32-35):\n\n| Entry point | Peer package | Components |\n|---|---|---|\n| `/chart` | `chart.js` | `MChart` |\n| `/code-editor` | `codemirror` | `MCodeEditor`, `MJsonEditor` |\n| `/markdown` | `markdown-it` | `MMarkdown` |\n| `/rich-text-editor` | `@tiptap/vue-3` | `MRichTextEditor` |\n| `/terminal` | `@xterm/xterm` | `MTerminal` |\n| `/qrcode` | `qrcode-generator` | `MQRCode` |\n| `/barcode` | `jsbarcode` | `MBarcode` |\n| `/map` | `maplibre-gl` | `MMap` and the other 16 map components |\n| `/pdf` | `pdfjs-dist` | `MPdfViewer` |\n| `/pdf-sign` | `pdf-lib` | `MPdfSigner` (also loads `pdfjs-dist`, which the module does not check) |\n\nThe subpaths `/media`, `/flow`, `/gantt` and `/draw` have no peer package and are always registered. The module checks only the main package of each entry, while the library declares more optional peers: `MChart` also loads `vue-chartjs`, the rich text editor several `@tiptap/*` extensions, the code editor several `@codemirror/*` packages and the terminal `@xterm/addon-fit` (source: pkg:package.json:112-210; pkg:src/components/MChart.vue:103-106; docs@a6d865f:src/examples/dashboard/README.md:25-27). With only the main package installed the component is registered, and the missing import fails when the component loads (inferred from source: pkg:src/components/MChart.vue:103-106).\n\n### Composables\n\nOnly values whose name matches `use` plus a capital letter are registered, as `use` + prefix + the rest of the name; the default prefix is `M3` (source: nuxt:dist/module.mjs:63-70). In library 1.10.2 that is 30 composables:\n\n| Entry point | Auto-imported as |\n|---|---|\n| main | `useM3Theme`, `useM3ColorPalette`, `useM3Undo`, `useM3Confetti`, `useM3Fireworks`, `useM3Reactions`, `useM3ContainerTransform`, `useM3Toast`, `useM3FieldBg`, `useM3Locale`, `useM3Device`, `useM3AutoGrow`, `useM3ThemeTokens`, `useM3ScrollReveal`, `useM3WindowSizeClass`, `useM3Notification`, `useM3Debounce`, `useM3PageProgress`, `useM3Spring`, `useM3FloorPlan` |\n| `/map` (needs `maplibre-gl`) | `useM3Map`, `useM3MapLayers`, `useM3MapFilter` |\n| `/pdf` (needs `pdfjs-dist`) | `useM3Pdf` |\n| `/media` | `useM3MediaPlayer` |\n| `/flow` | `useM3Flow`, `useM3FlowNode` |\n| `/gantt` | `useM3Gantt`, `useM3ResourceTimeline` |\n| `/draw` | `useM3Drawing` |\n\n(source: pkg:dist/api.json; nuxt:README.md:73-93; nuxtrepo@24c58d9:CHANGELOG.md:12)\n\n### What is not auto-imported\n\nThe other 141 non-directive, non-`use*` values (functions and constants such as `palettes`, `generateScheme`, `seedFromImage`, `motionSprings`, `fireConfetti`, `luhnCheck`, `formatPhone`, `toDrawSvg`, `createM3UI`, `themeInitScript`) and every type must be imported from `@m3ui-vue/m3ui-vue` or its subpath as usual (source: nuxt:README.md:95; nuxt:dist/module.mjs:66-67).\n\nThe eleven directives (`v-ripple`, `v-tooltip`, `v-reveal`, `v-state-layer`, `v-focus-ring`, `v-scroll-elevation`, `v-long-press`, `v-swipe`, `v-click-outside`, `v-skeleton`, `v-sparkle`) are not imports at all: the plugin registers them globally on the Vue app, so they work in any template (source: pkg:src/plugin.ts:141-152; nuxt:dist/runtime/plugin.js:40).\n\n### Switching it off or renaming\n\n- `components: false` registers no components; import them from the package yourself.\n- `composables: false` registers no composables; import `useTheme` and the rest yourself.\n- `composables: { prefix: 'X' }` gives `useXTheme`; an object without `prefix` gives no prefix at all (`useTheme`), while `true` gives `M3`.\n\n(source: nuxt:dist/module.d.mts:30-39; nuxt:dist/module.mjs:58-69)\n\n- When local components are registered with `pathPrefix: false`, avoid naming app components with an `M` + uppercase prefix (e.g. `MButton`), or they may collide with M3UI auto-imports (inferred from source: nuxt:dist/module.mjs:60).",
     "examples": "### Components and a composable without imports\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst toast = useM3Toast()\nconst query = ref('')\n</script>\n\n<template>\n  <MSearchField v-model=\"query\" />\n  <MButton @click=\"toast.success('Saved')\">Save</MButton>\n</template>\n```\n\n### The same in plain Vue, with explicit imports\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MButton, MSearchField, useToast } from '@m3ui-vue/m3ui-vue'\n\nconst toast = useToast()\nconst query = ref('')\n</script>\n\n<template>\n  <MSearchField v-model=\"query\" />\n  <MButton @click=\"toast.success('Saved')\">Save</MButton>\n</template>\n```\n\n### Functions are still imported\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nimport { palettes } from '@m3ui-vue/m3ui-vue'\n\nconst ids = palettes.map(palette => palette.id)\n</script>\n\n<template>\n  <p>{{ ids.length }} palettes</p>\n</template>\n```",
     "pitfalls": "- A tag of an optional entry (for example `MMap` or `MPdfViewer`) renders as an unknown element when its peer package is missing; install the peer, do not import the component by hand (source: nuxt:dist/module.mjs:50-56).\n- `useM3Pdf`, `useM3Map`, `useM3MapLayers` and `useM3MapFilter` exist only with their peers too (source: nuxt:dist/module.mjs:67; nuxtrepo@24c58d9:CHANGELOG.md:53).\n- Do not write `useTheme()` in a Nuxt page expecting an auto-import: with the default prefix only `useM3Theme()` exists (source: nuxt:dist/module.mjs:69).\n- Auto-imports are resolved at build time from the installed library's `api.json`; after upgrading the library restart the dev server so the new names appear (inferred from source: nuxt:dist/module.mjs:42-70)."
    },
@@ -483,23 +483,23 @@
     },
     {
      "ref": "pkg:package.json:112-210",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/package.json#L112-L210"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/package.json#L112-L210"
     },
     {
      "ref": "pkg:src/components/MChart.vue:103-106",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MChart.vue#L103-L106"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MChart.vue#L103-L106"
     },
     {
      "ref": "pkg:src/plugin.ts:141-152",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/plugin.ts#L141-L152"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/plugin.ts#L141-L152"
     },
     {
      "ref": "nuxtrepo@24c58d9:CHANGELOG.md:25-37",
      "url": "https://github.com/SrWither/m3ui-vue-nuxt/blob/24c58d9d4a587a769fff3035bf5689552d6c2c87/CHANGELOG.md#L25-L37"
     },
     {
-     "ref": "docs@b784151:src/examples/dashboard/README.md:25-27",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/examples/dashboard/README.md#L25-L27"
+     "ref": "docs@a6d865f:src/examples/dashboard/README.md:25-27",
+     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/dashboard/README.md#L25-L27"
     }
    ],
    "verified": {
@@ -537,7 +537,7 @@
    ],
    "sections": {
     "summary": "With `cookies` on (the default), the library keeps the user's theme, palette, contrast level and window size in cookies in addition to `localStorage`, so the server can render with them. The module also inlines a short script in `<head>` (`themeScript`, default on) that applies dark mode, palette and contrast to `<html>` before the first paint (source: nuxt:README.md:135-157; nuxt:dist/module.d.mts:42-60).",
-    "details": "### The cookies\n\n| Cookie (no prefix) | Value | Written by |\n|---|---|---|\n| `m3-theme` | `light`, `dark` or `system` | the library, when the choice changes and once at install |\n| `m3-palette` | palette id, or the generated palette marker | the same |\n| `m3-contrast` | `standard`, `medium`, `high` or `system` | the same |\n| `m3-viewport` | `<width>x<height>` | the library, on load and (debounced 300 ms) on resize |\n\nAll are written by script with `Max-Age=31536000` (one year), `Path=/` and `SameSite=Lax`, with the value URI-encoded; none is `HttpOnly` (source: pkg:src/plugin.ts:76-81; pkg:src/composables/_ssrState.ts:52-80; pkg:src/composables/_storageKeys.ts:5-6).\n\nWhen the plugin installs in the browser it copies what `localStorage` already holds into the cookies, so users from before `cookies` get them on their next visit (source: pkg:src/plugin.ts:180-188; lib@5999b7c:CHANGELOG.md:594). A cookie with no stored value (storage cleared, or set by a server) is kept and honored by `useTheme`, `useColorPalette` and the theme script; `localStorage` still wins when it has a value (source: lib@5999b7c:CHANGELOG.md:604; nuxt:README.md:154-157).\n\nYour server may set `m3-theme`, `m3-palette` or `m3-contrast` itself, for instance to apply a theme saved in the user's account (source: nuxt:README.md:155-157).\n\n### storagePrefix\n\n`storagePrefix` is prepended to every cookie and storage key: `'shop'` gives `shop-m3-theme`, `shop-m3-palette`, `shop-m3-contrast`, `shop-m3-viewport` and the same for the library's other stored keys such as recent colors. It exists so apps on one domain under different paths keep separate settings, and the server then reads only its own prefixed cookies (source: nuxt:dist/module.d.mts:23-31; pkg:src/composables/_storageKeys.ts:8-19; nuxtrepo@24c58d9:test/prefix.test.ts:12-22). The value may contain letters, digits, `-` and `_`, and needs library 1.2.2 (source: nuxt:dist/module.d.mts:23-31; nuxtrepo@24c58d9:CHANGELOG.md:32-40).\n\n### The inline theme script\n\nOn the server only, the plugin adds a `<head>` script with key `m3ui-theme` and critical priority, containing the output of `themeInitScript()` (source: nuxt:dist/runtime/plugin.js:41-49). In the browser it does, before any app code (source: pkg:src/composables/themeInitScript.ts:36-54):\n\n1. read the stored theme (localStorage, then the cookie; default `system`) and toggle the `dark` class on `<html>`, using `prefers-color-scheme` for `system`;\n2. pick the palette (stored one, or the configured default; `persistPalette: false` forces the configured one), insert the cached CSS of a generated palette when it is the active one, and set `data-palette` unless it is `purple`;\n3. pick the contrast level the same way, resolve `system` to `high` with `prefers-contrast: more`, and set `data-contrast` unless it is `standard`.\n\nThe module hands it only `palette`, `contrast`, `persistPalette` and `storagePrefix`. It does not pass `seed`, `seedOptions` or `themeColor`: a generated palette from `seed` appears after the app loads on a first visit, and `themeColor` is synchronized by the library in the browser (source: nuxt:dist/runtime/plugin.js:45; pkg:src/plugin.ts:167-179; pkg:src/composables/themeInitScript.ts:15-26).\n\nStorage access in the script is wrapped in try/catch, so blocked site data does not break the page (source: pkg:src/composables/themeInitScript.ts:36-40).",
+    "details": "### The cookies\n\n| Cookie (no prefix) | Value | Written by |\n|---|---|---|\n| `m3-theme` | `light`, `dark` or `system` | the library, when the choice changes and once at install |\n| `m3-palette` | palette id, or the generated palette marker | the same |\n| `m3-contrast` | `standard`, `medium`, `high` or `system` | the same |\n| `m3-viewport` | `<width>x<height>` | the library, on load and (debounced 300 ms) on resize |\n\nAll are written by script with `Max-Age=31536000` (one year), `Path=/` and `SameSite=Lax`, with the value URI-encoded; none is `HttpOnly` (source: pkg:src/plugin.ts:76-81; pkg:src/composables/_ssrState.ts:52-80; pkg:src/composables/_storageKeys.ts:5-6).\n\nWhen the plugin installs in the browser it copies what `localStorage` already holds into the cookies, so users from before `cookies` get them on their next visit (source: pkg:src/plugin.ts:180-188; lib@63e26b0:CHANGELOG.md:599). A cookie with no stored value (storage cleared, or set by a server) is kept and honored by `useTheme`, `useColorPalette` and the theme script; `localStorage` still wins when it has a value (source: lib@63e26b0:CHANGELOG.md:609; nuxt:README.md:154-157).\n\nYour server may set `m3-theme`, `m3-palette` or `m3-contrast` itself, for instance to apply a theme saved in the user's account (source: nuxt:README.md:155-157).\n\n### storagePrefix\n\n`storagePrefix` is prepended to every cookie and storage key: `'shop'` gives `shop-m3-theme`, `shop-m3-palette`, `shop-m3-contrast`, `shop-m3-viewport` and the same for the library's other stored keys such as recent colors. It exists so apps on one domain under different paths keep separate settings, and the server then reads only its own prefixed cookies (source: nuxt:dist/module.d.mts:23-31; pkg:src/composables/_storageKeys.ts:8-19; nuxtrepo@24c58d9:test/prefix.test.ts:12-22). The value may contain letters, digits, `-` and `_`, and needs library 1.2.2 (source: nuxt:dist/module.d.mts:23-31; nuxtrepo@24c58d9:CHANGELOG.md:32-40).\n\n### The inline theme script\n\nOn the server only, the plugin adds a `<head>` script with key `m3ui-theme` and critical priority, containing the output of `themeInitScript()` (source: nuxt:dist/runtime/plugin.js:41-49). In the browser it does, before any app code (source: pkg:src/composables/themeInitScript.ts:36-54):\n\n1. read the stored theme (localStorage, then the cookie; default `system`) and toggle the `dark` class on `<html>`, using `prefers-color-scheme` for `system`;\n2. pick the palette (stored one, or the configured default; `persistPalette: false` forces the configured one), insert the cached CSS of a generated palette when it is the active one, and set `data-palette` unless it is `purple`;\n3. pick the contrast level the same way, resolve `system` to `high` with `prefers-contrast: more`, and set `data-contrast` unless it is `standard`.\n\nThe module hands it only `palette`, `contrast`, `persistPalette` and `storagePrefix`. It does not pass `seed`, `seedOptions` or `themeColor`: a generated palette from `seed` appears after the app loads on a first visit, and `themeColor` is synchronized by the library in the browser (source: nuxt:dist/runtime/plugin.js:45; pkg:src/plugin.ts:167-179; pkg:src/composables/themeInitScript.ts:15-26).\n\nStorage access in the script is wrapped in try/catch, so blocked site data does not break the page (source: pkg:src/composables/themeInitScript.ts:36-40).",
     "examples": "### Turning the pieces on or off\n\n```ts\n// nuxt.config.ts\nexport default defineNuxtConfig({\n  modules: ['@m3ui-vue/nuxt'],\n  m3ui: {\n    palette: 'green',\n    storagePrefix: 'admin',   // cookies: admin-m3-theme, admin-m3-palette, …\n    cookies: true,            // default\n    themeScript: true         // default: inline script in <head>\n  }\n})\n```\n\n### A server route that applies the account's theme\n\n```ts\n// server/middleware/theme.ts\nexport default defineEventHandler((event) => {\n  const saved: { theme?: string } = { theme: 'dark' } // from your own session or database\n  if (saved.theme && !getCookie(event, 'admin-m3-theme')) {\n    setCookie(event, 'admin-m3-theme', saved.theme, { maxAge: 31536000, path: '/', sameSite: 'lax' })\n  }\n})\n```\n\nThe cookie name in this example uses the example's prefix (inferred from source: nuxt:README.md:155-157).",
     "pitfalls": "- With a strict content security policy the inline script needs a nonce, a hash, or `themeScript: false` (inferred from source: nuxt:dist/runtime/plugin.js:41-49).\n- Changing `storagePrefix` later resets every user's theme, palette and contrast, because the old keys are no longer read (inferred from source: pkg:src/composables/_storageKeys.ts:17-19).\n- Two apps on the same origin without a prefix share cookies and `localStorage`, and the server of one reads the other's choice (source: nuxt:dist/module.d.mts:23-31; nuxtrepo@24c58d9:test/prefix.test.ts:12-16).\n- The viewport cookie changes on every resize, so a cache keyed on cookies would fragment; keep it out of any cache key (inferred from source: pkg:src/composables/_ssrState.ts:52-65).\n- The first visit of a user with a `seed` configured shows the baseline palette until the app loads; use a named `palette` when that flash matters (source: pkg:src/composables/themeInitScript.ts:15-26).\n- These cookies hold interface preferences and a window size only; no personal data is stored by the library (source: pkg:src/composables/_ssrState.ts:43-80)."
    },
@@ -574,27 +574,27 @@
     },
     {
      "ref": "pkg:src/plugin.ts:76-113",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/plugin.ts#L76-L113"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/plugin.ts#L76-L113"
     },
     {
      "ref": "pkg:src/plugin.ts:154-189",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/plugin.ts#L154-L189"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/plugin.ts#L154-L189"
     },
     {
      "ref": "pkg:src/composables/_ssrState.ts:43-80",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_ssrState.ts#L43-L80"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_ssrState.ts#L43-L80"
     },
     {
      "ref": "pkg:src/composables/_storageKeys.ts:1-34",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_storageKeys.ts#L1-L34"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_storageKeys.ts#L1-L34"
     },
     {
      "ref": "pkg:src/composables/themeInitScript.ts:15-54",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/themeInitScript.ts#L15-L54"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/themeInitScript.ts#L15-L54"
     },
     {
-     "ref": "lib@5999b7c:CHANGELOG.md:594-604",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/CHANGELOG.md#L594-L604"
+     "ref": "lib@63e26b0:CHANGELOG.md:599-609",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/CHANGELOG.md#L599-L609"
     },
     {
      "ref": "nuxtrepo@24c58d9:test/prefix.test.ts:5-31",
@@ -676,15 +676,15 @@
    "sources": [
     {
      "ref": "pkg:README.md:33-89",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/README.md#L33-L89"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/README.md#L33-L89"
     },
     {
      "ref": "pkg:src/styles/theme.css:17-18",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L17-L18"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/styles/theme.css#L17-L18"
     },
     {
      "ref": "pkg:src/styles/theme.css:360-374",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L360-L374"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/styles/theme.css#L360-L374"
     },
     {
      "ref": "nuxt:README.md:52-53",
@@ -771,27 +771,27 @@
     },
     {
      "ref": "pkg:src/composables/useLocale.ts:1242-1264",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useLocale.ts#L1242-L1264"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/useLocale.ts#L1242-L1264"
     },
     {
      "ref": "pkg:src/composables/useLocale.ts:3-5",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useLocale.ts#L3-L5"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/useLocale.ts#L3-L5"
     },
     {
      "ref": "pkg:src/composables/useLocale.ts:58",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useLocale.ts#L58"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/useLocale.ts#L58"
     },
     {
      "ref": "pkg:src/composables/useLocale.ts:256",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useLocale.ts#L256"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/useLocale.ts#L256"
     },
     {
      "ref": "pkg:src/composables/useLocale.ts:692",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useLocale.ts#L692"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/useLocale.ts#L692"
     },
     {
      "ref": "pkg:src/components/MRelativeTime.vue:21",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MRelativeTime.vue#L21"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MRelativeTime.vue#L21"
     },
     {
      "ref": "nuxtrepo@24c58d9:test/i18n.test.ts:5-18",
@@ -807,7 +807,7 @@
     },
     {
      "ref": "pkg:src/locales/ar.ts:4-6",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/locales/ar.ts#L4-L6"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/locales/ar.ts#L4-L6"
     }
    ],
    "verified": {
@@ -900,11 +900,11 @@
     },
     {
      "ref": "pkg:src/plugin.ts:27-113",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/plugin.ts#L27-L113"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/plugin.ts#L27-L113"
     },
     {
      "ref": "pkg:src/composables/themeInitScript.ts:15-54",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/themeInitScript.ts#L15-L54"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/themeInitScript.ts#L15-L54"
     },
     {
      "ref": "nuxtrepo@24c58d9:CHANGELOG.md:8-75",
@@ -912,7 +912,7 @@
     },
     {
      "ref": "pkg:src/locales/ar.ts:4-6",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/locales/ar.ts#L4-L6"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/locales/ar.ts#L4-L6"
     }
    ],
    "verified": {
@@ -942,7 +942,7 @@
     "mapworker",
     "setpdfworker",
     "restart",
-    "unknown element",
+    "clientonly",
     "zależność opcjonalna",
     "mapa",
     "wykres",
@@ -998,7 +998,7 @@
     },
     {
      "ref": "pkg:src/composables/usePdf.ts:107-109",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/usePdf.ts#L107-L109"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/usePdf.ts#L107-L109"
     }
    ],
    "verified": {
@@ -1082,11 +1082,11 @@
     },
     {
      "ref": "pkg:src/plugin.ts:53-58",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/plugin.ts#L53-L58"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/plugin.ts#L53-L58"
     },
     {
      "ref": "pkg:src/components/MChart.vue:103-106",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MChart.vue#L103-L106"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MChart.vue#L103-L106"
     },
     {
      "ref": "nuxt:dist/module.mjs:7-18",
@@ -1094,7 +1094,7 @@
     },
     {
      "ref": "pkg:src/plugin.ts:167-179",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/plugin.ts#L167-L179"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/plugin.ts#L167-L179"
     },
     {
      "ref": "nuxtrepo@24c58d9:CHANGELOG.md:8-75",
@@ -1110,7 +1110,7 @@
     },
     {
      "ref": "pkg:src/locales/ar.ts:4-6",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/locales/ar.ts#L4-L6"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/locales/ar.ts#L4-L6"
     }
    ],
    "verified": {
@@ -1178,27 +1178,27 @@
    "sources": [
     {
      "ref": "pkg:src/composables/useToast.ts:23-37",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useToast.ts#L23-L37"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/useToast.ts#L23-L37"
     },
     {
      "ref": "pkg:src/composables/useToast.ts:53-81",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useToast.ts#L53-L81"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/useToast.ts#L53-L81"
     },
     {
      "ref": "pkg:src/composables/useNotification.ts:23-37",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useNotification.ts#L23-L37"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/useNotification.ts#L23-L37"
     },
     {
      "ref": "pkg:src/composables/usePageProgress.ts:3-23",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/usePageProgress.ts#L3-L23"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/usePageProgress.ts#L3-L23"
     },
     {
      "ref": "pkg:src/components/MPageProgress.vue:34-44",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MPageProgress.vue#L34-L44"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MPageProgress.vue#L34-L44"
     },
     {
      "ref": "pkg:src/composables/_ssrState.ts:26-41",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_ssrState.ts#L26-L41"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_ssrState.ts#L26-L41"
     },
     {
      "ref": "https://nuxt.com/docs/api/advanced/hooks",
@@ -1240,7 +1240,7 @@
    ],
    "sections": {
     "summary": "Every component renders on the server, and the author says server rendering and the Nuxt module are new and in beta (source: nuxt:README.md:13-16). Two things the server cannot know are bridged by the module: the user's theme choice (through cookies) and the browser window's size (through a cookie, client hints, or a guess from the device). A flag tells the library when the app is still hydrating so the first client frame matches the server's HTML (source: nuxt:README.md:135-169; pkg:src/plugin.ts:69-113).",
-    "details": "### Theme on the server\n\nWith `cookies` on (the default) the plugin reads the cookies `m3-theme`, `m3-palette` and `m3-contrast` (with the `storagePrefix`, if any) and passes them to the library as `initialState` (source: nuxt:dist/runtime/plugin.js:14-34). `useM3Theme()` and `useM3ColorPalette()` then report the user's choice during server rendering and while hydrating, so UI built from them needs no `<ClientOnly>` (source: pkg:src/composables/_ssrState.ts:26-41; nuxt:README.md:137-140).\n\nMissing or invalid cookie values fall back to the plugin's defaults by the same rules as the client: an invalid theme becomes `system`, an invalid contrast is ignored, a missing palette uses `palette`, or the baseline when a `seed` is configured (source: pkg:src/plugin.ts:124-137).\n\nWhat the server cannot know is the operating system's preferences. With the `system` theme the server reports `theme` as `system` (whether the page ends up dark is decided in the browser), and a `system` contrast resolves to `standard` there (source: nuxt:README.md:152-155; lib@5999b7c:CHANGELOG.md:594).\n\n### Window size and adaptive layouts\n\n`MNavigationSuite`, `MListDetail`, `MSupportingPane` and `useWindowSizeClass()` measure their own size, which the server does not have (source: nuxt:README.md:159-161). The server resolves a size in this order (source: pkg:src/composables/viewportHints.ts:71-81; nuxt:dist/runtime/plugin.js:15-19):\n\n| Order | Source | When it is available |\n|---|---|---|\n| 1 | The `m3-viewport` cookie (`<width>x<height>`), written on load and, debounced, on resize | From the second visit on, with `cookies` |\n| 2 | Client hints `Sec-CH-Viewport-Width` and `Sec-CH-Viewport-Height` | First visit, Chromium, only with `viewportHints` |\n| 3 | A guess for the kind of device (phone, tablet or desktop) from `Sec-CH-UA-Mobile` and the user agent | First visit, library 1.2.0 or later |\n\n(source: nuxt:README.md:159-166; lib@5999b7c:CHANGELOG.md:477; pkg:src/composables/_ssrState.ts:52-65)\n\nThe resolved size is stored with `useState('m3ui-viewport')` so it travels to the client in the payload (source: nuxt:dist/runtime/plugin.js:15-19; nuxtrepo@24c58d9:test/basic.test.ts:35-37). On the client, the cookie is read when there is no payload value (source: nuxt:dist/runtime/plugin.js:17-18).\n\nWith `viewportHints: true` the server sends `Accept-CH`, `Critical-CH` and `Vary` for the two hint headers, and Chromium repeats the first request once with them; later visits have the cookie anyway (source: nuxt:dist/runtime/plugin.js:20-28; nuxt:README.md:164-166; nuxtrepo@24c58d9:test/basic.test.ts:39-44).\n\n### The hydration rule\n\nThe plugin passes `isHydrating: () => !!nuxtApp.isHydrating` to the library (source: nuxt:dist/runtime/plugin.js:40). While a component is being hydrated:\n\n- the adaptive layouts and `useWindowSizeClass()` render their first frame at the server's size, then adapt once mounted;\n- `useM3Theme()` and `useM3ColorPalette()` return the initial state until the component is mounted, then switch to the live stored value.\n\n(source: pkg:src/plugin.ts:69-75; pkg:src/composables/_ssrState.ts:26-41; pkg:src/composables/_hydration.ts:3-10)\n\nSo when the cookie was missing or the window differs, the layout may change right after hydration instead of producing a mismatch warning (inferred from source: pkg:src/composables/_ssrState.ts:31-41).\n\n### Known server-rendering fixes in the library\n\nThese explain odd advice in older issues and tell you the minimum versions to expect:\n\n- Importing the library used to read `localStorage`, `window` and `document` at module load; since 1.0.2 theme, palette, contrast and theme-color are applied only in the browser (source: lib@5999b7c:CHANGELOG.md:613).\n- A dialog mounted open on the server used to touch `ResizeObserver`; the open watcher now handles the server (source: lib@5999b7c:CHANGELOG.md:548).\n- `MLightbox` open on load opens once mounted while hydrating, and a choice kept only in a cookie is no longer erased (source: lib@5999b7c:CHANGELOG.md:603-604).\n- The module's own tests build fixture apps, check their server-rendered HTML and hydrate one in Chromium, failing on any hydration warning or page error; the browser test is skipped without a Chromium (source: nuxtrepo@24c58d9:test/browser.test.ts:9-30; nuxt:README.md:181-183).\n\n### Enabling viewportHints in SSR apps\n\nWith SSR enabled (default in Nuxt) and `viewportHints: true`, a first visit in Chromium renders adaptive layouts (`MNavigationSuite`, `MListDetail`, `MSupportingPane`, `useM3WindowSizeClass()`) at the exact window class without waiting for client hydration. Note that `Critical-CH` / `Vary` headers repeat the first uncached request and split shared CDN caches by viewport headers, so `viewportHints` fits authenticated apps best (source: nuxt:README.md:159-166).",
+    "details": "### Theme on the server\n\nWith `cookies` on (the default) the plugin reads the cookies `m3-theme`, `m3-palette` and `m3-contrast` (with the `storagePrefix`, if any) and passes them to the library as `initialState` (source: nuxt:dist/runtime/plugin.js:14-34). `useM3Theme()` and `useM3ColorPalette()` then report the user's choice during server rendering and while hydrating, so UI built from them needs no `<ClientOnly>` (source: pkg:src/composables/_ssrState.ts:26-41; nuxt:README.md:137-140).\n\nMissing or invalid cookie values fall back to the plugin's defaults by the same rules as the client: an invalid theme becomes `system`, an invalid contrast is ignored, a missing palette uses `palette`, or the baseline when a `seed` is configured (source: pkg:src/plugin.ts:124-137).\n\nWhat the server cannot know is the operating system's preferences. With the `system` theme the server reports `theme` as `system` (whether the page ends up dark is decided in the browser), and a `system` contrast resolves to `standard` there (source: nuxt:README.md:152-155; lib@63e26b0:CHANGELOG.md:599).\n\n### Window size and adaptive layouts\n\n`MNavigationSuite`, `MListDetail`, `MSupportingPane` and `useWindowSizeClass()` measure their own size, which the server does not have (source: nuxt:README.md:159-161). The server resolves a size in this order (source: pkg:src/composables/viewportHints.ts:71-81; nuxt:dist/runtime/plugin.js:15-19):\n\n| Order | Source | When it is available |\n|---|---|---|\n| 1 | The `m3-viewport` cookie (`<width>x<height>`), written on load and, debounced, on resize | From the second visit on, with `cookies` |\n| 2 | Client hints `Sec-CH-Viewport-Width` and `Sec-CH-Viewport-Height` | First visit, Chromium, only with `viewportHints` |\n| 3 | A guess for the kind of device (phone, tablet or desktop) from `Sec-CH-UA-Mobile` and the user agent | First visit, library 1.2.0 or later |\n\n(source: nuxt:README.md:159-166; lib@63e26b0:CHANGELOG.md:482; pkg:src/composables/_ssrState.ts:52-65)\n\nThe resolved size is stored with `useState('m3ui-viewport')` so it travels to the client in the payload (source: nuxt:dist/runtime/plugin.js:15-19; nuxtrepo@24c58d9:test/basic.test.ts:35-37). On the client, the cookie is read when there is no payload value (source: nuxt:dist/runtime/plugin.js:17-18).\n\nWith `viewportHints: true` the server sends `Accept-CH`, `Critical-CH` and `Vary` for the two hint headers, and Chromium repeats the first request once with them; later visits have the cookie anyway (source: nuxt:dist/runtime/plugin.js:20-28; nuxt:README.md:164-166; nuxtrepo@24c58d9:test/basic.test.ts:39-44).\n\n### The hydration rule\n\nThe plugin passes `isHydrating: () => !!nuxtApp.isHydrating` to the library (source: nuxt:dist/runtime/plugin.js:40). While a component is being hydrated:\n\n- the adaptive layouts and `useWindowSizeClass()` render their first frame at the server's size, then adapt once mounted;\n- `useM3Theme()` and `useM3ColorPalette()` return the initial state until the component is mounted, then switch to the live stored value.\n\n(source: pkg:src/plugin.ts:69-75; pkg:src/composables/_ssrState.ts:26-41; pkg:src/composables/_hydration.ts:3-10)\n\nSo when the cookie was missing or the window differs, the layout may change right after hydration instead of producing a mismatch warning (inferred from source: pkg:src/composables/_ssrState.ts:31-41).\n\n### Known server-rendering fixes in the library\n\nThese explain odd advice in older issues and tell you the minimum versions to expect:\n\n- Importing the library used to read `localStorage`, `window` and `document` at module load; since 1.0.2 theme, palette, contrast and theme-color are applied only in the browser (source: lib@63e26b0:CHANGELOG.md:618).\n- A dialog mounted open on the server used to touch `ResizeObserver`; the open watcher now handles the server (source: lib@63e26b0:CHANGELOG.md:553).\n- `MLightbox` open on load opens once mounted while hydrating, and a choice kept only in a cookie is no longer erased (source: lib@63e26b0:CHANGELOG.md:608-609).\n- The module's own tests build fixture apps, check their server-rendered HTML and hydrate one in Chromium, failing on any hydration warning or page error; the browser test is skipped without a Chromium (source: nuxtrepo@24c58d9:test/browser.test.ts:9-30; nuxt:README.md:181-183).\n\n### Enabling viewportHints in SSR apps\n\nWith SSR enabled (default in Nuxt) and `viewportHints: true`, a first visit in Chromium renders adaptive layouts (`MNavigationSuite`, `MListDetail`, `MSupportingPane`, `useM3WindowSizeClass()`) at the exact window class without waiting for client hydration. Note that `Critical-CH` / `Vary` headers repeat the first uncached request and split shared CDN caches by viewport headers, so `viewportHints` fits authenticated apps best (source: nuxt:README.md:159-166).",
     "examples": "### Layout that follows the window size\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst { widthClass } = useM3WindowSizeClass()\nconst wide = computed(() => !['compact', 'medium'].includes(widthClass.value))\n</script>\n\n<template>\n  <MNavigationSuite :layout=\"wide ? 'rail-expanded' : 'auto'\" model-value=\"/\" :items=\"[]\">\n    <slot />\n  </MNavigationSuite>\n</template>\n```\n\n### Theme-dependent label without ClientOnly\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst { theme } = useM3Theme()\n</script>\n\n<template>\n  <MChip>{{ theme === 'dark' ? 'Dark' : 'Light or system' }}</MChip>\n</template>\n```",
     "pitfalls": "- Code of your own that reads `window.innerWidth` or `matchMedia` during setup will not match the server's HTML. Use `useM3WindowSizeClass()` or measure in `onMounted` (inferred from source: pkg:src/composables/_hydration.ts:3-10).\n- A page that is prerendered or cached for everyone cannot read a user's cookies; it renders for whatever size and theme the build or the first request had, and the layout adapts after hydration (inferred from source: nuxt:dist/runtime/plugin.js:14-34).\n- `viewportHints` adds `Vary` headers for the hint names, which can split shared caches in front of the app; use it only where the pages are personalized anyway (inferred from source: nuxt:dist/runtime/plugin.js:20-28).\n- Disabling `cookies` removes the server's knowledge of theme and size: `useM3Theme()` then reports the library defaults on the server, and a theme toggle's icon may differ until hydration (source: nuxt:dist/runtime/plugin.js:29-34; nuxt:README.md:137-140).\n- The `system` theme and `system` contrast cannot be resolved on the server, so the first paint for such users depends on the inline theme script (see `cookies-and-theme-script`) (source: nuxt:README.md:152-155).\n- Optional entry points (maps, PDF, charts, editors) work on the server only when their peer packages are installed; the module does not register them otherwise (source: nuxt:dist/module.mjs:7-18)."
    },
@@ -1281,35 +1281,35 @@
     },
     {
      "ref": "pkg:src/plugin.ts:69-137",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/plugin.ts#L69-L137"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/plugin.ts#L69-L137"
     },
     {
      "ref": "pkg:src/composables/_ssrState.ts:26-80",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_ssrState.ts#L26-L80"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_ssrState.ts#L26-L80"
     },
     {
      "ref": "pkg:src/composables/_hydration.ts:3-10",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_hydration.ts#L3-L10"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_hydration.ts#L3-L10"
     },
     {
      "ref": "pkg:src/composables/viewportHints.ts:71-81",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/viewportHints.ts#L71-L81"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/viewportHints.ts#L71-L81"
     },
     {
-     "ref": "lib@5999b7c:CHANGELOG.md:477",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/CHANGELOG.md#L477"
+     "ref": "lib@63e26b0:CHANGELOG.md:482",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/CHANGELOG.md#L482"
     },
     {
-     "ref": "lib@5999b7c:CHANGELOG.md:548",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/CHANGELOG.md#L548"
+     "ref": "lib@63e26b0:CHANGELOG.md:553",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/CHANGELOG.md#L553"
     },
     {
-     "ref": "lib@5999b7c:CHANGELOG.md:594-610",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/CHANGELOG.md#L594-L610"
+     "ref": "lib@63e26b0:CHANGELOG.md:599-615",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/CHANGELOG.md#L599-L615"
     },
     {
-     "ref": "lib@5999b7c:CHANGELOG.md:613",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/CHANGELOG.md#L613"
+     "ref": "lib@63e26b0:CHANGELOG.md:618",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/CHANGELOG.md#L618"
     },
     {
      "ref": "nuxtrepo@24c58d9:test/basic.test.ts:8-45",

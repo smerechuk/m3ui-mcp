@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MGantt.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:403"
-  - "docs@b784151:src/pages/components/gantt/MGantt.vue"
-  - "docs@b784151:src/examples/roadmap/RoadmapExample.vue"
+  - "lib@63e26b0:CHANGELOG.md:408"
+  - "docs@a6d865f:src/pages/components/gantt/MGantt.vue"
+  - "docs@a6d865f:src/examples/roadmap/RoadmapExample.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---
@@ -27,7 +27,7 @@ Pure function that gives every summary task (one that has children through `pare
 ## Usage
 
 - `MGantt` already rolls summaries up for what it draws and for every array it emits, so you do not call this to feed the chart (source: pkg:src/components/MGantt.vue:145-146; pkg:src/components/MGantt.vue:155-157).
-- Use it when you show or store tasks outside the chart: a progress figure, a report, saving after an import, or before `criticalPath` on tasks that did not come from the chart (the roadmap demo rolls up before computing the finish) (source: docs@b784151:src/examples/roadmap/RoadmapExample.vue:47; docs@b784151:src/examples/roadmap/RoadmapExample.vue:59).
+- Use it when you show or store tasks outside the chart: a progress figure, a report, saving after an import, or before `criticalPath` on tasks that did not come from the chart (the roadmap demo rolls up before computing the finish) (source: docs@a6d865f:src/examples/roadmap/RoadmapExample.vue:47; docs@a6d865f:src/examples/roadmap/RoadmapExample.vue:59).
 - A task is a summary when another task names it as `parentId`, or when its `type` is `'summary'` (source: pkg:src/composables/ganttSchedule.ts:75-81).
 
 ## Lifecycle and SSR
@@ -163,5 +163,5 @@ const phases = computed(() => {
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt.
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt.
 - Example apps that use it: `roadmap` (https://m3ui.dev/examples/roadmap).

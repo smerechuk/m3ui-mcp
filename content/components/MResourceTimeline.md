@@ -20,9 +20,9 @@ sources:
   - "pkg:src/__tests__/MResourceTimeline.test.ts:38-118"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:56-61"
-  - "lib@5999b7c:CHANGELOG.md:175-187"
-  - "lib@5999b7c:CHANGELOG.md:404"
-  - "docs@b784151:src/pages/components/gantt/MResourceTimeline.vue"
+  - "lib@63e26b0:CHANGELOG.md:180-192"
+  - "lib@63e26b0:CHANGELOG.md:409"
+  - "docs@a6d865f:src/pages/components/gantt/MResourceTimeline.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -37,7 +37,7 @@ verified:
 
 ### When to use
 
-- Shift planning, dock/gate booking calendars, packing station assignments, or table reservation timelines where multiple bookings belong to resources and overlaps must be stacked or prevented (source: pkg:src/components/MResourceTimeline.vue:3-13; docs@b784151:src/pages/components/gantt/MResourceTimeline.vue).
+- Shift planning, dock/gate booking calendars, packing station assignments, or table reservation timelines where multiple bookings belong to resources and overlaps must be stacked or prevented (source: pkg:src/components/MResourceTimeline.vue:3-13; docs@a6d865f:src/pages/components/gantt/MResourceTimeline.vue).
 - Interactive drag-to-create time ranges (`creatable` emitting `create`), cross-resource reassignment, and `workHours` / `calendar` shading (source: pkg:src/components/MResourceTimeline.vue:60-70).
 
 ### When not to use
@@ -190,5 +190,5 @@ const conflictMsg = ref('')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/gantt/MResourceTimeline.vue; site: https://m3ui.dev/components/gantt/mresourcetimeline.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/gantt/MResourceTimeline.vue; site: https://m3ui.dev/components/gantt/mresourcetimeline.
 - Example apps that use it: `shifts` (https://m3ui.dev/examples).

@@ -48,107 +48,107 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:focus/internal/focus-ring.ts:66-92",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/focus/internal/focus-ring.ts#L66-L92"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/focus/internal/focus-ring.ts#L66-L92"
     },
     {
      "ref": "material-web@875a8b6:list/internal/list-controller.ts:78-200",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/list/internal/list-controller.ts#L78-L200"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/list/internal/list-controller.ts#L78-L200"
     },
     {
      "ref": "material-web@875a8b6:list/internal/list.ts:37-60",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/list/internal/list.ts#L37-L60"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/list/internal/list.ts#L37-L60"
     },
     {
      "ref": "material-web@875a8b6:menu/internal/menu.ts:273-322",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/menu/internal/menu.ts#L273-L322"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/menu/internal/menu.ts#L273-L322"
     },
     {
      "ref": "material-web@875a8b6:menu/internal/menu.ts:545-625",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/menu/internal/menu.ts#L545-L625"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/menu/internal/menu.ts#L545-L625"
     },
     {
      "ref": "material-web@875a8b6:menu/internal/submenu/sub-menu.ts:340-410",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/menu/internal/submenu/sub-menu.ts#L340-L410"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/menu/internal/submenu/sub-menu.ts#L340-L410"
     },
     {
      "ref": "material-web@875a8b6:menu/internal/controllers/typeaheadController.ts:77-240",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/menu/internal/controllers/typeaheadController.ts#L77-L240"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/menu/internal/controllers/typeaheadController.ts#L77-L240"
     },
     {
      "ref": "material-web@875a8b6:tabs/internal/tabs.ts:225-300",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tabs/internal/tabs.ts#L225-L300"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tabs/internal/tabs.ts#L225-L300"
     },
     {
      "ref": "material-web@875a8b6:chips/internal/chip-set.ts:30-90",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/chips/internal/chip-set.ts#L30-L90"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/chips/internal/chip-set.ts#L30-L90"
     },
     {
      "ref": "material-web@875a8b6:dialog/internal/dialog.ts:176-252",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/dialog/internal/dialog.ts#L176-L252"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/dialog/internal/dialog.ts#L176-L252"
     },
     {
      "ref": "material-web@875a8b6:dialog/internal/dialog.ts:279-330",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/dialog/internal/dialog.ts#L279-L330"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/dialog/internal/dialog.ts#L279-L330"
     },
     {
      "ref": "material-web@875a8b6:dialog/internal/dialog.ts:405-425",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/dialog/internal/dialog.ts#L405-L425"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/dialog/internal/dialog.ts#L405-L425"
     },
     {
      "ref": "material-web@875a8b6:dialog/internal/dialog.ts:513-560",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/dialog/internal/dialog.ts#L513-L560"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/dialog/internal/dialog.ts#L513-L560"
     },
     {
      "ref": "material-web@875a8b6:select/internal/select.ts:390-410",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/select/internal/select.ts#L390-L410"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/select/internal/select.ts#L390-L410"
     },
     {
      "ref": "material-web@875a8b6:select/internal/select.ts:515-570",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/select/internal/select.ts#L515-L570"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/select/internal/select.ts#L515-L570"
     },
     {
      "ref": "material-web@875a8b6:internal/aria/delegate.ts",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/internal/aria/delegate.ts"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/internal/aria/delegate.ts"
     },
     {
      "ref": "pkg:src/directives/vFocusRing.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/directives/vFocusRing.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/directives/vFocusRing.ts"
     },
     {
      "ref": "pkg:src/composables/_useEscapeStack.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useEscapeStack.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_useEscapeStack.ts"
     },
     {
      "ref": "pkg:src/composables/_useScrollLock.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useScrollLock.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_useScrollLock.ts"
     },
     {
      "ref": "pkg:src/composables/_useMenuNav.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useMenuNav.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_useMenuNav.ts"
     },
     {
      "ref": "pkg:src/composables/_tooltipTrigger.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_tooltipTrigger.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_tooltipTrigger.ts"
     },
     {
      "ref": "pkg:src/components/MDialog.vue:104-160",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MDialog.vue#L104-L160"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MDialog.vue#L104-L160"
     },
     {
      "ref": "pkg:src/components/MMenu.vue:294-388",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MMenu.vue#L294-L388"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MMenu.vue#L294-L388"
     },
     {
      "ref": "pkg:src/components/MList.vue:64-236",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MList.vue#L64-L236"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MList.vue#L64-L236"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:143-170",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSelect.vue#L143-L170"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSelect.vue#L143-L170"
     },
     {
      "ref": "pkg:src/components/MLightbox.vue:690-705",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MLightbox.vue#L690-L705"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MLightbox.vue#L690-L705"
     }
    ],
    "verified": {
@@ -209,19 +209,19 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:labs/gb/components/appbar/app-bar-element.ts:60-140",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/appbar/app-bar-element.ts#L60-L140"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/appbar/app-bar-element.ts#L60-L140"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/appbar/app-bar.ts:12-50",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/appbar/app-bar.ts#L12-L50"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/appbar/app-bar.ts#L12-L50"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/appbar/_app-bar-tokens.scss:15-110",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/appbar/_app-bar-tokens.scss#L15-L110"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/appbar/_app-bar-tokens.scss#L15-L110"
     },
     {
      "ref": "material-web@875a8b6:labs/README.md:3-6",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/README.md#L3-L6"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/README.md#L3-L6"
     },
     {
      "ref": "https://m3.material.io/components/app-bars",
@@ -233,11 +233,11 @@
     },
     {
      "ref": "pkg:src/components/MTopAppBar.vue:60-120",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTopAppBar.vue#L60-L120"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTopAppBar.vue#L60-L120"
     },
     {
      "ref": "pkg:src/components/MTopAppBar.vue:230-260",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTopAppBar.vue#L230-L260"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTopAppBar.vue#L230-L260"
     }
    ],
    "verified": {
@@ -290,19 +290,19 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:labs/badge/internal/badge.ts:10-24",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/badge/internal/badge.ts#L10-L24"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/badge/internal/badge.ts#L10-L24"
     },
     {
      "ref": "material-web@875a8b6:labs/badge/internal/_badge.scss:40-75",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/badge/internal/_badge.scss#L40-L75"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/badge/internal/_badge.scss#L40-L75"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-badge.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-badge.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-badge.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/README.md:3-6",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/README.md#L3-L6"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/README.md#L3-L6"
     },
     {
      "ref": "https://m3.material.io/components/badges",
@@ -314,7 +314,7 @@
     },
     {
      "ref": "pkg:src/components/MBadge.vue:1-89",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MBadge.vue#L1-L89"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MBadge.vue#L1-L89"
     }
    ],
    "verified": {
@@ -376,63 +376,63 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/button.md:65-260",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/button.md#L65-L260"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/button.md#L65-L260"
     },
     {
      "ref": "material-web@875a8b6:button/internal/button.ts:21-211",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/button/internal/button.ts#L21-L211"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/button/internal/button.ts#L21-L211"
     },
     {
      "ref": "material-web@875a8b6:button/internal/_touch-target.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/button/internal/_touch-target.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/button/internal/_touch-target.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/behaviors/form-submitter.ts:80-121",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/behaviors/form-submitter.ts#L80-L121"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/behaviors/form-submitter.ts#L80-L121"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-filled-button.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-filled-button.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-filled-button.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-outlined-button.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-outlined-button.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-outlined-button.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-sys-state.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-sys-state.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-sys-state.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-button-xsmall.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-button-xsmall.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-button-xsmall.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-button-small.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-button-small.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-button-small.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-button-medium.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-button-medium.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-button-medium.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-button-large.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-button-large.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-button-large.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-button-xlarge.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-button-xlarge.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-button-xlarge.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-button-outlined.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-button-outlined.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-button-outlined.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/button/button.ts",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/button/button.ts"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/button/button.ts"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/button/button-element.ts",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/button/button-element.ts"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/button/button-element.ts"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -440,15 +440,15 @@
     },
     {
      "ref": "pkg:src/components/MButton.vue:15-209",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MButton.vue#L15-L209"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MButton.vue#L15-L209"
     },
     {
      "ref": "pkg:src/components/MToggleButton.vue:179-180",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MToggleButton.vue#L179-L180"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MToggleButton.vue#L179-L180"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-button-*.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-button-*.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-button-*.scss"
     }
    ],
    "verified": {
@@ -506,23 +506,23 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:labs/gb/components/buttongroup/button-group-element.ts:80-135",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/buttongroup/button-group-element.ts#L80-L135"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/buttongroup/button-group-element.ts#L80-L135"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/buttongroup/button-group-element.ts:265-290",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/buttongroup/button-group-element.ts#L265-L290"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/buttongroup/button-group-element.ts#L265-L290"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/buttongroup/button-group.ts:12-15",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/buttongroup/button-group.ts#L12-L15"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/buttongroup/button-group.ts#L12-L15"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/buttongroup/_button-group-tokens.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/buttongroup/_button-group-tokens.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/buttongroup/_button-group-tokens.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/README.md:3-6",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/README.md#L3-L6"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/README.md#L3-L6"
     },
     {
      "ref": "https://m3.material.io/components/button-groups",
@@ -534,7 +534,7 @@
     },
     {
      "ref": "pkg:src/components/MButtonGroup.vue:200-240",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MButtonGroup.vue#L200-L240"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MButtonGroup.vue#L200-L240"
     }
    ],
    "verified": {
@@ -591,27 +591,27 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:labs/card/elevated-card.ts",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/card/elevated-card.ts"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/card/elevated-card.ts"
     },
     {
      "ref": "material-web@875a8b6:labs/card/internal/card.ts",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/card/internal/card.ts"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/card/internal/card.ts"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-elevated-card.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-elevated-card.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-elevated-card.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-filled-card.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-filled-card.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-filled-card.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-outlined-card.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-outlined-card.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-outlined-card.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/README.md:3-6",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/README.md#L3-L6"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/README.md#L3-L6"
     },
     {
      "ref": "https://m3.material.io/components/cards",
@@ -623,7 +623,7 @@
     },
     {
      "ref": "pkg:src/components/MCard.vue:81-147",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MCard.vue#L81-L147"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCard.vue#L81-L147"
     }
    ],
    "verified": {
@@ -676,19 +676,19 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/checkbox.md:66-122",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/checkbox.md#L66-L122"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/checkbox.md#L66-L122"
     },
     {
      "ref": "material-web@875a8b6:checkbox/internal/checkbox.ts:65-178",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/checkbox/internal/checkbox.ts#L65-L178"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/checkbox/internal/checkbox.ts#L65-L178"
     },
     {
      "ref": "material-web@875a8b6:checkbox/internal/_checkbox.scss:62-79",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/checkbox/internal/_checkbox.scss#L62-L79"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/checkbox/internal/_checkbox.scss#L62-L79"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-checkbox.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-checkbox.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-checkbox.scss"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -696,7 +696,7 @@
     },
     {
      "ref": "pkg:src/components/MCheckbox.vue:54-116",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MCheckbox.vue#L54-L116"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCheckbox.vue#L54-L116"
     }
    ],
    "verified": {
@@ -757,43 +757,43 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/chip.md:49-345",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/chip.md#L49-L345"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/chip.md#L49-L345"
     },
     {
      "ref": "material-web@875a8b6:chips/internal/chip-set.ts:30-90",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/chips/internal/chip-set.ts#L30-L90"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/chips/internal/chip-set.ts#L30-L90"
     },
     {
      "ref": "material-web@875a8b6:chips/internal/chip.ts:47-89",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/chips/internal/chip.ts#L47-L89"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/chips/internal/chip.ts#L47-L89"
     },
     {
      "ref": "material-web@875a8b6:chips/internal/filter-chip.ts:62-80",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/chips/internal/filter-chip.ts#L62-L80"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/chips/internal/filter-chip.ts#L62-L80"
     },
     {
      "ref": "material-web@875a8b6:chips/internal/input-chip.ts:88-116",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/chips/internal/input-chip.ts#L88-L116"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/chips/internal/input-chip.ts#L88-L116"
     },
     {
      "ref": "material-web@875a8b6:chips/internal/multi-action-chip.ts:13,81-110",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/chips/internal/multi-action-chip.ts#L13"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/chips/internal/multi-action-chip.ts#L13"
     },
     {
      "ref": "material-web@875a8b6:chips/internal/trailing-icons.ts:28-42",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/chips/internal/trailing-icons.ts#L28-L42"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/chips/internal/trailing-icons.ts#L28-L42"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-filter-chip.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-filter-chip.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-filter-chip.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-assist-chip.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-assist-chip.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-assist-chip.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/chip/chip.ts:18-29",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/chip/chip.ts#L18-L29"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/chip/chip.ts#L18-L29"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -801,15 +801,15 @@
     },
     {
      "ref": "pkg:src/components/MChip.vue:190-261",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MChip.vue#L190-L261"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MChip.vue#L190-L261"
     },
     {
      "ref": "material-web@875a8b6:docs/components/chip.md",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/chip.md"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/chip.md"
     },
     {
      "ref": "material-web@875a8b6:chips/internal/multi-action-chip.ts",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/chips/internal/multi-action-chip.ts"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/chips/internal/multi-action-chip.ts"
     }
    ],
    "verified": {
@@ -865,39 +865,39 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/dialog.md:20-150",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/dialog.md#L20-L150"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/dialog.md#L20-L150"
     },
     {
      "ref": "material-web@875a8b6:dialog/internal/dialog.ts:176-252",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/dialog/internal/dialog.ts#L176-L252"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/dialog/internal/dialog.ts#L176-L252"
     },
     {
      "ref": "material-web@875a8b6:dialog/internal/dialog.ts:279-330",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/dialog/internal/dialog.ts#L279-L330"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/dialog/internal/dialog.ts#L279-L330"
     },
     {
      "ref": "material-web@875a8b6:dialog/internal/dialog.ts:348-425",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/dialog/internal/dialog.ts#L348-L425"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/dialog/internal/dialog.ts#L348-L425"
     },
     {
      "ref": "material-web@875a8b6:dialog/internal/dialog.ts:513-540",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/dialog/internal/dialog.ts#L513-L540"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/dialog/internal/dialog.ts#L513-L540"
     },
     {
      "ref": "material-web@875a8b6:dialog/internal/_dialog.scss:39-42",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/dialog/internal/_dialog.scss#L39-L42"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/dialog/internal/_dialog.scss#L39-L42"
     },
     {
      "ref": "material-web@875a8b6:dialog/internal/_dialog.scss:78",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/dialog/internal/_dialog.scss#L78"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/dialog/internal/_dialog.scss#L78"
     },
     {
      "ref": "material-web@875a8b6:dialog/internal/_dialog.scss:218",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/dialog/internal/_dialog.scss#L218"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/dialog/internal/_dialog.scss#L218"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-dialog.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-dialog.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-dialog.scss"
     },
     {
      "ref": "https://m3.material.io/components/dialogs",
@@ -909,23 +909,23 @@
     },
     {
      "ref": "pkg:src/components/MDialog.vue:36-63",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MDialog.vue#L36-L63"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MDialog.vue#L36-L63"
     },
     {
      "ref": "pkg:src/components/MDialog.vue:104-109",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MDialog.vue#L104-L109"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MDialog.vue#L104-L109"
     },
     {
      "ref": "pkg:src/components/MDialog.vue:142-160",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MDialog.vue#L142-L160"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MDialog.vue#L142-L160"
     },
     {
      "ref": "pkg:src/composables/_useEscapeStack.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useEscapeStack.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_useEscapeStack.ts"
     },
     {
      "ref": "pkg:src/composables/_useScrollLock.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useScrollLock.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_useScrollLock.ts"
     }
    ],
    "verified": {
@@ -979,19 +979,19 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/divider.md:1-140",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/divider.md#L1-L140"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/divider.md#L1-L140"
     },
     {
      "ref": "material-web@875a8b6:divider/internal/divider.ts:10-27",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/divider/internal/divider.ts#L10-L27"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/divider/internal/divider.ts#L10-L27"
     },
     {
      "ref": "material-web@875a8b6:divider/internal/_divider.scss:30-55",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/divider/internal/_divider.scss#L30-L55"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/divider/internal/_divider.scss#L30-L55"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-divider.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-divider.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-divider.scss"
     },
     {
      "ref": "https://m3.material.io/components/divider",
@@ -1003,15 +1003,15 @@
     },
     {
      "ref": "pkg:src/components/MDivider.vue:1-32",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MDivider.vue#L1-L32"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MDivider.vue#L1-L32"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/all.ts"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/all.ts"
     },
     {
      "ref": "material-web@875a8b6:docs/components/menu.md",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/menu.md"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/menu.md"
     }
    ],
    "verified": {
@@ -1062,19 +1062,19 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/elevation.md:1-125",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/elevation.md#L1-L125"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/elevation.md#L1-L125"
     },
     {
      "ref": "material-web@875a8b6:elevation/internal/_elevation.scss:40-176",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/elevation/internal/_elevation.scss#L40-L176"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/elevation/internal/_elevation.scss#L40-L176"
     },
     {
      "ref": "material-web@875a8b6:elevation/internal/elevation.ts:10-20",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/elevation/internal/elevation.ts#L10-L20"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/elevation/internal/elevation.ts#L10-L20"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-sys-elevation.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-sys-elevation.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-sys-elevation.scss"
     },
     {
      "ref": "https://m3.material.io/styles/elevation",
@@ -1136,63 +1136,63 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/fab.md:69-340",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/fab.md#L69-L340"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/fab.md#L69-L340"
     },
     {
      "ref": "material-web@875a8b6:fab/internal/shared.ts:21-50",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/fab/internal/shared.ts#L21-L50"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/fab/internal/shared.ts#L21-L50"
     },
     {
      "ref": "material-web@875a8b6:fab/internal/fab.ts:14-21",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/fab/internal/fab.ts#L14-L21"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/fab/internal/fab.ts#L14-L21"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-fab-primary.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-fab-primary.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-fab-primary.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-fab-primary-small.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-fab-primary-small.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-fab-primary-small.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-fab-primary-large.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-fab-primary-large.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-fab-primary-large.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-fab-surface.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-fab-surface.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-fab-surface.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-extended-fab-primary.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-extended-fab-primary.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-extended-fab-primary.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-fab.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-fab.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-fab.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-fab-small.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-fab-small.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-fab-small.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-fab-medium.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-fab-medium.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-fab-medium.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-fab-large.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-fab-large.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-fab-large.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-fab-primary.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-fab-primary.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-fab-primary.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-fab-primary-container.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-fab-primary-container.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-fab-primary-container.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/fab/fab.ts:14-52",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/fab/fab.ts#L14-L52"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/fab/fab.ts#L14-L52"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -1200,11 +1200,11 @@
     },
     {
      "ref": "pkg:src/components/MFab.vue:38-160",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MFab.vue#L38-L160"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MFab.vue#L38-L160"
     },
     {
      "ref": "pkg:src/components/MFab.vue:372-376",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MFab.vue#L372-L376"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MFab.vue#L372-L376"
     }
    ],
    "verified": {
@@ -1263,23 +1263,23 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:field/internal/field.ts:20-260",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/field/internal/field.ts#L20-L260"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/field/internal/field.ts#L20-L260"
     },
     {
      "ref": "material-web@875a8b6:field/internal/_shared.scss:30-55",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/field/internal/_shared.scss#L30-L55"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/field/internal/_shared.scss#L30-L55"
     },
     {
      "ref": "material-web@875a8b6:field/internal/_content.scss:25-110",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/field/internal/_content.scss#L25-L110"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/field/internal/_content.scss#L25-L110"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-filled-text-field.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-filled-text-field.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-filled-text-field.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-outlined-text-field.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-outlined-text-field.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-outlined-text-field.scss"
     },
     {
      "ref": "https://m3.material.io/components/text-fields",
@@ -1291,7 +1291,7 @@
     },
     {
      "ref": "pkg:src/components/MTextField.vue:90-110",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTextField.vue#L90-L110"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTextField.vue#L90-L110"
     }
    ],
    "verified": {
@@ -1344,19 +1344,19 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/focus-ring.md:1-174",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/focus-ring.md#L1-L174"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/focus-ring.md#L1-L174"
     },
     {
      "ref": "material-web@875a8b6:focus/internal/focus-ring.ts:20-110",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/focus/internal/focus-ring.ts#L20-L110"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/focus/internal/focus-ring.ts#L20-L110"
     },
     {
      "ref": "material-web@875a8b6:focus/internal/_focus-ring.scss:30-110",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/focus/internal/_focus-ring.scss#L30-L110"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/focus/internal/_focus-ring.scss#L30-L110"
     },
     {
      "ref": "material-web@875a8b6:tokens/_md-comp-focus-ring.scss:20-55",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/_md-comp-focus-ring.scss#L20-L55"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/_md-comp-focus-ring.scss#L20-L55"
     },
     {
      "ref": "https://m3.material.io/foundations/designing/focus-indicators",
@@ -1368,11 +1368,11 @@
     },
     {
      "ref": "pkg:src/directives/vFocusRing.ts:1-50",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/directives/vFocusRing.ts#L1-L50"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/directives/vFocusRing.ts#L1-L50"
     },
     {
      "ref": "pkg:src/styles/theme.css:445-451",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L445-L451"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/styles/theme.css#L445-L451"
     }
    ],
    "verified": {
@@ -1426,19 +1426,19 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/icon.md:1-204",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/icon.md#L1-L204"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/icon.md#L1-L204"
     },
     {
      "ref": "material-web@875a8b6:icon/internal/icon.ts:10-30",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/icon/internal/icon.ts#L10-L30"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/icon/internal/icon.ts#L10-L30"
     },
     {
      "ref": "material-web@875a8b6:icon/internal/_icon.scss:28-55",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/icon/internal/_icon.scss#L28-L55"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/icon/internal/_icon.scss#L28-L55"
     },
     {
      "ref": "material-web@875a8b6:tokens/_md-comp-icon.scss:15-30",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/_md-comp-icon.scss#L15-L30"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/_md-comp-icon.scss#L15-L30"
     },
     {
      "ref": "https://m3.material.io/styles/icons/overview",
@@ -1450,7 +1450,7 @@
     },
     {
      "ref": "pkg:src/components/MIcon.vue:1-39",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MIcon.vue#L1-L39"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MIcon.vue#L1-L39"
     }
    ],
    "verified": {
@@ -1505,51 +1505,51 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/icon-button.md:54-230",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/icon-button.md#L54-L230"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/icon-button.md#L54-L230"
     },
     {
      "ref": "material-web@875a8b6:iconbutton/internal/icon-button.ts:25-180",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/iconbutton/internal/icon-button.ts#L25-L180"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/iconbutton/internal/icon-button.ts#L25-L180"
     },
     {
      "ref": "material-web@875a8b6:iconbutton/internal/_shared.scss:29-30,105",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/iconbutton/internal/_shared.scss#L29-L30"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/iconbutton/internal/_shared.scss#L29-L30"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-icon-button.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-icon-button.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-icon-button.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-filled-icon-button.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-filled-icon-button.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-filled-icon-button.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-icon-button-xsmall.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-icon-button-xsmall.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-icon-button-xsmall.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-icon-button-small.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-icon-button-small.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-icon-button-small.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-icon-button-medium.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-icon-button-medium.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-icon-button-medium.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-icon-button-large.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-icon-button-large.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-icon-button-large.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-icon-button-xlarge.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-icon-button-xlarge.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-icon-button-xlarge.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/iconbutton/icon-button.ts:18-41",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/iconbutton/icon-button.ts#L18-L41"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/iconbutton/icon-button.ts#L18-L41"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/iconbutton/icon-button-element.ts:85-161",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/iconbutton/icon-button-element.ts#L85-L161"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/iconbutton/icon-button-element.ts#L85-L161"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -1557,11 +1557,11 @@
     },
     {
      "ref": "pkg:src/components/MIconButton.vue:99-116",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MIconButton.vue#L99-L116"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MIconButton.vue#L99-L116"
     },
     {
      "ref": "pkg:src/components/MIconButton.vue:233-237",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MIconButton.vue#L233-L237"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MIconButton.vue#L233-L237"
     }
    ],
    "verified": {
@@ -1626,31 +1626,31 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/list.md:1-440",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/list.md#L1-L440"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/list.md#L1-L440"
     },
     {
      "ref": "material-web@875a8b6:list/internal/list.ts:25-70",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/list/internal/list.ts#L25-L70"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/list/internal/list.ts#L25-L70"
     },
     {
      "ref": "material-web@875a8b6:list/internal/list-controller.ts:78-200",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/list/internal/list-controller.ts#L78-L200"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/list/internal/list-controller.ts#L78-L200"
     },
     {
      "ref": "material-web@875a8b6:list/internal/listitem/list-item.ts:120-160",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/list/internal/listitem/list-item.ts#L120-L160"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/list/internal/listitem/list-item.ts#L120-L160"
     },
     {
      "ref": "material-web@875a8b6:list/internal/listitem/list-item.ts:203-205",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/list/internal/listitem/list-item.ts#L203-L205"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/list/internal/listitem/list-item.ts#L203-L205"
     },
     {
      "ref": "material-web@875a8b6:list/internal/listitem/_list-item.scss:116-125",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/list/internal/listitem/_list-item.scss#L116-L125"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/list/internal/listitem/_list-item.scss#L116-L125"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-list.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-list.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-list.scss"
     },
     {
      "ref": "https://m3.material.io/components/lists",
@@ -1662,23 +1662,23 @@
     },
     {
      "ref": "pkg:src/components/MList.vue:64-236",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MList.vue#L64-L236"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MList.vue#L64-L236"
     },
     {
      "ref": "pkg:src/components/MListItem.vue:138-160",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MListItem.vue#L138-L160"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MListItem.vue#L138-L160"
     },
     {
      "ref": "pkg:src/components/MListItem.vue:207-216",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MListItem.vue#L207-L216"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MListItem.vue#L207-L216"
     },
     {
      "ref": "pkg:src/components/MListItem.vue:365-448",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MListItem.vue#L365-L448"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MListItem.vue#L365-L448"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/all.ts"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/all.ts"
     }
    ],
    "verified": {
@@ -1744,55 +1744,55 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/menu.md:1-640",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/menu.md#L1-L640"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/menu.md#L1-L640"
     },
     {
      "ref": "material-web@875a8b6:menu/internal/menu.ts:273-322",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/menu/internal/menu.ts#L273-L322"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/menu/internal/menu.ts#L273-L322"
     },
     {
      "ref": "material-web@875a8b6:menu/internal/menu.ts:366",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/menu/internal/menu.ts#L366"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/menu/internal/menu.ts#L366"
     },
     {
      "ref": "material-web@875a8b6:menu/internal/menu.ts:545-625",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/menu/internal/menu.ts#L545-L625"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/menu/internal/menu.ts#L545-L625"
     },
     {
      "ref": "material-web@875a8b6:menu/internal/_menu.scss:44",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/menu/internal/_menu.scss#L44"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/menu/internal/_menu.scss#L44"
     },
     {
      "ref": "material-web@875a8b6:menu/internal/menuitem/menu-item.ts:162-170",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/menu/internal/menuitem/menu-item.ts#L162-L170"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/menu/internal/menuitem/menu-item.ts#L162-L170"
     },
     {
      "ref": "material-web@875a8b6:menu/internal/menuitem/_menu-item.scss:84-114",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/menu/internal/menuitem/_menu-item.scss#L84-L114"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/menu/internal/menuitem/_menu-item.scss#L84-L114"
     },
     {
      "ref": "material-web@875a8b6:menu/internal/controllers/menuItemController.ts:186",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/menu/internal/controllers/menuItemController.ts#L186"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/menu/internal/controllers/menuItemController.ts#L186"
     },
     {
      "ref": "material-web@875a8b6:menu/internal/controllers/typeaheadController.ts:22",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/menu/internal/controllers/typeaheadController.ts#L22"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/menu/internal/controllers/typeaheadController.ts#L22"
     },
     {
      "ref": "material-web@875a8b6:menu/internal/submenu/sub-menu.ts:56",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/menu/internal/submenu/sub-menu.ts#L56"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/menu/internal/submenu/sub-menu.ts#L56"
     },
     {
      "ref": "material-web@875a8b6:menu/internal/submenu/sub-menu.ts:386-408",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/menu/internal/submenu/sub-menu.ts#L386-L408"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/menu/internal/submenu/sub-menu.ts#L386-L408"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-menu.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-menu.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-menu.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/_md-comp-menu-item.scss:75-97",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/_md-comp-menu-item.scss#L75-L97"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/_md-comp-menu-item.scss#L75-L97"
     },
     {
      "ref": "https://m3.material.io/components/menus",
@@ -1804,23 +1804,23 @@
     },
     {
      "ref": "pkg:src/components/MMenu.vue:294-388",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MMenu.vue#L294-L388"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MMenu.vue#L294-L388"
     },
     {
      "ref": "pkg:src/components/MMenuItem.vue:238-273",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MMenuItem.vue#L238-L273"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MMenuItem.vue#L238-L273"
     },
     {
      "ref": "pkg:src/composables/_useMenuNav.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useMenuNav.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_useMenuNav.ts"
     },
     {
      "ref": "pkg:src/composables/_useEscapeStack.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/_useEscapeStack.ts"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_useEscapeStack.ts"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/all.ts"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/all.ts"
     }
    ],
    "verified": {
@@ -1878,27 +1878,27 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:labs/gb/components/navrail/nav-rail-element.ts:20-60",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/navrail/nav-rail-element.ts#L20-L60"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/navrail/nav-rail-element.ts#L20-L60"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/navrail/nav-rail-element.ts:125-190",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/navrail/nav-rail-element.ts#L125-L190"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/navrail/nav-rail-element.ts#L125-L190"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/navrail/nav-rail-element.ts:240-260",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/navrail/nav-rail-element.ts#L240-L260"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/navrail/nav-rail-element.ts#L240-L260"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/navrail/nav-rail-item-element.ts:55-130",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/navrail/nav-rail-item-element.ts#L55-L130"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/navrail/nav-rail-item-element.ts#L55-L130"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/navrail/_nav-rail-tokens.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/navrail/_nav-rail-tokens.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/navrail/_nav-rail-tokens.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/README.md:3-6",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/README.md#L3-L6"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/README.md#L3-L6"
     },
     {
      "ref": "https://m3.material.io/components/navigation-rail",
@@ -1910,11 +1910,11 @@
     },
     {
      "ref": "pkg:src/components/MNavigationRail.vue:41-51",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MNavigationRail.vue#L41-L51"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MNavigationRail.vue#L41-L51"
     },
     {
      "ref": "pkg:src/components/MNavigationRail.vue:364-394",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MNavigationRail.vue#L364-L394"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MNavigationRail.vue#L364-L394"
     }
    ],
    "verified": {
@@ -1974,23 +1974,23 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:labs/navigationbar/internal/navigation-bar.ts:23-160",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/navigationbar/internal/navigation-bar.ts#L23-L160"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/navigationbar/internal/navigation-bar.ts#L23-L160"
     },
     {
      "ref": "material-web@875a8b6:labs/navigationtab/internal/navigation-tab.ts:29-130",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/navigationtab/internal/navigation-tab.ts#L29-L130"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/navigationtab/internal/navigation-tab.ts#L29-L130"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-navigation-bar.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-navigation-bar.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-navigation-bar.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/all.ts"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/all.ts"
     },
     {
      "ref": "material-web@875a8b6:labs/README.md:3-6",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/README.md#L3-L6"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/README.md#L3-L6"
     },
     {
      "ref": "https://m3.material.io/components/navigation-bar",
@@ -2002,7 +2002,7 @@
     },
     {
      "ref": "pkg:src/components/MNavigationBar.vue:1-64",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MNavigationBar.vue#L1-L64"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MNavigationBar.vue#L1-L64"
     }
    ],
    "verified": {
@@ -2058,19 +2058,19 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:labs/navigationdrawer/internal/navigation-drawer.ts:20-60",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/navigationdrawer/internal/navigation-drawer.ts#L20-L60"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/navigationdrawer/internal/navigation-drawer.ts#L20-L60"
     },
     {
      "ref": "material-web@875a8b6:labs/navigationdrawer/internal/navigation-drawer-modal.ts:20-92",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/navigationdrawer/internal/navigation-drawer-modal.ts#L20-L92"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/navigationdrawer/internal/navigation-drawer-modal.ts#L20-L92"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-navigation-drawer.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-navigation-drawer.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-navigation-drawer.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/README.md:3-6",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/README.md#L3-L6"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/README.md#L3-L6"
     },
     {
      "ref": "https://m3.material.io/components/navigation-drawer",
@@ -2082,15 +2082,15 @@
     },
     {
      "ref": "pkg:src/components/MNavigationDrawer.vue:63-79",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MNavigationDrawer.vue#L63-L79"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MNavigationDrawer.vue#L63-L79"
     },
     {
      "ref": "pkg:src/components/MNavigationDrawer.vue:212-222",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MNavigationDrawer.vue#L212-L222"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MNavigationDrawer.vue#L212-L222"
     },
     {
      "ref": "pkg:src/components/MNavigationDrawer.vue:500-517",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MNavigationDrawer.vue#L500-L517"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MNavigationDrawer.vue#L500-L517"
     }
    ],
    "verified": {
@@ -2137,59 +2137,59 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:README.md:21",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/README.md#L21"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/README.md#L21"
     },
     {
      "ref": "material-web@875a8b6:docs/roadmap.md:25-80",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/roadmap.md#L25-L80"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/roadmap.md#L25-L80"
     },
     {
      "ref": "material-web@875a8b6:labs/README.md:3",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/README.md#L3"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/README.md#L3"
     },
     {
      "ref": "material-web@875a8b6:CHANGELOG.md:1-60",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/CHANGELOG.md#L1-L60"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/CHANGELOG.md#L1-L60"
     },
     {
      "ref": "material-web@875a8b6:package.json",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/package.json"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/package.json"
     },
     {
      "ref": "material-web@875a8b6:all.ts",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/all.ts"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/all.ts"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/all.ts"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/all.ts"
     },
     {
      "ref": "material-web@875a8b6:tokens/_md-sys-color.scss:12",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/_md-sys-color.scss#L12"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/_md-sys-color.scss#L12"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/README.md:6",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/README.md#L6"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/README.md#L6"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_index.scss:11",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_index.scss#L11"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_index.scss#L11"
     },
     {
      "ref": "material-web@875a8b6:docs/theming/README.md:70-117",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/theming/README.md#L70-L117"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/theming/README.md#L70-L117"
     },
     {
      "ref": "material-web@875a8b6:docs/support.md:31-36",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/support.md#L31-L36"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/support.md#L31-L36"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/styles/tailwind.scss:9-250",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/styles/tailwind.scss#L9-L250"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/styles/tailwind.scss#L9-L250"
     },
     {
      "ref": "material-web@875a8b6:LICENSE",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/LICENSE"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/LICENSE"
     },
     {
      "ref": "https://github.com/material-components/material-web/discussions/5642",
@@ -2201,7 +2201,7 @@
     },
     {
      "ref": "material-web@875a8b6:docs/theming/README.md",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/theming/README.md"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/theming/README.md"
     }
    ],
    "verified": {
@@ -2262,19 +2262,19 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/progress.md:1-410",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/progress.md#L1-L410"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/progress.md#L1-L410"
     },
     {
      "ref": "material-web@875a8b6:progress/internal/progress.ts:20-65",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/progress/internal/progress.ts#L20-L65"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/progress/internal/progress.ts#L20-L65"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-linear-progress-indicator.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-linear-progress-indicator.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-linear-progress-indicator.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-circular-progress-indicator.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-circular-progress-indicator.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-circular-progress-indicator.scss"
     },
     {
      "ref": "https://m3.material.io/components/progress-indicators",
@@ -2286,23 +2286,23 @@
     },
     {
      "ref": "pkg:src/components/MProgressBar.vue:9-31",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MProgressBar.vue#L9-L31"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MProgressBar.vue#L9-L31"
     },
     {
      "ref": "pkg:src/components/MProgressBar.vue:362-407",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MProgressBar.vue#L362-L407"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MProgressBar.vue#L362-L407"
     },
     {
      "ref": "pkg:src/components/MCircleProgressBar.vue:12-45",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MCircleProgressBar.vue#L12-L45"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCircleProgressBar.vue#L12-L45"
     },
     {
      "ref": "pkg:src/components/MCircleProgressBar.vue:306-316",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MCircleProgressBar.vue#L306-L316"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCircleProgressBar.vue#L306-L316"
     },
     {
      "ref": "pkg:src/components/MLoadingIndicator.vue:185-195",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MLoadingIndicator.vue#L185-L195"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MLoadingIndicator.vue#L185-L195"
     }
    ],
    "verified": {
@@ -2355,23 +2355,23 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/radio.md:56-130",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/radio.md#L56-L130"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/radio.md#L56-L130"
     },
     {
      "ref": "material-web@875a8b6:radio/internal/radio.ts:76-93",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/radio/internal/radio.ts#L76-L93"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/radio/internal/radio.ts#L76-L93"
     },
     {
      "ref": "material-web@875a8b6:radio/internal/single-selection-controller.ts:80-215",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/radio/internal/single-selection-controller.ts#L80-L215"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/radio/internal/single-selection-controller.ts#L80-L215"
     },
     {
      "ref": "material-web@875a8b6:radio/internal/_radio.scss:63-95",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/radio/internal/_radio.scss#L63-L95"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/radio/internal/_radio.scss#L63-L95"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-radio-button.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-radio-button.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-radio-button.scss"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -2379,11 +2379,11 @@
     },
     {
      "ref": "pkg:src/components/MRadio.vue:67-120",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MRadio.vue#L67-L120"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MRadio.vue#L67-L120"
     },
     {
      "ref": "pkg:src/components/MRadioGroup.vue:33-50",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MRadioGroup.vue#L33-L50"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MRadioGroup.vue#L33-L50"
     }
    ],
    "verified": {
@@ -2439,27 +2439,27 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/ripple.md:1-252",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/ripple.md#L1-L252"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/ripple.md#L1-L252"
     },
     {
      "ref": "material-web@875a8b6:ripple/internal/ripple.ts:17-23",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/ripple/internal/ripple.ts#L17-L23"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/ripple/internal/ripple.ts#L17-L23"
     },
     {
      "ref": "material-web@875a8b6:ripple/internal/ripple.ts:70-110",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/ripple/internal/ripple.ts#L70-L110"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/ripple/internal/ripple.ts#L70-L110"
     },
     {
      "ref": "material-web@875a8b6:ripple/internal/ripple.ts:200-380",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/ripple/internal/ripple.ts#L200-L380"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/ripple/internal/ripple.ts#L200-L380"
     },
     {
      "ref": "material-web@875a8b6:tokens/_md-comp-ripple.scss:18-40",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/_md-comp-ripple.scss#L18-L40"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/_md-comp-ripple.scss#L18-L40"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-sys-state.scss:18-20",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-sys-state.scss#L18-L20"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-sys-state.scss#L18-L20"
     },
     {
      "ref": "https://m3.material.io/foundations/interaction/states/overview",
@@ -2471,15 +2471,15 @@
     },
     {
      "ref": "pkg:src/directives/vRipple.ts:1-83",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/directives/vRipple.ts#L1-L83"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/directives/vRipple.ts#L1-L83"
     },
     {
      "ref": "pkg:src/directives/vStateLayer.ts:1-50",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/directives/vStateLayer.ts#L1-L50"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/directives/vStateLayer.ts#L1-L50"
     },
     {
      "ref": "material-web@875a8b6:ripple/internal/_ripple.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/ripple/internal/_ripple.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/ripple/internal/_ripple.scss"
     }
    ],
    "verified": {
@@ -2535,19 +2535,19 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:labs/segmentedbutton/internal/segmented-button.ts:26-155",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/segmentedbutton/internal/segmented-button.ts#L26-L155"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/segmentedbutton/internal/segmented-button.ts#L26-L155"
     },
     {
      "ref": "material-web@875a8b6:labs/segmentedbuttonset/internal/segmented-button-set.ts:22-110",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/segmentedbuttonset/internal/segmented-button-set.ts#L22-L110"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/segmentedbuttonset/internal/segmented-button-set.ts#L22-L110"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-outlined-segmented-button.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-outlined-segmented-button.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-outlined-segmented-button.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/README.md:3-6",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/README.md#L3-L6"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/README.md#L3-L6"
     },
     {
      "ref": "https://m3.material.io/components/segmented-buttons",
@@ -2559,7 +2559,7 @@
     },
     {
      "ref": "pkg:src/components/MSegmentedButton.vue:1-91",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSegmentedButton.vue#L1-L91"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSegmentedButton.vue#L1-L91"
     }
    ],
    "verified": {
@@ -2621,31 +2621,31 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/select.md:1-380",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/select.md#L1-L380"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/select.md#L1-L380"
     },
     {
      "ref": "material-web@875a8b6:select/internal/select.ts:140-150",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/select/internal/select.ts#L140-L150"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/select/internal/select.ts#L140-L150"
     },
     {
      "ref": "material-web@875a8b6:select/internal/select.ts:390-410",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/select/internal/select.ts#L390-L410"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/select/internal/select.ts#L390-L410"
     },
     {
      "ref": "material-web@875a8b6:select/internal/select.ts:470-495",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/select/internal/select.ts#L470-L495"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/select/internal/select.ts#L470-L495"
     },
     {
      "ref": "material-web@875a8b6:select/internal/select.ts:515-570",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/select/internal/select.ts#L515-L570"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/select/internal/select.ts#L515-L570"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-outlined-select.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-outlined-select.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-outlined-select.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-filled-select.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-filled-select.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-filled-select.scss"
     },
     {
      "ref": "https://m3.material.io/components/menus",
@@ -2657,23 +2657,23 @@
     },
     {
      "ref": "pkg:src/components/MSelect.vue:28-70",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSelect.vue#L28-L70"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSelect.vue#L28-L70"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:143-170",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSelect.vue#L143-L170"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSelect.vue#L143-L170"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:245-270",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSelect.vue#L245-L270"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSelect.vue#L245-L270"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:318-340",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSelect.vue#L318-L340"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSelect.vue#L318-L340"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:362-392",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSelect.vue#L362-L392"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSelect.vue#L362-L392"
     }
    ],
    "verified": {
@@ -2728,51 +2728,51 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/slider.md:62-112",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/slider.md#L62-L112"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/slider.md#L62-L112"
     },
     {
      "ref": "material-web@875a8b6:docs/components/slider.md:161-219",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/slider.md#L161-L219"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/slider.md#L161-L219"
     },
     {
      "ref": "material-web@875a8b6:slider/internal/slider.ts:468",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/slider/internal/slider.ts#L468"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/slider/internal/slider.ts#L468"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-slider.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-slider.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-slider.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-slider.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-slider.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-slider.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-slider-xsmall.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-slider-xsmall.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-slider-xsmall.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-slider-small.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-slider-small.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-slider-small.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-slider-medium.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-slider-medium.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-slider-medium.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-slider-large.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-slider-large.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-slider-large.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-slider-xlarge.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-slider-xlarge.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-slider-xlarge.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/slider/slider-element.ts:110-149",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/slider/slider-element.ts#L110-L149"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/slider/slider-element.ts#L110-L149"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/slider/slider.ts:13-16",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/slider/slider.ts#L13-L16"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/slider/slider.ts#L13-L16"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -2780,27 +2780,27 @@
     },
     {
      "ref": "pkg:src/components/MSlider.vue:184-189",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSlider.vue#L184-L189"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSlider.vue#L184-L189"
     },
     {
      "ref": "pkg:src/components/MSlider.vue:323-345",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSlider.vue#L323-L345"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSlider.vue#L323-L345"
     },
     {
      "ref": "pkg:src/components/MSlider.vue:576-583",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSlider.vue#L576-L583"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSlider.vue#L576-L583"
     },
     {
      "ref": "pkg:src/components/MSlider.vue:749-758",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSlider.vue#L749-L758"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSlider.vue#L749-L758"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-slider-*.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-comp-slider-*.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-comp-slider-*.scss"
     },
     {
      "ref": "pkg:src/components/MSlider.vue",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSlider.vue"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSlider.vue"
     }
    ],
    "verified": {
@@ -2856,19 +2856,19 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:labs/gb/components/snackbar/snackbar-element.ts:15-300",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/snackbar/snackbar-element.ts#L15-L300"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/snackbar/snackbar-element.ts#L15-L300"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/snackbar/snackbar-element.ts:376-470",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/snackbar/snackbar-element.ts#L376-L470"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/snackbar/snackbar-element.ts#L376-L470"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/snackbar/_snackbar-tokens.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/snackbar/_snackbar-tokens.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/snackbar/_snackbar-tokens.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/README.md:3-6",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/README.md#L3-L6"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/README.md#L3-L6"
     },
     {
      "ref": "https://m3.material.io/components/snackbar",
@@ -2880,11 +2880,11 @@
     },
     {
      "ref": "pkg:src/composables/useToast.ts:9-95",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useToast.ts#L9-L95"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/useToast.ts#L9-L95"
     },
     {
      "ref": "pkg:src/components/MSnackbar.vue:41-160",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSnackbar.vue#L41-L160"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSnackbar.vue#L41-L160"
     }
    ],
    "verified": {
@@ -2923,11 +2923,11 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:package.json",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/package.json"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/package.json"
     },
     {
      "ref": "material-web@875a8b6:LICENSE",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/LICENSE"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/LICENSE"
     },
     {
      "ref": "https://github.com/material-components/material-web/tree/875a8b6b8827de2efdd51fc0c387c90b9954404a",
@@ -2986,19 +2986,19 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:labs/gb/components/splitbutton/split-button-element.ts:22-132",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/splitbutton/split-button-element.ts#L22-L132"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/splitbutton/split-button-element.ts#L22-L132"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/splitbutton/split-button.ts:11-14",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/splitbutton/split-button.ts#L11-L14"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/splitbutton/split-button.ts#L11-L14"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/splitbutton/_split-button-tokens.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/splitbutton/_split-button-tokens.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/splitbutton/_split-button-tokens.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/README.md:3-6",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/README.md#L3-L6"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/README.md#L3-L6"
     },
     {
      "ref": "https://m3.material.io/components/split-button",
@@ -3010,11 +3010,11 @@
     },
     {
      "ref": "pkg:src/components/MSplitButton.vue:16-31",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSplitButton.vue#L16-L31"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSplitButton.vue#L16-L31"
     },
     {
      "ref": "pkg:src/components/MSplitButton.vue:196-231",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSplitButton.vue#L196-L231"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSplitButton.vue#L196-L231"
     }
    ],
    "verified": {
@@ -3065,19 +3065,19 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/switch.md:60-130",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/switch.md#L60-L130"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/switch.md#L60-L130"
     },
     {
      "ref": "material-web@875a8b6:switch/internal/switch.ts:61-238",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/switch/internal/switch.ts#L61-L238"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/switch/internal/switch.ts#L61-L238"
     },
     {
      "ref": "material-web@875a8b6:switch/internal/_switch.scss:49",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/switch/internal/_switch.scss#L49"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/switch/internal/_switch.scss#L49"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-switch.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-switch.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-switch.scss"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -3085,7 +3085,7 @@
     },
     {
      "ref": "pkg:src/components/MSwitch.vue:126-224",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MSwitch.vue#L126-L224"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSwitch.vue#L126-L224"
     }
    ],
    "verified": {
@@ -3145,35 +3145,35 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/tabs.md:1-440",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/tabs.md#L1-L440"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/tabs.md#L1-L440"
     },
     {
      "ref": "material-web@875a8b6:tabs/internal/tabs.ts:104",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tabs/internal/tabs.ts#L104"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tabs/internal/tabs.ts#L104"
     },
     {
      "ref": "material-web@875a8b6:tabs/internal/tabs.ts:120-121",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tabs/internal/tabs.ts#L120-L121"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tabs/internal/tabs.ts#L120-L121"
     },
     {
      "ref": "material-web@875a8b6:tabs/internal/tabs.ts:225-300",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tabs/internal/tabs.ts#L225-L300"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tabs/internal/tabs.ts#L225-L300"
     },
     {
      "ref": "material-web@875a8b6:tabs/internal/tab.ts:84-130",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tabs/internal/tab.ts#L84-L130"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tabs/internal/tab.ts#L84-L130"
     },
     {
      "ref": "material-web@875a8b6:tabs/internal/_tab.scss:15-40",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tabs/internal/_tab.scss#L15-L40"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tabs/internal/_tab.scss#L15-L40"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-primary-navigation-tab.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-primary-navigation-tab.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-primary-navigation-tab.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-secondary-navigation-tab.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-secondary-navigation-tab.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-secondary-navigation-tab.scss"
     },
     {
      "ref": "https://m3.material.io/components/tabs",
@@ -3185,19 +3185,19 @@
     },
     {
      "ref": "pkg:src/components/MTabs.vue:12-41",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTabs.vue#L12-L41"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTabs.vue#L12-L41"
     },
     {
      "ref": "pkg:src/components/MTabs.vue:163-173",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTabs.vue#L163-L173"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTabs.vue#L163-L173"
     },
     {
      "ref": "pkg:src/components/MTabs.vue:253-322",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTabs.vue#L253-L322"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTabs.vue#L253-L322"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/all.ts"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/all.ts"
     }
    ],
    "verified": {
@@ -3261,43 +3261,43 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:docs/components/text-field.md:45-420",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/text-field.md#L45-L420"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/text-field.md#L45-L420"
     },
     {
      "ref": "material-web@875a8b6:docs/components/text-field.md:500-585",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/components/text-field.md#L500-L585"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/components/text-field.md#L500-L585"
     },
     {
      "ref": "material-web@875a8b6:textfield/internal/text-field.ts:39-66",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/textfield/internal/text-field.ts#L39-L66"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/textfield/internal/text-field.ts#L39-L66"
     },
     {
      "ref": "material-web@875a8b6:textfield/internal/text-field.ts:216",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/textfield/internal/text-field.ts#L216"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/textfield/internal/text-field.ts#L216"
     },
     {
      "ref": "material-web@875a8b6:textfield/internal/text-field.ts:465-475",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/textfield/internal/text-field.ts#L465-L475"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/textfield/internal/text-field.ts#L465-L475"
     },
     {
      "ref": "material-web@875a8b6:textfield/internal/text-field.ts:573-661",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/textfield/internal/text-field.ts#L573-L661"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/textfield/internal/text-field.ts#L573-L661"
     },
     {
      "ref": "material-web@875a8b6:field/internal/field.ts:32-215",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/field/internal/field.ts#L32-L215"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/field/internal/field.ts#L32-L215"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-filled-text-field.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-filled-text-field.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-filled-text-field.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-comp-outlined-text-field.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-comp-outlined-text-field.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-comp-outlined-text-field.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/_md-comp-filled-field.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/_md-comp-filled-field.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/_md-comp-filled-field.scss"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -3305,15 +3305,15 @@
     },
     {
      "ref": "pkg:src/components/MTextField.vue:107-139",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTextField.vue#L107-L139"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTextField.vue#L107-L139"
     },
     {
      "ref": "pkg:src/components/MTextField.vue:165-235",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MTextField.vue#L165-L235"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTextField.vue#L165-L235"
     },
     {
      "ref": "material-web@875a8b6:textfield/internal/text-field.ts",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/textfield/internal/text-field.ts"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/textfield/internal/text-field.ts"
     }
    ],
    "verified": {
@@ -3367,75 +3367,75 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-ref-palette.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-ref-palette.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-ref-palette.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-sys-color.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-sys-color.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-sys-color.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-sys-color__dark.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-sys-color__dark.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-sys-color__dark.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-sys-typescale.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-sys-typescale.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-sys-typescale.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-sys-typescale-emphasized.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-sys-typescale-emphasized.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-sys-typescale-emphasized.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-ref-typeface.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-ref-typeface.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-ref-typeface.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-sys-shape.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-sys-shape.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-sys-shape.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-sys-elevation.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-sys-elevation.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-sys-elevation.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-sys-motion.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-sys-motion.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-sys-motion.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-sys-state.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-sys-state.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-sys-state.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-sys-state-focus-indicator.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/latest/sass/_md-sys-state-focus-indicator.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-sys-state-focus-indicator.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-sys-color.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-sys-color.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-sys-color.scss"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/v0_192/_md-sys-state.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/tokens/versions/v0_192/_md-sys-state.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/v0_192/_md-sys-state.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/styles/tailwind.scss:9-250",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/styles/tailwind.scss#L9-L250"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/styles/tailwind.scss#L9-L250"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/styles/shape/md-shape-tokens.scss:21",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/styles/shape/md-shape-tokens.scss#L21"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/styles/shape/md-shape-tokens.scss#L21"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/styles/elevation/md-elevation-tokens.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/styles/elevation/md-elevation-tokens.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/styles/elevation/md-elevation-tokens.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/styles/space/md-space-tokens.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/styles/space/md-space-tokens.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/styles/space/md-space-tokens.scss"
     },
     {
      "ref": "material-web@875a8b6:docs/theming/README.md:70-117",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/docs/theming/README.md#L70-L117"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/docs/theming/README.md#L70-L117"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -3443,31 +3443,31 @@
     },
     {
      "ref": "pkg:src/styles/theme.css:16-267",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L16-L267"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/styles/theme.css#L16-L267"
     },
     {
      "ref": "pkg:src/styles/theme.css:272-322",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L272-L322"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/styles/theme.css#L272-L322"
     },
     {
      "ref": "pkg:src/styles/theme.css:426-443",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L426-L443"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/styles/theme.css#L426-L443"
     },
     {
      "ref": "pkg:src/styles/theme.css:445-451",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/theme.css#L445-L451"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/styles/theme.css#L445-L451"
     },
     {
      "ref": "pkg:src/styles/palettes-contrast.css:1-10",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/styles/palettes-contrast.css#L1-L10"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/styles/palettes-contrast.css#L1-L10"
     },
     {
      "ref": "pkg:src/composables/motion.ts:14-52",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/motion.ts#L14-L52"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/motion.ts#L14-L52"
     },
     {
      "ref": "pkg:src/composables/useWindowSizeClass.ts:7-17",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/composables/useWindowSizeClass.ts#L7-L17"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/useWindowSizeClass.ts#L7-L17"
     }
    ],
    "verified": {
@@ -3524,19 +3524,19 @@
    "sources": [
     {
      "ref": "material-web@875a8b6:labs/gb/components/toolbar/toolbar-element.ts:20-100",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/toolbar/toolbar-element.ts#L20-L100"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/toolbar/toolbar-element.ts#L20-L100"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/toolbar/toolbar.ts:11-20",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/toolbar/toolbar.ts#L11-L20"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/toolbar/toolbar.ts#L11-L20"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/toolbar/_toolbar-tokens.scss",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/gb/components/toolbar/_toolbar-tokens.scss"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/gb/components/toolbar/_toolbar-tokens.scss"
     },
     {
      "ref": "material-web@875a8b6:labs/README.md:3-6",
-     "url": "https://github.com/material-components/material-web/blob/875a8b6/labs/README.md#L3-L6"
+     "url": "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/labs/README.md#L3-L6"
     },
     {
      "ref": "https://m3.material.io/components/toolbars",
@@ -3548,11 +3548,11 @@
     },
     {
      "ref": "pkg:src/components/MToolbar.vue:250-320",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MToolbar.vue#L250-L320"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MToolbar.vue#L250-L320"
     },
     {
      "ref": "pkg:src/components/MToolbar.vue",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/5999b7c4ada3f96289397ed6d50550e564a0084b/src/components/MToolbar.vue"
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MToolbar.vue"
     }
    ],
    "verified": {

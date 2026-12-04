@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { extractExampleBlocks, checkVueTemplates, typecheckExamples, ssrRenderExamples } from '../../scripts/check-examples.ts'
+import { extractExampleBlocks, checkVueTemplates, typecheckExamples, ssrRenderExamples, nuxtAsPlain } from '../../scripts/check-examples.ts'
 import { TOOL_ROOT } from '../../src/data.ts'
 
 // Typecheck and SSR tests require a cloned .cache/m3ui-vue-docs (npm run fetch-sources).
@@ -41,5 +41,30 @@ describe('C3: weryfikacja przykładów z content/**/*.md', () => {
     const res = await ssrRenderExamples(extracted.blocks, { tmpDir })
     expect(res.renderedCount).toBeGreaterThanOrEqual(25)
     expect(res.errors).toEqual([])
+  })
+})
+
+describe('nuxtAsPlain: przykład Nuxt jako zwykły SFC', () => {
+  const api = {
+    components: [{ name: 'MButton', import: '@m3ui-vue/m3ui-vue' }, { name: 'MCodeEditor', import: '@m3ui-vue/m3ui-vue/code-editor' }],
+    values: [{ name: 'useToast', import: '@m3ui-vue/m3ui-vue' }],
+  }
+
+  it('dodaje importy Vue, komponentów, useM3* i zaślepek Nuxt', () => {
+    const out = nuxtAsPlain(
+      '<!-- nuxt -->\n<script setup lang="ts">\nconst n = ref(0)\nconst toast = useM3Toast()\nconst s = useState(\'k\', () => 1)\n</script>\n<template><MButton /><client-only><m-code-editor /></client-only></template>',
+      api,
+      'file:///stubs.mjs',
+    )
+    expect(out).not.toContain('<!-- nuxt -->')
+    expect(out).toContain("import { ref } from 'vue'")
+    expect(out).toContain("import { useState, ClientOnly } from 'file:///stubs.mjs'")
+    expect(out).toContain("import { MButton, useToast as useM3Toast } from '@m3ui-vue/m3ui-vue'")
+    expect(out).toContain("import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'")
+  })
+
+  it('nie dubluje nazw już zaimportowanych lub zadeklarowanych i tworzy script setup, gdy go brak', () => {
+    expect(nuxtAsPlain('<script setup lang="ts">\nimport { ref } from \'vue\'\nconst x = ref(1)\n</script>\n<template>{{ x }}</template>', api, 'file:///s.mjs')).not.toMatch(/import \{ ref \} from 'vue'\nimport \{ ref \}/)
+    expect(nuxtAsPlain('<template><MButton /></template>', api, 'file:///s.mjs')).toMatch(/^<script setup lang="ts">\nimport \{ MButton \} from '@m3ui-vue\/m3ui-vue'\n<\/script>/)
   })
 })

@@ -13,8 +13,8 @@ sources:
   - "pkg:src/pdf.ts"
   - "pkg:src/composables/useMap.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/main.ts"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/main.ts"
   - "https://m3ui.dev/composables/usepdf.md"
 verified: { by: "v04-map-media-pdf", at: "2026-11-28", method: "source-read" }
 ---
@@ -25,7 +25,7 @@ Sets the pdf.js worker URL once for the whole app, used by every `usePdf` and `M
 
 ## Usage
 
-- Call it once at startup, before the first PDF loads. With Vite: `import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'` then `setPdfWorker(workerSrc)` (source: pkg:src/composables/usePdf.ts:58-61; docs@b784151:src/main.ts:5-17).
+- Call it once at startup, before the first PDF loads. With Vite: `import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'` then `setPdfWorker(workerSrc)` (source: pkg:src/composables/usePdf.ts:58-61; docs@a6d865f:src/main.ts:5-17).
 - A single viewer or composable can take its own `workerSrc` option or prop; that wins over the global value (source: pkg:src/composables/usePdf.ts:114-118; pkg:src/components/MPdfViewer.vue:144-145).
 - Needs the `pdfjs-dist` package installed (an optional peer of the library) (source: pkg:src/components/MPdfViewer.vue:86).
 
@@ -106,4 +106,4 @@ export default defineNuxtPlugin(() => {
 
 ## Demo
 
-- The docs app sets both workers in its `main.ts`: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/main.ts ; reference page: https://m3ui.dev/composables/usepdf.
+- The docs app sets both workers in its `main.ts`: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/main.ts ; reference page: https://m3ui.dev/composables/usepdf.

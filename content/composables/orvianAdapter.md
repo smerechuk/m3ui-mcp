@@ -12,9 +12,9 @@ sources:
   - "pkg:src/components/MMap.vue"
   - "pkg:src/__tests__/MMapLayers.test.ts"
   - "pkg:src/map.ts"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/examples/orvian/README.md"
-  - "docs@b784151:src/examples/orvian/OrvianExample.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/examples/orvian/README.md"
+  - "docs@a6d865f:src/examples/orvian/OrvianExample.vue"
   - "https://m3ui.dev/composables/usemaplayers.md"
 verified: { by: "v04-map-media-pdf", at: "2026-11-28", method: "test-read" }
 ---
@@ -164,5 +164,5 @@ const adapter = orvianAdapter({
 
 ## Demo
 
-- Example app `orvian` (a full viewer using this adapter): https://github.com/SrWither/m3ui-vue-docs/tree/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/examples/orvian ; site: https://m3ui.dev/examples/orvian.
+- Example app `orvian` (a full viewer using this adapter): https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/orvian ; site: https://m3ui.dev/examples/orvian.
 - Reference composable page: https://m3ui.dev/composables/usemaplayers.

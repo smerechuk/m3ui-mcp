@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MEmojiSelector.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -102,10 +102,10 @@ export function toneOf(emoji: string): number {
 ## Pitfalls
 
 - Off-by-one: the array is zero-based, tone numbers start at 1 (source: pkg:src/data/emojis.ts:33-34).
-- The library's own tone labels (`emojiSkinTone`, `emojiSkinTones`) are in `M3Locale`; use them instead of your own where you can (source: lib@5999b7c:CHANGELOG.md:726).
+- The library's own tone labels (`emojiSkinTone`, `emojiSkinTones`) are in `M3Locale`; use them instead of your own where you can (source: lib@63e26b0:CHANGELOG.md:731).
 - Do not append a modifier by hand to an emoji: use `withSkinTone`, which also removes a variation selector (source: pkg:src/data/emojis.ts:36-38).
 - Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MEmojiSelector.vue (the component the helper belongs to). Exported with the skin-tone feature in 0.9.0 (source: lib@5999b7c:CHANGELOG.md:726).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MEmojiSelector.vue (the component the helper belongs to). Exported with the skin-tone feature in 0.9.0 (source: lib@63e26b0:CHANGELOG.md:731).

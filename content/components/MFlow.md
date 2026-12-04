@@ -25,10 +25,10 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts:51-795"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:254-264"
-  - "lib@5999b7c:CHANGELOG.md:327-337"
-  - "lib@5999b7c:CHANGELOG.md:393-398"
-  - "docs@b784151:src/pages/components/flow/MFlow.vue"
+  - "lib@63e26b0:CHANGELOG.md:259-269"
+  - "lib@63e26b0:CHANGELOG.md:332-342"
+  - "lib@63e26b0:CHANGELOG.md:398-403"
+  - "docs@a6d865f:src/pages/components/flow/MFlow.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -43,7 +43,7 @@ verified:
 
 ### When to use
 
-- Automation builders, state machines, org charts, routing pipelines, or warehouse pick-path / conveyor flow visualizers where nodes connect by handles (source: pkg:src/components/MFlow.vue:14-27; docs@b784151:src/pages/components/flow/MFlow.vue).
+- Automation builders, state machines, org charts, routing pipelines, or warehouse pick-path / conveyor flow visualizers where nodes connect by handles (source: pkg:src/components/MFlow.vue:14-27; docs@a6d865f:src/pages/components/flow/MFlow.vue).
 - Graphs that benefit from built-in undo/redo, copy/paste, marquee selection, edge splicing (`insertOnEdge`), or automatic `layout` (`tree`, `layered`, or a custom function) (source: pkg:src/components/MFlow.vue:150-165; pkg:src/components/MFlow.vue:1051-1065).
 
 ### When not to use
@@ -205,5 +205,5 @@ function guardDelete(items: { nodes: unknown[]; edges: unknown[] }) {
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow.
 - Example apps that use it: `automations`, `circuits`, `maxflow`, `org` (https://m3ui.dev/examples).

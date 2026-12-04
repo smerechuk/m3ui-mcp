@@ -21,12 +21,12 @@ sources:
   - "pkg:src/composables/useFieldBg.ts:48-97"
   - "pkg:src/composables/useDebounce.ts:1-24"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:416"
-  - "lib@5999b7c:CHANGELOG.md:453"
-  - "lib@5999b7c:CHANGELOG.md:917"
-  - "lib@5999b7c:CHANGELOG.md:1197"
-  - "lib@5999b7c:CHANGELOG.md:1252"
-  - "docs@b784151:src/pages/components/inputs/MTextField.vue"
+  - "lib@63e26b0:CHANGELOG.md:421"
+  - "lib@63e26b0:CHANGELOG.md:458"
+  - "lib@63e26b0:CHANGELOG.md:922"
+  - "lib@63e26b0:CHANGELOG.md:1202"
+  - "lib@63e26b0:CHANGELOG.md:1257"
+  - "docs@a6d865f:src/pages/components/inputs/MTextField.vue"
   - "https://m3.material.io/components/text-fields/overview"
   - "pkg:src/composables/_useFieldValidation.ts:93-250"
   - "pkg:src/composables/_fieldLayout.ts:82-117"
@@ -83,13 +83,13 @@ text below, an optional leading icon, a clear button and a debounced change even
   If the `#trailing` slot is filled, it replaces the clear button (source: pkg:src/components/MTextField.vue:220-225).
 - **multiline**: renders a `<textarea>` with `rows` (default 3). Without `autoGrow` it has a vertical drag handle; with
   `autoGrow` it grows from `rows` up to `maxRows` (unlimited when unset) and then scrolls
-  (source: pkg:src/components/MTextField.vue:82-86; pkg:src/components/MTextField.vue:96; pkg:src/components/MTextField.vue:189-200; lib@5999b7c:CHANGELOG.md:453).
+  (source: pkg:src/components/MTextField.vue:82-86; pkg:src/components/MTextField.vue:96; pkg:src/components/MTextField.vue:189-200; lib@63e26b0:CHANGELOG.md:458).
 - **Native attributes**: the component does not set `inheritAttrs: false`, so every attribute you pass that is not a declared prop (`placeholder`, `maxlength`, `inputmode`, `readonly`, `pattern`, `aria-*`, `data-*`, `@keydown`, `class`, `style`) lands on the root `<div class="flex flex-col gap-1">`, not on the input. Only these reach the `<input>` / `<textarea>`: `type` (input only), `name`, `disabled`, `required`, `autocomplete` (input only), the generated `id`, `aria-invalid` and `aria-describedby` (source: pkg:src/components/MTextField.vue:23-77; pkg:src/components/MTextField.vue:233-268).
 - **Validation**: `rules`, `validateOn` (default `blur`), `validateDebounce`, `name`, `required`, `error` (boolean or message string) and `errorLabel`. Rules run on mount and on change but the message only shows after blur, after `validate()`, or on every change with `validateOn="input"`. `error="text"` shows that text; `error` (true) shows `errorLabel`, else the rule message; with no `error` the rule or form-server message shows. `disabled` (or a disabled `MForm`) switches validation off (source: pkg:src/components/MTextField.vue:101-116; pkg:src/composables/_useFieldValidation.ts:93-250).
 - **Events**: `update:modelValue` (string), `debounced`, `blur` and `focus` (both with the `FocusEvent`; blur also triggers the validation display). There is no `keydown`/`change` declaration, so native listeners go to the root `div` and receive bubbled events from the input (source: pkg:src/components/MTextField.vue:87; pkg:src/components/MTextField.vue:118-121).
 - **Overflow title**: a single-line `<input>` has `v-overflow-title`: on `pointerenter`, when the text is wider than the box, the input gets a `title` with the full value (source: pkg:src/components/MTextField.vue:264; pkg:src/composables/_fieldLayout.ts:82-117).
 - **Exposed methods**: `inputEl`, `focus()`, `blur()`, `select()`, `setSelectionRange()`; use them to focus the field in
-  a dialog or select a file name without its extension (source: pkg:src/components/MTextField.vue:151-162; lib@5999b7c:CHANGELOG.md:416).
+  a dialog or select a file name without its extension (source: pkg:src/components/MTextField.vue:151-162; lib@63e26b0:CHANGELOG.md:421).
 - **Outlined label cut-out**: `fieldBg` (or the background auto-detected from the nearest opaque ancestor) fills the
   label so it interrupts the border (source: pkg:src/composables/useFieldBg.ts:48-70).
 
@@ -104,7 +104,7 @@ text below, an optional leading icon, a clear button and a debounced change even
   CSS color or `var(--color-surface-container-low)` when the background is a gradient or image
   (source: pkg:src/composables/useFieldBg.ts:31-45; pkg:src/composables/useFieldBg.ts:68-97).
 - The disabled filled field uses on-surface at 4% for the container and 38% for text, label and border
-  (source: pkg:src/components/MTextField.vue:100; pkg:src/components/MTextField.vue:128; lib@5999b7c:CHANGELOG.md:917).
+  (source: pkg:src/components/MTextField.vue:100; pkg:src/components/MTextField.vue:128; lib@63e26b0:CHANGELOG.md:922).
 - Layout contract: the root is a block-level flex column (`flex flex-col gap-1`) with no width, so it fills its parent (block flow) and the input is `w-full`; in a flex row give the field `class="flex-1 min-w-0"` or a width. The floating label is `absolute truncate`, so a long (Polish) label is cut with an ellipsis rather than wrapped, and it is limited to the width of the field minus the clear/trailing inset (`end-12` when `clearable` or `#trailing`). The single-line input is fixed `h-14` (source: pkg:src/components/MTextField.vue:133-145; pkg:src/components/MTextField.vue:209-221; pkg:src/composables/_fieldLayout.ts:53-75).
 - The `#trailing` slot sits in an absolutely positioned box at `end-2`, vertically centred; the input reserves `pe-12` for it (clear button: `end-3`, 24px) (source: pkg:src/components/MTextField.vue:131; pkg:src/components/MTextField.vue:274-285).
 
@@ -261,5 +261,5 @@ function submit() {
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mtextfield
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MTextField.vue
-- Used by example apps: automations, circuits, feed, files, flick, floor, forge, maxflow, music, photo, recipes, roadmap, store.
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MTextField.vue
+- Used by example apps: automations, circuits, clock, feed, files, flick, floor, forge, maxflow, music, photo, recipes, roadmap, store.

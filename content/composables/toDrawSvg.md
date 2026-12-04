@@ -11,10 +11,10 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:360-388"
   - "pkg:src/components/MDrawCanvas.vue:621-634"
   - "pkg:src/__tests__/drawGeometry.test.ts:50-57"
-  - "lib@5999b7c:CHANGELOG.md:410"
-  - "lib@5999b7c:CHANGELOG.md:412"
-  - "docs@b784151:src/pages/components/draw/MDrawCanvas.vue"
-  - "docs@b784151:src/examples/sketchbook/SketchbookExample.vue"
+  - "lib@63e26b0:CHANGELOG.md:415"
+  - "lib@63e26b0:CHANGELOG.md:417"
+  - "docs@a6d865f:src/pages/components/draw/MDrawCanvas.vue"
+  - "docs@a6d865f:src/examples/sketchbook/SketchbookExample.vue"
   - "nuxt:dist/module.mjs:63-70"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
@@ -27,7 +27,7 @@ Turns a drawing (`DrawItem[]`) into a standalone SVG document, optionally one pa
 
 - Signature: `toDrawSvg(items, opts: DrawSvgOptions = {}): string`. Options: `box`, `padding` (16), `background`, `page`, `hiddenLayers`, `layers`, `fontFamily` (source: pkg:src/composables/drawGeometry.ts:360-373; pkg:src/composables/drawGeometry.ts:383).
 - On a canvas screen prefer `exportSvg()` from `useDrawing()` or the template ref: it fills these options from the canvas (paper colour, hidden layers, layer order, page size, computed font) (source: pkg:src/components/MDrawCanvas.vue:621-634).
-- Use `toDrawSvg` directly for thumbnails in a list, for server-side export of saved JSON, and for tests. The sketchbook example uses it for document thumbnails (source: docs@b784151:src/examples/sketchbook/SketchbookExample.vue:7).
+- Use `toDrawSvg` directly for thumbnails in a list, for server-side export of saved JSON, and for tests. The sketchbook example uses it for document thumbnails (source: docs@a6d865f:src/examples/sketchbook/SketchbookExample.vue:7).
 - For a PNG pass the result to `svgToPng`.
 - Option details:
   - `box`: the exact area to export, used **as is** (no padding added); default is the union of the items' boxes plus `padding`.
@@ -159,4 +159,4 @@ const svg = computed(() => toDrawSvg(JSON.parse(props.json) as DrawItem[], { pad
 
 ## Demo
 
-- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas ; the `sketchbook` example uses it for thumbnails (https://m3ui.dev/examples/sketchbook). Added in 1.3.0 (source: lib@5999b7c:CHANGELOG.md:412).
+- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas ; the `sketchbook` example uses it for thumbnails (https://m3ui.dev/examples/sketchbook). Added in 1.3.0 (source: lib@63e26b0:CHANGELOG.md:417).

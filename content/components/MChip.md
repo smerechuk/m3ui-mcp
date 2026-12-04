@@ -19,9 +19,9 @@ sources:
   - "pkg:src/composables/useLocale.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:993"
-  - "docs@b784151:src/pages/components/data-display/MChip.vue"
-  - "docs@b784151:src/examples/registry.ts"
+  - "lib@63e26b0:CHANGELOG.md:998"
+  - "docs@a6d865f:src/pages/components/data-display/MChip.vue"
+  - "docs@a6d865f:src/examples/registry.ts"
   - "https://m3.material.io/components/chips"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -212,7 +212,7 @@ The external status name is preserved in `title` while the span truncates it wit
 - `tone` with a non-hex CSS colour breaks the fill (see Styling) (inferred from source: pkg:src/components/MChip.vue:72-75).
 - `removable` on a typed chip other than `input` is silently ignored (inferred from source: pkg:src/components/MChip.vue:227).
 - The `#avatar` slot is used only by `input` chips (source: pkg:src/components/MChip.vue:123; pkg:src/components/MChip.vue:215-217).
-- Disabled chips no longer use one blanket opacity; do not add `opacity-*` to dim them (source: lib@5999b7c:CHANGELOG.md:993).
+- Disabled chips no longer use one blanket opacity; do not add `opacity-*` to dim them (source: lib@63e26b0:CHANGELOG.md:998).
 - A very long label makes a typed chip wide: it never wraps or truncates (source: pkg:src/components/MChip.vue:223).
 - `clickable` together with `removable` on a generic chip renders a `<button>` inside a `<button>` (the root is `<button>` and the remove control is a `<button>` child). That is invalid HTML: in SSR the browser parser closes the outer button before the inner one, which gives a `Hydration node mismatch` in Nuxt, and keyboard and screen-reader behaviour is unreliable. Use `type="input"` with `removable` for a chip with both actions (source: pkg:src/components/MChip.vue:239-266; pkg:src/components/MChip.vue:226-236).
 - The remove button of a generic chip has no size or focus ring of its own: it is the 16 px icon with `rounded-full` (a tiny touch target), unlike the `h-6 w-6` button of an input chip (source: pkg:src/components/MChip.vue:258-266; pkg:src/components/MChip.vue:228-236).
@@ -221,5 +221,5 @@ The external status name is preserved in `title` while the span truncates it wit
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MChip.vue; site: https://m3ui.dev/components/data-display/mchip.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MChip.vue; site: https://m3ui.dev/components/data-display/mchip.
 - Example applications using `MChip`: chat, dashboard, desktop, feed, files, flick, floor, forge, mail, music, org, photo, recipes, roadmap, shifts, store, travel (upstream `src/examples`).

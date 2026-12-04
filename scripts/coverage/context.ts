@@ -490,6 +490,9 @@ function knownSiteRoutes(ctx: CoverageContext): Set<string> {
     'getting-started/setup', 'getting-started/nuxt', 'getting-started/i18n', 'styles/palettes', 'styles/colors', 'styles/typography',
     'styles/shapes', 'styles/motion', 'styles/palette-builder', 'composables', 'directives', 'changelog', 'about',
   ]) routes.add(`${SITE}/${p}`)
+  // Explicit routes of the pinned docs site (new pages such as getting-started/rtl appear here before llms.txt lists them).
+  const router = path.join(ctx.paths.cache, 'm3ui-vue-docs', 'src', 'router.ts')
+  if (exists(router)) for (const m of readText(router).matchAll(/\bpath:\s*'(\/[a-z0-9/-]*)'/g)) routes.add(`${SITE}${m[1]}`.replace(/\/$/, ''))
   siteRoutes.set(ctx, routes)
   return routes
 }

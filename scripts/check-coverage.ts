@@ -191,6 +191,10 @@ export function runCheck(paths: Paths, { batch = null, checkData = true }: { bat
     checkFrontmatter(ctx, report, f)
     checkSections(ctx, report, f)
     for (const r of f.textRefs) checkRef(ctx, report, r.ref, f.file, r.line)
+    // Plain m3ui.dev links in the body (Demo sections, prose) must point at a known page too.
+    String(f.body).split('\n').forEach((text, i) => {
+      for (const m of text.matchAll(/https:\/\/m3ui\.dev[^\s)`"'<>,;]*/g)) checkRef(ctx, report, m[0].replace(/\.$/, ''), f.file, f.bodyLine + i)
+    })
     const stripLines = (s: string) => String(s).replace(/:\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*$/, '')
     const listed = new Set((Array.isArray(f.frontmatter?.sources) ? f.frontmatter.sources : []).map((s) => stripLines(String(s))))
     for (const r of f.textRefs) {

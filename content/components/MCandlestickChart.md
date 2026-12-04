@@ -8,15 +8,15 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MCandlestickChart }
 related: [MOrderBook, MChart, MSparkline, MVitalsChart, useLocale]
-keywords: [candlestick, ohlc, stock chart, trading chart, price chart, svg chart, volume, moving average, wykres świecowy, świeczki, giełda, kursy, wolumen, średnia krocząca]
+keywords: [candlestick, ohlc, stock chart, trading chart, price chart, svg chart, volume, moving average, wykres świecowy, świecowy, wykres giełdowy, świeczki, giełda, kursy, wolumen, średnia krocząca]
 sources:
   - "pkg:src/components/MCandlestickChart.vue"
   - "pkg:src/composables/useLocale.ts"
   - "pkg:src/__tests__/MCandlestickChart.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/advanced/MCandlestickChart.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/advanced/MCandlestickChart.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -25,7 +25,7 @@ verified:
 
 ## Summary
 
-`MCandlestickChart` draws an interactive OHLC candlestick chart in plain SVG with no external chart library, including optional volume bars, simple moving averages, a last-price line, a live-updating OHLC legend, pan/zoom gestures, and a keyboard-navigable crosshair (source: pkg:src/components/MCandlestickChart.vue:16-24; lib@5999b7c:CHANGELOG.md:236).
+`MCandlestickChart` draws an interactive OHLC candlestick chart in plain SVG with no external chart library, including optional volume bars, simple moving averages, a last-price line, a live-updating OHLC legend, pan/zoom gestures, and a keyboard-navigable crosshair (source: pkg:src/components/MCandlestickChart.vue:16-24; lib@63e26b0:CHANGELOG.md:241).
 
 ## Usage
 
@@ -233,4 +233,4 @@ const candles = [
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MCandlestickChart.vue and https://m3ui.dev/components/advanced/mcandlestickchart
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MCandlestickChart.vue and https://m3ui.dev/components/advanced/mcandlestickchart

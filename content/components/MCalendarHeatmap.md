@@ -18,8 +18,8 @@ sources:
   - "pkg:src/composables/useLocale.ts:689-690"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:203"
-  - "docs@b784151:src/pages/components/data-display/MCalendarHeatmap.vue"
+  - "lib@63e26b0:CHANGELOG.md:208"
+  - "docs@a6d865f:src/pages/components/data-display/MCalendarHeatmap.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -31,7 +31,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Visualizing daily volume across weeks or a year: shipped orders per day, picking throughput, scan errors or operator attendance (docs@b784151:src/pages/components/data-display/MCalendarHeatmap.vue).
+- Visualizing daily volume across weeks or a year: shipped orders per day, picking throughput, scan errors or operator attendance (docs@a6d865f:src/pages/components/data-display/MCalendarHeatmap.vue).
 - Interactive day drill-down where clicking or keyboard-navigating to a day filters a daily log via `v-model` / `@select` (source: pkg:src/components/MCalendarHeatmap.vue:23-24; pkg:src/__tests__/MCalendarHeatmap.test.ts:34-55).
 
 ### When not to use
@@ -58,7 +58,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Styling
 
 - `color` accepts M3 roles (`primary`, `secondary`, `tertiary`, `error`, `success`, `on-surface`, `on-surface-variant`, `outline`, `inverse-primary`) or any CSS color string (source: pkg:src/components/MCalendarHeatmap.vue:93-94).
-- Each in-range cell exposes `data-date="YYYY-MM-DD"` and `data-level="<0..levels-1>"` for custom CSS selectors (source: pkg:src/components/MCalendarHeatmap.vue:290-291; lib@5999b7c:CHANGELOG.md:203).
+- Each in-range cell exposes `data-date="YYYY-MM-DD"` and `data-level="<0..levels-1>"` for custom CSS selectors (source: pkg:src/components/MCalendarHeatmap.vue:290-291; lib@63e26b0:CHANGELOG.md:208).
 - Hover adds a 1px inset `on-surface` border (`38%`), keyboard focus-visible shows a 2px `secondary` ring, and the selected cell (`modelValue`) gets a 2px `on-surface` ring (source: pkg:src/components/MCalendarHeatmap.vue:339-348).
 
 ## Accessibility
@@ -176,4 +176,4 @@ const pickedDay = ref<string | null>(null)
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MCalendarHeatmap.vue and https://m3ui.dev/components/data-display/mcalendarheatmap
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MCalendarHeatmap.vue and https://m3ui.dev/components/data-display/mcalendarheatmap

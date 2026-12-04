@@ -23,7 +23,7 @@ verified:
 
 ## Summary
 
-`MFilterBuilder` is a visual filter editor: rows of field · operator · value conditions, combined with AND/OR, with optional nested groups (up to `maxDepth` levels). Each field's `type` (`text`, `number`, `date`, `select`, `boolean`) determines its operators and its value input. The filter is a plain JSON tree (`FilterGroup`) that is the `v-model`; `filterRows(rows, filter, fields)` applies it to any array of objects, or forward it to a server. Rules still being filled in match everything. The layout responds to the grid's own width (rows wrap when narrow). Exported helpers: `createFilter`, `createRule`, `createGroup`, `operatorsFor`, `countRules`, `isComplete`, `matchesFilter`, `filterRows` and the `FILTER_OPERATORS` table (source: pkg:src/index.ts:353-354). Other names such as `fieldVisible` or `normalizeOptions` do not exist in the package.
+`MFilterBuilder` is a visual filter editor: rows of field · operator · value conditions, combined with AND/OR, with optional nested groups (up to `maxDepth` levels). Each field's `type` (`text`, `number`, `date`, `select`, `boolean`) determines its operators and its value input. The filter is a plain JSON tree (`FilterGroup`) that is the `v-model`; `filterRows(rows, filter, fields)` applies it to any array of objects, or forward it to a server. Rules still being filled in match everything. The layout responds to the grid's own width (rows wrap when narrow). Exported helpers: `createFilter`, `createRule`, `createGroup`, `operatorsFor`, `countRules`, `isComplete`, `matchesFilter`, `filterRows` and the `FILTER_OPERATORS` table (source: pkg:src/index.ts:353-354). `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` are `MFormRenderer` helpers for form schemas, not filter helpers (source: pkg:src/index.ts:144).
 
 ## Usage
 
@@ -85,7 +85,6 @@ const filtered = computed(() => filterRows(rows, filter.value, fields))
 </template>
 ```
 
-
 ### Nuxt usage
 
 ```vue
@@ -103,7 +102,6 @@ const filter = ref<FilterGroup | null>(null)
   <MFilterBuilder v-model="filter" :fields="fields" />
 </template>
 ```
-
 
 ### Nested groups with server-side filtering
 
@@ -134,4 +132,4 @@ watch(filter, (f) => fetchData(f))
 
 ## Demo
 
-Component added in a recent release; demo page not yet available on m3ui.dev.
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/tables/MFilterBuilder.vue and https://m3ui.dev/components/tables/mfilterbuilder

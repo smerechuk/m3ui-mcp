@@ -2,11 +2,14 @@
 import type { Context } from './tool.ts'
 import { sectionBody, sectionTitle } from './tool.ts'
 import type { Part, ToolResult } from './format.ts'
-import { code, fitParts, jsonPartsResult, MAX_MAX_CHARS, sourcesLine, text, truncationFooter } from './format.ts'
+import { code, fitMarkdown, fitParts, jsonPartsResult, MAX_MAX_CHARS, sourcesLine, text, truncationFooter } from './format.ts'
 import type { Format } from './format.ts'
 import type { ValueRecord } from './types.ts'
 
 export const VALUE_SECTIONS = ['api', 'summary', 'usage', 'returns', 'lifecycle', 'behavior', 'a11y', 'ssr', 'examples', 'pitfalls', 'demo'] as const
+// Default order (no `sections`): pitfalls right after the API, summary and returns, as in get_component; in card order
+// they came last and the default maxChars cut them from most cards.
+const VALUE_DEFAULT_ORDER: readonly string[] = ['api', 'summary', 'returns', 'pitfalls', 'usage', 'lifecycle', 'behavior', 'a11y', 'ssr', 'examples', 'demo']
 
 function header(v: ValueRecord, card: ValueRecord): string {
   const title = v.kind === 'directive' && v.directive ? `# ${v.directive} (${v.name})` : `# ${v.name}`
@@ -47,7 +50,7 @@ export function renderValue(
   requested?: readonly string[],
 ): ToolResult {
   const card = (v.coveredBy && v.coveredBy !== v.name ? ctx.store.valueMap().get(v.coveredBy) : undefined) ?? v
-  const keys = requested && requested.length ? VALUE_SECTIONS.filter((k) => requested.includes(k)) : [...VALUE_SECTIONS]
+  const keys = requested && requested.length ? VALUE_SECTIONS.filter((k) => requested.includes(k)) : [...VALUE_DEFAULT_ORDER]
   const parts: Part[] = []
   for (const key of keys) {
     if (key === 'api') {
@@ -101,11 +104,14 @@ export function renderValue(
 
   const head = header(v, card)
   const sources = sourcesLine(card.sources)
-  const fit = fitParts(parts, max - head.length - sources.length - 260, (p) => p.markdown.length)
-  let out = [head, ...fit.included.map((p) => p.markdown)].join('\n\n')
-  if (sources && !fit.omitted.length && !fit.partial) out += `\n\n${sources}`
-  if (fit.omitted.length || fit.partial) {
-    out += truncationFooter(fit.omittedChars, fit.omitted.length ? { tool, args: { name: v.name, sections: fit.omitted } } : null, fit.partial ? `Section "${fit.partial}" was cut; raise maxChars.` : undefined)
+  const build = (budget: number) => {
+    const fit = fitParts(parts, budget, (p) => p.markdown.length, { skip: !requested?.length })
+    let out = [head, ...fit.included.map((p) => p.markdown)].join('\n\n')
+    if (sources && !fit.omitted.length && !fit.partial) out += `\n\n${sources}`
+    if (fit.omitted.length || fit.partial) {
+      out += truncationFooter(fit.omittedChars, fit.omitted.length ? { tool, args: { name: v.name, sections: fit.omitted } } : null, fit.partial ? `Section "${fit.partial}" was cut; raise maxChars.` : undefined)
+    }
+    return out
   }
-  return text(out)
+  return text(fitMarkdown(build, max, max - head.length - sources.length - 260))
 }

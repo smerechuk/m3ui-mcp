@@ -16,8 +16,8 @@ sources:
   - "pkg:src/components/MMaskField.vue:176-187"
   - "pkg:src/components/MMaskField.vue:191-241"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:416"
-  - "docs@b784151:src/pages/components/inputs/MMaskField.vue"
+  - "lib@63e26b0:CHANGELOG.md:421"
+  - "docs@a6d865f:src/pages/components/inputs/MMaskField.vue"
 verified: { by: "c01-inputs-fields", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -66,7 +66,7 @@ formatted text, literals included.
   frame, so a digit that the mask rejects does not linger (source: pkg:src/components/MMaskField.vue:109-111).
 - **debounce** and **clearable** work as in `MTextField`; the clear button also cancels a pending `debounced`
   (source: pkg:src/components/MMaskField.vue:75; pkg:src/components/MMaskField.vue:77; pkg:src/components/MMaskField.vue:228-235).
-- **Exposed**: `inputEl`, `focus()`, `blur()`, `select()`, `setSelectionRange()` (source: pkg:src/components/MMaskField.vue:176-187; lib@5999b7c:CHANGELOG.md:416).
+- **Exposed**: `inputEl`, `focus()`, `blur()`, `select()`, `setSelectionRange()` (source: pkg:src/components/MMaskField.vue:176-187; lib@63e26b0:CHANGELOG.md:421).
 - A `modelValue` set from outside is shown as it is and is not re-masked until the user types (inferred from source:
   pkg:src/components/MMaskField.vue:214).
 - `blur` has no payload and fires when focus leaves the root; `validate()`/`resetValidation()` plus `inputEl`, `focus()`, `blur()`, `select()` and `setSelectionRange()` are exposed. `name` is not rendered on the `<input>` (it only registers the field in `MForm`) and `required` sets the native attribute plus an asterisk (source: pkg:src/components/MMaskField.vue:99-102; pkg:src/components/MMaskField.vue:212-227; pkg:src/components/MMaskField.vue:249-259).
@@ -207,5 +207,5 @@ const phone = defineModel<string>({ default: '' })
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mmaskfield
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MMaskField.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MMaskField.vue
 - Used by example apps: store.

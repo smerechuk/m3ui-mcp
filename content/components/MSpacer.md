@@ -12,7 +12,7 @@ keywords: [spacer, flex, grow, gap, alignment, push, odstęp, rozpychacz, układ
 sources:
   - "pkg:src/components/MSpacer.vue"
   - "pkg:dist/api.json"
-  - "docs@b784151:src/pages/components/layout/MSpacer.vue"
+  - "docs@a6d865f:src/pages/components/layout/MSpacer.vue"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 
@@ -24,7 +24,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Pushing trailing action buttons or status badges to the right side of a horizontal `MFlex` toolbar or card header (source: pkg:src/components/MSpacer.vue:3-4; docs@b784151:src/pages/components/layout/MSpacer.vue:17-24).
+- Pushing trailing action buttons or status badges to the right side of a horizontal `MFlex` toolbar or card header (source: pkg:src/components/MSpacer.vue:3-4; docs@a6d865f:src/pages/components/layout/MSpacer.vue:17-24).
 - Pushing footer actions to the bottom of a vertical `MFlex` (`MFlex.direction="column"`) or `MStack` container of fixed height.
 
 ### When not to use
@@ -129,5 +129,5 @@ const emit = defineEmits<{ start: [] }>()
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MSpacer.vue; site: https://m3ui.dev/components/layout/mspacer.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MSpacer.vue; site: https://m3ui.dev/components/layout/mspacer.
 - Example apps: none in `m3ui-vue-docs`.

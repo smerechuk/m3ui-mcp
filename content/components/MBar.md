@@ -11,8 +11,8 @@ related: [MWindow, MTopAppBar, MAppBar, MToolbar, MIconButton]
 keywords: [title bar, electron, frameless window, window controls, minimize maximize close, drag region, desktop app, app region, pasek tytułu, okno aplikacji, przyciski okna, aplikacja desktopowa, przeciąganie okna, ramka okna]
 sources:
   - "pkg:src/components/MBar.vue"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/overlays/MBar.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/overlays/MBar.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -57,7 +57,7 @@ A draggable title bar for frameless Electron windows (`frame: false`). It only d
 
 ## Accessibility
 
-- The control buttons have `aria-label` "Minimize", "Maximize" or "Restore", and "Close". The strings are fixed English text, not taken from `M3Locale` (searched the file for locale usage; the keys `windowMinimize`, `windowMaximize` and `windowRestore` belong to `MWindow`) (inferred from source: pkg:src/components/MBar.vue:127-153; lib@5999b7c:CHANGELOG.md:769).
+- The control buttons have `aria-label` "Minimize", "Maximize" or "Restore", and "Close". The strings are fixed English text, not taken from `M3Locale` (searched the file for locale usage; the keys `windowMinimize`, `windowMaximize` and `windowRestore` belong to `MWindow`) (inferred from source: pkg:src/components/MBar.vue:127-153; lib@63e26b0:CHANGELOG.md:774).
 - Control buttons are 46 by 36 px by default, a pointer-oriented size, not a touch target (source: pkg:src/components/MBar.vue:159-165).
 - Do not put the bar's `title` in the only accessible name of the window: set `document.title` in the app (inferred from source: pkg:src/components/MBar.vue:88-154).
 
@@ -74,11 +74,10 @@ A draggable title bar for frameless Electron windows (`frame: false`). It only d
 import { MBar } from '@m3ui-vue/m3ui-vue'
 
 interface ElectronBridge { windowControl(action: 'minimize' | 'maximize' | 'close'): void }
-const bridge = (window as unknown as { electron?: ElectronBridge }).electron
 
 function send(action: 'minimize' | 'maximize' | 'close') {
-  // Forward to Electron over your preload bridge.
-  bridge?.windowControl(action)
+  // Forward to Electron over your preload bridge; read `window` only in the browser, never during setup.
+  ;(window as unknown as { electron?: ElectronBridge }).electron?.windowControl(action)
 }
 </script>
 
@@ -101,14 +100,14 @@ interface ElectronBridge {
   toggleMaximize(): void
   close(): void
 }
-// `window` is not available inside a Vue template, so take the preload bridge in the script.
-const electron = (window as unknown as { electron: ElectronBridge }).electron
+// Read the preload bridge lazily: `window` does not exist during server rendering.
+const electron = () => (window as unknown as { electron: ElectronBridge }).electron
 
 const maximized = ref(false)
 
 onMounted(async () => {
-  maximized.value = await electron.isMaximized()
-  electron.onMaximizeChange((value: boolean) => (maximized.value = value))
+  maximized.value = await electron().isMaximized()
+  electron().onMaximizeChange((value: boolean) => (maximized.value = value))
 })
 </script>
 
@@ -118,9 +117,9 @@ onMounted(async () => {
     icon="/logo.svg"
     title-align="center"
     :maximized="maximized"
-    @minimize="electron.minimize()"
-    @maximize="electron.toggleMaximize()"
-    @close="electron.close()"
+    @minimize="electron().minimize()"
+    @maximize="electron().toggleMaximize()"
+    @close="electron().close()"
   />
 </template>
 ```
@@ -129,10 +128,12 @@ onMounted(async () => {
 
 ```vue
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { MBar, MIconButton } from '@m3ui-vue/m3ui-vue'
 
-const platform = ref<'windows' | 'macos'>(navigator.userAgent.includes('Mac') ? 'macos' : 'windows')
+const platform = ref<'windows' | 'macos'>('windows')
+// detect after mount, so the server HTML and the first client render agree
+onMounted(() => { if (navigator.userAgent.includes('Mac')) platform.value = 'macos' })
 const tab = ref('orders')
 
 // `window` is not available inside a Vue template, so call the preload bridge from the script.
@@ -175,9 +176,10 @@ const maximized = ref(false)
 - Content placed in the default or trailing slot is `no-drag`, but anything you add outside those slots is not; extra markup inside the title slot is draggable and may swallow clicks (inferred from source: pkg:src/components/MBar.vue:104-125).
 - With `titleAlign="center"` the title layer is `pointer-events-none`; interactive content there will not receive clicks, use the default slot instead (source: pkg:src/components/MBar.vue:113).
 - The props `controls`, `minimizable`, `maximizable` and `closable` are deliberately `undefined` by default: pass `:controls="false"` to hide the group, an omitted value falls back to the platform rule (source: pkg:src/components/MBar.vue:46-53).
+- With SSR (Nuxt, or an Electron renderer served by a Node server) do not read `window.electron` or `navigator` during setup: `window` does not exist on the server and a platform guessed there differs from the client. Read the bridge in the event handlers or in `onMounted`, as the examples do.
 - The frameless window itself (`frame: false`, and the macOS traffic-light placement) is configured in Electron's `BrowserWindow` options; the component does not set them (inferred from source: pkg:src/components/MBar.vue:2-4).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/overlays/MBar.vue; site: https://m3ui.dev/components/overlays/mbar.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/overlays/MBar.vue; site: https://m3ui.dev/components/overlays/mbar.
 - No example app uses it (checked `src/examples`).

@@ -23,10 +23,10 @@ sources:
   - "pkg:src/__tests__/MColorPicker.test.ts:40-109"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:165"
-  - "lib@5999b7c:CHANGELOG.md:683"
-  - "lib@5999b7c:CHANGELOG.md:698-710"
-  - "docs@b784151:src/pages/components/inputs/MColorPicker.vue"
+  - "lib@63e26b0:CHANGELOG.md:170"
+  - "lib@63e26b0:CHANGELOG.md:688"
+  - "lib@63e26b0:CHANGELOG.md:703-715"
+  - "docs@a6d865f:src/pages/components/inputs/MColorPicker.vue"
 verified: { by: "B1", at: "2026-11-27", method: "source-read" }
 ---
 
@@ -180,4 +180,4 @@ const tagColor = ref('#3f51b5')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MColorPicker.vue; site: https://m3ui.dev/components/inputs/mcolorpicker.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MColorPicker.vue; site: https://m3ui.dev/components/inputs/mcolorpicker.

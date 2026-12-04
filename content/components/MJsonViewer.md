@@ -14,11 +14,11 @@ sources:
   - "pkg:src/composables/useLocale.ts:173-174"
   - "pkg:src/composables/useLocale.ts:794-795"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
-  - "lib@5999b7c:CHANGELOG.md:982"
-  - "lib@5999b7c:CHANGELOG.md:1171"
+  - "lib@63e26b0:CHANGELOG.md:987"
+  - "lib@63e26b0:CHANGELOG.md:1176"
   - "nuxt:dist/module.mjs:56-61"
-  - "docs@b784151:src/pages/components/editors/MJsonViewer.vue"
-  - "docs@b784151:src/examples/forge/views/ActionsTab.vue:84"
+  - "docs@a6d865f:src/pages/components/editors/MJsonViewer.vue"
+  - "docs@a6d865f:src/examples/forge/views/ActionsTab.vue:84"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -33,7 +33,7 @@ verified:
 
 ### When to use
 
-- Inspecting API responses, webhook event payloads, audit diffs, or diagnostic state in admin panels without pulling in CodeMirror (zero extra peer dependencies, shipped in the main `@m3ui-vue/m3ui-vue` entry) (source: pkg:src/components/MJsonViewer.vue:1-129; docs@b784151:src/examples/forge/views/ActionsTab.vue:84).
+- Inspecting API responses, webhook event payloads, audit diffs, or diagnostic state in admin panels without pulling in CodeMirror (zero extra peer dependencies, shipped in the main `@m3ui-vue/m3ui-vue` entry) (source: pkg:src/components/MJsonViewer.vue:1-129; docs@a6d865f:src/examples/forge/views/ActionsTab.vue:84).
 
 ### When not to use
 
@@ -182,5 +182,5 @@ const diagnostics = {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/editors/MJsonViewer.vue and https://m3ui.dev/components/editors/mjsonviewer
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/editors/MJsonViewer.vue and https://m3ui.dev/components/editors/mjsonviewer
 - Used by example apps: `forge` (https://m3ui.dev/examples/forge).

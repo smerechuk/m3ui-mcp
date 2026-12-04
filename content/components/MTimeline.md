@@ -17,11 +17,11 @@ sources:
   - "pkg:src/index.ts"
   - "pkg:src/composables/useLocale.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:457"
-  - "lib@5999b7c:CHANGELOG.md:472-475"
-  - "lib@5999b7c:CHANGELOG.md:480"
-  - "docs@b784151:src/pages/components/data-display/MTimeline.vue"
-  - "docs@b784151:src/examples/registry.ts"
+  - "lib@63e26b0:CHANGELOG.md:462"
+  - "lib@63e26b0:CHANGELOG.md:477-480"
+  - "lib@63e26b0:CHANGELOG.md:485"
+  - "docs@a6d865f:src/pages/components/data-display/MTimeline.vue"
+  - "docs@a6d865f:src/examples/registry.ts"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -67,7 +67,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - **Animation (`animate`, default `true`).** Entries added after mount fade and slide in from 12 px back along the line; the others move to their new place on the spring `motionSprings.standard.defaultSpatial` (FLIP). Nothing animates on first render, with `animate` off, or with reduced motion (source: pkg:src/components/MTimeline.vue:184-222; pkg:src/__tests__/MTimeline.test.ts:176-207).
 - **`limit`.** Shows the first `limit` entries (group headers do not count) and a text button for the rest. The button label is the locale string `timelineShowMore` (with `{count}` replaced by the hidden count) or `timelineShowLess`, with `aria-expanded`. `expanded` is an optional `v-model:expanded`; without it the timeline keeps its own state. The line ends at the last visible entry; no button appears when everything fits (source: pkg:src/components/MTimeline.vue:119-132; pkg:src/components/MTimeline.vue:272; pkg:src/__tests__/MTimeline.test.ts:209-238).
 - **Groups.** A header is rendered before each run of consecutive entries with an equal `group`; the line stops at the end of the run. The `#group` slot receives `{ group, items }` (the run) (source: pkg:src/components/MTimeline.vue:170-182; pkg:src/__tests__/MTimeline.test.ts:145-174).
-- **Responsive alternating layout.** With `alternating` and `responsive` (default) the timeline folds into a single column (line on the left, `#opposite` under the content) while its own width is under 32 rem; the check is a container query, so it works in a side panel (source: pkg:src/components/MTimeline.vue:338; pkg:src/components/MTimeline.vue:351-353; pkg:src/__tests__/MTimeline.test.ts:130-143; lib@5999b7c:CHANGELOG.md:480).
+- **Responsive alternating layout.** With `alternating` and `responsive` (default) the timeline folds into a single column (line on the left, `#opposite` under the content) while its own width is under 32 rem; the check is a container query, so it works in a side panel (source: pkg:src/components/MTimeline.vue:338; pkg:src/components/MTimeline.vue:351-353; pkg:src/__tests__/MTimeline.test.ts:130-143; lib@63e26b0:CHANGELOG.md:485).
 - **Slots.** `#item` (under the text; with `bare` the whole content), `#title`, `#dot`, `#opposite`, `#group`; they receive `{ item, index }` with your item type (generic `T extends TimelineItem`). `#item-{index}` wins over `#item` for that entry (source: pkg:src/components/MTimeline.vue:27-41; pkg:src/components/MTimeline.vue:168; pkg:src/__tests__/MTimeline.test.ts:26-36).
 - **Date placement.** In the single column the date sits at the end of the title row; in the alternating layout it is under the description, and only when the `#title` slot is not used; in horizontal it follows the title (source: pkg:src/components/MTimeline.vue:313-316; pkg:src/components/MTimeline.vue:367; pkg:src/components/MTimeline.vue:259).
 - `TimelineItem` and `TimelineStatus` are exported as types from the main entry (source: pkg:src/index.ts:337; pkg:src/components/MTimeline.vue:2-24). They are absent from `dist/api.json` `types`, so a template checker may not know them.
@@ -77,7 +77,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - Colours come from semantic roles through literal classes (`bg-primary text-on-primary`, `bg-error/30`...), so a theme change recolours dots and lines with no extra work (source: pkg:src/components/MTimeline.vue:100-115).
 - Use `color` for meaning (`success` done, `error` failed) and `dotColor` only for a brand colour that has no role; a raw colour does not follow dark mode (inferred from source: pkg:src/components/MTimeline.vue:156; pkg:src/components/MTimeline.vue:163-166).
 - Put richer content in `#item` (an outlined `MCard`, an `MChip`) rather than overriding the text classes (source: pkg:src/components/MTimeline.vue:263-265).
-- Before 1.2.0 the line for `secondary`, `tertiary`, `error` and `success` entries was invisible; this is fixed in the installed version (source: lib@5999b7c:CHANGELOG.md:489).
+- Before 1.2.0 the line for `secondary`, `tertiary`, `error` and `success` entries was invisible; this is fixed in the installed version (source: lib@63e26b0:CHANGELOG.md:494).
 
 ## Accessibility
 
@@ -210,9 +210,9 @@ Pass pre-formatted display strings in `title` and `date`; a long `title` wraps (
 - `dotColor` does not paint a pending dot, which stays outlined (source: pkg:src/components/MTimeline.vue:156).
 - `limit` counts entries, not groups; group headers of hidden entries are not shown (inferred from source: pkg:src/components/MTimeline.vue:123; pkg:src/components/MTimeline.vue:170-173).
 - Horizontal layout scrolls sideways when entries do not fit, which is awkward on a phone: prefer the vertical layout on narrow screens (source: pkg:src/components/MTimeline.vue:226; pkg:src/components/MTimeline.vue:233).
-- The changelog says the halo stays "with reduced motion"; the source pulses only under `motion-safe`, so the source wins (source: lib@5999b7c:CHANGELOG.md:472; pkg:src/components/MTimeline.vue:247).
+- The changelog says the halo stays "with reduced motion"; the source pulses only under `motion-safe`, so the source wins (source: lib@63e26b0:CHANGELOG.md:477; pkg:src/components/MTimeline.vue:247).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MTimeline.vue; site: https://m3ui.dev/components/data-display/mtimeline.
-- Example application using it: forge (source: docs@b784151:src/examples/registry.ts).
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MTimeline.vue; site: https://m3ui.dev/components/data-display/mtimeline.
+- Example application using it: forge (source: docs@a6d865f:src/examples/registry.ts).

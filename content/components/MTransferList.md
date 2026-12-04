@@ -18,11 +18,11 @@ sources:
   - "pkg:src/composables/useLocale.ts:747-753"
   - "pkg:src/composables/useLocale.ts:825-826"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:770-773"
-  - "lib@5999b7c:CHANGELOG.md:789"
-  - "lib@5999b7c:CHANGELOG.md:802-804"
-  - "lib@5999b7c:CHANGELOG.md:818"
-  - "docs@b784151:src/pages/components/utility/MTransferList.vue"
+  - "lib@63e26b0:CHANGELOG.md:775-778"
+  - "lib@63e26b0:CHANGELOG.md:794"
+  - "lib@63e26b0:CHANGELOG.md:807-809"
+  - "lib@63e26b0:CHANGELOG.md:823"
+  - "docs@a6d865f:src/pages/components/utility/MTransferList.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -45,7 +45,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Anatomy and variants
 
-- Responsive container query wrapper: places the source pane, 4 transfer `MIconButton`s (`moveAllRight`, `moveRight`, `moveLeft`, `moveAllLeft`), and target pane side by side above the `xl` container width (`36rem`), and stacks them vertically below it with buttons rotated 90 degrees (source: pkg:src/components/MTransferList.vue:169-233; lib@5999b7c:CHANGELOG.md:818).
+- Responsive container query wrapper: places the source pane, 4 transfer `MIconButton`s (`moveAllRight`, `moveRight`, `moveLeft`, `moveAllLeft`), and target pane side by side above the `xl` container width (`36rem`), and stacks them vertically below it with buttons rotated 90 degrees (source: pkg:src/components/MTransferList.vue:169-233; lib@63e26b0:CHANGELOG.md:823).
 - Each pane: `surface-container-low` rounded card (`rounded-lg`) containing a header (`MCheckbox` select-all with `indeterminate` state, title, `checked/total` counter), optional pill search bar (`filterable`), fixed-height scrollable list (`listHeight`, default `"280px"`), and empty state (`#source-empty` / `#target-empty`, or default icon + `emptyText ?? locale.noItems`) (source: pkg:src/components/MTransferList.vue:176-196; pkg:src/components/_MTransferPane.vue:88-218).
 - Row rendering: standard rows (`bare` = `false`) render `MCheckbox` plus optional round `item.icon` badge, `item.label`, and `item.description` (or `#item` replacing icon and text while keeping the checkbox and `bg-secondary-container` checked highlight); `bare` = `true` omits the checkbox, padding, min-height, and background so `#item` draws the whole row (source: pkg:src/components/MTransferList.vue:60-64; pkg:src/components/_MTransferPane.vue:141-206).
 - `MTransferList` is generic (`T extends TransferItem`), so `#item` receives your full item type `{ item, checked, side, toggle, move }` (source: pkg:src/components/MTransferList.vue:11; pkg:src/components/MTransferList.vue:77-87; pkg:src/__tests__/MTransferList.test.ts:104-112).
@@ -216,5 +216,5 @@ const granted = ref<Array<string | number>>(['pick'])
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MTransferList.vue; site: https://m3ui.dev/components/utility/mtransferlist.
-- Not used directly in any upstream example app in `docs@b784151`.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MTransferList.vue; site: https://m3ui.dev/components/utility/mtransferlist.
+- Not used directly in any upstream example app in `docs@a6d865f`.

@@ -18,8 +18,8 @@ sources:
   - "pkg:src/composables/_useEscapeStack.ts"
   - "pkg:src/composables/_useScrollLock.ts"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/feedback/MDialog.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/feedback/MDialog.vue"
   - "https://m3.material.io/components/dialogs/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -34,7 +34,7 @@ The generic M3 modal: a Teleported scrim plus a centred card (or a full-screen s
 
 - A task that must be finished or cancelled before the user continues: a short form, a choice with consequences, a picker. M3 reserves dialogs for interruptions that need a decision (https://m3.material.io/components/dialogs/overview).
 - Phone, content that needs the whole screen (an edit form with its own top bar): `fullscreen` (source: pkg:src/components/MDialog.vue:231-258).
-- A fully custom dialog look: `bare`, as the library's own date and time pickers do (source: pkg:src/components/MDialog.vue:51-57; lib@5999b7c:CHANGELOG.md:567).
+- A fully custom dialog look: `bare`, as the library's own date and time pickers do (source: pkg:src/components/MDialog.vue:51-57; lib@63e26b0:CHANGELOG.md:572).
 
 ### When not to use
 
@@ -55,7 +55,7 @@ The generic M3 modal: a Teleported scrim plus a centred card (or a full-screen s
 
 - `v-model` is a boolean. The component never changes it itself: it emits `update:modelValue` with `false` and the parent applies it (source: pkg:src/components/MDialog.vue:84-89; pkg:src/__tests__/MDialog.test.ts:28-36).
 - Closing triggers: scrim click (on the scrim itself, not on the card), Escape, the header X button. `persistent` blocks all three and hides the X button (in fullscreen too) (source: pkg:src/components/MDialog.vue:86-89; pkg:src/components/MDialog.vue:149; pkg:src/components/MDialog.vue:185; pkg:src/components/MDialog.vue:246; pkg:src/__tests__/MDialog.test.ts:38-45).
-- Escape goes to the topmost open dialog only; a persistent dialog on top swallows it and the ones below stay open. Menus inside take Escape first through the same stack (source: pkg:src/composables/_useEscapeStack.ts:3-17; lib@5999b7c:CHANGELOG.md:575; lib@5999b7c:CHANGELOG.md:493).
+- Escape goes to the topmost open dialog only; a persistent dialog on top swallows it and the ones below stay open. Menus inside take Escape first through the same stack (source: pkg:src/composables/_useEscapeStack.ts:3-17; lib@63e26b0:CHANGELOG.md:580; lib@63e26b0:CHANGELOG.md:498).
 - Page scroll is locked (`body` overflow hidden) while open, with a counter so stacked modals release it only when the last one closes (source: pkg:src/composables/_useScrollLock.ts:3-24; pkg:src/components/MDialog.vue:106).
 - A dialog mounted already open still locks scroll, listens for Escape and animates in (`appear`) (source: pkg:src/__tests__/MDialog.test.ts:100-105; pkg:src/components/MDialog.vue:145).
 - The divider above the actions appears only while the body has more to scroll to, tracked with a `ResizeObserver` on both the scroll box and its inner wrapper (source: pkg:src/components/MDialog.vue:92-134; pkg:src/components/MDialog.vue:220).
@@ -66,7 +66,7 @@ The generic M3 modal: a Teleported scrim plus a centred card (or a full-screen s
 ## Styling
 
 - The look sits in the `base` layer (`.m3-dialog-surface`, `.m3-dialog-fs-surface`), so a utility class passed to `MDialog` wins over it: `class="bg-tertiary-container"` replaces the background (source: pkg:src/components/MDialog.vue:294-305; pkg:src/__tests__/MDialog.test.ts:121-132).
-- The scrim is `bg-scrim/32` (source: pkg:src/components/MDialog.vue:148). z-index 50, the app-level overlay scale; `MWindow` uses a lower range (source: pkg:src/components/MDialog.vue:148; lib@5999b7c:CHANGELOG.md:1040).
+- The scrim is `bg-scrim/32` (source: pkg:src/components/MDialog.vue:148). z-index 50, the app-level overlay scale; `MWindow` uses a lower range (source: pkg:src/components/MDialog.vue:148; lib@63e26b0:CHANGELOG.md:1045).
 - Set size with `maxWidth` / `maxHeight`, not with `w-*` classes on the surface (the surface is `w-full` with a `min-w-[280px]`) (source: pkg:src/components/MDialog.vue:153).
 - Body text is `text-body-medium text-on-surface-variant`; put your own heading or emphasis inside the slot with explicit classes (source: pkg:src/components/MDialog.vue:211).
 
@@ -79,7 +79,7 @@ The generic M3 modal: a Teleported scrim plus a centred card (or a full-screen s
 
 ## SSR / Nuxt
 
-- Teleports to `body`; the open watcher runs immediately and skips `ResizeObserver` when `window` is undefined, so a dialog open on the server does not crash (source: pkg:src/components/MDialog.vue:112-117; lib@5999b7c:CHANGELOG.md:548).
+- Teleports to `body`; the open watcher runs immediately and skips `ResizeObserver` when `window` is undefined, so a dialog open on the server does not crash (source: pkg:src/components/MDialog.vue:112-117; lib@63e26b0:CHANGELOG.md:553).
 - The `<Teleport to="body">` has no client-only guard and no `isHydrating` handling (unlike `MLightbox`). A dialog whose `modelValue` is already `true` during SSR is teleported on the server, where Nuxt does not put `body` content into the page HTML (it only renders the teleports container with id "teleports"), so the first client render adds the dialog: mount it closed and set `modelValue` to `true` after `onMounted`, or wrap it in `<ClientOnly>` (inferred from source: pkg:src/components/MDialog.vue:112-117; pkg:src/components/MDialog.vue:142-147).
 - The dialog id is `useId()`-based (`m3-dialog-<id>`), stable across hydration in Vue 3.5 and later (source: pkg:src/components/MDialog.vue:110).
 - Scroll lock and Escape registration check `document` before use (source: pkg:src/composables/_useScrollLock.ts:33; pkg:src/composables/_useEscapeStack.ts:23).
@@ -221,5 +221,5 @@ defineProps<{ code: string }>()
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/feedback/MDialog.vue; site: https://m3.material.io/components/dialogs/overview for the spec and https://m3ui.dev/components/feedback/mdialog for the demo.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/feedback/MDialog.vue; site: https://m3.material.io/components/dialogs/overview for the spec and https://m3ui.dev/components/feedback/mdialog for the demo.
 - Example apps that use it: `circuits`, `feed`, `files`, `flick`, `forge`, `mail`, `music`, `photo`, `shifts`, `travel` (https://m3ui.dev/examples).

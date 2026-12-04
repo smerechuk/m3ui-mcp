@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { code, commonShape, formatOf, jsonList, jsonResult, limitMarkdown, limitOf, table, text } from '../format.ts'
+import { code, commonShape, formatOf, jsonList, limitMarkdown, limitOf, table, text } from '../format.ts'
 import { defineTool } from '../tool.ts'
 import type { TokenRecord } from '../types.ts'
 
@@ -49,10 +49,10 @@ export default defineTool({
     const groups = file.groups ?? {}
     if (!args.group) {
       const overview = TOKEN_GROUPS.map((g) => ({ group: g, count: (groups[g] ?? []).length, sample: (groups[g] ?? []).slice(0, 6).map((t) => t.name) }))
-      if (format === 'json') return jsonResult('token-groups', { groups: overview })
+      if (format === 'json') return jsonList('token-groups', {}, 'groups', overview, max, () => null)
       const lines = ['# Theme tokens', '', ...overview.map((o) => `- **${o.group}** (${o.count}): ${o.sample.join(', ')}${o.count > o.sample.length ? ', …' : ''} → get_tokens({"group":"${o.group}"})`)]
       lines.push('', 'Tokens are Tailwind utilities on top of CSS variables (e.g. `bg-surface-container`, `text-on-surface-variant`, `text-title-medium`, `rounded-lg`). For "which token for X" use find_token({"intent":"…"}).')
-      return text(lines.join('\n'))
+      return text(limitMarkdown(lines.join('\n'), max, null))
     }
     const allTokens = groups[args.group] ?? []
     const offset = Math.min(args.offset ?? 0, allTokens.length)

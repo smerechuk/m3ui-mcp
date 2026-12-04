@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MSeekBar.test.ts:23-165"
   - "pkg:dist/api.json"
   - "pkg:src/composables/useLocale.ts:77-80"
-  - "lib@5999b7c:CHANGELOG.md:561"
-  - "docs@b784151:src/pages/components/inputs/MSeekBar.vue"
+  - "lib@63e26b0:CHANGELOG.md:566"
+  - "docs@a6d865f:src/pages/components/inputs/MSeekBar.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -233,5 +233,5 @@ defineProps<{ duration: number }>()
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mseekbar
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MSeekBar.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MSeekBar.vue
 - Used by example apps: music and flick (player seek bars).

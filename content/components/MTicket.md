@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:71-84"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:233"
-  - "docs@b784151:src/pages/components/data-display/MTicket.vue"
+  - "lib@63e26b0:CHANGELOG.md:238"
+  - "docs@a6d865f:src/pages/components/data-display/MTicket.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -28,7 +28,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Boarding passes, courier/dispatch route cards, event passes, vouchers or warehouse transfer manifests with a scannable `MQRCode` or `MBarcode` in `#stub` (source: pkg:src/components/MTicket.vue:23-29; docs@b784151:src/pages/components/data-display/MTicket.vue).
+- Boarding passes, courier/dispatch route cards, event passes, vouchers or warehouse transfer manifests with a scannable `MQRCode` or `MBarcode` in `#stub` (source: pkg:src/components/MTicket.vue:23-29; docs@a6d865f:src/pages/components/data-display/MTicket.vue).
 - Transfer tickets showing origin (`from`) and destination (`to`) hub codes alongside structured `fields` (dock, carrier, weight, gate) (source: pkg:src/components/MTicket.vue:3-18; pkg:src/components/MTicket.vue:99-123).
 
 ### When not to use
@@ -173,4 +173,4 @@ const props = defineProps<{
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MTicket.vue and https://m3ui.dev/components/data-display/mticket
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MTicket.vue and https://m3ui.dev/components/data-display/mticket

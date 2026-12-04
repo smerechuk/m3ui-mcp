@@ -12,15 +12,15 @@ sources:
   - "pkg:src/plugin.ts:143"
   - "pkg:src/__tests__/useScrollReveal.test.ts:84-101"
   - "nuxt:dist/runtime/plugin.js:40"
-  - "lib@5999b7c:CHANGELOG.md:458"
-  - "docs@b784151:src/pages/directives/v-reveal.vue"
+  - "lib@63e26b0:CHANGELOG.md:463"
+  - "docs@a6d865f:src/pages/directives/v-reveal.vue"
   - "https://m3.material.io/styles/motion/overview/how-it-works"
 verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 ---
 
 ## Summary
 
-`v-reveal` fades, slides or grows an element in as it scrolls into view, on M3 springs; items of a `v-for` that enter together cascade by `stagger`. It shares its engine (and options) with `useScrollReveal` (source: pkg:src/directives/vReveal.ts:2; pkg:src/composables/useScrollReveal.ts:40-44). Added in 1.2.0 (source: lib@5999b7c:CHANGELOG.md:458).
+`v-reveal` fades, slides or grows an element in as it scrolls into view, on M3 springs; items of a `v-for` that enter together cascade by `stagger`. It shares its engine (and options) with `useScrollReveal` (source: pkg:src/directives/vReveal.ts:2; pkg:src/composables/useScrollReveal.ts:40-44). Added in 1.2.0 (source: lib@63e26b0:CHANGELOG.md:463).
 
 ## Usage
 
@@ -67,7 +67,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 
 ## SSR / Nuxt
 
-- `getSSRProps` returns nothing: the server renders the element as is and it is hidden only after mounting in the browser, so content never stays invisible without JavaScript (source: pkg:src/directives/vReveal.ts:55-56; docs@b784151:src/pages/directives/v-reveal.vue).
+- `getSSRProps` returns nothing: the server renders the element as is and it is hidden only after mounting in the browser, so content never stays invisible without JavaScript (source: pkg:src/directives/vReveal.ts:55-56; docs@a6d865f:src/pages/directives/v-reveal.vue).
 - Consequence: server-rendered content can show for a moment before it hides and animates in; do not use above the fold (inferred from source: pkg:src/directives/vReveal.ts:55-56).
 - In Nuxt `v-reveal` is registered globally by the module's plugin; no import (source: nuxt:dist/runtime/plugin.js:40; pkg:src/plugin.ts:143).
 
@@ -140,10 +140,10 @@ const hero: ScrollRevealOptions = { effect: 'scale', scheme: 'expressive', speed
 
 ## Pitfalls
 
-- It owns the element's inline `opacity` and `transform` while waiting and playing; do not animate those two on the same element (source: docs@b784151:src/pages/directives/v-reveal.vue).
-- `slide-left` / `slide-right` move elements sideways while entering; give the scrolling container `overflow-x-hidden` so no horizontal scrollbar flashes (source: docs@b784151:src/pages/directives/v-reveal.vue; pkg:src/composables/useScrollReveal.ts:29-35).
+- It owns the element's inline `opacity` and `transform` while waiting and playing; do not animate those two on the same element (source: docs@a6d865f:src/pages/directives/v-reveal.vue).
+- `slide-left` / `slide-right` move elements sideways while entering; give the scrolling container `overflow-x-hidden` so no horizontal scrollbar flashes (source: docs@a6d865f:src/pages/directives/v-reveal.vue; pkg:src/composables/useScrollReveal.ts:29-35).
 - A tall element with `threshold` above the fraction of it that can ever be visible never reveals (inferred from source: pkg:src/composables/useScrollReveal.ts:19-20; pkg:src/composables/useScrollReveal.ts:103).
 
 ## Demo
 
-https://m3ui.dev/directives/v-reveal (source: docs@b784151:src/pages/directives/v-reveal.vue)
+https://m3ui.dev/directives/v-reveal (source: docs@a6d865f:src/pages/directives/v-reveal.vue)

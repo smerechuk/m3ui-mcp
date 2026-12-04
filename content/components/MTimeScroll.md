@@ -19,9 +19,9 @@ sources:
   - "pkg:src/__tests__/MTimeScroll.test.ts:6-44"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:568"
-  - "lib@5999b7c:CHANGELOG.md:663-665"
-  - "docs@b784151:src/pages/components/inputs/MTimeScroll.vue"
+  - "lib@63e26b0:CHANGELOG.md:573"
+  - "lib@63e26b0:CHANGELOG.md:668-670"
+  - "docs@a6d865f:src/pages/components/inputs/MTimeScroll.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -33,7 +33,7 @@ M3 Expressive's scrolling time picker (ported from Compose `TimeScroll`): two en
 
 ### When to use
 
-- Touch-friendly inline time selection inside a sheet, card, or custom dialog where dragging hour and minute wheels feels natural and live `HH:MM` updates are wanted (source: pkg:src/components/MTimeScroll.vue:3-6; lib@5999b7c:CHANGELOG.md:663).
+- Touch-friendly inline time selection inside a sheet, card, or custom dialog where dragging hour and minute wheels feels natural and live `HH:MM` updates are wanted (source: pkg:src/components/MTimeScroll.vue:3-6; lib@63e26b0:CHANGELOG.md:668).
 - Inside `MTimePickerModal` automatically when `MTimePickerModal.mode="scroll"` is passed (source: pkg:src/components/MTimePickerModal.vue:431-433).
 
 ### When not to use
@@ -163,4 +163,4 @@ const alarmTime = ref<string | null>('16:00')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MTimeScroll.vue; site: https://m3ui.dev/components/inputs/mtimescroll.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MTimeScroll.vue; site: https://m3ui.dev/components/inputs/mtimescroll.

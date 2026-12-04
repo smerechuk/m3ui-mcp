@@ -24,10 +24,10 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:56-61"
-  - "lib@5999b7c:CHANGELOG.md:272-283"
-  - "lib@5999b7c:CHANGELOG.md:292-316"
-  - "lib@5999b7c:CHANGELOG.md:414"
-  - "docs@b784151:src/pages/components/floorplan/MFloorPlan.vue"
+  - "lib@63e26b0:CHANGELOG.md:277-288"
+  - "lib@63e26b0:CHANGELOG.md:297-321"
+  - "lib@63e26b0:CHANGELOG.md:419"
+  - "docs@a6d865f:src/pages/components/floorplan/MFloorPlan.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -42,7 +42,7 @@ verified:
 
 ### When to use
 
-- Interactive restaurant/bar floor plans or spatial layout editors (such as warehouse zones, staging bays, packing stations, and walls/doors) where coordinates scale uniformly across phones and desktop monitors (source: pkg:src/components/MFloorPlan.vue:103-104; docs@b784151:src/pages/components/floorplan/MFloorPlan.vue).
+- Interactive restaurant/bar floor plans or spatial layout editors (such as warehouse zones, staging bays, packing stations, and walls/doors) where coordinates scale uniformly across phones and desktop monitors (source: pkg:src/components/MFloorPlan.vue:103-104; docs@a6d865f:src/pages/components/floorplan/MFloorPlan.vue).
 - Combined editor + live view workflows paired with `MFloorPlanToolbar` and `MFloorPlanInspector` (inside `#overlay` or via template ref) (source: pkg:src/components/MFloorPlan.vue:1676-1701).
 
 ### When not to use
@@ -209,5 +209,5 @@ function moveShipment(from: { id: string | number; label: string; badge?: string
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/floorplan/MFloorPlan.vue; site: https://m3ui.dev/components/floorplan/mfloorplan.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/floorplan/MFloorPlan.vue; site: https://m3ui.dev/components/floorplan/mfloorplan.
 - Example apps that use it: `floor` (https://m3ui.dev/examples).

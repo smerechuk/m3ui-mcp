@@ -56,3 +56,17 @@ describe('list_components: ssr filter', () => {
     expect(items.map(i => i.name)).toContain('MQRScanner')
   })
 })
+
+describe('check_template: wywołania w komentarzach i napisach', () => {
+  it('nie zgłasza braku importu dla use*() w napisie ani komentarzu', () => {
+    const src = '<script setup lang="ts">\n// later: useToast()\nconst props = [{ description: "defaults come from useLocale()" }]\nconst t = `${"x"} useTheme()`\n</script>\n<template><div /></template>'
+    expect(codes(src, 'vue')).not.toContain('error:missing-import')
+  })
+
+  it('dalej zgłasza prawdziwe wywołanie, także w ${…} i z poprawną linią', () => {
+    const r = checkTemplate('<script setup lang="ts">\nconst a = "x"\nconst b = `${useToast()}`\n</script>\n<template><div /></template>', ctx, 'vue')
+    const issue = r.issues.find(i => i.code === 'missing-import')
+    expect(issue?.message).toContain('useToast')
+    expect(issue?.line).toBe(3)
+  })
+})

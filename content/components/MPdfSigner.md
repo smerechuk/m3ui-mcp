@@ -92,7 +92,6 @@ async function download() {
 </template>
 ```
 
-
 ### Nuxt usage
 
 ```vue
@@ -109,7 +108,6 @@ function onSign() { console.log('Signing complete') }
   <MPdfSigner :src="pdfUrl" :fields="fields" @complete="onSign" />
 </template>
 ```
-
 
 ### Multi-page contract signing
 
@@ -143,4 +141,4 @@ function onComplete() {
 
 ## Demo
 
-Component added in a recent release; demo page not yet available on m3ui.dev.
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/pdf/MPdfSigner.vue and https://m3ui.dev/components/pdf/mpdfsigner

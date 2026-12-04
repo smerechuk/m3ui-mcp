@@ -6,7 +6,7 @@ devices: [phone, tablet]
 components: [MTopAppBar, MCard, MIcon, MProgressBar, MTextField, MButton, MBottomSheet, MList, MListItem]
 composables: [useWindowSizeClass]
 guidelines: [accessibility, interaction-states, layout-adaptive]
-keywords: [scan, scanner, barcode, ean, warehouse, picking, touch targets, gloves, feedback, haptic, hardware scanner, camera, skan, skaner, kod kreskowy, magazyn, zbieranie, rękawice, informacja zwrotna, czytnik]
+keywords: [scanner, telefon, barcode, warehouse, picking, touch targets, gloves, haptic, hardware scanner, ekran skanera, skanowanie telefonem, camera, skan, skaner, kod kreskowy, magazyn, zbieranie, rękawice, czytnik]
 sources:
   - "https://m3.material.io/foundations/designing/structure"
   - "https://m3.material.io/foundations/accessible-design/accessibility-basics"

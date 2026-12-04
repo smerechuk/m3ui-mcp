@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/MBodyMap.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/advanced/MBodyMap.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/advanced/MBodyMap.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -25,7 +25,7 @@ verified:
 
 ## Summary
 
-`MBodyMap` renders interactive front and back human body silhouettes in SVG where clicking or pressing keys cycles anatomical regions through configurable severity `levels` (1 by default, or multi-level scales such as mild → moderate → severe), with patient-oriented left/right sides and localized region names (source: pkg:src/components/MBodyMap.vue:17-29; lib@5999b7c:CHANGELOG.md:242).
+`MBodyMap` renders interactive front and back human body silhouettes in SVG where clicking or pressing keys cycles anatomical regions through configurable severity `levels` (1 by default, or multi-level scales such as mild → moderate → severe), with patient-oriented left/right sides and localized region names (source: pkg:src/components/MBodyMap.vue:17-29; lib@63e26b0:CHANGELOG.md:247).
 
 ## Usage
 
@@ -178,4 +178,4 @@ const injuries = ref<Record<string, number>>({})
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MBodyMap.vue and https://m3ui.dev/components/advanced/mbodymap
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MBodyMap.vue and https://m3ui.dev/components/advanced/mbodymap

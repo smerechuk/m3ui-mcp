@@ -18,16 +18,16 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:678"
-  - "lib@5999b7c:CHANGELOG.md:726"
-  - "lib@5999b7c:CHANGELOG.md:735"
-  - "docs@b784151:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@63e26b0:CHANGELOG.md:683"
+  - "lib@63e26b0:CHANGELOG.md:731"
+  - "lib@63e26b0:CHANGELOG.md:740"
+  - "docs@a6d865f:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MEmojiSelector` is an Android/Gboard-style Unicode Emoji 15.0 picker with a sticky category bar, localStorage-backed recently used emojis, lazy-loaded CLDR localized + English search, Fitzpatrick skin-tone variants, hovered/focused preview footer, and roving keyboard navigation (source: pkg:src/components/MEmojiSelector.vue:2-17; lib@5999b7c:CHANGELOG.md:735).
+`MEmojiSelector` is an Android/Gboard-style Unicode Emoji 15.0 picker with a sticky category bar, localStorage-backed recently used emojis, lazy-loaded CLDR localized + English search, Fitzpatrick skin-tone variants, hovered/focused preview footer, and roving keyboard navigation (source: pkg:src/components/MEmojiSelector.vue:2-17; lib@63e26b0:CHANGELOG.md:740).
 
 ## Usage
 
@@ -149,5 +149,5 @@ function onPick(emoji: string) {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MEmojiSelector.vue and https://m3ui.dev/components/data-display/memojiselector
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MEmojiSelector.vue and https://m3ui.dev/components/data-display/memojiselector
 - Used by example apps: `chat`, `photo` (https://m3ui.dev/examples).

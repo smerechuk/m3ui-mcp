@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/useLocale.test.ts"
   - "pkg:src/__tests__/localePresets.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/composables/useLocale.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/composables/useLocale.vue"
   - "https://m3ui.dev/composables/uselocale.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
@@ -26,7 +26,7 @@ The complete English `M3Locale` object the library falls back to: every built-in
 
 ## Usage
 
-- Use it to build a full translation: spread it and override what you translate, or loop over its keys to list what is still English (source: docs@b784151:src/pages/composables/useLocale.vue:21-24).
+- Use it to build a full translation: spread it and override what you translate, or loop over its keys to list what is still English (source: docs@a6d865f:src/pages/composables/useLocale.vue:21-24).
 - For normal use you do not need it: pass a `Partial<M3Locale>` to `createM3UI({ locale })` and read strings with `useLocale()` (see those cards).
 - The packaged presets (`esLocale`, `frLocale`, `ptLocale`, `deLocale`, `jaLocale`, `zhLocale`, `koLocale` from `@m3ui-vue/m3ui-vue/locales`) have exactly the keys of this object and are the model for a complete locale. There is no Polish preset (source: pkg:src/__tests__/localePresets.test.ts:24-38; pkg:src/locales/index.ts:1-7).
 
@@ -110,9 +110,9 @@ const total = Object.keys(defaultLocale).length
 
 - Mutating it (`defaultLocale.cancel = 'Anuluj'`) changes the English fallback for every `useLocale()` call; pass a locale to `createM3UI` instead (inferred from source: pkg:src/composables/useLocale.ts:1750-1756).
 - A locale object built only from your keys is a `Partial<M3Locale>`; assigning it to `M3Locale` without spreading the defaults is a type error, which is the compiler asking for the missing keys (inferred from source: pkg:src/composables/useLocale.ts:3-5).
-- The `lang` field is a BCP-47 tag used for `Intl` formatting by locale-aware components; forgetting to change it from `'en'` in a Polish locale leaves dates formatted in English (source: pkg:src/composables/useLocale.ts:3-5; lib@5999b7c:CHANGELOG.md:1090).
+- The `lang` field is a BCP-47 tag used for `Intl` formatting by locale-aware components; forgetting to change it from `'en'` in a Polish locale leaves dates formatted in English (source: pkg:src/composables/useLocale.ts:3-5; lib@63e26b0:CHANGELOG.md:1095).
 
 ## Demo
 
 - Docs: https://m3ui.dev/composables/uselocale.md
-- Source: docs@b784151:src/pages/composables/useLocale.vue
+- Source: docs@a6d865f:src/pages/composables/useLocale.vue

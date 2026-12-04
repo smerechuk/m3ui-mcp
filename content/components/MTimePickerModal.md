@@ -26,12 +26,12 @@ sources:
   - "pkg:src/__tests__/pickerModals.test.ts:114-127"
   - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:567-568"
-  - "lib@5999b7c:CHANGELOG.md:665"
-  - "lib@5999b7c:CHANGELOG.md:676"
-  - "lib@5999b7c:CHANGELOG.md:972"
-  - "lib@5999b7c:CHANGELOG.md:1290"
-  - "docs@b784151:src/pages/components/inputs/MTimePickerModal.vue"
+  - "lib@63e26b0:CHANGELOG.md:572-573"
+  - "lib@63e26b0:CHANGELOG.md:670"
+  - "lib@63e26b0:CHANGELOG.md:681"
+  - "lib@63e26b0:CHANGELOG.md:977"
+  - "lib@63e26b0:CHANGELOG.md:1295"
+  - "docs@a6d865f:src/pages/components/inputs/MTimePickerModal.vue"
   - "https://m3.material.io/components/time-pickers/overview"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -76,7 +76,7 @@ A centered modal time picker built on `MDialog` (`bare`), offering an interactiv
 ## Accessibility
 
 - Exposes `role="dialog"`, `aria-modal="true"`, and `aria-label` from `title || locale.selectTime` via `MDialog` (source: pkg:src/components/MTimePickerModal.vue:297; pkg:src/__tests__/pickerModals.test.ts:27-35).
-- The footer toggle `MIconButton` uses localized labels (`timeToggleKeyboard`, `timeToggleDial`, `timeToggleScroll`) (source: pkg:src/components/MTimePickerModal.vue:241-245; pkg:src/composables/useLocale.ts:701-703; lib@5999b7c:CHANGELOG.md:676).
+- The footer toggle `MIconButton` uses localized labels (`timeToggleKeyboard`, `timeToggleDial`, `timeToggleScroll`) (source: pkg:src/components/MTimePickerModal.vue:241-245; pkg:src/composables/useLocale.ts:701-703; lib@63e26b0:CHANGELOG.md:681).
 - Gaps: the clock dial surface is mouse/touch only (pointer handlers on the dial; the number buttons are focusable and named by their number, but there is no arrow-key handling), the two keyboard `<input>` elements have no `aria-label` and no `<label>`, and the AM/PM buttons are plain `<button>`s without `aria-pressed` or `role="radio"` (source: pkg:src/components/MTimePickerModal.vue:366-426; pkg:src/components/MTimePickerModal.vue:437-480).
 - Neither `MDialog` nor the picker moves focus into the dialog on open or restores it on close (no focus code in `MDialog`); the keyboard-input mode does not autofocus its hour input (source: pkg:src/components/MDialog.vue:112-134; pkg:src/components/MTimePickerModal.vue:50-51).
 
@@ -207,4 +207,4 @@ const cutoff = ref<string | null>('15:30')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MTimePickerModal.vue; site: https://m3ui.dev/components/inputs/mtimepickermodal.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MTimePickerModal.vue; site: https://m3ui.dev/components/inputs/mtimepickermodal.

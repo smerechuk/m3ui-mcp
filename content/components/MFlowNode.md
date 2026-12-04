@@ -18,8 +18,8 @@ sources:
   - "pkg:src/components/MFlowHandle.vue:1-6"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:395"
-  - "docs@b784151:src/pages/components/flow/MFlowNode.vue"
+  - "lib@63e26b0:CHANGELOG.md:400"
+  - "docs@a6d865f:src/pages/components/flow/MFlowNode.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -34,7 +34,7 @@ verified:
 
 ### When to use
 
-- Custom nodes in `MFlow` that want the standard M3 card shell (`outlined`, `filled`, or `elevated`), colored icon badge, selection ring, drag lift elevation, and automatic handles while adding a status chip in `#trailing` or interactive controls in `#default` (source: pkg:src/components/MFlowNode.vue:16-86; docs@b784151:src/pages/components/flow/MFlowNode.vue).
+- Custom nodes in `MFlow` that want the standard M3 card shell (`outlined`, `filled`, or `elevated`), colored icon badge, selection ring, drag lift elevation, and automatic handles while adding a status chip in `#trailing` or interactive controls in `#default` (source: pkg:src/components/MFlowNode.vue:16-86; docs@a6d865f:src/pages/components/flow/MFlowNode.vue).
 
 ### When not to use
 
@@ -182,5 +182,5 @@ function toggleStation(id: string) {
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/flow/MFlowNode.vue; site: https://m3ui.dev/components/flow/mflownode.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlowNode.vue; site: https://m3ui.dev/components/flow/mflownode.
 - Example apps that use it: `automations` (https://m3ui.dev/examples).

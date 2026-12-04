@@ -78,7 +78,6 @@ const open = ref(false)
 </template>
 ```
 
-
 ### Nuxt usage
 
 ```vue
@@ -93,7 +92,6 @@ const open = ref(false)
   </MCollapse>
 </template>
 ```
-
 
 ### Unmount on close to reset state
 
@@ -120,4 +118,5 @@ const open = ref(false)
 
 ## Demo
 
-Component added in a recent release; demo page not yet available on m3ui.dev.
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/feedback/MCollapse.vue and https://m3ui.dev/components/feedback/mcollapse
+- Used by example apps: clock (https://m3ui.dev/examples).

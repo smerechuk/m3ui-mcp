@@ -8,12 +8,12 @@ patterns: [adaptive-shell, mini-player, bottom-sheet-queue, drag-reorder, contex
 relevance: low
 source:
   path: "src/examples/music"
-  github: "https://github.com/SrWither/m3ui-vue-docs/tree/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/examples/music"
+  github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/music"
   site: "https://m3ui.dev/examples/music"
 keywords: [music, player, queue, playlist, bottom sheet, drag and drop, seek bar, muzyka, odtwarzacz, kolejka, zmiana kolejności, arkusz dolny]
 sources:
-  - "docs@b784151:src/examples/music/README.md"
-  - "docs@b784151:src/examples/registry.ts:48-56"
+  - "docs@a6d865f:src/examples/music/README.md"
+  - "docs@a6d865f:src/examples/registry.ts:48-56"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -24,19 +24,19 @@ verified:
 
 ## Summary
 
-A music streaming app whose songs actually play, generated live with the Web Audio API: home shelves, search, albums, artists, a library and playlists, a queue you reorder by dragging, and a full-screen player with a visualizer. (source: docs@b784151:src/examples/music/README.md:6-32; docs@b784151:src/examples/music/README.md:33-48; docs@b784151:src/examples/registry.ts:48-56)
+A music streaming app whose songs actually play, generated live with the Web Audio API: home shelves, search, albums, artists, a library and playlists, a queue you reorder by dragging, and a full-screen player with a visualizer. (source: docs@a6d865f:src/examples/music/README.md:6-32; docs@a6d865f:src/examples/music/README.md:33-48; docs@a6d865f:src/examples/registry.ts:48-56)
 
 ## What it shows
 
-- Deterministic generated songs: genre, tempo, key and a seed define chords, bass, drums and melody, notes are queued slightly ahead on the audio clock and the position is read from that clock. (source: docs@b784151:src/examples/music/README.md:33-48)
-- Adaptive layout: from 840px a sidebar, the page, an optional queue column and a player bar; below that `MShortNavigationBar` tabs with a mini player above them and the queue in an `MBottomSheet`. (source: docs@b784151:src/examples/music/README.md:33-48)
-- Queue reordering with `MDragDropList`, including by keyboard; playing from a context (album, playlist, artist, search) with "add to queue" items first. (source: docs@b784151:src/examples/music/README.md:33-48)
-- Playlists with create, rename and delete with undo; keyboard: Space plays or pauses unless you are typing or on a control, Escape closes the full player. (source: docs@b784151:src/examples/music/README.md:33-48)
+- Deterministic generated songs: genre, tempo, key and a seed define chords, bass, drums and melody, notes are queued slightly ahead on the audio clock and the position is read from that clock. (source: docs@a6d865f:src/examples/music/README.md:33-48)
+- Adaptive layout: from 840px a sidebar, the page, an optional queue column and a player bar; below that `MShortNavigationBar` tabs with a mini player above them and the queue in an `MBottomSheet`. (source: docs@a6d865f:src/examples/music/README.md:33-48)
+- Queue reordering with `MDragDropList`, including by keyboard; playing from a context (album, playlist, artist, search) with "add to queue" items first. (source: docs@a6d865f:src/examples/music/README.md:33-48)
+- Playlists with create, rename and delete with undo; keyboard: Space plays or pauses unless you are typing or on a control, Escape closes the full player. (source: docs@a6d865f:src/examples/music/README.md:33-48)
 
 ## Patterns worth reusing
 
-- Show the same content as a column on wide windows and as a bottom sheet on phones. (source: docs@b784151:src/examples/music/README.md:33-48)
-- A global shortcut that ignores events coming from text fields and controls. (source: docs@b784151:src/examples/music/README.md:33-48)
+- Show the same content as a column on wide windows and as a bottom sheet on phones. (source: docs@a6d865f:src/examples/music/README.md:33-48)
+- A global shortcut that ignores events coming from text fields and controls. (source: docs@a6d865f:src/examples/music/README.md:33-48)
 
 ## Use cases
 
@@ -44,6 +44,6 @@ Low. `MDragDropList` is the relevant part, for example for ordering a pick route
 
 ## Links
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/tree/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/examples/music (docs@b784151, no license: read it there or with get_demo_source, do not copy it into this repository)
+- Source: https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/music (docs@a6d865f, no license: read it there or with get_demo_source, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/music
-- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/examples/music/README.md
+- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/music/README.md

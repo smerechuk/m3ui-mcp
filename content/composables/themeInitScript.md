@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/themeInitScript.test.ts"
   - "nuxt:dist/runtime/plugin.js"
   - "nuxt:README.md"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/NuxtPage.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/NuxtPage.vue"
   - "https://m3ui.dev/getting-started/nuxt.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
@@ -133,4 +133,4 @@ const { theme } = useM3Theme()
 ## Demo
 
 - Docs: https://m3ui.dev/getting-started/nuxt.md
-- Source: docs@b784151:src/pages/NuxtPage.vue
+- Source: docs@a6d865f:src/pages/NuxtPage.vue

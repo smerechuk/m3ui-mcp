@@ -65,10 +65,6 @@
       "modal sheet"
     ],
     [
-      "autocomplete",
-      "combobox"
-    ],
-    [
       "automatyczne powiększanie pola",
       "auto grow",
       "rosnące pole",
@@ -239,19 +235,11 @@
       "odczyt ekranu"
     ],
     [
-      "data table",
-      "tabela danych"
-    ],
-    [
       "diagram przepływu",
       "flow",
       "node editor",
       "graf",
       "schemat blokowy"
-    ],
-    [
-      "dialog",
-      "modal"
     ],
     [
       "dolny pasek aplikacji",
@@ -959,10 +947,7 @@
       "menu",
       "menu rozwijane",
       "popup menu",
-      "lista akcji"
-    ],
-    [
-      "menu",
+      "lista akcji",
       "dropdown menu"
     ],
     [
@@ -1082,10 +1067,6 @@
       "pędzel",
       "pióro",
       "gumka"
-    ],
-    [
-      "navigation drawer",
-      "navigation rail"
     ],
     [
       "nawigacja",
@@ -1878,10 +1859,6 @@
       "blok",
       "segment",
       "część strony"
-    ],
-    [
-      "select",
-      "autocomplete"
     ],
     [
       "separator",

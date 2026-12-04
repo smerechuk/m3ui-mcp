@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MSignaturePad.vue:1-218"
   - "pkg:src/__tests__/MSignaturePad.test.ts:14-62"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:247"
-  - "lib@5999b7c:CHANGELOG.md:1095"
-  - "docs@b784151:src/pages/components/inputs/MSignaturePad.vue"
+  - "lib@63e26b0:CHANGELOG.md:252"
+  - "lib@63e26b0:CHANGELOG.md:1100"
+  - "docs@a6d865f:src/pages/components/inputs/MSignaturePad.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -31,7 +31,7 @@ and `name` work (source: pkg:src/components/MSignaturePad.vue:2-12; pkg:src/comp
 ### When to use
 
 - Capturing a handwritten signature or acknowledgement, for example a receipt of goods or a delivery handover, saved as an image.
-- Feeding a signature image into `MCertificate`, which accepts images produced this way (source: lib@5999b7c:CHANGELOG.md:247).
+- Feeding a signature image into `MCertificate`, which accepts images produced this way (source: lib@63e26b0:CHANGELOG.md:252).
 
 ### When not to use
 
@@ -255,5 +255,5 @@ function confirm() {
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/msignaturepad
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MSignaturePad.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MSignaturePad.vue
 - No example app in the docs registry uses it.

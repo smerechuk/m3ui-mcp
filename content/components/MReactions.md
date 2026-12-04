@@ -15,15 +15,15 @@ sources:
   - "pkg:src/__tests__/backlogComponents.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:29"
-  - "docs@b784151:src/pages/components/data-display/MReactions.vue"
+  - "lib@63e26b0:CHANGELOG.md:34"
+  - "docs@a6d865f:src/pages/components/data-display/MReactions.vue"
   - "pkg:src/components/MEmojiSelector.vue:94-110"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MReactions` shows emoji reactions under a message, comment or post: a chip per emoji with its count, filled while you are one of the reactors, and a button opening quick reactions plus the full `MEmojiSelector`. Pressing a chip or picking an emoji toggles your reaction. Use `v-model` and it counts for you, or listen to `react` and update your own data. (source: pkg:src/components/MReactions.vue:2-10; lib@5999b7c:CHANGELOG.md:29)
+`MReactions` shows emoji reactions under a message, comment or post: a chip per emoji with its count, filled while you are one of the reactors, and a button opening quick reactions plus the full `MEmojiSelector`. Pressing a chip or picking an emoji toggles your reaction. Use `v-model` and it counts for you, or listen to `react` and update your own data. (source: pkg:src/components/MReactions.vue:2-10; lib@63e26b0:CHANGELOG.md:34)
 
 ## Usage
 
@@ -128,4 +128,4 @@ const archived: Reaction[] = [
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MReactions.vue and https://m3ui.dev/components/data-display/mreactions
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MReactions.vue and https://m3ui.dev/components/data-display/mreactions

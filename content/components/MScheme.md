@@ -18,8 +18,8 @@ sources:
   - "pkg:src/composables/useColorPalette.ts:7-75"
   - "pkg:src/__tests__/MScheme.test.ts:36-107"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:528"
-  - "docs@b784151:src/pages/components/utility/MScheme.vue"
+  - "lib@63e26b0:CHANGELOG.md:533"
+  - "docs@a6d865f:src/pages/components/utility/MScheme.vue"
   - "https://m3.material.io/styles/color/dynamic-color/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -34,7 +34,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - Material You content-based theming where a card, hero section, or detail page adapts to an album cover, product photo, or item color (`image` or `seed`) (source: pkg:src/components/MScheme.vue:29-31; https://m3.material.io/styles/color/dynamic-color/overview).
 - Theme picker previews rendering swatches or mini UI cards for every built-in or custom palette (`palette`) in standard contrast (source: pkg:src/components/MScheme.vue:31; pkg:src/components/MScheme.vue:53-56).
-- Preserving a section's scoped scheme across an `MContainerTransform` transition (its cloned ghost copies `--*` custom properties from the origin) (source: lib@5999b7c:CHANGELOG.md:503).
+- Preserving a section's scoped scheme across an `MContainerTransform` transition (its cloned ghost copies `--*` custom properties from the origin) (source: lib@63e26b0:CHANGELOG.md:508).
 
 ### When not to use
 
@@ -169,5 +169,5 @@ const extractedSeed = ref<string>()
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MScheme.vue; site: https://m3ui.dev/components/utility/mscheme.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MScheme.vue; site: https://m3ui.dev/components/utility/mscheme.
 - Used by example apps: `recipes` (https://m3ui.dev/examples).

@@ -18,8 +18,8 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:56-60"
-  - "lib@5999b7c:CHANGELOG.md:893"
-  - "docs@b784151:src/pages/components/advanced/MCalendar.vue"
+  - "lib@63e26b0:CHANGELOG.md:898"
+  - "docs@a6d865f:src/pages/components/advanced/MCalendar.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -58,7 +58,7 @@ verified:
 - Month navigation (previous month, next month, go to today) mutates internal view state initialized to `new Date()`; the active month is not controlled by a prop or emitted on change (inferred from source: pkg:src/components/MCalendar.vue:51; pkg:src/components/MCalendar.vue:108-110).
 - Events are indexed strictly by exact string match on `event.date` (`YYYY-MM-DD`); multi-day ranges and time portions are not parsed (source: pkg:src/components/MCalendar.vue:62-65; pkg:src/components/MCalendar.vue:84-88).
 - Clicking a day cell emits `dateClick` with its `YYYY-MM-DD` string; clicking an event pill calls `@click.stop` and emits `eventClick` with the `CalendarEvent` object without bubbling to `dateClick` (source: pkg:src/components/MCalendar.vue:161; pkg:src/components/MCalendar.vue:185).
-- `locale` overrides `useLocale().lang` for `Intl.DateTimeFormat`; `todayLabel`, `prevMonthLabel`, and `nextMonthLabel` override `today`, `previousMonth`, and `nextMonth` locale strings, while the overflow indicator uses `more` from `useLocale()` (source: pkg:src/components/MCalendar.vue:39-44; pkg:src/components/MCalendar.vue:126-135; pkg:src/components/MCalendar.vue:194; lib@5999b7c:CHANGELOG.md:893).
+- `locale` overrides `useLocale().lang` for `Intl.DateTimeFormat`; `todayLabel`, `prevMonthLabel`, and `nextMonthLabel` override `today`, `previousMonth`, and `nextMonth` locale strings, while the overflow indicator uses `more` from `useLocale()` (source: pkg:src/components/MCalendar.vue:39-44; pkg:src/components/MCalendar.vue:126-135; pkg:src/components/MCalendar.vue:194; lib@63e26b0:CHANGELOG.md:898).
 
 ## Styling
 
@@ -186,5 +186,5 @@ function addNote(date: string) {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MCalendar.vue and https://m3ui.dev/components/advanced/mcalendar
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MCalendar.vue and https://m3ui.dev/components/advanced/mcalendar
 - Used by example app: `desktop` (https://m3ui.dev/examples).

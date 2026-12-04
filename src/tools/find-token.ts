@@ -1,12 +1,16 @@
 import MiniSearch from 'minisearch'
 import { z } from 'zod'
 import type { Store } from '../data.ts'
-import { code, commonShape, formatOf, jsonResult, limitMarkdown, limitOf, text } from '../format.ts'
+import { code, commonShape, formatOf, jsonList, limitMarkdown, limitOf, text } from '../format.ts'
 import { processTerm, tokenize } from '../search.ts'
 import { normalize } from '../text.ts'
 import { defineTool } from '../tool.ts'
 import type { TokenRecord } from '../types.ts'
 
+const OWN_WORDS_WEIGHT = 10
+/** Older roles kept for compatibility (their usage note ends with "prefer <successor>") rank below the successor. */
+const LEGACY_FACTOR = 0.4
+const LEGACY_USE = /;\s*prefer\b/i
 const SEARCHABLE_GROUPS = ['color', 'typescale', 'radius', 'elevation', 'easing', 'duration', 'spacing'] as const
 
 /**
@@ -122,13 +126,20 @@ export default defineTool({
     const { mini, byId } = engineFor(ctx.store)
     const norm = normalize(args.intent)
     const expanded = [args.intent, ...VOCABULARY.filter(([re]) => re.test(norm)).map(([, words]) => words), ...ctx.engine.expansions(args.intent)].join(' ')
+    const searchOpts = {
+      boost: { name: 2, text: 2.5, group: 0.5 },
+      prefix: (t: string) => t.length >= 4,
+      fuzzy: (t: string) => (t.length >= 6 ? 0.2 : false),
+      filter: (r: { id: unknown }) => !args.group || byId.get(String(r.id))?.group === args.group,
+    }
+    // The vocabulary words ("background" → "surface background") help recall but count as much as the user's own words,
+    // so tokens named surface-* outranked the one whose usage note says exactly "Page background". The user's words alone
+    // add a weighted bonus (weights 10-14 scored best on 28 labeled PL/EN intents; 10 is the smallest of them).
+    const own = new Map(mini.search(args.intent, searchOpts).map((r) => [String(r.id), r.score]))
     const results = mini
-      .search(expanded, {
-        boost: { name: 2, text: 2.5, group: 0.5 },
-        prefix: (t) => t.length >= 4,
-        fuzzy: (t) => (t.length >= 6 ? 0.2 : false),
-        filter: (r) => !args.group || byId.get(String(r.id))?.group === args.group,
-      })
+      .search(expanded, searchOpts)
+      .map((r) => ({ ...r, score: (r.score + OWN_WORDS_WEIGHT * (own.get(String(r.id)) ?? 0)) * (LEGACY_USE.test(byId.get(String(r.id))?.token.use ?? '') ? LEGACY_FACTOR : 1) }))
+      .sort((a, b) => b.score - a.score)
       .slice(0, args.limit ?? 5)
     const rows = results.map((r) => {
       const c = byId.get(String(r.id)) as Candidate
@@ -143,7 +154,15 @@ export default defineTool({
         why: rationale(ctx.store, c),
       }
     })
-    if (format === 'json') return jsonResult('token-suggestions', { intent: args.intent, results: rows })
+    // The radius scale in the theme stops at xxl: fully rounded corners (pill buttons, selected chips, circles) use
+    // Tailwind's own rounded-full, which is not a theme token, so it never appears as a result on its own.
+    const fullNote = rows.some((r) => r.group === 'radius')
+      ? 'Fully rounded corners (pill buttons, chips, circles): Tailwind `rounded-full`, not a theme token; do not use 50% or a large scale step. → get_guideline({"topic":"shape"})'
+      : null
+    if (format === 'json') {
+      // Fewer suggestions fit a small limit; the best ones come first, so no continuation is needed
+      return jsonList('token-suggestions', { intent: args.intent, ...(fullNote ? { note: fullNote } : {}) }, 'results', rows, limitOf(args), () => null)
+    }
     if (!rows.length) return text(`No token found for "${args.intent}". Browse get_tokens({"group":"color"}) or get_guideline({"topic":"color"}).`)
     const lines = [`# Tokens for: "${args.intent}"`, '']
     rows.forEach((r, i) => {
@@ -152,6 +171,7 @@ export default defineTool({
       if (use) lines.push(`   Use: ${use}`)
       for (const w of r.why) lines.push(`   Why: ${w.text}${w.url ? ` (${w.url})` : ''}${w.guideline ? ` → get_guideline({"topic":"${w.guideline}"})` : ''}`)
     })
+    if (fullNote) lines.push('', fullNote)
     if (rows.every((r) => !r.use && r.why.length === 0)) {
       lines.push('', '_Matched by token name only (no curated usage note): check the color/typography guideline before using it._')
     }

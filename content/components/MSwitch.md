@@ -15,11 +15,11 @@ keywords: [switch, toggle, on off, setting, preference, enable, disable, przeł�
 sources:
   - "pkg:src/components/MSwitch.vue:1-314"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:210"
-  - "lib@5999b7c:CHANGELOG.md:937"
-  - "lib@5999b7c:CHANGELOG.md:963-964"
-  - "lib@5999b7c:CHANGELOG.md:989-992"
-  - "docs@b784151:src/pages/components/inputs/MSwitch.vue"
+  - "lib@63e26b0:CHANGELOG.md:215"
+  - "lib@63e26b0:CHANGELOG.md:942"
+  - "lib@63e26b0:CHANGELOG.md:968-969"
+  - "lib@63e26b0:CHANGELOG.md:994-997"
+  - "docs@a6d865f:src/pages/components/inputs/MSwitch.vue"
   - "https://m3.material.io/components/switch"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -35,7 +35,7 @@ an optional check icon in the thumb.
 
 - A setting or preference that takes effect immediately and is either on or off ("Dźwięk po skanie").
 - A trailing control in a list row of settings (`MListItem`); since 1.4.2 pressing it no longer presses the whole row
-  (source: lib@5999b7c:CHANGELOG.md:210).
+  (source: lib@63e26b0:CHANGELOG.md:215).
 
 ### When not to use
 
@@ -49,16 +49,16 @@ an optional check icon in the thumb.
 - Track 52x32px with a 2px border, a 24px thumb that shrinks to 16px when off and grows to 28px while pressed or dragged, and a 40px state-layer circle that trails the thumb (source: pkg:src/components/MSwitch.vue:118-125; pkg:src/components/MSwitch.vue:199-223; pkg:src/components/MSwitch.vue:244-306).
 - `icon` (default `true`): shows a check in the thumb while on. `icon=false` gives M3's plain switch (source: pkg:src/components/MSwitch.vue:26-31; pkg:src/components/MSwitch.vue:303). There is no "off" icon.
 - `color` (`primary` default, `secondary`, `tertiary`, `error`) colors the track and thumb when on; the off state ignores it: `outline` border and `surface-container-highest` track always, and an `outline` thumb at rest that turns `on-surface-variant` on hover, press and keyboard focus (source: pkg:src/components/MSwitch.vue:74-93; pkg:src/components/MSwitch.vue:247).
-- The check icon uses the `on-*-container` role, a different role from the thumb fill, so it stays legible while the thumb recolors on hover (source: pkg:src/components/MSwitch.vue:95-104; lib@5999b7c:CHANGELOG.md:937).
+- The check icon uses the `on-*-container` role, a different role from the thumb fill, so it stays legible while the thumb recolors on hover (source: pkg:src/components/MSwitch.vue:95-104; lib@63e26b0:CHANGELOG.md:942).
 - Validation props (`required`, `rules`, `validateOn`, `validateDebounce`, `error`, `errorLabel`, `name`) work as on the other form fields; the error message shows beside the label (source: pkg:src/components/MSwitch.vue:32-45; pkg:src/components/MSwitch.vue:56-69; pkg:src/components/MSwitch.vue:308-312).
 
 ## Behavior
 
 - **v-model**: the native `change` emits `update:modelValue` with `!modelValue`; the component keeps no state itself (source: pkg:src/components/MSwitch.vue:253-264).
-- **Drag the thumb** (since 1.10.0, Compose's `Switch` since its November release): press the track and move more than 8px to start dragging; the thumb follows the pointer between the two ends (18px of travel, mirrored on a `dir="rtl"` page) at its 28px pressed size. On release it settles to the closer end, or, when flung faster than 125 px/s, to the end it was flung toward, and emits `update:modelValue` only if that differs from the current value. The click that follows a drag is swallowed, so it does not toggle again. A plain click or tap still toggles through the label (source: pkg:src/components/MSwitch.vue:133-188; pkg:src/components/MSwitch.vue:190-211; lib@5999b7c:CHANGELOG.md:19).
+- **Drag the thumb** (since 1.10.0, Compose's `Switch` since its November release): press the track and move more than 8px to start dragging; the thumb follows the pointer between the two ends (18px of travel, mirrored on a `dir="rtl"` page) at its 28px pressed size. On release it settles to the closer end, or, when flung faster than 125 px/s, to the end it was flung toward, and emits `update:modelValue` only if that differs from the current value. The click that follows a drag is swallowed, so it does not toggle again. A plain click or tap still toggles through the label (source: pkg:src/components/MSwitch.vue:133-188; pkg:src/components/MSwitch.vue:190-211; lib@63e26b0:CHANGELOG.md:24).
 - **Keyboard**: Tab focuses the native checkbox input, Space toggles it (native behavior). A 2px secondary ring around the 40px circle shows for keyboard focus (source: pkg:src/components/MSwitch.vue:253-266; pkg:src/components/MSwitch.vue:283-287).
-- **Press feedback**: the label tracks `pointerdown`/`pointerup`/`pointerleave`/`pointercancel` in JS, because the thumb's transform is computed in script; a disabled switch never enters the pressed state. A press ripple (centered in the 40px circle) was added in 1.10.0 (source: pkg:src/components/MSwitch.vue:125-131; pkg:src/components/MSwitch.vue:234-243; pkg:src/components/MSwitch.vue:275-282; lib@5999b7c:CHANGELOG.md:41).
-- **State layer**: 8% on hover, 10% while pressed and on keyboard focus (12% pressed before 1.10.0) (source: pkg:src/components/MSwitch.vue:269-274; lib@5999b7c:CHANGELOG.md:40).
+- **Press feedback**: the label tracks `pointerdown`/`pointerup`/`pointerleave`/`pointercancel` in JS, because the thumb's transform is computed in script; a disabled switch never enters the pressed state. A press ripple (centered in the 40px circle) was added in 1.10.0 (source: pkg:src/components/MSwitch.vue:125-131; pkg:src/components/MSwitch.vue:234-243; pkg:src/components/MSwitch.vue:275-282; lib@63e26b0:CHANGELOG.md:46).
+- **State layer**: 8% on hover, 10% while pressed and on keyboard focus (12% pressed before 1.10.0) (source: pkg:src/components/MSwitch.vue:269-274; lib@63e26b0:CHANGELOG.md:45).
 - **Motion**: turning on uses a springy `cubic-bezier(0.34, 1.56, 0.64, 1)` for 320 ms (about 2px overshoot), turning off the M3 standard decelerate curve for 240 ms; while dragging the thumb has no transition. The component does not read `prefers-reduced-motion` (source: pkg:src/components/MSwitch.vue:190-223).
 - **Disabled**: the input is disabled and the whole row is drawn at 38% opacity; no state layer or ring is rendered (source: pkg:src/components/MSwitch.vue:143-146; pkg:src/components/MSwitch.vue:237; pkg:src/components/MSwitch.vue:270-287).
 - **Label**: the `label` prop only; there is no slot (source: pkg:src/components/MSwitch.vue:308-312).
@@ -67,7 +67,7 @@ an optional check icon in the thumb.
 ## Styling
 
 - Colors are Tailwind utilities over M3 roles, selected by `color`; retheme globally through the palette rather than with classes on the instance (source: pkg:src/components/MSwitch.vue:74-116).
-- Layout is fixed to M3 dimensions; the vertical margin of -8px (`-my-2` on a 48px box) provides the 48px hit height without enlarging the row (source: pkg:src/components/MSwitch.vue:244; lib@5999b7c:CHANGELOG.md:992).
+- Layout is fixed to M3 dimensions; the vertical margin of -8px (`-my-2` on a 48px box) provides the 48px hit height without enlarging the row (source: pkg:src/components/MSwitch.vue:244; lib@63e26b0:CHANGELOG.md:997).
 - Do not set `width`/`height` on the track from outside: the thumb offset is a fixed 18px translate (source: pkg:src/components/MSwitch.vue:136; pkg:src/components/MSwitch.vue:209).
 - **Root and attributes**: the root is `<label class="group inline-flex gap-3 select-none">` (`items-start` while an error shows, otherwise `items-center`), so `class`, `style` and other attributes fall through to the label, not to the `<input>`. The label text and the error are in one `flex-col` span to the right of the track; the label has no `truncate` or width limit and wraps with the parent (source: pkg:src/components/MSwitch.vue:234-243; pkg:src/components/MSwitch.vue:308-312).
 - **Native forms**: the `<input type="checkbox">` gets `name` and `required` as real attributes, but has no `value`, so a native `<form>` submit sends `on` when it is checked. `required` here is the native attribute (it blocks a native submit when off) plus the asterisk; inside an `MForm` or with `rules` it also validates the value (source: pkg:src/components/MSwitch.vue:253-261).
@@ -187,5 +187,5 @@ const enabled = defineModel<boolean>({ default: false })
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mswitch
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MSwitch.vue
-- Used by example apps: roadmap, circuits, flick, desktop, shifts, store (settings, filters, task editor).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MSwitch.vue
+- Used by example apps: roadmap, circuits, clock, flick, desktop, shifts, store (settings, filters, task editor).

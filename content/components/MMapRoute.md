@@ -96,7 +96,6 @@ const stops = [
 </template>
 ```
 
-
 ### Nuxt usage
 
 ```vue
@@ -116,7 +115,6 @@ const stops = ref<{ lngLat: [number, number] }[]>([
   </MMap>
 </template>
 ```
-
 
 ### Cycling route with custom color
 
@@ -150,4 +148,4 @@ const stops = ref<{ lngLat: [number, number] }[]>([
 
 ## Demo
 
-Component added in a recent release; demo page not yet available on m3ui.dev.
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapRoute.vue and https://m3ui.dev/components/map/mmaproute

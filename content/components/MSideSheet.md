@@ -17,15 +17,15 @@ sources:
   - "pkg:src/composables/_useSheetMotion.ts"
   - "pkg:src/composables/_useEscapeStack.ts"
   - "nuxt:dist/module.d.mts"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/overlays/MSideSheet.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/overlays/MSideSheet.vue"
   - "https://m3.material.io/components/side-sheets/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-A modal panel that slides in from the end edge over a scrim (the right edge, or the left one on a `dir="rtl"` page), with an optional header, a scrolling body and an optional actions strip. It closes on the scrim, the close button, Escape or a drag from its inner edge (the left one, or the right one on a `dir="rtl"` page) (source: pkg:src/components/MSideSheet.vue:2-12; lib@5999b7c:CHANGELOG.md:54).
+A modal panel that slides in from the end edge over a scrim (the right edge, or the left one on a `dir="rtl"` page), with an optional header, a scrolling body and an optional actions strip. It closes on the scrim, the close button, Escape or a drag from its inner edge (the left one, or the right one on a `dir="rtl"` page) (source: pkg:src/components/MSideSheet.vue:2-12; lib@63e26b0:CHANGELOG.md:59).
 
 ## Usage
 
@@ -53,8 +53,8 @@ A modal panel that slides in from the end edge over a scrim (the right edge, or 
 ## Behavior
 
 - State: `v-model` is open or closed. The sheet never opens itself; every closing path emits `update:modelValue(false)` (source: pkg:src/components/MSideSheet.vue:28-29; pkg:src/components/MSideSheet.vue:42).
-- Escape closes it through the library's Escape stack, so a dialog or menu opened over it takes it first (source: pkg:src/components/MSideSheet.vue:30-31; lib@5999b7c:CHANGELOG.md:456).
-- Motion: it slides in as a spring from off-screen, the scrim fades separately, and a drag from the inner edge follows the pointer (the direction is mirrored on an RTL page, where `_useSheetMotion` flips its offset sign). A drag past 100px or faster than 1000 px/s dismisses, otherwise it springs back; with a user preference for reduced motion the animations are skipped (source: pkg:src/composables/_useSheetMotion.ts:1-37; pkg:src/composables/_useSheetMotion.ts:38-39; pkg:src/composables/_useSheetMotion.ts:118-124; lib@5999b7c:CHANGELOG.md:571).
+- Escape closes it through the library's Escape stack, so a dialog or menu opened over it takes it first (source: pkg:src/components/MSideSheet.vue:30-31; lib@63e26b0:CHANGELOG.md:461).
+- Motion: it slides in as a spring from off-screen, the scrim fades separately, and a drag from the inner edge follows the pointer (the direction is mirrored on an RTL page, where `_useSheetMotion` flips its offset sign). A drag past 100px or faster than 1000 px/s dismisses, otherwise it springs back; with a user preference for reduced motion the animations are skipped (source: pkg:src/composables/_useSheetMotion.ts:1-37; pkg:src/composables/_useSheetMotion.ts:38-39; pkg:src/composables/_useSheetMotion.ts:118-124; lib@63e26b0:CHANGELOG.md:576).
 - Clicks on the scrim close it; the panel itself does not stop clicks, but it is a sibling of the scrim, so clicks inside never reach it (source: pkg:src/components/MSideSheet.vue:42-45).
 - Page scrolling behind the sheet is not locked (searched for scroll lock in the file) (inferred from source: pkg:src/components/MSideSheet.vue:35-86).
 
@@ -214,5 +214,5 @@ const open = ref(false)
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/overlays/MSideSheet.vue; site: https://m3ui.dev/components/overlays/msidesheet.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/overlays/MSideSheet.vue; site: https://m3ui.dev/components/overlays/msidesheet.
 - Example apps that use it: `automations`, `circuits`, `files`, `maxflow`, `org`, `roadmap`, `sketchbook`, `store` (https://m3ui.dev/examples).

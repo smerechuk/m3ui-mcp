@@ -12,9 +12,9 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:308-329"
   - "pkg:src/components/MDrawCanvas.vue:428-436"
   - "pkg:src/__tests__/drawGeometry.test.ts:34-38"
-  - "lib@5999b7c:CHANGELOG.md:410"
-  - "lib@5999b7c:CHANGELOG.md:412"
-  - "docs@b784151:src/pages/components/draw/MDrawCanvas.vue"
+  - "lib@63e26b0:CHANGELOG.md:415"
+  - "lib@63e26b0:CHANGELOG.md:417"
+  - "docs@a6d865f:src/pages/components/draw/MDrawCanvas.vue"
   - "nuxt:dist/module.mjs:63-70"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
@@ -159,4 +159,4 @@ const inside = computed(() => inLasso(box, [[0, 0], [50, 0], [50, 50], [0, 50]])
 
 ## Demo
 
-- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The lasso tool is part of the 1.3.0 canvas (source: lib@5999b7c:CHANGELOG.md:410).
+- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The lasso tool is part of the 1.3.0 canvas (source: lib@63e26b0:CHANGELOG.md:415).

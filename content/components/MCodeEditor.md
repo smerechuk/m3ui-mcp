@@ -29,13 +29,13 @@ sources:
   - "pkg:src/code-editor.ts:1-3"
   - "pkg:package.json:143-187"
   - "pkg:src/__tests__/ssr.test.ts:87"
-  - "lib@5999b7c:CHANGELOG.md:744"
-  - "lib@5999b7c:CHANGELOG.md:857-862"
-  - "lib@5999b7c:CHANGELOG.md:896"
-  - "lib@5999b7c:CHANGELOG.md:952-983"
+  - "lib@63e26b0:CHANGELOG.md:749"
+  - "lib@63e26b0:CHANGELOG.md:862-867"
+  - "lib@63e26b0:CHANGELOG.md:901"
+  - "lib@63e26b0:CHANGELOG.md:957-988"
   - "nuxt:dist/module.mjs:7-17"
   - "nuxt:dist/module.mjs:56-61"
-  - "docs@b784151:src/pages/components/editors/MCodeEditor.vue"
+  - "docs@a6d865f:src/pages/components/editors/MCodeEditor.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -80,7 +80,7 @@ verified:
 ## Styling
 
 - Light-mode syntax highlighting maps Lezer tags to M3 CSS variables (`--color-primary` for keywords/types/tags, `--color-tertiary` for strings/regexps/attributes, `--color-error` for numbers/booleans/null, `--color-secondary` for functions, `--color-outline` for comments) (source: pkg:src/components/MCodeEditor.vue:145-189).
-- `.cm-scroller` sets `font-family: var(--font-mono, 'Roboto Mono', monospace)` and `line-height: 1.6`, overriding CodeMirror's default 1.4 line height (source: pkg:src/components/MCodeEditor.vue:341-359; lib@5999b7c:CHANGELOG.md:744).
+- `.cm-scroller` sets `font-family: var(--font-mono, 'Roboto Mono', monospace)` and `line-height: 1.6`, overriding CodeMirror's default 1.4 line height (source: pkg:src/components/MCodeEditor.vue:341-359; lib@63e26b0:CHANGELOG.md:749).
 - `.cm-gutters` forces `height: auto !important` and `align-self: stretch !important` inside the flex-column container so the line-number gutter stretches to the full editor height even when `minHeight` exceeds the content height (source: pkg:src/components/MCodeEditor.vue:346-353; pkg:src/components/MCodeEditor.vue:369-381).
 - Active line uses a 5% translucent `--color-on-surface` tint so selection highlights underneath (rendered on CodeMirror's lower z-index layer) remain visible (source: pkg:src/components/MCodeEditor.vue:388-395).
 - **Root and attrs**: `defineOptions({ inheritAttrs: false })` and the fallthrough attributes (`$attrs`) bound on the root `<div dir="ltr" class="flex flex-col overflow-hidden rounded-lg border">` (border `border-error` when invalid), so `class`/`style` land on the card, not on CodeMirror. The component is a fragment: the validation message `<p role="alert" class="mt-1 px-4 ...">` is a sibling after the root, outside the border (source: pkg:src/components/MCodeEditor.vue:65; pkg:src/components/MCodeEditor.vue:275-283; pkg:src/components/MCodeEditor.vue:309).
@@ -200,5 +200,5 @@ const config = ref('export default defineNuxtConfig({\n  modules: ["@m3ui-vue/nu
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/editors/MCodeEditor.vue and https://m3ui.dev/components/editors/mcodeeditor
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/editors/MCodeEditor.vue and https://m3ui.dev/components/editors/mcodeeditor
 - Used by example apps: `forge` (https://m3ui.dev/examples/forge).

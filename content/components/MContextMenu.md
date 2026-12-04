@@ -17,8 +17,8 @@ sources:
   - "pkg:src/components/MMenu.vue"
   - "pkg:src/components/MMenuItem.vue"
   - "pkg:src/__tests__/MMenu.test.ts"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/navigation/MContextMenu.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/navigation/MContextMenu.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -41,16 +41,16 @@ A menu that opens at the pointer on right-click inside the element you put in it
 ## Anatomy and variants
 
 - Same props as `MMenu` minus `align` and `maxHeight`: `submenuMode` (`flyout` or `push`), `variant` (`standard` or `expressive`) and `color` (`standard` or `vibrant`, since 1.10.0) (source: pkg:src/components/MContextMenu.vue:19-48).
-- `color="vibrant"` is the tertiary-based menu (`VibrantMenuTokens`): tertiary-container panel, selected or checked items on solid tertiary; it works with both variants, grouped panels and submenus (source: pkg:src/components/MContextMenu.vue:41-45; pkg:src/components/MContextMenu.vue:255-256; lib@5999b7c:CHANGELOG.md:17).
+- `color="vibrant"` is the tertiary-based menu (`VibrantMenuTokens`): tertiary-container panel, selected or checked items on solid tertiary; it works with both variants, grouped panels and submenus (source: pkg:src/components/MContextMenu.vue:41-45; pkg:src/components/MContextMenu.vue:255-256; lib@63e26b0:CHANGELOG.md:22).
 - The trigger wrapper is a plain `<div>` (attributes such as `class` are bound to it) around the `trigger` slot; there is no `open` slot binding and the default slot gets no `close` function (source: pkg:src/components/MContextMenu.vue:306-310; pkg:src/components/MContextMenu.vue:364).
 - The panel has the same surface, 192px minimum width, `z-[500]`, corners and expressive grouping as `MMenu` (source: pkg:src/components/MContextMenu.vue:314-319; pkg:src/components/MContextMenu.vue:355-363).
 
 ## Behavior
 
 - A `contextmenu` event on the wrapper (or any descendant) is cancelled and the menu opens at the event's pointer coordinates; the browser's own menu does not show there (source: pkg:src/components/MContextMenu.vue:242-245; pkg:src/components/MContextMenu.vue:307).
-- Placement: right of and below the point, else flipped left or up, else clamped inside the window. Measured at the window's left edge so a point near the right edge does not squeeze the panel. The open animation grows from the point (source: pkg:src/components/MContextMenu.vue:197-223; lib@5999b7c:CHANGELOG.md:583).
+- Placement: right of and below the point, else flipped left or up, else clamped inside the window. Measured at the window's left edge so a point near the right edge does not squeeze the panel. The open animation grows from the point (source: pkg:src/components/MContextMenu.vue:197-223; lib@63e26b0:CHANGELOG.md:588).
 - Focus moves to the first enabled item on open; ArrowDown and ArrowUp move among `button:not(:disabled)` and `a[href]` elements with wrap-around (source: pkg:src/components/MContextMenu.vue:222; pkg:src/components/MContextMenu.vue:225-240; pkg:src/components/MContextMenu.vue:274-278).
-- Closes on an item click (through the injected close, unless the item has `keepOpen`), a mousedown outside every panel of the menu tree, a scroll outside the panels, Escape, and unmount. Escape uses the library's stack: inside a dialog it closes the menu alone, and a pushed submenu steps back first (source: pkg:src/components/MContextMenu.vue:247-285; pkg:src/__tests__/MMenu.test.ts:120-188; lib@5999b7c:CHANGELOG.md:493; lib@5999b7c:CHANGELOG.md:1181).
+- Closes on an item click (through the injected close, unless the item has `keepOpen`), a mousedown outside every panel of the menu tree, a scroll outside the panels, Escape, and unmount. Escape uses the library's stack: inside a dialog it closes the menu alone, and a pushed submenu steps back first (source: pkg:src/components/MContextMenu.vue:247-285; pkg:src/__tests__/MMenu.test.ts:120-188; lib@63e26b0:CHANGELOG.md:498; lib@63e26b0:CHANGELOG.md:1186).
 - A right-click on another trigger first closes a sibling menu of the same parent (source: pkg:src/components/MContextMenu.vue:197-204).
 - A right-click on the open panel itself is swallowed, so there is no browser menu on the menu (source: pkg:src/components/MContextMenu.vue:322).
 - Exposed methods: `show(event)`, `showAt(x, y)` (viewport coordinates) and `hide()`. `showAt` lets you open it from a button, a key or a long-press handler (source: pkg:src/components/MContextMenu.vue:197; pkg:src/components/MContextMenu.vue:242-258).
@@ -192,10 +192,10 @@ Wrap a table `<tr>` only if your table markup allows a `<div>` there; otherwise 
 - Do not rely on it for the worker UI: no touch gesture is implemented, only the `contextmenu` event.
 - An action reachable only here is invisible to most users. Duplicate it in a visible control.
 - The default slot has no `close`; items close the menu themselves through the injected function. To close from custom content call `hide()` on a template ref (source: pkg:src/components/MContextMenu.vue:252-258; pkg:src/components/MContextMenu.vue:364).
-- Scrolling anywhere outside the panel closes the menu (source: pkg:src/components/MContextMenu.vue:281-285; lib@5999b7c:CHANGELOG.md:1181).
-- If the item that was clicked navigates away, the unmount mid-close is handled and the panel is removed (source: pkg:src/__tests__/MMenu.test.ts:120-155; lib@5999b7c:CHANGELOG.md:847).
+- Scrolling anywhere outside the panel closes the menu (source: pkg:src/components/MContextMenu.vue:281-285; lib@63e26b0:CHANGELOG.md:1186).
+- If the item that was clicked navigates away, the unmount mid-close is handled and the panel is removed (source: pkg:src/__tests__/MMenu.test.ts:120-155; lib@63e26b0:CHANGELOG.md:852).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/navigation/MContextMenu.vue; site: https://m3ui.dev/components/navigation/mcontextmenu.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MContextMenu.vue; site: https://m3ui.dev/components/navigation/mcontextmenu.
 - Example apps that use it: `files`, `music`, `photo` (https://m3ui.dev/examples).

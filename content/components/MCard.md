@@ -16,10 +16,10 @@ sources:
   - "pkg:src/components/MCard.vue"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:959"
-  - "lib@5999b7c:CHANGELOG.md:994"
-  - "docs@b784151:src/pages/components/data-display/MCard.vue"
-  - "docs@b784151:src/examples/registry.ts"
+  - "lib@63e26b0:CHANGELOG.md:964"
+  - "lib@63e26b0:CHANGELOG.md:999"
+  - "docs@a6d865f:src/pages/components/data-display/MCard.vue"
+  - "docs@a6d865f:src/examples/registry.ts"
   - "https://m3.material.io/components/cards"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -62,8 +62,8 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - **`clickable`.** Adds `role="button"`, `tabindex="0"`, a pointer cursor, hover/press elevation, an 8% hover and 10% pressed state layer (12% before 1.10.0), a press ripple (since 1.10.0), and a focus indicator (a `secondary` ring for elevated and filled; a darker border for outlined) (source: pkg:src/components/MCard.vue:101-114; pkg:src/components/MCard.vue:138-144).
 - **Activation.** MCard declares no emits: the click listener is a plain attribute (`@click`) on the root div. Enter and Space (`keydown`) call `preventDefault()` and then `.click()` on the root, so the same `@click` handler runs for mouse and keyboard (source: pkg:src/components/MCard.vue:118-129).
-- **`disabled`.** The card gets its own disabled colours per variant (not just dimmed content), `cursor-not-allowed` and `pointer-events-none` (also without `clickable`); with `clickable` it keeps `role="button"` plus `aria-disabled="true"` but has no `tabindex` and ignores keys (source: pkg:src/components/MCard.vue:77-90; pkg:src/components/MCard.vue:116; pkg:src/components/MCard.vue:139-144; lib@5999b7c:CHANGELOG.md:959).
-- **State layer** is a `before:` pseudo-element, so the card keeps its own tone underneath (source: pkg:src/components/MCard.vue:107-114; lib@5999b7c:CHANGELOG.md:994).
+- **`disabled`.** The card gets its own disabled colours per variant (not just dimmed content), `cursor-not-allowed` and `pointer-events-none` (also without `clickable`); with `clickable` it keeps `role="button"` plus `aria-disabled="true"` but has no `tabindex` and ignores keys (source: pkg:src/components/MCard.vue:77-90; pkg:src/components/MCard.vue:116; pkg:src/components/MCard.vue:139-144; lib@63e26b0:CHANGELOG.md:964).
+- **State layer** is a `before:` pseudo-element, so the card keeps its own tone underneath (source: pkg:src/components/MCard.vue:107-114; lib@63e26b0:CHANGELOG.md:999).
 - **Field background.** The card sets the CSS variable `--field-bg` to its own surface colour, so outlined text-field labels inside the card match the card without the `fieldBg` prop (source: pkg:src/components/MCard.vue:49-55; pkg:src/components/MCard.vue:141).
 - **Image.** `image` renders an `img` with `object-cover` filling a box of `imageHeight` (a Tailwind class, default `h-48`); `imageAlt` defaults to an empty string (decorative). When `image` is empty and `#media` is present the slot is used instead (source: pkg:src/components/MCard.vue:148-156).
 - **Header.** The `#header` slot replaces `title` / `subtitle` completely (source: pkg:src/components/MCard.vue:158-164).
@@ -186,5 +186,5 @@ const emit = defineEmits<{ save: [] }>()
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MCard.vue; site: https://m3ui.dev/components/data-display/mcard.
-- No example application imports `MCard` directly (source: docs@b784151:src/examples/registry.ts).
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MCard.vue; site: https://m3ui.dev/components/data-display/mcard.
+- No example application imports `MCard` directly (source: docs@a6d865f:src/examples/registry.ts).

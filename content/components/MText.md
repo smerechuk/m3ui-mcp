@@ -14,8 +14,8 @@ sources:
   - "pkg:src/styles/theme.css:155-205"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:1431"
-  - "docs@b784151:src/pages/components/layout/MText.vue"
+  - "lib@63e26b0:CHANGELOG.md:1436"
+  - "docs@a6d865f:src/pages/components/layout/MText.vue"
   - "https://m3.material.io/styles/typography/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -164,4 +164,4 @@ const samples: {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MText.vue and https://m3ui.dev/components/layout/mtext
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MText.vue and https://m3ui.dev/components/layout/mtext

@@ -18,10 +18,10 @@ sources:
   - "pkg:src/composables/useLocale.ts:35"
   - "pkg:src/composables/useLocale.ts:656-676"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:258-265"
-  - "lib@5999b7c:CHANGELOG.md:541"
-  - "lib@5999b7c:CHANGELOG.md:947"
-  - "docs@b784151:src/pages/components/utility/MTour.vue"
+  - "lib@63e26b0:CHANGELOG.md:263-270"
+  - "lib@63e26b0:CHANGELOG.md:546"
+  - "lib@63e26b0:CHANGELOG.md:952"
+  - "docs@a6d865f:src/pages/components/utility/MTour.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -224,5 +224,5 @@ const steps = [
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MTour.vue; site: https://m3ui.dev/components/utility/mtour.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MTour.vue; site: https://m3ui.dev/components/utility/mtour.
 - Used by example apps: `circuits`, `travel` (https://m3ui.dev/examples).

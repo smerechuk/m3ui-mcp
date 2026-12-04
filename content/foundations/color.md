@@ -187,6 +187,122 @@ tokens:
     group: color
     use: "Dimming layer behind modal dialogs and sheets"
     usePl: "Warstwa przyciemnienia za modalnym dialogiem i arkuszem"
+  - token: secondary
+    group: color
+    use: "Less prominent accent than primary: filter chips, secondary actions"
+    usePl: "Słabszy akcent niż primary: chipy filtrów, akcje drugorzędne"
+  - token: on-secondary
+    group: color
+    use: "Text and icons on secondary"
+    usePl: "Tekst i ikony na secondary"
+  - token: tertiary
+    group: color
+    use: "Contrasting accent that balances primary and secondary or draws attention to one element"
+    usePl: "Kontrastowy akcent równoważący primary i secondary albo zwracający uwagę na jeden element"
+  - token: on-tertiary
+    group: color
+    use: "Text and icons on tertiary"
+    usePl: "Tekst i ikony na tertiary"
+  - token: on-tertiary-container
+    group: color
+    use: "Text and icons on tertiary-container"
+    usePl: "Tekst i ikony na tertiary-container"
+  - token: on-error
+    group: color
+    use: "Text and icons on error (a filled destructive button)"
+    usePl: "Tekst i ikony na error (wypełniony przycisk usuwania)"
+  - token: on-error-container
+    group: color
+    use: "Text and icons on error-container (an error banner or field message)"
+    usePl: "Tekst i ikony na error-container (baner lub komunikat błędu)"
+  - token: success
+    group: color
+    use: "Success status color (library extension, not an M3 role): a filled confirmation, a positive value"
+    usePl: "Kolor powodzenia (rozszerzenie biblioteki, nie rola M3): wypełnione potwierdzenie, wartość dodatnia"
+  - token: on-success
+    group: color
+    use: "Text and icons on success"
+    usePl: "Tekst i ikony na success"
+  - token: on-success-container
+    group: color
+    use: "Text and icons on success-container (a success banner or message)"
+    usePl: "Tekst i ikony na success-container (baner lub komunikat powodzenia)"
+  - token: primary-fixed
+    group: color
+    use: "Primary fill with the same tone in light and dark themes"
+    usePl: "Wypełnienie primary o tym samym tonie w jasnym i ciemnym motywie"
+  - token: primary-fixed-dim
+    group: color
+    use: "Stronger primary-fixed fill, same in both themes"
+    usePl: "Mocniejsze wypełnienie primary-fixed, takie samo w obu motywach"
+  - token: on-primary-fixed
+    group: color
+    use: "Text and icons on primary-fixed or primary-fixed-dim"
+    usePl: "Tekst i ikony na primary-fixed lub primary-fixed-dim"
+  - token: on-primary-fixed-variant
+    group: color
+    use: "Lower-emphasis text and icons on primary-fixed"
+    usePl: "Słabszy tekst i ikony na primary-fixed"
+  - token: secondary-fixed
+    group: color
+    use: "Secondary fill with the same tone in light and dark themes"
+    usePl: "Wypełnienie secondary o tym samym tonie w jasnym i ciemnym motywie"
+  - token: secondary-fixed-dim
+    group: color
+    use: "Stronger secondary-fixed fill, same in both themes"
+    usePl: "Mocniejsze wypełnienie secondary-fixed, takie samo w obu motywach"
+  - token: on-secondary-fixed
+    group: color
+    use: "Text and icons on secondary-fixed or secondary-fixed-dim"
+    usePl: "Tekst i ikony na secondary-fixed lub secondary-fixed-dim"
+  - token: on-secondary-fixed-variant
+    group: color
+    use: "Lower-emphasis text and icons on secondary-fixed"
+    usePl: "Słabszy tekst i ikony na secondary-fixed"
+  - token: tertiary-fixed
+    group: color
+    use: "Tertiary fill with the same tone in light and dark themes"
+    usePl: "Wypełnienie tertiary o tym samym tonie w jasnym i ciemnym motywie"
+  - token: tertiary-fixed-dim
+    group: color
+    use: "Stronger tertiary-fixed fill, same in both themes"
+    usePl: "Mocniejsze wypełnienie tertiary-fixed, takie samo w obu motywach"
+  - token: on-tertiary-fixed
+    group: color
+    use: "Text and icons on tertiary-fixed or tertiary-fixed-dim"
+    usePl: "Tekst i ikony na tertiary-fixed lub tertiary-fixed-dim"
+  - token: on-tertiary-fixed-variant
+    group: color
+    use: "Lower-emphasis text and icons on tertiary-fixed"
+    usePl: "Słabszy tekst i ikony na tertiary-fixed"
+  - token: background
+    group: color
+    use: "Older name for the page background kept for compatibility; prefer surface"
+    usePl: "Starsza nazwa tła strony, zachowana dla zgodności; używaj surface"
+  - token: on-background
+    group: color
+    use: "Text on background; prefer on-surface"
+    usePl: "Tekst na background; używaj on-surface"
+  - token: surface-variant
+    group: color
+    use: "Older contrasting surface role; prefer a surface-container tone"
+    usePl: "Starsza rola kontrastowej powierzchni; używaj tonu surface-container"
+  - token: surface-bright
+    group: color
+    use: "Brightest surface, stays bright in the dark theme: an area that must stand apart"
+    usePl: "Najjaśniejsza powierzchnia, jasna także w ciemnym motywie: obszar, który ma się wyróżniać"
+  - token: shadow
+    group: color
+    use: "Color of elevation shadows"
+    usePl: "Kolor cieni uniesienia"
+  - token: inverse-on-surface
+    group: color
+    use: "Text and icons on inverse-surface (snackbar, tooltip)"
+    usePl: "Tekst i ikony na inverse-surface (snackbar, podpowiedź)"
+  - token: inverse-primary
+    group: color
+    use: "Action color on inverse-surface (the snackbar's action button)"
+    usePl: "Kolor akcji na inverse-surface (przycisk akcji w snackbarze)"
 sources:
   - "https://m3.material.io/styles/color/roles"
   - "https://m3.material.io/styles/color/advanced/define-new-colors"

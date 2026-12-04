@@ -17,9 +17,9 @@ sources:
   - "pkg:src/components/MNavigationBar.vue"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:938"
-  - "docs@b784151:src/pages/components/data-display/MBadge.vue"
-  - "docs@b784151:src/examples/registry.ts"
+  - "lib@63e26b0:CHANGELOG.md:943"
+  - "docs@a6d865f:src/pages/components/data-display/MBadge.vue"
+  - "docs@a6d865f:src/examples/registry.ts"
   - "https://m3.material.io/components/badges"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -44,7 +44,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Anatomy and variants
 
 - A wrapper `span.relative.inline-flex` around the slot, plus an absolutely positioned round badge (source: pkg:src/components/MBadge.vue:78-91).
-- Size: with `dot`, or no label, 6 px (`h-1.5 w-1.5`); a label of one or two characters 16 px square; three or more characters (`99+`) a 16 px tall pill with `min-w-4 px-1`; text is `label-small` (source: pkg:src/components/MBadge.vue:85; lib@5999b7c:CHANGELOG.md:938).
+- Size: with `dot`, or no label, 6 px (`h-1.5 w-1.5`); a label of one or two characters 16 px square; three or more characters (`99+`) a 16 px tall pill with `min-w-4 px-1`; text is `label-small` (source: pkg:src/components/MBadge.vue:85; lib@63e26b0:CHANGELOG.md:943).
 - `color`: `error` (default), `primary`, `secondary`, `tertiary`, each with its `on-*` text colour. There is no `success` (source: pkg:src/components/MBadge.vue:21; pkg:src/components/MBadge.vue:44-49).
 - `position`: `top-end` (default), `top-start`, `bottom-end`, `bottom-start` follow the reading direction (they swap sides on a `dir="rtl"` page); `top-right`, `top-left`, `bottom-right`, `bottom-left` stay physical. `overlap`: `edge` (default: the badge centre sits on the corner), `inside` (25% in), `outside` (25% out) (source: pkg:src/components/MBadge.vue:9-12; pkg:src/components/MBadge.vue:51-74).
 
@@ -62,7 +62,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - The wrapper is `relative inline-flex` and the badge is `absolute` with no `pointer-events-none`: the wrapped element does not stretch to `w-full` of a parent, an ancestor with `overflow-hidden` clips the badge (it is centred on the corner by default, `overlap="edge"`), and the badge part outside the child still catches pointer events (source: pkg:src/components/MBadge.vue:51-74; pkg:src/components/MBadge.vue:78-90).
 - Size is `h-1.5 w-1.5` for a dot, `h-4 w-4` for one or two characters and `h-4 min-w-4 px-1` for longer labels; `max` counts characters of the number, so `99+` is a three-character pill (source: pkg:src/components/MBadge.vue:85).
 - `count` is not validated: a non-integer or `NaN` is rendered as text, and `NaN > 0` is false so it hides the badge (source: pkg:src/components/MBadge.vue:37-42).
-- The size, shape and text style follow the M3 badge tokens; do not override them (source: lib@5999b7c:CHANGELOG.md:938).
+- The size, shape and text style follow the M3 badge tokens; do not override them (source: lib@63e26b0:CHANGELOG.md:943).
 
 ## Accessibility
 
@@ -155,9 +155,9 @@ const label = computed(() => (props.problems ? `Problemy z zamówieniami: ${prop
 - The badge sits over the corner of the wrapped content and is not `pointer-events-none`: on a very small control the badge area may capture taps meant for the control (inferred from source: pkg:src/components/MBadge.vue:80-88).
 - The wrapper is `inline-flex`; wrapping a block-level element changes its width to its content (inferred from source: pkg:src/components/MBadge.vue:78).
 - `aria-label` on `MBadge` labels the wrapper span, which has no role; label the wrapped control instead (inferred from source: pkg:src/components/MBadge.vue:78).
-- Earlier versions drew a 10 px dot and a 20 px pill; ignore workarounds sized for those (source: lib@5999b7c:CHANGELOG.md:938).
+- Earlier versions drew a 10 px dot and a 20 px pill; ignore workarounds sized for those (source: lib@63e26b0:CHANGELOG.md:943).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MBadge.vue; site: https://m3ui.dev/components/data-display/mbadge.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MBadge.vue; site: https://m3ui.dev/components/data-display/mbadge.
 - Example application using `MBadge`: store (upstream `src/examples/store`).

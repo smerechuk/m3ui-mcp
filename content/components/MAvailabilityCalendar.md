@@ -19,8 +19,8 @@ sources:
   - "pkg:src/__tests__/MAvailabilityCalendar.test.ts:29-85"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:232"
-  - "docs@b784151:src/pages/components/inputs/MAvailabilityCalendar.vue"
+  - "lib@63e26b0:CHANGELOG.md:237"
+  - "docs@a6d865f:src/pages/components/inputs/MAvailabilityCalendar.vue"
   - "pkg:src/styles/theme.css:55"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -211,4 +211,4 @@ const closedNights = ['2026-12-25', '2026-12-26', '2027-01-01']
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MAvailabilityCalendar.vue; site: https://m3ui.dev/components/inputs/mavailabilitycalendar.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MAvailabilityCalendar.vue; site: https://m3ui.dev/components/inputs/mavailabilitycalendar.

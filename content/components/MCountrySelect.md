@@ -76,7 +76,6 @@ const country = ref<string | null>(null)
 </template>
 ```
 
-
 ### Nuxt usage
 
 ```vue
@@ -88,7 +87,6 @@ const country = ref('PL')
   <MCountrySelect v-model="country" label="Country" />
 </template>
 ```
-
 
 ### Required field in a form
 
@@ -114,4 +112,4 @@ const country = ref('')
 
 ## Demo
 
-Component added in a recent release; demo page not yet available on m3ui.dev.
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCountrySelect.vue and https://m3ui.dev/components/inputs/mcountryselect

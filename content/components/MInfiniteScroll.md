@@ -8,13 +8,13 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MInfiniteScroll }
 related: [MPullToRefresh, MSpinner, MList, MVirtualTable, MPagination]
-keywords: [infinite scroll, pagination, load more, lazy load, intersection observer, sentinel, nieskończone przewijanie, doładowywanie, stronicowanie, lista]
+keywords: [infinite scroll, pagination, load more, lazy load, intersection observer, sentinel, nieskończone przewijanie, doładowywanie, stronicowanie, lista, przewijanie, doładowanie kolejnych danych, przewijanie z doładowaniem, wczytaj więcej]
 sources:
   - "pkg:src/components/MInfiniteScroll.vue:1-89"
   - "pkg:src/composables/useLocale.ts:137-138"
   - "pkg:src/composables/useLocale.ts:761-762"
   - "pkg:dist/api.json"
-  - "docs@b784151:src/pages/components/utility/MInfiniteScroll.vue"
+  - "docs@a6d865f:src/pages/components/utility/MInfiniteScroll.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -231,5 +231,5 @@ const ended = ref(true)
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MInfiniteScroll.vue; site: https://m3ui.dev/components/utility/minfinitescroll.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MInfiniteScroll.vue; site: https://m3ui.dev/components/utility/minfinitescroll.
 - Used by example apps: `feed` (https://m3ui.dev/examples).

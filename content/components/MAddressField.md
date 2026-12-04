@@ -88,7 +88,6 @@ const address = ref<MapSearchResult | null>(null)
 </template>
 ```
 
-
 ### Nuxt usage
 
 ```vue
@@ -101,7 +100,6 @@ const address = ref<MapSearchResult | null>(null)
   <MAddressField v-model="address" label="Shipping address" />
 </template>
 ```
-
 
 ### Pre-filled and disabled
 
@@ -130,4 +128,4 @@ const address = ref<MapSearchResult | null>({
 
 ## Demo
 
-Component added in a recent release; demo page not yet available on m3ui.dev.
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MAddressField.vue and https://m3ui.dev/components/map/maddressfield

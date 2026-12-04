@@ -19,9 +19,9 @@ sources:
   - "pkg:src/composables/useMap.ts:98-121"
   - "pkg:src/__tests__/MMap.test.ts:309-404"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:562"
-  - "lib@5999b7c:CHANGELOG.md:588-590"
-  - "docs@b784151:src/pages/components/map/MMapControl.vue"
+  - "lib@63e26b0:CHANGELOG.md:567"
+  - "lib@63e26b0:CHANGELOG.md:593-595"
+  - "docs@a6d865f:src/pages/components/map/MMapControl.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -30,7 +30,7 @@ verified:
 
 ## Summary
 
-`MMapControl` registers a custom MapLibre `IControl` inside one of an `MMap`'s corners (`top-left`, `top-right`, `bottom-left`, `bottom-right`), styled either as a MapLibre-matching M3 control group or as an unstyled container, and optionally expands in place into a `#panel` slot with an M3 spring size transition (source: pkg:src/components/MMapControl.vue:2-13; pkg:src/components/MMapControl.vue:128-174; lib@5999b7c:CHANGELOG.md:562).
+`MMapControl` registers a custom MapLibre `IControl` inside one of an `MMap`'s corners (`top-left`, `top-right`, `bottom-left`, `bottom-right`), styled either as a MapLibre-matching M3 control group or as an unstyled container, and optionally expands in place into a `#panel` slot with an M3 spring size transition (source: pkg:src/components/MMapControl.vue:2-13; pkg:src/components/MMapControl.vue:128-174; lib@63e26b0:CHANGELOG.md:567).
 
 ## Usage
 
@@ -232,4 +232,4 @@ const open = ref(false)
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/map/MMapControl.vue and https://m3ui.dev/components/map/mmapcontrol
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapControl.vue and https://m3ui.dev/components/map/mmapcontrol

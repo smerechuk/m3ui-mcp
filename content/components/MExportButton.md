@@ -18,8 +18,8 @@ sources:
   - "pkg:src/components/MIcon.vue:31-38"
   - "pkg:src/__tests__/MExportButton.test.ts:10-63"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:1094"
-  - "docs@b784151:src/pages/components/buttons/MExportButton.vue"
+  - "lib@63e26b0:CHANGELOG.md:1099"
+  - "docs@a6d865f:src/pages/components/buttons/MExportButton.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -169,5 +169,5 @@ const records = computed(() =>
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/buttons/MExportButton.vue and https://m3ui.dev/components/buttons/mexportbutton
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/buttons/MExportButton.vue and https://m3ui.dev/components/buttons/mexportbutton
 - Used by the example app dashboard (orders table toolbar): https://m3ui.dev/examples

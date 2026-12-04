@@ -21,9 +21,9 @@ sources:
   - "pkg:src/__tests__/MGantt.test.ts:38-235"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:56-61"
-  - "lib@5999b7c:CHANGELOG.md:173-187"
-  - "lib@5999b7c:CHANGELOG.md:403"
-  - "docs@b784151:src/pages/components/gantt/MGantt.vue"
+  - "lib@63e26b0:CHANGELOG.md:178-192"
+  - "lib@63e26b0:CHANGELOG.md:408"
+  - "docs@a6d865f:src/pages/components/gantt/MGantt.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -38,7 +38,7 @@ verified:
 
 ### When to use
 
-- Project roadmaps, inbound wave schedules, warehouse maintenance plans, or launch timelines where tasks have start/end dates, parent summaries, progress percentages, and finish/start dependencies (source: pkg:src/components/MGantt.vue:7-21; docs@b784151:src/pages/components/gantt/MGantt.vue).
+- Project roadmaps, inbound wave schedules, warehouse maintenance plans, or launch timelines where tasks have start/end dates, parent summaries, progress percentages, and finish/start dependencies (source: pkg:src/components/MGantt.vue:7-21; docs@a6d865f:src/pages/components/gantt/MGantt.vue).
 - Schedules requiring automatic downstream rescheduling (`schedule="auto"`), working-day calendars (`calendar`), critical-path slack inspection (`criticalPath`), or baseline comparison (`baselines`) (source: pkg:src/components/MGantt.vue:85-92).
 
 ### When not to use
@@ -188,5 +188,5 @@ const columns = [
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/gantt/MGantt.vue; site: https://m3ui.dev/components/gantt/mgantt.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/gantt/MGantt.vue; site: https://m3ui.dev/components/gantt/mgantt.
 - Example apps that use it: `roadmap` (https://m3ui.dev/examples).

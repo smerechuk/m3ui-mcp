@@ -14,15 +14,15 @@ sources:
   - "pkg:src/directives/vFocusRing.ts:1-60"
   - "pkg:src/__tests__/vRipple.test.ts:20-92"
   - "nuxt:dist/runtime/plugin.js:40"
-  - "lib@5999b7c:CHANGELOG.md:659-660"
-  - "docs@b784151:src/pages/directives/v-ripple.vue"
+  - "lib@63e26b0:CHANGELOG.md:664-665"
+  - "docs@a6d865f:src/pages/directives/v-ripple.vue"
   - "https://m3.material.io/foundations/interaction/states/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`v-ripple` adds the M3 press ripple (a circle growing from the pointer position) to any element of your own. It is the same mechanism the library's buttons use; their ripple is drawn with this directive (source: lib@5999b7c:CHANGELOG.md:672). It was added in 0.9.3 (source: lib@5999b7c:CHANGELOG.md:659).
+`v-ripple` adds the M3 press ripple (a circle growing from the pointer position) to any element of your own. It is the same mechanism the library's buttons use; their ripple is drawn with this directive (source: lib@63e26b0:CHANGELOG.md:677). It was added in 0.9.3 (source: lib@63e26b0:CHANGELOG.md:664).
 
 ## Usage
 
@@ -33,7 +33,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When not to use
 
-- On `MButton`, `MIconButton`, `MFab`, `MSplitButton`, `MToggleButton`, `MButtonGroup`: they already ripple. Recolor with their `rippleColor` prop instead (source: lib@5999b7c:CHANGELOG.md:660; pkg:src/__tests__/vRipple.test.ts:83-92).
+- On `MButton`, `MIconButton`, `MFab`, `MSplitButton`, `MToggleButton`, `MButtonGroup`: they already ripple. Recolor with their `rippleColor` prop instead (source: lib@63e26b0:CHANGELOG.md:665; pkg:src/__tests__/vRipple.test.ts:83-92).
 - On elements that cannot have child elements (`<input>`, `<img>`): the ripple is appended to the host as a child `<span>` (inferred from source: pkg:src/directives/vRipple.ts:38).
 
 ### Value
@@ -172,7 +172,7 @@ defineEmits<{ select: [] }>()
 
 ## Pitfalls
 
-- Using it on a component: the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@b784151:src/pages/directives/v-ripple.vue).
+- Using it on a component: the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@a6d865f:src/pages/directives/v-ripple.vue).
 - `aria-disabled="true"` does not stop the ripple (unlike `v-state-layer`); pass `v-ripple="{ disabled }"` yourself (inferred from source: pkg:src/directives/vRipple.ts:63; pkg:src/directives/vStateLayer.ts:5; pkg:src/styles/theme.css:443).
 - A card with `v-ripple` that contains a button or link: pressing the inner control produces no card ripple (by design); do not expect the whole card to ripple there (source: pkg:src/directives/vRipple.ts:64-66).
 - The ripple span is appended as the host's last child: a `:last-child` selector or `children.length` logic on the host sees it for a moment (inferred from source: pkg:src/directives/vRipple.ts:38-39).
@@ -180,4 +180,4 @@ defineEmits<{ select: [] }>()
 
 ## Demo
 
-https://m3ui.dev/directives/v-ripple (source: docs@b784151:src/pages/directives/v-ripple.vue)
+https://m3ui.dev/directives/v-ripple (source: docs@a6d865f:src/pages/directives/v-ripple.vue)

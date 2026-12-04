@@ -154,4 +154,4 @@ function format(value: SpreadsheetValue) {
 
 ## Demo
 
-Component added in a recent release; demo page not yet available on m3ui.dev.
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/tables/MSpreadsheet.vue and https://m3ui.dev/components/tables/mspreadsheet

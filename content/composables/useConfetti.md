@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/_effectCanvas.ts"
   - "pkg:src/__tests__/useConfetti.test.ts"
   - "pkg:src/index.ts"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/composables/useConfetti.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/composables/useConfetti.vue"
   - "https://m3ui.dev/composables/useconfetti.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -177,4 +177,4 @@ function onBasketDone(e: MouseEvent) {
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useConfetti.vue ; site: https://m3ui.dev/composables/useconfetti. Added in 1.1.3, `duration` in 1.2.2 (source: lib@5999b7c:CHANGELOG.md:532; lib@5999b7c:CHANGELOG.md:423).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useConfetti.vue ; site: https://m3ui.dev/composables/useconfetti. Added in 1.1.3, `duration` in 1.2.2 (source: lib@63e26b0:CHANGELOG.md:537; lib@63e26b0:CHANGELOG.md:428).

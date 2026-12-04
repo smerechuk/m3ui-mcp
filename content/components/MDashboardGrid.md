@@ -70,7 +70,6 @@ const layout = ref([
 </template>
 ```
 
-
 ### Nuxt usage
 
 ```vue
@@ -88,7 +87,6 @@ const layout = ref([
   </MDashboardGrid>
 </template>
 ```
-
 
 ### Fixed read-only layout
 
@@ -116,4 +114,4 @@ const layout = ref([{ id: 'chart', x: 0, y: 0, w: 12, h: 6 }])
 
 ## Demo
 
-Component added in a recent release; demo page not yet available on m3ui.dev.
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MDashboardGrid.vue and https://m3ui.dev/components/layout/mdashboardgrid

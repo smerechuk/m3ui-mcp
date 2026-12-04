@@ -15,10 +15,10 @@ keywords: [checkbox, check box, tick, select all, indeterminate, mixed, consent,
 sources:
   - "pkg:src/components/MCheckbox.vue:1-126"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:805"
-  - "lib@5999b7c:CHANGELOG.md:933-934"
-  - "lib@5999b7c:CHANGELOG.md:989-993"
-  - "docs@b784151:src/pages/components/inputs/MCheckbox.vue"
+  - "lib@63e26b0:CHANGELOG.md:810"
+  - "lib@63e26b0:CHANGELOG.md:938-939"
+  - "lib@63e26b0:CHANGELOG.md:994-998"
+  - "docs@a6d865f:src/pages/components/inputs/MCheckbox.vue"
   - "https://m3.material.io/components/checkbox"
   - "pkg:src/composables/_useFieldValidation.ts:200"
 verified: { by: "c02-inputs-controls", at: "2026-11-26", method: "source-read" }
@@ -34,7 +34,7 @@ built on a native `<input type="checkbox">` hidden inside a wrapping `<label>`.
 ### When to use
 
 - Zero or more independent yes/no choices, or one agreement that is applied on save (consent, "select this row").
-- Row selection in lists and tables: use `ariaLabel` when there is no visible text (source: pkg:src/components/MCheckbox.vue:79; lib@5999b7c:CHANGELOG.md:805).
+- Row selection in lists and tables: use `ariaLabel` when there is no visible text (source: pkg:src/components/MCheckbox.vue:79; lib@63e26b0:CHANGELOG.md:810).
 - "Select all" over a list, with `indeterminate` for the partial state.
 
 ### When not to use
@@ -64,7 +64,7 @@ built on a native `<input type="checkbox">` hidden inside a wrapping `<label>`.
   Because the input is inside a `<label>`, clicking the text toggles it.
 - **Keyboard**: Tab focuses the native input; Space toggles (native checkbox behavior, inferred from source: pkg:src/components/MCheckbox.vue:74-81).
   A 2px secondary-colored focus ring shows for keyboard focus only (source: pkg:src/components/MCheckbox.vue:95-98).
-- **Hover/press**: 8% hover / 10% press and keyboard focus state layer (12% pressed before 1.10.0), plus a centered press ripple since 1.10.0, driven by `group-hover`/`group-active` on the label, so hovering the text counts too (source: pkg:src/components/MCheckbox.vue:90-94; lib@5999b7c:CHANGELOG.md:960).
+- **Hover/press**: 8% hover / 10% press and keyboard focus state layer (12% pressed before 1.10.0), plus a centered press ripple since 1.10.0, driven by `group-hover`/`group-active` on the label, so hovering the text counts too (source: pkg:src/components/MCheckbox.vue:90-94; lib@63e26b0:CHANGELOG.md:965).
 - **Disabled**: the native input is disabled, the state layer and focus ring are not rendered, colors drop to
   `on-surface` at 38% (source: pkg:src/components/MCheckbox.vue:78; pkg:src/components/MCheckbox.vue:90; pkg:src/components/MCheckbox.vue:96; pkg:src/components/MCheckbox.vue:102-107).
 - **Attributes**: the root is a single `<label>`, so `class`/`style` land on it and not on the input (inferred from source: pkg:src/components/MCheckbox.vue:54).
@@ -86,7 +86,7 @@ built on a native `<input type="checkbox">` hidden inside a wrapping `<label>`.
 - The input is a real checkbox, labelled by the wrapping `<label>` (text or slot). With no visible text set `ariaLabel`;
   it is written to the input's `aria-label` (source: pkg:src/components/MCheckbox.vue:79).
 - The input is visually hidden (`sr-only`) but focusable. It stays inside the relative span on purpose: a hoisted
-  input made the browser scroll a distant ancestor to the extreme on click (source: pkg:src/components/MCheckbox.vue:65-73; lib@5999b7c:CHANGELOG.md:934).
+  input made the browser scroll a distant ancestor to the extreme on click (source: pkg:src/components/MCheckbox.vue:65-73; lib@63e26b0:CHANGELOG.md:939).
 - Indeterminate is not exposed to assistive technology: the input receives neither `indeterminate` nor `aria-checked="mixed"`,
   so a screen reader reads "not checked" (inferred from source: pkg:src/components/MCheckbox.vue:74-80). Add a text
   summary ("3 z 10 zaznaczonych") next to a select-all box.
@@ -244,12 +244,12 @@ function toggle(id: string, value: boolean) {
 - `label` is ignored when the default slot is filled (source: pkg:src/components/MCheckbox.vue:123).
 - Do not nest an interactive element (link, button) inside the label slot: a click on it also toggles the checkbox,
   because the whole `<label>` is the click target (inferred from source: pkg:src/components/MCheckbox.vue:54).
-- Since 0.8.0 the touch and state-layer size is 40px, not the 48px it had in 0.7.1 (source: lib@5999b7c:CHANGELOG.md:933).
+- Since 0.8.0 the touch and state-layer size is 40px, not the 48px it had in 0.7.1 (source: lib@63e26b0:CHANGELOG.md:938).
 - `modelValue` is a required `boolean`, not an array: for a group of values bind one `MCheckbox` per item (the library has no checkbox-group); `undefined` renders as unchecked but `null` is a type error (source: pkg:src/components/MCheckbox.vue:18).
 - `disabled` is read as `disabled || form disabled` (an `MForm` with `disabled` disables the checkbox) (source: pkg:src/composables/_useFieldValidation.ts:98).
 
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mcheckbox
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MCheckbox.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCheckbox.vue
 - Used by example apps: mail, flick, recipes, store (selection in lists, share dialog, filters).

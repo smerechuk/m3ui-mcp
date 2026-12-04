@@ -86,7 +86,6 @@ function onDetect(result: { rawValue: string; format: string }) {
 </template>
 ```
 
-
 ### Nuxt usage
 
 ```vue
@@ -100,7 +99,6 @@ function onScan(result: { rawValue: string; format: string }) {
   <MQRScanner @detect="onScan" />
 </template>
 ```
-
 
 ### Continuous scan with pause
 
@@ -136,4 +134,4 @@ function onDetect(result: { rawValue: string; format: string }) {
 
 ## Demo
 
-Component added in a recent release; demo page not yet available on m3ui.dev.
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/media/MQRScanner.vue and https://m3ui.dev/components/media/mqrscanner

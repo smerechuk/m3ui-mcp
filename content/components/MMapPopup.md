@@ -19,9 +19,9 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
   - "nuxt:dist/module.mjs:56-61"
-  - "lib@5999b7c:CHANGELOG.md:579"
-  - "lib@5999b7c:CHANGELOG.md:588"
-  - "docs@b784151:src/pages/components/map/MMapPopup.vue"
+  - "lib@63e26b0:CHANGELOG.md:584"
+  - "lib@63e26b0:CHANGELOG.md:593"
+  - "docs@a6d865f:src/pages/components/map/MMapPopup.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -49,7 +49,7 @@ verified:
 
 - Portal wrapper: renders `<div class="hidden">` containing an inner `<div ref="content" v-bind="$attrs">` (`inheritAttrs: false`) whose DOM element is moved into MapLibre's popup container via `popup.setDOMContent()` (source: pkg:src/components/MMapPopup.vue:15; pkg:src/components/MMapPopup.vue:66; pkg:src/components/MMapPopup.vue:97-102).
 - `open` (default `true`): `v-model:open` controls visibility; `closeButton` (default `true`) shows the top-right dismiss button; `closeOnClick` (default `true`) closes the popup when clicking the map canvas (source: pkg:src/components/MMapPopup.vue:21-26; pkg:src/components/MMapPopup.vue:37).
-- Positioning: `anchor` lets MapLibre auto-pick the side with room by default; `offset` defaults to `undefined` (tip touches `lngLat`) and accepts a number, `[x, y]`, or MapLibre's per-side `Offset` map; `maxWidth` defaults to `'320px'` (source: pkg:src/components/MMapPopup.vue:27-37; pkg:src/__tests__/MMap.test.ts:233-234; lib@5999b7c:CHANGELOG.md:579).
+- Positioning: `anchor` lets MapLibre auto-pick the side with room by default; `offset` defaults to `undefined` (tip touches `lngLat`) and accepts a number, `[x, y]`, or MapLibre's per-side `Offset` map; `maxWidth` defaults to `'320px'` (source: pkg:src/components/MMapPopup.vue:27-37; pkg:src/__tests__/MMap.test.ts:233-234; lib@63e26b0:CHANGELOG.md:584).
 
 ## Behavior
 
@@ -210,4 +210,4 @@ const open = ref(true)
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/map/MMapPopup.vue and https://m3ui.dev/components/map/mmappopup
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapPopup.vue and https://m3ui.dev/components/map/mmappopup

@@ -15,14 +15,14 @@ sources:
   - "pkg:src/components/MMarkdown.vue:1-293"
   - "pkg:src/markdown.ts:1"
   - "pkg:src/__tests__/ssr.test.ts:89"
-  - "lib@5999b7c:CHANGELOG.md:744"
-  - "lib@5999b7c:CHANGELOG.md:857-860"
-  - "lib@5999b7c:CHANGELOG.md:1418-1422"
+  - "lib@63e26b0:CHANGELOG.md:749"
+  - "lib@63e26b0:CHANGELOG.md:862-865"
+  - "lib@63e26b0:CHANGELOG.md:1423-1427"
   - "nuxt:dist/module.mjs:7-17"
   - "nuxt:dist/module.mjs:56-61"
-  - "docs@b784151:src/pages/components/editors/MMarkdown.vue"
-  - "docs@b784151:src/examples/forge/components/CommentBox.vue:30"
-  - "docs@b784151:src/examples/forge/components/ItemTimeline.vue:46"
+  - "docs@a6d865f:src/pages/components/editors/MMarkdown.vue"
+  - "docs@a6d865f:src/examples/forge/components/CommentBox.vue:30"
+  - "docs@a6d865f:src/examples/forge/components/ItemTimeline.vue:46"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -37,7 +37,7 @@ verified:
 
 ### When to use
 
-- Displaying READMEs, release notes, warehouse SOP guides, issue descriptions, or comments written in Markdown (source: docs@b784151:src/examples/forge/components/ItemTimeline.vue:46).
+- Displaying READMEs, release notes, warehouse SOP guides, issue descriptions, or comments written in Markdown (source: docs@a6d865f:src/examples/forge/components/ItemTimeline.vue:46).
 - Technical snippets where fenced code blocks benefit from M3-themed syntax highlighting, highlighted line ranges, and copy buttons (source: pkg:src/components/MMarkdown.vue:22-93).
 
 ### When not to use
@@ -171,5 +171,5 @@ const changelog = '## v1.4\n\n- Added batch picking\n- Improved label contrast'
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/editors/MMarkdown.vue and https://m3ui.dev/components/editors/mmarkdown
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/editors/MMarkdown.vue and https://m3ui.dev/components/editors/mmarkdown
 - Used by example apps: `forge` (https://m3ui.dev/examples/forge).

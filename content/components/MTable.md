@@ -19,8 +19,8 @@ sources:
   - "pkg:src/composables/useLocale.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:src/__tests__/iconButtonNames.test.ts"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/tables/MTable.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/tables/MTable.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -33,7 +33,7 @@ A plain data table with sortable columns, a built-in search box, client-side pag
 ### When to use
 
 - A modest list of records (hundreds, not thousands) on a wide screen: orders, products, users, with one search box and a few sortable columns.
-- Rows that can be selected for a bulk action while still being opened on click (selection is by checkbox by default) (source: pkg:src/components/MTable.vue:54-69; lib@5999b7c:CHANGELOG.md:844).
+- Rows that can be selected for a bulk action while still being opened on click (selection is by checkbox by default) (source: pkg:src/components/MTable.vue:54-69; lib@63e26b0:CHANGELOG.md:849).
 - Data that lives on a server: use `serverSide` with `total` and handle `fetch` (source: pkg:src/components/MTable.vue:76-79; pkg:src/components/MTable.vue:184-211).
 
 ### When not to use
@@ -64,7 +64,7 @@ A plain data table with sortable columns, a built-in search box, client-side pag
 - Paging in client mode is internal state; the `page` prop and `update:page` are used only when `serverSide` is true. In client mode you cannot set the page from outside (source: pkg:src/components/MTable.vue:129-137; pkg:src/components/MTable.vue:174-178).
 - Server mode: the component never filters or slices `rows`; it shows exactly what you pass and emits `fetch` with `{ page, perPage, search, sortKey, sortDir }` once on mount and after each change of search, sort or page. `total` drives the pager (source: pkg:src/components/MTable.vue:140-141; pkg:src/components/MTable.vue:170-175; pkg:src/components/MTable.vue:197-211).
 - Selection: `v-model` is the array of selected row objects; rows are matched by `rowKey` (default `id`), so a refreshed copy of the same row stays selected. Selection survives paging and searching. The header checkbox (with an indeterminate state) acts only on the rows of the current page (source: pkg:src/components/MTable.vue:213-245).
-- Row click: by default a click on a row emits `rowClick` with the row, even with `selectable`; the checkbox cell and the actions cell stop propagation. With `selectOnRowClick` a click toggles the selection and `rowClick` is not emitted (source: pkg:src/components/MTable.vue:419-427; pkg:src/components/MTable.vue:437; lib@5999b7c:CHANGELOG.md:844).
+- Row click: by default a click on a row emits `rowClick` with the row, even with `selectable`; the checkbox cell and the actions cell stop propagation. With `selectOnRowClick` a click toggles the selection and `rowClick` is not emitted (source: pkg:src/components/MTable.vue:419-427; pkg:src/components/MTable.vue:437; lib@63e26b0:CHANGELOG.md:849).
 - Rows are keyed by `row[rowKey]`; rows without a unique key value break selection and row reuse (source: pkg:src/components/MTable.vue:412; pkg:src/components/MTable.vue:219-224).
 - The table renders every row on the current page; there is no virtualization (source: pkg:src/components/MTable.vue:409-441).
 
@@ -78,7 +78,7 @@ A plain data table with sortable columns, a built-in search box, client-side pag
 
 - It renders a native `<table>` with `<thead>`, `<tbody>`, `<th>` and `<td>`, so row and column semantics come for free (source: pkg:src/components/MTable.vue:316-444).
 - There is no `<caption>` or `aria-label` on the table, no `aria-sort` on sorted headers and no `aria-busy` while loading. Sortable headers are `<th>` elements with a click handler only: they are not focusable and cannot be sorted with the keyboard. Rows are clickable with the mouse only (no tab stop, no Enter) (inferred from source: pkg:src/components/MTable.vue:329-341; pkg:src/components/MTable.vue:410-420).
-- The search input has only a placeholder (no `aria-label`); its clear button is named from `M3Locale.clearSearch`; the placeholder comes from `searchPlaceholder` or `M3Locale.search` (source: pkg:src/components/MTable.vue:279-287; lib@5999b7c:CHANGELOG.md:541).
+- The search input has only a placeholder (no `aria-label`); its clear button is named from `M3Locale.clearSearch`; the placeholder comes from `searchPlaceholder` or `M3Locale.search` (source: pkg:src/components/MTable.vue:279-287; lib@63e26b0:CHANGELOG.md:546).
 - Row and header checkboxes are `MCheckbox` without a label of their own, so screen readers hear an unnamed checkbox (inferred from source: pkg:src/components/MTable.vue:321-327; pkg:src/components/MTable.vue:422-426).
 - Locale keys used: `search`, `clearSearch`, `noResults`, `selectedCount` (source: pkg:src/components/MTable.vue:282; pkg:src/components/MTable.vue:286; pkg:src/components/MTable.vue:309; pkg:src/components/MTable.vue:402).
 - Touch: rows are about 48px (`py-3` plus text), checkboxes are the `MCheckbox` size; sort targets are header cells (source: pkg:src/components/MTable.vue:431).
@@ -289,7 +289,7 @@ const rows = [{ id: 1, name: 'Kubek', qty: 12 }]
 - Server-side search emits `fetch` on every keystroke, with no debounce. Debounce and cancel in your handler (source: pkg:src/components/MTable.vue:202-206).
 - `page` and `update:page` do nothing in client mode (source: pkg:src/components/MTable.vue:131-137).
 - Sorting is textual: numbers and dates sort by their string form (numeric-aware for digits in text, not for decimals with commas or ISO dates in other formats). Pre-sort in `serverSide` mode, or pass sortable-ready strings (source: pkg:src/components/MTable.vue:159-162).
-- The row-actions column is detected through `useSlots()` inside a `computed`, which Vue does not re-evaluate when a slot appears or disappears later (for example `v-if` on `<template #row-actions>`). The library fixed exactly this in `MDataTable`; `MTable` still has the cached form, so keep the slot static or key the table (inferred from source: pkg:src/components/MTable.vue:252-265; lib@5999b7c:CHANGELOG.md:1121).
+- The row-actions column is detected through `useSlots()` inside a `computed`, which Vue does not re-evaluate when a slot appears or disappears later (for example `v-if` on `<template #row-actions>`). The library fixed exactly this in `MDataTable`; `MTable` still has the cached form, so keep the slot static or key the table (inferred from source: pkg:src/components/MTable.vue:252-265; lib@63e26b0:CHANGELOG.md:1126).
 - A row click with `selectable` and `selectOnRowClick` does not emit `rowClick`; pick one meaning per table (source: pkg:src/components/MTable.vue:419).
 - The `rowClick` handler also fires for clicks on links or buttons inside cell slots (only the checkbox and actions cells stop propagation); stop the click event in your own controls (source: pkg:src/components/MTable.vue:419; pkg:src/components/MTable.vue:428-436).
 - The package exports the `TableFetchParams` type but not `TableColumn` from its entry point (`dist/index.d.ts` lists the first only); declare your own column interface or infer it from the `columns` prop (source: pkg:dist/index.d.ts:309).
@@ -300,5 +300,5 @@ const rows = [{ id: 1, name: 'Kubek', qty: 12 }]
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/tables/MTable.vue; site: https://m3ui.dev/components/tables/mtable.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/tables/MTable.vue; site: https://m3ui.dev/components/tables/mtable.
 - Example apps that use it: `dashboard` (https://m3ui.dev/examples).

@@ -16,10 +16,10 @@ sources:
   - "pkg:src/components/MRadio.vue:1-156"
   - "pkg:src/components/MRadioGroup.vue:1-113"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:936"
-  - "lib@5999b7c:CHANGELOG.md:962"
-  - "lib@5999b7c:CHANGELOG.md:992"
-  - "docs@b784151:src/pages/components/inputs/MRadioGroup.vue"
+  - "lib@63e26b0:CHANGELOG.md:941"
+  - "lib@63e26b0:CHANGELOG.md:967"
+  - "lib@63e26b0:CHANGELOG.md:997"
+  - "docs@a6d865f:src/pages/components/inputs/MRadioGroup.vue"
   - "https://m3.material.io/components/radio-button"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -66,7 +66,7 @@ selecting it sets the shared v-model to that `value`.
 - **Disabled**: the native input is disabled and the whole row is drawn at 38% opacity; the state layer is not rendered
   (source: pkg:src/components/MRadio.vue:71; pkg:src/components/MRadio.vue:93; pkg:src/components/MRadio.vue:97).
 - **Focus**: there is no ring; keyboard focus raises the state layer to 8% and darkens the unselected ring, following the
-  M3 radio tokens that define no focus indicator (source: pkg:src/components/MRadio.vue:74-78; pkg:src/components/MRadio.vue:98; lib@5999b7c:CHANGELOG.md:962).
+  M3 radio tokens that define no focus indicator (source: pkg:src/components/MRadio.vue:74-78; pkg:src/components/MRadio.vue:98; lib@63e26b0:CHANGELOG.md:967).
 - No slots: the label is text only (`label` prop) (source: pkg:dist/api.json).
 - **Root and attributes**: the root is one `<label class="group inline-flex items-center gap-3 select-none">`, so `class`, `style` and other attributes (`data-*`, `aria-label`) fall through to the label, not to the `<input>`. The input is `sr-only` inside a 40px `-m-2.5` circle (source: pkg:src/components/MRadio.vue:67-72; pkg:src/components/MRadio.vue:80; pkg:src/components/MRadio.vue:88-95).
 - **No validation of its own**: `MRadio` has no `required`, `error`, `rules` or `name` (and does not register with an `MForm`); put it in an `MRadioGroup` for form validation (source: pkg:src/components/MRadio.vue:11-25).
@@ -201,11 +201,11 @@ const carrierId = defineModel<string | null>({ default: null })
   when both are `undefined` (inferred from source: pkg:src/components/MRadio.vue:12-16; pkg:src/components/MRadio.vue:29).
 - The component has no state of its own: without a parent that stores the emitted value, the selection never changes.
 - Disabled state dims the whole row including the text; do not add your own opacity on top
-  (source: pkg:src/components/MRadio.vue:71; lib@5999b7c:CHANGELOG.md:936).
+  (source: pkg:src/components/MRadio.vue:71; lib@63e26b0:CHANGELOG.md:941).
 
 ## Demo
 
 - No demo page of its own: the docs repo has only the `MRadioGroup` page file (it shows `MRadioGroup` alone), while upstream's `llms.txt` generator lists `MRadio` as a separate entry hosted by the
   group page. m3ui.dev: https://m3ui.dev/components/inputs/mradio.md (the group demo: https://m3ui.dev/components/inputs/mradiogroup), GitHub:
-  https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MRadioGroup.vue
+  https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MRadioGroup.vue
 - Used by example apps (through `MRadioGroup`): forge, store.

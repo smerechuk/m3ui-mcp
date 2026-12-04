@@ -12,8 +12,8 @@ sources:
   - "pkg:src/components/MNavigationSuite.vue"
   - "pkg:src/__tests__/adaptiveLayouts.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/composables/useWindowSizeClass.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/composables/useWindowSizeClass.vue"
   - "https://m3ui.dev/composables/usewindowsizeclass.md"
   - "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
@@ -119,4 +119,4 @@ export function scannerNeedsShortChrome(width: number, height: number): boolean 
 ## Demo
 
 - Docs: https://m3ui.dev/composables/usewindowsizeclass.md
-- Source: docs@b784151:src/pages/composables/useWindowSizeClass.vue
+- Source: docs@a6d865f:src/pages/composables/useWindowSizeClass.vue

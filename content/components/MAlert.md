@@ -13,7 +13,7 @@ sources:
   - "pkg:src/components/MAlert.vue"
   - "pkg:src/__tests__/MAlert.test.ts"
   - "pkg:dist/api.json"
-  - "docs@b784151:src/pages/components/feedback/MAlert.vue"
+  - "docs@a6d865f:src/pages/components/feedback/MAlert.vue"
   - "pkg:src/components/MSnackbar.vue:50-60"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -178,5 +178,5 @@ const props = defineProps<{ offline: boolean; pendingScans: number }>()
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/feedback/MAlert.vue; site: https://m3ui.dev/components/feedback/malert.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/feedback/MAlert.vue; site: https://m3ui.dev/components/feedback/malert.
 - No example application uses it.

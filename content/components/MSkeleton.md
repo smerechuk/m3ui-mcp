@@ -17,15 +17,15 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:449"
-  - "lib@5999b7c:CHANGELOG.md:494"
-  - "docs@b784151:src/pages/components/data-display/MSkeleton.vue"
+  - "lib@63e26b0:CHANGELOG.md:454"
+  - "lib@63e26b0:CHANGELOG.md:499"
+  - "docs@a6d865f:src/pages/components/data-display/MSkeleton.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MSkeleton` renders loading placeholder shapes (`text`, `circular`, `rectangular`, `rounded`) with `pulse`, `wave`, or `none` animation, configurable `lines` for text blocks, and an M3 shape `radius` step (`none`, `xs`–`xl`, `full`, or any CSS length) (source: pkg:src/components/MSkeleton.vue:2-35; lib@5999b7c:CHANGELOG.md:449).
+`MSkeleton` renders loading placeholder shapes (`text`, `circular`, `rectangular`, `rounded`) with `pulse`, `wave`, or `none` animation, configurable `lines` for text blocks, and an M3 shape `radius` step (`none`, `xs`–`xl`, `full`, or any CSS length) (source: pkg:src/components/MSkeleton.vue:2-35; lib@63e26b0:CHANGELOG.md:454).
 
 ## Usage
 
@@ -52,7 +52,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Behavior
 
 - **Pure CSS / template component**: declares no events, slots, or exposed methods (source: pkg:src/components/MSkeleton.vue:7-60; pkg:dist/api.json).
-- **Base-layer defaults**: default `width`, `height`, and `border-radius` live in `@layer base` (`.m3-skeleton*`), so Tailwind utilities like `w-40`, `aspect-video`, or `rounded-xl` override them without `!` (source: pkg:src/components/MSkeleton.vue:62-70; pkg:src/__tests__/MSkeleton.test.ts:9-17; lib@5999b7c:CHANGELOG.md:494).
+- **Base-layer defaults**: default `width`, `height`, and `border-radius` live in `@layer base` (`.m3-skeleton*`), so Tailwind utilities like `w-40`, `aspect-video`, or `rounded-xl` override them without `!` (source: pkg:src/components/MSkeleton.vue:62-70; pkg:src/__tests__/MSkeleton.test.ts:9-17; lib@63e26b0:CHANGELOG.md:499).
 
 ## Styling
 
@@ -154,5 +154,5 @@ onMounted(() => {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MSkeleton.vue and https://m3ui.dev/components/data-display/mskeleton
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MSkeleton.vue and https://m3ui.dev/components/data-display/mskeleton
 - Used by example apps: `feed`, `flick`, `forge` (https://m3ui.dev/examples).

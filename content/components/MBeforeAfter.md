@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/MBeforeAfter.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:239"
-  - "docs@b784151:src/pages/components/data-display/MBeforeAfter.vue"
+  - "lib@63e26b0:CHANGELOG.md:244"
+  - "docs@a6d865f:src/pages/components/data-display/MBeforeAfter.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MBeforeAfter` stacks two images (or arbitrary `#before` / `#after` slot content) and clips the "before" layer at a draggable split percentage (`0`–`100`), supporting horizontal or vertical orientation, optional mouse-hover tracking, and keyboard slider controls (source: pkg:src/components/MBeforeAfter.vue:2-15; lib@5999b7c:CHANGELOG.md:239).
+`MBeforeAfter` stacks two images (or arbitrary `#before` / `#after` slot content) and clips the "before" layer at a draggable split percentage (`0`–`100`), supporting horizontal or vertical orientation, optional mouse-hover tracking, and keyboard slider controls (source: pkg:src/components/MBeforeAfter.vue:2-15; lib@63e26b0:CHANGELOG.md:244).
 
 ## Usage
 
@@ -168,5 +168,5 @@ const split = ref(45)
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MBeforeAfter.vue and https://m3ui.dev/components/data-display/mbeforeafter
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MBeforeAfter.vue and https://m3ui.dev/components/data-display/mbeforeafter
 - Used by example apps: none listed in the docs examples.

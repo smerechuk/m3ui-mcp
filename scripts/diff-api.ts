@@ -20,15 +20,18 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import {
-  defaultPaths, parseArgs, readJson, exists, cmp, sortBy, uniqSorted, computeTypeUsage, valueKind, toPosix, TOOL_ROOT
+  defaultPaths, parseArgs, readJson, exists, cmp, sortBy, uniqSorted, computeTypeUsage, valueKind, toPosix, TOOL_ROOT, exposedType, fillMissingSignatures
 } from './build-index.ts'
 
 // ─── Unified API model ───────────────────────────────────────────────────────────────────────────
 
 const byName = (list: any[]): Map<string, any> => new Map(list.map((x: any) => [x.name, x]))
 
-/** Model from api.json. */
-export function modelFromApi(api: any): any {
+/** Model from api.json; exposed types are normalized like build-index does (pkgDir: source of the instance-ref declarations). */
+export function modelFromApi(api: any, pkgDir: string = defaultPaths().pkg): any {
+  // A copy: build-index fills the same signatures, and the caller's api object stays as it was read
+  const values = (api.values ?? []).map((v: any) => ({ ...v }))
+  fillMissingSignatures(values, pkgDir)
   return {
     version: api.version ?? null,
     entries: uniqSorted((api.entries ?? []).map((e: any) => (typeof e === 'string' ? e : e.name ?? e.import ?? JSON.stringify(e)))),
@@ -39,9 +42,9 @@ export function modelFromApi(api: any): any {
       props: byName((c.props ?? []).map((p: any) => ({ name: p.name, type: p.type, required: !!p.required, default: p.default ?? null, model: !!p.model, description: p.description ?? '' }))),
       events: byName((c.events ?? []).map((e: any) => ({ name: e.name, args: e.args ?? '', description: e.description ?? '' }))),
       slots: byName((c.slots ?? []).map((s: any) => ({ name: s.name, bindings: s.bindings ?? null, description: s.description ?? '' }))),
-      exposed: byName((c.exposed ?? []).map((x: any) => ({ name: x.name, type: x.type ?? '', description: x.description ?? '' })))
+      exposed: byName((c.exposed ?? []).map((x: any) => ({ name: x.name, type: exposedType(pkgDir, c.name, x.name, x.type ?? ''), description: x.description ?? '' })))
     }))),
-    values: byName((api.values ?? []).map((v: any) => ({ name: v.name, entry: v.import, signature: v.signature, kind: valueKind(v), description: v.description ?? '' }))),
+    values: byName(values.map((v: any) => ({ name: v.name, entry: v.import, signature: v.signature, kind: valueKind(v), description: v.description ?? '' }))),
     types: byName((api.types ?? []).map((t: any) => ({ name: t.name, entry: t.import, source: t.source }))),
     theme: Object.fromEntries(Object.entries(api.theme ?? {}).map(([k, v]) => [k, uniqSorted(Array.isArray(v) ? v.map(String) : [])])),
     localeKeys: uniqSorted(api.locale?.keys ?? []),

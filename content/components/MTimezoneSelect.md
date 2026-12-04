@@ -74,7 +74,6 @@ const tz = ref<string | null>(null)
 </template>
 ```
 
-
 ### Nuxt usage
 
 ```vue
@@ -86,7 +85,6 @@ const tz = ref('Europe/Warsaw')
   <MTimezoneSelect v-model="tz" label="Timezone" />
 </template>
 ```
-
 
 ### With UTC offset display
 
@@ -112,4 +110,4 @@ const timezone = ref('UTC')
 
 ## Demo
 
-Component added in a recent release; demo page not yet available on m3ui.dev.
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MTimezoneSelect.vue and https://m3ui.dev/components/inputs/mtimezoneselect

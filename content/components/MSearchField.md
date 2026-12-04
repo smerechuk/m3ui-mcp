@@ -17,8 +17,8 @@ sources:
   - "pkg:src/components/MSearchField.vue:92-141"
   - "pkg:src/__tests__/MSearchField.test.ts:6-71"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:452"
-  - "docs@b784151:src/pages/components/inputs/MSearchField.vue"
+  - "lib@63e26b0:CHANGELOG.md:457"
+  - "docs@a6d865f:src/pages/components/inputs/MSearchField.vue"
   - "https://m3.material.io/components/search/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -53,7 +53,7 @@ the field: it never expands into a results view (that is `MSearchBar`). Event `s
   height (source: pkg:src/components/MSearchField.vue:32-33; pkg:src/components/MSearchField.vue:59; pkg:src/components/MSearchField.vue:138-140).
 - Default look: `surface-container-high` background, fully rounded, 16px horizontal padding, 12px gap, in the base layer
   so any of your own `bg-*`, `rounded-*`, `px-*`, `gap-*` or `h-*` classes win
-  (source: pkg:src/components/MSearchField.vue:129-141; lib@5999b7c:CHANGELOG.md:452).
+  (source: pkg:src/components/MSearchField.vue:129-141; lib@63e26b0:CHANGELOG.md:457).
 - `icon` is the leading Material Symbol (default `search`); an empty string removes it. With the `#leading` slot the
   slot replaces the icon and the padding becomes 8px so a 40px icon button lines up with the default icon position
   (source: pkg:src/components/MSearchField.vue:30-31; pkg:src/components/MSearchField.vue:98-100; pkg:src/components/MSearchField.vue:137).
@@ -217,5 +217,5 @@ const query = defineModel<string>({ default: '' })
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/msearchfield
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MSearchField.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MSearchField.vue
 - Used by example apps: chat, desktop, feed, files, forge, mail, music, org, store.

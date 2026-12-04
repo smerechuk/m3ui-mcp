@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/usePageProgress.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/feedback/MPageProgress.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/feedback/MPageProgress.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -28,9 +28,9 @@ A thin bar fixed to the top or bottom edge of the viewport that shows page-level
 
 ### When to use
 
-- Route transitions and other page-wide loading where there is no local place for a spinner: mount it once in the app layout (source: lib@5999b7c:CHANGELOG.md:1046-1047).
-- Non-router work shown at page level (a manual fetch, a long sync): call `usePageProgress()` `start()`, `set(pct)`, `done()` (source: pkg:src/composables/usePageProgress.ts:14-40; lib@5999b7c:CHANGELOG.md:1048).
-- Mixed: leave `auto` on and also call `usePageProgress()` for background jobs; both write the same shared state (source: pkg:src/composables/usePageProgress.ts:42-49; lib@5999b7c:CHANGELOG.md:1048).
+- Route transitions and other page-wide loading where there is no local place for a spinner: mount it once in the app layout (source: lib@63e26b0:CHANGELOG.md:1051-1052).
+- Non-router work shown at page level (a manual fetch, a long sync): call `usePageProgress()` `start()`, `set(pct)`, `done()` (source: pkg:src/composables/usePageProgress.ts:14-40; lib@63e26b0:CHANGELOG.md:1053).
+- Mixed: leave `auto` on and also call `usePageProgress()` for background jobs; both write the same shared state (source: pkg:src/composables/usePageProgress.ts:42-49; lib@63e26b0:CHANGELOG.md:1053).
 
 ### When not to use
 
@@ -44,7 +44,7 @@ A thin bar fixed to the top or bottom edge of the viewport that shows page-level
 - `position`: `top` (default) or `bottom` of the viewport; `thickness` in px (default 3); `color`: `primary` (default), `secondary`, `tertiary`, `error` (source: pkg:src/components/MPageProgress.vue:9-21).
 - Visibility is a 300 ms opacity fade (`isActive`), the width changes with a 200 ms ease-out transition (source: pkg:src/components/MPageProgress.vue:54-55; pkg:src/components/MPageProgress.vue:64).
 - Stacking: `fixed`, `z-[9999]`, `pointer-events-none`, so it overlays everything and never takes clicks (source: pkg:src/components/MPageProgress.vue:54).
-- It is not an M3 component; it follows the YouTube/NProgress convention (source: lib@5999b7c:CHANGELOG.md:1046).
+- It is not an M3 component; it follows the YouTube/NProgress convention (source: lib@63e26b0:CHANGELOG.md:1051).
 
 ## Behavior
 
@@ -170,5 +170,5 @@ async function refresh(load: () => Promise<void>) {
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/feedback/MPageProgress.vue; site: https://m3ui.dev/components/feedback/mpageprogress.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/feedback/MPageProgress.vue; site: https://m3ui.dev/components/feedback/mpageprogress.
 - Example apps that use it: `flick` (https://m3ui.dev/examples).

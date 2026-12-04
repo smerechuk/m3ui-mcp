@@ -12,8 +12,8 @@ keywords: [footer, page footer, site footer, legal links, copyright, social link
 sources:
   - "pkg:src/components/MFooter.vue:1-60"
   - "pkg:src/components/MAppLayout.vue:44-47"
-  - "lib@5999b7c:CHANGELOG.md:1349"
-  - "docs@b784151:src/pages/components/layout/MFooter.vue"
+  - "lib@63e26b0:CHANGELOG.md:1354"
+  - "docs@a6d865f:src/pages/components/layout/MFooter.vue"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 
@@ -178,5 +178,5 @@ Compact mobile task views typically omit a footer so the full viewport stays foc
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MFooter.vue; site: https://m3ui.dev/components/layout/mfooter.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MFooter.vue; site: https://m3ui.dev/components/layout/mfooter.
 - No example app uses it directly.

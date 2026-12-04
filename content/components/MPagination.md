@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MPagination.test.ts"
   - "pkg:src/composables/useLocale.ts"
   - "pkg:src/plugin.ts"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/navigation/MPagination.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/navigation/MPagination.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -63,7 +63,7 @@ A compact pager: a range label ("11–20 of 25"), a page label ("Page 2 of 3") a
 ## SSR / Nuxt
 
 - Auto-imported as `<MPagination>`. Strings come from `useLocale()`, which reads the app locale provided by `createM3UI({ locale })` or the Nuxt module's `locale` option (source: pkg:src/composables/useLocale.ts:1745-1758; pkg:src/plugin.ts:190-192).
-- Without any locale the text is English: "1–10 of 25", "Page 1 of 3", "Previous page", "Next page". Before 0.8.8 the texts were hardcoded Spanish (source: pkg:src/composables/useLocale.ts:942; pkg:src/composables/useLocale.ts:1121-1124; lib@5999b7c:CHANGELOG.md:757).
+- Without any locale the text is English: "1–10 of 25", "Page 1 of 3", "Previous page", "Next page". Before 0.8.8 the texts were hardcoded Spanish (source: pkg:src/composables/useLocale.ts:942; pkg:src/composables/useLocale.ts:1121-1124; lib@63e26b0:CHANGELOG.md:762).
 - The library has no Polish preset. A Polish app supplies the four keys itself, plus `noResults` (see the Polish example below, and `content/nuxt/i18n-auto.md`).
 
 ## Examples
@@ -182,5 +182,5 @@ const total = computed(() => data.value?.total ?? 0)
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/navigation/MPagination.vue; site: https://m3ui.dev/components/navigation/mpagination.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MPagination.vue; site: https://m3ui.dev/components/navigation/mpagination.
 - No example app uses it directly.

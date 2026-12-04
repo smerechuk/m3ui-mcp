@@ -57,7 +57,6 @@ const notifications = ref<{ id: string; title: string; body?: string; time: Date
 </template>
 ```
 
-
 ### Nuxt usage
 
 ```vue
@@ -74,7 +73,6 @@ const notifications = ref<{ id: string; title: string; body?: string; time: Date
   />
 </template>
 ```
-
 
 ### With dismiss-all action
 
@@ -105,4 +103,4 @@ function dismissAll() { notifications.value = [] }
 
 ## Demo
 
-Component added in a recent release; demo page not yet available on m3ui.dev.
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/feedback/MNotificationCenter.vue and https://m3ui.dev/components/feedback/mnotificationcenter

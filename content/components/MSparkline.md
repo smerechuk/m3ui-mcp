@@ -18,8 +18,8 @@ sources:
   - "pkg:src/composables/useLocale.ts:840"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:533"
-  - "docs@b784151:src/pages/components/data-display/MSparkline.vue"
+  - "lib@63e26b0:CHANGELOG.md:538"
+  - "docs@a6d865f:src/pages/components/data-display/MSparkline.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -31,7 +31,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Compact trend indicators next to KPI values, inside `MStatCard.footer`, or in dense `MDataTable` rows (source: pkg:src/components/MSparkline.vue:3-4; docs@b784151:src/pages/components/data-display/MSparkline.vue).
+- Compact trend indicators next to KPI values, inside `MStatCard.footer`, or in dense `MDataTable` rows (source: pkg:src/components/MSparkline.vue:3-4; docs@a6d865f:src/pages/components/data-display/MSparkline.vue).
 - Line/area trajectories with optional target `baseline`, or compact bar comparisons (including negative values relative to zero) (source: pkg:src/components/MSparkline.vue:19-33; pkg:src/__tests__/MSparkline.test.ts:63-73).
 
 ### When not to use
@@ -161,4 +161,4 @@ const props = defineProps<{
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MSparkline.vue and https://m3ui.dev/components/data-display/msparkline
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MSparkline.vue and https://m3ui.dev/components/data-display/msparkline

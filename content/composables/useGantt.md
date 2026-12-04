@@ -15,9 +15,9 @@ sources:
   - "pkg:src/components/MResourceTimeline.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:406"
-  - "docs@b784151:src/pages/composables/useGantt.vue"
-  - "docs@b784151:src/components/demos/GanttStatusBar.vue"
+  - "lib@63e26b0:CHANGELOG.md:411"
+  - "docs@a6d865f:src/pages/composables/useGantt.vue"
+  - "docs@a6d865f:src/components/demos/GanttStatusBar.vue"
   - "https://m3ui.dev/composables/usegantt.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -30,7 +30,7 @@ Injects the enclosing `<MGantt>`'s state and controls (`GanttContext`) into a co
 
 - Use it for your own panels inside the chart: a status strip, extra toolbar buttons, a task editor that reads the selection and calls `updateTask`. The chart gives the same object three ways: this composable (from a descendant), the default slot prop `{ gantt }`, and the template ref (`defineExpose`) (source: pkg:src/components/MGantt.vue:1328; pkg:src/components/MGantt.vue:1296; pkg:src/components/MGantt.vue:1323).
 - From the component that renders `<MGantt>` itself the composable cannot work, because the chart is the provider and that component is its parent: use the template ref or `<MGantt v-slot="{ gantt }">` there (inferred from source: pkg:src/components/MGantt.vue:1296; pkg:src/composables/useGantt.ts:101-103).
-- Through the template ref the refs are unwrapped (`chart.value.tasks` is an array); from the composable they are `ComputedRef`s (`gantt.tasks.value`) (source: docs@b784151:src/pages/composables/useGantt.vue:43-45; pkg:src/composables/useGantt.ts:23-67).
+- Through the template ref the refs are unwrapped (`chart.value.tasks` is an array); from the composable they are `ComputedRef`s (`gantt.tasks.value`) (source: docs@a6d865f:src/pages/composables/useGantt.vue:43-45; pkg:src/composables/useGantt.ts:23-67).
 - `MGanttControls` is built on the same state through a second injection key, which `MResourceTimeline` provides too; this composable is MGantt-only (source: pkg:src/components/MGanttControls.vue:39-41; pkg:src/components/MGantt.vue:1297-1303).
 
 ## Returns
@@ -228,5 +228,5 @@ const slack = computed(() => (zone.value ? gantt.criticalPath.value.slack[zone.v
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useGantt.vue ; site: https://m3ui.dev/composables/usegantt.
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useGantt.vue ; site: https://m3ui.dev/composables/usegantt.
 - Example apps that use it: none (checked in the `roadmap` and `shifts` sources).

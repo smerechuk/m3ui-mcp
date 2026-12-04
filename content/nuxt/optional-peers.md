@@ -3,7 +3,7 @@ id: optional-peers
 title: "Optional entry points in Nuxt: maps, charts, PDF, editors"
 titlePl: "Opcjonalne punkty wejścia w Nuxt: mapy, wykresy, PDF, edytory"
 summary: "The module auto-imports a component or composable of an optional entry point (chart, map, pdf, code-editor…) only when its peer package resolves at build time; otherwise the whole entry point is skipped and the tag renders as an unknown element. Workers for maps and PDFs are set in client plugins."
-keywords: [nuxt, nuxt module, moduł nuxt, m3ui nuxt, optional, peer dependency, chart.js, maplibre-gl, pdfjs-dist, codemirror, tiptap, worker, mapworker, setpdfworker, restart, unknown element, zależność opcjonalna, mapa, wykres, pdf]
+keywords: [nuxt, nuxt module, moduł nuxt, m3ui nuxt, optional, peer dependency, chart.js, maplibre-gl, pdfjs-dist, codemirror, tiptap, worker, mapworker, setpdfworker, restart, clientonly, zależność opcjonalna, mapa, wykres, pdf]
 options: [components, composables, mapWorker]
 sources:
   - "nuxt:dist/module.mjs:7-18"

@@ -12,14 +12,14 @@ keywords: [scaffold, app frame, app shell, layout, top app bar, bottom bar, fab,
 sources:
   - "pkg:src/components/MScaffold.vue"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/layout/MScaffold.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/layout/MScaffold.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MScaffold` is M3's app frame (Compose's `Scaffold`): a top app bar, content that scrolls on its own between the bars, a bottom bar, a floating action button and a snackbar host, each in its place (source: pkg:src/components/MScaffold.vue:2-15; lib@5999b7c:CHANGELOG.md:26).
+`MScaffold` is M3's app frame (Compose's `Scaffold`): a top app bar, content that scrolls on its own between the bars, a bottom bar, a floating action button and a snackbar host, each in its place (source: pkg:src/components/MScaffold.vue:2-15; lib@63e26b0:CHANGELOG.md:31).
 
 ## Usage
 
@@ -43,8 +43,8 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Behavior
 
 - The component has no size of its own: it is a column flex container with `overflow: hidden`, so give it a height (`class="h-dvh"`) (source: pkg:src/components/MScaffold.vue:7-8; pkg:src/components/MScaffold.vue:190-196).
-- The content scrolls inside its own element between the bars. Pass `scrollTarget` to `MTopAppBar`'s `scroll-target` so `scroll-behavior` follows it (source: pkg:src/components/MScaffold.vue:132-137; docs@b784151:src/pages/components/layout/MScaffold.vue:22-24).
-- The bottom bar's height is tracked with a `ResizeObserver`, and since 1.10.1 a bottom bar added after mount (a navigation bar shown only on phones) is followed too; before, the FAB stayed over it (source: pkg:src/components/MScaffold.vue:66-76; lib@5999b7c:CHANGELOG.md:11).
+- The content scrolls inside its own element between the bars. Pass `scrollTarget` to `MTopAppBar`'s `scroll-target` so `scroll-behavior` follows it (source: pkg:src/components/MScaffold.vue:132-137; docs@a6d865f:src/pages/components/layout/MScaffold.vue:22-24).
+- The bottom bar's height is tracked with a `ResizeObserver`, and since 1.10.1 a bottom bar added after mount (a navigation bar shown only on phones) is followed too; before, the FAB stayed over it (source: pkg:src/components/MScaffold.vue:66-76; lib@63e26b0:CHANGELOG.md:16).
 - Snackbars queue and show one at a time just above the bottom bar. Duration defaults to short (4 s), or indefinite when there is an `actionLabel`; `indefinite` stays until acted on or dismissed (source: pkg:src/components/MScaffold.vue:85-97).
 - While a snackbar shows, the FAB lifts to 16dp above it. Compose stacks the snackbar over the FAB instead; M3UI follows Gmail (source: pkg:src/components/MScaffold.vue:51-64).
 - Unmounting resolves every pending `showSnackbar()` with `'dismissed'` (source: pkg:src/components/MScaffold.vue:120-125).
@@ -160,8 +160,8 @@ function save() {
 - With no height on `MScaffold` the content never scrolls: the root has `overflow: hidden` and the scroller is absolutely positioned inside it (source: pkg:src/components/MScaffold.vue:133-137; pkg:src/components/MScaffold.vue:190-196).
 - `showSnackbar()` lives on the template ref, not on a composable; the ref is `undefined` until mounted (source: pkg:src/components/MScaffold.vue:127).
 - A snackbar with an `actionLabel` and no `duration` never closes by itself (source: pkg:src/components/MScaffold.vue:85-89).
-- Before 1.10.1 a bottom bar that appeared after mount left the FAB over it (source: lib@5999b7c:CHANGELOG.md:11).
+- Before 1.10.1 a bottom bar that appeared after mount left the FAB over it (source: lib@63e26b0:CHANGELOG.md:16).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MScaffold.vue; site: https://m3ui.dev/components/layout/mscaffold (source: docs@b784151:src/pages/components/layout/MScaffold.vue:1-60).
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MScaffold.vue; site: https://m3ui.dev/components/layout/mscaffold (source: docs@a6d865f:src/pages/components/layout/MScaffold.vue:1-60).

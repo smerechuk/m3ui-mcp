@@ -17,9 +17,9 @@ sources:
   - "pkg:src/__tests__/MGantt.test.ts:199-207"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:56-61"
-  - "lib@5999b7c:CHANGELOG.md:173-181"
-  - "lib@5999b7c:CHANGELOG.md:405"
-  - "docs@b784151:src/pages/components/gantt/MGanttControls.vue"
+  - "lib@63e26b0:CHANGELOG.md:178-186"
+  - "lib@63e26b0:CHANGELOG.md:410"
+  - "docs@a6d865f:src/pages/components/gantt/MGanttControls.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -34,7 +34,7 @@ verified:
 
 ### When to use
 
-- Placed in the default slot of `MGantt` or `MResourceTimeline` whenever users need quick switching between time scales, zoom/fit controls, jump-to-today, tree/group folding, or undo/redo buttons (source: pkg:src/components/MGanttControls.vue:39-104; docs@b784151:src/pages/components/gantt/MGanttControls.vue).
+- Placed in the default slot of `MGantt` or `MResourceTimeline` whenever users need quick switching between time scales, zoom/fit controls, jump-to-today, tree/group folding, or undo/redo buttons (source: pkg:src/components/MGanttControls.vue:39-104; docs@a6d865f:src/pages/components/gantt/MGanttControls.vue).
 - Customizing the toolbar with extra filters or "Add" buttons in `#default` (start) or `#end` (right-aligned) (source: pkg:src/components/MGanttControls.vue:75; pkg:src/components/MGanttControls.vue:102-103).
 
 ### When not to use
@@ -157,5 +157,5 @@ const tasks = ref([
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/gantt/MGanttControls.vue; site: https://m3ui.dev/components/gantt/mganttcontrols.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/gantt/MGanttControls.vue; site: https://m3ui.dev/components/gantt/mganttcontrols.
 - Example apps that use it: `roadmap`, `shifts` (https://m3ui.dev/examples).

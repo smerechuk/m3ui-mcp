@@ -11,9 +11,9 @@ sources:
   - "pkg:src/composables/dynamicColor.ts"
   - "pkg:src/composables/_themeTransition.ts"
   - "pkg:src/__tests__/dynamicColor.test.ts"
-  - "lib@5999b7c:CHANGELOG.md"
+  - "lib@63e26b0:CHANGELOG.md"
   - "https://m3ui.dev/styles/colors.md"
-  - "docs@b784151:src/pages/PalettesPage.vue"
+  - "docs@a6d865f:src/pages/PalettesPage.vue"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
 

@@ -119,4 +119,4 @@ In a Polish app, `M3Locale` must define the nine `floorDecor*` keys, otherwise b
 
 ## Demo
 
-- No dedicated demo page. It is used by the toolbar and inspector shown on https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/floorplan/MFloorPlanToolbar.vue.
+- No dedicated demo page. It is used by the toolbar and inspector shown on https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/floorplan/MFloorPlanToolbar.vue.

@@ -15,10 +15,10 @@ sources:
   - "pkg:src/__tests__/MFloorPlan.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/composables/useFloorPlan.vue"
-  - "docs@b784151:src/components/demos/FloorStats.vue"
-  - "docs@b784151:src/examples/floor/README.md"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/composables/useFloorPlan.vue"
+  - "docs@a6d865f:src/components/demos/FloorStats.vue"
+  - "docs@a6d865f:src/examples/floor/README.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -28,9 +28,9 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Usage
 
-- Call it from a component rendered **inside** an `MFloorPlan` slot (the docs demo uses `#overlay`). Outside a plan it throws `useFloorPlan() must be called inside <MFloorPlan>...` (source: pkg:src/composables/useFloorPlan.ts:61-65; docs@b784151:src/pages/composables/useFloorPlan.vue).
+- Call it from a component rendered **inside** an `MFloorPlan` slot (the docs demo uses `#overlay`). Outside a plan it throws `useFloorPlan() must be called inside <MFloorPlan>...` (source: pkg:src/composables/useFloorPlan.ts:61-65; docs@a6d865f:src/pages/composables/useFloorPlan.vue).
 - For controls **outside** the plan, keep a template ref to the plan and use `plan.value.context`: the same object, exposed by `MFloorPlan`. `MFloorPlanToolbar` and `MFloorPlanInspector` take the same thing as their `plan` prop (the ref, its `context`, or nothing inside the plan) (source: pkg:src/components/MFloorPlan.vue:1676-1678; pkg:src/components/MFloorPlanToolbar.vue:27-28; pkg:src/components/MFloorPlanToolbar.vue:48-54).
-- Prefer the context's actions (`update`, `addTable`, `undo`) to writing the `v-model` lists yourself: every edit made through the context is a step of the plan's undo history, whereas writing a list directly is not (source: pkg:src/composables/useFloorPlan.ts:8-12; docs@b784151:src/pages/composables/useFloorPlan.vue).
+- Prefer the context's actions (`update`, `addTable`, `undo`) to writing the `v-model` lists yourself: every edit made through the context is a step of the plan's undo history, whereas writing a list directly is not (source: pkg:src/composables/useFloorPlan.ts:8-12; docs@a6d865f:src/pages/composables/useFloorPlan.vue).
 - Not an M3 component and not an M3 pattern: it is plain state for a Floor plan family component (source: pkg:src/components/MFloorPlanToolbar.vue:11).
 
 ## Returns
@@ -46,7 +46,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 (source: pkg:src/composables/useFloorPlan.ts:13-56; pkg:src/components/MFloorPlan.vue:1639-1673)
 
-The context is a plain object whose members are refs, so Vue does not unwrap them in a template: write `plan.tables.value`, in a script and in a template alike (source: pkg:src/composables/useFloorPlan.ts:13-56; docs@b784151:src/components/demos/FloorStats.vue:7-8).
+The context is a plain object whose members are refs, so Vue does not unwrap them in a template: write `plan.tables.value`, in a script and in a template alike (source: pkg:src/composables/useFloorPlan.ts:13-56; docs@a6d865f:src/components/demos/FloorStats.vue:7-8).
 
 ## Lifecycle and SSR
 
@@ -195,11 +195,11 @@ const decorKinds = {
 
 - Calling it from the page that owns `MFloorPlan` (rather than from a child in a slot) throws: the provider is the plan itself. Use the template ref there (source: pkg:src/composables/useFloorPlan.ts:61-65; pkg:src/components/MFloorPlan.vue:1674).
 - `update()` and `addTable()` return and take table coordinates in the units of **your** `tables` list (for example cells with `cellSize`), while areas, walls and decor use plan units (source: pkg:src/components/MFloorPlan.vue:1606-1630).
-- Assigning to `plan.tables.value` is not an undo step; use `update` / `addTable` / `removeTables` (source: docs@b784151:src/pages/composables/useFloorPlan.vue).
+- Assigning to `plan.tables.value` is not an undo step; use `update` / `addTable` / `removeTables` (source: docs@a6d865f:src/pages/composables/useFloorPlan.vue).
 - Actions do not respect `editable`; a read-only plan can still be changed through the context (inferred from source: pkg:src/components/MFloorPlan.vue:1619-1638).
 - Through a template ref the members of `context` are still refs: `plan.value.context.selection.value` (source: pkg:src/__tests__/MFloorPlan.test.ts:373).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/composables/useFloorPlan.vue ; strip component: `src/components/demos/FloorStats.vue` in the same repo; site: https://m3ui.dev/composables/usefloorplan. Added in 1.3.1 (source: lib@5999b7c:CHANGELOG.md:357).
-- The full "Floor" example app uses the plan family (`MFloorPlan`, `MFloorPlanToolbar`, `MFloorPlanInspector`): https://github.com/SrWither/m3ui-vue-docs/tree/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/examples/floor (source: docs@b784151:src/examples/floor/README.md:3-5).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useFloorPlan.vue ; strip component: `src/components/demos/FloorStats.vue` in the same repo; site: https://m3ui.dev/composables/usefloorplan. Added in 1.3.1 (source: lib@63e26b0:CHANGELOG.md:362).
+- The full "Floor" example app uses the plan family (`MFloorPlan`, `MFloorPlanToolbar`, `MFloorPlanInspector`): https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/floor (source: docs@a6d865f:src/examples/floor/README.md:3-5).

@@ -11,8 +11,8 @@ sources:
   - "pkg:src/composables/dynamicColor.ts"
   - "pkg:src/composables/useColorPalette.ts"
   - "pkg:src/__tests__/dynamicColor.test.ts"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/PalettesPage.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/PalettesPage.vue"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
 
@@ -95,4 +95,4 @@ createApp(App)
 
 ## Demo
 
-- Source: docs@b784151:src/pages/PalettesPage.vue (copies `schemeToCss(scheme, 'brand')` to the clipboard)
+- Source: docs@a6d865f:src/pages/PalettesPage.vue (copies `schemeToCss(scheme, 'brand')` to the clipboard)

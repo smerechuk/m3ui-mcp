@@ -26,12 +26,12 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:7-17"
   - "nuxt:dist/module.mjs:71-86"
-  - "lib@5999b7c:CHANGELOG.md:149-150"
-  - "lib@5999b7c:CHANGELOG.md:470-481"
-  - "lib@5999b7c:CHANGELOG.md:569"
-  - "lib@5999b7c:CHANGELOG.md:588-601"
-  - "docs@b784151:src/pages/components/map/MMap.vue"
-  - "docs@b784151:src/examples/registry.ts:124-126"
+  - "lib@63e26b0:CHANGELOG.md:154-155"
+  - "lib@63e26b0:CHANGELOG.md:475-486"
+  - "lib@63e26b0:CHANGELOG.md:574"
+  - "lib@63e26b0:CHANGELOG.md:593-606"
+  - "docs@a6d865f:src/pages/components/map/MMap.vue"
+  - "docs@a6d865f:src/examples/registry.ts:124-126"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -40,7 +40,7 @@ verified:
 
 ## Summary
 
-`MMap` is a MapLibre GL wrapper exported from `@m3ui-vue/m3ui-vue/map` (not an M3 spec component) that styles MapLibre's controls, popups, attribution, and default markers with M3 tokens and Material Symbols icons, localizes MapLibre UI strings via `M3Locale`, exposes reactive viewport `v-model:*` bindings and local storage view persistence, and provides `MapContext` for child map components and `useMap()` (source: pkg:src/components/MMap.vue:2-20; pkg:src/components/MMap.vue:118-119; pkg:src/map.ts:1-8; lib@5999b7c:CHANGELOG.md:588).
+`MMap` is a MapLibre GL wrapper exported from `@m3ui-vue/m3ui-vue/map` (not an M3 spec component) that styles MapLibre's controls, popups, attribution, and default markers with M3 tokens and Material Symbols icons, localizes MapLibre UI strings via `M3Locale`, exposes reactive viewport `v-model:*` bindings and local storage view persistence, and provides `MapContext` for child map components and `useMap()` (source: pkg:src/components/MMap.vue:2-20; pkg:src/components/MMap.vue:118-119; pkg:src/map.ts:1-8; lib@63e26b0:CHANGELOG.md:593).
 
 ## Usage
 
@@ -53,7 +53,7 @@ verified:
 
 - Interactive restaurant/event floor plans or venue seat pickers: use `MFloorPlan` or `MSeatMap`.
 - Static raster images or anatomical diagrams: use `MLightbox` or `MBodyMap`.
-- Apps that cannot install the optional `maplibre-gl` peer dependency (`^5.0.0 || ^6.0.0`) (source: pkg:src/components/MMap.vue:7-8; lib@5999b7c:CHANGELOG.md:149).
+- Apps that cannot install the optional `maplibre-gl` peer dependency (`^5.0.0 || ^6.0.0`) (source: pkg:src/components/MMap.vue:7-8; lib@63e26b0:CHANGELOG.md:154).
 
 ## Anatomy and variants
 
@@ -90,7 +90,7 @@ verified:
 
 - Safe on SSR: `maplibre-gl` is imported only inside the client mount hook, browser local storage is read and written only in client hooks, and the default slot stays unrendered on the server until `map` exists; `ssr.test.ts` verifies server rendering outputs the empty container without throwing (source: pkg:src/components/MMap.vue:282-324; pkg:src/components/MMap.vue:396; pkg:src/__tests__/ssr.test.ts:94-99).
 - Nuxt auto-imports `<MMap>` from `@m3ui-vue/m3ui-vue/map` **only when** `maplibre-gl` is resolvable in `nuxt.options.modulesDir` (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:50-61).
-- With `maplibre-gl` 6, `@m3ui-vue/nuxt` (`mapWorker: true` by default) automatically injects a client plugin calling `setMapWorker()` with `maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url`; set `m3ui: { mapWorker: false }` in `nuxt.config` if you configure the worker yourself. You still need to import `maplibre-gl/dist/maplibre-gl.css` (source: nuxt:dist/module.mjs:71-86; lib@5999b7c:CHANGELOG.md:150).
+- With `maplibre-gl` 6, `@m3ui-vue/nuxt` (`mapWorker: true` by default) automatically injects a client plugin calling `setMapWorker()` with `maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url`; set `m3ui: { mapWorker: false }` in `nuxt.config` if you configure the worker yourself. You still need to import `maplibre-gl/dist/maplibre-gl.css` (source: nuxt:dist/module.mjs:71-86; lib@63e26b0:CHANGELOG.md:155).
 
 ## Examples
 
@@ -244,7 +244,7 @@ const adapter = orvianAdapter()
 
 ## Pitfalls
 
-- **Blank map with `maplibre-gl` 6**: MapLibre 6 loads its worker from a separate file; without `setMapWorker()` or `workerUrl` under a bundler like Vite, the canvas stays blank (in Nuxt, `@m3ui-vue/nuxt` handles this automatically when `mapWorker` is `true`) (source: pkg:src/components/MMap.vue:9-10; pkg:src/components/MMap.vue:65-69; lib@5999b7c:CHANGELOG.md:150).
+- **Blank map with `maplibre-gl` 6**: MapLibre 6 loads its worker from a separate file; without `setMapWorker()` or `workerUrl` under a bundler like Vite, the canvas stays blank (in Nuxt, `@m3ui-vue/nuxt` handles this automatically when `mapWorker` is `true`) (source: pkg:src/components/MMap.vue:9-10; pkg:src/components/MMap.vue:65-69; lib@63e26b0:CHANGELOG.md:155).
 - **Missing CSS or height**: forgetting `maplibre-gl/dist/maplibre-gl.css` or omitting a height class collapses the map or breaks control/popup positioning (source: pkg:src/components/MMap.vue:7-8; pkg:src/components/MMap.vue:392-393).
 - **`persist` overrides initial `center`/`zoom`**: when `persist` is enabled and browser local storage already stores a view, saved coordinates win over `center`, `zoom`, `bearing`, and `pitch` props on mount; pass unique string keys if you render multiple persisted maps on the same origin (source: pkg:src/components/MMap.vue:60-63; pkg:src/components/MMap.vue:289-295; pkg:src/__tests__/MMap.test.ts:121-126).
 - **Viewport two-way bindings update only on `moveend`**: `update:center`, `update:zoom`, `update:bearing`, and `update:pitch` fire when a gesture or animation finishes, not on every frame during panning, and programmatic prop changes jump immediately via `jumpTo` (source: pkg:src/components/MMap.vue:314-319; pkg:src/components/MMap.vue:345-359).
@@ -257,5 +257,5 @@ const adapter = orvianAdapter()
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/map/MMap.vue and https://m3ui.dev/components/map/mmap
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMap.vue and https://m3ui.dev/components/map/mmap
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

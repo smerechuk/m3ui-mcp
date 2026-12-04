@@ -18,12 +18,12 @@ sources:
   - "pkg:src/components/MAutocomplete.vue:332-470"
   - "pkg:src/components/MAutocomplete.vue:472-500"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:218"
-  - "lib@5999b7c:CHANGELOG.md:490"
-  - "lib@5999b7c:CHANGELOG.md:542"
-  - "lib@5999b7c:CHANGELOG.md:574"
-  - "lib@5999b7c:CHANGELOG.md:897"
-  - "docs@b784151:src/pages/components/inputs/MAutocomplete.vue"
+  - "lib@63e26b0:CHANGELOG.md:223"
+  - "lib@63e26b0:CHANGELOG.md:495"
+  - "lib@63e26b0:CHANGELOG.md:547"
+  - "lib@63e26b0:CHANGELOG.md:579"
+  - "lib@63e26b0:CHANGELOG.md:902"
+  - "docs@a6d865f:src/pages/components/inputs/MAutocomplete.vue"
   - "https://m3.material.io/components/menus/overview"
   - "pkg:src/composables/_useFollowAnchor.ts:8-97"
 verified: { by: "c01-inputs-fields", at: "2026-11-26", method: "source-read" }
@@ -74,13 +74,13 @@ choose one. The value is one option value; free text is never accepted as a valu
   (source: pkg:src/components/MAutocomplete.vue:186-191; pkg:src/components/MAutocomplete.vue:161-169).
 - **debounce**: with `debounce` above 0 the local filter is delayed that many ms and `debounced` fires with the query;
   with 0 the filter is immediate and `debounced` is never emitted (source: pkg:src/components/MAutocomplete.vue:96-103).
-- **clearable**: the clear button emits `null` and closes the list (source: pkg:src/components/MAutocomplete.vue:393; lib@5999b7c:CHANGELOG.md:218).
+- **clearable**: the clear button emits `null` and closes the list (source: pkg:src/components/MAutocomplete.vue:393; lib@63e26b0:CHANGELOG.md:223).
 - An outside `mousedown` closes the docked list. Scrolling does not close it: `useFollowAnchor` re-places the panel on scroll and resize and closes it only when the field is scrolled out of view or hidden (source: pkg:src/components/MAutocomplete.vue:240; pkg:src/composables/_useFollowAnchor.ts:8-97). The modal locks page scroll and joins the
   Escape stack, so a surrounding dialog is not closed by the same key press (source: pkg:src/components/MAutocomplete.vue:178-179;
-  pkg:src/components/MAutocomplete.vue:200-217; lib@5999b7c:CHANGELOG.md:490; lib@5999b7c:CHANGELOG.md:574).
+  pkg:src/components/MAutocomplete.vue:200-217; lib@63e26b0:CHANGELOG.md:495; lib@63e26b0:CHANGELOG.md:579).
 - The panel is repositioned whenever the filtered list changes while open (source: pkg:src/components/MAutocomplete.vue:273-276).
 - Empty results show `noResultsText`, default the locale key `noResults` (source: pkg:src/components/MAutocomplete.vue:128; pkg:src/components/MAutocomplete.vue:462-465).
-- `class`, `style` and other attributes are forwarded to the field `<div>` (source: pkg:src/components/MAutocomplete.vue:21; pkg:src/components/MAutocomplete.vue:333; lib@5999b7c:CHANGELOG.md:897).
+- `class`, `style` and other attributes are forwarded to the field `<div>` (source: pkg:src/components/MAutocomplete.vue:21; pkg:src/components/MAutocomplete.vue:333; lib@63e26b0:CHANGELOG.md:902).
 - The field is a real `<input type="text" role="combobox" autocomplete="off">` (unlike `MSelect`), but the model value is the option `value`, not the typed text: while closed the input shows the selected option label, while open it shows the typed `search`. Focusing the field clears `search` and opens the list; choosing an option blurs the input. `name` is not rendered on the input (it only registers the field in `MForm`), and the input has no native `placeholder` when a `label` exists (source: pkg:src/components/MAutocomplete.vue:214-217; pkg:src/components/MAutocomplete.vue:204-209; pkg:src/components/MAutocomplete.vue:306-309; pkg:src/components/MAutocomplete.vue:394-411).
 - Filtering is a case-insensitive `label.includes(query)` over `options`; there is no diacritics folding, so "zolw" does not match "Żółw" (source: pkg:src/components/MAutocomplete.vue:155-159).
 - Free text is never a value: typing without choosing an option leaves `modelValue` unchanged, and on blur the typed text is discarded (source: pkg:src/components/MAutocomplete.vue:194-202; pkg:src/components/MAutocomplete.vue:219-224).
@@ -98,7 +98,7 @@ choose one. The value is one option value; free text is never accepted as a valu
 
 - The input is `role="combobox"` with `aria-autocomplete="list"`, `aria-expanded`, `aria-controls`,
   `aria-activedescendant` (the highlighted option), `aria-required`, `aria-invalid` and `aria-disabled`
-  (source: pkg:src/components/MAutocomplete.vue:360-368; lib@5999b7c:CHANGELOG.md:542).
+  (source: pkg:src/components/MAutocomplete.vue:360-368; lib@63e26b0:CHANGELOG.md:547).
 - The list is `role="listbox"` of `role="option"` with `aria-selected`; the modal is a labelled dialog
   (source: pkg:src/components/MAutocomplete.vue:430-442; pkg:src/components/MAutocomplete.vue:478-483).
 - Clear and close buttons are named from the locale keys `clear` and `close`; the modal search placeholder is the
@@ -240,5 +240,5 @@ const locationId = defineModel<string | null>({ default: null })
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mautocomplete
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MAutocomplete.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MAutocomplete.vue
 - Used by example apps: none in the registry.

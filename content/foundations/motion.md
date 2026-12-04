@@ -137,6 +137,46 @@ tokens:
     group: duration
     use: "500ms: emphasized on-screen transition, container transform"
     usePl: "500 ms: wyraźne przejście na ekranie, container transform"
+  - token: short-1
+    group: duration
+    use: "50ms: fastest utility feedback (short = small, utility-focused motion)"
+    usePl: "50 ms: najszybsza drobna informacja zwrotna (short = mały, użytkowy ruch)"
+  - token: short-3
+    group: duration
+    use: "150ms: small utility motion such as a selection control or icon change"
+    usePl: "150 ms: drobny użytkowy ruch, np. kontrolka wyboru lub zmiana ikony"
+  - token: medium-3
+    group: duration
+    use: "350ms: element that moves or grows across part of the screen (medium)"
+    usePl: "350 ms: element przesuwający się lub rosnący na części ekranu (medium)"
+  - token: long-1
+    group: duration
+    use: "450ms: large, expressive transition (long)"
+    usePl: "450 ms: duże, wyraziste przejście (long)"
+  - token: long-3
+    group: duration
+    use: "550ms: large, expressive transition (long)"
+    usePl: "550 ms: duże, wyraziste przejście (long)"
+  - token: long-4
+    group: duration
+    use: "600ms: longest of the long transitions"
+    usePl: "600 ms: najdłuższe z długich przejść"
+  - token: extra-long-1
+    group: duration
+    use: "700ms: slow ambient or background motion (extra-long)"
+    usePl: "700 ms: powolny ruch tła lub otoczenia (extra-long)"
+  - token: extra-long-2
+    group: duration
+    use: "800ms: slow ambient or background motion"
+    usePl: "800 ms: powolny ruch tła lub otoczenia"
+  - token: extra-long-3
+    group: duration
+    use: "900ms: slow ambient or background motion"
+    usePl: "900 ms: powolny ruch tła lub otoczenia"
+  - token: extra-long-4
+    group: duration
+    use: "1000ms: slowest ambient motion"
+    usePl: "1000 ms: najwolniejszy ruch otoczenia"
 sources:
   - "https://m3.material.io/styles/motion/overview/how-it-works"
   - "https://m3.material.io/styles/motion/overview/specs"

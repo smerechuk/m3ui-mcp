@@ -17,9 +17,10 @@ sources:
   - "pkg:dist/api.json"
   - "pkg:src/composables/useLocale.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:895"
-  - "docs@b784151:src/pages/components/data-display/MTree.vue"
-  - "docs@b784151:src/examples/registry.ts"
+  - "lib@63e26b0:CHANGELOG.md:900"
+  - "docs@a6d865f:src/pages/components/data-display/MTree.vue"
+  - "docs@a6d865f:src/examples/registry.ts"
+  - "pkg:src/styles/theme.css:6-11"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -50,7 +51,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - Children sit in a block with `ms-3`, a start-side `outline-variant` line (`border-s`) and `ps-2` (logical properties, so the guide line and indent flip in RTL, and the chevron rotates with `m3-rtl:-rotate-90`); each level indents by that block (source: pkg:src/components/_MTreeNode.vue:156-159).
 - Selected row: `bg-primary/10`, label `text-primary font-medium`, icon `text-primary`; hover `on-surface` at 4%; a disabled node is dimmed (opacity 38%) with `cursor-not-allowed` (source: pkg:src/components/_MTreeNode.vue:82-92; pkg:src/components/_MTreeNode.vue:124-133).
 - Empty state: when `nodes` is empty, an `account_tree` icon with `emptyText`, else the locale string `noItems` ("No items" in English) (source: pkg:src/components/MTree.vue:172-175; pkg:src/composables/useLocale.ts:749).
-- Two scoped slots forward through the recursion in the source and demo: one replacing a node's label and one adding trailing content, both with `{ node }`. They are not in `api.json` (see Pitfalls) (source: pkg:src/components/_MTreeNode.vue:134; pkg:src/components/_MTreeNode.vue:146; docs@b784151:src/pages/components/data-display/MTree.vue:44-47).
+- Two scoped slots forward through the recursion in the source and demo: one replacing a node's label and one adding trailing content, both with `{ node }`. They are not in `api.json` (see Pitfalls) (source: pkg:src/components/_MTreeNode.vue:134; pkg:src/components/_MTreeNode.vue:146; docs@a6d865f:src/pages/components/data-display/MTree.vue:44-47).
 
 ## Behavior
 
@@ -203,9 +204,10 @@ Locations come from your reactive data source; clicking an already selected loca
 - Duplicate ids share expansion, selection and check state; ids must be unique across the whole tree (inferred from source: pkg:src/components/MTree.vue:99-106).
 - `defaultExpanded` is not reactive: after replacing `nodes` with a new tree, call `expandAll()` yourself (source: pkg:src/components/MTree.vue:93-99).
 - Setting `selected` to an id that is inside a collapsed branch does not open the branch (inferred from source: pkg:src/components/MTree.vue:110).
-- The empty text defaulted to Spanish in earlier versions; it now comes from the locale (source: lib@5999b7c:CHANGELOG.md:895).
+- The empty text defaulted to Spanish in earlier versions; it now comes from the locale (source: lib@63e26b0:CHANGELOG.md:900).
+- Before 1.10.2 the expanded chevron's rotation (`m3-rtl:-rotate-90`) followed the page's `lang`, not `dir`: Tailwind's lightningcss rewrote the `m3-rtl:` variant's `:dir(rtl)` into `:lang(ar)`, `:lang(he)`… checks, so a `dir="rtl"` page in another language was not mirrored. 1.10.2 matches the `dir` attribute; on an older version also set a right-to-left `lang` (source: pkg:src/styles/theme.css:6-11; lib@63e26b0:CHANGELOG.md:11; pkg:src/components/_MTreeNode.vue:102).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MTree.vue; site: https://m3ui.dev/components/data-display/mtree.
-- Example application using it: forge (file tree beside the code) (source: docs@b784151:src/examples/registry.ts).
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MTree.vue; site: https://m3ui.dev/components/data-display/mtree.
+- Example application using it: forge (file tree beside the code) (source: docs@a6d865f:src/examples/registry.ts).

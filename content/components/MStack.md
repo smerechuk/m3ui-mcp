@@ -13,7 +13,7 @@ sources:
   - "pkg:src/components/MStack.vue:1-79"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "docs@b784151:src/pages/components/layout/MStack.vue"
+  - "docs@a6d865f:src/pages/components/layout/MStack.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -46,7 +46,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - When `divider` is `false`, `<slot />` renders normally with `gap-*` (source: pkg:src/components/MStack.vue:58; pkg:src/components/MStack.vue:77).
 - When `divider` is `true`, `gap` is suppressed (`!props.divider && gapClasses[props.gap]`) and children are rendered one by one via `<component :is="_" />` from `$slots.default?.()` with `<div role="separator" />` inserted at `i > 0` (source: pkg:src/components/MStack.vue:58; pkg:src/components/MStack.vue:71-76).
-- Because the separator `<div>` has no margin or padding classes, adjacent items sit flush against the 1px line unless the child items add their own padding or margin (source: pkg:src/components/MStack.vue:64-66; docs@b784151:src/pages/components/layout/MStack.vue:73-77).
+- Because the separator `<div>` has no margin or padding classes, adjacent items sit flush against the 1px line unless the child items add their own padding or margin (source: pkg:src/components/MStack.vue:64-66; docs@a6d865f:src/pages/components/layout/MStack.vue:73-77).
 
 ## Styling
 
@@ -151,4 +151,4 @@ const props = defineProps<{
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MStack.vue and https://m3ui.dev/components/layout/mstack
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MStack.vue and https://m3ui.dev/components/layout/mstack

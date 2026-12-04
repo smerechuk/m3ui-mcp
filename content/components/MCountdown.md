@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:215"
-  - "docs@b784151:src/pages/components/data-display/MCountdown.vue"
+  - "lib@63e26b0:CHANGELOG.md:220"
+  - "docs@a6d865f:src/pages/components/data-display/MCountdown.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -28,7 +28,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Dispatch cutoffs, flash-sale deadlines, scheduled maintenance windows or SLA targets counting down to zero (docs@b784151:src/pages/components/data-display/MCountdown.vue).
+- Dispatch cutoffs, flash-sale deadlines, scheduled maintenance windows or SLA targets counting down to zero (docs@a6d865f:src/pages/components/data-display/MCountdown.vue).
 - Compact inline timers inside toolbars or list subtitles (`variant="inline"`, `size="sm"`), or hero countdown blocks (`variant="boxes"`, `size="lg"`) (source: pkg:src/components/MCountdown.vue:37-40).
 - Custom layouts or completion states via `#default` (receiving `CountdownParts`) and `#finished` (source: pkg:src/components/MCountdown.vue:22-23; pkg:src/components/MCountdown.vue:170-171).
 
@@ -154,4 +154,4 @@ const urgent = ref(false)
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MCountdown.vue and https://m3ui.dev/components/data-display/mcountdown
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MCountdown.vue and https://m3ui.dev/components/data-display/mcountdown

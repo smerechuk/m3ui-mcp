@@ -15,9 +15,9 @@ sources:
   - "pkg:src/composables/useLocale.ts:38-41"
   - "pkg:src/composables/useLocale.ts:678-681"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:795-797"
-  - "lib@5999b7c:CHANGELOG.md:829-831"
-  - "docs@b784151:src/pages/components/utility/MFileUpload.vue"
+  - "lib@63e26b0:CHANGELOG.md:800-802"
+  - "lib@63e26b0:CHANGELOG.md:834-836"
+  - "docs@a6d865f:src/pages/components/utility/MFileUpload.vue"
   - "pkg:src/styles/theme.css:55"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -30,7 +30,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Uploading packing photos, damaged-parcel evidence, CSV/XML imports, or user avatars (optionally feeding the selected `File` into `MImageCropper`) (source: pkg:src/components/MFileUpload.vue:155-179; lib@5999b7c:CHANGELOG.md:415).
+- Uploading packing photos, damaged-parcel evidence, CSV/XML imports, or user avatars (optionally feeding the selected `File` into `MImageCropper`) (source: pkg:src/components/MFileUpload.vue:155-179; lib@63e26b0:CHANGELOG.md:420).
 - Tracking per-file upload progress or errors in place by mutating `entry.status` and `entry.progress` on the reactive objects emitted by `@select` or bound via `v-model` (source: pkg:src/components/MFileUpload.vue:166-174; pkg:src/__tests__/MFileUpload.test.ts:22-33).
 
 ### When not to use
@@ -49,7 +49,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Behavior
 
 - Filtering: dropped or picked files are filtered by `accept` (extension like `.png`, wildcard MIME like `image/*`, or exact MIME type) and `maxSize` (bytes); rejected files are silently omitted (source: pkg:src/components/MFileUpload.vue:136-147; pkg:src/components/MFileUpload.vue:155-161).
-- Single vs multiple: with `multiple` = `false` (default), accepting new files replaces the list with the first valid file; if all dropped/picked files are rejected, the existing file is kept intact. With `multiple`, new files are appended (source: pkg:src/components/MFileUpload.vue:177; lib@5999b7c:CHANGELOG.md:830).
+- Single vs multiple: with `multiple` = `false` (default), accepting new files replaces the list with the first valid file; if all dropped/picked files are rejected, the existing file is kept intact. With `multiple`, new files are appended (source: pkg:src/components/MFileUpload.vue:177; lib@63e26b0:CHANGELOG.md:835).
 - Reactive entries: each accepted file is wrapped with `reactive()` (`{ file, id: crypto.randomUUID(), progress: 0, status: 'pending', preview }`), so mutating `entry.status` or `entry.progress` inside a `@select` handler immediately updates the rendered row (source: pkg:src/components/MFileUpload.vue:166-174; pkg:src/__tests__/MFileUpload.test.ts:22-33).
 - Preview URL cleanup: image files (`file.type.startsWith('image/')`) get a `URL.createObjectURL(file)` preview; preview URLs are revoked via `URL.revokeObjectURL` whenever an entry leaves `files` (remove button, `clear()`, or a parent `v-model` update), and on unmount when uncontrolled (source: pkg:src/components/MFileUpload.vue:98-109; pkg:src/__tests__/MFileUpload.test.ts:47-55).
 - Events: `@select` fires with the newly accepted `UploadFile[]` (which may be `[]` if all files were rejected); `@remove` fires with the removed `UploadFile` when a row's remove button is clicked; `@blur` fires when focus leaves the zone (source: pkg:src/components/MFileUpload.vue:73-78; pkg:src/components/MFileUpload.vue:131-134; pkg:src/components/MFileUpload.vue:177-196).
@@ -205,5 +205,5 @@ const files = ref([])
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MFileUpload.vue; site: https://m3ui.dev/components/utility/mfileupload.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MFileUpload.vue; site: https://m3ui.dev/components/utility/mfileupload.
 - Used by example apps: `photo` (https://m3ui.dev/examples).

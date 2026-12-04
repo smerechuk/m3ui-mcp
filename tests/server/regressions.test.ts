@@ -5,11 +5,13 @@ import { afterAll, describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { createContext, SERVER_VERSION } from '../../src/create-server.ts'
 import { findComponent, findValue } from '../../src/tool.ts'
-import { jsonList } from '../../src/format.ts'
+import { fitParts, jsonList } from '../../src/format.ts'
 import type { AnyTool } from '../../src/tools/index.ts'
 import { allTools } from '../../src/tools/index.ts'
 import getDemoSource from '../../src/tools/get-demo-source.ts'
 import getComponent from '../../src/tools/get-component.ts'
+import getComposable from '../../src/tools/get-composable.ts'
+import findToken from '../../src/tools/find-token.ts'
 import getGuideline from '../../src/tools/get-guideline.ts'
 import getLocaleKeys from '../../src/tools/get-locale-keys.ts'
 import getTokens from '../../src/tools/get-tokens.ts'
@@ -25,6 +27,25 @@ describe('regresje check_template na pełnych danych', () => {
   const ctx = createContext()
   const check = (code: string) => JSON.parse(call(checkTemplate, { code, format: 'json' }, ctx).text).data
 
+  it('błąd nie ginie za limitem przy wielu notatkach native-event (najpierw błędy, notatki zwinięte)', () => {
+    const buttons = Array.from({ length: 80 }, (_, i) => `  <MButton variant="text" @click="go(${i})">A${i}</MButton>`).join('\n')
+    const code = `<script setup lang="ts">
+import { MButton } from '@m3ui-vue/m3ui-vue'
+function go(n: number) { return n }
+</script>
+<template>
+<div>
+${buttons}
+  <MButton size="small">X</MButton>
+</div>
+</template>`
+    const md = call(checkTemplate, { code }, ctx).text
+    expect(md).toContain('[bad-value]')
+    expect(md).toContain('80× at L7:')
+    expect(md.length).toBeLessThan(2000)
+    const data = check(code)
+    expect(data.issues[0].code).toBe('bad-value')
+  })
   it('wykrywa komponent importowany z obcego pakietu', () => {
     const data = check(`<script setup lang="ts">\nimport { MButton } from 'vue'\n</script>\n<template><MButton /></template>`)
     expect(data.valid).toBe(false)
@@ -232,5 +253,160 @@ describe('normalizacja nazw w findComponent i findValue', () => {
     expect(findValue(ctx.store, 'use-theme')?.name).toBe('useTheme')
     expect(findValue(ctx.store, 'useM3Theme')?.name).toBe('useTheme')
     expect(findValue(ctx.store, 'flag emoji')?.name).toBe('flagEmoji')
+  })
+})
+
+describe('get_component: pułapki w domyślnym wyniku', () => {
+  const ctx = createContext()
+
+  it('domyślnie pokazuje Pitfalls zaraz po API i podsumowaniu, a resztę wskazuje w Next', () => {
+    const md = call(getComponent, { name: 'MButton' }, ctx).text
+    expect(md).toContain('## Pitfalls')
+    expect(md.indexOf('## Summary')).toBeLessThan(md.indexOf('## Pitfalls'))
+    expect(md).toMatch(/Next: get_component\(\{"name":"MButton","sections":\["usage"/)
+  })
+
+  it('jawne sections zachowują kolejność karty', () => {
+    const md = call(getComponent, { name: 'MButton', sections: ['pitfalls', 'usage'], maxChars: 30000 }, ctx).text
+    expect(md.indexOf('## Usage')).toBeLessThan(md.indexOf('## Pitfalls'))
+  })
+})
+
+describe('get_composable: pułapki w domyślnym wyniku', () => {
+  it('useScrollReveal domyślnie pokazuje Pitfalls przed Usage', () => {
+    const md = call(getComposable, { name: 'useScrollReveal' }, createContext()).text
+    expect(md).toContain('## Pitfalls')
+    expect(md.indexOf('## Pitfalls')).toBeLessThan(md.indexOf('## Usage') === -1 ? Infinity : md.indexOf('## Usage'))
+  })
+})
+
+describe('domyślny widok przepisów i wytycznych', () => {
+  const ctx = createContext()
+
+  it('fitParts z skip pomija za długą część i bierze krótsze po niej', () => {
+    const p = (key: string, n: number) => ({ key, markdown: 'x'.repeat(n), json: null })
+    const fit = fitParts([p('a', 50), p('b', 500), p('c', 30)], 100, (x) => x.markdown.length, { skip: true })
+    expect(fit.included.map((x) => x.key)).toEqual(['a', 'c'])
+    expect(fit.omitted).toEqual(['b'])
+    expect(fitParts([p('a', 50), p('b', 500), p('c', 30)], 100, (x) => x.markdown.length).omitted).toEqual(['b', 'c'])
+  })
+
+  it('przepis pokazuje kod przed listą komponentów, a wytyczna sekcję In M3UI', () => {
+    const recipe = call(getRecipe, { id: 'dashboard-stat-card' }, ctx).text
+    expect(recipe).toContain('## Code')
+    expect(recipe.indexOf('## Code')).toBeLessThan(recipe.indexOf('## Components') === -1 ? Infinity : recipe.indexOf('## Components'))
+    const guide = call(getGuideline, { topic: 'elevation' }, ctx).text
+    expect(guide).toContain('## In M3UI')
+  })
+})
+
+describe('typy-aliasy unii i typy wewnętrzne', () => {
+  const ctx = createContext()
+  const check = (code: string) => JSON.parse(call(checkTemplate, { code, format: 'json' }, ctx).text).data
+
+  it('check_template sprawdza wartości propsa typowanego aliasem unii (także typu wewnętrznego)', () => {
+    const scanner = check('<MQRScanner facing="front" />')
+    expect(scanner.issues.find((i: { code: string }) => i.code === 'bad-value')?.message).toContain('user, environment')
+    expect(check('<MQRScanner facing="environment" />').issues.some((i: { code: string }) => i.code === 'bad-value')).toBe(false)
+  })
+
+  it('get_type otwiera typ wewnętrzny użyty w propsie (CameraFacing, TimeUnit)', () => {
+    for (const name of ['CameraFacing', 'TimeUnit']) {
+      const md = call(getType, { name }, ctx).text
+      expect(md).toContain(`type ${name} =`)
+      expect(md).toContain('internal, not exported')
+    }
+  })
+})
+
+describe('aliasy unii rozpisane na kilka linii i mieszane z napisami', () => {
+  const ctx = createContext()
+  const bad = (code: string) => JSON.parse(call(checkTemplate, { code, format: 'json' }, ctx).text).data.issues.filter((i: { code: string }) => i.code === 'bad-value')
+
+  it('sprawdza MText variant (alias wielolinijkowy) i MNavigationSuite layout ("auto" | alias)', () => {
+    expect(bad('<MText variant="huge">x</MText>')[0]?.message).toContain('title-large')
+    expect(bad('<MText variant="title-large">x</MText>')).toEqual([])
+    expect(bad('<MNavigationSuite layout="x" />')[0]?.message).toContain('auto, bar')
+    expect(bad('<MNavigationSuite layout="rail" />')).toEqual([])
+  })
+})
+
+describe('tabela propsów rozpisuje wartości aliasu unii', () => {
+  it('MQRScanner facing pokazuje CameraFacing wraz z wartościami', () => {
+    const md = call(getComponent, { name: 'MQRScanner', sections: ['props'], maxChars: 30000 }, createContext()).text
+    expect(md).toMatch(/`CameraFacing`: `'user' \\| 'environment'`/)
+  })
+})
+
+describe('JSON propsów z wartościami aliasu', () => {
+  it('MQRScanner facing ma values w formacie JSON', () => {
+    const data = JSON.parse(call(getComponent, { name: 'MQRScanner', sections: ['props'], format: 'json', maxChars: 30000 }, createContext()).text).data
+    expect(data.api.props.find((p: { name: string }) => p.name === 'facing').values).toEqual(['user', 'environment'])
+  })
+})
+
+describe('regresje find_token', () => {
+  const ctx = createContext()
+  const first = (intent: string) => JSON.parse(call(findToken, { intent, format: 'json', limit: 3 }, ctx).text).data.results.map((r: { token: string }) => r.token)
+
+  it('własne słowa zapytania wygrywają ze słowami słownika (tło strony to surface)', () => {
+    expect(first('page background')[0]).toBe('surface')
+    expect(first('tło strony')[0]).toBe('surface')
+    expect(first('tekst pomocniczy')[0]).toBe('on-surface-variant')
+    expect(first('linia podziału')[0]).toBe('outline-variant')
+  })
+
+  it('starsze role (background, surface-variant) nie wyprzedzają następców', () => {
+    for (const intent of ['page background', 'selected chip background', 'snackbar background']) {
+      expect(first(intent)).not.toContain('background')
+      expect(first(intent)).not.toContain('surface-variant')
+    }
+  })
+
+  it('tokeny z nowymi opisami użycia są znajdowane', () => {
+    expect(first('snackbar action')[0]).toBe('inverse-primary')
+    expect(first('kolor sukcesu')[0]).toMatch(/^success/)
+    expect(first('szybka animacja')[0]).toMatch(/^short-/)
+  })
+
+  it('przy zaokrągleniach podpowiada rounded-full (nie ma go w skali motywu)', () => {
+    expect(call(findToken, { intent: 'zaokrąglenie przycisku' }, ctx).text).toContain('`rounded-full`')
+    expect(JSON.parse(call(findToken, { intent: 'button corner radius', format: 'json' }, ctx).text).data.note).toContain('rounded-full')
+    expect(call(findToken, { intent: 'tło strony' }, ctx).text).not.toContain('rounded-full')
+  })
+})
+
+describe('regresje typów exposed', () => {
+  const exposed = (name: string) => JSON.parse(call(getComponent, { name, sections: ['exposed'], format: 'json', maxChars: 30000 }, createContext()).text).data.api.exposed as { name: string; type: string }[]
+  const typeOf = (name: string, member: string) => exposed(name).find((x) => x.name === member)?.type
+
+  it('bez zbędnego „| undefined” przy parametrach opcjonalnych i wyniku void', () => {
+    expect(typeOf('MTextField', 'focus')).toBe('(options?: FocusOptions) => void')
+    expect(typeOf('MFlow', 'setViewport')).toBe('(v: Partial<FlowViewport>, opts?: { animate?: boolean; }) => void')
+  })
+
+  it('zwracane undefined zostaje (to część wyniku)', () => {
+    expect(typeOf('MFlow', 'getNode')).toBe('(id: string) => FlowNode<any> | undefined')
+  })
+
+  it('ref do komponentu potomnego to InstanceType, nie rozwinięta instancja', () => {
+    expect(typeOf('MPdfSigner', 'viewer')).toBe('InstanceType<typeof MPdfViewer> | undefined')
+  })
+})
+
+describe('regresje pomocników MFormRenderer', () => {
+  const ctx = createContext()
+  const json = (name: string) => JSON.parse(call(getComposable, { name, format: 'json', maxChars: 40000 }, ctx).text).data
+
+  it('podpis i opis z deklaracji w .vue, gdy api.json ma puste', () => {
+    const v = json('emptyValue')
+    expect(v.signature).toBe('emptyValue(f: FormFieldSchema): unknown')
+    expect(v.kind).toBe('function')
+    expect(v.description).toMatch(/before anything is typed/)
+  })
+
+  it('opisane na karcie fieldVisible, nie createFilter', () => {
+    for (const name of ['fieldVisible', 'isValueField', 'emptyValue', 'normalizeOptions']) expect(json(name).coveredBy).toBe('fieldVisible')
+    expect(call(getComposable, { name: 'createFilter', maxChars: 40000 }, ctx).text).not.toMatch(/fieldMissing/)
   })
 })

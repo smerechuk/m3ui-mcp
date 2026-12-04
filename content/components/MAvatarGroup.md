@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/backlogComponents.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md:30"
-  - "docs@b784151:src/pages/components/data-display/MAvatarGroup.vue"
+  - "lib@63e26b0:CHANGELOG.md:35"
+  - "docs@a6d865f:src/pages/components/data-display/MAvatarGroup.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MAvatarGroup` shows a stack of overlapping avatars for the people on something (a document's editors, a chat's members, who is here now), with an optional presence dot on each and a "+N" for the rest. Hovering or focusing the stack spreads it out, and each avatar names its person in a tooltip. (source: pkg:src/components/MAvatarGroup.vue:2-10; lib@5999b7c:CHANGELOG.md:30)
+`MAvatarGroup` shows a stack of overlapping avatars for the people on something (a document's editors, a chat's members, who is here now), with an optional presence dot on each and a "+N" for the rest. Hovering or focusing the stack spreads it out, and each avatar names its person in a tooltip. (source: pkg:src/components/MAvatarGroup.vue:2-10; lib@63e26b0:CHANGELOG.md:35)
 
 ## Usage
 
@@ -135,4 +135,4 @@ const people = [
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/data-display/MAvatarGroup.vue and https://m3ui.dev/components/data-display/mavatargroup
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MAvatarGroup.vue and https://m3ui.dev/components/data-display/mavatargroup

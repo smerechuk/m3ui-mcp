@@ -83,7 +83,6 @@ function onCapture(result: { blob: Blob; dataUrl: string; width: number; height:
 </template>
 ```
 
-
 ### Nuxt usage
 
 ```vue
@@ -98,7 +97,6 @@ function onCapture(result: { blob: Blob; dataUrl: string }) {
   <MCameraCapture @capture="onCapture" />
 </template>
 ```
-
 
 ### Rear camera
 
@@ -125,4 +123,4 @@ const photo = ref<string | null>(null)
 
 ## Demo
 
-Component added in a recent release; demo page not yet available on m3ui.dev.
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/media/MCameraCapture.vue and https://m3ui.dev/components/media/mcameracapture

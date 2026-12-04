@@ -16,26 +16,26 @@ sources:
   - "pkg:src/__tests__/adaptiveLayouts.test.ts:50-85"
   - "pkg:src/__tests__/adaptiveLayouts.test.ts:159-190"
   - "pkg:src/index.ts:182-183"
-  - "lib@5999b7c:CHANGELOG.md:775"
-  - "lib@5999b7c:CHANGELOG.md:778-779"
-  - "lib@5999b7c:CHANGELOG.md:596"
-  - "lib@5999b7c:CHANGELOG.md:610"
+  - "lib@63e26b0:CHANGELOG.md:780"
+  - "lib@63e26b0:CHANGELOG.md:783-784"
+  - "lib@63e26b0:CHANGELOG.md:601"
+  - "lib@63e26b0:CHANGELOG.md:615"
   - "nuxt:README.md:158-166"
   - "pkg:src/composables/viewportHints.ts:21-52"
   - "pkg:src/composables/viewportHints.ts:71-79"
   - "nuxt:dist/runtime/plugin.js:15-18"
   - "nuxt:dist/module.d.mts:42-55"
   - "nuxt:dist/module.mjs:28-29"
-  - "lib@5999b7c:CHANGELOG.md:756"
-  - "docs@b784151:src/pages/components/layout/MNavigationSuite.vue"
-  - "docs@b784151:src/examples/registry.ts"
+  - "lib@63e26b0:CHANGELOG.md:761"
+  - "docs@a6d865f:src/pages/components/layout/MNavigationSuite.vue"
+  - "docs@a6d865f:src/examples/registry.ts"
   - "https://m3.material.io/components/navigation-bar/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-One navigation for every screen size, after Material 3's `NavigationSuiteScaffold`. You give it destinations and content; it renders a short bottom bar on a phone, the same bar with icons beside labels on a phone in landscape, and a navigation rail on a tablet or wider (source: pkg:src/components/MNavigationSuite.vue:62-69; lib@5999b7c:CHANGELOG.md:775).
+One navigation for every screen size, after Material 3's `NavigationSuiteScaffold`. You give it destinations and content; it renders a short bottom bar on a phone, the same bar with icons beside labels on a phone in landscape, and a navigation rail on a tablet or wider (source: pkg:src/components/MNavigationSuite.vue:62-69; lib@63e26b0:CHANGELOG.md:780).
 
 ## Usage
 
@@ -75,8 +75,8 @@ One navigation for every screen size, after Material 3's `NavigationSuiteScaffol
 - v-model: `modelValue` is the selected `value` and is required. Picking a destination emits `update:modelValue` from either navigation; the suite holds no selection of its own (source: pkg:src/components/MNavigationSuite.vue:35-36; pkg:src/components/MNavigationSuite.vue:81; pkg:src/__tests__/adaptiveLayouts.test.ts:77-84).
 - Size: measured on the component's root element through a `ResizeObserver` (`offsetWidth`/`offsetHeight`), not on the window. Compact width wins over compact height, so a narrow and short element gets the plain `bar` (source: pkg:src/composables/useWindowSizeClass.ts:87-104; pkg:src/components/MNavigationSuite.vue:64-66).
 - The default slot receives `{ layout }`, the resolved value, so the content can differ by navigation (for example hide its own title when a rail is shown) (source: pkg:src/components/MNavigationSuite.vue:52-54; pkg:src/__tests__/adaptiveLayouts.test.ts:54).
-- `fab` slot: in a rail layout it becomes the rail's header; in a bar layout it floats `absolute right-4 bottom-4` over the content area, above the bar (source: pkg:src/components/MNavigationSuite.vue:83; pkg:src/components/MNavigationSuite.vue:91-93). A regular or extended `MFab` fits the rail header since 0.8.8 (source: lib@5999b7c:CHANGELOG.md:756).
-- Links: an item with `to` is rendered as a real link (`RouterLink` when vue-router is installed, a plain `<a href>` otherwise); a click still emits `update:modelValue`. Items without `to` stay buttons; a disabled item is not selectable (source: pkg:src/__tests__/adaptiveLayouts.test.ts:166-189; lib@5999b7c:CHANGELOG.md:778-779).
+- `fab` slot: in a rail layout it becomes the rail's header; in a bar layout it floats `absolute right-4 bottom-4` over the content area, above the bar (source: pkg:src/components/MNavigationSuite.vue:83; pkg:src/components/MNavigationSuite.vue:91-93). A regular or extended `MFab` fits the rail header since 0.8.8 (source: lib@63e26b0:CHANGELOG.md:761).
+- Links: an item with `to` is rendered as a real link (`RouterLink` when vue-router is installed, a plain `<a href>` otherwise); a click still emits `update:modelValue`. Items without `to` stay buttons; a disabled item is not selectable (source: pkg:src/__tests__/adaptiveLayouts.test.ts:166-189; lib@63e26b0:CHANGELOG.md:783-784).
 - Keyboard, focus and the pill indicator belong to the inner `MShortNavigationBar` and `MNavigationRail`; see their cards (inferred from source: pkg:src/components/MNavigationSuite.vue:75-104).
 
 ## Styling
@@ -96,8 +96,8 @@ One navigation for every screen size, after Material 3's `NavigationSuiteScaffol
 ## SSR / Nuxt
 
 - Auto-imported as `<MNavigationSuite>`. Types `NavigationSuiteItem` and `NavigationSuiteLayout` come from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:182-183).
-- The server has no window. It renders for the viewport in `initialState`: the `m3-viewport` cookie (any visit after the first), the viewport client hints (only with `viewportHints`), or on a first visit a size standing for the kind of device (phone 412x915, tablet 820x1180, desktop 1280x800, from `Sec-CH-UA-Mobile` and the user agent). With none of those it renders for width 0, which is compact: the bar. While hydrating, the first client frame uses the same size, and the real size is measured after mount (source: pkg:src/composables/useWindowSizeClass.ts:53-59; pkg:src/composables/useWindowSizeClass.ts:83-104; pkg:src/composables/viewportHints.ts:21-52; pkg:src/composables/viewportHints.ts:71-79; nuxt:dist/runtime/plugin.js:15-18; lib@5999b7c:CHANGELOG.md:610).
-- The Nuxt module option `cookies` (default `true`) keeps the window size in the `m3-viewport` cookie, so from the second visit the server renders for the real screen. On a first visit it uses the device-kind guess above; `viewportHints` (default `false`, needs `cookies`) additionally makes Chromium send the exact size on the first visit, at the cost of one repeated request (source: nuxt:dist/module.d.mts:42-55; nuxt:dist/module.mjs:28-29; nuxt:README.md:158-166; lib@5999b7c:CHANGELOG.md:596).
+- The server has no window. It renders for the viewport in `initialState`: the `m3-viewport` cookie (any visit after the first), the viewport client hints (only with `viewportHints`), or on a first visit a size standing for the kind of device (phone 412x915, tablet 820x1180, desktop 1280x800, from `Sec-CH-UA-Mobile` and the user agent). With none of those it renders for width 0, which is compact: the bar. While hydrating, the first client frame uses the same size, and the real size is measured after mount (source: pkg:src/composables/useWindowSizeClass.ts:53-59; pkg:src/composables/useWindowSizeClass.ts:83-104; pkg:src/composables/viewportHints.ts:21-52; pkg:src/composables/viewportHints.ts:71-79; nuxt:dist/runtime/plugin.js:15-18; lib@63e26b0:CHANGELOG.md:615).
+- The Nuxt module option `cookies` (default `true`) keeps the window size in the `m3-viewport` cookie, so from the second visit the server renders for the real screen. On a first visit it uses the device-kind guess above; `viewportHints` (default `false`, needs `cookies`) additionally makes Chromium send the exact size on the first visit, at the cost of one repeated request (source: nuxt:dist/module.d.mts:42-55; nuxt:dist/module.mjs:28-29; nuxt:README.md:158-166; lib@63e26b0:CHANGELOG.md:601).
 - The guess is only a guess: a tablet in a narrow window, or a device the user agent does not identify, can still be corrected once the page is interactive. Do not branch on `layout` in a way that changes layout height, to avoid a visible jump.
 - Set `layout` to a fixed value when the screen always uses one navigation; the result is then the same on the server and the client (inferred from source: pkg:src/components/MNavigationSuite.vue:62-63).
 
@@ -216,11 +216,11 @@ The paths are illustrative; use the real routes of the worker interface.
 - `modelValue` is required and must be one of the `items[].value`; with `to` items, update it yourself or derive it from the route, because the suite does not read the router (source: pkg:src/components/MNavigationSuite.vue:35-36; pkg:src/__tests__/adaptiveLayouts.test.ts:166-177).
 - It adapts to its own size, not the window: placed in a narrow column on a desktop it shows the bar, and in a tall wide dialog on a phone in landscape it shows a rail (source: pkg:src/composables/useWindowSizeClass.ts:83-104).
 - `auto` never gives the expanded rail or a drawer; use `layout="rail-expanded"` or `MNavigationDrawer` explicitly (source: pkg:src/components/MNavigationSuite.vue:62-67).
-- First visit without the viewport cookie or client hints: the server renders for a guessed device size and the layout may switch once the page is interactive (see SSR / Nuxt); with `cookies: false` or an unrecognised request it renders compact. Before 1.0.2 the first client frame did not match the server HTML and content could vanish until a resize; keep the library at 1.0.2 or newer (source: lib@5999b7c:CHANGELOG.md:610).
+- First visit without the viewport cookie or client hints: the server renders for a guessed device size and the layout may switch once the page is interactive (see SSR / Nuxt); with `cookies: false` or an unrecognised request it renders compact. Before 1.0.2 the first client frame did not match the server HTML and content could vanish until a resize; keep the library at 1.0.2 or newer (source: lib@63e26b0:CHANGELOG.md:615).
 - A `fab` in bar layouts is absolutely positioned over the content; it can cover the last list row, so leave bottom padding (about 96px) in scrolling content (inferred from source: pkg:src/components/MNavigationSuite.vue:91-93).
 - `bar-medium` (compact height) is a landscape-phone layout; a worker holding a phone sideways gets the bar with centred, side-by-side icon and label, not a rail (source: pkg:src/components/MNavigationSuite.vue:65; pkg:src/components/MNavigationSuite.vue:100-101).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MNavigationSuite.vue; site: https://m3ui.dev/components/layout/mnavigationsuite.
-- Example apps that use it: `dashboard`, `feed` (source: docs@b784151:src/examples/registry.ts:45; docs@b784151:src/examples/registry.ts:81).
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MNavigationSuite.vue; site: https://m3ui.dev/components/layout/mnavigationsuite.
+- Example apps that use it: `dashboard`, `feed` (source: docs@a6d865f:src/examples/registry.ts:45; docs@a6d865f:src/examples/registry.ts:81).

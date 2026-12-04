@@ -18,9 +18,9 @@ sources:
   - "nuxt:dist/runtime/plugin.js"
   - "nuxt:dist/module.d.mts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/composables/useLocale.vue"
-  - "docs@b784151:src/pages/I18nPage.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/composables/useLocale.vue"
+  - "docs@a6d865f:src/pages/I18nPage.vue"
   - "https://m3ui.dev/composables/uselocale.md"
   - "https://m3ui.dev/getting-started/i18n.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
@@ -32,10 +32,10 @@ Returns the library's built-in strings (`cancel`, `confirm`, `noResults`, ...) i
 
 ## Usage
 
-- Use it in your own components so a button you write says the same as the one inside `MConfirmDialog` (source: docs@b784151:src/pages/composables/useLocale.vue:32-35).
+- Use it in your own components so a button you write says the same as the one inside `MConfirmDialog` (source: docs@a6d865f:src/pages/composables/useLocale.vue:32-35).
 - The language itself is set once with `createM3UI({ locale })` (Vue) or the `m3ui.locale` module option (Nuxt); `useLocale()` only reads it (source: pkg:src/plugin.ts:190-193; nuxt:dist/module.d.mts:16-21).
-- The object has a `lang` BCP-47 tag you can pass to `Intl.*` formatters; components such as `MRelativeTime` and the date pickers already do the same (source: pkg:src/composables/useLocale.ts:3-6; lib@5999b7c:CHANGELOG.md:1090).
-- There is no Polish preset: the presets are `es`, `fr`, `pt`, `de`, `ja`, `zh`, `ko` and the right-to-left `ar` (Arabic, since 1.9.0) (source: pkg:src/locales/index.ts:1-8; lib@5999b7c:CHANGELOG.md:55). Give `createM3UI` a partial object with `lang: 'pl'` and the strings you need; missing keys stay English (source: pkg:src/composables/useLocale.ts:1753-1755; pkg:src/__tests__/useLocale.test.ts:32-41).
+- The object has a `lang` BCP-47 tag you can pass to `Intl.*` formatters; components such as `MRelativeTime` and the date pickers already do the same (source: pkg:src/composables/useLocale.ts:3-6; lib@63e26b0:CHANGELOG.md:1095).
+- There is no Polish preset: the presets are `es`, `fr`, `pt`, `de`, `ja`, `zh`, `ko` and the right-to-left `ar` (Arabic, since 1.9.0) (source: pkg:src/locales/index.ts:1-8; lib@63e26b0:CHANGELOG.md:60). Give `createM3UI` a partial object with `lang: 'pl'` and the strings you need; missing keys stay English (source: pkg:src/composables/useLocale.ts:1753-1755; pkg:src/__tests__/useLocale.test.ts:32-41).
 
 ## Returns
 
@@ -43,10 +43,10 @@ Returns the library's built-in strings (`cancel`, `confirm`, `noResults`, ...) i
 
 ## Lifecycle and SSR
 
-- Right-to-left: the locale only supplies strings. Mirroring comes from `dir="rtl"` on the page (or `createM3UI({ dir })` / the Nuxt `dir` option for server rendering), so `arLocale` alone does not flip a layout; pass both (source: pkg:src/plugin.ts:99-106; lib@5999b7c:CHANGELOG.md:54-58).
+- Right-to-left: the locale only supplies strings. Mirroring comes from `dir="rtl"` on the page (or `createM3UI({ dir })` / the Nuxt `dir` option for server rendering), so `arLocale` alone does not flip a layout; pass both (source: pkg:src/plugin.ts:99-106; lib@63e26b0:CHANGELOG.md:59-63).
 - Each call builds its own `reactive` copy and a `watchEffect` that re-merges `defaultLocale` with the provided locale; a locale passed as a `ref` updates the object live (source: pkg:src/composables/useLocale.ts:1750-1757; pkg:src/__tests__/useLocale.test.ts:43-57).
 - Which locale it merges: the one provided to the current app (`inject(M3_LOCALE_KEY)`), otherwise an app-wide fallback registered by `createM3UI`, otherwise nothing (English) (source: pkg:src/composables/useLocale.ts:1750; pkg:src/composables/useLocale.ts:1754).
-- The app-wide fallback exists for `useToast()` and `useNotification()`, whose hosts are mounted in an app of their own where the plugin's `provide` does not reach (source: pkg:src/composables/useLocale.ts:1736-1747; lib@5999b7c:CHANGELOG.md:719).
+- The app-wide fallback exists for `useToast()` and `useNotification()`, whose hosts are mounted in an app of their own where the plugin's `provide` does not reach (source: pkg:src/composables/useLocale.ts:1736-1747; lib@63e26b0:CHANGELOG.md:724).
 - Works in `setup` on the server; renders English when no locale was installed (source: pkg:src/__tests__/ssr.test.ts:184-194).
 - Call it in `setup`: it uses `inject`, so outside a component only the app-wide fallback can apply (inferred from source: pkg:src/composables/useLocale.ts:1750-1754).
 
@@ -153,11 +153,11 @@ defineEmits<{ cancel: []; accept: [] }>()
 
 - A partial locale is not an error: forgetting a key silently leaves the English string. The presets are complete, your own object usually is not (source: pkg:src/composables/useLocale.ts:1754; pkg:src/__tests__/localePresets.test.ts:26-31).
 - Mutating the returned object does not change the app's locale; the next re-merge overwrites it. Change the ref you gave `createM3UI` (inferred from source: pkg:src/composables/useLocale.ts:1751-1756).
-- The `locale` prop of date components and `MRelativeTime` overrides `lang` per instance; without it they follow the app locale (source: lib@5999b7c:CHANGELOG.md:893).
+- The `locale` prop of date components and `MRelativeTime` overrides `lang` per instance; without it they follow the app locale (source: lib@63e26b0:CHANGELOG.md:898).
 - Placeholders such as `{used}` and `{max}` are replaced by the component using the string; keep them when translating (source: pkg:src/composables/useLocale.ts:59).
 - In Nuxt the auto-import name is `useM3Locale` (prefix `M3` by default, configurable); a bare `useLocale` is not auto-imported (source: nuxt:dist/module.mjs:66-67).
 
 ## Demo
 
 - Docs: https://m3ui.dev/composables/uselocale.md and https://m3ui.dev/getting-started/i18n.md
-- Source: docs@b784151:src/pages/composables/useLocale.vue; docs@b784151:src/pages/I18nPage.vue
+- Source: docs@a6d865f:src/pages/composables/useLocale.vue; docs@a6d865f:src/pages/I18nPage.vue

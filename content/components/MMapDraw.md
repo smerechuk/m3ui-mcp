@@ -80,7 +80,6 @@ const shapes = ref<{ type: 'FeatureCollection'; features: any[] }>({ type: 'Feat
 </template>
 ```
 
-
 ### Nuxt usage
 
 ```vue
@@ -94,7 +93,6 @@ const features = ref<{ type: 'FeatureCollection'; features: any[] }>({ type: 'Fe
   </MMap>
 </template>
 ```
-
 
 ### Restricted to polygon mode only
 
@@ -125,4 +123,4 @@ const polygons = ref<{ type: 'FeatureCollection'; features: any[] } | undefined>
 
 ## Demo
 
-Component added in a recent release; demo page not yet available on m3ui.dev.
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapDraw.vue and https://m3ui.dev/components/map/mmapdraw

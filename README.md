@@ -2,7 +2,7 @@
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/smerechuk-m3ui-mcp-ua2pzg?v=48b836a0855fe38035965ecdfcea49db)](https://m8ven.ai/mcp/smerechuk-m3ui-mcp-ua2pzg?s=readme)
 
-A local MCP server (stdio) with a complete, verified knowledge base for **`@m3ui-vue/m3ui-vue` (1.10.1)**, the optional **`@m3ui-vue/nuxt` (0.7.0)** module, and **Material Design 3** / **M3 Expressive** guidelines — designed for any **Vue 3** project (Vite, SPA, SSR, Astro) or **Nuxt 3/4**.
+A local MCP server (stdio) with a complete, verified knowledge base for **`@m3ui-vue/m3ui-vue` (1.10.2)**, the optional **`@m3ui-vue/nuxt` (0.7.0)** module, and **Material Design 3** / **M3 Expressive** guidelines — designed for any **Vue 3** project (Vite, SPA, SSR, Astro) or **Nuxt 3/4**.
 
 Search supports both **English and Polish** — queries, synonyms, stemming and stop-words work in either language.
 
@@ -11,10 +11,10 @@ All API tables (`props`, `events`, `slots`, `exposed`, `types`, `tokens`, `local
 ## Requirements & installation
 
 - **Node.js >= 24.11** (runs TypeScript without a build step via type stripping — server start ~0.4–0.8 s).
-- Install in the repository directory:
+- Install in the repository directory (no dependency needs an install script, so they can stay off):
 
 ```bash
-npm ci
+npm ci --ignore-scripts
 ```
 
 Optionally, to populate `.cache/` for `get_demo_source` and `check-coverage.ts` (`.cache/` is not tracked in git):
@@ -33,10 +33,14 @@ npm run build-index
 
 The server works offline on `data/*.json` files (except `get_demo_source`, which reads from `.cache/m3ui-vue-docs`).
 
-- **Claude Code (globally for the user or per project):**
+- **Claude Code:** `claude mcp add` uses the `local` scope by default, which registers the server only for the folder
+  you run it in. Run inside the m3ui-mcp clone, it is then missing from your own projects. Use `--scope user`, or run
+  it from each project's root, and always pass the absolute path of the clone:
   ```bash
-  # run from the m3ui-mcp repository directory:
-  claude mcp add m3ui -- node "$(pwd)/src/server.ts"
+  # every project on this machine
+  claude mcp add --scope user m3ui -- node /absolute/path/to/m3ui-mcp/src/server.ts
+  # or only the project whose root folder you are in
+  claude mcp add m3ui -- node /absolute/path/to/m3ui-mcp/src/server.ts
   ```
 - **Manual `.mcp.json` entry in your application project directory:**
   ```json
@@ -61,7 +65,7 @@ The server works offline on `data/*.json` files (except `get_demo_source`, which
     }
   }
   ```
-  Run `npm ci` in the repository first: the server needs its `node_modules`, and a client that starts it from a fresh
+  Run `npm ci --ignore-scripts` in the repository first: the server needs its `node_modules`, and a client that starts it from a fresh
   checkout otherwise fails silently with a missing-module error. Check the setup with
   `node src/server.ts` (it waits on stdin: stop it with Ctrl+C) and the client's tool list (20 tools).
 
@@ -79,7 +83,7 @@ follow-up call (e.g. with `sections` or `offset`). Errors return `isError` with 
 | Tool | Input | Returns |
 |---|---|---|
 | `search` | `query`, `kind?` (component, composable, directive, type, token, guideline, recipe, example, icon, nuxt, spec), `category?`, `limit?` | Ranked results with a one-sentence description and the next call; exact name always first; PL↔EN synonyms, typos, prefixes |
-| `list_components` | `category?`, `entry?`, `m3Only?` | Components grouped by category |
+| `list_components` | `category?`, `entry?`, `m3Only?`, `ssr?` (ok, caveats, client-only) | Components grouped by category |
 | `get_component` | `name`, `sections?` | Full card: API from `api.json` + curated description |
 | `list_composables`, `get_composable`, `get_directive` | `entry?`, `kind?` / `name` | Composables, functions, constants, directives (`useM3*` names in Nuxt) |
 | `get_type` | `name` | Type source and usage sites |
@@ -120,12 +124,13 @@ printf '%s\n' \
    ```bash
    node scripts/diff-api.ts
    ```
-4. Review and update the affected cards in `content/`.
+4. `diff-api` sees only the API. Also read the release's CHANGELOG entry and diff the package `src/` against the previous version: a change in `theme.css` (a Tailwind variant, a token) changes components whose own code did not change (1.10.2: the `m3-rtl:` variant moved every mirrored component). Shift `pkg:` line references in changed files (`check-coverage` reports dead lines), then review and update the affected cards in `content/`.
 5. Rebuild the index, check coverage, examples and tests:
    ```bash
    npm run build-index
    npm run check-coverage
    node scripts/check-examples.ts
+   node scripts/check-demos.ts --target nuxt   # check_template over the upstream demos: false positives show up here
    npm run typecheck
    npm test
    ```

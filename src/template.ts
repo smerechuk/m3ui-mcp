@@ -162,6 +162,43 @@ export function stringUnion(type: string): string[] | null {
   return values.length ? values : null
 }
 
+/**
+ * String values of a union of string literals and named aliases of such unions (`CameraFacing`,
+ * `"auto" | NavigationSuiteLayout`). `lookup` returns the source text that declares an alias; the declaration may span
+ * several lines (`type X =\n  | 'a'\n  | 'b'`). Anything else in the union (boolean, string, an object type) means the
+ * values cannot be listed: null. A plain literal union without aliases is also null here (stringUnion covers it).
+ */
+export function aliasUnion(type: string, lookup: (name: string) => string | undefined, depth = 0): string[] | null {
+  if (depth > 4) return null
+  const values: string[] = []
+  let sawAlias = false
+  for (const raw of type.split('|')) {
+    const part = raw.trim()
+    if (!part || part === 'undefined' || part === 'null') continue
+    const literal = /^(["'])(.*)\1$/.exec(part)
+    if (literal) { values.push(literal[2]!); continue }
+    if (!/^[A-Z][\w$]*$/.test(part)) return null
+    const rhs = aliasBody(part, lookup(part))
+    const inner = rhs ? aliasUnion(rhs, lookup, depth + 1) : null
+    if (!inner) return null
+    sawAlias = true
+    values.push(...inner)
+  }
+  // At the top level a plain literal union is stringUnion's job; inside an alias it is the answer.
+  return values.length && (sawAlias || depth > 0) ? [...new Set(values)] : null
+}
+
+/** Right-hand side of `type Name = …` in a source text, joined across the lines of a multi-line union. */
+function aliasBody(name: string, source: string | undefined): string | null {
+  if (!source) return null
+  const lines = source.split('\n')
+  const at = lines.findIndex(l => l.replace(/^\s*export\s+/, '').startsWith(`type ${name} =`))
+  if (at < 0) return null
+  let body = lines[at]!.slice(lines[at]!.indexOf('=') + 1)
+  for (let k = at + 1; k < lines.length && (/^\s*\|/.test(lines[k]!) || body.trim() === '' || /\|\s*$/.test(body)); k++) body += ` ${lines[k]}`
+  return body.replace(/\/\/[^\n]*/g, '').replace(/;\s*$/, '').trim() || null
+}
+
 /** String literal from an expression `:prop="'abc'"`; null when it is not a simple literal. */
 export function literalString(exp: string | undefined): string | null {
   if (!exp) return null

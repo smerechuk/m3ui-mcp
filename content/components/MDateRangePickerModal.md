@@ -24,9 +24,9 @@ sources:
   - "pkg:src/__tests__/calendarMonth.test.ts:148-162"
   - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:202"
-  - "lib@5999b7c:CHANGELOG.md:567-568"
-  - "docs@b784151:src/pages/components/inputs/MDateRangePickerModal.vue"
+  - "lib@63e26b0:CHANGELOG.md:207"
+  - "lib@63e26b0:CHANGELOG.md:572-573"
+  - "docs@a6d865f:src/pages/components/inputs/MDateRangePickerModal.vue"
   - "https://m3.material.io/components/date-pickers/overview"
   - "pkg:src/components/_MYearGrid.vue:43-53"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
@@ -207,5 +207,5 @@ const range = ref<{ start: string | null; end: string | null }>({
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MDateRangePickerModal.vue; site: https://m3ui.dev/components/inputs/mdaterangepickermodal.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MDateRangePickerModal.vue; site: https://m3ui.dev/components/inputs/mdaterangepickermodal.
 - Used by example apps: `travel` (https://m3ui.dev/examples).

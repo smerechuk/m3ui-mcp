@@ -14,23 +14,23 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md"
+  - "lib@63e26b0:CHANGELOG.md"
   - "https://m3ui.dev/llms-full.txt"
-  - "docs@b784151:src/examples/circuits/CircuitsExample.vue"
+  - "docs@a6d865f:src/examples/circuits/CircuitsExample.vue"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ---
 
 ## Summary
 
-`routePoints({ ...ends, route })` turns an edge's `route` (the positions of its inner segments, alternately x and y) into the corner points of an orthogonal path. The end legs stretch to wherever the nodes are, and a corner is added before the target when needed to arrive square to its side, so a stored route stays orthogonal as nodes move (source: pkg:src/composables/flowPaths.ts:170-203; lib@5999b7c:CHANGELOG.md:327).
+`routePoints({ ...ends, route })` turns an edge's `route` (the positions of its inner segments, alternately x and y) into the corner points of an orthogonal path. The end legs stretch to wherever the nodes are, and a corner is added before the target when needed to arrive square to its side, so a stored route stays orthogonal as nodes move (source: pkg:src/composables/flowPaths.ts:170-203; lib@63e26b0:CHANGELOG.md:332).
 
 ## Usage
 
-- Use it to read or draw an edge that has a `FlowEdge.route`: a custom slot edge, a measurement, an exported picture. The edge's `route` is written by `MFlow` when the user drags segments of a selected `smoothstep` / `step` edge with `edgesReroutable` (source: pkg:src/composables/useFlow.ts:100-107; lib@5999b7c:CHANGELOG.md:327).
+- Use it to read or draw an edge that has a `FlowEdge.route`: a custom slot edge, a measurement, an exported picture. The edge's `route` is written by `MFlow` when the user drags segments of a selected `smoothstep` / `step` edge with `edgesReroutable` (source: pkg:src/composables/useFlow.ts:100-107; lib@63e26b0:CHANGELOG.md:332).
 - How to read `route`: the first number is where the leg leaving the source ends (an **x** when the source's side is `left` or `right`, a **y** for `top` / `bottom`), then the next segment's position on the other axis, and so on, alternating. The first and last legs are not stored: they run from the nodes (source: pkg:src/composables/flowPaths.ts:170-188).
 - Params: the same ends as the other path functions (`sourceX`, `sourceY`, `sourcePosition` default `'bottom'`, `targetX`, `targetY`, `targetPosition` default `'top'`) plus `route: number[]` (source: pkg:src/composables/flowPaths.ts:8-17; pkg:src/composables/flowPaths.ts:176).
 - The inverse is `pointsToRoute`; to get an SVG path use `getRoutedPath` (rounded) or `getStepPath` with `route` (sharp) (source: pkg:src/composables/flowPaths.ts:205-232; pkg:src/composables/flowPaths.ts:303-306).
-- Added in 1.3.4 with `edgesReroutable` (source: lib@5999b7c:CHANGELOG.md:327).
+- Added in 1.3.4 with `edgesReroutable` (source: lib@63e26b0:CHANGELOG.md:332).
 - Import from `@m3ui-vue/m3ui-vue/flow`.
 
 ## Returns
@@ -49,7 +49,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 - Test: ends `(0,0) right` to `(200,100) left`, `route: [60, 40, 140]` gives `[[0,0],[60,0],[60,40],[140,40],[140,100],[200,100]]`, and `pointsToRoute` returns `[60, 40, 140]` again (source: pkg:src/__tests__/MFlow.test.ts:537-541).
 - When the target moves up (`targetY: -20`) the last leg still arrives level with it: the second to last point is `[140, -20]` (source: pkg:src/__tests__/MFlow.test.ts:543-544).
 - Run once for the same ends: `route: []` gives `[[0,0],[100,0],[100,100],[200,100]]` (a jog halfway); `[60]` gives `[[0,0],[60,0],[60,100],[200,100]]`; `[60, 40]` gives `[[0,0],[60,0],[60,40],[130,40],[130,100],[200,100]]` (jog at half of the remaining distance) (inferred from source: pkg:src/composables/flowPaths.ts:189-201).
-- When both ends of an edge are dragged together `MFlow` shifts the route (x's by dx, y's by dy), so the shape comes along; reconnecting an end drops it (source: pkg:src/components/MFlow.vue:690-706; lib@5999b7c:CHANGELOG.md:327).
+- When both ends of an edge are dragged together `MFlow` shifts the route (x's by dx, y's by dy), so the shape comes along; reconnecting an end drops it (source: pkg:src/components/MFlow.vue:690-706; lib@63e26b0:CHANGELOG.md:332).
 - `MFlow` uses it only for `smoothstep` and `step` edges that do not touch circle nodes (source: pkg:src/components/MFlow.vue:687-688; pkg:src/components/MFlow.vue:725-732).
 
 ## Examples
@@ -160,4 +160,4 @@ const corners = routePoints({ sourceX: 0, sourceY: 0, sourcePosition: 'right', t
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/flow/MFlow.vue (see `edgesReroutable`); site: https://m3ui.dev/components/flow/mflow. The `circuits` example reroutes wires with it: https://m3ui.dev/examples (source: docs@b784151:src/examples/circuits/CircuitsExample.vue:648).
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue (see `edgesReroutable`); site: https://m3ui.dev/components/flow/mflow. The `circuits` example reroutes wires with it: https://m3ui.dev/examples (source: docs@a6d865f:src/examples/circuits/CircuitsExample.vue:648).

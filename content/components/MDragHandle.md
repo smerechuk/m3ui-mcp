@@ -15,14 +15,14 @@ sources:
   - "pkg:dist/api.json"
   - "pkg:src/composables/_useSpring.ts:21-78"
   - "pkg:src/__tests__/MDragHandle.test.ts:16-34"
-  - "lib@5999b7c:CHANGELOG.md:692"
-  - "docs@b784151:src/pages/components/layout/MDragHandle.vue"
+  - "lib@63e26b0:CHANGELOG.md:697"
+  - "docs@a6d865f:src/pages/components/layout/MDragHandle.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-M3's drag handle: the capsule users drag to resize or move something, such as the divider between two panes. It is a port of Compose's `VerticalDragHandle`. It only draws the handle and its pressed or dragged look; the dragging is done by the parent (`MSplitter` uses it) (source: pkg:src/components/MDragHandle.vue:2-6; lib@5999b7c:CHANGELOG.md:692).
+M3's drag handle: the capsule users drag to resize or move something, such as the divider between two panes. It is a port of Compose's `VerticalDragHandle`. It only draws the handle and its pressed or dragged look; the dragging is done by the parent (`MSplitter` uses it) (source: pkg:src/components/MDragHandle.vue:2-6; lib@63e26b0:CHANGELOG.md:697).
 
 ## Usage
 
@@ -174,5 +174,5 @@ For complete split-pane layouts on desktop screens, prefer `MSplitter` over buil
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/layout/MDragHandle.vue; site: https://m3ui.dev/components/layout/mdraghandle.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MDragHandle.vue; site: https://m3ui.dev/components/layout/mdraghandle.
 - No example app uses it directly; `MSplitter` does.

@@ -17,10 +17,10 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:56-61"
-  - "lib@5999b7c:CHANGELOG.md:295-306"
-  - "lib@5999b7c:CHANGELOG.md:342"
-  - "lib@5999b7c:CHANGELOG.md:356"
-  - "docs@b784151:src/pages/components/floorplan/MFloorPlanInspector.vue"
+  - "lib@63e26b0:CHANGELOG.md:300-311"
+  - "lib@63e26b0:CHANGELOG.md:347"
+  - "lib@63e26b0:CHANGELOG.md:361"
+  - "docs@a6d865f:src/pages/components/floorplan/MFloorPlanInspector.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -35,7 +35,7 @@ verified:
 
 ### When to use
 
-- Layout-editing screens where users need numeric or text control over table labels, seat counts, zone colors, wall thickness, or custom `data` fields alongside direct canvas manipulation (source: pkg:src/components/MFloorPlanInspector.vue:82-182; docs@b784151:src/pages/components/floorplan/MFloorPlanInspector.vue).
+- Layout-editing screens where users need numeric or text control over table labels, seat counts, zone colors, wall thickness, or custom `data` fields alongside direct canvas manipulation (source: pkg:src/components/MFloorPlanInspector.vue:82-182; docs@a6d865f:src/pages/components/floorplan/MFloorPlanInspector.vue).
 - Can sit inside `MFloorPlan`'s overlay slot (`overlay`) (injecting `FLOOR_PLAN_KEY` automatically) or anywhere outside via `:plan="planRef"` (source: pkg:src/components/MFloorPlanInspector.vue:27-45).
 
 ### When not to use
@@ -60,7 +60,7 @@ verified:
 
 ## Styling
 
-- Root `.m3-floor-plan-inspector` is a vertical flex column (`flex flex-col gap-3`) with responsive `auto-fit` two-column grids (`minmax(9rem, 1fr)`) so paired inputs stack cleanly in narrow sidebars (source: pkg:src/components/MFloorPlanInspector.vue:80-97; lib@5999b7c:CHANGELOG.md:342).
+- Root `.m3-floor-plan-inspector` is a vertical flex column (`flex flex-col gap-3`) with responsive `auto-fit` two-column grids (`minmax(9rem, 1fr)`) so paired inputs stack cleanly in narrow sidebars (source: pkg:src/components/MFloorPlanInspector.vue:80-97; lib@63e26b0:CHANGELOG.md:347).
 
 ## Accessibility
 
@@ -167,5 +167,5 @@ const tables = ref([
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/floorplan/MFloorPlanInspector.vue; site: https://m3ui.dev/components/floorplan/mfloorplaninspector.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/floorplan/MFloorPlanInspector.vue; site: https://m3ui.dev/components/floorplan/mfloorplaninspector.
 - No standalone example app uses `MFloorPlanInspector` directly (`floor` builds its own sheets around `MFloorPlan`).

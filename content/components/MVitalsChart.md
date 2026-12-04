@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/MVitalsChart.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@5999b7c:CHANGELOG.md"
-  - "docs@b784151:src/pages/components/advanced/MVitalsChart.vue"
+  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@a6d865f:src/pages/components/advanced/MVitalsChart.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -25,7 +25,7 @@ verified:
 
 ## Summary
 
-`MVitalsChart` renders a clinical vitals flowsheet in plain SVG: one row per vital sign over a shared time axis, with green normal-range bands, error-colored out-of-range markers and High/Low badges, paired high/low bars for blood pressure, and a synchronized crosshair across every row (source: pkg:src/components/MVitalsChart.vue:29-36; lib@5999b7c:CHANGELOG.md:244).
+`MVitalsChart` renders a clinical vitals flowsheet in plain SVG: one row per vital sign over a shared time axis, with green normal-range bands, error-colored out-of-range markers and High/Low badges, paired high/low bars for blood pressure, and a synchronized crosshair across every row (source: pkg:src/components/MVitalsChart.vue:29-36; lib@63e26b0:CHANGELOG.md:249).
 
 ## Usage
 
@@ -250,4 +250,4 @@ const series = [
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/advanced/MVitalsChart.vue and https://m3ui.dev/components/advanced/mvitalschart
+- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MVitalsChart.vue and https://m3ui.dev/components/advanced/mvitalschart

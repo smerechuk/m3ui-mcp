@@ -8,7 +8,7 @@ composables: [useToast, useUndo]
 guidelines: [accessibility, motion]
 keywords: [snackbar, toast, undo, notification, feedback, action, loading toast, powiadomienie, cofnij, komunikat, potwierdzenie, wyświetl, informacja zwrotna]
 sources:
-  - "lib@5999b7c:CHANGELOG.md:31"
+  - "lib@63e26b0:CHANGELOG.md:36"
   - "pkg:src/composables/useUndo.ts"
   - "https://m3.material.io/components/snackbar/overview"
   - "https://m3.material.io/components/snackbar/guidelines"
@@ -46,7 +46,7 @@ Do not use it for an error the user must act on (a field error belongs under the
 - Options: `duration` (ms, `0` means until dismissed), `action: { label, onClick }`, `icon` (a Material Symbol, or `null` for none), `color`, `loading` (source: pkg:src/composables/useToast.ts:45-51).
 - Defaults: 4000 ms, 6000 ms for `error`; a `loading` toast stays until updated or dismissed (source: pkg:src/composables/useToast.ts:78).
 - Pressing the action runs `onClick` and then dismisses the toast (source: pkg:src/components/MSnackbar.vue:127-139).
-- Since 1.10.0 the library has this pattern built in: `useUndo()` runs an action, shows the "Undo" snackbar, keeps undo and redo history, binds Ctrl/Cmd+Z and has a `commit` step for the server call that must wait until Undo is no longer offered (see the `useUndo` card; with `MScaffold` pass `notify` so its FAB makes room). The `useUndoable` helper below shows how the same thing is built from `useToast` alone, which is enough for a single level of undo (source: pkg:src/composables/useUndo.ts:5-35; lib@5999b7c:CHANGELOG.md:31).
+- Since 1.10.0 the library has this pattern built in: `useUndo()` runs an action, shows the "Undo" snackbar, keeps undo and redo history, binds Ctrl/Cmd+Z and has a `commit` step for the server call that must wait until Undo is no longer offered (see the `useUndo` card; with `MScaffold` pass `notify` so its FAB makes room). The `useUndoable` helper below shows how the same thing is built from `useToast` alone, which is enough for a single level of undo (source: pkg:src/composables/useUndo.ts:5-35; lib@63e26b0:CHANGELOG.md:36).
 
 ## M3 guideline
 

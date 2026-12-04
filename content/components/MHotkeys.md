@@ -8,13 +8,13 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MHotkeys }
 related: [MKbd, MCommandPalette, MSpotlightSearch, MContextMenu]
-keywords: [hotkeys, keyboard shortcuts, keybindings, mod, shortcut overlay, skróty klawiszowe, klawiatura, skrót, podpowiedź skrótów]
+keywords: [hotkeys, keyboard shortcuts, keybindings, mod, shortcut overlay, skróty klawiszowe, klawiatura, skrót, podpowiedź skrótów, skróty w panelu, obsługa skrótów]
 sources:
   - "pkg:src/components/MHotkeys.vue:1-129"
   - "pkg:src/__tests__/MHotkeys.test.ts:12-57"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:721"
-  - "docs@b784151:src/pages/components/utility/MHotkeys.vue"
+  - "lib@63e26b0:CHANGELOG.md:726"
+  - "docs@a6d865f:src/pages/components/utility/MHotkeys.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -192,5 +192,5 @@ const bindings = [
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/utility/MHotkeys.vue; site: https://m3ui.dev/components/utility/mhotkeys.
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MHotkeys.vue; site: https://m3ui.dev/components/utility/mhotkeys.
 - Used by example apps: `photo` (https://m3ui.dev/examples).

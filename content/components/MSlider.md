@@ -16,12 +16,13 @@ sources:
   - "pkg:src/components/MSlider.vue:1-786"
   - "pkg:src/__tests__/MSlider.test.ts:71-190"
   - "pkg:dist/api.json"
-  - "lib@5999b7c:CHANGELOG.md:429"
-  - "lib@5999b7c:CHANGELOG.md:512-513"
-  - "lib@5999b7c:CHANGELOG.md:996-999"
-  - "lib@5999b7c:CHANGELOG.md:1058-1061"
-  - "docs@b784151:src/pages/components/inputs/MSlider.vue"
+  - "lib@63e26b0:CHANGELOG.md:434"
+  - "lib@63e26b0:CHANGELOG.md:517-518"
+  - "lib@63e26b0:CHANGELOG.md:1001-1004"
+  - "lib@63e26b0:CHANGELOG.md:1063-1066"
+  - "docs@a6d865f:src/pages/components/inputs/MSlider.vue"
   - "https://m3.material.io/components/sliders"
+  - "pkg:src/styles/theme.css:6-11"
 verified: { by: "c02-inputs-controls", at: "2026-11-26", method: "test-read" }
 ---
 
@@ -56,10 +57,10 @@ The M3 Expressive slider: a rounded track with a vertical bar thumb and a gap ar
 - **Orientation**: `horizontal` (default) or `vertical`; vertical fills the parent height with a 160px minimum and the
   value grows upward (source: pkg:src/components/MSlider.vue:584-589).
 - **Stops**: `stops` draws a dot per step and makes the thumb snap from step to step; otherwise the thumb follows the
-  pointer smoothly and settles on its step on release (source: pkg:src/components/MSlider.vue:113; pkg:src/__tests__/MSlider.test.ts:84-105; lib@5999b7c:CHANGELOG.md:429).
+  pointer smoothly and settles on its step on release (source: pkg:src/components/MSlider.vue:113; pkg:src/__tests__/MSlider.test.ts:84-105; lib@63e26b0:CHANGELOG.md:434).
 - **Icon and thumbIcon**: `icon` is a Material Symbol at the start of the track (it replaces the start dot and the thumb covers it when the value is near the start);
   in `standard` and `range` it switches to the inactive-track color as soon as the value is above `min`, so it stays legible on the fill (the prop's JSDoc says "hides", the code recolors it);
-  `thumbIcon` replaces the bar thumb with an icon (source: pkg:src/components/MSlider.vue:198; pkg:src/components/MSlider.vue:675-688; pkg:src/components/MSlider.vue:203-207; lib@5999b7c:CHANGELOG.md:1058-1060).
+  `thumbIcon` replaces the bar thumb with an icon (source: pkg:src/components/MSlider.vue:198; pkg:src/components/MSlider.vue:675-688; pkg:src/components/MSlider.vue:203-207; lib@63e26b0:CHANGELOG.md:1063-1065).
 - **Color**: `color` (`primary`, `secondary`, `tertiary`, `error`); `fillColor` and `thumbColor` accept any CSS color or a
   CSS variable and override `color` for the fill and the thumb separately (source: pkg:src/components/MSlider.vue:209-231).
 - **Label row**: `label` on the left, `showValue` on the right (`lo – hi` for range) (source: pkg:src/components/MSlider.vue:547-550; pkg:src/components/MSlider.vue:567-572).
@@ -78,7 +79,7 @@ The M3 Expressive slider: a rounded track with a vertical bar thumb and a gap ar
   (source: pkg:src/components/MSlider.vue:584).
 - **Range thumbs** never cross: the start thumb stays within `[min, end]`, the end within `[start, max]`; a press picks the
   thumb on its side, and two overlapping thumbs wait for the direction of the first move
-  (source: pkg:src/components/MSlider.vue:254-264; pkg:src/__tests__/MSlider.test.ts:130-155; lib@5999b7c:CHANGELOG.md:512).
+  (source: pkg:src/components/MSlider.vue:254-264; pkg:src/__tests__/MSlider.test.ts:130-155; lib@63e26b0:CHANGELOG.md:517).
 - **Keyboard (standard, centered)**: the track is the focusable slider; Arrow Right and Up add one `step`, Arrow Left and
   Down subtract one, Home and End jump to `min` and `max`. There is no Page Up/Down. In a horizontal slider inside a
   right-to-left page (since 1.9.0) the Left and Right arrows swap direction and the track is drawn mirrored
@@ -86,10 +87,10 @@ The M3 Expressive slider: a rounded track with a vertical bar thumb and a gap ar
 - **Keyboard (range)**: each thumb is a slider of its own with the same keys, limited by the other thumb
   (source: pkg:src/components/MSlider.vue:337-351; pkg:src/__tests__/MSlider.test.ts:156-173).
 - **Focus look**: the bar thumb narrows to 2dp while dragging or focused; a keyboard ring takes the thumb's color
-  (source: pkg:src/components/MSlider.vue:499-501; lib@5999b7c:CHANGELOG.md:513). A press on a range thumb does not show the
+  (source: pkg:src/components/MSlider.vue:499-501; lib@63e26b0:CHANGELOG.md:518). A press on a range thumb does not show the
   ring until a key is used (source: pkg:src/__tests__/MSlider.test.ts:174-190).
 - **Disabled**: pointer and keys are ignored; the fill and thumb become on-surface at 38%, the inactive track at 12%
-  (source: pkg:src/components/MSlider.vue:228-238; lib@5999b7c:CHANGELOG.md:997).
+  (source: pkg:src/components/MSlider.vue:228-238; lib@63e26b0:CHANGELOG.md:1002).
 - **Measuring**: the track length is read in a mounted hook and kept current by a `ResizeObserver`; it is used to hide a
   stop dot or an inactive piece that no longer fits near the ends (source: pkg:src/components/MSlider.vue:147-164; pkg:src/__tests__/MSlider.test.ts:30-70).
 - Validation: `rules`, `required`, `validateOn` (default `blur`), `validateDebounce`, `name`, `error` (boolean or message), `errorLabel`, exposed `validate()`/`resetValidation()` and a payload-less `blur` event emitted when focus leaves the root. A numeric `modelValue` is never "empty" (0 counts as a value), so `required` on a plain slider never fails; for a range `[min, max]` it is also non-empty. `name` is not rendered to the DOM; it registers the field in `MForm`. The error message shows under the track with `aria-invalid` and `aria-describedby` on the track (source: pkg:src/components/MSlider.vue:36-44; pkg:src/components/MSlider.vue:90-110; pkg:src/components/MSlider.vue:629-632).
@@ -98,7 +99,7 @@ The M3 Expressive slider: a rounded track with a vertical bar thumb and a gap ar
 ## Styling
 
 - Track and thumb colors are M3 roles via CSS variables: active `var(--color-primary)` (or the chosen role), inactive
-  always `secondary-container` regardless of `color` (source: pkg:src/components/MSlider.vue:208-238; lib@5999b7c:CHANGELOG.md:996).
+  always `secondary-container` regardless of `color` (source: pkg:src/components/MSlider.vue:208-238; lib@63e26b0:CHANGELOG.md:1001).
 - To use a brand color not in the four roles, set `fillColor` and `thumbColor` (CSS color or `var(--...)`) instead of
   overriding classes; keep enough contrast against `secondary-container` (source: pkg:src/components/MSlider.vue:209-231).
 - Dimensions come from a fixed per-size table; the component is `w-full` horizontally, so constrain its width with a
@@ -282,9 +283,10 @@ const darkness = defineModel<number>({ default: 10 })
 - Vertical sliders collapse to the 160px minimum if the parent has no height.
 - A slider inside a scrollable list can feel grabby on touch because the whole hit band disables native scrolling
   (source: pkg:src/components/MSlider.vue:584).
+- Before 1.10.2 the mirrored track and value label followed the page's `lang`, not `dir`: Tailwind's lightningcss rewrote the `m3-rtl:` variant's `:dir(rtl)` into `:lang(ar)`, `:lang(he)`… checks, so a `dir="rtl"` page in another language was not mirrored. 1.10.2 matches the `dir` attribute; on an older version also set a right-to-left `lang` (source: pkg:src/styles/theme.css:6-11; lib@63e26b0:CHANGELOG.md:11; pkg:src/components/MSlider.vue:634). The keyboard and pointer math already read `dir`, so the thumb moved against the finger.
 
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mslider
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/b7841510f89a71d18ce3b9aa74fa4230b5b1b8aa/src/pages/components/inputs/MSlider.vue
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MSlider.vue
 - Used by example apps: photo (adjust, filters, layers panels), music and flick (volume), desktop, store, roadmap, maxflow.
