@@ -167,7 +167,7 @@ defineProps<{ loading: boolean }>()
 - `size` is the box, not the shape: a bare shape is about 79% of it, a contained one 55% (source: pkg:src/components/MLoadingIndicator.vue:44-47).
 - `contained` also changes the shape colour, so setting a text colour does nothing; colour comes from `color` only (source: pkg:src/components/MLoadingIndicator.vue:42).
 - There is no `value`; for determinate states use `MCircleProgressBar` (source: pkg:dist/api.json).
-- Not centred by default (see Styling).
+- Not centred by default: it is `inline-flex`, so wrap it in `flex justify-center` (or `MCenter`) as in the examples (source: pkg:src/components/MLoadingIndicator.vue:189).
 - The shapes are the library's approximation of Google's, not exact vertex copies (source: pkg:src/components/MLoadingIndicator.vue:74-75).
 
 ## Demo

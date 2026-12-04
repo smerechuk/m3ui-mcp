@@ -50,6 +50,8 @@ export interface ApiExposed {
 export interface ApiTypeRef {
   name: string
   source: string
+  /** Entry the type is exported from (`@m3ui-vue/m3ui-vue`, `…/map`); null when it is internal (not exported). */
+  import?: string | null
 }
 
 export interface ComponentRecord {

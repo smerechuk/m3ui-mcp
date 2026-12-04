@@ -39,8 +39,8 @@ Transient messages ("snackbars") from code, with no component to place: `useToas
 | Field | Meaning |
 |---|---|
 | `toasts` | `Ref<Toast[]>`, the live list the host renders. Module-level: the same array for every caller (source: pkg:src/composables/useToast.ts:27) |
-| `position` | `Ref<ToastPosition>`, default `'bottom-center'`; assign to move all toasts (source: pkg:src/composables/useToast.ts:28; pkg:src/components/MSnackbar.vue:23-38) |
-| `show`, `success`, `error`, `warning`, `info` | Create a toast and return its `id` (source: pkg:src/composables/useToast.ts:103-106) |
+| `position` | `Ref<ToastPosition>`: `'top-left'`, `'top-center'`, `'top-right'`, `'bottom-left'`, `'bottom-center'` (default), `'bottom-right'`; assign to move all toasts (source: pkg:src/composables/useToast.ts:5-7; pkg:src/composables/useToast.ts:28; pkg:src/components/MSnackbar.vue:23-38) |
+| `show`, `success`, `error`, `warning`, `info` | `(message, options?)` create a toast and return its `id`. `options` is a number (the duration) or `ToastOptions`: `{ duration?: number, loading?: boolean, action?: { label: string, onClick: () => void }, icon?: string \| null, color?: string }` (source: pkg:src/composables/useToast.ts:9; pkg:src/composables/useToast.ts:45-51; pkg:src/composables/useToast.ts:103-106) |
 | `loading(msg, opts?)` | An `info` toast with a spinner that never times out until you `update` or `dismiss` it (source: pkg:src/composables/useToast.ts:99-101; pkg:src/composables/useToast.ts:78) |
 | `update(id, patch)` | Merges `patch` into the toast; unknown `id` is ignored (source: pkg:src/composables/useToast.ts:84-97) |
 | `dismiss(id)` | Removes the toast and cancels its timer (source: pkg:src/composables/useToast.ts:39-43) |

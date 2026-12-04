@@ -29,8 +29,8 @@ export const DYNAMIC_SLOTS: Record<string, DynamicSlot[]> = {
   MFormRenderer: [{ name: 'field-<name>', re: /^field-.+$/, bindings: '{ field, value, update }', description: 'One slot per field: `#field-<field name>` replaces the control of that field; call `update(value)` to change it.' }],
   // source: pkg:src/components/MTimeline.vue:95
   MTimeline: [{ name: 'item-<index>', re: /^item-\d+$/, bindings: '{ item, index }', description: 'Replaces the item at that index only (`#item-0`).' }],
-  // source: pkg:src/components/MStepper.vue:166-167
-  MStepper: [{ name: 'step-<index>', re: /^step-\d+$/, bindings: '', description: 'Content of the step at that index (`#step-0`).' }],
+  // source: pkg:src/components/MStepper.vue:51; pkg:src/components/MStepper.vue:166-167
+  MStepper: [{ name: 'step-<index>', re: /^step-\d+$/, bindings: '', description: 'Content of the step at that index (`#step-0`), shown under the active step. Only with `direction="vertical"`: the horizontal stepper renders no step slots, so put the content below it with `v-if` on the current step.' }],
   // source: pkg:src/components/MFlow.vue:41-42
   MFlow: [
     { name: 'node-<type>', re: /^node-.+$/, bindings: '{ node, data, selected, dragging }', description: 'Renders the nodes of that type.' },

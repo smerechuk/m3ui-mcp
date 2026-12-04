@@ -211,7 +211,8 @@ const short = computed(() => picked.value !== null && picked.value < props.expec
   only adds the asterisk and the native attribute (source: pkg:src/components/MNumberField.vue:192; pkg:src/components/MNumberField.vue:204).
 - Emptying the field gives `null`, not `undefined`, so a JSON body keeps the key; `MSelect` and `MAutocomplete` were
   aligned to the same rule (source: lib@63e26b0:CHANGELOG.md:223).
-- `error` is a boolean; put the message in `errorLabel` (source: lib@63e26b0:CHANGELOG.md:1202).
+- `error` takes a boolean (message in `errorLabel`) or the message itself as a string, e.g. `:error="errors.weight"`
+  (source: pkg:src/components/MNumberField.vue:32-35).
 - Locale and browser quirks of `<input type="number">` apply, such as a decimal comma versus point depending on the
   browser's language (inferred from source: pkg:src/components/MNumberField.vue:189).
 

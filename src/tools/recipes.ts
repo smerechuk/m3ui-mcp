@@ -3,6 +3,8 @@ import { z } from 'zod'
 import type { Part } from '../format.ts'
 import { callString, joinParts, list, notFound, sourcesLine, text } from '../format.ts'
 import type { SearchHit } from '../search.ts'
+import { processTerm, tokenize } from '../search.ts'
+import type { RecipeRecord } from '../types.ts'
 import { closest } from '../text.ts'
 import type { Context } from '../tool.ts'
 import { defineTool, findById, sectionBody, sectionTitle } from '../tool.ts'
@@ -30,6 +32,36 @@ function candidates(ctx: Context, query: string) {
   if (examples.length) lines.push('', '## Example apps', '', ...examples.map(line))
   lines.push('', 'All recipes: get_recipe() without an id.')
   return lines.join('\n')
+}
+
+/** Words that describe any screen, so they neither help nor hurt a match. */
+const GENERIC = new Set(['screen', 'page', 'view', 'ui', 'app', 'layout', 'component', 'vue', 'nuxt', 'm3ui', 'recipe', 'pattern'])
+
+const terms = (value: string): string[] => tokenize(value).flatMap((w) => processTerm(w) ?? [])
+
+/**
+ * A recipe that clearly fits a description: at least two thirds of the query's words (stemmed, stop words dropped) are
+ * in its id, title or keywords, and no other candidate covers as many. Scores alone are not enough (see candidates()),
+ * but word coverage told "customer detail tabs" → detail-tabs and "text editor toolbar" → editor-toolbar apart from
+ * unrelated recipes in run2, where agents needed a second call for both.
+ */
+export function clearRecipeMatch(ctx: Context, query: string): RecipeRecord | null {
+  const words = [...new Set(tokenize(query).map((w) => processTerm(w)?.at(-1)).filter((w): w is string => w !== undefined && !GENERIC.has(w)))]
+  if (!words.length) return null
+  const scored = ctx.engine.search(query, { kind: 'recipe', limit: 5 }).flatMap((h) => {
+    const r = ctx.store.recipes().find((x) => x.id === h.name)
+    if (!r) return []
+    const vocab = new Set(terms([r.id.replace(/-/g, ' '), r.title, ...r.keywords].join(' ')))
+    // Prefixes count ("confirmation" ~ "confirm", "tabs" ~ "tab"), from four letters on.
+    const covered = words.filter((w) => vocab.has(w) || [...vocab].some((v) => Math.min(v.length, w.length) >= 4 && (v.startsWith(w) || w.startsWith(v)))).length
+    return [{ r, covered }]
+  }).sort((a, b) => b.covered - a.covered)
+  // One word ("settings") opens a recipe only when its id has that word: a lone "dialog" fits several screens.
+  const pool = words.length === 1 ? scored.filter((x) => terms(x.r.id.replace(/-/g, ' ')).includes(words[0]!)) : scored
+  const [best, next] = pool
+  if (!best || best.covered / words.length < 2 / 3) return null
+  if (next && next.covered === best.covered) return null
+  return best.r
 }
 
 export const listRecipes = defineTool({
@@ -60,7 +92,8 @@ export const getRecipe = defineTool({
     sections: z.array(z.enum(RECIPE_SECTIONS)).optional(),
   },
   handler(args, ctx) {
-    const r = findById(ctx.store.recipes(), args.id, (x) => x.id, (x) => [x.title])
+    const exact = findById(ctx.store.recipes(), args.id, (x) => x.id, (x) => [x.title])
+    const r = exact ?? clearRecipeMatch(ctx, args.id)
     if (!r) {
       const md = candidates(ctx, args.id)
       return md ? text(md) : notFound(args.id, closest(args.id, ctx.store.recipes().map((x) => x.id), 3), 'get_recipe without an id lists them.')
@@ -77,6 +110,7 @@ export const getRecipe = defineTool({
       `# ${r.title}`,
       `id: \`${r.id}\` · devices: ${r.devices.join(', ')} · components: ${list(r.components)}${r.composables?.length ? ` · composables: ${r.composables.join(', ')}` : ''}${r.guidelines?.length ? ` · guidelines: ${r.guidelines.join(', ')}` : ''}`,
     ].join('\n')
-    return text([head, joinParts(parts), sourcesLine(r.sources)].filter(Boolean).join('\n\n'))
+    const matched = exact ? null : `_No recipe has the id "${args.id}"; this one matches the description. Other recipes: get_recipe() without an id._`
+    return text([head, matched, joinParts(parts), sourcesLine(r.sources)].filter(Boolean).join('\n\n'))
   },
 })

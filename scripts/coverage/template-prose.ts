@@ -80,6 +80,8 @@ function checkComponentAttrs(ctx: CoverageContext, report: Report, comp: ApiComp
   const resolve = typeResolver(ctx, comp)
   const checkUnion = (prop: { name: string; type: string }, value: string | null, line: number) => {
     if (value === null) return
+    // `<MList dividers>`: Vue casts the empty attribute to true when the prop accepts a boolean (boolean | 'inset').
+    if (value === '' && /\bboolean\b/.test(prop.type)) return
     const allowed = unionLiterals(prop.type, resolve)
     if (allowed && !allowed.has(value)) {
       report.error('invalid-union-value', file, line, `${comp.name} ${prop.name}="${value}" is not one of: ${[...allowed].map((v) => `"${v}"`).join(' | ')}`)

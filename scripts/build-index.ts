@@ -938,6 +938,30 @@ function internalTypes(pkgDir: string): Map<string, string> {
   return out
 }
 
+/**
+ * Type names re-exported from the package entry files (src/index.ts → the package, src/map.ts → `<package>/map`), so a
+ * type card can say where to import it from (stage 6: agents did not know whether UploadFile or KanbanColumn were exported).
+ */
+export function exportedTypes(pkgDir: string): Map<string, string> {
+  const out = new Map<string, string>()
+  const pkgJson = path.join(pkgDir, 'package.json')
+  const pkgName: string = exists(pkgJson) ? JSON.parse(fs.readFileSync(pkgJson, 'utf8')).name : '@m3ui-vue/m3ui-vue'
+  const src = path.join(pkgDir, 'src')
+  if (!exists(src)) return out
+  for (const f of fs.readdirSync(src).filter((n) => n.endsWith('.ts') && !n.endsWith('.d.ts')).sort()) {
+    const entry = f === 'index.ts' ? pkgName : `${pkgName}/${f.slice(0, -3)}`
+    const text = fs.readFileSync(path.join(src, f), 'utf8')
+    const add = (raw: string) => {
+      const n = raw.trim().replace(/^type\s+/, '').split(/\s+as\s+/).pop()!.trim()
+      if (/^[A-Z][\w$]*$/.test(n) && !out.has(n)) out.set(n, entry)
+    }
+    for (const m of text.matchAll(/export\s+type\s*\{([^}]*)\}/g)) m[1]!.split(',').forEach(add)
+    for (const m of text.matchAll(/export\s*\{([^}]*)\}/g)) m[1]!.split(',').filter((n) => n.trim().startsWith('type ')).forEach(add)
+    for (const m of text.matchAll(/^export\s+(?:type|interface)\s+([A-Z][\w$]*)/gm)) add(m[1]!)
+  }
+  return out
+}
+
 /** Internal types a component's props or events use, as extra entries for its api.types. */
 function extraTypes(c: any, known: Set<string>, internal: Map<string, string>): { name: string, source: string }[] {
   const text = [...c.props.map((p: any) => p.type), ...c.events.map((e: any) => JSON.stringify(e.args ?? ''))].join(' ')
@@ -970,6 +994,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
   // ── components.json
   const demos = computeDemos(api, cache, lock)
   const internal = internalTypes(paths.pkg)
+  const exported = exportedTypes(paths.pkg)
   const apiTypeNames = new Set<string>(api.types.map((t: any) => t.name))
   const peerForEntry = (entry: string) => (p1.nuxt.optionalEntries[entry] ? [p1.nuxt.optionalEntries[entry]] : [])
   const components = sortBy(api.components, (c: any) => c.name).map((c: any) => {
@@ -1001,8 +1026,8 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
         slots: c.slots.map((s: any) => ({ name: s.name, bindings: s.bindings, description: s.description })),
         exposed: c.exposed.map((x: any) => ({ name: x.name, type: exposedType(paths.pkg, c.name, x.name, x.type), description: x.description })),
         types: [
-          ...c.types.map((t: any) => ({ name: t.name, source: t.source })),
-          ...extraTypes(c, new Set([...apiTypeNames, ...c.types.map((t: any) => t.name)]), internal),
+          ...c.types.map((t: any) => ({ name: t.name, source: t.source, import: exported.get(t.name) ?? null })),
+          ...extraTypes(c, new Set([...apiTypeNames, ...c.types.map((t: any) => t.name)]), internal).map((t) => ({ ...t, import: exported.get(t.name) ?? null })),
         ],
         models: c.props.filter((p: any) => p.model).map((p: any) => p.name),
         attrsTarget: sfcTarget(paths.pkg, c.name),

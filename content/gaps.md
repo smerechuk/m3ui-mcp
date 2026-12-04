@@ -77,6 +77,8 @@ Workaround: self-host the font (`material-symbols` package or a font module), id
 
 Built-in locales in the package: `es`, `fr`, `pt`, `de`, `ja`, `zh`, `ko` and the right-to-left `ar` (English is the default). Polish is absent: pass a custom `Partial<M3Locale>` object to `createM3UI({ locale })` in Vue or `m3ui: { locale }` in Nuxt (the type has 768 keys; see `get_setup` (topic "locale-keys") and recipe `recipes/polish-locale`). (source: pkg:src/locales/index.ts:1-8; pkg:src/composables/useLocale.ts:1749-1758)
 
+In Nuxt the language cannot be switched to Polish while the app runs: the module option is serialized at build time, `'auto'` maps only to the eight presets and the injection key `M3_LOCALE_KEY` is not exported. Plain Vue can pass a ref to `createM3UI({ locale })`. (source: nuxt:dist/runtime/plugin.js:36-40; pkg:src/composables/useLocale.ts:1734)
+
 <a id="toast-details"></a>
 ## Notifications: title and body, limit, stack
 

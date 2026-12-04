@@ -344,7 +344,7 @@ describe('regresje find_token', () => {
   it('przy zaokrągleniach podpowiada rounded-full (nie ma go w skali motywu)', () => {
     expect(call(findToken, { intent: 'button corner rounding' }, ctx).text).toContain('`rounded-full`')
     expect(call(findToken, { intent: 'button corner radius' }, ctx).data.note).toContain('rounded-full')
-    expect(call(findToken, { intent: 'page background' }, ctx).text).not.toContain('rounded-full')
+    expect(call(findToken, { intent: 'page background' }, ctx).data.note).toBeUndefined()
   })
 })
 
@@ -486,13 +486,47 @@ describe('dopasowanie przepisu', () => {
   const ctx = createContext()
 
   it('bez dokładnego dopasowania: krótka lista kandydatów zamiast całego niepowiązanego przepisu', () => {
-    const md = call(getRecipe, { id: 'editor toolbar with tooltips and menu' }, ctx).text
-    expect(md).toContain('# No recipe "editor toolbar with tooltips and menu"')
-    expect(md).toContain('get_api({"name":"MToolbar"})')
+    const md = call(getRecipe, { id: 'sign a pdf contract' }, ctx).text
+    expect(md).toContain('# No recipe "sign a pdf contract"')
+    expect(md).toContain('get_api({"name":"MPdfSigner"})')
     expect(md).not.toContain('## Code')
     expect(md.length).toBeLessThan(5000)
     expect(call(getRecipe, { id: 'login' }, ctx).text).toContain('get_recipe({"id":"form-validation"})')
     expect(call(getRecipe, { id: 'form-validation' }, ctx).text).not.toContain('No recipe')
+  })
+
+  it('opis wyraźnie pasujący do jednego przepisu otwiera go od razu (run2: drugie wywołanie)', () => {
+    const cases: [string, string][] = [
+      ['customer detail tabs', 'detail-tabs'],
+      ['text editor toolbar', 'editor-toolbar'],
+      ['delete confirmation', 'confirm-destructive-action'],
+      ['chat screen', 'chat-conversation'],
+      ['onboarding', 'onboarding-carousel'],
+      ['swipe to delete task list', 'swipe-to-delete-list'],
+    ]
+    for (const [query, id] of cases) {
+      const md = call(getRecipe, { id: query }, ctx).text
+      expect(md, query).toContain(`id: \`${id}\``)
+      expect(md, query).toContain('this one matches the description')
+    }
+    // Jedno ogólne słowo pasuje do wielu ekranów: lista kandydatów
+    expect(call(getRecipe, { id: 'dialog' }, ctx).text).toContain('# No recipe "dialog"')
+  })
+
+  it('karta typu mówi, skąd go importować, albo że jest wewnętrzny', () => {
+    for (const name of ['KanbanColumn', 'UploadFile', 'SegmentedOption', 'HotkeyBinding', 'SwipeToDismissValue']) {
+      expect(call(getType, { name }, ctx).text, name).toContain(`import type { ${name} } from '@m3ui-vue/m3ui-vue'`)
+    }
+    expect(call(getType, { name: 'MapControlPosition' }, ctx).text).toContain("from '@m3ui-vue/m3ui-vue/map'")
+    expect(call(getComponent, { name: 'MKanban', sections: ['types'] }, ctx).text).toContain("import type { KanbanCard } from '@m3ui-vue/m3ui-vue'")
+  })
+
+  it('tokens: odpowiedź dla intencji ma listę wszystkich nazw klas (run2: 13/30 agentów zgadywało)', () => {
+    const md = call(findToken, { intent: 'error text' }, ctx).text
+    expect(md).toContain('## Class names')
+    expect(md).toMatch(/Color roles.*on-error-container/)
+    expect(md).toMatch(/Type \(`text-`\): display-large.*label-small/)
+    expect(md).not.toMatch(/Color roles[^\n]*\bbackground\b/) // role zastąpione (legacy) poza listą
   })
 
   it('natywne @click na MButton: get_api mówi, dokąd trafia, a check_template nie zgłasza notatki', () => {

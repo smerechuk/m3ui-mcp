@@ -5,6 +5,7 @@ import { code, withData } from '../format.ts'
 import { processTerm, tokenize } from '../search.ts'
 import { normalize } from '../text.ts'
 import { defineTool } from '../tool.ts'
+import { classNames } from './get-tokens.ts'
 import type { TokenRecord } from '../types.ts'
 
 const OWN_WORDS_WEIGHT = 10
@@ -157,7 +158,10 @@ export default defineTool({
       ? 'Fully rounded corners (pill buttons, chips, circles): Tailwind `rounded-full`, not a theme token; do not use 50% or a large scale step. → get_guideline({"topic":"shape"})'
       : null
     const data = { mode: 'intent', intent: args.intent, ...(fullNote ? { note: fullNote } : {}), items: rows }
-    if (!rows.length) return withData(`No token found for "${args.intent}". Browse tokens({"group":"color"}) or get_guideline({"topic":"color"}).`, data)
+    const all = classNames(ctx.store.tokens().groups ?? {})
+    if (!rows.length) return withData(`No token found for "${args.intent}". Browse tokens({"group":"color"}) or get_guideline({"topic":"color"}).
+
+${all}`, data)
     const lines = [`# Tokens for: "${args.intent}"`, '']
     rows.forEach((r, i) => {
       lines.push(`${i + 1}. ${code(r.token)} (${r.group}) — ${r.tailwind.map((t) => code(t)).join(' ') || code(r.cssVar)}`)
@@ -168,6 +172,7 @@ export default defineTool({
     if (rows.every((r) => !r.use && r.why.length === 0)) {
       lines.push('', '_Matched by token name only (no curated usage note): check the color/typography guideline before using it._')
     }
+    lines.push('', all)
     return withData(lines.join('\n'), data)
   },
 })

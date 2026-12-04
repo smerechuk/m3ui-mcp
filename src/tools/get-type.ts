@@ -24,8 +24,8 @@ export default defineTool({
       for (const c of store.components()) {
         const local = c.api.types?.find((x) => x.name === name)
         if (local) {
-          const body = `# ${local.name}\n${code(c.entry)} · declared with ${c.name}\n\n\`\`\`ts\n${local.source}\n\`\`\`\n\nUsed by: ${c.name}`
-          return withData(body, { kind: 'type', name: local.name, entry: c.entry, source: local.source, usedBy: [{ kind: 'component', name: c.name, where: 'types' }] })
+          const body = `# ${local.name}\nDeclared with ${c.name}. ${importNote(local.name, local.import)}\n\n\`\`\`ts\n${local.source}\n\`\`\`\n\nUsed by: ${c.name}`
+          return withData(body, { kind: 'type', name: local.name, entry: local.import ?? null, exported: Boolean(local.import), source: local.source, usedBy: [{ kind: 'component', name: c.name, where: 'types' }] })
         }
       }
       // ButtonVariant, TextFieldSize: often a prop typed with an inline union, which has no named type of its own
@@ -43,7 +43,15 @@ export default defineTool({
     const groups = new Map<string, string[]>()
     for (const u of t.usedBy ?? []) groups.set(u.kind, [...(groups.get(u.kind) ?? []), `${u.name} (${u.where})`])
     const used = [...groups].map(([kind, list]) => `- ${kind}: ${list.join(', ')}`).join('\n')
-    const body = [`# ${t.name}`, code(t.entry), '', '```ts', t.source, '```', '', '## Used by', '', used || '—'].join('\n')
-    return withData(body, { kind: 'type', name: t.name, entry: t.entry, source: t.source, usedBy: t.usedBy ?? [] })
+    const body = [`# ${t.name}`, importNote(t.name, t.entry), '', '```ts', t.source, '```', '', '## Used by', '', used || '—'].join('\n')
+    return withData(body, { kind: 'type', name: t.name, entry: t.entry, exported: true, source: t.source, usedBy: t.usedBy ?? [] })
   },
 })
+
+/** Where to import a type from, or that it is internal (stage 6: agents could not tell and redeclared exported types). */
+export function importNote(name: string, entry: string | null | undefined): string {
+  if (entry === undefined) return ''
+  return entry
+    ? `Exported: ${code(`import type { ${name} } from '${entry}'`)}`
+    : 'Internal, not exported: declare a local type with the same shape.'
+}

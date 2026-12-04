@@ -91,7 +91,7 @@ decimal string.
 - Keys are native buttons with `tabindex="-1"`: they are not in the Tab order; keyboard users focus the keypad root and type (source: pkg:src/components/MPosKeypad.vue:314; pkg:src/components/MPosKeypad.vue:356).
   Screen reader users who explore by touch can still activate each key.
 - Delete and clear have `aria-label` from the locale keys `keypadDelete` ("Delete") and `keypadClear` ("Clear"); the due line uses `keypadRemaining` and `keypadChange`; the money and decimal
-  separator follow `lang` of the locale (source: pkg:src/composables/useLocale.ts:516-519; pkg:src/composables/useLocale.ts:1101-1104; pkg:src/components/MPosKeypad.vue:171-193; pkg:src/components/MPosKeypad.vue:358-359).
+  separator follow `lang` of the locale (source: pkg:src/composables/useLocale.ts:516-519; pkg:src/composables/useLocale.ts:1611-1614; pkg:src/components/MPosKeypad.vue:171-193; pkg:src/components/MPosKeypad.vue:358-359).
 - Digit keys have no label beyond their text. The root has no role or name; wrap it in a labelled group (`role="group"` with `aria-label`) that says what is being entered
   (inferred from source: pkg:src/components/MPosKeypad.vue:311-316).
 - Touch: keys are 64px high, in a grid of three columns (source: pkg:src/components/MPosKeypad.vue:350-361).
@@ -100,7 +100,7 @@ decimal string.
 
 - Pure render from the props; the global key listener and vibration are only attached on the client (source: pkg:src/components/MPosKeypad.vue:287-300).
 - Number formatting uses `Intl` with the locale `lang` (default `en`); set the Polish locale so the display uses `12,50` and the right currency format. Server and client must use the same
-  locale to avoid a hydration mismatch (source: pkg:src/components/MPosKeypad.vue:171-193; pkg:src/composables/useLocale.ts:652).
+  locale to avoid a hydration mismatch (source: pkg:src/components/MPosKeypad.vue:171-193; pkg:src/composables/useLocale.ts:939).
 - Nuxt: auto-registered as `<MPosKeypad>`.
 
 ## Examples
@@ -243,7 +243,7 @@ function submit(value: string) {
 - `keyboard="global"` binds a window listener for as long as the keypad is mounted; two global keypads on one page both react to the same keys. Keep one (source: pkg:src/components/MPosKeypad.vue:279-296).
 - A quick amount in `set` mode replaces what was typed and is capped to `max`; in `add` mode it adds (source: pkg:src/components/MPosKeypad.vue:226-232).
 - The English default strings (`Delete`, `Clear`, `Change`, `Remaining`) and `lang` need a Polish `M3Locale`; otherwise the keypad shows English labels and `12.50` formatting
-  (source: pkg:src/composables/useLocale.ts:1101-1104; pkg:src/composables/useLocale.ts:652).
+  (source: pkg:src/composables/useLocale.ts:1611-1614; pkg:src/composables/useLocale.ts:939).
 - Unscoped global CSS: the `.m3-pos-key` and `.m3-pos-keypad` rules apply to anything with those classes (source: pkg:src/components/MPosKeypad.vue:391-406).
 
 - **Hydration**: checked, no risk. Setup and render use no `Date`, `Math.random`, `window` or `navigator`; `navigator.vibrate` runs only inside a key press, and the window listener is added in `onMounted`. The only input to the markup is `Intl.NumberFormat(locale.lang)`, so give the server and the client the same locale (source: pkg:src/components/MPosKeypad.vue:161; pkg:src/components/MPosKeypad.vue:171-193; pkg:src/components/MPosKeypad.vue:287-292).

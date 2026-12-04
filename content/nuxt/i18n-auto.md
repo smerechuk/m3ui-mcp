@@ -20,6 +20,7 @@ sources:
   - "nuxtrepo@24c58d9:CHANGELOG.md:55-62"
   - "issue:SrWither/m3ui-vue#1"
   - "pkg:src/locales/ar.ts:4-6"
+  - "pkg:src/composables/useLocale.ts:1734"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -58,6 +59,10 @@ The library builds the locale object in `useLocale()` by assigning its English d
 The `lang` key of the object is a BCP-47 tag used by components that format with `Intl`, such as `MRelativeTime`, so a custom locale should set it (source: pkg:src/composables/useLocale.ts:3-5) (inferred from source: pkg:src/components/MRelativeTime.vue:21).
 
 A locale object given in `nuxt.config.ts` is serialized with `JSON.stringify` into a generated file, so it must be plain data (source: nuxt:dist/module.mjs:101).
+
+### Switching to Polish while the app runs
+
+Not possible with the module alone: an object is fixed at build time, `'auto'` knows only the presets, and the injection key the components read is not exported. Keep one language per deployment, or use `'auto'` when the second language is a preset; the recipe `polish-locale` lists the component props that can still change on one screen (source: nuxt:dist/runtime/plugin.js:35-40; pkg:src/composables/useLocale.ts:1734).
 
 ### Polish
 

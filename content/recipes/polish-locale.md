@@ -20,6 +20,8 @@ sources:
   - "pkg:src/components/MDataTable.vue:586-590"
   - "pkg:src/components/MTimeline.vue:126"
   - "pkg:src/plugin.ts:59"
+  - "pkg:src/plugin.ts:190-192"
+  - "pkg:src/composables/useLocale.ts:1734"
   - "pkg:dist/index.d.ts:26-27"
   - "nuxt:dist/module.d.mts:16-21"
   - "nuxt:dist/runtime/plugin.js:36-40"
@@ -175,7 +177,29 @@ export const plLocale = {
   resultErrorDesc: 'Wystąpił nieoczekiwany błąd. Spróbuj ponownie.',
   result404Title: 'Nie znaleziono strony',
   result403Title: 'Brak dostępu',
-  sparklineSummary: 'Od {first} do {last}, najmniej {min}, najwięcej {max}'
+  sparklineSummary: 'Od {first} do {last}, najmniej {min}, najwięcej {max}',
+
+  // Notifications (MNotificationCenter)
+  notifTitle: 'Powiadomienia',
+  notifMarkAllRead: 'Oznacz wszystkie jako przeczytane',
+  notifAll: 'Wszystkie',
+  notifUnread: 'Nieprzeczytane',
+  notifEmpty: 'Wszystko przeczytane',
+  notifToday: 'Dziś',
+  notifYesterday: 'Wczoraj',
+  notifDismiss: 'Odrzuć',
+  notifMarkRead: 'Oznacz jako przeczytane',
+  notifMarkUnread: 'Oznacz jako nieprzeczytane',
+
+  // Point of sale (MPosKeypad, MReceipt)
+  keypadDelete: 'Usuń',
+  keypadClear: 'Wyczyść',
+  keypadChange: 'Reszta',
+  keypadRemaining: 'Do zapłaty',
+  receiptSubtotal: 'Suma częściowa',
+  receiptTotal: 'Razem',
+  receiptPaid: 'Zapłacono',
+  receiptChange: 'Reszta'
 } satisfies Partial<M3Locale>
 ```
 
@@ -273,6 +297,36 @@ import App from './App.vue'
 
 createApp(App).use(createM3UI({ locale: plLocale })).mount('#app')
 ```
+
+### Switching the language while the app runs (plain Vue)
+
+`createM3UI` accepts a ref: the components read it through `toValue` in a `watchEffect`, so changing the ref re-renders every library text, toasts included (source: pkg:src/plugin.ts:190-192; pkg:src/composables/useLocale.ts:1749-1758).
+
+```ts
+// locales/active.ts
+import { ref } from 'vue'
+import type { M3Locale } from '@m3ui-vue/m3ui-vue'
+import { plLocale } from './pl'
+
+/** Pass it as `locale` to the M3UI plugin in main.ts. */
+export const m3Locale = ref<Partial<M3Locale>>(plLocale)
+
+/** English needs only `lang`: missing keys fall back to the English defaults. */
+export function setLanguage(lang: 'pl' | 'en') {
+  m3Locale.value = lang === 'pl' ? plLocale : { lang: 'en' }
+  document.documentElement.lang = lang
+}
+```
+
+### Switching the language in Nuxt
+
+The `@m3ui-vue/nuxt` module (0.7.0) has no public way to switch to Polish while the app runs:
+
+- `m3ui.locale` with an object is fixed at build time (module options are serialized, so a ref does not survive).
+- `m3ui.locale: 'auto'` follows `@nuxtjs/i18n` at runtime, but only between English and the eight presets (es, fr, pt, de, ja, zh, ko, ar); Polish falls back to English (source: nuxt:dist/runtime/plugin.js:36-40).
+- `M3_LOCALE_KEY`, the injection key the components read, is not exported from the package, so your own `provide` cannot override it; `useM3Locale()` only reads (source: pkg:src/composables/useLocale.ts:1734).
+
+What works: one language per deployment (the object above), or `'auto'` when the second language is one of the presets. On one screen you can switch the parts that take texts as props (`MDatePicker` `locale` for month and day names, its `prev-month-label` / `next-month-label`; `MDataTable` `selected-text`, `records-text`), but components without such props (`MPagination`, `MReceipt`, `MPosKeypad`) stay in the app language. Do not install `createM3UI` a second time from your own plugin as a workaround: it is not documented and registers everything again.
 
 ## Phone
 

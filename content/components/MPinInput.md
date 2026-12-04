@@ -209,8 +209,9 @@ async function verify(value: string) {
 - A gap (a skipped box) is stored as a NUL character inside the string, not as a space; check `value.length` and `\0` before using it
   (source: pkg:src/components/MPinInput.vue:79-93).
 - The "Digit N of M" box labels are English and fixed (see Accessibility).
-- No `name`, `required` or form participation: the boxes are not submitted by a native form; use v-model and `complete`
-  (source: pkg:dist/api.json).
+- No native form participation: the boxes are not submitted by a `<form>` (no `name` attribute on them); `name` and
+  `required` register the value with `MForm` validation only. Read it from v-model or `complete`
+  (source: pkg:dist/api.json; pkg:src/components/MPinInput.vue:246-257).
 - With `masked`, browsers and password managers may treat the boxes as password fields; the autocomplete hint stays one-time-code
   (source: pkg:src/components/MPinInput.vue:203; pkg:src/components/MPinInput.vue:205).
 - Alphanumeric accepts only `a-z`, `A-Z` and `0-9`; case is kept, so normalize before comparing (source: pkg:src/components/MPinInput.vue:77).

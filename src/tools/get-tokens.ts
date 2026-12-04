@@ -32,6 +32,25 @@ function tokenTable(group: string, tokens: TokenRecord[]): string {
   )
 }
 
+/**
+ * Every class name of the everyday groups on a few lines. Stage 6 (run2): 13 of 30 agents guessed classes such as
+ * `text-on-error-container` or `divide-outline-variant` because an intent answer shows four tokens and a full table is
+ * long; this list lets them check that a name exists without another call.
+ */
+export function classNames(groups: Record<string, TokenRecord[]>): string {
+  const names = (g: string, keep: (t: TokenRecord) => boolean = () => true) => (groups[g] ?? []).filter(keep).map((t) => t.name)
+  const plainType = names('typescale', (t) => !t.name.endsWith('-emphasized'))
+  return [
+    '## Class names',
+    '',
+    `- Color roles, with any color utility (\`bg-\`, \`text-\`, \`border-\`, \`divide-\`, \`ring-\`, \`fill-\`): ${names('color', (t) => !/;\s*prefer\b/i.test(t.use ?? '')).join(', ')}`,
+    `- Type (\`text-\`): ${plainType.join(', ')}; each also as \`-emphasized\``,
+    `- Radius (\`rounded-\`): ${names('radius').join(', ')}; fully round: Tailwind \`rounded-full\``,
+    `- Elevation (\`shadow-\`): ${names('elevation').join(', ')}`,
+    `- Spacing (\`p-\`, \`m-\`, \`gap-\`): ${names('spacing').join(', ')}`,
+  ].join('\n')
+}
+
 export default defineTool({
   name: 'get_tokens',
   title: 'Get M3UI theme tokens',
@@ -46,6 +65,7 @@ export default defineTool({
     if (!args.group) {
       const overview = TOKEN_GROUPS.map((g) => ({ group: g, count: (groups[g] ?? []).length, sample: (groups[g] ?? []).slice(0, 6).map((t) => t.name) }))
       const lines = ['# Theme tokens', '', ...overview.map((o) => `- **${o.group}** (${o.count}): ${o.sample.join(', ')}${o.count > o.sample.length ? ', …' : ''} → tokens({"group":"${o.group}"})`)]
+      lines.push('', classNames(groups))
       lines.push('', 'Tokens are Tailwind utilities on top of CSS variables (e.g. `bg-surface-container`, `text-on-surface-variant`, `text-title-medium`, `rounded-lg`). For "which token for X" use tokens({"intent":"…"}).')
       return withData(lines.join('\n'), { mode: 'groups', items: overview })
     }

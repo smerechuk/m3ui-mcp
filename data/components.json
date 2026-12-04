@@ -130,7 +130,8 @@
     "types": [
      {
       "name": "Placement",
-      "source": "export type Placement =\n  | 'top-left' | 'top-center' | 'top-right'\n  | 'center-left' | 'center' | 'center-right'\n  | 'bottom-left' | 'bottom-center' | 'bottom-right'"
+      "source": "export type Placement =\n  | 'top-left' | 'top-center' | 'top-right'\n  | 'center-left' | 'center' | 'center-right'\n  | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -2096,11 +2097,13 @@
     "types": [
      {
       "name": "AudioRecording",
-      "source": "/** A voice note made by `MAudioRecorder`. */\nexport interface AudioRecording {\n  blob: Blob\n  /** An object URL for the blob, to play it (revoked when the recorder is discarded or unmounted) */\n  url: string\n  /** In seconds */\n  duration: number\n  mimeType: string\n  /** Its waveform, levels 0–1 (`bars` of them), to draw it elsewhere */\n  peaks: number[]\n}"
+      "source": "/** A voice note made by `MAudioRecorder`. */\nexport interface AudioRecording {\n  blob: Blob\n  /** An object URL for the blob, to play it (revoked when the recorder is discarded or unmounted) */\n  url: string\n  /** In seconds */\n  duration: number\n  mimeType: string\n  /** Its waveform, levels 0–1 (`bars` of them), to draw it elsewhere */\n  peaks: number[]\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "MicError",
-      "source": "type MicError = 'denied' | 'unavailable' | 'unsupported' | 'failed'"
+      "source": "type MicError = 'denied' | 'unavailable' | 'unsupported' | 'failed'",
+      "import": null
      }
     ],
     "models": [
@@ -2685,11 +2688,13 @@
     "types": [
      {
       "name": "Range",
-      "source": "type Range = [string | null, string | null]"
+      "source": "type Range = [string | null, string | null]",
+      "import": null
      },
      {
       "name": "DayState",
-      "source": "type DayState = 'start' | 'end' | 'range' | 'preview' | 'booked' | 'disabled' | 'available' | 'checkout-only'"
+      "source": "type DayState = 'start' | 'end' | 'range' | 'preview' | 'booked' | 'disabled' | 'available' | 'checkout-only'",
+      "import": null
      }
     ],
     "models": [
@@ -3050,7 +3055,8 @@
     "types": [
      {
       "name": "AvatarGroupItem",
-      "source": "export interface AvatarGroupItem {\n  /** The person's name: the tooltip, the initials without a photo, and the alt text */\n  name: string\n  /** Photo URL; without it, initials */\n  src?: string\n  /** Presence dot: online (green), away, busy (red) or offline */\n  status?: 'online' | 'away' | 'busy' | 'offline'\n  /** Container color of the initials (defaults to one picked from the name) */\n  color?: 'primary' | 'secondary' | 'tertiary'\n}"
+      "source": "export interface AvatarGroupItem {\n  /** The person's name: the tooltip, the initials without a photo, and the alt text */\n  name: string\n  /** Photo URL; without it, initials */\n  src?: string\n  /** Presence dot: online (green), away, busy (red) or offline */\n  status?: 'online' | 'away' | 'busy' | 'offline'\n  /** Container color of the initials (defaults to one picked from the name) */\n  color?: 'primary' | 'secondary' | 'tertiary'\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -3231,11 +3237,13 @@
     "types": [
      {
       "name": "BadgePosition",
-      "source": "export type BadgePosition =\n  | 'top-end' | 'top-start' | 'bottom-end' | 'bottom-start'\n  | 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'"
+      "source": "export type BadgePosition =\n  | 'top-end' | 'top-start' | 'bottom-end' | 'bottom-start'\n  | 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "BadgeOverlap",
-      "source": "export type BadgeOverlap = 'inside' | 'outside' | 'edge'"
+      "source": "export type BadgeOverlap = 'inside' | 'outside' | 'edge'",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -4136,15 +4144,18 @@
     "types": [
      {
       "name": "BodyMapValue",
-      "source": "/** Marked regions of an `MBodyMap`: region id → level (1…levels). Regions not in the record are unmarked. */\nexport type BodyMapValue = Record<string, number>"
+      "source": "/** Marked regions of an `MBodyMap`: region id → level (1…levels). Regions not in the record are unmarked. */\nexport type BodyMapValue = Record<string, number>",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "BodyRegion",
-      "source": "/** A region of the body map, as passed to `select` and the `region` slot. */\nexport interface BodyRegion {\n  /** e.g. \"head\", \"shoulder-right\", \"back-calf-left\" */\n  id: string\n  /** Translated name, e.g. \"Shoulder, right\" */\n  label: string\n  view: 'front' | 'back'\n}"
+      "source": "/** A region of the body map, as passed to `select` and the `region` slot. */\nexport interface BodyRegion {\n  /** e.g. \"head\", \"shoulder-right\", \"back-calf-left\" */\n  id: string\n  /** Translated name, e.g. \"Shoulder, right\" */\n  label: string\n  view: 'front' | 'back'\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "Region",
-      "source": "interface Region extends BodyRegion { shape: Shape }"
+      "source": "interface Region extends BodyRegion { shape: Shape }",
+      "import": null
      }
     ],
     "models": [
@@ -4762,7 +4773,8 @@
     "types": [
      {
       "name": "BottomSheetValue",
-      "source": "export type BottomSheetValue = 'hidden' | 'partial' | 'expanded'"
+      "source": "export type BottomSheetValue = 'hidden' | 'partial' | 'expanded'",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -5076,7 +5088,8 @@
     "types": [
      {
       "name": "BreadcrumbItem",
-      "source": "export interface BreadcrumbItem {\n  label: string\n  icon?: string\n  to?: string\n  disabled?: boolean\n}"
+      "source": "export interface BreadcrumbItem {\n  label: string\n  icon?: string\n  to?: string\n  disabled?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -5577,7 +5590,8 @@
     "types": [
      {
       "name": "ButtonGroupOption",
-      "source": "export interface ButtonGroupOption<T = unknown> {\n  value: T\n  label?: string\n  icon?: string\n  disabled?: boolean\n}"
+      "source": "export interface ButtonGroupOption<T = unknown> {\n  value: T\n  label?: string\n  icon?: string\n  disabled?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -5812,7 +5826,8 @@
     "types": [
      {
       "name": "CalendarEvent",
-      "source": "export interface CalendarEvent {\n  id: string | number\n  title: string\n  date: string\n  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success'\n  icon?: string\n}"
+      "source": "export interface CalendarEvent {\n  id: string | number\n  title: string\n  date: string\n  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success'\n  icon?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -6108,11 +6123,13 @@
     "types": [
      {
       "name": "HeatmapDay",
-      "source": "/** One day of `data` when given as an array */\nexport interface HeatmapDay {\n  /** YYYY-MM-DD */\n  date: string\n  value: number\n}"
+      "source": "/** One day of `data` when given as an array */\nexport interface HeatmapDay {\n  /** YYYY-MM-DD */\n  date: string\n  value: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "HeatmapCell",
-      "source": "/** A cell, as the tooltip slot and the select event get it */\nexport interface HeatmapCell {\n  /** YYYY-MM-DD */\n  date: string\n  value: number\n  /** 0 (nothing) to levels - 1 (the most) */\n  level: number\n}"
+      "source": "/** A cell, as the tooltip slot and the select event get it */\nexport interface HeatmapCell {\n  /** YYYY-MM-DD */\n  date: string\n  value: number\n  /** 0 (nothing) to levels - 1 (the most) */\n  level: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -6334,15 +6351,18 @@
     "types": [
      {
       "name": "CameraPhoto",
-      "source": "/** A photo taken by `MCameraCapture`. */\nexport interface CameraPhoto {\n  blob: Blob\n  dataUrl: string\n  width: number\n  height: number\n}"
+      "source": "/** A photo taken by `MCameraCapture`. */\nexport interface CameraPhoto {\n  blob: Blob\n  dataUrl: string\n  width: number\n  height: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "CameraError",
-      "source": "// src/composables/_useCamera.ts (internal, not exported)\nexport type CameraError = 'denied' | 'unavailable' | 'unsupported' | 'failed'"
+      "source": "// src/composables/_useCamera.ts (internal, not exported)\nexport type CameraError = 'denied' | 'unavailable' | 'unsupported' | 'failed'",
+      "import": null
      },
      {
       "name": "CameraFacing",
-      "source": "// src/composables/_useCamera.ts (internal, not exported)\nexport type CameraFacing = 'user' | 'environment'"
+      "source": "// src/composables/_useCamera.ts (internal, not exported)\nexport type CameraFacing = 'user' | 'environment'",
+      "import": null
      }
     ],
     "models": [
@@ -6549,7 +6569,8 @@
     "types": [
      {
       "name": "Candle",
-      "source": "/** One period of an `MCandlestickChart`. */\nexport interface Candle {\n  /** Start of the period (Date, ISO string or epoch ms) */\n  time: Date | string | number\n  open: number\n  high: number\n  low: number\n  close: number\n  volume?: number\n}"
+      "source": "/** One period of an `MCandlestickChart`. */\nexport interface Candle {\n  /** Start of the period (Date, ISO string or epoch ms) */\n  time: Date | string | number\n  open: number\n  high: number\n  low: number\n  close: number\n  volume?: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -7037,15 +7058,18 @@
     "types": [
      {
       "name": "CarouselItem",
-      "source": "export interface CarouselItem {\n  src: string\n  alt?: string\n  label?: string\n}"
+      "source": "export interface CarouselItem {\n  src: string\n  alt?: string\n  label?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "CarouselVariant",
-      "source": "export type CarouselVariant = 'multi-browse' | 'uncontained' | 'hero' | 'full-screen'"
+      "source": "export type CarouselVariant = 'multi-browse' | 'uncontained' | 'hero' | 'full-screen'",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "CarouselFlingBehavior",
-      "source": "export type CarouselFlingBehavior = 'single-advance' | 'multi-browse' | 'no-snap'"
+      "source": "export type CarouselFlingBehavior = 'single-advance' | 'multi-browse' | 'no-snap'",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -7433,7 +7457,8 @@
     "types": [
      {
       "name": "CertificateSignature",
-      "source": "/** A signature line of an `MCertificate`. */\nexport interface CertificateSignature {\n  name: string\n  /** e.g. \"Course director\" */\n  role?: string\n  /** Image of the signature (a URL or a data URL, e.g. from MSignaturePad), drawn over the line */\n  image?: string\n}"
+      "source": "/** A signature line of an `MCertificate`. */\nexport interface CertificateSignature {\n  name: string\n  /** e.g. \"Course director\" */\n  role?: string\n  /** Image of the signature (a URL or a data URL, e.g. from MSignaturePad), drawn over the line */\n  image?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -7618,7 +7643,8 @@
     "types": [
      {
       "name": "ChartType",
-      "source": "type ChartType = 'line' | 'bar' | 'pie' | 'doughnut' | 'radar'"
+      "source": "type ChartType = 'line' | 'bar' | 'pie' | 'doughnut' | 'radar'",
+      "import": null
      }
     ],
     "models": [],
@@ -8905,7 +8931,8 @@
     "types": [
      {
       "name": "Language",
-      "source": "type Language = 'javascript' | 'typescript' | 'json' | 'html' | 'css' | 'python' | 'vue' | 'c' | 'cpp' | 'rust' | 'asm' | 'plain'"
+      "source": "type Language = 'javascript' | 'typescript' | 'json' | 'html' | 'css' | 'python' | 'vue' | 'c' | 'cpp' | 'rust' | 'asm' | 'plain'",
+      "import": null
      }
     ],
     "models": [
@@ -9830,7 +9857,8 @@
     "types": [
      {
       "name": "CommandItem",
-      "source": "export interface CommandItem {\n  id: string\n  label: string\n  icon?: string\n  shortcut?: string\n  group?: string\n  disabled?: boolean\n  onSelect?: () => void\n}"
+      "source": "export interface CommandItem {\n  id: string\n  label: string\n  icon?: string\n  shortcut?: string\n  group?: string\n  disabled?: boolean\n  onSelect?: () => void\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -11279,11 +11307,13 @@
     "types": [
      {
       "name": "CountdownUnit",
-      "source": "export type CountdownUnit = 'days' | 'hours' | 'minutes' | 'seconds'"
+      "source": "export type CountdownUnit = 'days' | 'hours' | 'minutes' | 'seconds'",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "CountdownParts",
-      "source": "/** What the default slot receives: the time left, split into the units shown */\nexport interface CountdownParts {\n  days: number\n  hours: number\n  minutes: number\n  seconds: number\n  /** Milliseconds left (0 once finished) */\n  total: number\n  finished: boolean\n}"
+      "source": "/** What the default slot receives: the time left, split into the units shown */\nexport interface CountdownParts {\n  days: number\n  hours: number\n  minutes: number\n  seconds: number\n  /** Milliseconds left (0 once finished) */\n  total: number\n  finished: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -11824,11 +11854,13 @@
     "types": [
      {
       "name": "CreditCardValue",
-      "source": "/** Value of `MCreditCardInput` (v-model). `number` holds digits only; `expiry` is `MM/YY`. */\nexport interface CreditCardValue {\n  number: string\n  expiry: string\n  cvc: string\n  name?: string\n}"
+      "source": "/** Value of `MCreditCardInput` (v-model). `number` holds digits only; `expiry` is `MM/YY`. */\nexport interface CreditCardValue {\n  number: string\n  expiry: string\n  cvc: string\n  name?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "CreditCardField",
-      "source": "export type CreditCardField = 'number' | 'expiry' | 'cvc' | 'name'"
+      "source": "export type CreditCardField = 'number' | 'expiry' | 'cvc' | 'name'",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -12689,11 +12721,13 @@
     "types": [
      {
       "name": "DataTableColumn",
-      "source": "export interface DataTableColumn {\n  key: string\n  label: string\n  sortable?: boolean\n  filterable?: boolean\n  resizable?: boolean\n  width?: string\n  minWidth?: string\n  align?: 'left' | 'center' | 'right'\n  pinned?: 'left' | 'right'\n  hidden?: boolean\n}"
+      "source": "export interface DataTableColumn {\n  key: string\n  label: string\n  sortable?: boolean\n  filterable?: boolean\n  resizable?: boolean\n  width?: string\n  minWidth?: string\n  align?: 'left' | 'center' | 'right'\n  pinned?: 'left' | 'right'\n  hidden?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "DataTableFetchParams",
-      "source": "export interface DataTableFetchParams {\n  page: number\n  perPage: number\n  search: string\n  sortKey: string\n  sortDir: 'asc' | 'desc' | ''\n}"
+      "source": "export interface DataTableFetchParams {\n  page: number\n  perPage: number\n  search: string\n  sortKey: string\n  sortDir: 'asc' | 'desc' | ''\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -13640,7 +13674,8 @@
     "types": [
      {
       "name": "DateRange",
-      "source": "export interface DateRange {\n  start: string | null\n  end: string | null\n}"
+      "source": "export interface DateRange {\n  start: string | null\n  end: string | null\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -13900,7 +13935,8 @@
     "types": [
      {
       "name": "DateRange",
-      "source": "export interface DateRange {\n  start: string | null\n  end: string | null\n}"
+      "source": "export interface DateRange {\n  start: string | null\n  end: string | null\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -14744,7 +14780,8 @@
     "types": [
      {
       "name": "DragDropItem",
-      "source": "export interface DragDropItem {\n  id: string | number\n  [key: string]: any\n}"
+      "source": "export interface DragDropItem {\n  id: string | number\n  [key: string]: any\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -17062,7 +17099,8 @@
     "types": [
      {
       "name": "SpeedDialItem",
-      "source": "export interface SpeedDialItem {\n  icon: string\n  label?: string\n  to?: string | Record<string, any>\n  onClick?: () => void\n}"
+      "source": "export interface SpeedDialItem {\n  icon: string\n  label?: string\n  to?: string | Record<string, any>\n  onClick?: () => void\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -17360,7 +17398,8 @@
     "types": [
      {
       "name": "FabMenuItem",
-      "source": "export interface FabMenuItem {\n  icon: string\n  label: string\n  to?: string | Record<string, any>\n  onClick?: () => void\n  disabled?: boolean\n  /** Overrides the menu's own `color` for just this row. */\n  color?: 'primary' | 'secondary' | 'tertiary' | 'surface'\n}"
+      "source": "export interface FabMenuItem {\n  icon: string\n  label: string\n  to?: string | Record<string, any>\n  onClick?: () => void\n  disabled?: boolean\n  /** Overrides the menu's own `color` for just this row. */\n  color?: 'primary' | 'secondary' | 'tertiary' | 'surface'\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -17722,7 +17761,8 @@
     "types": [
      {
       "name": "UploadFile",
-      "source": "export interface UploadFile {\n  file: File\n  id: string\n  progress: number\n  status: 'pending' | 'uploading' | 'done' | 'error'\n  preview?: string\n}"
+      "source": "export interface UploadFile {\n  file: File\n  id: string\n  progress: number\n  status: 'pending' | 'uploading' | 'done' | 'error'\n  preview?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -18888,43 +18928,53 @@
     "types": [
      {
       "name": "FloorTable",
-      "source": "/** A table on the plan, in plan units (not pixels) */\nexport interface FloorTable {\n  id: string | number\n  label: string\n  x: number\n  y: number\n  shape?: 'round' | 'square' | 'rect'\n  seats?: number\n  /** Size in plan units (default: from the shape and the seats) */\n  width?: number\n  height?: number\n  /** Degrees */\n  rotation?: number\n  /** A key of `statuses` */\n  status?: string\n  /** A small badge: minutes seated, the total, a count… */\n  badge?: string | number\n  /** Seats taken (numbered from 1, clockwise from the top-left), drawn in the status color */\n  activeSeats?: number[]\n  data?: Record<string, unknown>\n}"
+      "source": "/** A table on the plan, in plan units (not pixels) */\nexport interface FloorTable {\n  id: string | number\n  label: string\n  x: number\n  y: number\n  shape?: 'round' | 'square' | 'rect'\n  seats?: number\n  /** Size in plan units (default: from the shape and the seats) */\n  width?: number\n  height?: number\n  /** Degrees */\n  rotation?: number\n  /** A key of `statuses` */\n  status?: string\n  /** A small badge: minutes seated, the total, a count… */\n  badge?: string | number\n  /** Seats taken (numbered from 1, clockwise from the top-left), drawn in the status color */\n  activeSeats?: number[]\n  data?: Record<string, unknown>\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "FloorMerge",
-      "source": "/** Tables joined together (drawn as one group) */\nexport interface FloorMerge {\n  id: string | number\n  tables: (string | number)[]\n  label?: string\n}"
+      "source": "/** Tables joined together (drawn as one group) */\nexport interface FloorMerge {\n  id: string | number\n  tables: (string | number)[]\n  label?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "FloorStatus",
-      "source": "/** How a status looks: an M3 color role ('primary', 'tertiary', 'error'…) or any CSS color, an icon, a name */\nexport interface FloorStatus {\n  label: string\n  color: string\n  icon?: string\n}"
+      "source": "/** How a status looks: an M3 color role ('primary', 'tertiary', 'error'…) or any CSS color, an icon, a name */\nexport interface FloorStatus {\n  label: string\n  color: string\n  icon?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "FloorArea",
-      "source": "/** A zone of the room (terrace, main hall, VIP): a rectangle behind the tables */\nexport interface FloorArea {\n  id: string | number\n  label?: string\n  x: number\n  y: number\n  width: number\n  height: number\n  /** An M3 color role or any CSS color */\n  color?: string\n  /**\n   * A zone of any shape (an L-shaped room): its corners. x / y / width / height are then the box around them, kept up\n   * to date. Double-click a rectangular zone's edge to give it corners\n   */\n  points?: [number, number][]\n}"
+      "source": "/** A zone of the room (terrace, main hall, VIP): a rectangle behind the tables */\nexport interface FloorArea {\n  id: string | number\n  label?: string\n  x: number\n  y: number\n  width: number\n  height: number\n  /** An M3 color role or any CSS color */\n  color?: string\n  /**\n   * A zone of any shape (an L-shaped room): its corners. x / y / width / height are then the box around them, kept up\n   * to date. Double-click a rectangular zone's edge to give it corners\n   */\n  points?: [number, number][]\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "FloorWall",
-      "source": "/** A wall: a line through its points */\nexport interface FloorWall {\n  id: string | number\n  points: [number, number][]\n  thickness?: number\n}"
+      "source": "/** A wall: a line through its points */\nexport interface FloorWall {\n  id: string | number\n  points: [number, number][]\n  thickness?: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "FloorDecor",
-      "source": "/** Something on the plan that isn't a table: a door, a window, a plant, a column, the register, a text label… */\nexport interface FloorDecor {\n  id: string | number\n  /** A built-in kind, or one of yours from `decorKinds` */\n  kind: FloorDecorBuiltin | (string & {})\n  x: number\n  y: number\n  width?: number\n  height?: number\n  rotation?: number\n  /** Mirrored across its length: a door hinged on the other side */\n  flip?: boolean\n  /** The text of a label (or a caption under the others) */\n  label?: string\n}"
+      "source": "/** Something on the plan that isn't a table: a door, a window, a plant, a column, the register, a text label… */\nexport interface FloorDecor {\n  id: string | number\n  /** A built-in kind, or one of yours from `decorKinds` */\n  kind: FloorDecorBuiltin | (string & {})\n  x: number\n  y: number\n  width?: number\n  height?: number\n  rotation?: number\n  /** Mirrored across its length: a door hinged on the other side */\n  flip?: boolean\n  /** The text of a label (or a caption under the others) */\n  label?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "FloorPick",
-      "source": "/** What's picked on the plan besides tables: a zone, a wall (and one of its corners, as a zone of any shape) or a decor item */\nexport type FloorPick = { kind: 'area' | 'wall' | 'decor'; id: string | number; vertex?: number } | null"
+      "source": "/** What's picked on the plan besides tables: a zone, a wall (and one of its corners, as a zone of any shape) or a decor item */\nexport type FloorPick = { kind: 'area' | 'wall' | 'decor'; id: string | number; vertex?: number } | null",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "FloorDecorKind",
-      "source": "/** How a decor kind looks: its default size, an icon, a shape and fill; yours or a built-in one restyled */\nexport interface FloorDecorKind {\n  /** Name, for the accessible label */\n  label?: string\n  icon?: string\n  width: number\n  height: number\n  /**\n   * `box` a rounded rectangle, `round` a circle, `bar` a thin slab, `door` an opening with its leaf and swing (as on an\n   * architect's plan), `window` a framed pane, `text` the item's label only. A door or window cuts the wall it sits on\n   */\n  shape?: 'box' | 'round' | 'bar' | 'door' | 'window' | 'text'\n  /** Fill: an M3 color role (`surface`, `primary`…) or any CSS color */\n  color?: string\n}"
+      "source": "/** How a decor kind looks: its default size, an icon, a shape and fill; yours or a built-in one restyled */\nexport interface FloorDecorKind {\n  /** Name, for the accessible label */\n  label?: string\n  icon?: string\n  width: number\n  height: number\n  /**\n   * `box` a rounded rectangle, `round` a circle, `bar` a thin slab, `door` an opening with its leaf and swing (as on an\n   * architect's plan), `window` a framed pane, `text` the item's label only. A door or window cuts the wall it sits on\n   */\n  shape?: 'box' | 'round' | 'bar' | 'door' | 'window' | 'text'\n  /** Fill: an M3 color role (`surface`, `primary`…) or any CSS color */\n  color?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "FloorDecorBuiltin",
-      "source": "export type FloorDecorBuiltin = 'door' | 'window' | 'plant' | 'column' | 'restroom' | 'kitchen' | 'register' | 'stairs' | 'label'"
+      "source": "export type FloorDecorBuiltin = 'door' | 'window' | 'plant' | 'column' | 'restroom' | 'kitchen' | 'register' | 'stairs' | 'label'",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "FloorMeasure",
-      "source": "/** Real lengths for the plan: `per` plan units make one `unit` (100 and 'm': a plan unit is a centimeter) */\nexport interface FloorMeasure {\n  unit: string\n  per: number\n  /** Decimals shown (default 2) */\n  decimals?: number\n}"
+      "source": "/** Real lengths for the plan: `per` plan units make one `unit` (100 and 'm': a plan unit is a centimeter) */\nexport interface FloorMeasure {\n  unit: string\n  per: number\n  /** Decimals shown (default 2) */\n  decimals?: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -19343,7 +19393,8 @@
     "types": [
      {
       "name": "FloorTablePreset",
-      "source": "/** A table offered by the toolbar's Add a table menu */\nexport type FloorTablePreset = Partial<FloorTable> & { name?: string }"
+      "source": "/** A table offered by the toolbar's Add a table menu */\nexport type FloorTablePreset = Partial<FloorTable> & { name?: string }",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -21621,23 +21672,28 @@
     "types": [
      {
       "name": "FormSchema",
-      "source": "/** A whole form: its fields in order, and its buttons' text */\nexport interface FormSchema {\n  title?: string\n  description?: string\n  fields: FormFieldSchema[]\n  /** The submit button's text */\n  submitLabel?: string\n  /** Show a reset button with this text */\n  resetLabel?: string\n}"
+      "source": "/** A whole form: its fields in order, and its buttons' text */\nexport interface FormSchema {\n  title?: string\n  description?: string\n  fields: FormFieldSchema[]\n  /** The submit button's text */\n  submitLabel?: string\n  /** Show a reset button with this text */\n  resetLabel?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "FormFieldSchema",
-      "source": "/** One field of a form schema: plain JSON, so it can be stored, sent and built with MFormBuilder */\nexport interface FormFieldSchema {\n  type: FormFieldType\n  /** The value's key (required for every type but heading and divider) */\n  name?: string\n  label?: string\n  placeholder?: string\n  /** Help under the field */\n  hint?: string\n  /** A heading's text under its title */\n  description?: string\n  required?: boolean\n  disabled?: boolean\n  /** Its value before the user changes it */\n  default?: unknown\n  /** select, autocomplete, radio: the choices (a plain string is its own label and value) */\n  options?: (FormFieldOption | string)[]\n  /** number, slider: limits. date: earliest/latest as `YYYY-MM-DD` strings */\n  min?: number | string\n  max?: number | string\n  step?: number\n  /** text-like fields: length limits */\n  minLength?: number\n  maxLength?: number\n  /** text-like fields: a regular expression the value must match (as a string, without slashes) */\n  pattern?: string\n  /** The message when `pattern` doesn't match */\n  patternMessage?: string\n  /** textarea: visible lines */\n  rows?: number\n  /** How much of the row it takes on a wide form (stacked on a narrow one). Default `full` */\n  width?: 'full' | 'half' | 'third' | 'two-thirds'\n  /** A Material Symbol at the start of text-like fields */\n  icon?: string\n  /** Show it only when this (or all of these) holds */\n  visibleWhen?: FormFieldCondition | FormFieldCondition[]\n  /** More rules, in code (not JSON): validators, zod/valibot schemas, functions */\n  rules?: ValidationRule[]\n}"
+      "source": "/** One field of a form schema: plain JSON, so it can be stored, sent and built with MFormBuilder */\nexport interface FormFieldSchema {\n  type: FormFieldType\n  /** The value's key (required for every type but heading and divider) */\n  name?: string\n  label?: string\n  placeholder?: string\n  /** Help under the field */\n  hint?: string\n  /** A heading's text under its title */\n  description?: string\n  required?: boolean\n  disabled?: boolean\n  /** Its value before the user changes it */\n  default?: unknown\n  /** select, autocomplete, radio: the choices (a plain string is its own label and value) */\n  options?: (FormFieldOption | string)[]\n  /** number, slider: limits. date: earliest/latest as `YYYY-MM-DD` strings */\n  min?: number | string\n  max?: number | string\n  step?: number\n  /** text-like fields: length limits */\n  minLength?: number\n  maxLength?: number\n  /** text-like fields: a regular expression the value must match (as a string, without slashes) */\n  pattern?: string\n  /** The message when `pattern` doesn't match */\n  patternMessage?: string\n  /** textarea: visible lines */\n  rows?: number\n  /** How much of the row it takes on a wide form (stacked on a narrow one). Default `full` */\n  width?: 'full' | 'half' | 'third' | 'two-thirds'\n  /** A Material Symbol at the start of text-like fields */\n  icon?: string\n  /** Show it only when this (or all of these) holds */\n  visibleWhen?: FormFieldCondition | FormFieldCondition[]\n  /** More rules, in code (not JSON): validators, zod/valibot schemas, functions */\n  rules?: ValidationRule[]\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "FormFieldType",
-      "source": "/** The kinds of field a form schema can hold. `heading` and `divider` only lay the form out */\nexport type FormFieldType =\n  | 'text' | 'email' | 'password' | 'tel' | 'url' | 'textarea' | 'number'\n  | 'select' | 'autocomplete' | 'radio' | 'checkbox' | 'switch'\n  | 'date' | 'time' | 'slider' | 'rating' | 'phone'\n  | 'heading' | 'divider'"
+      "source": "/** The kinds of field a form schema can hold. `heading` and `divider` only lay the form out */\nexport type FormFieldType =\n  | 'text' | 'email' | 'password' | 'tel' | 'url' | 'textarea' | 'number'\n  | 'select' | 'autocomplete' | 'radio' | 'checkbox' | 'switch'\n  | 'date' | 'time' | 'slider' | 'rating' | 'phone'\n  | 'heading' | 'divider'",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "FormFieldOption",
-      "source": "/** A choice of a select, autocomplete or radio group */\nexport interface FormFieldOption {\n  label: string\n  value: string | number | boolean\n}"
+      "source": "/** A choice of a select, autocomplete or radio group */\nexport interface FormFieldOption {\n  label: string\n  value: string | number | boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "FormFieldCondition",
-      "source": "/** Shows a field only while another field's value matches */\nexport interface FormFieldCondition {\n  /** The other field's name */\n  field: string\n  /** Its value is this */\n  equals?: unknown\n  /** Its value isn't this */\n  notEquals?: unknown\n  /** Its value is one of these */\n  in?: unknown[]\n  /** It has a value (true) or is empty (false) */\n  filled?: boolean\n}"
+      "source": "/** Shows a field only while another field's value matches */\nexport interface FormFieldCondition {\n  /** The other field's name */\n  field: string\n  /** Its value is this */\n  equals?: unknown\n  /** Its value isn't this */\n  notEquals?: unknown\n  /** Its value is one of these */\n  in?: unknown[]\n  /** It has a value (true) or is empty (false) */\n  filled?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -22251,7 +22307,8 @@
     "types": [
      {
       "name": "TimeUnit",
-      "source": "// src/composables/_ganttTime.ts (internal, not exported)\nexport type TimeUnit = 'hour' | 'day' | 'week' | 'month' | 'quarter' | 'year'"
+      "source": "// src/composables/_ganttTime.ts (internal, not exported)\nexport type TimeUnit = 'hour' | 'day' | 'week' | 'month' | 'quarter' | 'year'",
+      "import": null
      }
     ],
     "models": [
@@ -22480,7 +22537,8 @@
     "types": [
      {
       "name": "TimeUnit",
-      "source": "// src/composables/_ganttTime.ts (internal, not exported)\nexport type TimeUnit = 'hour' | 'day' | 'week' | 'month' | 'quarter' | 'year'"
+      "source": "// src/composables/_ganttTime.ts (internal, not exported)\nexport type TimeUnit = 'hour' | 'day' | 'week' | 'month' | 'quarter' | 'year'",
+      "import": null
      }
     ],
     "models": [],
@@ -22803,7 +22861,8 @@
     "types": [
      {
       "name": "HotkeyBinding",
-      "source": "export interface HotkeyBinding {\n  keys: string\n  label: string\n  handler: () => void\n  group?: string\n  disabled?: boolean\n}"
+      "source": "export interface HotkeyBinding {\n  keys: string\n  label: string\n  handler: () => void\n  group?: string\n  disabled?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -23648,15 +23707,18 @@
     "types": [
      {
       "name": "CropRect",
-      "source": "export interface CropRect { x: number; y: number; width: number; height: number }"
+      "source": "export interface CropRect { x: number; y: number; width: number; height: number }",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "CropAspect",
-      "source": "export interface CropAspect { label: string; value: number | null }"
+      "source": "export interface CropAspect { label: string; value: number | null }",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "CropOutputOptions",
-      "source": "export interface CropOutputOptions {\n  /** The result's size in px; one alone keeps the crop's proportions (default the crop's own size) */\n  width?: number\n  height?: number\n  /** The longest side at most, px */\n  maxSize?: number\n  /** Round, transparent outside (default true for `shape=\"circle\"`) */\n  circle?: boolean\n}"
+      "source": "export interface CropOutputOptions {\n  /** The result's size in px; one alone keeps the crop's proportions (default the crop's own size) */\n  width?: number\n  height?: number\n  /** The longest side at most, px */\n  maxSize?: number\n  /** Round, transparent outside (default true for `shape=\"circle\"`) */\n  circle?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -24114,7 +24176,8 @@
     "types": [
      {
       "name": "JsonEditorLabels",
-      "source": "export interface JsonEditorLabels {\n  valid?: string\n  invalid?: string\n  format?: string\n  minify?: string\n}"
+      "source": "export interface JsonEditorLabels {\n  valid?: string\n  invalid?: string\n  format?: string\n  minify?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue/code-editor"
      }
     ],
     "models": [
@@ -24290,7 +24353,8 @@
     "types": [
      {
       "name": "JsonViewerLabels",
-      "source": "export interface JsonViewerLabels {\n  elements?: string\n  fields?: string\n}"
+      "source": "export interface JsonViewerLabels {\n  elements?: string\n  fields?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -24477,11 +24541,13 @@
     "types": [
      {
       "name": "KanbanColumn",
-      "source": "export interface KanbanColumn {\n  id: string | number\n  title: string\n  cards: KanbanCard[]\n  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success'\n  /** Optional WIP limit: the header shows count/limit and turns error-colored when exceeded. */\n  limit?: number\n}"
+      "source": "export interface KanbanColumn {\n  id: string | number\n  title: string\n  cards: KanbanCard[]\n  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success'\n  /** Optional WIP limit: the header shows count/limit and turns error-colored when exceeded. */\n  limit?: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "KanbanCard",
-      "source": "export interface KanbanCard {\n  id: string | number\n  [key: string]: any\n}"
+      "source": "export interface KanbanCard {\n  id: string | number\n  [key: string]: any\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -24912,7 +24978,8 @@
     "types": [
      {
       "name": "LightboxItem",
-      "source": "export interface LightboxItem {\n  src: string\n  alt?: string\n  caption?: string\n}"
+      "source": "export interface LightboxItem {\n  src: string\n  alt?: string\n  caption?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -26001,11 +26068,13 @@
     "types": [
      {
       "name": "ListItemLeading",
-      "source": "export type ListItemLeading = 'icon' | 'avatar' | 'checkbox' | 'radio' | 'image' | 'icon-container'"
+      "source": "export type ListItemLeading = 'icon' | 'avatar' | 'checkbox' | 'radio' | 'image' | 'icon-container'",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "ListItemTrailing",
-      "source": "export type ListItemTrailing = 'icon' | 'text' | 'switch' | 'checkbox'"
+      "source": "export type ListItemTrailing = 'icon' | 'text' | 'switch' | 'checkbox'",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -26363,7 +26432,7 @@
     "a11y": "- `role=\"status\"` and `aria-label` from `label`, falling back to the locale `loading` (English \"Loading\") (source: pkg:src/components/MLoadingIndicator.vue:192-193).\n- The label is an attribute, so it may not be announced on insertion; add a short visible text for waits the user must understand (inferred from source: pkg:src/components/MLoadingIndicator.vue:188-194).\n- Reduced motion softens the motion but keeps changing shape; it never freezes (source: pkg:src/components/MLoadingIndicator.vue:156-170).\n- Colour contrast: bare shape on `surface` has the role colour as foreground; the contained pair is the standard `on-*-container` on `*-container` pairing (source: pkg:src/components/MLoadingIndicator.vue:35-42).",
     "ssr": "- The server HTML has the root span and an SVG whose path has no `d` attribute yet; the first `d` is written in `onMounted`, so the shape appears on hydration (source: pkg:src/components/MLoadingIndicator.vue:179-183; pkg:src/components/MLoadingIndicator.vue:203).\n- No browser API runs during setup, so server rendering is safe (inferred from source: pkg:src/components/MLoadingIndicator.vue:142-184).\n- Auto-imported as `<MLoadingIndicator>`.",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { MLoadingIndicator } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <MLoadingIndicator />\n</template>\n```\n\n### Typical: loading state that replaces a list\n\n```vue\n<script setup lang=\"ts\">\nimport { onMounted, ref } from 'vue'\nimport { MLoadingIndicator } from '@m3ui-vue/m3ui-vue'\n\nconst loading = ref(true)\nconst orders = ref<string[]>([])\n\nonMounted(async () => {\n  await new Promise((resolve) => setTimeout(resolve, 1000)) // your request\n  orders.value = ['ZAM-001', 'ZAM-002']\n  loading.value = false\n})\n</script>\n\n<template>\n  <div v-if=\"loading\" class=\"flex justify-center py-10\">\n    <MLoadingIndicator label=\"Wczytywanie zamówień\" />\n  </div>\n  <ul v-else>\n    <li v-for=\"order in orders\" :key=\"order\">{{ order }}</li>\n  </ul>\n</template>\n```\n\n### Advanced: contained, tinted and delayed to avoid flicker\n\nShow it only after 300 ms so fast loads show nothing.\n\n```vue\n<script setup lang=\"ts\">\nimport { ref, watch } from 'vue'\nimport { MLoadingIndicator } from '@m3ui-vue/m3ui-vue'\n\nconst props = defineProps<{ pending: boolean }>()\nconst visible = ref(false)\nlet timer: ReturnType<typeof setTimeout> | undefined\n\nwatch(\n  () => props.pending,\n  (pending) => {\n    clearTimeout(timer)\n    if (pending) timer = setTimeout(() => (visible.value = true), 300)\n    else visible.value = false\n  },\n  { immediate: true },\n)\n</script>\n\n<template>\n  <MLoadingIndicator v-if=\"visible\" contained color=\"tertiary\" :size=\"64\" label=\"Generowanie etykiety\" />\n</template>\n```\n\n### Scenario: first load of the picking screen (phone)\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\ndefineProps<{ loading: boolean }>()\n</script>\n\n<template>\n  <div v-if=\"loading\" class=\"flex min-h-64 items-center justify-center\">\n    <MLoadingIndicator contained :size=\"72\" label=\"Wczytywanie zbiórki\" />\n  </div>\n  <slot v-else />\n</template>\n```",
-    "pitfalls": "- Every frame mutates the DOM from JavaScript; a screen full of indicators drains a phone battery. Use one per region (inferred from source: pkg:src/components/MLoadingIndicator.vue:152-177).\n- `size` is the box, not the shape: a bare shape is about 79% of it, a contained one 55% (source: pkg:src/components/MLoadingIndicator.vue:44-47).\n- `contained` also changes the shape colour, so setting a text colour does nothing; colour comes from `color` only (source: pkg:src/components/MLoadingIndicator.vue:42).\n- There is no `value`; for determinate states use `MCircleProgressBar` (source: pkg:dist/api.json).\n- Not centred by default (see Styling).\n- The shapes are the library's approximation of Google's, not exact vertex copies (source: pkg:src/components/MLoadingIndicator.vue:74-75).",
+    "pitfalls": "- Every frame mutates the DOM from JavaScript; a screen full of indicators drains a phone battery. Use one per region (inferred from source: pkg:src/components/MLoadingIndicator.vue:152-177).\n- `size` is the box, not the shape: a bare shape is about 79% of it, a contained one 55% (source: pkg:src/components/MLoadingIndicator.vue:44-47).\n- `contained` also changes the shape colour, so setting a text colour does nothing; colour comes from `color` only (source: pkg:src/components/MLoadingIndicator.vue:42).\n- There is no `value`; for determinate states use `MCircleProgressBar` (source: pkg:dist/api.json).\n- Not centred by default: it is `inline-flex`, so wrap it in `flex justify-center` (or `MCenter`) as in the examples (source: pkg:src/components/MLoadingIndicator.vue:189).\n- The shapes are the library's approximation of Google's, not exact vertex copies (source: pkg:src/components/MLoadingIndicator.vue:74-75).",
     "demo": "- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/feedback/MLoadingIndicator.vue; site: https://m3ui.dev/components/feedback/mloadingindicator.\n- Example apps that use it: `flick`, `recipes`, `store` (https://m3ui.dev/examples)."
    },
    "examples": [
@@ -26835,7 +26904,8 @@
     "types": [
      {
       "name": "MapControlPosition",
-      "source": "export type MapControlPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'"
+      "source": "export type MapControlPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
+      "import": "@m3ui-vue/m3ui-vue/map"
      }
     ],
     "models": [
@@ -27332,15 +27402,18 @@
     "types": [
      {
       "name": "MapCluster",
-      "source": "/** A bubble, as `#cluster` and `cluster-click` get it. */\nexport interface MapCluster {\n  /** MapLibre's cluster id */\n  id: number\n  /** How many points it holds */\n  count: number\n  /** Where it sits, `[lng, lat]` */\n  lngLat: [number, number]\n  /** Zooms in until it splits */\n  zoomIn: () => Promise<void>\n  /** Its points (all of them by default, or the first `limit`) */\n  leaves: (limit?: number) => Promise<MapClusterLeaf[]>\n}"
+      "source": "/** A bubble, as `#cluster` and `cluster-click` get it. */\nexport interface MapCluster {\n  /** MapLibre's cluster id */\n  id: number\n  /** How many points it holds */\n  count: number\n  /** Where it sits, `[lng, lat]` */\n  lngLat: [number, number]\n  /** Zooms in until it splits */\n  zoomIn: () => Promise<void>\n  /** Its points (all of them by default, or the first `limit`) */\n  leaves: (limit?: number) => Promise<MapClusterLeaf[]>\n}",
+      "import": "@m3ui-vue/m3ui-vue/map"
      },
      {
       "name": "MapClusterLeaf",
-      "source": "/** One of the points in a cluster (a GeoJSON feature). */\nexport type MapClusterLeaf = Awaited<ReturnType<Maplibre.GeoJSONSource['getClusterLeaves']>>[number]"
+      "source": "/** One of the points in a cluster (a GeoJSON feature). */\nexport type MapClusterLeaf = Awaited<ReturnType<Maplibre.GeoJSONSource['getClusterLeaves']>>[number]",
+      "import": "@m3ui-vue/m3ui-vue/map"
      },
      {
       "name": "MapGeoJsonLayer",
-      "source": "// src/components/MMapGeoJson.vue (internal, not exported)\nexport type MapGeoJsonLayer = DistributiveOmit<Exclude<Maplibre.LayerSpecification, Maplibre.BackgroundLayerSpecification>, 'id' | 'source'> & { id?: string }"
+      "source": "// src/components/MMapGeoJson.vue (internal, not exported)\nexport type MapGeoJsonLayer = DistributiveOmit<Exclude<Maplibre.LayerSpecification, Maplibre.BackgroundLayerSpecification>, 'id' | 'source'> & { id?: string }",
+      "import": "@m3ui-vue/m3ui-vue/map"
      }
     ],
     "models": [],
@@ -27503,7 +27576,8 @@
     "types": [
      {
       "name": "MapControlPosition",
-      "source": "// src/components/MMap.vue (internal, not exported)\nexport type MapControlPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'"
+      "source": "// src/components/MMap.vue (internal, not exported)\nexport type MapControlPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
+      "import": "@m3ui-vue/m3ui-vue/map"
      }
     ],
     "models": [
@@ -27740,19 +27814,23 @@
     "types": [
      {
       "name": "MapDrawMode",
-      "source": "/** What `MMapDraw` draws. */\nexport type MapDrawMode = 'point' | 'line' | 'polygon'"
+      "source": "/** What `MMapDraw` draws. */\nexport type MapDrawMode = 'point' | 'line' | 'polygon'",
+      "import": "@m3ui-vue/m3ui-vue/map"
      },
      {
       "name": "MapDrawFeature",
-      "source": "/** A shape of `MMapDraw` (a GeoJSON feature). */\nexport interface MapDrawFeature {\n  type: 'Feature'\n  id?: string | number\n  geometry: Geometry\n  properties: Record<string, unknown> | null\n}"
+      "source": "/** A shape of `MMapDraw` (a GeoJSON feature). */\nexport interface MapDrawFeature {\n  type: 'Feature'\n  id?: string | number\n  geometry: Geometry\n  properties: Record<string, unknown> | null\n}",
+      "import": "@m3ui-vue/m3ui-vue/map"
      },
      {
       "name": "MapDrawCollection",
-      "source": "/** `MMapDraw`'s v-model. */\nexport interface MapDrawCollection {\n  type: 'FeatureCollection'\n  features: MapDrawFeature[]\n}"
+      "source": "/** `MMapDraw`'s v-model. */\nexport interface MapDrawCollection {\n  type: 'FeatureCollection'\n  features: MapDrawFeature[]\n}",
+      "import": "@m3ui-vue/m3ui-vue/map"
      },
      {
       "name": "MapControlPosition",
-      "source": "// src/components/MMap.vue (internal, not exported)\nexport type MapControlPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'"
+      "source": "// src/components/MMap.vue (internal, not exported)\nexport type MapControlPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
+      "import": "@m3ui-vue/m3ui-vue/map"
      }
     ],
     "models": [
@@ -28297,7 +28375,8 @@
     "types": [
      {
       "name": "MapGeoJsonLayer",
-      "source": "/** A layer of `MMapGeoJson`: any MapLibre layer without its `source` (and `id`, made up when left out). */\nexport type MapGeoJsonLayer = DistributiveOmit<Exclude<Maplibre.LayerSpecification, Maplibre.BackgroundLayerSpecification>, 'id' | 'source'> & { id?: string }"
+      "source": "/** A layer of `MMapGeoJson`: any MapLibre layer without its `source` (and `id`, made up when left out). */\nexport type MapGeoJsonLayer = DistributiveOmit<Exclude<Maplibre.LayerSpecification, Maplibre.BackgroundLayerSpecification>, 'id' | 'source'> & { id?: string }",
+      "import": "@m3ui-vue/m3ui-vue/map"
      }
     ],
     "models": [],
@@ -28481,7 +28560,8 @@
     "types": [
      {
       "name": "MapControlPosition",
-      "source": "// src/components/MMap.vue (internal, not exported)\nexport type MapControlPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'"
+      "source": "// src/components/MMap.vue (internal, not exported)\nexport type MapControlPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
+      "import": "@m3ui-vue/m3ui-vue/map"
      }
     ],
     "models": [
@@ -29338,15 +29418,18 @@
     "types": [
      {
       "name": "Mode",
-      "source": "type Mode = 'distance' | 'area'"
+      "source": "type Mode = 'distance' | 'area'",
+      "import": null
      },
      {
       "name": "LngLat",
-      "source": "// src/composables/_mapGeometry.ts (internal, not exported)\nexport type LngLat = [number, number]"
+      "source": "// src/composables/_mapGeometry.ts (internal, not exported)\nexport type LngLat = [number, number]",
+      "import": null
      },
      {
       "name": "MapControlPosition",
-      "source": "// src/components/MMap.vue (internal, not exported)\nexport type MapControlPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'"
+      "source": "// src/components/MMap.vue (internal, not exported)\nexport type MapControlPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
+      "import": "@m3ui-vue/m3ui-vue/map"
      }
     ],
     "models": [
@@ -29943,11 +30026,13 @@
     "types": [
      {
       "name": "MapRouteStop",
-      "source": "/** A stop on an `MMapRoute`: a pickup, a drop-off, a waypoint. */\nexport interface MapRouteStop {\n  /** Where it is, `[lng, lat]` */\n  lngLat: LngLat\n  /** Its name (the marker's accessible name and tooltip) */\n  label?: string\n  /** A Material Symbol inside its marker. Defaults to a number for the stops in between, a flag for the last one */\n  icon?: string\n  /** Mark it reached (or not) yourself, instead of by where the vehicle is along the route */\n  done?: boolean\n}"
+      "source": "/** A stop on an `MMapRoute`: a pickup, a drop-off, a waypoint. */\nexport interface MapRouteStop {\n  /** Where it is, `[lng, lat]` */\n  lngLat: LngLat\n  /** Its name (the marker's accessible name and tooltip) */\n  label?: string\n  /** A Material Symbol inside its marker. Defaults to a number for the stops in between, a flag for the last one */\n  icon?: string\n  /** Mark it reached (or not) yourself, instead of by where the vehicle is along the route */\n  done?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue/map"
      },
      {
       "name": "LngLat",
-      "source": "// src/composables/_mapGeometry.ts (internal, not exported)\nexport type LngLat = [number, number]"
+      "source": "// src/composables/_mapGeometry.ts (internal, not exported)\nexport type LngLat = [number, number]",
+      "import": null
      }
     ],
     "models": [],
@@ -30111,7 +30196,8 @@
     "types": [
      {
       "name": "MapControlPosition",
-      "source": "// src/components/MMap.vue (internal, not exported)\nexport type MapControlPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'"
+      "source": "// src/components/MMap.vue (internal, not exported)\nexport type MapControlPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
+      "import": "@m3ui-vue/m3ui-vue/map"
      }
     ],
     "models": [],
@@ -30627,7 +30713,8 @@
     "types": [
      {
       "name": "MaskPreset",
-      "source": "export type MaskPreset = 'credit-card' | 'phone' | 'date' | 'time' | 'cpf' | 'cnpj' | 'zip'"
+      "source": "export type MaskPreset = 'credit-card' | 'phone' | 'date' | 'time' | 'cpf' | 'cnpj' | 'zip'",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -31128,15 +31215,18 @@
     "types": [
      {
       "name": "MentionItem",
-      "source": "/** Something that can be mentioned. */\nexport interface MentionItem {\n  id: string | number\n  /** What's written into the text after the trigger (spaces allowed: `@Ana López`) */\n  label: string\n  /** A second line in the list */\n  description?: string\n  /** An image URL; without one, initials (or `icon`) */\n  avatar?: string\n  /** A Material Symbol instead of an avatar */\n  icon?: string\n}"
+      "source": "/** Something that can be mentioned. */\nexport interface MentionItem {\n  id: string | number\n  /** What's written into the text after the trigger (spaces allowed: `@Ana López`) */\n  label: string\n  /** A second line in the list */\n  description?: string\n  /** An image URL; without one, initials (or `icon`) */\n  avatar?: string\n  /** A Material Symbol instead of an avatar */\n  icon?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "MentionSource",
-      "source": "/** Where a trigger character looks things up. */\nexport interface MentionSource {\n  /** One character: `@`, `#`, `:`… */\n  trigger: string\n  /** The items, filtered here as the user types */\n  items?: MentionItem[]\n  /** Or a lookup of yours (an API): the query in, items out; `signal` aborts a replaced one */\n  search?: (query: string, signal: AbortSignal) => Promise<MentionItem[]>\n  /** How many to list (8) */\n  limit?: number\n}"
+      "source": "/** Where a trigger character looks things up. */\nexport interface MentionSource {\n  /** One character: `@`, `#`, `:`… */\n  trigger: string\n  /** The items, filtered here as the user types */\n  items?: MentionItem[]\n  /** Or a lookup of yours (an API): the query in, items out; `signal` aborts a replaced one */\n  search?: (query: string, signal: AbortSignal) => Promise<MentionItem[]>\n  /** How many to list (8) */\n  limit?: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "MentionRef",
-      "source": "/** A picked item still in the text. */\nexport interface MentionRef {\n  trigger: string\n  id: string | number\n  label: string\n}"
+      "source": "/** A picked item still in the text. */\nexport interface MentionRef {\n  trigger: string\n  id: string | number\n  label: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -32014,7 +32104,8 @@
     "types": [
      {
       "name": "MeterItem",
-      "source": "/** One part of the meter */\nexport interface MeterItem {\n  label: string\n  value: number\n  /** An M3 color role (`primary`, `tertiary`...) or any CSS color; defaults to the next of a set of roles */\n  color?: string\n  /** Material Symbol shown in the legend instead of the color dot */\n  icon?: string\n}"
+      "source": "/** One part of the meter */\nexport interface MeterItem {\n  label: string\n  value: number\n  /** An M3 color role (`primary`, `tertiary`...) or any CSS color; defaults to the next of a set of roles */\n  color?: string\n  /** Material Symbol shown in the legend instead of the color dot */\n  icon?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -32235,7 +32326,8 @@
     "types": [
      {
       "name": "MortgageInput",
-      "source": "/** The inputs of an `MMortgageCalculator` (its v-model). */\nexport interface MortgageInput {\n  /** Price of the property */\n  price: number\n  /** Down payment, in money (not percent) */\n  down: number\n  /** Yearly interest rate, in percent */\n  rate: number\n  /** Term in years */\n  years: number\n}"
+      "source": "/** The inputs of an `MMortgageCalculator` (its v-model). */\nexport interface MortgageInput {\n  /** Price of the property */\n  price: number\n  /** Down payment, in money (not percent) */\n  down: number\n  /** Yearly interest rate, in percent */\n  rate: number\n  /** Term in years */\n  years: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -32952,7 +33044,8 @@
     "types": [
      {
       "name": "MultiSelectOption",
-      "source": "export interface MultiSelectOption {\n  label: string\n  value: unknown\n  disabled?: boolean\n}"
+      "source": "export interface MultiSelectOption {\n  label: string\n  value: unknown\n  disabled?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -33137,7 +33230,8 @@
     "types": [
      {
       "name": "NavBarItem",
-      "source": "export interface NavBarItem {\n  value: string | number\n  label: string\n  icon: string\n  badge?: number\n  badgeDot?: boolean\n}"
+      "source": "export interface NavBarItem {\n  value: string | number\n  label: string\n  icon: string\n  badge?: number\n  badgeDot?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -33420,11 +33514,13 @@
     "types": [
      {
       "name": "DrawerItem",
-      "source": "export interface DrawerItem {\n  value: string | number;\n  label: string;\n  icon?: string;\n  badge?: string | number;\n  disabled?: boolean;\n  to?: string | Record<string, any>;\n  children?: DrawerItem[];\n  iconSize?: number;\n  labelClass?: string;\n  py?: string;\n  click?: () => void;\n}"
+      "source": "export interface DrawerItem {\n  value: string | number;\n  label: string;\n  icon?: string;\n  badge?: string | number;\n  disabled?: boolean;\n  to?: string | Record<string, any>;\n  children?: DrawerItem[];\n  iconSize?: number;\n  labelClass?: string;\n  py?: string;\n  click?: () => void;\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "DrawerSection",
-      "source": "export interface DrawerSection {\n  title?: string;\n  icon?: string;\n  items: DrawerItem[];\n  collapsible?: boolean;\n}"
+      "source": "export interface DrawerSection {\n  title?: string;\n  icon?: string;\n  items: DrawerItem[];\n  collapsible?: boolean;\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -33642,7 +33738,8 @@
     "types": [
      {
       "name": "NavRailItem",
-      "source": "export interface NavRailItem {\n  value: string | number\n  label: string\n  icon: string\n  badge?: number\n  badgeDot?: boolean\n  disabled?: boolean\n  /** Makes the item a link: a vue-router location (rendered as RouterLink), or a URL without vue-router. */\n  to?: ItemLink\n}"
+      "source": "export interface NavRailItem {\n  value: string | number\n  label: string\n  icon: string\n  badge?: number\n  badgeDot?: boolean\n  disabled?: boolean\n  /** Makes the item a link: a vue-router location (rendered as RouterLink), or a URL without vue-router. */\n  to?: ItemLink\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -33856,11 +33953,13 @@
     "types": [
      {
       "name": "NavigationSuiteItem",
-      "source": "export interface NavigationSuiteItem {\n  value: string | number\n  label: string\n  icon: string\n  badge?: number\n  badgeDot?: boolean\n  disabled?: boolean\n  /** Makes the item a link: a vue-router location (rendered as RouterLink), or a URL without vue-router. */\n  to?: ItemLink\n}"
+      "source": "export interface NavigationSuiteItem {\n  value: string | number\n  label: string\n  icon: string\n  badge?: number\n  badgeDot?: boolean\n  disabled?: boolean\n  /** Makes the item a link: a vue-router location (rendered as RouterLink), or a URL without vue-router. */\n  to?: ItemLink\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "NavigationSuiteLayout",
-      "source": "/** The navigation component in use: a short bar (icons over labels, or beside them), or a rail. */\nexport type NavigationSuiteLayout = 'bar' | 'bar-medium' | 'rail' | 'rail-expanded' | 'none'"
+      "source": "/** The navigation component in use: a short bar (icons over labels, or beside them), or a rail. */\nexport type NavigationSuiteLayout = 'bar' | 'bar-medium' | 'rail' | 'rail-expanded' | 'none'",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -34111,7 +34210,8 @@
     "types": [
      {
       "name": "InboxNotification",
-      "source": "/** One notification of `MNotificationCenter`. */\nexport interface InboxNotification {\n  id: string | number\n  title: string\n  body?: string\n  /** When: a Date, an ISO string or a timestamp */\n  time: Date | string | number\n  read?: boolean\n  /** A Material Symbol */\n  icon?: string\n  /** An image URL instead of the icon */\n  avatar?: string\n  /** The icon's color: a theme role */\n  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success'\n}"
+      "source": "/** One notification of `MNotificationCenter`. */\nexport interface InboxNotification {\n  id: string | number\n  title: string\n  body?: string\n  /** When: a Date, an ISO string or a timestamp */\n  time: Date | string | number\n  read?: boolean\n  /** A Material Symbol */\n  icon?: string\n  /** An image URL instead of the icon */\n  avatar?: string\n  /** The icon's color: a theme role */\n  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success'\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -34429,7 +34529,7 @@
     "a11y": "- The label is tied to the input with `for`; a native number input is exposed as a spinbutton, with `min`, `max` and `step`\n  (inferred from source: pkg:src/components/MNumberField.vue:186-203).\n- The two buttons are `MIconButton`s with fixed English names \"Decrease\" and \"Increase\": they are not taken from\n  `M3Locale`, so a Polish interface announces them in English (source: pkg:src/components/MNumberField.vue:208-209).\n  Replace them with the `stepper` set to false and your own labelled buttons when the names matter.\n- The input has `aria-invalid` while an error is shown and `aria-describedby` pointing to the error/hint `<p>`; the error `<p>` is `role=\"alert\"` (source: pkg:src/components/MNumberField.vue:226-229; pkg:src/components/MNumberField.vue:255-256).",
     "ssr": "Renders the same HTML on the server (source: pkg:src/components/MNumberField.vue:167-216). In Nuxt it is auto-imported\nas `<MNumberField>`.\n- The input id and the message id are generated with `useId()` (stable in Nuxt); validation runs in `onMounted`, so no error text is rendered on the server. `useFieldBg` only refines the outlined `--field-bg` after mount (source: pkg:src/components/MNumberField.vue:98-101; pkg:src/composables/_useFieldValidation.ts:200).",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MNumberField } from '@m3ui-vue/m3ui-vue'\n\nconst quantity = ref<number | null>(1)\n</script>\n\n<template>\n  <MNumberField v-model=\"quantity\" label=\"Ilość\" :min=\"0\" />\n</template>\n```\n\n### Typical: limits, decimal step and validation\n\n```vue\n<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { MNumberField } from '@m3ui-vue/m3ui-vue'\n\nconst weight = ref<number | null>(null)\nconst missing = computed(() => weight.value === null)\n</script>\n\n<template>\n  <MNumberField\n    v-model=\"weight\"\n    label=\"Waga (kg)\"\n    variant=\"outlined\"\n    leading-icon=\"scale\"\n    :min=\"0\"\n    :max=\"1000\"\n    :step=\"0.5\"\n    required\n    hint=\"Od 0 do 1000 kg\"\n    :error=\"missing\"\n    error-label=\"Podaj wagę\"\n  />\n</template>\n```\n\n### Advanced: autosave after a pause, custom buttons\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MIconButton, MNumberField } from '@m3ui-vue/m3ui-vue'\n\nconst emit = defineEmits<{ commit: [value: number | null] }>()\n\nconst level = ref<number | null>(0)\n\nfunction bump(delta: number) {\n  level.value = Math.max(0, (level.value ?? 0) + delta)\n}\n</script>\n\n<template>\n  <div class=\"flex items-center gap-2\">\n    <MIconButton icon=\"keyboard_double_arrow_down\" label=\"Minus 10\" @click=\"bump(-10)\" />\n    <MNumberField\n      v-model=\"level\"\n      label=\"Stan minimalny\"\n      :min=\"0\"\n      :debounce=\"500\"\n      @debounced=\"emit('commit', $event)\"\n    />\n    <MIconButton icon=\"keyboard_double_arrow_up\" label=\"Plus 10\" @click=\"bump(10)\" />\n  </div>\n</template>\n```\n\n### Scenario: quantity picked on a phone\n\nThe bound value stays `null` until the picker enters or confirms a number, so \"not counted yet\" is distinguishable from 0.\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst props = defineProps<{ expected: number }>()\nconst picked = defineModel<number | null>({ default: null })\n\nconst short = computed(() => picked.value !== null && picked.value < props.expected)\n</script>\n\n<template>\n  <MNumberField\n    v-model=\"picked\"\n    label=\"Zebrano (szt.)\"\n    variant=\"outlined\"\n    :min=\"0\"\n    :hint=\"`Do zebrania: ${expected}`\"\n    :error=\"short\"\n    error-label=\"Mniej niż zamówiono\"\n  />\n</template>\n```",
-    "pitfalls": "- Clamping happens while typing: a range like 100 to 500 cannot be typed digit by digit without the value jumping to\n  100 on the first digit. Validate on blur and keep `min` loose when users type long numbers\n  (inferred from source: pkg:src/components/MNumberField.vue:84-89).\n- Decimal steps are plain floating-point additions without rounding: `0.1 + 0.2` becomes `0.30000000000000004`. Round\n  in your handler, or use whole units (grams instead of kilograms) (inferred from source: pkg:src/components/MNumberField.vue:94;\n  pkg:src/components/MNumberField.vue:101).\n- Stepping from an empty field starts at 0, then clamps: with `min` of 5 the first plus click gives 5\n  (source: pkg:src/components/MNumberField.vue:94).\n- `null` is a real value: a `required` field still emits `null` when emptied; check it yourself. The `required` prop\n  only adds the asterisk and the native attribute (source: pkg:src/components/MNumberField.vue:192; pkg:src/components/MNumberField.vue:204).\n- Emptying the field gives `null`, not `undefined`, so a JSON body keeps the key; `MSelect` and `MAutocomplete` were\n  aligned to the same rule (source: lib@63e26b0:CHANGELOG.md:223).\n- `error` is a boolean; put the message in `errorLabel` (source: lib@63e26b0:CHANGELOG.md:1202).\n- Locale and browser quirks of `<input type=\"number\">` apply, such as a decimal comma versus point depending on the\n  browser's language (inferred from source: pkg:src/components/MNumberField.vue:189).",
+    "pitfalls": "- Clamping happens while typing: a range like 100 to 500 cannot be typed digit by digit without the value jumping to\n  100 on the first digit. Validate on blur and keep `min` loose when users type long numbers\n  (inferred from source: pkg:src/components/MNumberField.vue:84-89).\n- Decimal steps are plain floating-point additions without rounding: `0.1 + 0.2` becomes `0.30000000000000004`. Round\n  in your handler, or use whole units (grams instead of kilograms) (inferred from source: pkg:src/components/MNumberField.vue:94;\n  pkg:src/components/MNumberField.vue:101).\n- Stepping from an empty field starts at 0, then clamps: with `min` of 5 the first plus click gives 5\n  (source: pkg:src/components/MNumberField.vue:94).\n- `null` is a real value: a `required` field still emits `null` when emptied; check it yourself. The `required` prop\n  only adds the asterisk and the native attribute (source: pkg:src/components/MNumberField.vue:192; pkg:src/components/MNumberField.vue:204).\n- Emptying the field gives `null`, not `undefined`, so a JSON body keeps the key; `MSelect` and `MAutocomplete` were\n  aligned to the same rule (source: lib@63e26b0:CHANGELOG.md:223).\n- `error` takes a boolean (message in `errorLabel`) or the message itself as a string, e.g. `:error=\"errors.weight\"`\n  (source: pkg:src/components/MNumberField.vue:32-35).\n- Locale and browser quirks of `<input type=\"number\">` apply, such as a decimal comma versus point depending on the\n  browser's language (inferred from source: pkg:src/components/MNumberField.vue:189).",
     "demo": "- m3ui.dev: https://m3ui.dev/components/inputs/mnumberfield\n- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MNumberField.vue\n- Used by example apps: circuits, floor, maxflow, store, travel."
    },
    "examples": [
@@ -34628,23 +34728,28 @@
     "types": [
      {
       "name": "OdontogramValue",
-      "source": "/** Teeth by number (in the chosen numbering) → their state. */\nexport type OdontogramValue = Record<string, ToothState>"
+      "source": "/** Teeth by number (in the chosen numbering) → their state. */\nexport type OdontogramValue = Record<string, ToothState>",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "OdontogramCondition",
-      "source": "/**\n * Something to chart. `surface` conditions paint one face (caries, a filling); `tooth` conditions mark the whole\n * tooth. The built-in tooth keys `missing`, `extraction`, `crown`, `rootCanal` and `implant` get their own drawing;\n * any other tooth key outlines the tooth in its color.\n */\nexport interface OdontogramCondition {\n  key: string\n  label: string\n  color: string\n  scope: 'surface' | 'tooth'\n}"
+      "source": "/**\n * Something to chart. `surface` conditions paint one face (caries, a filling); `tooth` conditions mark the whole\n * tooth. The built-in tooth keys `missing`, `extraction`, `crown`, `rootCanal` and `implant` get their own drawing;\n * any other tooth key outlines the tooth in its color.\n */\nexport interface OdontogramCondition {\n  key: string\n  label: string\n  color: string\n  scope: 'surface' | 'tooth'\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "ToothState",
-      "source": "/** The chart of one tooth: a condition per surface, and conditions of the whole tooth. */\nexport interface ToothState {\n  surfaces?: Partial<Record<ToothSurface, string>>\n  conditions?: string[]\n}"
+      "source": "/** The chart of one tooth: a condition per surface, and conditions of the whole tooth. */\nexport interface ToothState {\n  surfaces?: Partial<Record<ToothSurface, string>>\n  conditions?: string[]\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "ToothSurface",
-      "source": "export type ToothSurface = 'mesial' | 'distal' | 'buccal' | 'lingual' | 'occlusal'"
+      "source": "export type ToothSurface = 'mesial' | 'distal' | 'buccal' | 'lingual' | 'occlusal'",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "Tooth",
-      "source": "// ── teeth, in chart order (viewer's left to right) ──\ninterface Tooth { fdi: number; label: string; upper: boolean; /** patient's right = viewer's left */ right: boolean }"
+      "source": "// ── teeth, in chart order (viewer's left to right) ──\ninterface Tooth { fdi: number; label: string; upper: boolean; /** patient's right = viewer's left */ right: boolean }",
+      "import": null
      }
     ],
     "models": [
@@ -34878,7 +34983,8 @@
     "types": [
      {
       "name": "OrderBookLevel",
-      "source": "/** A price level of an `MOrderBook`: `[price, size]`. */\nexport type OrderBookLevel = [price: number, size: number]"
+      "source": "/** A price level of an `MOrderBook`: `[price, size]`. */\nexport type OrderBookLevel = [price: number, size: number]",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -35122,11 +35228,13 @@
     "types": [
      {
       "name": "OrderItem",
-      "source": "/** A line of an `MOrderTicket`. */\nexport interface OrderItem {\n  id: string | number\n  name: string\n  quantity?: number\n  modifiers?: OrderModifier[]\n  /** A free note for this line, e.g. \"allergy: nuts\" */\n  note?: string\n}"
+      "source": "/** A line of an `MOrderTicket`. */\nexport interface OrderItem {\n  id: string | number\n  name: string\n  quantity?: number\n  modifiers?: OrderModifier[]\n  /** A free note for this line, e.g. \"allergy: nuts\" */\n  note?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "OrderModifier",
-      "source": "/** A modifier on an order line: a plain string, or with a kind to style additions and removals. */\nexport type OrderModifier = string | { label: string; kind?: 'add' | 'remove' | 'info' }"
+      "source": "/** A modifier on an order line: a plain string, or with a kind to style additions and removals. */\nexport type OrderModifier = string | { label: string; kind?: 'add' | 'remove' | 'info' }",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -36371,15 +36479,18 @@
     "types": [
      {
       "name": "PdfAnnotation",
-      "source": "/** One annotation, in PDF points (origin at the page's bottom left), so it survives zoom, rotation and reflows */\nexport interface PdfAnnotation {\n  id: string\n  type: 'highlight' | 'note' | 'ink'\n  /** 1-based page */\n  page: number\n  /** Any CSS color */\n  color: string\n  /** highlight: the selected lines, `[x1, y1, x2, y2]` each */\n  rects?: [number, number, number, number][]\n  /** highlight: the text it covers */\n  quote?: string\n  /** note: where its icon sits */\n  at?: [number, number]\n  /** ink: strokes, each a list of points */\n  paths?: [number, number][][]\n  /** ink: stroke width in points */\n  width?: number\n  /** A note's text, or a comment on a highlight or drawing */\n  text?: string\n  author?: string\n  /** ISO date */\n  createdAt: string\n}"
+      "source": "/** One annotation, in PDF points (origin at the page's bottom left), so it survives zoom, rotation and reflows */\nexport interface PdfAnnotation {\n  id: string\n  type: 'highlight' | 'note' | 'ink'\n  /** 1-based page */\n  page: number\n  /** Any CSS color */\n  color: string\n  /** highlight: the selected lines, `[x1, y1, x2, y2]` each */\n  rects?: [number, number, number, number][]\n  /** highlight: the text it covers */\n  quote?: string\n  /** note: where its icon sits */\n  at?: [number, number]\n  /** ink: strokes, each a list of points */\n  paths?: [number, number][][]\n  /** ink: stroke width in points */\n  width?: number\n  /** A note's text, or a comment on a highlight or drawing */\n  text?: string\n  author?: string\n  /** ISO date */\n  createdAt: string\n}",
+      "import": "@m3ui-vue/m3ui-vue/pdf"
      },
      {
       "name": "PdfTool",
-      "source": "export type PdfTool = 'select' | 'highlight' | 'note' | 'ink' | 'eraser'"
+      "source": "export type PdfTool = 'select' | 'highlight' | 'note' | 'ink' | 'eraser'",
+      "import": "@m3ui-vue/m3ui-vue/pdf"
      },
      {
       "name": "PdfZoom",
-      "source": "export type PdfZoom = number | 'fit-width' | 'fit-page'"
+      "source": "export type PdfZoom = number | 'fit-width' | 'fit-page'",
+      "import": "@m3ui-vue/m3ui-vue/pdf"
      }
     ],
     "models": [
@@ -37080,7 +37191,7 @@
     "a11y": "- The row is `role=\"group\"` named by `label`; always set `label` (for example \"Kod weryfikacyjny\") (source: pkg:src/components/MPinInput.vue:198).\n- Each box has the English `aria-label` \"Digit N of M\", fixed in the template and not taken from `M3Locale` (source: pkg:src/components/MPinInput.vue:208).\n  It cannot be replaced from outside; for Polish screen reader users this is a gap in the library; report it to the maintainers or wrap the boxes with your own labelled group.\n- Numeric type sets `inputmode=\"numeric\"` so phones show a number pad (source: pkg:src/components/MPinInput.vue:204).\n- `error` colors the boxes but the message is not linked with `aria-describedby`; the text under the row is plain\n  (inferred from source: pkg:src/components/MPinInput.vue:200-224).\n- Touch: each box is 48x56px (source: pkg:src/components/MPinInput.vue:172).",
     "ssr": "- Renders the boxes on the server from `modelValue`; focus handling uses the next tick and element refs, which are empty on the server and do nothing\n  there (inferred from source: pkg:src/components/MPinInput.vue:103-105; pkg:src/components/MPinInput.vue:161-167).\n- Nuxt: auto-registered as `<MPinInput>`.",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MPinInput } from '@m3ui-vue/m3ui-vue'\n\nconst code = ref('')\n</script>\n\n<template>\n  <MPinInput v-model=\"code\" label=\"Kod weryfikacyjny\" />\n</template>\n```\n\n### Typical: four digits, masked, with an error message\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MPinInput } from '@m3ui-vue/m3ui-vue'\n\nconst pin = ref('')\nconst wrong = ref(false)\n\nfunction check(code: string) {\n  wrong.value = code !== '0000' // replace with a server-side check\n}\n</script>\n\n<template>\n  <MPinInput\n    v-model=\"pin\"\n    :length=\"4\"\n    masked\n    variant=\"outlined\"\n    :error=\"wrong\"\n    error-label=\"Nieprawidłowy kod\"\n    hint=\"Wpisz czterocyfrowy kod\"\n    label=\"Kod PIN\"\n    @complete=\"check\"\n  />\n</template>\n```\n\n### Advanced: grouped activation key, letters allowed\n\n```vue\n<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { MPinInput } from '@m3ui-vue/m3ui-vue'\n\nconst key = ref('')\nconst complete = computed(() => key.value.length === 12 && !key.value.includes('\\0'))\n</script>\n\n<template>\n  <div class=\"flex flex-col gap-2\">\n    <MPinInput\n      v-model=\"key\"\n      :groups=\"[4, 4, 4]\"\n      separator=\"-\"\n      type=\"alphanumeric\"\n      label=\"Klucz aktywacyjny\"\n      hint=\"Litery i cyfry z wiadomości e-mail\"\n    />\n    <p class=\"text-body-small text-on-surface-variant\">{{ complete ? 'Komplet' : 'Uzupełnij wszystkie pola' }}</p>\n  </div>\n</template>\n```\n\n### Nuxt: auto-submit on complete\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst emit = defineEmits<{ verified: [code: string] }>()\n\nconst code = ref('')\nconst failed = ref(false)\nconst busy = ref(false)\n\nasync function verify(value: string) {\n  busy.value = true\n  failed.value = false\n  try {\n    await $fetch('/api/verify-code', { method: 'POST', body: { code: value } })\n    emit('verified', value)\n  } catch {\n    failed.value = true\n    code.value = ''\n  } finally {\n    busy.value = false\n  }\n}\n</script>\n\n<template>\n  <MPinInput\n    v-model=\"code\"\n    :disabled=\"busy\"\n    :error=\"failed\"\n    error-label=\"Kod jest nieprawidłowy lub wygasł\"\n    label=\"Kod jednorazowy\"\n    auto-focus\n    @complete=\"verify\"\n  />\n</template>\n```",
-    "pitfalls": "- A gap (a skipped box) is stored as a NUL character inside the string, not as a space; check `value.length` and `\\0` before using it\n  (source: pkg:src/components/MPinInput.vue:79-93).\n- The \"Digit N of M\" box labels are English and fixed (see Accessibility).\n- No `name`, `required` or form participation: the boxes are not submitted by a native form; use v-model and `complete`\n  (source: pkg:dist/api.json).\n- With `masked`, browsers and password managers may treat the boxes as password fields; the autocomplete hint stays one-time-code\n  (source: pkg:src/components/MPinInput.vue:203; pkg:src/components/MPinInput.vue:205).\n- Alphanumeric accepts only `a-z`, `A-Z` and `0-9`; case is kept, so normalize before comparing (source: pkg:src/components/MPinInput.vue:77).\n- Resetting the code: set `v-model` to an empty string; the boxes clear, but focus does not return to the first box on its own\n  (inferred from source: pkg:src/components/MPinInput.vue:84-87; pkg:src/components/MPinInput.vue:161-167).\n- `length` is ignored when `groups` is set (source: pkg:src/components/MPinInput.vue:54).\n- A PIN entered on a shared screen should use `masked`, otherwise the digits stay visible in the boxes.\n- Validation props (`rules`, `required`, `validateOn` default `blur`, `validateDebounce`, `name`, `error`, `errorLabel`, `validate()`, `resetValidation()`, payload-less `blur`) exist, but the emptiness test for `required` compares the value length with the `length` prop, not with the sum of `groups`: with `groups` and the default `length` of 6, a 4-digit group layout `[2, 2]` is never \"empty\" once 6 characters, and a `[4, 4]` layout counts as filled at 6 of 8. Pass a matching `length` too (source: pkg:src/components/MPinInput.vue:41-47; pkg:src/components/MPinInput.vue:69; pkg:src/components/MPinInput.vue:100).\n- `name` is not rendered on the boxes (they are anonymous one-time-code inputs); the message `<p>` and `aria-describedby` are on every box, so a screen reader repeats the error on each (source: pkg:src/components/MPinInput.vue:246-257; pkg:src/components/MPinInput.vue:271).",
+    "pitfalls": "- A gap (a skipped box) is stored as a NUL character inside the string, not as a space; check `value.length` and `\\0` before using it\n  (source: pkg:src/components/MPinInput.vue:79-93).\n- The \"Digit N of M\" box labels are English and fixed (see Accessibility).\n- No native form participation: the boxes are not submitted by a `<form>` (no `name` attribute on them); `name` and\n  `required` register the value with `MForm` validation only. Read it from v-model or `complete`\n  (source: pkg:dist/api.json; pkg:src/components/MPinInput.vue:246-257).\n- With `masked`, browsers and password managers may treat the boxes as password fields; the autocomplete hint stays one-time-code\n  (source: pkg:src/components/MPinInput.vue:203; pkg:src/components/MPinInput.vue:205).\n- Alphanumeric accepts only `a-z`, `A-Z` and `0-9`; case is kept, so normalize before comparing (source: pkg:src/components/MPinInput.vue:77).\n- Resetting the code: set `v-model` to an empty string; the boxes clear, but focus does not return to the first box on its own\n  (inferred from source: pkg:src/components/MPinInput.vue:84-87; pkg:src/components/MPinInput.vue:161-167).\n- `length` is ignored when `groups` is set (source: pkg:src/components/MPinInput.vue:54).\n- A PIN entered on a shared screen should use `masked`, otherwise the digits stay visible in the boxes.\n- Validation props (`rules`, `required`, `validateOn` default `blur`, `validateDebounce`, `name`, `error`, `errorLabel`, `validate()`, `resetValidation()`, payload-less `blur`) exist, but the emptiness test for `required` compares the value length with the `length` prop, not with the sum of `groups`: with `groups` and the default `length` of 6, a 4-digit group layout `[2, 2]` is never \"empty\" once 6 characters, and a `[4, 4]` layout counts as filled at 6 of 8. Pass a matching `length` too (source: pkg:src/components/MPinInput.vue:41-47; pkg:src/components/MPinInput.vue:69; pkg:src/components/MPinInput.vue:100).\n- `name` is not rendered on the boxes (they are anonymous one-time-code inputs); the message `<p>` and `aria-describedby` are on every box, so a screen reader repeats the error on each (source: pkg:src/components/MPinInput.vue:246-257; pkg:src/components/MPinInput.vue:271).",
     "demo": "- m3ui.dev: https://m3ui.dev/components/inputs/mpininput\n- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPinInput.vue\n- Used by example apps: travel (code entry in the trip view)."
    },
    "examples": [
@@ -37370,10 +37481,10 @@
     "anatomy": "- **Modes** (`mode`): `amount` (default; decimals, money formatting), `integer` (whole numbers, no decimals) and `pin` (digits shown as dots,\n  leading zeros kept) (source: pkg:src/components/MPosKeypad.vue:90; pkg:src/components/MPosKeypad.vue:319-326).\n- **Keys**: a 3x4 grid `1`-`9`, then `.` (amount with decimals), `00` (cash-register entry) or `C` (clear, integer and pin), then `0` and a delete key\n  (source: pkg:src/components/MPosKeypad.vue:101-107; pkg:src/components/MPosKeypad.vue:350-376).\n- **Entry** (`entry`): `free` (default, with a decimal point) or `shift` (cash register: digits push in from the right, `1`,`2`,`5` gives 1.25, a `00` key replaces the point)\n  (source: pkg:src/components/MPosKeypad.vue:91; pkg:src/components/MPosKeypad.vue:120-134; pkg:src/__tests__/MPosKeypad.test.ts:30-39).\n- **Display**: the formatted value (`text-display-medium`) or, in pin mode, dots; the `#display` slot replaces it. `hideDisplay` removes the whole display region, so it also drops\n  the `#display` slot and the due/change line (source: pkg:src/components/MPosKeypad.vue:317-336).\n- **Currency**: `currency` is an ISO 4217 code and formats the display and the chips as money in the app locale (source: pkg:src/components/MPosKeypad.vue:171-193; pkg:src/__tests__/MPosKeypad.test.ts:40-44).\n- **Quick amounts**: `quickAmounts` shows chips above the keys; `quickMode` is `set` (default, replaces the value) or `add` (adds to it, chips show `+`)\n  (source: pkg:src/components/MPosKeypad.vue:226-232; pkg:src/components/MPosKeypad.vue:338-348; pkg:src/__tests__/MPosKeypad.test.ts:72-80).\n- **Due and change**: with `due` it shows \"Remaining: x\" or \"Change: x\" under the value (not in pin mode)\n  (source: pkg:src/components/MPosKeypad.vue:205-212; pkg:src/__tests__/MPosKeypad.test.ts:55-61).\n- **Action button**: `actionLabel` (and optional `actionIcon`) shows a full-width `MButton`; the `#action` slot replaces it\n  (source: pkg:src/components/MPosKeypad.vue:378-387).",
     "behavior": "- **v-model** is a string: `\"12.50\"` for amounts and the digits themselves for a PIN; it is `\"\"` when empty. `update:modelValue` fires on every accepted key\n  (source: pkg:src/components/MPosKeypad.vue:158-167).\n- **Free entry rules**: no leading zeros (`0` then `1` gives `1`), one decimal point, at most `decimals` fractional digits, `.` on an empty value gives `0.`\n  (source: pkg:src/components/MPosKeypad.vue:126-156; pkg:src/__tests__/MPosKeypad.test.ts:24-29).\n- **Limits**: a key that would push the value over `max`, or the digit count over `maxLength`, is ignored (the `@key` event still fires); delete and clear always work\n  (source: pkg:src/components/MPosKeypad.vue:113-117; pkg:src/components/MPosKeypad.vue:158-167; pkg:src/__tests__/MPosKeypad.test.ts:45-54).\n- **PIN auto-submit**: in `pin` mode with `maxLength`, reaching that length emits `submit` on its own (source: pkg:src/components/MPosKeypad.vue:166; pkg:src/__tests__/MPosKeypad.test.ts:45-54).\n- **`@key`** fires on every key press with `'0'`-`'9'`, `'00'`, `'.'`, `'backspace'` or `'clear'`, before limits are applied (source: pkg:src/components/MPosKeypad.vue:158-161).\n- **Delete**: a tap removes one digit; holding it for 500 ms clears everything and the following click is swallowed (source: pkg:src/components/MPosKeypad.vue:234-257; pkg:src/__tests__/MPosKeypad.test.ts:81-92).\n- **Submit**: the action button or Enter emits `submit` with the value. The button is disabled while the value is empty or below `due`, unless you set `actionDisabled`\n  (source: pkg:src/components/MPosKeypad.vue:214-224; pkg:src/__tests__/MPosKeypad.test.ts:62-71).\n- **Physical keyboard**: with `keyboard=\"focus\"` (default) the root is focusable (`tabindex` 0) and accepts digits, `.` or `,`, Backspace, Escape and Delete (clear) and Enter (submit);\n  `global` listens on the window but never steals keys from inputs, textareas, selects or editable elements; `none` turns it off (source: pkg:src/components/MPosKeypad.vue:263-296; pkg:src/__tests__/MPosKeypad.test.ts:93-116).\n- **Haptics**: `haptics` calls the vibration API with 8 ms per key where supported (source: pkg:src/components/MPosKeypad.vue:161).\n- **Disabled** ignores keys, chips and the keyboard, and removes the root from the tab order (source: pkg:src/components/MPosKeypad.vue:159; pkg:src/components/MPosKeypad.vue:314).",
     "styling": "- Keys are 64px high with `surface-container-highest` fill (delete and clear use `secondary-container`), a large corner radius that shrinks on press, and a ripple\n  (source: pkg:src/components/MPosKeypad.vue:361-364; pkg:src/components/MPosKeypad.vue:391-406).\n- The layout is a flex column with `gap-3`; width follows the parent, so constrain it (for example `max-w-xs`) for a phone-sized pad (source: pkg:src/components/MPosKeypad.vue:313).\n- Use the `#display` slot alone for a custom readout (a large quantity with the item name), rather than restyling the default one. Do not add `hideDisplay`: it removes the region the slot\n  renders in, so the slot would show nothing; use it only when the value is shown elsewhere (source: pkg:src/components/MPosKeypad.vue:317-332).\n- The keypad focus outline (3px `secondary`) is a global rule on `.m3-pos-keypad`; it is unscoped CSS (source: pkg:src/components/MPosKeypad.vue:402-406).",
-    "a11y": "- The display region is `aria-live=\"polite\"`, so the formatted value and the due/change line are announced as they change (source: pkg:src/components/MPosKeypad.vue:317).\n- Keys are native buttons with `tabindex=\"-1\"`: they are not in the Tab order; keyboard users focus the keypad root and type (source: pkg:src/components/MPosKeypad.vue:314; pkg:src/components/MPosKeypad.vue:356).\n  Screen reader users who explore by touch can still activate each key.\n- Delete and clear have `aria-label` from the locale keys `keypadDelete` (\"Delete\") and `keypadClear` (\"Clear\"); the due line uses `keypadRemaining` and `keypadChange`; the money and decimal\n  separator follow `lang` of the locale (source: pkg:src/composables/useLocale.ts:516-519; pkg:src/composables/useLocale.ts:1101-1104; pkg:src/components/MPosKeypad.vue:171-193; pkg:src/components/MPosKeypad.vue:358-359).\n- Digit keys have no label beyond their text. The root has no role or name; wrap it in a labelled group (`role=\"group\"` with `aria-label`) that says what is being entered\n  (inferred from source: pkg:src/components/MPosKeypad.vue:311-316).\n- Touch: keys are 64px high, in a grid of three columns (source: pkg:src/components/MPosKeypad.vue:350-361).",
-    "ssr": "- Pure render from the props; the global key listener and vibration are only attached on the client (source: pkg:src/components/MPosKeypad.vue:287-300).\n- Number formatting uses `Intl` with the locale `lang` (default `en`); set the Polish locale so the display uses `12,50` and the right currency format. Server and client must use the same\n  locale to avoid a hydration mismatch (source: pkg:src/components/MPosKeypad.vue:171-193; pkg:src/composables/useLocale.ts:652).\n- Nuxt: auto-registered as `<MPosKeypad>`.",
+    "a11y": "- The display region is `aria-live=\"polite\"`, so the formatted value and the due/change line are announced as they change (source: pkg:src/components/MPosKeypad.vue:317).\n- Keys are native buttons with `tabindex=\"-1\"`: they are not in the Tab order; keyboard users focus the keypad root and type (source: pkg:src/components/MPosKeypad.vue:314; pkg:src/components/MPosKeypad.vue:356).\n  Screen reader users who explore by touch can still activate each key.\n- Delete and clear have `aria-label` from the locale keys `keypadDelete` (\"Delete\") and `keypadClear` (\"Clear\"); the due line uses `keypadRemaining` and `keypadChange`; the money and decimal\n  separator follow `lang` of the locale (source: pkg:src/composables/useLocale.ts:516-519; pkg:src/composables/useLocale.ts:1611-1614; pkg:src/components/MPosKeypad.vue:171-193; pkg:src/components/MPosKeypad.vue:358-359).\n- Digit keys have no label beyond their text. The root has no role or name; wrap it in a labelled group (`role=\"group\"` with `aria-label`) that says what is being entered\n  (inferred from source: pkg:src/components/MPosKeypad.vue:311-316).\n- Touch: keys are 64px high, in a grid of three columns (source: pkg:src/components/MPosKeypad.vue:350-361).",
+    "ssr": "- Pure render from the props; the global key listener and vibration are only attached on the client (source: pkg:src/components/MPosKeypad.vue:287-300).\n- Number formatting uses `Intl` with the locale `lang` (default `en`); set the Polish locale so the display uses `12,50` and the right currency format. Server and client must use the same\n  locale to avoid a hydration mismatch (source: pkg:src/components/MPosKeypad.vue:171-193; pkg:src/composables/useLocale.ts:939).\n- Nuxt: auto-registered as `<MPosKeypad>`.",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MPosKeypad } from '@m3ui-vue/m3ui-vue'\n\nconst amount = ref('')\n</script>\n\n<template>\n  <MPosKeypad v-model=\"amount\" class=\"max-w-xs\" />\n</template>\n```\n\n### Typical: quantity with a confirm button\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MPosKeypad } from '@m3ui-vue/m3ui-vue'\n\nconst emit = defineEmits<{ confirm: [quantity: number] }>()\n\nconst quantity = ref('')\n\nfunction confirm(value: string) {\n  const parsed = Number(value)\n  if (parsed > 0) emit('confirm', parsed)\n  quantity.value = ''\n}\n</script>\n\n<template>\n  <div role=\"group\" aria-label=\"Ilość do wpisania\" class=\"mx-auto max-w-xs\">\n    <MPosKeypad\n      v-model=\"quantity\"\n      mode=\"integer\"\n      :max-length=\"4\"\n      action-label=\"Zatwierdź\"\n      haptics\n      @submit=\"confirm\"\n    />\n  </div>\n</template>\n```\n\n### Advanced: payment against an amount due, quick amounts and a custom display\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MPosKeypad } from '@m3ui-vue/m3ui-vue'\n\nconst due = 47.5\nconst tendered = ref('')\n\nfunction pay(value: string) {\n  console.info('przyjęto', value)\n}\n</script>\n\n<template>\n  <MPosKeypad\n    v-model=\"tendered\"\n    currency=\"PLN\"\n    entry=\"shift\"\n    :due=\"due\"\n    :quick-amounts=\"[50, 100, 200]\"\n    quick-mode=\"set\"\n    action-label=\"Przyjmij płatność\"\n    action-icon=\"payments\"\n    keyboard=\"global\"\n    class=\"max-w-sm\"\n    @submit=\"pay\"\n  >\n    <template #display=\"{ formatted, amount }\">\n      <div class=\"flex w-full flex-col items-end\">\n        <span class=\"text-label-large text-on-surface-variant\">Wpłacono</span>\n        <span class=\"text-display-small tabular-nums\" :class=\"amount >= due ? 'text-primary' : 'text-on-surface'\">{{ formatted }}</span>\n      </div>\n    </template>\n  </MPosKeypad>\n</template>\n```\n\n### Scenario: pick quantity on a handheld, Nuxt\n\nWarehouse quantity entry: integer mode, a limit equal to the quantity left to pick, submit on the action button.\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst props = defineProps<{ remaining: number; itemName: string }>()\nconst emit = defineEmits<{ confirm: [quantity: number] }>()\n\nconst entered = ref('')\n\nfunction submit(value: string) {\n  const quantity = Number(value)\n  if (quantity >= 1 && quantity <= props.remaining) emit('confirm', quantity)\n}\n</script>\n\n<template>\n  <section :aria-label=\"`Ilość: ${props.itemName}`\" class=\"mx-auto flex max-w-xs flex-col gap-2\">\n    <p class=\"text-title-medium\">{{ props.itemName }}</p>\n    <MPosKeypad\n      v-model=\"entered\"\n      mode=\"integer\"\n      :max=\"props.remaining\"\n      action-label=\"Potwierdź\"\n      haptics\n      @submit=\"submit\"\n    >\n      <template #display=\"{ formatted }\">\n        <div class=\"flex w-full items-baseline justify-end gap-2\">\n          <span class=\"text-display-medium tabular-nums\">{{ formatted || '0' }}</span>\n          <span class=\"text-body-large text-on-surface-variant\">z {{ props.remaining }}</span>\n        </div>\n      </template>\n    </MPosKeypad>\n  </section>\n</template>\n```",
-    "pitfalls": "- Enter and the global keyboard submit even when no action button is shown: the disabled check in `submit` is skipped unless `actionLabel` or `actionDisabled` is set,\n  so a due amount not yet covered, or an empty value, can still emit `submit` from the keyboard. Validate in your handler\n  (inferred from source: pkg:src/components/MPosKeypad.vue:221-224).\n- The model is a string. Convert with `Number(value)` and treat `''` as no value; `\"0\"` and `\"0.\"` are possible intermediate values (source: pkg:src/components/MPosKeypad.vue:126-156).\n- `mode=\"integer\"` ignores `decimals` and `entry`; the bottom-left key becomes `C` (clear) (source: pkg:src/components/MPosKeypad.vue:90-91; pkg:src/components/MPosKeypad.vue:101-105).\n- `max` is not applied in pin mode; use `maxLength` instead (source: pkg:src/components/MPosKeypad.vue:113-117).\n- In pin mode the model holds the real PIN, only the display hides it; do not log it, and clear it after `submit` (source: pkg:src/components/MPosKeypad.vue:196; pkg:src/components/MPosKeypad.vue:319-326).\n- `keyboard=\"global\"` binds a window listener for as long as the keypad is mounted; two global keypads on one page both react to the same keys. Keep one (source: pkg:src/components/MPosKeypad.vue:279-296).\n- A quick amount in `set` mode replaces what was typed and is capped to `max`; in `add` mode it adds (source: pkg:src/components/MPosKeypad.vue:226-232).\n- The English default strings (`Delete`, `Clear`, `Change`, `Remaining`) and `lang` need a Polish `M3Locale`; otherwise the keypad shows English labels and `12.50` formatting\n  (source: pkg:src/composables/useLocale.ts:1101-1104; pkg:src/composables/useLocale.ts:652).\n- Unscoped global CSS: the `.m3-pos-key` and `.m3-pos-keypad` rules apply to anything with those classes (source: pkg:src/components/MPosKeypad.vue:391-406).\n\n- **Hydration**: checked, no risk. Setup and render use no `Date`, `Math.random`, `window` or `navigator`; `navigator.vibrate` runs only inside a key press, and the window listener is added in `onMounted`. The only input to the markup is `Intl.NumberFormat(locale.lang)`, so give the server and the client the same locale (source: pkg:src/components/MPosKeypad.vue:161; pkg:src/components/MPosKeypad.vue:171-193; pkg:src/components/MPosKeypad.vue:287-292).\n- In `pin` mode the display is only coloured dots: the `aria-label` (`\"2/4\"`) sits on a plain `div` without a role, and the live region contains no text, so a screen reader is not told that digits were entered; announce progress yourself (inferred from source: pkg:src/components/MPosKeypad.vue:317-326).\n- `hideDisplay` also removes the `aria-live` region, so nothing announces the value or the due/change line (source: pkg:src/components/MPosKeypad.vue:317).\n- Clicking a key focuses that button (they have `tabindex=\"-1\"` but stay clickable), and from there Enter or Space presses it through the button's own click; the root's Enter handler (submit) ignores events coming from a `button` (source: pkg:src/components/MPosKeypad.vue:272-273; pkg:src/components/MPosKeypad.vue:356).\n- `decimals` of `0` in `amount` mode behaves like `integer` for the keys (no `.` key, bottom-left becomes `C`) but keeps money formatting (source: pkg:src/components/MPosKeypad.vue:90-105).\n- The `disabled` check on `actionLabel`'s button also guards Enter and `#action`'s `submit()`; without `actionLabel` and `actionDisabled` Enter always emits (source: pkg:src/components/MPosKeypad.vue:214-224).",
+    "pitfalls": "- Enter and the global keyboard submit even when no action button is shown: the disabled check in `submit` is skipped unless `actionLabel` or `actionDisabled` is set,\n  so a due amount not yet covered, or an empty value, can still emit `submit` from the keyboard. Validate in your handler\n  (inferred from source: pkg:src/components/MPosKeypad.vue:221-224).\n- The model is a string. Convert with `Number(value)` and treat `''` as no value; `\"0\"` and `\"0.\"` are possible intermediate values (source: pkg:src/components/MPosKeypad.vue:126-156).\n- `mode=\"integer\"` ignores `decimals` and `entry`; the bottom-left key becomes `C` (clear) (source: pkg:src/components/MPosKeypad.vue:90-91; pkg:src/components/MPosKeypad.vue:101-105).\n- `max` is not applied in pin mode; use `maxLength` instead (source: pkg:src/components/MPosKeypad.vue:113-117).\n- In pin mode the model holds the real PIN, only the display hides it; do not log it, and clear it after `submit` (source: pkg:src/components/MPosKeypad.vue:196; pkg:src/components/MPosKeypad.vue:319-326).\n- `keyboard=\"global\"` binds a window listener for as long as the keypad is mounted; two global keypads on one page both react to the same keys. Keep one (source: pkg:src/components/MPosKeypad.vue:279-296).\n- A quick amount in `set` mode replaces what was typed and is capped to `max`; in `add` mode it adds (source: pkg:src/components/MPosKeypad.vue:226-232).\n- The English default strings (`Delete`, `Clear`, `Change`, `Remaining`) and `lang` need a Polish `M3Locale`; otherwise the keypad shows English labels and `12.50` formatting\n  (source: pkg:src/composables/useLocale.ts:1611-1614; pkg:src/composables/useLocale.ts:939).\n- Unscoped global CSS: the `.m3-pos-key` and `.m3-pos-keypad` rules apply to anything with those classes (source: pkg:src/components/MPosKeypad.vue:391-406).\n\n- **Hydration**: checked, no risk. Setup and render use no `Date`, `Math.random`, `window` or `navigator`; `navigator.vibrate` runs only inside a key press, and the window listener is added in `onMounted`. The only input to the markup is `Intl.NumberFormat(locale.lang)`, so give the server and the client the same locale (source: pkg:src/components/MPosKeypad.vue:161; pkg:src/components/MPosKeypad.vue:171-193; pkg:src/components/MPosKeypad.vue:287-292).\n- In `pin` mode the display is only coloured dots: the `aria-label` (`\"2/4\"`) sits on a plain `div` without a role, and the live region contains no text, so a screen reader is not told that digits were entered; announce progress yourself (inferred from source: pkg:src/components/MPosKeypad.vue:317-326).\n- `hideDisplay` also removes the `aria-live` region, so nothing announces the value or the due/change line (source: pkg:src/components/MPosKeypad.vue:317).\n- Clicking a key focuses that button (they have `tabindex=\"-1\"` but stay clickable), and from there Enter or Space presses it through the button's own click; the root's Enter handler (submit) ignores events coming from a `button` (source: pkg:src/components/MPosKeypad.vue:272-273; pkg:src/components/MPosKeypad.vue:356).\n- `decimals` of `0` in `amount` mode behaves like `integer` for the keys (no `.` key, bottom-left becomes `C`) but keeps money formatting (source: pkg:src/components/MPosKeypad.vue:90-105).\n- The `disabled` check on `actionLabel`'s button also guards Enter and `#action`'s `submit()`; without `actionLabel` and `actionDisabled` Enter always emits (source: pkg:src/components/MPosKeypad.vue:214-224).",
     "demo": "- m3ui.dev: https://m3ui.dev/components/inputs/mposkeypad\n- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPosKeypad.vue\n- No example app in the docs registry uses it."
    },
    "examples": [
@@ -37603,15 +37714,18 @@
     "types": [
      {
       "name": "ProductOption",
-      "source": "/** One choice in a `ProductOptionGroup`. */\nexport interface ProductOption {\n  value: string\n  label: string\n  /** Price added by this option (per unit; negative lowers it) */\n  price?: number\n  /** Swatch color for `display: 'swatches'` (any CSS color) */\n  color?: string\n  /** Swatch image for `display: 'swatches'` */\n  image?: string\n  /** A line under the label in list display */\n  description?: string\n  disabled?: boolean\n}"
+      "source": "/** One choice in a `ProductOptionGroup`. */\nexport interface ProductOption {\n  value: string\n  label: string\n  /** Price added by this option (per unit; negative lowers it) */\n  price?: number\n  /** Swatch color for `display: 'swatches'` (any CSS color) */\n  color?: string\n  /** Swatch image for `display: 'swatches'` */\n  image?: string\n  /** A line under the label in list display */\n  description?: string\n  disabled?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "ProductOptionGroup",
-      "source": "/**\n * A group of options of a product: a size, a color, extras, the sides of a combo.\n * - `single`: pick one (radio list, chips or swatches). Its value is a string.\n * - `multiple`: pick several, between `min` and `max` (checkbox list or chips). Its value is a string array.\n * - `quantity`: a count of each option, up to `max` in total (+/− rows). Its value is `{ [option]: count }`.\n */\nexport interface ProductOptionGroup {\n  key: string\n  label: string\n  type?: 'single' | 'multiple' | 'quantity'\n  /** How the options are drawn. Defaults to `list` (`chips` for sizes is a good fit, `swatches` for colors) */\n  display?: 'list' | 'chips' | 'swatches'\n  /** A single group must have a choice */\n  required?: boolean\n  /** Least selections / units in a multiple or quantity group */\n  min?: number\n  /** Most selections / units in a multiple or quantity group */\n  max?: number\n  options: ProductOption[]\n}"
+      "source": "/**\n * A group of options of a product: a size, a color, extras, the sides of a combo.\n * - `single`: pick one (radio list, chips or swatches). Its value is a string.\n * - `multiple`: pick several, between `min` and `max` (checkbox list or chips). Its value is a string array.\n * - `quantity`: a count of each option, up to `max` in total (+/− rows). Its value is `{ [option]: count }`.\n */\nexport interface ProductOptionGroup {\n  key: string\n  label: string\n  type?: 'single' | 'multiple' | 'quantity'\n  /** How the options are drawn. Defaults to `list` (`chips` for sizes is a good fit, `swatches` for colors) */\n  display?: 'list' | 'chips' | 'swatches'\n  /** A single group must have a choice */\n  required?: boolean\n  /** Least selections / units in a multiple or quantity group */\n  min?: number\n  /** Most selections / units in a multiple or quantity group */\n  max?: number\n  options: ProductOption[]\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "ProductSelection",
-      "source": "export type ProductSelection = Record<string, string | string[] | Record<string, number> | undefined>"
+      "source": "export type ProductSelection = Record<string, string | string[] | Record<string, number> | undefined>",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -38443,19 +38557,23 @@
     "types": [
      {
       "name": "ScanResult",
-      "source": "/** A code read by `MQRScanner`. */\nexport interface ScanResult {\n  rawValue: string\n  /** `qr_code`, `ean_13`, `code_128`… */\n  format: string\n}"
+      "source": "/** A code read by `MQRScanner`. */\nexport interface ScanResult {\n  rawValue: string\n  /** `qr_code`, `ean_13`, `code_128`… */\n  format: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "ScanDetector",
-      "source": "/** Your own reader, for browsers without BarcodeDetector: a frame in, a code (or null) out. */\nexport type ScanDetector = (frame: ImageData) => ScanResult | null | Promise<ScanResult | null>"
+      "source": "/** Your own reader, for browsers without BarcodeDetector: a frame in, a code (or null) out. */\nexport type ScanDetector = (frame: ImageData) => ScanResult | null | Promise<ScanResult | null>",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "CameraError",
-      "source": "// src/composables/_useCamera.ts (internal, not exported)\nexport type CameraError = 'denied' | 'unavailable' | 'unsupported' | 'failed'"
+      "source": "// src/composables/_useCamera.ts (internal, not exported)\nexport type CameraError = 'denied' | 'unavailable' | 'unsupported' | 'failed'",
+      "import": null
      },
      {
       "name": "CameraFacing",
-      "source": "// src/composables/_useCamera.ts (internal, not exported)\nexport type CameraFacing = 'user' | 'environment'"
+      "source": "// src/composables/_useCamera.ts (internal, not exported)\nexport type CameraFacing = 'user' | 'environment'",
+      "import": null
      }
     ],
     "models": [
@@ -38655,15 +38773,18 @@
     "types": [
      {
       "name": "QuizQuestion",
-      "source": "/**\n * A question of an `MQuiz`.\n * - `single`: `answer` is the index of the right option.\n * - `multiple`: `answer` is the indices of every right option (all of them, and only them, to score).\n * - `truefalse`: `answer` is a boolean.\n * - `order`: `options` are given in the right order; the quiz shuffles them.\n * - `text`: `answer` is the accepted answer(s); case, accents and extra spaces are ignored.\n */\nexport interface QuizQuestion {\n  id: string | number\n  type?: 'single' | 'multiple' | 'truefalse' | 'order' | 'text'\n  prompt: string\n  /** An image shown with the prompt */\n  image?: string\n  options?: string[]\n  answer?: number | number[] | boolean | string | string[]\n  /** Shown after answering: why the answer is what it is */\n  explanation?: string\n  /** Points the question is worth */\n  points?: number\n}"
+      "source": "/**\n * A question of an `MQuiz`.\n * - `single`: `answer` is the index of the right option.\n * - `multiple`: `answer` is the indices of every right option (all of them, and only them, to score).\n * - `truefalse`: `answer` is a boolean.\n * - `order`: `options` are given in the right order; the quiz shuffles them.\n * - `text`: `answer` is the accepted answer(s); case, accents and extra spaces are ignored.\n */\nexport interface QuizQuestion {\n  id: string | number\n  type?: 'single' | 'multiple' | 'truefalse' | 'order' | 'text'\n  prompt: string\n  /** An image shown with the prompt */\n  image?: string\n  options?: string[]\n  answer?: number | number[] | boolean | string | string[]\n  /** Shown after answering: why the answer is what it is */\n  explanation?: string\n  /** Points the question is worth */\n  points?: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "QuizAnswer",
-      "source": "export type QuizAnswer = number | number[] | boolean | string"
+      "source": "export type QuizAnswer = number | number[] | boolean | string",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "QuizResult",
-      "source": "/** The outcome of a finished quiz. */\nexport interface QuizResult {\n  score: number\n  total: number\n  percent: number\n  /** Whether `percent` reached `passScore` (always true without one) */\n  passed: boolean\n  answers: Record<string, { value: QuizAnswer | undefined; correct: boolean }>\n}"
+      "source": "/** The outcome of a finished quiz. */\nexport interface QuizResult {\n  score: number\n  total: number\n  percent: number\n  /** Whether `percent` reached `passScore` (always true without one) */\n  passed: boolean\n  answers: Record<string, { value: QuizAnswer | undefined; correct: boolean }>\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -39103,7 +39224,8 @@
     "types": [
      {
       "name": "Option",
-      "source": "interface Option {\n  label: string\n  value: unknown\n  disabled?: boolean\n}"
+      "source": "interface Option {\n  label: string\n  value: unknown\n  disabled?: boolean\n}",
+      "import": null
      }
     ],
     "models": [
@@ -39551,7 +39673,8 @@
     "types": [
      {
       "name": "Reaction",
-      "source": "export interface Reaction {\n  emoji: string\n  count: number\n  /** Whether the current user reacted with it */\n  reacted?: boolean\n  /** Who reacted, shown in the chip's tooltip (\"Ana, Luis and 3 more\" is up to you) */\n  label?: string\n}"
+      "source": "export interface Reaction {\n  emoji: string\n  count: number\n  /** Whether the current user reacted with it */\n  reacted?: boolean\n  /** Who reacted, shown in the chip's tooltip (\"Ana, Luis and 3 more\" is up to you) */\n  label?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -39781,15 +39904,18 @@
     "types": [
      {
       "name": "ReceiptItem",
-      "source": "/** A line of an `MReceipt`. `price` is the unit price; the line amount is `price × quantity`. */\nexport interface ReceiptItem {\n  name: string\n  quantity?: number\n  price: number\n  /** Extra text under the name, e.g. \"No onion\" or a SKU */\n  note?: string\n}"
+      "source": "/** A line of an `MReceipt`. `price` is the unit price; the line amount is `price × quantity`. */\nexport interface ReceiptItem {\n  name: string\n  quantity?: number\n  price: number\n  /** Extra text under the name, e.g. \"No onion\" or a SKU */\n  note?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "ReceiptAdjustment",
-      "source": "/**\n * A line after the subtotal: a discount, a tax, a tip, a service fee. Give `amount` (negative for a discount) or\n * `percent` of the subtotal (negative for a discount). `included` marks a tax already inside the prices: it's\n * shown but not added again. Percentages apply to the running total, in the order given (put discounts first).\n */\nexport interface ReceiptAdjustment {\n  label: string\n  amount?: number\n  percent?: number\n  included?: boolean\n}"
+      "source": "/**\n * A line after the subtotal: a discount, a tax, a tip, a service fee. Give `amount` (negative for a discount) or\n * `percent` of the subtotal (negative for a discount). `included` marks a tax already inside the prices: it's\n * shown but not added again. Percentages apply to the running total, in the order given (put discounts first).\n */\nexport interface ReceiptAdjustment {\n  label: string\n  amount?: number\n  percent?: number\n  included?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "ReceiptPayment",
-      "source": "/** A payment toward the total, e.g. `{ method: 'Cash', amount: 50 }`. Paying more than the total shows the change. */\nexport interface ReceiptPayment {\n  method: string\n  amount: number\n}"
+      "source": "/** A payment toward the total, e.g. `{ method: 'Cash', amount: 50 }`. Paying more than the total shows the change. */\nexport interface ReceiptPayment {\n  method: string\n  amount: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -40542,7 +40668,8 @@
     "types": [
      {
       "name": "TimeUnit",
-      "source": "// src/composables/_ganttTime.ts (internal, not exported)\nexport type TimeUnit = 'hour' | 'day' | 'week' | 'month' | 'quarter' | 'year'"
+      "source": "// src/composables/_ganttTime.ts (internal, not exported)\nexport type TimeUnit = 'hour' | 'day' | 'week' | 'month' | 'quarter' | 'year'",
+      "import": null
      }
     ],
     "models": [
@@ -40728,7 +40855,8 @@
     "types": [
      {
       "name": "Breakpoint",
-      "source": "type Breakpoint = 'sm-up' | 'md-up' | 'lg-up' | 'xl-up' | 'sm-down' | 'md-down' | 'lg-down' | 'xl-down'"
+      "source": "type Breakpoint = 'sm-up' | 'md-up' | 'lg-up' | 'xl-up' | 'sm-down' | 'md-down' | 'lg-down' | 'xl-down'",
+      "import": null
      }
     ],
     "models": [],
@@ -41134,7 +41262,8 @@
     "types": [
      {
       "name": "RichTextEditorLabels",
-      "source": "export interface RichTextEditorLabels {\n  bold?: string\n  italic?: string\n  underline?: string\n  strikethrough?: string\n  highlight?: string\n  bulletList?: string\n  orderedList?: string\n  blockquote?: string\n  code?: string\n  alignLeft?: string\n  alignCenter?: string\n  alignRight?: string\n  undo?: string\n  redo?: string\n  link?: string\n  image?: string\n  paragraph?: string\n  heading1?: string\n  heading2?: string\n  heading3?: string\n  insertLink?: string\n  insertImage?: string\n  imageUrlLabel?: string\n  cancel?: string\n  insert?: string\n}"
+      "source": "export interface RichTextEditorLabels {\n  bold?: string\n  italic?: string\n  underline?: string\n  strikethrough?: string\n  highlight?: string\n  bulletList?: string\n  orderedList?: string\n  blockquote?: string\n  code?: string\n  alignLeft?: string\n  alignCenter?: string\n  alignRight?: string\n  undo?: string\n  redo?: string\n  link?: string\n  image?: string\n  paragraph?: string\n  heading1?: string\n  heading2?: string\n  heading3?: string\n  insertLink?: string\n  insertImage?: string\n  imageUrlLabel?: string\n  cancel?: string\n  insert?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue/rich-text-editor"
      }
     ],
     "models": [
@@ -41333,11 +41462,13 @@
     "types": [
      {
       "name": "ScaffoldSnackbarOptions",
-      "source": "export interface ScaffoldSnackbarOptions {\n  /** A text button on the snackbar; pressing it resolves `showSnackbar()` with `'action'` */\n  actionLabel?: string\n  /** A close (✕) button */\n  withDismissAction?: boolean\n  /** `'short'` (4s), `'long'` (10s), `'indefinite'` (until acted on or dismissed) or ms. Defaults to short, or indefinite with an action */\n  duration?: 'short' | 'long' | 'indefinite' | number\n}"
+      "source": "export interface ScaffoldSnackbarOptions {\n  /** A text button on the snackbar; pressing it resolves `showSnackbar()` with `'action'` */\n  actionLabel?: string\n  /** A close (✕) button */\n  withDismissAction?: boolean\n  /** `'short'` (4s), `'long'` (10s), `'indefinite'` (until acted on or dismissed) or ms. Defaults to short, or indefinite with an action */\n  duration?: 'short' | 'long' | 'indefinite' | number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "ScaffoldSnackbarResult",
-      "source": "export type ScaffoldSnackbarResult = 'action' | 'dismissed'"
+      "source": "export type ScaffoldSnackbarResult = 'action' | 'dismissed'",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -41596,7 +41727,8 @@
     "types": [
      {
       "name": "SchedulerEvent",
-      "source": "export interface SchedulerEvent {\n  id: string | number\n  title: string\n  /**\n   * Start: a datetime (`2026-10-17T09:30`, or ISO with a zone). For an all-day event, a date\n   * (`2026-10-17`).\n   */\n  start: string\n  /** End: a datetime (exclusive). For an all-day event, the last day (inclusive). */\n  end: string\n  /** Shown in the all-day row instead of the time grid. Events that span days go there too. */\n  allDay?: boolean\n  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success'\n}"
+      "source": "export interface SchedulerEvent {\n  id: string | number\n  title: string\n  /**\n   * Start: a datetime (`2026-10-17T09:30`, or ISO with a zone). For an all-day event, a date\n   * (`2026-10-17`).\n   */\n  start: string\n  /** End: a datetime (exclusive). For an all-day event, the last day (inclusive). */\n  end: string\n  /** Shown in the all-day row instead of the time grid. Events that span days go there too. */\n  allDay?: boolean\n  color?: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success'\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -43015,15 +43147,18 @@
     "types": [
      {
       "name": "SeatCategory",
-      "source": "/** A seat type: its key is the character that marks it in `layout`. */\nexport interface SeatCategory {\n  /** Single character used for this category in `layout` rows */\n  key: string\n  /** Name shown in the legend and the seat's label, e.g. \"Premium\" */\n  label: string\n  /** A color role (`primary`, `secondary`, `tertiary`, `error`, `success`) or any CSS color. Default `primary` */\n  color?: string\n  /** Price, shown in the legend and the seat's label */\n  price?: number\n}"
+      "source": "/** A seat type: its key is the character that marks it in `layout`. */\nexport interface SeatCategory {\n  /** Single character used for this category in `layout` rows */\n  key: string\n  /** Name shown in the legend and the seat's label, e.g. \"Premium\" */\n  label: string\n  /** A color role (`primary`, `secondary`, `tertiary`, `error`, `success`) or any CSS color. Default `primary` */\n  color?: string\n  /** Price, shown in the legend and the seat's label */\n  price?: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "SeatInfo",
-      "source": "/** A seat as laid out by `MSeatMap`, given to the `seat` slot and the `select` event. */\nexport interface SeatInfo {\n  /** Id used in v-model, `occupied` and `blocked`: \"F12\" (theater naming) or \"12C\" (plane naming) */\n  id: string\n  /** Row label, e.g. \"F\" or \"12\" */\n  row: string\n  /** Seat label within the row, e.g. \"12\" or \"C\" */\n  number: string\n  /** Category key (the layout character) */\n  category: string\n  /** Grid row and column (0-based, gaps included) */\n  r: number\n  c: number\n}"
+      "source": "/** A seat as laid out by `MSeatMap`, given to the `seat` slot and the `select` event. */\nexport interface SeatInfo {\n  /** Id used in v-model, `occupied` and `blocked`: \"F12\" (theater naming) or \"12C\" (plane naming) */\n  id: string\n  /** Row label, e.g. \"F\" or \"12\" */\n  row: string\n  /** Seat label within the row, e.g. \"12\" or \"C\" */\n  number: string\n  /** Category key (the layout character) */\n  category: string\n  /** Grid row and column (0-based, gaps included) */\n  r: number\n  c: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "SeatState",
-      "source": "export type SeatState = 'available' | 'selected' | 'occupied' | 'blocked'"
+      "source": "export type SeatState = 'available' | 'selected' | 'occupied' | 'blocked'",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -43529,7 +43664,8 @@
     "types": [
      {
       "name": "SeekBarChapter",
-      "source": "export interface SeekBarChapter {\n  /** Where the chapter starts, in seconds */\n  start: number\n  /** Shown in the preview while the pointer is over it */\n  title?: string\n}"
+      "source": "export interface SeekBarChapter {\n  /** Where the chapter starts, in seconds */\n  start: number\n  /** Shown in the preview while the pointer is over it */\n  title?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -43770,7 +43906,8 @@
     "types": [
      {
       "name": "SegmentedOption",
-      "source": "export interface SegmentedOption<V extends string | number = string | number> {\n  value: V\n  label: string\n  icon?: string\n  disabled?: boolean\n}"
+      "source": "export interface SegmentedOption<V extends string | number = string | number> {\n  value: V\n  label: string\n  icon?: string\n  disabled?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -44122,7 +44259,8 @@
     "types": [
      {
       "name": "SelectOption",
-      "source": "export interface SelectOption {\n  label: string\n  value: unknown\n  disabled?: boolean\n}"
+      "source": "export interface SelectOption {\n  label: string\n  value: unknown\n  disabled?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -44401,11 +44539,13 @@
     "types": [
      {
       "name": "ShaderRenderer",
-      "source": "export type ShaderRenderer = 'auto' | 'webgpu' | 'webgl'"
+      "source": "export type ShaderRenderer = 'auto' | 'webgpu' | 'webgl'",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "ShaderStatus",
-      "source": "export type ShaderStatus = 'loading' | 'ready' | 'error' | 'fallback'"
+      "source": "export type ShaderStatus = 'loading' | 'ready' | 'error' | 'fallback'",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -44587,7 +44727,8 @@
     "types": [
      {
       "name": "ShapeName",
-      "source": null
+      "source": null,
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -44784,7 +44925,8 @@
     "types": [
      {
       "name": "ShortNavBarItem",
-      "source": "export interface ShortNavBarItem {\n  value: string | number\n  label: string\n  icon: string\n  badge?: number\n  badgeDot?: boolean\n  /** Not selectable: icon and label at 38% of the unselected color, no hover. */\n  disabled?: boolean\n  /** Makes the item a link: a vue-router location (rendered as RouterLink), or a URL without vue-router. */\n  to?: ItemLink\n}"
+      "source": "export interface ShortNavBarItem {\n  value: string | number\n  label: string\n  icon: string\n  badge?: number\n  badgeDot?: boolean\n  /** Not selectable: icon and label at 38% of the unselected color, no hover. */\n  disabled?: boolean\n  /** Makes the item a link: a vue-router location (rendered as RouterLink), or a URL without vue-router. */\n  to?: ItemLink\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -45522,7 +45664,8 @@
     "types": [
      {
       "name": "SimpleCarouselItem",
-      "source": "export interface SimpleCarouselItem {\n  src: string\n  alt?: string\n  label?: string\n  supportingText?: string\n  ratio?: number\n}"
+      "source": "export interface SimpleCarouselItem {\n  src: string\n  alt?: string\n  label?: string\n  supportingText?: string\n  ratio?: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -46905,7 +47048,8 @@
     "types": [
      {
       "name": "SplitButtonItem",
-      "source": "export interface SplitButtonItem {\n  label: string\n  icon?: string\n  disabled?: boolean\n  onClick?: () => void\n}"
+      "source": "export interface SplitButtonItem {\n  label: string\n  icon?: string\n  disabled?: boolean\n  onClick?: () => void\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -47339,7 +47483,8 @@
     "types": [
      {
       "name": "SpotlightResult",
-      "source": "export interface SpotlightResult {\n  id: string | number\n  title: string\n  description?: string\n  icon?: string\n  category?: string\n}"
+      "source": "export interface SpotlightResult {\n  id: string | number\n  title: string\n  description?: string\n  icon?: string\n  category?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -47710,15 +47855,18 @@
     "types": [
      {
       "name": "SpreadsheetPosition",
-      "source": "/** A cell's position, 0-based */\nexport interface SpreadsheetPosition {\n  row: number\n  col: number\n}"
+      "source": "/** A cell's position, 0-based */\nexport interface SpreadsheetPosition {\n  row: number\n  col: number\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "SpreadsheetRange",
-      "source": "/** A block of cells, corners included */\nexport interface SpreadsheetRange {\n  start: SpreadsheetPosition\n  end: SpreadsheetPosition\n}"
+      "source": "/** A block of cells, corners included */\nexport interface SpreadsheetRange {\n  start: SpreadsheetPosition\n  end: SpreadsheetPosition\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "SpreadsheetChange",
-      "source": "/** One cell written by an edit, a paste, a fill or a clear */\nexport interface SpreadsheetChange {\n  row: number\n  col: number\n  value: SpreadsheetCell\n  oldValue: SpreadsheetCell\n}"
+      "source": "/** One cell written by an edit, a paste, a fill or a clear */\nexport interface SpreadsheetChange {\n  row: number\n  col: number\n  value: SpreadsheetCell\n  oldValue: SpreadsheetCell\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -48223,7 +48371,8 @@
     "types": [
      {
       "name": "StepItem",
-      "source": "export interface StepItem {\n  label: string\n  description?: string\n  icon?: string\n  optional?: boolean\n  error?: boolean\n}"
+      "source": "export interface StepItem {\n  label: string\n  description?: string\n  icon?: string\n  optional?: boolean\n  error?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -48974,7 +49123,8 @@
     "types": [
      {
       "name": "SwipeToDismissValue",
-      "source": "export type SwipeToDismissValue = 'settled' | 'start-to-end' | 'end-to-start'"
+      "source": "export type SwipeToDismissValue = 'settled' | 'start-to-end' | 'end-to-start'",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -48991,7 +49141,7 @@
     "a11y": "- Swipe gestures have no built-in keyboard alternative on `MSwipeToDismiss` itself; provide an explicit button or menu action inside or next to the row for keyboard and screen-reader users (inferred from source: pkg:src/components/MSwipeToDismiss.vue:238-246).\n- Respects CSS `direction: rtl` by inverting drag sign, anchor offsets, and `translateX()` direction on mount (source: pkg:src/components/MSwipeToDismiss.vue:68; pkg:src/components/MSwipeToDismiss.vue:132; pkg:src/components/MSwipeToDismiss.vue:214).",
     "ssr": "- `ssr: caveats`: element width and RTL `direction` are measured on mount; if `modelValue` starts as `'start-to-end'` or `'end-to-start'`, the foreground stays at `translateX(0)` in SSR HTML until client mount (source: pkg:src/components/MSwipeToDismiss.vue:213-222). With the default `'settled'` state, SSR renders cleanly.\n- Auto-imported in Nuxt as `<MSwipeToDismiss>`.",
     "examples": "### Minimal\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MSwipeToDismiss, MListItem, MIcon } from '@m3ui-vue/m3ui-vue'\n\nconst visible = ref(true)\n</script>\n\n<template>\n  <MSwipeToDismiss v-if=\"visible\" @dismiss=\"visible = false\">\n    <template #background>\n      <div class=\"flex flex-1 items-center justify-end bg-error-container px-4 text-on-error-container\">\n        <MIcon name=\"delete\" />\n      </div>\n    </template>\n    <MListItem class=\"bg-surface\" title=\"Swipe me left or right\" />\n  </MSwipeToDismiss>\n</template>\n```\n\n### Typical: two-sided actions with progress feedback\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MSwipeToDismiss, MListItem, MIcon } from '@m3ui-vue/m3ui-vue'\n\ntype DismissState = NonNullable<InstanceType<typeof MSwipeToDismiss>['$props']['modelValue']>\n\nconst state = ref<DismissState>('settled')\n\nfunction onDismiss(dir: 'start-to-end' | 'end-to-start') {\n  console.log('Swiped:', dir)\n}\n</script>\n\n<template>\n  <MSwipeToDismiss v-model=\"state\" @dismiss=\"onDismiss\">\n    <template #background=\"{ direction, target }\">\n      <div\n        class=\"flex flex-1 items-center px-4 transition-colors\"\n        :class=\"\n          direction === 'start-to-end'\n            ? target === 'start-to-end'\n              ? 'justify-start bg-primary-container text-on-primary-container'\n              : 'justify-start bg-surface-container-high text-on-surface-variant'\n            : target === 'end-to-start'\n              ? 'justify-end bg-error-container text-on-error-container'\n              : 'justify-end bg-surface-container-high text-on-surface-variant'\n        \"\n      >\n        <MIcon :name=\"direction === 'start-to-end' ? 'archive' : 'delete'\" />\n      </div>\n    </template>\n    <MListItem\n      class=\"bg-surface\"\n      title=\"Order #4821\"\n      subtitle=\"Swipe right to archive, left to delete\"\n    />\n  </MSwipeToDismiss>\n</template>\n```\n\n### Advanced: handheld task list with confirm-and-reset via ref\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MSwipeToDismiss, MListItem, MIcon, MButton } from '@m3ui-vue/m3ui-vue'\n\ninterface PickTask {\n  id: string\n  sku: string\n  location: string\n}\n\nconst tasks = ref<PickTask[]>([\n  { id: '1', sku: 'KUBEK-BIA-01', location: 'A-01-03' },\n  { id: '2', sku: 'TALERZ-CZ-02', location: 'B-04-01' },\n])\nconst lastRemoved = ref<PickTask | null>(null)\n\nfunction handleSwipe(task: PickTask, dir: 'start-to-end' | 'end-to-start') {\n  if (dir === 'start-to-end') {\n    lastRemoved.value = task\n    tasks.value = tasks.value.filter((t) => t.id !== task.id)\n  }\n}\n\nfunction undoRemove() {\n  if (!lastRemoved.value) return\n  tasks.value.unshift(lastRemoved.value)\n  lastRemoved.value = null\n}\n</script>\n\n<template>\n  <div class=\"space-y-2\">\n    <div v-if=\"lastRemoved\" class=\"flex items-center justify-between rounded-lg bg-surface-container p-3\">\n      <span class=\"text-body-medium\">Pominięto {{ lastRemoved.sku }}</span>\n      <MButton variant=\"text\" size=\"sm\" @click=\"undoRemove\">Cofnij</MButton>\n    </div>\n\n    <MSwipeToDismiss\n      v-for=\"task in tasks\"\n      :key=\"task.id\"\n      :end-to-start=\"false\"\n      @dismiss=\"(dir) => handleSwipe(task, dir)\"\n    >\n      <template #background=\"{ target }\">\n        <div\n          class=\"flex flex-1 items-center gap-2 px-4\"\n          :class=\"target === 'start-to-end' ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container-high'\"\n        >\n          <MIcon name=\"skip_next\" />\n          <span class=\"text-label-large\">Pomiń</span>\n        </div>\n      </template>\n      <MListItem\n        class=\"bg-surface\"\n        :title=\"task.sku\"\n        :subtitle=\"`Lokalizacja: ${task.location}`\"\n      />\n    </MSwipeToDismiss>\n  </div>\n</template>\n```\n\n### Nuxt\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nconst status = ref<'settled' | 'start-to-end' | 'end-to-start'>('settled')\n</script>\n\n<template>\n  <MSwipeToDismiss v-model=\"status\">\n    <template #background>\n      <div class=\"flex flex-1 items-center justify-end bg-error-container px-4 text-on-error-container\">\n        <MIcon name=\"delete\" />\n      </div>\n    </template>\n    <MListItem class=\"bg-surface\" title=\"Powiadomienie magazynowe\" />\n  </MSwipeToDismiss>\n</template>\n```",
-    "pitfalls": "- Foreground content must have an opaque background (like `bg-surface` on `MListItem` or `MCard`); otherwise the `#background` slot bleeds through at rest (inferred from source: pkg:src/components/MSwipeToDismiss.vue:240-245).\n- Once dismissed (`'start-to-end'` or `'end-to-start'`), pointer gestures are intentionally disabled until `modelValue` returns to `'settled'` or `reset()` is called—users cannot swipe an already-dismissed row back by hand (source: pkg:src/components/MSwipeToDismiss.vue:5; pkg:src/components/MSwipeToDismiss.vue:119-120).\n- \"Controlled\" means an `onUpdate:modelValue` listener is present on the component (`v-model` or `@update:model-value`). With only `:model-value=\"x\"` it behaves uncontrolled: it keeps its own settled state and does not snap back when your handler refuses the change (source: pkg:src/components/MSwipeToDismiss.vue:44-45; pkg:src/components/MSwipeToDismiss.vue:99).\n- The swipe starts from a `pointerdown` anywhere in the row, including on buttons and inputs inside `#default`, and works with a mouse too; after a completed drag one click is swallowed through a flag that is cleared only by the next `click`. When the browser sends no click after a touch drag (it usually does not), that flag stays set and the next real tap on the row after `reset()` is swallowed once; keep controls outside the row's drag area or accept the first tap being lost (inferred from source: pkg:src/components/MSwipeToDismiss.vue:116-129; pkg:src/components/MSwipeToDismiss.vue:155-162; pkg:src/components/MSwipeToDismiss.vue:204-210).\n- The root is `overflow-hidden` with `touch-pan-y`; a focus ring or shadow on the row that extends past the root's box is clipped (source: pkg:src/components/MSwipeToDismiss.vue:239-245).\n- `MSwipeToDismiss` does **not** remove the item from your list or collapse its height automatically; remove the item or reset `v-model` in `@dismiss` (source: pkg:src/components/MSwipeToDismiss.vue:5-6).",
+    "pitfalls": "- Foreground content must have an opaque background (like `bg-surface` on `MListItem` or `MCard`); otherwise the `#background` slot bleeds through at rest (inferred from source: pkg:src/components/MSwipeToDismiss.vue:240-245).\n- Once dismissed (`'start-to-end'` or `'end-to-start'`), pointer gestures are intentionally disabled until `modelValue` returns to `'settled'` or `reset()` is called—users cannot swipe an already-dismissed row back by hand (source: pkg:src/components/MSwipeToDismiss.vue:5; pkg:src/components/MSwipeToDismiss.vue:119-120).\n- \"Controlled\" means an `onUpdate:modelValue` listener is present on the component (`v-model` or `@update:model-value`). With only `:model-value=\"x\"` it behaves uncontrolled: it keeps its own settled state and does not snap back when your handler refuses the change (source: pkg:src/components/MSwipeToDismiss.vue:44-45; pkg:src/components/MSwipeToDismiss.vue:99).\n- The swipe starts from a `pointerdown` anywhere in the row, including on buttons and inputs inside `#default`, and works with a mouse too; after a completed drag one click is swallowed through a flag that is cleared only by the next `click`. When the browser sends no click after a touch drag (it usually does not), that flag stays set and the next real tap on the row after `reset()` is swallowed once; keep controls outside the row's drag area or accept the first tap being lost (inferred from source: pkg:src/components/MSwipeToDismiss.vue:116-129; pkg:src/components/MSwipeToDismiss.vue:155-162; pkg:src/components/MSwipeToDismiss.vue:204-210).\n- The root is `overflow-hidden` with `touch-pan-y`; a focus ring or shadow on the row that extends past the root's box is clipped (source: pkg:src/components/MSwipeToDismiss.vue:239-245).\n- Inside `MList` the wrapper's root `<div>` sits between the `<ul>` and each `MListItem` (`<li role=\"listitem\">`): an HTML validator flags `ul > div > li`, but `MList` and `MListItem` set `role=\"list\"` / `role=\"listitem\"` explicitly, so screen readers still get a list (the `<div>` has no role). Do not use `segmented` there: its runs count only direct children with `role=\"listitem\"`, so every wrapped row is cut off; use `dividers` or no separators (inferred from source: pkg:src/components/MListItem.vue:302-306; pkg:src/composables/_useSegmentRuns.ts:1-26).\n- `MSwipeToDismiss` does **not** remove the item from your list or collapse its height automatically; remove the item or reset `v-model` in `@dismiss` (source: pkg:src/components/MSwipeToDismiss.vue:5-6).",
     "demo": "- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MSwipeToDismiss.vue; site: https://m3ui.dev/components/utility/mswipetodismiss.\n- Used by example apps: `flick`, `mail`, `recipes` (https://m3ui.dev/examples)."
    },
    "examples": [
@@ -49036,6 +49186,14 @@
     {
      "ref": "pkg:src/components/MSwipeToDismiss.vue:1-247",
      "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSwipeToDismiss.vue#L1-L247"
+    },
+    {
+     "ref": "pkg:src/components/MListItem.vue:302-306",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MListItem.vue#L302-L306"
+    },
+    {
+     "ref": "pkg:src/composables/_useSegmentRuns.ts:1-26",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_useSegmentRuns.ts#L1-L26"
     },
     {
      "ref": "pkg:src/__tests__/MSwipeToDismiss.test.ts:15-104",
@@ -49529,11 +49687,13 @@
     "types": [
      {
       "name": "TableFetchParams",
-      "source": "export interface TableFetchParams {\n  page: number\n  perPage: number\n  search: string\n  sortKey: string\n  sortDir: 'asc' | 'desc' | ''\n}"
+      "source": "export interface TableFetchParams {\n  page: number\n  perPage: number\n  search: string\n  sortKey: string\n  sortDir: 'asc' | 'desc' | ''\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "TableColumn",
-      "source": "export interface TableColumn {\n  key: string\n  label: string\n  sortable?: boolean\n  width?: string\n  align?: 'left' | 'center' | 'right'\n}"
+      "source": "export interface TableColumn {\n  key: string\n  label: string\n  sortable?: boolean\n  width?: string\n  align?: 'left' | 'center' | 'right'\n}",
+      "import": null
      }
     ],
     "models": [
@@ -49736,7 +49896,8 @@
     "types": [
      {
       "name": "Tab",
-      "source": "interface Tab {\n  value: string | number\n  label: string\n  icon?: string\n  disabled?: boolean\n}"
+      "source": "interface Tab {\n  value: string | number\n  label: string\n  icon?: string\n  disabled?: boolean\n}",
+      "import": null
      }
     ],
     "models": [
@@ -50471,7 +50632,8 @@
     "types": [
      {
       "name": "TextVariant",
-      "source": "export type TextVariant =\n  | 'display-large' | 'display-medium' | 'display-small'\n  | 'headline-large' | 'headline-medium' | 'headline-small'\n  | 'title-large' | 'title-medium' | 'title-small'\n  | 'body-large' | 'body-medium' | 'body-small'\n  | 'label-large' | 'label-medium' | 'label-small'"
+      "source": "export type TextVariant =\n  | 'display-large' | 'display-medium' | 'display-small'\n  | 'headline-large' | 'headline-medium' | 'headline-small'\n  | 'title-large' | 'title-medium' | 'title-small'\n  | 'body-large' | 'body-medium' | 'body-small'\n  | 'label-large' | 'label-medium' | 'label-small'",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -51135,11 +51297,13 @@
     "types": [
      {
       "name": "TicketStop",
-      "source": "/** One end of a trip in an `MTicket`: an airport, a station, a terminal. */\nexport interface TicketStop {\n  /** Short code shown big, e.g. \"EZE\" or \"RET\" */\n  code: string\n  /** City or station name under the code */\n  name?: string\n  /** Departure / arrival time, shown under the name */\n  time?: string\n}"
+      "source": "/** One end of a trip in an `MTicket`: an airport, a station, a terminal. */\nexport interface TicketStop {\n  /** Short code shown big, e.g. \"EZE\" or \"RET\" */\n  code: string\n  /** City or station name under the code */\n  name?: string\n  /** Departure / arrival time, shown under the name */\n  time?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "TicketField",
-      "source": "/** A label/value pair on an `MTicket`, e.g. `{ label: 'Gate', value: 'B12' }`. */\nexport interface TicketField {\n  label: string\n  value: string | number\n  /** Emphasizes the value (e.g. the seat or the gate) */\n  strong?: boolean\n}"
+      "source": "/** A label/value pair on an `MTicket`, e.g. `{ label: 'Gate', value: 'B12' }`. */\nexport interface TicketField {\n  label: string\n  value: string | number\n  /** Emphasizes the value (e.g. the seat or the gate) */\n  strong?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -52115,11 +52279,13 @@
     "types": [
      {
       "name": "TimelineItem",
-      "source": "export interface TimelineItem {\n  /** Stable key for the entry (defaults to its index): set it when entries are added or removed */\n  key?: string | number;\n  title: string;\n  description?: string;\n  date?: string;\n  icon?: string;\n  color?: \"primary\" | \"secondary\" | \"tertiary\" | \"error\" | \"success\";\n  /** Any CSS color for the dot (and its line), over `color` */\n  dotColor?: string;\n  /**\n   * Progress of a step: `done` (filled, a solid line to the next), `current` (filled, with a pulsing halo) or\n   * `pending` (outlined, a dashed line). Over what the timeline's `current` gives it\n   */\n  status?: \"done\" | \"current\" | \"pending\";\n  /**\n   * A group to show it under (\"Today\", \"Yesterday\"): a header goes before each run of consecutive entries with the\n   * same group, and the line stops at the end of the run\n   */\n  group?: string;\n}"
+      "source": "export interface TimelineItem {\n  /** Stable key for the entry (defaults to its index): set it when entries are added or removed */\n  key?: string | number;\n  title: string;\n  description?: string;\n  date?: string;\n  icon?: string;\n  color?: \"primary\" | \"secondary\" | \"tertiary\" | \"error\" | \"success\";\n  /** Any CSS color for the dot (and its line), over `color` */\n  dotColor?: string;\n  /**\n   * Progress of a step: `done` (filled, a solid line to the next), `current` (filled, with a pulsing halo) or\n   * `pending` (outlined, a dashed line). Over what the timeline's `current` gives it\n   */\n  status?: \"done\" | \"current\" | \"pending\";\n  /**\n   * A group to show it under (\"Today\", \"Yesterday\"): a header goes before each run of consecutive entries with the\n   * same group, and the line stops at the end of the run\n   */\n  group?: string;\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "TimelineStatus",
-      "source": "export type TimelineStatus = NonNullable<TimelineItem[\"status\"]>;"
+      "source": "export type TimelineStatus = NonNullable<TimelineItem[\"status\"]>;",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -53682,7 +53848,8 @@
     "types": [
      {
       "name": "TourStep",
-      "source": "export interface TourStep {\n  /**\n   * The element to highlight and point at: a CSS selector, or a function returning the element (looked up again\n   * on every frame in `interactive` mode, so it can change). None, or none found: the tooltip sits in the viewport,\n   * on its `placement` side (centered without one)\n   */\n  target?: string | (() => Element | null | undefined)\n  title: string\n  content: string\n  placement?: 'top' | 'bottom' | 'left' | 'right'\n}"
+      "source": "export interface TourStep {\n  /**\n   * The element to highlight and point at: a CSS selector, or a function returning the element (looked up again\n   * on every frame in `interactive` mode, so it can change). None, or none found: the tooltip sits in the viewport,\n   * on its `placement` side (centered without one)\n   */\n  target?: string | (() => Element | null | undefined)\n  title: string\n  content: string\n  placement?: 'top' | 'bottom' | 'left' | 'right'\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -53927,11 +54094,13 @@
     "types": [
      {
       "name": "TrackingStep",
-      "source": "/** A stage of an `MTrackingTimeline`: Order placed, Preparing, On the way, Delivered… */\nexport interface TrackingStep {\n  /** Its name */\n  label: string\n  /** A line under it in the details (who, where) */\n  description?: string\n  /** A Material Symbol for its dot */\n  icon?: string\n  /** When it happened (or is expected): shown as a time in the details */\n  time?: string | number | Date\n}"
+      "source": "/** A stage of an `MTrackingTimeline`: Order placed, Preparing, On the way, Delivered… */\nexport interface TrackingStep {\n  /** Its name */\n  label: string\n  /** A line under it in the details (who, where) */\n  description?: string\n  /** A Material Symbol for its dot */\n  icon?: string\n  /** When it happened (or is expected): shown as a time in the details */\n  time?: string | number | Date\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "TrackingStatus",
-      "source": "/** Where the order stands besides its step: on time, running late, or called off */\nexport type TrackingStatus = 'active' | 'delayed' | 'canceled'"
+      "source": "/** Where the order stands besides its step: on time, running late, or called off */\nexport type TrackingStatus = 'active' | 'delayed' | 'canceled'",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -54160,11 +54329,13 @@
     "types": [
      {
       "name": "TransferItem",
-      "source": "export interface TransferItem {\n  value: string | number\n  label: string\n  icon?: string\n  /** Optional second line under the label (an email, a role, a short description). */\n  description?: string\n}"
+      "source": "export interface TransferItem {\n  value: string | number\n  label: string\n  icon?: string\n  /** Optional second line under the label (an email, a role, a short description). */\n  description?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "Value",
-      "source": "type Value = string | number"
+      "source": "type Value = string | number",
+      "import": null
      }
     ],
     "models": [
@@ -54556,7 +54727,8 @@
     "types": [
      {
       "name": "TreeNode",
-      "source": "// ── Public types ────────────────────────────────────────────────────────────\n\nexport interface TreeNode {\n  id: string | number\n  label: string\n  icon?: string\n  children?: TreeNode[]\n  disabled?: boolean\n  [key: string]: unknown\n}"
+      "source": "// ── Public types ────────────────────────────────────────────────────────────\n\nexport interface TreeNode {\n  id: string | number\n  label: string\n  icon?: string\n  children?: TreeNode[]\n  disabled?: boolean\n  [key: string]: unknown\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [
@@ -54774,11 +54946,13 @@
     "types": [
      {
       "name": "TreeTableColumn",
-      "source": "export interface TreeTableColumn {\n  key: string\n  label: string\n  width?: string\n  align?: 'left' | 'center' | 'right'\n}"
+      "source": "export interface TreeTableColumn {\n  key: string\n  label: string\n  width?: string\n  align?: 'left' | 'center' | 'right'\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "TreeTableRow",
-      "source": "export interface TreeTableRow {\n  [key: string]: any\n  children?: TreeTableRow[]\n}"
+      "source": "export interface TreeTableRow {\n  [key: string]: any\n  children?: TreeTableRow[]\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -55440,23 +55614,28 @@
     "types": [
      {
       "name": "VideoSource",
-      "source": "export interface VideoSource {\n  src: string\n  /** MIME type, e.g. `video/webm` or `application/vnd.apple.mpegurl` (HLS) */\n  type?: string\n}"
+      "source": "export interface VideoSource {\n  src: string\n  /** MIME type, e.g. `video/webm` or `application/vnd.apple.mpegurl` (HLS) */\n  type?: string\n}",
+      "import": "@m3ui-vue/m3ui-vue/media"
      },
      {
       "name": "VideoTrack",
-      "source": "export interface VideoTrack {\n  /** WebVTT file */\n  src: string\n  /** Language code, e.g. `es` */\n  srclang: string\n  /** Shown in the subtitles menu */\n  label: string\n  /** Shown from the start */\n  default?: boolean\n  /** Default `subtitles` */\n  kind?: 'subtitles' | 'captions'\n}"
+      "source": "export interface VideoTrack {\n  /** WebVTT file */\n  src: string\n  /** Language code, e.g. `es` */\n  srclang: string\n  /** Shown in the subtitles menu */\n  label: string\n  /** Shown from the start */\n  default?: boolean\n  /** Default `subtitles` */\n  kind?: 'subtitles' | 'captions'\n}",
+      "import": "@m3ui-vue/m3ui-vue/media"
      },
      {
       "name": "VideoPlayerSlotProps",
-      "source": "/** What the control slots receive */\nexport interface VideoPlayerSlotProps {\n  player: MediaPlayer\n  /** The controls are showing (slots usually fade with them) */\n  shown: boolean\n  fullscreen: boolean\n  /** The player is narrower than 480px (a phone in portrait) */\n  compact: boolean\n}"
+      "source": "/** What the control slots receive */\nexport interface VideoPlayerSlotProps {\n  player: MediaPlayer\n  /** The controls are showing (slots usually fade with them) */\n  shown: boolean\n  fullscreen: boolean\n  /** The player is narrower than 480px (a phone in portrait) */\n  compact: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue/media"
      },
      {
       "name": "HlsLike",
-      "source": "/** The bits of hls.js the player uses, so the library doesn't depend on it */\nexport interface HlsLike {\n  loadSource(src: string): void\n  attachMedia(el: HTMLMediaElement): void\n  destroy(): void\n  on(event: string, fn: (...args: any[]) => void): void\n  levels: { height?: number; bitrate?: number }[]\n  currentLevel: number\n}"
+      "source": "/** The bits of hls.js the player uses, so the library doesn't depend on it */\nexport interface HlsLike {\n  loadSource(src: string): void\n  attachMedia(el: HTMLMediaElement): void\n  destroy(): void\n  on(event: string, fn: (...args: any[]) => void): void\n  levels: { height?: number; bitrate?: number }[]\n  currentLevel: number\n}",
+      "import": "@m3ui-vue/m3ui-vue/media"
      },
      {
       "name": "HlsModule",
-      "source": "export interface HlsModule {\n  default: { new (config?: Record<string, unknown>): HlsLike; isSupported(): boolean; Events: Record<string, string> }\n}"
+      "source": "export interface HlsModule {\n  default: { new (config?: Record<string, unknown>): HlsLike; isSupported(): boolean; Events: Record<string, string> }\n}",
+      "import": "@m3ui-vue/m3ui-vue/media"
      }
     ],
     "models": [
@@ -55909,7 +56088,8 @@
     "types": [
      {
       "name": "VTableColumn",
-      "source": "export interface VTableColumn {\n  key: string\n  label: string\n  width?: string\n  align?: 'left' | 'center' | 'right'\n  sortable?: boolean\n}"
+      "source": "export interface VTableColumn {\n  key: string\n  label: string\n  width?: string\n  align?: 'left' | 'center' | 'right'\n  sortable?: boolean\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],
@@ -56081,11 +56261,13 @@
     "types": [
      {
       "name": "VitalSeries",
-      "source": "/** A vital sign: its readings, unit and normal range. */\nexport interface VitalSeries {\n  key: string\n  label: string\n  unit?: string\n  /** Line / point color (any CSS color). Defaults to the primary color */\n  color?: string\n  decimals?: number\n  /**\n   * Normal range, drawn as a band. For pair readings give one range per value:\n   * `[[90, 120], [60, 80]]` for systolic and diastolic\n   */\n  normal?: [number, number] | [[number, number], [number, number]]\n  /** Fixed axis range; by default it fits the readings and the normal band */\n  domain?: [number, number]\n  data: VitalReading[]\n}"
+      "source": "/** A vital sign: its readings, unit and normal range. */\nexport interface VitalSeries {\n  key: string\n  label: string\n  unit?: string\n  /** Line / point color (any CSS color). Defaults to the primary color */\n  color?: string\n  decimals?: number\n  /**\n   * Normal range, drawn as a band. For pair readings give one range per value:\n   * `[[90, 120], [60, 80]]` for systolic and diastolic\n   */\n  normal?: [number, number] | [[number, number], [number, number]]\n  /** Fixed axis range; by default it fits the readings and the normal band */\n  domain?: [number, number]\n  data: VitalReading[]\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      },
      {
       "name": "VitalReading",
-      "source": "/** One reading of a vital sign. A pair is a range reading such as blood pressure: `[systolic, diastolic]`. */\nexport interface VitalReading {\n  time: Date | string | number\n  value: number | [number, number]\n}"
+      "source": "/** One reading of a vital sign. A pair is a range reading such as blood pressure: `[systolic, diastolic]`. */\nexport interface VitalReading {\n  time: Date | string | number\n  value: number | [number, number]\n}",
+      "import": "@m3ui-vue/m3ui-vue"
      }
     ],
     "models": [],

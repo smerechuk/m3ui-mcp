@@ -5,6 +5,7 @@ import { DYNAMIC_SLOTS } from '../dynamic-slots.ts'
 import { aliasUnion } from '../template.ts'
 import { defineTool, findComponent, findValue, sectionBody, sectionTitle, suggestComponents } from '../tool.ts'
 import type { ComponentRecord } from '../types.ts'
+import { importNote } from './get-type.ts'
 
 export const COMPONENT_SECTIONS = [
   'api',
@@ -105,7 +106,7 @@ export function apiParts(c: ComponentRecord, lookup?: (name: string) => string |
   if (c.api.types?.length) {
     parts.push({
       key: 'types',
-      markdown: `### Types\n\n\`\`\`ts\n${c.api.types.map((t) => t.source).join('\n\n')}\n\`\`\``,
+      markdown: `### Types\n\n${c.api.types.filter((t) => t.import !== undefined).map((t) => `- ${code(t.name)}: ${importNote(t.name, t.import)}\n`).join('')}\n\`\`\`ts\n${c.api.types.map((t) => t.source).join('\n\n')}\n\`\`\``,
     })
   }
   if (parts.length === 0) parts.push({ key: 'props', markdown: '### Props\n\nNo props, events, slots or exposed members.' })

@@ -53624,6 +53624,30 @@
    "text": "MSearchField MList MListItem MEmptyState MSkeleton MButton useDebounce phone tablet desktop Use it for any list the user filters by typing: orders, products, locations, people."
   },
   {
+   "id": "recipe:loading-error-empty",
+   "kind": "recipe",
+   "name": "loading-error-empty",
+   "title": "One data screen, four states: loading, error with retry, empty, list",
+   "summary": "Use it for any screen that loads a collection: while it loads show progress, when the request fails say so and offer a retry, when it succeeds with nothing in it explain what goes here and how to…",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "loading state",
+    "error state",
+    "empty state",
+    "retry",
+    "try again",
+    "network error",
+    "offline",
+    "no data",
+    "first run",
+    "fetch states",
+    "loading error empty",
+    "placeholder screen"
+   ],
+   "text": "MLoadingIndicator MResult MEmptyState MButton MList MListItem phone tablet desktop Use it for any screen that loads a collection: while it loads show progress, when the request fails say so and offer a retry, when it succeeds with nothing in it explain what goes here and how to add the first item, and otherwise show the list."
+  },
+  {
    "id": "recipe:loading-states",
    "kind": "recipe",
    "name": "loading-states",
@@ -53755,6 +53779,32 @@
    "text": "MDataTable MPagination MBottomSheet MDatePicker MSnackbar MConfirmDialog useLocale defaultLocale phone tablet desktop Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale."
   },
   {
+   "id": "recipe:pos-checkout",
+   "kind": "recipe",
+   "name": "pos-checkout",
+   "title": "Point of sale: amount on a keypad, cash or card, receipt with print",
+   "summary": "Use it for a till on a tablet or a phone: the cashier types the amount, takes cash (the keypad shows what is still due or the change) or a card, and gets a receipt to print.",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "pos",
+    "point of sale",
+    "cash register",
+    "till",
+    "checkout",
+    "keypad",
+    "numpad",
+    "amount entry",
+    "cash payment",
+    "change",
+    "card payment",
+    "receipt",
+    "print receipt",
+    "vat"
+   ],
+   "text": "MPosKeypad MReceipt MDialog MButton tablet phone Use it for a till on a tablet or a phone: the cashier types the amount, takes cash (the keypad shows what is still due or the change) or a card, and gets a receipt to print."
+  },
+  {
    "id": "recipe:settings-page",
    "kind": "recipe",
    "name": "settings-page",
@@ -53792,6 +53842,29 @@
     "loading toast"
    ],
    "text": "MButton MListItem MList useToast useUndo phone tablet desktop Use a snackbar for short feedback that does not block work: \"Zapisano\", \"Usunięto pozycję\" with \"Cofnij\", \"Brak połączenia, skan czeka w kolejce\"."
+  },
+  {
+   "id": "recipe:swipe-to-delete-list",
+   "kind": "recipe",
+   "name": "swipe-to-delete-list",
+   "title": "Task list: swipe a row to delete, undo in a snackbar, pull to refresh",
+   "summary": "Use it on a phone list where removing an item is frequent and easy to undo (tasks, notifications, messages): the user swipes a row sideways, it disappears at once, and a snackbar offers \"Cofnij\" for…",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "swipe to delete",
+    "swipe to dismiss",
+    "swipe to archive",
+    "delete row",
+    "undo delete",
+    "task list",
+    "todo list",
+    "checklist",
+    "pull to refresh",
+    "mobile list",
+    "gesture"
+   ],
+   "text": "MSwipeToDismiss MList MListItem MCheckbox MIcon MPullToRefresh MFab useToast phone tablet Use it on a phone list where removing an item is frequent and easy to undo (tasks, notifications, messages): the user swipes a row sideways, it disappears at once, and a snackbar offers \"Cofnij\" for a few seconds."
   },
   {
    "id": "recipe:theme-palette-contrast",
