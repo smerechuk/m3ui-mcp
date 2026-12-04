@@ -150,4 +150,5 @@ From `md` the list is a fixed 320 px column on the left and the map takes the re
 - `togglePopup()` closes an open popup: check `getPopup()?.isOpen()` first, as above (source: pkg:src/components/MMapMarker.vue:93-96).
 - The demo style `demotiles.maplibre.org` shows only countries. Use a real style (OpenFreeMap, MapTiler with a key, or your own tile server) and keep its attribution visible.
 - Coordinates are `[lng, lat]` (longitude first), as in GeoJSON; Google Maps links give `lat, lng`. Swapped values put Warsaw in Somalia.
+- Keep the places in a `ref` (as above), not in a plain typed `const places: Place[] = [...]`: with vue-tsc 3.3 a plain array used as `{{ places.length }}` in a template that also has an `https://` attribute (the `map-style`) gets a false `.value` and fails with TS2551. It is a type-checker bug; the page itself works.
 - A screen reader cannot use the map: the list must carry all the information (address, hours), and the map stays an addition.

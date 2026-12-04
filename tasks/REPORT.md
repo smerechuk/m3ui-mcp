@@ -230,3 +230,70 @@ Wynik **29/30**. Średnio **12,2** wywołania MCP na zadanie, przy 14 w run1 i 1
   `search-url-sync`, `invoice-line-items`, `store-locator-map`. Każdy otwiera się z opisu zadania z pomiaru.
 - **Nadal otwarte:** braki samej biblioteki: licznik `MTextField`, obraz `MAvatar`, komunikat
   odrzuconych plików `MFileUpload`, locale `MReceipt`.
+
+## Czwarty pomiar (run4, wersja 0.2.0)
+
+Wynik **29/30**, funkcjonalnie 30/30. Średnio **10,8** wywołania MCP na zadanie (324 na 30 zadań), w run3 było 12,2.
+Ostrzeżeń 0.
+
+| Pomiar | Wynik | Wywołań MCP (średnio) |
+|---|---|---|
+| run1 | 27/30 | 14 |
+| run2 | 30/30 | 13,5 |
+| run3 | 29/30 | 12,2 |
+| run4 | 29/30 | 10,8 |
+
+### Co dały nowe przepisy
+
+Agenci otwierali je od razu, z pierwszego wyszukiwania. Liczba wywołań przy zadaniach z nowymi przepisami:
+
+| Zadanie | Przepis | run3 | run4 |
+|---|---|---|---|
+| login-form | `login-password-toggle` | 16 | 6 |
+| map-stores | `store-locator-map` | 13 | 6 |
+| date-booking | `booking-date-time` | 14 | 7 |
+| invoice-form-dynamic | `invoice-line-items` | 16 | 10 |
+| profile-edit | `profile-edit` | 19 | 13 |
+| product-card-grid | `product-grid` | 11 | 10 |
+| nuxt-search-page | `search-url-sync` | 16 | 16 |
+
+Razem 105 wywołań w run3 i 68 w run4. Przy `nuxt-search-page` zadanie wymaga podpowiedzi (`MAutocomplete`), a przepis
+pokazuje `MSearchField`, więc agent dobierał resztę z kart.
+
+### Porażka
+
+- **map-stores:** ten sam błąd `vue-tsc` 3.3.14 co w run3. Agent użył zwykłej stałej `const stores: Store[]`, choć
+  przepis trzyma listę w `ref`. W pliku są też `{{ stores.length }}` i `map-style="https://…"`. Przepis mówi teraz w
+  pułapkach, dlaczego lista ma być w `ref`.
+
+### Braki z notatek run4
+
+1. **Sprzeczność o `DataTableColumn`:** przepis `data-table` mówi, że typu nie ma w `api.json`, a `get_api MDataTable`
+   pokazuje go jako eksportowany (orders-table, nuxt-users-admin).
+2. **Przepis `profile-edit`:** `MImageCropper` w oknie bez klasy wysokości, a karta komponentu ostrzega, że bez niej
+   obszar ma wysokość 0. Poprawione: `class="h-80"` i pułapka w przepisie.
+3. **Brak wariantów przepisów:**
+   - `data-table` tylko w Nuxcie, bez wersji z sortowaniem i stronicowaniem po stronie klienta;
+   - `multi-step-wizard` tylko w Nuxcie (checkout-stepper);
+   - brak przepisu z dzwonkiem, plakietką i `MNotificationCenter` w `MMenu`;
+   - brak wyszukiwarki z `MAutocomplete` i wolnym tekstem;
+   - brak listy z `useFetch` i stronicowaniem po stronie serwera (nuxt-blog-list).
+4. **Wyszukiwanie:** „list with loading skeleton empty state pagination” nie zwraca `MPagination`.
+5. **`get_api` z sekcjami:** sekcja `returns` jest tylko dla composables, a lista dozwolonych sekcji pojawia się
+   dopiero w błędzie; nie ma sekcji „imports”.
+6. **Braki w bibliotece (bez zmian):**
+   - `MDataTable` dokleja „s” do liczników;
+   - `MQRScanner` bez latarki;
+   - `MTextField` bez licznika;
+   - `MAvatar` bez obrazu;
+   - `MFileUpload` po cichu odrzuca pliki;
+   - `MRelativeTime` bez krótkiej formy;
+   - `MDatePicker` nie wyłącza pojedynczych dni;
+   - brak przełączania języka w czasie działania w Nuxcie;
+   - brak wskaźnika stron do `MCarousel`;
+   - brak koloru „warning”.
+
+### Odstępstwa agentów od zasad
+
+Brak. Żaden agent nie czytał plików repozytorium. Pierwsza partia została przerwana limitem użycia i wznowiona; nie
+zmieniło to liczby wywołań MCP.

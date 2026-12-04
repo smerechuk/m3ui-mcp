@@ -130,7 +130,7 @@ onBeforeUnmount(() => { if (photoUrl.value) URL.revokeObjectURL(photoUrl.value) 
     </MForm>
 
     <MDialog v-model="cropOpen" title="Przytnij zdjęcie" max-width="max-w-md">
-      <MImageCropper v-if="picked" ref="cropper" :src="picked" shape="circle" :aspect="1" alt="Wybrane zdjęcie" />
+      <MImageCropper v-if="picked" ref="cropper" :src="picked" shape="circle" :aspect="1" alt="Wybrane zdjęcie" class="h-80" />
       <template #actions>
         <MButton variant="text" @click="cropOpen = false">Anuluj</MButton>
         <MButton @click="applyCrop">Użyj zdjęcia</MButton>
@@ -151,6 +151,7 @@ The same narrow column (`max-w-lg`), optionally with a side navigation of accoun
 ## Pitfalls
 
 - `MAvatar` has no `src`: it shows initials or a fallback string, never a photo. Render the photo yourself and keep `MAvatar` for "no photo yet" (source: pkg:src/components/MAvatar.vue:2-5).
+- `MImageCropper` has no height of its own: without a height class (`h-80` above) its stage collapses to 0 and the dialog shows no picture (source: pkg:src/components/MImageCropper.vue:441-442).
 - `toBlob()` resolves to `null` when there is nothing to draw (no picture loaded yet); check it, as above (source: pkg:src/components/MImageCropper.vue:386-390).
 - A picture from another origin can be cropped for export only if its server allows CORS; a picked `File` always works (source: pkg:src/components/MImageCropper.vue:2-14).
 - Revoke object URLs you create (`URL.revokeObjectURL`) when you replace or unmount them, or every new photo stays in memory.
