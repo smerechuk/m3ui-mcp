@@ -456,7 +456,8 @@ function runChecker(bin: string, cfgPath: string, tmpDir: string, metaByRel: Map
   }
 
   const diagnostics: any[] = []
-  for (const line of rawOut.split('\n')) {
+  // vue-tsc on Windows ends lines with CRLF: `(.+)$` would not match and every diagnostic would collapse into one "TSC"
+  for (const line of rawOut.split(/\r?\n/)) {
     const m = line.match(/^(.+?)\((\d+),(\d+)\):\s+error\s+(TS\d+):\s+(.+)$/)
     if (!m) continue
     const absOrRel = path.isAbsolute(m[1]!) ? m[1]! : path.resolve(m[1]!)
