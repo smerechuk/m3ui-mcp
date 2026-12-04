@@ -109,3 +109,89 @@ Wynik **30/30** (pierwszy pomiar: 27/30). Średnio 13,5 wywołania MCP na zadani
 
 `settings-page`, `profile-edit` i `empty-error-states` poprawiały swój plik `sed`-em zamiast narzędziem edycji.
 Żaden agent nie czytał plików repozytorium.
+
+## Trzeci pomiar (run3, po poprawkach 35e33eb)
+
+Wynik **29/30**. Średnio **12,2** wywołania MCP na zadanie, przy 14 w run1 i 13,5 w run2. Ostrzeżeń 0.
+
+| Pomiar | Wynik | Wywołań MCP (średnio) |
+|---|---|---|
+| run1 | 27/30 | 14 |
+| run2 | 30/30 | 13,5 |
+| run3 | 29/30 | 12,2 |
+
+### Co dały poprawki 35e33eb
+
+- **`get_recipe` z opisem** otwiera teraz pasujący przepis od razu, zamiast pokazywać kandydatów (`detail-tabs`,
+  `loading-error-empty`).
+- **Nowe przepisy** agenci znaleźli od razu: `loading-error-empty`, `swipe-to-delete-list`, `pos-checkout`. Liczba
+  wywołań:
+  - pin-verify i onboarding-carousel: 6;
+  - tabs-detail: 7;
+  - kanban-board: 8;
+  - tasks-swipe-list: 9;
+  - pos-keypad: 10;
+  - empty-error-states: 12.
+- **Linie importu typów i lista nazw klas w `tokens`:** o eksport typów pytały już tylko pojedyncze notatki.
+- **nuxt-i18n-locale:** ograniczenie (brak przełączania języka M3UI w czasie działania w Nuxcie) agent znalazł szybko i
+  jednoznacznie. Zadanie nadal da się wykonać tylko częściowo: przełączają się teksty podawane w propsach, a
+  `MPagination` zostaje w języku z budowania. To granica biblioteki, nie MCP.
+
+### Porażka
+
+- **map-stores:** `vue-tsc` L68 zgłasza „TS2551: Property 'value' does not exist on type 'Store[]'” przy
+  `v-for="store in stores"` wewnątrz `MMap` / `MMapMarker`, gdzie `stores` to zwykła stała tablica.
+  - Ta sama pętla w `MList` przechodzi.
+  - Z `stores` jako `ref<Store[]>` błąd znika; zmiana nazw zmiennych nic nie daje.
+  - `check_template` tego nie wykrył.
+
+  Do zbadania: typy slotu `MMap`/`MMapMarker` albo osobliwość `vue-tsc`. Jeśli przyczyna leży w bibliotece, potrzebny
+  jest pitfall w karcie.
+
+### Braki z notatek run3
+
+1. **Typy niewyeksportowane:**
+   - `TableColumn` i `DataTableColumn`; `get_api` nie zna `DataTableColumn`;
+   - `MChip` `tone` nie ma listy wartości.
+2. **Toast:**
+   - nie wiadomo, czy host `useToast`/`useM3Toast` montuje się sam (Vue i Nuxt);
+   - sekcja `api` w `get_api useToast` pokazuje tylko sygnaturę, a `ToastOptions` jest dopiero w tabeli zwrotów.
+3. **Niespójności kart i przepisów:**
+   - `mobile-scan-screen`: martwe odwołanie do `camera-scan` i sprzeczność „czytnik nie w M3UI”; `MQRScanner` nie ma
+     API latarki;
+   - `MNotificationCenter`: `createdAt` kontra `time`, a tekst „oznacz wszystkie jako przeczytane” jest tylko w locale;
+   - `MPagination` odsyła do przykładów „powyżej/poniżej”, których brak przy wybranych sekcjach;
+   - `MCalendarHeatmap`: uwaga o hydracji dopiero na stronie 2;
+   - `MPinInput`: `"\0"` dla pominiętych pól i brak `focus()` opisane tylko w przepisie.
+4. **Przepisy do uzupełnienia:**
+   - `loading-error-empty`: brak przykładu z `useFetch` w Nuxcie;
+   - `settings-page`: nie używa `MListGroup`, a przełącznik na końcu wiersza nie ma nazwy dostępnej;
+   - brak przykładu kolorów marki poza Nuxtem;
+   - `MColorPicker` nie ma wartości startowej przy pustym kolorze bazowym.
+5. **Brakujące przepisy:**
+   - siatka produktów;
+   - logowanie z pokazywaniem hasła;
+   - rezerwacja z polem otwierającym wybór daty;
+   - edycja profilu;
+   - wyszukiwarka z synchronizacją URL;
+   - faktura z dynamicznymi wierszami;
+   - mapa z listą sklepów (w tym otwieranie dymka znacznika z listy, produkcyjny styl mapy, `setMapWorker`).
+6. **Nuxt:** reguły walidacji (`required`, `email`) nie są auto-importowane; karta funkcji powinna o tym mówić.
+7. **Braki w bibliotece:**
+   - `MTextField` bez licznika i `maxlength`;
+   - `MAvatar` bez propsa obrazu;
+   - `MFileUpload` po cichu odrzuca pliki;
+   - `MReceipt` bez propsa ani slotu locale;
+   - `MMap` nie ma animowanego przejścia przy zmianie `center`.
+8. **Tokeny:** odpowiedzi na intencje „kolor linku w tekście” i „wyróżnienie ceny” są słabe.
+9. **Drobne:**
+   - linia „Next:” przy stronicowaniu powtarza opis zamiast id przepisu;
+   - karta `useLocale` nie ma przykładu dla czystego Vue;
+   - `MHotkeys` nie pokazuje składni kombinacji z kilkoma modyfikatorami (`mod+shift+l`).
+
+### Odstępstwa agentów od zasad
+
+- `nuxt-signup-validation` dodał linię importu wbrew treści zadania (funkcje walidacji nie są w Nuxcie
+  auto-importowane, więc było to uzasadnione).
+- Agent `invoice-form-dynamic` powtarzał część wywołań.
+- Żaden agent nie czytał plików repozytorium.
