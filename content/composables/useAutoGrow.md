@@ -12,8 +12,8 @@ sources:
   - "pkg:src/components/MTextField.vue"
   - "pkg:src/__tests__/useAutoGrow.test.ts"
   - "pkg:src/index.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/composables/useAutoGrow.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/composables/useAutoGrow.vue"
   - "https://m3ui.dev/composables/useautogrow.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -24,7 +24,7 @@ Makes any `<textarea>` as tall as its text, between `minRows` and `maxRows`, scr
 
 ## Usage
 
-- For a multi-line `MTextField` do not call it yourself: set `multiline`, `autoGrow`, `rows` (the minimum) and `maxRows`; the field calls this composable (source: pkg:src/components/MTextField.vue:82-86; pkg:src/__tests__/useAutoGrow.test.ts:85-102).
+- For a multi-line `MTextField` do not call it yourself: set `multiline`, `autoGrow`, `rows` (the minimum) and `maxRows`; the field calls this composable (source: pkg:src/components/MTextField.vue:91-95; pkg:src/__tests__/useAutoGrow.test.ts:85-102).
 - Use the composable for a raw `<textarea>` of your own styled with your classes. For a library-styled field (label, outline, hint, error) use `MTextField` with `multiline` and `autoGrow` instead: it grows the same way (source: pkg:src/composables/useAutoGrow.ts:15-19).
 - `target` is a ref, a getter or an element; `null` or `undefined` detaches it (the textarea goes back to its own height) (source: pkg:src/composables/useAutoGrow.ts:21; pkg:src/composables/useAutoGrow.ts:47-56).
 
@@ -188,4 +188,4 @@ const note = defineModel<string>({ default: '' })
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useAutoGrow.vue ; site: https://m3ui.dev/composables/useautogrow. Added in 1.2.0 (source: lib@63e26b0:CHANGELOG.md:458).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useAutoGrow.vue ; site: https://m3ui.dev/composables/useautogrow. Added in 1.2.0 (source: lib@79fce0d:CHANGELOG.md:498).

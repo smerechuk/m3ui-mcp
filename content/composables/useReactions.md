@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/_effectCanvas.ts"
   - "pkg:src/__tests__/useReactions.test.ts"
   - "pkg:src/index.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/composables/useReactions.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/composables/useReactions.vue"
   - "https://m3ui.dev/composables/usereactions.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -26,7 +26,7 @@ An emoji, short text or Material Symbol pops up at a point and floats away swayi
 ## Usage
 
 - Small, playful acknowledgement of a tap: a "like", a thumbs-up, a "+1" next to a counter. It is lighter than `useConfetti` and works for repeated taps.
-- `react(origin, content, options?)`: `origin` is a click event (the pointer, or the element's centre for a keyboard click), an element, a viewport point `{ x, y }` or `undefined` (the screen's centre-lower point). `content` is a string (any text: `'🎉'`, `'+1'`) or `{ icon, filled?, color? }` for a Material Symbol (source: pkg:src/composables/useReactions.ts:7-8; pkg:src/composables/useReactions.ts:70-72; pkg:src/composables/_effectCanvas.ts:96-109).
+- `react(origin, content, options?)`: `origin` is a click event (the pointer, or the element's centre for a keyboard click), an element, a viewport point `{ x, y }` or `undefined` (the screen's centre-lower point). `content` is a string (any text: `'🎉'`, `'+1'`) or `{ icon, filled?, color? }` for a Material Symbol (source: pkg:src/composables/useReactions.ts:7-8; pkg:src/composables/useReactions.ts:70-72; pkg:src/composables/_effectCanvas.ts:97-110).
 - Options (`ReactionOptions`): `count` (default 1), `size` px (32), `distance` px (260), `duration` ms (2200), `sway` px (20) (source: pkg:src/composables/useReactions.ts:10-21).
 
 ## Returns
@@ -157,11 +157,11 @@ function markDone(e: MouseEvent) {
 
 - Needs the Material Symbols font for icon content (the span uses `material-symbols-outlined`); emoji and text content do not (source: pkg:src/composables/useReactions.ts:87).
 - Under reduced motion it only fades in place: nothing is lost, but nothing floats either.
-- A component instance is not a valid origin: pass the element (`$el`), the event or a point (source: pkg:src/composables/_effectCanvas.ts:93-108).
+- A component instance is not a valid origin: pass the element (`$el`), the event or a point (source: pkg:src/composables/_effectCanvas.ts:94-109).
 - The layer is `overflow: hidden` on the viewport, so a reaction near the top edge is cut off as it rises (inferred from source: pkg:src/composables/useReactions.ts:33).
 - Reaction elements are plain `<span>`s appended to `document.body` (through the fixed layer) and styled with inline CSS, so they are not part of the Vue tree and are never touched by hydration (source: pkg:src/composables/useReactions.ts:29-36; pkg:src/composables/useReactions.ts:83-92).
 - Many rapid taps create many elements at once (each lives about 2 s); keep `count` low for a tap handler that can repeat quickly (inferred from source: pkg:src/composables/useReactions.ts:82-114).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useReactions.vue ; site: https://m3ui.dev/composables/usereactions. Added in 1.2.2 (source: lib@63e26b0:CHANGELOG.md:430).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useReactions.vue ; site: https://m3ui.dev/composables/usereactions. Added in 1.2.2 (source: lib@79fce0d:CHANGELOG.md:470).

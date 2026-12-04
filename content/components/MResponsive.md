@@ -12,7 +12,7 @@ keywords: [responsive, breakpoint, show hide, visibility by screen size, tailwin
 sources:
   - "pkg:src/components/MResponsive.vue:1-57"
   - "pkg:src/styles/theme.css:2"
-  - "docs@a6d865f:src/pages/components/layout/MResponsive.vue"
+  - "docs@6fd42e9:src/pages/components/layout/MResponsive.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

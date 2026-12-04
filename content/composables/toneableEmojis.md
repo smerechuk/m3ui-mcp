@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MEmojiSelector.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -35,7 +35,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Static, built when the module loads; identical on the server and the client. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:314; nuxt:dist/module.mjs:65-69).
+Static, built when the module loads; identical on the server and the client. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:317; nuxt:dist/module.mjs:67-71).
 
 ## Behavior
 
@@ -100,8 +100,8 @@ export const baseOf = (emoji: string) => baseOfToned.get(emoji) ?? emoji
 - A toned emoji is not a member; look up its base (see the reverse map above).
 - 280 members times five tones is 1400 variants: build lookups once, not per render (inferred from source: pkg:src/components/MEmojiSelector.vue:111-114).
 - A member can still render without a tone on a very old system that lacks modifier glyphs.
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MEmojiSelector.vue (the component the helper belongs to). Exported with the skin-tone feature in 0.9.0 (source: lib@63e26b0:CHANGELOG.md:731).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MEmojiSelector.vue (the component the helper belongs to). Exported with the skin-tone feature in 0.9.0 (source: lib@79fce0d:CHANGELOG.md:771).

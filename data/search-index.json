@@ -245,7 +245,7 @@
     "filter options",
     "suggestions"
    ],
-   "text": "m autocomplete Like MSelect but with a text input for filtering. Type to search, arrow keys to navigate, Enter to select. Like `MSelect`, but the field is a text input: type to filter the options, move with the arrow keys and press Enter to choose one. Inputs Menus modelValue options label placeholder variant mode disabled error errorLabel rules validateOn validateDebounce name hint required leadingIcon clearable fieldBg noResultsText debounce blur update:modelValue debounced"
+   "text": "m autocomplete Like MSelect but with a text input for filtering. Type to search, arrow keys to navigate, Enter to select. Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `aria-*`, native listeners like `@keydown`) goes on the `<input>`. Like `MSelect`, but the field is a text input: type to filter the options, move with the arrow keys and press Enter to choose one. Inputs Menus modelValue options label placeholder variant mode disabled error errorLabel rules validateOn validateDebounce name hint required leadingIcon clearable fieldBg noResultsText debounce blur update:modelValue debounced"
   },
   {
    "id": "component:MAvailabilityCalendar",
@@ -270,7 +270,7 @@
    "kind": "component",
    "name": "MAvatar",
    "title": "MAvatar",
-   "summary": "`MAvatar` is a circle with up to two initials extracted from a name.",
+   "summary": "`MAvatar` is a circle showing a photo (`src`), an icon (`icon`) or up to two initials of a name.",
    "category": "data-display",
    "entry": "@m3ui-vue/m3ui-vue",
    "keywords": [
@@ -278,10 +278,13 @@
     "initials",
     "user circle",
     "profile picture",
+    "profile photo",
+    "avatar image",
     "person badge",
-    "monogram"
+    "monogram",
+    "avatar icon"
    ],
-   "text": "m avatar A circular initials avatar. There's no image-source prop — it always renders extracted initials or a fallback string, never a photo. `MAvatar` is a circle with up to two initials extracted from a name. Data display name fallback size"
+   "text": "m avatar A circular avatar: a photo (`src`), an icon, or the initials of a name. A photo that fails to load falls back to the icon or the initials, so a broken URL never shows a broken image. `MAvatar` is a circle showing a photo (`src`), an icon (`icon`) or up to two initials of a name. Data display name fallback size src alt icon default"
   },
   {
    "id": "component:MAvatarGroup",
@@ -740,7 +743,7 @@
     "read receipt",
     "avatar"
    ],
-   "text": "m chat bubble A chat message bubble — sender name, avatar, timestamp, and read status, for left (received) or right (sent) messages. `MChatBubble` renders a received (`side=\"left\"`) or sent (`side=\"right\"`) chat message bubble with optional sender name and `MAvatar` (left side), timestamp, delivery/read checkmarks (right side), color theme (`primary`, `secondary`, `tertiary`), corner tail, custom `#default` slot, and live `typing` (`text` or `audio`) indicators . Data display text sender time side avatar status color tail size maxWidth typing default"
+   "text": "m chat bubble A chat message bubble — sender name, avatar, timestamp, and read status, for left (received) or right (sent) messages. `MChatBubble` renders a received (`side=\"left\"`) or sent (`side=\"right\"`) chat message bubble with optional sender name and `MAvatar` (left side), timestamp, delivery/read checkmarks (right side), color theme (`primary`, `secondary`, `tertiary`), corner tail, custom `#default` slot, and live `typing` (`text` or `audio`) indicators . Data display text sender time side avatar avatarSrc status color tail size maxWidth typing default"
   },
   {
    "id": "component:MCheckbox",
@@ -760,7 +763,7 @@
     "consent",
     "terms"
    ],
-   "text": "m checkbox A checkbox with checked, indeterminate, and disabled states, and 4 semantic color options. A boolean checkbox with a checked, an indeterminate and a disabled state, four color roles and a label (prop or slot), built on a native `<input type=\"checkbox\">` hidden inside a wrapping `<label>`. Inputs Checkbox modelValue indeterminate disabled label color ariaLabel error errorLabel required rules validateOn validateDebounce name blur update:modelValue default"
+   "text": "m checkbox A checkbox with checked, indeterminate, and disabled states, and 4 semantic color options. Your `class`, `style` and `data-*` go on the root `<label>`; every other attribute (`id`, `name`, `aria-*`, native listeners) goes on the native `<input>`. A boolean checkbox with a checked, an indeterminate and a disabled state, four color roles and a label (prop or slot), built on a native `<input type=\"checkbox\">` hidden inside a wrapping `<label>`. Inputs Checkbox modelValue indeterminate disabled label description color ariaLabel error errorLabel required rules validateOn validateDebounce name blur update:modelValue default"
   },
   {
    "id": "component:MChip",
@@ -1138,9 +1141,16 @@
     "striped",
     "dense",
     "sticky header",
-    "server side"
+    "server side",
+    "controlled sort",
+    "v-model sort",
+    "persist table view",
+    "hidden columns",
+    "row class",
+    "table caption",
+    "composite row key"
    ],
-   "text": "m data table A feature-rich data table — everything MTable has, plus column resize/pin/toggle, row grouping, striped/dense density, sticky header, expandable rows, and CSV export. The feature-rich table: everything `MTable` does (sort, search, paging, checkbox selection, `serverSide` mode) plus resizable and hideable columns, striped and dense rows, a sticky header, expandable detail rows, a reserved minimum height, a record counter and a CSV export button . Tables columns rows loading emptyText rowKey selectable checkboxes selectOnRowClick modelValue perPage searchable expandable striped dense stickyHeader groupBy columnToggle exportable serverSide total page searchPlaceholder selectedText recordsText expandLabel columnsLabel exportLabel noGroupText minHeight update:modelValue update:page rowClick fetch toolbar empty row-actions row-expand"
+   "text": "m data table A feature-rich data table — everything MTable has, plus column resize/pin/toggle, row grouping, striped/dense density, sticky header, expandable rows, and CSV export. The feature-rich table: everything `MTable` does (sort, search, paging, checkbox selection, `serverSide` mode) plus resizable and hideable columns, striped and dense rows, a sticky header, expandable detail rows, a reserved minimum height, a record counter and a CSV export button. Tables columns rows loading emptyText rowKey rowClass caption sort expanded hiddenColumns selectable checkboxes selectOnRowClick modelValue perPage searchable expandable striped dense stickyHeader groupBy columnToggle exportable serverSide total page searchPlaceholder selectedText recordsText expandLabel columnsLabel exportLabel noGroupText minHeight update:modelValue update:expanded update:page rowClick fetch update:sort update:hiddenColumns toolbar empty row-actions row-expand"
   },
   {
    "id": "component:MDatePicker",
@@ -1230,7 +1240,7 @@
     "confirm",
     "form dialog"
    ],
-   "text": "m dialog The generic M3 modal shell — Escape, scroll lock, and Teleport are handled internally. Supports a centered card, a full-screen variant, and an optional icon that centers the title per spec. The generic M3 modal: a Teleported scrim plus a centred card (or a full-screen sheet) with title, body, optional icon and an actions row. Feedback Dialogs modelValue title maxWidth maxHeight persistent fullscreen closeLabel closable bare update:modelValue default icon title actions"
+   "text": "m dialog The generic M3 modal shell — Escape, scroll lock, focus and Teleport are handled internally. Supports a centered card, a full-screen variant, and an optional icon that centers the title per spec. Focus follows the ARIA dialog pattern: on open it moves to an element with `autofocus` (or `data-autofocus`), else the first control that isn't the close button; Tab and Shift+Tab stay inside; closing returns focus to the element that opened it. The generic M3 modal: a Teleported scrim plus a centred card (or a full-screen sheet) with title, body, optional icon and an actions row. Feedback Dialogs modelValue title maxWidth maxHeight persistent fullscreen closeLabel closable bare update:modelValue default icon title actions"
   },
   {
    "id": "component:MDiffViewer",
@@ -1936,7 +1946,7 @@
     "mod",
     "shortcut overlay"
    ],
-   "text": "m hotkeys Registers global keyboard shortcuts for as long as it's mounted, with an optional on-screen overlay listing them grouped by category. `MHotkeys` registers global `document` `keydown` shortcuts while mounted and can optionally render a grouped shortcut reference list when `showOverlay` is `true` . Utility bindings showOverlay"
+   "text": "m hotkeys Registers global keyboard shortcuts for as long as it's mounted, with an optional on-screen overlay listing them grouped by category. A binding is a combination (`mod+k`, `shift+/`) or a sequence of them separated by spaces (`g n`: g, then n within a second, as on GitHub or Gmail). `MHotkeys` registers global `document` `keydown` shortcuts while mounted and can optionally render a grouped shortcut reference list when `showOverlay` is `true` . Utility bindings showOverlay"
   },
   {
    "id": "component:MIcon",
@@ -1957,7 +1967,7 @@
     "aria-label",
     "symbol"
    ],
-   "text": "m icon Renders a Material Symbols Outlined glyph by name. Color follows the surrounding text color (set it with a Tailwind text-* class). Decorative by default: hidden from assistive technology, which would otherwise read the glyph's ligature text (its name, e.g. \"arrow_drop_down\"). Give it a `label` when the icon says something on its own. In a right-to-left layout (`dir=\"rtl\"` on the page or any ancestor), icons that point along the reading direction (`arrow_back`, `chevron_right`, `send`, `undo`…, see `MIRRORED_ICONS`) are drawn mirrored, as Android's auto-mirrored icons are; `mirror` forces it on or off for one icon. `MIcon` renders a Material Symbols Outlined glyph by name as a text ligature. Data display Icons name size filled label mirror"
+   "text": "m icon Renders a Material Symbols Outlined glyph by name. Color follows the surrounding text color (set it with a Tailwind text-* class). Decorative by default: hidden from assistive technology, which would otherwise read the glyph's ligature text (its name, e.g. \"arrow_drop_down\"). Give it a `label` when the icon says something on its own. In a right-to-left layout (`dir=\"rtl\"` on the page or any ancestor), icons that point along the reading direction (`arrow_back`, `chevron_right`, `send`, `undo`…, see `MIRRORED_ICONS`) are drawn mirrored, as Android's auto-mirrored icons are; `mirror` forces it on or off for one icon. `MIcon` renders a Material Symbols Outlined glyph by name as a text ligature. Data display Icons name size filled label mirror weight grade opticalSize"
   },
   {
    "id": "component:MIconButton",
@@ -1979,7 +1989,7 @@
     "torch",
     "flashlight"
    ],
-   "text": "m icon button A button that shows only an icon — four visual styles, the same 5-tier expressive sizing as MButton. Give it `checked` (v-model:checked) and it becomes M3's icon toggle button. `MIconButton` is a button that shows only a Material Symbol icon, in four variants (standard, filled, tonal, outlined) and the same five Expressive size tiers as `MButton`. Buttons Icon buttons icon label variant color contentColor shape size iconSize disabled to rippleColor checked checkedIcon iconFilled update:checked"
+   "text": "m icon button A button that shows only an icon — four visual styles, the same 5-tier expressive sizing as MButton. Give it `checked` (v-model:checked) and it becomes M3's icon toggle button. `MIconButton` is a button that shows only a Material Symbol icon, in four variants (standard, filled, tonal, outlined) and the same five Expressive size tiers as `MButton`. Buttons Icon buttons icon label variant color contentColor shape size width iconSize disabled to rippleColor checked checkedIcon iconFilled update:checked"
   },
   {
    "id": "component:MImageCropper",
@@ -2118,6 +2128,28 @@
    "text": "m lightbox A full-screen image viewer in the style of Google Photos. Images grow out of the picture you tapped and shrink back into it, you swipe between them with the next one already in view, zoom with a double tap or a pinch, and drag one down to close. Tapping the image hides the bars. Wrap your content and it finds the `<img>` elements by itself, or pass items. `MLightbox` is a full-screen, gesture-driven image viewer (`Teleport` to `body`) supporting explicit `items` or auto-detected `<img>` elements in its default slot, spring-animated container-transform opening from thumbnails, swipe navigation, pinch/wheel/double-tap zoom, and drag-to-dismiss . Data display modelValue items index loop closeLabel showThumbnails rounded zoom maxZoom update:modelValue change update:index default actions"
   },
   {
+   "id": "component:MLink",
+   "kind": "component",
+   "name": "MLink",
+   "title": "MLink",
+   "summary": "A text link that stays inline with the text around it.",
+   "category": "navigation",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "link",
+    "text link",
+    "anchor",
+    "hyperlink",
+    "router link",
+    "external link",
+    "new tab",
+    "download link",
+    "inline link",
+    "href"
+   ],
+   "text": "m link A text link. With `to` it's a vue-router `RouterLink` (or a plain `<a href>` in an app without vue-router); with `href`, always an `<a>`. Links to another site are detected: they get `rel=\"noopener noreferrer\"`, open in a new tab (`newTab` decides), show the `open_in_new` icon and tell screen readers they open a new tab. `download` makes it a download link with its icon; `disabled` keeps the text but turns the link off. A text link that stays inline with the text around it. Navigation to href external newTab download icon trailingIcon color underline disabled replace click default"
+  },
+  {
    "id": "component:MList",
    "kind": "component",
    "name": "MList",
@@ -2196,7 +2228,7 @@
     "expandable row",
     "clickable row"
    ],
-   "text": "m list item A row of an MList: headline with optional overline, supporting text, a leading icon, avatar or image, and trailing text, icon, checkbox or switch. It can be a link, be clickable or expand to show nested items. `MListItem` is one row of an `MList`: a headline with optional overline, supporting text and description, a leading icon, avatar, image or checkbox, and trailing text, icon, switch or checkbox. Data display Lists title overline subtitle description lines icon leading avatarName image iconContainerColor trailingIcon trailingText trailing trailingValue value active disabled clickable href to expandable expanded indent update:expanded click update:trailingValue leading overline default trailing children"
+   "text": "m list item A row of an MList: headline with optional overline, supporting text, a leading icon, avatar or image, and trailing text, icon, checkbox or switch. It can be a link, be clickable or expand to show nested items. `MListItem` is one row of an `MList`: a headline with optional overline, supporting text and description, a leading icon, avatar, image or checkbox, and trailing text, icon, switch or checkbox. Data display Lists title overline subtitle description lines icon leading avatarName avatarSrc image iconContainerColor trailingIcon trailingText trailing trailingValue value active disabled clickable href to expandable expanded indent update:expanded click update:trailingValue leading overline default trailing children"
   },
   {
    "id": "component:MListSubheader",
@@ -2598,7 +2630,7 @@
     "pesel",
     "data"
    ],
-   "text": "m mask field A text field with a formatting mask — built-in presets or a custom pattern where `#` stands for a digit. A text field that formats digits as they are typed through a mask: a built-in preset name (`credit-card`, `phone`, `date`, `time`, `cpf`, `cnpj`, `zip`) or your own pattern in which `#` stands for a digit. Inputs modelValue label mask variant error errorLabel rules validateOn validateDebounce name hint disabled required leadingIcon clearable fieldBg debounce blur update:modelValue debounced"
+   "text": "m mask field A text field with a formatting mask — built-in presets or a custom pattern where `#` stands for a digit. Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `inputmode`, `enterkeyhint`, `maxlength`, `readonly`, `aria-*`, native listeners like `@keydown`) goes on the `<input>`. A text field that formats digits as they are typed through a mask: a built-in preset name (`credit-card`, `phone`, `date`, `time`, `cpf`, `cnpj`, `zip`) or your own pattern in which `#` stands for a digit. Inputs modelValue label mask variant error errorLabel rules validateOn validateDebounce name hint disabled required leadingIcon clearable fieldBg debounce blur update:modelValue debounced"
   },
   {
    "id": "component:MMasonry",
@@ -2748,7 +2780,7 @@
     "searchable multi select",
     "tokens"
    ],
-   "text": "m multi autocomplete Multi-value autocomplete with inline search. Type to filter, Enter to toggle, Backspace to remove last chip. A multi-value autocomplete: chips for the chosen values and a text input inside the same field, a checkbox list that filters as you type, Enter to toggle the highlighted option and Backspace to remove the last chip. Inputs Menus modelValue options label placeholder variant mode disabled error errorLabel rules validateOn validateDebounce name hint required leadingIcon fieldBg clearable maxChips noResultsText hideSelected debounce blur update:modelValue debounced"
+   "text": "m multi autocomplete Multi-value autocomplete with inline search. Type to filter, Enter to toggle, Backspace to remove last chip. Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `aria-*`, native listeners like `@keydown`) goes on the `<input>`. A multi-value autocomplete: chips for the chosen values and a text input inside the same field, a checkbox list that filters as you type, Enter to toggle the highlighted option and Backspace to remove the last chip. Inputs Menus modelValue options label placeholder variant mode disabled error errorLabel rules validateOn validateDebounce name hint required leadingIcon fieldBg clearable maxChips noResultsText hideSelected debounce blur update:modelValue debounced"
   },
   {
    "id": "component:MMultiSelect",
@@ -2767,7 +2799,7 @@
     "select many",
     "filter by several"
    ],
-   "text": "m multi select Select multiple values with removable chips and an optional in-dropdown search. A select that holds several values: the chosen options show as removable chips in the field (with a \"+N\" overflow), and the list is a panel of checkbox rows with an optional search box, docked below the field or as a modal dialog. Inputs Menus modelValue options label placeholder variant mode disabled error errorLabel rules validateOn validateDebounce name hint required leadingIcon fieldBg searchable maxChips clearable searchPlaceholder noResultsText hideSelected blur update:modelValue no-results"
+   "text": "m multi select Select multiple values with removable chips and an optional in-dropdown search. Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `aria-*`, native listeners like `@keydown`) goes on the trigger. A select that holds several values: the chosen options show as removable chips in the field (with a \"+N\" overflow), and the list is a panel of checkbox rows with an optional search box, docked below the field or as a modal dialog. Inputs Menus modelValue options label placeholder variant mode disabled error errorLabel rules validateOn validateDebounce name hint required leadingIcon fieldBg searchable maxChips clearable searchPlaceholder noResultsText hideSelected blur update:modelValue no-results"
   },
   {
    "id": "component:MNavigationBar",
@@ -2890,7 +2922,7 @@
     "clamp",
     "plus minus"
    ],
-   "text": "m number field A numeric text field with +/- stepper buttons, min/max clamping, and keyboard arrow support. A numeric text field (filled or outlined) with minus and plus buttons, `min` and `max` clamping and ArrowUp / ArrowDown stepping. Inputs modelValue label variant min max step error errorLabel rules validateOn validateDebounce name hint disabled required leadingIcon stepper fieldBg debounce blur update:modelValue debounced"
+   "text": "m number field A numeric text field with +/- stepper buttons, min/max clamping, and keyboard arrow support. Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `inputmode`, `enterkeyhint`, `maxlength`, `readonly`, `aria-*`, native listeners like `@keydown`) goes on the `<input>`. A numeric text field (filled or outlined) with minus and plus buttons, `min` and `max` clamping and ArrowUp / ArrowDown stepping. Inputs modelValue label variant min max step error errorLabel rules validateOn validateDebounce name hint disabled required leadingIcon stepper fieldBg debounce blur update:modelValue debounced"
   },
   {
    "id": "component:MOdontogram",
@@ -2993,7 +3025,7 @@
    "kind": "component",
    "name": "MPagination",
    "title": "MPagination",
-   "summary": "A compact pager: a range label (\"11–20 of 25\"), a page label (\"Page 2 of 3\") and previous/next icon buttons.",
+   "summary": "A pager in two variants: `simple` (default), a range label (\"11–20 of 25\"), a page label (\"Page 2 of 3\") and previous/next icon buttons; and, since 1.11.0, `pages`, the page numbers between the…",
    "category": "navigation",
    "entry": "@m3ui-vue/m3ui-vue",
    "keywords": [
@@ -3003,9 +3035,12 @@
     "previous next",
     "range label",
     "paging",
-    "table footer"
+    "table footer",
+    "page numbers",
+    "first last page",
+    "go to page"
    ],
-   "text": "m pagination Simple previous/next page navigation with an automatically computed page range label. Its texts (“1–10 of 25”, “Page 1 of 3” and the buttons’ labels) come from the app’s locale. A compact pager: a range label (\"11–20 of 25\"), a page label (\"Page 2 of 3\") and previous/next icon buttons. Navigation page perPage total update:page"
+   "text": "m pagination Page navigation. By default previous/next buttons with an automatically computed range label; `variant=\"pages\"` shows the page numbers instead (1 … 4 5 6 … 20), the current one highlighted. Its texts (“1–10 of 25”, “Page 1 of 3” and the buttons’ labels) come from the app’s locale. A pager in two variants: `simple` (default), a range label (\"11–20 of 25\"), a page label (\"Page 2 of 3\") and previous/next icon buttons; and, since 1.11.0, `pages`, the page numbers between the arrows (1 … 4 5 6 … 20) with the current one highlighted. Navigation page perPage total variant siblings showFirstLast showRange update:page"
   },
   {
    "id": "component:MPasswordMeter",
@@ -3091,7 +3126,7 @@
     "international",
     "sms"
    ],
-   "text": "m phone input MPhoneInput — a phone number field with a country selector: flag, calling code and a searchable list of every country (names from `Intl` in the app's language). The number is formatted as it's typed with the country's mask (Argentina's mobiles with the 9 too) and bound as E.164 (`+541123456789`), ready for an API or an SMS provider. Pasting or typing a full international number (`+34...`, `0034...`) switches the country. Without a `country`, it starts on the region of the app's locale (es-AR → Argentina). Filled or outlined, like MTextField. A phone number field with a country selector (flag, calling code, searchable list of countries named by `Intl`). Inputs modelValue label country defaultCountry countries preferred variant error errorLabel rules validateOn validateDebounce name hint disabled required validate placeholder flags fieldBg locale blur update:modelValue update:country update:valid flag"
+   "text": "m phone input MPhoneInput — a phone number field with a country selector: flag, calling code and a searchable list of every country (names from `Intl` in the app's language). The number is formatted as it's typed with the country's mask (Argentina's mobiles with the 9 too) and bound as E.164 (`+541123456789`), ready for an API or an SMS provider. Pasting or typing a full international number (`+34...`, `0034...`) switches the country. Without a `country`, it starts on the region of the app's locale (es-AR → Argentina). Filled or outlined, like MTextField. Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `inputmode`, `enterkeyhint`, `maxlength`, `readonly`, `aria-*`, native listeners like `@keydown`) goes on the `<input>`. A phone number field with a country selector (flag, calling code, searchable list of countries named by `Intl`). Inputs modelValue label country defaultCountry countries preferred variant error errorLabel rules validateOn validateDebounce name hint disabled required validate placeholder flags fieldBg locale blur update:modelValue update:country update:valid flag"
   },
   {
    "id": "component:MPinInput",
@@ -3272,7 +3307,7 @@
     "one of many",
     "custom layout"
    ],
-   "text": "m radio A single radio button, for when you lay out the options yourself. It's selected when `modelValue` equals its `value`; for a plain list of options, MRadioGroup is simpler. A single radio button for when you lay out the options yourself: it is selected when `modelValue` equals its `value`, and selecting it sets the shared v-model to that `value`. Inputs Radio button modelValue value label disabled color update:modelValue"
+   "text": "m radio A single radio button, for when you lay out the options yourself. It's selected when `modelValue` equals its `value`; for a plain list of options, MRadioGroup is simpler. Your `class`, `style` and `data-*` go on the root `<label>`; every other attribute (`id`, `name`, `aria-*`, native listeners) goes on the native `<input>`. A single radio button for when you lay out the options yourself: it is selected when `modelValue` equals its `value`, and selecting it sets the shared v-model to that `value`. Inputs Radio button modelValue value label description disabled color update:modelValue"
   },
   {
    "id": "component:MRadioGroup",
@@ -3717,7 +3752,7 @@
     "modal select",
     "status"
    ],
-   "text": "m select A single-value dropdown select, docked or as a modal dialog on smaller screens. A single-value dropdown in the M3 text-field style: a 56px field that opens a listbox of options below it (\"docked\") or a centered dialog (\"modal\"). Inputs Menus modelValue options label placeholder variant mode disabled error errorLabel rules validateOn validateDebounce name hint required leadingIcon clearable fieldBg noResultsText blur update:modelValue"
+   "text": "m select A single-value dropdown select, docked or as a modal dialog on smaller screens. Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `aria-*`, native listeners like `@keydown`) goes on the `role=\"combobox\"` trigger. A single-value dropdown in the M3 text-field style: a 56px field that opens a listbox of options below it (\"docked\") or a centered dialog (\"modal\"). Inputs Menus modelValue options label placeholder variant mode disabled error errorLabel rules validateOn validateDebounce name hint required leadingIcon clearable fieldBg noResultsText blur update:modelValue"
   },
   {
    "id": "component:MShader",
@@ -4188,7 +4223,7 @@
     "enable",
     "disable"
    ],
-   "text": "m switch A toggle switch with an optional label, 4 semantic colors, and both M3 icon variants. Click it, or drag the thumb across: on release it settles to the side it's closer to (or the side it was flung toward). An on/off toggle with a 52x32 track and a thumb that grows when pressed, with an optional label, four color roles and an optional check icon in the thumb. Inputs Switch modelValue disabled label color icon error errorLabel required rules validateOn validateDebounce name blur update:modelValue"
+   "text": "m switch A toggle switch with an optional label, 4 semantic colors, and both M3 icon variants. Click it, or drag the thumb across: on release it settles to the side it's closer to (or the side it was flung toward). Your `class`, `style` and `data-*` go on the root `<label>`; every other attribute (`id`, `name`, `aria-*`, native listeners) goes on the native `<input>`. An on/off toggle with a 52x32 track and a thumb that grows when pressed, with an optional label, four color roles and an optional check icon in the thumb. Inputs Switch modelValue disabled label description color icon error errorLabel required rules validateOn validateDebounce name blur update:modelValue"
   },
   {
    "id": "component:MTable",
@@ -4250,7 +4285,7 @@
     "multi value",
     "enter"
    ],
-   "text": "m tag input Type and press Enter or comma to add a free-form tag. Backspace on an empty input removes the last tag. A field in which the user types free-form tags and adds each with Enter or a comma; the tags show as removable chips inside the field and the bound value is a `string[]`. Inputs modelValue label placeholder variant disabled error errorLabel rules validateOn validateDebounce name hint required leadingIcon fieldBg maxTags duplicates clearable debounce blur update:modelValue debounced"
+   "text": "m tag input Type and press Enter or comma to add a free-form tag. Backspace on an empty input removes the last tag. Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `inputmode`, `enterkeyhint`, `maxlength`, `readonly`, `aria-*`, native listeners like `@keydown`) goes on the `<input>`. A field in which the user types free-form tags and adds each with Enter or a comma; the tags show as removable chips inside the field and the bound value is a `string[]`. Inputs modelValue label placeholder variant disabled error errorLabel rules validateOn validateDebounce name hint required leadingIcon fieldBg maxTags duplicates clearable debounce blur update:modelValue debounced"
   },
   {
    "id": "component:MTerminal",
@@ -4293,7 +4328,7 @@
     "line clamp",
     "semantic tag"
    ],
-   "text": "m text Renders any of the 15 Material 3 typography variants, with an auto-selected semantic HTML tag. `MText` renders any of the 15 Material 3 typography scale variants (`display-`, `headline-`, `title-`, `body-`, `label-*`) with an automatically selected semantic HTML tag (`h1`–`h3`, `p`, or `span`), optional `tag` override, M3 color role, `align`, `weight`, single-line `truncate` and multi-line clamping (`lines`) . Layout variant tag color align truncate lines weight default"
+   "text": "m text Renders any of the 15 Material 3 typography variants (or their 15 M3 Expressive `-emphasized` twins), with an auto-selected semantic HTML tag. `MText` renders any of the 15 Material 3 typography scale variants (`display-`, `headline-`, `title-`, `body-`, `label-*`) with an automatically selected semantic HTML tag (`h1`–`h3`, `p`, or `span`), optional `tag` override, M3 color role, `align`, `weight`, single-line `truncate` and multi-line clamping (`lines`) . Layout variant tag color align truncate lines weight default"
   },
   {
    "id": "component:MTextField",
@@ -4317,7 +4352,7 @@
     "email",
     "debounce"
    ],
-   "text": "m text field The standard single- or multi-line text input, filled or outlined, with floating label. The standard single- or multi-line text input in the filled or outlined M3 style, with a floating label, hint or error text below, an optional leading icon, a clear button and a debounced change event. Inputs Text fields modelValue label type variant error errorLabel rules validateOn validateDebounce name hint disabled required multiline rows autoGrow maxRows autocomplete leadingIcon clearable fieldBg debounce blur update:modelValue focus debounced trailing"
+   "text": "m text field The standard single- or multi-line text input, filled or outlined, with floating label. Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `inputmode`, `enterkeyhint`, `maxlength`, `pattern`, `readonly`, `aria-*`, native listeners like `@keydown`) goes on the `<input>` (or `<textarea>`). The standard single- or multi-line text input in the filled or outlined M3 style, with a floating label, hint or error text below, an optional leading icon, a clear button and a debounced change event. Inputs Text fields modelValue label placeholder type variant error errorLabel rules validateOn validateDebounce name hint disabled required multiline rows autoGrow maxRows autocomplete leadingIcon clearable fieldBg debounce blur update:modelValue focus debounced trailing"
   },
   {
    "id": "component:MTicket",
@@ -5150,7 +5185,7 @@
     "cookies",
     "locale"
    ],
-   "text": "create m3 ui The Vue plugin factory of M3UI: `app.use(createM3UI(options))` registers the 11 global directives and applies the app-wide defaults (palette or seed colour, contrast, locale, `theme-color` meta, cookies, storage prefix, SSR initial state, reading direction, press ripple) ."
+   "text": "create m3 ui The Vue plugin factory of M3UI: `app.use(createM3UI(options))` registers the 11 global directives and applies the app-wide defaults (palette or seed colour, contrast, locale, `theme-color` meta, cookies, storage prefix, SSR initial state, reading direction, press ripple, motion scheme and reduced motion) ."
   },
   {
    "id": "composable:createRule",
@@ -5250,7 +5285,8 @@
     "base locale",
     "locale template",
     "translation base",
-    "missing keys"
+    "missing keys",
+    "locale presets"
    ],
    "text": "default locale The complete English `M3Locale` object the library falls back to: every built-in string with `lang: 'en'`."
   },
@@ -5693,6 +5729,33 @@
    "text": "format field value A property's value as text: numbers through `mask` (in the page's language, `<html lang>`), then `prefix` and `suffix`. Empty values give ''. Turns a feature property into display text: a number is formatted through a mask in the page's language, then `prefix` and `suffix` are added; empty values give `''` ."
   },
   {
+   "id": "composable:formatMessage",
+   "kind": "composable",
+   "name": "formatMessage",
+   "title": "formatMessage",
+   "summary": "Returns the library's built-in strings (`cancel`, `confirm`, `noResults`, ...) in the app's language as a reactive `M3Locale` object: the English `defaultLocale` with the locale given to…",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "locale",
+    "i18n",
+    "translation",
+    "internationalization",
+    "strings",
+    "labels",
+    "language",
+    "polish",
+    "pllocale",
+    "built-in text",
+    "ui text",
+    "plural",
+    "pluralization",
+    "formatmessage",
+    "icu message"
+   ],
+   "text": "format message Fills a locale string's placeholders: `{name}` takes `vars.name`, and a plural block `{count, plural, one {# file} few {# files} other {# files}}` picks the form `Intl.PluralRules` gives for `lang` (`zero`, `one`, `two`, `few`, `many`, `other`, or an exact `=0`), with `#` standing for the number. Strings without a plural block work as before, so a locale only needs them where its grammar does (Polish, Arabic…). Returns the library's built-in strings (`cancel`, `confirm`, `noResults`, ...) in the app's language as a reactive `M3Locale` object: the English `defaultLocale` with the locale given to `createM3UI({ locale })` merged over it ."
+  },
+  {
    "id": "composable:formatNumber",
    "kind": "composable",
    "name": "formatNumber",
@@ -5795,6 +5858,27 @@
     "curvature"
    ],
    "text": "get bezier path A cubic curve that leaves and arrives square to the nodes' sides. `curvature` (default 0.25) bends it more when the target is behind the source `getBezierPath(params)` returns an SVG cubic-curve path between two points that leaves the source and arrives at the target square to the sides of their nodes, together with the label position and the end angles."
+  },
+  {
+   "id": "composable:getMotionScheme",
+   "kind": "composable",
+   "name": "getMotionScheme",
+   "title": "getMotionScheme",
+   "summary": "Two functions that read the app's motion settings when an animation starts: `getMotionScheme()` returns `'standard'` or `'expressive'` (set once with `createM3UI({ motionScheme })`), and…",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "motion scheme",
+    "expressive motion",
+    "standard motion",
+    "app motion setting",
+    "reduced motion",
+    "prefers-reduced-motion",
+    "reduce motion setting",
+    "data-m3-motion",
+    "animation preference"
+   ],
+   "text": "get motion scheme The app's motion scheme, from `createM3UI({ motionScheme })` (or `data-m3-motion-scheme` on `<html>`, which a server-rendered page can set itself). Components that follow the scheme read it when an animation starts. Two functions that read the app's motion settings when an animation starts: `getMotionScheme()` returns `'standard'` or `'expressive'` (set once with `createM3UI({ motionScheme })`), and `shouldReduceMotion()` returns `true` when the device asks for reduced motion or the app set `createM3UI({ reducedMotion: 'always' })`."
   },
   {
    "id": "composable:getRoutedPath",
@@ -6985,7 +7069,7 @@
     "fixed roles",
     "role list"
    ],
-   "text": "scheme roles The `--color-*` roles a generated scheme sets. `success*` is a library extension and stays as themed. The readonly list of the 48 colour roles a generated scheme sets, as `--color-<role>` variables: primary/secondary/tertiary/error each with `on-`, `-container`, `on-…-container`; `background`; the `surface` family; `outline`, `outline-variant`; the inverse roles; `scrim`, `shadow`; and the `-fixed` roles of primary, secondary and tertiary ."
+   "text": "scheme roles The `--color-*` roles a generated scheme sets from M3's dynamic colors. The library's status extensions (`success*`, `warning*`) are added on top, harmonized with the seed (see `statusColors`). The readonly list of the 48 colour roles a generated scheme sets, as `--color-<role>` variables: primary/secondary/tertiary/error each with `on-`, `-container`, `on-…-container`; `background`; the `surface` family; `outline`, `outline-variant`; the inverse roles; `scrim`, `shadow`; and the `-fixed` roles of primary, secondary and tertiary ."
   },
   {
    "id": "composable:schemeToCss",
@@ -7154,6 +7238,27 @@
     "formulaerror"
    ],
    "text": "shift formula The formula moved by some rows and columns, as when it's copied or filled into another cell: relative references move, `$`-locked parts stay. A reference pushed off the sheet becomes `#REF!`. Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component."
+  },
+  {
+   "id": "composable:shouldReduceMotion",
+   "kind": "composable",
+   "name": "shouldReduceMotion",
+   "title": "shouldReduceMotion",
+   "summary": "Two functions that read the app's motion settings when an animation starts: `getMotionScheme()` returns `'standard'` or `'expressive'` (set once with `createM3UI({ motionScheme })`), and…",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "motion scheme",
+    "expressive motion",
+    "standard motion",
+    "app motion setting",
+    "reduced motion",
+    "prefers-reduced-motion",
+    "reduce motion setting",
+    "data-m3-motion",
+    "animation preference"
+   ],
+   "text": "should reduce motion Whether to cut animations down: the user's \"reduce motion\" setting, or `createM3UI({ reducedMotion: 'always' })` (`data-m3-motion=\"reduce\"` on `<html>`). Ask it when an animation starts, as the library's own components do. Two functions that read the app's motion settings when an animation starts: `getMotionScheme()` returns `'standard'` or `'expressive'` (set once with `createM3UI({ motionScheme })`), and `shouldReduceMotion()` returns `true` when the device asks for reduced motion or the app set `createM3UI({ reducedMotion: 'always' })`."
   },
   {
    "id": "composable:shownToUser",
@@ -7699,6 +7804,28 @@
    "text": "use confetti useM3Confetti Confetti for a component: `fire(event)` from the pointer, `fire(el)` from an element, `fire({ from: 'top' })`, `fire({ from: 'top', duration: 5000 })` for a rain that lasts. Returns a function that stops it early. A burst, rain or fountain of confetti pieces in Material 3's expressive shapes and the theme's colours, drawn on one canvas over the page, for the end of a flow (an order placed, a task done)."
   },
   {
+   "id": "composable:useConfirm",
+   "kind": "composable",
+   "name": "useConfirm",
+   "title": "useConfirm",
+   "summary": "\"Are you sure?\" from code: `const { confirm } = useConfirm()`, then `await confirm({ title, message, … })` opens an `MConfirmDialog` and resolves `true` (confirmed) or `false` (Cancel, Escape, the…",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "confirm",
+    "confirmation",
+    "are you sure",
+    "promise dialog",
+    "programmatic dialog",
+    "await confirm",
+    "delete confirmation",
+    "destructive action",
+    "confirm helper",
+    "usem3confirm"
+   ],
+   "text": "use confirm useM3Confirm Promise-based confirmation dialogs, without placing a dialog or wiring a v-model: `if (await confirm({…})) …` \"Are you sure?\" from code: `const { confirm } = useConfirm()`, then `await confirm({ title, message, … })` opens an `MConfirmDialog` and resolves `true` (confirmed) or `false` (Cancel, Escape, the close button or the scrim)."
+  },
+  {
    "id": "composable:useContainerTransform",
    "kind": "composable",
    "name": "useContainerTransform",
@@ -7745,7 +7872,7 @@
    "kind": "composable",
    "name": "useDevice",
    "title": "useDevice",
-   "summary": "Returns `{ isMobile }`, a shared ref that is true while `window.innerWidth` is below 768 px, backed by a single `resize` listener however many components call it .",
+   "summary": "Returns `{ isMobile }`, a shared ref that is true while `window.innerWidth` is below 768 px, backed by a single `resize` listener however many components call it.",
    "category": null,
    "entry": "@m3ui-vue/m3ui-vue",
    "keywords": [
@@ -7759,7 +7886,7 @@
     "responsive flag",
     "tablet"
    ],
-   "text": "use device useM3Device Returns `{ isMobile }`, a shared ref that is true while `window.innerWidth` is below 768 px, backed by a single `resize` listener however many components call it ."
+   "text": "use device useM3Device `isMobile`: whether the window is narrower than 768px, kept up to date on resize. In the browser it's right from the first render. Server-side rendering with `createM3UI({ initialState: { viewport } })` (the viewport cookie the Nuxt module keeps) renders and hydrates with the size the server was given, then follows the window; without a viewport the server renders the desktop markup (`false`). Returns `{ isMobile }`, a shared ref that is true while `window.innerWidth` is below 768 px, backed by a single `resize` listener however many components call it."
   },
   {
    "id": "composable:useDrawing",
@@ -7933,8 +8060,13 @@
     "labels",
     "language",
     "polish",
+    "pllocale",
     "built-in text",
-    "ui text"
+    "ui text",
+    "plural",
+    "pluralization",
+    "formatmessage",
+    "icu message"
    ],
    "text": "use locale useM3Locale Returns the library's built-in strings (`cancel`, `confirm`, `noResults`, ...) in the app's language as a reactive `M3Locale` object: the English `defaultLocale` with the locale given to `createM3UI({ locale })` merged over it ."
   },
@@ -8188,7 +8320,7 @@
    "kind": "composable",
    "name": "useTheme",
    "title": "useTheme",
-   "summary": "Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'dark' | 'system'`, and the library applies it as the `dark` class on `<html>`; `cycle()` steps through the three values .",
+   "summary": "Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'dark' | 'system'`, and the library applies it as the `dark` class on `<html>`; `isDark` (since 1.11.0) says which scheme…",
    "category": null,
    "entry": "@m3ui-vue/m3ui-vue",
    "keywords": [
@@ -8199,9 +8331,12 @@
     "color scheme",
     "toggle",
     "cycle",
-    "prefers-color-scheme"
+    "prefers-color-scheme",
+    "isdark",
+    "is dark mode",
+    "effective theme"
    ],
-   "text": "use theme useM3Theme Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'dark' | 'system'`, and the library applies it as the `dark` class on `<html>`; `cycle()` steps through the three values ."
+   "text": "use theme useM3Theme Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'dark' | 'system'`, and the library applies it as the `dark` class on `<html>`; `isDark` (since 1.11.0) says which scheme is actually showing, and `cycle()` steps through the three values ."
   },
   {
    "id": "composable:useThemeTokens",
@@ -8229,7 +8364,7 @@
    "kind": "composable",
    "name": "useToast",
    "title": "useToast",
-   "summary": "Transient messages (\"snackbars\") from code, with no component to place: `useToast()` returns a shared list and helpers (`success`, `error`, `warning`, `info`, `loading`, `update`, `dismiss`), and…",
+   "summary": "Transient messages (\"snackbars\") from code, with no component to place: `useToast()` returns a shared list, a `position` and a `max` limit, and helpers (`success`, `error`, `warning`, `info`,…",
    "category": null,
    "entry": "@m3ui-vue/m3ui-vue",
    "keywords": [
@@ -8244,7 +8379,7 @@
     "success message",
     "error message"
    ],
-   "text": "use toast useM3Toast Transient messages (\"snackbars\") from code, with no component to place: `useToast()` returns a shared list and helpers (`success`, `error`, `warning`, `info`, `loading`, `update`, `dismiss`), and the library draws them as `MSnackbar` in a host it mounts itself ."
+   "text": "use toast useM3Toast Transient messages (\"snackbars\") from code, with no component to place: `useToast()` returns a shared list, a `position` and a `max` limit, and helpers (`success`, `error`, `warning`, `info`, `loading`, `update`, `dismiss`); the library draws the toasts as `MSnackbar` in a host it mounts itself ."
   },
   {
    "id": "composable:useUndo",
@@ -9051,7 +9186,7 @@
    "kind": "guideline",
    "name": "accessibility",
    "title": "Accessibility: targets, contrast, focus, names, reduced motion",
-   "summary": "M3 asks for 48dp touch targets, 4.5:1 text contrast, visible focus, labelled icons and calm motion; M3UI covers contrast through roles and levels, focus and labels in components, but not 48dp expansion or dialog focus management, which you must add.",
+   "summary": "M3 asks for 48dp touch targets, 4.5:1 text contrast, visible focus, labelled icons and calm motion; M3UI covers contrast through roles and levels, focus, modal focus traps and labels in components, and gives MButton and MIconButton a 48px tap target on touch screens; button groups, checkboxes and custom controls still need your own hit area.",
    "category": "foundations",
    "entry": null,
    "keywords": [
@@ -9066,7 +9201,7 @@
     "keyboard",
     "reduced motion"
    ],
-   "text": "Make every touch target at least 48x48dp, even when the visible control is smaller; larger when users are in a hurry or wear gloves. MButton.size MIconButton.size MButtonGroup.size Text needs 4.5:1 against its background (3:1 for large text and graphics); disabled states are exempt. text-on-surface-variant createM3UI.contrast Keyboard users see where focus is and move through controls in a logical order; every action is reachable without a pointer. vFocusRing MMenu Every control has an accessible name: visible text, an aria-label, or a content description for icons; announce changes politely. MIconButton.label MIcon.label useLocale A modal moves focus into itself, keeps it there, closes on Escape and returns focus to the trigger. MDialog MContainerTransform When the user asks for reduced motion, replace movement with simple fades or no animation and stop decorative effects. useScrollReveal useConfetti MAnimatedNumber Never convey state by color alone; add an icon, text or shape change. MChip MAlert"
+   "text": "Make every touch target at least 48x48dp, even when the visible control is smaller; larger when users are in a hurry or wear gloves. MButton.size MIconButton.size MButtonGroup.size Text needs 4.5:1 against its background (3:1 for large text and graphics); disabled states are exempt. text-on-surface-variant createM3UI.contrast Keyboard users see where focus is and move through controls in a logical order; every action is reachable without a pointer. vFocusRing MMenu Every control has an accessible name: visible text, an aria-label, or a content description for icons; announce changes politely. MIconButton.label MIcon.label useLocale A modal moves focus into itself, keeps it there, closes on Escape and returns focus to the trigger. MDialog MContainerTransform When the user asks for reduced motion, replace movement with simple fades or no animation and stop decorative effects. useScrollReveal useConfetti MAnimatedNumber createM3UI.reducedMotion Never convey state by color alone; add an icon, text or shape change. MChip MAlert"
   },
   {
    "id": "guideline:color",
@@ -9090,7 +9225,7 @@
     "error",
     "success"
    ],
-   "text": "Assign colors by role, never by raw hue: accents (primary, secondary, tertiary) for emphasis, surfaces for large low-emphasis areas, outline for boundaries, error for problems. --color-primary bg-primary Text and icons on a filled role use its matching on-role (primary with on-primary, secondary-container with on-secondary-container); other pairings may lose contrast when the scheme or contrast level changes. text-on-primary-container MButton.color Container roles fill foreground elements such as buttons, chips and cards; they are not text colors. bg-secondary-container Express nesting and depth with the five surface-container tones (lowest, low, default, high, highest) instead of shadows; brighter or dimmer surfaces separate regions. bg-surface-container-low bg-surface-dim Roles ending in variant (on-surface-variant, outline-variant) are the lower-emphasis twin: secondary text, decorative dividers. text-on-surface-variant border-outline-variant Fixed accent roles keep the same tone in light and dark; use them only when an element must look identical in both themes. bg-primary-fixed Inverse roles (inverse-surface, inverse-on-surface, inverse-primary) create a reversed surface for elements that must stand out from the page, such as snackbars. bg-inverse-surface M3 defines only error as a status role; success and warning are app-level custom colors that should be generated with the same tonal logic. bg-success-container MAlert.type"
+   "text": "Assign colors by role, never by raw hue: accents (primary, secondary, tertiary) for emphasis, surfaces for large low-emphasis areas, outline for boundaries, error for problems. --color-primary bg-primary Text and icons on a filled role use its matching on-role (primary with on-primary, secondary-container with on-secondary-container); other pairings may lose contrast when the scheme or contrast level changes. text-on-primary-container MButton.color Container roles fill foreground elements such as buttons, chips and cards; they are not text colors. bg-secondary-container Express nesting and depth with the five surface-container tones (lowest, low, default, high, highest) instead of shadows; brighter or dimmer surfaces separate regions. bg-surface-container-low bg-surface-dim Roles ending in variant (on-surface-variant, outline-variant) are the lower-emphasis twin: secondary text, decorative dividers. text-on-surface-variant border-outline-variant Fixed accent roles keep the same tone in light and dark; use them only when an element must look identical in both themes. bg-primary-fixed Inverse roles (inverse-surface, inverse-on-surface, inverse-primary) create a reversed surface for elements that must stand out from the page, such as snackbars. bg-inverse-surface M3 defines only error as a status role; success and warning are app-level custom colors that should be generated with the same tonal logic. bg-success-container bg-warning-container"
   },
   {
    "id": "guideline:dark-mode-and-contrast",
@@ -9199,14 +9334,14 @@
     "button size",
     "slider"
    ],
-   "text": "Common buttons and icon buttons come in five sizes (XS to XL) and two shapes (round, square); larger sizes are for prominent actions. MButton.size MIconButton.size A standalone toggle button selects or deselects one state and changes shape when selected. MToggleButton Button groups present related actions or options as a set; standard (separated) or connected (joined), single or multi select. MButtonGroup MSegmentedButton A split button pairs a main action with a menu of alternatives. MSplitButton The FAB is the most prominent button; extended FABs carry a label; a FAB menu opens a short list of labelled actions. MFab MFabMenu Toolbars group frequent actions, docked to an edge or floating, optionally with a paired FAB, and collapse on scroll. MToolbar The loading indicator is a morphing shape for short waits; use progress indicators when progress is known. MLoadingIndicator MSpinner Progress indicators can use a wavy active track for emphasis; linear and circular forms. MProgressBar.variant MCircleProgressBar.variant Sliders come in several sizes with a vertical bar thumb and a track with a gap. MSlider App bars gain flexible medium and large layouts with a subtitle; the bottom app bar has a shorter flexible form. MTopAppBar.flexible MBottomAppBar.flexible MSearchBar Navigation gets a shorter bar (64dp) and a rail that can expand with labels. MShortNavigationBar MNavigationRail"
+   "text": "Common buttons and icon buttons come in five sizes (XS to XL) and two shapes (round, square); larger sizes are for prominent actions. MButton.size MIconButton.size MIconButton.width A standalone toggle button selects or deselects one state and changes shape when selected. MToggleButton Button groups present related actions or options as a set; standard (separated) or connected (joined), single or multi select. MButtonGroup MSegmentedButton A split button pairs a main action with a menu of alternatives. MSplitButton The FAB is the most prominent button; extended FABs carry a label; a FAB menu opens a short list of labelled actions. MFab MFabMenu Toolbars group frequent actions, docked to an edge or floating, optionally with a paired FAB, and collapse on scroll. MToolbar The loading indicator is a morphing shape for short waits; use progress indicators when progress is known. MLoadingIndicator MSpinner Progress indicators can use a wavy active track for emphasis; linear and circular forms. MProgressBar.variant MCircleProgressBar.variant Sliders come in several sizes with a vertical bar thumb and a track with a gap. MSlider App bars gain flexible medium and large layouts with a subtitle; the bottom app bar has a shorter flexible form. MTopAppBar.flexible MBottomAppBar.flexible MSearchBar Navigation gets a shorter bar (64dp) and a rail that can expand with labels. MShortNavigationBar MNavigationRail"
   },
   {
    "id": "guideline:i18n",
    "kind": "guideline",
    "name": "i18n",
    "title": "Internationalization: locale strings, dates, right-to-left",
-   "summary": "Material expects layouts to mirror for right-to-left languages and text to be translatable; M3UI keeps every built-in label in an M3Locale object (768 keys, English default, presets for es fr pt de ja zh ko ar, no Polish preset), takes dates and numbers from Intl with locale.lang, and mirrors its components when the page has dir=rtl (since 1.9.0).",
+   "summary": "Material expects layouts to mirror for right-to-left languages and text to be translatable; M3UI keeps every built-in label in an M3Locale object (775 keys, English default, presets for es fr pt de ja zh ko ar and, since 1.11.0, pl with plural forms), takes dates and numbers from Intl with locale.lang, and mirrors its components when the page has dir=rtl (since 1.9.0).",
    "category": "foundations",
    "entry": null,
    "keywords": [
@@ -9223,7 +9358,7 @@
     "m3locale",
     "uselocale"
    ],
-   "text": "Every string a component shows or announces (labels, empty states, aria text) must be in the user's language, not only your own copy. createM3UI.locale useLocale m3ui.locale Dates, numbers, currencies and week starts follow the language and region, not a fixed format. useLocale MRelativeTime.locale Messages with counts need language-aware plural forms; a single template string cannot express them. defaultLocale In right-to-left languages mirror layout, navigation direction and directional icons; panes, carousels and progress move to the right. createM3UI.dir MIcon.mirror MNavigationDrawer.side=start --m3-dir MListDetail Translated text grows or shrinks; layouts must tolerate longer labels without clipping. MText.truncate"
+   "text": "Every string a component shows or announces (labels, empty states, aria text) must be in the user's language, not only your own copy. createM3UI.locale useLocale m3ui.locale Dates, numbers, currencies and week starts follow the language and region, not a fixed format. useLocale MRelativeTime.locale Messages with counts need language-aware plural forms; a single template string cannot express them. formatMessage In right-to-left languages mirror layout, navigation direction and directional icons; panes, carousels and progress move to the right. createM3UI.dir MIcon.mirror MNavigationDrawer.side=start --m3-dir MListDetail Translated text grows or shrinks; layouts must tolerate longer labels without clipping. MText.truncate"
   },
   {
    "id": "guideline:icons",
@@ -9315,7 +9450,7 @@
     "container transform",
     "reduced motion"
    ],
-   "text": "Pick one motion scheme for the product (expressive with bounce, or standard and calmer) and apply it through tokens, so the whole app can switch schemes without retuning each animation. motionSprings When a curve is needed instead of a spring, pair easing and duration by what the element does: emphasized 500ms on screen, emphasized-decelerate 400ms entering, emphasized-accelerate 200ms leaving; standard 300/250/200ms for small utility motion. ease-emphasized-decelerate --duration-medium-4 motionEasings motionDurations Elements entering decelerate to rest; elements leaving for good accelerate out and take less time than entering. ease-emphasized-accelerate Choose the transition by the relationship between views: container transform when an element expands into its detail, shared axis for forward/back or sibling steps, fade through for unrelated destinations, fade for elements entering or leaving within the screen. MTransition MContainerTransform useContainerTransform Container transform is the most dramatic pattern: reserve it for hero moments and shallow hierarchies, not deep utility navigation. MContainerTransform.mode Motion should guide attention and explain change; use it sparingly because it can distract. vReveal Honor the user's reduced-motion setting: use subtle fades instead of sliding or scaling, and turn off decorative effects such as parallax and shape morphing. useScrollReveal MLoadingIndicator"
+   "text": "Pick one motion scheme for the product (expressive with bounce, or standard and calmer) and apply it through tokens, so the whole app can switch schemes without retuning each animation. motionSprings createM3UI.motionScheme When a curve is needed instead of a spring, pair easing and duration by what the element does: emphasized 500ms on screen, emphasized-decelerate 400ms entering, emphasized-accelerate 200ms leaving; standard 300/250/200ms for small utility motion. ease-emphasized-decelerate --duration-medium-4 motionEasings motionDurations Elements entering decelerate to rest; elements leaving for good accelerate out and take less time than entering. ease-emphasized-accelerate Choose the transition by the relationship between views: container transform when an element expands into its detail, shared axis for forward/back or sibling steps, fade through for unrelated destinations, fade for elements entering or leaving within the screen. MTransition MContainerTransform useContainerTransform Container transform is the most dramatic pattern: reserve it for hero moments and shallow hierarchies, not deep utility navigation. MContainerTransform.mode Motion should guide attention and explain change; use it sparingly because it can distract. vReveal Honor the user's reduced-motion setting: use subtle fades instead of sliding or scaling, and turn off decorative effects such as parallax and shape morphing. useScrollReveal MLoadingIndicator createM3UI.reducedMotion shouldReduceMotion"
   },
   {
    "id": "guideline:principles",
@@ -9335,7 +9470,7 @@
     "attention",
     "usability"
    ],
-   "text": "Expression exists to help people find and understand what matters; judge every expressive choice by whether the key action is found faster and the task stays clear. MButton.size MFab Google's research (46 studies, 18,000+ participants) found people spot key UI up to four times faster with expressive designs and older adults keep up with younger ones; but changes that broke familiar patterns hurt usability. MButton Keep established patterns (vertical lists, labelled actions, standard navigation) and layer expression on top, especially in sensitive or high-stakes flows. MList MNavigationSuite Use a small toolbox: a variety of shapes, color for hierarchy, size, containment, emphasized typography and spring motion; combine only a few at a time. text-headline-small-emphasized MButton.shape MShape motionSprings Reserve full expression for one or two hero moments, tied to key or emotional interactions; too many make the product overwhelming. useConfetti MLoadingIndicator vSparkle Pick the Expressive or the Standard motion scheme once for the product at theme level. motionSprings Shape morph and the shape library are platform APIs; M3 itself says there is no official web implementation. MShape"
+   "text": "Expression exists to help people find and understand what matters; judge every expressive choice by whether the key action is found faster and the task stays clear. MButton.size MFab Google's research (46 studies, 18,000+ participants) found people spot key UI up to four times faster with expressive designs and older adults keep up with younger ones; but changes that broke familiar patterns hurt usability. MButton Keep established patterns (vertical lists, labelled actions, standard navigation) and layer expression on top, especially in sensitive or high-stakes flows. MList MNavigationSuite Use a small toolbox: a variety of shapes, color for hierarchy, size, containment, emphasized typography and spring motion; combine only a few at a time. text-headline-small-emphasized MButton.shape MShape motionSprings Reserve full expression for one or two hero moments, tied to key or emotional interactions; too many make the product overwhelming. useConfetti MLoadingIndicator vSparkle Pick the Expressive or the Standard motion scheme once for the product at theme level. createM3UI.motionScheme getMotionScheme Shape morph and the shape library are platform APIs; M3 itself says there is no official web implementation. MShape"
   },
   {
    "id": "guideline:shape",
@@ -9399,7 +9534,7 @@
     "fast",
     "slow"
    ],
-   "text": "Animate position, size and shape with spatial springs (they may overshoot and settle); animate color and opacity with effects springs (no overshoot). motionSprings Use the default speed for most motion, fast for small elements, slow for large ones. motionSprings Choose Standard (utilitarian, minimal bounce) or Expressive (bouncier) once at theme level; tokens do not name the scheme. motionSprings Drive your own animations from spring tokens instead of fixed tween durations, so they match the system. useSpring vReveal Where a spring is impractical (CSS only), use the easing and duration tokens as the fallback. --duration-medium-2 cubicBezier Prefer compositor-friendly properties (transform, opacity) for springs on lists. MTransition"
+   "text": "Animate position, size and shape with spatial springs (they may overshoot and settle); animate color and opacity with effects springs (no overshoot). motionSprings Use the default speed for most motion, fast for small elements, slow for large ones. motionSprings Choose Standard (utilitarian, minimal bounce) or Expressive (bouncier) once at theme level; tokens do not name the scheme. createM3UI.motionScheme getMotionScheme Drive your own animations from spring tokens instead of fixed tween durations, so they match the system. useSpring vReveal Where a spring is impractical (CSS only), use the easing and duration tokens as the fallback. --duration-medium-2 cubicBezier Prefer compositor-friendly properties (transform, opacity) for springs on lists. MTransition"
   },
   {
    "id": "guideline:typography",
@@ -9420,7 +9555,7 @@
     "label",
     "emphasized"
    ],
-   "text": "Map text to its role: display for short hero numbers or words, headline for screen and section titles, title for medium-emphasis headings in components, body for reading text, label for UI text in buttons, chips and tabs. text-headline-small MText MTitle Emphasized styles have the same size as their baseline twin but a heavier weight; use them for selected states, unread items, primary actions and headlines, alongside baseline styles, not instead of them. text-title-medium-emphasized Material components use baseline styles by default; switch a component's text to emphasized deliberately where it signals importance. text-label-large-emphasized Use few styles per screen and let size, weight and color build the hierarchy; too many sizes blur it. MText.weight MText.color Body and label text need at least 4.5:1 contrast with the background, large text at least 3:1. text-on-surface-variant A type scale can use a brand typeface for display and headline styles and a plain typeface for title, body and label. --font-sans Prefer wrapping to truncation for meaningful text; when space forces truncation, keep the full text reachable. MText.truncate MText.lines vTooltip"
+   "text": "Map text to its role: display for short hero numbers or words, headline for screen and section titles, title for medium-emphasis headings in components, body for reading text, label for UI text in buttons, chips and tabs. text-headline-small MText MTitle Emphasized styles have the same size as their baseline twin but a heavier weight; use them for selected states, unread items, primary actions and headlines, alongside baseline styles, not instead of them. text-title-medium-emphasized MText.variant Material components use baseline styles by default; switch a component's text to emphasized deliberately where it signals importance. text-label-large-emphasized Use few styles per screen and let size, weight and color build the hierarchy; too many sizes blur it. MText.weight MText.color Body and label text need at least 4.5:1 contrast with the background, large text at least 3:1. text-on-surface-variant A type scale can use a brand typeface for display and headline styles and a plain typeface for title, body and label. --font-sans --font-brand Prefer wrapping to truncation for meaningful text; when space forces truncation, keep the full text reachable. MText.truncate MText.lines vTooltip"
   },
   {
    "id": "guideline:when-not-to",
@@ -9441,7 +9576,7 @@
     "usability",
     "performance"
    ],
-   "text": "Do not replace familiar patterns (vertical lists, labelled actions, standard navigation) with novel ones for the sake of style. MList MDataTable MButton.variant In sensitive or high-stakes flows (money, destructive actions, legal text) keep the interface conventional and unambiguous. MConfirmDialog MButton.color If everything is emphasized nothing is; combine only a few tactics on a screen and keep most elements at baseline. text-body-medium MButton.size Use the Standard motion scheme (minimal bounce) for utility work; reserve bouncy Expressive motion for lively moments. motionSprings Some users prefer calmer designs or reduced motion; honour system settings and never make a task depend on an animation. useScrollReveal useColorPalette Decoration must not cost responsiveness; avoid many animated elements on weak hardware. MVirtualTable MShape.animate Do not make essential actions small or subtle to fit a decorative layout; small shapes make actions look less important. MButton.size"
+   "text": "Do not replace familiar patterns (vertical lists, labelled actions, standard navigation) with novel ones for the sake of style. MList MDataTable MButton.variant In sensitive or high-stakes flows (money, destructive actions, legal text) keep the interface conventional and unambiguous. MConfirmDialog MButton.color If everything is emphasized nothing is; combine only a few tactics on a screen and keep most elements at baseline. text-body-medium MButton.size Use the Standard motion scheme (minimal bounce) for utility work; reserve bouncy Expressive motion for lively moments. motionSprings createM3UI.motionScheme Some users prefer calmer designs or reduced motion; honour system settings and never make a task depend on an animation. useScrollReveal useColorPalette createM3UI.reducedMotion Decoration must not cost responsiveness; avoid many animated elements on weak hardware. MVirtualTable MShape.animate Do not make essential actions small or subtle to fit a decorative layout; small shapes make actions look less important. MButton.size"
   },
   {
    "id": "icon:10k",
@@ -52948,7 +53083,7 @@
    "kind": "nuxt",
    "name": "i18n-auto",
    "title": "Built-in text and locale: 'auto' with @nuxtjs/i18n",
-   "summary": "How the module chooses the text built into components (pagination, pickers, dialogs): English by default, a preset code, your own strings, or 'auto' to follow @nuxtjs/i18n; there is no Polish preset, so a Polish app passes its own strings.",
+   "summary": "How the module chooses the text built into components (pagination, pickers, dialogs): English by default, a preset code (Polish 'pl' since 0.8.0), your own strings, or 'auto' to follow @nuxtjs/i18n.",
    "category": null,
    "entry": null,
    "keywords": [
@@ -52959,6 +53094,8 @@
     "preset",
     "translation",
     "polish",
+    "pl",
+    "pllocale",
     "m3locale",
     "language"
    ],
@@ -52983,7 +53120,7 @@
     "themecolor",
     "defaults"
    ],
-   "text": "components composables css cookies viewportHints themeScript mapWorker locale storagePrefix dir ripple"
+   "text": "components composables css cookies viewportHints themeScript mapWorker locale storagePrefix dir ripple motionScheme reducedMotion"
   },
   {
    "id": "nuxt:option/components",
@@ -53089,11 +53226,11 @@
    "kind": "nuxt",
    "name": "option/locale",
    "title": "m3ui.locale",
-   "summary": "Built-in text: a preset's language code (`'es'`, `'fr'`, `'pt'`, `'de'`, `'ja'`, `'zh'`, `'ko'`, `'ar'`; `'en'` is the default), your own strings, which override English, or `'auto'` to follow…",
+   "summary": "Built-in text: a preset's language code (`'es'`, `'fr'`, `'pt'`, `'de'`, `'ja'`, `'zh'`, `'ko'`, `'ar'`, `'pl'` from lib 1.11.0; `'en'` is the default), your own strings, which override English, or…",
    "category": null,
    "entry": null,
    "keywords": [],
-   "text": "locale LocalePreset | 'auto' | Partial<M3Locale> Built-in text: a preset's language code (`'es'`, `'fr'`, `'pt'`, `'de'`, `'ja'`, `'zh'`, `'ko'`, `'ar'`; `'en'` is the default), your own strings, which override English, or `'auto'` to follow `@nuxtjs/i18n`'s current language (by its language tag, `es-AR` → `es`; English where there's no preset), switching with it."
+   "text": "locale LocalePreset | 'auto' | Partial<M3Locale> Built-in text: a preset's language code (`'es'`, `'fr'`, `'pt'`, `'de'`, `'ja'`, `'zh'`, `'ko'`, `'ar'`, `'pl'` from lib 1.11.0; `'en'` is the default), your own strings, which override English, or `'auto'` to follow `@nuxtjs/i18n`'s current language (by its language tag, `es-AR` → `es`; English where there's no preset), switching with it."
   },
   {
    "id": "nuxt:option/mapWorker",
@@ -53105,6 +53242,17 @@
    "entry": null,
    "keywords": [],
    "text": "map worker boolean With maplibre-gl 6 installed, hand its worker to `MMap` (`setMapWorker()`) in the browser: v6 runs its worker from a file of its own, which the bundler has to emit, or the maps stay blank. Set `false` to call `setMapWorker()` yourself. maplibre-gl 5 needs nothing. Needs `@m3ui-vue/m3ui-vue` 1.6.0. Default `true`."
+  },
+  {
+   "id": "nuxt:option/motionScheme",
+   "kind": "nuxt",
+   "name": "option/motionScheme",
+   "title": "m3ui.motionScheme",
+   "summary": "`'expressive'` gives the components that follow the app's motion scheme its bouncier springs: sets `data-m3-motion-scheme` on `<html>`.",
+   "category": null,
+   "entry": null,
+   "keywords": [],
+   "text": "motion scheme 'standard' | 'expressive' `'expressive'` gives the components that follow the app's motion scheme its bouncier springs: sets `data-m3-motion-scheme` on `<html>`. Needs `@m3ui-vue/m3ui-vue` 1.11.0."
   },
   {
    "id": "nuxt:option/palette",
@@ -53127,6 +53275,17 @@
    "entry": null,
    "keywords": [],
    "text": "persist palette boolean Set to `false` to make `palette` a hard default that always wins on boot, ignoring whatever is already stored in localStorage, and to stop future `useColorPalette().set()` calls from persisting either. Palette switching still works live within the session (`set()` still applies immediately) — only the \"remember it for next time\" part is disabled. Defaults to `true`, matching prior behavior (`palette` only seeds the very first visit, and any later choice persists and wins over it)."
+  },
+  {
+   "id": "nuxt:option/reducedMotion",
+   "kind": "nuxt",
+   "name": "option/reducedMotion",
+   "title": "m3ui.reducedMotion",
+   "summary": "`'always'` cuts animations down whatever the device's setting: sets `data-m3-motion=\"reduce\"` on `<html>`, so it applies from the server render on.",
+   "category": null,
+   "entry": null,
+   "keywords": [],
+   "text": "reduced motion 'system' | 'always' `'always'` cuts animations down whatever the device's setting: sets `data-m3-motion=\"reduce\"` on `<html>`, so it applies from the server render on. Needs `@m3ui-vue/m3ui-vue` 1.11.0."
   },
   {
    "id": "nuxt:option/ripple",
@@ -53432,9 +53591,12 @@
     "danger",
     "are you sure",
     "alert dialog",
-    "loading"
+    "loading",
+    "useconfirm",
+    "usem3confirm",
+    "promise confirm"
    ],
-   "text": "MConfirmDialog MDialog MButton MTextField useToast phone tablet desktop Use a confirmation dialog for an action the user cannot take back and may trigger by accident: deleting an order, emptying a basket, ending a shift with unsent scans, resetting a company."
+   "text": "MConfirmDialog MDialog MButton MTextField useConfirm useToast phone tablet desktop Use a confirmation dialog for an action the user cannot take back and may trigger by accident: deleting an order, emptying a basket, ending a shift with unsent scans, resetting a company."
   },
   {
    "id": "recipe:dashboard-stat-card",
@@ -53830,7 +53992,7 @@
    "id": "recipe:polish-locale",
    "kind": "recipe",
    "name": "polish-locale",
-   "title": "Polish locale for M3UI (M3Locale) with plural helpers",
+   "title": "Polish locale for M3UI (plLocale) and plural forms",
    "summary": "Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale.",
    "category": null,
    "entry": null,
@@ -53841,12 +54003,15 @@
     "translation",
     "m3locale",
     "pl",
+    "pllocale",
     "plural",
+    "plural forms",
+    "formatmessage",
     "language",
     "lang",
     "aria labels"
    ],
-   "text": "MDataTable MPagination MBottomSheet MDatePicker MSnackbar MConfirmDialog useLocale defaultLocale phone tablet desktop Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale."
+   "text": "MDataTable MPagination MBottomSheet MDatePicker MSnackbar MConfirmDialog useLocale defaultLocale formatMessage phone tablet desktop Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale."
   },
   {
    "id": "recipe:pos-checkout",
@@ -54258,7 +54423,7 @@
     "form method dialog",
     "confirm"
    ],
-   "text": "md-dialog MDialog MConfirmDialog Dialogs stable - Size. - Labelling. - `MDialog`: `v-model`, `title`, `maxWidth` (default `max-w-[560px]`), `maxHeight` (default `max-h-[90vh]`), `persistent`, `fullscreen`, `closable`, `closeLabel`, `bare`; slots `default`, `icon`, `title`, `actions` . | Topic | Material Web | M3UI | |---|---|---| | Implementation | native `<dialog>` + `showModal()` | Teleport + `role=\"dialog\"` `aria-modal` | | Focus trap | built in (sentinels), `no-focus-trap` | none in the component (no focus handling… Confirmation dialogs in the warehouse flows (\"Zakończyć zbieranie?\") should use `MConfirmDialog` with `danger` for destructive actions."
+   "text": "md-dialog MDialog MConfirmDialog Dialogs stable - Size. - Labelling. - `MDialog`: `v-model`, `title`, `maxWidth` (default `max-w-[560px]`), `maxHeight` (default `max-h-[90vh]`), `persistent`, `fullscreen`, `closable`, `closeLabel`, `bare`; slots `default`, `icon`, `title`, `actions` . | Topic | Material Web | M3UI | |---|---|---| | Implementation | native `<dialog>` + `showModal()` | Teleport + `role=\"dialog\"` `aria-modal` | | Focus trap | built in (sentinels), `no-focus-trap` | built in since 1.11.0 (shared… Confirmation dialogs in the warehouse flows (\"Zakończyć zbieranie?\") should use `MConfirmDialog` with `danger` for destructive actions."
   },
   {
    "id": "spec:material-web-divider",
@@ -54394,7 +54559,7 @@
     "aria-label",
     "selected icon"
    ],
-   "text": "md-icon-button md-filled-icon-button md-filled-tonal-icon-button md-outlined-icon-button md-gb-icon-button MIconButton Icon buttons stable - Styles: standard (`md-icon-button`), filled, filled tonal, outlined . Native button: Enter/Space activate. `MIconButton`: `icon` (required, Material Symbol name), `label` (becomes `aria-label`), `variant` (`standard | filled | outlined | tonal`), `color` (M3 role or CSS color), `contentColor`, `shape` (`rounded | squared`), `size` (`xs…xl` or… | Topic | Material Web | M3UI | |---|---|---| | Icon | slotted `<md-icon>` / SVG | `icon` prop (Material Symbols name) | | Accessible name | `aria-label` attribute | `label` prop → `aria-label` (pkg:src/components/MIconButton.vue:233) | |… Icon-only actions on the warehouse phone (scan, clear, back) should be `size=\"md\"` (56px) or have a 48px wrapper; always pass `label` in Polish (e.g."
+   "text": "md-icon-button md-filled-icon-button md-filled-tonal-icon-button md-outlined-icon-button md-gb-icon-button MIconButton Icon buttons stable - Styles: standard (`md-icon-button`), filled, filled tonal, outlined . Native button: Enter/Space activate. `MIconButton`: `icon` (required, Material Symbol name), `label` (becomes `aria-label`), `variant` (`standard | filled | outlined | tonal`), `color` (M3 role or CSS color), `contentColor`, `shape` (`rounded | squared`), `size` (`xs…xl` or… | Topic | Material Web | M3UI | |---|---|---| | Icon | slotted `<md-icon>` / SVG | `icon` prop (Material Symbols name) | | Accessible name | `aria-label` attribute | `label` prop → `aria-label` (pkg:src/components/MIconButton.vue:256) | |… Icon-only actions on the warehouse phone (scan, clear, back) should be `size=\"md\"` (56px) or have a 48px wrapper; always pass `label` in Polish (e.g."
   },
   {
    "id": "spec:material-web-list",
@@ -54564,7 +54729,7 @@
     "arrow keys",
     "roving tabindex"
    ],
-   "text": "md-radio md-gb-radio MRadio MRadioGroup Radio button stable - Icon 20px, state layer 40px, selected `primary`, unselected `on-surface-variant` ; touch target 48×48px . - Single-selection controller: radios with the same `name` share one tab stop (the checked one, else the first); Arrow Up/Left and Down/Right move and check the previous/next sibling, wrapping, RTL-aware . - `MRadio`: `v-model` (shared value), `value`, `label`, `disabled`, `color` . | Topic | Material Web | M3UI | |---|---|---| | Grouping | same `name` → one tab stop, arrow keys | the native `<input type=\"radio\">` has no `name` (pkg:src/components/MRadio.vue:88-94): each radio is its own group, so every radio is a… For choices such as packaging type or carrier, wrap `MRadioGroup` in an element with `role=\"radiogroup\"` and `aria-labelledby` pointing at a visible heading."
+   "text": "md-radio md-gb-radio MRadio MRadioGroup Radio button stable - Icon 20px, state layer 40px, selected `primary`, unselected `on-surface-variant` ; touch target 48×48px . - Single-selection controller: radios with the same `name` share one tab stop (the checked one, else the first); Arrow Up/Left and Down/Right move and check the previous/next sibling, wrapping, RTL-aware . - `MRadio`: `v-model` (shared value), `value`, `label`, `disabled`, `color` . | Topic | Material Web | M3UI | |---|---|---| | Grouping | same `name` → one tab stop, arrow keys | the native `<input type=\"radio\">` has no `name` (pkg:src/components/MRadio.vue:102-110): each radio is its own group, so every radio is a… For choices such as packaging type or carrier, wrap `MRadioGroup` in an element with `role=\"radiogroup\"` and `aria-labelledby` pointing at a visible heading."
   },
   {
    "id": "spec:material-web-ripple",
@@ -54723,7 +54888,7 @@
     "on off",
     "icons"
    ],
-   "text": "md-switch md-gb-switch MSwitch Switch stable - Track 52×32px, `corner-full`, outline 2px `outline` when unselected; unselected track `surface-container-highest`, selected track `primary` . Space toggles; the input has `role=\"switch\"` , so screen readers say \"switch, on/off\". `MSwitch`: `v-model`, `disabled`, `label`, `color` (`primary | secondary | tertiary | error`), `icon` (check in the handle while on, default `true`) . | Topic | Material Web | M3UI | |---|---|---| | Role | `role=\"switch\"` | plain checkbox (no `role`, pkg:src/components/MSwitch.vue:205-210): announced as \"checkbox, checked\" (inferred from source) | | Icons | `icons` (both),… Settings such as \"Dźwięk po skanie\" fit a switch."
+   "text": "md-switch md-gb-switch MSwitch Switch stable - Track 52×32px, `corner-full`, outline 2px `outline` when unselected; unselected track `surface-container-highest`, selected track `primary` . Space toggles; the input has `role=\"switch\"` , so screen readers say \"switch, on/off\". `MSwitch`: `v-model`, `disabled`, `label`, `color` (`primary | secondary | tertiary | error`), `icon` (check in the handle while on, default `true`) . | Topic | Material Web | M3UI | |---|---|---| | Role | `role=\"switch\"` | plain checkbox (no `role`, pkg:src/components/MSwitch.vue:220-225): announced as \"checkbox, checked\" (inferred from source) | | Icons | `icons` (both),… Settings such as \"Dźwięk po skanie\" fit a switch."
   },
   {
    "id": "spec:material-web-tabs",
@@ -54770,7 +54935,7 @@
     "validation",
     "inputmode"
    ],
-   "text": "md-filled-text-field md-outlined-text-field MTextField MNumberField MMaskField MSearchField Text fields stable - Variants: filled (`surface-container-highest` container, `corner-extra-small-top`, 1px active indicator, focused indicator 3px in the field layer) and outlined (1px `outline`, 2px `primary` when focused, `corner-extra-small`) . - The native input gets `aria-invalid` from the error state and `aria-describedby` pointing at the supporting text . `MTextField`: `v-model` (string or number), `label` (required), `type`, `variant` (`filled | outlined`), `error`, `errorLabel`, `hint`, `disabled`, `required` (asterisk), `multiline` + `rows`/`autoGrow`/`maxRows`, `autocomplete`,… | Topic | Material Web | M3UI | |---|---|---| | Native attributes | `inputmode`, `pattern`, `maxlength`, `min/max/step`, `placeholder`, `readonly`, `name`… as properties | only `type`, `autocomplete`, `required`, `disabled` reach the… - Scanner fields on the phone: set `inputmode`, `enterkeyhint` and `autocapitalize` on `inputEl` after mount (they cannot be passed as attributes) — or use a dedicated input component in the app."
+   "text": "md-filled-text-field md-outlined-text-field MTextField MNumberField MMaskField MSearchField Text fields stable - Variants: filled (`surface-container-highest` container, `corner-extra-small-top`, 1px active indicator, focused indicator 3px in the field layer) and outlined (1px `outline`, 2px `primary` when focused, `corner-extra-small`) . - The native input gets `aria-invalid` from the error state and `aria-describedby` pointing at the supporting text . `MTextField`: `v-model` (string or number), `label` (required), `type`, `variant` (`filled | outlined`), `error`, `errorLabel`, `hint`, `disabled`, `required` (asterisk), `multiline` + `rows`/`autoGrow`/`maxRows`, `autocomplete`,… | Topic | Material Web | M3UI | |---|---|---| | Native attributes | `inputmode`, `pattern`, `maxlength`, `min/max/step`, `placeholder`, `readonly`, `name`… as properties | since 1.11.0 every attribute except `class`, `style` and `data-`… - Scanner fields on the phone: pass `inputmode`, `enterkeyhint` and `autocapitalize` as attributes; since 1.11.0 they reach the `<input>` ."
   },
   {
    "id": "spec:material-web-tokens",
@@ -55092,6 +55257,28 @@
    "text": "color on tertiary fixed variant --color-on-tertiary-fixed-variant bg-on-tertiary-fixed-variant text-on-tertiary-fixed-variant border-on-tertiary-fixed-variant Lower-emphasis text and icons on tertiary-fixed"
   },
   {
+   "id": "token:color/on-warning",
+   "kind": "token",
+   "name": "color/on-warning",
+   "title": "bg-on-warning",
+   "summary": "Text and icons on warning",
+   "category": "color",
+   "entry": null,
+   "keywords": [],
+   "text": "color on warning --color-on-warning bg-on-warning text-on-warning border-on-warning Text and icons on warning"
+  },
+  {
+   "id": "token:color/on-warning-container",
+   "kind": "token",
+   "name": "color/on-warning-container",
+   "title": "bg-on-warning-container",
+   "summary": "Text and icons on warning-container (a warning banner or message)",
+   "category": "color",
+   "entry": null,
+   "keywords": [],
+   "text": "color on warning container --color-on-warning-container bg-on-warning-container text-on-warning-container border-on-warning-container Text and icons on warning-container (a warning banner or message)"
+  },
+  {
    "id": "token:color/outline",
    "kind": "token",
    "name": "color/outline",
@@ -55387,6 +55574,28 @@
    "entry": null,
    "keywords": [],
    "text": "color tertiary fixed dim --color-tertiary-fixed-dim bg-tertiary-fixed-dim text-tertiary-fixed-dim border-tertiary-fixed-dim Stronger tertiary-fixed fill, same in both themes"
+  },
+  {
+   "id": "token:color/warning",
+   "kind": "token",
+   "name": "color/warning",
+   "title": "bg-warning",
+   "summary": "Warning status color (library extension, not an M3 role): an icon or a filled attention mark",
+   "category": "color",
+   "entry": null,
+   "keywords": [],
+   "text": "color warning --color-warning bg-warning text-warning border-warning Warning status color (library extension, not an M3 role): an icon or a filled attention mark"
+  },
+  {
+   "id": "token:color/warning-container",
+   "kind": "token",
+   "name": "color/warning-container",
+   "title": "bg-warning-container",
+   "summary": "Background of a warning banner or message (M3UI extension since 1.11.0)",
+   "category": "color",
+   "entry": null,
+   "keywords": [],
+   "text": "color warning container --color-warning-container bg-warning-container text-warning-container border-warning-container Background of a warning banner or message (M3UI extension since 1.11.0)"
   },
   {
    "id": "token:duration/extra-long-1",
@@ -56929,6 +57138,17 @@
    "text": "confetti origin Where a burst starts: the pointer of an event, an element's center, or a point in viewport pixels"
   },
   {
+   "id": "type:ConfirmOptions",
+   "kind": "type",
+   "name": "ConfirmOptions",
+   "title": "ConfirmOptions",
+   "summary": "export interface ConfirmOptions {",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "confirm options"
+  },
+  {
    "id": "type:ContainerTransformController",
    "kind": "type",
    "name": "ContainerTransformController",
@@ -57972,6 +58192,17 @@
    "entry": "@m3ui-vue/m3ui-vue/media",
    "keywords": [],
    "text": "media player options"
+  },
+  {
+   "id": "type:MotionScheme",
+   "kind": "type",
+   "name": "MotionScheme",
+   "title": "MotionScheme",
+   "summary": "export type MotionScheme = 'standard' | 'expressive'",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "motion scheme"
   },
   {
    "id": "type:NominatimOptions",

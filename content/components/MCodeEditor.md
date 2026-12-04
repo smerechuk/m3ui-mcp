@@ -27,15 +27,15 @@ keywords: [code editor, codemirror, syntax highlighting, source code, snippet, l
 sources:
   - "pkg:src/components/MCodeEditor.vue:1-358"
   - "pkg:src/code-editor.ts:1-3"
-  - "pkg:package.json:143-187"
+  - "pkg:package.json:158-202"
   - "pkg:src/__tests__/ssr.test.ts:87"
-  - "lib@63e26b0:CHANGELOG.md:749"
-  - "lib@63e26b0:CHANGELOG.md:862-867"
-  - "lib@63e26b0:CHANGELOG.md:901"
-  - "lib@63e26b0:CHANGELOG.md:957-988"
+  - "lib@79fce0d:CHANGELOG.md:789"
+  - "lib@79fce0d:CHANGELOG.md:902-907"
+  - "lib@79fce0d:CHANGELOG.md:941"
+  - "lib@79fce0d:CHANGELOG.md:997-1028"
   - "nuxt:dist/module.mjs:7-17"
-  - "nuxt:dist/module.mjs:56-61"
-  - "docs@a6d865f:src/pages/components/editors/MCodeEditor.vue"
+  - "nuxt:dist/module.mjs:58-63"
+  - "docs@6fd42e9:src/pages/components/editors/MCodeEditor.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -80,7 +80,7 @@ verified:
 ## Styling
 
 - Light-mode syntax highlighting maps Lezer tags to M3 CSS variables (`--color-primary` for keywords/types/tags, `--color-tertiary` for strings/regexps/attributes, `--color-error` for numbers/booleans/null, `--color-secondary` for functions, `--color-outline` for comments) (source: pkg:src/components/MCodeEditor.vue:145-189).
-- `.cm-scroller` sets `font-family: var(--font-mono, 'Roboto Mono', monospace)` and `line-height: 1.6`, overriding CodeMirror's default 1.4 line height (source: pkg:src/components/MCodeEditor.vue:341-359; lib@63e26b0:CHANGELOG.md:749).
+- `.cm-scroller` sets `font-family: var(--font-mono, 'Roboto Mono', monospace)` and `line-height: 1.6`, overriding CodeMirror's default 1.4 line height (source: pkg:src/components/MCodeEditor.vue:341-359; lib@79fce0d:CHANGELOG.md:789).
 - `.cm-gutters` forces `height: auto !important` and `align-self: stretch !important` inside the flex-column container so the line-number gutter stretches to the full editor height even when `minHeight` exceeds the content height (source: pkg:src/components/MCodeEditor.vue:346-353; pkg:src/components/MCodeEditor.vue:369-381).
 - Active line uses a 5% translucent `--color-on-surface` tint so selection highlights underneath (rendered on CodeMirror's lower z-index layer) remain visible (source: pkg:src/components/MCodeEditor.vue:388-395).
 - **Root and attrs**: `defineOptions({ inheritAttrs: false })` and the fallthrough attributes (`$attrs`) bound on the root `<div dir="ltr" class="flex flex-col overflow-hidden rounded-lg border">` (border `border-error` when invalid), so `class`/`style` land on the card, not on CodeMirror. The component is a fragment: the validation message `<p role="alert" class="mt-1 px-4 ...">` is a sibling after the root, outside the border (source: pkg:src/components/MCodeEditor.vue:65; pkg:src/components/MCodeEditor.vue:275-283; pkg:src/components/MCodeEditor.vue:309).
@@ -95,9 +95,9 @@ verified:
 ## SSR / Nuxt
 
 - SSR-safe: renders the outer card, header bar, and empty `.code-editor-container` on the server without touching `window` or `document`; CodeMirror mounts on the client after hydration (source: pkg:src/components/MCodeEditor.vue:254; pkg:src/__tests__/ssr.test.ts:87).
-- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MCodeEditor>` from `@m3ui-vue/m3ui-vue/code-editor` only when `codemirror` is installed in the project (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:56-61).
+- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MCodeEditor>` from `@m3ui-vue/m3ui-vue/code-editor` only when `codemirror` is installed in the project (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:58-63).
 - Not `<ClientOnly>`-dependent: the server renders the header bar (language label, copy button) and an empty `.code-editor-container`; the `EditorView` is created in `onMounted`, so the editor area is blank until the 15 CodeMirror imports resolve (source: pkg:src/components/MCodeEditor.vue:120-143; pkg:src/components/MCodeEditor.vue:303-307).
-- `@lezer/highlight` is imported by `loadModules()` but is not in `peerDependencies`/`peerDependenciesMeta` of `@m3ui-vue/m3ui-vue` (only in devDependencies); it normally arrives transitively with `@codemirror/language`, but under strict `pnpm` install it explicitly if the import fails (source: pkg:src/components/MCodeEditor.vue:128; pkg:package.json:106-235).
+- `@lezer/highlight` is imported by `loadModules()` but is not in `peerDependencies`/`peerDependenciesMeta` of `@m3ui-vue/m3ui-vue` (only in devDependencies); it normally arrives transitively with `@codemirror/language`, but under strict `pnpm` install it explicitly if the import fails (source: pkg:src/components/MCodeEditor.vue:128; pkg:package.json:121-250).
 
 ## Examples
 
@@ -193,7 +193,7 @@ const config = ref('export default defineNuxtConfig({\n  modules: ["@m3ui-vue/nu
 ## Pitfalls
 
 - `language="plain"` displays the hardcoded Spanish label `"Texto"` in the header bar (the other labels are English names); the copy button tooltip and `aria-label` do use the locale (`t.codeCopy` / `t.codeCopied`) (source: pkg:src/components/MCodeEditor.vue:102-118; pkg:src/components/MCodeEditor.vue:292-297).
-- `loadModules()` unconditionally imports 14 `@codemirror/*` packages plus `@lezer/highlight` in parallel (15 dynamic imports in `Promise.all`); omitting any optional CodeMirror language peer dependency such as `@codemirror/lang-rust` or `@codemirror/legacy-modes` causes editor initialization to fail at runtime (source: pkg:src/components/MCodeEditor.vue:123-139; pkg:package.json:143-187).
+- `loadModules()` unconditionally imports 14 `@codemirror/*` packages plus `@lezer/highlight` in parallel (15 dynamic imports in `Promise.all`); omitting any optional CodeMirror language peer dependency such as `@codemirror/lang-rust` or `@codemirror/legacy-modes` causes editor initialization to fail at runtime (source: pkg:src/components/MCodeEditor.vue:123-139; pkg:package.json:158-202).
 - Updating `language`, `theme`, `readonly`, `lineNumbers`, `wrap`, or `placeholder` recreates the underlying `EditorView`, clearing undo history and resetting cursor/scroll state (source: pkg:src/components/MCodeEditor.vue:238-262).
 - `theme="dark"` is controlled solely by the prop and does not follow the app's `.dark` class automatically; bind `:theme="theme === 'dark' ? 'dark' : 'light'"` from `useTheme()` if you want synchronized dark mode (inferred from source: pkg:src/components/MCodeEditor.vue:232).
 - `copyCode()` calls `navigator.clipboard.writeText()` without `try/catch`, and the clipboard API exists only in secure contexts (HTTPS or localhost); the tooltip is suppressed while `copied` is true (source: pkg:src/components/MCodeEditor.vue:96-100; pkg:src/components/MCodeEditor.vue:292).

@@ -11,14 +11,14 @@ related: [MJsonEditor, MCodeEditor, MTree]
 keywords: [json viewer, json tree, inspector, collapsible, read only, debug, payload]
 sources:
   - "pkg:src/components/MJsonViewer.vue:1-129"
-  - "pkg:src/composables/useLocale.ts:173-174"
-  - "pkg:src/composables/useLocale.ts:794-795"
+  - "pkg:src/composables/useLocale.ts:175-176"
+  - "pkg:src/composables/useLocale.ts:801-802"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
-  - "lib@63e26b0:CHANGELOG.md:987"
-  - "lib@63e26b0:CHANGELOG.md:1176"
-  - "nuxt:dist/module.mjs:56-61"
-  - "docs@a6d865f:src/pages/components/editors/MJsonViewer.vue"
-  - "docs@a6d865f:src/examples/forge/views/ActionsTab.vue:84"
+  - "lib@79fce0d:CHANGELOG.md:1027"
+  - "lib@79fce0d:CHANGELOG.md:1216"
+  - "nuxt:dist/module.mjs:58-63"
+  - "docs@6fd42e9:src/pages/components/editors/MJsonViewer.vue"
+  - "docs@6fd42e9:src/examples/forge/views/ActionsTab.vue:84"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -33,7 +33,7 @@ verified:
 
 ### When to use
 
-- Inspecting API responses, webhook event payloads, audit diffs, or diagnostic state in admin panels without pulling in CodeMirror (zero extra peer dependencies, shipped in the main `@m3ui-vue/m3ui-vue` entry) (source: pkg:src/components/MJsonViewer.vue:1-129; docs@a6d865f:src/examples/forge/views/ActionsTab.vue:84).
+- Inspecting API responses, webhook event payloads, audit diffs, or diagnostic state in admin panels without pulling in CodeMirror (zero extra peer dependencies, shipped in the main `@m3ui-vue/m3ui-vue` entry) (source: pkg:src/components/MJsonViewer.vue:1-129; docs@6fd42e9:src/examples/forge/views/ActionsTab.vue:84).
 
 ### When not to use
 
@@ -67,7 +67,7 @@ verified:
 ## SSR / Nuxt
 
 - Fully SSR-safe: pure Vue template with no `window`, `document`, or async client dependencies; renders the initially expanded tree on the server (source: pkg:src/components/MJsonViewer.vue:1-129; pkg:src/__tests__/ssr.test.ts:65-77).
-- Nuxt: auto-imported as `<MJsonViewer>` from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:56-61).
+- Nuxt: auto-imported as `<MJsonViewer>` from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

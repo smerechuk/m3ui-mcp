@@ -17,7 +17,7 @@ sources:
   - "pkg:src/__tests__/MSpinner.test.ts"
   - "pkg:dist/api.json"
   - "pkg:src/components/MSnackbar.vue"
-  - "docs@a6d865f:src/pages/components/feedback/MSpinner.vue"
+  - "docs@6fd42e9:src/pages/components/feedback/MSpinner.vue"
   - "https://m3.material.io/components/progress-indicators/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -57,7 +57,7 @@ A small, indeterminate loading ring that takes the current text colour: a plain 
 
 - Control size with `size` (px), not with width classes (the inline style sets width and height) (source: pkg:src/components/MSpinner.vue:71).
 - Colour through `text-primary`, `text-on-surface-variant`, etc. on the spinner (`class` falls through to the root `span`) or inherit from the parent text colour (inferred from source: pkg:src/components/MSpinner.vue:69-70).
-- Used inside other components at fixed sizes, for example 24px in a toast (source: pkg:src/components/MSnackbar.vue:115).
+- Used inside other components at fixed sizes, for example 24px in a toast (source: pkg:src/components/MSnackbar.vue:114).
 
 ## Accessibility
 

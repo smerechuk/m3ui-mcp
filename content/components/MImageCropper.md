@@ -12,11 +12,11 @@ keywords: [image cropper, crop, rotate, flip, avatar, aspect ratio, canvas, blob
 sources:
   - "pkg:src/components/MImageCropper.vue:1-507"
   - "pkg:src/__tests__/MImageCropper.test.ts:29-89"
-  - "pkg:src/composables/useLocale.ts:411-416"
-  - "pkg:src/composables/useLocale.ts:1000-1005"
+  - "pkg:src/composables/useLocale.ts:418-423"
+  - "pkg:src/composables/useLocale.ts:1009-1014"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:420"
-  - "docs@a6d865f:src/pages/components/utility/MImageCropper.vue"
+  - "lib@79fce0d:CHANGELOG.md:460"
+  - "docs@6fd42e9:src/pages/components/utility/MImageCropper.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -60,7 +60,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Accessibility
 
 - The crop frame has `role="slider"`, `tabindex="0"`, `aria-label` set from `locale.cropArea`, and `aria-valuetext` reporting rounded pixel dimensions (`width × height`) (source: pkg:src/components/MImageCropper.vue:457-460).
-- Toolbar icon buttons use `locale.cropRotateLeft`, `locale.cropRotateRight`, `locale.cropFlip`, and `locale.cropReset`, while the free-aspect `MChip` (`label: ''`) falls back to `locale.cropFree` (source: pkg:src/components/MImageCropper.vue:495-502; pkg:src/composables/useLocale.ts:1498-1503).
+- Toolbar icon buttons use `locale.cropRotateLeft`, `locale.cropRotateRight`, `locale.cropFlip`, and `locale.cropReset`, while the free-aspect `MChip` (`label: ''`) falls back to `locale.cropFree` (source: pkg:src/components/MImageCropper.vue:495-502; pkg:src/composables/useLocale.ts:1512-1517).
 - Pass a descriptive `alt` prop for the underlying image (source: pkg:src/components/MImageCropper.vue:60; pkg:src/components/MImageCropper.vue:447).
 
 ## SSR / Nuxt

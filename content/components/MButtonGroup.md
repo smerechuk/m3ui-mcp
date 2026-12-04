@@ -20,19 +20,19 @@ sources:
   - "pkg:src/components/MButtonGroup.vue:111-156"
   - "pkg:src/components/MButtonGroup.vue:163-211"
   - "pkg:src/components/MButtonGroup.vue:214-249"
-  - "pkg:src/components/MIcon.vue:31-38"
-  - "pkg:src/composables/_useSpring.ts:21-76"
+  - "pkg:src/components/MIcon.vue:47-54"
+  - "pkg:src/composables/_useSpring.ts:27-82"
   - "pkg:src/__tests__/MButtonGroup.test.ts:16-50"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:489"
-  - "lib@63e26b0:CHANGELOG.md:665"
-  - "lib@63e26b0:CHANGELOG.md:707"
-  - "lib@63e26b0:CHANGELOG.md:950"
-  - "lib@63e26b0:CHANGELOG.md:1282"
+  - "lib@79fce0d:CHANGELOG.md:529"
+  - "lib@79fce0d:CHANGELOG.md:705"
+  - "lib@79fce0d:CHANGELOG.md:747"
+  - "lib@79fce0d:CHANGELOG.md:990"
+  - "lib@79fce0d:CHANGELOG.md:1322"
   - "material-web@875a8b6:labs/gb/components/buttongroup/button-group-element.ts:122-131"
   - "https://m3.material.io/components/button-groups/overview"
   - "https://m3.material.io/components/button-groups/accessibility"
-  - "docs@a6d865f:src/pages/components/buttons/MButtonGroup.vue"
+  - "docs@6fd42e9:src/pages/components/buttons/MButtonGroup.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -41,7 +41,7 @@ verified:
 
 ## Summary
 
-`MButtonGroup` is M3 Expressive's button group: related toggleable buttons that share selection state, either separated (`standard`) or joined into one pill (`connected`), with single or multiple selection of values of any type, and shapes that morph as buttons are selected and pressed (source: pkg:src/components/MButtonGroup.vue:22-48; lib@63e26b0:CHANGELOG.md:707).
+`MButtonGroup` is M3 Expressive's button group: related toggleable buttons that share selection state, either separated (`standard`) or joined into one pill (`connected`), with single or multiple selection of values of any type, and shapes that morph as buttons are selected and pressed (source: pkg:src/components/MButtonGroup.vue:22-48; lib@79fce0d:CHANGELOG.md:747).
 
 ## Usage
 
@@ -63,7 +63,7 @@ verified:
 - Root: an inline-flex `div` with `role="group"`; each option is a `<button>` with an optional `MIcon`, the label and, when selected, a check icon that replaces the option icon (source: pkg:src/components/MButtonGroup.vue:214-249).
 - Option (`ButtonGroupOption`): `value` (any type), optional `label`, `icon`, `disabled` (source: pkg:src/components/MButtonGroup.vue:1-8).
 - `variant`: `standard` (default) has a 12px gap, pill buttons that square off when selected and more while pressed; `connected` has a 2px gap, full-round outer corners, 8px inner corners (4px while pressed) and a selected button becomes a full pill (source: pkg:src/components/MButtonGroup.vue:130-146; pkg:src/components/MButtonGroup.vue:217; pkg:src/__tests__/MButtonGroup.test.ts:16-37).
-- `size`: `xs` 32px, `sm` 40px (default), `md` 56px, `lg` 64px, `xl` 80px, each with its own label typescale and icon sizes. These heights differ from `MButton`'s `lg` and `xl` (96 and 136px). M3 itself defines only the small tier for button groups; `lg` and `xl` are library additions that reuse the medium radii (source: pkg:src/components/MButtonGroup.vue:86-95; lib@63e26b0:CHANGELOG.md:950).
+- `size`: `xs` 32px, `sm` 40px (default), `md` 56px, `lg` 64px, `xl` 80px, each with its own label typescale and icon sizes. These heights differ from `MButton`'s `lg` and `xl` (96 and 136px). M3 itself defines only the small tier for button groups; `lg` and `xl` are library additions that reuse the medium radii (source: pkg:src/components/MButtonGroup.vue:86-95; lib@79fce0d:CHANGELOG.md:990).
 - `color` (`primary`, `secondary`, `tertiary`) is the selected container (`bg-<role> text-on-<role>`); unselected buttons use `surface-container-highest` (source: pkg:src/components/MButtonGroup.vue:99-108).
 
 ## Behavior
@@ -75,7 +75,7 @@ verified:
 - Shapes are driven by a FastSpatial spring: pressed beats checked beats resting, per button and per corner (source: pkg:src/components/MButtonGroup.vue:123-156; pkg:src/__tests__/MButtonGroup.test.ts:19-37).
 - Standard variant only: on press, the pressed button grows by 15% of its width into its neighbors (limited by each neighbor's content padding; a middle button splits the growth), and returns on release. Connected keeps its widths (source: pkg:src/components/MButtonGroup.vue:158-211; pkg:src/__tests__/MButtonGroup.test.ts:39-50).
 - A primary `pointerdown` starts the press; `pointerup`, `pointerleave` and `pointercancel` end it (source: pkg:src/components/MButtonGroup.vue:114-121; pkg:src/components/MButtonGroup.vue:234-237).
-- Each button has `v-ripple`; `rippleColor` overrides it (source: pkg:src/components/MButtonGroup.vue:233; lib@63e26b0:CHANGELOG.md:665).
+- Each button has `v-ripple`; `rippleColor` overrides it (source: pkg:src/components/MButtonGroup.vue:233; lib@79fce0d:CHANGELOG.md:705).
 
 ## Styling
 
@@ -87,7 +87,7 @@ verified:
 ## Accessibility
 
 - The group has `role="group"` and each button `aria-pressed`; the group has no name of its own, so pass `aria-label` (it falls through to the root) (source: pkg:src/components/MButtonGroup.vue:218; pkg:src/components/MButtonGroup.vue:232) (inferred from source: pkg:src/components/MButtonGroup.vue:214-219).
-- An option with `icon` but no `label` renders an icon only, and the icon is `aria-hidden`: that button has no accessible name and there is no per-option label prop (source: pkg:src/components/MButtonGroup.vue:245-246; pkg:src/components/MIcon.vue:31-38). Always give options a `label`.
+- An option with `icon` but no `label` renders an icon only, and the icon is `aria-hidden`: that button has no accessible name and there is no per-option label prop (source: pkg:src/components/MButtonGroup.vue:245-246; pkg:src/components/MIcon.vue:47-54). Always give options a `label`.
 - The buttons have no focus classes and no `outline-none`, so keyboard focus shows the browser's default outline (inferred from source: pkg:src/components/MButtonGroup.vue:225).
 - Size `md` (56px) and above meets the 48dp M3 touch target; `xs` and `sm` do not (source: pkg:src/components/MButtonGroup.vue:89-95; https://m3.material.io/components/button-groups/accessibility).
 - Each button is its own Tab stop and Space or Enter toggles; there are no arrow keys (inferred from source: pkg:src/components/MButtonGroup.vue:220-248).
@@ -95,7 +95,7 @@ verified:
 ## SSR / Nuxt
 
 - Auto-imported as `<MButtonGroup>`.
-- Corner radii and widths are written by springs after mount: the server markup has no border radius, so options are drawn square until hydration, then settle into their shapes (inferred from source: pkg:src/components/MButtonGroup.vue:148-156; pkg:src/composables/_useSpring.ts:21-76).
+- Corner radii and widths are written by springs after mount: the server markup has no border radius, so options are drawn square until hydration, then settle into their shapes (inferred from source: pkg:src/components/MButtonGroup.vue:148-156; pkg:src/composables/_useSpring.ts:27-82).
 
 ## Examples
 
@@ -216,9 +216,9 @@ const options = [
 
 ## Pitfalls
 
-- Single mode can emit `null`: type the ref as `T | null` and handle it, or set `selectionRequired` to forbid deselecting (source: pkg:src/components/MButtonGroup.vue:76-82; lib@63e26b0:CHANGELOG.md:489).
+- Single mode can emit `null`: type the ref as `T | null` and handle it, or set `selectionRequired` to forbid deselecting (source: pkg:src/components/MButtonGroup.vue:76-82; lib@79fce0d:CHANGELOG.md:529).
 - Options are keyed by `String(value)`: object values all become "[object Object]" and duplicate values give duplicate keys, which breaks rendering. Although selection compares objects structurally, use ids as option values and look the object up yourself (inferred from source: pkg:src/components/MButtonGroup.vue:222).
-- A `v-model` ref typed wider than the options' value type fails type checking since the component became generic: type the ref after the options (source: lib@63e26b0:CHANGELOG.md:489).
+- A `v-model` ref typed wider than the options' value type fails type checking since the component became generic: type the ref after the options (source: lib@79fce0d:CHANGELOG.md:529).
 - `selectionRequired` does not select anything for you: with `null` as the initial model and `selectionRequired` the group starts with nothing selected until the first click (inferred from source: pkg:src/components/MButtonGroup.vue:58-83).
 - `size` tiers `lg` and `xl` are 64 and 80px, not the 96 and 136px of `MButton` (source: pkg:src/components/MButtonGroup.vue:93-94).
 - No per-option `color`, `to`, `tooltip` or `aria-label`; the `disabled` option dims the whole button to 38% opacity (source: pkg:src/components/MButtonGroup.vue:228; pkg:src/components/MButtonGroup.vue:1-8).

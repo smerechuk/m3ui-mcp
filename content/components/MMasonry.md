@@ -14,8 +14,8 @@ sources:
   - "pkg:src/components/MGrid.vue:14-20"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "docs@a6d865f:src/pages/components/layout/MMasonry.vue"
-  - "docs@a6d865f:src/examples/feed/views/ExploreView.vue:74-98"
+  - "docs@6fd42e9:src/pages/components/layout/MMasonry.vue"
+  - "docs@6fd42e9:src/examples/feed/views/ExploreView.vue:74-98"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 
@@ -27,7 +27,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Photo walls, product or note cards with differing heights where standard CSS Grid rows would leave large blank vertical gaps (inferred from source: pkg:src/components/MMasonry.vue:2-6; docs@a6d865f:src/examples/feed/views/ExploreView.vue:74-98).
+- Photo walls, product or note cards with differing heights where standard CSS Grid rows would leave large blank vertical gaps (inferred from source: pkg:src/components/MMasonry.vue:2-6; docs@6fd42e9:src/examples/feed/views/ExploreView.vue:74-98).
 - Feeds combined with `MInfiniteScroll`, because watching the default slot automatically lays out newly appended items (source: pkg:src/components/MMasonry.vue:91).
 
 ### When not to use

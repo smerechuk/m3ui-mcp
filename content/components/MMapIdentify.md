@@ -11,7 +11,7 @@ nuxt: { autoImport: true, name: MMapIdentify }
 related: [MMap, MMapFeatureInfo, MMapPopup, MMapMarker, MMapHover, MMapMeasure, identifyFeatures, genericAdapter, orvianAdapter]
 keywords: [identify, click feature, map query, feature attributes, inspect map, popup]
 sources:
-  - "pkg:src/components/MMap.vue:565-605"
+  - "pkg:src/components/MMap.vue:568-608"
   - "pkg:src/components/MMap.vue:201"
   - "pkg:src/components/MMap.vue:396"
   - "pkg:src/components/MMap.vue:122-125"
@@ -24,13 +24,13 @@ sources:
   - "pkg:src/__tests__/MMapTools.test.ts:155-164"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:583"
-  - "lib@63e26b0:CHANGELOG.md:594"
-  - "lib@63e26b0:CHANGELOG.md:596"
-  - "docs@a6d865f:src/pages/components/map/MMapIdentify.vue"
-  - "docs@a6d865f:src/examples/orvian/OrvianExample.vue:82"
-  - "docs@a6d865f:src/examples/registry.ts:126"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:623"
+  - "lib@79fce0d:CHANGELOG.md:634"
+  - "lib@79fce0d:CHANGELOG.md:636"
+  - "docs@6fd42e9:src/pages/components/map/MMapIdentify.vue"
+  - "docs@6fd42e9:src/examples/orvian/OrvianExample.vue:82"
+  - "docs@6fd42e9:src/examples/registry.ts:126"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -45,7 +45,7 @@ verified:
 
 ### When to use
 
-- Letting users click vector or GeoJSON features in a styled `MMap` to inspect formatted attributes in a popup (`popup: true`) or external panel (`:popup="false"` with `@identify` + `MMapFeatureInfo`) (source: pkg:src/components/MMapIdentify.vue:3-6; docs@a6d865f:src/examples/orvian/OrvianExample.vue:82-103).
+- Letting users click vector or GeoJSON features in a styled `MMap` to inspect formatted attributes in a popup (`popup: true`) or external panel (`:popup="false"` with `@identify` + `MMapFeatureInfo`) (source: pkg:src/components/MMapIdentify.vue:3-6; docs@6fd42e9:src/examples/orvian/OrvianExample.vue:82-103).
 - Respecting `MMap`'s `activeTool` coordination so inspecting features automatically yields while drawing or measuring (source: pkg:src/components/MMapIdentify.vue:27; pkg:src/components/MMapIdentify.vue:46-47; pkg:src/__tests__/MMapTools.test.ts:155-164).
 
 ### When not to use
@@ -68,7 +68,7 @@ verified:
 
 ## Styling
 
-- Inherits `MMapPopup`'s M3 surface styling (`surface-container-high`, 16px corners, elevation 2) and `MMapFeatureInfo`'s card list inside a `max-h-80 overflow-y-auto` scroll container (source: pkg:src/components/MMapIdentify.vue:96-102; pkg:src/components/MMap.vue:565-605).
+- Inherits `MMapPopup`'s M3 surface styling (`surface-container-high`, 16px corners, elevation 2) and `MMapFeatureInfo`'s card list inside a `max-h-80 overflow-y-auto` scroll container (source: pkg:src/components/MMapIdentify.vue:96-102; pkg:src/components/MMap.vue:568-608).
 - Fallthrough attributes (`class`, `style`) land on the scrollable inner container inside the popup (source: pkg:src/components/MMapIdentify.vue:21-22; pkg:src/components/MMapIdentify.vue:97).
 
 ## Accessibility
@@ -79,7 +79,7 @@ verified:
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapIdentify` calls `useMap()` and `useMapLayers()` without arguments, which throw outside `<MMap>`, while inside `<MMap>` it never mounts during SSR because `<MMap>` gates its slot on a v-if over the map instance (source: pkg:src/components/MMapIdentify.vue:38-39; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapIdentify>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
+- Nuxt auto-imports `<MMapIdentify>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

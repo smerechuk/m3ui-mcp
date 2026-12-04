@@ -16,9 +16,9 @@ sources:
   - "pkg:src/__tests__/MChart.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/advanced/MChart.vue"
-  - "docs@a6d865f:src/examples/registry.ts"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/advanced/MChart.vue"
+  - "docs@6fd42e9:src/examples/registry.ts"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -33,7 +33,7 @@ verified:
 
 ### When to use
 
-- Standard analytics visualizations (`line`, `bar`, `pie`, `doughnut`, `radar`) in manager dashboards, KPI panels, and reporting views (source: pkg:src/components/MChart.vue:10; docs@a6d865f:src/examples/registry.ts:45).
+- Standard analytics visualizations (`line`, `bar`, `pie`, `doughnut`, `radar`) in manager dashboards, KPI panels, and reporting views (source: pkg:src/components/MChart.vue:10; docs@6fd42e9:src/examples/registry.ts:45).
 - Charts that must recolor automatically when switching light/dark theme, color palette, contrast level, or seed palette (source: pkg:src/components/MChart.vue:41-50; pkg:src/__tests__/MChart.test.ts:32-47; pkg:src/__tests__/MChart.test.ts:88-99).
 
 ### When not to use
@@ -58,7 +58,7 @@ verified:
 - `useThemeTokens` resolves 17 M3 color roles from `document.documentElement` into concrete color strings because Canvas 2D cannot read CSS variables directly, and updates them after theme, `data-palette`, `data-contrast`, or generated palette style changes (source: pkg:src/components/MChart.vue:41-50; pkg:src/composables/useThemeTokens.ts:59-108).
 - For `pie` and `doughnut`, `colors` cycles once per slice (backgroundColor) and borderColor defaults to `surface`; for `line`, `bar`, and `radar`, `colors` cycles once per dataset, filling solid color on `bar` and semi-transparent tint (`0.15` for `line`, `0.2` for `radar`) underneath lines/areas (source: pkg:src/components/MChart.vue:76-97).
 - Any backgroundColor, borderColor, or pointBackgroundColor explicitly set on a dataset overrides the generated theme color (source: pkg:src/components/MChart.vue:94; pkg:src/__tests__/MChart.test.ts:66-72).
-- `--font-sans` is read from `document.documentElement` on setup and re-read on mount and after `document.fonts?.ready`, falling back to `'Roboto', system-ui, sans-serif` (source: pkg:src/components/MChart.vue:54-57; pkg:src/components/MChart.vue:100-101; lib@63e26b0:CHANGELOG.md:865).
+- `--font-sans` is read from `document.documentElement` on setup and re-read on mount and after `document.fonts?.ready`, falling back to `'Roboto', system-ui, sans-serif` (source: pkg:src/components/MChart.vue:54-57; pkg:src/components/MChart.vue:100-101; lib@79fce0d:CHANGELOG.md:905).
 - `options` overrides base settings via recursive object merge (arrays and primitives are replaced directly) (source: pkg:src/components/MChart.vue:198-211).
 
 ## Styling
@@ -75,7 +75,7 @@ verified:
 ## SSR / Nuxt
 
 - Safe for SSR: `useThemeTokens` returns empty strings and font resolution falls back to `'Roboto', system-ui, sans-serif` when `document` is `undefined`; Chart.js is only imported during mount, so the server renders only the sized outer `<div>` (source: pkg:src/components/MChart.vue:54-56; pkg:src/components/MChart.vue:99-106; pkg:src/components/MChart.vue:215-221; pkg:src/composables/useThemeTokens.ts:64; pkg:src/__tests__/ssr.test.ts:86).
-- Nuxt: auto-imported as `<MChart>` from `@m3ui-vue/m3ui-vue/chart`, **only if** `chart.js` is resolvable in Nuxt's `nuxt.options.modulesDir`; otherwise `@m3ui-vue/nuxt` skips registering it (source: nuxt:dist/module.mjs:8; nuxt:dist/module.mjs:50-60).
+- Nuxt: auto-imported as `<MChart>` from `@m3ui-vue/m3ui-vue/chart`, **only if** `chart.js` is resolvable in Nuxt's `nuxt.options.modulesDir`; otherwise `@m3ui-vue/nuxt` skips registering it (source: nuxt:dist/module.mjs:8; nuxt:dist/module.mjs:52-62).
 
 ## Examples
 
@@ -192,7 +192,7 @@ const options = {
 ## Pitfalls
 
 - Installing only `@m3ui-vue/m3ui-vue` is not enough: both `chart.js` and `vue-chartjs` must be installed as peer dependencies, or the dynamic `import()` during client mount fails and the container stays blank (source: pkg:src/components/MChart.vue:103-106).
-- In Nuxt, `@m3ui-vue/nuxt` checks only `chart.js` before registering `MChart`, so missing `vue-chartjs` still fails at runtime on mount (inferred from source: nuxt:dist/module.mjs:8; nuxt:dist/module.mjs:50-60; pkg:src/components/MChart.vue:105).
+- In Nuxt, `@m3ui-vue/nuxt` checks only `chart.js` before registering `MChart`, so missing `vue-chartjs` still fails at runtime on mount (inferred from source: nuxt:dist/module.mjs:8; nuxt:dist/module.mjs:52-62; pkg:src/components/MChart.vue:105).
 - Only the 11 Chart.js modules listed in `MChart` are registered (for example, `TimeScale` or `LogarithmicScale` are not registered); using unregistered Chart.js scale types or controllers requires registering them manually via `chart.js` (source: pkg:src/components/MChart.vue:108-120).
 - Only the 17 role names listed in `ROLES` inside `MChart` are resolved to theme tokens; other M3 token names (e.g. `on-primary` or `surface-container-high`) are passed through literally as invalid CSS colors to Canvas 2D (inferred from source: pkg:src/components/MChart.vue:43-50).
 - Switching `type` at runtime between `pie`/`doughnut` and Cartesian charts (`line`/`bar`) keeps any `scales` you manually passed in `options`, because `MChart` only skips generating default `scales` for `pie`/`doughnut` (inferred from source: pkg:src/components/MChart.vue:172-198).

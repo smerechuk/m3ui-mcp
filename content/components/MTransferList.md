@@ -11,18 +11,18 @@ related: [MCheckbox, MIconButton, MMultiSelect, MDragDropList, MList]
 keywords: [transfer list, dual list, shuttle, pick list, move items, assign]
 sources:
   - "pkg:src/components/MTransferList.vue:1-257"
-  - "pkg:src/components/_MTransferPane.vue:1-261"
+  - "pkg:src/components/_MTransferPane.vue:1-271"
   - "pkg:src/__tests__/MTransferList.test.ts:24-149"
-  - "pkg:src/composables/useLocale.ts:121-127"
-  - "pkg:src/composables/useLocale.ts:204-205"
-  - "pkg:src/composables/useLocale.ts:747-753"
-  - "pkg:src/composables/useLocale.ts:825-826"
+  - "pkg:src/composables/useLocale.ts:123-129"
+  - "pkg:src/composables/useLocale.ts:206-207"
+  - "pkg:src/composables/useLocale.ts:754-760"
+  - "pkg:src/composables/useLocale.ts:832-833"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:775-778"
-  - "lib@63e26b0:CHANGELOG.md:794"
-  - "lib@63e26b0:CHANGELOG.md:807-809"
-  - "lib@63e26b0:CHANGELOG.md:823"
-  - "docs@a6d865f:src/pages/components/utility/MTransferList.vue"
+  - "lib@79fce0d:CHANGELOG.md:815-818"
+  - "lib@79fce0d:CHANGELOG.md:834"
+  - "lib@79fce0d:CHANGELOG.md:847-849"
+  - "lib@79fce0d:CHANGELOG.md:863"
+  - "docs@6fd42e9:src/pages/components/utility/MTransferList.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -45,7 +45,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Anatomy and variants
 
-- Responsive container query wrapper: places the source pane, 4 transfer `MIconButton`s (`moveAllRight`, `moveRight`, `moveLeft`, `moveAllLeft`), and target pane side by side above the `xl` container width (`36rem`), and stacks them vertically below it with buttons rotated 90 degrees (source: pkg:src/components/MTransferList.vue:169-233; lib@63e26b0:CHANGELOG.md:823).
+- Responsive container query wrapper: places the source pane, 4 transfer `MIconButton`s (`moveAllRight`, `moveRight`, `moveLeft`, `moveAllLeft`), and target pane side by side above the `xl` container width (`36rem`), and stacks them vertically below it with buttons rotated 90 degrees (source: pkg:src/components/MTransferList.vue:169-233; lib@79fce0d:CHANGELOG.md:863).
 - Each pane: `surface-container-low` rounded card (`rounded-lg`) containing a header (`MCheckbox` select-all with `indeterminate` state, title, `checked/total` counter), optional pill search bar (`filterable`), fixed-height scrollable list (`listHeight`, default `"280px"`), and empty state (`#source-empty` / `#target-empty`, or default icon + `emptyText ?? locale.noItems`) (source: pkg:src/components/MTransferList.vue:176-196; pkg:src/components/_MTransferPane.vue:88-218).
 - Row rendering: standard rows (`bare` = `false`) render `MCheckbox` plus optional round `item.icon` badge, `item.label`, and `item.description` (or `#item` replacing icon and text while keeping the checkbox and `bg-secondary-container` checked highlight); `bare` = `true` omits the checkbox, padding, min-height, and background so `#item` draws the whole row (source: pkg:src/components/MTransferList.vue:60-64; pkg:src/components/_MTransferPane.vue:141-206).
 - `MTransferList` is generic (`T extends TransferItem`), so `#item` receives your full item type `{ item, checked, side, toggle, move }` (source: pkg:src/components/MTransferList.vue:11; pkg:src/components/MTransferList.vue:77-87; pkg:src/__tests__/MTransferList.test.ts:104-112).
@@ -68,7 +68,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - Header and standard rows use `MCheckbox` with `aria-label` set from `selectAll` / `item.label` (source: pkg:src/components/_MTransferPane.vue:91-97; pkg:src/components/_MTransferPane.vue:169-174).
 - In `bare` mode, each `<li>` sets `tabindex="0"`, `role="checkbox"`, `aria-checked`, and `aria-label` from `item.label`, with `Space` toggling check and `Enter` moving the item (source: pkg:src/components/_MTransferPane.vue:79-84; pkg:src/components/_MTransferPane.vue:145-152; pkg:src/__tests__/MTransferList.test.ts:130-148).
-- Transfer buttons receive accessible labels via `moveAllRightLabel`, `moveRightLabel`, `moveLeftLabel`, and `moveAllLeftLabel` (falling back to `M3Locale` keys `moveAllRight`, `moveRight`, `moveLeft`, `moveAllLeft`, alongside `available`, `selected`, `noItems`, `search`, `selectAll`, and `clearSearch`) (source: pkg:src/components/MTransferList.vue:177-230; pkg:src/composables/useLocale.ts:747-753; pkg:src/composables/useLocale.ts:825-826).
+- Transfer buttons receive accessible labels via `moveAllRightLabel`, `moveRightLabel`, `moveLeftLabel`, and `moveAllLeftLabel` (falling back to `M3Locale` keys `moveAllRight`, `moveRight`, `moveLeft`, `moveAllLeft`, alongside `available`, `selected`, `noItems`, `search`, `selectAll`, and `clearSearch`) (source: pkg:src/components/MTransferList.vue:177-230; pkg:src/composables/useLocale.ts:754-760; pkg:src/composables/useLocale.ts:832-833).
 
 ## SSR / Nuxt
 

@@ -14,8 +14,11 @@ principles:
         note: "xs 32, sm 40, md 56, lg 96, xl 136px; shape rounded or squared."
       - kind: prop
         ref: "MIconButton.size"
-        note: "Same tiers or a number; variants standard, filled, outlined, tonal; shape; checked for toggle. No narrow/wide width option."
-    gap: "gaps.md#icon-button-width"
+        note: "Same tiers or a number; variants standard, filled, outlined, tonal; shape; checked for toggle."
+      - kind: prop
+        ref: "MIconButton.width"
+        note: "narrow, default or wide (M3 Expressive widths) since 1.11.0; ignored with a numeric size."
+    gap: null
   - id: toggle-button
     statement: "A standalone toggle button selects or deselects one state and changes shape when selected."
     url: "https://m3.material.io/components/buttons/guidelines"
@@ -123,8 +126,8 @@ sources:
   - "https://m3.material.io/components/all-buttons"
   - "https://m3.material.io/components/buttons/guidelines"
   - "https://m3.material.io/components/button-groups/accessibility"
-  - "pkg:src/components/MButton.vue:1-60"
-  - "pkg:src/components/MIconButton.vue:30-62"
+  - "pkg:src/components/MButton.vue:1-62"
+  - "pkg:src/components/MIconButton.vue:30-67"
   - "pkg:src/components/MToggleButton.vue:1-35"
   - "pkg:src/components/MButtonGroup.vue:1-40"
   - "pkg:src/components/MButtonGroup.vue:85-95"
@@ -132,10 +135,10 @@ sources:
   - "pkg:src/components/MFab.vue:30-80"
   - "pkg:src/components/MFabMenu.vue:1-12"
   - "pkg:src/components/MToolbar.vue:1-40"
-  - "pkg:src/components/MLoadingIndicator.vue:1-35"
+  - "pkg:src/components/MLoadingIndicator.vue:1-36"
   - "pkg:src/components/MTopAppBar.vue:1-60"
   - "pkg:src/components/MNavigationSuite.vue:1-12"
-  - "pkg:README.md:150-160"
+  - "pkg:README.md:152-162"
   - "pkg:dist/api.json"
 verified:
   by: "A3"
@@ -172,7 +175,7 @@ the table below is the quick map. Props are generated into each component card; 
 
 ### button-sizes
 
-(source: pkg:src/components/MButton.vue:40-47; pkg:src/components/MIconButton.vue:38). Icon button widths (narrow,
+(source: pkg:src/components/MButton.vue:42-49; pkg:src/components/MIconButton.vue:38). Icon button widths (narrow,
 default, wide) of the Expressive icon button have no prop in `MIconButton` (inferred from source: the prop list in
 pkg:dist/api.json).
 
@@ -202,7 +205,7 @@ A floating toolbar collapses into its FAB (80px) or to its center (source: pkg:s
 
 ### loading-indicator
 
-(source: pkg:src/components/MLoadingIndicator.vue:1-35).
+(source: pkg:src/components/MLoadingIndicator.vue:1-36).
 
 ### wavy-progress
 

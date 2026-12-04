@@ -6,16 +6,16 @@ keywords: [auto-import, components, composables, usem3theme, usem3toast, prefix,
 options: [components, composables]
 sources:
   - "nuxt:dist/module.mjs:5-18"
-  - "nuxt:dist/module.mjs:57-70"
+  - "nuxt:dist/module.mjs:59-72"
   - "nuxt:dist/runtime/plugin.js:40"
-  - "nuxt:README.md:55-95"
-  - "nuxt:dist/module.d.mts:30-39"
+  - "nuxt:README.md:55-96"
+  - "nuxt:dist/module.d.mts:31-40"
   - "pkg:dist/api.json"
-  - "pkg:package.json:112-210"
+  - "pkg:package.json:127-225"
   - "pkg:src/components/MChart.vue:103-106"
-  - "pkg:src/plugin.ts:141-152"
-  - "nuxtrepo@24c58d9:CHANGELOG.md:25-37"
-  - "docs@a6d865f:src/examples/dashboard/README.md:25-27"
+  - "pkg:src/plugin.ts:152-163"
+  - "nuxtrepo@f3f1e3c:CHANGELOG.md:36-48"
+  - "docs@6fd42e9:src/examples/dashboard/README.md:25-27"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -26,15 +26,15 @@ verified:
 
 ## Summary
 
-Components are registered globally by their library name (`<MButton>`, `<MDataTable>`) and each one is bundled only where it is used. Composables are registered with a prefix so they cannot clash with other modules: `useTheme` becomes `useM3Theme`. The module reads the list from the library's own `dist/api.json`, so a library update adds new components and composables without a module update (source: nuxt:dist/module.mjs:42-70; nuxt:README.md:55-95; nuxtrepo@24c58d9:CHANGELOG.md:25-30).
+Components are registered globally by their library name (`<MButton>`, `<MDataTable>`) and each one is bundled only where it is used. Composables are registered with a prefix so they cannot clash with other modules: `useTheme` becomes `useM3Theme`. The module reads the list from the library's own `dist/api.json`, so a library update adds new components and composables without a module update (source: nuxt:dist/module.mjs:44-72; nuxt:README.md:55-96; nuxtrepo@f3f1e3c:CHANGELOG.md:36-41).
 
 ## Details
 
 ### Components
 
-Every entry of `components` in `api.json` is registered with `addComponent({ name, export: name, filePath: entry })`, where `entry` is the package or subpath the component comes from (source: nuxt:dist/module.mjs:58-61). In library 1.10.2 that is 240 components: 200 from the main entry and 40 from subpaths (source: pkg:dist/api.json).
+Every entry of `components` in `api.json` is registered with `addComponent({ name, export: name, filePath: entry })`, where `entry` is the package or subpath the component comes from (source: nuxt:dist/module.mjs:60-63). In library 1.10.2 that is 240 components: 200 from the main entry and 40 from subpaths (source: pkg:dist/api.json).
 
-Entry points whose underlying package is optional are registered only when that package resolves from the app, otherwise the tag is an unknown component instead of a failing import (source: nuxt:dist/module.mjs:5-18; nuxtrepo@24c58d9:CHANGELOG.md:32-35):
+Entry points whose underlying package is optional are registered only when that package resolves from the app, otherwise the tag is an unknown component instead of a failing import (source: nuxt:dist/module.mjs:5-18; nuxtrepo@f3f1e3c:CHANGELOG.md:43-46):
 
 | Entry point | Peer package | Components |
 |---|---|---|
@@ -49,15 +49,15 @@ Entry points whose underlying package is optional are registered only when that 
 | `/pdf` | `pdfjs-dist` | `MPdfViewer` |
 | `/pdf-sign` | `pdf-lib` | `MPdfSigner` (also loads `pdfjs-dist`, which the module does not check) |
 
-The subpaths `/media`, `/flow`, `/gantt` and `/draw` have no peer package and are always registered. The module checks only the main package of each entry, while the library declares more optional peers: `MChart` also loads `vue-chartjs`, the rich text editor several `@tiptap/*` extensions, the code editor several `@codemirror/*` packages and the terminal `@xterm/addon-fit` (source: pkg:package.json:112-210; pkg:src/components/MChart.vue:103-106; docs@a6d865f:src/examples/dashboard/README.md:25-27). With only the main package installed the component is registered, and the missing import fails when the component loads (inferred from source: pkg:src/components/MChart.vue:103-106).
+The subpaths `/media`, `/flow`, `/gantt` and `/draw` have no peer package and are always registered. The module checks only the main package of each entry, while the library declares more optional peers: `MChart` also loads `vue-chartjs`, the rich text editor several `@tiptap/*` extensions, the code editor several `@codemirror/*` packages and the terminal `@xterm/addon-fit` (source: pkg:package.json:127-225; pkg:src/components/MChart.vue:103-106; docs@6fd42e9:src/examples/dashboard/README.md:25-27). With only the main package installed the component is registered, and the missing import fails when the component loads (inferred from source: pkg:src/components/MChart.vue:103-106).
 
 ### Composables
 
-Only values whose name matches `use` plus a capital letter are registered, as `use` + prefix + the rest of the name; the default prefix is `M3` (source: nuxt:dist/module.mjs:63-70). In library 1.10.2 that is 30 composables:
+Only values whose name matches `use` plus a capital letter are registered, as `use` + prefix + the rest of the name; the default prefix is `M3` (source: nuxt:dist/module.mjs:65-72). In library 1.11.0 that is 31 composables (`useM3Confirm` is new):
 
 | Entry point | Auto-imported as |
 |---|---|
-| main | `useM3Theme`, `useM3ColorPalette`, `useM3Undo`, `useM3Confetti`, `useM3Fireworks`, `useM3Reactions`, `useM3ContainerTransform`, `useM3Toast`, `useM3FieldBg`, `useM3Locale`, `useM3Device`, `useM3AutoGrow`, `useM3ThemeTokens`, `useM3ScrollReveal`, `useM3WindowSizeClass`, `useM3Notification`, `useM3Debounce`, `useM3PageProgress`, `useM3Spring`, `useM3FloorPlan` |
+| main | `useM3Theme`, `useM3ColorPalette`, `useM3Undo`, `useM3Confetti`, `useM3Fireworks`, `useM3Reactions`, `useM3ContainerTransform`, `useM3Toast`, `useM3Confirm`, `useM3FieldBg`, `useM3Locale`, `useM3Device`, `useM3AutoGrow`, `useM3ThemeTokens`, `useM3ScrollReveal`, `useM3WindowSizeClass`, `useM3Notification`, `useM3Debounce`, `useM3PageProgress`, `useM3Spring`, `useM3FloorPlan` |
 | `/map` (needs `maplibre-gl`) | `useM3Map`, `useM3MapLayers`, `useM3MapFilter` |
 | `/pdf` (needs `pdfjs-dist`) | `useM3Pdf` |
 | `/media` | `useM3MediaPlayer` |
@@ -65,13 +65,13 @@ Only values whose name matches `use` plus a capital letter are registered, as `u
 | `/gantt` | `useM3Gantt`, `useM3ResourceTimeline` |
 | `/draw` | `useM3Drawing` |
 
-(source: pkg:dist/api.json; nuxt:README.md:73-93; nuxtrepo@24c58d9:CHANGELOG.md:12)
+(source: pkg:dist/api.json; nuxt:README.md:73-94; nuxtrepo@f3f1e3c:CHANGELOG.md:23)
 
 ### What is not auto-imported
 
-The other 141 non-directive, non-`use*` values (functions and constants such as `palettes`, `generateScheme`, `seedFromImage`, `motionSprings`, `fireConfetti`, `luhnCheck`, `formatPhone`, `toDrawSvg`, `createM3UI`, `themeInitScript`) and every type must be imported from `@m3ui-vue/m3ui-vue` or its subpath as usual (source: nuxt:README.md:95; nuxt:dist/module.mjs:66-67).
+The other 141 non-directive, non-`use*` values (functions and constants such as `palettes`, `generateScheme`, `seedFromImage`, `motionSprings`, `fireConfetti`, `luhnCheck`, `formatPhone`, `toDrawSvg`, `createM3UI`, `themeInitScript`) and every type must be imported from `@m3ui-vue/m3ui-vue` or its subpath as usual (source: nuxt:README.md:96; nuxt:dist/module.mjs:68-69).
 
-The eleven directives (`v-ripple`, `v-tooltip`, `v-reveal`, `v-state-layer`, `v-focus-ring`, `v-scroll-elevation`, `v-long-press`, `v-swipe`, `v-click-outside`, `v-skeleton`, `v-sparkle`) are not imports at all: the plugin registers them globally on the Vue app, so they work in any template (source: pkg:src/plugin.ts:141-152; nuxt:dist/runtime/plugin.js:40).
+The eleven directives (`v-ripple`, `v-tooltip`, `v-reveal`, `v-state-layer`, `v-focus-ring`, `v-scroll-elevation`, `v-long-press`, `v-swipe`, `v-click-outside`, `v-skeleton`, `v-sparkle`) are not imports at all: the plugin registers them globally on the Vue app, so they work in any template (source: pkg:src/plugin.ts:152-163; nuxt:dist/runtime/plugin.js:40).
 
 ### Switching it off or renaming
 
@@ -79,9 +79,9 @@ The eleven directives (`v-ripple`, `v-tooltip`, `v-reveal`, `v-state-layer`, `v-
 - `composables: false` registers no composables; import `useTheme` and the rest yourself.
 - `composables: { prefix: 'X' }` gives `useXTheme`; an object without `prefix` gives no prefix at all (`useTheme`), while `true` gives `M3`.
 
-(source: nuxt:dist/module.d.mts:30-39; nuxt:dist/module.mjs:58-69)
+(source: nuxt:dist/module.d.mts:31-40; nuxt:dist/module.mjs:60-71)
 
-- When local components are registered with `pathPrefix: false`, avoid naming app components with an `M` + uppercase prefix (e.g. `MButton`), or they may collide with M3UI auto-imports (inferred from source: nuxt:dist/module.mjs:60).
+- When local components are registered with `pathPrefix: false`, avoid naming app components with an `M` + uppercase prefix (e.g. `MButton`), or they may collide with M3UI auto-imports (inferred from source: nuxt:dist/module.mjs:62).
 
 ## Examples
 
@@ -134,7 +134,7 @@ const ids = palettes.map(palette => palette.id)
 
 ## Pitfalls
 
-- A tag of an optional entry (for example `MMap` or `MPdfViewer`) renders as an unknown element when its peer package is missing; install the peer, do not import the component by hand (source: nuxt:dist/module.mjs:50-56).
-- `useM3Pdf`, `useM3Map`, `useM3MapLayers` and `useM3MapFilter` exist only with their peers too (source: nuxt:dist/module.mjs:67; nuxtrepo@24c58d9:CHANGELOG.md:53).
-- Do not write `useTheme()` in a Nuxt page expecting an auto-import: with the default prefix only `useM3Theme()` exists (source: nuxt:dist/module.mjs:69).
-- Auto-imports are resolved at build time from the installed library's `api.json`; after upgrading the library restart the dev server so the new names appear (inferred from source: nuxt:dist/module.mjs:42-70).
+- A tag of an optional entry (for example `MMap` or `MPdfViewer`) renders as an unknown element when its peer package is missing; install the peer, do not import the component by hand (source: nuxt:dist/module.mjs:52-58).
+- `useM3Pdf`, `useM3Map`, `useM3MapLayers` and `useM3MapFilter` exist only with their peers too (source: nuxt:dist/module.mjs:69; nuxtrepo@f3f1e3c:CHANGELOG.md:64).
+- Do not write `useTheme()` in a Nuxt page expecting an auto-import: with the default prefix only `useM3Theme()` exists (source: nuxt:dist/module.mjs:71).
+- Auto-imports are resolved at build time from the installed library's `api.json`; after upgrading the library restart the dev server so the new names appear (inferred from source: nuxt:dist/module.mjs:44-72).

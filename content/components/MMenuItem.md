@@ -17,8 +17,8 @@ sources:
   - "pkg:src/components/MMenu.vue"
   - "pkg:src/__tests__/MMenuItem.test.ts"
   - "pkg:src/__tests__/MMenu.test.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/navigation/MMenu.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/navigation/MMenu.vue"
   - "https://m3.material.io/components/menus/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -46,7 +46,7 @@ One row of an `MMenu` or `MContextMenu`: an optional leading icon, a label, an o
 - Selectable (`selected` set to true or false): `menuitemradio`; checkable (`checked` set): `menuitemcheckbox`. A prop left `undefined` means "not a choice": `:selected="false"` (a bound boolean) is still selectable, only omitting it makes a plain item (a bare `selected="false"` attribute is the string "false", which is truthy: always use the bound form) (source: pkg:src/components/MMenuItem.vue:48-61; pkg:src/__tests__/MMenuItem.test.ts:20-34).
 - While on, a selectable or checkable item is `bg-tertiary-container text-on-tertiary-container` with 12px corners on all four sides; off, a run of consecutive choices rounds the outer corners of the first (top) and last (bottom) to 12px and keeps 4px between them. The corners morph on a spring (source: pkg:src/components/MMenuItem.vue:78-99; pkg:src/__tests__/MMenuItem.test.ts:51-76).
 - Selected icon: with no `icon`, a check icon (or `selectedIcon`) slides in beside the label while on. With an `icon`, that icon stays and turns filled; with `selectedIcon` it is swapped for it (source: pkg:src/components/MMenuItem.vue:62-65; pkg:src/components/MMenuItem.vue:272-289; pkg:src/__tests__/MMenuItem.test.ts:77-84).
-- Icon slot (gets `{ on }`): replaces the leading icon with anything that fits the 20px box; it also wins over the sliding check (source: pkg:src/components/MMenuItem.vue:275-281; pkg:src/__tests__/MMenuItem.test.ts:85-101; lib@63e26b0:CHANGELOG.md:451).
+- Icon slot (gets `{ on }`): replaces the leading icon with anything that fits the 20px box; it also wins over the sliding check (source: pkg:src/components/MMenuItem.vue:275-281; pkg:src/__tests__/MMenuItem.test.ts:85-101; lib@79fce0d:CHANGELOG.md:491).
 - Submenu: when the children slot is used, the shortcut is hidden and a `chevron_right` is shown (source: pkg:src/components/MMenuItem.vue:291-292).
 
 ## Behavior
@@ -57,7 +57,7 @@ One row of an `MMenu` or `MContextMenu`: an optional leading icon, a label, an o
   3. a `checked` item emits `update:checked` with the negated value, then `click`;
   4. otherwise it emits `click`;
   5. the menu then closes, unless `keepOpen` is true. `keepOpen` defaults to true for `checked` items, false for everything else (`keepOpen: false` on a checked item closes it).
-- Flyout hover: with a mouse the submenu opens on pointer enter and closes on leave when the pointer does not move into the submenu; touch and pen are ignored on purpose so a tap does not close it before its click (source: pkg:src/components/MMenuItem.vue:207-228; lib@63e26b0:CHANGELOG.md:876).
+- Flyout hover: with a mouse the submenu opens on pointer enter and closes on leave when the pointer does not move into the submenu; touch and pen are ignored on purpose so a tap does not close it before its click (source: pkg:src/components/MMenuItem.vue:207-228; lib@79fce0d:CHANGELOG.md:916).
 - The flyout panel is Teleported to `<body>`, placed to the right of the item, else to the left, else clamped; `z-index` 501 (source: pkg:src/components/MMenuItem.vue:151-179; pkg:src/components/MMenuItem.vue:296-324).
 - `to` renders a `RouterLink` instead of a `<button>` (needs vue-router or Nuxt); the `to` of a disabled item is still passed on (source: pkg:src/components/MMenuItem.vue:117; pkg:src/components/MMenuItem.vue:241-246).
 - The item measures its neighbours with a `MutationObserver` on its parent's child list to decide its corner shape; a run is consecutive siblings that are all selectable (source: pkg:src/components/MMenuItem.vue:66-76; pkg:src/components/MMenuItem.vue:101-110).
@@ -66,7 +66,7 @@ One row of an `MMenu` or `MContextMenu`: an optional leading icon, a label, an o
 
 - Plain items: `px-4`, `hover:bg-on-surface/8`; danger items `text-error hover:bg-error/8`. Selectable items sit 4px in from the panel edges with a state layer drawn by a `::before` so it also tints the selected container (source: pkg:src/components/MMenuItem.vue:238-265).
 - `danger` has no effect on a selectable or checkable item (the selectable class branch has no error colour) (inferred from source: pkg:src/components/MMenuItem.vue:250-265).
-- Keyboard focus is a 2px inset `ring-secondary` (source: pkg:src/components/MMenuItem.vue:249; lib@63e26b0:CHANGELOG.md:931).
+- Keyboard focus is a 2px inset `ring-secondary` (source: pkg:src/components/MMenuItem.vue:249; lib@79fce0d:CHANGELOG.md:971).
 - Pass layout classes through `class`; the item's root is a wrapper `<div>` holding the button, so a class lands on the wrapper, not on the button (inferred from source: pkg:src/components/MMenuItem.vue:232-240).
 
 ## Accessibility

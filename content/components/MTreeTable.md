@@ -16,8 +16,8 @@ sources:
   - "pkg:src/composables/useLocale.ts"
   - "pkg:src/__tests__/iconButtonNames.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/tables/MTreeTable.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/tables/MTreeTable.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -56,7 +56,7 @@ A table for hierarchical data: a row may carry a `children` array, and the first
 - Expand and collapse apply to rows by `rowKey`, in any depth. The flat row list is recomputed from `rows` and the expansion set, so replacing `rows` keeps the open state of keys that still exist (source: pkg:src/components/MTreeTable.vue:83-95).
 - `rowClick` is emitted for a click anywhere on a row, with the row object (including its `children`). The chevron stops propagation, so toggling does not emit it (source: pkg:src/components/MTreeTable.vue:138; pkg:src/components/MTreeTable.vue:153).
 - Rows are keyed by `row[rowKey]`, falling back to the index; expansion is also stored by `rowKey` (source: pkg:src/components/MTreeTable.vue:135; pkg:src/components/MTreeTable.vue:67-72).
-- No animation: the CHANGELOG once listed a height and opacity transition for the table, but the installed template swaps rows without a transition (searched the file for `Transition`; none) (source: lib@63e26b0:CHANGELOG.md:1198) (inferred from source: pkg:src/components/MTreeTable.vue:107-179).
+- No animation: the CHANGELOG once listed a height and opacity transition for the table, but the installed template swaps rows without a transition (searched the file for `Transition`; none) (source: lib@79fce0d:CHANGELOG.md:1238) (inferred from source: pkg:src/components/MTreeTable.vue:107-179).
 
 ## Styling
 
@@ -65,10 +65,10 @@ A table for hierarchical data: a row may carry a `children` array, and the first
 
 ## Accessibility
 
-- Native `<table>` structure. The chevron is a real `button` with `aria-expanded` and an accessible name from the locale (`expand` or `collapse`), and the test suite checks that icon buttons like it have names (source: pkg:src/components/MTreeTable.vue:147-155; pkg:src/__tests__/iconButtonNames.test.ts:41; lib@63e26b0:CHANGELOG.md:546).
+- Native `<table>` structure. The chevron is a real `button` with `aria-expanded` and an accessible name from the locale (`expand` or `collapse`), and the test suite checks that icon buttons like it have names (source: pkg:src/components/MTreeTable.vue:147-155; pkg:src/__tests__/iconButtonNames.test.ts:41; lib@79fce0d:CHANGELOG.md:586).
 - Not provided: `role="treegrid"`, `aria-level`, arrow-key navigation, a caption, keyboard row activation. Rows are clickable by mouse and touch only (inferred from source: pkg:src/components/MTreeTable.vue:133-139).
 - The chevron button is 24px, below a 48px touch target (source: pkg:src/components/MTreeTable.vue:151).
-- Locale keys: `expand`, `collapse`, `noResults` (the CHANGELOG records that an earlier hard-coded Spanish empty text was replaced by the locale) (source: pkg:src/components/MTreeTable.vue:148; pkg:src/components/MTreeTable.vue:172; lib@63e26b0:CHANGELOG.md:900).
+- Locale keys: `expand`, `collapse`, `noResults` (the CHANGELOG records that an earlier hard-coded Spanish empty text was replaced by the locale) (source: pkg:src/components/MTreeTable.vue:148; pkg:src/components/MTreeTable.vue:172; lib@79fce0d:CHANGELOG.md:940).
 
 ## SSR / Nuxt
 
@@ -194,8 +194,8 @@ const rows = [{ id: 1, name: 'Magazyn', children: [{ id: 2, name: 'Strefa A' }] 
 - Only the first column indents; a cell slot for the first column must not draw its own chevron, because the component already draws one before the slot content (source: pkg:src/components/MTreeTable.vue:146-160).
 - `rowClick` fires for any click inside a row, including links and buttons you put in cell slots; stop the click event in your own controls (source: pkg:src/components/MTreeTable.vue:138).
 - Expansion is not persisted. If users should return to the same open nodes, keep your own state and rebuild `rows` with it (there is no model for it), or remount with `defaultExpanded` (inferred from source: pkg:src/components/MTreeTable.vue:52-54).
-- The package exports the `TreeTableRow` and `TreeTableColumn` types from its entry point (`dist/index.d.ts`), but they are not in the generated type list; plain objects with an optional `children` array are accepted (source: pkg:dist/index.d.ts:314).
-- The CHANGELOG mentions an expand animation, but the installed template shows none; do not count on motion (source: lib@63e26b0:CHANGELOG.md:1198; pkg:src/components/MTreeTable.vue:132-168).
+- The package exports the `TreeTableRow` and `TreeTableColumn` types from its entry point (`dist/index.d.ts`), but they are not in the generated type list; plain objects with an optional `children` array are accepted (source: pkg:dist/index.d.ts:317).
+- The CHANGELOG mentions an expand animation, but the installed template shows none; do not count on motion (source: lib@79fce0d:CHANGELOG.md:1238; pkg:src/components/MTreeTable.vue:132-168).
 
 ## Demo
 

@@ -8,17 +8,17 @@ related: [MMenu, MDialog, MTextField, MButton]
 keywords: [click outside, outside click, close on outside click, dismiss, popover, dropdown, inline editor, press outside, exclude, panel, v-click-outside]
 sources:
   - "pkg:src/directives/vClickOutside.ts:1-90"
-  - "pkg:src/plugin.ts:150"
+  - "pkg:src/plugin.ts:161"
   - "pkg:src/__tests__/vClickOutside.test.ts:28-82"
   - "nuxt:dist/runtime/plugin.js:40"
-  - "lib@63e26b0:CHANGELOG.md:473"
-  - "docs@a6d865f:src/pages/directives/v-click-outside.vue"
+  - "lib@79fce0d:CHANGELOG.md:513"
+  - "docs@6fd42e9:src/pages/directives/v-click-outside.vue"
 verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 ---
 
 ## Summary
 
-`v-click-outside` runs a handler when a press lands outside the element: close your own panel, popover or inline editor. The library's menus, selects and dialogs already do this themselves (source: docs@a6d865f:src/pages/directives/v-click-outside.vue). Added in 1.2.0 (source: lib@63e26b0:CHANGELOG.md:473).
+`v-click-outside` runs a handler when a press lands outside the element: close your own panel, popover or inline editor. The library's menus, selects and dialogs already do this themselves (source: docs@6fd42e9:src/pages/directives/v-click-outside.vue). Added in 1.2.0 (source: lib@79fce0d:CHANGELOG.md:513).
 
 ## Usage
 
@@ -28,7 +28,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 
 ### When not to use
 
-- `MMenu`, `MDialog`, `MSelect` and other built-in overlays: they handle outside presses on their own (source: docs@a6d865f:src/pages/directives/v-click-outside.vue).
+- `MMenu`, `MDialog`, `MSelect` and other built-in overlays: they handle outside presses on their own (source: docs@6fd42e9:src/pages/directives/v-click-outside.vue).
 - As an accessibility mechanism on its own: a panel that closes on an outside press also needs a keyboard way to close (Escape or a button) (inferred from source: pkg:src/directives/vClickOutside.ts:47-54).
 
 ### Value
@@ -55,7 +55,7 @@ A handler `(event: PointerEvent | MouseEvent) => void`, or `{ handler?, exclude?
 ## SSR / Nuxt
 
 - Works in `mounted` only (so a `v-if` panel is armed when it appears); nothing runs on the server (source: pkg:src/directives/vClickOutside.ts:64-76).
-- Registered globally by the Nuxt module's plugin; no import (source: nuxt:dist/runtime/plugin.js:40; pkg:src/plugin.ts:150).
+- Registered globally by the Nuxt module's plugin; no import (source: nuxt:dist/runtime/plugin.js:40; pkg:src/plugin.ts:161).
 
 ## Examples
 
@@ -149,12 +149,12 @@ const open = ref(false)
 
 ## Pitfalls
 
-- Content that a panel teleports elsewhere (a menu opened inside it) is not inside the host in the DOM: add its selector or element to `exclude` (source: docs@a6d865f:src/pages/directives/v-click-outside.vue).
+- Content that a panel teleports elsewhere (a menu opened inside it) is not inside the host in the DOM: add its selector or element to `exclude` (source: docs@6fd42e9:src/pages/directives/v-click-outside.vue).
 - The toggle button that opens the panel must be in `exclude`, or `pointerdown` closes the panel and the following click reopens it (inferred from source: pkg:src/directives/vClickOutside.ts:35-44; pkg:src/directives/vClickOutside.ts:46-54).
 - `pointerdown` (default) reacts to the start of a drag; for text selection inside a field use `event: 'click'` (source: pkg:src/directives/vClickOutside.ts:12-13).
-- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@a6d865f:src/pages/directives/v-click-outside.vue).
+- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@6fd42e9:src/pages/directives/v-click-outside.vue).
 - An inline arrow as the value is a new function every render; that is harmless, because the handler is read from the latest options on each event (source: pkg:src/directives/vClickOutside.ts:77-82).
 
 ## Demo
 
-https://m3ui.dev/directives/v-click-outside (source: docs@a6d865f:src/pages/directives/v-click-outside.vue)
+https://m3ui.dev/directives/v-click-outside (source: docs@6fd42e9:src/pages/directives/v-click-outside.vue)

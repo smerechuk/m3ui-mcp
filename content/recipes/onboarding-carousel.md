@@ -14,7 +14,7 @@ sources:
   - "pkg:src/components/MCarousel.vue:539-544"
   - "pkg:src/components/MCarousel.vue:221-222"
   - "pkg:src/components/MCarousel.vue:500-501"
-  - "pkg:src/index.ts:109"
+  - "pkg:src/index.ts:111"
 verified:
   by: "R3"
   at: "2026-12-04"

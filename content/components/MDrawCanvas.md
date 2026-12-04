@@ -18,9 +18,9 @@ sources:
   - "pkg:src/composables/useDrawing.ts:1-53"
   - "pkg:src/__tests__/MDrawCanvas.test.ts:28-118"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:415"
-  - "docs@a6d865f:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:455"
+  - "docs@6fd42e9:src/pages/components/draw/MDrawCanvas.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -35,7 +35,7 @@ verified:
 
 ### When to use
 
-- Annotations on warehouse photos or damage reports, freehand inspection sketches, multi-page notebooks (`mode="pages"`), or diagram markups over a `backgroundImage` (source: pkg:src/components/MDrawCanvas.vue:46-60; docs@a6d865f:src/pages/components/draw/MDrawCanvas.vue).
+- Annotations on warehouse photos or damage reports, freehand inspection sketches, multi-page notebooks (`mode="pages"`), or diagram markups over a `backgroundImage` (source: pkg:src/components/MDrawCanvas.vue:46-60; docs@6fd42e9:src/pages/components/draw/MDrawCanvas.vue).
 - Apps that persist drawings as plain JSON (`v-model` `DrawItem[]`) and optionally export static SVG or PNG snapshots via `exportSvg` / `exportPng` (source: pkg:src/components/MDrawCanvas.vue:96; pkg:src/components/MDrawCanvas.vue:622-634).
 
 ### When not to use
@@ -60,7 +60,7 @@ verified:
 ## Styling
 
 - `.m3-draw-canvas` defines `position: relative`, `overflow: hidden`, `min-height: 240px`, and `background-color: var(--color-surface-container)` inside `@layer base`, so utility classes like `h-[480px]` or `rounded-xl` override them cleanly (source: pkg:src/components/MDrawCanvas.vue:805-812).
-- `paper` defaults to `"#ffffff"` (for the infinite sheet or each page) regardless of dark mode, mimicking physical paper (source: pkg:src/components/MDrawCanvas.vue:52; pkg:src/components/MDrawCanvas.vue:81; docs@a6d865f:src/pages/components/draw/MDrawCanvas.vue:58).
+- `paper` defaults to `"#ffffff"` (for the infinite sheet or each page) regardless of dark mode, mimicking physical paper (source: pkg:src/components/MDrawCanvas.vue:52; pkg:src/components/MDrawCanvas.vue:81; docs@6fd42e9:src/pages/components/draw/MDrawCanvas.vue:58).
 - **Wheel and touch are captured**: the non-passive `wheel` listener calls `preventDefault()` for every wheel event over the canvas (plain wheel pans, Ctrl/Meta zooms), and the root has `touch-action: none`, `select-none`, `role="application"`, `tabindex="0"` and a suppressed context menu, so the page cannot scroll while the pointer is over the canvas (source: pkg:src/components/MDrawCanvas.vue:475-486; pkg:src/components/MDrawCanvas.vue:640; pkg:src/components/MDrawCanvas.vue:685-700).
 - The root is a single element without `inheritAttrs: false`, so `class`/`style` merge onto it; its inline `cursor` style follows the active tool (source: pkg:src/components/MDrawCanvas.vue:685-688).
 
@@ -72,7 +72,7 @@ verified:
 ## SSR / Nuxt
 
 - Marked `ssr: caveats`: `useId()` stabilizes SVG IDs and `ResizeObserver` / `wheel` listeners run only on mount, but canvas dimensions start at `0×0` until mounted (so infinite-mode background rects have zero size on SSR and initial `fitView()` runs client-side) (source: pkg:src/components/MDrawCanvas.vue:119; pkg:src/components/MDrawCanvas.vue:605-610; pkg:src/components/MDrawCanvas.vue:638-648).
-- Auto-imported in Nuxt as `<MDrawCanvas>` from `@m3ui-vue/m3ui-vue/draw` with no external peer dependencies (source: nuxt:dist/module.mjs:56-61).
+- Auto-imported in Nuxt as `<MDrawCanvas>` from `@m3ui-vue/m3ui-vue/draw` with no external peer dependencies (source: nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

@@ -19,11 +19,11 @@ sources:
   - "material-web@875a8b6:tokens/versions/v0_192/_md-comp-filled-select.scss"
   - "https://m3.material.io/components/menus"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MSelect.vue:28-70"
-  - "pkg:src/components/MSelect.vue:143-170"
-  - "pkg:src/components/MSelect.vue:245-270"
-  - "pkg:src/components/MSelect.vue:318-340"
-  - "pkg:src/components/MSelect.vue:362-392"
+  - "pkg:src/components/MSelect.vue:32-74"
+  - "pkg:src/components/MSelect.vue:154-181"
+  - "pkg:src/components/MSelect.vue:256-281"
+  - "pkg:src/components/MSelect.vue:330-352"
+  - "pkg:src/components/MSelect.vue:374-404"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -70,13 +70,13 @@ combobox pattern. M3UI's `MSelect` is the same visual idea driven by an `options
   (`null` when cleared).
 - Field: `role="combobox"` with `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`,
   `aria-labelledby`, `aria-required`, `aria-invalid`, `aria-disabled`; list `role="listbox"`, options `role="option"`
-  with `aria-selected`; `tabindex` 0 (source: pkg:src/components/MSelect.vue:255-264 and
-  pkg:src/components/MSelect.vue:322-333).
+  with `aria-selected`; `tabindex` 0 (source: pkg:src/components/MSelect.vue:266-275 and
+  pkg:src/components/MSelect.vue:334-345).
 - Keys: Enter or Space toggle; while open **ArrowUp/ArrowDown change the selected value immediately** (wrapping,
   skipping disabled options) rather than moving a highlight; Escape closes and stops propagation so a surrounding
-  `MDialog` stays open (source: pkg:src/components/MSelect.vue:143-166).
+  `MDialog` stays open (source: pkg:src/components/MSelect.vue:154-177).
 - `mode="modal"`: the list opens in a dialog (`role="dialog"`, `aria-modal`) with radio-style rows, body scroll lock and
-  the Escape stack (source: pkg:src/components/MSelect.vue:362-392).
+  the Escape stack (source: pkg:src/components/MSelect.vue:374-404).
 
 ## Differences
 

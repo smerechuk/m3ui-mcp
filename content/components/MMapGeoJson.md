@@ -22,10 +22,10 @@ sources:
   - "pkg:src/__tests__/MMap.test.ts:246-292"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:486"
-  - "lib@63e26b0:CHANGELOG.md:593"
-  - "docs@a6d865f:src/pages/components/map/MMapGeoJson.vue"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:526"
+  - "lib@79fce0d:CHANGELOG.md:633"
+  - "docs@6fd42e9:src/pages/components/map/MMapGeoJson.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -80,7 +80,7 @@ verified:
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapGeoJson` calls `useMap()`, which throws outside `<MMap>`, while inside `<MMap>` it never executes during SSR because `<MMap>` waits for client `map` readiness before mounting its default slot (source: pkg:src/components/MMapGeoJson.vue:45; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapGeoJson>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
+- Nuxt auto-imports `<MMapGeoJson>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

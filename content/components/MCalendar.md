@@ -12,14 +12,14 @@ keywords: [calendar, month grid, monthly calendar, events, schedule, date click]
 sources:
   - "pkg:src/components/MCalendar.vue:1-200"
   - "pkg:src/composables/useLocale.ts:19-20"
-  - "pkg:src/composables/useLocale.ts:84-85"
-  - "pkg:src/composables/useLocale.ts:664-665"
-  - "pkg:src/composables/useLocale.ts:714-715"
+  - "pkg:src/composables/useLocale.ts:86-87"
+  - "pkg:src/composables/useLocale.ts:671-672"
+  - "pkg:src/composables/useLocale.ts:721-722"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:56-60"
-  - "lib@63e26b0:CHANGELOG.md:898"
-  - "docs@a6d865f:src/pages/components/advanced/MCalendar.vue"
+  - "nuxt:dist/module.mjs:58-62"
+  - "lib@79fce0d:CHANGELOG.md:938"
+  - "docs@6fd42e9:src/pages/components/advanced/MCalendar.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -58,7 +58,7 @@ verified:
 - Month navigation (previous month, next month, go to today) mutates internal view state initialized to `new Date()`; the active month is not controlled by a prop or emitted on change (inferred from source: pkg:src/components/MCalendar.vue:51; pkg:src/components/MCalendar.vue:108-110).
 - Events are indexed strictly by exact string match on `event.date` (`YYYY-MM-DD`); multi-day ranges and time portions are not parsed (source: pkg:src/components/MCalendar.vue:62-65; pkg:src/components/MCalendar.vue:84-88).
 - Clicking a day cell emits `dateClick` with its `YYYY-MM-DD` string; clicking an event pill calls `@click.stop` and emits `eventClick` with the `CalendarEvent` object without bubbling to `dateClick` (source: pkg:src/components/MCalendar.vue:161; pkg:src/components/MCalendar.vue:185).
-- `locale` overrides `useLocale().lang` for `Intl.DateTimeFormat`; `todayLabel`, `prevMonthLabel`, and `nextMonthLabel` override `today`, `previousMonth`, and `nextMonth` locale strings, while the overflow indicator uses `more` from `useLocale()` (source: pkg:src/components/MCalendar.vue:39-44; pkg:src/components/MCalendar.vue:126-135; pkg:src/components/MCalendar.vue:194; lib@63e26b0:CHANGELOG.md:898).
+- `locale` overrides `useLocale().lang` for `Intl.DateTimeFormat`; `todayLabel`, `prevMonthLabel`, and `nextMonthLabel` override `today`, `previousMonth`, and `nextMonth` locale strings, while the overflow indicator uses `more` from `useLocale()` (source: pkg:src/components/MCalendar.vue:39-44; pkg:src/components/MCalendar.vue:126-135; pkg:src/components/MCalendar.vue:194; lib@79fce0d:CHANGELOG.md:938).
 
 ## Styling
 
@@ -69,12 +69,12 @@ verified:
 
 - Previous and next month `MIconButton` controls receive `aria-label` via `prevMonthLabel ?? locale.previousMonth` and `nextMonthLabel ?? locale.nextMonth`; the "Today" control and each event pill are native `<button type="button">` elements (source: pkg:src/components/MCalendar.vue:126-136; pkg:src/components/MCalendar.vue:179-189).
 - Day cells themselves are clickable `<div>` elements without `role="button"`, `tabindex`, or keyboard arrow navigation, so creating events via `dateClick` is pointer-only while event pills remain keyboard-focusable buttons (inferred from source: pkg:src/components/MCalendar.vue:152-162; pkg:src/components/MCalendar.vue:179-186).
-- Uses locale keys `previousMonth`, `nextMonth`, `today`, and `more` (source: pkg:src/composables/useLocale.ts:19-20; pkg:src/composables/useLocale.ts:84-85; pkg:src/composables/useLocale.ts:664-665; pkg:src/composables/useLocale.ts:714-715).
+- Uses locale keys `previousMonth`, `nextMonth`, `today`, and `more` (source: pkg:src/composables/useLocale.ts:19-20; pkg:src/composables/useLocale.ts:86-87; pkg:src/composables/useLocale.ts:671-672; pkg:src/composables/useLocale.ts:721-722).
 
 ## SSR / Nuxt
 
 - Renders without a DOM on the server (verified in `ssr.test.ts`); `new Date()` is evaluated at setup for the initial month and today highlight, so server and client time zones near midnight can differ on the first render (source: pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/components/MCalendar.vue:51; pkg:src/components/MCalendar.vue:67).
-- Auto-imported in Nuxt as `<MCalendar>` (source: nuxt:dist/module.mjs:56-60).
+- Auto-imported in Nuxt as `<MCalendar>` (source: nuxt:dist/module.mjs:58-62).
 
 ## Examples
 

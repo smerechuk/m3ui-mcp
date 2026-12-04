@@ -3,26 +3,29 @@ id: confirm-destructive-action
 title: "Confirming a destructive action with a dialog"
 devices: [phone, tablet, desktop]
 components: [MConfirmDialog, MDialog, MButton, MTextField]
-composables: [useToast]
+composables: [useConfirm, useToast]
 guidelines: [accessibility, interaction-states]
-keywords: [confirm, dialog, delete, destructive, danger, are you sure, alert dialog, loading]
+keywords: [confirm, dialog, delete, destructive, danger, are you sure, alert dialog, loading, useconfirm, usem3confirm, promise confirm]
 sources:
   - "https://m3.material.io/components/dialogs/overview"
   - "https://m3.material.io/components/dialogs/accessibility"
   - "pkg:src/components/MConfirmDialog.vue:6-8"
   - "pkg:src/components/MConfirmDialog.vue:14-38"
   - "pkg:src/components/MConfirmDialog.vue:46-62"
-  - "pkg:src/components/MDialog.vue:36-37"
-  - "pkg:src/components/MDialog.vue:86-89"
-  - "pkg:src/components/MDialog.vue:106-108"
-  - "pkg:src/components/MDialog.vue:141-160"
-  - "pkg:src/components/MDialog.vue:185-187"
-  - "pkg:src/composables/useToast.ts:53-82"
+  - "pkg:src/components/MDialog.vue:41-42"
+  - "pkg:src/components/MDialog.vue:91-94"
+  - "pkg:src/components/MDialog.vue:111-113"
+  - "pkg:src/components/MDialog.vue:157-177"
+  - "pkg:src/components/MDialog.vue:202-204"
+  - "pkg:src/composables/useToast.ts:59-92"
+  - "pkg:src/composables/useConfirm.ts:1-116"
+  - "pkg:src/composables/_useFocusTrap.ts"
   - "pkg:src/components/MBottomSheet.vue:1-6"
-  - "pkg:src/components/MBottomSheet.vue:213"
+  - "pkg:src/components/MBottomSheet.vue:225"
+  - "pkg:src/components/MButton.vue"
 verified:
-  by: "R2"
-  at: "2026-12-02"
+  by: "update-1.11.0"
+  at: "2026-12-04"
   method: source-read
 ---
 
@@ -35,13 +38,14 @@ If the action can be reversed, prefer doing it at once and offering "Cofnij" in 
 ## Components
 
 - `MConfirmDialog`: title, message, cancel and confirm buttons, `danger` (error color on the confirm button), `loading` (spinner on confirm, cancel disabled), `closable`. It emits `confirm` and does not close itself: the dialog stays open until you set `v-model` to `false` (source: pkg:src/components/MConfirmDialog.vue:6-8; pkg:src/components/MConfirmDialog.vue:14-38).
-- `MDialog`: the shell, for a dialog with more than a message (a typed confirmation, a reason field). It has `role="dialog"`, `aria-modal` and `aria-labelledby` (source: pkg:src/components/MDialog.vue:141-160).
+- `MDialog`: the shell, for a dialog with more than a message (a typed confirmation, a reason field). It has `role="dialog"`, `aria-modal` and `aria-labelledby` (source: pkg:src/components/MDialog.vue:157-177).
 - `MButton`: the actions inside a custom `MDialog` `#actions` slot.
+- `useConfirm` (since 1.11.0; Nuxt name `useM3Confirm`): `await confirm({ title, message, … })` opens an `MConfirmDialog` from code and resolves `true` or `false`; one host for the whole app, calls queue (source: pkg:src/composables/useConfirm.ts:28-37; pkg:src/composables/useConfirm.ts:104-116).
 - `useToast`: the result after the dialog closes (Nuxt name `useM3Toast`).
 
 ## M3 guideline
 
-Label the confirm button with the verb it performs ("Usuń zamówienie"), not "OK" or "Tak". Put the cancel action first and the destructive one last. Focus must move into the dialog and come back to the trigger afterwards (source: https://m3.material.io/components/dialogs/accessibility). M3UI colors the confirm button with `danger` and closes on Escape for the top-most dialog only (source: pkg:src/components/MDialog.vue:106-108), but it does not manage focus: the dialog sets no focus on open and does not restore it (inferred from source: pkg:src/components/MDialog.vue:141-160). See gaps.md, section "Focus management in modals".
+Label the confirm button with the verb it performs ("Usuń zamówienie"), not "OK" or "Tak". Put the cancel action first and the destructive one last. Focus must move into the dialog and come back to the trigger afterwards (source: https://m3.material.io/components/dialogs/accessibility). M3UI colors the confirm button with `danger` and closes on Escape for the top-most dialog only (source: pkg:src/components/MDialog.vue:111-113), and since 1.11.0 it manages focus: focus moves to the first focusable element in the dialog (Cancel in `MConfirmDialog`), Tab stays inside, and focus returns to the trigger on close (source: pkg:src/components/MDialog.vue:116-126; pkg:src/composables/_useFocusTrap.ts:3-12).
 
 ## Code
 
@@ -102,88 +106,35 @@ async function remove() {
 </template>
 ```
 
-### One dialog for the whole app: `useConfirm` with a promise (Nuxt)
+### One dialog for the whole app: `useM3Confirm` with a promise (Nuxt)
 
-```ts
-// app/composables/useConfirm.ts
-export interface ConfirmOptions {
-  title: string
-  message: string
-  confirmLabel?: string
-  cancelLabel?: string
-  danger?: boolean
-}
-
-interface Pending extends ConfirmOptions {
-  resolve: (confirmed: boolean) => void
-}
-
-// State outside useState: holds a function (resolve) which does not serialize to the SSR payload.
-// Written only in a click handler, i.e. client-side only.
-const pending = shallowRef<Pending | null>(null)
-
-export function useConfirm() {
-  function ask(options: ConfirmOptions): Promise<boolean> {
-    pending.value?.resolve(false)
-    return new Promise((resolve) => {
-      pending.value = { ...options, resolve }
-    })
-  }
-
-  function settle(confirmed: boolean) {
-    pending.value?.resolve(confirmed)
-    pending.value = null
-  }
-
-  return { pending, ask, settle }
-}
-```
+Since 1.11.0 the library has this built in: `useConfirm()` (auto-imported in Nuxt as `useM3Confirm()`) opens an `MConfirmDialog` from code and resolves `true` or `false`. There is nothing to place in the layout. With `onConfirm` the request runs while the dialog stays open with a spinner; if it throws, the dialog stays open for another try (source: pkg:src/composables/useConfirm.ts:4-20; pkg:src/composables/useConfirm.ts:86-116).
 
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-// app/components/ConfirmHost.vue: one dialog, placed once in app.vue or the layout.
-const { pending, settle } = useConfirm()
-
-const open = computed({
-  get: () => !!pending.value,
-  set: (value: boolean) => {
-    if (!value) settle(false)
-  }
-})
-</script>
-
-<template>
-  <MConfirmDialog
-    v-model="open"
-    :title="pending?.title ?? ''"
-    :message="pending?.message ?? ''"
-    :confirm-label="pending?.confirmLabel"
-    :cancel-label="pending?.cancelLabel"
-    :danger="pending?.danger"
-    :closable="false"
-    @confirm="settle(true)"
-  />
-</template>
-```
-
-```vue
-<!-- nuxt -->
-<script setup lang="ts">
-// Usage: await instead of nested dialog-open state.
-const { ask } = useConfirm()
+// Usage: await instead of dialog-open state.
+const { confirm } = useM3Confirm()
 const toast = useM3Toast()
 
 async function emptyBasket(basketId: string) {
-  const confirmed = await ask({
+  const emptied = await confirm({
     title: 'Opróżnić koszyk?',
     message: 'Wszystkie zebrane pozycje wrócą do puli zamówień.',
     confirmLabel: 'Opróżnij koszyk',
-    danger: true
+    cancelLabel: 'Anuluj',
+    danger: true,
+    onConfirm: async () => {
+      try {
+        await $fetch(`/api/baskets/${basketId}/empty`, { method: 'POST' })
+      }
+      catch (error) {
+        toast.error('Nie udało się opróżnić koszyka')
+        throw error // keeps the dialog open
+      }
+    }
   })
-  if (!confirmed) return
-  await $fetch(`/api/baskets/${basketId}/empty`, { method: 'POST' })
-  toast.success('Koszyk jest pusty')
+  if (emptied) toast.success('Koszyk jest pusty')
 }
 </script>
 
@@ -226,7 +177,7 @@ watch(open, (value) => {
 
 ## Phone
 
-`MConfirmDialog` is a centered dialog with `max-w-sm` and 16 px of margin to the screen edge (source: pkg:src/components/MConfirmDialog.vue:46-52; pkg:src/components/MDialog.vue:145-150), so it fits a 360 px phone without changes. The buttons are `sm` (40 px high; see gaps.md, section "Touch targets and control sizes"): acceptable in a dialog with a clear gap between them, but for gloved hands give the actions `size="md"` in a custom `MDialog` instead.
+`MConfirmDialog` is a centered dialog with `max-w-sm` and 16 px of margin to the screen edge (source: pkg:src/components/MConfirmDialog.vue:46-52; pkg:src/components/MDialog.vue:161-166), so it fits a 360 px phone without changes. The buttons are `sm` (40 px high), and since 1.11.0 `MButton` adds an invisible 48 px tap target on touch screens (source: pkg:src/components/MButton.vue:111-117); for gloved hands give the actions `size="md"` in a custom `MDialog` instead.
 
 ## Wide window
 
@@ -235,11 +186,12 @@ The same component works unchanged: the box stays 384 px wide in the middle of t
 ## Pitfalls
 
 - `confirm` does not close the dialog (source: pkg:src/components/MConfirmDialog.vue:6-8). Forgetting `open = false` after success leaves the dialog open with a spinner for ever.
-- `MConfirmDialog` passes only `closable` to `MDialog`, so it has no `persistent`. Escape and a click on the scrim still emit `update:modelValue(false)` while `loading` is true (inferred from source: pkg:src/components/MConfirmDialog.vue:46-52; pkg:src/components/MDialog.vue:86-89). Guard the setter, as the first example does, or the user can dismiss a request that is still running.
-- `closable` only hides the header X button (source: pkg:src/components/MDialog.vue:185-187); with `persistent` on a custom `MDialog` the X disappears and Escape and the scrim stop closing, so you must provide a cancel button.
-- The dialog is teleported with `z-50`; toasts are `z-300` and sheets `z-200` (inferred from source: pkg:src/components/MDialog.vue:148; pkg:src/components/MBottomSheet.vue:213). A toast therefore shows above the dialog, which is fine for errors but covers the buttons on a short phone.
-- A confirmation opened from inside an `MBottomSheet` (for example "Delete" on a row in a sheet) renders behind the sheet: the dialog layer is `z-50` and the sheet layer `z-200`. Close the sheet first, then open the dialog, or confirm inside the sheet (source: pkg:src/components/MDialog.vue:148; pkg:src/components/MBottomSheet.vue:214).
-- `MDialog` and `MConfirmDialog` always render a `Teleport to="body"`, and the box is part of the first render when `modelValue` is already `true`. A dialog that is open on load (a "resume?" prompt driven by route state or a stored value) is therefore not in the Nuxt server HTML and can warn on hydration: open it in `onMounted`, or wrap it in `<ClientOnly>`. The examples above start closed and are safe (source: pkg:src/components/MDialog.vue:112-134; pkg:src/components/MDialog.vue:142-148).
+- `MConfirmDialog` passes only `closable` to `MDialog`, so it has no `persistent`. Escape and a click on the scrim still emit `update:modelValue(false)` while `loading` is true (inferred from source: pkg:src/components/MConfirmDialog.vue:46-52; pkg:src/components/MDialog.vue:91-94). Guard the setter, as the first example does, or the user can dismiss a request that is still running.
+- `closable` only hides the header X button (source: pkg:src/components/MDialog.vue:202-204); with `persistent` on a custom `MDialog` the X disappears and Escape and the scrim stop closing, so you must provide a cancel button.
+- The dialog is teleported with `z-50`; toasts are `z-300` and sheets `z-200` (inferred from source: pkg:src/components/MDialog.vue:164; pkg:src/components/MBottomSheet.vue:225). A toast therefore shows above the dialog, which is fine for errors but covers the buttons on a short phone.
+- A confirmation opened from inside an `MBottomSheet` (for example "Delete" on a row in a sheet) renders behind the sheet: the dialog layer is `z-50` and the sheet layer `z-200`. Close the sheet first, then open the dialog, or confirm inside the sheet (source: pkg:src/components/MDialog.vue:164; pkg:src/components/MBottomSheet.vue:226).
+- `MDialog` and `MConfirmDialog` always render a `Teleport to="body"`, and the box is part of the first render when `modelValue` is already `true`. A dialog that is open on load (a "resume?" prompt driven by route state or a stored value) is therefore not in the Nuxt server HTML and can warn on hydration: open it in `onMounted`, or wrap it in `<ClientOnly>`. The examples above start closed and are safe (source: pkg:src/components/MDialog.vue:128-150; pkg:src/components/MDialog.vue:158-164).
 - A scan from a hardware scanner is a stream of key presses. If a scan field stays focused behind the dialog, a scan can land in it. Stop listening to the scanner while a confirmation is open.
-- Use a module-level `shallowRef` (or `useState` with serializable data only) for the promise state. `useState` with a function inside breaks SSR payload serialization.
+- `useConfirm()` resolves `false` at once on the server and swallows an error thrown from `onConfirm` (the dialog stays open): report the error inside `onConfirm`, as the second example does (source: pkg:src/composables/useConfirm.ts:86-111).
+- The built-in confirm dialog is an `MDialog` at `z-50` too, so the sheet rule above applies to `useConfirm` as well (source: pkg:src/components/MDialog.vue:164).
 - The message is a plain string (`message: string`); line breaks and markup are not rendered. Put anything richer in a custom `MDialog` body.

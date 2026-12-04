@@ -11,21 +11,21 @@ nuxt: { autoImport: true, name: MMapHover }
 related: [MMap, MMapPopup, MMapControl, MMapIdentify, orvianAdapter, formatFieldValue, fieldLabel]
 keywords: [map hover, tooltip, feature preview, pointer info, mouseover]
 sources:
-  - "pkg:src/components/MMap.vue:565-605"
-  - "pkg:src/components/MMap.vue:452-469"
+  - "pkg:src/components/MMap.vue:568-608"
+  - "pkg:src/components/MMap.vue:455-472"
   - "pkg:src/components/MMap.vue:396"
   - "pkg:src/components/MMapHover.vue:1-132"
   - "pkg:src/composables/mapAdapters.ts:138-177"
   - "pkg:src/composables/useMap.ts:98-121"
-  - "pkg:src/composables/useLocale.ts:248"
+  - "pkg:src/composables/useLocale.ts:255"
   - "pkg:src/__tests__/MMapLayers.test.ts:274-301"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:594"
-  - "docs@a6d865f:src/pages/components/map/MMapHover.vue"
-  - "docs@a6d865f:src/examples/orvian/OrvianExample.vue:81"
-  - "docs@a6d865f:src/examples/registry.ts:126"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:634"
+  - "docs@6fd42e9:src/pages/components/map/MMapHover.vue"
+  - "docs@6fd42e9:src/examples/orvian/OrvianExample.vue:81"
+  - "docs@6fd42e9:src/examples/registry.ts:126"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -63,18 +63,18 @@ verified:
 
 ## Styling
 
-- Inherits `MMapPopup`'s M3 surface styling (`surface-container-high`, 16px corners, elevation 2) and styles the layer header with `bg-primary-container text-on-primary-container`, field labels in `text-label-small text-on-surface-variant`, and field values in `text-body-small text-on-surface` separated by `border-outline-variant` (source: pkg:src/components/MMapHover.vue:116-122; pkg:src/components/MMap.vue:565-605).
-- The corner toggle button follows `MMapControl` group button styling and switches to `primary-container` when `aria-pressed="true"` (source: pkg:src/components/MMap.vue:452-469).
+- Inherits `MMapPopup`'s M3 surface styling (`surface-container-high`, 16px corners, elevation 2) and styles the layer header with `bg-primary-container text-on-primary-container`, field labels in `text-label-small text-on-surface-variant`, and field values in `text-body-small text-on-surface` separated by `border-outline-variant` (source: pkg:src/components/MMapHover.vue:116-122; pkg:src/components/MMap.vue:568-608).
+- The corner toggle button follows `MMapControl` group button styling and switches to `primary-container` when `aria-pressed="true"` (source: pkg:src/components/MMap.vue:455-472).
 
 ## Accessibility
 
-- The corner toggle button has `aria-label` and a `v-tooltip` (the library's tooltip directive, no native `title` attribute) both set to `t.mapHoverInfo` (`"Info on hover"` by default), and `aria-pressed` bound to `modelValue` (source: pkg:src/components/MMapHover.vue:98-101; pkg:src/composables/useLocale.ts:248).
+- The corner toggle button has `aria-label` and a `v-tooltip` (the library's tooltip directive, no native `title` attribute) both set to `t.mapHoverInfo` (`"Info on hover"` by default), and `aria-pressed` bound to `modelValue` (source: pkg:src/components/MMapHover.vue:98-101; pkg:src/composables/useLocale.ts:255).
 - Because hover is pointer-only, pair `MMapHover` with `MMapIdentify` or an accessible list when the same information must be reachable by touch or keyboard (source: pkg:src/components/MMapHover.vue:5).
 
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapHover` calls `useMap()` and `useMapLayers()` without arguments, which throw outside `<MMap>`, while inside `<MMap>` it never mounts during SSR because `<MMap>` gates its slot on a v-if over the map instance (source: pkg:src/components/MMapHover.vue:34-35; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapHover>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
+- Nuxt auto-imports `<MMapHover>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

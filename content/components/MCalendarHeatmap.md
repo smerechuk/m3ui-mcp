@@ -15,11 +15,11 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:39"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:src/composables/_useCalendarMonth.ts:19-22"
-  - "pkg:src/composables/useLocale.ts:689-690"
+  - "pkg:src/composables/useLocale.ts:696-697"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:208"
-  - "docs@a6d865f:src/pages/components/data-display/MCalendarHeatmap.vue"
+  - "lib@79fce0d:CHANGELOG.md:248"
+  - "docs@6fd42e9:src/pages/components/data-display/MCalendarHeatmap.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -31,7 +31,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Visualizing daily volume across weeks or a year: shipped orders per day, picking throughput, scan errors or operator attendance (docs@a6d865f:src/pages/components/data-display/MCalendarHeatmap.vue).
+- Visualizing daily volume across weeks or a year: shipped orders per day, picking throughput, scan errors or operator attendance (docs@6fd42e9:src/pages/components/data-display/MCalendarHeatmap.vue).
 - Interactive day drill-down where clicking or keyboard-navigating to a day filters a daily log via `v-model` / `@select` (source: pkg:src/components/MCalendarHeatmap.vue:23-24; pkg:src/__tests__/MCalendarHeatmap.test.ts:34-55).
 
 ### When not to use
@@ -58,7 +58,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Styling
 
 - `color` accepts M3 roles (`primary`, `secondary`, `tertiary`, `error`, `success`, `on-surface`, `on-surface-variant`, `outline`, `inverse-primary`) or any CSS color string (source: pkg:src/components/MCalendarHeatmap.vue:93-94).
-- Each in-range cell exposes `data-date="YYYY-MM-DD"` and `data-level="<0..levels-1>"` for custom CSS selectors (source: pkg:src/components/MCalendarHeatmap.vue:290-291; lib@63e26b0:CHANGELOG.md:208).
+- Each in-range cell exposes `data-date="YYYY-MM-DD"` and `data-level="<0..levels-1>"` for custom CSS selectors (source: pkg:src/components/MCalendarHeatmap.vue:290-291; lib@79fce0d:CHANGELOG.md:248).
 - Hover adds a 1px inset `on-surface` border (`38%`), keyboard focus-visible shows a 2px `secondary` ring, and the selected cell (`modelValue`) gets a 2px `on-surface` ring (source: pkg:src/components/MCalendarHeatmap.vue:339-348).
 
 ## Accessibility
@@ -71,7 +71,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## SSR / Nuxt
 
 - Renders cleanly on SSR when `end` is provided or deterministic (`ssr.test.ts` passes `{ data: { '2026-11-20': 3 }, end: '2026-11-21' }`); on client mount it only adjusts horizontal scroll to the latest week (source: pkg:src/components/MCalendarHeatmap.vue:250-253; pkg:src/__tests__/ssr.test.ts:39; pkg:src/__tests__/ssr.test.ts:65-77).
-- Auto-imported in Nuxt as `<MCalendarHeatmap>` (source: nuxt:dist/module.mjs:56-60).
+- Auto-imported in Nuxt as `<MCalendarHeatmap>` (source: nuxt:dist/module.mjs:58-62).
 - **Hydration mismatch without `end`.** The visible range ends at `new Date()` when `end` is omitted, and cell dates and month / weekday labels are built from local-time `Date` objects and `Intl`, so a server in another time zone (or a render across midnight) produces a different grid than the browser. Always pass `end` (and `start` or `weeks`) from a value both sides share (source: pkg:src/components/MCalendarHeatmap.vue:107-110; pkg:src/components/MCalendarHeatmap.vue:139-181).
 
 ## Examples

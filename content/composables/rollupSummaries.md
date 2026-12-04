@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MGantt.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:408"
-  - "docs@a6d865f:src/pages/components/gantt/MGantt.vue"
-  - "docs@a6d865f:src/examples/roadmap/RoadmapExample.vue"
+  - "lib@79fce0d:CHANGELOG.md:448"
+  - "docs@6fd42e9:src/pages/components/gantt/MGantt.vue"
+  - "docs@6fd42e9:src/examples/roadmap/RoadmapExample.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---
@@ -27,13 +27,13 @@ Pure function that gives every summary task (one that has children through `pare
 ## Usage
 
 - `MGantt` already rolls summaries up for what it draws and for every array it emits, so you do not call this to feed the chart (source: pkg:src/components/MGantt.vue:145-146; pkg:src/components/MGantt.vue:155-157).
-- Use it when you show or store tasks outside the chart: a progress figure, a report, saving after an import, or before `criticalPath` on tasks that did not come from the chart (the roadmap demo rolls up before computing the finish) (source: docs@a6d865f:src/examples/roadmap/RoadmapExample.vue:47; docs@a6d865f:src/examples/roadmap/RoadmapExample.vue:59).
+- Use it when you show or store tasks outside the chart: a progress figure, a report, saving after an import, or before `criticalPath` on tasks that did not come from the chart (the roadmap demo rolls up before computing the finish) (source: docs@6fd42e9:src/examples/roadmap/RoadmapExample.vue:47; docs@6fd42e9:src/examples/roadmap/RoadmapExample.vue:59).
 - A task is a summary when another task names it as `parentId`, or when its `type` is `'summary'` (source: pkg:src/composables/ganttSchedule.ts:75-81).
 
 ## Lifecycle and SSR
 
 - No Vue or DOM, safe on the server (source: pkg:src/composables/ganttSchedule.ts:1-4).
-- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:66-69).
+- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:68-71).
 
 ## Behavior
 

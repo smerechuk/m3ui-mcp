@@ -7,8 +7,8 @@ composables: []
 guidelines: [accessibility, interaction-states]
 keywords: [loading state, error state, empty state, retry, try again, network error, offline, no data, first run, fetch states, loading error empty, placeholder screen]
 sources:
-  - "pkg:src/components/MLoadingIndicator.vue:189"
-  - "pkg:src/components/MLoadingIndicator.vue:192-193"
+  - "pkg:src/components/MLoadingIndicator.vue:190"
+  - "pkg:src/components/MLoadingIndicator.vue:193-194"
   - "pkg:src/components/MResult.vue:7-8"
   - "pkg:src/components/MResult.vue:29-35"
   - "pkg:src/components/MResult.vue:62-70"
@@ -27,7 +27,7 @@ For a list with a search field whose search can find nothing see the `list-searc
 
 ## Components
 
-- `MLoadingIndicator`: the M3 shape-changing indicator; `size` (default 48), `contained`, `color`, `label`. It has `role="status"` and its `label` as `aria-label`, and it is `inline-flex`, so center it yourself (source: pkg:src/components/MLoadingIndicator.vue:189; pkg:src/components/MLoadingIndicator.vue:192-193).
+- `MLoadingIndicator`: the M3 shape-changing indicator; `size` (default 48), `contained`, `color`, `label`. It has `role="status"` and its `label` as `aria-label`, and it is `inline-flex`, so center it yourself (source: pkg:src/components/MLoadingIndicator.vue:190; pkg:src/components/MLoadingIndicator.vue:193-194).
 - `MResult` with `status="error"`: an icon in an error container, a title (`<h2>`), a description, the `#actions` slot for the retry button and the default slot for extra text below it. Each status has its own icon; `status="500"` shows `cloud_off` and the code "500" above it (source: pkg:src/components/MResult.vue:7-8; pkg:src/components/MResult.vue:29-35; pkg:src/components/MResult.vue:62-70).
 - `MEmptyState`: `icon`, `title`, `description`, `#actions`; `compact` for a smaller version inside a card or a panel (source: pkg:src/components/MEmptyState.vue:16).
 - `MList` / `MListItem` for the loaded rows.
@@ -176,7 +176,7 @@ Keep the content at a reading width (`max-w-3xl`); a centered empty or error mes
 ## Pitfalls
 
 - `MResult` and `MEmptyState` have no live region: a screen reader does not announce that an error replaced the spinner. Keep one `aria-live` element in the page and change its text, as above; putting `role="alert"` on an element that appears together with its text is announced unreliably.
-- `MLoadingIndicator` is `inline-flex` and not centered by default: wrap it in a `flex … items-center justify-center` box (source: pkg:src/components/MLoadingIndicator.vue:189).
+- `MLoadingIndicator` is `inline-flex` and not centered by default: wrap it in a `flex … items-center justify-center` box (source: pkg:src/components/MLoadingIndicator.vue:190).
 - `MResult status="error"` always shows the `error` icon and has no icon prop; for "offline" use `status="500"` (shows `cloud_off` and the code "500") only if showing the code is right, or `MEmptyState` with `icon="cloud_off"` and your own retry button (source: pkg:src/components/MResult.vue:29-35).
 - `MResult` renders its title as `<h2>`; with the page title as `<h1>` the outline stays right, but do not put it inside another `<h2>` section (source: pkg:src/components/MResult.vue:62-70).
 - Check `loading` before `error` and `error` before "empty": an empty array from a failed request is not an empty state.

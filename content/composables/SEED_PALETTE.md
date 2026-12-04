@@ -11,8 +11,8 @@ sources:
   - "pkg:src/composables/useColorPalette.ts"
   - "pkg:src/plugin.ts"
   - "pkg:src/__tests__/dynamicColor.test.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/composables/useColorPalette.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/composables/useColorPalette.vue"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
 
@@ -28,8 +28,8 @@ The string `'seed'`: the palette id in use while a generated (dynamic colour) sc
 
 ## Behavior
 
-- `setSeed()` switches `palette` to `'seed'` and keeps the seed in `seed`; `set(id)` afterwards returns to a named palette (source: pkg:src/composables/useColorPalette.ts:281-288; pkg:src/__tests__/dynamicColor.test.ts:72-81).
-- With `createM3UI({ seed, initialState })` and no `palette`, the resolved initial state reports `'seed'` as the palette id (source: pkg:src/plugin.ts:119-137).
+- `setSeed()` switches `palette` to `'seed'` and keeps the seed in `seed`; `set(id)` afterwards returns to a named palette (source: pkg:src/composables/useColorPalette.ts:281-288; pkg:src/__tests__/dynamicColor.test.ts:73-82).
+- With `createM3UI({ seed, initialState })` and no `palette`, the resolved initial state reports `'seed'` as the palette id (source: pkg:src/plugin.ts:130-148).
 
 ## Examples
 
@@ -89,4 +89,4 @@ const swatch = computed(() =>
 
 ## Demo
 
-- Source: docs@a6d865f:src/pages/composables/useColorPalette.vue
+- Source: docs@6fd42e9:src/pages/composables/useColorPalette.vue

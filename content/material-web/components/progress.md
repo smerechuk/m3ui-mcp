@@ -20,7 +20,7 @@ sources:
   - "pkg:src/components/MProgressBar.vue:362-407"
   - "pkg:src/components/MCircleProgressBar.vue:12-45"
   - "pkg:src/components/MCircleProgressBar.vue:306-316"
-  - "pkg:src/components/MLoadingIndicator.vue:185-195"
+  - "pkg:src/components/MLoadingIndicator.vue:186-196"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -62,7 +62,7 @@ describing what is loading; announcements of value changes depend on the screen 
   pkg:src/components/MCircleProgressBar.vue:312-314). `label` is rendered as visible `label-small` text above the bar
   and is **not** wired as `aria-label` on the progressbar element (inferred from source).
 - `MLoadingIndicator` is the Expressive morphing-shape spinner with `role="status"` and `aria-label` (default
-  locale "loading") (source: pkg:src/components/MLoadingIndicator.vue:192-193).
+  locale "loading") (source: pkg:src/components/MLoadingIndicator.vue:193-194).
 
 ## Differences
 

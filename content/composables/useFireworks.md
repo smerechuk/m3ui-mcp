@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/_effectCanvas.ts"
   - "pkg:src/__tests__/useFireworks.test.ts"
   - "pkg:src/index.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/composables/useFireworks.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/composables/useFireworks.vue"
   - "https://m3ui.dev/composables/usefireworks.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -41,7 +41,7 @@ The stop function ends the launching of a show that has a `duration`; rockets an
 ## Lifecycle and SSR
 
 - Browser only: a no-op on the server and under `prefers-reduced-motion: reduce` (checked per call) (source: pkg:src/composables/useFireworks.ts:283-285; pkg:src/__tests__/useFireworks.test.ts:99-103).
-- No component lifecycle: state is module level and the canvas, shared with `useConfetti`, is removed after the last burst (source: pkg:src/composables/_effectCanvas.ts:1-3; pkg:src/__tests__/useFireworks.test.ts:51-60). An endless show must be stopped by you when the page goes away (inferred from source: pkg:src/composables/useFireworks.ts:334-345).
+- No component lifecycle: state is module level and the canvas, shared with `useConfetti`, is removed after the last burst (source: pkg:src/composables/_effectCanvas.ts:2-4; pkg:src/__tests__/useFireworks.test.ts:51-60). An endless show must be stopped by you when the page goes away (inferred from source: pkg:src/composables/useFireworks.ts:334-345).
 - Colours come from the theme roles `primary`, `secondary`, `tertiary`, `primary-container`, `tertiary-container` read on `<html>`, so an `MScheme` does not change them; pass `colors` for that (source: pkg:src/composables/useFireworks.ts:33; pkg:src/composables/useFireworks.ts:286).
 - Nuxt: auto-imported as `useM3Fireworks`; import `launchFireworks` directly if you want the function.
 
@@ -49,8 +49,8 @@ The stop function ends the launching of a show that has a `duration`; rockets an
 
 - A rocket flies 0.9-1.3 s with a trail, then bursts; a classic burst lasts about 2-2.6 s and a shaped one about 1.6-2.2 s. A shaped burst opens over 0.9 s and sags slightly; a ring also gets a smaller inner ring; a heart is never rotated, other shapes are turned at random (source: pkg:src/composables/useFireworks.ts:36-45; pkg:src/composables/useFireworks.ts:296-326; pkg:src/composables/useFireworks.ts:149).
 - 30 % of bursts use two colours alternating (source: pkg:src/composables/useFireworks.ts:309).
-- Same overlay canvas properties as `useConfetti`: fixed, `pointer-events: none`, `aria-hidden`, very high `z-index` (source: pkg:src/composables/_effectCanvas.ts:23-27; pkg:src/__tests__/useFireworks.test.ts:51-53).
-- Valid shape names are those of `MShape` / `shape-morph`; `ShapeName` is exported as a type (source: pkg:src/index.ts:264).
+- Same overlay canvas properties as `useConfetti`: fixed, `pointer-events: none`, `aria-hidden`, very high `z-index` (source: pkg:src/composables/_effectCanvas.ts:24-28; pkg:src/__tests__/useFireworks.test.ts:51-53).
+- Valid shape names are those of `MShape` / `shape-morph`; `ShapeName` is exported as a type (source: pkg:src/index.ts:267).
 
 ## Examples
 
@@ -166,4 +166,4 @@ watch(() => props.done >= props.target, (reached, was) => {
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useFireworks.vue ; site: https://m3ui.dev/composables/usefireworks. Added in 1.2.2 (source: lib@63e26b0:CHANGELOG.md:429).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useFireworks.vue ; site: https://m3ui.dev/composables/usefireworks. Added in 1.2.2 (source: lib@79fce0d:CHANGELOG.md:469).

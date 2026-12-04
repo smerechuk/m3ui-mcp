@@ -15,15 +15,15 @@ sources:
   - "pkg:src/components/MMapFilter.vue:1-83"
   - "pkg:src/composables/useMapFilter.ts:1-46"
   - "pkg:src/composables/useMap.ts:58-80"
-  - "pkg:src/components/MChip.vue:1-121"
+  - "pkg:src/components/MChip.vue:1-123"
   - "pkg:src/__tests__/MMapLayers.test.ts:192-228"
   - "pkg:src/__tests__/MMapTools.test.ts:185-196"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:476"
-  - "lib@63e26b0:CHANGELOG.md:597"
-  - "docs@a6d865f:src/pages/components/map/MMapFilter.vue"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:516"
+  - "lib@79fce0d:CHANGELOG.md:637"
+  - "docs@6fd42e9:src/pages/components/map/MMapFilter.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -72,7 +72,7 @@ verified:
 ## SSR / Nuxt
 
 - Safe inside `<MMap>` (deferred until client `map` mount) and outside `<MMap>` with `:map="mapRef"`: when `values` is provided, chips render on the server; when `values` is omitted, `valuesOf()` returns `[]` on the server until the map loads and emits `idle` in the browser (source: pkg:src/components/MMapFilter.vue:34-35; pkg:src/components/MMapFilter.vue:50-58; pkg:src/composables/useMapFilter.ts:32-35).
-- Nuxt auto-imports `<MMapFilter>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
+- Nuxt auto-imports `<MMapFilter>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/MCreditCardInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/inputs/MCreditCardInput.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/inputs/MCreditCardInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -35,7 +35,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous; usable on the server as a second line of defence for a payload. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:200; nuxt:dist/module.mjs:65-69).
+Pure and synchronous; usable on the server as a second line of defence for a payload. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:203; nuxt:dist/module.mjs:67-71).
 
 ## Behavior
 
@@ -113,8 +113,8 @@ For standard billing forms, prefer `MCreditCardInput`, which already runs these 
 - An unrecognised network with a Luhn-correct 12-16 digit string passes; `'0000000000000000'` is valid by this function (source: pkg:src/composables/cardBrand.ts:43; pkg:src/composables/cardBrand.ts:86-91).
 - Digits only count: letters in the string are dropped before checking, so `'4242 4242 4242 4242 abc'` is valid (source: pkg:src/composables/cardBrand.ts:87).
 - Do not log or store card numbers because a validation failed; send them only to the payment provider.
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@63e26b0:CHANGELOG.md:240).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@79fce0d:CHANGELOG.md:280).

@@ -15,7 +15,7 @@ sources:
   - "material-web@875a8b6:switch/internal/_switch.scss:49"
   - "material-web@875a8b6:tokens/versions/v0_192/_md-comp-switch.scss"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MSwitch.vue:126-224"
+  - "pkg:src/components/MSwitch.vue:141-239"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -46,21 +46,21 @@ screen readers say "switch, on/off". Switches are not labelled by `<label>` and 
 
 `MSwitch`: `v-model`, `disabled`, `label`, `color` (`primary | secondary | tertiary | error`), `icon` (check in the
 handle while on, default `true`) (source: pkg:dist/api.json). Track `h-8 w-[52px]` with a 2px border
-(source: pkg:src/components/MSwitch.vue:202).
+(source: pkg:src/components/MSwitch.vue:217).
 
 ## Differences
 
 | Topic | Material Web | M3UI |
 |---|---|---|
-| Role | `role="switch"` | plain checkbox (no `role`, pkg:src/components/MSwitch.vue:205-210): announced as "checkbox, checked" (inferred from source) |
+| Role | `role="switch"` | plain checkbox (no `role`, pkg:src/components/MSwitch.vue:220-225): announced as "checkbox, checked" (inferred from source) |
 | Icons | `icons` (both), `show-only-selected-icon` | `icon` boolean: check only; no "off" icon |
 | Default icon | none | check icon shown by default (`icon` default `true`) |
 | Forms | `name`, `value`, `required` | v-model only |
 | Labelling | `aria-label` needed | wrapping `<label>` with `label` text |
-| Focus | md-focus-ring | `peer-focus-visible:ring-2 ring-secondary` on a 40px circle around the handle (pkg:src/components/MSwitch.vue:220) |
+| Focus | md-focus-ring | `peer-focus-visible:ring-2 ring-secondary` on a 40px circle around the handle (pkg:src/components/MSwitch.vue:235) |
 
 ## Practical notes
 
 Settings such as "Dźwięk po skanie" fit a switch. The internal input cannot be given `role="switch"` from outside
-(attributes on `MSwitch` land on the root `<label>`, inferred from source: pkg:src/components/MSwitch.vue:126); keep
+(attributes on `MSwitch` land on the root `<label>`, inferred from source: pkg:src/components/MSwitch.vue:141); keep
 the label self-explanatory so the checkbox announcement is still clear.

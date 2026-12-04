@@ -7,29 +7,29 @@ composables: [useToast, useUndo]
 guidelines: [accessibility, motion]
 keywords: [snackbar, toast, undo, notification, feedback, action, loading toast]
 sources:
-  - "lib@63e26b0:CHANGELOG.md:36"
+  - "lib@79fce0d:CHANGELOG.md:76"
   - "pkg:src/composables/useUndo.ts"
   - "https://m3.material.io/components/snackbar/overview"
   - "https://m3.material.io/components/snackbar/guidelines"
-  - "pkg:src/composables/useToast.ts:23-37"
-  - "pkg:src/composables/useToast.ts:53-82"
-  - "pkg:src/composables/useToast.ts:84-101"
+  - "pkg:src/composables/useToast.ts:25-41"
+  - "pkg:src/composables/useToast.ts:59-92"
+  - "pkg:src/composables/useToast.ts:107-124"
   - "pkg:src/components/MSnackbar.vue:23-39"
-  - "pkg:src/components/MSnackbar.vue:95-140"
+  - "pkg:src/components/MSnackbar.vue:94-143"
   - "pkg:src/components/MSnackbar.vue:61-78"
-  - "pkg:src/components/MSnackbar.vue:127-139"
-  - "pkg:src/composables/useToast.ts:28"
-  - "pkg:src/composables/useToast.ts:30-37"
-  - "pkg:src/composables/useToast.ts:45-51"
-  - "pkg:src/composables/useToast.ts:62-75"
-  - "pkg:src/composables/useToast.ts:78"
-  - "pkg:src/composables/useToast.ts:84-97"
-  - "pkg:src/composables/useToast.ts:108-110"
-  - "pkg:src/components/MSnackbar.vue:98"
-  - "pkg:src/composables/useLocale.ts:1736-1747"
+  - "pkg:src/components/MSnackbar.vue:130-142"
+  - "pkg:src/composables/useToast.ts:30"
+  - "pkg:src/composables/useToast.ts:34-41"
+  - "pkg:src/composables/useToast.ts:49-57"
+  - "pkg:src/composables/useToast.ts:71-84"
+  - "pkg:src/composables/useToast.ts:87"
+  - "pkg:src/composables/useToast.ts:107-120"
+  - "pkg:src/composables/useToast.ts:131-133"
+  - "pkg:src/components/MSnackbar.vue:97"
+  - "pkg:src/composables/useLocale.ts:1750-1821"
 verified:
-  by: "R2"
-  at: "2026-12-02"
+  by: "update-1.11.0"
+  at: "2026-12-04"
   method: source-read
 ---
 
@@ -41,15 +41,15 @@ Do not use it for an error the user must act on (a field error belongs under the
 
 ## Components
 
-- `useToast()` (Nuxt: `useM3Toast()`): `show`, `success`, `error`, `warning`, `info`, `loading`, `update`, `dismiss`; `toasts` and `position` are shared refs. The renderer, `MSnackbar`, is mounted for you in its own app on the first call: do not place it in a template (source: pkg:src/composables/useToast.ts:30-37; pkg:src/composables/useToast.ts:108-110).
-- Options: `duration` (ms, `0` means until dismissed), `action: { label, onClick }`, `icon` (a Material Symbol, or `null` for none), `color`, `loading` (source: pkg:src/composables/useToast.ts:45-51).
-- Defaults: 4000 ms, 6000 ms for `error`; a `loading` toast stays until updated or dismissed (source: pkg:src/composables/useToast.ts:78).
-- Pressing the action runs `onClick` and then dismisses the toast (source: pkg:src/components/MSnackbar.vue:127-139).
-- Since 1.10.0 the library has this pattern built in: `useUndo()` runs an action, shows the "Undo" snackbar, keeps undo and redo history, binds Ctrl/Cmd+Z and has a `commit` step for the server call that must wait until Undo is no longer offered (see the `useUndo` card; with `MScaffold` pass `notify` so its FAB makes room). The `useUndoable` helper below shows how the same thing is built from `useToast` alone, which is enough for a single level of undo (source: pkg:src/composables/useUndo.ts:5-35; lib@63e26b0:CHANGELOG.md:36).
+- `useToast()` (Nuxt: `useM3Toast()`): `show`, `success`, `error`, `warning`, `info`, `loading`, `update`, `dismiss`; `toasts` and `position` are shared refs. The renderer, `MSnackbar`, is mounted for you in its own app on the first call: do not place it in a template (source: pkg:src/composables/useToast.ts:34-41; pkg:src/composables/useToast.ts:131-133).
+- Options: `duration` (ms, `0` means until dismissed), `action: { label, onClick }`, `icon` (a Material Symbol, or `null` for none), `color`, `loading` (source: pkg:src/composables/useToast.ts:49-57).
+- Defaults: 4000 ms, 6000 ms for `error`; a `loading` toast stays until updated or dismissed (source: pkg:src/composables/useToast.ts:87).
+- Pressing the action runs `onClick` and then dismisses the toast (source: pkg:src/components/MSnackbar.vue:130-142).
+- Since 1.10.0 the library has this pattern built in: `useUndo()` runs an action, shows the "Undo" snackbar, keeps undo and redo history, binds Ctrl/Cmd+Z and has a `commit` step for the server call that must wait until Undo is no longer offered (see the `useUndo` card; with `MScaffold` pass `notify` so its FAB makes room). The `useUndoable` helper below shows how the same thing is built from `useToast` alone, which is enough for a single level of undo (source: pkg:src/composables/useUndo.ts:5-35; lib@79fce0d:CHANGELOG.md:76).
 
 ## M3 guideline
 
-A snackbar shows a brief message about a process the app has performed or will perform, offers at most one action and disappears by itself, so it must never carry information that is needed later (source: https://m3.material.io/components/snackbar/overview; https://m3.material.io/components/snackbar/guidelines). Give the user enough time to read and to press the action: the longer the text, the longer the duration. M3UI implements the single action and the timer; it has no queue limit and it does not announce the message (see Pitfalls).
+A snackbar shows a brief message about a process the app has performed or will perform, offers at most one action and disappears by itself, so it must never carry information that is needed later (source: https://m3.material.io/components/snackbar/overview; https://m3.material.io/components/snackbar/guidelines). Give the user enough time to read and to press the action: the longer the text, the longer the duration. M3UI implements the single action and the timer, and since 1.11.0 a limit on toasts on screen (`max`); it does not announce the message (see Pitfalls).
 
 ## Code
 
@@ -227,7 +227,7 @@ function archive() {
 
 ## Phone
 
-The container is fixed at `bottom-4` and centered by default (`bottom-center`), each toast between 16 rem and 20 rem wide (`min-w-64 max-w-xs`) (source: pkg:src/components/MSnackbar.vue:23-39; pkg:src/components/MSnackbar.vue:98). On a phone it therefore sits over the bottom navigation bar and the FAB. When a screen has a bottom navigation bar or FAB, move toasts to the top with `position.value = 'top-center'`, or keep them at the bottom only on screens without a bottom bar. Keep the message under about 40 characters, in the imperative or the past tense ("Usunięto 3 pozycje").
+The container is fixed at `bottom-4` and centered by default (`bottom-center`), each toast between 16 rem and 20 rem wide (`min-w-64 max-w-xs`) (source: pkg:src/components/MSnackbar.vue:23-39; pkg:src/components/MSnackbar.vue:97). On a phone it therefore sits over the bottom navigation bar and the FAB. When a screen has a bottom navigation bar or FAB, move toasts to the top with `position.value = 'top-center'`, or keep them at the bottom only on screens without a bottom bar. Keep the message under about 40 characters, in the imperative or the past tense ("Usunięto 3 pozycje").
 
 ## Wide window
 
@@ -235,12 +235,12 @@ On a wide window the default bottom-center position is fine, or use `bottom-left
 
 ## Pitfalls
 
-- The toast has no live region: `MSnackbar` renders no `role="status"` or `aria-live` (inferred from source: pkg:src/components/MSnackbar.vue:95-140). Screen reader users hear nothing. Mirror the text into a visually hidden `aria-live` region as in the third example.
+- The toast has no live region: `MSnackbar` renders no `role="status"` or `aria-live` (inferred from source: pkg:src/components/MSnackbar.vue:94-143). Screen reader users hear nothing. Mirror the text into a visually hidden `aria-live` region as in the third example.
 - The timer of a toast and your own commit timer are independent. Keep both equal and cancel your own timer in `onClick`, otherwise Undo restores the item and a later commit still deletes it.
-- Identical toasts without an action and without `loading` are merged into one with a counter badge, which restarts the timer (source: pkg:src/composables/useToast.ts:62-75). Toasts with an action are never merged, so ten quick deletions give ten stacked toasts, and there is no limit. Collapse them yourself: dismiss the previous id and show "Usunięto 3 pozycje".
-- `update(id, { loading: false })` restarts the timer with `patch.duration ?? 4000`; set `duration` in the patch if the final message needs another time (source: pkg:src/composables/useToast.ts:84-97).
-- `toasts` and `position` are module-level refs. In Nuxt SSR, `position.value = 'top-center'` in a layout's `setup` runs on the server too and changes the value for every later request in that process, and a `toast.*()` call during server rendering fills the shared list and starts a timer. Set the position in a client-only place (`onMounted`, a plugin with `.client`) and call the toast functions only from event handlers or client code (source: pkg:src/composables/useToast.ts:23-37; pkg:src/composables/useToast.ts:58-80).
-- `position` is one shared ref for all toasts, not per call (source: pkg:src/composables/useToast.ts:28).
-- The toast has a message string only: no title and description pair, no icon-only variant other than `icon: null` (see gaps.md, section "Notifications: title and body, limit, stack").
-- The `success` and `warning` variants use hard-coded colors, not theme roles (source: pkg:src/components/MSnackbar.vue:61-78), so they do not follow a custom palette. Use `info` or `error`, which use theme containers, when palette fidelity matters.
-- `useToast` creates a second Vue app for `MSnackbar`. The plugin stores the locale for it (source: pkg:src/composables/useLocale.ts:1242-1256); in a test without `createM3UI` the close button label stays in English (inferred from source: pkg:src/composables/useLocale.ts:1242-1256).
+- Identical toasts without an action and without `loading` are merged into one with a counter badge, which restarts the timer (source: pkg:src/composables/useToast.ts:71-84). Toasts with an action are never merged, so ten quick deletions give ten stacked toasts unless you set `max` (since 1.11.0: `useToast().max.value = 3` dismisses the oldest non-loading toast). Better still, collapse them yourself: dismiss the previous id and show "Usunięto 3 pozycje" (source: pkg:src/composables/useToast.ts:31-32; pkg:src/composables/useToast.ts:94-105).
+- `update(id, { loading: false })` restarts the timer with `patch.duration ?? 4000`; set `duration` in the patch if the final message needs another time (source: pkg:src/composables/useToast.ts:107-120).
+- `toasts` and `position` are module-level refs. In Nuxt SSR, `position.value = 'top-center'` in a layout's `setup` runs on the server too and changes the value for every later request in that process, Since 1.11.0 a `toast.*()` call during server rendering does nothing and returns `-1`. Set the position in a client-only place (`onMounted`, a plugin with `.client`) and call the toast functions from event handlers or client code (source: pkg:src/composables/useToast.ts:25-41; pkg:src/composables/useToast.ts:63-66).
+- `position` is one shared ref for all toasts, not per call (source: pkg:src/composables/useToast.ts:30).
+- Since 1.11.0 a toast can have a second line: `description` in the options makes the message read as a title; the icon is set or hidden with `icon` (`null` hides it) (source: pkg:src/composables/useToast.ts:9; pkg:src/composables/useToast.ts:49-57).
+- Every variant uses theme roles since 1.11.0 (`success-container`, `warning-container`, `error-container`, `secondary-container` for `info`), so all follow a custom palette and dark mode (source: pkg:src/components/MSnackbar.vue:50-87).
+- `useToast` creates a second Vue app for `MSnackbar`. The plugin stores the locale for it (source: pkg:src/composables/useLocale.ts:1256-1270); in a test without `createM3UI` the close button label stays in English (inferred from source: pkg:src/composables/useLocale.ts:1256-1270).

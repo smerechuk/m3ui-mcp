@@ -12,14 +12,14 @@ sources:
   - "pkg:src/composables/useToast.ts"
   - "nuxt:dist/module.mjs"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/composables/useUndo.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/composables/useUndo.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`useUndo()` gives undo and redo for your app's actions with M3's "Undo" snackbar after each one: `run()` does an action and remembers how to revert it, `undo()` and `redo()` walk the history, also from the keyboard (source: pkg:src/composables/useUndo.ts:39-44; lib@63e26b0:CHANGELOG.md:36).
+`useUndo()` gives undo and redo for your app's actions with M3's "Undo" snackbar after each one: `run()` does an action and remembers how to revert it, `undo()` and `redo()` walk the history, also from the keyboard (source: pkg:src/composables/useUndo.ts:39-44; lib@79fce0d:CHANGELOG.md:76).
 
 ## Usage
 
@@ -39,8 +39,8 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Lifecycle and SSR
 
 - The history lives in refs created per call, not module-level. The keyboard listener is only added when `window` exists, so `useUndo()` can be called during SSR setup; do not call `run()` on the server (source: pkg:src/composables/useUndo.ts:49-50; pkg:src/composables/useUndo.ts:144).
-- Nuxt: the module auto-imports every `use*` value export of the library as `use<Prefix><Rest>` (default prefix `M3`), so this is `useM3Undo`; with `composables: false` nothing is imported (source: nuxt:dist/module.mjs:63-70).
-- The default `notify` goes through `useToast()`, whose list of toasts, id counter and timers are module-level (shared by every request on the server). Never call `run()` with a `label` during SSR (source: pkg:src/composables/useToast.ts:23-28; pkg:src/composables/useToast.ts:77-81).
+- Nuxt: the module auto-imports every `use*` value export of the library as `use<Prefix><Rest>` (default prefix `M3`), so this is `useM3Undo`; with `composables: false` nothing is imported (source: nuxt:dist/module.mjs:65-72).
+- The default `notify` goes through `useToast()`, whose list of toasts, id counter and timers are module-level (shared by every request on the server). Never call `run()` with a `label` during SSR (source: pkg:src/composables/useToast.ts:25-30; pkg:src/composables/useToast.ts:86-91).
 - Every `useUndo()` call with the default `keyboard: true` adds its own `keydown` listener on `window`, so two instances (for example one per list) both react to one Ctrl+Z (source: pkg:src/composables/useUndo.ts:142-152).
 - With `keyboard` set to an element ref and no component instance (`getCurrentInstance()` is null), the listener is attached at once, when the ref is still empty, so nothing is listened to. Call it inside `setup` (source: pkg:src/composables/useUndo.ts:145-151).
 
@@ -163,4 +163,4 @@ function archive(index: number) {
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useUndo.vue; site: https://m3ui.dev/composables/useundo (source: docs@a6d865f:src/pages/composables/useUndo.vue:20-60).
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useUndo.vue; site: https://m3ui.dev/composables/useundo (source: docs@6fd42e9:src/pages/composables/useUndo.vue:20-60).

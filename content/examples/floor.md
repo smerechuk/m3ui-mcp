@@ -8,12 +8,12 @@ patterns: [floor-plan-service-state, layout-vs-state-separation, editor-toolbar-
 relevance: medium
 source:
   path: "src/examples/floor"
-  github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/floor"
+  github: "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/floor"
   site: "https://m3ui.dev/examples/floor"
 keywords: [floor plan, restaurant, tables, seating, layout editor, inspector]
 sources:
-  - "docs@a6d865f:src/examples/floor/README.md"
-  - "docs@a6d865f:src/examples/registry.ts:210-218"
+  - "docs@6fd42e9:src/examples/floor/README.md"
+  - "docs@6fd42e9:src/examples/registry.ts:210-218"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -24,19 +24,19 @@ verified:
 
 ## Summary
 
-Floor, a restaurant floor plan with two modes: service (seat parties, join tables, watch the waitlist) and layout (edit rooms with a toolbar and an inspector). It is the showcase for `MFloorPlan`, `MFloorPlanToolbar` and `MFloorPlanInspector`. (source: docs@a6d865f:src/examples/floor/README.md:7-19; docs@a6d865f:src/examples/floor/README.md:20-34; docs@a6d865f:src/examples/registry.ts:210-218)
+Floor, a restaurant floor plan with two modes: service (seat parties, join tables, watch the waitlist) and layout (edit rooms with a toolbar and an inspector). It is the showcase for `MFloorPlan`, `MFloorPlanToolbar` and `MFloorPlanInspector`. (source: docs@6fd42e9:src/examples/floor/README.md:7-19; docs@6fd42e9:src/examples/floor/README.md:20-34; docs@6fd42e9:src/examples/registry.ts:210-218)
 
 ## What it shows
 
-- The layout and the live state are kept apart: a room only stores where tables are and their seats, and what happens at each table lives in a separate map by table id; in service the plan receives tables with `status` and `badge` added, and `statuses` maps each status to a color role and an icon. (source: docs@a6d865f:src/examples/floor/README.md:20-34)
-- Selection modes: `selectable="single"` picks a table and opens its panel; joining switches to `"multiple"` and the plan's `merge()` joins them, with `canMerge` refusing two open bills and `merge-refused` explaining why. (source: docs@a6d865f:src/examples/floor/README.md:20-34)
-- Overlays: the `#overlay` slot places a label beside each table in plan units through `toPx`. (source: docs@a6d865f:src/examples/floor/README.md:20-34)
-- An `editable` plan with a toolbar (move, wall, zone, table presets, decor, duplicate, delete, undo) and an inspector that both take the plan through a template ref (`:plan`) because they sit outside it; the inspector's `#table` slot adds an app field that is one undo step like the built-in fields. (source: docs@a6d865f:src/examples/floor/README.md:20-34)
+- The layout and the live state are kept apart: a room only stores where tables are and their seats, and what happens at each table lives in a separate map by table id; in service the plan receives tables with `status` and `badge` added, and `statuses` maps each status to a color role and an icon. (source: docs@6fd42e9:src/examples/floor/README.md:20-34)
+- Selection modes: `selectable="single"` picks a table and opens its panel; joining switches to `"multiple"` and the plan's `merge()` joins them, with `canMerge` refusing two open bills and `merge-refused` explaining why. (source: docs@6fd42e9:src/examples/floor/README.md:20-34)
+- Overlays: the `#overlay` slot places a label beside each table in plan units through `toPx`. (source: docs@6fd42e9:src/examples/floor/README.md:20-34)
+- An `editable` plan with a toolbar (move, wall, zone, table presets, decor, duplicate, delete, undo) and an inspector that both take the plan through a template ref (`:plan`) because they sit outside it; the inspector's `#table` slot adds an app field that is one undo step like the built-in fields. (source: docs@6fd42e9:src/examples/floor/README.md:20-34)
 
 ## Patterns worth reusing
 
-- Separate a static layout from a changing operational state and join them only when rendering. (source: docs@a6d865f:src/examples/floor/README.md:20-34)
-- Map statuses to color roles and icons in one table, and show a badge for the number that matters (minutes seated, the bill). (source: docs@a6d865f:src/examples/floor/README.md:20-34)
+- Separate a static layout from a changing operational state and join them only when rendering. (source: docs@6fd42e9:src/examples/floor/README.md:20-34)
+- Map statuses to color roles and icons in one table, and show a badge for the number that matters (minutes seated, the bill). (source: docs@6fd42e9:src/examples/floor/README.md:20-34)
 
 ## Use cases
 
@@ -44,6 +44,6 @@ Medium, as an idea. A warehouse hall with zones and locations is a plan with liv
 
 ## Links
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/floor (docs@a6d865f, no license: read it there, do not copy it into this repository)
+- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/floor (docs@a6d865f, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/floor
 - Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/floor/README.md

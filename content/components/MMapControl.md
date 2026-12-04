@@ -12,16 +12,16 @@ related: [MMap, MMapLayers, MMapBaseLayers, MMapFilter, MMapMeasure, MMapHover, 
 keywords: [map control, corner control, maplibre control, toolbar, expandable panel, control group]
 sources:
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:50-61"
+  - "nuxt:dist/module.mjs:52-63"
   - "pkg:src/components/MMapControl.vue:1-175"
   - "pkg:src/components/MMap.vue:218-273"
-  - "pkg:src/components/MMap.vue:424-475"
+  - "pkg:src/components/MMap.vue:424-478"
   - "pkg:src/composables/useMap.ts:98-121"
   - "pkg:src/__tests__/MMap.test.ts:309-404"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:567"
-  - "lib@63e26b0:CHANGELOG.md:593-595"
-  - "docs@a6d865f:src/pages/components/map/MMapControl.vue"
+  - "lib@79fce0d:CHANGELOG.md:607"
+  - "lib@79fce0d:CHANGELOG.md:633-635"
+  - "docs@6fd42e9:src/pages/components/map/MMapControl.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -30,7 +30,7 @@ verified:
 
 ## Summary
 
-`MMapControl` registers a custom MapLibre `IControl` inside one of an `MMap`'s corners (`top-left`, `top-right`, `bottom-left`, `bottom-right`), styled either as a MapLibre-matching M3 control group or as an unstyled container, and optionally expands in place into a `#panel` slot with an M3 spring size transition (source: pkg:src/components/MMapControl.vue:2-13; pkg:src/components/MMapControl.vue:128-174; lib@63e26b0:CHANGELOG.md:567).
+`MMapControl` registers a custom MapLibre `IControl` inside one of an `MMap`'s corners (`top-left`, `top-right`, `bottom-left`, `bottom-right`), styled either as a MapLibre-matching M3 control group or as an unstyled container, and optionally expands in place into a `#panel` slot with an M3 spring size transition (source: pkg:src/components/MMapControl.vue:2-13; pkg:src/components/MMapControl.vue:128-174; lib@79fce0d:CHANGELOG.md:607).
 
 ## Usage
 
@@ -49,7 +49,7 @@ verified:
 ## Anatomy and variants
 
 - Wrapper & portal target: renders a `<div class="hidden">` placeholder in Vue's template and hands the inner `.maplibregl-ctrl.m3-map-control` element (`el`) directly to MapLibre's `IControl.onAdd`, inheriting all non-prop attributes (`inheritAttrs: false`) on `el` (source: pkg:src/components/MMapControl.vue:21-22; pkg:src/components/MMapControl.vue:128-136; pkg:src/components/MMapControl.vue:161-174).
-- Collapsed state (`#default` slot, receiving `{ expanded, toggle }`): when `group` is `true` (default), `el` gets `.maplibregl-ctrl-group` so `<button>` elements render as 40x40 M3 icon buttons separated by `outline-variant` borders; with `:group="false"`, no group chrome is added (source: pkg:src/components/MMapControl.vue:28-29; pkg:src/components/MMapControl.vue:165; pkg:src/components/MMap.vue:452-459).
+- Collapsed state (`#default` slot, receiving `{ expanded, toggle }`): when `group` is `true` (default), `el` gets `.maplibregl-ctrl-group` so `<button>` elements render as 40x40 M3 icon buttons separated by `outline-variant` borders; with `:group="false"`, no group chrome is added (source: pkg:src/components/MMapControl.vue:28-29; pkg:src/components/MMapControl.vue:165; pkg:src/components/MMap.vue:455-462).
 - Expanded panel state (`#panel` slot, receiving `{ close }`): active when `expanded` is `true` and `#panel` is provided; swaps `.maplibregl-ctrl-group` for `.m3-map-control-panel`, giving the panel a `surface-container-high` surface, 16px corners, and `shadow-elevation-2` without forcing 40x40 group button styles onto panel contents (source: pkg:src/components/MMapControl.vue:47; pkg:src/components/MMapControl.vue:165-171; pkg:src/components/MMap.vue:437-442; pkg:src/__tests__/MMap.test.ts:350-352).
 - `position` defaults to `'top-right'` and accepts any `MMap` corner; changing it removes and re-adds the control in the new corner (source: pkg:src/components/MMapControl.vue:27; pkg:src/components/MMapControl.vue:138-142).
 
@@ -62,20 +62,20 @@ verified:
 
 ## Styling
 
-- When `group` is `true`, direct `<button>` children receive M3 styling from `MMap`'s `.maplibregl-ctrl-group button` rules (40x40px, `on-surface-variant`, hover/active state layers, and `primary-container` background when `aria-pressed="true"`) (source: pkg:src/components/MMap.vue:452-475).
+- When `group` is `true`, direct `<button>` children receive M3 styling from `MMap`'s `.maplibregl-ctrl-group button` rules (40x40px, `on-surface-variant`, hover/active state layers, and `primary-container` background when `aria-pressed="true"`) (source: pkg:src/components/MMap.vue:455-478).
 - Switching `group` or expanding into `#panel` transitions `background-color`, `box-shadow`, and `border-radius` over 200ms, while `#panel` content fades in with a 60ms-delayed 200ms animation (disabled under `prefers-reduced-motion`) (source: pkg:src/components/MMap.vue:434-451).
 - Extra classes passed to `<MMapControl>` (such as `w-72` or `p-3`) land directly on `el` (bound through attribute fallthrough), making it straightforward to constrain panel width (inferred from source: pkg:src/components/MMapControl.vue:21-22; pkg:src/components/MMapControl.vue:166).
 
 ## Accessibility
 
 - Give icon-only `<button>` elements inside `MMapControl` a `title` or `aria-label`: `MMap`'s `MutationObserver` converts `title` on `.maplibregl-ctrl` buttons into `data-m3-tip` (showing an M3 tooltip on hover and keyboard focus) and copies it to `aria-label` when missing (source: pkg:src/components/MMap.vue:218-256; pkg:src/__tests__/MMap.test.ts:154-175).
-- Use `aria-pressed` on toggle buttons in a `group` control so both assistive technology and M3 active styling reflect the pressed state (source: pkg:src/components/MMap.vue:466-469).
+- Use `aria-pressed` on toggle buttons in a `group` control so both assistive technology and M3 active styling reflect the pressed state (source: pkg:src/components/MMap.vue:469-472).
 - `Escape` closes `#panel` without bubbling to parent overlays (source: pkg:src/components/MMapControl.vue:59-64).
 
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: calling `useMap()` outside `<MMap>` throws, whereas inside `<MMap>` its default slot is gated on a v-if over the map instance so `MMapControl` does not mount on the server (source: pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100; pkg:src/__tests__/MMap.test.ts:436-438).
-- Nuxt auto-imports `<MMapControl>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:50-61).
+- Nuxt auto-imports `<MMapControl>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:52-63).
 
 ## Examples
 
@@ -222,7 +222,7 @@ const open = ref(false)
 ## Pitfalls
 
 - **`#panel` requires a trigger calling `toggle`**: if you supply `#panel`, provide a button in `#default` that invokes `{ toggle }` (or bind `v-model:expanded`); otherwise the panel can never open (source: pkg:src/components/MMapControl.vue:47-54; pkg:src/components/MMapControl.vue:169-172).
-- **Group button sizing inside `#default`**: when `group` is `true`, `MMap` forces all `<button>` elements inside `.maplibregl-ctrl-group` to 40x40px and applies border dividers; set `group` to false for wider chips, FABs, or cards (source: pkg:src/components/MMap.vue:452-459; pkg:src/components/MMapControl.vue:4-5).
+- **Group button sizing inside `#default`**: when `group` is `true`, `MMap` forces all `<button>` elements inside `.maplibregl-ctrl-group` to 40x40px and applies border dividers; set `group` to false for wider chips, FABs, or cards (source: pkg:src/components/MMap.vue:455-462; pkg:src/components/MMapControl.vue:4-5).
 - **The `#default` content is replaced while the panel is open**: the template shows the panel when `showPanel` is true and otherwise the default slot, so the trigger button disappears when `expanded` becomes true. Put a close button (`close` from the panel scope) or rely on Escape / outside press; `expanded` without a `#panel` slot has no effect (`showPanel` needs both) (source: pkg:src/components/MMapControl.vue:47; pkg:src/components/MMapControl.vue:169-172).
 - **Teleported content counts as "outside"**: the outside-press listener is a capture `pointerdown` on `document` that closes the panel unless the target is inside `el`. A dropdown, menu, date picker or tooltip from a library component inside the panel that teleports to `<body>` (for example an `MSelect` menu) is outside `el`, so choosing an option can close the panel first. Keep such pickers non-teleported or keep `expanded` controlled and ignore the close for them (source: pkg:src/components/MMapControl.vue:56-58; pkg:src/components/MMapControl.vue:145).
 - **`class`/`style` go on the control element, not on the placeholder**: attrs are bound to `div.maplibregl-ctrl.m3-map-control`, which MapLibre moves into the corner; the Vue-rendered `div.hidden` stays where the component sits. Width comes from content, so use `class="w-72"` (or `p-3`) on `<MMapControl>` to size an expanded panel (source: pkg:src/components/MMapControl.vue:21-22; pkg:src/components/MMapControl.vue:161-168).

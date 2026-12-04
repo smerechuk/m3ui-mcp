@@ -16,8 +16,8 @@ sources:
   - "material-web@875a8b6:radio/internal/_radio.scss:63-95"
   - "material-web@875a8b6:tokens/versions/v0_192/_md-comp-radio-button.scss"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MRadio.vue:67-120"
-  - "pkg:src/components/MRadioGroup.vue:33-50"
+  - "pkg:src/components/MRadio.vue:81-136"
+  - "pkg:src/components/MRadioGroup.vue:35-52"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -53,12 +53,12 @@ itself; M3UI renders native radios and leaves grouping to the browser, but witho
 
 | Topic | Material Web | M3UI |
 |---|---|---|
-| Grouping | same `name` → one tab stop, arrow keys | the native `<input type="radio">` has **no `name`** (pkg:src/components/MRadio.vue:88-94): each radio is its own group, so every radio is a Tab stop and arrow keys do not move the selection (inferred from source; native radio behaviour) |
-| Group role | author adds `role="radiogroup"` | `MRadioGroup` renders a `<div>` and a `<span>` label, no `role="radiogroup"` and no `aria-labelledby` (pkg:src/components/MRadioGroup.vue:33-50) |
+| Grouping | same `name` → one tab stop, arrow keys | the native `<input type="radio">` has **no `name`** (pkg:src/components/MRadio.vue:102-110): each radio is its own group, so every radio is a Tab stop and arrow keys do not move the selection (inferred from source; native radio behaviour) |
+| Group role | author adds `role="radiogroup"` | `MRadioGroup` renders a `<div>` and a `<span>` label, no `role="radiogroup"` and no `aria-labelledby` (pkg:src/components/MRadioGroup.vue:35-52) |
 | Labelling | `aria-label` needed | wrapping `<label>` names each radio |
 | Forms | `name`, `value`, `required` | v-model only; values may be any type |
-| Touch target | 48px | 40px (`h-10 w-10`, pkg:src/components/MRadio.vue:80) plus the clickable label |
-| Focus | md-focus-ring | state layer at 8% on keyboard focus, no ring (pkg:src/components/MRadio.vue:74-78,93) |
+| Touch target | 48px | 40px (`h-10 w-10`, pkg:src/components/MRadio.vue:94) plus the clickable label |
+| Focus | md-focus-ring | state layer at 8% on keyboard focus, no ring (pkg:src/components/MRadio.vue:88-92,109) |
 
 ## Practical notes
 

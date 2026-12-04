@@ -14,11 +14,11 @@ sources:
   - "pkg:src/composables/useMediaPlayer.ts:1-406"
   - "pkg:src/media.ts:1-5"
   - "pkg:src/__tests__/MVideoPlayer.test.ts:1-201"
-  - "lib@63e26b0:CHANGELOG.md:388"
+  - "lib@79fce0d:CHANGELOG.md:428"
   - "nuxt:dist/module.mjs:7-17"
-  - "nuxt:dist/module.mjs:56-61"
-  - "docs@a6d865f:src/pages/components/media/MVideoPlayer.vue"
-  - "docs@a6d865f:src/examples/files/components/Viewer.vue:70"
+  - "nuxt:dist/module.mjs:58-63"
+  - "docs@6fd42e9:src/pages/components/media/MVideoPlayer.vue"
+  - "docs@6fd42e9:src/examples/files/components/Viewer.vue:70"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -71,7 +71,7 @@ verified:
 ## SSR / Nuxt
 
 - SSR-safe: `ResizeObserver`, `document.pictureInPictureEnabled`, `fullscreenchange` listeners, and HLS initialization run on client mount; `useMediaPlayer` guards browser globals (source: pkg:src/components/MVideoPlayer.vue:472-492; pkg:src/composables/useMediaPlayer.ts:85-86).
-- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MVideoPlayer>` from `@m3ui-vue/m3ui-vue/media` with no required peer dependencies (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:56-61).
+- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MVideoPlayer>` from `@m3ui-vue/m3ui-vue/media` with no required peer dependencies (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

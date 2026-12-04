@@ -12,7 +12,10 @@ principles:
       - kind: composable
         ref: "motionSprings"
         note: "motionSprings.standard.* and motionSprings.expressive.* (fast/default/slow × spatial/effects) as { dampingRatio, stiffness }."
-    gap: "gaps.md#app-motion-scheme"
+      - kind: option
+        ref: "createM3UI.motionScheme"
+        note: "The app's scheme since 1.11.0 (Nuxt: motionScheme); read it with getMotionScheme()."
+    gap: null
   - id: easing-duration-pairs
     statement: "When a curve is needed instead of a spring, pair easing and duration by what the element does: emphasized 500ms on screen, emphasized-decelerate 400ms entering, emphasized-accelerate 200ms leaving; standard 300/250/200ms for small utility motion."
     url: "https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration"
@@ -78,6 +81,12 @@ principles:
       - kind: component
         ref: "MLoadingIndicator"
         note: "Slows its morph and stops rotation under reduced motion."
+      - kind: option
+        ref: "createM3UI.reducedMotion"
+        note: "'always' cuts the library's animations down whatever the device says (Nuxt: reducedMotion), since 1.11.0."
+      - kind: composable
+        ref: "shouldReduceMotion"
+        note: "The check the library uses (device setting or 'always'); call it when your own animation starts."
     gap: "gaps.md#reduced-motion-springs"
 tokens:
   - token: emphasized
@@ -154,16 +163,16 @@ sources:
   - "https://m3.material.io/styles/motion/transitions/applying-transitions"
   - "https://m3.material.io/foundations/usability/overview"
   - "https://m3.material.io/styles/motion/transitions/applying-transitions"
-  - "pkg:src/styles/theme.css:119-146"
-  - "pkg:src/composables/motion.ts:1-73"
+  - "pkg:src/styles/theme.css:129-156"
+  - "pkg:src/composables/motion.ts:1-100"
   - "pkg:src/__tests__/motion.test.ts"
   - "pkg:src/components/MTransition.vue:16"
   - "pkg:src/components/MContainerTransform.vue:33"
   - "pkg:src/composables/useScrollReveal.ts:51-127"
-  - "pkg:src/components/MLoadingIndicator.vue:156-180"
+  - "pkg:src/components/MLoadingIndicator.vue:157-181"
   - "pkg:src/__tests__/MTransition.test.ts"
-  - "pkg:src/composables/_useSpring.ts:10-78"
-  - "pkg:src/components/MWindow.vue:743"
+  - "pkg:src/composables/_useSpring.ts:10-84"
+  - "pkg:src/components/MWindow.vue:744"
   - "pkg:src/components/MShape.vue:59-89"
 verified:
   by: "A3"
@@ -177,8 +186,8 @@ M3's motion system is physics-based: **motion schemes** (expressive, standard) o
 (position, size, shape) and **effects** (color, opacity), each fast/default/slow (source:
 https://m3.material.io/styles/motion/overview/how-it-works). Easing and duration tokens remain for CSS and simple
 tweens (source: https://m3.material.io/styles/motion/easing-and-duration/tokens-specs). M3UI has both: CSS
-`--ease-*` / `--duration-*` (source: pkg:src/styles/theme.css:119-146), the same values in JS (`motionEasings`,
-`motionDurations`, `cubicBezier`) and spring specs (`motionSprings`, `useSpring`) (source: pkg:src/composables/motion.ts:1-73).
+`--ease-*` / `--duration-*` (source: pkg:src/styles/theme.css:129-156), the same values in JS (`motionEasings`,
+`motionDurations`, `cubicBezier`) and spring specs (`motionSprings`, `useSpring`) (source: pkg:src/composables/motion.ts:1-100).
 Spring details are in the springs guideline.
 
 ## Principles
@@ -186,9 +195,10 @@ Spring details are in the springs guideline.
 ### motion-schemes
 
 The scheme is chosen at product level and tokens refer to it, so swapping schemes needs no retuning
-(source: https://m3.material.io/styles/motion/overview/how-it-works). M3UI exposes both schemes as constants but has
-no app-level "current scheme" switch; components hard-code the spec they port (inferred from source:
-pkg:src/composables/_useSpring.ts:10-17).
+(source: https://m3.material.io/styles/motion/overview/how-it-works). M3UI exposes both schemes as constants and, since
+1.11.0, an app-level switch: `createM3UI({ motionScheme })` (Nuxt: `motionScheme`), read with `getMotionScheme()`; the
+library's springs follow it, except components that are Expressive by design (source: pkg:src/plugin.ts:113-118;
+pkg:src/composables/_useSpring.ts:10-23; pkg:src/composables/motion.ts:39-48).
 
 ### easing-duration-pairs
 
@@ -197,7 +207,7 @@ Suggested defaults: emphasized 500ms (on screen), emphasized decelerate 400ms (e
 https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration). On the web the full
 emphasized curve is a path that CSS cannot express; M3 suggests standard as the CSS fallback
 (source: https://m3.material.io/styles/motion/easing-and-duration/tokens-specs), and M3UI's `--ease-emphasized`
-indeed equals `--ease-standard`, `cubic-bezier(0.2, 0, 0, 1)` (source: pkg:src/styles/theme.css:122-125).
+indeed equals `--ease-standard`, `cubic-bezier(0.2, 0, 0, 1)` (source: pkg:src/styles/theme.css:132-135).
 
 ### enter-exit-asymmetry
 
@@ -226,8 +236,11 @@ Motion emphasizes key moments but can distract (source: https://m3.material.io/f
 With reduced motion on, transitions should become subtle fades and decorative effects (parallax, shape morphing)
 should stop (source: https://m3.material.io/styles/motion/transitions/applying-transitions).
 `useScrollReveal`/`v-reveal` turn off (source: pkg:src/composables/useScrollReveal.ts:51-127); `MLoadingIndicator`
-morphs slower on an ease instead of a spring and stops rotating (source: pkg:src/components/MLoadingIndicator.vue:156-180). The public `useSpring` does not check the
-setting itself (inferred from source: pkg:src/composables/_useSpring.ts:21-78).
+morphs slower on an ease instead of a spring and stops rotating (source: pkg:src/components/MLoadingIndicator.vue:157-181). Since 1.11.0 every
+built-in check goes through `shouldReduceMotion()`, which also honours `createM3UI({ reducedMotion: 'always' })` (Nuxt:
+`reducedMotion: 'always'`, set as `data-m3-motion="reduce"` on `<html>` from the server render on) (source:
+pkg:src/composables/motion.ts:50-58; pkg:src/plugin.ts:119-123). The public `useSpring` does not check the setting itself
+(inferred from source: pkg:src/composables/_useSpring.ts:27-84).
 
 ## In M3UI
 
@@ -237,7 +250,7 @@ setting itself (inferred from source: pkg:src/composables/_useSpring.ts:21-78).
 - View transitions: `<MTransition type="shared-axis" :reverse="goingBack">`; route changes between unrelated tabs:
   `type="fade-through"`.
 - `MWindow` and context menus use emphasized-decelerate open / accelerate close internally
-  (source: pkg:src/components/MWindow.vue:743).
+  (source: pkg:src/components/MWindow.vue:744).
 
 ## Application guide
 
@@ -257,5 +270,6 @@ setting itself (inferred from source: pkg:src/composables/_useSpring.ts:21-78).
 - `ease-emphasized` in CSS is the standard curve, not Compose's two-segment emphasized path.
 - Animating `width`/`height`/`top` on long lists janks on cheap devices; animate `transform`.
 - Do not chain multiple attention-grabbing motions on one screen (reveal + sparkle + confetti).
-- `MTransition` and spring morphs do not check `prefers-reduced-motion` in their own source; gate decorative motion
-  yourself (inferred from source: pkg:src/components/MTransition.vue; pkg:src/components/MShape.vue).
+- `MTransition` and `useSpring` do not check reduced motion in their own source; gate decorative motion yourself
+  with `shouldReduceMotion()`, which also covers an in-app `reducedMotion: 'always'` (inferred from source:
+  pkg:src/components/MTransition.vue; pkg:src/composables/motion.ts:50-58).

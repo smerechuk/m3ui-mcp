@@ -15,11 +15,11 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:33"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:src/composables/_printElement.ts:1-36"
-  - "pkg:src/composables/useLocale.ts:1110-1113"
+  - "pkg:src/composables/useLocale.ts:1119-1122"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:234"
-  - "docs@a6d865f:src/pages/components/data-display/MReceipt.vue"
+  - "lib@79fce0d:CHANGELOG.md:274"
+  - "docs@6fd42e9:src/pages/components/data-display/MReceipt.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -31,7 +31,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Point-of-sale receipts, warehouse packing summaries, return slips or printable order cost breakdowns (source: pkg:src/components/MReceipt.vue:32-34; docs@a6d865f:src/pages/components/data-display/MReceipt.vue).
+- Point-of-sale receipts, warehouse packing summaries, return slips or printable order cost breakdowns (source: pkg:src/components/MReceipt.vue:32-34; docs@6fd42e9:src/pages/components/data-display/MReceipt.vue).
 - Receipts requiring sequential percentage/fixed discounts and added or tax-included (`included: true`) VAT calculations (source: pkg:src/components/MReceipt.vue:11-21; pkg:src/__tests__/MReceipt.test.ts:20-37).
 
 ### When not to use
@@ -67,7 +67,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## SSR / Nuxt
 
 - Renders cleanly on SSR (`ssr.test.ts` renders `{ items: [{ name: 'Coffee', price: 2 }] }`); `print()` runs only when called on the client (source: pkg:src/__tests__/ssr.test.ts:33; pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/composables/_printElement.ts:7).
-- Auto-imported in Nuxt as `<MReceipt>` (source: nuxt:dist/module.mjs:56-60).
+- Auto-imported in Nuxt as `<MReceipt>` (source: nuxt:dist/module.mjs:58-62).
 - **Time zone.** `date` is formatted with `dateStyle: 'short'` and `timeStyle: 'short'` in the host time zone, so server and browser print different clock times unless both run in the same zone; money and quantities use `Intl.NumberFormat` with the active locale, which must match on both sides (source: pkg:src/components/MReceipt.vue:104-120).
 
 ## Examples

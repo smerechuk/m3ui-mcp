@@ -946,9 +946,22 @@ function internalTypes(pkgDir: string): Map<string, string> {
       const p = path.join(dir, e.name)
       if (e.isDirectory()) { if (e.name !== '__tests__') walk(p); continue }
       if (!/\.(ts|vue)$/.test(e.name)) continue
-      for (const m of fs.readFileSync(p, 'utf8').matchAll(/^export type ([A-Z][\w$]*) = ([^\n]+)$/gm)) {
-        if (/[|=&,(<{[]\s*$/.test(m[2]!)) continue // continues on the next line: not a one-line declaration
-        if (!out.has(m[1]!)) out.set(m[1]!, `// ${path.relative(pkgDir, p).split(path.sep).join('/')} (internal, not exported)\nexport type ${m[1]} = ${m[2]!.trim()}`)
+      const lines = fs.readFileSync(p, 'utf8').split('\n')
+      for (let i = 0; i < lines.length; i++) {
+        // Exported or file-local (`type BaseTextVariant =` behind `export type TextVariant = BaseTextVariant | …`)
+        const m = /^(?:export )?type ([A-Z][\w$]*) =(.*)$/.exec(lines[i]!.replace(/\r$/, ''))
+        if (!m) continue
+        let body = m[2]!.trim()
+        // A union written one member per line: `type X =` then `  | 'a'` lines
+        let k = i + 1
+        while (k < lines.length && (body === '' || /\|\s*$/.test(body) || /^\s*\|/.test(lines[k]!))) {
+          if (!/^\s*\|/.test(lines[k]!) && body !== '' ) break
+          body += ` ${lines[k]!.trim()}`
+          k++
+        }
+        body = body.replace(/\/\/[^\n]*/g, '').replace(/^\s*\|\s*/, '').trim()
+        if (!body || /[|=&,(<{[]\s*$/.test(body)) continue // an object or generic type spread over lines: skipped
+        if (!out.has(m[1]!)) out.set(m[1]!, `// ${path.relative(pkgDir, p).split(path.sep).join('/')} (internal, not exported)\nexport type ${m[1]} = ${body}`)
       }
     }
   }
@@ -982,9 +995,16 @@ export function exportedTypes(pkgDir: string): Map<string, string> {
 
 /** Internal types a component's props or events use, as extra entries for its api.types. */
 function extraTypes(c: any, known: Set<string>, internal: Map<string, string>): { name: string, source: string }[] {
-  const text = [...c.props.map((p: any) => p.type), ...c.events.map((e: any) => JSON.stringify(e.args ?? ''))].join(' ')
-  const names = new Set([...text.matchAll(/\b([A-Z][\w$]*)\b/g)].map((m) => m[1]!))
-  return [...names].filter((n) => !known.has(n) && internal.has(n)).sort().map((n) => ({ name: n, source: internal.get(n)! }))
+  // Also the types those types name (`TextVariant = BaseTextVariant | ...`), until nothing new turns up
+  let text = [...c.props.map((p: any) => p.type), ...c.events.map((e: any) => JSON.stringify(e.args ?? '')), ...c.types.map((t: any) => t.source ?? '')].join(' ')
+  const found = new Set<string>()
+  for (;;) {
+    const fresh = [...text.matchAll(/\b([A-Z][\w$]*)\b/g)].map((m) => m[1]!).filter((n) => !known.has(n) && !found.has(n) && internal.has(n))
+    if (!fresh.length) break
+    for (const n of fresh) found.add(n)
+    text = fresh.map((n) => internal.get(n)!).join(' ')
+  }
+  return [...found].sort().map((n) => ({ name: n, source: internal.get(n)! }))
 }
 
 /**

@@ -300,6 +300,8 @@ describe('aliasy unii rozpisane na kilka linii i mieszane z napisami', () => {
   it('sprawdza MText variant (alias wielolinijkowy) i MNavigationSuite layout ("auto" | alias)', () => {
     expect(bad('<MText variant="huge">x</MText>')[0]?.message).toContain('title-large')
     expect(bad('<MText variant="title-large">x</MText>')).toEqual([])
+    expect(bad('<MText variant="label-large-emphasized">x</MText>')).toEqual([])
+    expect(bad('<MText variant="label-large-bold">x</MText>')[0]?.message).toContain('label-large-emphasized')
     expect(bad('<MNavigationSuite layout="x" />')[0]?.message).toContain('auto, bar')
     expect(bad('<MNavigationSuite layout="rail" />')).toEqual([])
   })

@@ -12,8 +12,8 @@ keywords: [footer, page footer, site footer, legal links, copyright, social link
 sources:
   - "pkg:src/components/MFooter.vue:1-60"
   - "pkg:src/components/MAppLayout.vue:44-47"
-  - "lib@63e26b0:CHANGELOG.md:1354"
-  - "docs@a6d865f:src/pages/components/layout/MFooter.vue"
+  - "lib@79fce0d:CHANGELOG.md:1394"
+  - "docs@6fd42e9:src/pages/components/layout/MFooter.vue"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 

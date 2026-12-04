@@ -14,14 +14,14 @@ related: [useTheme, useColorPalette, generateScheme, seedFromImage, schemeRoles,
 keywords: [scheme, dynamic color, content color, seed color, palette preview, theme scope]
 sources:
   - "pkg:src/components/MScheme.vue:1-162"
-  - "pkg:src/composables/dynamicColor.ts:1-151"
+  - "pkg:src/composables/dynamicColor.ts:1-170"
   - "pkg:src/composables/useColorPalette.ts:7-75"
   - "pkg:src/__tests__/MScheme.test.ts:36-107"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:533"
-  - "docs@a6d865f:src/pages/components/utility/MScheme.vue"
+  - "lib@79fce0d:CHANGELOG.md:573"
+  - "docs@6fd42e9:src/pages/components/utility/MScheme.vue"
   - "https://m3.material.io/styles/color/dynamic-color/overview"
-verified: { by: "R2", at: "2026-12-02", method: "source-read" }
+verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
 
 ## Summary
@@ -34,7 +34,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - Material You content-based theming where a card, hero section, or detail page adapts to an album cover, product photo, or item color (`image` or `seed`) (source: pkg:src/components/MScheme.vue:29-31; https://m3.material.io/styles/color/dynamic-color/overview).
 - Theme picker previews rendering swatches or mini UI cards for every built-in or custom palette (`palette`) in standard contrast (source: pkg:src/components/MScheme.vue:31; pkg:src/components/MScheme.vue:53-56).
-- Preserving a section's scoped scheme across an `MContainerTransform` transition (its cloned ghost copies `--*` custom properties from the origin) (source: lib@63e26b0:CHANGELOG.md:508).
+- Preserving a section's scoped scheme across an `MContainerTransform` transition (its cloned ghost copies `--*` custom properties from the origin) (source: lib@79fce0d:CHANGELOG.md:548).
 
 ### When not to use
 
@@ -51,14 +51,14 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Behavior
 
 - Light/dark synchronization: shares a single `MutationObserver` across all mounted `MScheme` instances watching `<html class="dark">`, switching between light and dark scheme tokens automatically (source: pkg:src/components/MScheme.vue:5-21; pkg:src/components/MScheme.vue:130-139; pkg:src/__tests__/MScheme.test.ts:44-53).
-- Image color extraction: `image` triggers `seedFromImage()` (with `crossOrigin = "anonymous"`), caches promises by URL, emits `@seed` once resolved, and falls back silently to the app's outer theme if loading or CORS reading fails (source: pkg:src/components/MScheme.vue:88-109; pkg:src/composables/dynamicColor.ts:120-151).
+- Image color extraction: `image` triggers `seedFromImage()` (with `crossOrigin = "anonymous"`), caches promises by URL, emits `@seed` once resolved, and falls back silently to the app's outer theme if loading or CORS reading fails (source: pkg:src/components/MScheme.vue:88-109; pkg:src/composables/dynamicColor.ts:139-170).
 - Palette resolution: palettes with `[data-palette="<id>"]` CSS rules (from `palettes.css`) set `data-palette` directly; `"purple"` (which targets the document root selector) and custom palettes without CSS rules fall back to generating a scheme from `palette.seed` via `generateScheme()`, cached by `${seed}|${variant}|${contrast}` (source: pkg:src/components/MScheme.vue:72-84; pkg:src/components/MScheme.vue:111-128; pkg:src/__tests__/MScheme.test.ts:70-106).
 - Default slot scope: receives `{ seed, ready }` where `seed` is the active seed color (if any) and `ready` is `true` once inline variables or `data-palette` are active (source: pkg:src/components/MScheme.vue:35-36; pkg:src/components/MScheme.vue:150; pkg:src/__tests__/MScheme.test.ts:55-68).
 
 ## Styling
 
 - `.m3-scheme` sets `color: var(--color-on-surface)` inside `@layer base` so plain text adopts the scoped scheme while explicit `text-*` utilities on `<MScheme>` still override it; it sets **no background** by default (add `bg-surface` or `bg-surface-container` when needed) (source: pkg:src/components/MScheme.vue:33; pkg:src/components/MScheme.vue:154-161).
-- Generated schemes overwrite all 48 M3 roles in `schemeRoles`, while library-specific `success*` roles keep the outer app theme values (source: pkg:src/composables/dynamicColor.ts:30-47; pkg:src/components/MScheme.vue:137).
+- Generated schemes overwrite all 48 M3 roles in `schemeRoles` and, since 1.11.0, the `success*` and `warning*` roles too, harmonized with the subtree's seed (source: pkg:src/composables/dynamicColor.ts:30-50; pkg:src/composables/dynamicColor.ts:82-92; pkg:src/components/MScheme.vue:137).
 
 ## Accessibility
 

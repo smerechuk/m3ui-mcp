@@ -10,23 +10,23 @@ nuxt: { autoImport: true, name: MCommandPalette }
 related: [MSpotlightSearch, MSearchBar, MHotkeys, MKbd, MDialog]
 keywords: [command palette, quick actions, keyboard shortcut, cmd k, ctrl k, commands]
 sources:
-  - "pkg:src/components/MCommandPalette.vue:1-236"
+  - "pkg:src/components/MCommandPalette.vue:1-240"
   - "pkg:src/composables/_useScrollLock.ts:1-41"
   - "pkg:src/composables/_useEscapeStack.ts:1-35"
   - "pkg:src/composables/useLocale.ts:9"
-  - "pkg:src/composables/useLocale.ts:130-134"
-  - "pkg:src/composables/useLocale.ts:655"
-  - "pkg:src/composables/useLocale.ts:755-759"
+  - "pkg:src/composables/useLocale.ts:132-136"
+  - "pkg:src/composables/useLocale.ts:662"
+  - "pkg:src/composables/useLocale.ts:762-766"
   - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:56-60"
-  - "lib@63e26b0:CHANGELOG.md:495"
-  - "lib@63e26b0:CHANGELOG.md:579"
-  - "lib@63e26b0:CHANGELOG.md:748"
-  - "lib@63e26b0:CHANGELOG.md:878"
-  - "lib@63e26b0:CHANGELOG.md:952"
-  - "lib@63e26b0:CHANGELOG.md:1045"
-  - "docs@a6d865f:src/pages/components/advanced/MCommandPalette.vue"
+  - "nuxt:dist/module.mjs:58-62"
+  - "lib@79fce0d:CHANGELOG.md:535"
+  - "lib@79fce0d:CHANGELOG.md:619"
+  - "lib@79fce0d:CHANGELOG.md:788"
+  - "lib@79fce0d:CHANGELOG.md:918"
+  - "lib@79fce0d:CHANGELOG.md:992"
+  - "lib@79fce0d:CHANGELOG.md:1085"
+  - "docs@6fd42e9:src/pages/components/advanced/MCommandPalette.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -35,14 +35,14 @@ verified:
 
 ## Summary
 
-`MCommandPalette` is a teleported modal overlay (`v-model`) for executing grouped `CommandItem` actions using substring filtering, arrow-key/Enter navigation, Escape dismissal, and a global `Cmd/Ctrl+<hotkey>` toggle (`k` by default) (source: pkg:src/components/MCommandPalette.vue:18-55; pkg:src/components/MCommandPalette.vue:61-147). Not an M3 spec component.
+`MCommandPalette` is a teleported modal overlay (`v-model`) for executing grouped `CommandItem` actions using substring filtering, arrow-key/Enter navigation, Escape dismissal, and a global `Cmd/Ctrl+<hotkey>` toggle (`k` by default) (source: pkg:src/components/MCommandPalette.vue:19-56; pkg:src/components/MCommandPalette.vue:62-151). Not an M3 spec component.
 
 ## Usage
 
 ### When to use
 
-- Global application action launcher (`Cmd/Ctrl+K`) for jumping between views, running commands, or toggling settings (source: pkg:src/components/MCommandPalette.vue:28-50; pkg:src/components/MCommandPalette.vue:117-127).
-- Static or reactive client-side list of discrete commands with optional `icon`, `group`, `shortcut` hint, and an item selection callback (source: pkg:src/components/MCommandPalette.vue:18-26).
+- Global application action launcher (`Cmd/Ctrl+K`) for jumping between views, running commands, or toggling settings (source: pkg:src/components/MCommandPalette.vue:29-51; pkg:src/components/MCommandPalette.vue:118-128).
+- Static or reactive client-side list of discrete commands with optional `icon`, `group`, `shortcut` hint, and an item selection callback (source: pkg:src/components/MCommandPalette.vue:19-27).
 
 ### When not to use
 
@@ -52,37 +52,37 @@ verified:
 
 ## Anatomy and variants
 
-- Teleported to `body` inside `<Transition name="m3-cmd" appear>`, rendering a `fixed inset-0 z-50 bg-scrim/32 pt-[15vh]` backdrop over `MWindow` (`z-10`) (source: pkg:src/components/MCommandPalette.vue:147-153; lib@63e26b0:CHANGELOG.md:952; lib@63e26b0:CHANGELOG.md:1045).
+- Teleported to `body` inside `<Transition name="m3-cmd" appear>`, rendering a `fixed inset-0 z-50 bg-scrim/32 pt-[15vh]` backdrop over `MWindow` (`z-10`) (source: pkg:src/components/MCommandPalette.vue:151-157; lib@79fce0d:CHANGELOG.md:992; lib@79fce0d:CHANGELOG.md:1085).
 - Dialog card (`max-w-lg rounded-xl bg-surface-container-high shadow-elevation-3`):
-  - Search header: `search` `MIcon`, `<input type="text">`, and an `ESC` `<kbd>` badge (source: pkg:src/components/MCommandPalette.vue:154-169).
-  - Scrollable results list (`max-h-80`): uppercase group headings (`item.group`) and full-width `<button>` rows with optional `MIcon`, `label`, and `shortcut` `<kbd>` badge, or centered `noResultsText` (source: pkg:src/components/MCommandPalette.vue:172-199).
-  - Footer hint bar showing keyboard legends for `navigateHint` (`↑↓`), `selectHint` (`↵`), and `closeHint` (`esc`) (source: pkg:src/components/MCommandPalette.vue:202-212).
+  - Search header: `search` `MIcon`, `<input type="text">`, and an `ESC` `<kbd>` badge (source: pkg:src/components/MCommandPalette.vue:158-173).
+  - Scrollable results list (`max-h-80`): uppercase group headings (`item.group`) and full-width `<button>` rows with optional `MIcon`, `label`, and `shortcut` `<kbd>` badge, or centered `noResultsText` (source: pkg:src/components/MCommandPalette.vue:176-203).
+  - Footer hint bar showing keyboard legends for `navigateHint` (`↑↓`), `selectHint` (`↵`), and `closeHint` (`esc`) (source: pkg:src/components/MCommandPalette.vue:206-216).
 - No slots and no exposed members (source: pkg:dist/api.json).
 
 ## Behavior
 
-- **Substring filtering**: filters out `disabled: true` items and matches `query` case-insensitively (`includes`) against `item.label` or `item.group`; there is no fuzzy matching (source: pkg:src/components/MCommandPalette.vue:61-67).
-- **Grouping**: groups filtered items by `item.group ?? ''` in first-seen `Map` insertion order; flat arrow-key indexing operates over `filtered`, so visual group order should match `items` order (source: pkg:src/components/MCommandPalette.vue:69-77; pkg:src/components/MCommandPalette.vue:174-187).
-- **Keyboard & pointer interaction**: `ArrowDown` / `ArrowUp` wrap modulo `filtered.length` and call `scrollIntoView({ block: 'nearest' })` on `[data-cmd-active="true"]`; `Enter` or clicking an item emits `select` with the `CommandItem`, invokes `item.onSelect?.()`, clears the search query, resets the active index, and emits `update:modelValue` `false` (source: pkg:src/components/MCommandPalette.vue:83-115; pkg:src/components/MCommandPalette.vue:185-186).
-- **Global shortcut**: listens on `document` `keydown` for `(e.metaKey || e.ctrlKey) && e.key === props.hotkey`. Checks `e.defaultPrevented` first and calls `e.preventDefault()`, so when multiple instances are mounted only the first listener claims the keystroke (source: pkg:src/components/MCommandPalette.vue:117-127; lib@63e26b0:CHANGELOG.md:878).
-- **Scroll lock & Escape stack**: shares the library's reference-counted `_useScrollLock` and `_useEscapeStack` while `modelValue` is true, so pressing `Escape` closes only the topmost overlay and clicking the backdrop (`@click.self`) closes the palette (source: pkg:src/components/MCommandPalette.vue:136-138; pkg:src/components/MCommandPalette.vue:152; pkg:src/composables/_useScrollLock.ts:1-41; pkg:src/composables/_useEscapeStack.ts:1-35).
-- **Auto-focus**: focuses the search `<input>` on the next DOM tick whenever `modelValue` becomes `true` (source: pkg:src/components/MCommandPalette.vue:129-134).
+- **Substring filtering**: filters out `disabled: true` items and matches `query` case-insensitively (`includes`) against `item.label` or `item.group`; there is no fuzzy matching (source: pkg:src/components/MCommandPalette.vue:62-68).
+- **Grouping**: groups filtered items by `item.group ?? ''` in first-seen `Map` insertion order; flat arrow-key indexing operates over `filtered`, so visual group order should match `items` order (source: pkg:src/components/MCommandPalette.vue:70-78; pkg:src/components/MCommandPalette.vue:178-191).
+- **Keyboard & pointer interaction**: `ArrowDown` / `ArrowUp` wrap modulo `filtered.length` and call `scrollIntoView({ block: 'nearest' })` on `[data-cmd-active="true"]`; `Enter` or clicking an item emits `select` with the `CommandItem`, invokes `item.onSelect?.()`, clears the search query, resets the active index, and emits `update:modelValue` `false` (source: pkg:src/components/MCommandPalette.vue:84-116; pkg:src/components/MCommandPalette.vue:189-190).
+- **Global shortcut**: listens on `document` `keydown` for `(e.metaKey || e.ctrlKey) && e.key === props.hotkey`. Checks `e.defaultPrevented` first and calls `e.preventDefault()`, so when multiple instances are mounted only the first listener claims the keystroke (source: pkg:src/components/MCommandPalette.vue:118-128; lib@79fce0d:CHANGELOG.md:918).
+- **Scroll lock & Escape stack**: shares the library's reference-counted `_useScrollLock` and `_useEscapeStack` while `modelValue` is true, so pressing `Escape` closes only the topmost overlay and clicking the backdrop (`@click.self`) closes the palette. Since 1.11.0 a focus trap keeps Tab inside the box while open and returns focus to the opener on close (source: pkg:src/components/MCommandPalette.vue:137-142; pkg:src/components/MCommandPalette.vue:156; pkg:src/composables/_useScrollLock.ts:1-41; pkg:src/composables/_useEscapeStack.ts:1-35).
+- **Auto-focus**: focuses the search `<input>` on the next DOM tick whenever `modelValue` becomes `true`; since 1.11.0 the shared focus trap also keeps Tab inside the box and returns focus to the opener on close (source: pkg:src/components/MCommandPalette.vue:130-140).
 
 ## Styling
 
-- Uses `bg-scrim/32`, `bg-surface-container-high`, `bg-surface-container`, `border-outline-variant`, `bg-primary/12 text-primary` for the active item, `hover:bg-on-surface/4`, and `shadow-elevation-3` (source: pkg:src/components/MCommandPalette.vue:151-212).
-- Scoped transition `.m3-cmd-*` fades the backdrop (`150ms ease`) and scales/translates `.cmd-box` (`scale(0.95) translateY(-10px)`) (source: pkg:src/components/MCommandPalette.vue:219-236).
-- Because the root uses `<Teleport to="body">`, fallthrough attributes apply to the teleported backdrop `<div>` (inferred from source: pkg:src/components/MCommandPalette.vue:147-153).
+- Uses `bg-scrim/32`, `bg-surface-container-high`, `bg-surface-container`, `border-outline-variant`, `bg-primary/12 text-primary` for the active item, `hover:bg-on-surface/4`, and `shadow-elevation-3` (source: pkg:src/components/MCommandPalette.vue:155-216).
+- Scoped transition `.m3-cmd-*` fades the backdrop (`150ms ease`) and scales/translates `.cmd-box` (`scale(0.95) translateY(-10px)`) (source: pkg:src/components/MCommandPalette.vue:223-240).
+- Because the root uses `<Teleport to="body">`, fallthrough attributes apply to the teleported backdrop `<div>` (inferred from source: pkg:src/components/MCommandPalette.vue:151-157).
 
 ## Accessibility
 
-- Results are native `<button type="button">` elements; however, the dialog container has no `role="dialog"` or `aria-modal="true"`, and the input/list do not use `role="combobox"` / `role="listbox"` / `aria-activedescendant` (inferred from source: pkg:src/components/MCommandPalette.vue:154-194).
-- All user-visible strings (`placeholder`, `noResultsText`, `navigateHint`, `selectHint`, `closeHint`) fall back to `useLocale()` keys `searchCommand`, `noResults`, `navigateHint`, `selectHint`, and `closeHint` (source: pkg:src/components/MCommandPalette.vue:162-211; pkg:src/composables/useLocale.ts:655; pkg:src/composables/useLocale.ts:755-759).
+- Results are native `<button type="button">` elements. Since 1.11.0 the box is `role="dialog"` with `aria-modal="true"` and `aria-label` (the `placeholder`, else the locale `search`), but the input and list still do not use `role="combobox"` / `role="listbox"` / `aria-activedescendant`, so arrow-key highlighting is not announced (source: pkg:src/components/MCommandPalette.vue:158-198).
+- All user-visible strings (`placeholder`, `noResultsText`, `navigateHint`, `selectHint`, `closeHint`) fall back to `useLocale()` keys `searchCommand`, `noResults`, `navigateHint`, `selectHint`, and `closeHint` (source: pkg:src/components/MCommandPalette.vue:166-215; pkg:src/composables/useLocale.ts:662; pkg:src/composables/useLocale.ts:762-766).
 
 ## SSR / Nuxt
 
-- Renders cleanly on SSR even when mounted open (`ssr.test.ts` explicitly tests `MCommandPalette` with `modelValue: true` under Node without `window`/`document`), because `_useScrollLock` and `_useEscapeStack` guard `typeof document === 'undefined'` and global `keydown` attaches only in the mount hook (source: pkg:src/__tests__/ssr.test.ts:54-82; pkg:src/components/MCommandPalette.vue:142; pkg:src/composables/_useScrollLock.ts:33; pkg:src/composables/_useEscapeStack.ts:23).
-- Auto-imported in Nuxt as `<MCommandPalette>` (source: nuxt:dist/module.mjs:56-60).
+- Renders cleanly on SSR even when mounted open (`ssr.test.ts` explicitly tests `MCommandPalette` with `modelValue: true` under Node without `window`/`document`), because `_useScrollLock` and `_useEscapeStack` guard `typeof document === 'undefined'` and global `keydown` attaches only in the mount hook (source: pkg:src/__tests__/ssr.test.ts:54-82; pkg:src/components/MCommandPalette.vue:146; pkg:src/composables/_useScrollLock.ts:33; pkg:src/composables/_useEscapeStack.ts:23).
+- Auto-imported in Nuxt as `<MCommandPalette>` (source: nuxt:dist/module.mjs:58-62).
 
 ## Examples
 
@@ -198,11 +198,11 @@ const items = computed(() => [
 
 ## Pitfalls
 
-- `items` and `modelValue` are both required with no defaults (`v-model` boolean and `CommandItem[]`) (source: pkg:src/components/MCommandPalette.vue:30-33; pkg:dist/api.json).
-- `hotkey` is compared case-sensitively against `e.key` (`e.key === props.hotkey`); passing `'K'` instead of `'k'` will fail when Shift is not held (source: pkg:src/components/MCommandPalette.vue:122).
-- Active-item scrolling uses `document.querySelector('[data-cmd-active="true"]')`; if two `MCommandPalette` overlays were ever open at the exact same time, it would query the first match in DOM order (inferred from source: pkg:src/components/MCommandPalette.vue:110-115).
-- Grouping in `grouped` keeps insertion order of `group` while keyboard `ArrowUp`/`ArrowDown` moves by index in `filtered`; if items sharing a `group` are interleaved in `items` (e.g., `[A, B, A]`), visual arrow movement will jump non-linearly (inferred from source: pkg:src/components/MCommandPalette.vue:69-77; pkg:src/components/MCommandPalette.vue:182-186).
-- **Do not mount it already open in Nuxt SSR**: the overlay is teleported to the `body` element, and the Nuxt docs (the Teleport component page, https://nuxt.com/docs/4.x/api/components/teleports) say SSR supports only the Nuxt teleport container, with other targets needing a `ClientOnly` wrapper. A component rendered with `v-model` initially `true` on the server therefore has its content missing from the server HTML and can mismatch on hydration (inferred from the Nuxt docs and the `body` target). Keep the model `false` on first render and open it after mount (a keyboard or button trigger does), or wrap it in `ClientOnly` (source: pkg:src/components/MCommandPalette.vue:146-153).
+- `items` and `modelValue` are both required with no defaults (`v-model` boolean and `CommandItem[]`) (source: pkg:src/components/MCommandPalette.vue:31-34; pkg:dist/api.json).
+- `hotkey` is compared case-sensitively against `e.key` (`e.key === props.hotkey`); passing `'K'` instead of `'k'` will fail when Shift is not held (source: pkg:src/components/MCommandPalette.vue:123).
+- Active-item scrolling uses `document.querySelector('[data-cmd-active="true"]')`; if two `MCommandPalette` overlays were ever open at the exact same time, it would query the first match in DOM order (inferred from source: pkg:src/components/MCommandPalette.vue:111-116).
+- Grouping in `grouped` keeps insertion order of `group` while keyboard `ArrowUp`/`ArrowDown` moves by index in `filtered`; if items sharing a `group` are interleaved in `items` (e.g., `[A, B, A]`), visual arrow movement will jump non-linearly (inferred from source: pkg:src/components/MCommandPalette.vue:70-78; pkg:src/components/MCommandPalette.vue:186-190).
+- **Do not mount it already open in Nuxt SSR**: the overlay is teleported to the `body` element, and the Nuxt docs (the Teleport component page, https://nuxt.com/docs/4.x/api/components/teleports) say SSR supports only the Nuxt teleport container, with other targets needing a `ClientOnly` wrapper. A component rendered with `v-model` initially `true` on the server therefore has its content missing from the server HTML and can mismatch on hydration (inferred from the Nuxt docs and the `body` target). Keep the model `false` on first render and open it after mount (a keyboard or button trigger does), or wrap it in `ClientOnly` (source: pkg:src/components/MCommandPalette.vue:150-157).
 
 ## Demo
 

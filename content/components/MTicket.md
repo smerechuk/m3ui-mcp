@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:71-84"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:238"
-  - "docs@a6d865f:src/pages/components/data-display/MTicket.vue"
+  - "lib@79fce0d:CHANGELOG.md:278"
+  - "docs@6fd42e9:src/pages/components/data-display/MTicket.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -28,7 +28,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Boarding passes, courier/dispatch route cards, event passes, vouchers or warehouse transfer manifests with a scannable `MQRCode` or `MBarcode` in `#stub` (source: pkg:src/components/MTicket.vue:23-29; docs@a6d865f:src/pages/components/data-display/MTicket.vue).
+- Boarding passes, courier/dispatch route cards, event passes, vouchers or warehouse transfer manifests with a scannable `MQRCode` or `MBarcode` in `#stub` (source: pkg:src/components/MTicket.vue:23-29; docs@6fd42e9:src/pages/components/data-display/MTicket.vue).
 - Transfer tickets showing origin (`from`) and destination (`to`) hub codes alongside structured `fields` (dock, carrier, weight, gate) (source: pkg:src/components/MTicket.vue:3-18; pkg:src/components/MTicket.vue:99-123).
 
 ### When not to use
@@ -66,7 +66,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## SSR / Nuxt
 
 - Renders cleanly on SSR without DOM APIs (`ssr.test.ts` passes) (source: pkg:src/__tests__/ssr.test.ts:71-84).
-- Auto-imported in Nuxt as `<MTicket>` (source: nuxt:dist/module.mjs:56-60).
+- Auto-imported in Nuxt as `<MTicket>` (source: nuxt:dist/module.mjs:58-62).
 
 ## Examples
 

@@ -7,9 +7,9 @@ composables: []
 guidelines: [layout-adaptive, accessibility]
 keywords: [detail page, customer detail, order detail, product detail, profile, tabs, tab panels, sections, overview history notes, entity page]
 sources:
-  - "pkg:src/components/MTabs.vue:12-17"
-  - "pkg:src/components/MTabs.vue:253-321"
-  - "pkg:src/components/MTabs.vue:259"
+  - "pkg:src/components/MTabs.vue:13-18"
+  - "pkg:src/components/MTabs.vue:254-322"
+  - "pkg:src/components/MTabs.vue:260"
   - "https://m3.material.io/components/tabs/guidelines"
 verified:
   by: "R3"
@@ -25,8 +25,8 @@ Do not use tabs for steps that must be done in order (use the `multi-step-wizard
 
 ## Components
 
-- `MTabs`: `v-model` with the active value and `tabs` (`{ value, label, icon?, disabled? }[]`); `variant` `primary` (main sections) or `secondary` (inside a section), `scrollable` for more than four or five tabs (source: pkg:src/components/MTabs.vue:12-17).
-- `MTabs` renders only the row of tabs: there is no panel component or panel slot. Show the section yourself with `v-if` (fresh on every switch) or `v-show` (keeps scroll position and form state) on the v-model value (source: pkg:src/components/MTabs.vue:253-321).
+- `MTabs`: `v-model` with the active value and `tabs` (`{ value, label, icon?, disabled? }[]`); `variant` `primary` (main sections) or `secondary` (inside a section), `scrollable` for more than four or five tabs (source: pkg:src/components/MTabs.vue:13-18).
+- `MTabs` renders only the row of tabs: there is no panel component or panel slot. Show the section yourself with `v-if` (fresh on every switch) or `v-show` (keeps scroll position and form state) on the v-model value (source: pkg:src/components/MTabs.vue:254-322).
 - `MTopAppBar` with the back navigation, `MCard` for the header, `MAvatar` and `MChip` for identity and status, `MList` / `MListItem` for the rows in each section.
 
 ## M3 guideline
@@ -115,7 +115,7 @@ At 840 dp and wider a detail with two main sections often reads better as two co
 
 ## Pitfalls
 
-- No panels and no tab roles: `MTabs` renders plain buttons, without `role="tablist"`/`role="tab"`, arrow-key navigation or `aria-controls`. Give each section a heading so screen-reader users know where they are, or switch to `MSegmentedButton` for two or three views (source: pkg:src/components/MTabs.vue:259).
+- No panels and no tab roles: `MTabs` renders plain buttons, without `role="tablist"`/`role="tab"`, arrow-key navigation or `aria-controls`. Give each section a heading so screen-reader users know where they are, or switch to `MSegmentedButton` for two or three views (source: pkg:src/components/MTabs.vue:260).
 - `v-if` destroys a section on every switch (its scroll position, a half-typed note); use `v-show` for sections with forms.
 - Tab `value`s must be unique: they are the keys and the match for `v-model`.
 - Fixed tabs share the width equally and long labels wrap inside a fixed-height tab; with long Polish labels or more than four tabs use `scrollable`.

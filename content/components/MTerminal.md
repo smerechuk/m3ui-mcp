@@ -16,12 +16,12 @@ sources:
   - "pkg:src/terminal.ts:1"
   - "pkg:src/__tests__/MTerminal.test.ts:1-63"
   - "pkg:src/__tests__/ssr.test.ts:91"
-  - "lib@63e26b0:CHANGELOG.md:746"
-  - "lib@63e26b0:CHANGELOG.md:1046"
+  - "lib@79fce0d:CHANGELOG.md:786"
+  - "lib@79fce0d:CHANGELOG.md:1086"
   - "nuxt:dist/module.mjs:7-17"
-  - "nuxt:dist/module.mjs:56-61"
-  - "docs@a6d865f:src/pages/components/editors/MTerminal.vue"
-  - "docs@a6d865f:src/examples/forge/components/JobLog.vue:27"
+  - "nuxt:dist/module.mjs:58-63"
+  - "docs@6fd42e9:src/pages/components/editors/MTerminal.vue"
+  - "docs@6fd42e9:src/examples/forge/components/JobLog.vue:27"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -36,7 +36,7 @@ verified:
 
 ### When to use
 
-- Streaming CI, import, or printer job logs with ANSI color codes in read-only mode (`readonly`) (source: docs@a6d865f:src/examples/forge/components/JobLog.vue:42).
+- Streaming CI, import, or printer job logs with ANSI color codes in read-only mode (`readonly`) (source: docs@6fd42e9:src/examples/forge/components/JobLog.vue:42).
 - Interactive command consoles or diagnostic shells where typed commands trigger `@line` and responses are written back via template ref methods (`write`, `writeln`, `clear`, `focus`) (source: pkg:src/components/MTerminal.vue:104-122; pkg:src/components/MTerminal.vue:149-154).
 
 ### When not to use
@@ -54,7 +54,7 @@ verified:
 ## Behavior
 
 - On mount, `MTerminal` dynamically imports `@xterm/xterm`, `@xterm/addon-fit`, and `@xterm/xterm/css/xterm.css` (CSS failure is caught silently for custom setups); if unmounted before loading completes, it aborts without creating a terminal instance (source: pkg:src/components/MTerminal.vue:73-84; pkg:src/__tests__/MTerminal.test.ts:57-62).
-- Initial `lines` are written via `writeLines()`, which writes every line except the last with `writeln()` and the final line with `write()` (keeping an interactive prompt on the current line without an extra trailing newline); shallow updates to `props.lines` clear the terminal and re-write all lines (source: pkg:src/components/MTerminal.vue:42-50; pkg:src/components/MTerminal.vue:136-140; lib@63e26b0:CHANGELOG.md:1046).
+- Initial `lines` are written via `writeLines()`, which writes every line except the last with `writeln()` and the final line with `write()` (keeping an interactive prompt on the current line without an extra trailing newline); shallow updates to `props.lines` clear the terminal and re-write all lines (source: pkg:src/components/MTerminal.vue:42-50; pkg:src/components/MTerminal.vue:136-140; lib@79fce0d:CHANGELOG.md:1086).
 - When `!readonly`, `terminal.onData` emits raw `input` for every data chunk, handles `\r` (writes `\r\n`, emits `line` with the buffered string, clears buffer) and `\x7f` backspace (removes one character from buffer and writes `\b \b`), and echoes other data directly (source: pkg:src/components/MTerminal.vue:104-122).
 - A `ResizeObserver` on the container calls `fitAddon.fit()` whenever dimensions change (source: pkg:src/components/MTerminal.vue:124-127).
 - Exposed imperative methods (`write`, `writeln`, `clear`, `focus`) forward to `terminal?.method()`, so calls made before xterm finishes loading are no-ops (source: pkg:src/components/MTerminal.vue:149-154).
@@ -75,9 +75,9 @@ verified:
 ## SSR / Nuxt
 
 - SSR-safe: renders the outer card, title bar, and empty container `<div>` on the server; `@xterm/xterm` and DOM observers initialize only on client mount (source: pkg:src/components/MTerminal.vue:73-134; pkg:src/__tests__/ssr.test.ts:91).
-- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MTerminal>` from `@m3ui-vue/m3ui-vue/terminal` when `@xterm/xterm` is installed (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:56-61).
+- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MTerminal>` from `@m3ui-vue/m3ui-vue/terminal` when `@xterm/xterm` is installed (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:58-63).
 - Everything browser-specific (the dynamic `import()` of `@xterm/xterm`, `@xterm/addon-fit` and `@xterm/xterm/css/xterm.css`, `ResizeObserver`, `MutationObserver`) sits inside `onMounted`, so no `<ClientOnly>` is needed; the xterm stylesheet is also loaded lazily on mount, so the terminal can flash unstyled until it arrives (source: pkg:src/components/MTerminal.vue:73-82; pkg:src/components/MTerminal.vue:124-134).
-- `@xterm/addon-fit` is not part of the Nuxt gate (only `@xterm/xterm` is checked), so a missing addon fails at runtime on mount, not at registration (source: nuxt:dist/module.mjs:12; nuxt:dist/module.mjs:51-56; pkg:src/components/MTerminal.vue:76-79).
+- `@xterm/addon-fit` is not part of the Nuxt gate (only `@xterm/xterm` is checked), so a missing addon fails at runtime on mount, not at registration (source: nuxt:dist/module.mjs:12; nuxt:dist/module.mjs:53-58; pkg:src/components/MTerminal.vue:76-79).
 
 ## Examples
 
@@ -186,7 +186,7 @@ const output = ['[boot] scanner daemon started', '[ready] listening on ttyUSB0']
 
 ## Pitfalls
 
-- `write()`, `writeln()`, `clear()`, and `focus()` silently do nothing if called synchronously on client mount before the async `import('@xterm/xterm')` resolves; wait for streamed events or delay initial writes after mount (source: pkg:src/components/MTerminal.vue:76-83; pkg:src/components/MTerminal.vue:149-154; docs@a6d865f:src/examples/forge/components/JobLog.vue:27).
+- `write()`, `writeln()`, `clear()`, and `focus()` silently do nothing if called synchronously on client mount before the async `import('@xterm/xterm')` resolves; wait for streamed events or delay initial writes after mount (source: pkg:src/components/MTerminal.vue:76-83; pkg:src/components/MTerminal.vue:149-154; docs@6fd42e9:src/examples/forge/components/JobLog.vue:27).
 - `watch(() => props.lines, ...)` is shallow: pushing onto the array (`lines.push(...)`) does not trigger an update; replace the array (`lines = [...lines, next]`) or call `writeln()` via the template ref (source: pkg:src/components/MTerminal.vue:136-140).
 - Interactive line editing only handles `\r` and `\x7f` backspace; arrow keys, Ctrl+C, or Tab emit raw escape sequences into the internal line buffer and `input` unless you handle them separately (inferred from source: pkg:src/components/MTerminal.vue:105-121).
 - Changing `readonly` dynamically after mount does not update `terminal.options.disableStdin` or attach terminal data listeners (source: pkg:src/components/MTerminal.vue:89-122).

@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:220"
-  - "docs@a6d865f:src/pages/components/data-display/MCountdown.vue"
+  - "lib@79fce0d:CHANGELOG.md:260"
+  - "docs@6fd42e9:src/pages/components/data-display/MCountdown.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -28,7 +28,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Dispatch cutoffs, flash-sale deadlines, scheduled maintenance windows or SLA targets counting down to zero (docs@a6d865f:src/pages/components/data-display/MCountdown.vue).
+- Dispatch cutoffs, flash-sale deadlines, scheduled maintenance windows or SLA targets counting down to zero (docs@6fd42e9:src/pages/components/data-display/MCountdown.vue).
 - Compact inline timers inside toolbars or list subtitles (`variant="inline"`, `size="sm"`), or hero countdown blocks (`variant="boxes"`, `size="lg"`) (source: pkg:src/components/MCountdown.vue:37-40).
 - Custom layouts or completion states via `#default` (receiving `CountdownParts`) and `#finished` (source: pkg:src/components/MCountdown.vue:22-23; pkg:src/components/MCountdown.vue:170-171).
 
@@ -69,7 +69,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## SSR / Nuxt
 
 - Safe in SSR: computes initial `parts` against `Date.now()` on the server and starts its timer only on client mount (source: pkg:src/components/MCountdown.vue:70; pkg:src/components/MCountdown.vue:154-159; pkg:src/__tests__/ssr.test.ts:65-77).
-- Auto-imported in Nuxt as `<MCountdown>` (source: nuxt:dist/module.mjs:56-60).
+- Auto-imported in Nuxt as `<MCountdown>` (source: nuxt:dist/module.mjs:58-62).
 - **Hydration mismatch.** `now` starts as `Date.now()` in setup, so the digits and the root `aria-label` rendered on the server are those of the render instant; the client's first render reads a later `Date.now()` and usually shows different seconds. `onMounted` only refreshes `now` after hydration, and the `tick` / `finished` events never fire on the server. Use `<ClientOnly>` (with the same size placeholder) when the seconds are shown (source: pkg:src/components/MCountdown.vue:70-71; pkg:src/components/MCountdown.vue:154-158; pkg:src/components/MCountdown.vue:169).
 
 ## Examples

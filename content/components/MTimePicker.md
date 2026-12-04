@@ -18,17 +18,17 @@ sources:
   - "pkg:src/components/MTimePicker.vue:152-263"
   - "pkg:src/components/MTimePickerModal.vue:1-9"
   - "pkg:src/composables/_popupPosition.ts:15-41"
-  - "pkg:src/composables/useFieldBg.ts:57-96"
+  - "pkg:src/composables/useFieldBg.ts:61-100"
   - "pkg:src/composables/_fieldLayout.ts:78-80"
-  - "pkg:src/composables/useLocale.ts:697"
+  - "pkg:src/composables/useLocale.ts:704"
   - "pkg:src/__tests__/popupPosition.test.ts:151-187"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:170"
-  - "lib@63e26b0:CHANGELOG.md:223"
-  - "lib@63e26b0:CHANGELOG.md:586"
-  - "lib@63e26b0:CHANGELOG.md:1133"
-  - "docs@a6d865f:src/pages/components/inputs/MTimePicker.vue"
+  - "lib@79fce0d:CHANGELOG.md:210"
+  - "lib@79fce0d:CHANGELOG.md:263"
+  - "lib@79fce0d:CHANGELOG.md:626"
+  - "lib@79fce0d:CHANGELOG.md:1173"
+  - "docs@6fd42e9:src/pages/components/inputs/MTimePicker.vue"
   - "https://m3.material.io/components/time-pickers/overview"
 verified: { by: "B1", at: "2026-11-27", method: "source-read" }
 ---
@@ -58,7 +58,7 @@ An outlined 56px field that opens a teleported dropdown grid to pick an `HH:MM` 
 
 ## Behavior
 
-- **Two-step selection**: opening resets `mode` to `'hour'` and syncs internal hour/minute from `modelValue` (defaulting to `12:00` internally when `modelValue` is `null`) (source: pkg:src/components/MTimePicker.vue:49-60; pkg:src/components/MTimePicker.vue:133-138). Clicking an hour immediately emits `${pad(h)}:${pad(selectedMinute)}` and switches `mode` to `'minute'`; clicking a minute emits `${pad(selectedHour)}:${pad(m)}`, closes the dropdown, and resets `mode` to `'hour'` (source: pkg:src/components/MTimePicker.vue:71-82; lib@63e26b0:CHANGELOG.md:1133).
+- **Two-step selection**: opening resets `mode` to `'hour'` and syncs internal hour/minute from `modelValue` (defaulting to `12:00` internally when `modelValue` is `null`) (source: pkg:src/components/MTimePicker.vue:49-60; pkg:src/components/MTimePicker.vue:133-138). Clicking an hour immediately emits `${pad(h)}:${pad(selectedMinute)}` and switches `mode` to `'minute'`; clicking a minute emits `${pad(selectedHour)}:${pad(m)}`, closes the dropdown, and resets `mode` to `'hour'` (source: pkg:src/components/MTimePicker.vue:71-82; lib@79fce0d:CHANGELOG.md:1173).
 - **Clear**: clicking the trailing `close` icon emits `null` without opening the panel (source: pkg:src/components/MTimePicker.vue:84-86; pkg:src/components/MTimePicker.vue:169-175).
 - **Popup positioning and dismissal**: measures panel width and height on enter (`maxWidth: window.innerWidth - 16px`), aligns within viewport margins, flips above the field when needed, and closes on outside `mousedown`, or when the field scrolls out of the visible area of its scroll container; while open it follows the field on scroll and resize (`useFollowAnchor`), so page scroll alone does not close it (source: pkg:src/components/MTimePicker.vue:96-149; pkg:src/composables/_popupPosition.ts:15-41; pkg:src/__tests__/popupPosition.test.ts:151-187).
 - Choosing an hour already emits `update:modelValue` (`HH:MM` with the previously selected minute, `12:00`-based default 00 when empty) and switches the panel to minutes; choosing a minute emits again and closes the panel. So the model changes after the first click, before the user finishes (source: pkg:src/components/MTimePicker.vue:84-91; pkg:src/components/MTimePicker.vue:106-117).
@@ -69,7 +69,7 @@ An outlined 56px field that opens a teleported dropdown grid to pick an `HH:MM` 
 ## Styling
 
 - Uses M3 outlined field and surface tokens (`border-outline`, `border-primary`, `border-error`, `bg-surface-container-high`, `bg-primary-container`, `shadow-elevation-3`) (source: pkg:src/components/MTimePicker.vue:157-253).
-- `useFieldBg` auto-detects ancestor backgrounds into `--field-bg` for the floating label cut-out; override with `fieldBg` on custom backgrounds (source: pkg:src/components/MTimePicker.vue:47; pkg:src/composables/useFieldBg.ts:57-96).
+- `useFieldBg` auto-detects ancestor backgrounds into `--field-bg` for the floating label cut-out; override with `fieldBg` on custom backgrounds (source: pkg:src/components/MTimePicker.vue:47; pkg:src/composables/useFieldBg.ts:61-100).
 - Class and attributes fall through to the outer wrapper `<div>` (inferred from source: pkg:src/components/MTimePicker.vue:153).
 - Layout contract: root `div.flex.flex-col.gap-1` (receives `class`/`style`; fills a block parent), trigger `h-14 w-full` with a `truncate`d monospace value, panel `fixed z-500 w-[280px]` capped by `innerWidth - 16px` (source: pkg:src/components/MTimePicker.vue:139; pkg:src/components/MTimePicker.vue:203-219; pkg:src/components/MTimePicker.vue:251).
 

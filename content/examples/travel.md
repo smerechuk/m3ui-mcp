@@ -8,12 +8,12 @@ patterns: [carousel-variants, adaptive-navigation, scheduler-itinerary, welcome-
 relevance: medium
 source:
   path: "src/examples/travel"
-  github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/travel"
+  github: "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/travel"
   site: "https://m3ui.dev/examples/travel"
 keywords: [travel, carousel, hero carousel, itinerary, scheduler, tour, pin input, fab menu]
 sources:
-  - "docs@a6d865f:src/examples/travel/README.md"
-  - "docs@a6d865f:src/examples/registry.ts:84-92"
+  - "docs@6fd42e9:src/examples/travel/README.md"
+  - "docs@6fd42e9:src/examples/registry.ts:84-92"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -24,18 +24,18 @@ verified:
 
 ## Summary
 
-A travel app for finding places and planning trips: full-screen stories, a hero carousel and rows of destinations, destination pages, a trip planner with dates and interests, a day-by-day itinerary on `MScheduler`, and a boarding pass you check in to with a code. (source: docs@a6d865f:src/examples/travel/README.md:8-28; docs@a6d865f:src/examples/travel/README.md:29-40; docs@a6d865f:src/examples/registry.ts:84-92)
+A travel app for finding places and planning trips: full-screen stories, a hero carousel and rows of destinations, destination pages, a trip planner with dates and interests, a day-by-day itinerary on `MScheduler`, and a boarding pass you check in to with a code. (source: docs@6fd42e9:src/examples/travel/README.md:8-28; docs@6fd42e9:src/examples/travel/README.md:29-40; docs@6fd42e9:src/examples/registry.ts:84-92)
 
 ## What it shows
 
-- Four carousel variants side by side: `hero` for featured items, `multi-browse` rows for collections, an `uncontained` row with custom cards and a vertical `full-screen` carousel for stories; captions follow the visible part of each item through the `--m3-carousel-mask-start` and `--m3-carousel-mask-size` CSS variables. (source: docs@a6d865f:src/examples/travel/README.md:29-40)
-- Itinerary on `MScheduler` opened on the trip's first day with `date`, showing the stay as an all-day bar and the flights, with click-to-add and click-to-remove (with undo). (source: docs@a6d865f:src/examples/travel/README.md:29-40)
-- Check-in by typing the booking reference into `MPinInput`; a welcome tour (`MTour`) shown once and remembered; `MNavigationBar`, `MNavigationRail` and `MFabMenu` for navigation and actions. (source: docs@a6d865f:src/examples/travel/README.md:8-28; docs@a6d865f:src/examples/travel/README.md:29-40)
+- Four carousel variants side by side: `hero` for featured items, `multi-browse` rows for collections, an `uncontained` row with custom cards and a vertical `full-screen` carousel for stories; captions follow the visible part of each item through the `--m3-carousel-mask-start` and `--m3-carousel-mask-size` CSS variables. (source: docs@6fd42e9:src/examples/travel/README.md:29-40)
+- Itinerary on `MScheduler` opened on the trip's first day with `date`, showing the stay as an all-day bar and the flights, with click-to-add and click-to-remove (with undo). (source: docs@6fd42e9:src/examples/travel/README.md:29-40)
+- Check-in by typing the booking reference into `MPinInput`; a welcome tour (`MTour`) shown once and remembered; `MNavigationBar`, `MNavigationRail` and `MFabMenu` for navigation and actions. (source: docs@6fd42e9:src/examples/travel/README.md:8-28; docs@6fd42e9:src/examples/travel/README.md:29-40)
 
 ## Patterns worth reusing
 
-- Choose the carousel variant by the job: hero for one featured item, multi-browse for rows, uncontained for custom cards, full-screen for immersive content. (source: docs@a6d865f:src/examples/travel/README.md:29-40)
-- Use a code input with one cell per character when a short reference is typed or scanned. (source: docs@a6d865f:src/examples/travel/README.md:29-40)
+- Choose the carousel variant by the job: hero for one featured item, multi-browse for rows, uncontained for custom cards, full-screen for immersive content. (source: docs@6fd42e9:src/examples/travel/README.md:29-40)
+- Use a code input with one cell per character when a short reference is typed or scanned. (source: docs@6fd42e9:src/examples/travel/README.md:29-40)
 
 ## Use cases
 
@@ -43,6 +43,6 @@ Mobile and consumer apps using `MPinInput` for short codes and references, adapt
 
 ## Links
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/travel (docs@a6d865f, no license: read it there, do not copy it into this repository)
+- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/travel (docs@a6d865f, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/travel
 - Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/travel/README.md

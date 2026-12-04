@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/MCreditCardInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/inputs/MCreditCardInput.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/inputs/MCreditCardInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -34,7 +34,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous apart from reading `new Date()` when `now` is omitted, so on the server and in the browser it uses the local time zone of where it runs; during SSR that can differ from the user's, which matters only in the first and last hours of a month (inferred from source: pkg:src/composables/cardBrand.ts:94; pkg:src/composables/cardBrand.ts:100-101). Not auto-imported in Nuxt (source: pkg:src/index.ts:200; nuxt:dist/module.mjs:65-69).
+Pure and synchronous apart from reading `new Date()` when `now` is omitted, so on the server and in the browser it uses the local time zone of where it runs; during SSR that can differ from the user's, which matters only in the first and last hours of a month (inferred from source: pkg:src/composables/cardBrand.ts:94; pkg:src/composables/cardBrand.ts:100-101). Not auto-imported in Nuxt (source: pkg:src/index.ts:203; nuxt:dist/module.mjs:67-71).
 
 ## Behavior
 
@@ -109,8 +109,8 @@ export function expiryError(expiry: string, now: Date = new Date()): string | nu
 - Only the strict `MM/YY` shape passes; reformat first (source: pkg:src/composables/cardBrand.ts:95).
 - `now` is compared by calendar month; the day is ignored, so on the last day of a month an expiring card is still valid, and on the first day of the next month it is not (source: pkg:src/composables/cardBrand.ts:99-103).
 - Two-digit years assume the 2000s; the helper is not meant for dates after 2099 (source: pkg:src/composables/cardBrand.ts:98).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@63e26b0:CHANGELOG.md:240).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@79fce0d:CHANGELOG.md:280).

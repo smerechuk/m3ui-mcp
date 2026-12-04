@@ -16,17 +16,17 @@ sources:
   - "pkg:src/components/MDateRangePickerModal.vue:18-46"
   - "pkg:src/components/MDateRangePickerModal.vue:60-145"
   - "pkg:src/components/MDateRangePickerModal.vue:149-247"
-  - "pkg:src/components/MDialog.vue:51-67"
+  - "pkg:src/components/MDialog.vue:56-72"
   - "pkg:src/composables/_useCalendarMonth.ts:24-103"
-  - "pkg:src/composables/useLocale.ts:684"
-  - "pkg:src/composables/useLocale.ts:711-715"
+  - "pkg:src/composables/useLocale.ts:691"
+  - "pkg:src/composables/useLocale.ts:718-722"
   - "pkg:src/__tests__/pickerModals.test.ts:20-66"
   - "pkg:src/__tests__/calendarMonth.test.ts:148-162"
   - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:207"
-  - "lib@63e26b0:CHANGELOG.md:572-573"
-  - "docs@a6d865f:src/pages/components/inputs/MDateRangePickerModal.vue"
+  - "lib@79fce0d:CHANGELOG.md:247"
+  - "lib@79fce0d:CHANGELOG.md:612-613"
+  - "docs@6fd42e9:src/pages/components/inputs/MDateRangePickerModal.vue"
   - "https://m3.material.io/components/date-pickers/overview"
   - "pkg:src/components/_MYearGrid.vue:43-53"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
@@ -74,13 +74,13 @@ A centered modal date range picker built on `MDialog` (`bare`), holding draft `s
 - The month/year button (`aria-expanded`, `aria-live="polite"`) and year grid (`role="radiogroup"`, arrow keys) match `MDatePickerModal` (source: pkg:src/components/MDateRangePickerModal.vue:182-237; pkg:src/__tests__/calendarMonth.test.ts:148-162).
 - Gap: the two header endpoint cards are clickable `<div>` elements with no `tabindex` or role, so keyboard users cannot switch between start and end cards directly (source: pkg:src/components/MDateRangePickerModal.vue:157-173).
 - The day cells are plain `<button>`s named only by the day number: no full-date `aria-label`, no `aria-pressed`, no arrow-key navigation between days, and nothing announces the range band; only the year grid has arrow keys (source: pkg:src/components/MDateRangePickerModal.vue:203-226; pkg:src/components/_MYearGrid.vue:43-53).
-- Neither `MDialog` nor the picker moves focus into the dialog on open or restores it on close; only opening the year grid focuses a year (source: pkg:src/components/MDialog.vue:112-134; pkg:src/components/_MYearGrid.vue:33-41).
+- Neither `MDialog` nor the picker moves focus into the dialog on open or restores it on close; only opening the year grid focuses a year (source: pkg:src/components/MDialog.vue:128-150; pkg:src/components/_MYearGrid.vue:33-41).
 
 ## SSR / Nuxt
 
 - Auto-imported as `<MDateRangePickerModal>` in Nuxt. Passes SSR rendering both closed and with `show: true` without touching browser globals before mount (source: pkg:src/__tests__/ssr.test.ts:54-82).
-- **Hydration risk checked: not a problem while closed.** Setup calls `new Date()` (`viewDate`, `todayIso`) and the calendar uses `Intl`, but `MDialog` renders its content only with v-if="modelValue" inside `<Teleport to="body">`, so a closed picker outputs no markup that could differ between server and client (source: pkg:src/components/MDateRangePickerModal.vue:64; pkg:src/components/MDateRangePickerModal.vue:98; pkg:src/components/MDialog.vue:142-147). Keep `show` false on the server and set it from a click or `onMounted`.
-- With `show` already `true` during SSR the grid (today's circle, month on view) comes from the server's clock and is teleported to `body`, outside the app's own markup, and `start`/`end` are not filled from `modelValue` (the watcher is not `immediate`); open it after mount (source: pkg:src/components/MDateRangePickerModal.vue:66-76; pkg:src/components/MDialog.vue:141-147).
+- **Hydration risk checked: not a problem while closed.** Setup calls `new Date()` (`viewDate`, `todayIso`) and the calendar uses `Intl`, but `MDialog` renders its content only with v-if="modelValue" inside `<Teleport to="body">`, so a closed picker outputs no markup that could differ between server and client (source: pkg:src/components/MDateRangePickerModal.vue:64; pkg:src/components/MDateRangePickerModal.vue:98; pkg:src/components/MDialog.vue:158-163). Keep `show` false on the server and set it from a click or `onMounted`.
+- With `show` already `true` during SSR the grid (today's circle, month on view) comes from the server's clock and is teleported to `body`, outside the app's own markup, and `start`/`end` are not filled from `modelValue` (the watcher is not `immediate`); open it after mount (source: pkg:src/components/MDateRangePickerModal.vue:66-76; pkg:src/components/MDialog.vue:157-163).
 
 - **Nuxt and `Teleport to="body"`**: Nuxt documents SSR support for teleports to the #teleports target only, and expects `<ClientOnly>` for other targets such as `body` (source: https://nuxt.com/docs/4.x/api/components/teleports). While the teleported part is closed (v-if) there is nothing to hydrate, but if a hydration warning ever names the teleport (for example after opening it before hydration finishes), wrap the component in `<ClientOnly>`.
 

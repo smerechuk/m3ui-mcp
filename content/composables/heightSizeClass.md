@@ -12,8 +12,8 @@ sources:
   - "pkg:src/components/MNavigationSuite.vue"
   - "pkg:src/__tests__/adaptiveLayouts.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/composables/useWindowSizeClass.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/composables/useWindowSizeClass.vue"
   - "https://m3ui.dev/composables/usewindowsizeclass.md"
   - "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
@@ -114,9 +114,9 @@ export function scannerNeedsShortChrome(width: number, height: number): boolean 
 - There are three height classes, not five: no `large` or `extra-large` (source: pkg:src/composables/useWindowSizeClass.ts:11).
 - A server without a viewport classifies `0` as `compact`; do not branch the server HTML on it without a viewport (inferred from source: pkg:src/composables/useWindowSizeClass.ts:57-59; pkg:src/composables/useWindowSizeClass.ts:21-25).
 - A mobile browser's dynamic toolbars change `innerHeight`, so a height near 480 or 900 can flip class while scrolling (inferred from source: pkg:src/composables/useWindowSizeClass.ts:38-41).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:64-69).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:66-71).
 
 ## Demo
 
 - Docs: https://m3ui.dev/composables/usewindowsizeclass.md
-- Source: docs@a6d865f:src/pages/composables/useWindowSizeClass.vue
+- Source: docs@6fd42e9:src/pages/composables/useWindowSizeClass.vue

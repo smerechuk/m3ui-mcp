@@ -10,33 +10,33 @@ keywords: [seed from pixels, dominant color, image color, quantize, wallpaper co
 sources:
   - "pkg:src/composables/dynamicColor.ts"
   - "pkg:src/__tests__/MScheme.test.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/composables/useColorPalette.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/composables/useColorPalette.vue"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
 
 ## Summary
 
-Returns the seed colour (`#rrggbb`) of an image given as raw RGBA bytes (such as `ImageData.data`): the colours are quantized and scored the way Android picks a wallpaper's source colour (QuantizerCelebi + Score); fully transparent pixels are skipped (source: pkg:src/composables/dynamicColor.ts:87-109).
+Returns the seed colour (`#rrggbb`) of an image given as raw RGBA bytes (such as `ImageData.data`): the colours are quantized and scored the way Android picks a wallpaper's source colour (QuantizerCelebi + Score); fully transparent pixels are skipped (source: pkg:src/composables/dynamicColor.ts:106-128).
 
 ## Usage
 
-- Use it when you already have pixels: a canvas you drew, a server-side decoded image (it does not touch the DOM), a video frame. For a URL, `<img>`, `ImageBitmap` or `Blob` use `seedFromImage`, which scales the image down and calls this function (source: pkg:src/composables/dynamicColor.ts:115-150).
+- Use it when you already have pixels: a canvas you drew, a server-side decoded image (it does not touch the DOM), a video frame. For a URL, `<img>`, `ImageBitmap` or `Blob` use `seedFromImage`, which scales the image down and calls this function (source: pkg:src/composables/dynamicColor.ts:134-169).
 - Feed the result to `generateScheme`, `useColorPalette().setSeed()` or `MScheme`.
-- Pass a reasonably small image: `seedFromImage` scales to about 112 x 112 pixels first because that is plenty and fast, and the quantizer works on every pixel it is given (source: pkg:src/composables/dynamicColor.ts:111-113) (inferred from source: pkg:src/composables/dynamicColor.ts:105).
+- Pass a reasonably small image: `seedFromImage` scales to about 112 x 112 pixels first because that is plenty and fast, and the quantizer works on every pixel it is given (source: pkg:src/composables/dynamicColor.ts:130-132) (inferred from source: pkg:src/composables/dynamicColor.ts:124).
 
 ## Lifecycle and SSR
 
-- Async: loads the colour utilities with a dynamic import on first use (source: pkg:src/composables/dynamicColor.ts:92).
-- It needs no DOM, so it runs on the server or in a worker context where the package is available (inferred from source: pkg:src/composables/dynamicColor.ts:91-109).
-- Quantization is synchronous inside the call, so the temporary `Math.random` swap is not visible to other code (source: pkg:src/composables/dynamicColor.ts:93-95).
+- Async: loads the colour utilities with a dynamic import on first use (source: pkg:src/composables/dynamicColor.ts:111).
+- It needs no DOM, so it runs on the server or in a worker context where the package is available (inferred from source: pkg:src/composables/dynamicColor.ts:110-128).
+- Quantization is synchronous inside the call, so the temporary `Math.random` swap is not visible to other code (source: pkg:src/composables/dynamicColor.ts:112-114).
 
 ## Behavior
 
 - A single-colour image returns that colour: 400 pixels of rgb(200, 50, 40) give `#c83228` (source: pkg:src/__tests__/MScheme.test.ts:11-13).
 - The dominant colourful colour wins over a larger dark but transparent area: transparent pixels are ignored (source: pkg:src/__tests__/MScheme.test.ts:15-20).
-- The result is deterministic: the quantizer's `Math.random` is temporarily replaced by a generator seeded like Android's (0x42688) while it runs, then restored, so the same pixels always give the same seed (source: pkg:src/composables/dynamicColor.ts:93-108; pkg:src/__tests__/MScheme.test.ts:22-34).
-- The input is any `ArrayLike<number>` in R, G, B, A order, 4 numbers per pixel (inferred from source: pkg:src/composables/dynamicColor.ts:91; pkg:src/composables/dynamicColor.ts:105).
+- The result is deterministic: the quantizer's `Math.random` is temporarily replaced by a generator seeded like Android's (0x42688) while it runs, then restored, so the same pixels always give the same seed (source: pkg:src/composables/dynamicColor.ts:112-127; pkg:src/__tests__/MScheme.test.ts:22-34).
+- The input is any `ArrayLike<number>` in R, G, B, A order, 4 numbers per pixel (inferred from source: pkg:src/composables/dynamicColor.ts:110; pkg:src/composables/dynamicColor.ts:124).
 
 ## Examples
 
@@ -93,10 +93,10 @@ export async function seedFromVideoFrame(video: HTMLVideoElement): Promise<strin
 
 ## Pitfalls
 
-- A fully transparent or empty image has nothing to score; the library does not document the result in that case, so guard against empty input in your code (inferred from source: pkg:src/composables/dynamicColor.ts:105).
-- Passing a huge image is slow: downscale first, as `seedFromImage` does (source: pkg:src/composables/dynamicColor.ts:111-113; pkg:src/composables/dynamicColor.ts:143).
-- The extraction is "what Android does with the wallpaper": a mostly grey photo gives a muted seed, which is expected (inferred from source: pkg:src/composables/dynamicColor.ts:87-90).
+- A fully transparent or empty image has nothing to score; the library does not document the result in that case, so guard against empty input in your code (inferred from source: pkg:src/composables/dynamicColor.ts:124).
+- Passing a huge image is slow: downscale first, as `seedFromImage` does (source: pkg:src/composables/dynamicColor.ts:130-132; pkg:src/composables/dynamicColor.ts:162).
+- The extraction is "what Android does with the wallpaper": a mostly grey photo gives a muted seed, which is expected (inferred from source: pkg:src/composables/dynamicColor.ts:106-109).
 
 ## Demo
 
-- Used by `MScheme` (image seeds): docs@a6d865f:src/pages/components/utility/MScheme.vue
+- Used by `MScheme` (image seeds): docs@6fd42e9:src/pages/components/utility/MScheme.vue

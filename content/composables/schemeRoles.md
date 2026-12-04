@@ -11,28 +11,28 @@ sources:
   - "pkg:src/composables/dynamicColor.ts"
   - "pkg:src/composables/_themeTransition.ts"
   - "pkg:src/__tests__/dynamicColor.test.ts"
-  - "lib@63e26b0:CHANGELOG.md"
+  - "lib@79fce0d:CHANGELOG.md"
   - "https://m3ui.dev/styles/colors.md"
-  - "docs@a6d865f:src/pages/PalettesPage.vue"
-verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
+  - "docs@6fd42e9:src/pages/PalettesPage.vue"
+verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
 ---
 
 ## Summary
 
-The readonly list of the 48 colour roles a generated scheme sets, as `--color-<role>` variables: primary/secondary/tertiary/error each with `on-`, `-container`, `on-…-container`; `background`; the `surface*` family; `outline`, `outline-variant`; the inverse roles; `scrim`, `shadow`; and the `*-fixed` roles of primary, secondary and tertiary (source: pkg:src/composables/dynamicColor.ts:30-47).
+The readonly list of the 48 colour roles a generated scheme sets, as `--color-<role>` variables: primary/secondary/tertiary/error each with `on-`, `-container`, `on-…-container`; `background`; the `surface*` family; `outline`, `outline-variant`; the inverse roles; `scrim`, `shadow`; and the `*-fixed` roles of primary, secondary and tertiary (source: pkg:src/composables/dynamicColor.ts:30-50).
 
 ## Usage
 
 - Use it to iterate roles when exporting, previewing or validating a scheme (for example to render every swatch of `generateScheme()` output).
-- The names are the same as the Tailwind colour utilities of the theme: a role `on-surface-variant` is `--color-on-surface-variant`, `text-on-surface-variant`, `bg-on-surface-variant` (source: pkg:src/composables/dynamicColor.ts:82-83; https://m3ui.dev/styles/colors.md).
-- It does not contain `success*`: that family is a library extension kept out of generated schemes (source: pkg:src/composables/dynamicColor.ts:30).
-- The theme-switch transition animates the same set plus `success` (and its `on-`, container variants) (source: pkg:src/composables/_themeTransition.ts:12-19).
+- The names are the same as the Tailwind colour utilities of the theme: a role `on-surface-variant` is `--color-on-surface-variant`, `text-on-surface-variant`, `bg-on-surface-variant` (source: pkg:src/composables/dynamicColor.ts:101-102; https://m3ui.dev/styles/colors.md).
+- It does not contain `success*` or `warning*`: those library extensions are not M3 dynamic-color roles. Since 1.11.0 a generated scheme still sets them, as M3 custom colors (`#2e7d32` green, `#ffb300` amber) harmonized with the seed, on top of this list; so a generated scheme has 56 keys, not 48 (source: pkg:src/composables/dynamicColor.ts:29-33; pkg:src/composables/dynamicColor.ts:82-97; lib@79fce0d:CHANGELOG.md:11).
+- The theme-switch transition animates the same set plus `success` and `warning` (and their `on-`, container variants) (source: pkg:src/composables/_themeTransition.ts:13-20).
 
 ## Behavior
 
-- `Object.keys(scheme.light)` and `Object.keys(scheme.dark)` of a generated scheme equal this list, in this order (source: pkg:src/__tests__/dynamicColor.test.ts:7-11).
-- The array is declared `as const`, so its element type is the union of role names, usable as a key type (source: pkg:src/composables/dynamicColor.ts:31-47).
-- The `*-fixed*` roles are the same in light and dark (source: pkg:src/__tests__/dynamicColor.test.ts:16-19).
+- `Object.keys(scheme.light)` and `Object.keys(scheme.dark)` of a generated scheme start with this list, in this order, followed by the `success*` and `warning*` roles (source: pkg:src/__tests__/dynamicColor.test.ts:7-12).
+- The array is declared `as const`, so its element type is the union of role names, usable as a key type (source: pkg:src/composables/dynamicColor.ts:34-50).
+- The `*-fixed*` roles are the same in light and dark (source: pkg:src/__tests__/dynamicColor.test.ts:17-20).
 
 ## Examples
 
@@ -82,8 +82,8 @@ export function roleVar(role: SchemeRole) {
 
 ## Pitfalls
 
-- Do not assume every `--color-*` variable on the page is in this list: `success`, `on-success`, `success-container` and `on-success-container` come from the theme, not from generation (source: pkg:src/composables/_themeTransition.ts:17; pkg:src/composables/dynamicColor.ts:30).
-- The list is a snapshot of the library version: a new role added later in the library would appear in generated schemes automatically, so iterate the constant instead of hard-coding names (inferred from source: pkg:src/composables/dynamicColor.ts:71).
+- Do not assume every `--color-*` variable of a generated scheme is in this list: the eight `success*` and `warning*` roles are added after it, so iterate the scheme's own keys when you copy it (source: pkg:src/composables/dynamicColor.ts:82-92).
+- The list is a snapshot of the library version: a new role added later in the library would appear in generated schemes automatically, so iterate the constant instead of hard-coding names (inferred from source: pkg:src/composables/dynamicColor.ts:74).
 
 ## Demo
 

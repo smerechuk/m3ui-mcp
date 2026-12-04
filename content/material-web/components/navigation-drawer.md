@@ -16,9 +16,9 @@ sources:
   - "material-web@875a8b6:labs/README.md:3-6"
   - "https://m3.material.io/components/navigation-drawer"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MNavigationDrawer.vue:63-79"
-  - "pkg:src/components/MNavigationDrawer.vue:212-222"
-  - "pkg:src/components/MNavigationDrawer.vue:500-517"
+  - "pkg:src/components/MNavigationDrawer.vue:66-82"
+  - "pkg:src/components/MNavigationDrawer.vue:215-228"
+  - "pkg:src/components/MNavigationDrawer.vue:507-524"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -52,11 +52,11 @@ and material-web@875a8b6:labs/navigationdrawer/internal/navigation-drawer.ts:34-
   items), `title`, `modal` (default true), `collapsed`, `collapsedLabels`, `width` (default 22.5rem = 360px), `side`
   (`left` default | `right` | `top` | `bottom`), `swipeEnabled`, `expandSelected`, `accordion`; events
   `update:modelValue`, `select`; slots `header`, `default`, `toggle` (source: pkg:dist/api.json and
-  pkg:src/components/MNavigationDrawer.vue:63-79).
+  pkg:src/components/MNavigationDrawer.vue:66-82).
 - Modal: Teleported, scrim, swipe toward its edge to close, counted scroll lock (source:
-  pkg:src/components/MNavigationDrawer.vue:212-222). Collapsed width is 72px.
-- The file has no Escape handler, no `role="dialog"` and no `aria-modal` (searched `Escape`, `useEscapeStack`, `role=`,
-  `aria-`; only `aria-hidden` on icons) (inferred from source).
+  pkg:src/components/MNavigationDrawer.vue:215-228). Collapsed width is 72px.
+- The file has no Escape handler. Since 1.11.0 the modal overlay is `role="dialog"` with `aria-modal="true"` (no label)
+  and traps focus with return focus on close (source: pkg:src/components/MNavigationDrawer.vue:225; pkg:src/components/MNavigationDrawer.vue:494-499).
 
 ## Differences
 
@@ -66,8 +66,8 @@ and material-web@875a8b6:labs/navigationdrawer/internal/navigation-drawer.ts:34-
 | Variants | standard and modal elements | `modal` prop, `collapsed` rail-like mode, 4 sides |
 | Width | 360px | 360px default, `width` prop, collapsed 72px |
 | Close with Escape | modal: yes | none found (inferred) |
-| Roles | `role="dialog"`, `aria-modal` | none found (inferred) |
-| Focus management | none | none |
+| Roles | `role="dialog"`, `aria-modal` | modal: `role="dialog"`, `aria-modal` since 1.11.0, no label (source: pkg:src/components/MNavigationDrawer.vue:494-499) |
+| Focus management | none | modal: focus trap with return focus since 1.11.0 (source: pkg:src/components/MNavigationDrawer.vue:225) |
 | Swipe to close | none | `swipeEnabled` |
 | Nested items | author builds | built in, `accordion`, `expandSelected` |
 | Status | labs | stable |

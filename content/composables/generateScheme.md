@@ -13,36 +13,36 @@ sources:
   - "pkg:src/components/MScheme.vue"
   - "pkg:src/__tests__/dynamicColor.test.ts"
   - "pkg:src/__tests__/MScheme.test.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/PalettesPage.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/PalettesPage.vue"
   - "https://m3ui.dev/styles/palettes.md"
-verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
+verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
 ---
 
 ## Summary
 
-Asynchronously builds the full M3 colour scheme, light and dark, from one `#rrggbb` seed colour with Google's `material-color-utilities` (HCT); the result is a plain `{ light, dark }` map from role name (`primary`, `surface-container`...) to hex (source: pkg:src/composables/dynamicColor.ts:24-28; pkg:src/composables/dynamicColor.ts:51-78).
+Asynchronously builds the full M3 colour scheme, light and dark, from one `#rrggbb` seed colour with Google's `material-color-utilities` (HCT); the result is a plain `{ light, dark }` map from role name (`primary`, `surface-container`...) to hex (source: pkg:src/composables/dynamicColor.ts:24-28; pkg:src/composables/dynamicColor.ts:54-94).
 
 ## Usage
 
 - Use it when you need the colours as data (preview, export, a canvas, a server job). To apply a scheme to the page use `useColorPalette().setSeed()`; to scope one to a subtree use `MScheme`.
-- Pair it with `schemeToCss` to get CSS that behaves like a built-in palette (source: pkg:src/composables/dynamicColor.ts:80-85).
+- Pair it with `schemeToCss` to get CSS that behaves like a built-in palette (source: pkg:src/composables/dynamicColor.ts:99-104).
 - Options `{ variant, contrast }`: `variant` is one of `tonal-spot` (default, "Android's default: calm, seed-led"), `expressive`, `vibrant`, `fidelity`, `content`, `neutral`, `monochrome`, `rainbow`, `fruit-salad`; `contrast` is a number: 0 standard, 0.5 medium, 1 high, -1 reduced (source: pkg:src/composables/dynamicColor.ts:6-22).
 - `content` and `fidelity` keep the seed's own colour most visible; they suit schemes built from a logo or photo (source: pkg:src/components/MScheme.vue:57).
 
 ## Lifecycle and SSR
 
-- `@material/material-color-utilities` is imported dynamically on the first call, so it is a separate chunk and apps that never generate a scheme do not load it. It is bundled into the library (source: pkg:src/composables/dynamicColor.ts:1-4; pkg:src/composables/dynamicColor.ts:53).
-- It touches no DOM, so it can run on the server (inferred from source: pkg:src/composables/dynamicColor.ts:52-78).
+- `@material/material-color-utilities` is imported dynamically on the first call, so it is a separate chunk and apps that never generate a scheme do not load it. It is bundled into the library (source: pkg:src/composables/dynamicColor.ts:1-4; pkg:src/composables/dynamicColor.ts:56).
+- It touches no DOM, so it can run on the server (inferred from source: pkg:src/composables/dynamicColor.ts:55-94).
 
 ## Behavior
 
-- The returned objects have exactly the keys of `schemeRoles`, in that order, for both light and dark (source: pkg:src/__tests__/dynamicColor.test.ts:7-14).
-- The seed `#6750A4` with the default variant gives light `primary` `#65558f` and `primary-container` `#e9ddff` (the official tonal-spot values) (source: pkg:src/__tests__/dynamicColor.test.ts:12-14).
-- Roles with `fixed` in the name are identical in light and dark (source: pkg:src/__tests__/dynamicColor.test.ts:16-19).
-- An unknown `variant` string falls back to `tonal-spot` (inferred from source: pkg:src/composables/dynamicColor.ts:65).
-- A role the utilities do not provide is skipped, not set to a placeholder (source: pkg:src/composables/dynamicColor.ts:72-73).
-- The scheme has no `success*` roles: that colour family is a library extension and stays as themed (source: pkg:src/composables/dynamicColor.ts:30).
+- The returned objects have the keys of `schemeRoles`, in that order, followed by the eight `success*` and `warning*` roles, for both light and dark (source: pkg:src/__tests__/dynamicColor.test.ts:7-15).
+- The seed `#6750A4` with the default variant gives light `primary` `#65558f` and `primary-container` `#e9ddff` (the official tonal-spot values) (source: pkg:src/__tests__/dynamicColor.test.ts:13-15).
+- Roles with `fixed` in the name are identical in light and dark (source: pkg:src/__tests__/dynamicColor.test.ts:17-20).
+- An unknown `variant` string falls back to `tonal-spot` (inferred from source: pkg:src/composables/dynamicColor.ts:68).
+- A role the utilities do not provide is skipped, not set to a placeholder (source: pkg:src/composables/dynamicColor.ts:75-76).
+- Since 1.11.0 the scheme also has `success`, `on-success`, `success-container`, `on-success-container` and the same four for `warning`: the library's green and amber as M3 custom colors, harmonized toward the seed's hue as Android does (source: pkg:src/composables/dynamicColor.ts:82-97; lib@79fce0d:CHANGELOG.md:11).
 
 ## Examples
 
@@ -126,11 +126,11 @@ export async function brandCss(seed: string) {
 
 ## Pitfalls
 
-- The seed must be `#rrggbb`; it is read with `argbFromHex` (source: pkg:src/composables/dynamicColor.ts:66).
+- The seed must be `#rrggbb`; it is read with `argbFromHex` (source: pkg:src/composables/dynamicColor.ts:69).
 - Do not call it on every render or keystroke: it is async and allocates a full scheme. `useColorPalette` guards against stale results with a generation counter; a custom caller should ignore results that are no longer current (source: pkg:src/composables/useColorPalette.ts:189-197).
-- Generated schemes cover the 48 roles in `schemeRoles` only; app-specific roles such as `success` are not generated (source: pkg:src/composables/dynamicColor.ts:30-47).
+- Generated schemes cover the 48 roles in `schemeRoles` plus the eight `success*` / `warning*` roles; other app-specific roles (an `info` colour, a brand accent) are not generated (source: pkg:src/composables/dynamicColor.ts:30-50; pkg:src/composables/dynamicColor.ts:82-92).
 
 ## Demo
 
 - Docs: https://m3ui.dev/styles/palettes.md
-- Source: docs@a6d865f:src/pages/PalettesPage.vue
+- Source: docs@6fd42e9:src/pages/PalettesPage.vue

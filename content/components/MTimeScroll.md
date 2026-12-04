@@ -15,13 +15,13 @@ sources:
   - "pkg:src/components/MTimePickerModal.vue:431-433"
   - "pkg:src/components/MScrollField.vue:12-35"
   - "pkg:src/components/MScrollField.vue:260-263"
-  - "pkg:src/composables/useLocale.ts:698-700"
+  - "pkg:src/composables/useLocale.ts:705-707"
   - "pkg:src/__tests__/MTimeScroll.test.ts:6-44"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:573"
-  - "lib@63e26b0:CHANGELOG.md:668-670"
-  - "docs@a6d865f:src/pages/components/inputs/MTimeScroll.vue"
+  - "lib@79fce0d:CHANGELOG.md:613"
+  - "lib@79fce0d:CHANGELOG.md:708-710"
+  - "docs@6fd42e9:src/pages/components/inputs/MTimeScroll.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -33,7 +33,7 @@ M3 Expressive's scrolling time picker (ported from Compose `TimeScroll`): two en
 
 ### When to use
 
-- Touch-friendly inline time selection inside a sheet, card, or custom dialog where dragging hour and minute wheels feels natural and live `HH:MM` updates are wanted (source: pkg:src/components/MTimeScroll.vue:3-6; lib@63e26b0:CHANGELOG.md:668).
+- Touch-friendly inline time selection inside a sheet, card, or custom dialog where dragging hour and minute wheels feels natural and live `HH:MM` updates are wanted (source: pkg:src/components/MTimeScroll.vue:3-6; lib@79fce0d:CHANGELOG.md:708).
 - Inside `MTimePickerModal` automatically when `MTimePickerModal.mode="scroll"` is passed (source: pkg:src/components/MTimePickerModal.vue:431-433).
 
 ### When not to use
@@ -64,8 +64,8 @@ M3 Expressive's scrolling time picker (ported from Compose `TimeScroll`): two en
 
 ## Accessibility
 
-- Hour and minute `MScrollField` wheels receive accessible labels `locale.timeHourSelection` and `locale.timeMinuteSelection` (`role="slider"` with `aria-valuetext` inside `MScrollField`) (source: pkg:src/components/MTimeScroll.vue:113; pkg:src/components/MTimeScroll.vue:128; pkg:src/composables/useLocale.ts:698-699).
-- The AM/PM toggle is a `role="radiogroup"` (`aria-label` from `locale.timePeriodToggle`) containing two `role="radio"` buttons with `aria-checked`, labeled via `Intl.DateTimeFormat(locale.lang, { hour: 'numeric', hour12: true })` (source: pkg:src/components/MTimeScroll.vue:81-92; pkg:src/components/MTimeScroll.vue:133-159; pkg:src/composables/useLocale.ts:700).
+- Hour and minute `MScrollField` wheels receive accessible labels `locale.timeHourSelection` and `locale.timeMinuteSelection` (`role="slider"` with `aria-valuetext` inside `MScrollField`) (source: pkg:src/components/MTimeScroll.vue:113; pkg:src/components/MTimeScroll.vue:128; pkg:src/composables/useLocale.ts:705-706).
+- The AM/PM toggle is a `role="radiogroup"` (`aria-label` from `locale.timePeriodToggle`) containing two `role="radio"` buttons with `aria-checked`, labeled via `Intl.DateTimeFormat(locale.lang, { hour: 'numeric', hour12: true })` (source: pkg:src/components/MTimeScroll.vue:81-92; pkg:src/components/MTimeScroll.vue:133-159; pkg:src/composables/useLocale.ts:707).
 - Root sets `aria-disabled` when `disabled` is true (source: pkg:src/components/MTimeScroll.vue:107).
 - Each wheel is a `role="slider"` that handles only ArrowUp and ArrowDown (one item per press, wrapping), the mouse wheel and drag; there is no Home/End/PageUp/PageDown or Left/Right handling. The wheel calls `preventDefault()` on `wheel` events and sets `touch-none`, so the page does not scroll while the pointer or a finger is on a wheel (source: pkg:src/components/MScrollField.vue:242-258; pkg:src/components/MScrollField.vue:282-290).
 

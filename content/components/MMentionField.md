@@ -16,8 +16,8 @@ sources:
   - "pkg:src/components/MMentionField.vue:323-388"
   - "pkg:src/__tests__/MMentionField.test.ts:53-163"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:141"
-  - "docs@a6d865f:src/pages/components/inputs/MMentionField.vue"
+  - "lib@79fce0d:CHANGELOG.md:181"
+  - "docs@6fd42e9:src/pages/components/inputs/MMentionField.vue"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---

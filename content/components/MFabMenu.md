@@ -17,28 +17,28 @@ sources:
   - "pkg:src/components/MFabMenu.vue:22-63"
   - "pkg:src/components/MFabMenu.vue:65-97"
   - "pkg:src/components/MFabMenu.vue:100-141"
-  - "pkg:src/components/MFabMenu.vue:143-187"
+  - "pkg:src/components/MFabMenu.vue:143-194"
   - "pkg:src/components/MFab.vue:276-279"
   - "pkg:src/components/MFab.vue:325-345"
   - "pkg:src/components/MFab.vue:366-376"
   - "pkg:src/components/MFab.vue:441-448"
-  - "pkg:src/components/MIcon.vue:31-38"
+  - "pkg:src/components/MIcon.vue:47-54"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:979"
-  - "lib@63e26b0:CHANGELOG.md:1017"
-  - "lib@63e26b0:CHANGELOG.md:1018"
-  - "lib@63e26b0:CHANGELOG.md:1020"
-  - "lib@63e26b0:CHANGELOG.md:1021"
+  - "lib@79fce0d:CHANGELOG.md:1019"
+  - "lib@79fce0d:CHANGELOG.md:1057"
+  - "lib@79fce0d:CHANGELOG.md:1058"
+  - "lib@79fce0d:CHANGELOG.md:1060"
+  - "lib@79fce0d:CHANGELOG.md:1061"
   - "https://m3.material.io/components/fab-menu/overview"
   - "https://m3.material.io/components/floating-action-button/guidelines"
-  - "docs@a6d865f:src/pages/components/buttons/MFabMenu.vue"
+  - "docs@6fd42e9:src/pages/components/buttons/MFabMenu.vue"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MFabMenu` is the M3 Expressive FAB menu: a FAB that opens a list of labelled icon pills, revealed one by one from the item nearest the FAB. It is a thin wrapper over `MFab`'s `content` slot, so opening, closing, the 45-degree icon turn, outside click and scroll-away are inherited from `MFab` (source: pkg:src/components/MFabMenu.vue:1-8; pkg:src/components/MFabMenu.vue:100-141; lib@63e26b0:CHANGELOG.md:1017).
+`MFabMenu` is the M3 Expressive FAB menu: a FAB that opens a list of labelled icon pills, revealed one by one from the item nearest the FAB. It is a thin wrapper over `MFab`'s `content` slot, so opening, closing, the 45-degree icon turn, outside click and scroll-away are inherited from `MFab` (source: pkg:src/components/MFabMenu.vue:1-8; pkg:src/components/MFabMenu.vue:100-141; lib@79fce0d:CHANGELOG.md:1057).
 
 ## Usage
 
@@ -56,8 +56,8 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Anatomy and variants
 
 - Trigger: a regular `MFab` (props `icon`, `label`, `color`, `size`, `disabled`); with `label` it is an extended FAB, otherwise icon-only (source: pkg:src/components/MFabMenu.vue:101-112; pkg:src/components/MFabMenu.vue:22-52).
-- Rows: pill buttons (icon + label) in a column, shadow level 3, background from the menu's `color` roles (`primary` default, `secondary`, `tertiary`, `surface`); an item's own `color` overrides it for that row (source: pkg:src/components/MFabMenu.vue:12-20; pkg:src/components/MFabMenu.vue:69-74; pkg:src/components/MFabMenu.vue:121-137; lib@63e26b0:CHANGELOG.md:1018).
-- `size` (trigger): `small`, `regular` (default), `large`; there is no `medium` here. `itemSize` (rows, independent): `small` (18px icon, label-medium), `regular` (20px, label-large), `large` (default, 24px, title-medium, 56px tall) (source: pkg:src/components/MFabMenu.vue:79-84; lib@63e26b0:CHANGELOG.md:1020).
+- Rows: pill buttons (icon + label) in a column, shadow level 3, background from the menu's `color` roles (`primary` default, `secondary`, `tertiary`, `surface`); an item's own `color` overrides it for that row (source: pkg:src/components/MFabMenu.vue:12-20; pkg:src/components/MFabMenu.vue:69-74; pkg:src/components/MFabMenu.vue:121-137; lib@79fce0d:CHANGELOG.md:1058).
+- `size` (trigger): `small`, `regular` (default), `large`; there is no `medium` here. `itemSize` (rows, independent): `small` (18px icon, label-medium), `regular` (20px, label-large), `large` (default, 24px, title-medium, 56px tall) (source: pkg:src/components/MFabMenu.vue:79-84; lib@79fce0d:CHANGELOG.md:1060).
 - `direction`: `up` (default, items stack upward, nearest first) or `down`; `align`: `end` (default, right edges aligned) or `start` (source: pkg:src/components/MFabMenu.vue:39-45; pkg:src/components/MFabMenu.vue:119).
 - Item (`FabMenuItem`): `icon`, `label` (both required), `to`, onClick, `disabled`, `color` (source: pkg:src/components/MFabMenu.vue:12-20).
 
@@ -73,13 +73,13 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Styling
 
-- Choose look with `color`, `size`, `itemSize`; row radius and elevation are fixed (`rounded-full`, shadow level 3) (source: pkg:src/components/MFabMenu.vue:127; lib@63e26b0:CHANGELOG.md:979).
+- Choose look with `color`, `size`, `itemSize`; row radius and elevation are fixed (`rounded-full`, shadow level 3) (source: pkg:src/components/MFabMenu.vue:127; lib@79fce0d:CHANGELOG.md:1019).
 - Attributes go to the inner `MFab`, whose wrapper div receives them (`class`, `id`, `data-*`). Place the menu with a parent element rather than a position utility on the component (inferred from source: pkg:src/components/MFab.vue:22; pkg:src/components/MFab.vue:367).
 - The list is teleported to `body` with a fixed position computed from the trigger when it opens (source: pkg:src/components/MFab.vue:282-312; pkg:src/components/MFab.vue:398-450).
 
 ## Accessibility
 
-- Rows are native buttons with visible text, so they have accessible names (the icon is decorative) (source: pkg:src/components/MFabMenu.vue:121-136; pkg:src/components/MIcon.vue:31-38).
+- Rows are native buttons with visible text, so they have accessible names (the icon is decorative) (source: pkg:src/components/MFabMenu.vue:121-136; pkg:src/components/MIcon.vue:47-54).
 - The trigger has no accessible name when icon-only (no `aria-label` is set from the menu) and no `aria-expanded` or `aria-haspopup`. Pass `label` to make it an extended FAB with visible text when accessibility matters (inferred from source: pkg:src/components/MFab.vue:366-376).
 - No focus movement into the list on open, no Escape key and no arrow-key navigation: rows are reached with Tab, and because the list is teleported to the end of `body` it comes after the page content in tab order (inferred from source: pkg:src/components/MFab.vue:325-363; pkg:src/components/MFab.vue:398-450).
 - The `large` row is 56px tall and meets the 48dp touch target; `small` rows do not (source: pkg:src/components/MFabMenu.vue:76-84).

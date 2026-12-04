@@ -14,14 +14,14 @@ sources:
   - "pkg:src/components/MMapFeatureInfo.vue:1-41"
   - "pkg:src/components/MMapIdentify.vue:96-102"
   - "pkg:src/composables/mapAdapters.ts:179-208"
-  - "pkg:src/composables/useLocale.ts:249"
+  - "pkg:src/composables/useLocale.ts:256"
   - "pkg:src/__tests__/MMapLayers.test.ts:236-264"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:594"
-  - "docs@a6d865f:src/pages/components/map/MMapFeatureInfo.vue"
-  - "docs@a6d865f:src/examples/orvian/OrvianExample.vue:102"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:634"
+  - "docs@6fd42e9:src/pages/components/map/MMapFeatureInfo.vue"
+  - "docs@6fd42e9:src/examples/orvian/OrvianExample.vue:102"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -36,7 +36,7 @@ verified:
 
 ### When to use
 
-- Displaying click-to-identify results from `MMapIdentify`'s `identify` event (with the `popup` prop of `MMapIdentify` set to false) inside a floating `MWindow`, `MSideSheet`, or `MBottomSheet` instead of a map popup (source: pkg:src/components/MMapFeatureInfo.vue:4-5; docs@a6d865f:src/examples/orvian/OrvianExample.vue:82-103).
+- Displaying click-to-identify results from `MMapIdentify`'s `identify` event (with the `popup` prop of `MMapIdentify` set to false) inside a floating `MWindow`, `MSideSheet`, or `MBottomSheet` instead of a map popup (source: pkg:src/components/MMapFeatureInfo.vue:4-5; docs@6fd42e9:src/examples/orvian/OrvianExample.vue:82-103).
 - Customizing how specific field values (links, status badges, clickable IDs) appear inside `MMapIdentify`'s default popup or external panel via the `#value` slot (source: pkg:src/components/MMapFeatureInfo.vue:7; pkg:src/components/MMapFeatureInfo.vue:32-36).
 
 ### When not to use
@@ -48,7 +48,7 @@ verified:
 
 - Root wrapper: `<div class="flex flex-col gap-2">` rendering one rounded-2xl `bg-surface-container` card per `result` in `results` (source: pkg:src/components/MMapFeatureInfo.vue:22-23).
 - Card header: `bg-primary-container/40` strip with a `layers` `MIcon` and `result.layer.title` in `text-label-large text-on-primary-container` (source: pkg:src/components/MMapFeatureInfo.vue:24-27).
-- Field list (`<dl>`): each `field` in `result.fields` renders a bordered row with `<dt>` (`field.label`, `text-label-small text-on-surface-variant`) and `<dd>` (`text-body-medium text-on-surface`); the `#value` slot receives `{ field, result }` and defaults to `field.value` or italic `t.mapNoValue` (`"Not available"`) when empty (source: pkg:src/components/MMapFeatureInfo.vue:28-38; pkg:src/composables/useLocale.ts:249).
+- Field list (`<dl>`): each `field` in `result.fields` renders a bordered row with `<dt>` (`field.label`, `text-label-small text-on-surface-variant`) and `<dd>` (`text-body-medium text-on-surface`); the `#value` slot receives `{ field, result }` and defaults to `field.value` or italic `t.mapNoValue` (`"Not available"`) when empty (source: pkg:src/components/MMapFeatureInfo.vue:28-38; pkg:src/composables/useLocale.ts:256).
 
 ## Behavior
 
@@ -69,7 +69,7 @@ verified:
 ## SSR / Nuxt
 
 - Fully SSR-safe: renders plain semantic HTML from `results` with no `window`, `document`, or `maplibre-gl` runtime imports (source: pkg:src/components/MMapFeatureInfo.vue:1-41).
-- Nuxt auto-imports `<MMapFeatureInfo>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
+- Nuxt auto-imports `<MMapFeatureInfo>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

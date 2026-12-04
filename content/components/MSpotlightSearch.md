@@ -10,26 +10,26 @@ nuxt: { autoImport: true, name: MSpotlightSearch }
 related: [MCommandPalette, MSearchBar, MSearchField, MKbd, MSpinner]
 keywords: [spotlight, search overlay, async search, global search, hotkey, debounce]
 sources:
-  - "pkg:src/components/MSpotlightSearch.vue:1-281"
+  - "pkg:src/components/MSpotlightSearch.vue:1-285"
   - "pkg:src/composables/_useScrollLock.ts:1-41"
   - "pkg:src/composables/_useEscapeStack.ts:1-35"
   - "pkg:src/composables/useLocale.ts:8-9"
-  - "pkg:src/composables/useLocale.ts:131-134"
-  - "pkg:src/composables/useLocale.ts:205"
-  - "pkg:src/composables/useLocale.ts:654-655"
-  - "pkg:src/composables/useLocale.ts:756-759"
-  - "pkg:src/composables/useLocale.ts:826"
+  - "pkg:src/composables/useLocale.ts:133-136"
+  - "pkg:src/composables/useLocale.ts:207"
+  - "pkg:src/composables/useLocale.ts:661-662"
+  - "pkg:src/composables/useLocale.ts:763-766"
+  - "pkg:src/composables/useLocale.ts:833"
   - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:56-60"
-  - "lib@63e26b0:CHANGELOG.md:495"
-  - "lib@63e26b0:CHANGELOG.md:546"
-  - "lib@63e26b0:CHANGELOG.md:579"
-  - "lib@63e26b0:CHANGELOG.md:748"
-  - "lib@63e26b0:CHANGELOG.md:878"
-  - "lib@63e26b0:CHANGELOG.md:984"
-  - "lib@63e26b0:CHANGELOG.md:1045"
-  - "docs@a6d865f:src/pages/components/advanced/MSpotlightSearch.vue"
+  - "nuxt:dist/module.mjs:58-62"
+  - "lib@79fce0d:CHANGELOG.md:535"
+  - "lib@79fce0d:CHANGELOG.md:586"
+  - "lib@79fce0d:CHANGELOG.md:619"
+  - "lib@79fce0d:CHANGELOG.md:788"
+  - "lib@79fce0d:CHANGELOG.md:918"
+  - "lib@79fce0d:CHANGELOG.md:1024"
+  - "lib@79fce0d:CHANGELOG.md:1085"
+  - "docs@6fd42e9:src/pages/components/advanced/MSpotlightSearch.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -38,14 +38,14 @@ verified:
 
 ## Summary
 
-`MSpotlightSearch` is a teleported search overlay (`v-model`) built for external or async search: unlike `MCommandPalette`, it performs no filtering internally, emits debounced `@search` queries, renders caller-supplied `SpotlightResult[]` grouped by `category` with an optional `loading` spinner, and opens on a bare single-key `hotkey` (`/` by default) (source: pkg:src/components/MSpotlightSearch.vue:20-71; pkg:src/components/MSpotlightSearch.vue:80-163). Not an M3 spec component.
+`MSpotlightSearch` is a teleported search overlay (`v-model`) built for external or async search: unlike `MCommandPalette`, it performs no filtering internally, emits debounced `@search` queries, renders caller-supplied `SpotlightResult[]` grouped by `category` with an optional `loading` spinner, and opens on a bare single-key `hotkey` (`/` by default) (source: pkg:src/components/MSpotlightSearch.vue:21-72; pkg:src/components/MSpotlightSearch.vue:81-167). Not an M3 spec component.
 
 ## Usage
 
 ### When to use
 
-- Global search over remote APIs, large datasets, files, or products where the parent owns filtering/fetching and supplies `results` + `loading` (source: pkg:src/components/MSpotlightSearch.vue:3-9; pkg:src/components/MSpotlightSearch.vue:33-40).
-- Single-key launcher (`/` by default, or any bare key like `t`) that stays silent while typing inside inputs, textareas, or `contenteditable` elements (source: pkg:src/components/MSpotlightSearch.vue:44-47; pkg:src/components/MSpotlightSearch.vue:140-145).
+- Global search over remote APIs, large datasets, files, or products where the parent owns filtering/fetching and supplies `results` + `loading` (source: pkg:src/components/MSpotlightSearch.vue:3-9; pkg:src/components/MSpotlightSearch.vue:34-41).
+- Single-key launcher (`/` by default, or any bare key like `t`) that stays silent while typing inside inputs, textareas, or `contenteditable` elements (source: pkg:src/components/MSpotlightSearch.vue:45-48; pkg:src/components/MSpotlightSearch.vue:141-146).
 
 ### When not to use
 
@@ -54,37 +54,37 @@ verified:
 
 ## Anatomy and variants
 
-- Teleported to `body` inside `<Transition name="m3-spot" appear>`, rendered on a `fixed inset-0 z-50 bg-scrim/32 pt-[12vh]` backdrop (source: pkg:src/components/MSpotlightSearch.vue:172-178; lib@63e26b0:CHANGELOG.md:984).
+- Teleported to `body` inside `<Transition name="m3-spot" appear>`, rendered on a `fixed inset-0 z-50 bg-scrim/32 pt-[12vh]` backdrop (source: pkg:src/components/MSpotlightSearch.vue:176-182; lib@79fce0d:CHANGELOG.md:1024).
 - Overlay card (`max-w-xl rounded-2xl bg-surface-container-high shadow-elevation-3`):
-  - Search input row: 24px `search` `MIcon` (`text-primary`), `<input type="text">` (`h-14`), and on the right either a 20px `MSpinner` when `loading` is true or a clear button (`close` icon) when query text is non-empty (source: pkg:src/components/MSpotlightSearch.vue:179-201).
-  - Results panel (`max-h-96`, rendered only when trimmed query is non-empty): grouped by `category`, each result `<button>` showing optional circular `bg-primary-container` icon badge, `title`, optional `description`, and trailing `arrow_forward` icon; when `results` is empty and `!loading`, shows `search_off` icon and `noResultsText` (source: pkg:src/components/MSpotlightSearch.vue:78-88; pkg:src/components/MSpotlightSearch.vue:204-240).
-  - Footer hint bar with `navigateHint` (`↑↓`), `openHint` (`↵`), and `closeHint` (`esc`) (source: pkg:src/components/MSpotlightSearch.vue:243-253).
+  - Search input row: 24px `search` `MIcon` (`text-primary`), `<input type="text">` (`h-14`), and on the right either a 20px `MSpinner` when `loading` is true or a clear button (`close` icon) when query text is non-empty (source: pkg:src/components/MSpotlightSearch.vue:183-205).
+  - Results panel (`max-h-96`, rendered only when trimmed query is non-empty): grouped by `category`, each result `<button>` showing optional circular `bg-primary-container` icon badge, `title`, optional `description`, and trailing `arrow_forward` icon; when `results` is empty and `!loading`, shows `search_off` icon and `noResultsText` (source: pkg:src/components/MSpotlightSearch.vue:79-89; pkg:src/components/MSpotlightSearch.vue:208-244).
+  - Footer hint bar with `navigateHint` (`↑↓`), `openHint` (`↵`), and `closeHint` (`esc`) (source: pkg:src/components/MSpotlightSearch.vue:247-257).
 - No slots and no exposed members (source: pkg:dist/api.json).
 
 ## Behavior
 
-- **External filtering & debounce**: the component displays `results` as passed. Every change to the input clears any pending timer and either emits `search` immediately (`debounce: 0`, default) or after `debounce` ms via a timer (source: pkg:src/components/MSpotlightSearch.vue:33-36; pkg:src/components/MSpotlightSearch.vue:101-108; pkg:src/components/MSpotlightSearch.vue:159-162).
-- **Results visibility**: the entire results drawer is hidden while the trimmed input is empty, even if `results` is non-empty (source: pkg:src/components/MSpotlightSearch.vue:78; pkg:src/components/MSpotlightSearch.vue:204).
-- **Selection & reset**: clicking a result or pressing `Enter` emits `select` with the `SpotlightResult`, resets the query and active index, and emits `update:modelValue` `false` (note clearing the query triggers one `search` with `""`) (source: pkg:src/components/MSpotlightSearch.vue:90-99; pkg:src/components/MSpotlightSearch.vue:159-162).
-- **Keyboard navigation**: `ArrowDown` / `ArrowUp` cycle the active index through `results` and scroll `[data-spot-active="true"]` into view; `Enter` picks the active result (source: pkg:src/components/MSpotlightSearch.vue:110-131).
-- **Global hotkey**: listens on `document` `keydown` for `e.key === props.hotkey` with no Meta/Ctrl/Alt modifier keys, ignores events when `e.defaultPrevented` or target is `INPUT`, `TEXTAREA`, or content-editable, calls `e.preventDefault()`, and opens the overlay (source: pkg:src/components/MSpotlightSearch.vue:133-146; lib@63e26b0:CHANGELOG.md:878).
-- **Scroll lock & Escape stack**: shares `_useScrollLock` and `_useEscapeStack` while `modelValue` is true; Escape or clicking the backdrop closes the overlay (source: pkg:src/components/MSpotlightSearch.vue:155-157; pkg:src/components/MSpotlightSearch.vue:177; lib@63e26b0:CHANGELOG.md:495; lib@63e26b0:CHANGELOG.md:579).
+- **External filtering & debounce**: the component displays `results` as passed. Every change to the input clears any pending timer and either emits `search` immediately (`debounce: 0`, default) or after `debounce` ms via a timer (source: pkg:src/components/MSpotlightSearch.vue:34-37; pkg:src/components/MSpotlightSearch.vue:102-109; pkg:src/components/MSpotlightSearch.vue:163-166).
+- **Results visibility**: the entire results drawer is hidden while the trimmed input is empty, even if `results` is non-empty (source: pkg:src/components/MSpotlightSearch.vue:79; pkg:src/components/MSpotlightSearch.vue:208).
+- **Selection & reset**: clicking a result or pressing `Enter` emits `select` with the `SpotlightResult`, resets the query and active index, and emits `update:modelValue` `false` (note clearing the query triggers one `search` with `""`) (source: pkg:src/components/MSpotlightSearch.vue:91-100; pkg:src/components/MSpotlightSearch.vue:163-166).
+- **Keyboard navigation**: `ArrowDown` / `ArrowUp` cycle the active index through `results` and scroll `[data-spot-active="true"]` into view; `Enter` picks the active result (source: pkg:src/components/MSpotlightSearch.vue:111-132).
+- **Global hotkey**: listens on `document` `keydown` for `e.key === props.hotkey` with no Meta/Ctrl/Alt modifier keys, ignores events when `e.defaultPrevented` or target is `INPUT`, `TEXTAREA`, or content-editable, calls `e.preventDefault()`, and opens the overlay (source: pkg:src/components/MSpotlightSearch.vue:134-147; lib@79fce0d:CHANGELOG.md:918).
+- **Scroll lock & Escape stack**: shares `_useScrollLock` and `_useEscapeStack` while `modelValue` is true; Escape or clicking the backdrop closes the overlay (source: pkg:src/components/MSpotlightSearch.vue:156-161; pkg:src/components/MSpotlightSearch.vue:181; lib@79fce0d:CHANGELOG.md:535; lib@79fce0d:CHANGELOG.md:619).
 
 ## Styling
 
-- Uses `bg-scrim/32`, `bg-surface-container-high`, `bg-primary-container`, `text-on-primary-container`, `bg-primary/12` on the active row, `hover:bg-on-surface/4`, `border-outline-variant`, and `shadow-elevation-3` (source: pkg:src/components/MSpotlightSearch.vue:176-253).
-- Scoped transition `.m3-spot-*` animates backdrop opacity and `.spot-box` scale/offset over `150ms ease` (source: pkg:src/components/MSpotlightSearch.vue:260-281).
+- Uses `bg-scrim/32`, `bg-surface-container-high`, `bg-primary-container`, `text-on-primary-container`, `bg-primary/12` on the active row, `hover:bg-on-surface/4`, `border-outline-variant`, and `shadow-elevation-3` (source: pkg:src/components/MSpotlightSearch.vue:180-257).
+- Scoped transition `.m3-spot-*` animates backdrop opacity and `.spot-box` scale/offset over `150ms ease` (source: pkg:src/components/MSpotlightSearch.vue:264-285).
 
 ## Accessibility
 
-- Clear button has an aria-label from `clearSearch`; result items are `<button type="button">` elements (source: pkg:src/components/MSpotlightSearch.vue:193; pkg:src/components/MSpotlightSearch.vue:210-213; lib@63e26b0:CHANGELOG.md:546).
-- Like `MCommandPalette`, the overlay container has no `role="dialog"`, `aria-modal="true"`, or combobox/listbox ARIA roles (inferred from source: pkg:src/components/MSpotlightSearch.vue:179-240).
-- Uses locale keys `search`, `clearSearch`, `noResults`, `navigateHint`, `openHint`, and `closeHint` (source: pkg:src/components/MSpotlightSearch.vue:187-252; pkg:src/composables/useLocale.ts:654-655; pkg:src/composables/useLocale.ts:756-759; pkg:src/composables/useLocale.ts:826).
+- Clear button has an aria-label from `clearSearch`; result items are `<button type="button">` elements (source: pkg:src/components/MSpotlightSearch.vue:197; pkg:src/components/MSpotlightSearch.vue:214-217; lib@79fce0d:CHANGELOG.md:586).
+- Like `MCommandPalette`, since 1.11.0 the box is `role="dialog"` with `aria-modal="true"` and an `aria-label`, and traps focus (input focused on open, Tab kept inside, focus returned on close); there are no combobox/listbox ARIA roles (source: pkg:src/components/MSpotlightSearch.vue:159; pkg:src/components/MSpotlightSearch.vue:183-244).
+- Uses locale keys `search`, `clearSearch`, `noResults`, `navigateHint`, `openHint`, and `closeHint` (source: pkg:src/components/MSpotlightSearch.vue:191-256; pkg:src/composables/useLocale.ts:661-662; pkg:src/composables/useLocale.ts:763-766; pkg:src/composables/useLocale.ts:833).
 
 ## SSR / Nuxt
 
-- Renders on SSR including when `modelValue: true` (`ssr.test.ts` covers `MSpotlightSearch` open under Node); global key listener attaches only in the mount hook, and `_useScrollLock` / `_useEscapeStack` guard `document` (source: pkg:src/__tests__/ssr.test.ts:54-82; pkg:src/components/MSpotlightSearch.vue:164-168; pkg:src/composables/_useScrollLock.ts:33; pkg:src/composables/_useEscapeStack.ts:23).
-- Auto-imported in Nuxt as `<MSpotlightSearch>` (source: nuxt:dist/module.mjs:56-60).
+- Renders on SSR including when `modelValue: true` (`ssr.test.ts` covers `MSpotlightSearch` open under Node); global key listener attaches only in the mount hook, and `_useScrollLock` / `_useEscapeStack` guard `document` (source: pkg:src/__tests__/ssr.test.ts:54-82; pkg:src/components/MSpotlightSearch.vue:168-172; pkg:src/composables/_useScrollLock.ts:33; pkg:src/composables/_useEscapeStack.ts:23).
+- Auto-imported in Nuxt as `<MSpotlightSearch>` (source: nuxt:dist/module.mjs:58-62).
 
 ## Examples
 
@@ -208,11 +208,11 @@ function handleSearch(query: string) {
 
 ## Pitfalls
 
-- `MSpotlightSearch` never filters `results` by itself: passing a static array without handling `@search` shows all items on every query, and an empty query hides the results panel completely (source: pkg:src/components/MSpotlightSearch.vue:33-36; pkg:src/components/MSpotlightSearch.vue:204).
-- Unlike `MCommandPalette` (which toggles on `Cmd/Ctrl+hotkey`), `MSpotlightSearch`'s `hotkey` opens only (`emit('update:modelValue', true)`) and requires **no** modifier keys (`!e.metaKey && !e.ctrlKey && !e.altKey`), so pressing `/` while already open does not close it (source: pkg:src/components/MSpotlightSearch.vue:142-145).
-- Selecting a result or pressing Escape resets the internal query to `""`, which triggers `@search` with `""`; guard against empty queries in your async handler so you don't fire an unnecessary request on close (source: pkg:src/components/MSpotlightSearch.vue:90-99; pkg:src/components/MSpotlightSearch.vue:159-162).
-- `results` grouped by `category` should have items with the same `category` adjacent, because keyboard `ArrowUp`/`ArrowDown` indexes directly into `props.results` rather than flattened groups (inferred from source: pkg:src/components/MSpotlightSearch.vue:80-88; pkg:src/components/MSpotlightSearch.vue:214-218).
-- **Do not mount it already open in Nuxt SSR**: the overlay is teleported to the `body` element, and the Nuxt docs (the Teleport component page, https://nuxt.com/docs/4.x/api/components/teleports) say SSR supports only the Nuxt teleport container, with other targets needing a `ClientOnly` wrapper. A component rendered with `v-model` initially `true` on the server therefore has its content missing from the server HTML and can mismatch on hydration (inferred from the Nuxt docs and the `body` target). Keep the model `false` on first render and open it after mount (a keyboard or button trigger does), or wrap it in `ClientOnly` (source: pkg:src/components/MSpotlightSearch.vue:171-178).
+- `MSpotlightSearch` never filters `results` by itself: passing a static array without handling `@search` shows all items on every query, and an empty query hides the results panel completely (source: pkg:src/components/MSpotlightSearch.vue:34-37; pkg:src/components/MSpotlightSearch.vue:208).
+- Unlike `MCommandPalette` (which toggles on `Cmd/Ctrl+hotkey`), `MSpotlightSearch`'s `hotkey` opens only (`emit('update:modelValue', true)`) and requires **no** modifier keys (`!e.metaKey && !e.ctrlKey && !e.altKey`), so pressing `/` while already open does not close it (source: pkg:src/components/MSpotlightSearch.vue:143-146).
+- Selecting a result or pressing Escape resets the internal query to `""`, which triggers `@search` with `""`; guard against empty queries in your async handler so you don't fire an unnecessary request on close (source: pkg:src/components/MSpotlightSearch.vue:91-100; pkg:src/components/MSpotlightSearch.vue:163-166).
+- `results` grouped by `category` should have items with the same `category` adjacent, because keyboard `ArrowUp`/`ArrowDown` indexes directly into `props.results` rather than flattened groups (inferred from source: pkg:src/components/MSpotlightSearch.vue:81-89; pkg:src/components/MSpotlightSearch.vue:218-222).
+- **Do not mount it already open in Nuxt SSR**: the overlay is teleported to the `body` element, and the Nuxt docs (the Teleport component page, https://nuxt.com/docs/4.x/api/components/teleports) say SSR supports only the Nuxt teleport container, with other targets needing a `ClientOnly` wrapper. A component rendered with `v-model` initially `true` on the server therefore has its content missing from the server HTML and can mismatch on hydration (inferred from the Nuxt docs and the `body` target). Keep the model `false` on first render and open it after mount (a keyboard or button trigger does), or wrap it in `ClientOnly` (source: pkg:src/components/MSpotlightSearch.vue:175-182).
 
 ## Demo
 

@@ -13,10 +13,10 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
+  - "lib@79fce0d:CHANGELOG.md"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/composables/useFlow.ts"
-  - "docs@a6d865f:src/examples/circuits/CircuitsExample.vue"
+  - "docs@6fd42e9:src/examples/circuits/CircuitsExample.vue"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -38,7 +38,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Lifecycle and SSR
 
 - A pure function, safe on the server (source: pkg:src/composables/flowPaths.ts:1-3).
-- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:67-69).
+- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:69-71).
 
 ## Behavior
 
@@ -142,4 +142,4 @@ const d = getStepPath({ sourceX: 0, sourceY: 0, targetX: 120, targetY: 80 }).pat
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. The `circuits` example draws wires in an `#edge-wire` slot routed with `pathType: 'smoothstep'` and `edges-reroutable` (source: docs@a6d865f:src/examples/circuits/CircuitsExample.vue:643-648).
+- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. The `circuits` example draws wires in an `#edge-wire` slot routed with `pathType: 'smoothstep'` and `edges-reroutable` (source: docs@6fd42e9:src/examples/circuits/CircuitsExample.vue:643-648).

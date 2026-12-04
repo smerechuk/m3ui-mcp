@@ -13,14 +13,14 @@ sources:
   - "pkg:src/components/MCreditCardInput.vue:1-127"
   - "pkg:src/components/MCreditCardInput.vue:129-253"
   - "pkg:src/components/MCreditCardInput.vue:255-299"
-  - "pkg:src/components/MCreditCardInput.vue:302-420"
+  - "pkg:src/components/MCreditCardInput.vue:302-425"
   - "pkg:src/composables/cardBrand.ts:1-104"
   - "pkg:src/__tests__/MCreditCardInput.test.ts:8-122"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:173"
-  - "lib@63e26b0:CHANGELOG.md:240"
-  - "docs@a6d865f:src/pages/components/inputs/MCreditCardInput.vue"
-  - "pkg:src/components/MTextField.vue:242-243"
+  - "lib@79fce0d:CHANGELOG.md:213"
+  - "lib@79fce0d:CHANGELOG.md:280"
+  - "docs@6fd42e9:src/pages/components/inputs/MCreditCardInput.vue"
+  - "pkg:src/components/MTextField.vue:260-261"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -121,7 +121,7 @@ anything (source: pkg:src/components/MCreditCardInput.vue:14-22). It behaves as 
 
 - Each field is an `MTextField` with a visible label from the locale keys `cardNumber`, `cardExpiry`, `cardCvc` and
   `cardName`; an error sets `aria-invalid` and links the message with `aria-describedby` (in `MTextField`)
-  (source: pkg:src/components/MCreditCardInput.vue:335-387; pkg:src/components/MTextField.vue:242-243).
+  (source: pkg:src/components/MCreditCardInput.vue:335-387; pkg:src/components/MTextField.vue:260-261).
 - The card-level message is a `role="alert"` paragraph with the validation message id (source: pkg:src/components/MCreditCardInput.vue:390).
 - The preview is `aria-hidden` and purely visual (source: pkg:src/components/MCreditCardInput.vue:304).
 - The flip animation is switched off for reduced motion (source: pkg:src/components/MCreditCardInput.vue:415-419).

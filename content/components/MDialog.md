@@ -17,24 +17,25 @@ sources:
   - "pkg:src/__tests__/MDialog.test.ts"
   - "pkg:src/composables/_useEscapeStack.ts"
   - "pkg:src/composables/_useScrollLock.ts"
+  - "pkg:src/composables/_useFocusTrap.ts"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/feedback/MDialog.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/feedback/MDialog.vue"
   - "https://m3.material.io/components/dialogs/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-The generic M3 modal: a Teleported scrim plus a centred card (or a full-screen sheet) with title, body, optional icon and an actions row. It handles Escape, page scroll lock and enter/leave animation, and owns no focus handling (source: pkg:src/components/MDialog.vue:3-13; pkg:src/components/MDialog.vue:141-259).
+The generic M3 modal: a Teleported scrim plus a centred card (or a full-screen sheet) with title, body, optional icon and an actions row. It handles Escape, page scroll lock, keyboard focus (moves in on open, stays inside, goes back on close) and the enter/leave animation (source: pkg:src/components/MDialog.vue:3-21; pkg:src/components/MDialog.vue:116-126).
 
 ## Usage
 
 ### When to use
 
 - A task that must be finished or cancelled before the user continues: a short form, a choice with consequences, a picker. M3 reserves dialogs for interruptions that need a decision (https://m3.material.io/components/dialogs/overview).
-- Phone, content that needs the whole screen (an edit form with its own top bar): `fullscreen` (source: pkg:src/components/MDialog.vue:231-258).
-- A fully custom dialog look: `bare`, as the library's own date and time pickers do (source: pkg:src/components/MDialog.vue:51-57; lib@63e26b0:CHANGELOG.md:572).
+- Phone, content that needs the whole screen (an edit form with its own top bar): `fullscreen` (source: pkg:src/components/MDialog.vue:248-276).
+- A fully custom dialog look: `bare`, as the library's own date and time pickers do (source: pkg:src/components/MDialog.vue:56-62; lib@79fce0d:CHANGELOG.md:612).
 
 ### When not to use
 
@@ -44,44 +45,44 @@ The generic M3 modal: a Teleported scrim plus a centred card (or a full-screen s
 
 ## Anatomy and variants
 
-- Basic card: optional `#icon` (24px expected, `text-secondary`), title row (`h2`, `text-headline-small`), scrolling body, divider, `#actions` row with `flex-wrap justify-end gap-2`; padding 24px all round (source: pkg:src/components/MDialog.vue:177-224).
-- `#icon` present: the title is centred (`text-center`); without it, left-aligned (source: pkg:src/components/MDialog.vue:195-207).
-- Width: default `max-w-[560px]` (the M3 `AlertDialogDefaults.DialogMaxWidth`), min 280px; `maxWidth` and `maxHeight` take a Tailwind class or a CSS value (`420px`, `min(90vw, 40rem)`); the height default `max-h-[90vh]` is a library choice, not a spec value (source: pkg:src/components/MDialog.vue:60-62; pkg:src/components/MDialog.vue:75-82; pkg:src/components/MDialog.vue:153; pkg:src/__tests__/MDialog.test.ts:59-75).
-- `fullscreen`: covers the viewport, slides up from the bottom (0.25s `cubic-bezier(0.2, 0, 0, 1)`), top row of 56px with close button, title and `#actions` at the right, body below (source: pkg:src/components/MDialog.vue:231-258; pkg:src/components/MDialog.vue:280-291).
-- `bare`: only box, scrim, Escape, scroll lock and animation; the default slot is the whole dialog, clipped to the corners. `title` then only provides `aria-label` (source: pkg:src/components/MDialog.vue:161-165; pkg:src/__tests__/MDialog.test.ts:77-91).
-- Surface: `surface-container-high`, radius `xl`, elevation 3; the fullscreen surface is `surface` (source: pkg:src/components/MDialog.vue:297-304).
+- Basic card: optional `#icon` (24px expected, `text-secondary`), title row (`h2`, `text-headline-small`), scrolling body, divider, `#actions` row with `flex-wrap justify-end gap-2`; padding 24px all round (source: pkg:src/components/MDialog.vue:194-241).
+- `#icon` present: the title is centred (`text-center`); without it, left-aligned (source: pkg:src/components/MDialog.vue:212-224).
+- Width: default `max-w-[560px]` (the M3 `AlertDialogDefaults.DialogMaxWidth`), min 280px; `maxWidth` and `maxHeight` take a Tailwind class or a CSS value (`420px`, `min(90vw, 40rem)`); the height default `max-h-[90vh]` is a library choice, not a spec value (source: pkg:src/components/MDialog.vue:65-67; pkg:src/components/MDialog.vue:80-87; pkg:src/components/MDialog.vue:170; pkg:src/__tests__/MDialog.test.ts:59-75).
+- `fullscreen`: covers the viewport, slides up from the bottom (0.25s `cubic-bezier(0.2, 0, 0, 1)`), top row of 56px with close button, title and `#actions` at the right, body below (source: pkg:src/components/MDialog.vue:248-276; pkg:src/components/MDialog.vue:298-309).
+- `bare`: only box, scrim, Escape, scroll lock and animation; the default slot is the whole dialog, clipped to the corners. `title` then only provides `aria-label` (source: pkg:src/components/MDialog.vue:178-182; pkg:src/__tests__/MDialog.test.ts:77-91).
+- Surface: `surface-container-high`, radius `xl`, elevation 3; the fullscreen surface is `surface` (source: pkg:src/components/MDialog.vue:315-322).
 
 ## Behavior
 
-- `v-model` is a boolean. The component never changes it itself: it emits `update:modelValue` with `false` and the parent applies it (source: pkg:src/components/MDialog.vue:84-89; pkg:src/__tests__/MDialog.test.ts:28-36).
-- Closing triggers: scrim click (on the scrim itself, not on the card), Escape, the header X button. `persistent` blocks all three and hides the X button (in fullscreen too) (source: pkg:src/components/MDialog.vue:86-89; pkg:src/components/MDialog.vue:149; pkg:src/components/MDialog.vue:185; pkg:src/components/MDialog.vue:246; pkg:src/__tests__/MDialog.test.ts:38-45).
-- Escape goes to the topmost open dialog only; a persistent dialog on top swallows it and the ones below stay open. Menus inside take Escape first through the same stack (source: pkg:src/composables/_useEscapeStack.ts:3-17; lib@63e26b0:CHANGELOG.md:580; lib@63e26b0:CHANGELOG.md:498).
-- Page scroll is locked (`body` overflow hidden) while open, with a counter so stacked modals release it only when the last one closes (source: pkg:src/composables/_useScrollLock.ts:3-24; pkg:src/components/MDialog.vue:106).
-- A dialog mounted already open still locks scroll, listens for Escape and animates in (`appear`) (source: pkg:src/__tests__/MDialog.test.ts:100-105; pkg:src/components/MDialog.vue:145).
-- The divider above the actions appears only while the body has more to scroll to, tracked with a `ResizeObserver` on both the scroll box and its inner wrapper (source: pkg:src/components/MDialog.vue:92-134; pkg:src/components/MDialog.vue:220).
-- Consumer `class`, `style` and attributes are applied to the dialog surface (the root is a Teleport, `inheritAttrs: false`) (source: pkg:src/components/MDialog.vue:70-71; pkg:src/__tests__/MDialog.test.ts:121-132).
-- Closed dialogs render nothing (`v-if`), so the body slot is not mounted and its state is lost on close (source: pkg:src/components/MDialog.vue:147; pkg:src/__tests__/MDialog.test.ts:10-16).
-- Focus: the template has no focus trap, no initial focus and no focus return to the opener (searched `focus` in the file; none found) (inferred from source: pkg:src/components/MDialog.vue:141-259). Material Web's `md-dialog` has all three (see `content/material-web/components/dialog.md`).
+- `v-model` is a boolean. The component never changes it itself: it emits `update:modelValue` with `false` and the parent applies it (source: pkg:src/components/MDialog.vue:89-94; pkg:src/__tests__/MDialog.test.ts:28-36).
+- Closing triggers: scrim click (on the scrim itself, not on the card), Escape, the header X button. `persistent` blocks all three and hides the X button (in fullscreen too) (source: pkg:src/components/MDialog.vue:91-94; pkg:src/components/MDialog.vue:165; pkg:src/components/MDialog.vue:202; pkg:src/components/MDialog.vue:264; pkg:src/__tests__/MDialog.test.ts:38-45).
+- Escape goes to the topmost open dialog only; a persistent dialog on top swallows it and the ones below stay open. Menus inside take Escape first through the same stack (source: pkg:src/composables/_useEscapeStack.ts:3-17; lib@79fce0d:CHANGELOG.md:620; lib@79fce0d:CHANGELOG.md:538).
+- Page scroll is locked (`body` overflow hidden) while open, with a counter so stacked modals release it only when the last one closes (source: pkg:src/composables/_useScrollLock.ts:3-24; pkg:src/components/MDialog.vue:111).
+- A dialog mounted already open still locks scroll, listens for Escape and animates in (`appear`) (source: pkg:src/__tests__/MDialog.test.ts:100-105; pkg:src/components/MDialog.vue:161).
+- The divider above the actions appears only while the body has more to scroll to, tracked with a `ResizeObserver` on both the scroll box and its inner wrapper (source: pkg:src/components/MDialog.vue:97-150; pkg:src/components/MDialog.vue:237).
+- Consumer `class`, `style` and attributes are applied to the dialog surface (the root is a Teleport, `inheritAttrs: false`) (source: pkg:src/components/MDialog.vue:75-76; pkg:src/__tests__/MDialog.test.ts:121-132).
+- Closed dialogs render nothing (`v-if`), so the body slot is not mounted and its state is lost on close (source: pkg:src/components/MDialog.vue:163; pkg:src/__tests__/MDialog.test.ts:10-16).
+- Focus follows the ARIA dialog pattern. On open it moves to an element with `autofocus` or `data-autofocus`, else the first focusable control that is not the X button, else the X button, else the surface. Tab and Shift+Tab cycle inside; only the top-most modal traps, so a select's modal or a confirm opened from the dialog takes over and hands back. Closing returns focus to the element that had it before opening, unless the click that closed it landed on another control (source: pkg:src/components/MDialog.vue:6-8; pkg:src/components/MDialog.vue:116-126; pkg:src/composables/_useFocusTrap.ts:3-12; pkg:src/composables/_useFocusTrap.ts:84-135).
 
 ## Styling
 
-- The look sits in the `base` layer (`.m3-dialog-surface`, `.m3-dialog-fs-surface`), so a utility class passed to `MDialog` wins over it: `class="bg-tertiary-container"` replaces the background (source: pkg:src/components/MDialog.vue:294-305; pkg:src/__tests__/MDialog.test.ts:121-132).
-- The scrim is `bg-scrim/32` (source: pkg:src/components/MDialog.vue:148). z-index 50, the app-level overlay scale; `MWindow` uses a lower range (source: pkg:src/components/MDialog.vue:148; lib@63e26b0:CHANGELOG.md:1045).
-- Set size with `maxWidth` / `maxHeight`, not with `w-*` classes on the surface (the surface is `w-full` with a `min-w-[280px]`) (source: pkg:src/components/MDialog.vue:153).
-- Body text is `text-body-medium text-on-surface-variant`; put your own heading or emphasis inside the slot with explicit classes (source: pkg:src/components/MDialog.vue:211).
+- The look sits in the `base` layer (`.m3-dialog-surface`, `.m3-dialog-fs-surface`), so a utility class passed to `MDialog` wins over it: `class="bg-tertiary-container"` replaces the background (source: pkg:src/components/MDialog.vue:312-323; pkg:src/__tests__/MDialog.test.ts:121-132).
+- The scrim is `bg-scrim/32` (source: pkg:src/components/MDialog.vue:164). z-index 50, the app-level overlay scale; `MWindow` uses a lower range (source: pkg:src/components/MDialog.vue:164; lib@79fce0d:CHANGELOG.md:1085).
+- Set size with `maxWidth` / `maxHeight`, not with `w-*` classes on the surface (the surface is `w-full` with a `min-w-[280px]`) (source: pkg:src/components/MDialog.vue:170).
+- Body text is `text-body-medium text-on-surface-variant`; put your own heading or emphasis inside the slot with explicit classes (source: pkg:src/components/MDialog.vue:228).
 
 ## Accessibility
 
-- Surface has `role="dialog"` and `aria-modal="true"`; `aria-labelledby` points at the title `h2` (with `title` or `#title`); `bare` uses `aria-label` from `title` (source: pkg:src/components/MDialog.vue:156-159; pkg:src/__tests__/MDialog.test.ts:93-98; pkg:src/__tests__/MDialog.test.ts:88-90).
-- The X button is an `MIconButton` labelled by `closeLabel`, else locale key `close` (source: pkg:src/components/MDialog.vue:186; pkg:src/components/MDialog.vue:246).
-- No focus trap: Tab can leave the dialog into the page behind it, and focus is not restored when it closes. For a form dialog on a scanner screen, autofocus the first field yourself and refocus the scan input after closing (inferred from source: pkg:src/components/MDialog.vue:141-259).
-- Always give a title (prop or slot) unless `bare` with a `title` for assistive technology, otherwise the dialog has no accessible name (source: pkg:src/components/MDialog.vue:158-159).
+- Surface has `role="dialog"` and `aria-modal="true"`; `aria-labelledby` points at the title `h2` (with `title` or `#title`); `bare` uses `aria-label` from `title` (source: pkg:src/components/MDialog.vue:173-176; pkg:src/__tests__/MDialog.test.ts:93-98; pkg:src/__tests__/MDialog.test.ts:88-90).
+- The X button is an `MIconButton` labelled by `closeLabel`, else locale key `close` (source: pkg:src/components/MDialog.vue:203; pkg:src/components/MDialog.vue:264).
+- Keyboard focus is managed (see Behavior). To start on a particular field, put `autofocus` (or `data-autofocus`) on it. On close focus goes back to the button that opened the dialog; on a scanner screen refocus the scan field yourself if the next scan must land there (source: pkg:src/components/MDialog.vue:116-126; pkg:src/composables/_useFocusTrap.ts:114-135).
+- Always give a title (prop or slot) unless `bare` with a `title` for assistive technology, otherwise the dialog has no accessible name (source: pkg:src/components/MDialog.vue:175-176).
 
 ## SSR / Nuxt
 
-- Teleports to `body`; the open watcher runs immediately and skips `ResizeObserver` when `window` is undefined, so a dialog open on the server does not crash (source: pkg:src/components/MDialog.vue:112-117; lib@63e26b0:CHANGELOG.md:553).
-- The `<Teleport to="body">` has no client-only guard and no `isHydrating` handling (unlike `MLightbox`). A dialog whose `modelValue` is already `true` during SSR is teleported on the server, where Nuxt does not put `body` content into the page HTML (it only renders the teleports container with id "teleports"), so the first client render adds the dialog: mount it closed and set `modelValue` to `true` after `onMounted`, or wrap it in `<ClientOnly>` (inferred from source: pkg:src/components/MDialog.vue:112-117; pkg:src/components/MDialog.vue:142-147).
-- The dialog id is `useId()`-based (`m3-dialog-<id>`), stable across hydration in Vue 3.5 and later (source: pkg:src/components/MDialog.vue:110).
+- Teleports to `body`; the open watcher runs immediately and skips `ResizeObserver` when `window` is undefined, so a dialog open on the server does not crash (source: pkg:src/components/MDialog.vue:128-133; lib@79fce0d:CHANGELOG.md:593).
+- The `<Teleport to="body">` has no client-only guard and no `isHydrating` handling (unlike `MLightbox`). A dialog whose `modelValue` is already `true` during SSR is teleported on the server, where Nuxt does not put `body` content into the page HTML (it only renders the teleports container with id "teleports"), so the first client render adds the dialog: mount it closed and set `modelValue` to `true` after `onMounted`, or wrap it in `<ClientOnly>` (inferred from source: pkg:src/components/MDialog.vue:128-133; pkg:src/components/MDialog.vue:158-163).
+- The dialog id is `useId()`-based (`m3-dialog-<id>`), stable across hydration in Vue 3.5 and later (source: pkg:src/components/MDialog.vue:115).
 - Scroll lock and Escape registration check `document` before use (source: pkg:src/composables/_useScrollLock.ts:33; pkg:src/composables/_useEscapeStack.ts:23).
 - Auto-imported as `<MDialog>`.
 
@@ -211,13 +212,13 @@ defineProps<{ code: string }>()
 
 ## Pitfalls
 
-- Setting `v-model` to `false` yourself is the only way it closes; an `@update:model-value` handler that ignores the value leaves it stuck open (source: pkg:src/components/MDialog.vue:84-89).
-- `persistent` hides the X button and ignores Escape and scrim clicks, so you must provide a closing action in `#actions` or the user is trapped (source: pkg:src/components/MDialog.vue:185; pkg:src/__tests__/MDialog.test.ts:38-45).
-- Content is unmounted on close; keep form state in the parent if it must survive (source: pkg:src/components/MDialog.vue:147).
-- A `maxWidth` like `420` without a unit is treated as a CSS value by the regex (`^-?[\d.]+[a-z%]*$`) and written as `max-width: 420`, which browsers ignore; write `420px` (inferred from source: pkg:src/components/MDialog.vue:77-82).
-- A Tailwind class given to `maxWidth` must exist in the compiled CSS; arbitrary classes only work when Tailwind sees them in your sources (inferred from source: pkg:src/components/MDialog.vue:78).
-- No focus management (see Accessibility). `MConfirmDialog` inherits this.
-- `closable` is a library addition to the M3 spec (an AlertDialog has no X button); turn it off for confirm-style dialogs (source: pkg:src/components/MDialog.vue:42-50).
+- Setting `v-model` to `false` yourself is the only way it closes; an `@update:model-value` handler that ignores the value leaves it stuck open (source: pkg:src/components/MDialog.vue:89-94).
+- `persistent` hides the X button and ignores Escape and scrim clicks, so you must provide a closing action in `#actions` or the user is trapped (source: pkg:src/components/MDialog.vue:202; pkg:src/__tests__/MDialog.test.ts:38-45).
+- Content is unmounted on close; keep form state in the parent if it must survive (source: pkg:src/components/MDialog.vue:163).
+- A `maxWidth` like `420` without a unit is treated as a CSS value by the regex (`^-?[\d.]+[a-z%]*$`) and written as `max-width: 420`, which browsers ignore; write `420px` (inferred from source: pkg:src/components/MDialog.vue:82-87).
+- A Tailwind class given to `maxWidth` must exist in the compiled CSS; arbitrary classes only work when Tailwind sees them in your sources (inferred from source: pkg:src/components/MDialog.vue:83).
+- Focus handling arrived in 1.11.0; older code that focused a field with `nextTick` keeps working, because a field that already has focus when the dialog opens is left alone (source: pkg:src/composables/_useFocusTrap.ts:84-90; lib@79fce0d:CHANGELOG.md:40).
+- `closable` is a library addition to the M3 spec (an AlertDialog has no X button); turn it off for confirm-style dialogs (source: pkg:src/components/MDialog.vue:47-55).
 
 ## Demo
 

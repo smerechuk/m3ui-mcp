@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/flowLayout.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/flow/MFlow.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/flow/MFlow.vue"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/composables/useFlow.ts"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
@@ -38,7 +38,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Lifecycle and SSR
 
 - A pure function, safe on the server (source: pkg:src/composables/flowPaths.ts:1-3).
-- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:67-69).
+- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:69-71).
 
 ## Behavior
 
@@ -48,7 +48,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 - Test: `(0,0)` leaving `right` to `(200,100)` arriving at `left` gives points `[[0,0],[100,0],[100,100],[200,100]]`, the path contains `Q100,0 100,8`, label `(100, 50)`; `right` to `top` gives `[[0,0],[200,0],[200,100]]` (source: pkg:src/__tests__/flowLayout.test.ts:89-106).
 - Exact output for that case (run once): `M0,0 L92,0 Q100,0 100,8 L100,92 Q100,100 108,100 L200,100` (inferred from source: pkg:src/composables/flowPaths.ts:239-255).
 - Target behind a `right` source (`200,0` to `0,100`, `offset: 20`): the path passes `[220,0]` and `[-20,100]` before arriving (source: pkg:src/__tests__/flowLayout.test.ts:97-102).
-- `MFlow` uses `borderRadius` 8 for `smoothstep` and 0 for `step`; an edge with its own `route` is drawn by `getRoutedPath` instead, and `edgeSpacing` feeds `centerX` / `centerY` (source: pkg:src/components/MFlow.vue:722; lib@63e26b0:CHANGELOG.md:259-262).
+- `MFlow` uses `borderRadius` 8 for `smoothstep` and 0 for `step`; an edge with its own `route` is drawn by `getRoutedPath` instead, and `edgeSpacing` feeds `centerX` / `centerY` (source: pkg:src/components/MFlow.vue:722; lib@79fce0d:CHANGELOG.md:299-302).
 
 ## Examples
 

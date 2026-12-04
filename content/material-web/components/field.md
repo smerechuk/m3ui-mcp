@@ -17,7 +17,7 @@ sources:
   - "material-web@875a8b6:tokens/versions/v0_192/_md-comp-outlined-text-field.scss"
   - "https://m3.material.io/components/text-fields"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MTextField.vue:90-110"
+  - "pkg:src/components/MTextField.vue:101-121"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -56,7 +56,7 @@ any element in the `aria-describedby` slot is added to the input's description b
 There is no public Field wrapper component in M3UI. `MTextField` (56dp `h-14`, multiline `min-h-[56px]`) and `MSelect` build the filled and
 outlined looks themselves: `variant` (`filled` | `outlined`), floating `label`, `hint` (supporting text), `error` +
 `errorLabel`, `leadingIcon`, `clearable`, `fieldBg` (the colour behind the floating label in outlined mode) (source:
-pkg:dist/api.json and pkg:src/components/MTextField.vue:90-110). See `text-field.md` and `select.md` for the
+pkg:dist/api.json and pkg:src/components/MTextField.vue:101-121). See `text-field.md` and `select.md` for the
 differences in ARIA and validation.
 
 ## Differences

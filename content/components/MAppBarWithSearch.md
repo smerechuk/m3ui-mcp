@@ -16,9 +16,9 @@ sources:
   - "pkg:src/__tests__/MAppBarWithSearch.test.ts:60-108"
   - "pkg:src/composables/_searchAppBar.ts:1-9"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:647"
-  - "docs@a6d865f:src/pages/components/navigation/MAppBarWithSearch.vue"
-  - "docs@a6d865f:src/examples/registry.ts"
+  - "lib@79fce0d:CHANGELOG.md:687"
+  - "docs@6fd42e9:src/pages/components/navigation/MAppBarWithSearch.vue"
+  - "docs@6fd42e9:src/examples/registry.ts"
   - "https://m3.material.io/components/app-bars/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -27,7 +27,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 A top app bar whose title is a search bar: a navigation icon, a centred search pill and actions in one 64px row, with the
 search opening full screen by default. It is Compose's `AppBarWithSearch`, and with `transparent` its `TopSearchBar`
-(source: pkg:src/components/MAppBarWithSearch.vue:2-5; lib@63e26b0:CHANGELOG.md:647).
+(source: pkg:src/components/MAppBarWithSearch.vue:2-5; lib@79fce0d:CHANGELOG.md:687).
 
 ## Usage
 
@@ -63,7 +63,7 @@ search opening full screen by default. It is Compose's `AppBarWithSearch`, and w
 - The expanded search panel is teleported to `<body>` by `MSearchBar`, so the header's `overflow-hidden` does not clip it; with `docked` it is `fixed` at the pill's rectangle measured when the input gets focus (source: pkg:src/components/MSearchBar.vue:96-107; pkg:src/components/MSearchBar.vue:205-215).
 - `pinned` only recolours; it does not make the bar sticky (inferred from source: pkg:src/components/MAppBarWithSearch.vue:196).
 - `scrollTarget` (an element or CSS selector, the window by default) is resolved when the bar mounts and again when `scrollBehavior`, `scrollTarget` or `transparent` change (source: pkg:src/components/MAppBarWithSearch.vue:156-186).
-- Not ported from Compose: the expand animation from the bar's bounds (the plain fade is used) and predictive back (source: lib@63e26b0:CHANGELOG.md:647).
+- Not ported from Compose: the expand animation from the bar's bounds (the plain fade is used) and predictive back (source: lib@79fce0d:CHANGELOG.md:687).
 
 ## Styling
 

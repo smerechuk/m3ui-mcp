@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MEmojiSelector.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -35,7 +35,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous, no browser APIs; same result on the server and the client. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:314; nuxt:dist/module.mjs:65-69).
+Pure and synchronous, no browser APIs; same result on the server and the client. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:317; nuxt:dist/module.mjs:67-71).
 
 ## Behavior
 
@@ -115,8 +115,8 @@ const toneable = gestures.filter((e) => toneableEmojis.has(e)).length
 - A tone does not apply to every emoji: ask `toneableEmojis` when you must show or hide a control (source: pkg:src/data/emojis.ts:26-35).
 - The toned result has no variation selector (`'☝️'` with tone 3 is `'☝🏽'`), so compare toned strings produced by `withSkinTone`, not hand-typed ones (source: pkg:src/__tests__/MEmojiSelector.test.ts:111-112).
 - `MEmojiSelector` already stores the chosen tone under `m3-emoji-tone` in `localStorage` (with the `storagePrefix` of `createM3UI` in front, if one is set); do not duplicate that unless you build your own picker (source: pkg:src/__tests__/MEmojiSelector.test.ts:102).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MEmojiSelector.vue (the component the helper belongs to). Exported with the skin-tone feature in 0.9.0 (source: lib@63e26b0:CHANGELOG.md:731).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MEmojiSelector.vue (the component the helper belongs to). Exported with the skin-tone feature in 0.9.0 (source: lib@79fce0d:CHANGELOG.md:771).

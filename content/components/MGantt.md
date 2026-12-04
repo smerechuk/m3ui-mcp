@@ -20,10 +20,10 @@ sources:
   - "pkg:src/composables/useGantt.ts:1-105"
   - "pkg:src/__tests__/MGantt.test.ts:38-235"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:178-192"
-  - "lib@63e26b0:CHANGELOG.md:408"
-  - "docs@a6d865f:src/pages/components/gantt/MGantt.vue"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:218-232"
+  - "lib@79fce0d:CHANGELOG.md:448"
+  - "docs@6fd42e9:src/pages/components/gantt/MGantt.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -38,7 +38,7 @@ verified:
 
 ### When to use
 
-- Project roadmaps, inbound wave schedules, warehouse maintenance plans, or launch timelines where tasks have start/end dates, parent summaries, progress percentages, and finish/start dependencies (source: pkg:src/components/MGantt.vue:7-21; docs@a6d865f:src/pages/components/gantt/MGantt.vue).
+- Project roadmaps, inbound wave schedules, warehouse maintenance plans, or launch timelines where tasks have start/end dates, parent summaries, progress percentages, and finish/start dependencies (source: pkg:src/components/MGantt.vue:7-21; docs@6fd42e9:src/pages/components/gantt/MGantt.vue).
 - Schedules requiring automatic downstream rescheduling (`schedule="auto"`), working-day calendars (`calendar`), critical-path slack inspection (`criticalPath`), or baseline comparison (`baselines`) (source: pkg:src/components/MGantt.vue:85-92).
 
 ### When not to use
@@ -78,7 +78,7 @@ verified:
 ## SSR / Nuxt
 
 - Marked `ssr: caveats`: renders the grid and timeline DOM without accessing `window` in setup, but initial scroll positioning to `today` (or the first task) and the current-time fallback (`Date.now()` when `today` is omitted) execute client-side on mount, and the tooltip uses `<Teleport to="body">` when active (source: pkg:src/components/MGantt.vue:277; pkg:src/components/MGantt.vue:1304-1314; pkg:src/components/MGantt.vue:1657).
-- Auto-imported in Nuxt as `<MGantt>` from `@m3ui-vue/m3ui-vue/gantt` with no external peer dependencies (source: nuxt:dist/module.mjs:56-61).
+- Auto-imported in Nuxt as `<MGantt>` from `@m3ui-vue/m3ui-vue/gantt` with no external peer dependencies (source: nuxt:dist/module.mjs:58-63).
 - No `<ClientOnly>` is required for correctness: the only browser-dependent steps are in `onMounted` (non-passive `touchmove` listener and the initial `scrollLeft` jump to `today`/first task), so the server HTML starts scrolled at 0 and the client jumps after mount. The tooltip is a `<Teleport to="body">` guarded by a `v-if` on the active tooltip task, so nothing is teleported during SSR (source: pkg:src/components/MGantt.vue:1304-1314; pkg:src/components/MGantt.vue:1657-1659).
 - The today line and the empty-chart fallback use `Date.now()` unless `today` is passed (`YYYY-MM-DD`), so pass `today` explicitly if server and browser time zones can differ (source: pkg:src/components/MGantt.vue:94; pkg:src/components/MGantt.vue:277).
 

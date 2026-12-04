@@ -13,13 +13,13 @@ sources:
   - "pkg:src/components/MExportButton.vue:11-39"
   - "pkg:src/components/MExportButton.vue:41-81"
   - "pkg:src/components/MExportButton.vue:84-88"
-  - "pkg:src/components/MButton.vue:189-209"
-  - "pkg:src/components/MButton.vue:138-144"
-  - "pkg:src/components/MIcon.vue:31-38"
+  - "pkg:src/components/MButton.vue:202-222"
+  - "pkg:src/components/MButton.vue:151-157"
+  - "pkg:src/components/MIcon.vue:47-54"
   - "pkg:src/__tests__/MExportButton.test.ts:10-63"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:1099"
-  - "docs@a6d865f:src/pages/components/buttons/MExportButton.vue"
+  - "lib@79fce0d:CHANGELOG.md:1139"
+  - "docs@6fd42e9:src/pages/components/buttons/MExportButton.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -64,9 +64,9 @@ verified:
 
 ## Accessibility
 
-- The accessible name is the label or slot text; the icon is decorative (source: pkg:src/components/MExportButton.vue:85-87; pkg:src/components/MIcon.vue:31-38).
+- The accessible name is the label or slot text; the icon is decorative (source: pkg:src/components/MExportButton.vue:85-87; pkg:src/components/MIcon.vue:47-54).
 - The download gives no in-page feedback: show your own status from `exported` and `error`, for people who cannot see the browser's download UI (source: pkg:src/components/MExportButton.vue:41).
-- Size `sm` (40px) is below the 48dp touch target, see `MButton` (inferred from source: pkg:src/components/MButton.vue:138-144).
+- Size `sm` (40px) is below the 48dp touch target, see `MButton` (inferred from source: pkg:src/components/MButton.vue:151-157).
 
 ## SSR / Nuxt
 
@@ -165,7 +165,7 @@ const records = computed(() =>
 - `click` is not a declared emit: a parent `@click` falls through to the `MButton` root and also runs on every click, even with empty `data`; listen to `@exported` / `@error` instead. Because `MButton` renders a plain button type it never submits a surrounding form (source: pkg:src/components/MExportButton.vue:41; pkg:src/components/MExportButton.vue:85-87).
 - CSV is not protected against spreadsheet formula injection: a cell whose text starts with `=`, `+`, `-` or `@` is written unchanged, and Excel will evaluate it. Sanitise user-entered values before exporting (source: pkg:src/components/MExportButton.vue:43-46).
 - The default `label` is the English "Export" and is not read from `M3Locale`; pass the slot or `label` in Polish (source: pkg:src/components/MExportButton.vue:33; pkg:src/components/MExportButton.vue:86).
-- Layout is that of `MButton` (`inline-flex whitespace-nowrap overflow-hidden`, fixed tier height, not full-width) (source: pkg:src/components/MButton.vue:99-101).
+- Layout is that of `MButton` (`inline-flex whitespace-nowrap`, fixed tier height, not full-width; since 1.11.0 a long label spills past the edge instead of being clipped) (source: pkg:src/components/MButton.vue:111-113).
 
 ## Demo
 

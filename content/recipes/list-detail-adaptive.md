@@ -16,7 +16,7 @@ sources:
   - "pkg:src/components/MListDetail.vue:105-159"
   - "pkg:src/components/MListDetail.vue:161-193"
   - "pkg:src/components/MList.vue:58-219"
-  - "pkg:src/components/MListItem.vue:334-350"
+  - "pkg:src/components/MListItem.vue:337-353"
   - "pkg:src/components/MTopAppBar.vue:34-40"
   - "pkg:src/__tests__/adaptiveLayouts.test.ts"
 verified:
@@ -34,7 +34,7 @@ It is not for a list whose items open a page of their own with unrelated navigat
 ## Components
 
 - `MListDetail`: the layout. Prop `showDetail` (`v-model:show-detail`), `listWidth`; since 1.10.0 also `resizable` (drag handle, `anchors`, `resizeKey`, `resize` event) and a third pane (`#extra`, `v-model:show-extra`). Slots `list` (props `{ twoPane }`) and `detail` (props `{ twoPane, back }`). It measures its own width: two panes from 840 px (the expanded size class), one pane below; the list is 360 px wide, 412 px from the large class. It has no default size, so give it a height (source: pkg:src/components/MListDetail.vue:2-16; pkg:src/components/MListDetail.vue:30-102).
-- `MList` with `selectable` and `selected`: a listbox with arrow keys and Home/End; `MListItem` takes a `value` and emits the list's `update:selected` on every click, also on the item already selected (source: pkg:src/components/MList.vue:58-219; pkg:src/components/MListItem.vue:334-350).
+- `MList` with `selectable` and `selected`: a listbox with arrow keys and Home/End; `MListItem` takes a `value` and emits the list's `update:selected` on every click, also on the item already selected (source: pkg:src/components/MList.vue:58-219; pkg:src/components/MListItem.vue:337-353).
 - `MTopAppBar`: the detail's bar with a back arrow when only one pane shows. `navigation-label` must be set, because the default label says "Menu" (source: pkg:src/components/MTopAppBar.vue:34-40).
 - `MCard`, `MEmptyState`, `MButton`: the detail's content and the "nothing selected" state.
 
@@ -177,7 +177,7 @@ From 840 px both panes show with a 24 px gap, the list at 360 px (412 px from 12
 - Both panes are always rendered. A heavy detail (map, PDF, chart) is mounted while hidden; guard it with `v-if="current"` as in the example.
 - In two-pane mode `showDetail` is irrelevant, so the detail must be able to render with nothing selected. Do not derive "is anything selected" from `showDetail`.
 - `back()` only emits `update:showDetail(false)`; it does not clear your selection. Decide whether the row stays highlighted after returning (the example keeps it until the URL changes).
-- A selectable `MList` emits `update:selected` also when the already selected row is clicked (source: pkg:src/components/MListItem.vue:334-350), so `watch(selected)` misses that click and a returning user cannot reopen the same row. Handle `@update:selected` as in the examples.
+- A selectable `MList` emits `update:selected` also when the already selected row is clicked (source: pkg:src/components/MListItem.vue:337-353), so `watch(selected)` misses that click and a returning user cannot reopen the same row. Handle `@update:selected` as in the examples.
 - The detail slot is scrolled by `MListDetail` itself (`overflow-auto`); do not add a second scroll container with `h-screen` inside it.
 - `useDevice().isMobile` follows a separate 768 px rule. Do not combine it with `twoPane` in the same layout (see the `layout-adaptive` guideline).
 - Tablets of 768 px (portrait) are medium: one pane. There is no prop that forces two panes (only `listWidth` and `resizable` exist, and neither forces it), so either accept the single pane and test it, or build the two-pane layout yourself with `useWindowSizeClass`.

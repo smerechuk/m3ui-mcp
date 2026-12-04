@@ -73,12 +73,12 @@ sources:
   - "pkg:src/components/MShape.vue:1-100"
   - "pkg:src/components/MToggleButton.vue:1-60"
   - "pkg:src/components/MToggleButton.vue:50-60"
-  - "pkg:src/components/MLoadingIndicator.vue:60-181"
+  - "pkg:src/components/MLoadingIndicator.vue:61-182"
   - "pkg:src/components/MButtonGroup.vue:85-120"
-  - "pkg:src/components/MIconButton.vue:101-120"
-  - "pkg:src/components/MButton.vue:153-156"
+  - "pkg:src/components/MIconButton.vue:105-138"
+  - "pkg:src/components/MButton.vue:166-169"
   - "pkg:src/__tests__/MShape.test.ts"
-  - "pkg:package.json:278"
+  - "pkg:package.json:293"
 verified:
   by: "A3"
   at: "2026-11-26"
@@ -110,12 +110,12 @@ the in-flight outline (source: pkg:src/components/MShape.vue:80-84).
 
 `MToggleButton` morphs its corner radius on a spring (source: pkg:src/components/MToggleButton.vue:50-60); the tier
 values are in its `sizeMap` (source: pkg:src/components/MToggleButton.vue:50-60). `MIconButton` and `MButtonGroup` carry
-checked/pressed radii as well (source: pkg:src/components/MIconButton.vue:108-110; pkg:src/components/MButtonGroup.vue:90-94).
+checked/pressed radii as well (source: pkg:src/components/MIconButton.vue:126-128; pkg:src/components/MButtonGroup.vue:90-94).
 
 ### morph-as-feedback
 
-The indicator samples six shapes and drives them by a damped spring (source: pkg:src/components/MLoadingIndicator.vue:86-100);
-reduced motion path (source: pkg:src/components/MLoadingIndicator.vue:156-171).
+The indicator samples six shapes and drives them by a damped spring (source: pkg:src/components/MLoadingIndicator.vue:87-101);
+reduced motion path (source: pkg:src/components/MLoadingIndicator.vue:157-172).
 
 ### contrast-in-shape
 

@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/MCreditCardInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/inputs/MCreditCardInput.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/inputs/MCreditCardInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -53,7 +53,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure, synchronous and side-effect free; safe on the server and in the browser. No Nuxt auto-import: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:200; nuxt:dist/module.mjs:65-69).
+Pure, synchronous and side-effect free; safe on the server and in the browser. No Nuxt auto-import: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:203; nuxt:dist/module.mjs:67-71).
 
 ## Behavior
 
@@ -142,8 +142,8 @@ When building a payment or billing screen, let a payment provider's hosted field
 - UnionPay and Naranja skip Luhn (`luhn: false`), so a Luhn failure there is not an error; do not call `luhnCheck` yourself on `info.luhn === false` brands (source: pkg:src/composables/cardBrand.ts:31; pkg:src/composables/cardBrand.ts:39; pkg:src/composables/cardBrand.ts:90).
 - The `unknown` info allows 12 to 16 digits with Luhn. An unrecognised but Luhn-correct 16-digit string (even `0000000000000000`) passes `isValidCardNumber` (source: pkg:src/composables/cardBrand.ts:43; pkg:src/composables/cardBrand.ts:86-91).
 - `gaps` are digit positions, not group sizes: `[4, 10]` for Amex means a space after the 4th and the 10th digit (`3782 822463 10005`) (source: pkg:src/composables/cardBrand.ts:21; pkg:src/__tests__/MCreditCardInput.test.ts:28-31).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Helpers exported since 1.4.0 (source: lib@63e26b0:CHANGELOG.md:240).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Helpers exported since 1.4.0 (source: lib@79fce0d:CHANGELOG.md:280).

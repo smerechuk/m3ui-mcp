@@ -12,16 +12,16 @@ related: [MMap, MMapPopup, MMapIdentify, MMapSearch, MMapMeasure, useMap]
 keywords: [map marker, pin, location, coordinates, draggable marker, popup]
 sources:
   - "pkg:src/components/MMapMarker.vue:1-109"
-  - "pkg:src/components/MMap.vue:607-610"
+  - "pkg:src/components/MMap.vue:610-613"
   - "pkg:src/composables/_mapPin.ts:1-25"
   - "pkg:src/composables/useMap.ts:98-121"
   - "pkg:src/__tests__/MMap.test.ts:178-218"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:583"
-  - "lib@63e26b0:CHANGELOG.md:593"
-  - "docs@a6d865f:src/pages/components/map/MMapMarker.vue"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:623"
+  - "lib@79fce0d:CHANGELOG.md:633"
+  - "docs@6fd42e9:src/pages/components/map/MMapMarker.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -47,22 +47,22 @@ verified:
 
 ## Anatomy and variants
 
-- Default pin (when `#default` slot is omitted): MapLibre's SVG pin with `color: props.color ?? 'currentColor'`; when no `color` prop is passed, the marker element receives `.m3-map-marker--default` (`color: var(--color-primary)`) so it follows palette and dark mode changes (source: pkg:src/components/MMapMarker.vue:55-64; pkg:src/components/MMap.vue:607-610; pkg:src/__tests__/MMap.test.ts:184-187).
+- Default pin (when `#default` slot is omitted): MapLibre's SVG pin with `color: props.color ?? 'currentColor'`; when no `color` prop is passed, the marker element receives `.m3-map-marker--default` (`color: var(--color-primary)`) so it follows palette and dark mode changes (source: pkg:src/components/MMapMarker.vue:55-64; pkg:src/components/MMap.vue:610-613; pkg:src/__tests__/MMap.test.ts:184-187).
 - Custom marker (when `#default` slot is provided): wraps slot content in `.m3-map-marker` (with `inheritAttrs: false`, all fallthrough attributes like `class` or `aria-label` land on this element) and passes it as MapLibre's `element` option, anchored at `'center'` by default (source: pkg:src/components/MMapMarker.vue:18; pkg:src/components/MMapMarker.vue:55-60; pkg:src/components/MMapMarker.vue:101-104; pkg:src/__tests__/MMap.test.ts:188-191).
 - Attached `#popup` slot: renders into an offscreen container passed to `ml.Popup(...).setDOMContent()`, attached via `marker.setPopup()`; custom markers use `offset: 16` while the default pin omits `offset` so MapLibre applies its per-side pin offsets, both capped at `maxWidth: '320px'` (source: pkg:src/components/MMapMarker.vue:71-74; pkg:src/components/MMapMarker.vue:105-107; pkg:src/__tests__/MMap.test.ts:201-206).
 
 ## Behavior
 
 - On `onReady`, `MMapMarker` constructs `ml.Marker`, calls `setLngLat(props.lngLat).addTo(map)`, attaches a native `click` listener that re-emits `click`, and listens for `dragend` to emit `update:lngLat` with `[lng, lat]` (source: pkg:src/components/MMapMarker.vue:54-79; pkg:src/__tests__/MMap.test.ts:209-217).
-- Pin tip placement: when `anchor` and `offset` are omitted on the default pin, MapLibre's own default placement (centered with `[0, -14]` offset) aligns the pin's tip directly on `lngLat` (source: pkg:src/components/MMapMarker.vue:29-33; pkg:src/components/MMapMarker.vue:59-61; pkg:src/composables/_mapPin.ts:1-12; lib@63e26b0:CHANGELOG.md:583).
+- Pin tip placement: when `anchor` and `offset` are omitted on the default pin, MapLibre's own default placement (centered with `[0, -14]` offset) aligns the pin's tip directly on `lngLat` (source: pkg:src/components/MMapMarker.vue:29-33; pkg:src/components/MMapMarker.vue:59-61; pkg:src/composables/_mapPin.ts:1-12; lib@79fce0d:CHANGELOG.md:623).
 - Reactive updates: `lngLat` (compared by `join(',')`), `draggable`, `rotation`, and `offset` (falling back to `[0, 0]` for custom elements or `PIN_OFFSET` `[0, -14]` for pins when cleared) update the existing `Marker` instance in place (source: pkg:src/components/MMapMarker.vue:81-85).
 - Cleanup: `onBeforeUnmount` removes the `click` listener, the attached popup, and the marker from the map (source: pkg:src/components/MMapMarker.vue:87-91).
 - Exposes `marker()` returning the underlying `Maplibre.Marker | undefined` (source: pkg:src/components/MMapMarker.vue:93-96). To open a marker's `#popup` from outside the map (a click in a list beside it), keep a template ref per marker and call MapLibre's `marker()?.togglePopup()`; the popup is attached with `setPopup`, so it is there once the map has loaded (source: pkg:src/components/MMapMarker.vue:71-74).
 
 ## Styling
 
-- Default pin color is controlled by `--color-primary` when `color` is omitted, or by any CSS color string passed to `color` (ignored when `#default` is provided) (source: pkg:src/components/MMapMarker.vue:25; pkg:src/components/MMapMarker.vue:57-64; pkg:src/components/MMap.vue:607-610).
-- Custom marker elements accept any Tailwind/M3 utility classes via fallthrough attributes or inside the default slot; `#popup` content inherits `MMap`'s `.maplibregl-popup-content` M3 surface styling (`surface-container-high`, 16px corners, elevation 2) (source: pkg:src/components/MMapMarker.vue:102-107; pkg:src/components/MMap.vue:565-605).
+- Default pin color is controlled by `--color-primary` when `color` is omitted, or by any CSS color string passed to `color` (ignored when `#default` is provided) (source: pkg:src/components/MMapMarker.vue:25; pkg:src/components/MMapMarker.vue:57-64; pkg:src/components/MMap.vue:610-613).
+- Custom marker elements accept any Tailwind/M3 utility classes via fallthrough attributes or inside the default slot; `#popup` content inherits `MMap`'s `.maplibregl-popup-content` M3 surface styling (`surface-container-high`, 16px corners, elevation 2) (source: pkg:src/components/MMapMarker.vue:102-107; pkg:src/components/MMap.vue:568-608).
 
 ## Accessibility
 
@@ -72,7 +72,7 @@ verified:
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapMarker` calls `useMap()`, which throws outside `<MMap>`, while inside `<MMap>` it is skipped during SSR because `<MMap>` gates its slot on a v-if over the map instance (source: pkg:src/components/MMapMarker.vue:49; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapMarker>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
+- Nuxt auto-imports `<MMapMarker>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

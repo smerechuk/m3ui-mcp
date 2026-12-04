@@ -15,8 +15,8 @@ sources:
   - "pkg:src/composables/useFlow.ts:283-287"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:400"
-  - "docs@a6d865f:src/pages/components/flow/MFlowMinimap.vue"
+  - "lib@79fce0d:CHANGELOG.md:440"
+  - "docs@6fd42e9:src/pages/components/flow/MFlowMinimap.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -31,7 +31,7 @@ verified:
 
 ### When to use
 
-- Large `MFlow` graphs that extend beyond the visible canvas, so users can see their position and jump across clusters quickly (source: pkg:src/components/MFlowMinimap.vue:33-62; docs@a6d865f:src/pages/components/flow/MFlowMinimap.vue).
+- Large `MFlow` graphs that extend beyond the visible canvas, so users can see their position and jump across clusters quickly (source: pkg:src/components/MFlowMinimap.vue:33-62; docs@6fd42e9:src/pages/components/flow/MFlowMinimap.vue).
 - Workflows where status colors on the minimap (`nodeColor`) help spot running, blocked, or error nodes at a glance (source: pkg:src/components/MFlowMinimap.vue:15-16; pkg:src/components/MFlowMinimap.vue:124-127).
 
 ### When not to use
@@ -66,7 +66,7 @@ verified:
 ## SSR / Nuxt
 
 - Renders safely on SSR inside `<MFlow>`; initial node blocks are empty until `MFlow` mounts and measures nodes on the client (source: pkg:src/components/MFlowMinimap.vue:33-41).
-- Auto-imported in Nuxt as `<MFlowMinimap>` from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:56-61).
+- Auto-imported in Nuxt as `<MFlowMinimap>` from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

@@ -7,15 +7,15 @@ composables: []
 guidelines: [accessibility, interaction-states]
 keywords: [login, sign in, log in, password, show password, hide password, password visibility, remember me, forgot password, auth form, password strength]
 sources:
-  - "pkg:src/components/MTextField.vue:2-10"
-  - "pkg:src/components/MTextField.vue:29-30"
-  - "pkg:src/components/MTextField.vue:254"
-  - "pkg:src/components/MTextField.vue:274-275"
+  - "pkg:src/components/MTextField.vue:2-14"
+  - "pkg:src/components/MTextField.vue:38-39"
+  - "pkg:src/components/MTextField.vue:273"
+  - "pkg:src/components/MTextField.vue:293-294"
   - "pkg:src/components/MIconButton.vue:4-6"
   - "pkg:src/components/MIconButton.vue:17-18"
-  - "pkg:src/components/MIconButton.vue:233-234"
+  - "pkg:src/components/MIconButton.vue:256-257"
   - "pkg:src/components/MForm.vue:2-37"
-  - "pkg:src/components/MButton.vue:194-205"
+  - "pkg:src/components/MButton.vue:207-218"
   - "pkg:src/components/MPasswordMeter.vue:2-6"
   - "pkg:src/components/MPasswordMeter.vue:50-61"
 verified:
@@ -33,9 +33,9 @@ For registration with rules on every field see the `form-validation` recipe; a s
 ## Components
 
 - `MForm`: renders `<form novalidate>`, checks the fields' `rules` on submit, focuses the first invalid field, emits `submit` with the values by field `name`, and shows server errors from its `errors` prop on the named field (source: pkg:src/components/MForm.vue:2-37).
-- `MTextField` with `type` bound to `'password'` or `'text'`; `type` goes straight to the `<input>` (source: pkg:src/components/MTextField.vue:29-30; pkg:src/components/MTextField.vue:254). The `#trailing` slot holds the eye button and replaces the clear button (source: pkg:src/components/MTextField.vue:2-10; pkg:src/components/MTextField.vue:274-275).
-- `MIconButton` with `v-model:checked` becomes a toggle with `aria-pressed`; `label` is its accessible name (`aria-label`) and `checkedIcon` the icon while pressed (source: pkg:src/components/MIconButton.vue:4-6; pkg:src/components/MIconButton.vue:17-18; pkg:src/components/MIconButton.vue:233-234).
-- `MCheckbox` for "Zapamiętaj mnie", `MButton type="submit"` with `loading`, which also disables it while the request runs (source: pkg:src/components/MButton.vue:194-205).
+- `MTextField` with `type` bound to `'password'` or `'text'`; `type` goes straight to the `<input>` (source: pkg:src/components/MTextField.vue:38-39; pkg:src/components/MTextField.vue:273). The `#trailing` slot holds the eye button and replaces the clear button (source: pkg:src/components/MTextField.vue:2-14; pkg:src/components/MTextField.vue:293-294).
+- `MIconButton` with `v-model:checked` becomes a toggle with `aria-pressed`; `label` is its accessible name (`aria-label`) and `checkedIcon` the icon while pressed (source: pkg:src/components/MIconButton.vue:4-6; pkg:src/components/MIconButton.vue:17-18; pkg:src/components/MIconButton.vue:256-257).
+- `MCheckbox` for "Zapamiętaj mnie", `MButton type="submit"` with `loading`, which also disables it while the request runs (source: pkg:src/components/MButton.vue:207-218).
 - The rules `required()` and `email()` come from the package; import them in Nuxt too (functions are not auto-imported).
 
 ## M3 guideline
@@ -170,8 +170,8 @@ Keep the form narrow even on a large screen: a 1200 px wide password field looks
 ## Pitfalls
 
 - `autocomplete="username"` on the login field and `current-password` on the password let password managers fill both; a new password takes `new-password`. Without them the browser may offer nothing.
-- The eye button must keep its accessible name in step with its state ("Pokaż hasło" / "Ukryj hasło") or use one constant name ("Pokaż hasło") with `aria-pressed`, which `v-model:checked` adds; an icon alone is not a name (source: pkg:src/components/MIconButton.vue:233-234).
-- The `#trailing` slot replaces the clear button: with the eye button there is no `clearable` on the password field (source: pkg:src/components/MTextField.vue:2-10).
+- The eye button must keep its accessible name in step with its state ("Pokaż hasło" / "Ukryj hasło") or use one constant name ("Pokaż hasło") with `aria-pressed`, which `v-model:checked` adds; an icon alone is not a name (source: pkg:src/components/MIconButton.vue:256-257).
+- The `#trailing` slot replaces the clear button: with the eye button there is no `clearable` on the password field (source: pkg:src/components/MTextField.vue:2-14).
 - After a failed login clear the password, not the e-mail, and keep the error on the password field. The error comes back from `MForm` until the person edits that field.
 - `MPasswordMeter` labels are English by default ("Very weak" … "Strong"); pass `labels` in Polish. It is five bars and a text with no live region, so announce a change yourself if it matters (source: pkg:src/components/MPasswordMeter.vue:2-6; pkg:src/components/MPasswordMeter.vue:50-61).
 - Never put the password in a URL, a log or local storage; "remember me" means a longer server session, not a stored password.

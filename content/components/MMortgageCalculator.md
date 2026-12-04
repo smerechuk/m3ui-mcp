@@ -13,14 +13,14 @@ sources:
   - "pkg:src/components/MMortgageCalculator.vue:1-258"
   - "pkg:src/composables/mortgage.ts:1-70"
   - "pkg:src/__tests__/MMortgageCalculator.test.ts:15-49"
-  - "pkg:src/composables/useLocale.ts:562-576"
-  - "pkg:src/composables/useLocale.ts:1140-1154"
+  - "pkg:src/composables/useLocale.ts:569-583"
+  - "pkg:src/composables/useLocale.ts:1154-1168"
   - "pkg:src/__tests__/ssr.test.ts:37"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:56-60"
-  - "lib@63e26b0:CHANGELOG.md:245"
-  - "docs@a6d865f:src/pages/components/advanced/MMortgageCalculator.vue"
+  - "nuxt:dist/module.mjs:58-62"
+  - "lib@79fce0d:CHANGELOG.md:285"
+  - "docs@6fd42e9:src/pages/components/advanced/MMortgageCalculator.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -40,7 +40,7 @@ verified:
 
 ### When not to use
 
-- Pure backend/headless amortization math without UI: call the exported `amortize()` function directly (source: pkg:src/composables/mortgage.ts:42-70; lib@63e26b0:CHANGELOG.md:245).
+- Pure backend/headless amortization math without UI: call the exported `amortize()` function directly (source: pkg:src/composables/mortgage.ts:42-70; lib@79fce0d:CHANGELOG.md:285).
 - Arbitrary multi-series financial charts: use `MChart`.
 
 ## Anatomy and variants
@@ -70,12 +70,12 @@ verified:
 
 - Term chips use `role="radiogroup"` with an aria-label from `mortgageTerm` and `role="radio"` with aria-checked; the down-payment `MSlider` sets an aria-label from `mortgageDown` (source: pkg:src/components/MMortgageCalculator.vue:145; pkg:src/components/MMortgageCalculator.vue:162-169).
 - The decorative SVG donut has `aria-hidden="true"`, and the schedule toggle `MButton` exposes aria-expanded (source: pkg:src/components/MMortgageCalculator.vue:199; pkg:src/components/MMortgageCalculator.vue:226).
-- Reads `useLocale()` keys (`mortgagePrice`, `mortgageDown`, `mortgageRate`, `mortgageTerm`, `mortgageYears`, `mortgageLoan`, `mortgageMonthly`, `mortgageFirstPayment`, `mortgageLastPayment`, `mortgagePrincipal`, `mortgageInterest`, `mortgageTotal`, plus schedule headers) (source: pkg:src/composables/useLocale.ts:562-576; pkg:src/composables/useLocale.ts:1140-1154).
+- Reads `useLocale()` keys (`mortgagePrice`, `mortgageDown`, `mortgageRate`, `mortgageTerm`, `mortgageYears`, `mortgageLoan`, `mortgageMonthly`, `mortgageFirstPayment`, `mortgageLastPayment`, `mortgagePrincipal`, `mortgageInterest`, `mortgageTotal`, plus schedule headers) (source: pkg:src/composables/useLocale.ts:569-583; pkg:src/composables/useLocale.ts:1154-1168).
 
 ## SSR / Nuxt
 
 - Renders cleanly on SSR (`ssr.test.ts` mounts it with `{ modelValue: { price: 100, down: 10, rate: 5, years: 10 } }`) with no browser-only setup dependencies (source: pkg:src/__tests__/ssr.test.ts:37; pkg:src/__tests__/ssr.test.ts:65-77).
-- Auto-imported in Nuxt as `<MMortgageCalculator>` (source: nuxt:dist/module.mjs:56-60).
+- Auto-imported in Nuxt as `<MMortgageCalculator>` (source: nuxt:dist/module.mjs:58-62).
 
 ## Examples
 

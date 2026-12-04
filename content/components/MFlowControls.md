@@ -10,14 +10,14 @@ nuxt: { autoImport: true, name: MFlowControls }
 related: [MFlow, MFlowMinimap, MFlowNode, MFlowHandle, useFlow, MIconButton]
 keywords: [flow controls, zoom, fit view, lock, undo, redo, toolbar, flow]
 sources:
-  - "pkg:src/components/MFlowControls.vue:1-110"
+  - "pkg:src/components/MFlowControls.vue:1-116"
   - "pkg:src/composables/_flowPanel.ts:1-13"
   - "pkg:src/composables/useFlow.ts:283-287"
   - "pkg:src/components/MFlow.vue:258"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:400"
-  - "docs@a6d865f:src/pages/components/flow/MFlowControls.vue"
+  - "lib@79fce0d:CHANGELOG.md:440"
+  - "docs@6fd42e9:src/pages/components/flow/MFlowControls.vue"
   - "pkg:src/components/_MFlowNodeShell.vue:58"
 verified:
   by: "R2"
@@ -66,7 +66,7 @@ verified:
 ## SSR / Nuxt
 
 - Renders cleanly on SSR when placed inside `<MFlow>`, emitting standard `<div role="toolbar">` and `<button>` markup without accessing `window` or `document` (source: pkg:src/components/MFlowControls.vue:47-75).
-- Auto-imported in Nuxt as `<MFlowControls>` from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:56-61).
+- Auto-imported in Nuxt as `<MFlowControls>` from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

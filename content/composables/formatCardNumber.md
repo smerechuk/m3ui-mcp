@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/MCreditCardInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/inputs/MCreditCardInput.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/inputs/MCreditCardInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -34,7 +34,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous; no browser APIs. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:200; nuxt:dist/module.mjs:65-69).
+Pure and synchronous; no browser APIs. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:203; nuxt:dist/module.mjs:67-71).
 
 ## Behavior
 
@@ -108,8 +108,8 @@ const brand = computed(() => detectCardBrand(props.number).name)
 - The caret jumps when you rewrite an input's value on every keystroke; `MCreditCardInput` restores it with its own logic. For a hand-made field format on blur, or accept the jump (inferred from source: pkg:src/components/MCreditCardInput.vue:140-142).
 - Gaps depend on the network, which depends on the prefix: the first digits of a number the library cannot place are grouped 4-4-4-4 (source: pkg:src/composables/cardBrand.ts:43).
 - Do not store the formatted string: keep digits only (what `MCreditCardInput` does) and format for display (source: pkg:src/__tests__/MCreditCardInput.test.ts:47-54).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@63e26b0:CHANGELOG.md:240).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@79fce0d:CHANGELOG.md:280).

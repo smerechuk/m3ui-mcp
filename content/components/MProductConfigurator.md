@@ -13,12 +13,12 @@ sources:
   - "pkg:src/components/MProductConfigurator.vue:1-40"
   - "pkg:src/components/MProductConfigurator.vue:67-231"
   - "pkg:src/components/MProductConfigurator.vue:233-413"
-  - "pkg:src/composables/useLocale.ts:531-540"
+  - "pkg:src/composables/useLocale.ts:538-547"
   - "pkg:src/__tests__/MProductConfigurator.test.ts:17-73"
   - "pkg:src/__tests__/ssr.test.ts:34"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:233"
-  - "docs@a6d865f:src/pages/components/inputs/MProductConfigurator.vue"
+  - "lib@79fce0d:CHANGELOG.md:273"
+  - "docs@6fd42e9:src/pages/components/inputs/MProductConfigurator.vue"
   - "pkg:src/directives/vRipple.ts:31-33"
   - "pkg:src/directives/vTooltip.ts:45-49"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -66,7 +66,7 @@ A product variant and add-on configurator supporting `single`, `multiple` (with 
 
 - Each group `<section>` has `role="group"` and `aria-labelledby` pointing to its `<h3>` title; `list` items use `<ul role="list">` and `<label>` wrappers around `MRadio` / `MCheckbox` (source: pkg:src/components/MProductConfigurator.vue:237-247; pkg:src/components/MProductConfigurator.vue:302-341).
 - Swatches and chips expose `aria-pressed`, and swatches set a descriptive `aria-label` (option label + signed price) and show the label in a `v-tooltip` (not a native `title`); a swatch has no visible text, so the group heading appends `: <selected label>` only for `single` groups (source: pkg:src/components/MProductConfigurator.vue:247; pkg:src/components/MProductConfigurator.vue:270-273; pkg:src/components/MProductConfigurator.vue:290).
-- Quantity stepper buttons (`configDecrease`, `configIncrease`) and the product quantity container (`role="group"`, `configQuantity`) use localized `aria-label` strings (source: pkg:src/components/MProductConfigurator.vue:322-332; pkg:src/components/MProductConfigurator.vue:370-373; pkg:src/composables/useLocale.ts:538-540).
+- Quantity stepper buttons (`configDecrease`, `configIncrease`) and the product quantity container (`role="group"`, `configQuantity`) use localized `aria-label` strings (source: pkg:src/components/MProductConfigurator.vue:322-332; pkg:src/components/MProductConfigurator.vue:370-373; pkg:src/composables/useLocale.ts:545-547).
 
 ## SSR / Nuxt
 

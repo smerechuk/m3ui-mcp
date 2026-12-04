@@ -10,16 +10,16 @@ sources:
   - "https://m3.material.io/components/progress-indicators/overview"
   - "https://m3.material.io/components/loading-indicator/overview"
   - "https://m3.material.io/blog/building-with-m3-expressive"
-  - "pkg:src/components/MLoadingIndicator.vue:20-26"
-  - "pkg:src/components/MLoadingIndicator.vue:140-182"
-  - "pkg:src/components/MLoadingIndicator.vue:188-194"
+  - "pkg:src/components/MLoadingIndicator.vue:21-27"
+  - "pkg:src/components/MLoadingIndicator.vue:141-183"
+  - "pkg:src/components/MLoadingIndicator.vue:189-195"
   - "pkg:src/components/MProgressBar.vue:364-405"
   - "pkg:src/components/MCircleProgressBar.vue:305-316"
   - "pkg:src/components/MSkeleton.vue:7-23"
   - "pkg:src/components/MLoadingOverlay.vue:2-25"
   - "pkg:src/components/MPullToRefresh.vue:2-37"
   - "pkg:src/components/MPageProgress.vue:50-62"
-  - "pkg:src/components/MButton.vue:194-206"
+  - "pkg:src/components/MButton.vue:207-219"
   - "pkg:src/composables/usePageProgress.ts:3-23"
 verified:
   by: "R2"
@@ -44,17 +44,17 @@ Do not show an indicator for a wait under about a second: it flashes. Do not use
 
 ## Components
 
-- `MLoadingIndicator`: the Expressive loading indicator that morphs between shapes. Props `size` (px, default 48), `contained` (on a container), `color`, `label`. It has `role="status"` and an `aria-label` from `label` or the locale's "Loading" (source: pkg:src/components/MLoadingIndicator.vue:20-26; pkg:src/components/MLoadingIndicator.vue:188-194). With reduced motion it morphs more slowly (source: pkg:src/components/MLoadingIndicator.vue:140-182).
+- `MLoadingIndicator`: the Expressive loading indicator that morphs between shapes. Props `size` (px, default 48), `contained` (on a container), `color`, `label`. It has `role="status"` and an `aria-label` from `label` or the locale's "Loading" (source: pkg:src/components/MLoadingIndicator.vue:21-27; pkg:src/components/MLoadingIndicator.vue:189-195). With reduced motion it morphs more slowly (source: pkg:src/components/MLoadingIndicator.vue:141-183).
 - `MProgressBar`: `value` 0 to 100, `indeterminate`, `variant` (`linear` default, `wavy`), `label`, `thickness`, `color`. `role="progressbar"` with `aria-valuenow` unless indeterminate (source: pkg:src/components/MProgressBar.vue:364-405). `MCircleProgressBar`: the ring (`variant` `wavy` or `circle`, `size`, default slot for text in the middle) (source: pkg:src/components/MCircleProgressBar.vue:305-316).
 - `MSkeleton`: `variant`, `width`, `height`, `lines`, `animation` `pulse`, `wave` or `none`, `radius` (source: pkg:src/components/MSkeleton.vue:7-23).
 - `MLoadingOverlay`: `visible`, `text`, `fullscreen`, `opaque`; the `content` slot is what it covers (source: pkg:src/components/MLoadingOverlay.vue:2-25).
 - `MPullToRefresh`: `refreshing`, `threshold`, event `refresh` (source: pkg:src/components/MPullToRefresh.vue:2-37).
 - `MPageProgress` and `usePageProgress()` (Nuxt: `useM3PageProgress`): a thin bar at the top or bottom edge, wired to vue-router by default, or driven by hand with `start`, `set`, `done` (source: pkg:src/components/MPageProgress.vue:50-62).
-- `MButton` `loading`: shows a spinner and disables the button (source: pkg:src/components/MButton.vue:194-206).
+- `MButton` `loading`: shows a spinner and disables the button (source: pkg:src/components/MButton.vue:207-219).
 
 ## M3 guideline
 
-M3 has two kinds of indicators: progress indicators, linear and circular, determinate when the share done is known and indeterminate otherwise, and, in the Expressive update, a loading indicator for short waits that fits in a container or replaces a spinner (source: https://m3.material.io/components/progress-indicators/overview; https://m3.material.io/components/loading-indicator/overview; https://m3.material.io/blog/building-with-m3-expressive). Prefer a determinate indicator whenever you can compute the share, and always provide text that says what is waiting. Skeletons are not an M3 component; `MSkeleton` is a library addition. Motion in indicators must respect reduced-motion settings; `MLoadingIndicator` and `MProgressBar` do (source: pkg:src/components/MLoadingIndicator.vue:140-182; pkg:src/components/MProgressBar.vue:364-405).
+M3 has two kinds of indicators: progress indicators, linear and circular, determinate when the share done is known and indeterminate otherwise, and, in the Expressive update, a loading indicator for short waits that fits in a container or replaces a spinner (source: https://m3.material.io/components/progress-indicators/overview; https://m3.material.io/components/loading-indicator/overview; https://m3.material.io/blog/building-with-m3-expressive). Prefer a determinate indicator whenever you can compute the share, and always provide text that says what is waiting. Skeletons are not an M3 component; `MSkeleton` is a library addition. Motion in indicators must respect reduced-motion settings; `MLoadingIndicator` and `MProgressBar` do (source: pkg:src/components/MLoadingIndicator.vue:141-183; pkg:src/components/MProgressBar.vue:364-405).
 
 ## Code
 

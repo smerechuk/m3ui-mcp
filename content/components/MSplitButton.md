@@ -20,16 +20,16 @@ sources:
   - "pkg:src/components/MSplitButton.vue:188-278"
   - "pkg:src/__tests__/iconButtonNames.test.ts:39-60"
   - "pkg:src/composables/useLocale.ts:14"
-  - "pkg:src/composables/useLocale.ts:657"
+  - "pkg:src/composables/useLocale.ts:664"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:586"
-  - "lib@63e26b0:CHANGELOG.md:665"
-  - "lib@63e26b0:CHANGELOG.md:751"
-  - "lib@63e26b0:CHANGELOG.md:949"
-  - "lib@63e26b0:CHANGELOG.md:1281"
+  - "lib@79fce0d:CHANGELOG.md:626"
+  - "lib@79fce0d:CHANGELOG.md:705"
+  - "lib@79fce0d:CHANGELOG.md:791"
+  - "lib@79fce0d:CHANGELOG.md:989"
+  - "lib@79fce0d:CHANGELOG.md:1321"
   - "material-web@875a8b6:labs/gb/components/splitbutton/split-button-element.ts:22-40"
   - "https://m3.material.io/components/split-button/overview"
-  - "docs@a6d865f:src/pages/components/buttons/MSplitButton.vue"
+  - "docs@6fd42e9:src/pages/components/buttons/MSplitButton.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -57,7 +57,7 @@ verified:
 
 - Two adjacent buttons separated by a 2px gap: the main button (optional `icon`, then `label`) and a square toggle with an `arrow_drop_down` icon that rotates 180 degrees while open (source: pkg:src/components/MSplitButton.vue:84; pkg:src/components/MSplitButton.vue:190-228).
 - `variant`: `tonal` (default), `filled`, `outlined`, `elevated` (no `text`). `color`: `primary` (default), `secondary`, `tertiary` (source: pkg:src/components/MSplitButton.vue:32-34; pkg:src/components/MSplitButton.vue:57-81).
-- `size`: `xs` 32px, `sm` 40px (default), `md` 56px, `lg` 96px, `xl` 136px; the outer corners are always a pill (height / 2) and the inner corner is 4px (8px at lg, 12px at xl) (source: pkg:src/components/MSplitButton.vue:92-101; lib@63e26b0:CHANGELOG.md:949).
+- `size`: `xs` 32px, `sm` 40px (default), `md` 56px, `lg` 96px, `xl` 136px; the outer corners are always a pill (height / 2) and the inner corner is 4px (8px at lg, 12px at xl) (source: pkg:src/components/MSplitButton.vue:92-101; lib@79fce0d:CHANGELOG.md:989).
 - The toggle turns fully round while the menu is open (source: pkg:src/components/MSplitButton.vue:217).
 - Menu items (`SplitButtonItem`): `label` (required), `icon`, `disabled`, onClick callback (source: pkg:src/components/MSplitButton.vue:16-21).
 
@@ -66,23 +66,23 @@ verified:
 - The main button emits `click` with the `MouseEvent`; it never opens the menu. The toggle opens and closes it (source: pkg:src/components/MSplitButton.vue:201; pkg:src/components/MSplitButton.vue:220; pkg:src/components/MSplitButton.vue:151-155).
 - Choosing an item calls its onClick and closes the menu; disabled items do nothing (source: pkg:src/components/MSplitButton.vue:158-162).
 - The `menu` slot is used **only when `items` is empty or missing**; the slot receives `close()` (source: pkg:src/components/MSplitButton.vue:241; pkg:src/components/MSplitButton.vue:270-274).
-- The menu is teleported to `body` (position fixed, z-index 500), at least as wide as the whole control, under the button aligned to its start edge, otherwise to its end edge or the window edge, and above it when it does not fit below (source: pkg:src/components/MSplitButton.vue:124-149; pkg:src/components/MSplitButton.vue:232-276; lib@63e26b0:CHANGELOG.md:586).
+- The menu is teleported to `body` (position fixed, z-index 500), at least as wide as the whole control, under the button aligned to its start edge, otherwise to its end edge or the window edge, and above it when it does not fit below (source: pkg:src/components/MSplitButton.vue:124-149; pkg:src/components/MSplitButton.vue:232-276; lib@79fce0d:CHANGELOG.md:626).
 - It closes on a `mousedown` outside the control and menu, and on any scroll that does not happen inside the menu (source: pkg:src/components/MSplitButton.vue:164-184).
 - There is no keyboard handling: Escape does not close it and arrow keys do not move between items (inferred from source: pkg:src/components/MSplitButton.vue:1-284).
 - `disabled` disables both parts and ignores pointer events (source: pkg:src/components/MSplitButton.vue:196; pkg:src/components/MSplitButton.vue:214; pkg:src/components/MSplitButton.vue:151-153).
-- `v-ripple` on both buttons; `rippleColor` is the ripple color (source: pkg:src/components/MSplitButton.vue:200; pkg:src/components/MSplitButton.vue:219; lib@63e26b0:CHANGELOG.md:665).
+- `v-ripple` on both buttons; `rippleColor` is the ripple color (source: pkg:src/components/MSplitButton.vue:200; pkg:src/components/MSplitButton.vue:219; lib@79fce0d:CHANGELOG.md:705).
 
 ## Styling
 
 - Variant, color and size are props; colors come from roles (`primary-container`, `surface-container-low`...). Filled hover is a brightness filter, tonal hover a translucent container (source: pkg:src/components/MSplitButton.vue:57-81).
 - The menu panel is `surface-container` with elevation 2 and `rounded-xl` corners (28px in the theme); it is not themed per variant (source: pkg:src/components/MSplitButton.vue:243).
 - Radii are inline styles from `size`; classes like `rounded-*` on the root do not change them (source: pkg:src/components/MSplitButton.vue:198; pkg:src/components/MSplitButton.vue:217).
-- inheritAttrs is off and attributes go to the wrapper `div` around both buttons, so `class` and `aria-*` apply to the wrapper, not to the main button (source: pkg:src/components/MSplitButton.vue:24; pkg:src/components/MSplitButton.vue:188; lib@63e26b0:CHANGELOG.md:751).
+- inheritAttrs is off and attributes go to the wrapper `div` around both buttons, so `class` and `aria-*` apply to the wrapper, not to the main button (source: pkg:src/components/MSplitButton.vue:24; pkg:src/components/MSplitButton.vue:188; lib@79fce0d:CHANGELOG.md:791).
 - Layout contract: the wrapper is `inline-flex items-center gap-0.5` (content-wide, not full-width). The main button is `relative flex ... overflow-hidden` with a fixed tier height and horizontal padding but **no** `whitespace-nowrap`, `shrink-0` or `min-w-0`, and the label is a bare text node in the flex row. In a narrow container the main button can shrink and the label wraps onto a second line, which the fixed height and `overflow-hidden` then clip. The toggle is a fixed square (`w-10` at `sm`), also without `shrink-0`. Keep labels short or put the control in a container that does not squeeze it (source: pkg:src/components/MSplitButton.vue:83-85; pkg:src/components/MSplitButton.vue:190-217).
 
 ## Accessibility
 
-- The toggle has an accessible name from the locale (the locale key `menu`, "Menu" in English; source: pkg:src/composables/useLocale.ts:657), `aria-haspopup="menu"` and `aria-expanded` (source: pkg:src/components/MSplitButton.vue:209; pkg:src/composables/useLocale.ts:14; pkg:src/__tests__/iconButtonNames.test.ts:39-60). In a Polish UI provide the locale `menu` key (see `M3Locale` and the `polish-locale` recipe).
+- The toggle has an accessible name from the locale (the locale key `menu`, "Menu" in English; source: pkg:src/composables/useLocale.ts:664), `aria-haspopup="menu"` and `aria-expanded` (source: pkg:src/components/MSplitButton.vue:209; pkg:src/composables/useLocale.ts:14; pkg:src/__tests__/iconButtonNames.test.ts:39-60). In a Polish UI provide the locale `menu` key (see `M3Locale` and the `polish-locale` recipe).
 - The popup panel has no `role="menu"` and items have no `role="menuitem"`, although the toggle announces a menu: items are plain buttons you reach with Tab (inferred from source: pkg:src/components/MSplitButton.vue:240-258).
 - Focus is not moved into the menu on open nor returned on close, and Escape does nothing (inferred from source: pkg:src/components/MSplitButton.vue:151-184).
 - The main button's name is its label text; the toggle is a 40px-wide square at `sm`, below the 48dp touch target, so use `md` for primary phone use (inferred from source: pkg:src/components/MSplitButton.vue:94-98).

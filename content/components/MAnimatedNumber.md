@@ -10,17 +10,17 @@ nuxt: { autoImport: true, name: MAnimatedNumber }
 related: [MCountdown, MRelativeTime, MStatCard, MSparkline, motionSprings]
 keywords: [animated number, odometer, counter, rolling digits, currency, duration, time, intl, spring]
 sources:
-  - "pkg:src/components/MAnimatedNumber.vue:1-327"
+  - "pkg:src/components/MAnimatedNumber.vue:1-333"
   - "pkg:src/__tests__/MAnimatedNumber.test.ts:16-128"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:src/composables/motion.ts:14-31"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:516"
-  - "lib@63e26b0:CHANGELOG.md:521"
-  - "lib@63e26b0:CHANGELOG.md:534"
-  - "docs@a6d865f:src/pages/components/data-display/MAnimatedNumber.vue"
-  - "docs@a6d865f:src/examples/registry.ts"
+  - "lib@79fce0d:CHANGELOG.md:556"
+  - "lib@79fce0d:CHANGELOG.md:561"
+  - "lib@79fce0d:CHANGELOG.md:574"
+  - "docs@6fd42e9:src/pages/components/data-display/MAnimatedNumber.vue"
+  - "docs@6fd42e9:src/examples/registry.ts"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -32,7 +32,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Live counters, totals, KPI figures, timer readouts or progress quantities that update frequently and benefit from smooth digit transitions (source: pkg:src/components/MAnimatedNumber.vue:15-35; docs@a6d865f:src/pages/components/data-display/MAnimatedNumber.vue).
+- Live counters, totals, KPI figures, timer readouts or progress quantities that update frequently and benefit from smooth digit transitions (source: pkg:src/components/MAnimatedNumber.vue:15-35; docs@6fd42e9:src/pages/components/data-display/MAnimatedNumber.vue).
 - Currency, percentage, unit or compact-notation numbers formatted via `Intl.NumberFormat` in the app's locale (source: pkg:src/components/MAnimatedNumber.vue:22-31; pkg:src/__tests__/MAnimatedNumber.test.ts:68-81).
 - Elapsed or remaining durations in seconds formatted as `m:ss` or `h:mm:ss` (`type="duration"`), or live clock/date displays (`type="datetime"` or `Date` value) (source: pkg:src/components/MAnimatedNumber.vue:47-67; pkg:src/__tests__/MAnimatedNumber.test.ts:105-127).
 
@@ -57,7 +57,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - Time digits: tens of `minute` and `second` roll on a 0–5 strip (`base: 6`, 12 items), while `hour` columns always take the shortest path around the cycle (e.g., `12 -> 1` moves the ones digit 1 step backward rather than 9 steps forward) (source: pkg:src/components/MAnimatedNumber.vue:88-91; pkg:src/components/MAnimatedNumber.vue:125-127; pkg:src/__tests__/MAnimatedNumber.test.ts:113-127).
 - New columns appearing after mount roll in from `0` and animate `width` and `opacity` via `<TransitionGroup>` over 300ms / 200ms (source: pkg:src/components/MAnimatedNumber.vue:160-162; pkg:src/components/MAnimatedNumber.vue:312-320).
 - Currency disambiguation: when `format` has `style: 'currency'` and omits `Intl.NumberFormatOptions.currencyDisplay`, plain `$` or currency-code output is re-formatted with `currencyDisplay: 'narrowSymbol'` and prefixed with its country code (e.g. `AR$`, `MX$`, `US$`, `CL$`, `NT$` for `TWD`). Passing an explicit `currencyDisplay: 'symbol'` or `'code'` option uses `Intl` verbatim (source: pkg:src/components/MAnimatedNumber.vue:71-80; pkg:src/__tests__/MAnimatedNumber.test.ts:83-103).
-- Spring physics: driven in a `window.requestAnimationFrame` loop with 4ms substeps using `props.spring ?? motionSprings.standard.slowSpatial`; stops when `|pos - target| < 0.002` and `|vel| < 0.01` (source: pkg:src/components/MAnimatedNumber.vue:179-201). While `|pos - target| > 0.15`, `data-rolling` is toggled on the column to fade top and bottom edges and promote `will-change: transform` (source: pkg:src/components/MAnimatedNumber.vue:147-151; pkg:src/components/MAnimatedNumber.vue:296-303).
+- Spring physics: driven in a `window.requestAnimationFrame` loop with 4ms substeps using `props.spring ?? motionSprings[getMotionScheme()].slowSpatial` (the app's motion scheme since 1.11.0, Standard unless set); stops when `|pos - target| < 0.002` and `|vel| < 0.01` (source: pkg:src/components/MAnimatedNumber.vue:179-201). While `|pos - target| > 0.15`, `data-rolling` is toggled on the column to fade top and bottom edges and promote `will-change: transform` (source: pkg:src/components/MAnimatedNumber.vue:147-151; pkg:src/components/MAnimatedNumber.vue:296-303).
 - `animate: false` or `prefers-reduced-motion: reduce` skips the rAF loop and jumps directly to the new digit positions; CSS enter/leave transitions are also disabled under `prefers-reduced-motion: reduce` (source: pkg:src/components/MAnimatedNumber.vue:213-227; pkg:src/components/MAnimatedNumber.vue:321-326).
 
 ## Styling
@@ -72,8 +72,8 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## SSR / Nuxt
 
-- Renders the exact initial digit transforms on the server via initial inline styles (`translateY(-<digit>lh)`) and avoids DOM/browser APIs until mount (`window.matchMedia` is checked only when defined inside post-watch updates) (source: pkg:src/components/MAnimatedNumber.vue:139; pkg:src/components/MAnimatedNumber.vue:156-167; pkg:src/__tests__/ssr.test.ts:65-77).
-- Auto-imported in Nuxt as `<MAnimatedNumber>` (source: nuxt:dist/module.mjs:56-60).
+- Renders the exact initial digit transforms on the server via initial inline styles (`translateY(-<digit>lh)`) and avoids DOM/browser APIs until mount (reduced motion is checked with `shouldReduceMotion()`, which is `false` on the server, only inside post-watch updates) (source: pkg:src/components/MAnimatedNumber.vue:139; pkg:src/components/MAnimatedNumber.vue:156-167; pkg:src/__tests__/ssr.test.ts:65-77).
+- Auto-imported in Nuxt as `<MAnimatedNumber>` (source: nuxt:dist/module.mjs:58-62).
 - `format` is passed to `Intl.NumberFormat` / `Intl.DateTimeFormat` with the active locale during render. In `datetime` mode (and any clock-like value) the text depends on the host time zone, so a server in another zone mismatches the browser; the Node ICU data must also match the locale you ask for (source: pkg:src/components/MAnimatedNumber.vue:63-81).
 
 ## Examples

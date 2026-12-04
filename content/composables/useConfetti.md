@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/_effectCanvas.ts"
   - "pkg:src/__tests__/useConfetti.test.ts"
   - "pkg:src/index.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/composables/useConfetti.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/composables/useConfetti.vue"
   - "https://m3ui.dev/composables/useconfetti.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -26,7 +26,7 @@ A burst, rain or fountain of confetti pieces in Material 3's expressive shapes a
 ## Usage
 
 - Call it from a user action, not on page load: a celebration should mark an outcome the user caused. Use it rarely so it keeps its meaning (see `useToast` for ordinary feedback).
-- `fire()` accepts an origin first: a click event (burst from the pointer; for a keyboard click from the element's centre), an element (its centre) or a point `{ x, y }` in viewport pixels. Or only options (a burst from the lower middle of the screen, 60 % down, or a rain with `from: 'top'`) (source: pkg:src/composables/useConfetti.ts:168-172; pkg:src/composables/_effectCanvas.ts:96-109; pkg:src/__tests__/useConfetti.test.ts:74-84).
+- `fire()` accepts an origin first: a click event (burst from the pointer; for a keyboard click from the element's centre), an element (its centre) or a point `{ x, y }` in viewport pixels. Or only options (a burst from the lower middle of the screen, 60 % down, or a rain with `from: 'top'`) (source: pkg:src/composables/useConfetti.ts:168-172; pkg:src/composables/_effectCanvas.ts:97-110; pkg:src/__tests__/useConfetti.test.ts:74-84).
 - Options (`ConfettiOptions`): `count` (80, or 160 for `from: 'top'`), `shapes` (names from `MShape`, default ten of them), `colors` (any CSS colours), `from` (`'point'` or `'top'`), `angle` (degrees, 0 = up), `spread` (70), `velocity` (950 px/s), `size` (14 px), `duration` (ms; makes it a rain or fountain, `Infinity` until stopped) (source: pkg:src/composables/useConfetti.ts:8-30; pkg:src/composables/useConfetti.ts:38; pkg:src/composables/useConfetti.ts:123-127).
 
 ## Returns
@@ -40,14 +40,14 @@ A burst, rain or fountain of confetti pieces in Material 3's expressive shapes a
 ## Lifecycle and SSR
 
 - Browser only: on the server `fireConfetti` returns a no-op, and it does nothing when `prefers-reduced-motion: reduce` is set (checked at each call) (source: pkg:src/composables/useConfetti.ts:115-118; pkg:src/__tests__/useConfetti.test.ts:68-72).
-- No component lifecycle: the module keeps its pieces and the canvas. The canvas is created for the first effect and removed after the last piece has fallen; it is shared with `useFireworks` (source: pkg:src/composables/_effectCanvas.ts:1-3; pkg:src/composables/_effectCanvas.ts:49-62; pkg:src/__tests__/useConfetti.test.ts:60-66).
+- No component lifecycle: the module keeps its pieces and the canvas. The canvas is created for the first effect and removed after the last piece has fallen; it is shared with `useFireworks` (source: pkg:src/composables/_effectCanvas.ts:2-4; pkg:src/composables/_effectCanvas.ts:50-63; pkg:src/__tests__/useConfetti.test.ts:60-66).
 - If the page is unmounted while a `duration: Infinity` rain runs, it keeps going: keep the stop function and call it (inferred from source: pkg:src/composables/useConfetti.ts:150-160).
 - Nuxt: auto-imported as `useM3Confetti`; `fireConfetti` is not auto-imported, import it from `@m3ui-vue/m3ui-vue`.
 
 ## Behavior
 
-- The canvas is `position: fixed` over the whole viewport, `pointer-events: none`, `aria-hidden="true"` and `z-index: 2147483000`, so it sits over dialogs and never blocks clicks (source: pkg:src/composables/_effectCanvas.ts:23-27; pkg:src/__tests__/useConfetti.test.ts:36-47).
-- Colours default to the theme's `primary`, `secondary`, `tertiary`, `primary-container` and `tertiary-container`, read from the origin element (so an `MScheme` around it gives its colours); the fallback is a fixed purple set if none is found (source: pkg:src/composables/useConfetti.ts:39; pkg:src/composables/useConfetti.ts:121; pkg:src/composables/_effectCanvas.ts:80-85; pkg:src/__tests__/useConfetti.test.ts:49-58).
+- The canvas is `position: fixed` over the whole viewport, `pointer-events: none`, `aria-hidden="true"` and `z-index: 2147483000`, so it sits over dialogs and never blocks clicks (source: pkg:src/composables/_effectCanvas.ts:24-28; pkg:src/__tests__/useConfetti.test.ts:36-47).
+- Colours default to the theme's `primary`, `secondary`, `tertiary`, `primary-container` and `tertiary-container`, read from the origin element (so an `MScheme` around it gives its colours); the fallback is a fixed purple set if none is found (source: pkg:src/composables/useConfetti.ts:39; pkg:src/composables/useConfetti.ts:121; pkg:src/composables/_effectCanvas.ts:81-86; pkg:src/__tests__/useConfetti.test.ts:49-58).
 - Physics: gravity 1500 px/s², air drag 1.6, each piece spins and flips; a burst's pieces live 2.4-3.6 s and a rain's 4-5.5 s, fading at the end (source: pkg:src/composables/useConfetti.ts:40-41; pkg:src/composables/useConfetti.ts:98; pkg:src/composables/useConfetti.ts:147).
 - With `duration`, `count` becomes pieces per second; a point origin then makes a fountain (source: pkg:src/composables/useConfetti.ts:25-29; pkg:src/composables/useConfetti.ts:152-154; pkg:src/__tests__/useConfetti.test.ts:86-99).
 - Passing an origin and options: `fire({ x, y })` is recognised as an origin (an object with `x` and `y` and no `from`), so options must go in the second argument: `fire({ x, y }, { count: 40 })` (source: pkg:src/composables/useConfetti.ts:169-171).
@@ -171,10 +171,10 @@ function onBasketDone(e: MouseEvent) {
 - Endless (`Infinity`) rains need their stop function (see Advanced).
 - A single burst cannot be stopped; pieces live a few seconds.
 - Piece colours are read from `--color-*` at the origin; passing plain `colors` bypasses theme adaptation.
-- After an `await` inside the handler `event.currentTarget` is `null`, so the colour lookup falls back to `event.target` (still inside the same `MScheme` subtree, so colours stay right); the pointer position is still read from the event (source: pkg:src/composables/_effectCanvas.ts:96-102).
-- Without an origin (`fire({ count })`) the colours are read on `<html>`, so an `MScheme` wrapper has no effect; pass an element or event as the origin for scheme colours (source: pkg:src/composables/_effectCanvas.ts:107-108).
-- The effect needs a 2D canvas context; if the browser returns none, nothing is drawn (source: pkg:src/composables/_effectCanvas.ts:29-33).
+- After an `await` inside the handler `event.currentTarget` is `null`, so the colour lookup falls back to `event.target` (still inside the same `MScheme` subtree, so colours stay right); the pointer position is still read from the event (source: pkg:src/composables/_effectCanvas.ts:97-103).
+- Without an origin (`fire({ count })`) the colours are read on `<html>`, so an `MScheme` wrapper has no effect; pass an element or event as the origin for scheme colours (source: pkg:src/composables/_effectCanvas.ts:108-109).
+- The effect needs a 2D canvas context; if the browser returns none, nothing is drawn (source: pkg:src/composables/_effectCanvas.ts:30-34).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useConfetti.vue ; site: https://m3ui.dev/composables/useconfetti. Added in 1.1.3, `duration` in 1.2.2 (source: lib@63e26b0:CHANGELOG.md:537; lib@63e26b0:CHANGELOG.md:428).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useConfetti.vue ; site: https://m3ui.dev/composables/useconfetti. Added in 1.1.3, `duration` in 1.2.2 (source: lib@79fce0d:CHANGELOG.md:577; lib@79fce0d:CHANGELOG.md:468).

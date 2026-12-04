@@ -7,10 +7,10 @@ composables: []
 guidelines: [accessibility, interaction-states]
 keywords: [invoice, line items, dynamic rows, add row, remove row, repeater, order lines, quote, vat, net gross, totals, form array]
 sources:
-  - "pkg:src/components/MNumberField.vue:2-7"
-  - "pkg:src/components/MNumberField.vue:112-125"
-  - "pkg:src/components/MNumberField.vue:231"
-  - "pkg:src/components/MTextField.vue:191-210"
+  - "pkg:src/components/MNumberField.vue:2-10"
+  - "pkg:src/components/MNumberField.vue:127-140"
+  - "pkg:src/components/MNumberField.vue:247"
+  - "pkg:src/components/MTextField.vue:208-227"
   - "pkg:src/components/MIconButton.vue:17-18"
   - "pkg:src/components/MForm.vue:2-37"
 verified:
@@ -27,8 +27,8 @@ For a long list edited like a spreadsheet (hundreds of rows, paste from Excel) u
 
 ## Components
 
-- `MNumberField` (`v-model` is a `number` or `null` when empty, `min`, `step`, `stepper`): quantity and price. It is an `<input type="number">`, and every change (typing, stepper, arrows) emits at once (source: pkg:src/components/MNumberField.vue:2-7; pkg:src/components/MNumberField.vue:112-125; pkg:src/components/MNumberField.vue:231).
-- `MTextField` for the item name; its template ref exposes `focus()` (source: pkg:src/components/MTextField.vue:191-210).
+- `MNumberField` (`v-model` is a `number` or `null` when empty, `min`, `step`, `stepper`): quantity and price. It is an `<input type="number">`, and every change (typing, stepper, arrows) emits at once (source: pkg:src/components/MNumberField.vue:2-10; pkg:src/components/MNumberField.vue:127-140; pkg:src/components/MNumberField.vue:247).
+- `MTextField` for the item name; its template ref exposes `focus()` (source: pkg:src/components/MTextField.vue:208-227).
 - `MSelect` for the VAT rate, `MIconButton` with `label` for "Usuń pozycję" (the label is its accessible name) (source: pkg:src/components/MIconButton.vue:17-18).
 - `MForm` validates all lines on submit and focuses the first invalid field (source: pkg:src/components/MForm.vue:2-37).
 
@@ -169,7 +169,7 @@ From `md` the line is one row of fixed columns, the name taking the free space; 
 - Key the rows by a stable `id`, never by the index: with `:key="i"` deleting line 2 moves the typed text of line 3 into it.
 - Compute money in integer grosze and round once per step; floating point sums (`0.1 + 0.2`) give `0.30000000000000004` and totals one grosz off.
 - The VAT on a Polish invoice is computed on the net sum per rate, not per line and summed; the two can differ by a grosz or more.
-- An emptied `MNumberField` gives `null`, not `0`; treat `null` as "not typed" in the totals (`?? 0`) and as an error in validation (source: pkg:src/components/MNumberField.vue:112-125).
+- An emptied `MNumberField` gives `null`, not `0`; treat `null` as "not typed" in the totals (`?? 0`) and as an error in validation (source: pkg:src/components/MNumberField.vue:127-140).
 - Field `name`s in an `MForm` must be unique per line (`lines.0.qty`), or the errors of one line show on another.
 - The delete button needs a name that says which line it removes ("Usuń pozycję 3"); a list of identical "Usuń" buttons is useless with a screen reader.
 - Keep at least one line: removing the last one leaves a form with nothing to fill in, so a fresh empty line replaces it.

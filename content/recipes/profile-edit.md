@@ -7,15 +7,15 @@ composables: [useToast]
 guidelines: [accessibility, interaction-states]
 keywords: [profile, edit profile, account settings, user profile, avatar upload, profile photo, crop image, change photo, personal data, unsaved changes]
 sources:
-  - "pkg:src/components/MAvatar.vue:2-5"
+  - "pkg:src/components/MAvatar.vue:3-60"
   - "pkg:src/components/MImageCropper.vue:2-14"
   - "pkg:src/components/MImageCropper.vue:29-37"
   - "pkg:src/components/MImageCropper.vue:386-390"
   - "pkg:src/components/MImageCropper.vue:437"
   - "pkg:src/components/MForm.vue:2-37"
-  - "pkg:src/components/MTextField.vue:233-268"
+  - "pkg:src/components/MTextField.vue:250-287"
 verified:
-  by: "R3"
+  by: "update-1.11.0"
   at: "2026-12-04"
   method: source-read
 ---
@@ -28,7 +28,7 @@ For app preferences (theme, notifications, language) see the `settings-page` rec
 
 ## Components
 
-- `MAvatar` (`name`, `size`): initials in a circle. It has no image prop: it never shows a photo, so show the photo with your own round `<img>` and fall back to `MAvatar` (source: pkg:src/components/MAvatar.vue:2-5).
+- `MAvatar` (`src`, `name`, `size`): the photo in a circle; with no `src`, or when the image fails to load, the initials of `name` (since 1.11.0) (source: pkg:src/components/MAvatar.vue:3-23; pkg:src/components/MAvatar.vue:35-58).
 - `MImageCropper` with `shape="circle"` and `:aspect="1"`: drag and resize a frame on the picked picture, rotate and flip. `src` takes the `File` itself; the template ref's `toBlob({ width, height, type, quality })` draws the result, round with a transparent outside for a circle (source: pkg:src/components/MImageCropper.vue:2-14; pkg:src/components/MImageCropper.vue:29-37; pkg:src/components/MImageCropper.vue:386-390; pkg:src/components/MImageCropper.vue:437).
 - `MDialog` holds the cropper; `MForm` and `MTextField` (`multiline` for the bio) the fields; `MButton` save and cancel (source: pkg:src/components/MForm.vue:2-37).
 - `useToast` confirms the save; `MConfirmDialog` asks before leaving with unsaved changes.
@@ -108,8 +108,7 @@ onBeforeUnmount(() => { if (photoUrl.value) URL.revokeObjectURL(photoUrl.value) 
     <h1 class="text-headline-small text-on-surface">Mój profil</h1>
 
     <section class="flex items-center gap-4">
-      <img v-if="photoUrl" :src="photoUrl" alt="" class="size-20 rounded-full object-cover">
-      <MAvatar v-else :name="form.name" :size="80" />
+      <MAvatar :src="photoUrl ?? undefined" :name="form.name" :size="80" />
       <div class="flex flex-col items-start gap-1">
         <MButton variant="tonal" icon="photo_camera" @click="fileInput?.click()">Zmień zdjęcie</MButton>
         <span class="text-body-small text-on-surface-variant">JPG lub PNG, przytniesz je do koła</span>
@@ -150,11 +149,11 @@ The same narrow column (`max-w-lg`), optionally with a side navigation of accoun
 
 ## Pitfalls
 
-- `MAvatar` has no `src`: it shows initials or a fallback string, never a photo. Render the photo yourself and keep `MAvatar` for "no photo yet" (source: pkg:src/components/MAvatar.vue:2-5).
+- The photo's `alt` defaults to `name`; next to a visible name heading that is read twice, so pass `alt=""` there. A broken URL quietly falls back to the initials, so report a failed upload yourself (source: pkg:src/components/MAvatar.vue:35-58).
 - `MImageCropper` has no height of its own: without a height class (`h-80` above) its stage collapses to 0 and the dialog shows no picture (source: pkg:src/components/MImageCropper.vue:441-442).
 - `toBlob()` resolves to `null` when there is nothing to draw (no picture loaded yet); check it, as above (source: pkg:src/components/MImageCropper.vue:386-390).
 - A picture from another origin can be cropped for export only if its server allows CORS; a picked `File` always works (source: pkg:src/components/MImageCropper.vue:2-14).
 - Revoke object URLs you create (`URL.revokeObjectURL`) when you replace or unmount them, or every new photo stays in memory.
 - Clear the file input's value after reading it, or choosing the same file again does not fire `change`.
-- Attributes such as `accept` do not reach an `MTextField`'s input (they land on its root); a file picker is a native `<input type="file">` or `MFileUpload` (source: pkg:src/components/MTextField.vue:233-268).
+- `MTextField` is a text field: an `accept` attribute now reaches its `<input>` but does nothing on a text input. A file picker is a native `<input type="file">` or `MFileUpload` (source: pkg:src/components/MTextField.vue:250-287).
 - Leaving the page with `dirty` true loses the edits silently; ask with an `MConfirmDialog` from your router's leave guard, and with `beforeunload` for closing the tab.

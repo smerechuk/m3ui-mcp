@@ -12,14 +12,14 @@ keywords: [drag and drop, reorder, sortable list, list, handle, touch drag, keyb
 sources:
   - "pkg:src/components/MDragDropList.vue:1-560"
   - "pkg:src/__tests__/MDragDropList.test.ts:30-194"
-  - "pkg:src/composables/useLocale.ts:197-201"
-  - "pkg:src/composables/useLocale.ts:818-822"
+  - "pkg:src/composables/useLocale.ts:199-203"
+  - "pkg:src/composables/useLocale.ts:825-829"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:495"
-  - "lib@63e26b0:CHANGELOG.md:803-806"
-  - "lib@63e26b0:CHANGELOG.md:822"
-  - "lib@63e26b0:CHANGELOG.md:837-839"
-  - "docs@a6d865f:src/pages/components/utility/MDragDropList.vue"
+  - "lib@79fce0d:CHANGELOG.md:535"
+  - "lib@79fce0d:CHANGELOG.md:843-846"
+  - "lib@79fce0d:CHANGELOG.md:862"
+  - "lib@79fce0d:CHANGELOG.md:877-879"
+  - "docs@6fd42e9:src/pages/components/utility/MDragDropList.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -55,17 +55,17 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - Interactive child exemption: `pointerdown` originating inside `input, textarea, select, button, a, label, [contenteditable]` never starts a drag unless the press originates from a drag handle (source: pkg:src/components/MDragDropList.vue:173-180; pkg:src/__tests__/MDragDropList.test.ts:75-87).
 - Spring physics & FLIP: sibling displacement and drop settling run a `requestAnimationFrame()` spring (`dampingRatio: 0.9`, `stiffness: 700`) directly writing `style.transform`; before-update and updated lifecycle hooks also FLIP-animate external or keyboard array updates (source: pkg:src/components/MDragDropList.vue:68-79; pkg:src/components/MDragDropList.vue:139-167; pkg:src/components/MDragDropList.vue:327-353).
 - Events: dropping at a new index emits both `update:modelValue` (new reordered array) and `reorder` (`{ from, to, items }`) (source: pkg:src/components/MDragDropList.vue:306-312).
-- Keyboard reordering: pressing `Space` or `Enter` on a focused row (or handle) grabs it; `ArrowUp`/`ArrowDown` moves it one slot (emitting `update:modelValue` and `reorder` immediately per step while preserving focus); `Space`/`Enter` drops it; `Escape` stops propagation (so parent dialogs stay open) and restores the original pre-grab order (source: pkg:src/components/MDragDropList.vue:372-419; pkg:src/__tests__/MDragDropList.test.ts:105-131; lib@63e26b0:CHANGELOG.md:495).
+- Keyboard reordering: pressing `Space` or `Enter` on a focused row (or handle) grabs it; `ArrowUp`/`ArrowDown` moves it one slot (emitting `update:modelValue` and `reorder` immediately per step while preserving focus); `Space`/`Enter` drops it; `Escape` stops propagation (so parent dialogs stay open) and restores the original pre-grab order (source: pkg:src/components/MDragDropList.vue:372-419; pkg:src/__tests__/MDragDropList.test.ts:105-131; lib@79fce0d:CHANGELOG.md:535).
 
 ## Styling
 
-- Put spacing classes such as `gap-2` on `<MDragDropList>` when using `bare`: the drag calculation measures element vertical offsets and heights between rows so gaps are included automatically in displacement math (source: pkg:src/components/MDragDropList.vue:211-213; lib@63e26b0:CHANGELOG.md:804).
+- Put spacing classes such as `gap-2` on `<MDragDropList>` when using `bare`: the drag calculation measures element vertical offsets and heights between rows so gaps are included automatically in displacement math (source: pkg:src/components/MDragDropList.vue:211-213; lib@79fce0d:CHANGELOG.md:844).
 - Use the `#default` slot's `dragging` boolean to apply custom visual emphasis on lifted `bare` cards (source: pkg:src/components/MDragDropList.vue:539-544; pkg:src/__tests__/MDragDropList.test.ts:168-186).
 
 ## Accessibility
 
 - Uses `role="list"` and `role="listitem"`, `aria-grabbed` on non-handle rows, and `aria-pressed` / `aria-disabled` on handles (source: pkg:src/components/MDragDropList.vue:438-445; pkg:src/components/MDragDropList.vue:476-504).
-- Announces grab, move, drop, and cancel actions in an `aria-live="assertive"` region using five `M3Locale` keys: `reorderHandle`, `reorderGrabbed`, `reorderMoved`, `reorderDropped`, and `reorderCancelled` (with `{pos}` and `{total}` placeholders) (source: pkg:src/components/MDragDropList.vue:360-364; pkg:src/composables/useLocale.ts:197-201; pkg:src/composables/useLocale.ts:818-822).
+- Announces grab, move, drop, and cancel actions in an `aria-live="assertive"` region using five `M3Locale` keys: `reorderHandle`, `reorderGrabbed`, `reorderMoved`, `reorderDropped`, and `reorderCancelled` (with `{pos}` and `{total}` placeholders) (source: pkg:src/components/MDragDropList.vue:360-364; pkg:src/composables/useLocale.ts:199-203; pkg:src/composables/useLocale.ts:825-829).
 
 ## SSR / Nuxt
 

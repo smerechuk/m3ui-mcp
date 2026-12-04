@@ -14,8 +14,8 @@ sources:
   - "pkg:src/components/MIconButton.vue:17-33"
   - "pkg:src/components/MTopAppBar.vue:234"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:974"
-  - "docs@a6d865f:src/pages/components/navigation/MAppBar.vue"
+  - "lib@79fce0d:CHANGELOG.md:1014"
+  - "docs@6fd42e9:src/pages/components/navigation/MAppBar.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -53,7 +53,7 @@ has no scroll behaviour, no title typography and no navigation button of its own
 
 - Purely presentational: no state, no events, no two-way binding, no scroll handling (inferred from source: pkg:src/components/MAppBar.vue:10-58).
 - The default slot content is not styled as a title: put your own `text-title-large` element in it (the demo does the
-  same: docs@a6d865f:src/pages/components/navigation/MAppBar.vue).
+  same: docs@6fd42e9:src/pages/components/navigation/MAppBar.vue).
 - `class`, `style` and other attributes fall through to the root `<div>` (single root; inferred from source: pkg:src/components/MAppBar.vue:30).
 
 ## Styling
@@ -61,13 +61,13 @@ has no scroll behaviour, no title typography and no navigation button of its own
 - Colours, height and shadow come only from the props above; the bar is `w-full`. To change them from outside use a
   class on the component (it lands on the root) rather than copying the markup.
 - With a coloured bar the icon buttons in the slots keep their own colour (the default `MIconButton` tone is
-  `on-surface-variant`, source: lib@63e26b0:CHANGELOG.md:974): set `MIconButton.contentColor` (an M3 role such as `on-primary`, or any CSS
-  colour) on the button (source: pkg:src/components/MIconButton.vue:29-32; pkg:src/components/MIconButton.vue:73-77).
+  `on-surface-variant`, source: lib@79fce0d:CHANGELOG.md:1014): set `MIconButton.contentColor` (an M3 role such as `on-primary`, or any CSS
+  colour) on the button (source: pkg:src/components/MIconButton.vue:29-32; pkg:src/components/MIconButton.vue:78-82).
 
 ## Accessibility
 
 - No landmark and no heading: wrap it in `<header>` yourself when it is the page banner, and give icon-only buttons a
-  `label` (it is optional in `MIconButton` but is the button's only accessible name, source: pkg:src/components/MIconButton.vue:17-18; pkg:src/components/MIconButton.vue:233). The bar does not add any ARIA (searched the template: no `role` or `aria-` attribute).
+  `label` (it is optional in `MIconButton` but is the button's only accessible name, source: pkg:src/components/MIconButton.vue:17-18; pkg:src/components/MIconButton.vue:256). The bar does not add any ARIA (searched the template: no `role` or `aria-` attribute).
 - Contrast: `primary`, `secondary` and `tertiary` pair the role with `on-<role>` text, which the theme guarantees; any
   text you add in another colour is yours to check.
 

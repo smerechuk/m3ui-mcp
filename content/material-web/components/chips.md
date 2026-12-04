@@ -21,7 +21,7 @@ sources:
   - "material-web@875a8b6:tokens/versions/v0_192/_md-comp-assist-chip.scss"
   - "material-web@875a8b6:labs/gb/components/chip/chip.ts:18-29"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MChip.vue:190-261"
+  - "pkg:src/components/MChip.vue:192-263"
   - "material-web@875a8b6:docs/components/chip.md"
   - "material-web@875a8b6:chips/internal/multi-action-chip.ts"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
@@ -68,10 +68,10 @@ slot `avatar` (source: pkg:dist/api.json). For entering several values in a fiel
 |---|---|---|
 | Grouping | `md-chip-set` required for keyboard behaviour | no chip set: lay chips out with flex; each interactive chip is its own tab stop (inferred from source: pkg:src/components/MChip.vue) |
 | Roving focus | yes (Left/Right/Home/End) | no |
-| Filter state | `selected`, `aria-pressed` | `v-model:selected`, `aria-pressed` when selectable (pkg:src/components/MChip.vue:208) |
-| Remove button name | "Remove" + chip label | locale `remove` only (pkg:src/components/MChip.vue:231,258): with several chips every remove button has the same name |
+| Filter state | `selected`, `aria-pressed` | `v-model:selected`, `aria-pressed` when selectable (pkg:src/components/MChip.vue:210) |
+| Remove button name | "Remove" + chip label | locale `remove` only (pkg:src/components/MChip.vue:233,260): with several chips every remove button has the same name |
 | Soft-disabled | yes | no |
-| Focus indicator | md-focus-ring (3px) | `ring-2 ring-inset ring-secondary` (2px inside, pkg:src/components/MChip.vue:190,196) |
+| Focus indicator | md-focus-ring (3px) | `ring-2 ring-inset ring-secondary` (2px inside, pkg:src/components/MChip.vue:192,198) |
 | Non-interactive chip | — (all chips are interactive) | without `clickable`/`type` the chip renders as a plain `<span>` (api.json description of `clickable`) |
 | Expressive | gb: elevated/filled/outlined/tonal, toggle, link | `MChip` morphs shape when selected (api.json: `selected` description) |
 

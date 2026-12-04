@@ -13,7 +13,7 @@ sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MAddressField.vue:1-338"
   - "pkg:src/composables/mapSearch.ts:13-50"
-  - "nuxt:dist/module.mjs:1-128"
+  - "nuxt:dist/module.mjs:1-130"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -62,7 +62,7 @@ Exposed: `search()`, `clear()`, `focus()`, `validate()`, `resetValidation()`.
 ## SSR / Nuxt
 
 - SSR-safe: no `window`/`document` access at setup (`window.innerHeight` is read only when the list is positioned), the `Teleport` content is behind a `v-if` on `visible` (false on the server), and the ARIA combobox attributes are added by a client-side `watchEffect` once the input exists, so they are absent from the SSR HTML (source: pkg:src/components/MAddressField.vue:223; pkg:src/components/MAddressField.vue:231; pkg:src/components/MAddressField.vue:238-248).
-- **No `maplibre-gl` needed at runtime**: `MAddressField` imports no MapLibre code (it needs no `MMap`), and `nominatimProvider` is a plain `fetch`. The `maplibre-gl` peer in the frontmatter exists only because it ships from the `/map` entry: `@m3ui-vue/nuxt` registers every `/map` component (including this one) only when `maplibre-gl` is resolvable, so a Nuxt app without MapLibre will not auto-import `<MAddressField>`; import it explicitly from `@m3ui-vue/m3ui-vue/map` there (source: pkg:src/components/MAddressField.vue:14-25; nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:51-61).
+- **No `maplibre-gl` needed at runtime**: `MAddressField` imports no MapLibre code (it needs no `MMap`), and `nominatimProvider` is a plain `fetch`. The `maplibre-gl` peer in the frontmatter exists only because it ships from the `/map` entry: `@m3ui-vue/nuxt` registers every `/map` component (including this one) only when `maplibre-gl` is resolvable, so a Nuxt app without MapLibre will not auto-import `<MAddressField>`; import it explicitly from `@m3ui-vue/m3ui-vue/map` there (source: pkg:src/components/MAddressField.vue:14-25; nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:53-63).
 
 ## Examples
 

@@ -23,20 +23,20 @@ sources:
   - "pkg:src/components/_MYearGrid.vue:34-87"
   - "pkg:src/composables/_useCalendarMonth.ts:24-103"
   - "pkg:src/composables/_popupPosition.ts:15-41"
-  - "pkg:src/composables/useFieldBg.ts:57-96"
+  - "pkg:src/composables/useFieldBg.ts:61-100"
   - "pkg:src/composables/_fieldLayout.ts:78-80"
-  - "pkg:src/composables/useLocale.ts:683-688"
-  - "pkg:src/composables/useLocale.ts:714-715"
+  - "pkg:src/composables/useLocale.ts:690-695"
+  - "pkg:src/composables/useLocale.ts:721-722"
   - "pkg:src/__tests__/calendarMonth.test.ts:16-146"
   - "pkg:src/__tests__/popupPosition.test.ts:151-187"
   - "pkg:src/__tests__/fieldOverflow.test.ts:95-103"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:170"
-  - "lib@63e26b0:CHANGELOG.md:207"
-  - "lib@63e26b0:CHANGELOG.md:223"
-  - "lib@63e26b0:CHANGELOG.md:582-586"
-  - "docs@a6d865f:src/pages/components/inputs/MDatePicker.vue"
+  - "lib@79fce0d:CHANGELOG.md:210"
+  - "lib@79fce0d:CHANGELOG.md:247"
+  - "lib@79fce0d:CHANGELOG.md:263"
+  - "lib@79fce0d:CHANGELOG.md:622-626"
+  - "docs@6fd42e9:src/pages/components/inputs/MDatePicker.vue"
   - "https://m3.material.io/components/date-pickers/overview"
 verified: { by: "B1", at: "2026-11-27", method: "source-read" }
 ---
@@ -69,7 +69,7 @@ An outlined 56px field that opens a teleported dropdown calendar to pick a singl
 ## Behavior
 
 - **Value format and display**: `modelValue` is an ISO `YYYY-MM-DD` string or `null`, parsed in local midnight (`T00:00:00`) and displayed via `Intl.DateTimeFormat(resolvedLocale, { day: 'numeric', month: 'short', year: 'numeric' })` (source: pkg:src/components/MDatePicker.vue:71-74; pkg:src/components/MDatePicker.vue:106-110).
-- **Picking and clearing**: clicking an enabled day emits `update:modelValue` with `day.iso` and closes the dropdown; clicking the trailing `close` icon emits `null` without opening the panel (source: pkg:src/components/MDatePicker.vue:96-104; pkg:src/components/MDatePicker.vue:186-192; lib@63e26b0:CHANGELOG.md:223).
+- **Picking and clearing**: clicking an enabled day emits `update:modelValue` with `day.iso` and closes the dropdown; clicking the trailing `close` icon emits `null` without opening the panel (source: pkg:src/components/MDatePicker.vue:96-104; pkg:src/components/MDatePicker.vue:186-192; lib@79fce0d:CHANGELOG.md:263).
 - **Month and year navigation**: stepping months moves through the 1st of each month so moving from the 31st never skips a month; picking a year keeps the current month (clamped inside `min`/`max` if needed), closes the year grid and returns focus to the month/year button (source: pkg:src/components/MDatePicker.vue:90-94; pkg:src/composables/_useCalendarMonth.ts:72-101; pkg:src/__tests__/calendarMonth.test.ts:34-42).
 - **Popup positioning and dismissal**: on open, the panel measures itself (`maxWidth: window.innerWidth - 16px`), aligns with the field's start/end edge or viewport edge, and flips above the field if there is not enough room below; it closes on outside `mousedown`, or when the field scrolls out of the visible area of its scroll container; while open it follows the field on scroll and resize (`useFollowAnchor`), so page scroll alone does not close it (source: pkg:src/components/MDatePicker.vue:115-159; pkg:src/composables/_popupPosition.ts:15-41; pkg:src/__tests__/popupPosition.test.ts:151-187).
 - Validation: `rules`, `required`, `validateOn` (default `blur`), `validateDebounce`, `name`, `error` (boolean or message), `errorLabel` and exposed `validate()` / `resetValidation()`. `blur` (no payload) is emitted when focus leaves the root while the panel is closed. `required` means a non-null `modelValue` and only applies inside `MForm` or with `rules`. `name` is not rendered in the DOM (the trigger is a `<button>`), it only registers the field in `MForm`. A rule failure is shown as `<p role="alert">` under the field and the trigger gets `aria-invalid` and `aria-describedby` (source: pkg:src/components/MDatePicker.vue:41-56; pkg:src/components/MDatePicker.vue:82-98; pkg:src/components/MDatePicker.vue:212-215; pkg:src/components/MDatePicker.vue:223-224; pkg:src/components/MDatePicker.vue:254).
@@ -78,7 +78,7 @@ An outlined 56px field that opens a teleported dropdown calendar to pick a singl
 ## Styling
 
 - Uses outlined M3 surface and border roles (`border-outline`, `border-primary`, `border-error`, `bg-surface-container-high`, `shadow-elevation-3`) (source: pkg:src/components/MDatePicker.vue:174-180; pkg:src/components/MDatePicker.vue:217).
-- `useFieldBg` inspects ancestor backgrounds to set `--field-bg` for the floating label cut-out; pass `fieldBg` when placing the picker over a gradient or custom surface (source: pkg:src/components/MDatePicker.vue:69; pkg:src/components/MDatePicker.vue:171; pkg:src/composables/useFieldBg.ts:57-96).
+- `useFieldBg` inspects ancestor backgrounds to set `--field-bg` for the floating label cut-out; pass `fieldBg` when placing the picker over a gradient or custom surface (source: pkg:src/components/MDatePicker.vue:69; pkg:src/components/MDatePicker.vue:171; pkg:src/composables/useFieldBg.ts:61-100).
 - Classes and attributes fall through to the outer `<div>` wrapper (width, margins) (inferred from source: pkg:src/components/MDatePicker.vue:169).
 - Layout contract: the root is `div.flex.flex-col.gap-1` without `inheritAttrs: false`, so `class`/`style`/attrs go to that root, which fills a block parent; the trigger is `h-14 w-full`, the value is `truncate`d, and the panel is a fixed `w-[360px]` (capped by `maxWidth: innerWidth - 16px`) with `z-500`, so on a 320px phone it shrinks only through that max-width (source: pkg:src/components/MDatePicker.vue:158; pkg:src/components/MDatePicker.vue:219-226; pkg:src/components/MDatePicker.vue:269).
 - The label is always the outlined, floated cut-out (`OUTLINED_FLOATED_LABEL`), even when empty; there is no filled variant (source: pkg:src/components/MDatePicker.vue:246-251).
@@ -87,7 +87,7 @@ An outlined 56px field that opens a teleported dropdown calendar to pick a singl
 
 - Long selected dates (`truncate` and `min-w-0`, with `v-overflow-title` exposing the full value in a `title` tooltip when cut) and long labels (`truncate` and `max-w-[calc(100%-1.5rem)]`) are clipped without overlapping the icon or border (source: pkg:src/components/MDatePicker.vue:184-185; pkg:src/composables/_fieldLayout.ts:78-117; pkg:src/__tests__/fieldOverflow.test.ts:95-103).
 - Month/year toggle exposes `aria-expanded` and `aria-live="polite"`, and the year grid uses `role="radiogroup"` with `role="radio"`, arrow keys (`ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`/`Home`/`End`), and auto-focus on open (source: pkg:src/components/_MMonthYearButton.vue:28-30; pkg:src/components/_MYearGrid.vue:34-87).
-- Navigation buttons use `prevMonthLabel` / `nextMonthLabel` or locale keys `previousMonth` / `nextMonth`, and year-grid labels use `dateSwitchToYear` / `dateSwitchToDay` (source: pkg:src/components/MDatePicker.vue:225-232; pkg:src/composables/useLocale.ts:687-688; pkg:src/composables/useLocale.ts:714-715).
+- Navigation buttons use `prevMonthLabel` / `nextMonthLabel` or locale keys `previousMonth` / `nextMonth`, and year-grid labels use `dateSwitchToYear` / `dateSwitchToDay` (source: pkg:src/components/MDatePicker.vue:225-232; pkg:src/composables/useLocale.ts:694-695; pkg:src/composables/useLocale.ts:721-722).
 - Gaps: the trigger `<button>` does not set the HTML `disabled` attribute when `disabled` is true (it relies on `pointer-events-none` and click guarding), the inline clear icon is not a `<button>`, and the dropdown panel has no `Escape` key handler (inferred from source: pkg:src/components/MDatePicker.vue:139-193).
 
 ## SSR / Nuxt

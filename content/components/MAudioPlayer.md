@@ -14,12 +14,12 @@ sources:
   - "pkg:src/composables/useMediaPlayer.ts:1-406"
   - "pkg:src/media.ts:1-5"
   - "pkg:src/__tests__/MAudioPlayer.test.ts:1-75"
-  - "lib@63e26b0:CHANGELOG.md:389"
+  - "lib@79fce0d:CHANGELOG.md:429"
   - "nuxt:dist/module.mjs:7-17"
-  - "nuxt:dist/module.mjs:56-61"
+  - "nuxt:dist/module.mjs:58-63"
   - "pkg:src/components/MVideoPlayer.vue:485-491"
-  - "docs@a6d865f:src/pages/components/media/MAudioPlayer.vue"
-  - "docs@a6d865f:src/examples/files/components/Viewer.vue:88"
+  - "docs@6fd42e9:src/pages/components/media/MAudioPlayer.vue"
+  - "docs@6fd42e9:src/examples/files/components/Viewer.vue:88"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -72,7 +72,7 @@ verified:
 ## SSR / Nuxt
 
 - SSR-safe: `useMediaPlayer` guards `window`, `performance`, and `navigator.mediaSession` checks, and `<audio>` renders purely as markup on the server (source: pkg:src/composables/useMediaPlayer.ts:85-86; pkg:src/composables/useMediaPlayer.ts:279-285).
-- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MAudioPlayer>` from `@m3ui-vue/m3ui-vue/media` with no extra peer packages required (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:56-61).
+- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MAudioPlayer>` from `@m3ui-vue/m3ui-vue/media` with no extra peer packages required (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

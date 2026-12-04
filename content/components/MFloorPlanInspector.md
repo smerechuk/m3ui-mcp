@@ -16,11 +16,11 @@ sources:
   - "pkg:src/composables/useFloorPlan.ts:58-77"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:300-311"
-  - "lib@63e26b0:CHANGELOG.md:347"
-  - "lib@63e26b0:CHANGELOG.md:361"
-  - "docs@a6d865f:src/pages/components/floorplan/MFloorPlanInspector.vue"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:340-351"
+  - "lib@79fce0d:CHANGELOG.md:387"
+  - "lib@79fce0d:CHANGELOG.md:401"
+  - "docs@6fd42e9:src/pages/components/floorplan/MFloorPlanInspector.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -35,7 +35,7 @@ verified:
 
 ### When to use
 
-- Layout-editing screens where users need numeric or text control over table labels, seat counts, zone colors, wall thickness, or custom `data` fields alongside direct canvas manipulation (source: pkg:src/components/MFloorPlanInspector.vue:82-182; docs@a6d865f:src/pages/components/floorplan/MFloorPlanInspector.vue).
+- Layout-editing screens where users need numeric or text control over table labels, seat counts, zone colors, wall thickness, or custom `data` fields alongside direct canvas manipulation (source: pkg:src/components/MFloorPlanInspector.vue:82-182; docs@6fd42e9:src/pages/components/floorplan/MFloorPlanInspector.vue).
 - Can sit inside `MFloorPlan`'s overlay slot (`overlay`) (injecting `FLOOR_PLAN_KEY` automatically) or anywhere outside via `:plan="planRef"` (source: pkg:src/components/MFloorPlanInspector.vue:27-45).
 
 ### When not to use
@@ -60,7 +60,7 @@ verified:
 
 ## Styling
 
-- Root `.m3-floor-plan-inspector` is a vertical flex column (`flex flex-col gap-3`) with responsive `auto-fit` two-column grids (`minmax(9rem, 1fr)`) so paired inputs stack cleanly in narrow sidebars (source: pkg:src/components/MFloorPlanInspector.vue:80-97; lib@63e26b0:CHANGELOG.md:347).
+- Root `.m3-floor-plan-inspector` is a vertical flex column (`flex flex-col gap-3`) with responsive `auto-fit` two-column grids (`minmax(9rem, 1fr)`) so paired inputs stack cleanly in narrow sidebars (source: pkg:src/components/MFloorPlanInspector.vue:80-97; lib@79fce0d:CHANGELOG.md:387).
 
 ## Accessibility
 
@@ -69,7 +69,7 @@ verified:
 ## SSR / Nuxt
 
 - Renders safely on SSR (covered by the library SSR test suite); renders empty when `plan` is `null` before template ref hydration on the client (source: pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/components/MFloorPlanInspector.vue:80).
-- Auto-imported in Nuxt as `<MFloorPlanInspector>` from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:56-61).
+- Auto-imported in Nuxt as `<MFloorPlanInspector>` from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

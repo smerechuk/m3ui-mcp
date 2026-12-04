@@ -11,24 +11,24 @@ nuxt: { autoImport: true, name: MMapMeasure }
 related: [MMap, MMapControl, MMapMarker, MMapIdentify, useMap, useThemeTokens]
 keywords: [map measure, distance, area, geodesic, polygon area, measurement]
 sources:
-  - "pkg:src/components/MMap.vue:466-469"
+  - "pkg:src/components/MMap.vue:469-472"
   - "pkg:src/components/MMap.vue:396"
   - "pkg:src/components/MMapMeasure.vue:1-458"
   - "pkg:src/composables/_mapGeometry.ts:1-75"
   - "pkg:src/composables/useMap.ts:38-42"
   - "pkg:src/composables/_useEscapeStack.ts:1-35"
   - "pkg:src/composables/useThemeTokens.ts:59-108"
-  - "pkg:src/composables/useLocale.ts:250-254"
+  - "pkg:src/composables/useLocale.ts:257-261"
   - "pkg:src/__tests__/MMapTools.test.ts:41-183"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:486"
-  - "lib@63e26b0:CHANGELOG.md:495"
-  - "lib@63e26b0:CHANGELOG.md:596"
-  - "docs@a6d865f:src/pages/components/map/MMapMeasure.vue"
-  - "docs@a6d865f:src/examples/orvian/OrvianExample.vue:80"
-  - "docs@a6d865f:src/examples/registry.ts:126"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:526"
+  - "lib@79fce0d:CHANGELOG.md:535"
+  - "lib@79fce0d:CHANGELOG.md:636"
+  - "docs@6fd42e9:src/pages/components/map/MMapMeasure.vue"
+  - "docs@6fd42e9:src/examples/orvian/OrvianExample.vue:80"
+  - "docs@6fd42e9:src/examples/registry.ts:126"
   - "pkg:src/components/MMapIdentify.vue:47"
 verified:
   by: "R2"
@@ -70,17 +70,17 @@ verified:
 ## Styling
 
 - Drawings and handles automatically follow `primary` and `surface` theme tokens via `useThemeTokens`; label chips use M3 surface/primary pill classes (`rounded-full shadow-elevation-1`) (source: pkg:src/components/MMapMeasure.vue:45; pkg:src/components/MMapMeasure.vue:145-185; pkg:src/components/MMapMeasure.vue:432-437).
-- Control buttons inherit `MMapControl` group styling, highlighting the active tool button via `aria-pressed="true"` (`bg-primary-container text-on-primary-container`) (source: pkg:src/components/MMapMeasure.vue:412-422; pkg:src/components/MMap.vue:466-469).
+- Control buttons inherit `MMapControl` group styling, highlighting the active tool button via `aria-pressed="true"` (`bg-primary-container text-on-primary-container`) (source: pkg:src/components/MMapMeasure.vue:412-422; pkg:src/components/MMap.vue:469-472).
 
 ## Accessibility
 
-- Control buttons carry localized `title` (adopted into M3 tooltips and `aria-label` by `MMap`) and `aria-pressed` states (`t.mapMeasureDistance`, `t.mapMeasureArea`, `t.mapClearMeasurements`), and each measurement delete chip button has `aria-label` and `title` (`t.mapDeleteMeasurement`) with a visible focus outline (`focus-visible:outline-2 focus-visible:outline-on-primary`) (source: pkg:src/components/MMapMeasure.vue:413-454; pkg:src/composables/useLocale.ts:250-254).
+- Control buttons carry localized `title` (adopted into M3 tooltips and `aria-label` by `MMap`) and `aria-pressed` states (`t.mapMeasureDistance`, `t.mapMeasureArea`, `t.mapClearMeasurements`), and each measurement delete chip button has `aria-label` and `title` (`t.mapDeleteMeasurement`) with a visible focus outline (`focus-visible:outline-2 focus-visible:outline-on-primary`) (source: pkg:src/components/MMapMeasure.vue:413-454; pkg:src/composables/useLocale.ts:257-261).
 - Keyboard shortcuts `Enter` and `Escape` finish the active draft; vertex addition and editing are pointer/touch interactions (source: pkg:src/components/MMapMeasure.vue:224-227; pkg:src/components/MMapMeasure.vue:324-366).
 
 ## SSR / Nuxt
 
 - Must be placed inside `<MMap>`: `MMapMeasure` calls `useMap()` without arguments, which throws outside `<MMap>`, while inside `<MMap>` it never mounts on the server because `<MMap>` gates its slot on a v-if over the map instance (source: pkg:src/components/MMapMeasure.vue:44; pkg:src/components/MMap.vue:396; pkg:src/composables/useMap.ts:98-100).
-- Nuxt auto-imports `<MMapMeasure>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
+- Nuxt auto-imports `<MMapMeasure>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

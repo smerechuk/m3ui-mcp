@@ -19,10 +19,10 @@ sources:
   - "pkg:src/composables/useResourceTimeline.ts:1-76"
   - "pkg:src/__tests__/MResourceTimeline.test.ts:38-118"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:180-192"
-  - "lib@63e26b0:CHANGELOG.md:409"
-  - "docs@a6d865f:src/pages/components/gantt/MResourceTimeline.vue"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:220-232"
+  - "lib@79fce0d:CHANGELOG.md:449"
+  - "docs@6fd42e9:src/pages/components/gantt/MResourceTimeline.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -37,7 +37,7 @@ verified:
 
 ### When to use
 
-- Shift planning, dock/gate booking calendars, packing station assignments, or table reservation timelines where multiple bookings belong to resources and overlaps must be stacked or prevented (source: pkg:src/components/MResourceTimeline.vue:3-13; docs@a6d865f:src/pages/components/gantt/MResourceTimeline.vue).
+- Shift planning, dock/gate booking calendars, packing station assignments, or table reservation timelines where multiple bookings belong to resources and overlaps must be stacked or prevented (source: pkg:src/components/MResourceTimeline.vue:3-13; docs@6fd42e9:src/pages/components/gantt/MResourceTimeline.vue).
 - Interactive drag-to-create time ranges (`creatable` emitting `create`), cross-resource reassignment, and `workHours` / `calendar` shading (source: pkg:src/components/MResourceTimeline.vue:60-70).
 
 ### When not to use
@@ -73,7 +73,7 @@ verified:
 ## SSR / Nuxt
 
 - Marked `ssr: caveats`: `extent` and the current-time line default to `Date.now()` when `start` / `now` are omitted, and initial horizontal scroll runs on mount (source: pkg:src/components/MResourceTimeline.vue:273; pkg:src/components/MResourceTimeline.vue:870-878).
-- Auto-imported in Nuxt as `<MResourceTimeline>` from `@m3ui-vue/m3ui-vue/gantt` with no external peer dependencies (source: nuxt:dist/module.mjs:56-61).
+- Auto-imported in Nuxt as `<MResourceTimeline>` from `@m3ui-vue/m3ui-vue/gantt` with no external peer dependencies (source: nuxt:dist/module.mjs:58-63).
 - No `<ClientOnly>` is required: browser-only work (non-passive `touchmove` listener and the initial `scrollLeft` jump to `start`, today or the first event) is in `onMounted`, so the server HTML starts at scroll 0; pass `start` (and `now`) explicitly so server and client agree on the extent and the now line across time zones (source: pkg:src/components/MResourceTimeline.vue:870-878; pkg:src/components/MResourceTimeline.vue:273).
 
 ## Examples

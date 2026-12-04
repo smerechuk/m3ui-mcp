@@ -1,312 +1,143 @@
 ---
 id: polish-locale
-title: "Polish locale for M3UI (M3Locale) with plural helpers"
+title: "Polish locale for M3UI (plLocale) and plural forms"
 devices: [phone, tablet, desktop]
 components: [MDataTable, MPagination, MBottomSheet, MDatePicker, MSnackbar, MConfirmDialog]
-composables: [useLocale, defaultLocale]
+composables: [useLocale, defaultLocale, formatMessage]
 guidelines: [i18n, accessibility]
-keywords: [polish, locale, i18n, translation, m3locale, pl, plural, language, lang, aria labels]
+keywords: [polish, locale, i18n, translation, m3locale, pl, pllocale, plural, plural forms, formatmessage, language, lang, aria labels]
 sources:
-  - "lib@63e26b0:CHANGELOG.md:33-37"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "nuxtrepo@f3f1e3c:CHANGELOG.md:10-17"
   - "https://m3.material.io/foundations/layout/bidirectionality-rtl"
   - "https://m3ui.dev/getting-started/i18n.md"
-  - "pkg:src/composables/useLocale.ts:3-10"
-  - "pkg:src/composables/useLocale.ts:938-942"
-  - "pkg:src/composables/useLocale.ts:1211-1228"
-  - "pkg:src/composables/useLocale.ts:1734-1758"
-  - "pkg:src/locales/index.ts:1-9"
-  - "pkg:src/components/MPagination.vue:26-33"
-  - "pkg:src/components/MDataTable.vue:431-434"
-  - "pkg:src/components/MDataTable.vue:586-590"
-  - "pkg:src/components/MTimeline.vue:126"
-  - "pkg:src/plugin.ts:59"
-  - "pkg:src/plugin.ts:190-192"
-  - "pkg:src/composables/useLocale.ts:1734"
-  - "pkg:dist/index.d.ts:26-27"
-  - "nuxt:dist/module.d.mts:16-21"
-  - "nuxt:dist/runtime/plugin.js:36-40"
+  - "pkg:src/composables/useLocale.ts"
+  - "pkg:src/locales/index.ts"
+  - "pkg:src/locales/pl.ts"
+  - "pkg:src/components/MDataTable.vue"
+  - "pkg:src/components/MPagination.vue"
+  - "pkg:src/plugin.ts"
+  - "pkg:src/index.ts"
+  - "nuxt:dist/module.d.mts"
+  - "nuxt:dist/module.mjs"
+  - "nuxt:dist/runtime/plugin.js"
+  - "pkg:src/components/MBodyMap.vue"
+  - "pkg:src/components/MDashboardGrid.vue"
 verified:
-  by: "audit-1.10.1"
-  at: "2026-12-02"
+  by: "update-1.11.0"
+  at: "2026-12-04"
   method: source-read
 ---
 
 ## When
 
-Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale. The library has presets for es, fr, pt, de, ja, zh, ko and ar (Arabic) but none for Polish, so a Polish app needs its own object (see gaps.md, section "No Polish locale").
+Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale. Since 1.11.0 the library ships a complete Polish preset, `plLocale`, with plural forms ("1 noc", "2 noce", "5 nocy"), and the Nuxt module (0.8.0) accepts `locale: 'pl'` (source: pkg:src/locales/index.ts:9; pkg:src/locales/pl.ts:1-6; nuxtrepo@f3f1e3c:CHANGELOG.md:10-17).
 
-Translate only the keys of the components your app actually renders; the `M3Locale` interface has 768 keys (including specialized components like maps, Gantt, odontogram, quiz, and certificate). Anything you omit stays English.
+You no longer write the object yourself. Write only the keys you want to word differently, on top of the preset.
 
 ## Components
 
-- `createM3UI({ locale })` or, in Nuxt, `m3ui: { locale }` takes a `Partial<M3Locale>` (a plain object or a ref). `M3Locale` and `defaultLocale` are exported from the main entry point (source: pkg:src/plugin.ts:59; pkg:dist/index.d.ts:26-27).
-- `useLocale()` (Nuxt: `useM3Locale()`) returns the merged texts (English defaults overridden by yours); read it in your own components that must say the same word as a library component (source: pkg:src/composables/useLocale.ts:1749-1758).
-- `lang` is a key of the same object (a BCP 47 tag). Calendars, pickers and relative time format dates and numbers with it, so set `lang: 'pl'` or they stay English even when the buttons are Polish (source: pkg:src/composables/useLocale.ts:939).
-- `useToast` and `useNotification` mount in an app of their own; the plugin hands them the same locale (source: pkg:src/composables/useLocale.ts:1736-1747).
-- The Nuxt option also accepts a preset code or `'auto'` (follows `@nuxtjs/i18n`); `'auto'` maps only to the eight presets, English otherwise, so it never gives Polish (source: nuxt:dist/module.d.mts:16-21; nuxt:dist/runtime/plugin.js:36-40).
+- `plLocale` comes from the `@m3ui-vue/m3ui-vue/locales` entry, next to the other presets (es, fr, pt, de, ja, zh, ko, ar); it is a full `M3Locale` with `lang: 'pl'` (source: pkg:src/locales/index.ts:1-10; pkg:src/locales/pl.ts:5-6).
+- `createM3UI({ locale })` takes a `Partial<M3Locale>`, a plain object or a ref; in Nuxt `m3ui: { locale: 'pl' }` (or `'auto'` with `@nuxtjs/i18n`, which maps `pl-PL` to Polish) (source: pkg:src/plugin.ts:59; nuxt:dist/module.d.mts:4-23; nuxt:dist/runtime/plugin.js:35-40).
+- `useLocale()` (Nuxt: `useM3Locale()`) returns the merged texts; read it in your own components that must say the same word as a library component (source: pkg:src/composables/useLocale.ts:1823-1832).
+- `formatMessage(template, vars, lang)` fills `{name}` placeholders and ICU-style plural blocks `{n, plural, one {…} few {…} many {…} other {…}}` with `Intl.PluralRules`; it is exported, so your own texts can use the same syntax (source: pkg:src/composables/useLocale.ts:1759-1784; pkg:src/index.ts:33).
+- `useToast`, `useConfirm` and `useNotification` mount in an app of their own; the plugin hands them the same locale (source: pkg:src/composables/useLocale.ts:1749-1757).
 
 ## M3 guideline
 
-Material expects text in the user's language and layouts that tolerate its length; Polish labels are often longer than English ones. The M3 guidance on bidirectionality and localization is about layout and direction rather than wording, so the rule that applies here is practical: every string a component shows or announces must be in the user's language, including the ones read by a screen reader (source: https://m3ui.dev/getting-started/i18n.md; https://m3.material.io/foundations/layout/bidirectionality-rtl). M3UI keeps all of them in one flat object; it does not implement plural rules.
+Material expects text in the user's language and layouts that tolerate its length; Polish labels are often longer than English ones. The M3 guidance on bidirectionality and localization is about layout and direction rather than wording, so the rule that applies here is practical: every string a component shows or announces must be in the user's language, including the ones read by a screen reader (source: https://m3ui.dev/getting-started/i18n.md; https://m3.material.io/foundations/layout/bidirectionality-rtl).
 
 ## Code
 
-### The locale object, typed against the library (Nuxt)
-
-```ts
-// app/locales/pl.ts
-import type { M3Locale } from '@m3ui-vue/m3ui-vue'
-
-/**
- * Polish texts of the M3UI components. Only the keys the app uses; the rest stays English.
- * Texts with numbers are not inflected (see the MDataTable and MTimeline notes in Pitfalls).
- */
-export const plLocale = {
-  lang: 'pl',
-
-  // Common
-  search: 'Szukaj...',
-  noResults: 'Brak wyników',
-  close: 'Zamknij',
-  menu: 'Menu',
-  cancel: 'Anuluj',
-  confirm: 'Potwierdź',
-  loading: 'Wczytywanie',
-  previous: 'Wstecz',
-  next: 'Dalej',
-  today: 'Dziś',
-  more: 'więcej',
-  clear: 'Wyczyść',
-  remove: 'Usuń',
-  finish: 'Zakończ',
-  ok: 'OK',
-  expand: 'Rozwiń',
-  collapse: 'Zwiń',
-  undo: 'Cofnij',
-  redo: 'Ponów',
-
-  // Table (number strings: see pitfalls)
-  selectedCount: 'zaznaczone',
-  recordCount: 'pozycja',
-  columns: 'Kolumny',
-  exportCsv: 'Eksportuj CSV',
-  noGroup: 'Bez grupy',
-
-  // Pagination
-  paginationRange: '{from}–{to} z {total}',
-  paginationPage: 'Strona {page} z {pages}',
-  previousPage: 'Poprzednia strona',
-  nextPage: 'Następna strona',
-
-  // Dates and times
-  selectDate: 'Wybierz datę',
-  dateInputLabel: 'Data',
-  dateToggleInput: 'Przełącz na wpisywanie',
-  dateToggleCalendar: 'Przełącz na kalendarz',
-  dateSwitchToYear: 'Przełącz na wybór roku',
-  dateSwitchToDay: 'Przełącz na wybór dnia',
-  previousMonth: 'Poprzedni miesiąc',
-  nextMonth: 'Następny miesiąc',
-  selectRange: 'Wybierz zakres',
-  pickStart: 'Wybierz początek',
-  pickEnd: 'Wybierz koniec',
-  selectTime: 'Wybierz godzinę',
-  timeHourSelection: 'Wybierz godzinę',
-  timeMinuteSelection: 'Wybierz minuty',
-  timeToggleKeyboard: 'Przełącz na wpisywanie',
-  timeToggleDial: 'Przełącz na tarczę zegara',
-  timeToggleScroll: 'Przełącz na przewijanie',
-
-  // Sheets, lists, loading
-  sheetExpand: 'Rozwiń arkusz',
-  sheetCollapse: 'Zwiń arkusz',
-  sheetDismiss: 'Zamknij arkusz',
-  selectAll: 'Zaznacz wszystko',
-  clearSearch: 'Wyczyść wyszukiwanie',
-  noItems: 'Brak pozycji',
-  loadingMore: 'Wczytywanie...',
-  noMoreItems: 'To już wszystko',
-  timelineShowMore: 'Pokaż więcej: {count}',
-  timelineShowLess: 'Pokaż mniej',
-
-  // Search and commands
-  searchCommand: 'Szukaj polecenia...',
-  navigateHint: 'wybór',
-  selectHint: 'zatwierdź',
-  openHint: 'otwórz',
-  closeHint: 'zamknij',
-
-  // Code blocks and resizable panes (since 1.10.0)
-  codeCopy: 'Kopiuj kod',
-  codeCopied: 'Skopiowano',
-  paneResize: 'Zmień rozmiar paneli',
-
-  // Comment threads (since 1.10.0)
-  commentPlaceholder: 'Dodaj komentarz…',
-  commentReplyTo: 'Odpowiedz użytkownikowi {name}…',
-  commentReply: 'Odpowiedz',
-  commentEdit: 'Edytuj',
-  commentDelete: 'Usuń',
-  commentSave: 'Zapisz',
-  commentSend: 'Wyślij',
-  commentEdited: 'edytowano',
-  commentActions: 'Akcje komentarza',
-  commentShowReply: 'Pokaż 1 odpowiedź',
-  commentShowReplies: 'Pokaż odpowiedzi: {count}',
-  commentHideReplies: 'Ukryj odpowiedzi',
-
-  // Reactions and avatar groups (since 1.10.0)
-  reactionAdd: 'Dodaj reakcję',
-  reactionCount: '{emoji}: {count}',
-  avatarGroupMore: 'jeszcze {count}',
-
-  // Drag and drop (screen readers)
-  reorderHandle: 'Zmień kolejność',
-  reorderGrabbed: 'Pozycja wybrana, miejsce {pos} z {total}. Strzałkami ją przesuniesz, spacją upuścisz, Escape anuluje.',
-  reorderMoved: 'Przeniesiono na miejsce {pos} z {total}.',
-  reorderDropped: 'Upuszczono na miejscu {pos} z {total}.',
-  reorderCancelled: 'Zmiana kolejności anulowana.',
-  kanbanMoved: 'Przeniesiono do: {column}, miejsce {pos} z {total}.',
-
-  // Phone, result, chart
-  phoneCountry: 'Kraj',
-  phoneSearchCountry: 'Szukaj kraju',
-  phoneInvalid: 'Niepełny numer telefonu',
-  resultSuccessTitle: 'Gotowe',
-  resultErrorTitle: 'Coś poszło nie tak',
-  resultErrorDesc: 'Wystąpił nieoczekiwany błąd. Spróbuj ponownie.',
-  result404Title: 'Nie znaleziono strony',
-  result403Title: 'Brak dostępu',
-  sparklineSummary: 'Od {first} do {last}, najmniej {min}, najwięcej {max}',
-
-  // Notifications (MNotificationCenter)
-  notifTitle: 'Powiadomienia',
-  notifMarkAllRead: 'Oznacz wszystkie jako przeczytane',
-  notifAll: 'Wszystkie',
-  notifUnread: 'Nieprzeczytane',
-  notifEmpty: 'Wszystko przeczytane',
-  notifToday: 'Dziś',
-  notifYesterday: 'Wczoraj',
-  notifDismiss: 'Odrzuć',
-  notifMarkRead: 'Oznacz jako przeczytane',
-  notifMarkUnread: 'Oznacz jako nieprzeczytane',
-
-  // Point of sale (MPosKeypad, MReceipt)
-  keypadDelete: 'Usuń',
-  keypadClear: 'Wyczyść',
-  keypadChange: 'Reszta',
-  keypadRemaining: 'Do zapłaty',
-  receiptSubtotal: 'Suma częściowa',
-  receiptTotal: 'Razem',
-  receiptPaid: 'Zapłacono',
-  receiptChange: 'Reszta'
-} satisfies Partial<M3Locale>
-```
+### Nuxt: the preset
 
 ```ts
 // nuxt.config.ts (fragment)
-import { plLocale } from './app/locales/pl'
-
 export default defineNuxtConfig({
   modules: ['@m3ui-vue/nuxt'],
-  // The object goes into the module options: strings only, no functions.
-  m3ui: { locale: plLocale }
+  m3ui: { locale: 'pl' },
+  app: { head: { htmlAttrs: { lang: 'pl' } } }
 })
 ```
 
-### A test that keeps the object honest (vitest)
+### Plain Vue: the preset with a few words of your own
 
 ```ts
-// tests/app/pl-locale.test.ts
-import { defaultLocale } from '@m3ui-vue/m3ui-vue'
-import { describe, expect, it } from 'vitest'
-import { plLocale } from '../../app/locales/pl'
+// main.ts
+import { createApp } from 'vue'
+import { createM3UI, type M3Locale } from '@m3ui-vue/m3ui-vue'
+import { plLocale } from '@m3ui-vue/m3ui-vue/locales'
+import App from './App.vue'
 
-const placeholders = (text: string) => (text.match(/\{[a-zA-Z]+\}/g) ?? []).sort()
-
-describe('polska lokalizacja M3UI', () => {
-  const entries = Object.entries(plLocale) as [keyof typeof defaultLocale, string][]
-
-  it('używa tylko kluczy, które istnieją w bibliotece', () => {
-    for (const [key] of entries) expect(Object.keys(defaultLocale)).toContain(key)
-  })
-
-  it('zachowuje zmienne w nawiasach klamrowych', () => {
-    for (const [key, value] of entries) {
-      expect(placeholders(value), key).toEqual(placeholders(String(defaultLocale[key])))
-    }
-  })
-
-  it('nie powtarza zmiennej (biblioteka podstawia tylko pierwsze wystąpienie)', () => {
-    for (const [key, value] of entries) {
-      const found = value.match(/\{[a-zA-Z]+\}/g) ?? []
-      expect(new Set(found).size, key).toBe(found.length)
-    }
-  })
-
-  it('tłumaczy wszystko poza krótkimi słowami wspólnymi z angielskim', () => {
-    const same = entries.filter(([key, value]) => value === defaultLocale[key]).map(([key]) => key)
-    expect(same.sort()).toEqual(['menu', 'ok', 'reactionCount'])
-  })
-})
-```
-
-### Your own wording that matches the library, and plural forms (Nuxt)
-
-```ts
-// app/utils/plural.ts
-const rules = new Intl.PluralRules('pl')
-
-/** Picks the noun form: plural(5, ['zamówienie', 'zamówienia', 'zamówień']) returns "zamówień". */
-export function plural(count: number, forms: readonly [one: string, few: string, many: string]): string {
-  const category = rules.select(count)
-  if (category === 'one') return forms[0]
-  if (category === 'few') return forms[1]
-  return forms[2]
+// Keys you omit come from plLocale; a key missing there would fall back to English.
+const locale: M3Locale = {
+  ...plLocale,
+  recordCount: 'pozycje',
+  noResults: 'Nic nie znaleziono'
 }
 
-export const countLabel = (count: number, forms: readonly [string, string, string]) => `${count} ${plural(count, forms)}`
+createApp(App).use(createM3UI({ locale })).mount('#app')
 ```
+
+### Your own counts with the library's plural rules (Nuxt)
 
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-// A custom button with the same meaning as in library dialogs: reuse the same locale key.
-const locale = useM3Locale()
+import { formatMessage } from '@m3ui-vue/m3ui-vue'
+
 const props = defineProps<{ count: number }>()
 const emit = defineEmits<{ clear: [], confirm: [] }>()
+const locale = useM3Locale()
+
+// One template; Intl.PluralRules picks the Polish form for 1, 3 and 5.
+const ORDERS = '{n, plural, one {# zamówienie} few {# zamówienia} many {# zamówień} other {# zamówienia}}'
+const label = computed(() => formatMessage(ORDERS, { n: props.count }, locale.lang))
 </script>
 
 <template>
   <div class="flex items-center gap-2">
-    <span class="text-body-medium text-on-surface-variant">{{ countLabel(props.count, ['zamówienie', 'zamówienia', 'zamówień']) }}</span>
+    <span class="text-body-medium text-on-surface-variant">{{ label }}</span>
     <MButton variant="text" @click="emit('clear')">{{ locale.clear }}</MButton>
     <MButton @click="emit('confirm')">{{ locale.confirm }}</MButton>
   </div>
 </template>
 ```
 
-### Plain Vue
+### A test that keeps your overrides honest (vitest)
 
 ```ts
-// main.ts
-import { createApp } from 'vue'
-import { createM3UI } from '@m3ui-vue/m3ui-vue'
-import { plLocale } from './locales/pl'
-import App from './App.vue'
+// tests/app/m3-locale.test.ts
+// pseudo: src/m3Locale.ts is your own module exporting `overrides` (the keys you change in plLocale)
+import { defaultLocale } from '@m3ui-vue/m3ui-vue'
+import { plLocale } from '@m3ui-vue/m3ui-vue/locales'
+import { describe, expect, it } from 'vitest'
+import { overrides } from '../../src/m3Locale'
 
-createApp(App).use(createM3UI({ locale: plLocale })).mount('#app')
+const placeholders = (text: string) => (text.match(/\{(\w+)[},]/g) ?? []).map((p) => p.slice(1, -1)).sort()
+
+describe('nadpisania polskich tekstów M3UI', () => {
+  const entries = Object.entries(overrides) as [keyof typeof defaultLocale, string][]
+
+  it('używa tylko kluczy, które istnieją w bibliotece', () => {
+    for (const [key] of entries) expect(Object.keys(defaultLocale)).toContain(key)
+  })
+
+  it('zachowuje zmienne z polskiego presetu', () => {
+    for (const [key, value] of entries) expect(placeholders(value), key).toEqual(placeholders(String(plLocale[key])))
+  })
+})
 ```
 
 ### Switching the language while the app runs (plain Vue)
 
-`createM3UI` accepts a ref: the components read it through `toValue` in a `watchEffect`, so changing the ref re-renders every library text, toasts included (source: pkg:src/plugin.ts:190-192; pkg:src/composables/useLocale.ts:1749-1758).
+`createM3UI` accepts a ref: the components read it through `toValue` in a `watchEffect`, so changing the ref re-renders every library text, toasts included (source: pkg:src/plugin.ts:206-208; pkg:src/composables/useLocale.ts:1823-1832).
 
 ```ts
 // locales/active.ts
 import { ref } from 'vue'
 import type { M3Locale } from '@m3ui-vue/m3ui-vue'
-import { plLocale } from './pl'
+import { plLocale } from '@m3ui-vue/m3ui-vue/locales'
 
 /** Pass it as `locale` to the M3UI plugin in main.ts. */
 export const m3Locale = ref<Partial<M3Locale>>(plLocale)
@@ -320,30 +151,22 @@ export function setLanguage(lang: 'pl' | 'en') {
 
 ### Switching the language in Nuxt
 
-The `@m3ui-vue/nuxt` module (0.7.0) has no public way to switch to Polish while the app runs:
-
-- `m3ui.locale` with an object is fixed at build time (module options are serialized, so a ref does not survive).
-- `m3ui.locale: 'auto'` follows `@nuxtjs/i18n` at runtime, but only between English and the eight presets (es, fr, pt, de, ja, zh, ko, ar); Polish falls back to English (source: nuxt:dist/runtime/plugin.js:36-40).
-- `M3_LOCALE_KEY`, the injection key the components read, is not exported from the package, so your own `provide` cannot override it; `useM3Locale()` only reads (source: pkg:src/composables/useLocale.ts:1734).
-
-What works: one language per deployment (the object above), or `'auto'` when the second language is one of the presets. On one screen you can switch the parts that take texts as props (`MDatePicker` `locale` for month and day names, its `prev-month-label` / `next-month-label`; `MDataTable` `selected-text`, `records-text`), but components without such props (`MPagination`, `MReceipt`, `MPosKeypad`) stay in the app language. Do not install `createM3UI` a second time from your own plugin as a workaround: it is not documented and registers everything again.
+A fixed `m3ui.locale` (`'pl'` or an object) is serialized at build time, so it cannot change while the app runs. To switch, install `@nuxtjs/i18n` and set `m3ui.locale: 'auto'`: the module follows the i18n language on the server and in the browser, and `pl` / `pl-PL` select `plLocale` (source: nuxt:dist/runtime/plugin.js:35-40; nuxt:dist/module.mjs:6). Everything else is explained in the `nuxt/i18n-auto` card.
 
 ## Phone
 
-Check the translated labels at 360 px: Polish words are longer, so a navigation bar label, a chip or a tab can be cut off. The aria texts do not take room but matter on a phone with TalkBack: a screen that looks Polish and is read in English is a common miss, which is why the sheet, reorder and picker keys are in the list above. Keep texts that appear in live feedback or status announcements short.
+Check the translated labels at 360 px: Polish words are longer, so a navigation bar label, a chip or a tab can be cut off. The aria texts do not take room but matter on a phone with TalkBack: a screen that looks Polish and is read in English is a common miss, and the preset covers those keys too. Keep texts that appear in live feedback or status announcements short.
 
 ## Wide window
 
-The table footer and the pagination are the most visible library texts. `paginationRange` and `paginationPage` have placeholders only, so "1–10 z 240" and "Strona 1 z 24" read correctly in Polish with no plural logic. For your own counts use `countLabel` above; for the library's, use the wording without inflection (see Pitfalls).
+The table footer and the pagination are the most visible library texts. `MPagination` fills its texts with `formatMessage`, so the preset's "1–10 z 240" and "Strona 1 z 24" are right (source: pkg:src/components/MPagination.vue). The `MDataTable` counter is the exception (see Pitfalls).
 
 ## Pitfalls
 
-- `MDataTable` and `MTable` append a literal English `s` to `selectedCount` and `recordCount` when the count is not 1 (`{{ selected.length }} {{ selectedText ?? locale.selectedCount }}{{ selected.length !== 1 ? 's' : '' }}`), so "zaznaczone" becomes "zaznaczones" (source: pkg:src/components/MDataTable.vue:431-434; pkg:src/components/MDataTable.vue:586-590). The `selected-text` and `records-text` props only replace the word, not the suffix. There is no setting for it; either hide the built-in count and show your own in the `toolbar` slot, or accept it. This is a library limit, not a locale mistake.
-- Templates are filled with `String.replace` of a string pattern, which replaces only the first occurrence of each placeholder (source: pkg:src/components/MPagination.vue:26-33; pkg:src/components/MTimeline.vue:126). Never repeat `{pos}` or `{total}` in one Polish sentence; the third test above checks it.
-- A message with a count in the middle of a sentence cannot be inflected ("{count} więcej wpisów" is wrong for 2 and 5). Put the count after a colon ("Pokaż więcej: {count}").
-- Missing keys fall back to English silently (`Object.assign(locale, defaultLocale, provided)`), so a new library version that adds keys leaves them English until you translate them (1.10.0 added 18: the `comment*` keys, `reactionAdd`, `reactionCount`, `avatarGroupMore`, `paneResize`, `codeCopy` and `codeCopied`); run the `defaultLocale` comparison when you update the library (source: pkg:src/composables/useLocale.ts:1749-1758; lib@63e26b0:CHANGELOG.md:33-37).
-- In Nuxt the object passes through module options, so keep values plain strings; a function or a ref there will not survive the build.
-- Forgetting `lang: 'pl'` leaves dates and relative times in English even though the buttons are Polish.
-- `'auto'` with `@nuxtjs/i18n` never selects Polish (there is no preset), and a preset code `'pl'` is not accepted by the type (source: nuxt:dist/module.d.mts:4-21).
-- Set `lang="pl"` on `<html>` yourself (`useHead({ htmlAttrs: { lang: 'pl' } })`): the library's `lang` key does not touch the document.
-- Keep `plLocale` in the UI/app presentation layer rather than domain or shared data modules, since it is purely interface text.
+- `MDataTable` still appends a literal English `s` to `selectedCount` and `recordCount` when the count is not 1, so the preset's "rekordy" becomes "25 rekordys" (source: pkg:src/components/MDataTable.vue:478; pkg:src/components/MDataTable.vue:635). `selected-text` and `records-text` replace only the word, not the suffix; show your own count in the `toolbar` slot if it matters (gaps.md, section "Minor differences").
+- `formatMessage` without its third argument uses English plural rules: "5 paczki" instead of "5 paczek". Pass `locale.lang` (or `'pl'`) (source: pkg:src/composables/useLocale.ts:1765).
+- A few components (`MBodyMap`, `MDashboardGrid`) still fill placeholders with `String.replace`, which replaces only the first occurrence and ignores plural blocks; do not repeat a placeholder in an override of their keys (source: pkg:src/components/MBodyMap.vue:109-110; pkg:src/components/MDashboardGrid.vue:260).
+- An override object without `...plLocale` replaces the preset: every key you did not list falls back to English, not Polish (source: pkg:src/composables/useLocale.ts:1823-1832).
+- A new library version may add keys; `plLocale` comes with it, but your own full copy (an old hand-written `pl.ts`) does not. Delete such a copy and keep only the overrides.
+- In Nuxt the locale passes through module options, so an object there must be plain strings; a function or a ref will not survive the build (source: nuxt:dist/module.mjs).
+- Set `lang="pl"` on `<html>` yourself (as in the Nuxt config above): the locale's `lang` key formats dates and plurals but does not touch the document.

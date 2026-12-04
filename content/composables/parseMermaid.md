@@ -12,7 +12,7 @@ sources:
   - "pkg:src/__tests__/flowFormats.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
+  - "lib@79fce0d:CHANGELOG.md"
   - "https://m3ui.dev/llms-full.txt"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ---
@@ -53,7 +53,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Lifecycle and SSR
 
 - A pure function, safe on the server and in workers (source: pkg:src/composables/flowFormats.ts:1-3).
-- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:67-69).
+- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:69-71).
 - It throws `SyntaxError` with `(line N, column M)` for: a missing `flowchart` / `graph` header, an `end` without a subgraph, a subgraph without `end`, an unreadable node or link, an unclosed `@{` or `|` (source: pkg:src/composables/flowFormats.ts:148-153; pkg:src/composables/flowFormats.ts:677; pkg:src/composables/flowFormats.ts:717; pkg:src/composables/flowFormats.ts:743; pkg:src/composables/flowFormats.ts:750; pkg:src/composables/flowFormats.ts:806; pkg:src/composables/flowFormats.ts:819; pkg:src/composables/flowFormats.ts:825; pkg:src/__tests__/flowFormats.test.ts:139-141).
 
 ## Behavior
@@ -185,4 +185,4 @@ const edges = ref(g.edges)
 
 ## Demo
 
-- No demo page of its own; described in the changelog entry of the flow family (source: lib@63e26b0:CHANGELOG.md:403). Site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.
+- No demo page of its own; described in the changelog entry of the flow family (source: lib@79fce0d:CHANGELOG.md:443). Site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.

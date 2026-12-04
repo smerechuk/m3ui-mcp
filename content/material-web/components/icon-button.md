@@ -23,8 +23,8 @@ sources:
   - "material-web@875a8b6:labs/gb/components/iconbutton/icon-button.ts:18-41"
   - "material-web@875a8b6:labs/gb/components/iconbutton/icon-button-element.ts:85-161"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MIconButton.vue:99-116"
-  - "pkg:src/components/MIconButton.vue:233-237"
+  - "pkg:src/components/MIconButton.vue:104-134"
+  - "pkg:src/components/MIconButton.vue:256-260"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -74,21 +74,21 @@ Native button: Enter/Space activate. Icon-only buttons **must** have `aria-label
 (`standard | filled | outlined | tonal`), `color` (M3 role or CSS color), `contentColor`, `shape`
 (`rounded | squared`), `size` (`xs…xl` or a pixel number), `iconSize`, `disabled`, `to`, `checked`
 (`v-model:checked`, toggle), `checkedIcon`, `iconFilled` (source: pkg:dist/api.json). Heights, icon sizes and squared
-radii per tier match the Expressive tokens (source: pkg:src/components/MIconButton.vue:108-114).
+radii per tier match the Expressive tokens (source: pkg:src/components/MIconButton.vue:126-132).
 
 ## Differences
 
 | Topic | Material Web | M3UI |
 |---|---|---|
 | Icon | slotted `<md-icon>` / SVG | `icon` prop (Material Symbols name) |
-| Accessible name | `aria-label` attribute | `label` prop → `aria-label` (pkg:src/components/MIconButton.vue:233) |
+| Accessible name | `aria-label` attribute | `label` prop → `aria-label` (pkg:src/components/MIconButton.vue:256) |
 | Toggle | `toggle` + `selected` + `slot="selected"` + `aria-label-selected` | `v-model:checked` + `checkedIcon`; one `label` for both states (no selected label) |
-| Width variants | gb `width="narrow" | "wide"` | none: the button is always square (`width = height`, pkg:src/components/MIconButton.vue:237); comment at pkg:src/components/MIconButton.vue:99-101 notes the Compose narrow/wide options are not implemented |
+| Width variants | gb `width="narrow" | "wide"` | none: the button is always square (`width = height`, pkg:src/components/MIconButton.vue:260); comment at pkg:src/components/MIconButton.vue:104-105 notes the Compose narrow/wide options are not implemented |
 | Custom size | tokens only | `size` accepts any pixel number |
 | Links | `href`, `target`, `download` | only `to` (RouterLink) |
 | Soft-disabled | yes | no |
 | Touch target | 48px | none beyond the visual size (`sm` = 40px) (inferred from source) |
-| Forms | submitter (`type="submit"` default) | always renders `type="button"` (pkg:src/components/MIconButton.vue:232); no `type`, `name`, `value` props, so it never submits a form |
+| Forms | submitter (`type="submit"` default) | always renders `type="button"` (pkg:src/components/MIconButton.vue:255); no `type`, `name`, `value` props, so it never submits a form |
 | RTL flip | `flip-icon-in-rtl` | none |
 
 ## Practical notes

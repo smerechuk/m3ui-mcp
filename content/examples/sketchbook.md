@@ -8,12 +8,12 @@ patterns: [draw-canvas, document-as-data, svg-thumbnails, export-png-svg]
 relevance: low
 source:
   path: "src/examples/sketchbook"
-  github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/sketchbook"
+  github: "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/sketchbook"
   site: "https://m3ui.dev/examples/sketchbook"
 keywords: [sketchbook, drawing, canvas, pen, layers, notebook, whiteboard]
 sources:
-  - "docs@a6d865f:src/examples/sketchbook/README.md"
-  - "docs@a6d865f:src/examples/registry.ts:201-209"
+  - "docs@6fd42e9:src/examples/sketchbook/README.md"
+  - "docs@6fd42e9:src/examples/registry.ts:201-209"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -24,18 +24,18 @@ verified:
 
 ## Summary
 
-A sketchbook on `MDrawCanvas` with `MDrawToolbar` and `MDrawLayers`: documents are plain data, either an infinite board or a notebook of pages, with thumbnails and exports produced by the library's pure helpers. (source: docs@a6d865f:src/examples/sketchbook/README.md:17-28; docs@a6d865f:src/examples/registry.ts:201-209)
+A sketchbook on `MDrawCanvas` with `MDrawToolbar` and `MDrawLayers`: documents are plain data, either an infinite board or a notebook of pages, with thumbnails and exports produced by the library's pure helpers. (source: docs@6fd42e9:src/examples/sketchbook/README.md:17-28; docs@6fd42e9:src/examples/registry.ts:201-209)
 
 ## What it shows
 
-- A document is only data (items, layers, paper, and a `mode` of `infinite` or `pages`), every edit goes through `v-model`, so saving is watching the list with a debounce. (source: docs@a6d865f:src/examples/sketchbook/README.md:17-28)
-- Thumbnails from `toDrawSvg` as SVG data URLs, with no canvas mounted for them; export to PNG or SVG through the canvas' `exportPng()` and `exportSvg()`, either the whole board or the page in the middle of the view. (source: docs@a6d865f:src/examples/sketchbook/README.md:17-28)
-- The pen (tool, color, size) belongs to the app and is shared by every document; the toolbar's `#end` slot holds Layers, Add a page and Fit; tracing a photo puts it under a page as `backgroundImage`. (source: docs@a6d865f:src/examples/sketchbook/README.md:17-28)
+- A document is only data (items, layers, paper, and a `mode` of `infinite` or `pages`), every edit goes through `v-model`, so saving is watching the list with a debounce. (source: docs@6fd42e9:src/examples/sketchbook/README.md:17-28)
+- Thumbnails from `toDrawSvg` as SVG data URLs, with no canvas mounted for them; export to PNG or SVG through the canvas' `exportPng()` and `exportSvg()`, either the whole board or the page in the middle of the view. (source: docs@6fd42e9:src/examples/sketchbook/README.md:17-28)
+- The pen (tool, color, size) belongs to the app and is shared by every document; the toolbar's `#end` slot holds Layers, Add a page and Fit; tracing a photo puts it under a page as `backgroundImage`. (source: docs@6fd42e9:src/examples/sketchbook/README.md:17-28)
 
 ## Patterns worth reusing
 
-- Persist a canvas by watching its model, not by instrumenting each edit. (source: docs@a6d865f:src/examples/sketchbook/README.md:17-28)
-- Generate previews from data with a pure function so list screens never mount heavy components. (source: docs@a6d865f:src/examples/sketchbook/README.md:17-28)
+- Persist a canvas by watching its model, not by instrumenting each edit. (source: docs@6fd42e9:src/examples/sketchbook/README.md:17-28)
+- Generate previews from data with a pure function so list screens never mount heavy components. (source: docs@6fd42e9:src/examples/sketchbook/README.md:17-28)
 
 ## Use cases
 
@@ -43,6 +43,6 @@ Low. If a signature or a quick sketch were ever needed on a delivery, `MSignatur
 
 ## Links
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/sketchbook (docs@a6d865f, no license: read it there, do not copy it into this repository)
+- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/sketchbook (docs@a6d865f, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/sketchbook
 - Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/sketchbook/README.md

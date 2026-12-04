@@ -8,12 +8,12 @@ patterns: [navigation-drawer-states, media-controls, mini-player, page-progress,
 relevance: low
 source:
   path: "src/examples/flick"
-  github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/flick"
+  github: "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/flick"
   site: "https://m3ui.dev/examples/flick"
 keywords: [flick, video, player, shader, shorts, mini player, navigation drawer]
 sources:
-  - "docs@a6d865f:src/examples/flick/README.md"
-  - "docs@a6d865f:src/examples/registry.ts:111-119"
+  - "docs@6fd42e9:src/examples/flick/README.md"
+  - "docs@6fd42e9:src/examples/registry.ts:111-119"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -24,19 +24,19 @@ verified:
 
 ## Summary
 
-A video site whose videos play for real, each one a live fragment shader: a home grid with topics and Shorts, a player with seek previews, speed, quality, theater and full screen, comments, a mini player you swipe away, vertical Shorts, channels, search and playlists. (source: docs@a6d865f:src/examples/flick/README.md:6-29; docs@a6d865f:src/examples/flick/README.md:30-57; docs@a6d865f:src/examples/registry.ts:111-119)
+A video site whose videos play for real, each one a live fragment shader: a home grid with topics and Shorts, a player with seek previews, speed, quality, theater and full screen, comments, a mini player you swipe away, vertical Shorts, channels, search and playlists. (source: docs@6fd42e9:src/examples/flick/README.md:6-29; docs@6fd42e9:src/examples/flick/README.md:30-57; docs@6fd42e9:src/examples/registry.ts:111-119)
 
 ## What it shows
 
-- `MShader` playing a scene driven by a `uTime` uniform tied to the player's position, so pausing, seeking and speed change the picture, and quality sets its `pixelRatio`. (source: docs@a6d865f:src/examples/flick/README.md:30-57)
-- A shared off-screen WebGL context draws all thumbnails and seek previews, because a browser allows only about 16 live contexts; only the player, mini player, current Short and hovered card run live. (source: docs@a6d865f:src/examples/flick/README.md:30-57)
-- Navigation like a video site: an inline `MNavigationDrawer` full from 1200px and icon-only below, switched by a menu button, modal on a video page; `MShortNavigationBar` on phones; vertical full-screen `MCarousel` for Shorts. (source: docs@a6d865f:src/examples/flick/README.md:30-57)
-- Page loads faked with `usePageProgress()` and `MSkeleton`; a `MSwipeToDismiss` mini player; share links with the video and time in the URL. (source: docs@a6d865f:src/examples/flick/README.md:30-57)
+- `MShader` playing a scene driven by a `uTime` uniform tied to the player's position, so pausing, seeking and speed change the picture, and quality sets its `pixelRatio`. (source: docs@6fd42e9:src/examples/flick/README.md:30-57)
+- A shared off-screen WebGL context draws all thumbnails and seek previews, because a browser allows only about 16 live contexts; only the player, mini player, current Short and hovered card run live. (source: docs@6fd42e9:src/examples/flick/README.md:30-57)
+- Navigation like a video site: an inline `MNavigationDrawer` full from 1200px and icon-only below, switched by a menu button, modal on a video page; `MShortNavigationBar` on phones; vertical full-screen `MCarousel` for Shorts. (source: docs@6fd42e9:src/examples/flick/README.md:30-57)
+- Page loads faked with `usePageProgress()` and `MSkeleton`; a `MSwipeToDismiss` mini player; share links with the video and time in the URL. (source: docs@6fd42e9:src/examples/flick/README.md:30-57)
 
 ## Patterns worth reusing
 
-- Controls that hide after a moment of playing, with different gestures for mouse and touch (click, double click, tap, double tap to skip). (source: docs@a6d865f:src/examples/flick/README.md:30-57)
-- Use `usePageProgress()` with skeletons for route changes that feel instant but should show progress. (source: docs@a6d865f:src/examples/flick/README.md:30-57)
+- Controls that hide after a moment of playing, with different gestures for mouse and touch (click, double click, tap, double tap to skip). (source: docs@6fd42e9:src/examples/flick/README.md:30-57)
+- Use `usePageProgress()` with skeletons for route changes that feel instant but should show progress. (source: docs@6fd42e9:src/examples/flick/README.md:30-57)
 
 ## Use cases
 
@@ -44,6 +44,6 @@ Low. The page progress plus skeleton combination and the drawer that is inline, 
 
 ## Links
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/flick (docs@a6d865f, no license: read it there, do not copy it into this repository)
+- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/flick (docs@a6d865f, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/flick
 - Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/flick/README.md

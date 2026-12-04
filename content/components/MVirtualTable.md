@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MVirtualTable.vue"
   - "pkg:src/components/MTable.vue"
   - "pkg:src/__tests__/ssr.test.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/tables/MVirtualTable.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/tables/MVirtualTable.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

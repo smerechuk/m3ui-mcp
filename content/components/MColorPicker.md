@@ -17,16 +17,16 @@ sources:
   - "pkg:src/components/_MColorPanel.vue:16-238"
   - "pkg:src/components/_MColorPanel.vue:241-403"
   - "pkg:src/composables/_colorUtils.ts:12-109"
-  - "pkg:src/composables/useFieldBg.ts:57-96"
+  - "pkg:src/composables/useFieldBg.ts:61-100"
   - "pkg:src/composables/_fieldLayout.ts:78-80"
-  - "pkg:src/composables/useLocale.ts:716-725"
+  - "pkg:src/composables/useLocale.ts:723-732"
   - "pkg:src/__tests__/MColorPicker.test.ts:40-109"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:170"
-  - "lib@63e26b0:CHANGELOG.md:688"
-  - "lib@63e26b0:CHANGELOG.md:703-715"
-  - "docs@a6d865f:src/pages/components/inputs/MColorPicker.vue"
+  - "lib@79fce0d:CHANGELOG.md:210"
+  - "lib@79fce0d:CHANGELOG.md:728"
+  - "lib@79fce0d:CHANGELOG.md:743-755"
+  - "docs@6fd42e9:src/pages/components/inputs/MColorPicker.vue"
 verified: { by: "B1", at: "2026-11-27", method: "source-read" }
 ---
 
@@ -67,7 +67,7 @@ An outlined 56px field with a color swatch preview that opens a teleported dropd
 
 ## Styling
 
-- Uses M3 outlined field roles (`border-outline`, `border-primary`, `border-error`, `bg-surface-container`, `shadow-elevation-2`), with `useFieldBg` / `fieldBg` driving `--field-bg` for the floating label cut-out (source: pkg:src/components/MColorPicker.vue:59; pkg:src/components/MColorPicker.vue:144-186; pkg:src/composables/useFieldBg.ts:57-96).
+- Uses M3 outlined field roles (`border-outline`, `border-primary`, `border-error`, `bg-surface-container`, `shadow-elevation-2`), with `useFieldBg` / `fieldBg` driving `--field-bg` for the floating label cut-out (source: pkg:src/components/MColorPicker.vue:59; pkg:src/components/MColorPicker.vue:144-186; pkg:src/composables/useFieldBg.ts:61-100).
 - Swatch hairlines, morph radius transitions, slider bar handles, and channel fields are scoped CSS inside the component and panel (source: pkg:src/components/MColorPicker.vue:207-222; pkg:src/components/_MColorPanel.vue:405-479).
 - Attributes and `class` fall through to the outer wrapper `<div>` (inferred from source: pkg:src/components/MColorPicker.vue:136).
 - Layout contract: root `div.flex.flex-col.gap-1` (gets `class`/`style`, fills a block parent), trigger `h-14 w-full` with a 24px swatch (checkerboard behind translucent colors), `truncate`d monospace value; panel `fixed z-500 w-[312px] max-w-[calc(100vw-16px)]`, positioned by measuring its real size after the first frame (it is placed twice: before and after `nextTick`) and clamped to 8px viewport margins (source: pkg:src/components/MColorPicker.vue:103-114; pkg:src/components/MColorPicker.vue:145-152; pkg:src/components/MColorPicker.vue:179-231).

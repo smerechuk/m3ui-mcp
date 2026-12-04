@@ -13,9 +13,9 @@ sources:
   - "pkg:src/__tests__/usePdf.test.ts"
   - "pkg:src/pdf.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/composables/usePdf.vue"
-  - "docs@a6d865f:src/examples/files/components/Thumb.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/composables/usePdf.vue"
+  - "docs@6fd42e9:src/examples/files/components/Thumb.vue"
   - "https://m3ui.dev/composables/usepdf.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -50,7 +50,7 @@ Loads a PDF with pdf.js (from a URL, bytes or a `File` / `Blob`) and exposes loa
 - It watches `src` immediately; a new source cancels the old load (a generation counter), destroys the old loading task, revokes thumbnail URLs and clears pages, outline and metadata; `null` clears everything (source: pkg:src/composables/usePdf.ts:171-189; pkg:src/composables/usePdf.ts:425; pkg:src/__tests__/usePdf.test.ts:78-93).
 - Cleanup via `onScopeDispose` when there is a current effect scope (component setup or `effectScope`): it bumps the generation and resets (source: pkg:src/composables/usePdf.ts:427-432).
 - Hydration: the `src` watcher is immediate, so on the client `load()` already sets `loading = true` during `setup` (before the first `await`), while on the server it stays `false` and `doc` is `null`. A template that renders a spinner or skeleton from `loading` therefore differs between the server HTML and the first client render: show it only after mount (a `mounted` flag) or inside `<ClientOnly>` (source: pkg:src/composables/usePdf.ts:187-196; pkg:src/composables/usePdf.ts:425).
-- Nuxt: auto-imported as `useM3Pdf`, only when `pdfjs-dist` can be resolved (source: nuxt:dist/module.mjs:7-18; nuxt:dist/module.mjs:64-69).
+- Nuxt: auto-imported as `useM3Pdf`, only when `pdfjs-dist` can be resolved (source: nuxt:dist/module.mjs:7-18; nuxt:dist/module.mjs:66-71).
 
 ## Behavior
 

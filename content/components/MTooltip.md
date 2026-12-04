@@ -17,8 +17,8 @@ sources:
   - "pkg:src/composables/_tooltipTrigger.ts"
   - "pkg:src/__tests__/MTooltip.test.ts"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/feedback/MTooltip.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/feedback/MTooltip.vue"
   - "https://m3.material.io/components/tooltips/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -51,23 +51,23 @@ Wraps one trigger element and shows a floating label on mouse hover, keyboard fo
 ## Behavior
 
 - Mouse: shows after `delay` ms (default 600) on `pointerenter`, hides on `pointerleave` (source: pkg:src/composables/_tooltipTrigger.ts:57-76; pkg:src/__tests__/MTooltip.test.ts:27-36).
-- Touch and pen: a plain tap shows nothing and the click goes through; a press held 500 ms shows it, swallows the click it would end in, and hides it 1.5 s after the finger lifts. Moving more than 10 px cancels it as a scroll (source: pkg:src/composables/_tooltipTrigger.ts:13-14; pkg:src/composables/_tooltipTrigger.ts:85-136; pkg:src/__tests__/MTooltip.test.ts:38-83; lib@63e26b0:CHANGELOG.md:587).
+- Touch and pen: a plain tap shows nothing and the click goes through; a press held 500 ms shows it, swallows the click it would end in, and hides it 1.5 s after the finger lifts. Moving more than 10 px cancels it as a scroll (source: pkg:src/composables/_tooltipTrigger.ts:13-14; pkg:src/composables/_tooltipTrigger.ts:85-136; pkg:src/__tests__/MTooltip.test.ts:38-83; lib@79fce0d:CHANGELOG.md:627).
 - Keyboard: shows on `focusin` only when the target matches the CSS focus-visible state (mouse clicks do not trigger it), hides on `focusout` (source: pkg:src/composables/_tooltipTrigger.ts:138-142).
-- Escape hides a visible tooltip and stops the event, so a dialog around it stays open; the `keydown` listener sits on the trigger span, so this works only while the key press starts inside the trigger (focus on or in it), not when the tooltip was opened by hover and focus is elsewhere. Any scroll (capture, any element) hides it (source: pkg:src/composables/_tooltipTrigger.ts:143-152; pkg:src/composables/_tooltipTrigger.ts:154-162; pkg:src/__tests__/MTooltip.test.ts:101-109; lib@63e26b0:CHANGELOG.md:495).
+- Escape hides a visible tooltip and stops the event, so a dialog around it stays open; the `keydown` listener sits on the trigger span, so this works only while the key press starts inside the trigger (focus on or in it), not when the tooltip was opened by hover and focus is elsewhere. Any scroll (capture, any element) hides it (source: pkg:src/composables/_tooltipTrigger.ts:143-152; pkg:src/composables/_tooltipTrigger.ts:154-162; pkg:src/__tests__/MTooltip.test.ts:101-109; lib@79fce0d:CHANGELOG.md:535).
 - Rich: hiding is delayed 120 ms so the pointer can move onto the tooltip; entering it cancels the hide, leaving it closes at once. After a touch long press a rich tooltip stays until a touch outside it (source: pkg:src/composables/_tooltipTrigger.ts:15; pkg:src/composables/_tooltipTrigger.ts:61-65; pkg:src/components/MTooltip.vue:43-49; pkg:src/__tests__/MTooltip.test.ts:85-99).
 - The trigger wrapper is `<span class="inline-flex">`; listeners attach to it on mount, so it works with any child, and events from nested focusable elements bubble through `focusin`/`keydown` (source: pkg:src/components/MTooltip.vue:57-66; pkg:src/components/MTooltip.vue:71-77).
 - The listeners are attached once, to the wrapper `<span>`, so swapping or re-rendering the child in the default slot is fine; `delay` and `rich` are read when needed and `placement` when the tooltip opens, so changes to them apply without re-mounting (inferred from source: pkg:src/components/MTooltip.vue:37-66).
 
 ## Styling
 
-- Plain tooltip colours are `bg-inverse-surface` and `text-inverse-on-surface`, rich uses `bg-surface-container` and `text-on-surface-variant`; elevation on plain is 0 as in the spec (source: pkg:src/components/MTooltip.vue:92; pkg:src/components/MTooltip.vue:103; lib@63e26b0:CHANGELOG.md:945-946).
+- Plain tooltip colours are `bg-inverse-surface` and `text-inverse-on-surface`, rich uses `bg-surface-container` and `text-on-surface-variant`; elevation on plain is 0 as in the spec (source: pkg:src/components/MTooltip.vue:92; pkg:src/components/MTooltip.vue:103; lib@79fce0d:CHANGELOG.md:985-986).
 - `class`, `style`, `id` and `data-*` given to `MTooltip` go to the trigger `<span>`, not the tooltip (attribute inheritance is off and the span receives them explicitly) (source: pkg:src/components/MTooltip.vue:13; pkg:src/components/MTooltip.vue:71-75).
 - Do not style through global overrides of `[role="tooltip"]`; the tooltips carry their own utility classes (inferred from source: pkg:src/components/MTooltip.vue:89-105).
 
 ## Accessibility
 
 - Both variants have `role="tooltip"`. The trigger gets no `aria-describedby` and the tooltip has no `id`, so the link is not exposed programmatically (searched both files; none) (inferred from source: pkg:src/components/MTooltip.vue:71-105).
-- Icon-only controls still need their own accessible name: `MIconButton` takes `label` for `aria-label`; the tooltip is only the visible echo (source: lib@63e26b0:CHANGELOG.md:607).
+- Icon-only controls still need their own accessible name: `MIconButton` takes `label` for `aria-label`; the tooltip is only the visible echo (source: lib@79fce0d:CHANGELOG.md:647).
 - Keyboard users see it on Tab focus, with the same delay; Escape dismisses it (source: pkg:src/composables/_tooltipTrigger.ts:138-149).
 - Touch users must long-press; on a scanner screen with gloves this is unreliable, so never hide essential instructions in a tooltip (inferred from source: pkg:src/composables/_tooltipTrigger.ts:85-102).
 - A rich tooltip's actions are reachable with a pointer only; they are not in the tab order while the tooltip is not rendered, and focus does not move into it (inferred from source: pkg:src/components/MTooltip.vue:99-118).
@@ -166,7 +166,7 @@ import { vTooltip, MIconButton } from '@m3ui-vue/m3ui-vue'
 - A long press on a wrapped button suppresses its click; do not rely on tooltips for buttons that users hold (source: pkg:src/composables/_tooltipTrigger.ts:127-133; pkg:src/__tests__/MTooltip.test.ts:54-74).
 - Scrolling anything on the page hides an open tooltip, including a scroll in an unrelated list (source: pkg:src/composables/_tooltipTrigger.ts:150-162).
 - Position is computed once when it opens (after the next render), not on resize, so a tooltip over a moving element can drift (inferred from source: pkg:src/components/MTooltip.vue:37-55).
-- `MIconButton` `label` sets only `aria-label`, not a `title`, so there is no native fallback tooltip; wrap it for a visible one (source: lib@63e26b0:CHANGELOG.md:607).
+- `MIconButton` `label` sets only `aria-label`, not a `title`, so there is no native fallback tooltip; wrap it for a visible one (source: lib@79fce0d:CHANGELOG.md:647).
 
 ## Demo
 

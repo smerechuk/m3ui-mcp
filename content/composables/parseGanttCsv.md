@@ -13,9 +13,9 @@ sources:
   - "pkg:src/composables/ganttSchedule.ts"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:412"
-  - "docs@a6d865f:src/pages/components/gantt/MGantt.vue"
-  - "docs@a6d865f:src/examples/roadmap/RoadmapExample.vue"
+  - "lib@79fce0d:CHANGELOG.md:452"
+  - "docs@6fd42e9:src/pages/components/gantt/MGantt.vue"
+  - "docs@6fd42e9:src/examples/roadmap/RoadmapExample.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---
@@ -35,7 +35,7 @@ Reads tasks from CSV text that has a header row: the columns `toGanttCsv` writes
 ## Lifecycle and SSR
 
 - Pure and synchronous; safe on the server (source: pkg:src/composables/ganttFormats.ts:1-4).
-- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:66-69).
+- Not auto-imported in Nuxt; import from `@m3ui-vue/m3ui-vue/gantt` (source: nuxt:dist/module.mjs:68-71).
 
 ## Behavior
 

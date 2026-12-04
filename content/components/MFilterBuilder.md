@@ -14,7 +14,7 @@ sources:
   - "pkg:src/components/MFilterBuilder.vue:1-47"
   - "pkg:src/components/_MFilterGroup.vue:1-210"
   - "pkg:src/composables/filterBuilder.ts:1-195"
-  - "pkg:src/index.ts:352-354"
+  - "pkg:src/index.ts:355-357"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -23,7 +23,7 @@ verified:
 
 ## Summary
 
-`MFilterBuilder` is a visual filter editor: rows of field · operator · value conditions, combined with AND/OR, with optional nested groups (up to `maxDepth` levels). Each field's `type` (`text`, `number`, `date`, `select`, `boolean`) determines its operators and its value input. The filter is a plain JSON tree (`FilterGroup`) that is the `v-model`; `filterRows(rows, filter, fields)` applies it to any array of objects, or forward it to a server. Rules still being filled in match everything. The layout responds to the grid's own width (rows wrap when narrow). Exported helpers: `createFilter`, `createRule`, `createGroup`, `operatorsFor`, `countRules`, `isComplete`, `matchesFilter`, `filterRows` and the `FILTER_OPERATORS` table (source: pkg:src/index.ts:353-354). `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` are `MFormRenderer` helpers for form schemas, not filter helpers (source: pkg:src/index.ts:144).
+`MFilterBuilder` is a visual filter editor: rows of field · operator · value conditions, combined with AND/OR, with optional nested groups (up to `maxDepth` levels). Each field's `type` (`text`, `number`, `date`, `select`, `boolean`) determines its operators and its value input. The filter is a plain JSON tree (`FilterGroup`) that is the `v-model`; `filterRows(rows, filter, fields)` applies it to any array of objects, or forward it to a server. Rules still being filled in match everything. The layout responds to the grid's own width (rows wrap when narrow). Exported helpers: `createFilter`, `createRule`, `createGroup`, `operatorsFor`, `countRules`, `isComplete`, `matchesFilter`, `filterRows` and the `FILTER_OPERATORS` table (source: pkg:src/index.ts:356-357). `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` are `MFormRenderer` helpers for form schemas, not filter helpers (source: pkg:src/index.ts:146).
 
 ## Usage
 

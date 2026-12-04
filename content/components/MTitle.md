@@ -11,24 +11,24 @@ related: [MText, MSubtitle, MSection]
 keywords: [title, heading, headline, h1, h2, h3, typography]
 sources:
   - "pkg:src/components/MTitle.vue:1-38"
-  - "pkg:src/components/MText.vue:39-45"
-  - "pkg:src/styles/theme.css:166-185"
+  - "pkg:src/components/MText.vue:42-48"
+  - "pkg:src/styles/theme.css:176-195"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:1436"
-  - "docs@a6d865f:src/pages/components/layout/MTitle.vue"
+  - "lib@79fce0d:CHANGELOG.md:1476"
+  - "docs@6fd42e9:src/pages/components/layout/MTitle.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MTitle` is a thin wrapper around `MText` that renders medium-weight Material 3 `headline-*` headings in three sizes: `large` (`headline-large`, `<h1>`), `medium` (`headline-medium`, `<h2>`) and `small` (`headline-small`, `<h3>`) (source: pkg:src/components/MTitle.vue:1-38; pkg:src/components/MText.vue:43-45).
+`MTitle` is a thin wrapper around `MText` that renders medium-weight Material 3 `headline-*` headings in three sizes: `large` (`headline-large`, `<h1>`), `medium` (`headline-medium`, `<h2>`) and `small` (`headline-small`, `<h3>`) (source: pkg:src/components/MTitle.vue:1-38; pkg:src/components/MText.vue:46-48).
 
 ## Usage
 
 ### When to use
 
-- Screen, page or major section headings where `headline-large` (32px), `headline-medium` (28px) or `headline-small` (24px) at `font-medium` matches the hierarchy (source: pkg:src/components/MTitle.vue:25-36; pkg:src/styles/theme.css:166-173).
+- Screen, page or major section headings where `headline-large` (32px), `headline-medium` (28px) or `headline-small` (24px) at `font-medium` matches the hierarchy (source: pkg:src/components/MTitle.vue:25-36; pkg:src/styles/theme.css:176-183).
 
 ### When not to use
 
@@ -40,9 +40,9 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - Renders `MText` with `MText.weight="medium"`, forwarding `variant`, `color`, `align` and `truncate` and the `default` slot (source: pkg:src/components/MTitle.vue:34-37).
 - `size`:
-  - `large` (default) → `MText.variant="headline-large"` (renders `<h1>`, 32px) (source: pkg:src/components/MTitle.vue:22-29; pkg:src/components/MText.vue:43).
-  - `medium` → `MText.variant="headline-medium"` (renders `<h2>`, 28px) (source: pkg:src/components/MTitle.vue:27; pkg:src/components/MText.vue:44).
-  - `small` → `MText.variant="headline-small"` (renders `<h3>`, 24px) (source: pkg:src/components/MTitle.vue:28; pkg:src/components/MText.vue:45).
+  - `large` (default) → `MText.variant="headline-large"` (renders `<h1>`, 32px) (source: pkg:src/components/MTitle.vue:22-29; pkg:src/components/MText.vue:46).
+  - `medium` → `MText.variant="headline-medium"` (renders `<h2>`, 28px) (source: pkg:src/components/MTitle.vue:27; pkg:src/components/MText.vue:47).
+  - `small` → `MText.variant="headline-small"` (renders `<h3>`, 24px) (source: pkg:src/components/MTitle.vue:28; pkg:src/components/MText.vue:48).
 - `color`: `'inherit'` (default), `'on-surface'`, `'on-surface-variant'`, `'primary'`, `'secondary'`, `'tertiary'`, `'error'` (source: pkg:src/components/MTitle.vue:16; pkg:src/components/MTitle.vue:22).
 - `align`: `'left'`, `'center'`, `'right'`; `truncate`: `boolean` (source: pkg:src/components/MTitle.vue:18-20).
 
@@ -53,12 +53,12 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Styling
 
 - Always applies `font-medium` via `MText.weight="medium"` and defaults `color` to `'inherit'` (source: pkg:src/components/MTitle.vue:22; pkg:src/components/MTitle.vue:35).
-- Attributes such as `class` and `id` fall through via `MText` to the underlying heading element (inferred from source: pkg:src/components/MTitle.vue:35; pkg:src/components/MText.vue:119).
+- Attributes such as `class` and `id` fall through via `MText` to the underlying heading element (inferred from source: pkg:src/components/MTitle.vue:35; pkg:src/components/MText.vue:138).
 
 ## Accessibility
 
-- `size="large"` renders `<h1>`, `size="medium"` renders `<h2>` and `size="small"` renders `<h3>` (source: pkg:src/components/MTitle.vue:25-35; pkg:src/components/MText.vue:43-45).
-- Keep one `size="large"` (`<h1>`) per view and avoid skipping from `<h1>` (`large`) straight to `<h3>` (`small`) without an intervening `<h2>` (inferred from source: pkg:src/components/MTitle.vue:25-29; pkg:src/components/MText.vue:43-45).
+- `size="large"` renders `<h1>`, `size="medium"` renders `<h2>` and `size="small"` renders `<h3>` (source: pkg:src/components/MTitle.vue:25-35; pkg:src/components/MText.vue:46-48).
+- Keep one `size="large"` (`<h1>`) per view and avoid skipping from `<h1>` (`large`) straight to `<h3>` (`small`) without an intervening `<h2>` (inferred from source: pkg:src/components/MTitle.vue:25-29; pkg:src/components/MText.vue:46-48).
 
 ## SSR / Nuxt
 
@@ -128,11 +128,11 @@ import { MTitle, MSubtitle, MCard } from '@m3ui-vue/m3ui-vue'
 
 ## Pitfalls
 
-- Despite the name `MTitle`, `size` maps to M3's `headline-*` tokens (24–32px) rather than `title-*` (14–22px); for `title-large`/`title-medium`/`title-small` use `MText` (source: pkg:src/components/MTitle.vue:25-29; pkg:src/styles/theme.css:166-185).
-- Because `MTitle` couples `size` to `<h1>`/`<h2>`/`<h3>` and does not declare a `tag` prop in its API, using two `<MTitle size="large">` headings on the same page produces two `<h1>` elements (source: pkg:src/components/MTitle.vue:12-21; pkg:src/components/MText.vue:43-45; pkg:dist/api.json).
-- `align="right"` produces `text-end` (logical), not `text-right`: in a right-to-left page it aligns left (source: pkg:src/components/MText.vue:91-95).
-- `MTitle` declares no `tag`, `lines` or `weight` props, but its only root is `MText`, so undeclared attributes fall through to `MText` and reach its props at runtime (a `tag`, `lines` or `weight` attribute written on the title); a fallthrough `weight` replaces the fixed `medium`. They are not in `api.json`, so with `strictTemplates` the type checker may reject them; if so, use `MText` directly (inferred from source: pkg:src/components/MTitle.vue:34-37; pkg:src/components/MText.vue:16-37).
-- `align` has no default in `MTitle`, so `MText`'s default `align="left"` applies (which emits no CSS class and will not override an inherited `text-center`) (source: pkg:src/components/MTitle.vue:22; pkg:src/components/MText.vue:91-95).
+- Despite the name `MTitle`, `size` maps to M3's `headline-*` tokens (24–32px) rather than `title-*` (14–22px); for `title-large`/`title-medium`/`title-small` use `MText` (source: pkg:src/components/MTitle.vue:25-29; pkg:src/styles/theme.css:176-195).
+- Because `MTitle` couples `size` to `<h1>`/`<h2>`/`<h3>` and does not declare a `tag` prop in its API, using two `<MTitle size="large">` headings on the same page produces two `<h1>` elements (source: pkg:src/components/MTitle.vue:12-21; pkg:src/components/MText.vue:46-48; pkg:dist/api.json).
+- `align="right"` produces `text-end` (logical), not `text-right`: in a right-to-left page it aligns left (source: pkg:src/components/MText.vue:110-114).
+- `MTitle` declares no `tag`, `lines` or `weight` props, but its only root is `MText`, so undeclared attributes fall through to `MText` and reach its props at runtime (a `tag`, `lines` or `weight` attribute written on the title); a fallthrough `weight` replaces the fixed `medium`. They are not in `api.json`, so with `strictTemplates` the type checker may reject them; if so, use `MText` directly (inferred from source: pkg:src/components/MTitle.vue:34-37; pkg:src/components/MText.vue:19-40).
+- `align` has no default in `MTitle`, so `MText`'s default `align="left"` applies (which emits no CSS class and will not override an inherited `text-center`) (source: pkg:src/components/MTitle.vue:22; pkg:src/components/MText.vue:110-114).
 
 ## Demo
 

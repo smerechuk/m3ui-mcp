@@ -17,15 +17,15 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:454"
-  - "lib@63e26b0:CHANGELOG.md:499"
-  - "docs@a6d865f:src/pages/components/data-display/MSkeleton.vue"
+  - "lib@79fce0d:CHANGELOG.md:494"
+  - "lib@79fce0d:CHANGELOG.md:539"
+  - "docs@6fd42e9:src/pages/components/data-display/MSkeleton.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MSkeleton` renders loading placeholder shapes (`text`, `circular`, `rectangular`, `rounded`) with `pulse`, `wave`, or `none` animation, configurable `lines` for text blocks, and an M3 shape `radius` step (`none`, `xs`–`xl`, `full`, or any CSS length) (source: pkg:src/components/MSkeleton.vue:2-35; lib@63e26b0:CHANGELOG.md:454).
+`MSkeleton` renders loading placeholder shapes (`text`, `circular`, `rectangular`, `rounded`) with `pulse`, `wave`, or `none` animation, configurable `lines` for text blocks, and an M3 shape `radius` step (`none`, `xs`–`xl`, `full`, or any CSS length) (source: pkg:src/components/MSkeleton.vue:2-35; lib@79fce0d:CHANGELOG.md:494).
 
 ## Usage
 
@@ -52,7 +52,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Behavior
 
 - **Pure CSS / template component**: declares no events, slots, or exposed methods (source: pkg:src/components/MSkeleton.vue:7-60; pkg:dist/api.json).
-- **Base-layer defaults**: default `width`, `height`, and `border-radius` live in `@layer base` (`.m3-skeleton*`), so Tailwind utilities like `w-40`, `aspect-video`, or `rounded-xl` override them without `!` (source: pkg:src/components/MSkeleton.vue:62-70; pkg:src/__tests__/MSkeleton.test.ts:9-17; lib@63e26b0:CHANGELOG.md:499).
+- **Base-layer defaults**: default `width`, `height`, and `border-radius` live in `@layer base` (`.m3-skeleton*`), so Tailwind utilities like `w-40`, `aspect-video`, or `rounded-xl` override them without `!` (source: pkg:src/components/MSkeleton.vue:62-70; pkg:src/__tests__/MSkeleton.test.ts:9-17; lib@79fce0d:CHANGELOG.md:539).
 
 ## Styling
 
@@ -62,7 +62,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Accessibility
 
 - **No built-in `aria-busy` or `role="status"`**: `MSkeleton` renders plain `<div>` elements with no ARIA attributes of its own; add `aria-busy="true"` on the loading container or `aria-hidden="true"` on decorative skeletons, and pair with an accessible loading announcement when appropriate (inferred from source: pkg:src/components/MSkeleton.vue:38-60). Compare with the `v-skeleton` directive, which sets `aria-busy="true"` automatically (source: pkg:src/directives/vSkeleton.ts:32).
-- **Reduced motion**: neither animation of the component stops under `prefers-reduced-motion`. The pulse is the plain Tailwind `animate-pulse` class (no `motion-safe:` / `motion-reduce:` variant on it), and the scoped `.skeleton-wave::after` rule has no `@media (prefers-reduced-motion: reduce)` block. Only the `v-skeleton` directive has that rule in `theme.css`. Pass `animation="none"` when the user prefers reduced motion (`matchMedia('(prefers-reduced-motion: reduce)')` read on the client) or add `class="motion-reduce:animate-none"` for pulse (inferred from source: pkg:src/components/MSkeleton.vue:45; pkg:src/components/MSkeleton.vue:56; pkg:src/components/MSkeleton.vue:78-89; pkg:src/styles/theme.css:485-487).
+- **Reduced motion**: neither animation of the component stops under `prefers-reduced-motion`. The pulse is the plain Tailwind `animate-pulse` class (no `motion-safe:` / `motion-reduce:` variant on it), and the scoped `.skeleton-wave::after` rule has no `@media (prefers-reduced-motion: reduce)` block. Only the `v-skeleton` directive has that rule in `theme.css`. Pass `animation="none"` when the user prefers reduced motion (`matchMedia('(prefers-reduced-motion: reduce)')` read on the client) or add `class="motion-reduce:animate-none"` for pulse (inferred from source: pkg:src/components/MSkeleton.vue:45; pkg:src/components/MSkeleton.vue:56; pkg:src/components/MSkeleton.vue:78-89; pkg:src/styles/theme.css:519-521).
 
 ## SSR / Nuxt
 

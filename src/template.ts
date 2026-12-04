@@ -177,6 +177,16 @@ export function aliasUnion(type: string, lookup: (name: string) => string | unde
     if (!part || part === 'undefined' || part === 'null') continue
     const literal = /^(["'])(.*)\1$/.exec(part)
     if (literal) { values.push(literal[2]!); continue }
+    // A template literal over one alias (`${BaseTextVariant}-emphasized`): every value with the prefix and suffix
+    const tpl = /^`([^`$]*)\$\{([A-Z][\w$]*)\}([^`$]*)`$/.exec(part)
+    if (tpl) {
+      const body = aliasBody(tpl[2]!, lookup(tpl[2]!))
+      const inner = body ? aliasUnion(body, lookup, depth + 1) : null
+      if (!inner) return null
+      sawAlias = true
+      values.push(...inner.map(v => `${tpl[1]}${v}${tpl[3]}`))
+      continue
+    }
     if (!/^[A-Z][\w$]*$/.test(part)) return null
     const rhs = aliasBody(part, lookup(part))
     const inner = rhs ? aliasUnion(rhs, lookup, depth + 1) : null

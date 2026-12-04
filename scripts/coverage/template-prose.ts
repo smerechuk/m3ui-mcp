@@ -1,6 +1,7 @@
 // Validation of Vue templates, code blocks, and API mentions in prose.
 import { parse as parseSfc } from '@vue/compiler-sfc'
 import { LIB, camelize, nuxtValueName, pascalize } from '../build-index.ts'
+import { INPUT_ATTRS, INPUT_FIELDS } from '../../src/input-attrs.ts'
 import {
   DOM_EVENTS,
   GLOBAL_ATTRS,
@@ -97,6 +98,7 @@ function checkComponentAttrs(ctx: CoverageContext, report: Report, comp: ApiComp
         continue
       }
       if (GLOBAL_ATTRS.has(p.name) || /^(aria|data)-/.test(p.name)) continue
+      if (INPUT_FIELDS.has(comp.name) && INPUT_ATTRS.has(p.name.toLowerCase())) continue
       report.error('unknown-prop', file, line, `${comp.name} has no prop "${p.name}"${suggest(name, props.keys())}`)
       continue
     }
@@ -109,6 +111,7 @@ function checkComponentAttrs(ctx: CoverageContext, report: Report, comp: ApiComp
         continue
       }
       if (GLOBAL_ATTRS.has(raw) || /^(aria|data)-/.test(raw)) continue
+      if (INPUT_FIELDS.has(comp.name) && INPUT_ATTRS.has(raw.toLowerCase())) continue
       report.error('unknown-prop', file, line, `${comp.name} has no prop "${raw}"${suggest(name, props.keys())}`)
     } else if (p.name === 'on' && p.arg?.type === 4 && p.arg.isStatic) {
       const name = normEvent(p.arg.content)

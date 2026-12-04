@@ -16,8 +16,8 @@ sources:
   - "nuxt:dist/module.mjs"
   - "nuxt:dist/module.d.mts"
   - "nuxt:README.md"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/main.ts"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/main.ts"
   - "https://m3ui.dev/composables/usemap.md"
 verified: { by: "v04-map-media-pdf", at: "2026-11-28", method: "test-read" }
 ---
@@ -30,7 +30,7 @@ Stores one default URL of MapLibre's worker for every `MMap`; `MMap` passes it t
 
 - Call it once at app startup (client side), before any `MMap` mounts. With Vite: `import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'` then `setMapWorker(workerUrl)` (source: pkg:src/composables/useMap.ts:11-16).
 - A single map can override it with the `workerUrl` prop of `MMap`; the prop wins over the global value (source: pkg:src/components/MMap.vue:66-69; pkg:src/components/MMap.vue:287; pkg:src/__tests__/MMap.test.ts:47-60).
-- maplibre-gl 5 does not need it; maplibre-gl 6 runs its worker from a separate file that the bundler has to emit (source: lib@63e26b0:CHANGELOG.md:155).
+- maplibre-gl 5 does not need it; maplibre-gl 6 runs its worker from a separate file that the bundler has to emit (source: lib@79fce0d:CHANGELOG.md:195).
 - Pass `undefined` to clear the default (source: pkg:src/composables/useMap.ts:17-19; pkg:src/__tests__/MMap.test.ts:59).
 - Why not call maplibre's own `setWorkerUrl()`: that would load `maplibre-gl` at startup, while `setMapWorker` only stores a string and `MMap` applies it after it loads maplibre for the first map (source: pkg:src/composables/useMap.ts:14-15).
 
@@ -38,8 +38,8 @@ Stores one default URL of MapLibre's worker for every `MMap`; `MMap` passes it t
 
 - It only assigns a module-level variable, so it is safe on the server; the URL is read in `MMap`'s `onMounted` (client only) (source: pkg:src/composables/useMap.ts:9-24; pkg:src/components/MMap.vue:282-288).
 - The value is read on each `MMap` mount, so a later call affects maps mounted afterwards, not a map already created (inferred from source: pkg:src/components/MMap.vue:287-288).
-- Nuxt: `@m3ui-vue/nuxt` does it for you by default. When `mapWorker` is true (default), `maplibre-gl` is installed and its major version is 6 or higher, the module adds a client plugin that imports the worker as `?worker&url` and calls `setMapWorker`. Set `mapWorker: false` to do it yourself (source: nuxt:dist/module.mjs:72-87; nuxt:dist/module.d.mts:62-66; nuxt:README.md:111).
-- `setMapWorker` is a function, not a `use*` composable, so the module does not auto-import it: import it from `@m3ui-vue/m3ui-vue/map` (source: nuxt:dist/module.mjs:66-69).
+- Nuxt: `@m3ui-vue/nuxt` does it for you by default. When `mapWorker` is true (default), `maplibre-gl` is installed and its major version is 6 or higher, the module adds a client plugin that imports the worker as `?worker&url` and calls `setMapWorker`. Set `mapWorker: false` to do it yourself (source: nuxt:dist/module.mjs:74-89; nuxt:dist/module.d.mts:63-67; nuxt:README.md:112).
+- `setMapWorker` is a function, not a `use*` composable, so the module does not auto-import it: import it from `@m3ui-vue/m3ui-vue/map` (source: nuxt:dist/module.mjs:68-71).
 
 ## Behavior
 
@@ -123,10 +123,10 @@ export default defineNuxtPlugin(() => {
 - Forgetting it with maplibre-gl 6 gives a blank map and no obvious error. It is the first thing to check (source: pkg:src/composables/useMap.ts:11-13).
 - Do not call `maplibre-gl`'s `setWorkerUrl()` at startup instead; that pulls the whole library into the initial bundle (source: pkg:src/composables/useMap.ts:14-15).
 - Setting it after the first `MMap` has mounted does not fix that map (inferred from source: pkg:src/components/MMap.vue:287-288).
-- The Nuxt module only registers its plugin when `maplibre-gl` is resolvable and its version is at least 6; with a wrong or missing peer nothing is added (source: nuxt:dist/module.mjs:72-87).
+- The Nuxt module only registers its plugin when `maplibre-gl` is resolvable and its version is at least 6; with a wrong or missing peer nothing is added (source: nuxt:dist/module.mjs:74-89).
 - Not to be confused with `setPdfWorker`, which configures pdf.js (source: pkg:src/composables/usePdf.ts:104-109).
 
 ## Demo
 
-- The docs app calls it in its `main.ts` next to `setPdfWorker` (source: docs@a6d865f:src/main.ts:17-19).
+- The docs app calls it in its `main.ts` next to `setPdfWorker` (source: docs@6fd42e9:src/main.ts:17-19).
 - Site: https://m3ui.dev/composables/usemap (the worker is described with `useMap`).

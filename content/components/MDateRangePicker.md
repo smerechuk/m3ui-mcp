@@ -21,19 +21,19 @@ sources:
   - "pkg:src/components/_MYearGrid.vue:44-65"
   - "pkg:src/composables/_useCalendarMonth.ts:24-103"
   - "pkg:src/composables/_popupPosition.ts:15-41"
-  - "pkg:src/composables/useFieldBg.ts:57-96"
+  - "pkg:src/composables/useFieldBg.ts:61-100"
   - "pkg:src/composables/_fieldLayout.ts:78-80"
-  - "pkg:src/composables/useLocale.ts:687-688"
-  - "pkg:src/composables/useLocale.ts:711-715"
+  - "pkg:src/composables/useLocale.ts:694-695"
+  - "pkg:src/composables/useLocale.ts:718-722"
   - "pkg:src/__tests__/calendarMonth.test.ts:135-146"
   - "pkg:src/__tests__/popupPosition.test.ts:151-187"
   - "pkg:src/__tests__/fieldOverflow.test.ts:95-103"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:170"
-  - "lib@63e26b0:CHANGELOG.md:207"
-  - "lib@63e26b0:CHANGELOG.md:582-586"
-  - "docs@a6d865f:src/pages/components/inputs/MDateRangePicker.vue"
+  - "lib@79fce0d:CHANGELOG.md:210"
+  - "lib@79fce0d:CHANGELOG.md:247"
+  - "lib@79fce0d:CHANGELOG.md:622-626"
+  - "docs@6fd42e9:src/pages/components/inputs/MDateRangePicker.vue"
   - "https://m3.material.io/components/date-pickers/overview"
 verified: { by: "B1", at: "2026-11-27", method: "source-read" }
 ---
@@ -82,7 +82,7 @@ An outlined 56px field that opens a teleported dropdown calendar for picking a `
 
 - Truncates long labels and formatted range strings while exposing the full text on hover via `v-overflow-title` (source: pkg:src/components/MDateRangePicker.vue:219-220; pkg:src/composables/_fieldLayout.ts:78-117; pkg:src/__tests__/fieldOverflow.test.ts:95-103).
 - Month/year toggle uses `aria-expanded` and `aria-live="polite"`, and the year grid uses `role="radiogroup"` with arrow-key navigation (source: pkg:src/components/_MMonthYearButton.vue:28-30; pkg:src/components/_MYearGrid.vue:44-65).
-- `prevMonthLabel` and `nextMonthLabel` override the locale's arrow labels (`previousMonth` / `nextMonth`) (source: pkg:src/components/MDateRangePicker.vue:267-268; pkg:src/composables/useLocale.ts:714-715).
+- `prevMonthLabel` and `nextMonthLabel` override the locale's arrow labels (`previousMonth` / `nextMonth`) (source: pkg:src/components/MDateRangePicker.vue:267-268; pkg:src/composables/useLocale.ts:721-722).
 - Gaps: `disabled` does not set a native `disabled` attribute on the trigger `<button>`, the inline `close` icon is not a `<button>`, and the dropdown has no `Escape` key handler (inferred from source: pkg:src/components/MDateRangePicker.vue:174-228).
 
 ## SSR / Nuxt

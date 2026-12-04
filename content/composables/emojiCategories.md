@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MEmojiSelector.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -27,7 +27,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 - Read it to build a custom picker, a reaction bar from one category, or to look up which category an emoji belongs to.
 - Category ids, in order: `smileys`, `gestures`, `people`, `animals`, `nature`, `food`, `activities`, `travel`, `objects`, `symbols`, `flags`. `MEmojiSelector`'s `categories` prop and `MEmojiButton`'s `category` prop take these ids (source: pkg:src/data/emojis.ts:12-24; pkg:src/components/MEmojiSelector.vue:28-29; pkg:src/components/MEmojiButton.vue:23-37).
-- `label` is English only; `MEmojiSelector` shows the locale's translated headings (`emojiCategory*` keys), so use `useLocale()` for names in your own UI (source: pkg:src/data/emojis.ts:4-10; lib@63e26b0:CHANGELOG.md:731).
+- `label` is English only; `MEmojiSelector` shows the locale's translated headings (`emojiCategory*` keys), so use `useLocale()` for names in your own UI (source: pkg:src/data/emojis.ts:4-10; lib@79fce0d:CHANGELOG.md:771).
 - Treat it as read-only data: do not push into the arrays.
 
 ## Returns
@@ -38,7 +38,7 @@ At 1.6.0 (counted by running the data): smileys 166, gestures 61, people 302, an
 
 ## Lifecycle and SSR
 
-A static module-level constant, identical on the server and the client, so rendering it causes no hydration mismatch. The data was generated from Unicode's `emoji-test.txt` (Emoji 15) by `scripts/generate-emoji-data.mjs`; do not edit by hand. Emoji data is © Unicode, Inc. under the Unicode License v3 (included in the package's `dist/THIRD_PARTY_LICENSES.md`) (source: pkg:src/data/emojis.ts:1-2; lib@63e26b0:CHANGELOG.md:732). Not auto-imported in Nuxt; import it from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:65-69).
+A static module-level constant, identical on the server and the client, so rendering it causes no hydration mismatch. The data was generated from Unicode's `emoji-test.txt` (Emoji 15) by `scripts/generate-emoji-data.mjs`; do not edit by hand. Emoji data is © Unicode, Inc. under the Unicode License v3 (included in the package's `dist/THIRD_PARTY_LICENSES.md`) (source: pkg:src/data/emojis.ts:1-2; lib@79fce0d:CHANGELOG.md:772). Not auto-imported in Nuxt; import it from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:67-71).
 
 ## Behavior
 
@@ -123,8 +123,8 @@ const category = computed(() => index.get(props.emoji) ?? null)
 - Toned emoji are not in the array: `'👍🏽'` is not found by `includes`; look up the base form first (source: pkg:src/data/emojis.ts:26-39; pkg:src/components/MEmojiSelector.vue:111-114).
 - The array is large (1870 entries): do not render it all in one go in a list without virtualization; `MEmojiSelector` is built for that (inferred from source: pkg:src/data/emojis.ts:12-24).
 - Glyph support varies by device: Emoji 15 entries may show as a box on older systems.
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MEmojiSelector.vue ; site: https://m3ui.dev/components/data-display/memojiselector. Emoji components since 0.1.10 (source: lib@63e26b0:CHANGELOG.md:1421).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MEmojiSelector.vue ; site: https://m3ui.dev/components/data-display/memojiselector. Emoji components since 0.1.10 (source: lib@79fce0d:CHANGELOG.md:1461).

@@ -18,16 +18,16 @@ sources:
   - "pkg:src/components/_MMapLayerItem.vue:1-77"
   - "pkg:src/composables/useMapLayers.ts:52-128"
   - "pkg:src/composables/mapAdapters.ts:17-150"
-  - "pkg:src/composables/useLocale.ts:240-246"
+  - "pkg:src/composables/useLocale.ts:247-253"
   - "pkg:src/__tests__/MMapLayers.test.ts:161-177"
   - "pkg:src/__tests__/MMapLayers.test.ts:192-228"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:476"
-  - "lib@63e26b0:CHANGELOG.md:594"
-  - "docs@a6d865f:src/pages/components/map/MMapLayers.vue"
-  - "docs@a6d865f:src/examples/registry.ts:126"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:516"
+  - "lib@79fce0d:CHANGELOG.md:634"
+  - "docs@6fd42e9:src/pages/components/map/MMapLayers.vue"
+  - "docs@6fd42e9:src/examples/registry.ts:126"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -75,13 +75,13 @@ verified:
 ## Accessibility
 
 - Group and layer visibility buttons set dynamic `aria-label` (`t.mapShowLayer` / `t.mapHideLayer`) and `aria-pressed` states, and stop click propagation so toggling visibility does not expand/collapse the row (source: pkg:src/components/MMapLayers.vue:69-80; pkg:src/components/_MMapLayerItem.vue:21-30).
-- The opacity `MSlider` carries `label: t.mapOpacity` (`"Opacity"` by default) (source: pkg:src/components/_MMapLayerItem.vue:52; pkg:src/composables/useLocale.ts:245).
+- The opacity `MSlider` carries `label: t.mapOpacity` (`"Opacity"` by default) (source: pkg:src/components/_MMapLayerItem.vue:52; pkg:src/composables/useLocale.ts:252).
 - Group and layer header rows expand/collapse on `<div @click>` without keyboard `<button>` semantics; keyboard-only users cannot toggle expansion of collapsed groups or layer detail drawers directly (inferred from source: pkg:src/components/MMapLayers.vue:68; pkg:src/components/_MMapLayerItem.vue:20).
 
 ## SSR / Nuxt
 
 - Safe when nested inside `<MMap>` (deferred by `<slot v-if="map" />` until client mount) or when mounted externally with `:map="mapRef"`, where `useMapLayers(() => props.map)` receives a proxy context with an empty `model` and renders the `mapNoLayers` empty state on the server until the client map loads (source: pkg:src/components/MMapLayers.vue:33; pkg:src/composables/useMap.ts:58-80; pkg:src/components/MMap.vue:396).
-- Nuxt auto-imports `<MMapLayers>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
+- Nuxt auto-imports `<MMapLayers>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

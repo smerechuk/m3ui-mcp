@@ -14,9 +14,9 @@ sources:
   - "pkg:src/__tests__/useMediaPlayer.test.ts"
   - "pkg:src/media.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/composables/useMediaPlayer.vue"
-  - "docs@a6d865f:src/examples/files/README.md"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/composables/useMediaPlayer.vue"
+  - "docs@6fd42e9:src/examples/files/README.md"
   - "https://m3ui.dev/composables/usemediaplayer.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -50,7 +50,7 @@ Reactive state and controls for something that plays: it drives an `<audio>` or 
 - Safe on the server: element listeners and the animation frame exist only when a media element is attached or `window` exists, and `requestAnimationFrame` is guarded by `hasWindow` (source: pkg:src/composables/useMediaPlayer.ts:85-87; pkg:src/composables/useMediaPlayer.ts:158-162).
 - Cleanup is registered with `onScopeDispose` only when there is a current effect scope: it cancels the frame, removes element listeners and releases the Media Session. Created inside a page component, it stops with the page (source: pkg:src/composables/useMediaPlayer.ts:342-349).
 - To outlive navigation, create it in a long-lived scope (a module, a plugin, `app.vue`) and pass it as `player` to the components; they read the prop once (source: pkg:src/components/MAudioPlayer.vue:48-49; pkg:src/components/MVideoPlayer.vue:103-104) (inferred from source: pkg:src/composables/useMediaPlayer.ts:342-349).
-- Nuxt: auto-imported as `useM3MediaPlayer`; the media entry has no optional peer dependency, so it is always registered (source: nuxt:dist/module.mjs:7-18; nuxt:dist/module.mjs:64-69).
+- Nuxt: auto-imported as `useM3MediaPlayer`; the media entry has no optional peer dependency, so it is always registered (source: nuxt:dist/module.mjs:7-18; nuxt:dist/module.mjs:66-71).
 
 ## Behavior
 

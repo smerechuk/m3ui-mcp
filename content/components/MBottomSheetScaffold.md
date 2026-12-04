@@ -16,15 +16,15 @@ sources:
   - "pkg:src/components/MBottomSheetScaffold.vue"
   - "pkg:src/__tests__/MBottomSheetScaffold.test.ts"
   - "pkg:src/composables/_useSpring.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/overlays/MBottomSheetScaffold.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/overlays/MBottomSheetScaffold.vue"
   - "https://m3.material.io/components/bottom-sheets/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-A screen layout with M3's standard (non-modal) bottom sheet, a port of Compose's `BottomSheetScaffold`: a top bar, the main content, and a sheet that sits over the bottom of the content without a scrim, peeking out when partially expanded while the content stays usable (source: pkg:src/components/MBottomSheetScaffold.vue:2-14; lib@63e26b0:CHANGELOG.md:644).
+A screen layout with M3's standard (non-modal) bottom sheet, a port of Compose's `BottomSheetScaffold`: a top bar, the main content, and a sheet that sits over the bottom of the content without a scrim, peeking out when partially expanded while the content stays usable (source: pkg:src/components/MBottomSheetScaffold.vue:2-14; lib@79fce0d:CHANGELOG.md:684).
 
 ## Usage
 
@@ -36,7 +36,7 @@ A screen layout with M3's standard (non-modal) bottom sheet, a port of Compose's
 ### When not to use
 
 - A sheet that blocks the screen behind a scrim and goes away after a choice: `MBottomSheet` (the modal sheet).
-- A wide window: the sheet is at most 640px wide and centred; use `MSupportingPane` or `MListDetail`, which place the second pane beside the first (source: pkg:src/components/MBottomSheetScaffold.vue:30-31; lib@63e26b0:CHANGELOG.md:782).
+- A wide window: the sheet is at most 640px wide and centred; use `MSupportingPane` or `MListDetail`, which place the second pane beside the first (source: pkg:src/components/MBottomSheetScaffold.vue:30-31; lib@79fce0d:CHANGELOG.md:822).
 - A one-off short decision: `MDialog`.
 
 ## Anatomy and variants
@@ -205,7 +205,7 @@ const state = ref<'hidden' | 'partial' | 'expanded'>('partial')
 - Do not use the sheet as a modal: there is no scrim, no Escape and no focus trap (see Behavior and Accessibility).
 - Large `peekHeight` (taller than the sheet's content) removes the partial state, so the handle toggles expanded and hidden/none (source: pkg:src/components/MBottomSheetScaffold.vue:54).
 - A 28px top corner and elevation 1 follow Compose's `SheetBottomTokens`; the web spec may differ slightly (source: pkg:src/components/MBottomSheetScaffold.vue:284).
-- The upstream changelog records a 120Hz drag fix for this sheet; avoid adding `touch-action` rules on elements inside the sheet that allow vertical panning (source: lib@63e26b0:CHANGELOG.md:633).
+- The upstream changelog records a 120Hz drag fix for this sheet; avoid adding `touch-action` rules on elements inside the sheet that allow vertical panning (source: lib@79fce0d:CHANGELOG.md:673).
 
 ## Demo
 

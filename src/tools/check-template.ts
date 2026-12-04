@@ -7,6 +7,7 @@ import type { Context } from '../tool.ts'
 import { MAIN_ENTRY, defineTool } from '../tool.ts'
 import type { ComponentRecord } from '../types.ts'
 import { DYNAMIC_SLOTS } from '../dynamic-slots.ts'
+import { INPUT_ATTRS, INPUT_FIELDS } from '../input-attrs.ts'
 
 type Severity = 'error' | 'warning' | 'info'
 
@@ -77,6 +78,7 @@ function checkBoundProp(
   const def = props.get(compareKey(name))
   if (!def) {
     if (GLOBAL_ATTRS.has(name)) return
+    if (INPUT_FIELDS.has(c.name) && INPUT_ATTRS.has(name.toLowerCase())) return
     const near = closest(name, c.api.props.map(x => kebab(x.name)), 2)
     push(run, node, 'warning', 'unknown-prop', `${tag} has no prop "${name}" (unknown attributes fall through to the root element).`, near.length ? `Did you mean: ${near.join(', ')}?` : null, tag)
     return
@@ -212,7 +214,7 @@ function checkHazards(run: Run, el: ElNode, c: ComponentRecord, tag: string, mod
     }
   }
   // An untyped MChip is one <button> when clickable, and removable adds a second <button> inside it: invalid HTML, the parser closes the outer one while hydrating.
-  // source: pkg:src/components/MChip.vue:239-240; pkg:src/components/MChip.vue:257-258
+  // source: pkg:src/components/MChip.vue:241-242; pkg:src/components/MChip.vue:259-260
   if (c.name === 'MChip' && !propState(el, 'type').present && !isFalse(propState(el, 'clickable')) && !isFalse(propState(el, 'removable'))) {
     push(run, el, 'warning', 'nested-interactive', `${tag} with both clickable and removable renders a <button> inside a <button> (invalid HTML; hydration mismatch in SSR).`, 'Use type="input" (separate remove button) or drop clickable.', tag)
   }

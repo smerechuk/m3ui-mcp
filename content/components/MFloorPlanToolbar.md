@@ -15,11 +15,11 @@ sources:
   - "pkg:src/composables/useFloorPlan.ts:58-77"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:301"
-  - "lib@63e26b0:CHANGELOG.md:354"
-  - "lib@63e26b0:CHANGELOG.md:360"
-  - "docs@a6d865f:src/pages/components/floorplan/MFloorPlanToolbar.vue"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:341"
+  - "lib@79fce0d:CHANGELOG.md:394"
+  - "lib@79fce0d:CHANGELOG.md:400"
+  - "docs@6fd42e9:src/pages/components/floorplan/MFloorPlanToolbar.vue"
   - "pkg:src/components/MMenu.vue:390"
 verified:
   by: "R2"
@@ -35,8 +35,8 @@ verified:
 
 ### When to use
 
-- Floor plan layout editors that need ready-made controls for drawing walls/zones, inserting preset tables or architectural decor, duplicating/deleting picked items, and undo/redo (source: pkg:src/components/MFloorPlanToolbar.vue:26-47; docs@a6d865f:src/pages/components/floorplan/MFloorPlanToolbar.vue).
-- Pass `:tables="[]"` when tables are created from an external inventory list instead of generic presets (source: pkg:src/components/MFloorPlanToolbar.vue:29-30; lib@63e26b0:CHANGELOG.md:354).
+- Floor plan layout editors that need ready-made controls for drawing walls/zones, inserting preset tables or architectural decor, duplicating/deleting picked items, and undo/redo (source: pkg:src/components/MFloorPlanToolbar.vue:26-47; docs@6fd42e9:src/pages/components/floorplan/MFloorPlanToolbar.vue).
+- Pass `:tables="[]"` when tables are created from an external inventory list instead of generic presets (source: pkg:src/components/MFloorPlanToolbar.vue:29-30; lib@79fce0d:CHANGELOG.md:394).
 
 ### When not to use
 
@@ -69,7 +69,7 @@ verified:
 ## SSR / Nuxt
 
 - Renders safely on SSR (covered by the library SSR test suite); renders empty outside the overlay slot until the `:plan` template ref hydrates on mount (source: pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/components/MFloorPlanToolbar.vue:76).
-- Auto-imported in Nuxt as `<MFloorPlanToolbar>` from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:56-61).
+- Auto-imported in Nuxt as `<MFloorPlanToolbar>` from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

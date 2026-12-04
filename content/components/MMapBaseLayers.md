@@ -12,20 +12,20 @@ related: [MMap, MMapLayers, MMapControl, useMapLayers, orvianAdapter, genericAda
 keywords: [base layers, basemap, satellite, tile switcher, thumbnail, map style]
 sources:
   - "pkg:src/components/MMapBaseLayers.vue:1-71"
-  - "pkg:src/components/MMap.vue:452-459"
+  - "pkg:src/components/MMap.vue:455-462"
   - "pkg:src/composables/useMap.ts:58-80"
   - "pkg:src/composables/useMapLayers.ts:103-110"
   - "pkg:src/composables/mapAdapters.ts:128-136"
-  - "pkg:src/composables/useLocale.ts:247"
+  - "pkg:src/composables/useLocale.ts:254"
   - "pkg:src/__tests__/MMapLayers.test.ts:179-190"
   - "pkg:src/__tests__/MMapLayers.test.ts:192-228"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:476"
-  - "lib@63e26b0:CHANGELOG.md:594"
-  - "docs@a6d865f:src/pages/components/map/MMapBaseLayers.vue"
-  - "docs@a6d865f:src/examples/registry.ts:126"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:516"
+  - "lib@79fce0d:CHANGELOG.md:634"
+  - "docs@6fd42e9:src/pages/components/map/MMapBaseLayers.vue"
+  - "docs@6fd42e9:src/examples/registry.ts:126"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -75,7 +75,7 @@ verified:
 ## SSR / Nuxt
 
 - Safe inside `<MMap>` (deferred until client mount) and outside `<MMap>` with the `map` prop, where `baseLayers` starts empty on the server and renders only the "No base layer" button (if `none` is `true`) until the client map loads (source: pkg:src/components/MMapBaseLayers.vue:28; pkg:src/components/MMapBaseLayers.vue:37-63; pkg:src/composables/useMap.ts:58-80).
-- Nuxt auto-imports `<MMapBaseLayers>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:56-61).
+- Nuxt auto-imports `<MMapBaseLayers>` when `maplibre-gl` is installed (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:58-63).
 
 ## Examples
 
@@ -187,7 +187,7 @@ const adapter = orvianAdapter()
 ## Pitfalls
 
 - **`genericAdapter` provides no base layers**: `genericAdapter` never sets `base` on any layer (its layer objects have no `base` key), so you need `orvianAdapter()` (with `metadata.isbaselayer: true` on `raster` layers) or a custom `MapAdapter` that populates `base` (source: pkg:src/composables/mapAdapters.ts:69-82; pkg:src/composables/mapAdapters.ts:128-135).
-- **Do not wrap inside `MMapControl` with `group` enabled**: `MMapControl.group` (enabled by default) forces 40x40px square button styling onto `<button>` elements; always set `MMapControl.group` to `false` when putting `MMapBaseLayers` in `MMapControl` (source: pkg:src/components/MMapBaseLayers.vue:4-5; pkg:src/components/MMap.vue:452-459).
+- **Do not wrap inside `MMapControl` with `group` enabled**: `MMapControl.group` (enabled by default) forces 40x40px square button styling onto `<button>` elements; always set `MMapControl.group` to `false` when putting `MMapBaseLayers` in `MMapControl` (source: pkg:src/components/MMapBaseLayers.vue:4-5; pkg:src/components/MMap.vue:455-462).
 - **No keyboard radio behaviour**: the buttons carry `role="radio"` but there is no roving tabindex or arrow-key handling, so every thumbnail (and "no base layer") is its own Tab stop and Space/Enter selects. The `radiogroup` has no accessible name; wrap it in a labelled region or add `aria-label` via a parent (attrs fall through to the root `div`, which is the only root) (source: pkg:src/components/MMapBaseLayers.vue:35-60).
 - **Fixed 48px thumbnails, wrap and clip**: each button is `size-12 shrink-0 rounded-full overflow-hidden` with the image `object-cover`; the horizontal row is `flex-wrap`, so inside a narrow `MMapControl` it wraps to several rows instead of overflowing, and `vertical` never wraps (source: pkg:src/components/MMapBaseLayers.vue:35-47).
 - **Layers without `base.image` show a generic `map` icon**, and the tooltip/`aria-label` text is `layer.title` (the adapter's title) (source: pkg:src/components/MMapBaseLayers.vue:37-48).

@@ -62,7 +62,7 @@ verified:
 ## Styling
 
 - Selection is drawn with inset box-shadows in `--color-primary`, the range tinted by `.m3-spreadsheet-selected` (10% primary over surface); numbers are right-aligned, booleans and errors centred, text left (source: pkg:src/components/MSpreadsheet.vue:134-137; pkg:src/components/MSpreadsheet.vue:755-767; pkg:src/components/MSpreadsheet.vue:974-976).
-- Headers use `surface-container`, selected headers `secondary-container`; the grid takes focus ring `outline-primary` with `focus-visible` (source: pkg:src/components/MSpreadsheet.vue:825; pkg:src/components/MSpreadsheet.vue:857-858).
+- Headers use `surface-container`, selected headers `secondary-container`; the grid takes focus ring `outline-secondary` with `focus-visible` (`primary` before 1.11.0) (source: pkg:src/components/MSpreadsheet.vue:825; pkg:src/components/MSpreadsheet.vue:857-858).
 - The component's `<style>` is not scoped; `.m3-spreadsheet-*` classes are global (source: pkg:src/components/MSpreadsheet.vue:965-992).
 
 ## Accessibility

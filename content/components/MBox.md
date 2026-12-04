@@ -12,8 +12,8 @@ keywords: [box, surface, container, padding, radius, elevation, shadow, border, 
 sources:
   - "pkg:src/components/MBox.vue"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/layout/MBox.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/layout/MBox.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -40,7 +40,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - `surface` (optional, unset by default): pairs background and foreground text classes — `default` (`bg-surface text-on-surface`), `container`, `container-low`, `container-high`, `container-highest` (`text-on-surface`), `primary-container`, `secondary-container`, `tertiary-container`, and `inverse` (`bg-inverse-surface text-inverse-on-surface`) (source: pkg:src/components/MBox.vue:28-38).
 - `padding`: `none` (default, `''`), `xs` (`p-1`), `sm` (`p-2`), `md` (`p-4`), `lg` (`p-6`), `xl` (`p-8`) (source: pkg:src/components/MBox.vue:40-47).
 - `rounded`: `none` (default, `''`), `sm` (`rounded-sm`), `md` (`rounded-md`), `lg` (`rounded-lg`), `xl` (`rounded-xl`), `full` (`rounded-full`) (source: pkg:src/components/MBox.vue:49-56).
-- `elevation`: `0` (default, `''`) through `5` (`shadow-elevation-1` to `shadow-elevation-5`) (source: pkg:src/components/MBox.vue:58-65; lib@63e26b0:CHANGELOG.md:695).
+- `elevation`: `0` (default, `''`) through `5` (`shadow-elevation-1` to `shadow-elevation-5`) (source: pkg:src/components/MBox.vue:58-65; lib@79fce0d:CHANGELOG.md:735).
 - `border`: boolean (default `false`); when `true`, adds `border border-outline-variant` (source: pkg:src/components/MBox.vue:21-25; pkg:src/components/MBox.vue:72).
 
 ## Behavior

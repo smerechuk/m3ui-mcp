@@ -15,9 +15,9 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:546"
-  - "lib@63e26b0:CHANGELOG.md:907"
-  - "docs@a6d865f:src/pages/components/data-display/MSimpleCarousel.vue"
+  - "lib@79fce0d:CHANGELOG.md:586"
+  - "lib@79fce0d:CHANGELOG.md:947"
+  - "docs@6fd42e9:src/pages/components/data-display/MSimpleCarousel.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -63,7 +63,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Accessibility
 
-- **Button labels**: prev/next arrows use locale keys `previous` and `next`; indicator dots use `carouselItem` (`"{index} of {count}"`) and `aria-current="true"` on the active page (source: pkg:src/components/MSimpleCarousel.vue:316; pkg:src/components/MSimpleCarousel.vue:324; pkg:src/components/MSimpleCarousel.vue:343-344; pkg:src/composables/useLocale.ts:662-663; pkg:src/composables/useLocale.ts:839; lib@63e26b0:CHANGELOG.md:546).
+- **Button labels**: prev/next arrows use locale keys `previous` and `next`; indicator dots use `carouselItem` (`"{index} of {count}"`) and `aria-current="true"` on the active page (source: pkg:src/components/MSimpleCarousel.vue:316; pkg:src/components/MSimpleCarousel.vue:324; pkg:src/components/MSimpleCarousel.vue:343-344; pkg:src/composables/useLocale.ts:669-670; pkg:src/composables/useLocale.ts:846; lib@79fce0d:CHANGELOG.md:586).
 - **Keyboard focus**: the root has `tabindex="0"` for `ArrowLeft`/`ArrowRight`, though it adds no explicit `focus-visible` ring class of its own and no `role="region"` (inferred from source: pkg:src/components/MSimpleCarousel.vue:275-282).
 - **Touch targets & hover arrows**: arrow buttons are `40×40` px and hidden with `opacity-0` until hover, making them hard to discover on touch-only devices where users rely on swipe scroll instead (inferred from source: pkg:src/components/MSimpleCarousel.vue:318; pkg:src/components/MSimpleCarousel.vue:326).
 

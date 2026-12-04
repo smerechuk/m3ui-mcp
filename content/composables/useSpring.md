@@ -14,9 +14,9 @@ sources:
   - "pkg:src/__tests__/motion.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/composables/useSpring.vue"
-  - "docs@a6d865f:src/pages/MotionPage.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/composables/useSpring.vue"
+  - "docs@6fd42e9:src/pages/MotionPage.vue"
   - "https://m3.material.io/styles/motion/overview/how-it-works"
   - "https://m3ui.dev/composables/usespring.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -24,35 +24,35 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Summary
 
-Springs a list of numbers toward a target: `useSpring(target, apply, spec?)` reads `target()` reactively and, whenever it changes, steps the values with spring physics and calls `apply(values)` once per animation frame, so you can write widths, radii, offsets or a counter to the DOM. It is the loop the library's own components use for shape and size changes, made public in 1.0.0 (source: pkg:src/composables/_useSpring.ts:1-6; pkg:src/composables/_useSpring.ts:21-77; lib@63e26b0:CHANGELOG.md:650).
+Springs a list of numbers toward a target: `useSpring(target, apply, spec?)` reads `target()` reactively and, whenever it changes, steps the values with spring physics and calls `apply(values)` once per animation frame, so you can write widths, radii, offsets or a counter to the DOM. It is the loop the library's own components use for shape and size changes, made public in 1.0.0 (source: pkg:src/composables/_useSpring.ts:1-6; pkg:src/composables/_useSpring.ts:27-83; lib@79fce0d:CHANGELOG.md:690).
 
 ## Usage
 
 - Use it for values that CSS transitions cannot express well or that must keep velocity when the target changes mid-flight: a pointer follower, a number counting to a new total, a card that grows and rounds its corners together. For a one-off property change a CSS transition with the `ease-*` and `duration-*` tokens is simpler (see `motionEasings`).
-- Signature: `target: () => number[]` (read inside a Vue effect, so refs it reads are tracked), `apply: (values: readonly number[]) => void` (writes to the DOM), `spec?: SpringSpec` (default: the Standard fast spatial spring). Take a spec from `motionSprings` (source: pkg:src/composables/_useSpring.ts:21-25; pkg:src/composables/_useSpring.ts:10-11).
+- Signature: `target: () => number[]` (read inside a Vue effect, so refs it reads are tracked), `apply: (values: readonly number[]) => void` (writes to the DOM), `spec?: SpringSpec` (default: the Standard fast spatial spring). Take a spec from `motionSprings` (source: pkg:src/composables/_useSpring.ts:27-31; pkg:src/composables/_useSpring.ts:10-11).
 - Which spring: M3 uses spatial springs for position, size and shape (a little overshoot is allowed) and effects springs for colour and opacity (no overshoot); Expressive is bouncier than Standard (https://m3.material.io/styles/motion/overview/how-it-works; source: pkg:src/composables/motion.ts:9-13).
 
 ## Returns
 
 | Field | Meaning |
 |---|---|
-| `snap()` | Cancels the animation and jumps to the current target, calling `apply` once (source: pkg:src/composables/_useSpring.ts:64-70) |
+| `snap()` | Cancels the animation and jumps to the current target, calling `apply` once (source: pkg:src/composables/_useSpring.ts:70-76) |
 
 ## Lifecycle and SSR
 
-- Call it in `setup`: it registers `onMounted` and `onUnmounted`. On mount it calls `apply` with the initial values (no animation); on unmount it cancels the frame loop (source: pkg:src/composables/_useSpring.ts:73-75).
-- A change starts the loop only when the joined values differ: it watches `target().join(',')`. Once running, the loop reads `target()` each frame, so a new target is followed without restarting and keeps the current velocity (source: pkg:src/composables/_useSpring.ts:31-34; pkg:src/composables/_useSpring.ts:73).
-- If `target()` returns a different number of values, the spring jumps to the new array with zero velocity instead of animating (source: pkg:src/composables/_useSpring.ts:34-38).
-- Nothing runs on the server: no `requestAnimationFrame`, `onMounted` does not fire; `apply` is only called in the browser. Apply the first value in the template (or CSS) for the server markup if it matters, because the DOM write happens after mount (inferred from source: pkg:src/composables/_useSpring.ts:73-75).
-- Nuxt: auto-imported as `useM3Spring`. `motionSprings` is not auto-imported (only `use*` names are): import it from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:67).
+- Call it in `setup`: it registers `onMounted` and `onUnmounted`. On mount it calls `apply` with the initial values (no animation); on unmount it cancels the frame loop (source: pkg:src/composables/_useSpring.ts:79-81).
+- A change starts the loop only when the joined values differ: it watches `target().join(',')`. Once running, the loop reads `target()` each frame, so a new target is followed without restarting and keeps the current velocity (source: pkg:src/composables/_useSpring.ts:37-40; pkg:src/composables/_useSpring.ts:79).
+- If `target()` returns a different number of values, the spring jumps to the new array with zero velocity instead of animating (source: pkg:src/composables/_useSpring.ts:40-44).
+- Nothing runs on the server: no `requestAnimationFrame`, `onMounted` does not fire; `apply` is only called in the browser. Apply the first value in the template (or CSS) for the server markup if it matters, because the DOM write happens after mount (inferred from source: pkg:src/composables/_useSpring.ts:79-81).
+- Nuxt: auto-imported as `useM3Spring`. `motionSprings` is not auto-imported (only `use*` names are): import it from `@m3ui-vue/m3ui-vue` (source: nuxt:dist/module.mjs:69).
 
 ## Behavior
 
-- Integration is semi-implicit Euler in fixed 4 ms substeps, with the frame step capped at 1/30 s so a dropped frame cannot blow up a stiff spring (source: pkg:src/composables/_useSpring.ts:19; pkg:src/composables/_useSpring.ts:30-46).
-- Per value: force `-k * (x - target) - c * v` with `k = stiffness` and `c = 2 * dampingRatio * sqrt(stiffness)`. A damping ratio of 1 settles without overshoot; lower bounces (source: pkg:src/composables/_useSpring.ts:39-48; pkg:src/composables/motion.ts:6-7).
-- It stops when every value is within 0.05 of its target and its speed is below 0.05 per second, then snaps exactly to the target (source: pkg:src/composables/_useSpring.ts:49-54).
-- The absolute threshold of 0.05 is in your units. For values that range 0 to 1 (opacity, scale) it ends the animation visibly early: scale such values (for instance 0-100) and divide inside `apply` (inferred from source: pkg:src/composables/_useSpring.ts:49).
-- It does not look at `prefers-reduced-motion`; check it yourself and use `snap()` or a plain assignment when it is set (inferred from source: pkg:src/composables/_useSpring.ts:21-77).
+- Integration is semi-implicit Euler in fixed 4 ms substeps, with the frame step capped at 1/30 s so a dropped frame cannot blow up a stiff spring (source: pkg:src/composables/_useSpring.ts:25; pkg:src/composables/_useSpring.ts:36-52).
+- Per value: force `-k * (x - target) - c * v` with `k = stiffness` and `c = 2 * dampingRatio * sqrt(stiffness)`. A damping ratio of 1 settles without overshoot; lower bounces (source: pkg:src/composables/_useSpring.ts:45-54; pkg:src/composables/motion.ts:6-7).
+- It stops when every value is within 0.05 of its target and its speed is below 0.05 per second, then snaps exactly to the target (source: pkg:src/composables/_useSpring.ts:55-60).
+- The absolute threshold of 0.05 is in your units. For values that range 0 to 1 (opacity, scale) it ends the animation visibly early: scale such values (for instance 0-100) and divide inside `apply` (inferred from source: pkg:src/composables/_useSpring.ts:55).
+- It does not look at `prefers-reduced-motion`; check it yourself and use `snap()` or a plain assignment when it is set (inferred from source: pkg:src/composables/_useSpring.ts:27-83).
 - The library's own enter/exit animations use a different, precomputed Web Animations path (`_springAnimation`) so the compositor runs them; `useSpring` runs on the main thread each frame, so keep `apply` cheap and prefer `transform` writes over layout properties (source: pkg:src/composables/_springAnimation.ts:5-17).
 
 ## Examples
@@ -204,7 +204,7 @@ useSpring(
 </template>
 ```
 
-Where the count changes often and must be exact for reading (a scan counter), a plain number is safer than any animation (inferred from source: pkg:src/composables/_useSpring.ts:21-77).
+Where the count changes often and must be exact for reading (a scan counter), a plain number is safer than any animation (inferred from source: pkg:src/composables/_useSpring.ts:27-83).
 
 ## Pitfalls
 
@@ -212,11 +212,11 @@ Where the count changes often and must be exact for reading (a scan counter), a 
 - `apply` is the only way the values reach the DOM: forgetting it means nothing moves. Do not mix reactive template bindings and `apply` on the same property.
 - Spring values can overshoot (damping below 1): do not use a spatial spring for something that must not exceed its range (an opacity, a progress width).
 - Reduced motion is your responsibility (see Behavior).
-- Must be called during `setup`; it cannot be created lazily in an event handler without an instance (inferred from source: pkg:src/composables/_useSpring.ts:73-75).
+- Must be called during `setup`; it cannot be created lazily in an event handler without an instance (inferred from source: pkg:src/composables/_useSpring.ts:79-81).
 - Avoid driving layout properties (width, height) of many elements per frame; prefer `transform`.
-- `target()` runs once during `setup` (to seed the values), so on the server too: it must only read refs and props, never `el.offsetWidth` or `window` (source: pkg:src/composables/_useSpring.ts:26).
-- The watcher is not immediate: the first `apply` happens in `onMounted` with the initial values, never during SSR, so server markup shows whatever the template or CSS says (source: pkg:src/composables/_useSpring.ts:73-74).
+- `target()` runs once during `setup` (to seed the values), so on the server too: it must only read refs and props, never `el.offsetWidth` or `window` (source: pkg:src/composables/_useSpring.ts:32).
+- The watcher is not immediate: the first `apply` happens in `onMounted` with the initial values, never during SSR, so server markup shows whatever the template or CSS says (source: pkg:src/composables/_useSpring.ts:79-80).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useSpring.vue ; site: https://m3ui.dev/composables/usespring. The motion overview page is `src/pages/MotionPage.vue` (source: docs@a6d865f:src/pages/MotionPage.vue). Made public in 1.0.0 (source: lib@63e26b0:CHANGELOG.md:650).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useSpring.vue ; site: https://m3ui.dev/composables/usespring. The motion overview page is `src/pages/MotionPage.vue` (source: docs@6fd42e9:src/pages/MotionPage.vue). Made public in 1.0.0 (source: lib@79fce0d:CHANGELOG.md:690).

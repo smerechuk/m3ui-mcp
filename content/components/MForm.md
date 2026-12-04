@@ -13,7 +13,7 @@ sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MForm.vue:153-168"
   - "pkg:src/composables/_useFieldValidation.ts:119"
-  - "pkg:src/components/MButton.vue:64"
+  - "pkg:src/components/MButton.vue:66"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -69,7 +69,7 @@ Exposed: `validate(names?, { focus? })`, `reset()`, `resetValidation(names?)`, `
 
 ## Accessibility
 
-- Submit with Enter from a text field or a submit button: `MButton` has its native type set to button by default and does not submit, so pass the submit type to it. `onSubmit` always calls `preventDefault()`, so the page never reloads (source: pkg:src/components/MForm.vue:153-155; pkg:src/components/MButton.vue:64).
+- Submit with Enter from a text field or a submit button: `MButton` has its native type set to button by default and does not submit, so pass the submit type to it. `onSubmit` always calls `preventDefault()`, so the page never reloads (source: pkg:src/components/MForm.vue:153-155; pkg:src/components/MButton.vue:66).
 - After a failed submit the first invalid field in DOM order receives focus (`focus()` of that field), and `validate(names, { focus: true })` does the same on demand (source: pkg:src/components/MForm.vue:122-127; pkg:src/components/MForm.vue:144-150; pkg:src/components/MForm.vue:164-167).
 
 ## SSR / Nuxt

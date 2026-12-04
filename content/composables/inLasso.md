@@ -12,10 +12,10 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:308-329"
   - "pkg:src/components/MDrawCanvas.vue:428-436"
   - "pkg:src/__tests__/drawGeometry.test.ts:34-38"
-  - "lib@63e26b0:CHANGELOG.md:415"
-  - "lib@63e26b0:CHANGELOG.md:417"
-  - "docs@a6d865f:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:63-70"
+  - "lib@79fce0d:CHANGELOG.md:455"
+  - "lib@79fce0d:CHANGELOG.md:457"
+  - "docs@6fd42e9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:65-72"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -36,7 +36,7 @@ Decides whether a lasso (a closed polygon drawn by the user) selects a drawing i
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:63-70).
+Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
 
 ## Behavior
 
@@ -159,4 +159,4 @@ const inside = computed(() => inLasso(box, [[0, 0], [50, 0], [50, 50], [0, 50]])
 
 ## Demo
 
-- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The lasso tool is part of the 1.3.0 canvas (source: lib@63e26b0:CHANGELOG.md:415).
+- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The lasso tool is part of the 1.3.0 canvas (source: lib@79fce0d:CHANGELOG.md:455).

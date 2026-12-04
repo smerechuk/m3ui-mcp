@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MDatePickerModal.vue:2-7"
   - "pkg:src/components/MDatePickerModal.vue:21-22"
   - "pkg:src/composables/_useCalendarMonth.ts:44-48"
-  - "pkg:src/components/MChip.vue:122"
-  - "pkg:src/components/MChip.vue:208"
+  - "pkg:src/components/MChip.vue:124"
+  - "pkg:src/components/MChip.vue:210"
   - "pkg:src/components/MForm.vue:2-37"
 verified:
   by: "R3"
@@ -33,7 +33,7 @@ For nights in a hotel or a rental with prices per day use `MAvailabilityCalendar
 - `MSegmentedButton` (`options` of `{ value, label, icon? }`, `v-model`): the service, two to five options.
 - `MDatePicker`: a field that opens a calendar below it. `v-model` is a `YYYY-MM-DD` string or `null`, `min` / `max` limit the days, `locale` sets month and day names, and it takes `required` and `rules` like the other fields (source: pkg:src/components/MDatePicker.vue:2-6; pkg:src/components/MDatePicker.vue:29-32; pkg:src/components/MDatePicker.vue:59-63).
 - `MDatePickerModal` (`v-model`, `v-model:show`): the same calendar in a centred dialog with a typed-date mode, opened by any trigger of yours (source: pkg:src/components/MDatePickerModal.vue:2-7; pkg:src/components/MDatePickerModal.vue:21-22).
-- `MChip type="filter"`: the free hours as one choice; each chip has `aria-pressed` (source: pkg:src/components/MChip.vue:122; pkg:src/components/MChip.vue:208).
+- `MChip type="filter"`: the free hours as one choice; each chip has `aria-pressed` (source: pkg:src/components/MChip.vue:124; pkg:src/components/MChip.vue:210).
 - `MForm`, `MTextField` and `MButton` for the contact details and the submit (source: pkg:src/components/MForm.vue:2-37).
 
 ## M3 guideline

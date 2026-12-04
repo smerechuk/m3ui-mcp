@@ -15,14 +15,14 @@ sources:
   - "pkg:src/components/MMarkdown.vue:1-293"
   - "pkg:src/markdown.ts:1"
   - "pkg:src/__tests__/ssr.test.ts:89"
-  - "lib@63e26b0:CHANGELOG.md:749"
-  - "lib@63e26b0:CHANGELOG.md:862-865"
-  - "lib@63e26b0:CHANGELOG.md:1423-1427"
+  - "lib@79fce0d:CHANGELOG.md:789"
+  - "lib@79fce0d:CHANGELOG.md:902-905"
+  - "lib@79fce0d:CHANGELOG.md:1463-1467"
   - "nuxt:dist/module.mjs:7-17"
-  - "nuxt:dist/module.mjs:56-61"
-  - "docs@a6d865f:src/pages/components/editors/MMarkdown.vue"
-  - "docs@a6d865f:src/examples/forge/components/CommentBox.vue:30"
-  - "docs@a6d865f:src/examples/forge/components/ItemTimeline.vue:46"
+  - "nuxt:dist/module.mjs:58-63"
+  - "docs@6fd42e9:src/pages/components/editors/MMarkdown.vue"
+  - "docs@6fd42e9:src/examples/forge/components/CommentBox.vue:30"
+  - "docs@6fd42e9:src/examples/forge/components/ItemTimeline.vue:46"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -37,7 +37,7 @@ verified:
 
 ### When to use
 
-- Displaying READMEs, release notes, warehouse SOP guides, issue descriptions, or comments written in Markdown (source: docs@a6d865f:src/examples/forge/components/ItemTimeline.vue:46).
+- Displaying READMEs, release notes, warehouse SOP guides, issue descriptions, or comments written in Markdown (source: docs@6fd42e9:src/examples/forge/components/ItemTimeline.vue:46).
 - Technical snippets where fenced code blocks benefit from M3-themed syntax highlighting, highlighted line ranges, and copy buttons (source: pkg:src/components/MMarkdown.vue:22-93).
 
 ### When not to use
@@ -76,7 +76,7 @@ verified:
 ## SSR / Nuxt
 
 - SSR caveats: `md` is initialized on client mount, so on the server `rendered` evaluates to an empty string (`<div class="m3-markdown text-body-large text-on-surface"></div>`) and the Markdown HTML appears only after client hydration (source: pkg:src/components/MMarkdown.vue:20; pkg:src/components/MMarkdown.vue:49-107; pkg:src/__tests__/ssr.test.ts:89).
-- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MMarkdown>` from `@m3ui-vue/m3ui-vue/markdown` when `markdown-it` is installed (`highlight.js` is optional) (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:56-61).
+- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MMarkdown>` from `@m3ui-vue/m3ui-vue/markdown` when `markdown-it` is installed (`highlight.js` is optional) (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:58-63).
 - No hydration mismatch and no `<ClientOnly>` needed: the root is a single `<div class="m3-markdown ..." v-html="rendered">` and `rendered` is `'` both on the server and on the first client render; the HTML appears after the dynamic `markdown-it` import resolves in `onMounted`, so the area is empty (zero height) until then and shifts the layout when it fills (source: pkg:src/components/MMarkdown.vue:44-48; pkg:src/components/MMarkdown.vue:107; pkg:src/components/MMarkdown.vue:123-125).
 
 ## Examples

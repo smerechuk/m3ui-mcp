@@ -106,13 +106,13 @@ sources:
   - "pkg:src/composables/useWindowSizeClass.ts:5-27"
   - "pkg:src/composables/useWindowSizeClass.ts:35-111"
   - "pkg:src/components/MListDetail.vue:1-159"
-  - "pkg:src/styles/theme.css:97-117"
+  - "pkg:src/styles/theme.css:107-127"
   - "pkg:src/components/MSupportingPane.vue:1-102"
   - "pkg:src/components/MNavigationSuite.vue:62-68"
   - "pkg:src/components/MResponsive.vue:10-17"
   - "pkg:src/composables/viewportHints.ts:17-56"
   - "pkg:src/__tests__/adaptiveLayouts.test.ts"
-  - "nuxt:dist/module.d.mts:41-60"
+  - "nuxt:dist/module.d.mts:42-61"
   - "pkg:README.md"
   - "pkg:dist/api.json"
 verified:
@@ -170,7 +170,7 @@ pkg:src/composables/useWindowSizeClass.ts:14-19).
 ### server-render-at-real-size
 
 Without a known size, SSR renders compact (source: pkg:src/composables/useWindowSizeClass.ts:60-65); the module's
-`cookies` and `viewportHints` options fix that (source: nuxt:dist/module.d.mts:41-60;
+`cookies` and `viewportHints` options fix that (source: nuxt:dist/module.d.mts:42-61;
 pkg:src/composables/viewportHints.ts:17-56).
 
 ### shell-slots
@@ -208,13 +208,13 @@ Check the exact slot props with `get_api MListDetail`. Use `widthClass` in scrip
 
 `theme.css` defines M3's measurement scale on the 8dp grid as `--spacing-space-*` variables inside `@theme`, so Tailwind
 builds every spacing utility from them, next to its own numeric scale (`p-4` still works). `space-100` is 8px
-(source: pkg:src/styles/theme.css:97-117).
+(source: pkg:src/styles/theme.css:107-127).
 
 | Step | `0` | `25` | `50` | `75` | `100` | `125` | `150` | `175` | `200` | `250` | `300` | `400` | `450` | `500` | `600` | `700` | `800` | `900` |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | px | 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 20 | 24 | 32 | 36 | 40 | 48 | 56 | 64 | 72 |
 
-(source: pkg:src/styles/theme.css:100-117)
+(source: pkg:src/styles/theme.css:110-127)
 
 Use them in markup as `p-space-200`, `gap-space-100`, `ms-space-300`, `size-space-600`, `mt-space-0`, or in your own
 CSS as `var(--spacing-space-200)`. Checked with Tailwind 4.3.5: `p-space-200`, `gap-space-100`, `ms-space-100`,

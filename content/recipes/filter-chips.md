@@ -10,7 +10,7 @@ sources:
   - "https://m3.material.io/components/chips/overview"
   - "https://m3.material.io/components/chips/guidelines"
   - "pkg:src/components/MChip.vue:1-71"
-  - "pkg:src/components/MChip.vue:73-191"
+  - "pkg:src/components/MChip.vue:73-193"
   - "pkg:dist/api.json"
 verified:
   by: "R2"
@@ -121,7 +121,7 @@ Place filter chips inline next to `MSearchBar` or inside the `#toolbar` slot of 
 
 - Setting `type="filter"` overrides `tone`: M3UI typed chips always follow M3 tonal styling rather than custom `tone` colors (source: pkg:src/components/MChip.vue:4-6).
 - `MChip` has no `size` prop and does not automatically group into a `role="group"` container: wrap the filter strip in `role="group"` with an `aria-label` (source: pkg:dist/api.json).
-- Without a `type` or `clickable` prop, `MChip` renders a non-interactive `<span>` and ignores `v-model:selected` clicks (source: pkg:src/components/MChip.vue:239-254).
-- `removable` on an untyped chip (`clickable` + `removable`) puts the remove `<button>` inside the chip's own `<button>`: nested buttons are invalid HTML and the inner click is handled by `@click.stop`. For tokens that users can clear, use `type="input"` with `removable`, where the remove button is a sibling of the main button (source: pkg:src/components/MChip.vue:226-236; pkg:src/components/MChip.vue:257-266).
-- Typed chips give the main button `aria-pressed` for `filter` and `input`, so screen readers announce the state; the `role="group"` wrapper with a label stays your job. A chip label is `whitespace-nowrap` in a fixed `h-8` chip, so long labels widen the chip instead of wrapping: keep them short or let the strip scroll (source: pkg:src/components/MChip.vue:197; pkg:src/components/MChip.vue:208; pkg:src/components/MChip.vue:223).
-- In dark and light themes the selected typed chip uses `secondary-container`; there is no per-chip colour or `warning` tone (`tone` accepts `neutral`, `primary`, `secondary`, `tertiary`, `success`, `error` or a CSS colour, and only on untyped chips) (source: pkg:src/components/MChip.vue:20-21; pkg:src/components/MChip.vue:134).
+- Without a `type` or `clickable` prop, `MChip` renders a non-interactive `<span>` and ignores `v-model:selected` clicks (source: pkg:src/components/MChip.vue:241-256).
+- `removable` on an untyped chip (`clickable` + `removable`) puts the remove `<button>` inside the chip's own `<button>`: nested buttons are invalid HTML and the inner click is handled by `@click.stop`. For tokens that users can clear, use `type="input"` with `removable`, where the remove button is a sibling of the main button (source: pkg:src/components/MChip.vue:228-238; pkg:src/components/MChip.vue:259-268).
+- Typed chips give the main button `aria-pressed` for `filter` and `input`, so screen readers announce the state; the `role="group"` wrapper with a label stays your job. A chip label is `whitespace-nowrap` in a fixed `h-8` chip, so long labels widen the chip instead of wrapping: keep them short or let the strip scroll (source: pkg:src/components/MChip.vue:199; pkg:src/components/MChip.vue:210; pkg:src/components/MChip.vue:225).
+- In dark and light themes the selected typed chip uses `secondary-container`; there is no per-chip colour (`tone` accepts `neutral`, `primary`, `secondary`, `tertiary`, `success`, `warning` since 1.11.0, `error` or a CSS colour, and only on untyped chips) (source: pkg:src/components/MChip.vue:20-21; pkg:src/components/MChip.vue:136).

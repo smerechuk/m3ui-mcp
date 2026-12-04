@@ -20,7 +20,7 @@ const cell = (bindings: string): DynamicSlot => ({
 })
 
 export const DYNAMIC_SLOTS: Record<string, DynamicSlot[]> = {
-  MDataTable: [cell('{ row, value, col }')], // source: pkg:src/components/MDataTable.vue:559
+  MDataTable: [cell('{ row, value, col }')], // source: pkg:src/components/MDataTable.vue:606
   MTable: [cell('{ row, value, col }')], // source: pkg:src/components/MTable.vue:433
   MTreeTable: [cell('{ row, value, depth }')], // source: pkg:src/components/MTreeTable.vue:158,163
   MVirtualTable: [cell('{ row, value }')], // source: pkg:src/components/MVirtualTable.vue:149

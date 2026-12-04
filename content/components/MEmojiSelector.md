@@ -18,16 +18,16 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:683"
-  - "lib@63e26b0:CHANGELOG.md:731"
-  - "lib@63e26b0:CHANGELOG.md:740"
-  - "docs@a6d865f:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@79fce0d:CHANGELOG.md:723"
+  - "lib@79fce0d:CHANGELOG.md:771"
+  - "lib@79fce0d:CHANGELOG.md:780"
+  - "docs@6fd42e9:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MEmojiSelector` is an Android/Gboard-style Unicode Emoji 15.0 picker with a sticky category bar, localStorage-backed recently used emojis, lazy-loaded CLDR localized + English search, Fitzpatrick skin-tone variants, hovered/focused preview footer, and roving keyboard navigation (source: pkg:src/components/MEmojiSelector.vue:2-17; lib@63e26b0:CHANGELOG.md:740).
+`MEmojiSelector` is an Android/Gboard-style Unicode Emoji 15.0 picker with a sticky category bar, localStorage-backed recently used emojis, lazy-loaded CLDR localized + English search, Fitzpatrick skin-tone variants, hovered/focused preview footer, and roving keyboard navigation (source: pkg:src/components/MEmojiSelector.vue:2-17; lib@79fce0d:CHANGELOG.md:780).
 
 ## Usage
 
@@ -64,7 +64,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Accessibility
 
 - **Roles & labels**: category strip has `role="tablist"` with `role="tab"` + `aria-selected` + `aria-label`; each category section has `role="group"` + `aria-label`; each emoji button gets its localized CLDR name as `aria-label` (falling back to the emoji character before names load); the tone popover is `role="radiogroup"` with `role="radio"` + `aria-checked` (source: pkg:src/components/MEmojiSelector.vue:419-460; pkg:src/components/MEmojiSelector.vue:512-529; pkg:src/__tests__/MEmojiSelector.test.ts:35-45).
-- **Locale keys**: uses 17 `M3Locale` keys (`emojiSearch`, `clearSearch`, `emojiRecent`, `emojiNoResults`, `emojiSkinTone`, `emojiSkinTones`, and the 11 `emojiCategory*` keys) (source: pkg:src/components/MEmojiSelector.vue:126-132; pkg:src/components/MEmojiSelector.vue:173-175; pkg:src/components/MEmojiSelector.vue:303; pkg:src/components/MEmojiSelector.vue:410; pkg:src/composables/useLocale.ts:730-745; pkg:src/composables/useLocale.ts:826).
+- **Locale keys**: uses 17 `M3Locale` keys (`emojiSearch`, `clearSearch`, `emojiRecent`, `emojiNoResults`, `emojiSkinTone`, `emojiSkinTones`, and the 11 `emojiCategory*` keys) (source: pkg:src/components/MEmojiSelector.vue:126-132; pkg:src/components/MEmojiSelector.vue:173-175; pkg:src/components/MEmojiSelector.vue:303; pkg:src/components/MEmojiSelector.vue:410; pkg:src/composables/useLocale.ts:737-752; pkg:src/composables/useLocale.ts:833).
 
 ## SSR / Nuxt
 

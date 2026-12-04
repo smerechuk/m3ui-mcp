@@ -13,9 +13,9 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:158-191"
   - "pkg:src/composables/drawGeometry.ts:349-353"
   - "pkg:src/components/MDrawCanvas.vue:593-600"
-  - "lib@63e26b0:CHANGELOG.md:417"
-  - "docs@a6d865f:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:63-70"
+  - "lib@79fce0d:CHANGELOG.md:457"
+  - "docs@6fd42e9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:65-72"
 verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
 ---
 
@@ -36,7 +36,7 @@ Returns the SVG path of a drawing shape (`line`, `arrow`, `rect`, `ellipse`) giv
 
 ## Lifecycle and SSR
 
-Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:63-70).
+Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/composables/drawGeometry.ts:1-3; nuxt:dist/module.mjs:65-72).
 
 ## Behavior
 
@@ -144,4 +144,4 @@ const line = shapePath({ shape: 'line', from: [0, 0], to: [80, 20], size: 2 })
 
 ## Demo
 
-- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@63e26b0:CHANGELOG.md:417).
+- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@79fce0d:CHANGELOG.md:457).

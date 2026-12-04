@@ -11,7 +11,7 @@ sources:
   - "pkg:src/components/MChart.vue:99-131"
   - "pkg:src/components/MChart.vue:215-222"
   - "pkg:src/components/MSegmentedButton.vue:2-7"
-  - "nuxt:dist/module.mjs:50-60"
+  - "nuxt:dist/module.mjs:52-62"
 verified:
   by: "R3"
   at: "2026-12-04"
@@ -28,7 +28,7 @@ For a home dashboard with many independent tiles see the `dashboard-stat-card` r
 
 - `MChart` (entry `@m3ui-vue/m3ui-vue/chart`, peers `chart.js` and `vue-chartjs`): `type` (`line`, `bar`, `pie`, `doughnut`, `radar`), `data` (Chart.js labels and datasets), `options` deep-merged over its themed defaults, `height` (default `300px`), `colors` (M3 role names or CSS colors per series).
 - On the server and until `chart.js` loads in the browser, `MChart` renders only its outer box with the given height, and the chart appears after mount: no hydration mismatch and no `<ClientOnly>` needed, and the page does not jump because the box already has its height (source: pkg:src/components/MChart.vue:99-131; pkg:src/components/MChart.vue:215-222).
-- In Nuxt, `<MChart>` is auto-imported only when `chart.js` is installed in the app; otherwise the module does not register it (source: nuxt:dist/module.mjs:50-60).
+- In Nuxt, `<MChart>` is auto-imported only when `chart.js` is installed in the app; otherwise the module does not register it (source: nuxt:dist/module.mjs:52-62).
 - `MStatCard` (`title`, `value`, `trend`, `trendLabel`, `icon`) for the key numbers; `MSegmentedButton` (`v-model`, `options: { value, label }[]`) for the period (source: pkg:src/components/MSegmentedButton.vue:2-7).
 
 ## M3 guideline

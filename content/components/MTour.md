@@ -10,18 +10,18 @@ nuxt: { autoImport: true, name: MTour }
 related: [MTooltip, MDialog, MButton, MIcon]
 keywords: [tour, walkthrough, onboarding, coach marks, spotlight, step guide]
 sources:
-  - "pkg:src/components/MTour.vue:1-403"
+  - "pkg:src/components/MTour.vue:1-406"
   - "pkg:src/__tests__/MTour.test.ts:31-102"
   - "pkg:src/__tests__/ssr.test.ts:50"
   - "pkg:src/composables/useLocale.ts:10"
   - "pkg:src/composables/useLocale.ts:17-18"
-  - "pkg:src/composables/useLocale.ts:35"
-  - "pkg:src/composables/useLocale.ts:656-676"
+  - "pkg:src/composables/useLocale.ts:37"
+  - "pkg:src/composables/useLocale.ts:663-683"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:263-270"
-  - "lib@63e26b0:CHANGELOG.md:546"
-  - "lib@63e26b0:CHANGELOG.md:952"
-  - "docs@a6d865f:src/pages/components/utility/MTour.vue"
+  - "lib@79fce0d:CHANGELOG.md:303-310"
+  - "lib@79fce0d:CHANGELOG.md:586"
+  - "lib@79fce0d:CHANGELOG.md:992"
+  - "docs@6fd42e9:src/pages/components/utility/MTour.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -63,7 +63,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Accessibility
 
 - Tooltip container sets `role="dialog"` in modal mode or `role="region"` in `interactive` mode, with `aria-label` set to `step.title` (source: pkg:src/components/MTour.vue:313-314).
-- Close button uses `locale.close`; navigation buttons use `prevLabel ?? locale.previous`, `nextLabel ?? locale.next`, and `finishLabel ?? locale.finish` (source: pkg:src/components/MTour.vue:329; pkg:src/components/MTour.vue:363-367; pkg:src/composables/useLocale.ts:656-676).
+- Close button uses `locale.close`; navigation buttons use `prevLabel ?? locale.previous`, `nextLabel ?? locale.next`, and `finishLabel ?? locale.finish` (source: pkg:src/components/MTour.vue:329; pkg:src/components/MTour.vue:363-367; pkg:src/composables/useLocale.ts:663-683).
 - Does not trap keyboard focus or move focus into the tooltip when opened (inferred from source: pkg:src/components/MTour.vue:266-286; pkg:src/components/MTour.vue:310-317).
 
 ## SSR / Nuxt

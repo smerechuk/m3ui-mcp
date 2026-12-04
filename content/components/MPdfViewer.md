@@ -16,12 +16,12 @@ sources:
   - "pkg:src/composables/usePdf.ts:1-456"
   - "pkg:src/pdf.ts:1-15"
   - "pkg:src/__tests__/MPdfViewer.test.ts:1-235"
-  - "lib@63e26b0:CHANGELOG.md:382"
-  - "lib@63e26b0:CHANGELOG.md:393-395"
+  - "lib@79fce0d:CHANGELOG.md:422"
+  - "lib@79fce0d:CHANGELOG.md:433-435"
   - "nuxt:dist/module.mjs:7-17"
-  - "nuxt:dist/module.mjs:56-61"
-  - "docs@a6d865f:src/pages/components/pdf/MPdfViewer.vue"
-  - "docs@a6d865f:src/examples/files/components/Viewer.vue:56"
+  - "nuxt:dist/module.mjs:58-63"
+  - "docs@6fd42e9:src/pages/components/pdf/MPdfViewer.vue"
+  - "docs@6fd42e9:src/examples/files/components/Viewer.vue:56"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -77,9 +77,9 @@ verified:
 ## SSR / Nuxt
 
 - SSR caveats: `usePdf` immediately returns when `typeof window === 'undefined'`, and `coarse` checks `typeof window !== 'undefined'`; on the server `MPdfViewer` renders only the toolbar shell and `#empty` slot without loading `pdfjs-dist` (source: pkg:src/components/MPdfViewer.vue:681; pkg:src/composables/usePdf.ts:192-195).
-- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MPdfViewer>` from `@m3ui-vue/m3ui-vue/pdf` only when `pdfjs-dist` is installed; call `setPdfWorker()` in a client plugin for off-thread parsing (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:56-61; pkg:src/composables/usePdf.ts:106-124).
+- Nuxt: `@m3ui-vue/nuxt` auto-imports `<MPdfViewer>` from `@m3ui-vue/m3ui-vue/pdf` only when `pdfjs-dist` is installed; call `setPdfWorker()` in a client plugin for off-thread parsing (source: nuxt:dist/module.mjs:7-17; nuxt:dist/module.mjs:58-63; pkg:src/composables/usePdf.ts:106-124).
 - Client-only work is confined to `onMounted` (wheel listener, `ResizeObserver`, `fullscreenchange`) and to `usePdf`, which does nothing when `window` is undefined, so the server and the first client render match (toolbar plus `#empty`/blank body) and no `<ClientOnly>` is needed; `pdfjs-dist` is loaded with a dynamic `import()` on the first document, so it stays out of the initial bundle (source: pkg:src/components/MPdfViewer.vue:773-803; pkg:src/composables/usePdf.ts:114-121; pkg:src/composables/usePdf.ts:192-195).
-- In Nuxt the worker is not set up for you (`mapWorker` is MapLibre-only): call `setPdfWorker(workerUrl)` from a client plugin, with `import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'`, or pass `worker-src`; otherwise `loadPdfjs` imports the worker on the main thread (source: pkg:src/composables/usePdf.ts:58-61; pkg:src/composables/usePdf.ts:106-121; nuxt:dist/module.mjs:72-86).
+- In Nuxt the worker is not set up for you (`mapWorker` is MapLibre-only): call `setPdfWorker(workerUrl)` from a client plugin, with `import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'`, or pass `worker-src`; otherwise `loadPdfjs` imports the worker on the main thread (source: pkg:src/composables/usePdf.ts:58-61; pkg:src/composables/usePdf.ts:106-121; nuxt:dist/module.mjs:74-88).
 
 ## Examples
 

@@ -11,10 +11,10 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:390-405"
   - "pkg:src/components/MDrawCanvas.vue:634"
   - "pkg:src/composables/useDrawing.ts:7-14"
-  - "lib@63e26b0:CHANGELOG.md:415"
-  - "lib@63e26b0:CHANGELOG.md:417"
-  - "docs@a6d865f:src/pages/components/draw/MDrawCanvas.vue"
-  - "nuxt:dist/module.mjs:63-70"
+  - "lib@79fce0d:CHANGELOG.md:455"
+  - "lib@79fce0d:CHANGELOG.md:457"
+  - "docs@6fd42e9:src/pages/components/draw/MDrawCanvas.vue"
+  - "nuxt:dist/module.mjs:65-72"
 verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
 ---
 
@@ -37,7 +37,7 @@ Renders an SVG document string into a PNG `Blob` in the browser, `scale` times i
 
 - Browser only: it uses `URL.createObjectURL`, `Image`, `document.createElement('canvas')` and `canvas.toBlob`, none of which exist on the server. Mark callers `client-only` or run them in event handlers and `onMounted` (source: pkg:src/composables/drawGeometry.ts:392-401).
 - The temporary object URL is revoked in a `finally` block, also when decoding fails (source: pkg:src/composables/drawGeometry.ts:402-404).
-- Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: nuxt:dist/module.mjs:63-70).
+- Not auto-imported in Nuxt: import from `@m3ui-vue/m3ui-vue/draw` (source: nuxt:dist/module.mjs:65-72).
 
 ## Behavior
 
@@ -163,4 +163,4 @@ async function toBlob() {
 
 ## Demo
 
-- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@63e26b0:CHANGELOG.md:417).
+- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@79fce0d:CHANGELOG.md:457).

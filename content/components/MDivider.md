@@ -17,8 +17,8 @@ sources:
   - "pkg:src/components/MListItem.vue"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "docs@a6d865f:src/pages/components/data-display/MDivider.vue"
-  - "docs@a6d865f:src/examples/registry.ts"
+  - "docs@6fd42e9:src/pages/components/data-display/MDivider.vue"
+  - "docs@6fd42e9:src/examples/registry.ts"
   - "https://m3.material.io/components/divider"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -62,7 +62,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - Place spacing with `class="my-4"` (the class falls to the root div; inferred from source: pkg:src/components/MDivider.vue:16-31).
 - Do not restyle the colour with `bg-*`: in a horizontal divider the lines are child divs, so a class on the component reaches only the flex row, not the line (source: pkg:src/components/MDivider.vue:22).
-- `inset` is a fixed 64 px (`ms-16`, logical start margin), the same offset the inset line between `MList` rows uses (`start-16`). It is not computed from the real leading size: a row with a 24 px icon has its text at 56 px, one with a 40 px avatar at 72 px (source: pkg:src/components/MDivider.vue:19; pkg:src/components/MListItem.vue:464-468).
+- `inset` is a fixed 64 px (`ms-16`, logical start margin), the same offset the inset line between `MList` rows uses (`start-16`). It is not computed from the real leading size: a row with a 24 px icon has its text at 56 px, one with a 40 px avatar at 72 px (source: pkg:src/components/MDivider.vue:19; pkg:src/components/MListItem.vue:467-471).
 
 ## Accessibility
 

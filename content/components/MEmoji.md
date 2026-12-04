@@ -14,9 +14,9 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:1421"
-  - "docs@a6d865f:src/pages/components/data-display/MEmoji.vue"
-  - "pkg:src/index.ts:242"
+  - "lib@79fce0d:CHANGELOG.md:1461"
+  - "docs@6fd42e9:src/pages/components/data-display/MEmoji.vue"
+  - "pkg:src/index.ts:245"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -117,7 +117,7 @@ const shipments = [
 
 - **`emoji` prop is required**: passing no `emoji` fails type checking; if you need a default `"😀"` button, use `MEmojiButton` (source: pkg:src/components/MEmoji.vue:8; pkg:dist/api.json).
 - **Size is inline and wins over classes**: `font-size`, `width` and `height` are written as inline style from `size`, so `text-xl`, `w-10` or `h-10` on the component have no effect; change `size` instead. The span has no `overflow-hidden`, so a wide ZWJ sequence or flag can spill outside the square (source: pkg:src/components/MEmoji.vue:19-24).
-- **`flagEmoji` is not a composable**: the helper used in the Advanced example is a plain function exported from `@m3ui-vue/m3ui-vue` (phone-number module), not auto-imported by Nuxt; import it as shown (source: pkg:src/index.ts:242).
+- **`flagEmoji` is not a composable**: the helper used in the Advanced example is a plain function exported from `@m3ui-vue/m3ui-vue` (phone-number module), not auto-imported by Nuxt; import it as shown (source: pkg:src/index.ts:245).
 - **Large `size` clipping or OS glyph differences**: `width` and `height` equal `fontSize` with `leading-none`, and native emoji metrics vary slightly across Windows, macOS, Android, and Linux (inferred from source: pkg:src/components/MEmoji.vue:20-21).
 
 ## Demo

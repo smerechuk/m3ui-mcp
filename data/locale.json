@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "source": "pkg:src/composables/useLocale.ts:938",
+ "source": "pkg:src/composables/useLocale.ts:945",
  "keys": [
   {
    "key": "lang",
@@ -9,9 +9,11 @@
    "usedBy": [
     "MAnimatedNumber",
     "MAvailabilityCalendar",
+    "MAvatarGroup",
     "MCalendar",
     "MCalendarHeatmap",
     "MCandlestickChart",
+    "MCarousel",
     "MCertificate",
     "MCommentThread",
     "MCountdown",
@@ -21,23 +23,38 @@
     "MDatePickerModal",
     "MDateRangePicker",
     "MDateRangePickerModal",
+    "MDiffViewer",
+    "MDrawLayers",
     "MEmojiSelector",
+    "MFloorPlan",
+    "MFloorPlanInspector",
+    "MFlow",
     "MGantt",
+    "MLightbox",
+    "MMapCluster",
     "MMeterGroup",
     "MMortgageCalculator",
     "MNotificationCenter",
+    "MOdontogram",
     "MOrderBook",
+    "MPagination",
+    "MPdfSigner",
+    "MPdfViewer",
     "MPhoneInput",
     "MPosKeypad",
     "MProductConfigurator",
+    "MQuiz",
+    "MReactions",
     "MReceipt",
     "MRelativeTime",
     "MResourceTimeline",
     "MScheduler",
     "MSeatMap",
+    "MSimpleCarousel",
     "MSparkline",
     "MTimePickerModal",
     "MTimeScroll",
+    "MTimeline",
     "MTrackingTimeline",
     "MVitalsChart"
    ]
@@ -307,6 +324,22 @@
    ]
   },
   {
+   "key": "increase",
+   "en": "Increase",
+   "pl": null,
+   "usedBy": [
+    "MNumberField"
+   ]
+  },
+  {
+   "key": "decrease",
+   "en": "Decrease",
+   "pl": null,
+   "usedBy": [
+    "MNumberField"
+   ]
+  },
+  {
    "key": "columns",
    "en": "Columns",
    "pl": null,
@@ -379,6 +412,7 @@
     "MMap",
     "MMultiAutocomplete",
     "MMultiSelect",
+    "MNumberField",
     "MPdfViewer",
     "MProductConfigurator",
     "MTagInput"
@@ -1170,6 +1204,7 @@
    "usedBy": [
     "MFormBuilder",
     "MGantt",
+    "MLink",
     "MPdfViewer",
     "MRichTextEditor"
    ]
@@ -1553,6 +1588,46 @@
    "pl": null,
    "usedBy": [
     "MPagination"
+   ]
+  },
+  {
+   "key": "firstPage",
+   "en": "First page",
+   "pl": null,
+   "usedBy": [
+    "MPagination"
+   ]
+  },
+  {
+   "key": "lastPage",
+   "en": "Last page",
+   "pl": null,
+   "usedBy": [
+    "MPagination"
+   ]
+  },
+  {
+   "key": "goToPage",
+   "en": "Page {page}",
+   "pl": null,
+   "usedBy": [
+    "MPagination"
+   ]
+  },
+  {
+   "key": "pagination",
+   "en": "Pagination",
+   "pl": null,
+   "usedBy": [
+    "MPagination"
+   ]
+  },
+  {
+   "key": "opensInNewTab",
+   "en": "opens in a new tab",
+   "pl": null,
+   "usedBy": [
+    "MLink"
    ]
   },
   {
@@ -6376,6 +6451,11 @@
   {
    "name": "arLocale",
    "lang": "ar",
+   "entry": "@m3ui-vue/m3ui-vue/locales"
+  },
+  {
+   "name": "plLocale",
+   "lang": "pl",
    "entry": "@m3ui-vue/m3ui-vue/locales"
   }
  ]

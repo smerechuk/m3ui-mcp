@@ -21,11 +21,12 @@ sources:
   - "material-web@875a8b6:tokens/versions/v0_192/_md-comp-dialog.scss"
   - "https://m3.material.io/components/dialogs"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MDialog.vue:36-63"
-  - "pkg:src/components/MDialog.vue:104-109"
-  - "pkg:src/components/MDialog.vue:142-160"
+  - "pkg:src/components/MDialog.vue:41-68"
+  - "pkg:src/components/MDialog.vue:109-114"
+  - "pkg:src/components/MDialog.vue:158-177"
   - "pkg:src/composables/_useEscapeStack.ts"
   - "pkg:src/composables/_useScrollLock.ts"
+  - "pkg:src/composables/_useFocusTrap.ts"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -78,22 +79,22 @@ the dialog is reported.
   `persistent`, `fullscreen`, `closable`, `closeLabel`, `bare`; slots `default`, `icon`, `title`, `actions`
   (source: pkg:dist/api.json). Root is `<Teleport to="body">`; the surface has `role="dialog"`, `aria-modal="true"`,
   `aria-labelledby` the title (or `aria-label` when `bare`)
-  (source: pkg:src/components/MDialog.vue:142-160).
+  (source: pkg:src/components/MDialog.vue:158-177).
 - `MConfirmDialog`: `v-model`, `title`, `message`, `confirmLabel`, `cancelLabel`, `danger`, `loading`; emits `confirm`
   (source: pkg:dist/api.json). This is the M3UI shape of `type="alert"`.
 - Escape goes through a shared stack so only the top surface closes; a `persistent` dialog on top swallows Escape
   (source: pkg:src/composables/_useEscapeStack.ts). Scroll lock is counted across stacked modals
   (source: pkg:src/composables/_useScrollLock.ts). Both are internal (not exported).
-- A divider above the actions shows only while content has more to scroll (source: pkg:src/components/MDialog.vue:104-109).
+- A divider above the actions shows only while content has more to scroll (source: pkg:src/components/MDialog.vue:109-114).
 
 ## Differences
 
 | Topic | Material Web | M3UI |
 |---|---|---|
 | Implementation | native `<dialog>` + `showModal()` | Teleport + `role="dialog"` `aria-modal` |
-| Focus trap | built in (sentinels), `no-focus-trap` | **none in the component** (no focus handling found in `MDialog.vue`, inferred from source); the page behind stays tabbable |
-| Initial focus | first focusable, or `[autofocus]` | none set by the component |
-| Return focus on close | native `<dialog>` restores it | not handled by the component (inferred from source) |
+| Focus trap | built in (sentinels), `no-focus-trap` | built in since 1.11.0 (shared `_useFocusTrap`; Tab cycles inside the top-most surface), no opt-out; the page behind is not `inert` (source: pkg:src/composables/_useFocusTrap.ts:3-12) |
+| Initial focus | first focusable, or `[autofocus]` | `[autofocus]`/`[data-autofocus]`, else the first control (the close button skipped), else the surface (source: pkg:src/components/MDialog.vue:116-126) |
+| Return focus on close | native `<dialog>` restores it | restored to the opener unless the user moved focus elsewhere (source: pkg:src/composables/_useFocusTrap.ts:84-135) |
 | Alert variant | `type="alert"` → `role="alertdialog"` | `MConfirmDialog` (still `role="dialog"`) |
 | Result | `returnValue` from `form method=dialog` buttons | `v-model` + your own button handlers; `confirm` event on `MConfirmDialog` |
 | Scrim click | cancels (cancelable `cancel`) | closes unless `persistent` |
@@ -106,7 +107,7 @@ the dialog is reported.
 ## Practical notes
 
 Confirmation dialogs in the warehouse flows ("Zakończyć zbieranie?") should use `MConfirmDialog` with `danger` for
-destructive actions. Because `MDialog` does not trap focus, move focus to the primary control yourself on open
-(the component never calls `focus()`, inferred from source) and keep the scanner input out of the page behind it; see
+destructive actions. `MDialog` traps focus since 1.11.0; give the control that should take focus first `autofocus`
+(otherwise the first control gets it) and keep the scanner input out of the page behind it; see
 `a11y-patterns.md` for the trap pattern. Never rely on a native `<dialog>` result code: read the answer from the
 button handlers.

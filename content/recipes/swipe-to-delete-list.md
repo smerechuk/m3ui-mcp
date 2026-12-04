@@ -10,11 +10,11 @@ sources:
   - "pkg:src/components/MSwipeToDismiss.vue:5-6"
   - "pkg:src/components/MSwipeToDismiss.vue:96"
   - "pkg:src/components/MSwipeToDismiss.vue:240-245"
-  - "pkg:src/components/MListItem.vue:120"
-  - "pkg:src/components/MListItem.vue:302-306"
+  - "pkg:src/components/MListItem.vue:122"
+  - "pkg:src/components/MListItem.vue:305-309"
   - "pkg:src/components/MPullToRefresh.vue:291-311"
-  - "pkg:src/composables/useToast.ts:45-51"
-  - "pkg:src/components/MSnackbar.vue:128-140"
+  - "pkg:src/composables/useToast.ts:49-57"
+  - "pkg:src/components/MSnackbar.vue:131-143"
   - "pkg:src/composables/_useSegmentRuns.ts:1-26"
 verified:
   by: "R3"
@@ -31,7 +31,7 @@ Do not make a swipe the only way to delete: it is invisible and hard for some us
 ## Components
 
 - `MSwipeToDismiss` wraps one row: `v-model` (`'settled'`, `'start-to-end'`, `'end-to-start'`), `startToEnd` / `endToStart` to allow each direction, `threshold`, the `#background` slot (`{ direction, target, progress }`) for the layer revealed under the row, and `@dismiss` with the direction. It does not remove the item: you do that in `@dismiss` (source: pkg:src/components/MSwipeToDismiss.vue:5-6; pkg:src/components/MSwipeToDismiss.vue:96).
-- `useToast().info(message, { duration, icon, action: { label, onClick } })` for the undo snackbar; the action button calls `onClick` and closes the snackbar (source: pkg:src/composables/useToast.ts:45-51; pkg:src/components/MSnackbar.vue:128-140).
+- `useToast().info(message, { duration, icon, action: { label, onClick } })` for the undo snackbar; the action button calls `onClick` and closes the snackbar (source: pkg:src/composables/useToast.ts:49-57; pkg:src/components/MSnackbar.vue:131-143).
 - `MPullToRefresh` around the scrolling list: `refreshing` and `@refresh`. It needs a fixed height, because its own box is the scroller (source: pkg:src/components/MPullToRefresh.vue:291-311).
 - `MListItem` with an `MCheckbox` in `#leading` for "done", `MFab` for "Dodaj".
 
@@ -136,7 +136,7 @@ On a desktop people use a mouse; dragging a row works but nobody expects it. Sho
 
 - The row's content must have its own opaque background (`bg-surface` on `MListItem`), or the red `#background` shows through at rest (source: pkg:src/components/MSwipeToDismiss.vue:240-245).
 - `MSwipeToDismiss` keeps the row dismissed until its `v-model` returns to `'settled'`; set it back when you remove the item, or an undone row comes back swiped away.
-- `leading="checkbox"` on `MListItem` shows the selection of an `MList` with `multi-select`, not a value of yours: for a "done" checkbox put `MCheckbox` in `#leading` as above (source: pkg:src/components/MListItem.vue:120).
-- Inside `MList` the wrapper adds a `<div>` between `<ul>` and each row's `<li>`; the explicit `role="list"` / `role="listitem"` keep it a list for screen readers, but `segmented` does not work there (its runs count only direct list items): use `dividers` (source: pkg:src/components/MListItem.vue:302-306; pkg:src/composables/_useSegmentRuns.ts:1-26).
+- `leading="checkbox"` on `MListItem` shows the selection of an `MList` with `multi-select`, not a value of yours: for a "done" checkbox put `MCheckbox` in `#leading` as above (source: pkg:src/components/MListItem.vue:122).
+- Inside `MList` the wrapper adds a `<div>` between `<ul>` and each row's `<li>`; the explicit `role="list"` / `role="listitem"` keep it a list for screen readers, but `segmented` does not work there (its runs count only direct list items): use `dividers` (source: pkg:src/components/MListItem.vue:305-309; pkg:src/composables/_useSegmentRuns.ts:1-26).
 - Undo only works while the item is still in memory: delete on the server after the snackbar closes, or send the delete at once and restore it on undo.
 - A mostly horizontal swipe that also moves a little down can start a pull-to-refresh at the top of the list; test both gestures on a real phone.

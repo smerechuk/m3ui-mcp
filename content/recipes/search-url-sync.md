@@ -8,10 +8,10 @@ guidelines: [accessibility, interaction-states]
 keywords: [search page, search results, url sync, query string, query params, shareable search, back button, filters in url, deep link, debounce search, router query]
 sources:
   - "pkg:src/components/MSearchField.vue:2-14"
-  - "pkg:src/components/MSearchField.vue:70"
-  - "pkg:src/components/MSearchField.vue:104-106"
-  - "pkg:src/components/MChip.vue:208"
-  - "pkg:src/components/MPagination.vue:24-32"
+  - "pkg:src/components/MSearchField.vue:71"
+  - "pkg:src/components/MSearchField.vue:105-107"
+  - "pkg:src/components/MChip.vue:210"
+  - "pkg:src/components/MPagination.vue:32-40"
 verified:
   by: "R3"
   at: "2026-12-04"
@@ -26,8 +26,8 @@ For a small list filtered in memory with nothing to share see `list-search-empty
 
 ## Components
 
-- `MSearchField`: the search pill. `v-model` on every keystroke, `search` on Enter, `clear` from the clear button or Escape; it renders `<input type="search">` named by `label` (source: pkg:src/components/MSearchField.vue:2-14; pkg:src/components/MSearchField.vue:70; pkg:src/components/MSearchField.vue:104-106).
-- `MChip type="filter"` for categories (`aria-pressed`), `MSelect` for the sort (source: pkg:src/components/MChip.vue:208).
+- `MSearchField`: the search pill. `v-model` on every keystroke, `search` on Enter, `clear` from the clear button or Escape; it renders `<input type="search">` named by `label` (source: pkg:src/components/MSearchField.vue:2-14; pkg:src/components/MSearchField.vue:71; pkg:src/components/MSearchField.vue:105-107).
+- `MChip type="filter"` for categories (`aria-pressed`), `MSelect` for the sort (source: pkg:src/components/MChip.vue:210).
 - `MPagination` (`v-model:page`, `perPage`, `total`) under the results.
 - `MList` / `MListItem` for the results, `MEmptyState` for none, `MLoadingIndicator` while the first page loads.
 - `useDebounce` (Nuxt: `useM3Debounce`): the URL changes once the typing pauses, not on every key.
@@ -191,6 +191,6 @@ Put the filters in a left column (more than categories: price range, availabilit
 - `route.query` values are strings or arrays of strings, chosen by whoever wrote the link: validate them (known categories, a positive page number) before use, as the computed above does.
 - Typing with `push` adds one history entry per letter, and Back walks through "k", "ka", "kar"…: write the typed text with `replace` and the debounce, and use `push` for deliberate changes (Enter, a chip, a page).
 - Reset `page` to 1 whenever the query, a filter or the sort changes, or the new search opens on page 7 of nothing; `update()` does it by default.
-- `MPagination` needs `perPage` above 0; with 0 it shows "Infinity" pages (source: pkg:src/components/MPagination.vue:24-32).
+- `MPagination` needs `perPage` above 0; with 0 it shows "Infinity" pages (source: pkg:src/components/MPagination.vue:32-40).
 - `MSearchField` sends `search` only on Enter; the debounced `update:modelValue` handles typing. Do not also fetch on every keystroke.
 - Keep personal data out of the URL (e-mails, phone numbers): addresses end up in logs, history and shared links.

@@ -14,7 +14,7 @@ sources:
   - "pkg:src/components/MPdfSigner.vue:1-433"
   - "pkg:src/composables/pdfSign.ts:1-141"
   - "pkg:src/pdf-sign.ts:1-5"
-  - "nuxt:dist/module.mjs:1-128"
+  - "nuxt:dist/module.mjs:1-130"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -51,7 +51,7 @@ Exposed: `save(options?)` → `Promise<Uint8Array>` — the signed PDF; `next()`
 
 ## SSR / Nuxt
 
-- No `<ClientOnly>` required for correctness: pdf.js loads lazily through `MPdfViewer` (nothing on the server), the signature pad and canvas work happen in event handlers, and `pdf-lib` is a dynamic `import()` inside `signPdf`, so it is fetched only when `save()` is called. A missing `pdf-lib` therefore surfaces only at save time; in Nuxt the `/pdf-sign` components are registered only when `pdf-lib` resolves, while `pdfjs-dist` is not checked (source: pkg:src/composables/pdfSign.ts:105-108; pkg:src/components/MPdfSigner.vue:310-317; nuxt:dist/module.mjs:16-17; nuxt:dist/module.mjs:51-56).
+- No `<ClientOnly>` required for correctness: pdf.js loads lazily through `MPdfViewer` (nothing on the server), the signature pad and canvas work happen in event handlers, and `pdf-lib` is a dynamic `import()` inside `signPdf`, so it is fetched only when `save()` is called. A missing `pdf-lib` therefore surfaces only at save time; in Nuxt the `/pdf-sign` components are registered only when `pdf-lib` resolves, while `pdfjs-dist` is not checked (source: pkg:src/composables/pdfSign.ts:105-108; pkg:src/components/MPdfSigner.vue:310-317; nuxt:dist/module.mjs:16-17; nuxt:dist/module.mjs:53-58).
 - Set the pdf.js worker once with `setPdfWorker()` from `@m3ui-vue/m3ui-vue/pdf` in a client plugin, or pass `worker-src` (forwarded to the inner viewer); Nuxt's `mapWorker` option does not cover pdf.js (source: pkg:src/components/MPdfSigner.vue:48-49; pkg:src/components/MPdfSigner.vue:313).
 
 ## Examples

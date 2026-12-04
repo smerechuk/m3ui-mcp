@@ -16,8 +16,8 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:232"
-  - "docs@a6d865f:src/pages/components/data-display/MOrderTicket.vue"
+  - "lib@79fce0d:CHANGELOG.md:272"
+  - "docs@6fd42e9:src/pages/components/data-display/MOrderTicket.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -29,7 +29,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Order-fulfillment boards, packing queue cards, KDS screens or batch-picking stations where operators need live SLA age cues and one-tap line completion (source: pkg:src/components/MOrderTicket.vue:38-41; docs@a6d865f:src/pages/components/data-display/MOrderTicket.vue).
+- Order-fulfillment boards, packing queue cards, KDS screens or batch-picking stations where operators need live SLA age cues and one-tap line completion (source: pkg:src/components/MOrderTicket.vue:38-41; docs@6fd42e9:src/pages/components/data-display/MOrderTicket.vue).
 - Read-only historical tickets with frozen elapsed duration (`finishedAt` + `readonly`) (source: pkg:src/components/MOrderTicket.vue:62-75; pkg:src/__tests__/MOrderTicket.test.ts:38-42).
 
 ### When not to use
@@ -70,7 +70,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## SSR / Nuxt
 
 - Renders cleanly on SSR (`ssr.test.ts` renders `{ number: 1, createdAt: 0, items: [{ id: 1, name: 'Pizza' }] }`); the shared `window.setInterval` starts only on client mount when `typeof window !== 'undefined'` (source: pkg:src/components/MOrderTicket.vue:22-27; pkg:src/components/MOrderTicket.vue:90-93; pkg:src/__tests__/ssr.test.ts:30; pkg:src/__tests__/ssr.test.ts:65-77).
-- Auto-imported in Nuxt as `<MOrderTicket>` (source: nuxt:dist/module.mjs:56-60).
+- Auto-imported in Nuxt as `<MOrderTicket>` (source: nuxt:dist/module.mjs:58-62).
 - **Hydration mismatch.** The elapsed time (`m:ss` in the header, and the warn / late colour level) is derived from a module-level clock that setup refreshes with `Date.now()` when no ticket is mounted yet; the interval starts only in `onMounted`. The server HTML and the first client render are made at different seconds, so the timer text differs on hydration unless `finishedAt` is set (it freezes the value). The clock ref is module state shared by every ticket and every request on a server (source: pkg:src/components/MOrderTicket.vue:17-33; pkg:src/components/MOrderTicket.vue:90-93; pkg:src/components/MOrderTicket.vue:99-119).
 
 ## Examples

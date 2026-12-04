@@ -21,9 +21,10 @@ sources:
   - "material-web@875a8b6:tokens/versions/v0_192/_md-comp-outlined-text-field.scss"
   - "material-web@875a8b6:tokens/_md-comp-filled-field.scss"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MTextField.vue:107-139"
-  - "pkg:src/components/MTextField.vue:165-235"
+  - "pkg:src/components/MTextField.vue:118-151"
+  - "pkg:src/components/MTextField.vue:177-252"
   - "material-web@875a8b6:textfield/internal/text-field.ts"
+  - "pkg:src/composables/_splitAttrs.ts"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -74,20 +75,20 @@ separate family of specialised fields (`MNumberField`, `MMaskField`, `MSearchFie
 
 | Topic | Material Web | M3UI |
 |---|---|---|
-| Native attributes | `inputmode`, `pattern`, `maxlength`, `min/max/step`, `placeholder`, `readonly`, `name`… as properties | only `type`, `autocomplete`, `required`, `disabled` reach the input (pkg:src/components/MTextField.vue:201-214). Other attributes on `<MTextField>` fall through to the root `<div>` (Vue default; no `inheritAttrs: false`, pkg:src/components/MTextField.vue:166) — `inputmode="numeric"` or `enterkeyhint` on the component do **not** reach the input (inferred from source). Set them through the exposed `inputEl` |
-| Error announcement | `role="alert"` on error text, `aria-invalid`, `aria-describedby` | error and hint are plain `<p>` elements below the field (pkg:src/components/MTextField.vue:232-233); no `aria-invalid`, no `aria-describedby` (inferred from source: pkg:src/components/MTextField.vue:232-233) |
+| Native attributes | `inputmode`, `pattern`, `maxlength`, `min/max/step`, `placeholder`, `readonly`, `name`… as properties | since 1.11.0 every attribute except `class`, `style` and `data-*` goes to the `<input>` (`inputmode`, `enterkeyhint`, `pattern`, `maxlength`, `readonly`, `aria-*`, `id`), and `placeholder` is a prop shown while focused; `type`, `name`, `autocomplete`, `required`, `disabled` are props (source: pkg:src/composables/_splitAttrs.ts:3-11; pkg:src/components/MTextField.vue:250-287) |
+| Error announcement | `role="alert"` on error text, `aria-invalid`, `aria-describedby` | error and hint are plain `<p>` elements below the field (pkg:src/components/MTextField.vue:249-250); no `aria-invalid`, no `aria-describedby` (inferred from source: pkg:src/components/MTextField.vue:249-250) |
 | Validation | constraint validation API, `reportValidity()` | none built in: drive `error` / `errorLabel` from your own validation |
 | Character counter | automatic with `maxlength` | none |
 | Prefix / suffix text | `prefix-text`, `suffix-text` | none (use `MMaskField`, `MNumberField`, or the `trailing` slot) |
 | Icons | leading/trailing icon slots | `leadingIcon` prop, `trailing` slot, `clearable` |
 | Textarea | `type="textarea"` | `multiline` (+ `autoGrow`) |
 | Form value | form-associated (`name`) | none: v-model only |
-| Floating label in outlined | notch in the outline | the label sits on a background patch (`--field-bg`, auto-detected or `fieldBg`) (pkg:src/components/MTextField.vue:167-176) |
-| Filled focus indicator | 3px (field) | `focus:border-b-2` (2px) (pkg:src/components/MTextField.vue:127) |
+| Floating label in outlined | notch in the outline | the label sits on a background patch (`--field-bg`, auto-detected or `fieldBg`) (pkg:src/components/MTextField.vue:179-188) |
+| Filled focus indicator | 3px (field) | `focus:border-b-2` (2px) (pkg:src/components/MTextField.vue:138) |
 
 ## Practical notes
 
-- Scanner fields on the phone: set `inputmode`, `enterkeyhint` and `autocapitalize` on `inputEl` after mount (they
-  cannot be passed as attributes) — or use a dedicated input component in the app.
+- Scanner fields on the phone: pass `inputmode`, `enterkeyhint` and `autocapitalize` as attributes; since 1.11.0 they
+  reach the `<input>` (source: pkg:src/composables/_splitAttrs.ts:3-11).
 - Announce field errors yourself (for example an `aria-live` region or `useToast` for submit errors), because
   `errorLabel` is not announced or linked to the input.

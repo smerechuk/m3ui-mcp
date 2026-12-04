@@ -12,8 +12,8 @@ keywords: [breadcrumbs, breadcrumb, trail, path, hierarchy, location]
 sources:
   - "pkg:src/components/MBreadcrumbs.vue"
   - "pkg:dist/index.d.ts"
-  - "docs@a6d865f:src/pages/components/navigation/MBreadcrumbs.vue"
-  - "lib@63e26b0:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/navigation/MBreadcrumbs.vue"
+  - "lib@79fce0d:CHANGELOG.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -159,7 +159,7 @@ const items = [
 - `to` is decoration: nothing navigates until your `select` handler does. Do not expect a `RouterLink` (see Behavior).
 - Labels are not truncated or wrapped; very long names stretch the row and scroll it.
 - The `aria-label` is English only; if localized accessibility matters, wrap the component or add your own `<nav>` (see Accessibility).
-- The type `BreadcrumbItem` is exported from the entry point's `.d.ts` (source: pkg:dist/index.d.ts:316) and listed in the component's `types` array in `api.json` (though absent from top-level `types`); the item object is not validated, so a missing `label` renders an empty button.
+- The type `BreadcrumbItem` is exported from the entry point's `.d.ts` (source: pkg:dist/index.d.ts:319) and listed in the component's `types` array in `api.json` (though absent from top-level `types`); the item object is not validated, so a missing `label` renders an empty button.
 
 ## Demo
 

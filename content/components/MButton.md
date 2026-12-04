@@ -13,24 +13,24 @@ nuxt: { autoImport: true, name: MButton }
 related: [MIconButton, MToggleButton, MSplitButton, MButtonGroup, MFab, MExportButton]
 keywords: [button, cta, action, submit, filled button, tonal button, outlined button, text button, elevated button, loading button]
 sources:
-  - "pkg:src/components/MButton.vue:15-71"
-  - "pkg:src/components/MButton.vue:73-97"
-  - "pkg:src/components/MButton.vue:99-186"
-  - "pkg:src/components/MButton.vue:189-209"
+  - "pkg:src/components/MButton.vue:16-73"
+  - "pkg:src/components/MButton.vue:75-105"
+  - "pkg:src/components/MButton.vue:111-199"
+  - "pkg:src/components/MButton.vue:202-222"
   - "pkg:src/__tests__/MButton.test.ts:7-22"
   - "pkg:src/directives/vRipple.ts:41-78"
   - "pkg:src/components/MSpinner.vue:72-73"
-  - "pkg:src/components/MIcon.vue:31-38"
+  - "pkg:src/components/MIcon.vue:47-54"
   - "pkg:src/components/MExportButton.vue:85"
   - "pkg:src/directives/vFocusRing.ts:35-40"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:456"
-  - "lib@63e26b0:CHANGELOG.md:910"
-  - "lib@63e26b0:CHANGELOG.md:933-935"
+  - "lib@79fce0d:CHANGELOG.md:496"
+  - "lib@79fce0d:CHANGELOG.md:950"
+  - "lib@79fce0d:CHANGELOG.md:973-975"
   - "material-web@875a8b6:docs/components/button.md:65-260"
   - "https://m3.material.io/components/buttons/overview"
   - "https://m3.material.io/components/buttons/guidelines"
-  - "docs@a6d865f:src/pages/components/buttons/MButton.vue"
+  - "docs@6fd42e9:src/pages/components/buttons/MButton.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -39,7 +39,7 @@ verified:
 
 ## Summary
 
-`MButton` is the standard M3 text button: five variants (filled, tonal, outlined, text, elevated), five Expressive size tiers (xs to xl), a pill or squared shape, an optional leading or trailing icon, a loading state and optional router-link rendering (source: pkg:src/components/MButton.vue:15-71).
+`MButton` is the standard M3 text button: five variants (filled, tonal, outlined, text, elevated), five Expressive size tiers (xs to xl), a pill or squared shape, an optional leading or trailing icon, a loading state and optional router-link rendering (source: pkg:src/components/MButton.vue:16-73).
 
 ## Usage
 
@@ -47,7 +47,7 @@ verified:
 
 - The visible, labelled action of a form, dialog, card or screen: "Zapisz", "Potwierdź", "Anuluj" (source: https://m3.material.io/components/buttons/guidelines).
 - Emphasis comes from the variant: `filled` for the one primary action, `tonal` for a secondary one, `outlined` and `text` for lower-priority ones, `elevated` when a button must stand out from a patterned surface (source: https://m3.material.io/components/buttons/guidelines).
-- Navigation that should look like a button: pass `to` and it renders a `RouterLink` (source: pkg:src/components/MButton.vue:73).
+- Navigation that should look like a button: pass `to` and it renders a `RouterLink` (source: pkg:src/components/MButton.vue:75).
 
 ### When not to use
 
@@ -58,47 +58,47 @@ verified:
 
 ## Anatomy and variants
 
-- Root element: `<button>` (or `RouterLink` when `to` is set) with a state-layer overlay (`before:`), the ripple, an optional `MIcon` or `MSpinner`, and the default slot as label (source: pkg:src/components/MButton.vue:189-209).
-- `variant`: `filled` (default), `tonal`, `outlined`, `text`, `elevated`. Mapping: filled `bg-primary`, tonal `bg-secondary-container`, elevated `bg-surface-container-low` with elevation 1, outlined `border-outline-variant`, text has no container (source: pkg:src/components/MButton.vue:159-186).
-- `size`: `xs` 32px, `sm` 40px (default), `md` 56px, `lg` 96px, `xl` 136px, each with its own label typescale, icon size, icon-label gap and padding. M3 describes `lg` and `xl` as hero buttons, not everyday UI (source: pkg:src/components/MButton.vue:138-144; pkg:dist/api.json).
-- `shape`: `rounded` is always a pill; `squared` radius is 12px for xs and sm, 16px for md and 28px for lg and xl (source: pkg:src/components/MButton.vue:157).
-- `color`: `primary` (default), `error`, or any CSS color string; see Styling for what a CSS color does (source: pkg:src/components/MButton.vue:75-89).
-- `icon` and `iconPos` (`leading` default, `trailing`); `iconFilled` draws the icon with the FILL axis. Padding is the same on either side (source: pkg:src/components/MButton.vue:199-207; lib@63e26b0:CHANGELOG.md:910).
-- A text button has narrower horizontal padding than the other variants (source: pkg:src/components/MButton.vue:138-151).
+- Root element: `<button>` (or `RouterLink` when `to` is set) with a state-layer overlay (`before:`), the ripple, an optional `MIcon` or `MSpinner`, and the default slot as label (source: pkg:src/components/MButton.vue:202-222).
+- `variant`: `filled` (default), `tonal`, `outlined`, `text`, `elevated`. Mapping: filled `bg-primary`, tonal `bg-secondary-container`, elevated `bg-surface-container-low` with elevation 1, outlined `border-outline-variant`, text has no container (source: pkg:src/components/MButton.vue:172-199).
+- `size`: `xs` 32px, `sm` 40px (default), `md` 56px, `lg` 96px, `xl` 136px, each with its own label typescale, icon size, icon-label gap and padding. M3 describes `lg` and `xl` as hero buttons, not everyday UI (source: pkg:src/components/MButton.vue:151-157; pkg:dist/api.json).
+- `shape`: `rounded` is always a pill; `squared` radius is 12px for xs and sm, 16px for md and 28px for lg and xl (source: pkg:src/components/MButton.vue:170).
+- `color`: `primary` (default), `error`, or any CSS color string; see Styling for what a CSS color does (source: pkg:src/components/MButton.vue:77-97).
+- `icon` and `iconPos` (`leading` default, `trailing`); `iconFilled` draws the icon with the FILL axis. Padding is the same on either side (source: pkg:src/components/MButton.vue:212-220; lib@79fce0d:CHANGELOG.md:950).
+- A text button has narrower horizontal padding than the other variants (source: pkg:src/components/MButton.vue:151-164).
 
 ## Behavior
 
-- Plain `<button type="button">` by default. It does **not** submit a form unless you pass `type="submit"` (source: pkg:src/components/MButton.vue:64; pkg:src/components/MButton.vue:194).
-- `loading` replaces the icon with an `MSpinner` (on the `iconPos` side, even when there is no `icon`) and sets the native `disabled` attribute, so clicks are not emitted while it is true (source: pkg:src/components/MButton.vue:194; pkg:src/components/MButton.vue:199-207).
-- `disabled` sets the native `disabled` attribute and turns the ripple off (source: pkg:src/components/MButton.vue:194; pkg:src/components/MButton.vue:197).
-- `MButton` declares no emits: `@click` and other DOM listeners fall through to the root element (inferred from source: pkg:src/components/MButton.vue:15-71; pkg:dist/api.json).
-- Hover and press use a `before:` overlay in the content color at 8% (hover) and 10% (keyboard focus and press; 12% pressed before 1.10.0) opacity, only while enabled (source: pkg:src/components/MButton.vue:99-105).
-- The press ripple is the `v-ripple` directive: it starts on the primary-button `pointerdown` and is drawn in its own clipping layer (source: pkg:src/components/MButton.vue:197; pkg:src/directives/vRipple.ts:41-78). `rippleColor` overrides its color.
-- Disabled look follows M3: content at 38% on-surface, container (or the outlined border) at 10% (source: pkg:src/components/MButton.vue:107-124; lib@63e26b0:CHANGELOG.md:934-935).
+- Plain `<button type="button">` by default. It does **not** submit a form unless you pass `type="submit"` (source: pkg:src/components/MButton.vue:66; pkg:src/components/MButton.vue:207).
+- `loading` replaces the icon with an `MSpinner` (on the `iconPos` side, even when there is no `icon`) and sets the native `disabled` attribute, so clicks are not emitted while it is true (source: pkg:src/components/MButton.vue:207; pkg:src/components/MButton.vue:212-220).
+- `disabled` sets the native `disabled` attribute and turns the ripple off (source: pkg:src/components/MButton.vue:207; pkg:src/components/MButton.vue:210).
+- `MButton` declares no emits: `@click` and other DOM listeners fall through to the root element (inferred from source: pkg:src/components/MButton.vue:16-73; pkg:dist/api.json).
+- Hover and press use a `before:` overlay in the content color at 8% (hover) and 10% (keyboard focus and press; 12% pressed before 1.10.0) opacity, only while enabled (source: pkg:src/components/MButton.vue:111-118).
+- The press ripple is the `v-ripple` directive: it starts on the primary-button `pointerdown` and is drawn in its own clipping layer (source: pkg:src/components/MButton.vue:210; pkg:src/directives/vRipple.ts:41-78). `rippleColor` overrides its color.
+- Disabled look follows M3: content at 38% on-surface, container (or the outlined border) at 10% (source: pkg:src/components/MButton.vue:120-137; lib@79fce0d:CHANGELOG.md:974-975).
 
 ## Styling
 
-- Variant, size and shape are props; do not restyle through classes. Roles come from theme tokens (`bg-primary`, `bg-secondary-container`, `text-on-primary`...), so a different palette or dark mode recolors every button (source: pkg:src/components/MButton.vue:159-186).
-- `contentColor` recolors label and icon over the variant: an M3 role (`on-surface`, `on-primary-container`...) becomes `var(--color-<role>)`, anything else is used as a CSS color. It is ignored while `disabled` or `loading` (source: pkg:src/components/MButton.vue:91-97; pkg:src/__tests__/MButton.test.ts:7-22).
-- A CSS `color` (anything other than `primary` or `error`) overrides `--color-primary`, `--color-primary-container`, `--color-on-primary` (always white) and `--color-on-primary-container` on that button only. The container variable is the color with `33` appended, so it is valid only for hex colors (source: pkg:src/components/MButton.vue:75-87).
-- Because only the `primary-*` variables are overridden, a CSS `color` changes `filled`, `text` and `elevated`, and the label of `outlined` (its border stays `outline-variant`), but not `tonal`, which paints with the secondary-container role (inferred from source: pkg:src/components/MButton.vue:79-87; pkg:src/components/MButton.vue:166-178).
+- Variant, size and shape are props; do not restyle through classes. Roles come from theme tokens (`bg-primary`, `bg-secondary-container`, `text-on-primary`...), so a different palette or dark mode recolors every button (source: pkg:src/components/MButton.vue:172-199).
+- `contentColor` recolors label and icon over the variant: an M3 role (`on-surface`, `on-primary-container`...) becomes `var(--color-<role>)`, anything else is used as a CSS color. It is ignored while `disabled` or `loading` (source: pkg:src/components/MButton.vue:99-105; pkg:src/__tests__/MButton.test.ts:7-22).
+- A CSS `color` (anything other than `primary` or `error`: a hex value, `rgb()`, a name, `var(--x)`) overrides `--color-primary`, `--color-on-primary`, `--color-primary-container`, `--color-on-primary-container` and the two `secondary-container` variables on that button only. The containers are `color-mix(in srgb, <color> 20%, transparent)`, so any CSS color works. The label on `filled` is black or white by contrast for a hex color and white for any other form; `contentColor` overrides it (source: pkg:src/components/MButton.vue:20-25; pkg:src/components/MButton.vue:81-95).
+- A CSS `color` therefore changes every variant: `filled`, `text` and `elevated` through `primary`, `tonal` through the tinted `secondary-container`, and the label of `outlined` (its border stays `outline-variant`) (source: pkg:src/components/MButton.vue:81-95; pkg:src/components/MButton.vue:172-199).
 - Do not add `rounded-*`, `h-*` or `px-*` classes to resize or reshape; use `size` and `shape` (they carry matching padding and icon sizes).
-- `class` and other attributes fall through to the root element (single-root component), which is how you add `w-full` (inferred from source: pkg:src/components/MButton.vue:189-209).
-- Layout contract: the root is `inline-flex` with `items-center justify-center`, a fixed tier height (`h-8`, `h-10`, `h-14`, `h-24`, `h-[136px]`), `whitespace-nowrap` and `overflow-hidden`. It is content-wide (not full-width) and has no `shrink-0`, `min-w-0` or `truncate`: a long label (for example Polish "Potwierdź zebranie wszystkich pozycji") never wraps, so inside a narrow flex or grid cell it is clipped at the pill edge without an ellipsis. Shorten the label or give the button `w-full` and a smaller `size` (source: pkg:src/components/MButton.vue:99-101; pkg:src/components/MButton.vue:138-147).
+- `class` and other attributes fall through to the root element (single-root component), which is how you add `w-full` (inferred from source: pkg:src/components/MButton.vue:202-222).
+- Layout contract: the root is `inline-flex` with `items-center justify-center`, a fixed tier height (`h-8`, `h-10`, `h-14`, `h-24`, `h-[136px]`) and `whitespace-nowrap`. Since 1.11.0 it no longer has `overflow-hidden` (the state layer rounds itself and the ripple clips in its own layer). It is content-wide (not full-width) and has no `shrink-0`, `min-w-0` or `truncate`: a long label (for example Polish "Potwierdź zebranie wszystkich pozycji") never wraps, so inside a narrow flex or grid cell it spills past the pill edge without an ellipsis. Shorten the label or give the button `w-full` and a smaller `size` (source: pkg:src/components/MButton.vue:106-117; pkg:src/components/MButton.vue:151-160).
 
 ## Accessibility
 
-- The accessible name is the slot text. A button with only an icon (no slot) has no name, because `MIcon` is `aria-hidden` unless given a `label`: use `MIconButton` instead (source: pkg:src/components/MButton.vue:201-206; pkg:src/components/MIcon.vue:31-38).
+- The accessible name is the slot text. A button with only an icon (no slot) has no name, because `MIcon` is `aria-hidden` unless given a `label`: use `MIconButton` instead (source: pkg:src/components/MButton.vue:214-219; pkg:src/components/MIcon.vue:47-54).
 - While `loading`, the `MSpinner` has `role="status"` with the locale's "Loading" text (source: pkg:src/components/MSpinner.vue:72-73).
-- Sizes `xs` (32px) and `sm` (40px) are below the 48dp touch target M3 recommends, and the component adds no invisible padding. For primary actions on a phone or a glove-worn tablet use `md` (56px) or larger (inferred from source: pkg:src/components/MButton.vue:138-144; https://m3.material.io/components/buttons/guidelines).
-- MButton adds no focus classes of its own and no `outline-none`, so keyboard users get the browser's default focus outline. To get the M3 focus ring (3px, `secondary`) add the `v-focus-ring` directive (inferred from source: pkg:src/components/MButton.vue:99-105; pkg:src/directives/vFocusRing.ts:35-40).
-- Disabled uses the native attribute, so the button leaves the tab order (source: pkg:src/components/MButton.vue:194). Material Web's focusable "soft disabled" has no equivalent here.
+- Sizes `xs` (32px) and `sm` (40px) are below the 48dp touch target M3 recommends. On a touch screen (`pointer: coarse`) an invisible `::after` box of at least 48 by 48px centred on the button takes the tap; with a mouse nothing changes. In a dense row the invisible boxes of neighbouring small buttons overlap, so keep 8px between them or use `md` (56px) on phone screens (source: pkg:src/components/MButton.vue:106-114; lib@79fce0d:CHANGELOG.md:32).
+- MButton adds no focus classes of its own and no `outline-none`, so keyboard users get the browser's default focus outline. To get the M3 focus ring (3px, `secondary`) add the `v-focus-ring` directive (inferred from source: pkg:src/components/MButton.vue:111-118; pkg:src/directives/vFocusRing.ts:35-40).
+- Disabled uses the native attribute, so the button leaves the tab order (source: pkg:src/components/MButton.vue:207). Material Web's focusable "soft disabled" has no equivalent here.
 
 ## SSR / Nuxt
 
 - Renders the same on the server: state, ripple and classes are static; the ripple directive only attaches on the client (`mounted` hook) (source: pkg:src/directives/vRipple.ts:41-78).
-- Nuxt: auto-imported as `<MButton>`; a `to` value renders `RouterLink`, which Nuxt's router provides (inferred from source: pkg:src/components/MButton.vue:73).
-- Without Vue Router installed, `to` renders an unresolved `<routerlink>` element: use `to` only in apps with a router (inferred from source: pkg:src/components/MButton.vue:73; pkg:src/components/MButton.vue:190).
+- Nuxt: auto-imported as `<MButton>`; a `to` value renders `RouterLink`, which Nuxt's router provides (inferred from source: pkg:src/components/MButton.vue:75).
+- Without Vue Router installed, `to` renders an unresolved `<routerlink>` element: use `to` only in apps with a router (inferred from source: pkg:src/components/MButton.vue:75; pkg:src/components/MButton.vue:203).
 
 ## Examples
 
@@ -208,15 +208,15 @@ async function confirm() {
 
 ## Pitfalls
 
-- `type` defaults to `button`, not `submit` as in Material Web: a submit button inside a `<form>` needs `type="submit"` (source: pkg:src/components/MButton.vue:64).
-- A CSS `color` has no effect on `variant="tonal"`, and a non-hex value makes the container color invalid (the library appends `33` to it). The label on a filled custom-colored button is always white: pass `contentColor` for light colors (inferred from source: pkg:src/components/MButton.vue:79-87; pkg:src/components/MButton.vue:166-169).
-- `disabled` together with `to` sets a `disabled` attribute on the rendered link, which a link ignores: guard navigation yourself (inferred from source: pkg:src/components/MButton.vue:192-194).
-- `loading` shows the spinner even without an `icon` and the spinner is narrower than a typical label, so width can jump; set a minimum width when that matters (inferred from source: pkg:src/components/MButton.vue:199-207).
-- `MButton` has no `href`, `target` or `download` props, only `to` (source: pkg:dist/api.json). For an external URL render a plain anchor yourself.
-- There is no pressed shape morph on `MButton`, unlike `MToggleButton`, `MIconButton` toggles and `MButtonGroup` (inferred from source: pkg:src/components/MButton.vue:159-186).
+- `type` defaults to `button`, not `submit` as in Material Web: a submit button inside a `<form>` needs `type="submit"` (source: pkg:src/components/MButton.vue:66).
+- A custom `color` given as `rgb()`, a name or `var(--x)` keeps a white label on `filled`, whatever the color: pass `contentColor` for light colors. A hex color gets black or white by contrast (source: pkg:src/components/MButton.vue:20-25; pkg:src/components/MButton.vue:84-86).
+- `disabled` together with `to` sets a `disabled` attribute on the rendered link, which a link ignores: guard navigation yourself (inferred from source: pkg:src/components/MButton.vue:205-207).
+- `loading` shows the spinner even without an `icon` and the spinner is narrower than a typical label, so width can jump; set a minimum width when that matters (inferred from source: pkg:src/components/MButton.vue:212-220).
+- `MButton` has no `href`, `target` or `download` props, only `to` (source: pkg:dist/api.json). For a link in running text use `MLink`; for an external URL that must look like a button, render a plain anchor yourself.
+- There is no pressed shape morph on `MButton`, unlike `MToggleButton`, `MIconButton` toggles and `MButtonGroup` (inferred from source: pkg:src/components/MButton.vue:172-199).
 - `MExportButton` wraps `MButton` and forwards only `variant`, `size`, `icon` and `disabled`: `loading`, `color` and `to` are not available there (source: pkg:src/components/MExportButton.vue:85).
-- Long labels are clipped, not wrapped: `whitespace-nowrap overflow-hidden` on the root and a fixed height mean overflow is cut off silently; there is no multi-line mode (source: pkg:src/components/MButton.vue:99-101).
-- The rendered root for `to` is `<component :is="'RouterLink'">` (a string resolved at render time), not an imported component. It works in Nuxt and with a registered Vue Router, and SSR renders the same `<a>` on both sides (inferred from source: pkg:src/components/MButton.vue:73; pkg:src/components/MButton.vue:190-195).
+- Long labels are not wrapped: `whitespace-nowrap` on the root and a fixed height mean overflow spills past the button edge (it was clipped before 1.11.0); there is no multi-line mode (source: pkg:src/components/MButton.vue:111-113).
+- The rendered root for `to` is `<component :is="'RouterLink'">` (a string resolved at render time), not an imported component. It works in Nuxt and with a registered Vue Router, and SSR renders the same `<a>` on both sides (inferred from source: pkg:src/components/MButton.vue:75; pkg:src/components/MButton.vue:203-208).
 
 ## Demo
 

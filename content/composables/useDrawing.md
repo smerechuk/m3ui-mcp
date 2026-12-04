@@ -13,17 +13,17 @@ sources:
   - "pkg:src/components/MDrawCanvas.vue:622-682"
   - "pkg:src/draw.ts:1-25"
   - "pkg:src/__tests__/MDrawCanvas.test.ts"
-  - "nuxt:dist/module.mjs:63-70"
-  - "nuxt:README.md:92"
-  - "lib@63e26b0:CHANGELOG.md:416"
-  - "docs@a6d865f:src/pages/composables/useDrawing.vue"
+  - "nuxt:dist/module.mjs:65-72"
+  - "nuxt:README.md:93"
+  - "lib@79fce0d:CHANGELOG.md:456"
+  - "docs@6fd42e9:src/pages/composables/useDrawing.vue"
   - "https://m3ui.dev/composables/usedrawing.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-Returns the state and actions of the enclosing `MDrawCanvas` (tool, color, size, items, selection, layers, pages, zoom, undo/redo, export) so a toolbar or panel of your own, placed inside the canvas, can drive it. `MDrawToolbar` and `MDrawLayers` are built the same way (source: pkg:src/composables/useDrawing.ts:48-53; pkg:src/components/MDrawCanvas.vue:654-679; docs@a6d865f:src/pages/composables/useDrawing.vue).
+Returns the state and actions of the enclosing `MDrawCanvas` (tool, color, size, items, selection, layers, pages, zoom, undo/redo, export) so a toolbar or panel of your own, placed inside the canvas, can drive it. `MDrawToolbar` and `MDrawLayers` are built the same way (source: pkg:src/composables/useDrawing.ts:48-53; pkg:src/components/MDrawCanvas.vue:654-679; docs@6fd42e9:src/pages/composables/useDrawing.vue).
 
 ## Usage
 
@@ -34,7 +34,7 @@ Returns the state and actions of the enclosing `MDrawCanvas` (tool, color, size,
 
 ## Returns
 
-The object is a plain (non-reactive) container of refs and functions (`DrawContext`); in a template read refs with `.value` (source: pkg:src/composables/useDrawing.ts:17-44; docs@a6d865f:src/pages/composables/useDrawing.vue).
+The object is a plain (non-reactive) container of refs and functions (`DrawContext`); in a template read refs with `.value` (source: pkg:src/composables/useDrawing.ts:17-44; docs@6fd42e9:src/pages/composables/useDrawing.vue).
 
 | Field | Meaning |
 |---|---|
@@ -53,7 +53,7 @@ Type names: `DrawContext`, `DrawTool`, `DrawExportOptions`, all exported from `@
 - Throws `Error('useDrawing() must be called inside <MDrawCanvas>')` when there is no canvas above the caller, so a stray call fails at setup, not silently (source: pkg:src/composables/useDrawing.ts:50-52).
 - No own cleanup: the state belongs to the canvas and goes away with it.
 - SSR: the composable only injects, so it is safe wherever `MDrawCanvas` renders; the canvas measures its size in `onMounted` and `fitView()` does nothing until it has a size, so call view actions after mount (inferred from source: pkg:src/components/MDrawCanvas.vue:636-649; pkg:src/components/MDrawCanvas.vue:192-194). `exportPng` needs a browser (see `svgToPng`).
-- Nuxt: auto-imported as `useM3Drawing` (module option `composables`, default on, prefix `M3`). The `draw` entry point has no optional peer dependency, so nothing else is needed (source: nuxt:dist/module.mjs:7-18; nuxt:dist/module.mjs:63-70; nuxt:README.md:92).
+- Nuxt: auto-imported as `useM3Drawing` (module option `composables`, default on, prefix `M3`). The `draw` entry point has no optional peer dependency, so nothing else is needed (source: nuxt:dist/module.mjs:7-18; nuxt:dist/module.mjs:65-72; nuxt:README.md:93).
 
 ## Behavior
 
@@ -246,4 +246,4 @@ async function finish() {
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useDrawing.vue ; site: https://m3ui.dev/composables/usedrawing. Added in 1.3.0 with the drawing family (source: lib@63e26b0:CHANGELOG.md:416). Full app using the canvas: `sketchbook` example (https://m3ui.dev/examples/sketchbook).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useDrawing.vue ; site: https://m3ui.dev/composables/usedrawing. Added in 1.3.0 with the drawing family (source: lib@79fce0d:CHANGELOG.md:456). Full app using the canvas: `sketchbook` example (https://m3ui.dev/examples/sketchbook).

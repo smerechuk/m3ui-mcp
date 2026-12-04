@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:821"
-  - "docs@a6d865f:src/pages/components/data-display/MResult.vue"
+  - "lib@79fce0d:CHANGELOG.md:861"
+  - "docs@6fd42e9:src/pages/components/data-display/MResult.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MResult` renders a centered outcome or HTTP status screen (`success`, `error`, `warning`, `info`, `404`, `403`, `500`) with a status-colored icon badge, locale-aware default title and description (overridable via `title`/`description`), an `#actions` row, and a `#default` extra slot (source: pkg:src/components/MResult.vue:2-86; lib@63e26b0:CHANGELOG.md:821).
+`MResult` renders a centered outcome or HTTP status screen (`success`, `error`, `warning`, `info`, `404`, `403`, `500`) with a status-colored icon badge, locale-aware default title and description (overridable via `title`/`description`), an `#actions` row, and a `#default` extra slot (source: pkg:src/components/MResult.vue:2-86; lib@79fce0d:CHANGELOG.md:861).
 
 ## Usage
 
@@ -43,7 +43,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - **Icon circle**: `80×80` px (`h-20 w-20 rounded-full`) with a `40` px `MIcon` mapped by `status`:
   - `success`: `check_circle` on `bg-success-container text-on-success-container` (source: pkg:src/components/MResult.vue:29).
   - `error`: `error` on `bg-error-container text-on-error-container` (source: pkg:src/components/MResult.vue:30).
-  - `warning`: `warning` on `bg-tertiary-container text-on-tertiary-container` (source: pkg:src/components/MResult.vue:31).
+  - `warning`: `warning` on `bg-warning-container text-on-warning-container` (amber since 1.11.0; tertiary before) (source: pkg:src/components/MResult.vue:31; lib@79fce0d:CHANGELOG.md:31).
   - `info`: `info` on `bg-primary-container text-on-primary-container` (source: pkg:src/components/MResult.vue:32).
   - `404`: `search_off` on `bg-surface-container-high text-on-surface-variant` (source: pkg:src/components/MResult.vue:33).
   - `403`: `lock` on `bg-error-container text-on-error-container` (source: pkg:src/components/MResult.vue:34).
@@ -52,12 +52,12 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Behavior
 
-- **Locale defaults**: `title` and `description` fall back to `useLocale()` keys `result<Status>Title` and `result<Status>Desc` (e.g. `resultSuccessTitle`, `result404Desc`); passing `title` or `description` replaces the respective default (source: pkg:src/components/MResult.vue:38-46; pkg:src/components/MResult.vue:68-73; pkg:src/composables/useLocale.ts:798-811).
+- **Locale defaults**: `title` and `description` fall back to `useLocale()` keys `result<Status>Title` and `result<Status>Desc` (e.g. `resultSuccessTitle`, `result404Desc`); passing `title` or `description` replaces the respective default (source: pkg:src/components/MResult.vue:38-46; pkg:src/components/MResult.vue:68-73; pkg:src/composables/useLocale.ts:805-818).
 - **No events or exposed state**: `MResult` is purely presentational; attach handlers to buttons inside `#actions` (source: pkg:src/components/MResult.vue:14-86; pkg:dist/api.json).
 
 ## Styling
 
-- **Semantic M3 container tokens**: uses `success-container`, `error-container`, `tertiary-container`, `primary-container`, and `surface-container-high` with their matching `on-*` roles, adapting automatically to palette and dark mode (source: pkg:src/components/MResult.vue:28-36; pkg:src/components/MResult.vue:62).
+- **Semantic M3 container tokens**: uses `success-container`, `warning-container`, `error-container`, `primary-container`, and `surface-container-high` with their matching `on-*` roles, adapting automatically to palette and dark mode (source: pkg:src/components/MResult.vue:28-36; pkg:src/components/MResult.vue:62).
 - **Root classes**: `class` falls through to the root `<div>` for adjusting padding or height (e.g. `min-h-[60vh]`) (inferred from source: pkg:src/components/MResult.vue:55).
 
 ## Accessibility
@@ -135,10 +135,10 @@ const titles: Record<'404' | '403' | '500', string> = {
 
 ## Pitfalls
 
-- **Status colours are not one family**: there is no `warning` or `info` colour role, so `status="warning"` paints `tertiary-container` and `status="info"` paints `primary-container` (same as `MAlert`), while `success` and `error` use their own roles. `403` and `500` use the same red `error-container` as `error`, and `404` is neutral `surface-container-high`. For a real amber warning screen define your own `warning` role (see the `color` foundation card) and compose the screen from `MIcon` and your own markup (source: pkg:src/components/MResult.vue:28-36).
+- **`info` has no role of its own**: `status="info"` paints `primary-container` (same as `MAlert`), while `success`, `warning` and `error` use their own roles. `403` and `500` use the same red `error-container` as `error`, and `404` is neutral `surface-container-high` (source: pkg:src/components/MResult.vue:28-36).
 - **Heading and live region**: the title is a fixed `<h2>` and the root has no `role` or `aria-live`, so a result swapped in after an action is not announced; move focus to it or add `role="status"` yourself (source: pkg:src/components/MResult.vue:55; pkg:src/components/MResult.vue:67-69).
 - **No custom `icon` prop**: unlike `MEmptyState`, `MResult` always picks the icon from `status` (`check_circle`, `error`, `warning`, `info`, `search_off`, `lock`, `cloud_off`) and cannot be overridden via a prop or slot (source: pkg:src/components/MResult.vue:28-36; pkg:dist/api.json).
-- **Default English copy without a custom locale**: without passing a Polish `M3Locale` to `createM3UI({ locale })` (or `@m3ui-vue/nuxt` locale configuration), omitting `title` or `description` renders English defaults (source: pkg:src/components/MResult.vue:4-5; pkg:src/composables/useLocale.ts:798-811; lib@63e26b0:CHANGELOG.md:821).
+- **Default English copy without a custom locale**: without passing a Polish `M3Locale` to `createM3UI({ locale })` (or `@m3ui-vue/nuxt` locale configuration), omitting `title` or `description` renders English defaults (source: pkg:src/components/MResult.vue:4-5; pkg:src/composables/useLocale.ts:805-818; lib@79fce0d:CHANGELOG.md:861).
 - **Empty string `""` hides description, not `undefined`**: passing `description=""` evaluates `description ?? config.defaultDesc` to `""` (falsy in `v-if`), hiding the `<p>`, whereas omitting it shows the locale default (inferred from source: pkg:src/components/MResult.vue:72).
 
 ## Demo

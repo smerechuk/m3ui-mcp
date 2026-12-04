@@ -42,19 +42,19 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Styling
 
-- Root: `div.m3-collapse` is `display: grid` with `grid-template-rows: 0fr` (closed) or `1fr` (class `m3-collapse--open`), animating `grid-template-rows`. Its only child is `div.m3-collapse__body` with `min-height: 0` and `overflow: hidden`, which holds the slot. `class` and attrs fall through to the root grid (source: pkg:src/components/MCollapse.vue:58-68; pkg:src/components/MCollapse.vue:71-85).
-- Because the body clips overflow, popovers, focus rings and shadows of children that extend past the content box are cut off, and child margins collapse into the body: use padding on an inner element (as the example does) rather than margin (inferred from source: pkg:src/components/MCollapse.vue:82-85).
-- `duration` is written as an inline `transition-duration`; the easing is `cubic-bezier(0.2, 0, 0, 1)` (source: pkg:src/components/MCollapse.vue:62; pkg:src/components/MCollapse.vue:77).
+- Root: `div.m3-collapse` is `display: grid` with `grid-template-rows: 0fr` (closed) or `1fr` (class `m3-collapse--open`), animating `grid-template-rows`. Its only child is `div.m3-collapse__body` with `min-height: 0` and `overflow: hidden`, which holds the slot. `class` and attrs fall through to the root grid (source: pkg:src/components/MCollapse.vue:59-69; pkg:src/components/MCollapse.vue:72-86).
+- Because the body clips overflow, popovers, focus rings and shadows of children that extend past the content box are cut off, and child margins collapse into the body: use padding on an inner element (as the example does) rather than margin (inferred from source: pkg:src/components/MCollapse.vue:83-86).
+- `duration` is written as an inline `transition-duration`; the easing is `cubic-bezier(0.2, 0, 0, 1)` (source: pkg:src/components/MCollapse.vue:63; pkg:src/components/MCollapse.vue:78).
 - Slot content is not wrapped in any padding.
 
 ## Accessibility
 
-- The body has the `inert` attribute while `open` is false, so closed content is not focusable and not exposed to assistive technology; the root itself has no role, `aria-expanded` or `id` of its own. The trigger must carry `aria-expanded` and `aria-controls` (give the collapse an `id`, which falls through to the root) (source: pkg:src/components/MCollapse.vue:59-66).
+- The body has the `inert` attribute while `open` is false, so closed content is not focusable and not exposed to assistive technology; the root itself has no role, `aria-expanded` or `id` of its own. The trigger must carry `aria-expanded` and `aria-controls` (give the collapse an `id`, which falls through to the root) (source: pkg:src/components/MCollapse.vue:60-67).
 
 ## SSR / Nuxt
 
-- Renders the same on server and client: `open` and `unmountOnClose` decide the first render, and `window.matchMedia` is read only inside the `open` watcher, behind a `typeof window` guard (source: pkg:src/components/MCollapse.vue:28; pkg:src/components/MCollapse.vue:31; pkg:src/components/MCollapse.vue:43-49).
-- With `unmountOnClose` and `open` false the slot is not rendered on the server and not mounted on the client until opened (source: pkg:src/components/MCollapse.vue:28; pkg:src/components/MCollapse.vue:66).
+- Renders the same on server and client: `open` and `unmountOnClose` decide the first render, and reduced motion is read only inside the `open` watcher, through `shouldReduceMotion()` (false on the server; since 1.11.0 it also honours the app's `reducedMotion: 'always'`) (source: pkg:src/components/MCollapse.vue:29; pkg:src/components/MCollapse.vue:32; pkg:src/components/MCollapse.vue:44-50).
+- With `unmountOnClose` and `open` false the slot is not rendered on the server and not mounted on the client until opened (source: pkg:src/components/MCollapse.vue:29; pkg:src/components/MCollapse.vue:67).
 
 ## Examples
 
@@ -111,7 +111,7 @@ const open = ref(false)
 ```
 
 ## Pitfalls
-- `after-open` / `after-close` fire from `transitionend` of `grid-template-rows` on the root, or from a `duration + 50` ms fallback timer. With reduced motion or `duration <= 0` they fire immediately from the `open` watcher, with no animation (source: pkg:src/components/MCollapse.vue:33-53).
+- `after-open` / `after-close` fire from `transitionend` of `grid-template-rows` on the root, or from a `duration + 50` ms fallback timer. With reduced motion or `duration <= 0` they fire immediately from the `open` watcher, with no animation (source: pkg:src/components/MCollapse.vue:34-54).
 - Keyboard focus is trapped outside the collapsed content (it is `inert`), so Tab never lands inside a closed collapse. This is correct accessibility behaviour.
 - `MExpansionPanel` wraps `MCollapse`; prefer `MExpansionPanel` when a header row is needed.
 - Use `after-close` to know when the animation has ended and it is safe to unmount parent state.

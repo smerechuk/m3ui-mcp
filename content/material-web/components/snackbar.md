@@ -16,8 +16,8 @@ sources:
   - "material-web@875a8b6:labs/README.md:3-6"
   - "https://m3.material.io/components/snackbar"
   - "pkg:dist/api.json"
-  - "pkg:src/composables/useToast.ts:9-95"
-  - "pkg:src/components/MSnackbar.vue:41-160"
+  - "pkg:src/composables/useToast.ts:9-118"
+  - "pkg:src/components/MSnackbar.vue:41-163"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -48,10 +48,10 @@ an action need a long enough timeout; WCAG 2.2.1 asks for adjustable time.
 - `useToast()` returns `toasts`, `position` (default `bottom-center`), and `show`, `success`, `error`, `warning`, `info`,
   `loading`, `update`, `dismiss`; options `duration`, `action` (`{ label, onClick }`), `icon`, `color`. Default duration 4000ms (6000ms for
   `error`); `0` keeps it (loading); identical toasts without an action are merged with a counter
-  (source: pkg:src/composables/useToast.ts:28-95).
+  (source: pkg:src/composables/useToast.ts:30-118).
 - `MSnackbar` renders the toasts, mounted automatically on first `useToast()`; props `closeAriaLabel`. Variant styles
   (info, success, warning, error), action and close buttons, a progress bar animating the remaining time (source:
-  pkg:src/components/MSnackbar.vue:41-160).
+  pkg:src/components/MSnackbar.vue:41-163).
 - The template has **no** `role`, `aria-live` or `aria-atomic` (searched `aria` and `role`: only style names matched), so
   new toasts are not announced by screen readers (inferred from source). There is no Escape handling and no pause on
   hover or focus in `useToast.ts` (timers only).

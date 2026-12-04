@@ -13,16 +13,16 @@ sources:
   - "pkg:src/components/MDragHandle.vue:1-54"
   - "pkg:src/components/MSplitter.vue:124-128"
   - "pkg:dist/api.json"
-  - "pkg:src/composables/_useSpring.ts:21-78"
+  - "pkg:src/composables/_useSpring.ts:27-84"
   - "pkg:src/__tests__/MDragHandle.test.ts:16-34"
-  - "lib@63e26b0:CHANGELOG.md:697"
-  - "docs@a6d865f:src/pages/components/layout/MDragHandle.vue"
+  - "lib@79fce0d:CHANGELOG.md:737"
+  - "docs@6fd42e9:src/pages/components/layout/MDragHandle.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-M3's drag handle: the capsule users drag to resize or move something, such as the divider between two panes. It is a port of Compose's `VerticalDragHandle`. It only draws the handle and its pressed or dragged look; the dragging is done by the parent (`MSplitter` uses it) (source: pkg:src/components/MDragHandle.vue:2-6; lib@63e26b0:CHANGELOG.md:697).
+M3's drag handle: the capsule users drag to resize or move something, such as the divider between two panes. It is a port of Compose's `VerticalDragHandle`. It only draws the handle and its pressed or dragged look; the dragging is done by the parent (`MSplitter` uses it) (source: pkg:src/components/MDragHandle.vue:2-6; lib@79fce0d:CHANGELOG.md:737).
 
 ## Usage
 
@@ -48,7 +48,7 @@ M3's drag handle: the capsule users drag to resize or move something, such as th
 ## Behavior
 
 - Active look: shown while `dragging` is `true` or while the pointer is pressed on the handle's own area (`pointerdown` sets it, `pointerup`, `pointerleave` and `pointercancel` clear it) (source: pkg:src/components/MDragHandle.vue:23; pkg:src/components/MDragHandle.vue:43-46).
-- Animation: the size springs between the two states with the Standard FastSpatial spring (`useSpring`), written to the element's inline `width` and `height`, a deliberate departure from Compose, which switches sizes instantly (source: pkg:src/components/MDragHandle.vue:19-34; pkg:src/composables/_useSpring.ts:21-78).
+- Animation: the size springs between the two states with the Standard FastSpatial spring (`useSpring`), written to the element's inline `width` and `height`, a deliberate departure from Compose, which switches sizes instantly (source: pkg:src/components/MDragHandle.vue:19-34; pkg:src/composables/_useSpring.ts:27-84).
 - `orientation` change: the handle redraws immediately (`snap`) without animating, because the sizes are the same on the other axis (source: pkg:src/components/MDragHandle.vue:35-36).
 - Held pointer outside: `pointerleave` clears the pressed state; for a drag that leaves the handle, keep `dragging` true from the parent, as `MSplitter` does (source: pkg:src/components/MDragHandle.vue:45; pkg:src/components/MSplitter.vue:124-128).
 - It has no events, no slots, no model and no exposed members (source: pkg:dist/api.json).
@@ -63,13 +63,13 @@ M3's drag handle: the capsule users drag to resize or move something, such as th
 
 - No role, no name, not focusable: it is a visual affordance. The control that owns it must provide `role="separator"` or a button with a label and keyboard handling, as `MSplitter` does (source: pkg:src/components/MDragHandle.vue:39-53; pkg:src/components/MSplitter.vue:105-123).
 - The 24dp-wide touch area is under M3's 48dp minimum in one dimension; the 52dp length meets it (source: pkg:src/components/MDragHandle.vue:42).
-- The size animation respects no reduced-motion setting by itself (inferred from source: pkg:src/composables/_useSpring.ts:21-78).
+- The size animation respects no reduced-motion setting by itself (inferred from source: pkg:src/composables/_useSpring.ts:27-84).
 
 ## SSR / Nuxt
 
 - Auto-imported as `<MDragHandle>`.
-- The capsule size is written in `onMounted`; the server renders the capsule with no width and height, so it is invisible until hydration and then appears at 4 by 48px (inferred from source: pkg:src/composables/_useSpring.ts:74; pkg:src/components/MDragHandle.vue:25-34).
-- The spring runs on `requestAnimationFrame`, which exists only on the client (source: pkg:src/composables/_useSpring.ts:55-61).
+- The capsule size is written in `onMounted`; the server renders the capsule with no width and height, so it is invisible until hydration and then appears at 4 by 48px (inferred from source: pkg:src/composables/_useSpring.ts:80; pkg:src/components/MDragHandle.vue:25-34).
+- The spring runs on `requestAnimationFrame`, which exists only on the client (source: pkg:src/composables/_useSpring.ts:61-67).
 
 ## Examples
 

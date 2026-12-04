@@ -15,9 +15,9 @@ sources:
   - "pkg:src/__tests__/MResourceTimeline.test.ts"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:411"
-  - "docs@a6d865f:src/pages/composables/useGantt.vue"
-  - "docs@a6d865f:src/pages/components/gantt/MResourceTimeline.vue"
+  - "lib@79fce0d:CHANGELOG.md:451"
+  - "docs@6fd42e9:src/pages/composables/useGantt.vue"
+  - "docs@6fd42e9:src/pages/components/gantt/MResourceTimeline.vue"
   - "https://m3ui.dev/composables/usegantt.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -29,8 +29,8 @@ Injects the enclosing `<MResourceTimeline>`'s state and controls (`ResourceTimel
 ## Usage
 
 - Use it for panels inside the timeline: a conflicts strip, a "jump to the next clash" button, a quick-add form, an undo bar. The same context is available as the default slot prop `{ timeline }` and through the template ref (source: pkg:src/components/MResourceTimeline.vue:891; pkg:src/components/MResourceTimeline.vue:851; pkg:src/components/MResourceTimeline.vue:886).
-- The component that renders `<MResourceTimeline>` itself cannot call it (it is the provider's parent); use the template ref there, which exposes the same members with refs unwrapped (source: pkg:src/components/MResourceTimeline.vue:851; docs@a6d865f:src/pages/composables/useGantt.vue:43-45).
-- It is the resource counterpart of `useGantt`, documented on the same page upstream (source: docs@a6d865f:src/pages/composables/useGantt.vue:74-75).
+- The component that renders `<MResourceTimeline>` itself cannot call it (it is the provider's parent); use the template ref there, which exposes the same members with refs unwrapped (source: pkg:src/components/MResourceTimeline.vue:851; docs@6fd42e9:src/pages/composables/useGantt.vue:43-45).
+- It is the resource counterpart of `useGantt`, documented on the same page upstream (source: docs@6fd42e9:src/pages/composables/useGantt.vue:74-75).
 - The context has bookings, not resources: the list of rows is the `resources` prop you already hold (source: pkg:src/composables/useResourceTimeline.ts:43-67).
 
 ## Returns
@@ -49,7 +49,7 @@ Grouped; the exact signature is generated from the library.
 - `dateAt` and `resourceAt` read the pointer position against the DOM and make sense only in the browser (inferred from source: pkg:src/components/MResourceTimeline.vue:842-849).
 - Hydration: the today line uses `Date.now()` taken in setup unless you pass the `now` prop (a fixed string gives stable markup, `:now="null"` hides the line), and the start of the view falls back to `Date.now()` without `start` or `now`. Time labels go through `Intl.DateTimeFormat` with the chart's language, so the server and the browser must agree on the time zone for a datetime without a zone to print the same (source: pkg:src/composables/_useTimeAxis.ts:50-55; pkg:src/components/MResourceTimeline.vue:273; pkg:src/components/MResourceTimeline.vue:289; pkg:src/components/MResourceTimeline.vue:718) (inferred: the mismatch itself was not run).
 - Cleanup belongs to the component: its `touchmove` listener, window pointer listeners, spring frame and the axis interval and `ResizeObserver` are removed on unmount; the context itself holds nothing (source: pkg:src/components/MResourceTimeline.vue:879-884; pkg:src/composables/_useTimeAxis.ts:219-224).
-- Nuxt: auto-imported as `useM3ResourceTimeline` (source: nuxt:dist/module.mjs:66-69).
+- Nuxt: auto-imported as `useM3ResourceTimeline` (source: nuxt:dist/module.mjs:68-71).
 
 ## Behavior
 

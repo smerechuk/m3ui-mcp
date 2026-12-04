@@ -11,14 +11,14 @@ sources:
   - "pkg:src/composables/dynamicColor.ts"
   - "pkg:src/composables/useColorPalette.ts"
   - "pkg:src/__tests__/dynamicColor.test.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/PalettesPage.vue"
-verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/PalettesPage.vue"
+verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
 ---
 
 ## Summary
 
-Turns a `GeneratedScheme` into a CSS string with `--color-*` variables under `[data-palette='<id>']` (light) and `[data-palette='<id>'].dark` (dark, with `color-scheme: dark`), the same shape as the built-in `palettes.css` (source: pkg:src/composables/dynamicColor.ts:80-85).
+Turns a `GeneratedScheme` into a CSS string with `--color-*` variables under `[data-palette='<id>']` (light) and `[data-palette='<id>'].dark` (dark, with `color-scheme: dark`), the same shape as the built-in `palettes.css` (source: pkg:src/composables/dynamicColor.ts:99-104).
 
 ## Usage
 
@@ -28,9 +28,9 @@ Turns a `GeneratedScheme` into a CSS string with `--color-*` variables under `[d
 
 ## Behavior
 
-- Output shape, from the test: `[data-palette='brand'] {` then one `  --color-<role>: <hex>;` line per role, then `}`; the dark block adds `  color-scheme: dark;` first (source: pkg:src/__tests__/dynamicColor.test.ts:29-35).
-- Only the roles present in the passed scheme are written; it does not fill in missing ones (source: pkg:src/composables/dynamicColor.ts:82-83).
-- `id` is interpolated as is inside the attribute selector: use a safe id (letters, digits, dash) (inferred from source: pkg:src/composables/dynamicColor.ts:84).
+- Output shape, from the test: `[data-palette='brand'] {` then one `  --color-<role>: <hex>;` line per role, then `}`; the dark block adds `  color-scheme: dark;` first (source: pkg:src/__tests__/dynamicColor.test.ts:30-36).
+- Only the roles present in the passed scheme are written; it does not fill in missing ones (source: pkg:src/composables/dynamicColor.ts:101-102).
+- `id` is interpolated as is inside the attribute selector: use a safe id (letters, digits, dash) (inferred from source: pkg:src/composables/dynamicColor.ts:103).
 
 ## Examples
 
@@ -89,10 +89,10 @@ createApp(App)
 
 ## Pitfalls
 
-- The CSS has no `success*` variables: those stay as themed (source: pkg:src/composables/dynamicColor.ts:30).
-- The output is a complete replacement of the listed roles for that attribute only; it does not touch the `:root` baseline (purple) (source: pkg:src/composables/dynamicColor.ts:84).
-- If you inject the CSS yourself under an `id` that is a built-in palette (such as `blue`), the built-ins keep their own CSS and are never generated, so your override competes with `palettes.css` by cascade order (source: pkg:src/composables/useColorPalette.ts:66-67) (inferred from source: pkg:src/composables/dynamicColor.ts:84).
+- The CSS writes every key of the scheme, so since 1.11.0 it includes the `success*` and `warning*` variables of `generateScheme` (harmonized with the seed) (source: pkg:src/composables/dynamicColor.ts:82-103).
+- The output is a complete replacement of the listed roles for that attribute only; it does not touch the `:root` baseline (purple) (source: pkg:src/composables/dynamicColor.ts:103).
+- If you inject the CSS yourself under an `id` that is a built-in palette (such as `blue`), the built-ins keep their own CSS and are never generated, so your override competes with `palettes.css` by cascade order (source: pkg:src/composables/useColorPalette.ts:66-67) (inferred from source: pkg:src/composables/dynamicColor.ts:103).
 
 ## Demo
 
-- Source: docs@a6d865f:src/pages/PalettesPage.vue (copies `schemeToCss(scheme, 'brand')` to the clipboard)
+- Source: docs@6fd42e9:src/pages/PalettesPage.vue (copies `schemeToCss(scheme, 'brand')` to the clipboard)

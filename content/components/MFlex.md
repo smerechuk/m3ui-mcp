@@ -13,7 +13,7 @@ sources:
   - "pkg:src/components/MFlex.vue:1-74"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "docs@a6d865f:src/pages/components/layout/MFlex.vue"
+  - "docs@6fd42e9:src/pages/components/layout/MFlex.vue"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 

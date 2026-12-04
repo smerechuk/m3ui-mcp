@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MPullToRefresh.test.ts"
   - "pkg:src/components/MLoadingIndicator.vue"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/feedback/MPullToRefresh.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/feedback/MPullToRefresh.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -27,8 +27,8 @@ A wrapper that owns a vertical scroll container and lets the user drag down from
 
 ### When to use
 
-- A list or pane that scrolls inside a fixed-height container, where the browser's own pull-to-refresh never fires because the scroller is not the page (source: lib@63e26b0:CHANGELOG.md:1016).
-- Installed or wrapped apps (PWA, Capacitor, Electron) where the OS or browser gesture may not exist (source: lib@63e26b0:CHANGELOG.md:1016).
+- A list or pane that scrolls inside a fixed-height container, where the browser's own pull-to-refresh never fires because the scroller is not the page (source: lib@79fce0d:CHANGELOG.md:1056).
+- Installed or wrapped apps (PWA, Capacitor, Electron) where the OS or browser gesture may not exist (source: lib@79fce0d:CHANGELOG.md:1056).
 - Screens where a refresh gesture is expected, such as an order list for a warehouse worker.
 
 ### When not to use
@@ -51,10 +51,10 @@ A wrapper that owns a vertical scroll container and lets the user drag down from
 - On release at or beyond `threshold` it emits `refresh` once; a shorter pull hides the indicator with a 250 ms transition (source: pkg:src/components/MPullToRefresh.vue:128-141; pkg:src/__tests__/MPullToRefresh.test.ts:23-42).
 - Setting `refreshing` to true yourself (no drag) also settles the indicator, so programmatic refresh shows the same state; `refresh` is not emitted for it (source: pkg:src/components/MPullToRefresh.vue:222-238).
 - Touch: handled with `touchstart`/`touchmove`/`touchend`, with a non-passive `touchmove` that calls `preventDefault()` once the gesture is claimed. The first move decides: dragging down at the top is a pull; dragging up leaves the gesture to native scrolling for good (source: pkg:src/components/MPullToRefresh.vue:143-148; pkg:src/components/MPullToRefresh.vue:184-212; pkg:src/__tests__/MPullToRefresh.test.ts:44-54).
-- Mouse and pen: pointer events; the pointer is captured only after a 4px downward drag, so a plain click on an item at the top still reaches the item (source: pkg:src/components/MPullToRefresh.vue:150-178; pkg:src/__tests__/MPullToRefresh.test.ts:86-105; lib@63e26b0:CHANGELOG.md:763).
-- While a pull can start, `touch-action` of the scroller is `pan-down` where supported (smoother 120 Hz dragging), otherwise `pan-y`; it switches back once scrolled, refreshing or disabled (source: pkg:src/components/MPullToRefresh.vue:92-102; pkg:src/__tests__/MPullToRefresh.test.ts:107-122; lib@63e26b0:CHANGELOG.md:633).
+- Mouse and pen: pointer events; the pointer is captured only after a 4px downward drag, so a plain click on an item at the top still reaches the item (source: pkg:src/components/MPullToRefresh.vue:150-178; pkg:src/__tests__/MPullToRefresh.test.ts:86-105; lib@79fce0d:CHANGELOG.md:803).
+- While a pull can start, `touch-action` of the scroller is `pan-down` where supported (smoother 120 Hz dragging), otherwise `pan-y`; it switches back once scrolled, refreshing or disabled (source: pkg:src/components/MPullToRefresh.vue:92-102; pkg:src/__tests__/MPullToRefresh.test.ts:107-122; lib@79fce0d:CHANGELOG.md:673).
 - When scrolled down, touches scroll normally and never refresh (source: pkg:src/__tests__/MPullToRefresh.test.ts:56-66).
-- `<KeepAlive>`: the scroll position is remembered from scroll events and restored on `onActivated` (source: pkg:src/components/MPullToRefresh.vue:261-269; pkg:src/__tests__/MPullToRefresh.test.ts:137-155; lib@63e26b0:CHANGELOG.md:500).
+- `<KeepAlive>`: the scroll position is remembered from scroll events and restored on `onActivated` (source: pkg:src/components/MPullToRefresh.vue:261-269; pkg:src/__tests__/MPullToRefresh.test.ts:137-155; lib@79fce0d:CHANGELOG.md:540).
 - Exposes `scrollEl` (the scrolling element) and `scrollTo(options)` through a template ref (source: pkg:src/components/MPullToRefresh.vue:271-276; pkg:src/__tests__/MPullToRefresh.test.ts:126-135).
 
 ## Styling
@@ -200,8 +200,8 @@ async function refresh() {
 - A root without bounded height makes the scroller `h-full` of an auto-height parent, so the page scrolls instead and the gesture works only on its own scroller that never scrolls (inferred from source: pkg:src/components/MPullToRefresh.vue:292; pkg:src/components/MPullToRefresh.vue:302).
 - Nested scrollers inside the slot: the pull checks only the outer `scrollTop`, so a nested list scrolled down still lets the outer one start a pull on a downward drag (inferred from source: pkg:src/components/MPullToRefresh.vue:88-90).
 - Horizontal swipes inside the slot (carousels, swipe actions): a first move down by a few pixels still claims the touch gesture; a mostly horizontal drag with a small downward component can start a pull (inferred from source: pkg:src/components/MPullToRefresh.vue:192-211).
-- It was beta until 0.8.6 because touch dragging in real mobile browsers lost the race with native scrolling; later versions use touch events with a non-passive `touchmove` and report the problem fixed (source: lib@63e26b0:CHANGELOG.md:820; lib@63e26b0:CHANGELOG.md:830). Test on the real device, since the unit tests dispatch synthetic events only (source: pkg:src/__tests__/MPullToRefresh.test.ts:5-14).
-- The indicator is always mounted, only moved out of view with `opacity: 0` and a translate, so its `MLoadingIndicator` runs its `requestAnimationFrame` morph loop for the whole life of the component, even when nothing is being pulled. Several pull containers on screen (tabs kept alive, long lists of them) mean several continuous animation loops (source: pkg:src/components/MPullToRefresh.vue:297; pkg:src/components/MLoadingIndicator.vue:179-184).
+- It was beta until 0.8.6 because touch dragging in real mobile browsers lost the race with native scrolling; later versions use touch events with a non-passive `touchmove` and report the problem fixed (source: lib@79fce0d:CHANGELOG.md:860; lib@79fce0d:CHANGELOG.md:870). Test on the real device, since the unit tests dispatch synthetic events only (source: pkg:src/__tests__/MPullToRefresh.test.ts:5-14).
+- The indicator is always mounted, only moved out of view with `opacity: 0` and a translate, so its `MLoadingIndicator` runs its `requestAnimationFrame` morph loop for the whole life of the component, even when nothing is being pulled. Several pull containers on screen (tabs kept alive, long lists of them) mean several continuous animation loops (source: pkg:src/components/MPullToRefresh.vue:297; pkg:src/components/MLoadingIndicator.vue:180-185).
 - `class` and attributes fall through to the outer `relative overflow-hidden` root, not to the scroller; the scroller's own classes cannot be changed, and `scrollEl` (exposed) is the only handle to it (source: pkg:src/components/MPullToRefresh.vue:292; pkg:src/components/MPullToRefresh.vue:271-276).
 - Inside a `<KeepAlive>`, scroll position is restored only if scroll events fired before deactivation (source: pkg:src/components/MPullToRefresh.vue:261-269).
 

@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MPhoneInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/inputs/MPhoneInput.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/inputs/MPhoneInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -37,7 +37,7 @@ The national part is formatted with the country's masks (for example `### ### ##
 
 ## Lifecycle and SSR
 
-Pure and synchronous; no browser APIs, so server and client render the same text (no hydration mismatch from this function). Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:202; nuxt:dist/module.mjs:65-69).
+Pure and synchronous; no browser APIs, so server and client render the same text (no hydration mismatch from this function). Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:205; nuxt:dist/module.mjs:67-71).
 
 ## Behavior
 
@@ -117,8 +117,8 @@ Display a formatted contact number in UI screens with `formatPhone` while storin
 - Numbers written without `+` or `00` are not reformatted (source: pkg:src/composables/phoneNumber.ts:58-59).
 - Masks exist only for the most used countries; elsewhere the output is the simple three-digit grouping (source: pkg:src/composables/phoneNumber.ts:3-8; pkg:src/composables/phoneNumber.ts:102-106).
 - The formatted text is for reading; do not store it or put it in `tel:` links as it is.
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@63e26b0:CHANGELOG.md:210).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@79fce0d:CHANGELOG.md:250).

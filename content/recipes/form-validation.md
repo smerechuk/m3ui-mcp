@@ -9,15 +9,15 @@ keywords: [form, validation, error, field error, required, submit, zod, input]
 sources:
   - "https://m3.material.io/components/text-fields/overview"
   - "https://m3.material.io/foundations/usability/overview"
-  - "pkg:src/components/MTextField.vue:36-56"
-  - "pkg:src/components/MTextField.vue:191-210"
+  - "pkg:src/components/MTextField.vue:45-65"
+  - "pkg:src/components/MTextField.vue:208-227"
   - "pkg:src/components/MForm.vue:2-37"
-  - "pkg:src/components/MTextField.vue:288-289"
-  - "pkg:src/components/MSelect.vue:259-264"
-  - "pkg:src/components/MButton.vue:194-197"
+  - "pkg:src/components/MTextField.vue:307-308"
+  - "pkg:src/components/MSelect.vue:270-275"
+  - "pkg:src/components/MButton.vue:207-210"
   - "pkg:src/components/MAlert.vue:58-70"
-  - "pkg:src/components/MCheckbox.vue:29-37"
-  - "pkg:src/components/MSwitch.vue:262-263"
+  - "pkg:src/components/MCheckbox.vue:37-45"
+  - "pkg:src/components/MSwitch.vue:278-279"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -32,16 +32,16 @@ Do not use it for a single search box or a one-field filter (no submit, no error
 
 ## Components
 
-- `MTextField`: `label`, `type`, `name`, `required`, `hint`, `error` (red state; a string is also the message), `errorLabel` (the message, shown only while `error` is true), `rules`, `validateOn`, `autocomplete`. It emits `blur` and `focus`, and exposes `focus()`, `inputEl`, `validate()` and `resetValidation()` (source: pkg:src/components/MTextField.vue:36-56; pkg:src/components/MTextField.vue:87; pkg:src/components/MTextField.vue:191-210).
-- `MSelect`: same `error`/`errorLabel`/`hint`/`required`/`rules` props; it sets `aria-invalid` and `aria-describedby` on its combobox and renders the message in a `role="alert"` paragraph. It exposes only `validate()` and `resetValidation()`, no `focus()` (source: pkg:src/components/MSelect.vue:46-53; pkg:src/components/MSelect.vue:259-264; pkg:src/components/MSelect.vue:297-305; pkg:src/components/MSelect.vue:346). `mode="modal"` opens the options as a dialog, which suits a phone.
-- `MCheckbox`, `MSwitch`, `MRadioGroup`: have `error`, `errorLabel` and `rules` (since the validation work of 1.7.0), `aria-invalid`/`aria-describedby` and their own `role="alert"` message next to the label, so a separate paragraph is not needed. A required `MCheckbox` or `MSwitch` must be ticked or on, inside an `MForm` or with `rules` (source: pkg:src/components/MCheckbox.vue:29-37; pkg:src/components/MCheckbox.vue:136-137; pkg:src/components/MCheckbox.vue:193; pkg:src/components/MSwitch.vue:32-40; pkg:src/components/MSwitch.vue:262-263; pkg:src/components/MSwitch.vue:311).
-- `MButton`: `type="submit"` plus `loading`; while `loading` the native button is disabled, so a double tap cannot submit twice (source: pkg:src/components/MButton.vue:194-197).
+- `MTextField`: `label`, `type`, `name`, `required`, `hint`, `error` (red state; a string is also the message), `errorLabel` (the message, shown only while `error` is true), `rules`, `validateOn`, `autocomplete`. It emits `blur` and `focus`, and exposes `focus()`, `inputEl`, `validate()` and `resetValidation()` (source: pkg:src/components/MTextField.vue:45-65; pkg:src/components/MTextField.vue:96; pkg:src/components/MTextField.vue:208-227).
+- `MSelect`: same `error`/`errorLabel`/`hint`/`required`/`rules` props; it sets `aria-invalid` and `aria-describedby` on its combobox and renders the message in a `role="alert"` paragraph. It exposes only `validate()` and `resetValidation()`, no `focus()` (source: pkg:src/components/MSelect.vue:50-57; pkg:src/components/MSelect.vue:270-275; pkg:src/components/MSelect.vue:309-317; pkg:src/components/MSelect.vue:358). `mode="modal"` opens the options as a dialog, which suits a phone.
+- `MCheckbox`, `MSwitch`, `MRadioGroup`: have `error`, `errorLabel` and `rules` (since the validation work of 1.7.0), `aria-invalid`/`aria-describedby` and their own `role="alert"` message next to the label, so a separate paragraph is not needed. A required `MCheckbox` or `MSwitch` must be ticked or on, inside an `MForm` or with `rules` (source: pkg:src/components/MCheckbox.vue:37-45; pkg:src/components/MCheckbox.vue:152-153; pkg:src/components/MCheckbox.vue:210; pkg:src/components/MSwitch.vue:40-48; pkg:src/components/MSwitch.vue:278-279; pkg:src/components/MSwitch.vue:328).
+- `MButton`: `type="submit"` plus `loading`; while `loading` the native button is disabled, so a double tap cannot submit twice (source: pkg:src/components/MButton.vue:207-210).
 - `MAlert`: the error summary. It renders no `role="alert"` itself, so the wrapper adds it (inferred from source: pkg:src/components/MAlert.vue:58-70).
 - `useToast`: confirmation of the saved form (Nuxt name `useM3Toast`).
 
 ## M3 guideline
 
-Show an error as close to the field as possible, say what is wrong and how to fix it, and do not rely on color alone: the red label and border are paired with text (source: https://m3.material.io/components/text-fields/overview; https://m3.material.io/foundations/usability/overview). M3UI covers the pairing with `error` plus `errorLabel`. Since 1.7.0 the fields announce their own message: the input gets `aria-invalid` and `aria-describedby`, and the message paragraph is `role="alert"` (source: pkg:src/components/MTextField.vue:242-243; pkg:src/components/MTextField.vue:288). The summary with `role="alert"` in the recipe is therefore an addition for long forms (one place listing every problem), not the only announcement; on a short form drop it so the screen reader does not read each error twice. Required fields carry a trailing asterisk added by `required` (source: pkg:src/components/MTextField.vue:271).
+Show an error as close to the field as possible, say what is wrong and how to fix it, and do not rely on color alone: the red label and border are paired with text (source: https://m3.material.io/components/text-fields/overview; https://m3.material.io/foundations/usability/overview). M3UI covers the pairing with `error` plus `errorLabel`. Since 1.7.0 the fields announce their own message: the input gets `aria-invalid` and `aria-describedby`, and the message paragraph is `role="alert"` (source: pkg:src/components/MTextField.vue:260-261; pkg:src/components/MTextField.vue:307). The summary with `role="alert"` in the recipe is therefore an addition for long forms (one place listing every problem), not the only announcement; on a short form drop it so the screen reader does not read each error twice. Required fields carry a trailing asterisk added by `required` (source: pkg:src/components/MTextField.vue:290).
 
 ## Code
 
@@ -268,7 +268,7 @@ function submit() {
 
 - One column, fields at full width, the submit button last. `size="md"` gives a 56 px button, comfortably above the 44–48 px touch-target minimum (see gaps.md, section "Touch targets and control sizes").
 - Use `mode="modal"` on `MSelect` so the options open as a dialog instead of a dropdown under the on-screen keyboard.
-- The field height is fixed at 56 px and the `type`/`autocomplete` attributes reach the `<input>`, but `inputmode`, `enterkeyhint`, `maxlength` and `aria-label` do not (see gaps.md, section "Text field attributes do not reach the input"). For a numeric field use `MNumberField`, or set the attribute on `inputEl` after mount.
+- The field height is fixed at 56 px. Since 1.11.0 `inputmode`, `enterkeyhint`, `maxlength` and `aria-label` reach the `<input>` as plain attributes; for a numeric value use `MNumberField` anyway (it emits numbers).
 - Keep the error summary short: three or four lines push the form below the keyboard.
 
 ## Wide window
@@ -277,10 +277,10 @@ Keep the form in a column no wider than about 28 rem (`max-w-md`) inside a `MCar
 
 ## Pitfalls
 
-- `required` sets the native `required` attribute (source: pkg:src/components/MTextField.vue:241). Without `novalidate` on the `<form>` the browser shows its own bubble before your `submit` handler runs.
-- `errorLabel` is hidden while `error` is false, and `hint` is hidden while an `errorLabel` shows (source: pkg:src/components/MTextField.vue:288-289): do not put information in the hint that the user needs while fixing the error.
-- `MTextField` declares `blur` and `focus` events (with the `FocusEvent`), so `@blur="touched.name = true"` works; the `@focusout` used above is a native listener that falls through to the root `div` and also works. Do not use `@blur` on a component that does not declare it: native `blur` does not bubble (source: pkg:src/components/MTextField.vue:87; pkg:src/components/MTextField.vue:247).
-- `MCheckbox`, `MSwitch` and `MRadioGroup` do have `error`/`errorLabel` now (the recipe renders the checkbox message by hand only to keep one validation function). `MSwitch` has no error colours by design: only the message says so (source: pkg:src/components/MSwitch.vue:310-311).
+- `required` sets the native `required` attribute (source: pkg:src/components/MTextField.vue:259). Without `novalidate` on the `<form>` the browser shows its own bubble before your `submit` handler runs.
+- `errorLabel` is hidden while `error` is false, and `hint` is hidden while an `errorLabel` shows (source: pkg:src/components/MTextField.vue:307-308): do not put information in the hint that the user needs while fixing the error.
+- `MTextField` declares `blur` and `focus` events (with the `FocusEvent`), so `@blur="touched.name = true"` works; the `@focusout` used above is a native listener that falls through to the root `div` and also works. Do not use `@blur` on a component that does not declare it: native `blur` does not bubble (source: pkg:src/components/MTextField.vue:96; pkg:src/components/MTextField.vue:265).
+- `MCheckbox`, `MSwitch` and `MRadioGroup` do have `error`/`errorLabel` now (the recipe renders the checkbox message by hand only to keep one validation function). `MSwitch` has no error colours by design: only the message says so (source: pkg:src/components/MSwitch.vue:327-328).
 - Fields announce a new message themselves (`role="alert"` on the message), but only while that element is inserted: if the same message text stays and only `error` flips, a screen reader may stay silent. Keep the summary for forms with more than a few fields, and focus the first invalid field on submit.
-- `MTextField` always needs a `label` and has no `placeholder` prop (see gaps.md, section "Text field attributes do not reach the input").
+- `MTextField` always needs a `label`; since 1.11.0 a `placeholder` prop adds a hint shown while the field is focused and empty (source: pkg:src/components/MTextField.vue:37; pkg:src/components/MTextField.vue:149-150).
 - Do not clear `serverErrors` in a `watch` that also runs on first render, or a server error disappears the moment it appears; the example clears it on user edits only because `values` changes only through input.

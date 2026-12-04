@@ -16,7 +16,7 @@ sources:
   - "material-web@875a8b6:tokens/_md-comp-icon.scss:15-30"
   - "https://m3.material.io/styles/icons/overview"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MIcon.vue:1-39"
+  - "pkg:src/components/MIcon.vue:1-55"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -48,7 +48,7 @@ meaning: `<span aria-label>` around a code point, `aria-label` on an `<svg>`
 
 - `MIcon`: `name` (Material Symbols name), `size` (default 24), `filled` (default false), `label` (source:
   pkg:dist/api.json). It renders `<span class="material-symbols-outlined leading-none">` containing the name; `filled`
-  sets `'FILL' 1`; `size` sets `font-size` in px (source: pkg:src/components/MIcon.vue:22-39).
+  sets `'FILL' 1`; `size` sets `font-size` in px (source: pkg:src/components/MIcon.vue:22-55).
 - With `label` the span gets `role="img"` and `aria-label`; without it, `aria-hidden="true"`: decorative by default.
 - Props named `icon`, `leadingIcon`, `navigationIcon` on other components take the same Material Symbols name.
 

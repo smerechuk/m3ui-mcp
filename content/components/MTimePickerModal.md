@@ -19,19 +19,19 @@ sources:
   - "pkg:src/components/MTimePicker.vue:36"
   - "pkg:src/components/MTimeScroll.vue:14-78"
   - "pkg:src/components/MScrollField.vue:260-263"
-  - "pkg:src/components/MDialog.vue:51-67"
-  - "pkg:src/composables/useLocale.ts:697-703"
+  - "pkg:src/components/MDialog.vue:56-72"
+  - "pkg:src/composables/useLocale.ts:704-710"
   - "pkg:src/__tests__/MTimePickerModal.test.ts:23-52"
   - "pkg:src/__tests__/pickerModals.test.ts:20-66"
   - "pkg:src/__tests__/pickerModals.test.ts:114-127"
   - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:572-573"
-  - "lib@63e26b0:CHANGELOG.md:670"
-  - "lib@63e26b0:CHANGELOG.md:681"
-  - "lib@63e26b0:CHANGELOG.md:977"
-  - "lib@63e26b0:CHANGELOG.md:1295"
-  - "docs@a6d865f:src/pages/components/inputs/MTimePickerModal.vue"
+  - "lib@79fce0d:CHANGELOG.md:612-613"
+  - "lib@79fce0d:CHANGELOG.md:710"
+  - "lib@79fce0d:CHANGELOG.md:721"
+  - "lib@79fce0d:CHANGELOG.md:1017"
+  - "lib@79fce0d:CHANGELOG.md:1335"
+  - "docs@6fd42e9:src/pages/components/inputs/MTimePickerModal.vue"
   - "https://m3.material.io/components/time-pickers/overview"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -76,15 +76,15 @@ A centered modal time picker built on `MDialog` (`bare`), offering an interactiv
 ## Accessibility
 
 - Exposes `role="dialog"`, `aria-modal="true"`, and `aria-label` from `title || locale.selectTime` via `MDialog` (source: pkg:src/components/MTimePickerModal.vue:297; pkg:src/__tests__/pickerModals.test.ts:27-35).
-- The footer toggle `MIconButton` uses localized labels (`timeToggleKeyboard`, `timeToggleDial`, `timeToggleScroll`) (source: pkg:src/components/MTimePickerModal.vue:241-245; pkg:src/composables/useLocale.ts:701-703; lib@63e26b0:CHANGELOG.md:681).
+- The footer toggle `MIconButton` uses localized labels (`timeToggleKeyboard`, `timeToggleDial`, `timeToggleScroll`) (source: pkg:src/components/MTimePickerModal.vue:241-245; pkg:src/composables/useLocale.ts:708-710; lib@79fce0d:CHANGELOG.md:721).
 - Gaps: the clock dial surface is mouse/touch only (pointer handlers on the dial; the number buttons are focusable and named by their number, but there is no arrow-key handling), the two keyboard `<input>` elements have no `aria-label` and no `<label>`, and the AM/PM buttons are plain `<button>`s without `aria-pressed` or `role="radio"` (source: pkg:src/components/MTimePickerModal.vue:366-426; pkg:src/components/MTimePickerModal.vue:437-480).
-- Neither `MDialog` nor the picker moves focus into the dialog on open or restores it on close (no focus code in `MDialog`); the keyboard-input mode does not autofocus its hour input (source: pkg:src/components/MDialog.vue:112-134; pkg:src/components/MTimePickerModal.vue:50-51).
+- Focus comes from `MDialog` since 1.11.0: on open it moves to the first control in the dialog, Tab stays inside, and focus returns to the opener on close. The keyboard-input mode still does not autofocus its hour input (source: pkg:src/components/MDialog.vue:116-126; pkg:src/components/MTimePickerModal.vue:50-51).
 
 ## SSR / Nuxt
 
 - Auto-imported as `<MTimePickerModal>` in Nuxt. Passes SSR tests both closed and open (`show: true`) (source: pkg:src/__tests__/ssr.test.ts:54-82).
-- **Hydration risk checked: none from the clock.** Setup never reads `Date.now()`; the only `Date` use builds fixed dates for the AM/PM labels (`new Date(2000, 0, 1, h)`) and the dial geometry is pure math, so the open markup is deterministic. `MDialog` renders its content only with v-if="modelValue" inside `<Teleport to="body">`, so a closed picker adds nothing to the page (source: pkg:src/components/MTimePickerModal.vue:228-239; pkg:src/components/MTimePickerModal.vue:77-125; pkg:src/components/MDialog.vue:142-147). Only the AM/PM label text can differ if the server's ICU data formats `dayPeriod` differently from the browser (inferred from source: pkg:src/components/MTimePickerModal.vue:228-239).
-- Teleported content is not part of the app's own markup, so open the dialog from a click or `onMounted` rather than with `show` initially `true` during SSR (source: pkg:src/components/MDialog.vue:141-147).
+- **Hydration risk checked: none from the clock.** Setup never reads `Date.now()`; the only `Date` use builds fixed dates for the AM/PM labels (`new Date(2000, 0, 1, h)`) and the dial geometry is pure math, so the open markup is deterministic. `MDialog` renders its content only with v-if="modelValue" inside `<Teleport to="body">`, so a closed picker adds nothing to the page (source: pkg:src/components/MTimePickerModal.vue:228-239; pkg:src/components/MTimePickerModal.vue:77-125; pkg:src/components/MDialog.vue:158-163). Only the AM/PM label text can differ if the server's ICU data formats `dayPeriod` differently from the browser (inferred from source: pkg:src/components/MTimePickerModal.vue:228-239).
+- Teleported content is not part of the app's own markup, so open the dialog from a click or `onMounted` rather than with `show` initially `true` during SSR (source: pkg:src/components/MDialog.vue:157-163).
 - When `mode="scroll"`, the embedded `MTimeScroll` mounts its spring-driven `MScrollField` wheels on the client (source: pkg:src/components/MTimePickerModal.vue:431-433; pkg:src/components/MScrollField.vue:260-263).
 
 - **Nuxt and `Teleport to="body"`**: Nuxt documents SSR support for teleports to the #teleports target only, and expects `<ClientOnly>` for other targets such as `body` (source: https://nuxt.com/docs/4.x/api/components/teleports). While the teleported part is closed (v-if) there is nothing to hydrate, but if a hydration warning ever names the teleport (for example after opening it before hydration finishes), wrap the component in `<ClientOnly>`.
@@ -203,7 +203,7 @@ const cutoff = ref<string | null>('15:30')
 - In 12-hour keyboard input the hour is clamped to 1..12 and `0` becomes `1`; use the AM/PM toggle for `00:xx` (source: pkg:src/components/MTimePickerModal.vue:261-265).
 - `mode` is read when the dialog opens (and by the footer toggle); changing it while the dialog is open does not switch the view (source: pkg:src/components/MTimePickerModal.vue:73; pkg:src/components/MTimePickerModal.vue:488).
 - In `dial` mode the opening minute is kept as is (a `14:32` value shows 32 on the hand even with `minuteStep` 5), while `scroll` mode floors it to a multiple of the step (source: pkg:src/components/MTimePickerModal.vue:70-71).
-- The dial is a fixed `h-[256px] w-[256px]` inside `px-6` padding, and the dialog box is at most 328px wide but never wider than the viewport minus `p-4`, so on a 320px screen the content (240px) is narrower than the dial and the bare body scrolls horizontally; the two 96px keyboard inputs plus the AM/PM toggle are wider still (inferred from source: pkg:src/components/MTimePickerModal.vue:297-298; pkg:src/components/MTimePickerModal.vue:368; pkg:src/components/MTimePickerModal.vue:436-442; pkg:src/components/MDialog.vue:148-163).
+- The dial is a fixed `h-[256px] w-[256px]` inside `px-6` padding, and the dialog box is at most 328px wide but never wider than the viewport minus `p-4`, so on a 320px screen the content (240px) is narrower than the dial and the bare body scrolls horizontally; the two 96px keyboard inputs plus the AM/PM toggle are wider still (inferred from source: pkg:src/components/MTimePickerModal.vue:297-298; pkg:src/components/MTimePickerModal.vue:368; pkg:src/components/MTimePickerModal.vue:436-442; pkg:src/components/MDialog.vue:164-180).
 
 ## Demo
 

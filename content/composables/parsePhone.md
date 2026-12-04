@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MPhoneInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/inputs/MPhoneInput.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/inputs/MPhoneInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -36,7 +36,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous; the country table is built once when the module loads. Safe on the server and in the browser. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/composables/phoneNumber.ts:25-31; pkg:src/index.ts:202; nuxt:dist/module.mjs:65-69).
+Pure and synchronous; the country table is built once when the module loads. Safe on the server and in the browser. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/composables/phoneNumber.ts:25-31; pkg:src/index.ts:205; nuxt:dist/module.mjs:67-71).
 
 ## Behavior
 
@@ -45,7 +45,7 @@ Pure and synchronous; the country table is built once when the module loads. Saf
 - The trunk `0` is dropped from the national part (`+44 07911 123456` gives `7911123456`) except for Italy, the Vatican and San Marino, where a leading 0 of landlines stays (`+39 06 1234 5678` gives `0612345678`) (source: pkg:src/composables/phoneNumber.ts:42-50; pkg:src/__tests__/MPhoneInput.test.ts:23-25).
 - The national part is cut to what fits in 15 digits in total with the calling code, per the E.164 limit (source: pkg:src/composables/phoneNumber.ts:49).
 - Tests: `'0034 612 34 56 78'` is Spain; `'+14165551234'` is `US` and `'CA'` with `prefer: 'CA'` (source: pkg:src/__tests__/MPhoneInput.test.ts:19-22).
-- `MPhoneInput` uses it for a number pasted in the field (the country switches) and for its initial `v-model` (source: pkg:src/components/MPhoneInput.vue:97; pkg:src/components/MPhoneInput.vue:150; pkg:src/__tests__/MPhoneInput.test.ts:52-57).
+- `MPhoneInput` uses it for a number pasted in the field (the country switches) and for its initial `v-model` (source: pkg:src/components/MPhoneInput.vue:109; pkg:src/components/MPhoneInput.vue:162; pkg:src/__tests__/MPhoneInput.test.ts:52-57).
 
 ## Examples
 
@@ -110,8 +110,8 @@ For a phone number kept in settings or user profiles, store E.164 (what `MPhoneI
 - The result's `national` loses a leading zero for all countries except IT, VA and SM; do not rebuild a domestic number from it blindly (source: pkg:src/composables/phoneNumber.ts:42-50).
 - Shared calling codes pick the first listed country unless you pass `prefer`; the returned country may not be the real one (source: pkg:src/composables/phoneNumber.ts:64).
 - It returns a match for any known calling code, including numbers that are far too short; check with `isValidPhone` (source: pkg:src/composables/phoneNumber.ts:61-66; pkg:src/composables/phoneNumber.ts:129-132).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@63e26b0:CHANGELOG.md:210).
+- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@79fce0d:CHANGELOG.md:250).

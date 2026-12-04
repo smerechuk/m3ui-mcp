@@ -13,7 +13,7 @@ sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MNotificationCenter.vue:65-94"
   - "pkg:src/components/MNotificationCenter.vue:22-36"
-  - "pkg:src/composables/useLocale.ts:546-555"
+  - "pkg:src/composables/useLocale.ts:553-562"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -34,7 +34,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - For a live feed that auto-fetches new items without user action: manage the `v-model` array yourself.
 
 ## Behavior
-`modelValue` (required): `InboxNotification[]` — the notification list; each item is `{ id, title, time, body?, read?, icon?, avatar?, color? }`, where `time` (a `Date`, an ISO string or a timestamp) orders and groups the list; there is no `createdAt` (source: pkg:src/components/MNotificationCenter.vue:22-36). Reading or dismissing emits `update:modelValue` with the mutated array. `title` overrides the header label. `filter` toggles the All/Unread chip bar. `dismissible` controls whether the dismiss button appears. `maxHeight` sets a CSS max-height so the list scrolls internally. The other texts ("Mark all as read", "All", "Unread", the empty message, "Today", "Yesterday", the row actions) have no props: they come from the app locale, keys `notifTitle`, `notifMarkAllRead`, `notifAll`, `notifUnread`, `notifEmpty`, `notifToday`, `notifYesterday`, `notifDismiss`, `notifMarkRead`, `notifMarkUnread` (Polish values in the `polish-locale` recipe) (source: pkg:src/composables/useLocale.ts:546-555).
+`modelValue` (required): `InboxNotification[]` — the notification list; each item is `{ id, title, time, body?, read?, icon?, avatar?, color? }`, where `time` (a `Date`, an ISO string or a timestamp) orders and groups the list; there is no `createdAt` (source: pkg:src/components/MNotificationCenter.vue:22-36). Reading or dismissing emits `update:modelValue` with the mutated array. `title` overrides the header label. `filter` toggles the All/Unread chip bar. `dismissible` controls whether the dismiss button appears. `maxHeight` sets a CSS max-height so the list scrolls internally. The other texts ("Mark all as read", "All", "Unread", the empty message, "Today", "Yesterday", the row actions) have no props: they come from the app locale, keys `notifTitle`, `notifMarkAllRead`, `notifAll`, `notifUnread`, `notifEmpty`, `notifToday`, `notifYesterday`, `notifDismiss`, `notifMarkRead`, `notifMarkUnread` (Polish values in the `polish-locale` recipe) (source: pkg:src/composables/useLocale.ts:553-562).
 
 Events: `open(item)` fires when an item is clicked or activated by keyboard; `dismiss(item)` fires when it is swiped or deleted.
 

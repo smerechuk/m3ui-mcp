@@ -12,13 +12,13 @@ keywords: [odontogram, dental chart, teeth, fdi, universal, tooth surface]
 sources:
   - "pkg:src/components/MOdontogram.vue:1-462"
   - "pkg:src/__tests__/MOdontogram.test.ts:20-93"
-  - "pkg:src/composables/useLocale.ts:601-617"
-  - "pkg:src/composables/useLocale.ts:1177-1193"
+  - "pkg:src/composables/useLocale.ts:608-624"
+  - "pkg:src/composables/useLocale.ts:1191-1207"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:56-60"
-  - "lib@63e26b0:CHANGELOG.md:248"
-  - "docs@a6d865f:src/pages/components/advanced/MOdontogram.vue"
+  - "nuxt:dist/module.mjs:58-62"
+  - "lib@79fce0d:CHANGELOG.md:288"
+  - "docs@6fd42e9:src/pages/components/advanced/MOdontogram.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -67,12 +67,12 @@ verified:
 - SVG uses `role="grid"`, two `role="row"` arch groups (`odontoUpper` / `odontoLower`), and `role="gridcell"` per tooth with roving `tabindex` (`0` on active tooth, `-1` on others) (source: pkg:src/components/MOdontogram.vue:329-345).
 - Each tooth computes a descriptive `aria-label` listing the tooth number plus every charted condition and surface (e.g. `"Tooth 18, Occlusal: Caries, Mesial: Caries"`) (source: pkg:src/components/MOdontogram.vue:281-287; pkg:src/__tests__/MOdontogram.test.ts:83).
 - Keyboard controls on a focused tooth: `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown` move focus between teeth, `M`/`D`/`B`/`V`/`L`/`P`/`O`/`I` chart the corresponding surface, `Enter`/`Space` toggles whole-tooth conditions, and `Delete`/`Backspace` clears the tooth (source: pkg:src/components/MOdontogram.vue:248-279; pkg:src/__tests__/MOdontogram.test.ts:77-86).
-- Uses locale keys `odontoTooth`..`odontoEraser` (source: pkg:src/composables/useLocale.ts:601-617; pkg:src/composables/useLocale.ts:1177-1193).
+- Uses locale keys `odontoTooth`..`odontoEraser` (source: pkg:src/composables/useLocale.ts:608-624; pkg:src/composables/useLocale.ts:1191-1207).
 
 ## SSR / Nuxt
 
 - Renders cleanly on SSR (`ssr.test.ts`); `document` is touched only when moving focus inside the keydown handler (source: pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/components/MOdontogram.vue:278).
-- Auto-imported in Nuxt as `<MOdontogram>` (source: nuxt:dist/module.mjs:56-60).
+- Auto-imported in Nuxt as `<MOdontogram>` (source: nuxt:dist/module.mjs:58-62).
 
 ## Examples
 

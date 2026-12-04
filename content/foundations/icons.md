@@ -11,11 +11,11 @@ principles:
     mechanisms:
       - kind: component
         ref: "MIcon"
-        note: "Renders the glyph name as a ligature in the material-symbols-outlined class; exposes size and filled (the FILL axis) only. Weight, grade and optical size are not props."
+        note: "Renders the glyph name as a ligature in the material-symbols-outlined class; size, filled (FILL axis) and, since 1.11.0, weight, grade and opticalSize props for the other axes."
       - kind: css-var
         ref: "--font-sans"
-        note: "Text typeface token; the icon font itself is the .material-symbols-outlined rule in theme.css, which you can extend with font-variation-settings for weight or grade."
-    gap: "gaps.md#micon-axes"
+        note: "Text typeface token; the icon font itself is the .material-symbols-outlined rule in theme.css, which you can extend with font-variation-settings for app-wide axes."
+    gap: null
   - id: default-size-24
     statement: "The standard icon is 24dp; other sizes follow the component that holds it (20 in small buttons, 32 and 40 in the large Expressive buttons)."
     url: "https://m3.material.io/styles/icons/designing-icons"
@@ -80,13 +80,13 @@ sources:
   - "https://m3.material.io/components/navigation-bar/accessibility"
   - "https://m3.material.io/components/buttons/guidelines"
   - "https://m3.material.io/blog/material-3-compose-1-1"
-  - "pkg:src/components/MIcon.vue:1-39"
+  - "pkg:src/components/MIcon.vue:1-55"
   - "pkg:src/components/MIconButton.vue:38"
-  - "pkg:src/components/MIconButton.vue:108-120"
-  - "pkg:src/components/MIconButton.vue:233"
+  - "pkg:src/components/MIconButton.vue:126-138"
+  - "pkg:src/components/MIconButton.vue:256"
   - "pkg:src/components/MTopAppBar.vue:250-255"
-  - "pkg:src/components/MButton.vue:139-143"
-  - "pkg:src/styles/theme.css:357-371"
+  - "pkg:src/components/MButton.vue:152-156"
+  - "pkg:src/styles/theme.css:372-386"
   - "pkg:README.md:33-66"
   - "nuxt:README.md:52"
 verified:
@@ -100,9 +100,9 @@ verified:
 M3 icons are **Material Symbols**, a variable font with four axes: weight, fill, grade and optical size (source:
 https://m3.material.io/styles/icons/applying-icons). The standard size is 24dp (source:
 https://m3.material.io/styles/icons/designing-icons). M3UI draws every icon through `MIcon`, which writes the glyph name
-into a span with the `material-symbols-outlined` class (source: pkg:src/components/MIcon.vue:1-39). The package ships
+into a span with the `material-symbols-outlined` class (source: pkg:src/components/MIcon.vue:1-55). The package ships
 the CSS rule but **not** the font file: you load `Material Symbols Outlined` and Roboto yourself, from the Google Fonts
-CDN or self-hosted with the `material-symbols` package (source: pkg:README.md:33-66; pkg:src/styles/theme.css:357-371).
+CDN or self-hosted with the `material-symbols` package (source: pkg:README.md:33-66; pkg:src/styles/theme.css:372-386).
 The Nuxt module has the same requirement (source: nuxt:README.md:52).
 
 ## Principles
@@ -110,38 +110,39 @@ The Nuxt module has the same requirement (source: nuxt:README.md:52).
 ### variable-font-axes
 
 One font, four axes; tune them instead of mixing sets (source: https://m3.material.io/styles/icons/applying-icons).
-`MIcon` only exposes `size` and `filled` (source: pkg:src/components/MIcon.vue:15-28). To change weight, grade or optical
-size, set `font-variation-settings` on a wrapper (inferred from source: pkg:src/styles/theme.css:357-371); the CDN URL
-in the README requests all four axes (source: pkg:README.md:41).
+`MIcon` exposes `size`, `filled` and, since 1.11.0, `weight` (100-700), `grade` and `opticalSize`, written into
+`font-variation-settings` on the glyph (source: pkg:src/components/MIcon.vue:25-44). For one setting across the app,
+extend the `.material-symbols-outlined` rule instead (inferred from source: pkg:src/styles/theme.css:372-386). The axes
+work only if the font file has them: the CDN URL in the README requests all four (source: pkg:README.md:41).
 
 ### default-size-24
 
 24 is the baseline (source: https://m3.material.io/styles/icons/designing-icons); `MButton` picks 20/20/24/32/40 for
-xs/sm/md/lg/xl (source: pkg:src/components/MButton.vue:139-143).
+xs/sm/md/lg/xl (source: pkg:src/components/MButton.vue:152-156).
 
 ### fill-means-selected
 
 Outlined when unselected, filled when selected; heavier weight when no filled glyph exists (source:
 https://m3.material.io/components/navigation-bar/accessibility; https://m3.material.io/components/buttons/guidelines).
-`MIconButton` with `checked` fills the glyph (source: pkg:src/components/MIconButton.vue:245).
+`MIconButton` with `checked` fills the glyph (source: pkg:src/components/MIconButton.vue:268).
 
 ### icon-needs-clear-meaning
 
 Icon buttons need a system icon with a clear meaning and, on web, a tooltip (source:
 https://m3.material.io/components/icon-buttons/overview). `MIconButton.label` is only the aria-label, no visible hint
-(source: pkg:src/components/MIconButton.vue:17; pkg:src/components/MIconButton.vue:233).
+(source: pkg:src/components/MIconButton.vue:17; pkg:src/components/MIconButton.vue:256).
 
 ### accessible-name-or-decoration
 
 `MIcon` is decorative by default (`aria-hidden="true"`); with `label` it is `role="img"` (source:
-pkg:src/components/MIcon.vue:1-10; pkg:src/components/MIcon.vue:40-42). This matches M3's content description rule
+pkg:src/components/MIcon.vue:1-10; pkg:src/components/MIcon.vue:56-58). This matches M3's content description rule
 (source: https://m3.material.io/blog/material-3-compose-1-1).
 
 ### icon-target-48
 
 M3 wants a 48dp target around a 24dp symbol (source: https://m3.material.io/styles/icons/applying-icons). M3UI's own
 code says `MIconButton` does not implement that invisible expansion (source: pkg:src/components/MTopAppBar.vue:250-255),
-and `sm` is 40px (source: pkg:src/components/MIconButton.vue:108-110).
+and `sm` is 40px (source: pkg:src/components/MIconButton.vue:126-128).
 
 ## In M3UI
 

@@ -23,11 +23,11 @@ sources:
   - "pkg:src/composables/useFloorPlan.ts:1-77"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:277-288"
-  - "lib@63e26b0:CHANGELOG.md:297-321"
-  - "lib@63e26b0:CHANGELOG.md:419"
-  - "docs@a6d865f:src/pages/components/floorplan/MFloorPlan.vue"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:317-328"
+  - "lib@79fce0d:CHANGELOG.md:337-361"
+  - "lib@79fce0d:CHANGELOG.md:459"
+  - "docs@6fd42e9:src/pages/components/floorplan/MFloorPlan.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -42,7 +42,7 @@ verified:
 
 ### When to use
 
-- Interactive restaurant/bar floor plans or spatial layout editors (such as warehouse zones, staging bays, packing stations, and walls/doors) where coordinates scale uniformly across phones and desktop monitors (source: pkg:src/components/MFloorPlan.vue:103-104; docs@a6d865f:src/pages/components/floorplan/MFloorPlan.vue).
+- Interactive restaurant/bar floor plans or spatial layout editors (such as warehouse zones, staging bays, packing stations, and walls/doors) where coordinates scale uniformly across phones and desktop monitors (source: pkg:src/components/MFloorPlan.vue:103-104; docs@6fd42e9:src/pages/components/floorplan/MFloorPlan.vue).
 - Combined editor + live view workflows paired with `MFloorPlanToolbar` and `MFloorPlanInspector` (inside `#overlay` or via template ref) (source: pkg:src/components/MFloorPlan.vue:1676-1701).
 
 ### When not to use
@@ -80,7 +80,7 @@ verified:
 ## SSR / Nuxt
 
 - Renders on SSR without a DOM (verified by the library SSR test suite); `base` scale starts at `1` on the server and adjusts to container width via `ResizeObserver` on mount (source: pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/components/MFloorPlan.vue:342; pkg:src/components/MFloorPlan.vue:363-375).
-- Auto-imported in Nuxt as `<MFloorPlan>` from `@m3ui-vue/m3ui-vue` with no external peer dependencies (source: nuxt:dist/module.mjs:56-61).
+- Auto-imported in Nuxt as `<MFloorPlan>` from `@m3ui-vue/m3ui-vue` with no external peer dependencies (source: nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

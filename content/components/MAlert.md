@@ -13,8 +13,9 @@ sources:
   - "pkg:src/components/MAlert.vue"
   - "pkg:src/__tests__/MAlert.test.ts"
   - "pkg:dist/api.json"
-  - "docs@a6d865f:src/pages/components/feedback/MAlert.vue"
+  - "docs@6fd42e9:src/pages/components/feedback/MAlert.vue"
   - "pkg:src/components/MSnackbar.vue:50-60"
+  - "lib@79fce0d:CHANGELOG.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -45,12 +46,12 @@ An inline banner for contextual status messages in four tones (info, success, wa
 |---|---|---|---|
 | `info` (default) | `info` | `bg-primary-container` / `text-on-primary-container` | `text-primary` |
 | `success` | `check_circle` | `bg-success-container` / `text-on-success-container` | `text-success` |
-| `warning` | `warning` | `bg-tertiary-container` / `text-on-tertiary-container` | `text-tertiary` |
+| `warning` | `warning` | `bg-warning-container` / `text-on-warning-container` | `text-warning` |
 | `error` | `error` | `bg-error-container` / `text-on-error-container` | `text-error` |
 
 - The icon is fixed per type and cannot be replaced; there is no `icon` prop or slot (source: pkg:src/components/MAlert.vue:13-23).
-- Status colours are not one consistent family. Verified in the source: `success` and `error` use their own roles, but there is no `warning` or `info` role, so `warning` borrows the tertiary pair and `info` the primary pair. Consequences: with a blue-ish or calm palette, a warning is not amber; in a palette whose tertiary resembles its primary, `info` and `warning` look almost alike; and `MSnackbar` paints info with `secondary-container` instead, so an inline info alert and an info toast differ (source: pkg:src/components/MAlert.vue:34-55; pkg:src/components/MSnackbar.vue:50-60).
-- To get a theme-aware amber warning banner, define `--color-warning*` roles once in your own Tailwind theme block and `.dark` block and build the banner from role classes; the recipe, with checked contrast values, is in the `color` foundation card (section "Recipe: add a `warning` role"). `MAlert` has no `color` prop or class hook to swap its container, so this means a small wrapper component of your own, not an override (source: pkg:src/components/MAlert.vue:13-28; pkg:src/components/MAlert.vue:59).
+- `success`, `warning` and `error` use their own status roles (`warning*` since 1.11.0; it was the tertiary pair before). There is no `info` role, so `info` borrows the primary pair, while `MSnackbar` paints info with `secondary-container`: an inline info alert and an info toast differ (source: pkg:src/components/MAlert.vue:34-55; pkg:src/components/MSnackbar.vue:50-60; lib@79fce0d:CHANGELOG.md:31).
+- The warning and success roles keep the `theme.css` colors under a ready-made palette and are harmonized with the seed under `setSeed` or `MScheme` (see the `color` foundation card). `MAlert` has no `color` prop or class hook to swap its container; for another status color build your own banner from role classes (source: pkg:src/components/MAlert.vue:13-28; pkg:src/components/MAlert.vue:59).
 
 ## Behavior
 
@@ -170,7 +171,7 @@ const props = defineProps<{ offline: boolean; pendingScans: number }>()
 ## Pitfalls
 
 - `close` does not remove the alert (the event description says so); forgetting `v-if` makes the close button look broken (source: pkg:src/components/MAlert.vue:7-8).
-- `type="warning"` is `tertiary-container`, not amber, and `type="info"` is `primary-container` (see Anatomy and variants). If the product needs a real warning colour, add your own role (see the `color` foundation card) (source: pkg:src/components/MAlert.vue:34-49).
+- `type="info"` is `primary-container`, not the `secondary-container` of an info toast (see Anatomy and variants) (source: pkg:src/components/MAlert.vue:34-39).
 - A `type` outside the four literals (a runtime string from an API) makes `config[type]` undefined and the render throws; map external statuses to `info | success | warning | error` first (source: pkg:src/components/MAlert.vue:34-64).
 - No live region: errors that appear after an action are silent for assistive technology unless you add `role="alert"` or an outer live region (inferred from source).
 - `closeAriaLabel` shows no default in `api.json` (`null`); the fallback is the locale string, so without a custom `M3Locale` it yields the English "Close" (source: pkg:src/components/MAlert.vue:79).

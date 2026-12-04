@@ -10,16 +10,16 @@ nuxt: { autoImport: true, name: MQuiz }
 related: [MProgressBar, MButton, MIconButton, MRadioGroup, MCheckbox]
 keywords: [quiz, assessment, test, questionnaire, onboarding, exam, scoring]
 sources:
-  - "pkg:src/components/MQuiz.vue:1-531"
+  - "pkg:src/components/MQuiz.vue:1-534"
   - "pkg:src/__tests__/MQuiz.test.ts:8-104"
-  - "pkg:src/composables/useLocale.ts:624-643"
-  - "pkg:src/composables/useLocale.ts:1198-1235"
+  - "pkg:src/composables/useLocale.ts:631-650"
+  - "pkg:src/composables/useLocale.ts:1212-1249"
   - "pkg:src/__tests__/ssr.test.ts:43"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:56-60"
-  - "lib@63e26b0:CHANGELOG.md:251"
-  - "docs@a6d865f:src/pages/components/advanced/MQuiz.vue"
+  - "nuxt:dist/module.mjs:58-62"
+  - "lib@79fce0d:CHANGELOG.md:291"
+  - "docs@6fd42e9:src/pages/components/advanced/MQuiz.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -71,13 +71,13 @@ verified:
 
 - Uses `role="progressbar"` (`aria-valuenow`, `aria-valuemin`, `aria-valuemax`), `role="timer"` with localized aria-label, `role="radiogroup"` / `role="radio"` (`single` and `truefalse`), `role="group"` / `role="checkbox"` (`multiple`) with `aria-checked`, `role="status"` on the immediate feedback box, and aria-label attributes on order move buttons and text input (source: pkg:src/components/MQuiz.vue:304-410).
 - Question images render with an empty alt attribute (purely decorative relative to the prompt heading) (source: pkg:src/components/MQuiz.vue:318).
-- Uses locale keys `quizCheck`..`quizReview` (source: pkg:src/composables/useLocale.ts:624-643; pkg:src/composables/useLocale.ts:1198-1235).
+- Uses locale keys `quizCheck`..`quizReview` (source: pkg:src/composables/useLocale.ts:631-650; pkg:src/composables/useLocale.ts:1212-1249).
 
 ## SSR / Nuxt
 
 - Renders on SSR (`ssr.test.ts` mounts `MQuiz` with a `single` question); the countdown interval is created only when `timeLimit` is set, but it is created during server setup too and `onBeforeUnmount` never runs on the server, so an SSR render with `timeLimit` leaves a live `setInterval` behind (see Pitfalls); render such a quiz client-only (source: pkg:src/__tests__/ssr.test.ts:43; pkg:src/__tests__/ssr.test.ts:65-77; pkg:src/components/MQuiz.vue:230-242).
 - When `shuffle`, `shuffleOptions`, or `type: 'order'` is used, `setup()` calls `Math.random()` inside the immediate watcher during SSR, which can produce a different order on client hydration unless rendered client-only or without shuffling on initial SSR render (inferred from source: pkg:src/components/MQuiz.vue:90-125; pkg:src/components/MQuiz.vue:248).
-- Auto-imported in Nuxt as `<MQuiz>` (source: nuxt:dist/module.mjs:56-60).
+- Auto-imported in Nuxt as `<MQuiz>` (source: nuxt:dist/module.mjs:58-62).
 
 ## Examples
 

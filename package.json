@@ -56,8 +56,8 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@m3ui-vue/m3ui-vue": "^1.10.2",
-    "@m3ui-vue/nuxt": "0.7.0",
+    "@m3ui-vue/m3ui-vue": "^1.11.0",
+    "@m3ui-vue/nuxt": "0.8.0",
     "@types/node": "24.19.4",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "10.16.0",

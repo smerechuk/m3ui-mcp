@@ -70,10 +70,13 @@ principles:
     statement: "Pick the Expressive or the Standard motion scheme once for the product at theme level."
     url: "https://m3.material.io/blog/m3-expressive-motion-theming"
     mechanisms:
+      - kind: option
+        ref: "createM3UI.motionScheme"
+        note: "'standard' (default) or 'expressive' for the whole app since 1.11.0 (Nuxt: motionScheme); sheets, drawers, menus and other components that follow it switch springs. FAB menu, loading indicator, MToolbar and MShape keep their own Expressive springs."
       - kind: composable
-        ref: "motionSprings"
-        note: "Both schemes exist as constants, but M3UI has no theme-level switch: components hard-code their spring."
-    gap: "gaps.md#app-motion-scheme"
+        ref: "getMotionScheme"
+        note: "Reads the app's scheme for your own animations; appSprings is internal, use motionSprings[getMotionScheme()]."
+    gap: null
   - id: expressive-needs-compose-api
     statement: "Shape morph and the shape library are platform APIs; M3 itself says there is no official web implementation."
     url: "https://m3.material.io/styles/shape/shape-morph"
@@ -90,14 +93,14 @@ sources:
   - "https://m3.material.io/foundations/usability/applying-m-3-expressive"
   - "https://m3.material.io/blog/m3-expressive-motion-theming"
   - "https://m3.material.io/styles/shape/shape-morph"
-  - "pkg:src/components/MButton.vue:128-143"
+  - "pkg:src/components/MButton.vue:141-156"
   - "pkg:src/components/MFab.vue:38-41"
   - "pkg:src/components/MShape.vue:1-70"
   - "pkg:src/composables/motion.ts:9-31"
-  - "pkg:src/directives/vSparkle.ts:96"
+  - "pkg:src/directives/vSparkle.ts:97"
   - "pkg:src/composables/useConfetti.ts:118"
-  - "pkg:README.md:156"
-  - "pkg:README.md:278"
+  - "pkg:README.md:158"
+  - "pkg:README.md:280"
   - "pkg:src/composables/_useSpring.ts"
 verified:
   by: "A3"
@@ -144,15 +147,17 @@ https://m3.material.io/blog/building-with-m3-expressive).
 
 ### motion-scheme-choice
 
-M3 recommends one scheme chosen at theme level (source: https://m3.material.io/blog/m3-expressive-motion-theming). M3UI
-components use fixed specs: mostly the Standard scheme (source: pkg:src/composables/_useSpring.ts:10-17), with Expressive
-values in `MToolbar`, `MShape` and `MLoadingIndicator` (source: pkg:src/components/MToolbar.vue:129;
-pkg:src/components/MShape.vue:58-66; pkg:src/components/MLoadingIndicator.vue:93-100).
+M3 recommends one scheme chosen at theme level (source: https://m3.material.io/blog/m3-expressive-motion-theming). Since
+1.11.0 M3UI has it: `createM3UI({ motionScheme: 'expressive' })` (Nuxt module option `motionScheme`) sets
+`data-m3-motion-scheme` on `<html>`, and the library's internal springs read it when an animation starts (source:
+pkg:src/plugin.ts:113-118; pkg:src/composables/_useSpring.ts:10-23; pkg:src/composables/motion.ts:39-48). Expressive by
+design and unaffected: `MToolbar`, `MShape` and `MLoadingIndicator` (source: pkg:src/components/MToolbar.vue:129;
+pkg:src/components/MShape.vue:58-66; pkg:src/components/MLoadingIndicator.vue:94-101).
 
 ### expressive-needs-compose-api
 
 M3's shape-morph page says that on web it is not currently available (source:
-https://m3.material.io/styles/shape/shape-morph); M3UI ships `MShape` (source: pkg:README.md:278).
+https://m3.material.io/styles/shape/shape-morph); M3UI ships `MShape` (source: pkg:README.md:280).
 
 ## In M3UI
 

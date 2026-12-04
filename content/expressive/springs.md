@@ -25,10 +25,13 @@ principles:
     statement: "Choose Standard (utilitarian, minimal bounce) or Expressive (bouncier) once at theme level; tokens do not name the scheme."
     url: "https://m3.material.io/styles/motion/overview/how-it-works"
     mechanisms:
+      - kind: option
+        ref: "createM3UI.motionScheme"
+        note: "'standard' or 'expressive' once for the app (Nuxt: motionScheme); components that follow the scheme switch with it."
       - kind: composable
-        ref: "motionSprings"
-        note: "Pick an object once in your app (e.g. const spring = motionSprings.standard) and pass spring.defaultSpatial around."
-    gap: "gaps.md#app-motion-scheme"
+        ref: "getMotionScheme"
+        note: "For your own animations: motionSprings[getMotionScheme()].defaultSpatial, read when the animation starts."
+    gap: null
   - id: springs-in-js
     statement: "Drive your own animations from spring tokens instead of fixed tween durations, so they match the system."
     url: "https://m3.material.io/blog/m3-expressive-motion-theming"
@@ -65,15 +68,17 @@ sources:
   - "https://m3.material.io/styles/motion/overview/how-it-works"
   - "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs"
   - "pkg:src/composables/motion.ts:1-31"
-  - "pkg:src/composables/_useSpring.ts:1-78"
+  - "pkg:src/composables/_useSpring.ts:1-84"
   - "pkg:src/composables/_springAnimation.ts:20-74"
   - "pkg:src/components/MTransition.vue:45-49"
   - "pkg:src/composables/useScrollReveal.ts:51-60"
   - "pkg:src/components/MToolbar.vue:129"
   - "pkg:src/components/MAnimatedNumber.vue:182"
   - "pkg:src/__tests__/motion.test.ts"
-  - "pkg:src/index.ts:46-47"
+  - "pkg:src/index.ts:48-49"
   - "pkg:src/components/MShape.vue"
+  - "pkg:src/plugin.ts"
+  - "pkg:src/components/MNavigationDrawer.vue"
 verified:
   by: "A3"
   at: "2026-11-26"
@@ -86,7 +91,7 @@ Spatial specs animate position, orientation, size and shape and overshoot; effec
 without overshoot (source: https://m3.material.io/blog/m3-expressive-motion-theming). Each comes as default, fast and
 slow (source: https://m3.material.io/styles/motion/overview/how-it-works). M3UI exports the values from Compose's
 tokens as `motionSprings` (source: pkg:src/composables/motion.ts:9-31) and a public `useSpring` (source:
-pkg:src/index.ts:46-47).
+pkg:src/index.ts:48-49).
 
 ## Principles
 
@@ -110,18 +115,20 @@ The values (source: pkg:src/composables/motion.ts:14-31):
 
 ### choose-scheme-once
 
-M3UI components do not read a global scheme: most use Standard (source: pkg:src/composables/_useSpring.ts:10-17;
-pkg:src/components/MNavigationDrawer.vue:230-231), `MToolbar` Expressive fast spatial (source:
-pkg:src/components/MToolbar.vue:129), `MShape` Expressive default spatial (source: pkg:src/components/MShape.vue:58-66),
-`MAnimatedNumber` Standard slow spatial unless its `spring` prop is set (source:
-pkg:src/components/MAnimatedNumber.vue:182). You cannot switch the whole library to Expressive; you can for your own
-animations.
+Since 1.11.0 the scheme is an app option: `createM3UI({ motionScheme: 'expressive' })` or the Nuxt module's
+`motionScheme` sets `data-m3-motion-scheme` on `<html>`, and the library's springs read it through getters when an
+animation starts (source: pkg:src/plugin.ts:113-118; pkg:src/composables/_useSpring.ts:10-23). Components that follow it
+include the navigation drawer, sheets and menus (source: pkg:src/components/MNavigationDrawer.vue:349) and
+`MAnimatedNumber` (slow spatial of the scheme unless its `spring` prop is set; source:
+pkg:src/components/MAnimatedNumber.vue:182). `MToolbar` (Expressive fast spatial) and `MShape` (Expressive default
+spatial) keep their own (source: pkg:src/components/MToolbar.vue:129; pkg:src/components/MShape.vue:58-66). For your
+own animations use `motionSprings[getMotionScheme()]` (source: pkg:src/composables/motion.ts:39-43).
 
 ### springs-in-js
 
 `useSpring` semi-implicit Euler, 4ms substeps, settles when within 0.05 of target; call it in `setup` (it uses
-`watch` and `onMounted`) (source: pkg:src/composables/_useSpring.ts:19-78). It does not read
-`prefers-reduced-motion` (inferred from source: pkg:src/composables/_useSpring.ts:19-78). For finite, compositor-run animation sample the spring and
+`watch` and `onMounted`) (source: pkg:src/composables/_useSpring.ts:25-84). It does not read
+`prefers-reduced-motion` (inferred from source: pkg:src/composables/_useSpring.ts:25-84). For finite, compositor-run animation sample the spring and
 use Web Animations, as the library does internally (source: pkg:src/composables/_springAnimation.ts:20-74); that helper
 is not exported.
 
@@ -163,7 +170,7 @@ The target must be a function returning an array of numbers; pass a spec from `m
 - **Warehouse phone**: use effects springs (instant, no bounce) for scan feedback colors; reserve spatial bounce for
   once-per-task moments. Prefer Standard everywhere in the admin.
 - If you animate lists on cheap Android scanners, drive `transform` only and keep one spring per screen.
-- Honour reduced motion yourself around `useSpring`: `matchMedia('(prefers-reduced-motion: reduce)')` then `snap()`.
+- Honour reduced motion yourself around `useSpring`: `shouldReduceMotion()` then `snap()` (it covers the device setting and `createM3UI({ reducedMotion: 'always' })`; a bare `matchMedia` misses the latter).
 
 ## Pitfalls
 

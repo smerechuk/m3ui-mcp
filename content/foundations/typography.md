@@ -26,15 +26,18 @@ principles:
       - kind: token
         ref: "text-title-medium-emphasized"
         note: "All 15 *-emphasized tokens exist with font-weight (500 or 700) and letter-spacing baked into the utility."
-    gap: "gaps.md#mtext-emphasized-variant"
+      - kind: prop
+        ref: "MText.variant"
+        note: "Accepts the -emphasized twins since 1.11.0 (variant='title-medium-emphasized')."
+    gap: null
   - id: components-default-baseline
     statement: "Material components use baseline styles by default; switch a component's text to emphasized deliberately where it signals importance."
     url: "https://m3.material.io/styles/typography/type-scale-tokens"
     mechanisms:
       - kind: class
         ref: "text-label-large-emphasized"
-        note: "No component prop selects emphasized type; add the utility to slot content (e.g. a list item title slot) or your own markup."
-    gap: "gaps.md#mtext-emphasized-variant"
+        note: "Other components have no prop for emphasized type; add the utility to slot content (e.g. a list item title slot), or use MText with an -emphasized variant."
+    gap: null
   - id: limited-styles-per-screen
     statement: "Use few styles per screen and let size, weight and color build the hierarchy; too many sizes blur it."
     url: "https://m3.material.io/styles/typography/applying-type"
@@ -60,8 +63,11 @@ principles:
     mechanisms:
       - kind: css-var
         ref: "--font-sans"
-        note: "Single text typeface for every component (default Roboto, system-ui fallback); --font-mono for code."
-    gap: "gaps.md#brand-typeface-token"
+        note: "Plain typeface for title, body and label (default Roboto, system-ui fallback); --font-mono for code."
+      - kind: css-var
+        ref: "--font-brand"
+        note: "Brand typeface for display and headline styles since 1.11.0; defaults to var(--font-sans)."
+    gap: null
   - id: truncate-with-care
     statement: "Prefer wrapping to truncation for meaningful text; when space forces truncation, keep the full text reachable."
     url: "https://m3.material.io/styles/typography/applying-type"
@@ -134,11 +140,11 @@ sources:
   - "https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-sys-typescale.scss"
   - "https://m3.material.io/blog/building-with-m3-expressive"
   - "pkg:src/styles/theme.css:17-18"
-  - "pkg:src/styles/theme.css:155-266"
-  - "pkg:src/styles/theme.css:351-353"
-  - "pkg:src/components/MText.vue:9-37"
-  - "pkg:src/components/MText.vue:39-74"
-  - "pkg:README.md:69-86"
+  - "pkg:src/styles/theme.css:165-276"
+  - "pkg:src/styles/theme.css:366-368"
+  - "pkg:src/components/MText.vue:10-40"
+  - "pkg:src/components/MText.vue:42-93"
+  - "pkg:README.md:69-88"
   - "pkg:src/components/MButton.vue"
 verified:
   by: "A3"
@@ -152,28 +158,29 @@ M3 has one type scale with two sets: **15 baseline** styles and **15 emphasized*
 Label Small; emphasized styles came with M3 Expressive, keep the size and raise the weight
 (source: https://m3.material.io/styles/typography/type-scale-tokens). M3UI defines all 30 as `--text-*` theme
 variables, so `text-title-medium` or `text-title-medium-emphasized` set size, line height and (for emphasized)
-weight and tracking in one class (source: pkg:src/styles/theme.css:155-266).
+weight and tracking in one class (source: pkg:src/styles/theme.css:165-276).
 
 ## Principles
 
 ### five-roles
 
 Display, headline, title, body and label each have a job (source: https://m3.material.io/styles/typography/applying-type).
-`MText` renders the 15 baseline styles with a semantic tag picked from the role (source: pkg:src/components/MText.vue:9-74);
-`body` defaults to `text-body-large` (source: pkg:src/styles/theme.css:351-353).
+`MText` renders the 15 baseline styles, and since 1.11.0 their 15 `-emphasized` twins, with a semantic tag picked from the role (source: pkg:src/components/MText.vue:10-93);
+`body` defaults to `text-body-large` (source: pkg:src/styles/theme.css:366-368).
 
 ### emphasized-for-emphasis
 
 Use emphasized styles for selection, actions, headlines and editorial treatments, together with baseline styles
 (source: https://m3.material.io/styles/typography/type-scale-tokens; https://m3.material.io/blog/building-with-m3-expressive).
 M3UI's emphasized tokens carry `--font-weight` 500 (display, headline, title-large, body) or 700 (title-medium/small,
-label) and their own letter spacing (source: pkg:src/styles/theme.css:206-266).
+label) and their own letter spacing (source: pkg:src/styles/theme.css:216-276).
 
 ### components-default-baseline
 
 Material components do not use emphasized styles by default; you swap the token where it signals importance
-(source: https://m3.material.io/styles/typography/type-scale-tokens). In M3UI `MText.variant` only lists the 15 baseline
-styles (source: pkg:src/components/MText.vue:9-14), so emphasized type is applied with the utility class.
+(source: https://m3.material.io/styles/typography/type-scale-tokens). In M3UI `MText.variant` accepts the 15 baseline
+styles and, since 1.11.0, their `-emphasized` twins (source: pkg:src/components/MText.vue:16-21); other components take
+emphasized type through the utility class on slot content.
 
 ### limited-styles-per-screen
 
@@ -186,9 +193,11 @@ Hierarchy comes from a few distinct styles plus weight and color (source: https:
 ### brand-and-plain-typefaces
 
 M3 lets display and headline use a **brand** typeface and body and label a **plain** one; Roboto is the default
-for both (source: https://m3.material.io/styles/typography/type-scale-tokens). M3UI has
-one text font token, `--font-sans`, plus `--font-mono` (source: pkg:src/styles/theme.css:17-18); override it after
-importing the theme and load the font yourself (source: pkg:README.md:69-86).
+for both (source: https://m3.material.io/styles/typography/type-scale-tokens). M3UI has `--font-sans` (plain),
+`--font-mono` and, since 1.11.0, `--font-brand`, which the display and headline utilities (baseline and emphasized) use
+and which defaults to `--font-sans` (source: pkg:src/styles/theme.css:17-21; pkg:src/styles/theme.css:389-407). The rule
+is in the components layer, so a `font-sans` or `font-mono` utility on the same element still wins. Override the tokens
+after importing the theme and load the fonts yourself (source: pkg:README.md:73-88).
 
 ### truncate-with-care
 
@@ -199,26 +208,25 @@ Prefer wrapping; when truncating, keep the full value reachable
 
 - Utilities: `text-{display,headline,title,body,label}-{large,medium,small}` and the same with `-emphasized`.
 - Baseline tokens in `theme.css` set size and line height only; weight comes from components (e.g. `MButton` adds
-  `font-medium`) or from `MText.weight` (inferred from source: pkg:src/styles/theme.css:155-203).
+  `font-medium`) or from `MText.weight` (inferred from source: pkg:src/styles/theme.css:165-213).
 - `MTitle` (headline sizes, medium weight) and `MSubtitle` (body sizes, `on-surface-variant`) are thin wrappers of `MText`.
 - Button sizes pick their label style per tier: xs/sm `label-large`, md `title-medium`, lg `headline-small`,
-  xl `headline-large` (source: pkg:src/components/MButton.vue:139-143).
+  xl `headline-large` (source: pkg:src/components/MButton.vue:152-156).
 
 ## Application guide
 
-- Custom brand & heading fonts: M3UI exposes `--font-sans` (plus `--font-mono`). Set `--font-sans` to your body typeface in CSS and apply a separate heading font with a dedicated utility class where needed.
+- Custom brand & heading fonts: set `--font-sans` to the body typeface and `--font-brand` to the heading typeface in CSS (after the theme import); display and headline styles pick up the brand one.
 - **Mobile / focused workflows**: make the primary metric or active figure `text-display-small-emphasized`, item titles `text-title-medium`, and codes/SKUs/identifiers `text-body-medium font-mono`. Keep body text at `body-large` for comfortable scanning.
 - **Dense dashboards / admin views**: `text-body-medium` in tables, `text-title-small` for column groups, `text-headline-small` for page titles; reserve emphasized styles for unread/urgent items and key totals.
 - Keep canonical identifiers/statuses untruncated where possible; when `MText truncate` is used, pair it with `v-tooltip` showing the full string.
 
 ## Pitfalls
 
-- `MText variant="title-medium-emphasized"` is not a valid value (check_template flags it). Adding
-  `class="text-title-medium-emphasized"` to an `MText` would compete with its own `text-<variant>` class; use a plain
-  element (`<p class="text-title-medium-emphasized">`) instead.
+- Adding `class="text-title-medium-emphasized"` to an `MText` competes with its own `text-<variant>` class; use
+  `variant="title-medium-emphasized"` (1.11.0) instead.
 - Emphasized everywhere is just bold text: hierarchy disappears.
 - Baseline `title-medium`, `title-small` and `label-*` use weight 500 in M3 (source:
   https://github.com/material-components/material-web/blob/875a8b6b8827de2efdd51fc0c387c90b9954404a/tokens/versions/latest/sass/_md-sys-typescale.scss).
   M3UI's baseline tokens set no weight, so plain `text-label-large` renders at the inherited weight; add `font-medium`
-  (inferred from source: pkg:src/styles/theme.css:176-203).
+  (inferred from source: pkg:src/styles/theme.css:186-213).
 - Roboto is not bundled; without loading it text falls back to `system-ui` (source: pkg:README.md:69).

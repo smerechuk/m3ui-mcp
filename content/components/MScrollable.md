@@ -11,21 +11,21 @@ related: [MInfiniteScroll, MPullToRefresh, MContainer, MBox, MText]
 keywords: [scrollable, scroll container, overflow, scrollbar, indicator, non-interactive scrollbar, fade, horizontal scroll, vertical scroll]
 sources:
   - "pkg:src/components/MScrollable.vue:1-335"
-  - "pkg:src/composables/_useSpring.ts:81"
+  - "pkg:src/composables/_useSpring.ts:87"
   - "pkg:src/__tests__/MScrollable.test.ts:14-98"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
-  - "pkg:src/styles/theme.css:379-386"
-  - "pkg:src/styles/theme.css:505-510"
+  - "pkg:src/styles/theme.css:413-420"
+  - "pkg:src/styles/theme.css:545-550"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:655"
-  - "lib@63e26b0:CHANGELOG.md:699"
-  - "docs@a6d865f:src/pages/components/layout/MScrollable.vue"
+  - "lib@79fce0d:CHANGELOG.md:695"
+  - "lib@79fce0d:CHANGELOG.md:739"
+  - "docs@6fd42e9:src/pages/components/layout/MScrollable.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MScrollable` constrains scrolling in `vertical`, `horizontal` or `both` directions with optional `height` and `maxHeight`, and can replace the native scrollbar with either no scrollbar (`scrollbar="none"`) or Material 3's thin 4px visual-only scroll indicator (`scrollbar="indicator"`) or, since 1.10.0, its 8dp interactive scrollbar (`scrollbar="interactive"`, Compose's `Modifier.interactiveScrollbar`), both of which fade out after scrolling stops (source: pkg:src/components/MScrollable.vue:1-31; pkg:src/components/MScrollable.vue:305-335; lib@63e26b0:CHANGELOG.md:25; lib@63e26b0:CHANGELOG.md:699).
+`MScrollable` constrains scrolling in `vertical`, `horizontal` or `both` directions with optional `height` and `maxHeight`, and can replace the native scrollbar with either no scrollbar (`scrollbar="none"`) or Material 3's thin 4px visual-only scroll indicator (`scrollbar="indicator"`) or, since 1.10.0, its 8dp interactive scrollbar (`scrollbar="interactive"`, Compose's `Modifier.interactiveScrollbar`), both of which fade out after scrolling stops (source: pkg:src/components/MScrollable.vue:1-31; pkg:src/components/MScrollable.vue:305-335; lib@79fce0d:CHANGELOG.md:65; lib@79fce0d:CHANGELOG.md:739).
 
 ## Usage
 
@@ -38,7 +38,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - Containers where users expect to drag the scrollbar thumb with a mouse: use `scrollbar="interactive"` or `native`. `scrollbar="indicator"` sets `pointer-events: none` and cannot be dragged (source: pkg:src/components/MScrollable.vue:312-323).
 - Infinite loading lists or pull-to-refresh feeds that need scroll callbacks: use `MInfiniteScroll` or `MPullToRefresh`.
-- Simply hiding a scrollbar on an existing element: `theme.css` provides the `scrollbar-none` utility class directly (source: pkg:src/styles/theme.css:505-510; lib@63e26b0:CHANGELOG.md:655).
+- Simply hiding a scrollbar on an existing element: `theme.css` provides the `scrollbar-none` utility class directly (source: pkg:src/styles/theme.css:545-550; lib@79fce0d:CHANGELOG.md:695).
 
 ## Anatomy and variants
 
@@ -48,16 +48,16 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
   - `horizontal`: `overflow-x-auto overflow-y-hidden` (source: pkg:src/components/MScrollable.vue:35).
   - `both`: `overflow-auto` (source: pkg:src/components/MScrollable.vue:36).
 - `scrollbar`:
-  - `native` (default): uses the browser scrollbar (styled thin by `theme.css` base layer) (source: pkg:src/components/MScrollable.vue:30; pkg:src/styles/theme.css:379-386).
+  - `native` (default): uses the browser scrollbar (styled thin by `theme.css` base layer) (source: pkg:src/components/MScrollable.vue:30; pkg:src/styles/theme.css:413-420).
   - `indicator`: hides the native scrollbar (`m3-scrollable-hidden`) and renders a track `<span aria-hidden="true" class="m3-scrollable-track">` with a `m3-scrollable-thumb` inside it, for the vertical and/or horizontal axis depending on `direction` (source: pkg:src/components/MScrollable.vue:41; pkg:src/components/MScrollable.vue:61-62; pkg:src/components/MScrollable.vue:272-292).
-  - `interactive` (since 1.10.0): the same hidden native scrollbar, with M3's 8dp scrollbar drawn on each needed axis. The track takes pointer events: drag the thumb, or press the track to jump so the thumb centers on the press and keep dragging once the thumb is under the pointer. Hovering the track keeps it visible and it is not faded while pressed. Touch cannot wake a faded-out interactive scrollbar. The thumb is `outline` at 70% idle, 80% hovered and 95% pressed (source: pkg:src/components/MScrollable.vue:21-26; pkg:src/components/MScrollable.vue:159-247; pkg:src/components/MScrollable.vue:272-301; pkg:src/components/MScrollable.vue:320-323; lib@63e26b0:CHANGELOG.md:25).
+  - `interactive` (since 1.10.0): the same hidden native scrollbar, with M3's 8dp scrollbar drawn on each needed axis. The track takes pointer events: drag the thumb, or press the track to jump so the thumb centers on the press and keep dragging once the thumb is under the pointer. Hovering the track keeps it visible and it is not faded while pressed. Touch cannot wake a faded-out interactive scrollbar. The thumb is `outline` at 70% idle, 80% hovered and 95% pressed (source: pkg:src/components/MScrollable.vue:21-26; pkg:src/components/MScrollable.vue:159-247; pkg:src/components/MScrollable.vue:272-301; pkg:src/components/MScrollable.vue:320-323; lib@79fce0d:CHANGELOG.md:65).
   - `none`: applies `m3-scrollable-hidden` (`scrollbar-width: none` and `::-webkit-scrollbar { display: none }`) with no thumb elements (source: pkg:src/components/MScrollable.vue:41; pkg:src/components/MScrollable.vue:306-311).
 - `scrollbarFade`: with `scrollbar="indicator"` or `"interactive"`, defaults to `true` (fades out after scrolling stops; `false` keeps the indicator visible) (source: pkg:src/components/MScrollable.vue:28-30; pkg:src/components/MScrollable.vue:68).
 
 ## Behavior
 
 - Thumb sizing: the thickness is `4`px for `indicator` and `8`px for `interactive` (with a `2`px cross-axis inset), `MAIN_INSET` is `2`px at each end of the track, `MIN_LENGTH` is `24`px, and `MAX_FRACTION` is `0.9` of the track. When `content <= viewport` or the track is shorter than `24`px, `display: none` hides the thumb (source: pkg:src/components/MScrollable.vue:49-52; pkg:src/components/MScrollable.vue:78-99; pkg:src/__tests__/MScrollable.test.ts:15-97).
-- Fade timing (`indicator` and `interactive`): scrolling sets opacity to `1` immediately; `400`ms (`FADE_DELAY`) after the last scroll event, `fadeOut()` animates opacity from `1` to `0` over `250`ms (`FADE_DURATION`) using Compose's default easing (`cubic-bezier(0.4, 0, 0.2, 1)`) via animation frames (source: pkg:src/components/MScrollable.vue:53-54; pkg:src/components/MScrollable.vue:138-157; pkg:src/composables/_useSpring.ts:81).
+- Fade timing (`indicator` and `interactive`): scrolling sets opacity to `1` immediately; `400`ms (`FADE_DELAY`) after the last scroll event, `fadeOut()` animates opacity from `1` to `0` over `250`ms (`FADE_DURATION`) using Compose's default easing (`cubic-bezier(0.4, 0, 0.2, 1)`) via animation frames (source: pkg:src/components/MScrollable.vue:53-54; pkg:src/components/MScrollable.vue:138-157; pkg:src/composables/_useSpring.ts:87).
 - Thumb positioning: the track `<span>` lives inside the scrolling container, so `draw()` translates it by the horizontal and vertical scroll offsets (the vertical track sits at the end edge, mirrored on RTL) and the thumb by its offset along the track (source: pkg:src/components/MScrollable.vue:100-123; pkg:src/__tests__/MScrollable.test.ts:35-36).
 - Resize handling: on mount, a `ResizeObserver` watches the root element and its first child element to recalculate thumb sizes (source: pkg:src/components/MScrollable.vue:249-257).
 - RTL support: the mount hook reads `direction === 'rtl'` from computed style; the vertical track sits on the left edge and the horizontal thumb mirrors its offset, using the absolute horizontal scroll distance; pointer positions on the horizontal track are mirrored as well (source: pkg:src/components/MScrollable.vue:91-92; pkg:src/components/MScrollable.vue:115-121; pkg:src/components/MScrollable.vue:164-169; pkg:src/components/MScrollable.vue:180; pkg:src/components/MScrollable.vue:252).

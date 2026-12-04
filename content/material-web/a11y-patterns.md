@@ -27,11 +27,12 @@ sources:
   - "pkg:src/composables/_useScrollLock.ts"
   - "pkg:src/composables/_useMenuNav.ts"
   - "pkg:src/composables/_tooltipTrigger.ts"
-  - "pkg:src/components/MDialog.vue:104-160"
+  - "pkg:src/components/MDialog.vue:109-177"
   - "pkg:src/components/MMenu.vue:294-388"
   - "pkg:src/components/MList.vue:64-236"
-  - "pkg:src/components/MSelect.vue:143-170"
-  - "pkg:src/components/MLightbox.vue:690-705"
+  - "pkg:src/components/MSelect.vue:154-181"
+  - "pkg:src/components/MLightbox.vue:691-706"
+  - "pkg:src/composables/_useFocusTrap.ts"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -115,19 +116,19 @@ focusable child, including when focus comes from outside the window; `aria-label
 M3UI `MDialog`:
 
 - `role="dialog"`, `aria-modal="true"`, `aria-labelledby` title; Teleport to `body`
-  (source: pkg:src/components/MDialog.vue:142-160).
+  (source: pkg:src/components/MDialog.vue:158-177).
 - `_useScrollLock`: counted `body { overflow: hidden }`, so stacked modals unlock only when the last closes.
 - `_useEscapeStack`: one document `keydown` listener, Escape goes to the **top** surface only and is
   `preventDefault`ed; a `persistent` dialog on top takes it and does nothing
   (source: pkg:src/composables/_useEscapeStack.ts). `MSelect` stops Escape propagation while its list is open so the
   dialog around it stays.
-- **No focus trap and no initial/return focus** in `MDialog.vue` (inferred: no focus handling in the file). Only
-  `MLightbox` implements Tab cycling (`trapFocus`, source: pkg:src/components/MLightbox.vue:690-705).
+- **Focus trap with initial and return focus** since 1.11.0, shared by `MDialog`, `MBottomSheet`, `MSideSheet`, the modal
+  `MNavigationDrawer` and `MNavigationRail`, `MCommandPalette` and `MSpotlightSearch`: focus goes to `[autofocus]` or the first control, Tab cycles inside the top-most surface, focus returns to the opener (source: pkg:src/composables/_useFocusTrap.ts:3-12). `MLightbox` has its own `trapFocus` (source: pkg:src/components/MLightbox.vue:691-706).
 - `inert` appears on `MToolbar`, `MListDetail` and `MContainerTransform` (for hidden parts), not on the page behind a
   dialog.
 
-Pattern to add in the app for a dialog on touch or keyboard stations: on open move focus to the primary control (or the
-title), restore focus to the opener on close, and either trap Tab or make the background `inert`.
+What is still the app's job: the page behind is not made `inert` (screen readers rely on `aria-modal`), and an
+`autofocus` on the control that should take focus first (a scan field) is how you choose it.
 
 ## 5. Select and combobox
 
@@ -135,7 +136,7 @@ Material Web `md-select`: `role="combobox"` field with `aria-expanded`, `aria-co
 `role="option"` items; Space/Enter/ArrowDown open, Home/End open on first/last; typeahead on a closed select;
 `aria-live="polite"` on the label while typing (source: material-web@875a8b6:select/internal/select.ts:390-410,
 :515-570). M3UI `MSelect` has the combobox/listbox attributes (including `aria-activedescendant`) but arrows **change
-the value immediately**, no Home/End or typeahead (source: pkg:src/components/MSelect.vue:143-170).
+the value immediately**, no Home/End or typeahead (source: pkg:src/components/MSelect.vue:154-181).
 
 ## 6. Tooltips
 
@@ -160,7 +161,7 @@ not be the only carrier of a name: icon buttons need `aria-label`.
 
 1. Every icon-only control has `aria-label` (M3UI `MIconButton` takes a `label`).
 2. Custom interactive elements: role, `tabindex`, Enter/Space handler, `v-focus-ring`, `v-ripple`, `v-state-layer`.
-3. Dialogs: move and restore focus yourself; keep background inputs out of tab order while the dialog is open.
+3. Dialogs: M3UI overlays trap and restore focus since 1.11.0; mark the field that should take focus with `autofocus`, and remember the page behind is not `inert`.
 4. Menus and selects: a visible trigger name, `aria-haspopup` / `aria-expanded` on the trigger.
 5. Tabs: wrap panels in `role="tabpanel"` with a label if screen readers matter.
 6. Touch targets 48dp; test 600–1000px windows and keyboard-only use.

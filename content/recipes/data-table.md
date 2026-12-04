@@ -9,21 +9,21 @@ keywords: [table, data table, sort, pagination, paging, select, bulk actions, se
 sources:
   - "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"
   - "https://m3.material.io/components/lists/overview"
-  - "pkg:src/components/MDataTable.vue:2-16"
-  - "pkg:src/components/MDataTable.vue:25-37"
-  - "pkg:src/components/MDataTable.vue:178-182"
-  - "pkg:src/components/MDataTable.vue:197-216"
-  - "pkg:src/components/MDataTable.vue:238-264"
-  - "pkg:src/components/MDataTable.vue:270-288"
-  - "pkg:src/components/MDataTable.vue:415-462"
-  - "pkg:src/components/MDataTable.vue:536-570"
-  - "pkg:src/components/MDataTable.vue:455"
-  - "pkg:src/components/MDataTable.vue:159-172"
-  - "pkg:src/components/MDataTable.vue:585-591"
-  - "pkg:src/index.ts:318"
+  - "pkg:src/components/MDataTable.vue:2-19"
+  - "pkg:src/components/MDataTable.vue:28-41"
+  - "pkg:src/components/MDataTable.vue:211-224"
+  - "pkg:src/components/MDataTable.vue:239-258"
+  - "pkg:src/components/MDataTable.vue:280-306"
+  - "pkg:src/components/MDataTable.vue:312-332"
+  - "pkg:src/components/MDataTable.vue:460-508"
+  - "pkg:src/components/MDataTable.vue:583-617"
+  - "pkg:src/components/MDataTable.vue:500"
+  - "pkg:src/components/MDataTable.vue:185-198"
+  - "pkg:src/components/MDataTable.vue:632-638"
+  - "pkg:src/index.ts:321"
 verified:
-  by: "B8"
-  at: "2026-11-26"
+  by: "update-1.11.0"
+  at: "2026-12-04"
   method: source-read
 ---
 
@@ -35,15 +35,15 @@ For a thousand rows or more use `MVirtualTable` instead; for hierarchical rows `
 
 ## Components
 
-- `MDataTable`: `columns` (`{ key, label, sortable, width, align, pinned, hidden }`), `rows` (objects), `rowKey` (default `id`), `selectable` with `v-model` (an array of selected rows), `perPage` (default 10), `searchable` (default `true`), `loading`, `emptyText`, `dense`, `striped`, `stickyHeader`, `serverSide` with `total`, `v-model:page` and the `fetch` event. Slots: `toolbar`, `empty`, `row-actions`, `row-expand`, and `cell-<columnKey>` per column with `{ row, value, col }` (source: pkg:src/components/MDataTable.vue:2-16; pkg:src/components/MDataTable.vue:25-37; pkg:src/components/MDataTable.vue:536-570).
-- `DataTableColumn` and `DataTableFetchParams` are exported from the package types (source: pkg:src/index.ts:318) but missing from `dist/api.json`; the examples use small local interfaces with the same shape, so they do not depend on the type export.
+- `MDataTable`: `columns` (`{ key, label, sortable, width, align, pinned, hidden }`), `rows` (objects), `rowKey` (default `id`, or a function of the row), `rowClass`, `caption`, `selectable` with `v-model` (an array of selected rows), `v-model:sort`, `v-model:expanded` and `v-model:hidden-columns` (since 1.11.0), `perPage` (default 10), `searchable` (default `true`), `loading`, `emptyText`, `dense`, `striped`, `stickyHeader`, `serverSide` with `total`, `v-model:page` and the `fetch` event. Slots: `toolbar`, `empty`, `row-actions`, `row-expand`, and `cell-<columnKey>` per column with `{ row, value, col }` (source: pkg:src/components/MDataTable.vue:2-19; pkg:src/components/MDataTable.vue:28-41; pkg:src/components/MDataTable.vue:583-617).
+- `DataTableColumn`, `DataTableFetchParams` and `DataTableSort` (and `TableColumn` for `MTable`) are exported types (source: pkg:src/index.ts:354; pkg:src/index.ts:375). The examples use small local interfaces with the same shape; importing the types works as well.
 - `MChip`: a status cell. `MIconButton`: a row action. `MPagination`: built into the table footer; you do not place it.
 - `MList` and `MListItem`: the compact-width replacement.
 - `useWindowSizeClass()` (Nuxt: `useM3WindowSizeClass`): chooses table or list.
 
 ## M3 guideline
 
-M3 has no data table component; the closest guidance is the list pattern and the adaptive layout rules: show the structure that fits the width, and keep a tap or click target per row (source: https://m3.material.io/components/lists/overview; https://m3.material.io/foundations/layout/applying-layout/window-size-classes). `MDataTable` is a library component beyond M3. It uses theme surfaces (`bg-surface-container-high` header, `border-outline-variant`) and primary tints for selection, so it follows the palette and dark mode (source: pkg:src/components/MDataTable.vue:415-462).
+M3 has no data table component; the closest guidance is the list pattern and the adaptive layout rules: show the structure that fits the width, and keep a tap or click target per row (source: https://m3.material.io/components/lists/overview; https://m3.material.io/foundations/layout/applying-layout/window-size-classes). `MDataTable` is a library component beyond M3. It uses theme surfaces (`bg-surface-container-high` header, `border-outline-variant`) and primary tints for selection, so it follows the palette and dark mode (source: pkg:src/components/MDataTable.vue:460-508).
 
 ## Code
 
@@ -52,7 +52,7 @@ M3 has no data table component; the closest guidance is the list pattern and the
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-// Local column type: structurally compatible with DataTableColumn (the type is in index.d.ts but not in api.json).
+// Local column type: structurally compatible with the exported DataTableColumn.
 interface Column { key: string, label: string, sortable?: boolean, width?: string, align?: 'left' | 'center' | 'right', pinned?: 'left' | 'right' }
 interface OrderRow { id: string, number: string, status: string, items: number, created: string }
 
@@ -205,19 +205,19 @@ const columns: Column[] = [
 
 ## Phone
 
-Do not render `MDataTable` below 840 px: the table scrolls horizontally inside its box (`overflow-x-auto`, source: pkg:src/components/MDataTable.vue:455) but a row of four columns is hard to hit with a thumb and header sort targets are small. Use the list of the third example: one line of title, one of supporting text, status as trailing text. Move sorting and filtering to a `MBottomSheet` or chips (see the `filter-chips` recipe). Selection on a phone is better as a long press that turns the list into a selection mode; M3UI has `v-long-press` for it.
+Do not render `MDataTable` below 840 px: the table scrolls horizontally inside its box (`overflow-x-auto`, source: pkg:src/components/MDataTable.vue:500) but a row of four columns is hard to hit with a thumb and header sort targets are small. Use the list of the third example: one line of title, one of supporting text, status as trailing text. Move sorting and filtering to a `MBottomSheet` or chips (see the `filter-chips` recipe). Selection on a phone is better as a long press that turns the list into a selection mode; M3UI has `v-long-press` for it.
 
 ## Wide window
 
-Use the table from 840 px up. Pin the identifying column with `pinned: 'left'` when there are more than five columns, set `stickyHeader` inside a scrolling container with a height, and use `dense` (36 px rows) only for expert views; the default rows are 48 px. Put bulk actions in the `toolbar` slot: the table itself shows "N zaznaczone" next to them (source: pkg:src/components/MDataTable.vue:415-462). For row details keep a click on the row (`rowClick`) and open a side sheet or a page.
+Use the table from 840 px up. Pin the identifying column with `pinned: 'left'` when there are more than five columns, set `stickyHeader` inside a scrolling container with a height, and use `dense` (36 px rows) only for expert views; the default rows are 48 px. Put bulk actions in the `toolbar` slot: the table itself shows "N zaznaczone" next to them (source: pkg:src/components/MDataTable.vue:460-508). For row details keep a click on the row (`rowClick`) and open a side sheet or a page.
 
 ## Pitfalls
 
-- Sorting is local to the table: there is no `v-model:sorting`, no way to read it, and it cannot be restored from a cookie. Local sorting cycles ascending, descending, none, and compares `String(value)` with `localeCompare` and numeric collation, which is correct for numbers and ISO dates but not for formatted dates ("12.03.2026") (source: pkg:src/components/MDataTable.vue:178-182; pkg:src/components/MDataTable.vue:197-216). With `serverSide` the table still keeps the state internally and reports it in `fetch` (source: pkg:src/components/MDataTable.vue:238-264). See gaps.md, section "Table without controlled state and without cell renderers".
+- Sorting is internal unless you bind `v-model:sort` (since 1.11.0, `{ key, dir }` or `null`): bind it to keep the sort in the URL or on the device, and `v-model:hidden-columns` for the column menu. Local sorting cycles ascending, descending, none, and compares `String(value)` with `localeCompare` and numeric collation, which is correct for numbers and ISO dates but not for formatted dates ("12.03.2026") (source: pkg:src/components/MDataTable.vue:66-79; pkg:src/components/MDataTable.vue:200-231; pkg:src/components/MDataTable.vue:239-258). With `serverSide` the sort also arrives in `fetch` as `sortKey` / `sortDir` (source: pkg:src/components/MDataTable.vue:280-306).
 - `searchable` is on by default and filters only the visible, non-hidden columns by substring of `String(value)`. If you have your own filter bar, set `:searchable="false"`.
-- Footer and toolbar texts append an English plural `s` to the locale words ("pozycja" becomes "pozycjas", "zaznaczone" becomes "zaznaczones" when the count is not 1) (source: pkg:src/components/MDataTable.vue:415-462; pkg:src/components/MDataTable.vue:585-591). Pass `records-text` and `selected-text` that read acceptably with a trailing `s`, or accept it; see gaps.md, section "Polish locale and pluralisation".
-- Selection compares rows by `rowKey` (default `id`), so it survives a refetch that returns new objects with the same ids; the selected array still holds the old objects, so read fresh data by id (source: pkg:src/components/MDataTable.vue:270-288). "Select all" selects only the rows on the current page.
-- A click on a row emits `rowClick` only when `selectOnRowClick` is off, and rows have no `tabindex` or key handler; sortable headers are clickable cells without `aria-sort` or keyboard handling (inferred from source: pkg:src/components/MDataTable.vue:536-570). Always add a real link or button in a cell or in `row-actions` for keyboard users.
-- The `row-actions` slot adds the trailing column only when it is passed; do not wrap it in `v-if` on the `<template>` unless the condition is stable (source: pkg:src/components/MDataTable.vue:159-172).
+- Footer and toolbar texts append an English plural `s` to the locale words ("pozycja" becomes "pozycjas", "zaznaczone" becomes "zaznaczones" when the count is not 1), even with `plLocale` (source: pkg:src/components/MDataTable.vue:478; pkg:src/components/MDataTable.vue:635). Pass `records-text` and `selected-text` that read acceptably with a trailing `s`, or accept it; see gaps.md, section "Minor differences".
+- Selection compares rows by `rowKey` (default `id`), so it survives a refetch that returns new objects with the same ids; the selected array still holds the old objects, so read fresh data by id (source: pkg:src/components/MDataTable.vue:312-332). "Select all" selects only the rows on the current page.
+- A click on a row emits `rowClick` only when `selectOnRowClick` is off, and rows have no `tabindex` or key handler; sortable headers are clickable cells without `aria-sort` or keyboard handling (inferred from source: pkg:src/components/MDataTable.vue:583-617). Always add a real link or button in a cell or in `row-actions` for keyboard users.
+- The `row-actions` slot adds the trailing column only when it is passed; do not wrap it in `v-if` on the `<template>` unless the condition is stable (source: pkg:src/components/MDataTable.vue:185-198).
 - The `exportable` prop adds a CSV export button (off by default); leave it disabled unless your screen explicitly requires client-side CSV export.
 - Cells render `row[key] ?? '—'` when no `cell-<key>` slot is given; format dates and numbers in the data or in a slot, not in the table.

@@ -18,8 +18,8 @@ sources:
   - "pkg:src/components/MFlowHandle.vue:1-6"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:400"
-  - "docs@a6d865f:src/pages/components/flow/MFlowNode.vue"
+  - "lib@79fce0d:CHANGELOG.md:440"
+  - "docs@6fd42e9:src/pages/components/flow/MFlowNode.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -34,7 +34,7 @@ verified:
 
 ### When to use
 
-- Custom nodes in `MFlow` that want the standard M3 card shell (`outlined`, `filled`, or `elevated`), colored icon badge, selection ring, drag lift elevation, and automatic handles while adding a status chip in `#trailing` or interactive controls in `#default` (source: pkg:src/components/MFlowNode.vue:16-86; docs@a6d865f:src/pages/components/flow/MFlowNode.vue).
+- Custom nodes in `MFlow` that want the standard M3 card shell (`outlined`, `filled`, or `elevated`), colored icon badge, selection ring, drag lift elevation, and automatic handles while adding a status chip in `#trailing` or interactive controls in `#default` (source: pkg:src/components/MFlowNode.vue:16-86; docs@6fd42e9:src/pages/components/flow/MFlowNode.vue).
 
 ### When not to use
 
@@ -67,7 +67,7 @@ verified:
 ## SSR / Nuxt
 
 - Renders cleanly on SSR both inside `MFlow` and standalone (with handles omitted when `FLOW_NODE_KEY` is absent) (source: pkg:src/components/MFlowNode.vue:34-37; pkg:src/components/MFlowNode.vue:84-85).
-- Auto-imported in Nuxt as `<MFlowNode>` from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:56-61).
+- Auto-imported in Nuxt as `<MFlowNode>` from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:58-63).
 
 ## Examples
 

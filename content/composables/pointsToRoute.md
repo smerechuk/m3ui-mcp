@@ -14,7 +14,7 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
+  - "lib@79fce0d:CHANGELOG.md"
   - "https://m3ui.dev/llms-full.txt"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ---
@@ -29,7 +29,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 - `sourcePosition` (default `'bottom'`) decides whether the first leg is horizontal (`left` / `right`) or vertical. Pass the side the edge really leaves from, or the axes come out swapped (source: pkg:src/composables/flowPaths.ts:206-209).
 - `targetPosition` is optional. With it, a last corner that only exists to arrive square to the target's side is **not** kept, because `routePoints` rebuilds it as the nodes move. Without it the last corner is kept (source: pkg:src/composables/flowPaths.ts:220-221).
 - The input is cleaned first (repeated and collinear points removed), so extra points on a straight run do no harm (source: pkg:src/composables/flowPaths.ts:207).
-- `MFlow` uses the same conversion when you drag a segment and when a branch splits an edge into two halves (the `routes` of the `branch` event) (source: pkg:src/components/MFlow.vue:1359; pkg:src/components/MFlow.vue:1972-1973; lib@63e26b0:CHANGELOG.md:333).
+- `MFlow` uses the same conversion when you drag a segment and when a branch splits an edge into two halves (the `routes` of the `branch` event) (source: pkg:src/components/MFlow.vue:1359; pkg:src/components/MFlow.vue:1972-1973; lib@79fce0d:CHANGELOG.md:373).
 - Import from `@m3ui-vue/m3ui-vue/flow`.
 
 ## Returns
@@ -39,7 +39,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Lifecycle and SSR
 
 - A pure function, safe on the server (source: pkg:src/composables/flowPaths.ts:1-3).
-- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:67-69).
+- Nuxt: not auto-imported; import from `@m3ui-vue/m3ui-vue/flow` (source: nuxt:dist/module.mjs:69-71).
 
 ## Behavior
 

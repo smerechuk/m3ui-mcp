@@ -48,7 +48,10 @@ principles:
       - kind: composable
         ref: "motionSprings"
         note: "motionSprings.standard.* for your own animations; library components already default to it."
-    gap: "gaps.md#app-motion-scheme"
+      - kind: option
+        ref: "createM3UI.motionScheme"
+        note: "Leave it at 'standard' (the default) for utility apps."
+    gap: null
   - id: respect-preferences
     statement: "Some users prefer calmer designs or reduced motion; honour system settings and never make a task depend on an animation."
     url: "https://design.google/library/expressive-material-design-google-research"
@@ -59,6 +62,9 @@ principles:
       - kind: composable
         ref: "useColorPalette"
         note: "Contrast level selectable by the user (setContrast)."
+      - kind: option
+        ref: "createM3UI.reducedMotion"
+        note: "'always' for an in-app 'reduce motion' setting, independent of the device."
     gap: "gaps.md#reduced-motion-springs"
   - id: performance-budget
     statement: "Decoration must not cost responsiveness; avoid many animated elements on weak hardware."
@@ -132,7 +138,7 @@ pkg:src/composables/_useSpring.ts:10-17).
 ### performance-budget
 
 Inferred from source: `MShape` and `MLoadingIndicator` animate SVG paths per frame in JS (pkg:src/components/MShape.vue:72-94;
-pkg:src/components/MLoadingIndicator.vue:150-175), which is cheap for one or two instances and not for dozens.
+pkg:src/components/MLoadingIndicator.vue:151-176), which is cheap for one or two instances and not for dozens.
 
 ### dont-shrink-essentials
 

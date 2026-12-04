@@ -20,8 +20,8 @@ sources:
   - "pkg:src/composables/_useScrollLock.ts:1-41"
   - "pkg:src/__tests__/MContainerTransform.test.ts:59-279"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:508-510"
-  - "docs@a6d865f:src/pages/components/utility/MContainerTransform.vue"
+  - "lib@79fce0d:CHANGELOG.md:548-550"
+  - "docs@6fd42e9:src/pages/components/utility/MContainerTransform.vue"
   - "https://m3.material.io/styles/motion/transitions/transition-patterns"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -74,7 +74,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## SSR / Nuxt
 
-- Safe under SSR: only the `#default` slot renders during server rendering (`mounted` starts `false`), and the teleported overlay mounts only on the client after opening (source: pkg:src/components/MContainerTransform.vue:63; pkg:src/components/MContainerTransform.vue:275-276; lib@63e26b0:CHANGELOG.md:508).
+- Safe under SSR: only the `#default` slot renders during server rendering (`mounted` starts `false`), and the teleported overlay mounts only on the client after opening (source: pkg:src/components/MContainerTransform.vue:63; pkg:src/components/MContainerTransform.vue:275-276; lib@79fce0d:CHANGELOG.md:548).
 - Auto-imported in Nuxt as `<MContainerTransform>` and `useM3ContainerTransform` (for `useContainerTransform`).
 
 ## Examples

@@ -13,16 +13,16 @@ sources:
   - "pkg:src/composables/motion.ts"
   - "pkg:src/__tests__/useScrollReveal.test.ts"
   - "pkg:src/index.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/composables/useScrollReveal.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/composables/useScrollReveal.vue"
   - "https://m3.material.io/styles/motion/overview/how-it-works"
   - "https://m3ui.dev/composables/usescrollreveal.md"
-verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-read" }
+verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
 ---
 
 ## Summary
 
-Fades elements in (optionally sliding up, sideways or growing) as they scroll into view, on Material 3 springs played as compositor animations, cascading when several enter together; the composable form of the `v-reveal` directive (source: pkg:src/composables/useScrollReveal.ts:125-130; lib@63e26b0:CHANGELOG.md:463).
+Fades elements in (optionally sliding up, sideways or growing) as they scroll into view, on Material 3 springs played as compositor animations, cascading when several enter together; the composable form of the `v-reveal` directive (source: pkg:src/composables/useScrollReveal.ts:125-130; lib@79fce0d:CHANGELOG.md:503).
 
 ## Usage
 
@@ -36,13 +36,13 @@ Fades elements in (optionally sliding up, sideways or growing) as they scroll in
 |---|---|
 | `stop()` | Disconnects the observer. Elements already revealed stay; elements still waiting are not restored (source: pkg:src/composables/useScrollReveal.ts:147-150) |
 
-Options (`ScrollRevealOptions`) and defaults: `effect` `'fade-up'` (also `fade`, `scale`, `slide-left`, `slide-right`), `distance` 24 px, `delay` 0 ms, `stagger` 60 ms, `once` true, `threshold` 0.15, `rootMargin` `'0px'`, `scheme` `'standard'` (or `'expressive'`), `speed` `'default'` (or `fast`, `slow`) (source: pkg:src/composables/useScrollReveal.ts:8-27; pkg:src/composables/useScrollReveal.ts:46).
+Options (`ScrollRevealOptions`) and defaults: `effect` `'fade-up'` (also `fade`, `scale`, `slide-left`, `slide-right`), `distance` 24 px, `delay` 0 ms, `stagger` 60 ms, `once` true, `threshold` 0.15, `rootMargin` `'0px'`, `scheme` the app's motion scheme (`createM3UI({ motionScheme })`, `'standard'` unless set; since 1.11.0) or an explicit `'standard'` / `'expressive'`, `speed` `'default'` (or `fast`, `slow`) (source: pkg:src/composables/useScrollReveal.ts:8-27; pkg:src/composables/useScrollReveal.ts:46; pkg:src/composables/motion.ts:39-43).
 
 ## Lifecycle and SSR
 
 - The options are read once when the composable is called; changing them later has no effect, and whether reduced motion is on is also decided then (source: pkg:src/composables/useScrollReveal.ts:45-51; pkg:src/composables/useScrollReveal.ts:131).
 - Elements are attached after render (`flush: 'post'`); the target is watched, so elements added later (a `v-for` that grows) are observed and removed ones released. On unmount the observer is disconnected (source: pkg:src/composables/useScrollReveal.ts:136-145).
-- Nothing is hidden on the server, without `IntersectionObserver`, or with `prefers-reduced-motion: reduce`: the elements are simply there (source: pkg:src/composables/useScrollReveal.ts:85-87; pkg:src/composables/useScrollReveal.ts:107-111; pkg:src/__tests__/useScrollReveal.test.ts:74-82).
+- Nothing is hidden on the server, without `IntersectionObserver`, or with reduced motion (`prefers-reduced-motion: reduce`, or the app's `reducedMotion: 'always'` since 1.11.0, through `shouldReduceMotion()`): the elements are simply there (source: pkg:src/composables/_springAnimation.ts:74; pkg:src/composables/useScrollReveal.ts:85-87; pkg:src/composables/useScrollReveal.ts:107-111; pkg:src/__tests__/useScrollReveal.test.ts:74-82).
 - Server rendering throws `ReferenceError: Element is not defined` when the target resolves to anything truthy that is not an element, including an empty array: the immediate watcher runs once on the server and checks `instanceof Element`, which does not exist in Node. A single template ref is safe (it is `undefined` on the server); for arrays and getters return `null` until there are elements (source: pkg:src/composables/useScrollReveal.ts:133-144).
 - Hiding happens after mount, on the client. The server HTML shows the elements, so on a hydrated page the first paint can show them before they are hidden and revealed again (inferred from source: pkg:src/composables/useScrollReveal.ts:107-112; pkg:src/composables/useScrollReveal.ts:143).
 - Nuxt: auto-imported as `useM3ScrollReveal`. The `v-reveal` directive is registered by `createM3UI()`.

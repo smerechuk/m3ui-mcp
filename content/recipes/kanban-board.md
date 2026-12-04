@@ -12,9 +12,9 @@ sources:
   - "pkg:src/components/MKanban.vue:46-56"
   - "pkg:src/components/MKanban.vue:245"
   - "pkg:src/components/MKanban.vue:583-640"
-  - "pkg:src/components/MKanban.vue:722"
-  - "pkg:src/components/MKanban.vue:812"
-  - "pkg:src/index.ts:360"
+  - "pkg:src/components/MKanban.vue:723"
+  - "pkg:src/components/MKanban.vue:813"
+  - "pkg:src/index.ts:363"
 verified:
   by: "R3"
   at: "2026-12-04"
@@ -29,7 +29,7 @@ Do not use it for a long list that is only sorted or filtered (use a list or `MD
 
 ## Components
 
-- `MKanban`: `v-model` with the columns (`KanbanColumn[]`: `id`, `title`, `cards`, optional `color` and `limit`); each card needs an `id` and may carry any other fields (`KanbanCard`). Both types are exported: `import type { KanbanColumn, KanbanCard } from '@m3ui-vue/m3ui-vue'` (source: pkg:src/components/MKanban.vue:23-35; pkg:src/index.ts:360).
+- `MKanban`: `v-model` with the columns (`KanbanColumn[]`: `id`, `title`, `cards`, optional `color` and `limit`); each card needs an `id` and may carry any other fields (`KanbanCard`). Both types are exported: `import type { KanbanColumn, KanbanCard } from '@m3ui-vue/m3ui-vue'` (source: pkg:src/components/MKanban.vue:23-35; pkg:src/index.ts:363).
 - Slots: `#card` (`{ card, column, dragging }`), `#column-header` (`{ column, count }`), `#column-footer` (`{ column }`), e.g. an "Add card" button. Events: `cardMove` (`{ cardId, fromColumn, toColumn, toIndex }`) after a move, `cardClick` (`{ card, columnId }`) on a click or Enter (source: pkg:src/components/MKanban.vue:46-56).
 - `limit` on a column shows `count/limit` in its header and turns it error-colored when exceeded; it does not block the move (source: pkg:src/components/MKanban.vue:28-35).
 - `MDialog` with `MTextField` and `MSelect` to add a card.
@@ -121,7 +121,7 @@ function onMove(move: { cardId: string | number, fromColumn: string | number, to
 
 ## Phone
 
-Columns are a fixed 288 px (`w-72`) and the board scrolls sideways with snap, so a phone shows one column and a bit of the next (source: pkg:src/components/MKanban.vue:722). A finger starts a drag with a long press (350 ms), so a plain swipe still scrolls the board (source: pkg:src/components/MKanban.vue:245). For more than three stages on a phone, consider a list with a stage filter (`filter-chips` recipe) and a "Move to" action instead.
+Columns are a fixed 288 px (`w-72`) and the board scrolls sideways with snap, so a phone shows one column and a bit of the next (source: pkg:src/components/MKanban.vue:723). A finger starts a drag with a long press (350 ms), so a plain swipe still scrolls the board (source: pkg:src/components/MKanban.vue:245). For more than three stages on a phone, consider a list with a stage filter (`filter-chips` recipe) and a "Move to" action instead.
 
 ## Wide window
 
@@ -129,7 +129,7 @@ All columns fit side by side; keep the board inside the page width rather than f
 
 ## Pitfalls
 
-- Keyboard: Space lifts the focused card, arrows move it (left and right change the column, mirrored in right-to-left pages), Space or Enter drops it, Escape puts it back. Without a lifted card, Enter emits `cardClick`. Moves are announced in an `aria-live` region (source: pkg:src/components/MKanban.vue:583-640; pkg:src/components/MKanban.vue:812).
+- Keyboard: Space lifts the focused card, arrows move it (left and right change the column, mirrored in right-to-left pages), Space or Enter drops it, Escape puts it back. Without a lifted card, Enter emits `cardClick`. Moves are announced in an `aria-live` region (source: pkg:src/components/MKanban.vue:583-640; pkg:src/components/MKanban.vue:813).
 - `KanbanCard` allows any field (`[key: string]: any`), so `card.title` in the `#card` slot is not type-checked: keep your own `Task` type for the data you create, as above (source: pkg:src/components/MKanban.vue:23-26).
 - `limit` only colors the header; if a stage must not take more cards, check it in `cardMove` and move the card back by restoring the columns.
 - `cardMove` is not emitted when a card is dropped back where it was; save changes there, not in a watcher on the whole board (source: pkg:src/components/MKanban.vue:1-17).

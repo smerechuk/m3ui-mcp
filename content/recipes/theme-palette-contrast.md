@@ -10,16 +10,16 @@ sources:
   - "https://m3.material.io/styles/color/system/how-the-system-works"
   - "https://m3.material.io/styles/color/dynamic-color/overview"
   - "https://m3.material.io/foundations/designing/color-contrast"
-  - "pkg:src/composables/useTheme.ts:6-75"
-  - "pkg:src/composables/_themeTransition.ts:40-46"
+  - "pkg:src/composables/useTheme.ts:6-81"
+  - "pkg:src/composables/_themeTransition.ts:41-47"
   - "pkg:src/composables/useColorPalette.ts:105-136"
   - "pkg:src/composables/useColorPalette.ts:217-242"
   - "pkg:src/composables/useColorPalette.ts:269-319"
   - "pkg:src/plugin.ts:41-71"
   - "pkg:src/components/MSegmentedButton.vue:53-83"
   - "pkg:src/components/MColorPicker.vue:199"
-  - "pkg:package.json:85-86"
-  - "nuxt:dist/module.d.mts:23-59"
+  - "pkg:package.json:100-101"
+  - "nuxt:dist/module.d.mts:24-60"
   - "nuxt:dist/runtime/plugin.js:20-35"
   - "nuxt:dist/runtime/plugin.js:44-51"
 verified:
@@ -36,12 +36,12 @@ Do not build it for a single on/off dark mode toggle in a top bar (`useTheme().c
 
 ## Components
 
-- `useTheme()` (Nuxt: `useM3Theme()`): `theme` (`'light' | 'dark' | 'system'`) and `cycle()`. It toggles the `dark` class on `<html>` and stores the choice in localStorage and a cookie (source: pkg:src/composables/useTheme.ts:23-30; pkg:src/composables/useTheme.ts:56-62).
+- `useTheme()` (Nuxt: `useM3Theme()`): `theme` (`'light' | 'dark' | 'system'`) and `cycle()`. It toggles the `dark` class on `<html>` and stores the choice in localStorage and a cookie (source: pkg:src/composables/useTheme.ts:23-32; pkg:src/composables/useTheme.ts:59-65).
 - `useColorPalette()` (Nuxt: `useM3ColorPalette()`): `palette`, `palettes` (a list of `{ id, label, seed }`), `set(id)`, `setSeed(hex, options?)`, `seed`, `contrast`, `activeContrast`, `setContrast(level)`, `persistPalette`, `setPersistPalette(on)` (source: pkg:src/composables/useColorPalette.ts:269-319).
 - `MSegmentedButton`: three to four options of one choice; used for the theme and for the contrast level (source: pkg:src/components/MSegmentedButton.vue:53-83).
 - `MColorPicker`: the brand color field; it emits on every move of the pointer while picking (source: pkg:src/components/MColorPicker.vue:199).
 - `seedFromImage(file)`: a seed color from a logo, browser only. `useDebounce`: so a picker does not regenerate a scheme per pixel.
-- Module options in `nuxt.config.ts` (`m3ui`): `cookies` and `themeScript` (both default `true`), `palette`, `contrast`, `themeColor`, `persistPalette` (source: nuxt:dist/module.d.mts:23-59; pkg:src/plugin.ts:41-71).
+- Module options in `nuxt.config.ts` (`m3ui`): `cookies` and `themeScript` (both default `true`), `palette`, `contrast`, `themeColor`, `persistPalette` (source: nuxt:dist/module.d.mts:24-60; pkg:src/plugin.ts:41-71).
 
 ## M3 guideline
 
@@ -253,12 +253,12 @@ One column, each group a heading and one control; the segmented buttons are 40 p
 
 ## Wide window
 
-The same page in a column of `max-w-2xl`, six swatches per row. Next to the form, a live preview of a card or a list row shows the effect; the screen itself already is the preview, because the theme change animates over 250 ms and applies at once (source: pkg:src/composables/_themeTransition.ts:40-46). In multi-user apps, keep workspace-wide brand color settings separate from personal theme and contrast preferences so an admin does not overwrite team branding while adjusting personal display settings.
+The same page in a column of `max-w-2xl`, six swatches per row. Next to the form, a live preview of a card or a list row shows the effect; the screen itself already is the preview, because the theme change animates over 250 ms and applies at once (source: pkg:src/composables/_themeTransition.ts:41-47). In multi-user apps, keep workspace-wide brand color settings separate from personal theme and contrast preferences so an admin does not overwrite team branding while adjusting personal display settings.
 
 ## Pitfalls
 
 - The library stores its choices in `localStorage` and cookies automatically (theme, palette, seed, contrast); do not duplicate those values in a separate app store. A shared workspace or account brand color belongs in your backend database and is applied at startup with `setSeed` after `setPersistPalette(false)`, as in the third example (source: pkg:src/composables/useColorPalette.ts:290-293).
-- Medium and high contrast of a built-in palette do nothing until `@m3ui-vue/m3ui-vue/palettes-contrast` is in your CSS; a seed palette is regenerated at the level instead (source: pkg:src/composables/useColorPalette.ts:105-136; pkg:package.json:85-86).
+- Medium and high contrast of a built-in palette do nothing until `@m3ui-vue/m3ui-vue/palettes-contrast` is in your CSS; a seed palette is regenerated at the level instead (source: pkg:src/composables/useColorPalette.ts:105-136; pkg:package.json:100-101).
 - A seed cannot be generated before the first paint: on the first visit the baseline palette shows until the app loads, later visits use the cached CSS (see `themeInitScript`). Prefer a named palette for the first screen of a new device, or accept one flash.
 - `setSeed` is asynchronous and the last request wins; calling it for every pointer move queues many generations. Debounce it (`useM3Debounce` fixes `ms` at creation, so create it once in `setup`).
 - `set(id)` after `setSeed` switches back to the named palette, while `seed` keeps the last seed so the picker can offer it again (source: pkg:src/composables/useColorPalette.ts:281-288).

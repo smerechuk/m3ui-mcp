@@ -47,11 +47,11 @@ principles:
         note: "All 15 emphasized tokens exist (display to label); use text-title-medium-emphasized for selected or unread rows."
       - kind: component
         ref: "MText"
-        note: "variant prop picks one of the 15 baseline styles; for emphasized weight use the utility class or the weight prop (see gaps)."
+        note: "variant takes the 15 baseline styles and, since 1.11.0, their -emphasized twins (variant='title-medium-emphasized')."
       - kind: component
         ref: "MStatCard"
         note: "Value-first metric card."
-    gap: "gaps.md#mtext-emphasized-variant"
+    gap: null
   - id: color-for-hierarchy
     statement: "Use contrasting color roles to rank elements: primary for the key action, secondary or tertiary for supporting ones, neutral surfaces for the rest."
     url: "https://m3.material.io/foundations/usability/overview"
@@ -92,11 +92,11 @@ sources:
   - "https://m3.material.io/blog/building-with-m3-expressive"
   - "https://m3.material.io/foundations/usability/overview"
   - "https://m3.material.io/foundations/usability/applying-m-3-expressive"
-  - "pkg:src/components/MButton.vue:40-47"
-  - "pkg:src/components/MButton.vue:128-143"
-  - "pkg:src/components/MButton.vue:160-190"
+  - "pkg:src/components/MButton.vue:42-49"
+  - "pkg:src/components/MButton.vue:141-156"
+  - "pkg:src/components/MButton.vue:173-203"
   - "pkg:src/components/MFab.vue:38-41"
-  - "pkg:src/styles/theme.css:155-266"
+  - "pkg:src/styles/theme.css:165-276"
   - "pkg:src/components/MBottomAppBar.vue:1-12"
   - "pkg:dist/api.json"
 verified:
@@ -120,7 +120,7 @@ pkg:src/components/MButton.vue).
 Filled is the most prominent button after the FAB; tonal and outlined are medium; text is low; elevated only for
 separation from patterned backgrounds (source: https://m3.material.io/components/all-buttons;
 https://m3.material.io/components/buttons/guidelines). `MButton` variants: elevated, filled, outlined, tonal, text
-(source: pkg:src/components/MButton.vue:160-190).
+(source: pkg:src/components/MButton.vue:173-203).
 
 ### emphasis-ladder
 
@@ -130,11 +130,11 @@ https://m3.material.io/components/all-buttons).
 ### size-for-importance
 
 Tiers: xs 32, sm 40, md 56, lg 96, xl 136px; "lg/xl are meant for hero-style prominent buttons, not everyday UI" (source:
-pkg:src/components/MButton.vue:40-43).
+pkg:src/components/MButton.vue:42-45).
 
 ### type-for-emphasis
 
-15 emphasized tokens with weight and tracking baked in (source: pkg:src/styles/theme.css:155-266). Use together with
+15 emphasized tokens with weight and tracking baked in (source: pkg:src/styles/theme.css:165-276). Use together with
 baseline styles (see typography).
 
 ### color-for-hierarchy

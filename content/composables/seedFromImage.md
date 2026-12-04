@@ -11,14 +11,14 @@ sources:
   - "pkg:src/composables/dynamicColor.ts"
   - "pkg:src/components/MScheme.vue"
   - "pkg:src/__tests__/MScheme.test.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/utility/MScheme.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/utility/MScheme.vue"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
 
 ## Summary
 
-Browser-only: reads an image (URL, `<img>`, `ImageBitmap` or `Blob`/`File`) through a canvas and returns its seed colour as `#rrggbb`, picked as Android picks a wallpaper's colour; feed it to `generateScheme`, `useColorPalette().setSeed()` or `MScheme` (source: pkg:src/composables/dynamicColor.ts:115-150).
+Browser-only: reads an image (URL, `<img>`, `ImageBitmap` or `Blob`/`File`) through a canvas and returns its seed colour as `#rrggbb`, picked as Android picks a wallpaper's colour; feed it to `generateScheme`, `useColorPalette().setSeed()` or `MScheme` (source: pkg:src/composables/dynamicColor.ts:134-169).
 
 ## Usage
 
@@ -28,16 +28,16 @@ Browser-only: reads an image (URL, `<img>`, `ImageBitmap` or `Blob`/`File`) thro
 
 ## Lifecycle and SSR
 
-- It uses `Image`, `document.createElement('canvas')` and `URL.createObjectURL`, so call it only in the browser (in an event handler or `onMounted`), never during server rendering (source: pkg:src/composables/dynamicColor.ts:126-147).
+- It uses `Image`, `document.createElement('canvas')` and `URL.createObjectURL`, so call it only in the browser (in an event handler or `onMounted`), never during server rendering (source: pkg:src/composables/dynamicColor.ts:145-166).
 - `MScheme` caches the in-flight seed per image URL and drops a failed entry, so a broken image is retried on the next use, and keeps the app's colours when the image is unreadable (source: pkg:src/components/MScheme.vue:24; pkg:src/components/MScheme.vue:93-106).
 
 ## Behavior
 
-- A string source or a `Blob` is loaded through an `Image` with `crossOrigin = 'anonymous'` and `decode()`. A `Blob` goes through an object URL that is revoked after decoding, because `createImageBitmap` would decode colours differently and give another seed than the URL of the same file (source: pkg:src/composables/dynamicColor.ts:121-136).
-- An `HTMLImageElement` that is not yet `complete` is awaited with `decode()`; an `ImageBitmap` is used as given (source: pkg:src/composables/dynamicColor.ts:136-139).
-- The image is scaled down (never up) to about 112 x 112 pixels of area before reading its pixels; the pixels go to `seedFromPixels` (source: pkg:src/composables/dynamicColor.ts:111-113; pkg:src/composables/dynamicColor.ts:143-150).
-- It throws `seedFromImage: the image has no size` for a zero-size image and `seedFromImage: no 2D canvas` when no 2D context is available; a failed load or decode rejects as well (source: pkg:src/composables/dynamicColor.ts:140-148).
-- Cross-origin URLs need CORS headers, otherwise the canvas cannot be read (source: pkg:src/composables/dynamicColor.ts:116-119).
+- A string source or a `Blob` is loaded through an `Image` with `crossOrigin = 'anonymous'` and `decode()`. A `Blob` goes through an object URL that is revoked after decoding, because `createImageBitmap` would decode colours differently and give another seed than the URL of the same file (source: pkg:src/composables/dynamicColor.ts:140-155).
+- An `HTMLImageElement` that is not yet `complete` is awaited with `decode()`; an `ImageBitmap` is used as given (source: pkg:src/composables/dynamicColor.ts:155-158).
+- The image is scaled down (never up) to about 112 x 112 pixels of area before reading its pixels; the pixels go to `seedFromPixels` (source: pkg:src/composables/dynamicColor.ts:130-132; pkg:src/composables/dynamicColor.ts:162-169).
+- It throws `seedFromImage: the image has no size` for a zero-size image and `seedFromImage: no 2D canvas` when no 2D context is available; a failed load or decode rejects as well (source: pkg:src/composables/dynamicColor.ts:159-167).
+- Cross-origin URLs need CORS headers, otherwise the canvas cannot be read (source: pkg:src/composables/dynamicColor.ts:135-138).
 
 ## Examples
 
@@ -116,11 +116,11 @@ async function fromLogo() {
 
 ## Pitfalls
 
-- Cross-origin images without CORS headers taint the canvas and the call rejects; serve the image from your own origin or with `Access-Control-Allow-Origin` (source: pkg:src/composables/dynamicColor.ts:116-119; pkg:src/composables/dynamicColor.ts:128).
-- Do not run it during SSR or in a Nuxt `useAsyncData` that executes on the server: it needs the DOM (source: pkg:src/composables/dynamicColor.ts:144-147).
-- A transparent logo on a transparent background has few opaque pixels; the seed then comes from the visible ink only, which may be a dark neutral. Check the result before applying it (inferred from source: pkg:src/composables/dynamicColor.ts:87-90).
+- Cross-origin images without CORS headers taint the canvas and the call rejects; serve the image from your own origin or with `Access-Control-Allow-Origin` (source: pkg:src/composables/dynamicColor.ts:135-138; pkg:src/composables/dynamicColor.ts:147).
+- Do not run it during SSR or in a Nuxt `useAsyncData` that executes on the server: it needs the DOM (source: pkg:src/composables/dynamicColor.ts:163-166).
+- A transparent logo on a transparent background has few opaque pixels; the seed then comes from the visible ink only, which may be a dark neutral. Check the result before applying it (inferred from source: pkg:src/composables/dynamicColor.ts:106-109).
 - Every call reads and quantizes the image again; cache the seed (as `MScheme` does per URL) if the same image is used often (source: pkg:src/components/MScheme.vue:93-97).
 
 ## Demo
 
-- Image seeds in a scoped scheme: docs@a6d865f:src/pages/components/utility/MScheme.vue
+- Image seeds in a scoped scheme: docs@6fd42e9:src/pages/components/utility/MScheme.vue

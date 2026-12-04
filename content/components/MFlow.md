@@ -25,10 +25,10 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts:51-795"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:259-269"
-  - "lib@63e26b0:CHANGELOG.md:332-342"
-  - "lib@63e26b0:CHANGELOG.md:398-403"
-  - "docs@a6d865f:src/pages/components/flow/MFlow.vue"
+  - "lib@79fce0d:CHANGELOG.md:299-309"
+  - "lib@79fce0d:CHANGELOG.md:372-382"
+  - "lib@79fce0d:CHANGELOG.md:438-443"
+  - "docs@6fd42e9:src/pages/components/flow/MFlow.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -43,7 +43,7 @@ verified:
 
 ### When to use
 
-- Automation builders, state machines, org charts, routing pipelines, or warehouse pick-path / conveyor flow visualizers where nodes connect by handles (source: pkg:src/components/MFlow.vue:14-27; docs@a6d865f:src/pages/components/flow/MFlow.vue).
+- Automation builders, state machines, org charts, routing pipelines, or warehouse pick-path / conveyor flow visualizers where nodes connect by handles (source: pkg:src/components/MFlow.vue:14-27; docs@6fd42e9:src/pages/components/flow/MFlow.vue).
 - Graphs that benefit from built-in undo/redo, copy/paste, marquee selection, edge splicing (`insertOnEdge`), or automatic `layout` (`tree`, `layered`, or a custom function) (source: pkg:src/components/MFlow.vue:150-165; pkg:src/components/MFlow.vue:1051-1065).
 
 ### When not to use
@@ -85,7 +85,7 @@ verified:
 
 - Marked `ssr: caveats`: `MFlow` initializes `ready` to `false` so the viewport layer renders with `visibility: hidden` until mount runs `ResizeObserver`, node measurement, initial `layout`, and `fitView` (source: pkg:src/components/MFlow.vue:260; pkg:src/components/MFlow.vue:2246-2266; pkg:src/components/MFlow.vue:2309).
 - When `background` is not `"none"`, the SVG pattern `id` is generated with `Math.random()`, which produces a different attribute value between SSR and client hydration (inferred from source: pkg:src/components/MFlow.vue:2166; pkg:src/components/MFlow.vue:2298-2303).
-- Auto-imported in Nuxt as `<MFlow>` from `@m3ui-vue/m3ui-vue/flow` with no external peer dependencies (source: nuxt:dist/module.mjs:56-61).
+- Auto-imported in Nuxt as `<MFlow>` from `@m3ui-vue/m3ui-vue/flow` with no external peer dependencies (source: nuxt:dist/module.mjs:58-63).
 - **Hydration**: the root is `role="application" tabindex="0"` and the viewport layer is `visibility: hidden` until `ready`, but nodes and edges are still rendered in SSR HTML at their stored positions (unmeasured, with viewport `x/y/zoom` from the `viewport` prop or defaults). The background pattern `<pattern id>` and the `url(#id)` fill that references it come from `Math.random()` at module/setup time, so SSR and client HTML differ in that attribute (a dev-mode `Hydration attribute mismatch` warning, the DOM keeps the server id and still renders). For clean hydration wrap `<MFlow>` in `<ClientOnly>` or set `background="none"` (source: pkg:src/components/MFlow.vue:2166; pkg:src/components/MFlow.vue:2296-2309).
 - Without a prerendered size, `size` is `0x0` until `onMounted` reads `clientWidth/clientHeight`, so `fitView` and `fit()` calls made before mount are no-ops (`if (!b || !size.value.width ...) return`); use the `init` event (fired after initial layout and `fitView`) for programmatic viewport work (source: pkg:src/components/MFlow.vue:911; pkg:src/components/MFlow.vue:2246-2266).
 

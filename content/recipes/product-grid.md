@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MCard.vue:148-163"
   - "pkg:src/components/MCard.vue:148-156"
   - "pkg:src/components/MCard.vue:161-163"
-  - "pkg:src/components/MChip.vue:122"
-  - "pkg:src/components/MChip.vue:208"
+  - "pkg:src/components/MChip.vue:124"
+  - "pkg:src/components/MChip.vue:210"
   - "pkg:src/components/MRating.vue:26-27"
   - "pkg:src/components/MRating.vue:205"
   - "pkg:src/components/MRating.vue:221-223"
@@ -33,7 +33,7 @@ For a dense list of products with many columns (stock, SKU, supplier) use a tabl
 ## Components
 
 - `MCard`: `image` + `imageAlt` (a full-bleed `<img>`, `imageHeight` as a Tailwind height class, default `h-48`), `title` / `subtitle` or the `#header` slot, the default slot for the price and rating, `#actions` for the buttons. The `title` prop renders an `<h3>` (source: pkg:src/components/MCard.vue:2-10; pkg:src/components/MCard.vue:148-163).
-- `MChip type="filter"` with `v-model:selected`: one chip per category; it has `aria-pressed` (source: pkg:src/components/MChip.vue:122; pkg:src/components/MChip.vue:208).
+- `MChip type="filter"` with `v-model:selected`: one chip per category; it has `aria-pressed` (source: pkg:src/components/MChip.vue:124; pkg:src/components/MChip.vue:210).
 - `MSelect` (`options` of `{ label, value }`) for the sort order.
 - `MRating readonly`: stars as an image whose accessible name is the value, e.g. "4.5 / 5" (source: pkg:src/components/MRating.vue:26-27; pkg:src/components/MRating.vue:205; pkg:src/components/MRating.vue:221-223).
 - `MButton` for "Do koszyka", `MEmptyState` when the filters leave nothing, `useToast` to confirm the cart.

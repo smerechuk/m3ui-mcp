@@ -5,8 +5,8 @@ summary: "useM3Toast, useM3Notification, useM3PageProgress and the effect compos
 keywords: [nuxt, nuxt module, m3ui nuxt, ssr, shared state, cross-request, toast, notification, page progress, middleware, plugin, import.meta.client, onmounted, usefetch, page:start]
 options: [composables]
 sources:
-  - "pkg:src/composables/useToast.ts:23-37"
-  - "pkg:src/composables/useToast.ts:53-81"
+  - "pkg:src/composables/useToast.ts:25-41"
+  - "pkg:src/composables/useToast.ts:59-91"
   - "pkg:src/composables/useNotification.ts:23-37"
   - "pkg:src/composables/usePageProgress.ts:3-23"
   - "pkg:src/components/MPageProgress.vue:34-44"
@@ -30,7 +30,7 @@ A few composables keep their state in module-level variables, so on a Node serve
 
 | Nuxt name | Module-level state | What happens on the server |
 |---|---|---|
-| `useM3Toast` | `toasts`, `timers`, `nextId` (source: pkg:src/composables/useToast.ts:23-28) | `show()` skips mounting the host (no `document`) but still pushes the toast and starts its `setTimeout` (source: pkg:src/composables/useToast.ts:30-37; pkg:src/composables/useToast.ts:53-81) |
+| `useM3Toast` | `toasts`, `timers`, `nextId` (source: pkg:src/composables/useToast.ts:25-30) | `show()` skips mounting the host (no `document`) but still pushes the toast and starts its `setTimeout` (source: pkg:src/composables/useToast.ts:34-41; pkg:src/composables/useToast.ts:59-91) |
 | `useM3Notification` | `notifications`, `timers` (source: pkg:src/composables/useNotification.ts:23-37) | same arrangement as toasts |
 | `useM3PageProgress` | `progress`, `isActive`, timers (source: pkg:src/composables/usePageProgress.ts:3-7) | `start()` sets `isActive` and an interval that only `set()` or `done()` clears (source: pkg:src/composables/usePageProgress.ts:15-23) |
 

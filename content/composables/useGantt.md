@@ -15,9 +15,9 @@ sources:
   - "pkg:src/components/MResourceTimeline.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:411"
-  - "docs@a6d865f:src/pages/composables/useGantt.vue"
-  - "docs@a6d865f:src/components/demos/GanttStatusBar.vue"
+  - "lib@79fce0d:CHANGELOG.md:451"
+  - "docs@6fd42e9:src/pages/composables/useGantt.vue"
+  - "docs@6fd42e9:src/components/demos/GanttStatusBar.vue"
   - "https://m3ui.dev/composables/usegantt.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -30,7 +30,7 @@ Injects the enclosing `<MGantt>`'s state and controls (`GanttContext`) into a co
 
 - Use it for your own panels inside the chart: a status strip, extra toolbar buttons, a task editor that reads the selection and calls `updateTask`. The chart gives the same object three ways: this composable (from a descendant), the default slot prop `{ gantt }`, and the template ref (`defineExpose`) (source: pkg:src/components/MGantt.vue:1328; pkg:src/components/MGantt.vue:1296; pkg:src/components/MGantt.vue:1323).
 - From the component that renders `<MGantt>` itself the composable cannot work, because the chart is the provider and that component is its parent: use the template ref or `<MGantt v-slot="{ gantt }">` there (inferred from source: pkg:src/components/MGantt.vue:1296; pkg:src/composables/useGantt.ts:101-103).
-- Through the template ref the refs are unwrapped (`chart.value.tasks` is an array); from the composable they are `ComputedRef`s (`gantt.tasks.value`) (source: docs@a6d865f:src/pages/composables/useGantt.vue:43-45; pkg:src/composables/useGantt.ts:23-67).
+- Through the template ref the refs are unwrapped (`chart.value.tasks` is an array); from the composable they are `ComputedRef`s (`gantt.tasks.value`) (source: docs@6fd42e9:src/pages/composables/useGantt.vue:43-45; pkg:src/composables/useGantt.ts:23-67).
 - `MGanttControls` is built on the same state through a second injection key, which `MResourceTimeline` provides too; this composable is MGantt-only (source: pkg:src/components/MGanttControls.vue:39-41; pkg:src/components/MGantt.vue:1297-1303).
 
 ## Returns
@@ -49,7 +49,7 @@ Grouped; the exact signature is generated from the library.
 - On the server it works the same as long as the chart is rendered above; the pixel-based helpers (`dateAt`, `scrollTo*`, `fit`) are for the browser after mount (inferred from source: pkg:src/components/MGantt.vue:614-618; pkg:src/components/MGantt.vue:300-302).
 - Hydration: the chart reads the clock in setup. The today line comes from `Date.now()` taken when the axis is created (a different instant on the server and in the browser), and the extent of an empty chart is today too. Without `today` the line's `left` can differ between server HTML and client render; pass a fixed `today` string (or `:today="null"` to hide the line) for markup that is stable across SSR, and render the chart inside `<ClientOnly>` if it must show the real "now". Short dates in the task list add the year only when it differs from `new Date().getFullYear()` (source: pkg:src/composables/_useTimeAxis.ts:50-55; pkg:src/components/MGantt.vue:93-94; pkg:src/components/MGantt.vue:277; pkg:src/components/MGantt.vue:1047-1054) (inferred: the mismatch itself was not run).
 - The context is built in setup and holds no timers; the chart removes its own listeners in `onBeforeUnmount`, and the axis clears its 60 s "now" interval and `ResizeObserver` (source: pkg:src/components/MGantt.vue:1315-1321; pkg:src/composables/_useTimeAxis.ts:210-224).
-- Nuxt: auto-imported as `useM3Gantt` (source: nuxt:dist/module.mjs:66-69).
+- Nuxt: auto-imported as `useM3Gantt` (source: nuxt:dist/module.mjs:68-71).
 
 ## Behavior
 

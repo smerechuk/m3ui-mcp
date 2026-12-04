@@ -11,11 +11,11 @@ related: [MTitle, MSubtitle, MText, MDivider, MCard, MContainer]
 keywords: [section, header, title, subtitle, actions, divider, page section, settings section]
 sources:
   - "pkg:src/components/MSection.vue:1-78"
-  - "pkg:src/components/MText.vue:9-14"
+  - "pkg:src/components/MText.vue:10-15"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@63e26b0:CHANGELOG.md:1436"
-  - "docs@a6d865f:src/pages/components/layout/MSection.vue"
+  - "lib@79fce0d:CHANGELOG.md:1476"
+  - "docs@6fd42e9:src/pages/components/layout/MSection.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -44,7 +44,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
   - Right column: `#actions` slot aligned via `flex items-start justify-between` (source: pkg:src/components/MSection.vue:63; pkg:src/components/MSection.vue:72).
 - `divider`: when `true` (default `false`), renders `<div class="mt-4 h-px bg-outline-variant" />` below the header row inside the header wrapper (source: pkg:src/components/MSection.vue:20-26; pkg:src/components/MSection.vue:74).
 - `gap`: space between the header wrapper and the `default` slot (`none`, `xs`, `sm`, `md` default, `lg`, `xl` mapping to `gap-0`..`gap-8`) (source: pkg:src/components/MSection.vue:22-36; pkg:src/components/MSection.vue:56).
-- `titleVariant`: any `TextVariant` value (`display-*`, `headline-*`, `title-*`, `body-*`, `label-*`, default `'title-large'`) (source: pkg:src/components/MSection.vue:24-54; pkg:src/components/MText.vue:9-14).
+- `titleVariant`: any `TextVariant` value (`display-*`, `headline-*`, `title-*`, `body-*`, `label-*`, default `'title-large'`) (source: pkg:src/components/MSection.vue:24-54; pkg:src/components/MText.vue:10-15).
 
 ## Behavior
 

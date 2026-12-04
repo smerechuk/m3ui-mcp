@@ -17,9 +17,9 @@ sources:
   - "pkg:dist/api.json"
   - "pkg:src/composables/useLocale.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:900"
-  - "docs@a6d865f:src/pages/components/data-display/MTree.vue"
-  - "docs@a6d865f:src/examples/registry.ts"
+  - "lib@79fce0d:CHANGELOG.md:940"
+  - "docs@6fd42e9:src/pages/components/data-display/MTree.vue"
+  - "docs@6fd42e9:src/examples/registry.ts"
   - "pkg:src/styles/theme.css:6-11"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -50,8 +50,8 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - Per row: indent spacer with a chevron button (only for nodes with children), optional checkbox, 16 px icon, label, a `checked/total` count on branches in checkable mode, then room for trailing content (source: pkg:src/components/_MTreeNode.vue:80-147).
 - Children sit in a block with `ms-3`, a start-side `outline-variant` line (`border-s`) and `ps-2` (logical properties, so the guide line and indent flip in RTL, and the chevron rotates with `m3-rtl:-rotate-90`); each level indents by that block (source: pkg:src/components/_MTreeNode.vue:156-159).
 - Selected row: `bg-primary/10`, label `text-primary font-medium`, icon `text-primary`; hover `on-surface` at 4%; a disabled node is dimmed (opacity 38%) with `cursor-not-allowed` (source: pkg:src/components/_MTreeNode.vue:82-92; pkg:src/components/_MTreeNode.vue:124-133).
-- Empty state: when `nodes` is empty, an `account_tree` icon with `emptyText`, else the locale string `noItems` ("No items" in English) (source: pkg:src/components/MTree.vue:172-175; pkg:src/composables/useLocale.ts:749).
-- Two scoped slots forward through the recursion in the source and demo: one replacing a node's label and one adding trailing content, both with `{ node }`. They are not in `api.json` (see Pitfalls) (source: pkg:src/components/_MTreeNode.vue:134; pkg:src/components/_MTreeNode.vue:146; docs@a6d865f:src/pages/components/data-display/MTree.vue:44-47).
+- Empty state: when `nodes` is empty, an `account_tree` icon with `emptyText`, else the locale string `noItems` ("No items" in English) (source: pkg:src/components/MTree.vue:172-175; pkg:src/composables/useLocale.ts:756).
+- Two scoped slots forward through the recursion in the source and demo: one replacing a node's label and one adding trailing content, both with `{ node }`. They are not in `api.json` (see Pitfalls) (source: pkg:src/components/_MTreeNode.vue:134; pkg:src/components/_MTreeNode.vue:146; docs@6fd42e9:src/pages/components/data-display/MTree.vue:44-47).
 
 ## Behavior
 
@@ -65,7 +65,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Styling
 
-- Colours use roles (`primary`, `on-surface`, `outline-variant`); no props change them. Selection uses a translucent `primary` wash, which differs from the `secondary-container` selection used by `MListItem` (source: pkg:src/components/_MTreeNode.vue:86-88; pkg:src/components/MListItem.vue:219-221).
+- Colours use roles (`primary`, `on-surface`, `outline-variant`); no props change them. Selection uses a translucent `primary` wash, which differs from the `secondary-container` selection used by `MListItem` (source: pkg:src/components/_MTreeNode.vue:86-88; pkg:src/components/MListItem.vue:222-224).
 - `class` goes to the root `div role="tree"`, which is a plain flex column; set width or height there, and make the container scroll with `overflow-y-auto` (inferred from source: pkg:src/components/MTree.vue:157).
 - Typography is `text-body-medium` for labels and `text-label-small` for counts; there is no density option (source: pkg:src/components/_MTreeNode.vue:131; pkg:src/components/_MTreeNode.vue:140).
 
@@ -80,7 +80,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## SSR / Nuxt
 
 - Pure template; expanded nodes render on the server, and the height animation hooks run only on client updates (source: pkg:src/components/_MTreeNode.vue:41-74).
-- Auto-imported as `<MTree>`; the `TreeNode` interface is exported as a type from the main entry (`pkg:src/index.ts:340`) but is missing from `dist/api.json` `types`, so the examples below declare a structurally identical local type instead of importing it (source: nuxt:dist/module.mjs; pkg:src/index.ts:340; pkg:src/components/MTree.vue:18-25).
+- Auto-imported as `<MTree>`; the `TreeNode` interface is exported as a type from the main entry (`pkg:src/index.ts:343`) but is missing from `dist/api.json` `types`, so the examples below declare a structurally identical local type instead of importing it (source: nuxt:dist/module.mjs; pkg:src/index.ts:343; pkg:src/components/MTree.vue:18-25).
 
 ## Examples
 
@@ -204,10 +204,10 @@ Locations come from your reactive data source; clicking an already selected loca
 - Duplicate ids share expansion, selection and check state; ids must be unique across the whole tree (inferred from source: pkg:src/components/MTree.vue:99-106).
 - `defaultExpanded` is not reactive: after replacing `nodes` with a new tree, call `expandAll()` yourself (source: pkg:src/components/MTree.vue:93-99).
 - Setting `selected` to an id that is inside a collapsed branch does not open the branch (inferred from source: pkg:src/components/MTree.vue:110).
-- The empty text defaulted to Spanish in earlier versions; it now comes from the locale (source: lib@63e26b0:CHANGELOG.md:900).
-- Before 1.10.2 the expanded chevron's rotation (`m3-rtl:-rotate-90`) followed the page's `lang`, not `dir`: Tailwind's lightningcss rewrote the `m3-rtl:` variant's `:dir(rtl)` into `:lang(ar)`, `:lang(he)`… checks, so a `dir="rtl"` page in another language was not mirrored. 1.10.2 matches the `dir` attribute; on an older version also set a right-to-left `lang` (source: pkg:src/styles/theme.css:6-11; lib@63e26b0:CHANGELOG.md:11; pkg:src/components/_MTreeNode.vue:102).
+- The empty text defaulted to Spanish in earlier versions; it now comes from the locale (source: lib@79fce0d:CHANGELOG.md:940).
+- Before 1.10.2 the expanded chevron's rotation (`m3-rtl:-rotate-90`) followed the page's `lang`, not `dir`: Tailwind's lightningcss rewrote the `m3-rtl:` variant's `:dir(rtl)` into `:lang(ar)`, `:lang(he)`… checks, so a `dir="rtl"` page in another language was not mirrored. 1.10.2 matches the `dir` attribute; on an older version also set a right-to-left `lang` (source: pkg:src/styles/theme.css:6-11; lib@79fce0d:CHANGELOG.md:51; pkg:src/components/_MTreeNode.vue:102).
 
 ## Demo
 
 - Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MTree.vue; site: https://m3ui.dev/components/data-display/mtree.
-- Example application using it: forge (file tree beside the code) (source: docs@a6d865f:src/examples/registry.ts).
+- Example application using it: forge (file tree beside the code) (source: docs@6fd42e9:src/examples/registry.ts).

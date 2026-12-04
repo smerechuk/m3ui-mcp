@@ -13,7 +13,7 @@ sources:
   - "pkg:src/components/MMapMarker.vue:3-8"
   - "pkg:src/components/MMapMarker.vue:71-74"
   - "pkg:src/components/MMapMarker.vue:93-96"
-  - "nuxt:dist/module.mjs:71-86"
+  - "nuxt:dist/module.mjs:73-88"
 verified:
   by: "R3"
   at: "2026-12-04"
@@ -32,7 +32,7 @@ For one address on a contact page a single `MMap` with one `MMapMarker` is enoug
 - `MMapMarker` (`lng-lat`, `#popup` slot, `@click`): a pin in the theme's primary color; its popup opens on click. The template ref's `marker()` is the MapLibre marker, whose `togglePopup()` opens the popup from code (source: pkg:src/components/MMapMarker.vue:3-8; pkg:src/components/MMapMarker.vue:71-74; pkg:src/components/MMapMarker.vue:93-96).
 - `MList selectable` with `v-model:selected` and `MListItem :value`: the places, one selected.
 - `MSegmentedButton`: "Lista" / "Mapa" on a phone.
-- In Nuxt the module registers the worker itself (`m3ui.mapWorker`, default on) (source: nuxt:dist/module.mjs:71-86).
+- In Nuxt the module registers the worker itself (`m3ui.mapWorker`, default on) (source: nuxt:dist/module.mjs:73-88).
 
 ## M3 guideline
 
@@ -145,7 +145,7 @@ From `md` the list is a fixed 320 px column on the left and the map takes the re
 ## Pitfalls
 
 - No height, no map: `MMap` has no default height. Give it one (`flex-1` in a `h-dvh` column as above, or `h-96`) and import `maplibre-gl/dist/maplibre-gl.css` (source: pkg:src/components/MMap.vue:2-10).
-- With maplibre-gl 6 and Vite, without `setMapWorker()` (or the `workerUrl` prop) the map stays blank and the console shows a worker error; Nuxt sets it up for you (source: pkg:src/components/MMap.vue:2-10; nuxt:dist/module.mjs:71-86).
+- With maplibre-gl 6 and Vite, without `setMapWorker()` (or the `workerUrl` prop) the map stays blank and the console shows a worker error; Nuxt sets it up for you (source: pkg:src/components/MMap.vue:2-10; nuxt:dist/module.mjs:73-88).
 - Changing `center` / `zoom` through `v-model` jumps without animation; for a smooth move use the exposed `map`'s `flyTo` or `easeTo` (source: pkg:src/components/MMap.vue:345-359; pkg:src/components/MMap.vue:374-378).
 - `togglePopup()` closes an open popup: check `getPopup()?.isOpen()` first, as above (source: pkg:src/components/MMapMarker.vue:93-96).
 - The demo style `demotiles.maplibre.org` shows only countries. Use a real style (OpenFreeMap, MapTiler with a key, or your own tile server) and keep its attribution visible.

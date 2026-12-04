@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MEmojiSelector.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 ---
 
@@ -35,7 +35,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 
 ## Lifecycle and SSR
 
-Static, built once at import time; identical on the server and the client. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:314; nuxt:dist/module.mjs:65-69).
+Static, built once at import time; identical on the server and the client. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:317; nuxt:dist/module.mjs:67-71).
 
 ## Behavior
 
@@ -103,7 +103,7 @@ const emoji = computed(() => {
 - A big array: do not render all of it at once in a plain list (inferred from source: pkg:src/data/emojis.ts:41).
 - Modifier-toned forms are missing: `allEmojis.includes('👍🏽')` is `false`; use `toneableEmojis` and `withSkinTone` (source: pkg:src/data/emojis.ts:26-39).
 - The array is created at import: tree-shaking cannot drop the emoji data if you import it, and it is a substantial part of a bundle that uses it (inferred from source: pkg:src/data/emojis.ts:12-24).
-- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:65-69).
+- Not auto-imported in Nuxt (source: nuxt:dist/module.mjs:67-71).
 
 ## Demo
 

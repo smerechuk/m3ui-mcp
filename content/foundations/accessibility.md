@@ -2,7 +2,7 @@
 id: accessibility
 group: foundations
 title: "Accessibility: targets, contrast, focus, names, reduced motion"
-summary: "M3 asks for 48dp touch targets, 4.5:1 text contrast, visible focus, labelled icons and calm motion; M3UI covers contrast through roles and levels, focus and labels in components, but not 48dp expansion or dialog focus management, which you must add."
+summary: "M3 asks for 48dp touch targets, 4.5:1 text contrast, visible focus, labelled icons and calm motion; M3UI covers contrast through roles and levels, focus, modal focus traps and labels in components, and gives MButton and MIconButton a 48px tap target on touch screens; button groups, checkboxes and custom controls still need your own hit area."
 keywords: [accessibility, a11y, touch target, 48dp, contrast, focus, aria, screen reader, keyboard, reduced motion]
 principles:
   - id: touch-target-48
@@ -11,10 +11,10 @@ principles:
     mechanisms:
       - kind: prop
         ref: "MButton.size"
-        note: "xs 32px, sm 40px, md 56px, lg 96px, xl 136px; xs and sm are below 48 and have no invisible padding, so use md for primary touch actions."
+        note: "xs 32px, sm 40px, md 56px, lg 96px, xl 136px; since 1.11.0 xs and sm get an invisible 48px tap target on touch screens (pointer: coarse), nothing changes with a mouse."
       - kind: prop
         ref: "MIconButton.size"
-        note: "Same tiers; a number sets a custom pixel size."
+        note: "Same 48px tap target on touch screens; a number sets a custom pixel size."
       - kind: prop
         ref: "MButtonGroup.size"
         note: "M3 wants 48px per button in a group; heights here are xs 32, sm 40, md 56, lg 64, xl 80."
@@ -61,11 +61,11 @@ principles:
     mechanisms:
       - kind: component
         ref: "MDialog"
-        note: "role=dialog, aria-modal, labelled by its title, Escape (top dialog only), scroll lock, scrim. It does not move or trap focus and does not restore it."
+        note: "role=dialog, aria-modal, labelled by its title, Escape (top dialog only), scroll lock, scrim; focus moves in on open, Tab stays inside and focus returns to the opener on close. The same holds for MBottomSheet, MSideSheet, the modal MNavigationDrawer and MNavigationRail, MCommandPalette and MSpotlightSearch."
       - kind: component
         ref: "MContainerTransform"
         note: "Does focus its panel and return focus afterwards."
-    gap: "gaps.md#dialog-focus-management"
+    gap: null
   - id: reduce-motion
     statement: "When the user asks for reduced motion, replace movement with simple fades or no animation and stop decorative effects."
     url: "https://m3.material.io/styles/motion/transitions/applying-transitions"
@@ -79,6 +79,9 @@ principles:
       - kind: component
         ref: "MAnimatedNumber"
         note: "Snaps instead of ticking."
+      - kind: option
+        ref: "createM3UI.reducedMotion"
+        note: "'always' turns the library's animations down independently of the OS (Nuxt: reducedMotion)."
     gap: "gaps.md#reduced-motion-springs"
   - id: dont-rely-on-color-alone
     statement: "Never convey state by color alone; add an icon, text or shape change."
@@ -100,12 +103,12 @@ sources:
   - "https://m3.material.io/components/dialogs/accessibility"
   - "https://m3.material.io/blog/material-3-compose-1-1"
   - "https://m3.material.io/styles/motion/transitions/applying-transitions"
-  - "pkg:src/components/MButton.vue:139-143"
+  - "pkg:src/components/MButton.vue:152-156"
   - "pkg:src/components/MButtonGroup.vue:90-94"
   - "pkg:src/components/MTopAppBar.vue:250-255"
-  - "pkg:src/components/MCheckbox.vue:53-61"
-  - "pkg:src/components/MDialog.vue:100-110"
-  - "pkg:src/components/MDialog.vue:156-158"
+  - "pkg:src/components/MCheckbox.vue:61-69"
+  - "pkg:src/components/MDialog.vue:105-115"
+  - "pkg:src/components/MDialog.vue:173-175"
   - "pkg:src/components/MMenu.vue"
   - "pkg:src/components/MAlert.vue:36-46"
   - "pkg:src/components/MChip.vue:41"
@@ -114,10 +117,13 @@ sources:
   - "pkg:src/composables/useConfetti.ts:118"
   - "pkg:src/composables/useScrollReveal.ts:51"
   - "pkg:src/components/MAnimatedNumber.vue:139-213"
-  - "pkg:src/composables/useLocale.ts:651-666"
+  - "pkg:src/composables/useLocale.ts:658-673"
   - "pkg:src/__tests__/MDialog.test.ts"
   - "pkg:src/components/MIcon.vue"
   - "pkg:src/components/MTransition.vue"
+  - "pkg:src/components/MIconButton.vue:188-191"
+  - "pkg:src/composables/_useFocusTrap.ts"
+  - "lib@79fce0d:CHANGELOG.md"
 verified:
   by: "A3"
   at: "2026-11-26"
@@ -129,16 +135,16 @@ verified:
 M3's accessibility baseline: 48dp touch targets (source: https://m3.material.io/foundations/designing/structure), text
 contrast 4.5:1 and 3:1 for large text (source: https://m3.material.io/foundations/designing/color-contrast), focus
 rings, labelled icons, reduced motion. M3UI gets contrast right by construction (generated role pairs and three
-contrast levels), labels and escape handling inside components, but two gaps matter for a warehouse tool: **no 48dp
-target expansion** for small buttons and **no focus management in `MDialog`**.
+contrast levels), labels, escape handling and (since 1.11.0) modal focus traps inside components, and a 48px tap
+target for small `MButton` and `MIconButton` on touch screens. Button groups, checkboxes and custom controls still need their own hit area.
 
 ## Principles
 
 ### touch-target-48
 
-`MButton` is 32/40/56/96/136px high by tier (source: pkg:src/components/MButton.vue:139-143); `MIconButton` has no
-invisible expansion, as the library's own comment says (source: pkg:src/components/MTopAppBar.vue:250-255).
-`MCheckbox` keeps a 40px state layer around an 18px box (source: pkg:src/components/MCheckbox.vue:53-61), which is below
+`MButton` is 32/40/56/96/136px high by tier (source: pkg:src/components/MButton.vue:152-156). Since 1.11.0 `MButton` and `MIconButton` add an
+invisible `::after` box of at least 48x48px on coarse pointers, so `xs` and `sm` are 48px targets on a phone while the drawn button keeps its size (source: pkg:src/components/MButton.vue:111-117; pkg:src/components/MIconButton.vue:188-191; lib@79fce0d:CHANGELOG.md:32).
+`MCheckbox` keeps a 40px state layer around an 18px box (source: pkg:src/components/MCheckbox.vue:61-69), which is below
 48. Button groups: M3 asks 48x48 per button (source: https://m3.material.io/components/button-groups/accessibility);
 `MButtonGroup` heights are 32/40/56/64/80 (source: pkg:src/components/MButtonGroup.vue:90-94).
 
@@ -154,23 +160,25 @@ pkg:src/components/MMenu.vue); verify custom compositions by tabbing through the
 
 ### name-every-control
 
-`MIcon` is `aria-hidden` unless `label` is set (source: pkg:src/components/MIcon.vue:39). Strings read by screen
-readers inside components come from `M3Locale` (source: pkg:src/composables/useLocale.ts:651-666); an untranslated
+`MIcon` is `aria-hidden` unless `label` is set (source: pkg:src/components/MIcon.vue:55). Strings read by screen
+readers inside components come from `M3Locale` (source: pkg:src/composables/useLocale.ts:658-673); an untranslated
 locale reads English labels.
 
 ### modal-focus-and-escape
 
-`MDialog` has `role="dialog"`, `aria-modal="true"` and `aria-labelledby` pointing at the title when there is one (source: pkg:src/components/MDialog.vue:156-158),
-scroll lock and an Escape stack where only the top surface closes (source: pkg:src/components/MDialog.vue:107-108;
-pkg:src/composables/_useEscapeStack.ts:1-35). The file contains no focus call, trap or restore (inferred from source:
-pkg:src/components/MDialog.vue, no match for focus); `MContainerTransform` does focus and return focus (source:
-pkg:src/components/MContainerTransform.vue:182-201). Check this with a keyboard before shipping a dialog flow.
+`MDialog` has `role="dialog"`, `aria-modal="true"` and `aria-labelledby` pointing at the title when there is one (source: pkg:src/components/MDialog.vue:173-175),
+scroll lock and an Escape stack where only the top surface closes (source: pkg:src/components/MDialog.vue:112-113;
+pkg:src/composables/_useEscapeStack.ts:1-35). Since 1.11.0 the modal surfaces share one focus trap: focus moves to an
+`autofocus` element or the first control on open, Tab stays inside the top-most surface, and focus goes back to the
+opener on close (source: pkg:src/composables/_useFocusTrap.ts:3-12; pkg:src/components/MDialog.vue:116-126).
+`MContainerTransform` does focus and return focus on its own (source: pkg:src/components/MContainerTransform.vue:182-201).
+The page behind is not made `inert`; screen readers rely on `aria-modal`.
 
 ### reduce-motion
 
 Honoured by `useScrollReveal`, confetti and friends, `MAnimatedNumber`, `MTabs`, sheets, menus and
 `MContainerTransform` (source: pkg:src/composables/useScrollReveal.ts:51; pkg:src/composables/useConfetti.ts:118;
-pkg:src/components/MAnimatedNumber.vue:213; pkg:src/components/MTabs.vue:117). `MTransition` and the public `useSpring`
+pkg:src/components/MAnimatedNumber.vue:213; pkg:src/components/MTabs.vue:118). `MTransition` and the public `useSpring`
 do not check it themselves (inferred from source: pkg:src/components/MTransition.vue).
 
 ### dont-rely-on-color-alone
@@ -187,9 +195,9 @@ Use the icon or text slots of `MChip`, `MAlert` and list items; M3 contrast guid
 ## Application guide
 
 - **Warehouse phone**: primary actions (scan, confirm, next item) use `MButton size="md"` or larger, full width, thumb
-  zone at the bottom; secondary controls get at least 48px of hit area (wrap `MIconButton size="sm"` in a 48px box).
-- Scanner flows: when a dialog opens, focus the input that receives scans yourself (`MDialog` will not), otherwise the
-  keyboard wedge types into the page behind.
+  zone at the bottom; small `MButton`/`MIconButton` already get a 48px tap target on touch, other small controls (checkboxes, chips, custom icons) need a 48px box around them.
+- Scanner flows: give the input that receives scans `autofocus` inside the dialog; the focus trap moves focus there on
+  open, so the keyboard wedge does not type into the page behind.
 - Feedback for scan success or error: color plus icon plus text (and vibration if available), never color only; glare
   makes color alone unreliable.
 - **Admin**: keyboard operation of tables and filters matters more than on the phone; verify Tab order and Escape in
@@ -197,7 +205,7 @@ Use the icon or text slots of `MChip`, `MAlert` and list items; M3 contrast guid
 
 ## Pitfalls
 
-- 40px `sm` buttons are fine for mouse in the admin but miss the 48dp guidance on touch.
+- The 48px tap target is invisible and may overlap a neighbour: keep at least 8px between small buttons on touch screens, or the taps land on the wrong one (inferred from source: pkg:src/components/MButton.vue:111-117).
 - `MDialog` without a title (and without a title slot) has no `aria-labelledby`; pass `title`.
 - Do not disable `v-focus-ring` to "clean up" the UI; keyboard users lose orientation.
 - Reduced motion on a warehouse tablet is rare, but cheap to honour: never gate a workflow on an animation ending.

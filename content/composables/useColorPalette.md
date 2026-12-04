@@ -16,8 +16,8 @@ sources:
   - "pkg:src/plugin.ts"
   - "pkg:src/__tests__/useColorPalette.test.ts"
   - "pkg:src/__tests__/dynamicColor.test.ts"
-  - "lib@63e26b0:CHANGELOG.md"
-  - "docs@a6d865f:src/pages/composables/useColorPalette.vue"
+  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@6fd42e9:src/pages/composables/useColorPalette.vue"
   - "https://m3ui.dev/composables/usecolorpalette.md"
   - "nuxt:dist/runtime/plugin.js:29-34"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -60,11 +60,11 @@ Runtime control of the colour palette (one of 40 built-in ones, a custom one, or
 
 - `set('purple')` removes `data-palette`; purple is the `:root` baseline defined in `theme.css` (source: pkg:src/composables/useColorPalette.ts:144-148; pkg:src/__tests__/useColorPalette.test.ts:56-63).
 - Palette changes run through the theme transition, with any generated CSS injected inside it (source: pkg:src/composables/useColorPalette.ts:205-215).
-- "The last choice wins": after `setSeed()` the palette id is `'seed'`; a later `set(id)` switches back, and `seed` keeps the last seed (source: pkg:src/composables/useColorPalette.ts:281-288; pkg:src/__tests__/dynamicColor.test.ts:72-81).
+- "The last choice wins": after `setSeed()` the palette id is `'seed'`; a later `set(id)` switches back, and `seed` keeps the last seed (source: pkg:src/composables/useColorPalette.ts:281-288; pkg:src/__tests__/dynamicColor.test.ts:73-82).
 - Overlapping requests are resolved with a generation counter: if a newer palette, seed or contrast request arrives while an older one is still generating, the older result is dropped (source: pkg:src/composables/useColorPalette.ts:189-197; pkg:src/composables/useColorPalette.ts:218-224).
 - Contrast: built-in palettes get `data-contrast="medium" | "high"` and need the optional `@m3ui-vue/m3ui-vue/palettes-contrast` stylesheet for the colours to change; seed and custom palettes are regenerated at the new level (standard 0, medium 0.5, high 1) (source: pkg:src/composables/useColorPalette.ts:106-109; pkg:src/composables/useColorPalette.ts:126-131; pkg:src/composables/useColorPalette.ts:244-267).
 - A seed's own `contrast` option is kept only at the `standard` level; medium or high override it (source: pkg:src/composables/useColorPalette.ts:128-131).
-- A custom palette whose `[data-palette='<id>']` rules already exist in a loaded stylesheet keeps them; one without gets a scheme generated from its `seed` (source: pkg:src/composables/useColorPalette.ts:166-187; pkg:src/composables/useColorPalette.ts:217-226; pkg:src/__tests__/dynamicColor.test.ts:91-113).
+- A custom palette whose `[data-palette='<id>']` rules already exist in a loaded stylesheet keeps them; one without gets a scheme generated from its `seed` (source: pkg:src/composables/useColorPalette.ts:166-187; pkg:src/composables/useColorPalette.ts:217-226; pkg:src/__tests__/dynamicColor.test.ts:92-114).
 - Changing the plugin's `storagePrefix` makes the module re-read palette, seed and contrast from the new keys and drop the old generated `<style>` (source: pkg:src/composables/useColorPalette.ts:333-345).
 
 ## Examples
@@ -121,7 +121,7 @@ The swatch uses the palette's `seed` colour, not the CSS role colours, because o
 
 ### Advanced: brand colour from a picked image, persisted
 
-`seedFromImage` takes a `Blob` (a file the user picked) and returns the seed hex; `setSeed` generates the scheme and remembers it (source: pkg:src/composables/dynamicColor.ts:115-120).
+`seedFromImage` takes a `Blob` (a file the user picked) and returns the seed hex; `setSeed` generates the scheme and remembers it (source: pkg:src/composables/dynamicColor.ts:134-139).
 
 ```vue
 <script setup lang="ts">
@@ -173,7 +173,7 @@ const { palette, set, setContrast } = useM3ColorPalette()
 
 ### Scenario: company brand colour from a seed
 
-A company-wide brand colour that a user's stored choice cannot override: pass `seed` with `persistPalette: false` to `createM3UI` (see that card), and let a settings screen try other colours with `setSeed`. With persistence off those changes last only for the session (source: pkg:src/plugin.ts:168-171; pkg:src/composables/useColorPalette.ts:373-376).
+A company-wide brand colour that a user's stored choice cannot override: pass `seed` with `persistPalette: false` to `createM3UI` (see that card), and let a settings screen try other colours with `setSeed`. With persistence off those changes last only for the session (source: pkg:src/plugin.ts:184-187; pkg:src/composables/useColorPalette.ts:373-376).
 
 ```vue
 <script setup lang="ts">
@@ -193,7 +193,7 @@ const valid = () => /^#[0-9a-fA-F]{6}$/.test(brand.value)
 
 ## Pitfalls
 
-- `setSeed` expects `#rrggbb`: the generator reads it with `argbFromHex`; other colour formats are not documented as accepted (inferred from source: pkg:src/composables/dynamicColor.ts:66; pkg:src/composables/dynamicColor.ts:51).
+- `setSeed` expects `#rrggbb`: the generator reads it with `argbFromHex`; other colour formats are not documented as accepted (inferred from source: pkg:src/composables/dynamicColor.ts:69; pkg:src/composables/dynamicColor.ts:54).
 - `setSeed` and `set` of a generated custom palette are asynchronous: the attribute changes when the CSS is ready, so do not read the new palette right after calling `set()` for a custom palette (source: pkg:src/composables/useColorPalette.ts:217-226; pkg:src/composables/useColorPalette.ts:277-279).
 - Medium and high contrast of built-in palettes do nothing without the `palettes-contrast` stylesheet (source: pkg:src/composables/useColorPalette.ts:106-109).
 - A first-visit default from `createM3UI` never overrides a returning user's stored palette unless `persistPalette: false` (see `createM3UI`) (source: pkg:src/composables/useColorPalette.ts:360-370).
@@ -204,5 +204,5 @@ const valid = () => /^#[0-9a-fA-F]{6}$/.test(brand.value)
 ## Demo
 
 - Docs page: https://m3ui.dev/composables/usecolorpalette.md
-- Palette generator demo: docs@a6d865f:src/pages/PalettesPage.vue
-- Source: docs@a6d865f:src/pages/composables/useColorPalette.vue
+- Palette generator demo: docs@6fd42e9:src/pages/PalettesPage.vue
+- Source: docs@6fd42e9:src/pages/composables/useColorPalette.vue

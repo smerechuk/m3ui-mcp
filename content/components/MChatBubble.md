@@ -16,25 +16,25 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@63e26b0:CHANGELOG.md:799"
-  - "lib@63e26b0:CHANGELOG.md:831-832"
-  - "lib@63e26b0:CHANGELOG.md:986"
-  - "lib@63e26b0:CHANGELOG.md:1310"
-  - "docs@a6d865f:src/pages/components/data-display/MChatBubble.vue"
-verified: { by: "R2", at: "2026-12-02", method: "source-read" }
+  - "lib@79fce0d:CHANGELOG.md:839"
+  - "lib@79fce0d:CHANGELOG.md:871-872"
+  - "lib@79fce0d:CHANGELOG.md:1026"
+  - "lib@79fce0d:CHANGELOG.md:1350"
+  - "docs@6fd42e9:src/pages/components/data-display/MChatBubble.vue"
+verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
 
 ## Summary
 
-`MChatBubble` renders a received (`side="left"`) or sent (`side="right"`) chat message bubble with optional sender name and `MAvatar` (left side), timestamp, delivery/read checkmarks (right side), color theme (`primary`, `secondary`, `tertiary`), corner tail, custom `#default` slot, and live `typing` (`text` or `audio`) indicators (source: pkg:src/components/MChatBubble.vue:2-40; pkg:src/components/MChatBubble.vue:108-162).
+`MChatBubble` renders a received (`side="left"`) or sent (`side="right"`) chat message bubble with optional sender name and `MAvatar` (left side), timestamp, delivery/read checkmarks (right side), color theme (`primary`, `secondary`, `tertiary`), corner tail, custom `#default` slot, and live `typing` (`text` or `audio`) indicators (source: pkg:src/components/MChatBubble.vue:2-42; pkg:src/components/MChatBubble.vue:110-165).
 
 ## Usage
 
 ### When to use
 
 - Two-way messaging threads, operator support chats, or order activity logs with clear sent/received alignment (source: pkg:src/components/MChatBubble.vue:2-4).
-- Live typing (`typing="text"`) or voice-recording (`typing="audio"`) status bubbles while keeping the same avatar, side, tail, and color styling (source: pkg:src/components/MChatBubble.vue:123-144; lib@63e26b0:CHANGELOG.md:799).
-- Rich message payloads (photos, audio notes, action buttons) inside the default slot (`<div>` wrapper allows block elements) (source: pkg:src/components/MChatBubble.vue:147-148; pkg:src/__tests__/MChatBubble.test.ts:21-25).
+- Live typing (`typing="text"`) or voice-recording (`typing="audio"`) status bubbles while keeping the same avatar, side, tail, and color styling (source: pkg:src/components/MChatBubble.vue:126-147; lib@79fce0d:CHANGELOG.md:839).
+- Rich message payloads (photos, audio notes, action buttons) inside the default slot (`<div>` wrapper allows block elements) (source: pkg:src/components/MChatBubble.vue:150-151; pkg:src/__tests__/MChatBubble.test.ts:21-25).
 
 ### When not to use
 
@@ -44,33 +44,33 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Anatomy and variants
 
 - **Alignment (`side`)**:
-  - `left` (default): `justify-start` row with optional `32` px bottom-aligned `MAvatar` (`avatar`), optional `sender` label above (`text-label-small font-medium text-on-surface-variant`), and `bg-surface-container-high text-on-surface` bubble (`rounded-es-sm` (logical bottom-start corner, so it flips in RTL) when `tail` is `true`) (source: pkg:src/components/MChatBubble.vue:75-88; pkg:src/components/MChatBubble.vue:108-121).
-  - `right`: `justify-end` row (ignores `avatar` and `sender`) with bubble colored by `color` (`primary` default, `secondary`, or `tertiary`) and `rounded-ee-sm` (logical bottom-end corner) when `tail` is `true` (source: pkg:src/components/MChatBubble.vue:52-88; pkg:src/components/MChatBubble.vue:108-121).
-- **Text size (`size`)**: `small` (`text-body-small`), `medium` (`text-body-medium`, default), or `large` (`text-body-large`) (source: pkg:src/components/MChatBubble.vue:46-50).
-- **Footer row**: displays `time` (`text-label-small`) and, on `side="right"`, `status` icon (`check` for `'sent'`, `done_all` for `'delivered'` and `'read'` with progressively stronger `on-*` opacity) (source: pkg:src/components/MChatBubble.vue:52-65; pkg:src/components/MChatBubble.vue:94-100; pkg:src/components/MChatBubble.vue:150-158).
-- **Live indicator (`typing`)**: when `'text'`, renders 3 staggered bouncing dots; when `'audio'`, renders a filled `mic` icon plus a 7-bar animated waveform. Both hide the message content, `time`, and `status` (source: pkg:src/components/MChatBubble.vue:122-145; pkg:src/__tests__/MChatBubble.test.ts:6-19).
+  - `left` (default): `justify-start` row with optional `32` px bottom-aligned `MAvatar` (`avatar` for the initials, `avatarSrc` for a photo), optional `sender` label above (`text-label-small font-medium text-on-surface-variant`), and `bg-surface-container-high text-on-surface` bubble (`rounded-es-sm` (logical bottom-start corner, so it flips in RTL) when `tail` is `true`) (source: pkg:src/components/MChatBubble.vue:77-90; pkg:src/components/MChatBubble.vue:110-124).
+  - `right`: `justify-end` row (ignores `avatar` and `sender`) with bubble colored by `color` (`primary` default, `secondary`, or `tertiary`) and `rounded-ee-sm` (logical bottom-end corner) when `tail` is `true` (source: pkg:src/components/MChatBubble.vue:54-90; pkg:src/components/MChatBubble.vue:110-124).
+- **Text size (`size`)**: `small` (`text-body-small`), `medium` (`text-body-medium`, default), or `large` (`text-body-large`) (source: pkg:src/components/MChatBubble.vue:48-52).
+- **Footer row**: displays `time` (`text-label-small`) and, on `side="right"`, `status` icon (`check` for `'sent'`, `done_all` for `'delivered'` and `'read'` with progressively stronger `on-*` opacity) (source: pkg:src/components/MChatBubble.vue:54-67; pkg:src/components/MChatBubble.vue:96-102; pkg:src/components/MChatBubble.vue:153-161).
+- **Live indicator (`typing`)**: when `'text'`, renders 3 staggered bouncing dots; when `'audio'`, renders a filled `mic` icon plus a 7-bar animated waveform. Both hide the message content, `time`, and `status` (source: pkg:src/components/MChatBubble.vue:125-148; pkg:src/__tests__/MChatBubble.test.ts:6-19).
 
 ## Behavior
 
-- **Slot overrides `text`**: `<slot>{{ text }}</slot>` renders inside a `<div>` (not `<p>`, so block children like images or buttons are valid HTML) whenever `typing` is unset (source: pkg:src/components/MChatBubble.vue:147-148; lib@63e26b0:CHANGELOG.md:831).
-- **Status checkmarks tinting**: right-side status icons use the matching `on-primary`, `on-secondary`, or `on-tertiary` color tokens from `color` (`sent` at `/40`, `delivered` at `/60`, `read` at `100%`) (source: pkg:src/components/MChatBubble.vue:52-65; pkg:src/components/MChatBubble.vue:100; pkg:src/__tests__/MChatBubble.test.ts:27-32).
-- **Left-only / right-only props**: `avatar` and `sender` render only when `side="left"`; `status` renders only when `side="right"` (source: pkg:src/components/MChatBubble.vue:110; pkg:src/components/MChatBubble.vue:117; pkg:src/components/MChatBubble.vue:153).
+- **Slot overrides `text`**: `<slot>{{ text }}</slot>` renders inside a `<div>` (not `<p>`, so block children like images or buttons are valid HTML) whenever `typing` is unset (source: pkg:src/components/MChatBubble.vue:150-151; lib@79fce0d:CHANGELOG.md:871).
+- **Status checkmarks tinting**: right-side status icons use the matching `on-primary`, `on-secondary`, or `on-tertiary` color tokens from `color` (`sent` at `/40`, `delivered` at `/60`, `read` at `100%`) (source: pkg:src/components/MChatBubble.vue:54-67; pkg:src/components/MChatBubble.vue:102; pkg:src/__tests__/MChatBubble.test.ts:27-32).
+- **Left-only / right-only props**: `avatar` and `sender` render only when `side="left"`; `status` renders only when `side="right"` (source: pkg:src/components/MChatBubble.vue:112; pkg:src/components/MChatBubble.vue:120; pkg:src/components/MChatBubble.vue:156).
 
 ## Styling
 
-- **Width constraint**: `maxWidth` (default `"320px"`) sets inline `max-width` on the bubble column and accepts any CSS length, percentage, or `var(--...)` expression (source: pkg:src/components/MChatBubble.vue:34-39; pkg:src/components/MChatBubble.vue:116).
-- **Colors**: `color` controls the sent bubble fill (`bg-primary`, `bg-secondary`, `bg-tertiary`) and also tints the `mic` icon (`text-primary`, `text-secondary`, `text-tertiary`) on left-side `typing="audio"` bubbles (source: pkg:src/components/MChatBubble.vue:67-73; pkg:src/components/MChatBubble.vue:102; pkg:src/components/MChatBubble.vue:134).
-- **Grouping messages**: pass `:tail="false"` on consecutive messages from the same sender to keep all four corners rounded (`rounded-2xl`) and reserve `avatar`/`sender`/`tail` for the first or last bubble in the run (source: pkg:src/components/MChatBubble.vue:75-86).
+- **Width constraint**: `maxWidth` (default `"320px"`) sets inline `max-width` on the bubble column and accepts any CSS length, percentage, or `var(--...)` expression (source: pkg:src/components/MChatBubble.vue:36-41; pkg:src/components/MChatBubble.vue:119).
+- **Colors**: `color` controls the sent bubble fill (`bg-primary`, `bg-secondary`, `bg-tertiary`) and also tints the `mic` icon (`text-primary`, `text-secondary`, `text-tertiary`) on left-side `typing="audio"` bubbles (source: pkg:src/components/MChatBubble.vue:69-75; pkg:src/components/MChatBubble.vue:104; pkg:src/components/MChatBubble.vue:137).
+- **Grouping messages**: pass `:tail="false"` on consecutive messages from the same sender to keep all four corners rounded (`rounded-2xl`) and reserve `avatar`/`sender`/`tail` for the first or last bubble in the run (source: pkg:src/components/MChatBubble.vue:77-88).
 
 ## Accessibility
 
-- **Live typing indicator**: `typing` renders `role="status"` with `aria-label` from locale keys `chatTyping` (`"Typing…"`) or `chatRecordingAudio` (`"Recording audio…"`), prefixed with `${sender}: ` when `sender` is provided (source: pkg:src/components/MChatBubble.vue:104; pkg:src/components/MChatBubble.vue:124-126; pkg:src/composables/useLocale.ts:814-815; pkg:src/__tests__/MChatBubble.test.ts:6-19).
-- **Reduced motion**: `@media (prefers-reduced-motion: reduce)` stops dot, mic, and waveform animations and sets waveform bars to a static `scaleY(0.6)` (source: pkg:src/components/MChatBubble.vue:191-200).
-- **Status icon semantics**: the delivery/read `MIcon` has no `label`, so status is visual only; include text or an `sr-only` span in custom layouts if screen-reader status announcement is required (inferred from source: pkg:src/components/MChatBubble.vue:152-157).
+- **Live typing indicator**: `typing` renders `role="status"` with `aria-label` from locale keys `chatTyping` (`"Typing…"`) or `chatRecordingAudio` (`"Recording audio…"`), prefixed with `${sender}: ` when `sender` is provided (source: pkg:src/components/MChatBubble.vue:106; pkg:src/components/MChatBubble.vue:127-129; pkg:src/composables/useLocale.ts:821-822; pkg:src/__tests__/MChatBubble.test.ts:6-19).
+- **Reduced motion**: `@media (prefers-reduced-motion: reduce)` stops dot, mic, and waveform animations and sets waveform bars to a static `scaleY(0.6)` (source: pkg:src/components/MChatBubble.vue:194-203).
+- **Status icon semantics**: the delivery/read `MIcon` has no `label`, so status is visual only; include text or an `sr-only` span in custom layouts if screen-reader status announcement is required (inferred from source: pkg:src/components/MChatBubble.vue:155-160).
 
 ## SSR / Nuxt
 
-- **SSR safe**: pure template + `useLocale()` with no DOM or browser globals (source: pkg:src/components/MChatBubble.vue:1-163; pkg:src/__tests__/ssr.test.ts:71-84).
+- **SSR safe**: pure template + `useLocale()` with no DOM or browser globals (source: pkg:src/components/MChatBubble.vue:1-166; pkg:src/__tests__/ssr.test.ts:71-84).
 - **Nuxt**: auto-imported as `<MChatBubble>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -153,11 +153,11 @@ const photos = [{ src: '/img/damaged-box.jpg', alt: 'Uszkodzony karton', caption
 
 ## Pitfalls
 
-- **`status` requires `side="right"`, and `avatar`/`sender` require `side="left"`**: passing `status` on a left bubble or `avatar`/`sender` on a right bubble renders nothing (source: pkg:src/components/MChatBubble.vue:110; pkg:src/components/MChatBubble.vue:117; pkg:src/components/MChatBubble.vue:153).
-- **No avatar image URL prop**: an earlier avatar-source prop was removed in 0.8.0 because the internal `MAvatar` renders initials from `avatar` (name string) only; use the `#default` slot or customize outside if an avatar photo is needed (source: pkg:src/components/MChatBubble.vue:109-114; lib@63e26b0:CHANGELOG.md:986).
-- **`maxWidth` is inline and `time` is plain text**: `maxWidth` is written as inline `max-width` on the bubble column, so `max-w-*` classes passed through `class` do not win (the `class` falls to the outer full-width flex row, not to the bubble); use the prop, for example `max-width="min(80%, 28rem)"`. `time` is shown as given (a string such as `"10:32"`): the component formats nothing, which keeps SSR free of timezone and locale mismatches, but you format the time yourself, ideally on the server and client with the same zone (source: pkg:src/components/MChatBubble.vue:108; pkg:src/components/MChatBubble.vue:116; pkg:src/components/MChatBubble.vue:151).
-- **Colour choices stop at three roles**: `color` accepts only `primary`, `secondary` or `tertiary` for sent bubbles; any other value (`success`, `warning`, a hex) makes `colorMap[color]` undefined and the render throws on `side="right"`. Received bubbles are always `surface-container-high` (source: pkg:src/components/MChatBubble.vue:29; pkg:src/components/MChatBubble.vue:52-65; pkg:src/components/MChatBubble.vue:79).
-- **`typing` suppresses content, `time`, and `status`**: setting `typing="text"` or `typing="audio"` hides the `#default` slot, `text`, `time`, and `status` completely (source: pkg:src/components/MChatBubble.vue:123-159; pkg:src/__tests__/MChatBubble.test.ts:6-12).
+- **`status` requires `side="right"`, and `avatar`/`sender` require `side="left"`**: passing `status` on a left bubble or `avatar`/`sender` on a right bubble renders nothing (source: pkg:src/components/MChatBubble.vue:112; pkg:src/components/MChatBubble.vue:120; pkg:src/components/MChatBubble.vue:156).
+- **`avatarSrc` came back in 1.11.0**: it was removed as dead code in 0.8.0 and now passes the photo to the internal `MAvatar`; the initials of `avatar` show while it is missing or broken. Older notes saying there is no avatar photo prop are out of date (source: pkg:src/components/MChatBubble.vue:24-27; pkg:src/components/MChatBubble.vue:111-117; lib@79fce0d:CHANGELOG.md:15).
+- **`maxWidth` is inline and `time` is plain text**: `maxWidth` is written as inline `max-width` on the bubble column, so `max-w-*` classes passed through `class` do not win (the `class` falls to the outer full-width flex row, not to the bubble); use the prop, for example `max-width="min(80%, 28rem)"`. `time` is shown as given (a string such as `"10:32"`): the component formats nothing, which keeps SSR free of timezone and locale mismatches, but you format the time yourself, ideally on the server and client with the same zone (source: pkg:src/components/MChatBubble.vue:110; pkg:src/components/MChatBubble.vue:119; pkg:src/components/MChatBubble.vue:154).
+- **Colour choices stop at three roles**: `color` accepts only `primary`, `secondary` or `tertiary` for sent bubbles; any other value (`success`, `warning`, a hex) makes `colorMap[color]` undefined and the render throws on `side="right"`. Received bubbles are always `surface-container-high` (source: pkg:src/components/MChatBubble.vue:31; pkg:src/components/MChatBubble.vue:54-67; pkg:src/components/MChatBubble.vue:81).
+- **`typing` suppresses content, `time`, and `status`**: setting `typing="text"` or `typing="audio"` hides the `#default` slot, `text`, `time`, and `status` completely (source: pkg:src/components/MChatBubble.vue:126-162; pkg:src/__tests__/MChatBubble.test.ts:6-12).
 
 ## Demo
 

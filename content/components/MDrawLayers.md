@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MDrawLayers.vue:1-114"
   - "pkg:src/composables/useDrawing.ts:46-53"
   - "pkg:dist/api.json"
-  - "nuxt:dist/module.mjs:56-61"
-  - "lib@63e26b0:CHANGELOG.md:416"
-  - "docs@a6d865f:src/pages/components/draw/MDrawLayers.vue"
+  - "nuxt:dist/module.mjs:58-63"
+  - "lib@79fce0d:CHANGELOG.md:456"
+  - "docs@6fd42e9:src/pages/components/draw/MDrawLayers.vue"
   - "pkg:src/composables/drawGeometry.ts:53"
 verified:
   by: "R2"
@@ -31,7 +31,7 @@ verified:
 
 ### When to use
 
-- Multi-layer `MDrawCanvas` workflows such as tracing over a locked background layer, separating annotations from base sketches, or toggling overlays cleanly (source: pkg:src/components/MDrawLayers.vue:19-42; docs@a6d865f:src/pages/components/draw/MDrawLayers.vue).
+- Multi-layer `MDrawCanvas` workflows such as tracing over a locked background layer, separating annotations from base sketches, or toggling overlays cleanly (source: pkg:src/components/MDrawLayers.vue:19-42; docs@6fd42e9:src/pages/components/draw/MDrawLayers.vue).
 
 ### When not to use
 
@@ -61,7 +61,7 @@ verified:
 ## SSR / Nuxt
 
 - Renders cleanly on SSR inside `<MDrawCanvas>` with no browser-only APIs in setup (source: pkg:src/components/MDrawLayers.vue:14-62).
-- Auto-imported in Nuxt as `<MDrawLayers>` from `@m3ui-vue/m3ui-vue/draw` (source: nuxt:dist/module.mjs:56-61).
+- Auto-imported in Nuxt as `<MDrawLayers>` from `@m3ui-vue/m3ui-vue/draw` (source: nuxt:dist/module.mjs:58-63).
 
 ## Examples
 
