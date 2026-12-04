@@ -106,16 +106,16 @@ export interface SearchHit {
 export function nextFor(doc: SearchDocument): NextCall {
   switch (doc.kind) {
     case 'component':
-      return { tool: 'get_component', args: { name: doc.name } }
+      return { tool: 'get_api', args: { name: doc.name } }
     case 'composable':
-      return { tool: 'get_composable', args: { name: doc.name } }
+      return { tool: 'get_api', args: { name: doc.name } }
     case 'directive':
-      return { tool: 'get_directive', args: { name: doc.name } }
+      return { tool: 'get_api', args: { name: doc.name } }
     case 'type':
-      return { tool: 'get_type', args: { name: doc.name } }
+      return { tool: 'get_api', args: { name: doc.name } }
     case 'token': {
       const group = /^token:([^/]+)\//.exec(doc.id)?.[1]
-      return { tool: 'get_tokens', args: group ? { group } : {} }
+      return { tool: 'tokens', args: group ? { group } : {} }
     }
     case 'guideline':
     case 'spec':
@@ -125,7 +125,7 @@ export function nextFor(doc: SearchDocument): NextCall {
     case 'example':
       return { tool: 'get_example', args: { id: doc.name } }
     case 'icon':
-      return { tool: 'search_icons', args: { query: doc.name } }
+      return { tool: 'search', args: { query: doc.name, kind: 'icon' } }
     case 'nuxt':
       // Option documents are named option/<name>; get_setup takes the bare option name
       return { tool: 'get_setup', args: { target: 'nuxt', topic: doc.name.replace(/^option\//, '') } }

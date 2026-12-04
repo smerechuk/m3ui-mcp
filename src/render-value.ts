@@ -7,7 +7,7 @@ import type { Format } from './format.ts'
 import type { ValueRecord } from './types.ts'
 
 export const VALUE_SECTIONS = ['api', 'summary', 'usage', 'returns', 'lifecycle', 'behavior', 'a11y', 'ssr', 'examples', 'pitfalls', 'demo'] as const
-// Default order (no `sections`): pitfalls right after the API, summary and returns, as in get_component; in card order
+// Default order (no `sections`): pitfalls right after the API, summary and returns, as for components; in card order
 // they came last and the default maxChars cut them from most cards.
 const VALUE_DEFAULT_ORDER: readonly string[] = ['api', 'summary', 'returns', 'pitfalls', 'usage', 'lifecycle', 'behavior', 'a11y', 'ssr', 'examples', 'demo']
 
@@ -38,7 +38,7 @@ function demo(v: ValueRecord, card: ValueRecord): string | null {
   const owner = v.demo ? v : card
   if (d && (d.site || d.page)) {
     const links = [d.site && `[m3ui.dev](${d.site})`, d.llmsMd && `[.md](${d.llmsMd})`].filter(Boolean)
-    lines.push(`- Demo page: ${links.join(' · ') || d.page}${d.page ? ` — local: get_demo_source({"component":"${owner.name}"})` : ''}`)
+    lines.push(`- Demo page: ${links.join(' · ') || d.page}${d.page ? ` — local: get_api({"name":"${owner.name}","sections":["demo-source"]})` : ''}`)
   }
   return lines.length ? lines.join('\n') : null
 }

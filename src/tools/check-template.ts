@@ -221,7 +221,7 @@ function checkHazards(run: Run, el: ElNode, c: ComponentRecord, tag: string, mod
   if ((c.name === 'MMenu' || c.name === 'MContextMenu') && mode === 'nuxt' && propState(el, 'variant').value === 'expressive') {
     const gapped = [...walkElements(el.children)].find(child => child.tagType === 1 && tagToPascal(child.tag) === 'MMenuDivider' && !isFalse(propState(child, 'gap')))
     if (gapped) {
-      push(run, gapped, 'warning', 'ssr-hydration-risk', `<MMenuDivider gap> inside ${tag} variant="expressive" makes the menu render its groups through a render function: a Nuxt project reported "Hydration node mismatch" after the first click (the exact cause is not confirmed).`, 'Use a plain <MMenuDivider /> (no gap) or variant="standard"; see get_component MMenu, Pitfalls.', 'MMenuDivider')
+      push(run, gapped, 'warning', 'ssr-hydration-risk', `<MMenuDivider gap> inside ${tag} variant="expressive" makes the menu render its groups through a render function: a Nuxt project reported "Hydration node mismatch" after the first click (the exact cause is not confirmed).`, 'Use a plain <MMenuDivider /> (no gap) or variant="standard"; see get_api({"name":"MMenu","sections":["pitfalls"]}).', 'MMenuDivider')
     }
   }
   // An untyped MChip is one <button> when clickable, and removable adds a second <button> inside it: invalid HTML, the parser closes the outer one while hydrating.
@@ -313,7 +313,7 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
       // source: pkg:src/components/MQRScanner.vue:66
       const ssrSafe = c.name === 'MQRScanner' && propState(el, 'detector').present
       if (c.ssr === 'client-only' && !ssrSafe && !insideClientOnly.has(el)) {
-        push(run, el, 'warning', 'ssr-client-only', `${tag} is marked client-only: rendered on the server it can produce different HTML from the first client render (hydration mismatch).`, `Wrap it in <ClientOnly> or read get_component({"name":"${c.name}","sections":["ssr"]}) for the exact condition.`, tag)
+        push(run, el, 'warning', 'ssr-client-only', `${tag} is marked client-only: rendered on the server it can produce different HTML from the first client render (hydration mismatch).`, `Wrap it in <ClientOnly> or read get_api({"name":"${c.name}","sections":["ssr"]}) for the exact condition.`, tag)
       }
     }
     const from = imported.get(tag) ?? (/^M[A-Z]/.test(tag) ? imported.get(c.name) : undefined)
@@ -355,7 +355,7 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
           }
         } else if (!v && mode === 'nuxt' && /^useM3[A-Z]/.test(name) && !nuxtAliases.has(name)) {
           const near = closest(name, nuxtAliases.keys(), 3)
-          run.issues.push({ severity: 'error', code: 'unknown-composable', line, column, tag: null, message: `${name}() is not a composable the module auto-imports (no use${name.slice(5)} in ${MAIN_ENTRY}, or its optional peer is missing).`, suggestion: near.length ? `Did you mean: ${near.map(n => `${n}()`).join(', ')}?` : 'list_composables lists the composables with their Nuxt names.' })
+          run.issues.push({ severity: 'error', code: 'unknown-composable', line, column, tag: null, message: `${name}() is not a composable the module auto-imports (no use${name.slice(5)} in ${MAIN_ENTRY}, or its optional peer is missing).`, suggestion: near.length ? `Did you mean: ${near.map(n => `${n}()`).join(', ')}?` : 'search({"kind":"composable"}) lists the composables with their Nuxt names.' })
         } else if (v && v.kind === 'composable' && mode === 'nuxt' && v.nuxt?.name && v.nuxt.name !== name) {
           run.issues.push({ severity: 'warning', code: 'nuxt-composable-name', line, column, tag: null, message: `In Nuxt the module auto-imports ${name} as ${v.nuxt.name}().`, suggestion: `Use ${v.nuxt.name}() (or import { ${name} } from '${v.entry}').` })
         }

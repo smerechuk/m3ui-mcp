@@ -15,16 +15,18 @@ describe('rejestr narzędzi', () => {
   it('ma wszystkie narzędzia ze specyfikacji, bez powtórzeń i z opisami', () => {
     const names = allTools.map(t => t.name)
     expect(new Set(names).size).toBe(names.length)
-    for (const n of [
-      'search', 'list_components', 'get_component', 'get_composable', 'list_composables', 'get_directive', 'get_type', 'get_tokens',
-      'find_token', 'get_guideline', 'list_guidelines', 'list_recipes', 'get_recipe', 'list_examples', 'get_example', 'get_demo_source',
-      'search_icons', 'get_setup', 'get_locale_keys', 'check_template'
-    ]) {
-      expect(names, n).toContain(n)
-    }
+    expect(names).toEqual(['search', 'get_api', 'get_guideline', 'get_recipe', 'get_example', 'tokens', 'get_setup', 'check_template'])
     for (const t of allTools) {
       expect(t.description.length, t.name).toBeGreaterThan(80)
       expect(Object.keys(t.shape), t.name).toEqual(expect.arrayContaining(['format', 'maxChars']))
+    }
+  })
+
+  it('opisy narzędzi nie odsyłają do usuniętych nazw (list_*, get_component, find_token…)', () => {
+    const old = /\b(list_components|list_composables|list_guidelines|list_recipes|list_examples|get_component|get_composable|get_directive|get_type|get_tokens|find_token|get_demo_source|search_icons|get_locale_keys)\b/
+    for (const t of allTools) {
+      expect(t.description, t.name).not.toMatch(old)
+      for (const [k, v] of Object.entries(t.shape)) expect(String((v as { description?: string }).description ?? ''), `${t.name}.${k}`).not.toMatch(old)
     }
   })
 })

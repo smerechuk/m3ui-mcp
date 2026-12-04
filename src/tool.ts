@@ -1,4 +1,5 @@
 // Common tool shape and record lookup by name (exact, case-insensitive, aliases, suggestions).
+import { z as zod } from 'zod'
 import type { z } from 'zod'
 import type { Store } from './data.ts'
 import { DataError } from './data.ts'
@@ -36,6 +37,21 @@ export function runTool<S extends z.core.$ZodShape>(def: ToolDefinition<S>, args
     if (error instanceof DataError) return errorResult(format, 'cache_missing', error.message)
     return errorResult(format, 'invalid_input', `Tool ${def.name} failed: ${error instanceof Error ? error.message : String(error)}`)
   }
+}
+
+/**
+ * Runs an internal tool from a public one: arguments are checked against the internal tool's own schema (its section
+ * names, groups and limits), so a value it does not accept is reported instead of silently ignored.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function delegate(def: ToolDefinition<any>, args: Record<string, unknown>, ctx: Context): ToolResult {
+  const clean = Object.fromEntries(Object.entries(args).filter(([, v]) => v !== undefined))
+  const parsed = zod.object(def.shape).safeParse(clean)
+  if (!parsed.success) {
+    const message = parsed.error.issues.map((i) => `${i.path.join('.') || 'arguments'}: ${i.message}`).join('; ')
+    return errorResult(formatOf(args as CommonArgs), 'invalid_input', message)
+  }
+  return def.handler(parsed.data, ctx)
 }
 
 /**

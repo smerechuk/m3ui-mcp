@@ -40,8 +40,9 @@ export default defineTool({
         keys,
         max,
         shown => ({
-          tool: 'get_locale_keys',
+          tool: 'get_setup',
           args: {
+            topic: 'locale-keys',
             ...(args.prefix ? { prefix: args.prefix } : {}),
             ...(args.component ? { component: args.component } : {}),
             ...(args.query ? { query: args.query } : {}),
@@ -70,7 +71,7 @@ export default defineTool({
       )
     )
     return text(
-      limitMarkdown(lines.join('\n'), limitOf(args), { tool: 'get_locale_keys', args: { prefix: args.prefix ?? '…', maxChars: 30000 } }, 'Narrow with `prefix`, `component` or `query`.')
+      limitMarkdown(lines.join('\n'), limitOf(args), { tool: 'get_setup', args: { topic: 'locale-keys', prefix: args.prefix ?? '…', maxChars: 30000 } }, 'Narrow with `prefix`, `component` or `query`.')
     )
   }
 })

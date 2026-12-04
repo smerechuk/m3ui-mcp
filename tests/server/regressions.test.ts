@@ -21,6 +21,7 @@ import { getRecipe } from '../../src/tools/recipes.ts'
 import getType from '../../src/tools/get-type.ts'
 import search from '../../src/tools/search.ts'
 import checkTemplate from '../../src/tools/check-template.ts'
+import { getApi, getSetup as getSetupPublic } from '../../src/tools/public.ts'
 import { call, readJson, tempData, writeJson } from './helpers.ts'
 import type { ComponentRecord, ListFile } from '../../src/types.ts'
 
@@ -132,14 +133,15 @@ describe('limity JSON i ich kolejne wywołania', () => {
     const parsed = invokeNext(getComponent, { name: 'MDataTable', format: 'json', maxChars: 3000 })
     expect(parsed.truncated.omitted.length).toBeGreaterThan(0)
   })
-  it('get_locale_keys stronicuje przez offset i zwraca poprawne Next zgodne ze schematem', () => {
+  it('klucze M3Locale (get_setup locale-keys) stronicują przez offset i zwracają poprawne Next zgodne ze schematem', () => {
     const first = call(getLocaleKeys, { format: 'json', maxChars: 30000 }, ctx)
     expect(first.isError).toBe(false)
     const p1 = JSON.parse(first.text)
-    expect(p1.truncated?.next?.tool).toBe('get_locale_keys')
-    const schema = z.object(getLocaleKeys.shape).strict()
+    expect(p1.truncated?.next?.tool).toBe('get_setup')
+    expect(p1.truncated.next.args.topic).toBe('locale-keys')
+    const schema = z.object(getSetupPublic.shape).strict()
     expect(() => schema.parse(p1.truncated.next.args)).not.toThrow()
-    const second = call(getLocaleKeys, p1.truncated.next.args, ctx)
+    const second = call(getSetupPublic, p1.truncated.next.args, ctx)
     expect(second.isError).toBe(false)
     const p2 = JSON.parse(second.text)
     expect(p2.data.offset).toBe(p1.data.keys.length)
@@ -270,7 +272,7 @@ describe('get_component: pułapki w domyślnym wyniku', () => {
     expect(md.indexOf('## Summary')).toBeLessThan(md.indexOf('## Pitfalls'))
     expect(md.length).toBeLessThanOrEqual(6000)
     // Next wskazuje dokładnie te sekcje, których nie pokazano
-    const next = /Next: get_component\(\{"name":"MButton","sections":(\[[^\]]*\])/.exec(md)
+    const next = /Next: get_api\(\{"name":"MButton","sections":(\[[^\]]*\])/.exec(md)
     expect(next).not.toBeNull()
     for (const key of JSON.parse(next![1]!) as string[]) expect(md).not.toContain(`\n## ${key[0]!.toUpperCase()}${key.slice(1)}\n`)
   })
@@ -451,7 +453,7 @@ describe('regresje podpowiadanych wywołań', () => {
 
   it('karta wartości opisanej na innej karcie wskazuje demo tamtej karty', () => {
     for (const name of ['fireConfetti', 'fireReaction', 'launchFireworks']) {
-      const calls = suggested(call(getComposable, { name, maxChars: 60000 }, ctx).text).filter(([t]) => t === 'get_demo_source')
+      const calls = suggested(call(getComposable, { name, maxChars: 60000 }, ctx).text).filter(([t, a]) => t === 'get_api' && (a.sections as string[] | undefined)?.includes('demo-source'))
       expect(calls.length).toBeGreaterThan(0)
       for (const [tool, args] of calls) expect(works(tool, args)).toBe(true)
     }
@@ -471,7 +473,7 @@ describe('regresje stronicowania', () => {
 
   it('podpowiedź „cała sekcja” daje limit, przy którym sekcja się mieści (bez zapętlenia)', () => {
     const first = call(getComponent, { name: 'MButton', sections: ['demo'], maxChars: 1000 }, ctx).text
-    const m = first.match(/for all of it call get_component\((\{.*?\})\)/)
+    const m = first.match(/for all of it call get_api\((\{.*?\})\)/)
     expect(m).not.toBeNull()
     const again = call(getComponent, JSON.parse(m![1]!), ctx).text
     expect(again).not.toMatch(/was cut/)
@@ -514,10 +516,21 @@ describe('regresje rozpoznawania nazw', () => {
     expect(call(getComponent, { name: '<MButton>' }, ctx).text).toMatch(/^# MButton/)
   })
 
-  it('dyrektywa pytana jako komponent wskazuje get_directive', () => {
+  it('dyrektywa pytana jako komponent wskazuje get_api z nazwą dyrektywy', () => {
     const res = call(getComponent, { name: 'v-ripple' }, ctx)
     expect(res.isError).toBe(true)
-    expect(res.text).toContain('get_directive({"name":"vRipple"})')
+    expect(res.text).toContain('get_api({"name":"vRipple"})')
+  })
+
+  it('get_api rozpoznaje rodzaj po nazwie: komponent, composable, dyrektywa, typ', () => {
+    expect(call(getApi, { name: 'button' }, ctx).text).toMatch(/^# MButton/)
+    expect(call(getApi, { name: 'useM3Toast' }, ctx).text).toMatch(/useToast/)
+    expect(call(getApi, { name: 'v-ripple' }, ctx).text).toMatch(/vRipple/)
+    expect(call(getApi, { name: 'SelectOption' }, ctx).text).toMatch(/^# SelectOption/)
+    expect(call(getApi, { name: 'ButtonVariant' }, ctx).text).toContain('get_api({"name":"MButton","sections":["props"]})')
+    const miss = call(getApi, { name: 'MNieMaTakiego' }, ctx)
+    expect(miss.isError).toBe(true)
+    expect(miss.text).toContain('search(')
   })
 
   it('znacznik material-web podpowiada odpowiednik M3UI', () => {
@@ -525,7 +538,7 @@ describe('regresje rozpoznawania nazw', () => {
   })
 
   it('get_type: nazwa w stylu ButtonVariant wskazuje prop z typem wpisanym wprost', () => {
-    expect(call(getType, { name: 'ButtonVariant' }, ctx).text).toContain('get_component({"name":"MButton","sections":["props"]})')
+    expect(call(getType, { name: 'ButtonVariant' }, ctx).text).toContain('get_api({"name":"MButton","sections":["props"]})')
   })
 
   it('search: pusta kwerenda bez przypadkowych podpowiedzi', () => {
@@ -567,7 +580,7 @@ describe('nazwy z przedrostkiem biblioteki i powtórzenia w „nie znaleziono”
 
   it('dyrektywa pytana jako komponent: bez „Did you mean” powtarzającego wskazówkę', () => {
     const text = call(getComponent, { name: 'ripple' }, ctx).text
-    expect(text).toContain('get_directive({"name":"vRipple"})')
+    expect(text).toContain('get_api({"name":"vRipple"})')
     expect(text).not.toContain('Did you mean')
     const json = JSON.parse(call(getComponent, { name: 'ripple', format: 'json' }, ctx).text)
     expect(json.error.suggestions).toEqual(['vRipple'])

@@ -10,7 +10,7 @@ export default defineTool({
   name: 'get_demo_source',
   title: 'Read the upstream demo page source',
   description:
-    'Source of the official demo page for a component, composable or directive, read from the local working copy in .cache/ (created by `npm run fetch-sources`). The docs repository has no license: read it for reference only, never copy it into your project; write your own code from get_component. When the cache is missing returns the GitHub/m3ui.dev links and how to fetch it. Long pages are paged with `offset`.',
+    'Source of the official demo page for a component, composable or directive, read from the local working copy in .cache/ (created by `npm run fetch-sources`). The docs repository has no license: read it for reference only, never copy it into your project; write your own code from get_api. When the cache is missing returns the GitHub/m3ui.dev links and how to fetch it. Long pages are paged with `offset`.',
   shape: {
     component: z.string().min(1).describe('Component, composable or directive name, e.g. "MDataTable", "useToast", "vRipple".'),
     offset: z.number().int().min(0).optional().describe('Character offset for paging long pages (from the previous response).'),
@@ -62,8 +62,8 @@ export default defineTool({
         if (nl > len * 0.5) chunk = chunk.slice(0, nl + 1)
       }
       const end = offset + chunk.length
-      const nextArgs = { component: name, offset: end, ...(format === 'json' ? { format } : {}), ...(args.maxChars ? { maxChars: args.maxChars } : {}) }
-      const next = end < source.length ? { tool: 'get_demo_source', args: nextArgs } : null
+      const nextArgs = { name, sections: ['demo-source'], offset: end, ...(format === 'json' ? { format } : {}), ...(args.maxChars ? { maxChars: args.maxChars } : {}) }
+      const next = end < source.length ? { tool: 'get_api', args: nextArgs } : null
       if (format === 'json') {
         return jsonResult('demo-source', { name, page, sha, github, site, offset, length: source.length, source: chunk, notice }, next ? { omitted: [`source[${end}..${source.length}]`], next } : null)
       }

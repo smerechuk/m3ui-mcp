@@ -32,7 +32,7 @@ Helper functions for `MFilterBuilder`'s JSON filter model.
 - `matchesFilter(row, filter, fields)` — tests a single row against a filter.
 - `isComplete(rule)` — whether a rule takes part in filtering: valueless operators always, `between` with at least one end, others with a non-empty value; incomplete rules match everything (source: pkg:src/composables/filterBuilder.ts:89-96).
 
-The form-schema helpers `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` belong to `MFormRenderer`, not to the filter: see get_composable({"name":"fieldVisible"}).
+The form-schema helpers `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` belong to `MFormRenderer`, not to the filter: see get_api({"name":"fieldVisible"}).
 
 ## Examples
 

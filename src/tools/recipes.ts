@@ -1,4 +1,4 @@
-// list_recipes and get_recipe (shared helper file; tools exported separately).
+// Internal list and card tools for screen recipes (public get_recipe in public.ts).
 import { z } from 'zod'
 import type { Part } from '../format.ts'
 import { commonShape, fitMarkdown, fitParts, formatOf, jsonList, jsonPartsResult, MAX_MAX_CHARS, limitMarkdown, limitOf, list, notFound, sourcesLine, text, truncationFooter } from '../format.ts'
@@ -60,10 +60,10 @@ export const getRecipe = defineTool({
     const format = formatOf(args)
     const max = limitOf(args)
     const found = findRecipe(ctx, args.id)
-    if (!found) return notFound(format, args.id, closest(args.id, ctx.store.recipes().map((x) => x.id), 3), 'Use list_recipes.')
+    if (!found) return notFound(format, args.id, closest(args.id, ctx.store.recipes().map((x) => x.id), 3), 'get_recipe without an id lists them.')
     const r = found.recipe
     // "login" has no recipe of its own: say that the page shown is the closest one, not the one asked for
-    const searchNote = found.searched ? `No recipe with id "${args.id}"; the closest match is shown. Other recipes: list_recipes.` : null
+    const searchNote = found.searched ? `No recipe with id "${args.id}"; the closest match is shown. Other recipes: get_recipe().` : null
     const requested = args.sections?.length ? new Set(args.sections) : null
     const keys = requested ? RECIPE_SECTIONS.filter(k => requested.has(k)) : [...RECIPE_DEFAULT_ORDER]
     const parts: Part[] = []

@@ -21,6 +21,6 @@ export default defineTool({
       const near = suggestValues(ctx.store, args.name.startsWith('v') ? args.name : `v-${args.name}`, (x) => x.kind === 'directive')
       return notFound(format, args.name, near.length ? near : directives.map((d) => d.directive ?? d.name).slice(0, 11))
     }
-    return renderValue(v, ctx, format, limitOf(args), 'get_directive', args.sections)
+    return renderValue(v, ctx, format, limitOf(args), 'get_api', args.sections)
   },
 })

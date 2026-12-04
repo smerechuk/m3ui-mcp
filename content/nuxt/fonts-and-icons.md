@@ -95,6 +95,6 @@ npm i material-symbols @fontsource/roboto @fontsource/roboto-mono
 ## Pitfalls
 
 - Words instead of icons: the Material Symbols font is not loaded (no link, no `material-symbols` import), or a CSP blocks `fonts.gstatic.com`.
-- Icon names are Material Symbols names (`inventory_2`), not Lucide or Heroicons names; find them with `search_icons`.
+- Icon names are Material Symbols names (`inventory_2`), not Lucide or Heroicons names; find them with `search` (kind "icon").
 - `@import` of fonts placed after other rules is ignored by the browser.
 - A PWA that should work offline needs the self-hosted variant (or the CDN files in its service-worker cache).

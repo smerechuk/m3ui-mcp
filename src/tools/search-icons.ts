@@ -56,8 +56,8 @@ export default defineTool({
     if (format === 'json') {
       const rows = scored.map(s => ({ ...s.icon, score: s.score }))
       return jsonList('icons', { query: args.query, expansions, source: file.source }, 'results', rows, limitOf(args), shown => ({
-        tool: 'search_icons',
-        args: { query: args.query, limit: shown || 1, format: 'json' },
+        tool: 'search',
+        args: { query: args.query, kind: 'icon', limit: shown || 1, format: 'json' },
       }))
     }
     if (!scored.length) return text(`No Material Symbols icon matches "${args.query}". Try an English word (e.g. "scanner", "box", "delete").`)

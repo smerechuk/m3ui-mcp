@@ -61,7 +61,7 @@ A locale object given in `nuxt.config.ts` is serialized with `JSON.stringify` in
 
 ### Polish
 
-No preset exists, and `'auto'` cannot produce Polish because it only knows the bundled presets (inferred from source: nuxt:dist/runtime/plugin.js:35-39). A Polish app therefore passes its own object (`Partial<M3Locale>`, containing only the keys needed; untouched keys fall back to English). If keeping the file importable from `nuxt.config.ts`, avoid importing from `@m3ui-vue/m3ui-vue` in that locale file so it loads before the app builds. The complete list of keys is available from `get_locale_keys` and the `polish-locale` recipe.
+No preset exists, and `'auto'` cannot produce Polish because it only knows the bundled presets (inferred from source: nuxt:dist/runtime/plugin.js:35-39). A Polish app therefore passes its own object (`Partial<M3Locale>`, containing only the keys needed; untouched keys fall back to English). If keeping the file importable from `nuxt.config.ts`, avoid importing from `@m3ui-vue/m3ui-vue` in that locale file so it loads before the app builds. The complete list of keys is available from `get_setup` (topic "locale-keys") and the `polish-locale` recipe.
 
 ## Examples
 

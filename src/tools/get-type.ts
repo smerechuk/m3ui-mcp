@@ -40,7 +40,7 @@ export default defineTool({
         const prop = name.slice(stem.length, stem.length + 1).toLowerCase() + name.slice(stem.length + 1)
         const def = c.api.props.find((p) => p.name === prop)
         if (def) {
-          return notFound(format, args.name, closest(name, map.keys(), 3), `${c.name}'s \`${prop}\` prop is typed \`${def.type}\` without a named type: get_component(${JSON.stringify({ name: c.name, sections: ['props'] })}).`)
+          return notFound(format, args.name, closest(name, map.keys(), 3), `${c.name}'s \`${prop}\` prop is typed \`${def.type}\` without a named type: get_api(${JSON.stringify({ name: c.name, sections: ['props'] })}).`)
         }
       }
       return notFound(format, args.name, closest(name, map.keys(), 3))
@@ -50,7 +50,7 @@ export default defineTool({
       const usage = args.usedByLimit ? t.usedBy.slice(0, args.usedByLimit) : t.usedBy
       const max = limitOf(args)
       const result = jsonPartsResult('type', base, [{ key: 'usedBy', markdown: '', json: usage }], max, (_omitted, maxChars) => ({
-        tool: 'get_type',
+        tool: 'get_api',
         args: {
           name: t.name,
           format: 'json',
@@ -61,7 +61,7 @@ export default defineTool({
       if (!result.isError) return result
       // A long declaration (M3Locale: over 23,000 characters) did not fit even the default limit and JSON has no
       // pages for it: show its first lines that fit and point to the largest limit.
-      const next = max < MAX_MAX_CHARS ? { tool: 'get_type', args: { name: t.name, format: 'json', maxChars: MAX_MAX_CHARS } } : null
+      const next = max < MAX_MAX_CHARS ? { tool: 'get_api', args: { name: t.name, format: 'json', maxChars: MAX_MAX_CHARS } } : null
       const envelope = (source: string) => {
         const shown = { ...base, source, sourceChars: { shown: source.length, total: t.source.length } }
         return jsonResult('type', shown, { omitted: [`source[${source.length}..${t.source.length - 1}]`, 'usedBy'], next })

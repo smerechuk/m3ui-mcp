@@ -41,7 +41,7 @@ The module checks exactly one package per entry point (source: nuxt:dist/module.
 | `@m3ui-vue/m3ui-vue/pdf` | `pdfjs-dist` |
 | `@m3ui-vue/m3ui-vue/pdf-sign` | `pdf-lib` |
 
-An entry point may need more packages than the one the module looks for (for example the components' own peer list in their cards: `get_component` shows `peerDependencies`). Install everything the card lists; the module's check is only the switch for auto-import.
+An entry point may need more packages than the one the module looks for (for example the components' own peer list in their cards: `get_api` shows `peerDependencies`). Install everything the card lists; the module's check is only the switch for auto-import.
 
 ### What is skipped
 
@@ -52,7 +52,7 @@ An entry point may need more packages than the one the module looks for (for exa
 ### Workers
 
 - **Map (maplibre-gl 6):** with `mapWorker: true` (default) the module emits the worker file and adds a client plugin that calls `setMapWorker()`; maplibre-gl 5 needs nothing (source: nuxt:dist/module.mjs:72-87). Set `mapWorker: false` only when you call `setMapWorker()` yourself.
-- **PDF:** the module does not set the pdf.js worker. Call `setPdfWorker()` from `@m3ui-vue/m3ui-vue/pdf` in a client plugin; without it pdf.js parses on the main thread (source: pkg:src/composables/usePdf.ts:107-109). Details: `get_composable` setPdfWorker.
+- **PDF:** the module does not set the pdf.js worker. Call `setPdfWorker()` from `@m3ui-vue/m3ui-vue/pdf` in a client plugin; without it pdf.js parses on the main thread (source: pkg:src/composables/usePdf.ts:107-109). Details: `get_api` setPdfWorker.
 
 ### Explicit imports still work
 

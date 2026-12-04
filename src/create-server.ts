@@ -26,9 +26,9 @@ export const SERVER_VERSION: string = (() => {
 export const SERVER_INSTRUCTIONS = [
   'Knowledge base for @m3ui-vue/m3ui-vue (Material 3 / Expressive for Vue 3 + Tailwind CSS v4) and its optional @m3ui-vue/nuxt integration. Offline: everything comes from local data.',
   'Works equally for plain Vue 3 (Vite, SPA, SSR with explicit imports) and Nuxt (optional auto-imports and useM3* composables).',
-  'Workflow: `search` → `get_guideline` (Material 3 rules) → `get_component` / `get_composable` (real API) → `get_recipe` (screen pattern) → write the code → `check_template` (validates components, props, events, slots, union values and imports) → fix and repeat.',
-  'Never invent a prop, slot or event: read it from get_component. Colors, type and shape come from tokens (get_tokens, find_token), not from hex values. Installation & setup: get_setup. Built-in M3Locale keys: get_locale_keys.',
-  'The upstream demo source (get_demo_source) has no license: read it, never copy it.'
+  'Workflow: `search` → `get_guideline` (Material 3 rules) → `get_api` (real API of components, composables, directives, types) → `get_recipe` (screen pattern) → write the code → `check_template` (validates components, props, events, slots, union values and imports) → fix and repeat.',
+  'Never invent a prop, slot or event: read it from get_api. Colors, type and shape come from theme tokens (`tokens`), not from hex values. Installation & setup: get_setup (topic "locale-keys" for built-in M3Locale texts).',
+  'The upstream demo source (get_api sections ["demo-source"]) has no license: read it, never copy it.'
 ].join('\n')
 
 export interface CreateServerOptions extends StoreOptions {
@@ -81,10 +81,10 @@ export function buildScreenPrompt(description: string, device?: string, framewor
     ...(framework ? [fwLine] : []),
     '',
     'Follow these steps in order, using the m3ui-mcp tools (do not rely on memory for names, props or tokens):',
-    '1. Rules first: get_guideline for the topics that apply (e.g. "color", "typography", "shape", "elevation", "motion", "adaptive layout", "accessibility"; list_guidelines shows all). Note the M3 principles and the M3UI mechanism for each.',
-    '2. Pattern: list_recipes, then get_recipe for the closest screen pattern (form, list with search, data table, adaptive navigation, bottom sheet, scanning screen, …). If a pattern matches, start from its code.',
-    '3. Components: search for each part of the screen, then get_component for every component you will use. Read its props (types, union values, defaults), events, slots and pitfalls. Use `get_composable` for composables (in Nuxt auto-imported with the `useM3*` prefix).',
-    '4. Style: only theme tokens as Tailwind utilities (get_tokens, find_token); no hex colors, no palette names, no ad-hoc shadows. Match the target app\'s language for user-facing copy (check `get_locale_keys` for M3Locale); keep code identifiers in English.',
+    '1. Rules first: get_guideline for the topics that apply (e.g. "color", "typography", "shape", "elevation", "motion", "adaptive layout", "accessibility"; get_guideline without a topic lists all). Note the M3 principles and the M3UI mechanism for each.',
+    '2. Pattern: get_recipe without an id lists the recipes; then get_recipe for the closest screen pattern (form, list with search, data table, adaptive navigation, bottom sheet, scanning screen, …). If a pattern matches, start from its code.',
+    '3. Components: search for each part of the screen, then get_api for every component and composable you will use. Read its props (types, union values, defaults), events, slots and pitfalls (composables in Nuxt are auto-imported with the `useM3*` prefix).',
+    '4. Style: only theme tokens as Tailwind utilities (`tokens` with an intent or a group); no hex colors, no palette names, no ad-hoc shadows. Match the target app\'s language for user-facing copy (get_setup topic "locale-keys" lists the M3Locale texts); keep code identifiers in English.',
     ...(framework ? ['5. Write the complete Vue SFC (`<script setup lang="ts">`) following your target framework conventions.'] : [fwLine]),
     `6. Validate: check_template${framework ? ` (target: "${framework}")` : ''} on the finished code. Fix every error and re-run until there are none; read the warnings and justify or fix each one.`,
     '7. Report which tools and sources you used, anything the library cannot do (a gap) and how you worked around it.'

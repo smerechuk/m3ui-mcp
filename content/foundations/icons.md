@@ -147,7 +147,7 @@ and `sm` is 40px (source: pkg:src/components/MIconButton.vue:108-110).
 
 - Pass names as strings: `icon="qr_code_scanner"` on `MButton`, `MIconButton`, `MFab`, list items, tabs.
 - Selected state: `<MIconButton icon="star" v-model:checked="starred" label="Obserwuj" />`.
-- Search names with the `search_icons` tool (EN plus PL synonyms); the names come from Google Fonts metadata.
+- Search names with `search` (kind "icon"); the names come from Google Fonts metadata.
 - Load fonts once (README options A or B) and add `font-display: swap`; without the font the ligature text
   ("qr_code_scanner") flashes on screen.
 

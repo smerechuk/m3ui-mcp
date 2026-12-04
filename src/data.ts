@@ -25,7 +25,7 @@ export const TOOL_ROOT = path.resolve(here, '..')
 export interface StoreOptions {
   /** Directory containing data/*.json files. Defaults to `M3UI_MCP_DATA` or `<repo>/data`. */
   dataDir?: string
-  /** Directory for source working copies (get_demo_source only). Defaults to `M3UI_MCP_CACHE` or `<repo>/.cache`. */
+  /** Directory for source working copies (demo-source section of get_api only). Defaults to `M3UI_MCP_CACHE` or `<repo>/.cache`. */
   cacheDir?: string
 }
 

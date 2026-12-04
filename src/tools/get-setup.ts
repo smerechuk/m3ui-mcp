@@ -278,7 +278,7 @@ export default defineTool({
         '',
         '## Locale presets',
         '',
-        `English is built in. Built-in presets: ${presets.map(([lang, name]) => `${code(lang)} (${code(name)})`).join(', ')}, imported from ${code('@m3ui-vue/m3ui-vue/locales')}${target === 'nuxt' ? ' or chosen by language code in `m3ui.locale` (`\'auto\'` follows @nuxtjs/i18n)' : ' and passed to `createM3UI({ locale })`'}. Custom languages can pass any \`Partial<M3Locale>\` (see \`get_locale_keys\`).`
+        `English is built in. Built-in presets: ${presets.map(([lang, name]) => `${code(lang)} (${code(name)})`).join(', ')}, imported from ${code('@m3ui-vue/m3ui-vue/locales')}${target === 'nuxt' ? ' or chosen by language code in `m3ui.locale` (`\'auto\'` follows @nuxtjs/i18n)' : ' and passed to `createM3UI({ locale })`'}. Custom languages can pass any \`Partial<M3Locale>\` (get_setup topic \`locale-keys\` lists the keys).`
       )
     }
     if (optional.length) {
@@ -293,7 +293,7 @@ export default defineTool({
     if (target === 'nuxt' && (nuxt.docs ?? []).length) {
       lines.push('', '## Module docs', '', ...nuxt.docs.map(d => `- **${d.id}** — ${d.title}: ${d.summary ?? ''} → get_setup({"target":"nuxt","topic":"${d.id}"})`))
     }
-    lines.push('', target === 'nuxt' ? 'Option details: get_setup({"target":"nuxt","topic":"<option>"}). Components: list_components. Theme tokens: get_tokens.' : 'Topic details: get_setup({"target":"vue","topic":"<id>"}). Components: list_components. Theme tokens: get_tokens.')
+    lines.push('', target === 'nuxt' ? 'Option details: get_setup({"target":"nuxt","topic":"<option>"}). Components: search({"kind":"component"}). Theme tokens: tokens().' : 'Topic details: get_setup({"target":"vue","topic":"<id>"}). Components: search({"kind":"component"}). Theme tokens: tokens().')
     return text(limitMarkdown(lines.join('\n'), limitOf(args), { tool: 'get_setup', args: { target, maxChars: 30000 } }, 'Use `topic` for one guide or option.'))
   }
 })

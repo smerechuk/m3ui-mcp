@@ -144,7 +144,7 @@ export function demoMarkdown(c: ComponentRecord): string | null {
   if (d) {
     const links = [d.site && `[m3ui.dev](${d.site})`, d.github && `[GitHub @SHA](${d.github})`, d.llmsMd && `[.md](${d.llmsMd})`].filter(Boolean)
     if (links.length || d.page) {
-      lines.push(`- Demo page${d.host ? ` (hosted on ${d.host})` : ''}: ${links.join(' · ')}${d.page ? ` — local: get_demo_source({"component":"${c.name}"})` : ''}`)
+      lines.push(`- Demo page${d.host ? ` (hosted on ${d.host})` : ''}: ${links.join(' · ')}${d.page ? ` — local: get_api({"name":"${c.name}","sections":["demo-source"]})` : ''}`)
     }
     // Cards that already list the example apps in their Demo section would show the line twice
     if (d.usedByExamples?.length && !curated?.includes('Used by example apps')) lines.push(`- Used by example apps: ${d.usedByExamples.join(', ')} (get_example)`)
@@ -168,7 +168,7 @@ function curatedParts(c: ComponentRecord, keys: readonly string[]): Part[] {
 
 // Default (no `sections`): the API an agent needs to write code (props, events, slots), the summary, then the pitfalls,
 // before usage and the rest. In card order the pitfalls came last and were cut by the default maxChars in all but 5 of
-// 240 cards; this order keeps them in about 200. Exposed and types (also in get_type) come after.
+// 240 cards; this order keeps them in about 200. Exposed and types (also in the type card) come after.
 const DEFAULT_ORDER: readonly string[] = [
   'props',
   'events',
@@ -213,7 +213,7 @@ export default defineTool({
     if (!c) {
       // v-ripple, useToast: a directive or composable asked for as a component; point to its own tool
       const v = findValue(store, args.name)
-      if (v) return notFound(format, args.name, [v.name], `${v.name} is a ${v.kind}, not a component: ${v.kind === 'directive' ? 'get_directive' : 'get_composable'}(${JSON.stringify({ name: v.name })}).`)
+      if (v) return notFound(format, args.name, [v.name], `${v.name} is a ${v.kind}, not a component: get_api(${JSON.stringify({ name: v.name })}).`)
       return notFound(format, args.name, suggestComponents(store, args.name, { store, engine }), 'Use search({"query":"…","kind":"component"}).')
     }
 
@@ -255,7 +255,7 @@ export default defineTool({
       }
       const data: Record<string, unknown> = { ...base }
       return jsonPartsResult('component', data, parts, max, omitted => ({
-        tool: 'get_component',
+        tool: 'get_api',
         args: { name: c.name, sections: omitted, format: 'json', maxChars: MAX_MAX_CHARS },
       }), (data, part) => {
         if ((API_PARTS as readonly string[]).includes(part.key)) {
@@ -273,13 +273,13 @@ export default defineTool({
       if (sources && fit.omitted.length === 0 && !fit.partial) out += `\n\n${sources}`
       if (fit.partial || fit.omitted.length) {
         const nextSections = fit.omitted.length ? fit.omitted : [fit.partial as string]
-        const next = { tool: 'get_component', args: { name: c.name, sections: nextSections } as Record<string, unknown> }
+        const next = { tool: 'get_api', args: { name: c.name, sections: nextSections } as Record<string, unknown> }
         let note: string | undefined
         if (fit.partial) {
           const whole = parts.find((p) => p.key === fit.partial)
           // The whole section, the header and the sources line (printed once nothing is cut), plus the footer
           const need = Math.min(30000, (whole?.markdown.length ?? 0) + header.length + sources.length + 600)
-          note = `Section "${fit.partial}" was cut; for all of it call get_component(${JSON.stringify({ name: c.name, sections: [fit.partial], maxChars: need })}).`
+          note = `Section "${fit.partial}" was cut; for all of it call get_api(${JSON.stringify({ name: c.name, sections: [fit.partial], maxChars: need })}).`
         }
         out += truncationFooter(fit.omittedChars, fit.omitted.length ? next : null, note)
       }

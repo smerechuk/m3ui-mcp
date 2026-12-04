@@ -162,7 +162,7 @@ export default defineTool({
       // Fewer suggestions fit a small limit; the best ones come first, so no continuation is needed
       return jsonList('token-suggestions', { intent: args.intent, ...(fullNote ? { note: fullNote } : {}) }, 'results', rows, limitOf(args), () => null)
     }
-    if (!rows.length) return text(`No token found for "${args.intent}". Browse get_tokens({"group":"color"}) or get_guideline({"topic":"color"}).`)
+    if (!rows.length) return text(`No token found for "${args.intent}". Browse tokens({"group":"color"}) or get_guideline({"topic":"color"}).`)
     const lines = [`# Tokens for: "${args.intent}"`, '']
     rows.forEach((r, i) => {
       lines.push(`${i + 1}. ${code(r.token)} (${r.group}) — ${r.tailwind.map((t) => code(t)).join(' ') || code(r.cssVar)}`)

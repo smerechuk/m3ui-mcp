@@ -45,7 +45,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - A tappable icon: `MIconButton` (48 px target, label, states). Most components take an `icon` prop with a Material Symbol name and render `MIcon` themselves, so use that prop instead of putting an `MIcon` inside (source: pkg:src/components/MListItem.vue:471-514).
 - A photo or logo: an `img`.
-- Choosing a symbol: ask `search_icons` for the name, then pass it as `name` (the font has no fallback for a wrong name).
+- Choosing a symbol: ask `search` (kind "icon") for the name, then pass it as `name` (the font has no fallback for a wrong name).
 
 ## Anatomy and variants
 

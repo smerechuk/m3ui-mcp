@@ -31,7 +31,7 @@ function guidelineParts(g: GuidelineRecord): Part[] {
       g.mdStatus ? `Status: ${g.mdStatus}` : '',
       g.m3ui?.length ? `M3UI counterparts: ${g.m3ui.join(', ')}` : '',
     ].filter(Boolean)
-    const note = 'Material Web reference (Google implementation of M3): a source of M3 facts, NOT the M3UI API. Use get_component for M3UI props.'
+    const note = 'Material Web reference (Google implementation of M3): a source of M3 facts, NOT the M3UI API. Use get_api for M3UI props.'
     parts.push({ key: 'reference', markdown: [`> ${note}`, ...bits.map((b) => `- ${b}`)].join('\n'), json: { note, mdElements: g.mdElements ?? [], mdStatus: g.mdStatus ?? null, m3ui: g.m3ui ?? [] } })
   }
   const summary = g.summary ?? (g.sections?.summary ? sectionBody(g.sections.summary) : null)
@@ -98,14 +98,14 @@ export default defineTool({
   description:
     'A Material 3 or M3 Expressive guideline, or a Material Web reference card (kind "spec": md-* elements, their tokens and behavior as M3 facts, not M3UI API) (color, dynamic color, typography, shape, elevation, motion/springs, icons, adaptive layout, interaction states, accessibility, dark mode and contrast, i18n, expressive principles, emphasis, shape morph, when not to be expressive): each principle in short, the M3UI mechanism that implements it (token, prop, component, composable) or the gap, and the source link on m3.material.io. Topic can be an id ("color") or words ("spring motion").',
   shape: {
-    topic: z.string().min(1).describe('Guideline id (see list_guidelines) or a description.'),
+    topic: z.string().min(1).describe('Guideline id or a description.'),
     sections: z.array(z.enum(GUIDELINE_SECTIONS)).optional(),
     ...commonShape,
   },
   handler(args, ctx) {
     const format = formatOf(args)
     const g = findGuideline(ctx, args.topic)
-    if (!g) return notFound(format, args.topic, closest(args.topic, ctx.store.guidelines().map((x) => x.id), 3), 'Use list_guidelines.')
+    if (!g) return notFound(format, args.topic, closest(args.topic, ctx.store.guidelines().map((x) => x.id), 3), 'get_guideline without a topic lists them.')
     return renderGuideline(g, { max: limitOf(args), json: format === 'json', sections: args.sections })
   },
 })

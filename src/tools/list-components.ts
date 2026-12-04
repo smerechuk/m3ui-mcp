@@ -38,8 +38,8 @@ export default defineTool({
     if (format === 'json') {
       const rows = items.map((c) => ({ name: c.name, category: c.category, entry: c.entry, summary: summaryOf(c), m3: c.m3?.component ?? null, ssr: c.ssr, curated: c.curated }))
       return jsonList('component-list', { filters: { category: args.category ?? null, entry: entry ?? null, m3Only: args.m3Only ?? false, ssr: args.ssr ?? null } }, 'items', rows, max, () => {
-        if (!args.category) return { tool: 'list_components', args: { category: rows[0]?.category ?? 'buttons', format: 'json' } }
-        return max < MAX_MAX_CHARS ? { tool: 'list_components', args: { category: args.category, ...(entry ? { entry } : {}), ...(args.m3Only ? { m3Only: true } : {}), ...(args.ssr ? { ssr: args.ssr } : {}), format: 'json', maxChars: MAX_MAX_CHARS } } : null
+        if (!args.category) return { tool: 'search', args: { kind: 'component', category: rows[0]?.category ?? 'buttons', format: 'json' } }
+        return max < MAX_MAX_CHARS ? { tool: 'search', args: { kind: 'component', category: args.category, ...(entry ? { entry } : {}), ...(args.m3Only ? { m3Only: true } : {}), ...(args.ssr ? { ssr: args.ssr } : {}), format: 'json', maxChars: MAX_MAX_CHARS } } : null
       })
     }
     if (!items.length) return text('No components match these filters.')
@@ -64,7 +64,7 @@ export default defineTool({
       compact.push('', `**${categoryLabel(cat)}** — \`${cat}\` (${list.length}): ${list.map((c) => (c.entry !== MAIN_ENTRY ? `${c.name} (${c.entry.slice(MAIN_ENTRY.length + 1)})` : c.name)).join(', ')}`)
     }
     const first = [...groups.keys()][0]
-    compact.push('', `Next: ${callString({ tool: 'list_components', args: { category: first, ...(args.ssr ? { ssr: args.ssr } : {}) } })} or get_component({"name":"…"})`)
-    return text(limitMarkdown(compact.join('\n'), max, { tool: 'list_components', args: { category: first } }))
+    compact.push('', `Next: ${callString({ tool: 'search', args: { kind: 'component', category: first, ...(args.ssr ? { ssr: args.ssr } : {}) } })} or get_api({"name":"…"})`)
+    return text(limitMarkdown(compact.join('\n'), max, { tool: 'search', args: { kind: 'component', category: first } }))
   },
 })

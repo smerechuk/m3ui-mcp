@@ -1,4 +1,4 @@
-// list_examples and get_example: summaries of m3ui-vue-docs example apps (without their source code).
+// Internal list and card tools for examples: summaries of m3ui-vue-docs example apps (without their source code).
 import { z } from 'zod'
 import { commonShape, formatOf, jsonList, jsonPartsResult, MAX_MAX_CHARS, limitMarkdown, limitOf, list, notFound, sourcesLine, text } from '../format.ts'
 import { closest } from '../text.ts'
@@ -52,7 +52,7 @@ export const getExample = defineTool({
       const hit = ctx.engine.search(args.id, { kind: 'example', limit: 1 })[0]
       e = hit ? items.find((x) => x.id === hit.name) : undefined
     }
-    if (!e) return notFound(format, args.id, closest(args.id, items.map((x) => x.id), 3), 'Use list_examples.')
+    if (!e) return notFound(format, args.id, closest(args.id, items.map((x) => x.id), 3), 'get_example without an id lists them.')
     if (format === 'json') {
       const base = { ...e, sections: {} }
       const parts = Object.entries(e.sections ?? {}).filter((entry): entry is [string, string] => typeof entry[1] === 'string' && (!args.sections?.length || args.sections.includes(entry[0] as typeof EXAMPLE_SECTIONS[number]))).map(([key, value]) => ({ key, markdown: value, json: value }))

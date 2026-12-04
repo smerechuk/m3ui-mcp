@@ -17,8 +17,8 @@ export default defineTool({
     const format = formatOf(args)
     const v = findValue(ctx.store, args.name)
     if (!v) {
-      return notFound(format, args.name, suggestValues(ctx.store, args.name), 'Use list_composables or search({"query":"…","kind":"composable"}).')
+      return notFound(format, args.name, suggestValues(ctx.store, args.name), 'Use search({"query":"…","kind":"composable"}).')
     }
-    return renderValue(v, ctx, format, limitOf(args), v.kind === 'directive' ? 'get_directive' : 'get_composable', args.sections)
+    return renderValue(v, ctx, format, limitOf(args), 'get_api', args.sections)
   },
 })

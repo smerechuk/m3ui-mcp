@@ -31,9 +31,9 @@ export default defineTool({
     // narrowing call pointed to itself and looped).
     const nextCall = (json: boolean): NextCall | null => {
       const fmt = json ? { format: 'json' } : {}
-      if (!args.entry && !args.kind) return { tool: 'list_composables', args: { entry: 'main', kind: 'composable', ...fmt } }
+      if (!args.entry && !args.kind) return { tool: 'search', args: { kind: 'composable', entry: 'main', ...fmt } }
       if (max >= MAX_MAX_CHARS) return null
-      return { tool: 'list_composables', args: { ...(args.entry ? { entry: args.entry } : {}), ...(args.kind ? { kind: args.kind } : {}), ...fmt, maxChars: MAX_MAX_CHARS } }
+      return { tool: 'search', args: { kind: args.kind === 'directive' ? 'directive' : 'composable', ...(args.entry ? { entry: args.entry } : {}), ...fmt, maxChars: MAX_MAX_CHARS } }
     }
 
     if (format === 'json') {
@@ -62,7 +62,7 @@ export default defineTool({
       compact.push('', `**${e}** — ${kind} (${list.length}): ${list.map((v) => (v.kind === 'directive' ? v.directive ?? v.name : v.name)).join(', ')}`)
     }
     const next = nextCall(false)
-    compact.push('', `Next: ${next ? `${callString(next)} or ` : ''}get_composable({"name":"…"})`)
+    compact.push('', `Next: ${next ? `${callString(next)} or ` : ''}get_api({"name":"…"})`)
     return text(limitMarkdown(compact.join('\n'), max, next))
   },
 })

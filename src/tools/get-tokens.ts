@@ -50,8 +50,8 @@ export default defineTool({
     if (!args.group) {
       const overview = TOKEN_GROUPS.map((g) => ({ group: g, count: (groups[g] ?? []).length, sample: (groups[g] ?? []).slice(0, 6).map((t) => t.name) }))
       if (format === 'json') return jsonList('token-groups', {}, 'groups', overview, max, () => null)
-      const lines = ['# Theme tokens', '', ...overview.map((o) => `- **${o.group}** (${o.count}): ${o.sample.join(', ')}${o.count > o.sample.length ? ', …' : ''} → get_tokens({"group":"${o.group}"})`)]
-      lines.push('', 'Tokens are Tailwind utilities on top of CSS variables (e.g. `bg-surface-container`, `text-on-surface-variant`, `text-title-medium`, `rounded-lg`). For "which token for X" use find_token({"intent":"…"}).')
+      const lines = ['# Theme tokens', '', ...overview.map((o) => `- **${o.group}** (${o.count}): ${o.sample.join(', ')}${o.count > o.sample.length ? ', …' : ''} → tokens({"group":"${o.group}"})`)]
+      lines.push('', 'Tokens are Tailwind utilities on top of CSS variables (e.g. `bg-surface-container`, `text-on-surface-variant`, `text-title-medium`, `rounded-lg`). For "which token for X" use tokens({"intent":"…"}).')
       return text(limitMarkdown(lines.join('\n'), max, null))
     }
     const allTokens = groups[args.group] ?? []
@@ -59,11 +59,11 @@ export default defineTool({
     const tokens = offset > 0 ? allTokens.slice(offset) : allTokens
     if (format === 'json') {
       return jsonList('tokens', { group: args.group, total: allTokens.length, offset }, 'tokens', tokens, max, shown => ({
-        tool: 'get_tokens',
+        tool: 'tokens',
         args: { group: args.group, offset: offset + shown, format: 'json', maxChars: max },
       }))
     }
     const body = [`# Tokens: ${args.group} (${allTokens.length})`, '', tokens.length ? tokenTable(args.group, tokens) : 'No tokens in this group.'].join('\n')
-    return text(limitMarkdown(body, max, { tool: 'get_tokens', args: { group: args.group, maxChars: Math.min(30000, body.length + 400) } }))
+    return text(limitMarkdown(body, max, { tool: 'tokens', args: { group: args.group, maxChars: Math.min(30000, body.length + 400) } }))
   },
 })

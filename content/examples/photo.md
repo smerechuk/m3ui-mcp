@@ -44,6 +44,6 @@ Low. The single list of shortcuts shared by `MHotkeys` and a help dialog is usef
 
 ## Links
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/photo (docs@a6d865f, no license: read it there or with get_demo_source, do not copy it into this repository)
+- Source: https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/photo (docs@a6d865f, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/photo
 - Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/photo/README.md

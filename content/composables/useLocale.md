@@ -39,7 +39,7 @@ Returns the library's built-in strings (`cancel`, `confirm`, `noResults`, ...) i
 
 ## Returns
 
-`M3Locale`: a plain reactive object with `lang` and one string per built-in label (see `get_locale_keys` for the list). Some strings hold placeholders, for example `meterUsedOf: '{used} of {max}'` (source: pkg:src/composables/useLocale.ts:59; pkg:src/composables/useLocale.ts:979).
+`M3Locale`: a plain reactive object with `lang` and one string per built-in label (see `get_setup` (topic "locale-keys") for the list). Some strings hold placeholders, for example `meterUsedOf: '{used} of {max}'` (source: pkg:src/composables/useLocale.ts:59; pkg:src/composables/useLocale.ts:979).
 
 ## Lifecycle and SSR
 

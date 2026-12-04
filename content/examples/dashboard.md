@@ -45,6 +45,6 @@ Admin and analytics interfaces: stat cards with period-over-period trends, a dat
 
 ## Links
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/dashboard (docs@a6d865f, no license: read it there or with get_demo_source, do not copy it into this repository)
+- Source: https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/dashboard (docs@a6d865f, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/dashboard
 - Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/dashboard/README.md

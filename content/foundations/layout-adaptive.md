@@ -201,7 +201,7 @@ const open = ref(false)
 </template>
 ```
 
-Check the exact slot props with `get_component MListDetail`. Use `widthClass` in script to choose structure
+Check the exact slot props with `get_api MListDetail`. Use `widthClass` in script to choose structure
 (`MDataTable` versus a card list), and `MResponsive` for fixed show/hide.
 
 ### Spacing scale (`space-*`, since 1.10.0)
