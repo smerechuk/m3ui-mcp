@@ -62,3 +62,50 @@ diagnostyki zlewały się w jedną „TSC”. Teraz dzieli po `\r?\n`. Dotyczy t
    - `MNotificationCenter`: `createdAt` kontra `time`;
    - przepis skanera: sprzeczność „bez czytnika” kontra `MQRScanner` i odwołanie do nieistniejącego `camera-scan`;
    - `MTabs` nie mówi, że panele przełącza się samemu (`v-if` na v-model).
+
+## Drugi pomiar (run2, po poprawkach decd89e i nowych przepisach ef6180d)
+
+Wynik **30/30** (pierwszy pomiar: 27/30). Średnio 13,5 wywołania MCP na zadanie (pierwszy: 14). Ostrzeżeń 0.
+
+- **chat-screen:** teraz zaliczone w 7 wywołaniach. Przepis `chat-conversation` znaleziony od razu, kompozytor to
+  `MTextField multiline auto-grow`.
+- **pin-verify:** zaliczone w 8 wywołaniach, z `MCountdown` (przepis `otp-verification` i lista `related`).
+- **map-stores:** zaliczone. Agent typował środek mapy jako `ref<[number, number]>`, więc `v-model:center`
+  przeszedł `vue-tsc`.
+- **Nowe przepisy:** agenci kanbanu, onboardingu, paska edytora, szczegółów z kartami i raportu trafiali na nie
+  od razu (7–11 wywołań zamiast 12–20).
+- **`click` w `MButton`:** zamiast 22/30 notatek wspominają go już tylko 3. Opis zdarzeń natywnych w karcie
+  rozwiązał najczęstszy szum.
+
+### Nadal niepełne
+
+- **nuxt-i18n-locale:** jak w pierwszym pomiarze, ocena automatyczna to przepuszcza. Nadal nie ma opisanej drogi do
+  przełączania języka M3UI w czasie działania w Nuxcie, a `M3_LOCALE_KEY` nie jest znany `get_api`.
+
+### Braki z notatek run2
+
+1. **Tokeny** (13/30 notatek): agenci nadal zgadują klasy typografii i kolorów, bo `tokens` dla intencji daje mało
+   odpowiedzi.
+2. **Eksport typów** (7/30): karty typów nie mówią, skąd importować (`import type { X } from '@m3ui-vue/m3ui-vue'`).
+   Dotyczy m.in. `UploadFile`, `KanbanColumn`, `SegmentedOption`, `HotkeyBinding`.
+3. **`get_recipe` z opisem** (4/30): zwraca kandydatów zamiast otworzyć wyraźnie pasujący przepis, więc potrzebne
+   jest drugie wywołanie.
+4. **Język polski:** brak kluczy klawiatury POS i paragonu (`MPosKeypad`, `MReceipt`), `MPagination` i
+   `MNotificationCenter` w przepisie `polish-locale`.
+5. **Brakujące przepisy:**
+   - łączony ekran ładowania, błędu i pustego stanu;
+   - lista z przesunięciem do usunięcia (`MSwipeToDismiss` w `MList` daje `<div>` w `<ul>`);
+   - POS;
+   - wyszukiwarka z podpowiedziami;
+   - dynamiczne wiersze faktury.
+6. **Drobne:**
+   - `useToast` nie pokazuje kształtu `ToastOptions`;
+   - `MStepper` `step-<index>` działa tylko pionowo;
+   - pitfall `MPinInput` przeczy propsom;
+   - `error` w `MNumberField` przeczy jego pitfallowi;
+   - `MLoadingIndicator` o centrowaniu mówi tylko w sekcji styling.
+
+### Odstępstwa agentów od zasad
+
+`settings-page`, `profile-edit` i `empty-error-states` poprawiały swój plik `sed`-em zamiast narzędziem edycji.
+Żaden agent nie czytał plików repozytorium.
