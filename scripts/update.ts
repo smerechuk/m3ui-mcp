@@ -46,7 +46,8 @@ function main(): number {
   let n = 2
   for (const s of [...always, ...failed.filter((s) => !always.includes(s))]) console.log(`${n++}. ${s.review}`)
   console.log(`${n}. content/gaps.md and the recipes: limitations the new version may have removed`)
-  console.log(`\nThen: npm run verify (README, "Update procedure" lists what each check means).`)
+  console.log(`\nThen: npm version minor --no-git-tag-version (a new library release is a new minor version of this package),`)
+  console.log(`npm run verify (README, "Update procedure" lists what each check means), commit, and tag v<new version>.`)
   return 0
 }
 

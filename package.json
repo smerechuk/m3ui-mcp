@@ -1,6 +1,6 @@
 {
   "name": "m3ui-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": false,
   "description": "Local stdio MCP server with a curated, verified knowledge base for @m3ui-vue/m3ui-vue (Vue 3), @m3ui-vue/nuxt, and Material Design 3 / M3 Expressive",
   "license": "MIT",
@@ -45,7 +45,7 @@
     "typecheck:scripts": "tsc --noEmit -p tsconfig.scripts.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "verify": "node scripts/build-index.ts --check && node scripts/check-coverage.ts --quiet && npm run lint && npm run typecheck && npm run typecheck:scripts && npm test"
+    "verify": "node scripts/build-index.ts --check && node scripts/check-coverage.ts --quiet && node scripts/check-version.ts && npm run lint && npm run typecheck && npm run typecheck:scripts && npm test"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

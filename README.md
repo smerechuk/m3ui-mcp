@@ -120,7 +120,9 @@ The mechanical part is one command; what is left is reading the short lists it p
    - `check-coverage` errors. `ref-drift` means the code under a claim changed. Fix the claim if needed, then accept the current code with `npm run check-coverage -- --pin-refs` (rewrites `refs.lock.json`);
    - new `check-demos` findings. Each is either a false positive of `check_template` (fix `src/tools/check-template.ts`; runtime slot names go to `DYNAMIC_SLOTS` with a `source:` line) or a real library change. Accept them with `node scripts/check-demos.ts --target <vue|nuxt> --update-baseline`;
    - `content/gaps.md` and the recipes: limitations the new version may have removed.
-3. `npm run verify`. Version numbers in this README and in the `content/gaps.md` heading are checked by the tests.
+3. Raise the package version: `npm version minor --no-git-tag-version` (a new library release is a new minor version; content-only fixes between releases take a patch version, `npm version patch --no-git-tag-version`).
+4. `npm run verify`. Version numbers in this README and in the `content/gaps.md` heading are checked by the tests, and `scripts/check-version.ts` fails when the library versions changed since the last `v*` tag but the package version did not.
+5. Commit, then tag the release: `git tag v<version>` (pushed with `git push origin main v<version>`). Nothing is published to npm.
 
 Rules written from the library source, in cards or in the server code, carry a `(source: …)` reference. That keeps them inside steps 1–2: they are moved, fingerprinted and flagged like every other claim.
 
