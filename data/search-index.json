@@ -53345,6 +53345,55 @@
    "text": "MBottomSheet MList MListItem MButton MIconButton MMenu MMenuItem MSideSheet useWindowSizeClass useToast phone tablet desktop Use a modal bottom sheet on a phone for a short list of actions on one item (open, print, report a problem, delete), for a secondary choice (sort and filter options), or for a form of a few fields that does not deserve a page."
   },
   {
+   "id": "recipe:chart-report",
+   "kind": "recipe",
+   "name": "chart-report",
+   "title": "Report page: period switch, key numbers and a chart (SSR-safe)",
+   "summary": "Use it for a page that answers \"how did we do in this period\": a period switch at the top, three or four key numbers, then one chart that shows the trend, and the exact numbers in a table or list…",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "report",
+    "analytics",
+    "chart",
+    "bar chart",
+    "line chart",
+    "statistics",
+    "period",
+    "monthly report",
+    "kpi",
+    "ssr chart",
+    "nuxt chart",
+    "hydration",
+    "chart placeholder"
+   ],
+   "text": "MChart MStatCard MSegmentedButton desktop tablet phone Use it for a page that answers \"how did we do in this period\": a period switch at the top, three or four key numbers, then one chart that shows the trend, and the exact numbers in a table or list below for those who need them."
+  },
+  {
+   "id": "recipe:chat-conversation",
+   "kind": "recipe",
+   "name": "chat-conversation",
+   "title": "Chat conversation: message bubbles, relative time, composer with emoji",
+   "summary": "Use it for a conversation between people (support chat, a message thread on an order, a team chat): messages in bubbles, mine on the right, a composer at the bottom, the newest message always in view.",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "chat",
+    "messages",
+    "messenger",
+    "conversation",
+    "chat bubble",
+    "composer",
+    "send message",
+    "emoji",
+    "relative time",
+    "typing indicator",
+    "scroll to bottom",
+    "support chat"
+   ],
+   "text": "MChatBubble MRelativeTime MTextField MIconButton MEmojiSelector MTopAppBar phone tablet desktop Use it for a conversation between people (support chat, a message thread on an order, a team chat): messages in bubbles, mine on the right, a composer at the bottom, the newest message always in view."
+  },
+  {
    "id": "recipe:confirm-destructive-action",
    "kind": "recipe",
    "name": "confirm-destructive-action",
@@ -53403,6 +53452,52 @@
     "columns"
    ],
    "text": "MDataTable MChip MButton MIconButton MList MListItem useWindowSizeClass tablet desktop Use it for admin or back-office lists with many rows and several comparable columns: orders, products, history, users."
+  },
+  {
+   "id": "recipe:detail-tabs",
+   "kind": "recipe",
+   "name": "detail-tabs",
+   "title": "Detail screen: header with key facts, then tabs for its sections",
+   "summary": "Use it for one thing with several kinds of information (a customer: overview, orders, notes; a product: details, stock, history): a header with the name, status and the main action, then tabs that…",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "detail page",
+    "customer detail",
+    "order detail",
+    "product detail",
+    "profile",
+    "tabs",
+    "tab panels",
+    "sections",
+    "overview history notes",
+    "entity page"
+   ],
+   "text": "MTopAppBar MTabs MCard MAvatar MChip MList MListItem MButton phone tablet desktop Use it for one thing with several kinds of information (a customer: overview, orders, notes; a product: details, stock, history): a header with the name, status and the main action, then tabs that switch between the sections without leaving the screen."
+  },
+  {
+   "id": "recipe:editor-toolbar",
+   "kind": "recipe",
+   "name": "editor-toolbar",
+   "title": "Editor toolbar: toggle buttons with tooltips, an overflow menu and shortcuts",
+   "summary": "Use it above a document, a note or a canvas: a row of on/off formatting buttons (bold, italic, list), a one-of-several choice (alignment), and a \"Więcej\" menu for the rest.",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "toolbar",
+    "editor toolbar",
+    "formatting",
+    "bold",
+    "italic",
+    "text alignment",
+    "toggle button",
+    "tooltip",
+    "overflow menu",
+    "more menu",
+    "keyboard shortcuts",
+    "hotkeys"
+   ],
+   "text": "MToolbar MIconButton MTooltip MDivider MMenu MMenuItem MMenuDivider MHotkeys desktop tablet Use it above a document, a note or a canvas: a row of on/off formatting buttons (bold, italic, list), a one-of-several choice (alignment), and a \"Więcej\" menu for the rest."
   },
   {
    "id": "recipe:fab-and-fab-menu",
@@ -53464,6 +53559,29 @@
     "input"
    ],
    "text": "MTextField MSelect MCheckbox MButton MAlert useToast useWindowSizeClass phone tablet desktop Use it for every screen that collects typed input and can reject it: login, registration, company data, a quantity or a note in a work dialog."
+  },
+  {
+   "id": "recipe:kanban-board",
+   "kind": "recipe",
+   "name": "kanban-board",
+   "title": "Kanban board: columns of cards moved by drag and drop",
+   "summary": "Use a board when work moves through a few fixed stages (to do, in progress, done; or received, picking, packed) and people move items between them by hand.",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "kanban",
+    "board",
+    "task board",
+    "columns",
+    "cards",
+    "drag and drop",
+    "move card",
+    "swimlanes",
+    "wip limit",
+    "trello",
+    "workflow stages"
+   ],
+   "text": "MKanban MButton MDialog MTextField MSelect tablet desktop phone Use a board when work moves through a few fixed stages (to do, in progress, done; or received, picking, packed) and people move items between them by hand."
   },
   {
    "id": "recipe:list-detail-adaptive",
@@ -53566,6 +53684,53 @@
     "validation"
    ],
    "text": "MStepper MButton MTextField MSelect MAlert MCard useToast phone tablet desktop Use it when a task naturally splits into 2–5 sequential decisions where each step depends on the previous one (receiving shipment intake, courier manifest creation, warehouse zone setup) and jumping ahead without validation would produce invalid state ."
+  },
+  {
+   "id": "recipe:onboarding-carousel",
+   "kind": "recipe",
+   "name": "onboarding-carousel",
+   "title": "Onboarding: full-screen slides with progress dots, Skip and Next",
+   "summary": "Use it once, on the first start of an app, to show two to four things the user must know before the first task (what the app does, a permission it will ask for).",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "onboarding",
+    "intro",
+    "welcome screens",
+    "walkthrough",
+    "first run",
+    "tutorial slides",
+    "page indicator",
+    "dots",
+    "skip",
+    "get started",
+    "carousel"
+   ],
+   "text": "MCarousel MButton MIcon phone tablet Use it once, on the first start of an app, to show two to four things the user must know before the first task (what the app does, a permission it will ask for)."
+  },
+  {
+   "id": "recipe:otp-verification",
+   "kind": "recipe",
+   "name": "otp-verification",
+   "title": "One-time code (SMS / e-mail) with a resend countdown",
+   "summary": "Use it for a screen that asks for a short code sent by SMS or e-mail: phone verification, a second login step, an activation key.",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "otp",
+    "sms code",
+    "verification code",
+    "one time code",
+    "two factor",
+    "2fa",
+    "pin",
+    "resend code",
+    "countdown",
+    "timer",
+    "verify phone",
+    "activation code"
+   ],
+   "text": "MPinInput MCountdown MButton phone tablet desktop Use it for a screen that asks for a short code sent by SMS or e-mail: phone verification, a second login step, an activation key."
   },
   {
    "id": "recipe:polish-locale",

@@ -253,6 +253,173 @@
    }
   },
   {
+   "id": "chart-report",
+   "title": "Report page: period switch, key numbers and a chart (SSR-safe)",
+   "devices": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "components": [
+    "MChart",
+    "MStatCard",
+    "MSegmentedButton"
+   ],
+   "composables": [],
+   "guidelines": [
+    "color",
+    "layout-adaptive",
+    "accessibility"
+   ],
+   "keywords": [
+    "report",
+    "analytics",
+    "chart",
+    "bar chart",
+    "line chart",
+    "statistics",
+    "period",
+    "monthly report",
+    "kpi",
+    "ssr chart",
+    "nuxt chart",
+    "hydration",
+    "chart placeholder"
+   ],
+   "sections": {
+    "when": "Use it for a page that answers \"how did we do in this period\": a period switch at the top, three or four key numbers, then one chart that shows the trend, and the exact numbers in a table or list below for those who need them.\n\nFor a home dashboard with many independent tiles see the `dashboard-stat-card` recipe; this one is a single report about one subject.",
+    "components": "- `MChart` (entry `@m3ui-vue/m3ui-vue/chart`, peers `chart.js` and `vue-chartjs`): `type` (`line`, `bar`, `pie`, `doughnut`, `radar`), `data` (Chart.js labels and datasets), `options` deep-merged over its themed defaults, `height` (default `300px`), `colors` (M3 role names or CSS colors per series).\n- On the server and until `chart.js` loads in the browser, `MChart` renders only its outer box with the given height, and the chart appears after mount: no hydration mismatch and no `<ClientOnly>` needed, and the page does not jump because the box already has its height (source: pkg:src/components/MChart.vue:99-131; pkg:src/components/MChart.vue:215-222).\n- In Nuxt, `<MChart>` is auto-imported only when `chart.js` is installed in the app; otherwise the module does not register it (source: nuxt:dist/module.mjs:50-60).\n- `MStatCard` (`title`, `value`, `trend`, `trendLabel`, `icon`) for the key numbers; `MSegmentedButton` (`v-model`, `options: { value, label }[]`) for the period (source: pkg:src/components/MSegmentedButton.vue:2-7).",
+    "guideline": "Color carries the series, so use theme roles (`primary`, `tertiary`, …) through `colors` rather than hex values: they follow the theme and dark mode. Never rely on color alone: label the series in the legend and give the exact numbers in text, since a chart is a picture to a screen reader.",
+    "code": "### Monthly report with a period switch (Nuxt)\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\ntype Period = 3 | 6 | 12\n\nconst period = ref<Period>(6)\nconst periods = [\n  { value: 3 as const, label: '3 mies.' },\n  { value: 6 as const, label: '6 mies.' },\n  { value: 12 as const, label: '12 mies.' },\n]\n\n// From your API; fixed sample data here. Do not build it with Date.now() or Math.random() during setup:\n// the server and the browser would render different numbers (hydration mismatch).\nconst months = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru']\nconst orders = [380, 402, 455, 431, 470, 498, 512, 468, 431, 509, 556, 603]\nconst returns = [21, 19, 24, 18, 22, 25, 17, 22, 15, 27, 24, 19]\n\nconst range = computed(() => ({ from: 12 - period.value, to: 12 }))\nconst sum = (list: number[]) => list.slice(range.value.from, range.value.to).reduce((a, b) => a + b, 0)\n\nconst chartData = computed(() => ({\n  labels: months.slice(range.value.from, range.value.to),\n  datasets: [\n    { label: 'Zamówienia', data: orders.slice(range.value.from, range.value.to) },\n    { label: 'Zwroty', data: returns.slice(range.value.from, range.value.to) },\n  ],\n}))\nconst chartOptions = { plugins: { legend: { position: 'bottom' } } }\n</script>\n\n<template>\n  <main class=\"mx-auto flex max-w-5xl flex-col gap-6 p-4\">\n    <div class=\"flex flex-wrap items-center justify-between gap-4\">\n      <h1 class=\"text-headline-small text-on-surface\">Sprzedaż</h1>\n      <MSegmentedButton v-model=\"period\" :options=\"periods\" />\n    </div>\n\n    <div class=\"grid grid-cols-1 gap-4 sm:grid-cols-3\">\n      <MStatCard title=\"Zamówienia\" :value=\"sum(orders)\" icon=\"receipt_long\" />\n      <MStatCard title=\"Zwroty\" :value=\"sum(returns)\" icon=\"assignment_return\" color=\"tertiary\" />\n      <MStatCard title=\"Zwroty w %\" :value=\"`${((sum(returns) / sum(orders)) * 100).toFixed(1)}%`\" icon=\"percent\" color=\"secondary\" />\n    </div>\n\n    <section aria-labelledby=\"chart-title\" class=\"flex flex-col gap-2\">\n      <h2 id=\"chart-title\" class=\"text-title-medium text-on-surface\">Zamówienia i zwroty w miesiącach</h2>\n      <MChart type=\"bar\" :data=\"chartData\" :options=\"chartOptions\" :colors=\"['primary', 'tertiary']\" height=\"320px\" />\n    </section>\n  </main>\n</template>\n```\n\nPlain Vue: import it from its own entry, `import { MChart } from '@m3ui-vue/m3ui-vue/chart'`, and the rest from `@m3ui-vue/m3ui-vue`.",
+    "phone": "The stat cards stack in one column and the chart keeps the full width; lower `height` to about `240px` so the chart and the legend fit on one screen. With 12 months the bar labels get crowded: show 6 months by default on a phone, or switch to `type=\"line\"`.",
+    "wide": "Three or four stat cards in a row, the chart below at full width of a `max-w-5xl` column. A wider chart is not a better chart: past about 1000 px the bars get thin and far apart.",
+    "pitfalls": "- `height` is an inline style on the chart's box, so a Tailwind `h-*` class on `<MChart>` does not change it: set `height` (source: pkg:src/components/MChart.vue:24; pkg:src/components/MChart.vue:215).\n- Data built with `Date.now()`, `new Date()` without a fixed date or `Math.random()` in setup differs between server and browser. `MChart` itself is safe (it draws only after mount), but the stat cards and labels around it are not.\n- The chart box stays empty until `chart.js` loads; there is no loading slot. Its fixed height keeps the layout stable; add a skeleton inside your own wrapper only if the empty box looks broken.\n- `options` is merged deeply over the themed defaults, so pass only what you change (here the legend position); a color you set there (axis ticks, grid) replaces the theme color and stops following dark mode.\n- Give the numbers in text too (the stat cards, or a table under the chart): the canvas has no accessible content of its own."
+   },
+   "examples": [
+    {
+     "title": "Monthly report with a period switch (Nuxt)",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\ntype Period = 3 | 6 | 12\n\nconst period = ref<Period>(6)\nconst periods = [\n  { value: 3 as const, label: '3 mies.' },\n  { value: 6 as const, label: '6 mies.' },\n  { value: 12 as const, label: '12 mies.' },\n]\n\n// From your API; fixed sample data here. Do not build it with Date.now() or Math.random() during setup:\n// the server and the browser would render different numbers (hydration mismatch).\nconst months = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru']\nconst orders = [380, 402, 455, 431, 470, 498, 512, 468, 431, 509, 556, 603]\nconst returns = [21, 19, 24, 18, 22, 25, 17, 22, 15, 27, 24, 19]\n\nconst range = computed(() => ({ from: 12 - period.value, to: 12 }))\nconst sum = (list: number[]) => list.slice(range.value.from, range.value.to).reduce((a, b) => a + b, 0)\n\nconst chartData = computed(() => ({\n  labels: months.slice(range.value.from, range.value.to),\n  datasets: [\n    { label: 'Zamówienia', data: orders.slice(range.value.from, range.value.to) },\n    { label: 'Zwroty', data: returns.slice(range.value.from, range.value.to) },\n  ],\n}))\nconst chartOptions = { plugins: { legend: { position: 'bottom' } } }\n</script>\n\n<template>\n  <main class=\"mx-auto flex max-w-5xl flex-col gap-6 p-4\">\n    <div class=\"flex flex-wrap items-center justify-between gap-4\">\n      <h1 class=\"text-headline-small text-on-surface\">Sprzedaż</h1>\n      <MSegmentedButton v-model=\"period\" :options=\"periods\" />\n    </div>\n\n    <div class=\"grid grid-cols-1 gap-4 sm:grid-cols-3\">\n      <MStatCard title=\"Zamówienia\" :value=\"sum(orders)\" icon=\"receipt_long\" />\n      <MStatCard title=\"Zwroty\" :value=\"sum(returns)\" icon=\"assignment_return\" color=\"tertiary\" />\n      <MStatCard title=\"Zwroty w %\" :value=\"`${((sum(returns) / sum(orders)) * 100).toFixed(1)}%`\" icon=\"percent\" color=\"secondary\" />\n    </div>\n\n    <section aria-labelledby=\"chart-title\" class=\"flex flex-col gap-2\">\n      <h2 id=\"chart-title\" class=\"text-title-medium text-on-surface\">Zamówienia i zwroty w miesiącach</h2>\n      <MChart type=\"bar\" :data=\"chartData\" :options=\"chartOptions\" :colors=\"['primary', 'tertiary']\" height=\"320px\" />\n    </section>\n  </main>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MChart.vue:24",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MChart.vue#L24"
+    },
+    {
+     "ref": "pkg:src/components/MChart.vue:99-131",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MChart.vue#L99-L131"
+    },
+    {
+     "ref": "pkg:src/components/MChart.vue:215-222",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MChart.vue#L215-L222"
+    },
+    {
+     "ref": "pkg:src/components/MSegmentedButton.vue:2-7",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSegmentedButton.vue#L2-L7"
+    },
+    {
+     "ref": "nuxt:dist/module.mjs:50-60",
+     "url": "node_modules/@m3ui-vue/nuxt/dist/module.mjs"
+    }
+   ],
+   "verified": {
+    "by": "R3",
+    "at": "2026-12-04",
+    "method": "source-read"
+   }
+  },
+  {
+   "id": "chat-conversation",
+   "title": "Chat conversation: message bubbles, relative time, composer with emoji",
+   "devices": [
+    "phone",
+    "tablet",
+    "desktop"
+   ],
+   "components": [
+    "MChatBubble",
+    "MRelativeTime",
+    "MTextField",
+    "MIconButton",
+    "MEmojiSelector",
+    "MTopAppBar"
+   ],
+   "composables": [],
+   "guidelines": [
+    "accessibility",
+    "layout-adaptive"
+   ],
+   "keywords": [
+    "chat",
+    "messages",
+    "messenger",
+    "conversation",
+    "chat bubble",
+    "composer",
+    "send message",
+    "emoji",
+    "relative time",
+    "typing indicator",
+    "scroll to bottom",
+    "support chat"
+   ],
+   "sections": {
+    "when": "Use it for a conversation between people (support chat, a message thread on an order, a team chat): messages in bubbles, mine on the right, a composer at the bottom, the newest message always in view.\n\nDo not use it for a log of system events (use a list or `MTimeline`) or for comments under a document, where a flat list with names reads better.",
+    "components": "- `MChatBubble`: one message. `text` or the default slot for custom content, `side` (`left` received, `right` sent), `sender` and `avatar` (initials, left side only), `time` (a plain string such as \"10:32\"), `status` (`sent`, `delivered`, `read`; right side only), `tail`, `color`, `maxWidth`, and `typing` (`text` or `audio`) for the \"is typing\" bubble (source: pkg:src/components/MChatBubble.vue:14-40).\n- `MRelativeTime`: a `<time>` element with \"5 minut temu\" that updates itself, formatted by `Intl.RelativeTimeFormat` in the app's language or `locale`; hovering shows the full date (source: pkg:src/components/MRelativeTime.vue:1-6; pkg:src/components/MRelativeTime.vue:73). Use it for the separators between groups of messages; the bubble's own `time` stays a short clock time.\n- `MTextField` with `multiline`, `autoGrow`, `rows: 1` and `maxRows` as the composer; it exposes `inputEl`, `focus` and `setSelectionRange`, which inserting an emoji at the caret needs (source: pkg:src/components/MTextField.vue:19-67).\n- `MEmojiSelector` emits `select` with the emoji; it renders inline, so open it in a panel above the composer (source: pkg:src/components/MEmojiSelector.vue:117).\n- `MIconButton` for the emoji and send buttons, `MTopAppBar` for the other person's name.",
+    "guideline": "Keep the composer fixed at the bottom and the list scrolling above it; the newest message is at the bottom and stays in view when a message arrives or is sent. Every icon-only button needs a `label` (its accessible name). Group consecutive messages from the same person: one avatar and one tail per group, not per bubble.",
+    "code": "### Conversation with time separators, emoji and Enter to send\n\n```vue\n<script setup lang=\"ts\">\nimport { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue'\nimport { MChatBubble, MEmojiSelector, MIconButton, MRelativeTime, MTextField, MTopAppBar } from '@m3ui-vue/m3ui-vue'\n\ninterface Message { id: number, mine: boolean, text: string, at: number, status?: 'sent' | 'delivered' | 'read' }\n\nconst MIN = 60_000\nconst start = Date.now()\nconst messages = ref<Message[]>([\n  { id: 1, mine: false, text: 'Paleta 12 czeka na rampie 2.', at: start - 95 * MIN },\n  { id: 2, mine: false, text: 'Dasz radę ją przyjąć przed 14:00?', at: start - 94 * MIN },\n  { id: 3, mine: true, text: 'Tak, już jadę.', at: start - 90 * MIN, status: 'read' },\n  { id: 4, mine: false, text: 'Dzięki! Karton 4 ma uszkodzony róg.', at: start - 3 * MIN },\n])\n\nconst draft = ref('')\nconst emojiOpen = ref(false)\nconst list = useTemplateRef<HTMLElement>('list')\nconst composer = useTemplateRef<InstanceType<typeof MTextField>>('composer')\nconst clock = new Intl.DateTimeFormat('pl-PL', { hour: '2-digit', minute: '2-digit' })\n\n// A separator with the relative time before the first message and after a pause of 10 minutes or more\nconst startsGroup = (i: number) => i === 0 || messages.value[i]!.at - messages.value[i - 1]!.at >= 10 * MIN\n// One tail (and avatar) per run of messages from the same side\nconst endsRun = (i: number) => messages.value[i + 1]?.mine !== messages.value[i]!.mine || startsGroup(i + 1)\n\nfunction scrollToLatest(smooth = true) {\n  nextTick(() => list.value?.scrollTo({ top: list.value.scrollHeight, behavior: smooth ? 'smooth' : 'auto' }))\n}\n\nfunction send() {\n  const text = draft.value.trim()\n  if (!text) return\n  messages.value.push({ id: Date.now(), mine: true, text, at: Date.now(), status: 'sent' })\n  draft.value = ''\n  emojiOpen.value = false\n}\n\nfunction onKeydown(event: KeyboardEvent) {\n  // Enter sends, Shift+Enter makes a new line; skip while an IME is composing\n  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {\n    event.preventDefault()\n    send()\n  }\n}\n\nfunction insertEmoji(emoji: string) {\n  const el = composer.value?.inputEl\n  const from = el?.selectionStart ?? draft.value.length\n  const to = el?.selectionEnd ?? draft.value.length\n  draft.value = draft.value.slice(0, from) + emoji + draft.value.slice(to)\n  nextTick(() => {\n    composer.value?.focus()\n    composer.value?.setSelectionRange(from + emoji.length, from + emoji.length)\n  })\n}\n\nwatch(() => messages.value.length, () => scrollToLatest())\nonMounted(() => scrollToLatest(false))\n</script>\n\n<template>\n  <div class=\"flex h-dvh flex-col bg-surface\">\n    <MTopAppBar title=\"Anna Kowalska\" navigation-icon=\"arrow_back\" navigation-label=\"Wróć\" />\n\n    <div ref=\"list\" class=\"flex-1 overflow-y-auto px-3 py-4\" role=\"log\" aria-label=\"Wiadomości\">\n      <template v-for=\"(m, i) in messages\" :key=\"m.id\">\n        <p v-if=\"startsGroup(i)\" class=\"my-3 text-center text-label-medium text-on-surface-variant\">\n          <MRelativeTime :value=\"m.at\" />\n        </p>\n        <MChatBubble\n          :text=\"m.text\"\n          :side=\"m.mine ? 'right' : 'left'\"\n          :avatar=\"!m.mine && endsRun(i) ? 'Anna Kowalska' : undefined\"\n          :time=\"clock.format(m.at)\"\n          :status=\"m.status\"\n          :tail=\"endsRun(i)\"\n          max-width=\"min(80%, 28rem)\"\n          :class=\"endsRun(i) ? 'mb-3' : 'mb-1'\"\n        />\n      </template>\n    </div>\n\n    <div v-if=\"emojiOpen\" class=\"border-t border-outline-variant\">\n      <MEmojiSelector height=\"200px\" :preview=\"false\" @select=\"insertEmoji\" />\n    </div>\n\n    <div class=\"flex items-end gap-2 border-t border-outline-variant bg-surface-container p-2\">\n      <MIconButton\n        :icon=\"emojiOpen ? 'keyboard' : 'mood'\"\n        :label=\"emojiOpen ? 'Ukryj emoji' : 'Wstaw emoji'\"\n        @click=\"emojiOpen = !emojiOpen\"\n      />\n      <MTextField\n        ref=\"composer\"\n        v-model=\"draft\"\n        label=\"Wiadomość\"\n        multiline\n        auto-grow\n        :rows=\"1\"\n        :max-rows=\"5\"\n        class=\"min-w-0 flex-1\"\n        @keydown=\"onKeydown\"\n      />\n      <MIconButton icon=\"send\" label=\"Wyślij\" variant=\"filled\" :disabled=\"!draft.trim()\" @click=\"send\" />\n    </div>\n  </div>\n</template>\n```",
+    "phone": "Use `h-dvh` for the outer column, not `h-screen`: when the keyboard opens, the dynamic viewport shrinks and the composer stays above the keyboard. The emoji panel replaces the keyboard, so the button toggles between \"mood\" and \"keyboard\" icons; keep the panel low with `height=\"200px\"`: `height` sets only the emoji grid, the search field and category bar come on top of it. Bubbles up to 80 % of the width leave room to tell the sides apart.",
+    "wide": "Keep the conversation column at a reading width (`max-w-3xl` centered) or in the detail pane of a list-detail layout (`list-detail-adaptive` recipe) with the list of conversations on the left. Enter to send matters most here; say \"Shift+Enter: nowa linia\" in a hint if your users type long messages.",
+    "pitfalls": "- `MChatBubble.time` is a plain string: the bubble does not format or update it. Pass a short clock time and put relative times in separators, as above (source: pkg:src/components/MChatBubble.vue:14-40).\n- `MRelativeTime` reads `Date.now()` during setup, so a server-rendered page can say \"5 minut temu\" while the client says \"6 minut temu\" and Vue reports a hydration text mismatch. In Nuxt render the conversation on the client (`<ClientOnly>`) or pass a time that is the same on both sides (source: pkg:src/components/MRelativeTime.vue:24).\n- `MRelativeTime` uses the long `Intl` style (\"2 minuty temu\"); there is no short style prop.\n- `role=\"log\"` on the list makes screen readers announce new messages without the whole history; do not also put `aria-live` on a parent that re-renders all bubbles.\n- `MEmojiSelector` keeps recent emoji and the skin tone in `localStorage` and reads them at setup: mount it only when opened (`v-if`, as above) to avoid a hydration mismatch in Nuxt.\n- Scroll with `nextTick` after the message is in the list; scrolling in the same tick as `push` stops one message short."
+   },
+   "examples": [
+    {
+     "title": "Conversation with time separators, emoji and Enter to send",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue'\nimport { MChatBubble, MEmojiSelector, MIconButton, MRelativeTime, MTextField, MTopAppBar } from '@m3ui-vue/m3ui-vue'\n\ninterface Message { id: number, mine: boolean, text: string, at: number, status?: 'sent' | 'delivered' | 'read' }\n\nconst MIN = 60_000\nconst start = Date.now()\nconst messages = ref<Message[]>([\n  { id: 1, mine: false, text: 'Paleta 12 czeka na rampie 2.', at: start - 95 * MIN },\n  { id: 2, mine: false, text: 'Dasz radę ją przyjąć przed 14:00?', at: start - 94 * MIN },\n  { id: 3, mine: true, text: 'Tak, już jadę.', at: start - 90 * MIN, status: 'read' },\n  { id: 4, mine: false, text: 'Dzięki! Karton 4 ma uszkodzony róg.', at: start - 3 * MIN },\n])\n\nconst draft = ref('')\nconst emojiOpen = ref(false)\nconst list = useTemplateRef<HTMLElement>('list')\nconst composer = useTemplateRef<InstanceType<typeof MTextField>>('composer')\nconst clock = new Intl.DateTimeFormat('pl-PL', { hour: '2-digit', minute: '2-digit' })\n\n// A separator with the relative time before the first message and after a pause of 10 minutes or more\nconst startsGroup = (i: number) => i === 0 || messages.value[i]!.at - messages.value[i - 1]!.at >= 10 * MIN\n// One tail (and avatar) per run of messages from the same side\nconst endsRun = (i: number) => messages.value[i + 1]?.mine !== messages.value[i]!.mine || startsGroup(i + 1)\n\nfunction scrollToLatest(smooth = true) {\n  nextTick(() => list.value?.scrollTo({ top: list.value.scrollHeight, behavior: smooth ? 'smooth' : 'auto' }))\n}\n\nfunction send() {\n  const text = draft.value.trim()\n  if (!text) return\n  messages.value.push({ id: Date.now(), mine: true, text, at: Date.now(), status: 'sent' })\n  draft.value = ''\n  emojiOpen.value = false\n}\n\nfunction onKeydown(event: KeyboardEvent) {\n  // Enter sends, Shift+Enter makes a new line; skip while an IME is composing\n  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {\n    event.preventDefault()\n    send()\n  }\n}\n\nfunction insertEmoji(emoji: string) {\n  const el = composer.value?.inputEl\n  const from = el?.selectionStart ?? draft.value.length\n  const to = el?.selectionEnd ?? draft.value.length\n  draft.value = draft.value.slice(0, from) + emoji + draft.value.slice(to)\n  nextTick(() => {\n    composer.value?.focus()\n    composer.value?.setSelectionRange(from + emoji.length, from + emoji.length)\n  })\n}\n\nwatch(() => messages.value.length, () => scrollToLatest())\nonMounted(() => scrollToLatest(false))\n</script>\n\n<template>\n  <div class=\"flex h-dvh flex-col bg-surface\">\n    <MTopAppBar title=\"Anna Kowalska\" navigation-icon=\"arrow_back\" navigation-label=\"Wróć\" />\n\n    <div ref=\"list\" class=\"flex-1 overflow-y-auto px-3 py-4\" role=\"log\" aria-label=\"Wiadomości\">\n      <template v-for=\"(m, i) in messages\" :key=\"m.id\">\n        <p v-if=\"startsGroup(i)\" class=\"my-3 text-center text-label-medium text-on-surface-variant\">\n          <MRelativeTime :value=\"m.at\" />\n        </p>\n        <MChatBubble\n          :text=\"m.text\"\n          :side=\"m.mine ? 'right' : 'left'\"\n          :avatar=\"!m.mine && endsRun(i) ? 'Anna Kowalska' : undefined\"\n          :time=\"clock.format(m.at)\"\n          :status=\"m.status\"\n          :tail=\"endsRun(i)\"\n          max-width=\"min(80%, 28rem)\"\n          :class=\"endsRun(i) ? 'mb-3' : 'mb-1'\"\n        />\n      </template>\n    </div>\n\n    <div v-if=\"emojiOpen\" class=\"border-t border-outline-variant\">\n      <MEmojiSelector height=\"200px\" :preview=\"false\" @select=\"insertEmoji\" />\n    </div>\n\n    <div class=\"flex items-end gap-2 border-t border-outline-variant bg-surface-container p-2\">\n      <MIconButton\n        :icon=\"emojiOpen ? 'keyboard' : 'mood'\"\n        :label=\"emojiOpen ? 'Ukryj emoji' : 'Wstaw emoji'\"\n        @click=\"emojiOpen = !emojiOpen\"\n      />\n      <MTextField\n        ref=\"composer\"\n        v-model=\"draft\"\n        label=\"Wiadomość\"\n        multiline\n        auto-grow\n        :rows=\"1\"\n        :max-rows=\"5\"\n        class=\"min-w-0 flex-1\"\n        @keydown=\"onKeydown\"\n      />\n      <MIconButton icon=\"send\" label=\"Wyślij\" variant=\"filled\" :disabled=\"!draft.trim()\" @click=\"send\" />\n    </div>\n  </div>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MChatBubble.vue:1-8",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MChatBubble.vue#L1-L8"
+    },
+    {
+     "ref": "pkg:src/components/MChatBubble.vue:14-40",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MChatBubble.vue#L14-L40"
+    },
+    {
+     "ref": "pkg:src/components/MRelativeTime.vue:1-6",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MRelativeTime.vue#L1-L6"
+    },
+    {
+     "ref": "pkg:src/components/MRelativeTime.vue:24",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MRelativeTime.vue#L24"
+    },
+    {
+     "ref": "pkg:src/components/MRelativeTime.vue:73",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MRelativeTime.vue#L73"
+    },
+    {
+     "ref": "pkg:src/components/MEmojiSelector.vue:117",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MEmojiSelector.vue#L117"
+    },
+    {
+     "ref": "pkg:src/components/MTextField.vue:19-67",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTextField.vue#L19-L67"
+    }
+   ],
+   "verified": {
+    "by": "R3",
+    "at": "2026-12-04",
+    "method": "source-read"
+   }
+  },
+  {
    "id": "confirm-destructive-action",
    "title": "Confirming a destructive action with a dialog",
    "devices": [
@@ -589,6 +756,183 @@
    }
   },
   {
+   "id": "detail-tabs",
+   "title": "Detail screen: header with key facts, then tabs for its sections",
+   "devices": [
+    "phone",
+    "tablet",
+    "desktop"
+   ],
+   "components": [
+    "MTopAppBar",
+    "MTabs",
+    "MCard",
+    "MAvatar",
+    "MChip",
+    "MList",
+    "MListItem",
+    "MButton"
+   ],
+   "composables": [],
+   "guidelines": [
+    "layout-adaptive",
+    "accessibility"
+   ],
+   "keywords": [
+    "detail page",
+    "customer detail",
+    "order detail",
+    "product detail",
+    "profile",
+    "tabs",
+    "tab panels",
+    "sections",
+    "overview history notes",
+    "entity page"
+   ],
+   "sections": {
+    "when": "Use it for one thing with several kinds of information (a customer: overview, orders, notes; a product: details, stock, history): a header with the name, status and the main action, then tabs that switch between the sections without leaving the screen.\n\nDo not use tabs for steps that must be done in order (use the `multi-step-wizard` recipe) or for two sections short enough to show one after the other on one page.",
+    "components": "- `MTabs`: `v-model` with the active value and `tabs` (`{ value, label, icon?, disabled? }[]`); `variant` `primary` (main sections) or `secondary` (inside a section), `scrollable` for more than four or five tabs (source: pkg:src/components/MTabs.vue:12-17).\n- `MTabs` renders only the row of tabs: there is no panel component or panel slot. Show the section yourself with `v-if` (fresh on every switch) or `v-show` (keeps scroll position and form state) on the v-model value (source: pkg:src/components/MTabs.vue:253-321).\n- `MTopAppBar` with the back navigation, `MCard` for the header, `MAvatar` and `MChip` for identity and status, `MList` / `MListItem` for the rows in each section.",
+    "guideline": "Tabs organize related content at the same level of hierarchy; the content below them changes, the header above them does not. Keep the tab labels short (one or two words) and put the facts people need in every section (name, status, the main action) in the header, not in a tab (source: https://m3.material.io/components/tabs/guidelines).",
+    "code": "### Customer detail with three sections\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MAvatar, MButton, MCard, MChip, MList, MListItem, MTabs, MTopAppBar } from '@m3ui-vue/m3ui-vue'\n\nconst tab = ref('overview')\nconst tabs = [\n  { value: 'overview', label: 'Przegląd', icon: 'person' },\n  { value: 'orders', label: 'Zamówienia', icon: 'receipt_long' },\n  { value: 'notes', label: 'Notatki', icon: 'sticky_note_2' },\n]\n\nconst customer = { name: 'Anna Kowalska', company: 'Sklep Północ', email: 'anna@example.com', phone: '+48 600 100 200' }\nconst orders = [\n  { id: '1042', date: '2 gru 2026', total: '249,00 zł', status: 'Wysłane' },\n  { id: '1031', date: '28 lis 2026', total: '89,90 zł', status: 'Dostarczone' },\n]\nconst notes = ['Woli dostawę paczkomatem.', 'Faktura na firmę, NIP w profilu.']\n</script>\n\n<template>\n  <div class=\"flex min-h-dvh flex-col bg-surface\">\n    <MTopAppBar title=\"Klient\" navigation-icon=\"arrow_back\" navigation-label=\"Wróć\" />\n\n    <div class=\"mx-auto flex w-full max-w-3xl flex-col gap-4 p-4\">\n      <MCard>\n        <div class=\"flex items-center gap-4\">\n          <MAvatar :name=\"customer.name\" :size=\"56\" />\n          <div class=\"min-w-0 flex-1\">\n            <h1 class=\"truncate text-title-large text-on-surface\">{{ customer.name }}</h1>\n            <p class=\"truncate text-body-medium text-on-surface-variant\">{{ customer.company }}</p>\n          </div>\n          <MChip>Stały klient</MChip>\n        </div>\n        <div class=\"mt-4 flex flex-wrap gap-2\">\n          <MButton icon=\"call\" variant=\"tonal\">Zadzwoń</MButton>\n          <MButton icon=\"mail\" variant=\"text\">Napisz</MButton>\n        </div>\n      </MCard>\n\n      <MTabs v-model=\"tab\" :tabs=\"tabs\" />\n\n      <MList v-if=\"tab === 'overview'\">\n        <MListItem title=\"E-mail\" :subtitle=\"customer.email\" icon=\"mail\" />\n        <MListItem title=\"Telefon\" :subtitle=\"customer.phone\" icon=\"call\" />\n      </MList>\n\n      <MList v-else-if=\"tab === 'orders'\">\n        <MListItem\n          v-for=\"o in orders\"\n          :key=\"o.id\"\n          :title=\"`Zamówienie ${o.id}`\"\n          :subtitle=\"o.date\"\n          :trailing-text=\"o.total\"\n          :overline=\"o.status\"\n        />\n      </MList>\n\n      <MList v-else>\n        <MListItem v-for=\"(n, i) in notes\" :key=\"i\" :title=\"n\" icon=\"sticky_note_2\" />\n      </MList>\n    </div>\n  </div>\n</template>\n```\n\nKeep the active tab in the URL (`?tab=orders`, `useRoute` / `router.replace`) so a refresh or a shared link opens the same section.",
+    "phone": "Three or four fixed tabs fit a phone; with icons they are 64 dp tall, without 48 dp. Put the header actions (call, write) in the header card, not in each tab. A long section scrolls the whole page with the tabs; if the header is tall, keep it compact on a phone (avatar, name, one chip).",
+    "wide": "At 840 dp and wider a detail with two main sections often reads better as two columns side by side than as tabs. Otherwise keep the content at a reading width (`max-w-3xl`); full-width tabs over a wide screen look empty.",
+    "pitfalls": "- No panels and no tab roles: `MTabs` renders plain buttons, without `role=\"tablist\"`/`role=\"tab\"`, arrow-key navigation or `aria-controls`. Give each section a heading so screen-reader users know where they are, or switch to `MSegmentedButton` for two or three views (source: pkg:src/components/MTabs.vue:259).\n- `v-if` destroys a section on every switch (its scroll position, a half-typed note); use `v-show` for sections with forms.\n- Tab `value`s must be unique: they are the keys and the match for `v-model`.\n- Fixed tabs share the width equally and long labels wrap inside a fixed-height tab; with long Polish labels or more than four tabs use `scrollable`."
+   },
+   "examples": [
+    {
+     "title": "Customer detail with three sections",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MAvatar, MButton, MCard, MChip, MList, MListItem, MTabs, MTopAppBar } from '@m3ui-vue/m3ui-vue'\n\nconst tab = ref('overview')\nconst tabs = [\n  { value: 'overview', label: 'Przegląd', icon: 'person' },\n  { value: 'orders', label: 'Zamówienia', icon: 'receipt_long' },\n  { value: 'notes', label: 'Notatki', icon: 'sticky_note_2' },\n]\n\nconst customer = { name: 'Anna Kowalska', company: 'Sklep Północ', email: 'anna@example.com', phone: '+48 600 100 200' }\nconst orders = [\n  { id: '1042', date: '2 gru 2026', total: '249,00 zł', status: 'Wysłane' },\n  { id: '1031', date: '28 lis 2026', total: '89,90 zł', status: 'Dostarczone' },\n]\nconst notes = ['Woli dostawę paczkomatem.', 'Faktura na firmę, NIP w profilu.']\n</script>\n\n<template>\n  <div class=\"flex min-h-dvh flex-col bg-surface\">\n    <MTopAppBar title=\"Klient\" navigation-icon=\"arrow_back\" navigation-label=\"Wróć\" />\n\n    <div class=\"mx-auto flex w-full max-w-3xl flex-col gap-4 p-4\">\n      <MCard>\n        <div class=\"flex items-center gap-4\">\n          <MAvatar :name=\"customer.name\" :size=\"56\" />\n          <div class=\"min-w-0 flex-1\">\n            <h1 class=\"truncate text-title-large text-on-surface\">{{ customer.name }}</h1>\n            <p class=\"truncate text-body-medium text-on-surface-variant\">{{ customer.company }}</p>\n          </div>\n          <MChip>Stały klient</MChip>\n        </div>\n        <div class=\"mt-4 flex flex-wrap gap-2\">\n          <MButton icon=\"call\" variant=\"tonal\">Zadzwoń</MButton>\n          <MButton icon=\"mail\" variant=\"text\">Napisz</MButton>\n        </div>\n      </MCard>\n\n      <MTabs v-model=\"tab\" :tabs=\"tabs\" />\n\n      <MList v-if=\"tab === 'overview'\">\n        <MListItem title=\"E-mail\" :subtitle=\"customer.email\" icon=\"mail\" />\n        <MListItem title=\"Telefon\" :subtitle=\"customer.phone\" icon=\"call\" />\n      </MList>\n\n      <MList v-else-if=\"tab === 'orders'\">\n        <MListItem\n          v-for=\"o in orders\"\n          :key=\"o.id\"\n          :title=\"`Zamówienie ${o.id}`\"\n          :subtitle=\"o.date\"\n          :trailing-text=\"o.total\"\n          :overline=\"o.status\"\n        />\n      </MList>\n\n      <MList v-else>\n        <MListItem v-for=\"(n, i) in notes\" :key=\"i\" :title=\"n\" icon=\"sticky_note_2\" />\n      </MList>\n    </div>\n  </div>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MTabs.vue:12-17",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTabs.vue#L12-L17"
+    },
+    {
+     "ref": "pkg:src/components/MTabs.vue:253-321",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTabs.vue#L253-L321"
+    },
+    {
+     "ref": "pkg:src/components/MTabs.vue:259",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTabs.vue#L259"
+    },
+    {
+     "ref": "https://m3.material.io/components/tabs/guidelines",
+     "url": "https://m3.material.io/components/tabs/guidelines"
+    }
+   ],
+   "verified": {
+    "by": "R3",
+    "at": "2026-12-04",
+    "method": "source-read"
+   }
+  },
+  {
+   "id": "editor-toolbar",
+   "title": "Editor toolbar: toggle buttons with tooltips, an overflow menu and shortcuts",
+   "devices": [
+    "desktop",
+    "tablet"
+   ],
+   "components": [
+    "MToolbar",
+    "MIconButton",
+    "MTooltip",
+    "MDivider",
+    "MMenu",
+    "MMenuItem",
+    "MMenuDivider",
+    "MHotkeys"
+   ],
+   "composables": [],
+   "guidelines": [
+    "accessibility",
+    "interaction-states"
+   ],
+   "keywords": [
+    "toolbar",
+    "editor toolbar",
+    "formatting",
+    "bold",
+    "italic",
+    "text alignment",
+    "toggle button",
+    "tooltip",
+    "overflow menu",
+    "more menu",
+    "keyboard shortcuts",
+    "hotkeys"
+   ],
+   "sections": {
+    "when": "Use it above a document, a note or a canvas: a row of on/off formatting buttons (bold, italic, list), a one-of-several choice (alignment), and a \"Więcej\" menu for the rest. Every button has a tooltip with its name and shortcut, and the shortcuts work.\n\nFor rich text itself use `MRichTextEditor`, which brings its own formatting toolbar. For two to five page-level actions use the top app bar's actions instead.",
+    "components": "- `MToolbar`: the bar; `variant` `docked` (full width, on an edge) or `floating` (a pill), `align`, and `#leading` / `#trailing` slots (source: pkg:src/components/MToolbar.vue:21).\n- `MIconButton` with `v-model:checked` is a toggle (`aria-pressed`); `label` is its accessible name, not a visible tooltip (source: pkg:src/components/MIconButton.vue:17-18; pkg:src/components/MIconButton.vue:52; pkg:src/components/MIconButton.vue:234).\n- `MTooltip` wraps one trigger (`text`, `placement`, `delay`) (source: pkg:src/components/MTooltip.vue:70-77).\n- `MMenu` with the trigger in `#trigger`, `MMenuItem` (`icon`, `shortcut`, `danger`, `@click`) and `MMenuDivider`. A tooltip-wrapped icon button works as the trigger: the menu opens on any click inside its trigger box (source: pkg:src/components/MMenu.vue:386-387).\n- `MHotkeys` binds the shortcuts globally while mounted (`bindings`: `keys` such as `mod+b`, `label`, `handler`) (source: pkg:src/components/MHotkeys.vue:8-14).",
+    "guideline": "Icon buttons in a toolbar must say what they do: an accessible name for screen readers and a tooltip for sighted users who do not know the icon. A toggle shows its state (filled container while on). Group related buttons and separate the groups with a vertical divider; move rare actions into an overflow menu rather than shrinking the buttons.",
+    "code": "### Formatting toolbar with alignment, overflow menu and working shortcuts\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDivider, MHotkeys, MIconButton, MMenu, MMenuDivider, MMenuItem, MToolbar, MTooltip } from '@m3ui-vue/m3ui-vue'\nimport type { HotkeyBinding } from '@m3ui-vue/m3ui-vue'\n\ntype Align = 'left' | 'center' | 'right'\n\nconst bold = ref(false)\nconst italic = ref(false)\nconst bullets = ref(false)\nconst align = ref<Align>('left')\nconst aligns: { value: Align, label: string, icon: string }[] = [\n  { value: 'left', label: 'Wyrównaj do lewej', icon: 'format_align_left' },\n  { value: 'center', label: 'Wyśrodkuj', icon: 'format_align_center' },\n  { value: 'right', label: 'Wyrównaj do prawej', icon: 'format_align_right' },\n]\n\nfunction undo() { /* your editor's undo */ }\nfunction redo() { /* your editor's redo */ }\nfunction clearFormatting() {\n  bold.value = false\n  italic.value = false\n}\n\nconst hotkeys: HotkeyBinding[] = [\n  { keys: 'mod+b', label: 'Pogrubienie', handler: () => { bold.value = !bold.value } },\n  { keys: 'mod+i', label: 'Kursywa', handler: () => { italic.value = !italic.value } },\n  { keys: 'mod+z', label: 'Cofnij', handler: undo },\n  { keys: 'mod+shift+z', label: 'Ponów', handler: redo },\n]\n</script>\n\n<template>\n  <MHotkeys :bindings=\"hotkeys\" />\n\n  <MToolbar align=\"start\" role=\"toolbar\" aria-label=\"Formatowanie\">\n    <MTooltip text=\"Pogrubienie (Ctrl+B)\">\n      <MIconButton v-model:checked=\"bold\" icon=\"format_bold\" label=\"Pogrubienie\" />\n    </MTooltip>\n    <MTooltip text=\"Kursywa (Ctrl+I)\">\n      <MIconButton v-model:checked=\"italic\" icon=\"format_italic\" label=\"Kursywa\" />\n    </MTooltip>\n    <MTooltip text=\"Lista punktowana\">\n      <MIconButton v-model:checked=\"bullets\" icon=\"format_list_bulleted\" label=\"Lista punktowana\" />\n    </MTooltip>\n\n    <MDivider vertical class=\"mx-1 h-6\" />\n\n    <MTooltip v-for=\"a in aligns\" :key=\"a.value\" :text=\"a.label\">\n      <MIconButton :icon=\"a.icon\" :label=\"a.label\" :checked=\"align === a.value\" @click=\"align = a.value\" />\n    </MTooltip>\n\n    <MDivider vertical class=\"mx-1 h-6\" />\n\n    <MMenu align=\"end\">\n      <template #trigger>\n        <MTooltip text=\"Więcej\">\n          <MIconButton icon=\"more_vert\" label=\"Więcej\" />\n        </MTooltip>\n      </template>\n      <MMenuItem icon=\"undo\" shortcut=\"Ctrl+Z\" @click=\"undo\">Cofnij</MMenuItem>\n      <MMenuItem icon=\"redo\" shortcut=\"Ctrl+Shift+Z\" @click=\"redo\">Ponów</MMenuItem>\n      <MMenuDivider />\n      <MMenuItem icon=\"format_clear\" @click=\"clearFormatting\">Wyczyść formatowanie</MMenuItem>\n    </MMenu>\n  </MToolbar>\n</template>\n```",
+    "phone": "A text-formatting bar on a phone sits above the keyboard and holds only the few most used toggles; everything else goes into the \"Więcej\" menu. Tooltips need a long press there, so the label must also be clear from the icon or the menu text. Keep the buttons at least 48 dp apart from center to center.",
+    "wide": "There is room for every group; keep the bar at the top of the document (docked) or float it over a canvas (`variant=\"floating\"`). Show the shortcut in the tooltip and in the menu (`shortcut`), since that is where people learn them.",
+    "pitfalls": "- `MMenuItem`'s `shortcut` is only a hint printed in the menu: it binds nothing. Register the keys with `MHotkeys` (or your editor) as above.\n- `MHotkeys` listens on the whole document and calls `preventDefault` on a match; shortcuts without a modifier are skipped while focus is in an input or a textarea, shortcuts with one (`mod+b`) are not, so they also fire while typing in a form on the same page (source: pkg:src/components/MHotkeys.vue:68-82).\n- `MToolbar` sets no `role=\"toolbar\"` or name: add both on the component, they fall through to its root `<div>`.\n- `MTooltip` renders `role=\"tooltip\"` but does not link it to the trigger with `aria-describedby`; the button's `label` is what screen readers read, so keep the tooltip text the same as the label (plus the shortcut) (source: pkg:src/components/MTooltip.vue:88-96).\n- `MButtonGroup` options take only `value`, `label`, `icon` and `disabled`: an icon-only option has no accessible name and no tooltip (source: pkg:src/components/MButtonGroup.vue:2-7). For icon-only alignment buttons use `MIconButton`s with `label` and `checked`, as above; use `MButtonGroup` when the options have visible text.\n- A checked `MIconButton` without `v-model:checked` (`:checked` plus your own `@click`) still renders `aria-pressed`, which is right for a one-of-several choice drawn as toggles."
+   },
+   "examples": [
+    {
+     "title": "Formatting toolbar with alignment, overflow menu and working shortcuts",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDivider, MHotkeys, MIconButton, MMenu, MMenuDivider, MMenuItem, MToolbar, MTooltip } from '@m3ui-vue/m3ui-vue'\nimport type { HotkeyBinding } from '@m3ui-vue/m3ui-vue'\n\ntype Align = 'left' | 'center' | 'right'\n\nconst bold = ref(false)\nconst italic = ref(false)\nconst bullets = ref(false)\nconst align = ref<Align>('left')\nconst aligns: { value: Align, label: string, icon: string }[] = [\n  { value: 'left', label: 'Wyrównaj do lewej', icon: 'format_align_left' },\n  { value: 'center', label: 'Wyśrodkuj', icon: 'format_align_center' },\n  { value: 'right', label: 'Wyrównaj do prawej', icon: 'format_align_right' },\n]\n\nfunction undo() { /* your editor's undo */ }\nfunction redo() { /* your editor's redo */ }\nfunction clearFormatting() {\n  bold.value = false\n  italic.value = false\n}\n\nconst hotkeys: HotkeyBinding[] = [\n  { keys: 'mod+b', label: 'Pogrubienie', handler: () => { bold.value = !bold.value } },\n  { keys: 'mod+i', label: 'Kursywa', handler: () => { italic.value = !italic.value } },\n  { keys: 'mod+z', label: 'Cofnij', handler: undo },\n  { keys: 'mod+shift+z', label: 'Ponów', handler: redo },\n]\n</script>\n\n<template>\n  <MHotkeys :bindings=\"hotkeys\" />\n\n  <MToolbar align=\"start\" role=\"toolbar\" aria-label=\"Formatowanie\">\n    <MTooltip text=\"Pogrubienie (Ctrl+B)\">\n      <MIconButton v-model:checked=\"bold\" icon=\"format_bold\" label=\"Pogrubienie\" />\n    </MTooltip>\n    <MTooltip text=\"Kursywa (Ctrl+I)\">\n      <MIconButton v-model:checked=\"italic\" icon=\"format_italic\" label=\"Kursywa\" />\n    </MTooltip>\n    <MTooltip text=\"Lista punktowana\">\n      <MIconButton v-model:checked=\"bullets\" icon=\"format_list_bulleted\" label=\"Lista punktowana\" />\n    </MTooltip>\n\n    <MDivider vertical class=\"mx-1 h-6\" />\n\n    <MTooltip v-for=\"a in aligns\" :key=\"a.value\" :text=\"a.label\">\n      <MIconButton :icon=\"a.icon\" :label=\"a.label\" :checked=\"align === a.value\" @click=\"align = a.value\" />\n    </MTooltip>\n\n    <MDivider vertical class=\"mx-1 h-6\" />\n\n    <MMenu align=\"end\">\n      <template #trigger>\n        <MTooltip text=\"Więcej\">\n          <MIconButton icon=\"more_vert\" label=\"Więcej\" />\n        </MTooltip>\n      </template>\n      <MMenuItem icon=\"undo\" shortcut=\"Ctrl+Z\" @click=\"undo\">Cofnij</MMenuItem>\n      <MMenuItem icon=\"redo\" shortcut=\"Ctrl+Shift+Z\" @click=\"redo\">Ponów</MMenuItem>\n      <MMenuDivider />\n      <MMenuItem icon=\"format_clear\" @click=\"clearFormatting\">Wyczyść formatowanie</MMenuItem>\n    </MMenu>\n  </MToolbar>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MToolbar.vue:21",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MToolbar.vue#L21"
+    },
+    {
+     "ref": "pkg:src/components/MIconButton.vue:17-18",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MIconButton.vue#L17-L18"
+    },
+    {
+     "ref": "pkg:src/components/MIconButton.vue:52",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MIconButton.vue#L52"
+    },
+    {
+     "ref": "pkg:src/components/MIconButton.vue:234",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MIconButton.vue#L234"
+    },
+    {
+     "ref": "pkg:src/components/MTooltip.vue:70-77",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTooltip.vue#L70-L77"
+    },
+    {
+     "ref": "pkg:src/components/MTooltip.vue:88-96",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTooltip.vue#L88-L96"
+    },
+    {
+     "ref": "pkg:src/components/MMenu.vue:386-387",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MMenu.vue#L386-L387"
+    },
+    {
+     "ref": "pkg:src/components/MButtonGroup.vue:2-7",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MButtonGroup.vue#L2-L7"
+    },
+    {
+     "ref": "pkg:src/components/MHotkeys.vue:8-14",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MHotkeys.vue#L8-L14"
+    },
+    {
+     "ref": "pkg:src/components/MHotkeys.vue:68-82",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MHotkeys.vue#L68-L82"
+    }
+   ],
+   "verified": {
+    "by": "R3",
+    "at": "2026-12-04",
+    "method": "source-read"
+   }
+  },
+  {
    "id": "fab-and-fab-menu",
    "title": "FAB and FAB menu",
    "devices": [
@@ -891,6 +1235,96 @@
    "verified": {
     "by": "R2",
     "at": "2026-12-02",
+    "method": "source-read"
+   }
+  },
+  {
+   "id": "kanban-board",
+   "title": "Kanban board: columns of cards moved by drag and drop",
+   "devices": [
+    "tablet",
+    "desktop",
+    "phone"
+   ],
+   "components": [
+    "MKanban",
+    "MButton",
+    "MDialog",
+    "MTextField",
+    "MSelect"
+   ],
+   "composables": [],
+   "guidelines": [
+    "accessibility",
+    "motion"
+   ],
+   "keywords": [
+    "kanban",
+    "board",
+    "task board",
+    "columns",
+    "cards",
+    "drag and drop",
+    "move card",
+    "swimlanes",
+    "wip limit",
+    "trello",
+    "workflow stages"
+   ],
+   "sections": {
+    "when": "Use a board when work moves through a few fixed stages (to do, in progress, done; or received, picking, packed) and people move items between them by hand. Each column is a stage and each card an item.\n\nDo not use it for a long list that is only sorted or filtered (use a list or `MDataTable`), or for stages that change by themselves: a board invites dragging, so every move must be allowed.",
+    "components": "- `MKanban`: `v-model` with the columns (`KanbanColumn[]`: `id`, `title`, `cards`, optional `color` and `limit`); each card needs an `id` and may carry any other fields (`KanbanCard`). Both types are exported: `import type { KanbanColumn, KanbanCard } from '@m3ui-vue/m3ui-vue'` (source: pkg:src/components/MKanban.vue:23-35; pkg:src/index.ts:360).\n- Slots: `#card` (`{ card, column, dragging }`), `#column-header` (`{ column, count }`), `#column-footer` (`{ column }`), e.g. an \"Add card\" button. Events: `cardMove` (`{ cardId, fromColumn, toColumn, toIndex }`) after a move, `cardClick` (`{ card, columnId }`) on a click or Enter (source: pkg:src/components/MKanban.vue:46-56).\n- `limit` on a column shows `count/limit` in its header and turns it error-colored when exceeded; it does not block the move (source: pkg:src/components/MKanban.vue:28-35).\n- `MDialog` with `MTextField` and `MSelect` to add a card.",
+    "guideline": "Cards on the board follow the elevated card: 12 dp corners, level 1 at rest, level 2 on hover and level 4 while dragged; the other cards make room with a spring and a dashed slot shows where the card will land (source: pkg:src/components/MKanban.vue:1-17). Every drag must have a keyboard and a non-drag alternative: the board itself supports the keyboard, and a \"Move to\" action on the card (menu or dialog) helps people who cannot drag.",
+    "code": "### Board with an \"Add card\" dialog and a WIP limit\n\n```vue\n<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { MButton, MDialog, MKanban, MSelect, MTextField } from '@m3ui-vue/m3ui-vue'\nimport type { KanbanColumn } from '@m3ui-vue/m3ui-vue'\n\ninterface Task { id: string, title: string, note: string }\n\nconst columns = ref<KanbanColumn[]>([\n  { id: 'todo', title: 'Do zrobienia', color: 'secondary', cards: [\n    { id: 't1', title: 'Etykiety do zamówień z poniedziałku', note: '' },\n    { id: 't2', title: 'Inwentaryzacja regału B', note: 'Strefa chłodna' },\n  ] },\n  { id: 'doing', title: 'W toku', color: 'primary', limit: 3, cards: [\n    { id: 't3', title: 'Pakowanie zamówienia 1042', note: '4 pozycje' },\n  ] },\n  { id: 'done', title: 'Gotowe', color: 'success', cards: [] },\n])\n\nconst open = ref(false)\nconst title = ref('')\nconst note = ref('')\nconst target = ref<string | number>('todo')\nconst titleError = ref<string | false>(false)\nconst columnOptions = computed(() => columns.value.map((c) => ({ label: c.title, value: c.id })))\n\nfunction startAdding(columnId: string | number) {\n  title.value = ''\n  note.value = ''\n  titleError.value = false\n  target.value = columnId\n  open.value = true\n}\n\nfunction add() {\n  if (!title.value.trim()) {\n    titleError.value = 'Podaj tytuł'\n    return\n  }\n  const card: Task = { id: crypto.randomUUID(), title: title.value.trim(), note: note.value.trim() }\n  columns.value.find((c) => c.id === target.value)?.cards.push(card)\n  open.value = false\n}\n\nfunction onMove(move: { cardId: string | number, fromColumn: string | number, toColumn: string | number, toIndex: number }) {\n  // Save the new stage on the server here; v-model already holds the new order\n  console.info('przeniesiono', move)\n}\n</script>\n\n<template>\n  <MKanban v-model=\"columns\" empty-text=\"Brak zadań\" @card-move=\"onMove\">\n    <template #card=\"{ card }\">\n      <div class=\"flex flex-col gap-1\">\n        <span class=\"text-title-small text-on-surface\">{{ card.title }}</span>\n        <span v-if=\"card.note\" class=\"text-body-small text-on-surface-variant\">{{ card.note }}</span>\n      </div>\n    </template>\n    <template #column-footer=\"{ column }\">\n      <MButton variant=\"text\" icon=\"add\" @click=\"startAdding(column.id)\">Dodaj zadanie</MButton>\n    </template>\n  </MKanban>\n\n  <MDialog v-model=\"open\" title=\"Nowe zadanie\" max-width=\"480px\">\n    <div class=\"flex flex-col gap-4\">\n      <MTextField v-model=\"title\" label=\"Tytuł\" :error=\"titleError\" @update:model-value=\"titleError = false\" />\n      <MTextField v-model=\"note\" label=\"Notatka\" multiline auto-grow :rows=\"2\" :max-rows=\"5\" />\n      <MSelect v-model=\"target\" :options=\"columnOptions\" label=\"Kolumna\" />\n    </div>\n    <template #actions>\n      <MButton variant=\"text\" @click=\"open = false\">Anuluj</MButton>\n      <MButton @click=\"add\">Dodaj</MButton>\n    </template>\n  </MDialog>\n</template>\n```",
+    "phone": "Columns are a fixed 288 px (`w-72`) and the board scrolls sideways with snap, so a phone shows one column and a bit of the next (source: pkg:src/components/MKanban.vue:722). A finger starts a drag with a long press (350 ms), so a plain swipe still scrolls the board (source: pkg:src/components/MKanban.vue:245). For more than three stages on a phone, consider a list with a stage filter (`filter-chips` recipe) and a \"Move to\" action instead.",
+    "wide": "All columns fit side by side; keep the board inside the page width rather than full-bleed so the card text stays readable. A click or Enter on a card emits `cardClick`: open the details in a side sheet or a list-detail pane (`list-detail-adaptive` recipe).",
+    "pitfalls": "- Keyboard: Space lifts the focused card, arrows move it (left and right change the column, mirrored in right-to-left pages), Space or Enter drops it, Escape puts it back. Without a lifted card, Enter emits `cardClick`. Moves are announced in an `aria-live` region (source: pkg:src/components/MKanban.vue:583-640; pkg:src/components/MKanban.vue:812).\n- `KanbanCard` allows any field (`[key: string]: any`), so `card.title` in the `#card` slot is not type-checked: keep your own `Task` type for the data you create, as above (source: pkg:src/components/MKanban.vue:23-26).\n- `limit` only colors the header; if a stage must not take more cards, check it in `cardMove` and move the card back by restoring the columns.\n- `cardMove` is not emitted when a card is dropped back where it was; save changes there, not in a watcher on the whole board (source: pkg:src/components/MKanban.vue:1-17).\n- Buttons, links and inputs inside a card never start a drag. Add `data-kanban-action` to another clickable element (a badge) to give it the same treatment (source: pkg:src/components/MKanban.vue:1-17)."
+   },
+   "examples": [
+    {
+     "title": "Board with an \"Add card\" dialog and a WIP limit",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { MButton, MDialog, MKanban, MSelect, MTextField } from '@m3ui-vue/m3ui-vue'\nimport type { KanbanColumn } from '@m3ui-vue/m3ui-vue'\n\ninterface Task { id: string, title: string, note: string }\n\nconst columns = ref<KanbanColumn[]>([\n  { id: 'todo', title: 'Do zrobienia', color: 'secondary', cards: [\n    { id: 't1', title: 'Etykiety do zamówień z poniedziałku', note: '' },\n    { id: 't2', title: 'Inwentaryzacja regału B', note: 'Strefa chłodna' },\n  ] },\n  { id: 'doing', title: 'W toku', color: 'primary', limit: 3, cards: [\n    { id: 't3', title: 'Pakowanie zamówienia 1042', note: '4 pozycje' },\n  ] },\n  { id: 'done', title: 'Gotowe', color: 'success', cards: [] },\n])\n\nconst open = ref(false)\nconst title = ref('')\nconst note = ref('')\nconst target = ref<string | number>('todo')\nconst titleError = ref<string | false>(false)\nconst columnOptions = computed(() => columns.value.map((c) => ({ label: c.title, value: c.id })))\n\nfunction startAdding(columnId: string | number) {\n  title.value = ''\n  note.value = ''\n  titleError.value = false\n  target.value = columnId\n  open.value = true\n}\n\nfunction add() {\n  if (!title.value.trim()) {\n    titleError.value = 'Podaj tytuł'\n    return\n  }\n  const card: Task = { id: crypto.randomUUID(), title: title.value.trim(), note: note.value.trim() }\n  columns.value.find((c) => c.id === target.value)?.cards.push(card)\n  open.value = false\n}\n\nfunction onMove(move: { cardId: string | number, fromColumn: string | number, toColumn: string | number, toIndex: number }) {\n  // Save the new stage on the server here; v-model already holds the new order\n  console.info('przeniesiono', move)\n}\n</script>\n\n<template>\n  <MKanban v-model=\"columns\" empty-text=\"Brak zadań\" @card-move=\"onMove\">\n    <template #card=\"{ card }\">\n      <div class=\"flex flex-col gap-1\">\n        <span class=\"text-title-small text-on-surface\">{{ card.title }}</span>\n        <span v-if=\"card.note\" class=\"text-body-small text-on-surface-variant\">{{ card.note }}</span>\n      </div>\n    </template>\n    <template #column-footer=\"{ column }\">\n      <MButton variant=\"text\" icon=\"add\" @click=\"startAdding(column.id)\">Dodaj zadanie</MButton>\n    </template>\n  </MKanban>\n\n  <MDialog v-model=\"open\" title=\"Nowe zadanie\" max-width=\"480px\">\n    <div class=\"flex flex-col gap-4\">\n      <MTextField v-model=\"title\" label=\"Tytuł\" :error=\"titleError\" @update:model-value=\"titleError = false\" />\n      <MTextField v-model=\"note\" label=\"Notatka\" multiline auto-grow :rows=\"2\" :max-rows=\"5\" />\n      <MSelect v-model=\"target\" :options=\"columnOptions\" label=\"Kolumna\" />\n    </div>\n    <template #actions>\n      <MButton variant=\"text\" @click=\"open = false\">Anuluj</MButton>\n      <MButton @click=\"add\">Dodaj</MButton>\n    </template>\n  </MDialog>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MKanban.vue:1-17",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MKanban.vue#L1-L17"
+    },
+    {
+     "ref": "pkg:src/components/MKanban.vue:23-35",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MKanban.vue#L23-L35"
+    },
+    {
+     "ref": "pkg:src/components/MKanban.vue:46-56",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MKanban.vue#L46-L56"
+    },
+    {
+     "ref": "pkg:src/components/MKanban.vue:245",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MKanban.vue#L245"
+    },
+    {
+     "ref": "pkg:src/components/MKanban.vue:583-640",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MKanban.vue#L583-L640"
+    },
+    {
+     "ref": "pkg:src/components/MKanban.vue:722",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MKanban.vue#L722"
+    },
+    {
+     "ref": "pkg:src/components/MKanban.vue:812",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MKanban.vue#L812"
+    },
+    {
+     "ref": "pkg:src/index.ts:360",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/index.ts#L360"
+    }
+   ],
+   "verified": {
+    "by": "R3",
+    "at": "2026-12-04",
     "method": "source-read"
    }
   },
@@ -1459,6 +1893,193 @@
    "verified": {
     "by": "R2",
     "at": "2026-12-02",
+    "method": "source-read"
+   }
+  },
+  {
+   "id": "onboarding-carousel",
+   "title": "Onboarding: full-screen slides with progress dots, Skip and Next",
+   "devices": [
+    "phone",
+    "tablet"
+   ],
+   "components": [
+    "MCarousel",
+    "MButton",
+    "MIcon"
+   ],
+   "composables": [],
+   "guidelines": [
+    "accessibility",
+    "motion"
+   ],
+   "keywords": [
+    "onboarding",
+    "intro",
+    "welcome screens",
+    "walkthrough",
+    "first run",
+    "tutorial slides",
+    "page indicator",
+    "dots",
+    "skip",
+    "get started",
+    "carousel"
+   ],
+   "sections": {
+    "when": "Use it once, on the first start of an app, to show two to four things the user must know before the first task (what the app does, a permission it will ask for). Each slide: one picture, one headline, one or two sentences.\n\nDo not use it to explain the interface piece by piece (point at the real control with `MTour` instead), and never make it the only way to reach information: everything in it must also be in the app.",
+    "components": "- `MCarousel` with `variant=\"full-screen\"`: one item fills the carousel, swiping or the arrow keys move to the next and it snaps one item at a time. `v-model` is the current index: it follows the user's swipes, and setting it scrolls to that item with the carousel's spring (source: pkg:src/components/MCarousel.vue:8; pkg:src/components/MCarousel.vue:330-335; pkg:src/components/MCarousel.vue:539-544).\n- The `#item` slot (`{ item, index }`) draws each slide; `label` names the carousel for screen readers (source: pkg:src/components/MCarousel.vue:84-87).\n- The library has no page-indicator (dots) component: draw the dots as buttons, as below. `MSimpleCarousel` has dots but is built for images, with arrows that appear on hover.\n- `MButton` for \"Pomiń\" (text) and \"Dalej\" / \"Zaczynamy\" (filled), `MIcon` for the picture.",
+    "guideline": "One primary action per screen: \"Dalej\", and \"Zaczynamy\" on the last slide. \"Pomiń\" is a text button, always visible except on the last slide. Do not add autoplay: it takes control away and is hard to read.",
+    "code": "### Three slides with dots, Skip and Next\n\n```vue\n<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { MButton, MCarousel, MIcon } from '@m3ui-vue/m3ui-vue'\n\ninterface Slide { icon: string, title: string, text: string }\n\nconst slides: Slide[] = [\n  { icon: 'qr_code_scanner', title: 'Skanuj i zbieraj', text: 'Zeskanuj lokalizację i produkt, a aplikacja poprowadzi Cię przez listę.' },\n  { icon: 'inventory_2', title: 'Pakuj bez pomyłek', text: 'Każda paczka jest sprawdzana pozycja po pozycji.' },\n  { icon: 'local_shipping', title: 'Wysyłaj na czas', text: 'Etykiety i statusy zamówień aktualizują się same.' },\n]\n\nconst emit = defineEmits<{ done: [] }>()\nconst current = ref(0)\nconst last = computed(() => current.value === slides.length - 1)\n\nfunction next() {\n  if (last.value) emit('done')\n  else current.value++\n}\n</script>\n\n<template>\n  <main class=\"flex h-dvh flex-col bg-surface\">\n    <div class=\"flex h-14 items-center justify-end px-2\">\n      <MButton v-if=\"!last\" variant=\"text\" @click=\"emit('done')\">Pomiń</MButton>\n    </div>\n\n    <MCarousel v-model=\"current\" :items=\"slides\" variant=\"full-screen\" label=\"Wprowadzenie\" class=\"min-h-0 flex-1\">\n      <template #item=\"{ item, index }\">\n        <section\n          class=\"flex h-full flex-col items-center justify-center gap-8 bg-surface px-8 text-center\"\n          :aria-label=\"`Krok ${index + 1} z ${slides.length}`\"\n        >\n          <div class=\"flex size-40 items-center justify-center rounded-full bg-primary-container text-on-primary-container\">\n            <MIcon :name=\"item.icon\" :size=\"80\" />\n          </div>\n          <div class=\"flex max-w-sm flex-col gap-3\">\n            <h2 class=\"text-headline-small text-on-surface\">{{ item.title }}</h2>\n            <p class=\"text-body-large text-on-surface-variant\">{{ item.text }}</p>\n          </div>\n        </section>\n      </template>\n    </MCarousel>\n\n    <div class=\"flex flex-col items-center gap-6 px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-4\">\n      <div class=\"flex gap-1\">\n        <button\n          v-for=\"(slide, i) in slides\"\n          :key=\"slide.title\"\n          type=\"button\"\n          class=\"flex size-6 items-center justify-center\"\n          :aria-label=\"`Krok ${i + 1}`\"\n          :aria-current=\"i === current ? 'step' : undefined\"\n          @click=\"current = i\"\n        >\n          <span class=\"h-2 rounded-full transition-all\" :class=\"i === current ? 'w-5 bg-primary' : 'w-2 bg-outline-variant'\" />\n        </button>\n      </div>\n      <MButton class=\"w-full max-w-sm\" :icon=\"last ? undefined : 'arrow_forward'\" icon-pos=\"trailing\" @click=\"next\">\n        {{ last ? 'Zaczynamy' : 'Dalej' }}\n      </MButton>\n    </div>\n  </main>\n</template>\n```\n\nRemember that onboarding was seen (a cookie or your storage) and skip it on the next start.",
+    "phone": "Give the carousel the free height with `class=\"min-h-0 flex-1\"` inside a `h-dvh` column: a full-screen carousel has no default height (only the other variants default to 205 px), so without it the slides collapse (source: pkg:src/components/MCarousel.vue:155). The dots are small, so each sits in a 24 px button; the \"Dalej\" button is the main target, full width at the bottom, above the gesture bar (`env(safe-area-inset-bottom)`).",
+    "wide": "On a tablet or desktop show the same content in a dialog or a centered card of about 560 px instead of full screen. Keep the slides: they keep the text short, which is the point.",
+    "pitfalls": "- The dots are your own buttons: give each an accessible name and mark the current one (`aria-current=\"step\"`), and keep the touch target at least 24 px even if the dot is 8 px.\n- `v-model` drives the carousel in both directions; do not also keep a separate index that you set from `update:modelValue`, or the two fight during the spring animation (source: pkg:src/components/MCarousel.vue:539-544).\n- Every slide's box is clipped by the carousel with rounded corners (`--radius-xl`) as it scrolls (source: pkg:src/components/MCarousel.vue:221-222); fill the whole `#item` slot with your own background (`h-full bg-surface`) so the slide does not look like a card.\n- Do not put inputs or long text in a slide: swiping is the carousel's gesture, so horizontal scrolling inside a slide fights it.\n- The carousel moves with its own spring and does not check `prefers-reduced-motion`: keep the slides themselves still, with no extra animation of your own."
+   },
+   "examples": [
+    {
+     "title": "Three slides with dots, Skip and Next",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { MButton, MCarousel, MIcon } from '@m3ui-vue/m3ui-vue'\n\ninterface Slide { icon: string, title: string, text: string }\n\nconst slides: Slide[] = [\n  { icon: 'qr_code_scanner', title: 'Skanuj i zbieraj', text: 'Zeskanuj lokalizację i produkt, a aplikacja poprowadzi Cię przez listę.' },\n  { icon: 'inventory_2', title: 'Pakuj bez pomyłek', text: 'Każda paczka jest sprawdzana pozycja po pozycji.' },\n  { icon: 'local_shipping', title: 'Wysyłaj na czas', text: 'Etykiety i statusy zamówień aktualizują się same.' },\n]\n\nconst emit = defineEmits<{ done: [] }>()\nconst current = ref(0)\nconst last = computed(() => current.value === slides.length - 1)\n\nfunction next() {\n  if (last.value) emit('done')\n  else current.value++\n}\n</script>\n\n<template>\n  <main class=\"flex h-dvh flex-col bg-surface\">\n    <div class=\"flex h-14 items-center justify-end px-2\">\n      <MButton v-if=\"!last\" variant=\"text\" @click=\"emit('done')\">Pomiń</MButton>\n    </div>\n\n    <MCarousel v-model=\"current\" :items=\"slides\" variant=\"full-screen\" label=\"Wprowadzenie\" class=\"min-h-0 flex-1\">\n      <template #item=\"{ item, index }\">\n        <section\n          class=\"flex h-full flex-col items-center justify-center gap-8 bg-surface px-8 text-center\"\n          :aria-label=\"`Krok ${index + 1} z ${slides.length}`\"\n        >\n          <div class=\"flex size-40 items-center justify-center rounded-full bg-primary-container text-on-primary-container\">\n            <MIcon :name=\"item.icon\" :size=\"80\" />\n          </div>\n          <div class=\"flex max-w-sm flex-col gap-3\">\n            <h2 class=\"text-headline-small text-on-surface\">{{ item.title }}</h2>\n            <p class=\"text-body-large text-on-surface-variant\">{{ item.text }}</p>\n          </div>\n        </section>\n      </template>\n    </MCarousel>\n\n    <div class=\"flex flex-col items-center gap-6 px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-4\">\n      <div class=\"flex gap-1\">\n        <button\n          v-for=\"(slide, i) in slides\"\n          :key=\"slide.title\"\n          type=\"button\"\n          class=\"flex size-6 items-center justify-center\"\n          :aria-label=\"`Krok ${i + 1}`\"\n          :aria-current=\"i === current ? 'step' : undefined\"\n          @click=\"current = i\"\n        >\n          <span class=\"h-2 rounded-full transition-all\" :class=\"i === current ? 'w-5 bg-primary' : 'w-2 bg-outline-variant'\" />\n        </button>\n      </div>\n      <MButton class=\"w-full max-w-sm\" :icon=\"last ? undefined : 'arrow_forward'\" icon-pos=\"trailing\" @click=\"next\">\n        {{ last ? 'Zaczynamy' : 'Dalej' }}\n      </MButton>\n    </div>\n  </main>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MCarousel.vue:8",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCarousel.vue#L8"
+    },
+    {
+     "ref": "pkg:src/components/MCarousel.vue:84-87",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCarousel.vue#L84-L87"
+    },
+    {
+     "ref": "pkg:src/components/MCarousel.vue:155",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCarousel.vue#L155"
+    },
+    {
+     "ref": "pkg:src/components/MCarousel.vue:330-335",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCarousel.vue#L330-L335"
+    },
+    {
+     "ref": "pkg:src/components/MCarousel.vue:539-544",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCarousel.vue#L539-L544"
+    },
+    {
+     "ref": "pkg:src/components/MCarousel.vue:221-222",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCarousel.vue#L221-L222"
+    },
+    {
+     "ref": "pkg:src/components/MCarousel.vue:500-501",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCarousel.vue#L500-L501"
+    },
+    {
+     "ref": "pkg:src/index.ts:109",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/index.ts#L109"
+    }
+   ],
+   "verified": {
+    "by": "R3",
+    "at": "2026-12-04",
+    "method": "source-read"
+   }
+  },
+  {
+   "id": "otp-verification",
+   "title": "One-time code (SMS / e-mail) with a resend countdown",
+   "devices": [
+    "phone",
+    "tablet",
+    "desktop"
+   ],
+   "components": [
+    "MPinInput",
+    "MCountdown",
+    "MButton"
+   ],
+   "composables": [],
+   "guidelines": [
+    "accessibility"
+   ],
+   "keywords": [
+    "otp",
+    "sms code",
+    "verification code",
+    "one time code",
+    "two factor",
+    "2fa",
+    "pin",
+    "resend code",
+    "countdown",
+    "timer",
+    "verify phone",
+    "activation code"
+   ],
+   "sections": {
+    "when": "Use it for a screen that asks for a short code sent by SMS or e-mail: phone verification, a second login step, an activation key. The code is typed into one box per character, submitted as soon as the last box is filled, and a new code can be requested only after a countdown.\n\nDo not use it for a password (use `MTextField` with `type=\"password\"`) or for a long key that people paste rather than type.",
+    "components": "- `MPinInput`: one box per character, `v-model` with the code as a string, `length` (default 6), `type=\"numeric\"` (default) or `\"alphanumeric\"`, `error` (a message or `true`), `hint`, `label`, `autoFocus`, `disabled`. It emits `complete` once with the full code when every box is filled: the place to submit (source: pkg:src/components/MPinInput.vue:1-10; pkg:src/components/MPinInput.vue:134-140). The boxes use `autocomplete=\"one-time-code\"`, so phones offer the code from the SMS above the keyboard (source: pkg:src/components/MPinInput.vue:251).\n- `MCountdown`: counts down to a moment (`to`: a `Date`, a timestamp or a date string) and emits `finished` once when it reaches zero. `units: ['seconds']` shows only seconds (a minute folds into 60 s); the default slot replaces its rendering and receives `{ minutes, seconds, total, finished }`, so the text is yours (source: pkg:src/components/MCountdown.vue:16-26; pkg:src/components/MCountdown.vue:143; pkg:src/components/MCountdown.vue:169-171).\n- `MButton` for \"Potwierdź\" and the text button \"Wyślij kod ponownie\".",
+    "guideline": "A code field is a text field split into boxes: it keeps a label, supporting text under it and an error message that replaces the supporting text (source: https://m3.material.io/components/text-fields/guidelines). Do not clear the code silently: say what went wrong, clear the boxes and put focus back in the first one so the user can type again at once.",
+    "code": "### Code from SMS, auto-submit, resend after 60 s\n\n```vue\n<script setup lang=\"ts\">\nimport { computed, nextTick, ref, useTemplateRef } from 'vue'\nimport { MButton, MCountdown, MPinInput } from '@m3ui-vue/m3ui-vue'\n\nconst RESEND_MS = 60_000\n\nconst code = ref('')\nconst error = ref<string | false>(false)\nconst checking = ref(false)\nconst done = ref(false)\nconst resendAt = ref(Date.now() + RESEND_MS)\nconst canResend = ref(false)\nconst pinBox = useTemplateRef<HTMLDivElement>('pinBox')\n\n// A skipped box is stored as \"\\0\" inside the value: such a code is not complete yet\nconst complete = computed(() => code.value.length === 6 && !code.value.includes('\\0'))\n\n// Your API call; here: 123456 is the right code\nasync function checkCode(value: string): Promise<boolean> {\n  await new Promise((resolve) => setTimeout(resolve, 500))\n  return value === '123456'\n}\n\nfunction focusFirstBox() {\n  // MPinInput does not move focus back by itself when its value is cleared\n  nextTick(() => pinBox.value?.querySelector('input')?.focus())\n}\n\nasync function verify(value = code.value) {\n  if (checking.value || value.length !== 6 || value.includes('\\0')) return\n  checking.value = true\n  error.value = false\n  const ok = await checkCode(value)\n  checking.value = false\n  if (ok) {\n    done.value = true\n    return\n  }\n  error.value = 'Nieprawidłowy kod. Sprawdź SMS i wpisz go ponownie.'\n  code.value = ''\n  focusFirstBox()\n}\n\nfunction resend() {\n  // Your API call that sends a new code\n  code.value = ''\n  error.value = false\n  canResend.value = false\n  resendAt.value = Date.now() + RESEND_MS\n  focusFirstBox()\n}\n</script>\n\n<template>\n  <main class=\"mx-auto flex max-w-md flex-col gap-6 p-4\">\n    <div class=\"flex flex-col gap-2\">\n      <h1 class=\"text-headline-small text-on-surface\">Wpisz kod z SMS</h1>\n      <p class=\"text-body-large text-on-surface-variant\">Wysłaliśmy 6-cyfrowy kod na numer +48 600 *** 123.</p>\n    </div>\n\n    <p v-if=\"done\" role=\"status\" class=\"rounded-md bg-primary-container p-4 text-body-large text-on-primary-container\">\n      Numer został zweryfikowany.\n    </p>\n\n    <template v-else>\n      <div ref=\"pinBox\" class=\"flex justify-center\">\n        <MPinInput\n          v-model=\"code\"\n          label=\"Kod weryfikacyjny\"\n          :error=\"error\"\n          hint=\"Kod jest ważny 10 minut\"\n          :disabled=\"checking\"\n          auto-focus\n          @complete=\"verify\"\n        />\n      </div>\n\n      <MButton :loading=\"checking\" :disabled=\"!complete\" class=\"w-full\" @click=\"verify()\">Potwierdź</MButton>\n\n      <div class=\"flex justify-center\">\n        <MButton v-if=\"canResend\" variant=\"text\" icon=\"refresh\" @click=\"resend\">Wyślij kod ponownie</MButton>\n        <MCountdown v-else :to=\"resendAt\" :units=\"['seconds']\" @finished=\"canResend = true\">\n          <template #default=\"{ seconds }\">\n            <span class=\"text-body-medium text-on-surface-variant\">Nowy kod możesz wysłać za {{ seconds }} s</span>\n          </template>\n        </MCountdown>\n      </div>\n    </template>\n  </main>\n</template>\n```",
+    "phone": "Keep the boxes, the button and the resend line in the upper half of the screen: the keyboard covers the lower half. `type=\"numeric\"` opens the numeric keyboard and `autocomplete=\"one-time-code\"` lets iOS and Android offer the code from the SMS, so most users never type it (source: pkg:src/components/MPinInput.vue:251). Auto-submit on `complete` saves a tap; keep the \"Potwierdź\" button anyway, for a code pasted with a gap or a failed request.",
+    "wide": "Center a narrow column (`max-w-md`); the boxes do not grow with the window. On a login page the code step replaces the password step in the same card, with a \"Wróć\" text button to change the phone number.",
+    "pitfalls": "- A skipped box (the user clicks past an empty one) is stored as `\"\\0\"` inside the value, so `code.length === 6` is not enough: check for `\"\\0\"` too, as `complete` does above. `complete` fires only for a code with no gaps (source: pkg:src/components/MPinInput.vue:121; pkg:src/components/MPinInput.vue:134-140).\n- Clearing `v-model` clears the boxes but does not move focus: focus the first `<input>` yourself after a wrong code or a resend. The component's own focus helper is used only by form validation (source: pkg:src/components/MPinInput.vue:97).\n- `MCountdown` counts to a moment, not a duration: set `to` to `Date.now() + 60_000` when the code is sent. Changing `to` restarts it, and `finished` is not emitted on mount when `to` is already in the past, so start with `canResend = false` only when the moment is in the future (source: pkg:src/components/MCountdown.vue:143; pkg:src/components/MCountdown.vue:148-152).\n- `MCountdown` renders `role=\"timer\"` with the time as its accessible name; screen readers do not announce each second, which is what you want. Announce the end yourself if it matters (the resend button appears in its place here) (source: pkg:src/components/MCountdown.vue:169).\n- The boxes are named \"Digit N of M\" in English whatever the app's language (source: pkg:src/components/MPinInput.vue:254).\n- Do not verify the code in the browser: the right code above is a stand-in for your API call. Limit attempts on the server."
+   },
+   "examples": [
+    {
+     "title": "Code from SMS, auto-submit, resend after 60 s",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { computed, nextTick, ref, useTemplateRef } from 'vue'\nimport { MButton, MCountdown, MPinInput } from '@m3ui-vue/m3ui-vue'\n\nconst RESEND_MS = 60_000\n\nconst code = ref('')\nconst error = ref<string | false>(false)\nconst checking = ref(false)\nconst done = ref(false)\nconst resendAt = ref(Date.now() + RESEND_MS)\nconst canResend = ref(false)\nconst pinBox = useTemplateRef<HTMLDivElement>('pinBox')\n\n// A skipped box is stored as \"\\0\" inside the value: such a code is not complete yet\nconst complete = computed(() => code.value.length === 6 && !code.value.includes('\\0'))\n\n// Your API call; here: 123456 is the right code\nasync function checkCode(value: string): Promise<boolean> {\n  await new Promise((resolve) => setTimeout(resolve, 500))\n  return value === '123456'\n}\n\nfunction focusFirstBox() {\n  // MPinInput does not move focus back by itself when its value is cleared\n  nextTick(() => pinBox.value?.querySelector('input')?.focus())\n}\n\nasync function verify(value = code.value) {\n  if (checking.value || value.length !== 6 || value.includes('\\0')) return\n  checking.value = true\n  error.value = false\n  const ok = await checkCode(value)\n  checking.value = false\n  if (ok) {\n    done.value = true\n    return\n  }\n  error.value = 'Nieprawidłowy kod. Sprawdź SMS i wpisz go ponownie.'\n  code.value = ''\n  focusFirstBox()\n}\n\nfunction resend() {\n  // Your API call that sends a new code\n  code.value = ''\n  error.value = false\n  canResend.value = false\n  resendAt.value = Date.now() + RESEND_MS\n  focusFirstBox()\n}\n</script>\n\n<template>\n  <main class=\"mx-auto flex max-w-md flex-col gap-6 p-4\">\n    <div class=\"flex flex-col gap-2\">\n      <h1 class=\"text-headline-small text-on-surface\">Wpisz kod z SMS</h1>\n      <p class=\"text-body-large text-on-surface-variant\">Wysłaliśmy 6-cyfrowy kod na numer +48 600 *** 123.</p>\n    </div>\n\n    <p v-if=\"done\" role=\"status\" class=\"rounded-md bg-primary-container p-4 text-body-large text-on-primary-container\">\n      Numer został zweryfikowany.\n    </p>\n\n    <template v-else>\n      <div ref=\"pinBox\" class=\"flex justify-center\">\n        <MPinInput\n          v-model=\"code\"\n          label=\"Kod weryfikacyjny\"\n          :error=\"error\"\n          hint=\"Kod jest ważny 10 minut\"\n          :disabled=\"checking\"\n          auto-focus\n          @complete=\"verify\"\n        />\n      </div>\n\n      <MButton :loading=\"checking\" :disabled=\"!complete\" class=\"w-full\" @click=\"verify()\">Potwierdź</MButton>\n\n      <div class=\"flex justify-center\">\n        <MButton v-if=\"canResend\" variant=\"text\" icon=\"refresh\" @click=\"resend\">Wyślij kod ponownie</MButton>\n        <MCountdown v-else :to=\"resendAt\" :units=\"['seconds']\" @finished=\"canResend = true\">\n          <template #default=\"{ seconds }\">\n            <span class=\"text-body-medium text-on-surface-variant\">Nowy kod możesz wysłać za {{ seconds }} s</span>\n          </template>\n        </MCountdown>\n      </div>\n    </template>\n  </main>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MPinInput.vue:1-10",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MPinInput.vue#L1-L10"
+    },
+    {
+     "ref": "pkg:src/components/MPinInput.vue:97",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MPinInput.vue#L97"
+    },
+    {
+     "ref": "pkg:src/components/MPinInput.vue:121",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MPinInput.vue#L121"
+    },
+    {
+     "ref": "pkg:src/components/MPinInput.vue:134-140",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MPinInput.vue#L134-L140"
+    },
+    {
+     "ref": "pkg:src/components/MPinInput.vue:251",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MPinInput.vue#L251"
+    },
+    {
+     "ref": "pkg:src/components/MPinInput.vue:254",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MPinInput.vue#L254"
+    },
+    {
+     "ref": "pkg:src/components/MCountdown.vue:16-26",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCountdown.vue#L16-L26"
+    },
+    {
+     "ref": "pkg:src/components/MCountdown.vue:143",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCountdown.vue#L143"
+    },
+    {
+     "ref": "pkg:src/components/MCountdown.vue:148-152",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCountdown.vue#L148-L152"
+    },
+    {
+     "ref": "pkg:src/components/MCountdown.vue:169-171",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCountdown.vue#L169-L171"
+    },
+    {
+     "ref": "https://m3.material.io/components/text-fields/guidelines",
+     "url": "https://m3.material.io/components/text-fields/guidelines"
+    }
+   ],
+   "verified": {
+    "by": "R3",
+    "at": "2026-12-04",
     "method": "source-read"
    }
   },

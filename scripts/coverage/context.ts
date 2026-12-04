@@ -39,7 +39,8 @@ export const EXPECTED_IDS: Record<string, string[]> = {
     'form-validation', 'confirm-destructive-action', 'snackbar-undo', 'list-search-empty-state', 'data-table',
     'list-detail-adaptive', 'adaptive-navigation', 'top-app-bar-search', 'bottom-sheet-actions', 'fab-and-fab-menu',
     'loading-states', 'settings-page', 'theme-palette-contrast', 'polish-locale', 'mobile-scan-screen', 'multi-step-wizard',
-    'filter-chips', 'dashboard-stat-card',
+    'filter-chips', 'dashboard-stat-card', 'otp-verification', 'kanban-board', 'chat-conversation', 'onboarding-carousel',
+    'editor-toolbar', 'detail-tabs', 'chart-report',
   ],
 }
 

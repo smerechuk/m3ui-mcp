@@ -21,13 +21,13 @@
   "tokens": 179,
   "localeKeys": 768,
   "guidelines": 18,
-  "recipes": 18,
+  "recipes": 25,
   "examples": 23,
   "examplesCurated": 23,
   "specs": 36,
   "mdElements": 80,
   "icons": 3946,
-  "searchDocuments": 4859
+  "searchDocuments": 4866
  },
  "files": {
   "components.json": "577e6df8f51638c1dde999f65d758bc80a3a9344e5f4b7e52565621cd5509ded",
@@ -37,8 +37,8 @@
   "locale.json": "760ed7aefb3f4906887b263a03cbe45bad47c15f2cd158b5b03bb3fbf4cfec0c",
   "md-tokens.json": "f7bcbe3daf83f935e6110737fd1e53c2bf759846c42dfc2c2454757ef4f69ce7",
   "nuxt.json": "6f3cdd3d032157a6dacc32750c6c5b51b76e29426fd82af2773856c43b2af636",
-  "recipes.json": "75c91301f9c386947518d36250534fd6d595a302cc0100265b78ccecfd14e1f1",
-  "search-index.json": "9e9ea9211162a1c9ad701dd776d839bf21fd7cab603cb43b1658304e85a28394",
+  "recipes.json": "b3980d7fe6b16ad4ab139c28484dbb282b5b5d021668f9326162bd46e34ac423",
+  "search-index.json": "f967fccdde0205be1f34c8132a37b7910aafae701b63826a5ea08e4a55bdfb2a",
   "specs.json": "0a78127a470eb2a4c61a6b55a252dfa72757812fed5273e5073a16aca8c6a1fd",
   "tokens.json": "918926f3e01120581bddb9c298e4b71e0172faf429a07db01ca5095095184833",
   "types.json": "790f3cafad3dcade51396f202c58fa0e76714a735895ae406fdcf21f7f561212",
