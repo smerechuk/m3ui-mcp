@@ -3,13 +3,12 @@ id: material-web-button
 kind: spec
 group: material-web
 title: "Buttons: md-elevated/filled/filled-tonal/outlined/text-button and md-gb-button"
-titlePl: "Przyciski: md-*-button i md-gb-button"
 summary: "Common buttons in five variants; stable elements are one 40dp size with a 48dp touch target and act as form submitters (type=submit by default); labs gb adds Expressive sizes xs–xl, square shape and toggle."
 mdElements: [md-elevated-button, md-filled-button, md-filled-tonal-button, md-outlined-button, md-text-button, md-gb-button]
 mdStatus: stable
 m3ui: [MButton, MToggleButton]
 m3: { component: "Buttons", url: "https://m3.material.io/components/buttons", expressive: true }
-keywords: [button, filled button, tonal button, outlined button, text button, elevated button, touch target, soft disabled, submit, przycisk, przycisk wypełniony, przycisk obrysowany, przycisk tekstowy, cel dotykowy]
+keywords: [button, filled button, tonal button, outlined button, text button, elevated button, touch target, soft disabled, submit]
 sources:
   - "material-web@875a8b6:docs/components/button.md:65-260"
   - "material-web@875a8b6:button/internal/button.ts:21-211"

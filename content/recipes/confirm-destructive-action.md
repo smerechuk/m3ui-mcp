@@ -1,12 +1,11 @@
 ---
 id: confirm-destructive-action
 title: "Confirming a destructive action with a dialog"
-titlePl: "Potwierdzenie destrukcyjnej akcji w oknie dialogowym"
 devices: [phone, tablet, desktop]
 components: [MConfirmDialog, MDialog, MButton, MTextField]
 composables: [useToast]
 guidelines: [accessibility, interaction-states]
-keywords: [confirm, dialog, delete, destructive, danger, are you sure, alert dialog, loading, potwierdzenie, usuń, usuwanie, niebezpieczne, okno dialogowe, czy na pewno, anuluj]
+keywords: [confirm, dialog, delete, destructive, danger, are you sure, alert dialog, loading]
 sources:
   - "https://m3.material.io/components/dialogs/overview"
   - "https://m3.material.io/components/dialogs/accessibility"

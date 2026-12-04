@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MAspectRatio }
 related: [MRelative, MAbsolute, MCenter, MBox, MVideoPlayer]
-keywords: [aspect ratio, media, image, video, container, crop, proportion, proporcje, obraz, wideo, proporcja]
+keywords: [aspect ratio, media, image, video, container, crop, proportion]
 sources:
   - "pkg:src/components/MAspectRatio.vue"
   - "pkg:dist/api.json"

@@ -1,12 +1,11 @@
 ---
 id: polish-locale
 title: "Polish locale for M3UI (M3Locale) with plural helpers"
-titlePl: "Polska lokalizacja M3UI (M3Locale) z odmianą liczebników"
 devices: [phone, tablet, desktop]
 components: [MDataTable, MPagination, MBottomSheet, MDatePicker, MSnackbar, MConfirmDialog]
 composables: [useLocale, defaultLocale]
 guidelines: [i18n, accessibility]
-keywords: [polish, locale, i18n, translation, m3locale, pl, plural, language, lang, aria labels, polski, lokalizacja, tłumaczenie, liczba mnoga, język, teksty komponentów, odmiana, napisy]
+keywords: [polish, locale, i18n, translation, m3locale, pl, plural, language, lang, aria labels]
 sources:
   - "lib@63e26b0:CHANGELOG.md:33-37"
   - "https://m3.material.io/foundations/layout/bidirectionality-rtl"

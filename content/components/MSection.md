@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSection }
 related: [MTitle, MSubtitle, MText, MDivider, MCard, MContainer]
-keywords: [section, header, title, subtitle, actions, divider, page section, settings section, sekcja, nagłówek sekcji, podtytuł, akcje, dzielnik, blok treści]
+keywords: [section, header, title, subtitle, actions, divider, page section, settings section]
 sources:
   - "pkg:src/components/MSection.vue:1-78"
   - "pkg:src/components/MText.vue:9-14"

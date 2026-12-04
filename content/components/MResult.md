@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MResult }
 related: [MEmptyState, MAlert, MButton, MIcon]
-keywords: [result, status page, success, error, "404", "403", "500", confirmation, outcome, wynik, sukces, błąd, strona błędu]
+keywords: [result, status page, success, error, "404", "403", "500", confirmation, outcome]
 sources:
   - "pkg:src/components/MResult.vue"
   - "pkg:src/composables/useLocale.ts"

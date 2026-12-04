@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MReceipt }
 related: [MOrderTicket, MTicket, MCertificate, MQRCode, MBarcode, MPosKeypad]
-keywords: [receipt, invoice, thermal printer, pos, subtotal, tax, discount, change, print, paragon, rachunek, wydruk termiczny, podsumowanie, rabat]
+keywords: [receipt, invoice, thermal printer, pos, subtotal, tax, discount, change, print]
 sources:
   - "pkg:src/components/MReceipt.vue:1-249"
   - "pkg:src/__tests__/MReceipt.test.ts:10-52"

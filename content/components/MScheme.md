@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MScheme }
 related: [useTheme, useColorPalette, generateScheme, seedFromImage, schemeRoles, MCard]
-keywords: [scheme, dynamic color, content color, seed color, palette preview, theme scope, schemat kolorów, kolor dynamiczny, kolor z obrazu, podgląd palety]
+keywords: [scheme, dynamic color, content color, seed color, palette preview, theme scope]
 sources:
   - "pkg:src/components/MScheme.vue:1-162"
   - "pkg:src/composables/dynamicColor.ts:1-151"

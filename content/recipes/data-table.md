@@ -1,12 +1,11 @@
 ---
 id: data-table
 title: "Data table with sorting, paging and selection"
-titlePl: "Tabela danych z sortowaniem, paginacją i zaznaczaniem"
 devices: [tablet, desktop]
 components: [MDataTable, MChip, MButton, MIconButton, MList, MListItem]
 composables: [useWindowSizeClass]
 guidelines: [layout-adaptive, accessibility]
-keywords: [table, data table, sort, pagination, paging, select, bulk actions, server side, columns, tabela, sortowanie, paginacja, zaznaczanie, kolumny, wiersze, zbiorcze akcje, panel kierownika]
+keywords: [table, data table, sort, pagination, paging, select, bulk actions, server side, columns]
 sources:
   - "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"
   - "https://m3.material.io/components/lists/overview"

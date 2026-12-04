@@ -10,7 +10,7 @@ source:
   path: "src/examples/roadmap"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/roadmap"
   site: "https://m3ui.dev/examples/roadmap"
-keywords: [gantt, roadmap, project plan, critical path, dependencies, baseline, ms project, harmonogram, plan projektu, ścieżka krytyczna, zależności, import eksport]
+keywords: [gantt, roadmap, project plan, critical path, dependencies, baseline, ms project]
 sources:
   - "docs@a6d865f:src/examples/roadmap/README.md"
   - "docs@a6d865f:src/examples/registry.ts:174-182"

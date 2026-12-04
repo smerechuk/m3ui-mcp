@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MMasonry }
 related: [MGrid, MFlex, MCard, MInfiniteScroll, MAspectRatio]
-keywords: [masonry, pinterest layout, columns, waterfall, variable height, resize observer, responsive columns, układ kafelkowy, mur, kolumny o różnej wysokości, kafelki, galeria]
+keywords: [masonry, pinterest layout, columns, waterfall, variable height, resize observer, responsive columns]
 sources:
   - "pkg:src/components/MMasonry.vue:1-98"
   - "pkg:src/components/MGrid.vue:14-20"

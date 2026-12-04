@@ -7,7 +7,7 @@ ssr: ok
 since: "1.8.0"
 covers: [evaluateFormula, shiftFormula, columnName, columnIndex, cellName, parseCellName, spreadsheetFunctions, FormulaError, formatNumber]
 related: [MSpreadsheet]
-keywords: [spreadsheet, formula, evaluateformula, cellname, columnname, formatnumber, shiftformula, formulaerror, arkusz, formuła, komórka, obliczenia, tabela]
+keywords: [spreadsheet, formula, evaluateformula, cellname, columnname, formatnumber, shiftformula, formulaerror]
 sources:
   - "pkg:dist/api.json"
 verified:

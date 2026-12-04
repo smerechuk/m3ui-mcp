@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MCronField }
 related: [MTextField, MTimePicker, MNumberField, MChip, MForm, parseCron, isValidCron, describeCron, nextCronRuns]
-keywords: [cron, cron expression, schedule, recurring, scheduler, cron builder, wyrażenie cron, harmonogram, cykliczny, planowanie zadań, cron editor]
+keywords: [cron, cron expression, schedule, recurring, scheduler, cron builder, cron editor]
 sources:
   - "pkg:src/components/MCronField.vue:1-104"
   - "pkg:src/components/MCronField.vue:106-199"

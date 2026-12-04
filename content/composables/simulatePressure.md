@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [smoothPoints, strokePath, MDrawCanvas, useDrawing]
-keywords: [pressure, simulate pressure, speed, mouse, finger, touch, ink width, thinning, stroke width, nacisk, symulacja nacisku, prędkość, mysz, palec, grubość linii, rysowanie, pędzel]
+keywords: [pressure, simulate pressure, speed, mouse, finger, touch, ink width, thinning, stroke width]
 sources:
   - "pkg:src/composables/drawGeometry.ts:88-98"
   - "pkg:src/composables/drawGeometry.ts:55-61"

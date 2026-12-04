@@ -10,7 +10,7 @@ source:
   path: "src/examples/travel"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/travel"
   site: "https://m3ui.dev/examples/travel"
-keywords: [travel, carousel, hero carousel, itinerary, scheduler, tour, pin input, fab menu, podróże, karuzela, plan podróży, wycieczka po aplikacji, kod pin]
+keywords: [travel, carousel, hero carousel, itinerary, scheduler, tour, pin input, fab menu]
 sources:
   - "docs@a6d865f:src/examples/travel/README.md"
   - "docs@a6d865f:src/examples/registry.ts:84-92"

@@ -10,7 +10,7 @@ source:
   path: "src/examples/forge"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/forge"
   site: "https://m3ui.dev/examples/forge"
-keywords: [forge, code hosting, file tree, code editor, terminal, timeline, split button, spotlight, drzewo plików, edytor kodu, dziennik zdarzeń, szybkie wyszukiwanie]
+keywords: [forge, code hosting, file tree, code editor, terminal, timeline, split button, spotlight]
 sources:
   - "docs@a6d865f:src/examples/forge/README.md"
   - "docs@a6d865f:src/examples/registry.ts:66-74"

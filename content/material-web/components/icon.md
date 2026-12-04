@@ -3,13 +3,12 @@ id: material-web-icon
 kind: spec
 group: material-web
 title: "Icon: md-icon"
-titlePl: "Ikona"
 summary: "24px inline-flex slot for a Material Symbols ligature, code point or SVG; font Material Symbols Outlined, fill via font-variation-settings, aria-hidden by default (opt out with aria-hidden=false); M3UI MIcon renders the ligature name with size, filled and an optional label that makes it role=img."
 mdElements: [md-icon]
 mdStatus: stable
 m3ui: [MIcon]
 m3: { component: "Icons", url: "https://m3.material.io/styles/icons/overview", expressive: false }
-keywords: [icon, material symbols, ligature, codepoint, svg, fill, font-variation-settings, aria-hidden, ikona, symbole, wypełnienie, czcionka ikon, etykieta ikony]
+keywords: [icon, material symbols, ligature, codepoint, svg, fill, font-variation-settings, aria-hidden]
 sources:
   - "material-web@875a8b6:docs/components/icon.md:1-204"
   - "material-web@875a8b6:icon/internal/icon.ts:10-30"

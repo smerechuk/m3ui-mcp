@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MAutocomplete }
 related: [MSelect, MMultiAutocomplete, MSearchField, MCommandPalette, MTextField]
-keywords: [autocomplete, combobox, typeahead, type ahead, searchable select, filter options, suggestions, podpowiedzi, autouzupełnianie, lista z wyszukiwaniem, pole z podpowiedziami, wyszukiwanie opcji, produkt, kontrahent]
+keywords: [autocomplete, combobox, typeahead, type ahead, searchable select, filter options, suggestions]
 sources:
   - "pkg:src/components/MAutocomplete.vue:19-71"
   - "pkg:src/components/MAutocomplete.vue:73-281"

@@ -15,7 +15,7 @@ const RECIPE_DEFAULT_ORDER: readonly string[] = ['when', 'code', 'pitfalls', 'co
 /** A recipe by id or title; otherwise the best search hit, marked so the answer says it was not an exact match. */
 function findRecipe(ctx: Context, id: string): { recipe: RecipeRecord, searched: boolean } | undefined {
   const items = ctx.store.recipes()
-  const direct = findById(items, id, (r) => r.id, (r) => [r.title, r.titlePl])
+  const direct = findById(items, id, (r) => r.id, (r) => [r.title])
   if (direct) return { recipe: direct, searched: false }
   const hit = ctx.engine.search(id, { kind: 'recipe', limit: 1 })[0]
   const recipe = hit ? items.find((r) => r.id === hit.name) : undefined
@@ -35,12 +35,12 @@ export const listRecipes = defineTool({
     const format = formatOf(args)
     const items = store.recipes().filter((r) => !args.device || r.devices.includes(args.device))
     if (format === 'json') {
-      const rows = items.map((r) => ({ id: r.id, title: r.title, titlePl: r.titlePl ?? null, devices: r.devices, components: r.components }))
+      const rows = items.map((r) => ({ id: r.id, title: r.title, devices: r.devices, components: r.components }))
       return jsonList('recipe-list', { device: args.device ?? null }, 'items', rows, limitOf(args), () => null)
     }
     if (!items.length) return text('No recipes.')
     const lines = [`# Recipes (${items.length})`, '']
-    for (const r of items) lines.push(`- **${r.id}** — ${r.title}${r.titlePl ? ` / ${r.titlePl}` : ''} [${r.devices.join(', ')}]: ${list(r.components)}`)
+    for (const r of items) lines.push(`- **${r.id}** — ${r.title} [${r.devices.join(', ')}]: ${list(r.components)}`)
     lines.push('', 'Next: get_recipe({"id":"<id>"})')
     return text(limitMarkdown(lines.join('\n'), limitOf(args), null))
   },
@@ -73,14 +73,14 @@ export const getRecipe = defineTool({
       if (md) parts.push({ key, markdown: `## ${sectionTitle(key)}\n\n${md}`, json: key === 'code' && requested ? null : md, fullJson: md })
     }
     if (format === 'json') {
-      const base = { ...(searchNote ? { note: searchNote } : {}), id: r.id, title: r.title, titlePl: r.titlePl ?? null, devices: r.devices, components: r.components, composables: r.composables, guidelines: r.guidelines, keywords: r.keywords, sources: r.sources }
+      const base = { ...(searchNote ? { note: searchNote } : {}), id: r.id, title: r.title, devices: r.devices, components: r.components, composables: r.composables, guidelines: r.guidelines, keywords: r.keywords, sources: r.sources }
       return jsonPartsResult('recipe', base, parts, max, omitted => ({
         tool: 'get_recipe',
         args: { id: r.id, sections: omitted, format: 'json', maxChars: MAX_MAX_CHARS },
       }), undefined, ['sources', 'keywords'])
     }
     const head = [
-      `# ${r.title}${r.titlePl ? ` (${r.titlePl})` : ''}`,
+      `# ${r.title}`,
       ...(searchNote ? [`> ${searchNote}`] : []),
       `id: \`${r.id}\` · devices: ${r.devices.join(', ')} · components: ${list(r.components)}${r.composables?.length ? ` · composables: ${r.composables.join(', ')}` : ''}${r.guidelines?.length ? ` · guidelines: ${r.guidelines.join(', ')}` : ''}`,
     ].join('\n')

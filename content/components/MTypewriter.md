@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MTypewriter }
 related: [MText, MTitle, MChatBubble]
-keywords: [typewriter, typing effect, caret, cursor, animated text, phrases, grapheme, maszyna do pisania, animowany tekst, kursor]
+keywords: [typewriter, typing effect, caret, cursor, animated text, phrases, grapheme]
 sources:
   - "pkg:src/components/MTypewriter.vue"
   - "pkg:src/__tests__/MTypewriter.test.ts"

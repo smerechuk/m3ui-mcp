@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3WindowSizeClass }
 ssr: caveats
 since: "0.8.7"
 related: [widthSizeClass, heightSizeClass, useDevice, viewportFromHeaders, createM3UI, MNavigationSuite, MListDetail, MSupportingPane, MResponsive]
-keywords: [window size class, breakpoints, responsive, adaptive layout, compact medium expanded, width class, height class, container size, resize observer, element size, phone tablet desktop, klasa rozmiaru okna, punkty graniczne, układ adaptacyjny, responsywność, szerokość okna, wysokość okna, telefon tablet, rozmiar elementu]
+keywords: [window size class, breakpoints, responsive, adaptive layout, compact medium expanded, width class, height class, container size, resize observer, element size, phone tablet desktop]
 sources:
   - "pkg:src/composables/useWindowSizeClass.ts"
   - "pkg:src/composables/_hydration.ts"

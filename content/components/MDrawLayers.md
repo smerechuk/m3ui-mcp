@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MDrawLayers }
 related: [MDrawCanvas, MDrawToolbar, useDrawing]
-keywords: [draw layers, layers panel, visibility, lock, reorder, drawing, warstwy, widoczność, blokada, rysowanie]
+keywords: [draw layers, layers panel, visibility, lock, reorder, drawing]
 sources:
   - "pkg:src/components/MDrawLayers.vue:1-114"
   - "pkg:src/composables/useDrawing.ts:46-53"

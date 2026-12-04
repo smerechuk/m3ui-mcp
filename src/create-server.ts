@@ -26,7 +26,7 @@ export const SERVER_VERSION: string = (() => {
 export const SERVER_INSTRUCTIONS = [
   'Knowledge base for @m3ui-vue/m3ui-vue (Material 3 / Expressive for Vue 3 + Tailwind CSS v4) and its optional @m3ui-vue/nuxt integration. Offline: everything comes from local data.',
   'Works equally for plain Vue 3 (Vite, SPA, SSR with explicit imports) and Nuxt (optional auto-imports and useM3* composables).',
-  'Workflow: `search` (English or Polish) → `get_guideline` (Material 3 rules) → `get_component` / `get_composable` (real API) → `get_recipe` (screen pattern) → write the code → `check_template` (validates components, props, events, slots, union values and imports) → fix and repeat.',
+  'Workflow: `search` → `get_guideline` (Material 3 rules) → `get_component` / `get_composable` (real API) → `get_recipe` (screen pattern) → write the code → `check_template` (validates components, props, events, slots, union values and imports) → fix and repeat.',
   'Never invent a prop, slot or event: read it from get_component. Colors, type and shape come from tokens (get_tokens, find_token), not from hex values. Installation & setup: get_setup. Built-in M3Locale keys: get_locale_keys.',
   'The upstream demo source (get_demo_source) has no license: read it, never copy it.'
 ].join('\n')

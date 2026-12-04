@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MSideSheet }
 related: [MBottomSheet, MNavigationDrawer, MDialog, MSupportingPane, MListDetail]
-keywords: [side sheet, slide over, slideover, right panel, detail panel, filter panel, edit panel, modal side sheet, panel boczny, panel z prawej, szczegóły zamówienia, filtry, edycja, wysuwany panel, panel szczegółów]
+keywords: [side sheet, slide over, slideover, right panel, detail panel, filter panel, edit panel, modal side sheet]
 sources:
   - "pkg:src/components/MSideSheet.vue"
   - "pkg:src/composables/_useSheetMotion.ts"

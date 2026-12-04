@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MMentionField }
 related: [MTextField, MRichTextEditor, MAutocomplete, MForm]
-keywords: [mention, tag, at mention, hashtag, autocomplete, composer, chat, comment, wzmianki, tagi, komentarz, czat, automatyczne uzupełnianie, wyzwalacz]
+keywords: [mention, tag, at mention, hashtag, autocomplete, composer, chat, comment]
 sources:
   - "pkg:src/components/MMentionField.vue:1-61"
   - "pkg:src/components/MMentionField.vue:63-135"

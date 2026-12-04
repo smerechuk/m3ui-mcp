@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "0.2.0"
 related: [useLocale, createM3UI]
-keywords: [default locale, english strings, base locale, locale template, translation base, missing keys, domyślna lokalizacja, angielskie teksty, baza tłumaczenia, brakujące klucze, własne tłumaczenie, polski preset]
+keywords: [default locale, english strings, base locale, locale template, translation base, missing keys]
 sources:
   - "pkg:src/composables/useLocale.ts"
   - "pkg:src/locales/es.ts"

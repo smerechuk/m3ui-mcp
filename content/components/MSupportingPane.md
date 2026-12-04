@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MSupportingPane }
 related: [MListDetail, MBottomSheet, MSideSheet, MSplitter, useWindowSizeClass, MNavigationSuite]
-keywords: [supporting pane, side panel, secondary pane, adaptive layout, canonical layout, bottom sheet on phone, summary panel, panel boczny, panel pomocniczy, podsumowanie obok treści, układ adaptacyjny, filtry w arkuszu, koszyk obok produktu, szczegóły obok listy]
+keywords: [supporting pane, side panel, secondary pane, adaptive layout, canonical layout, bottom sheet on phone, summary panel]
 sources:
   - "pkg:src/components/MSupportingPane.vue:1-169"
   - "nuxt:README.md:155-163"

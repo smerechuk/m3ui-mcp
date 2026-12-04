@@ -9,7 +9,7 @@ peerDependencies:
   - maplibre-gl
 nuxt: { autoImport: true, name: MMapIdentify }
 related: [MMap, MMapFeatureInfo, MMapPopup, MMapMarker, MMapHover, MMapMeasure, identifyFeatures, genericAdapter, orvianAdapter]
-keywords: [identify, click feature, map query, feature attributes, inspect map, popup, identyfikacja, kliknięcie obiektu, inspekcja mapy, atrybuty]
+keywords: [identify, click feature, map query, feature attributes, inspect map, popup]
 sources:
   - "pkg:src/components/MMap.vue:565-605"
   - "pkg:src/components/MMap.vue:201"

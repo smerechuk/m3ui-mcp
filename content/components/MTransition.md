@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTransition }
 related: [MContainerTransform, MTabs, MNavigationBar, MStepper]
-keywords: [transition, shared axis, fade through, navigation transition, view switch, animacja przejścia, zmiana widoku, nawigacja, przejście]
+keywords: [transition, shared axis, fade through, navigation transition, view switch]
 sources:
   - "pkg:src/components/MTransition.vue:1-149"
   - "pkg:src/composables/_springAnimation.ts:26-74"

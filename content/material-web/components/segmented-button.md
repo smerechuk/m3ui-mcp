@@ -3,13 +3,12 @@ id: material-web-segmented-button
 kind: spec
 group: material-web
 title: "Segmented button: md-outlined-segmented-button(-set) (labs)"
-titlePl: "Przycisk segmentowy"
 summary: "Labs outlined segmented buttons in a set: 40dp, full-round outer corners, 1px outline, secondary-container when selected, check mark unless no-checkmark, multiselect on the set, role=group with aria-pressed; M3UI MSegmentedButton takes an options array, density, colour and the same group/aria-pressed semantics."
 mdElements: [md-outlined-segmented-button, md-outlined-segmented-button-set]
 mdStatus: labs
 m3ui: [MSegmentedButton, MButtonGroup, MToggleButton]
 m3: { component: "Segmented buttons", url: "https://m3.material.io/components/segmented-buttons", expressive: false }
-keywords: [segmented button, button set, single select, multi select, toggle group, aria-pressed, labs, przycisk segmentowy, grupa przycisków, wybór pojedynczy, wielokrotny, przełącznik grupy]
+keywords: [segmented button, button set, single select, multi select, toggle group, aria-pressed, labs]
 sources:
   - "material-web@875a8b6:labs/segmentedbutton/internal/segmented-button.ts:26-155"
   - "material-web@875a8b6:labs/segmentedbuttonset/internal/segmented-button-set.ts:22-110"

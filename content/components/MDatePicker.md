@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MDatePicker }
 related: [MDatePickerModal, MDateRangePicker, MDateRangePickerModal, MTimePicker, MCalendar]
-keywords: [date picker, calendar, date input, dropdown calendar, min max date, year picker, kalendarz, wybór daty, data, pole daty, zakres lat]
+keywords: [date picker, calendar, date input, dropdown calendar, min max date, year picker, data]
 sources:
   - "pkg:src/components/MDatePicker.vue:19-63"
   - "pkg:src/components/MDatePicker.vue:65-165"

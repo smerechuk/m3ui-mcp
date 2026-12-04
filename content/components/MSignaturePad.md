@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSignaturePad }
 related: [MCertificate, MDrawCanvas, MImageCropper, MFileUpload]
-keywords: [signature, signature pad, sign, handwriting, canvas, draw, proof of delivery, acceptance, podpis, pole podpisu, odręczny podpis, potwierdzenie odbioru, odbiór, rysowanie, płótno]
+keywords: [signature, signature pad, sign, handwriting, canvas, draw, proof of delivery, acceptance]
 sources:
   - "pkg:src/components/MSignaturePad.vue:1-218"
   - "pkg:src/__tests__/MSignaturePad.test.ts:14-62"

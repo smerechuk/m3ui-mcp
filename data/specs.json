@@ -6,7 +6,6 @@
    "group": "material-web",
    "file": "content/material-web/a11y-patterns.md",
    "title": "Accessibility patterns in Material Web and how M3UI compares",
-   "titlePl": "Wzorce dostępności w Material Web i porównanie z M3UI",
    "summary": "Focus ring, roving tabindex, list and menu keyboard navigation, tabs and chip-set arrows, dialog focus trap and Escape, tooltip and select behaviour in Material Web, each compared with M3UI (src/composables, directives and components): what M3UI does, what it leaves to you.",
    "mdElements": [],
    "mdStatus": null,
@@ -26,13 +25,7 @@
     "tablist",
     "listbox",
     "dialog",
-    "keyboard",
-    "dostępność",
-    "nawigacja klawiaturą",
-    "pułapka fokusu",
-    "fokus",
-    "klawiatura",
-    "czytnik ekranu"
+    "keyboard"
    ],
    "sections": {
     "summary": "Material Web is the most complete public reference for M3 interaction accessibility: every interactive component has a\ntested keyboard model and native roles. M3UI implements the visuals and the common modal behaviours (Escape, scroll\nlock, outside click) and, in places, only a subset of the rest. This page lists the patterns, how Material Web does each,\nand what M3UI does, based on source. Where M3UI has no handling, add it in the app; do not assume it exists.\n\nThe internal composables named below (`_useEscapeStack`, `_useScrollLock`, `_useMenuNav`, `_tooltipTrigger`) are\n**not exported** from `@m3ui-vue/m3ui-vue`; they show how components behave, they cannot be imported.",
@@ -162,7 +155,6 @@
    "group": "material-web",
    "file": "content/material-web/components/app-bar.md",
    "title": "App bar: md-gb-app-bar (labs gb, Expressive)",
-   "titlePl": "Górny pasek aplikacji",
    "summary": "Labs gb top app bar with size sm/md/lg (64dp one row; 112/120dp flexible two-row, 136/152dp with subtitle) and a 56dp search variant; slots leading, trailing, subtitle, search; no ARIA role of its own; M3UI MTopAppBar offers center/small/medium/large, scroll behaviours and a navigation event.",
    "mdElements": [
     "md-gb-app-bar"
@@ -190,13 +182,7 @@
     "scrolled",
     "flexible",
     "expressive",
-    "labs gb",
-    "pasek aplikacji",
-    "górny pasek",
-    "tytuł",
-    "podtytuł",
-    "wyszukiwanie",
-    "przewijanie"
+    "labs gb"
    ],
    "sections": {
     "summary": "The top app bar carries the page title, a navigation icon and actions. Stable Material Web never shipped one (it is on\nthe frozen roadmap); `labs/gb` has an Expressive `md-gb-app-bar` built from the latest tokens.",
@@ -251,7 +237,6 @@
    "group": "material-web",
    "file": "content/material-web/components/badge.md",
    "title": "Badge: md-badge (labs)",
-   "titlePl": "Plakietka (badge)",
    "summary": "Labs element: 6dp dot or 16dp large badge with a text value, error colours, corner-full; no ARIA of its own; M3UI MBadge overlays a count (max 99) or dot on a child with colour and position options.",
    "mdElements": [
     "md-badge",
@@ -272,12 +257,7 @@
     "count",
     "dot",
     "indicator",
-    "labs",
-    "plakietka",
-    "licznik",
-    "powiadomienie",
-    "kropka",
-    "wskaźnik"
+    "labs"
    ],
    "sections": {
     "summary": "A badge shows a status dot or a short count on an icon or avatar. In Material Web it lives in `labs/` (experimental) and\nhas a single `value` property; an Expressive `md-gb-badge` exists in `labs/gb`.",
@@ -328,7 +308,6 @@
    "group": "material-web",
    "file": "content/material-web/components/button.md",
    "title": "Buttons: md-elevated/filled/filled-tonal/outlined/text-button and md-gb-button",
-   "titlePl": "Przyciski: md-*-button i md-gb-button",
    "summary": "Common buttons in five variants; stable elements are one 40dp size with a 48dp touch target and act as form submitters (type=submit by default); labs gb adds Expressive sizes xs–xl, square shape and toggle.",
    "mdElements": [
     "md-elevated-button",
@@ -357,12 +336,7 @@
     "elevated button",
     "touch target",
     "soft disabled",
-    "submit",
-    "przycisk",
-    "przycisk wypełniony",
-    "przycisk obrysowany",
-    "przycisk tekstowy",
-    "cel dotykowy"
+    "submit"
    ],
    "sections": {
     "summary": "Material Web has five stable button elements (one per M3 variant) and an Expressive `md-gb-button` in labs. M3UI has\none `MButton` with a `variant` prop and a separate `MToggleButton` for the Expressive toggle. Same visual model, very\ndifferent element API.",
@@ -462,7 +436,6 @@
    "group": "material-web",
    "file": "content/material-web/components/button-group.md",
    "title": "Button group: md-gb-button-group (labs gb, Expressive)",
-   "titlePl": "Grupa przycisków",
    "summary": "Labs gb group of buttons, variant standard (spaced) or connected, selection none/single/multiple, required, shared change/input events, shape morph with inner corner sizes; groups children by aria-pressed; M3UI MButtonGroup mirrors variants and selection with options, sizes xs–xl and role=group.",
    "mdElements": [
     "md-gb-button-group"
@@ -488,12 +461,7 @@
     "toggle group",
     "expressive",
     "labs gb",
-    "segmented",
-    "grupa przycisków",
-    "połączone",
-    "wybór",
-    "wielokrotny wybór",
-    "przełącznik"
+    "segmented"
    ],
    "sections": {
     "summary": "The M3 Expressive button group places related buttons together and optionally manages their selected state.\n`md-gb-button-group` (labs gb) wraps `md-gb-button`s; it supersedes the classic segmented button.",
@@ -548,7 +516,6 @@
    "group": "material-web",
    "file": "content/material-web/components/card.md",
    "title": "Card: md-elevated-card, md-filled-card, md-outlined-card (labs)",
-   "titlePl": "Karta",
    "summary": "Labs containers with three variants (elevated level1, filled highest, outlined 1px), 12dp corners, no built-in interactivity, header/media/actions layout left to the author; M3UI MCard adds title/subtitle/image slots, clickable role=button and disabled.",
    "mdElements": [
     "md-elevated-card",
@@ -573,12 +540,7 @@
     "outlined",
     "container",
     "surface",
-    "labs",
-    "karta",
-    "kontener",
-    "powierzchnia",
-    "elementy karty",
-    "klikalna karta"
+    "labs"
    ],
    "sections": {
     "summary": "Cards group related content on one surface. Material Web provides only the surface, in three variants, as labs\nelements; M3UI's `MCard` is a richer component with an optional interactive mode.",
@@ -637,7 +599,6 @@
    "group": "material-web",
    "file": "content/material-web/components/checkbox.md",
    "title": "Checkbox: md-checkbox, md-gb-checkbox",
-   "titlePl": "Pole wyboru (checkbox)",
    "summary": "18dp box with 2dp corners and 2dp outline in a 40dp state layer and 48dp touch target; form-associated with required/value/validity; indeterminate exposed as aria-checked=mixed.",
    "mdElements": [
     "md-checkbox",
@@ -659,11 +620,7 @@
     "form",
     "required",
     "aria-label",
-    "touch target",
-    "pole wyboru",
-    "zaznaczenie",
-    "zaznacz wszystko",
-    "częściowo zaznaczony"
+    "touch target"
    ],
    "sections": {
     "summary": "A checkbox selects zero or more options or toggles one setting that applies on save. Both libraries wrap a native\n`<input type=\"checkbox\">`; Material Web also makes the host a form-associated element with constraint validation.",
@@ -710,7 +667,6 @@
    "group": "material-web",
    "file": "content/material-web/components/chips.md",
    "title": "Chips: md-chip-set, md-assist-chip, md-filter-chip, md-input-chip, md-suggestion-chip, md-gb-chip",
-   "titlePl": "Chipy (filtry, sugestie, wprowadzone wartości)",
    "summary": "Four M3 chip types in a chip set that is one tab stop with arrow-key navigation (role toolbar); multi-action chips move between primary and remove actions with arrows; 32dp, corner-small.",
    "mdElements": [
     "md-chip-set",
@@ -740,11 +696,7 @@
     "suggestion chip",
     "removable",
     "roving tabindex",
-    "filtr",
-    "etykieta",
-    "tag",
-    "usuń",
-    "zestaw chipów"
+    "tag"
    ],
    "sections": {
     "summary": "Chips are compact actions, filters, entered values or suggestions. Material Web always groups them in `md-chip-set`,\nwhich owns keyboard navigation. M3UI's `MChip` is a single chip (`type` selects the M3 chip kind); there is no chip-set\ncomponent.",
@@ -823,7 +775,6 @@
    "group": "material-web",
    "file": "content/material-web/components/dialog.md",
    "title": "Dialog: md-dialog",
-   "titlePl": "Okno dialogowe",
    "summary": "Modal dialog on a native <dialog>: 280–560dp wide, extra-large corners, headline/content/actions slots, scrim at 32%, built-in focus trap, Escape and scrim click cancel, alert type, form method=dialog and returnValue; M3UI MDialog has Escape stack and scroll lock but no focus trap.",
    "mdElements": [
     "md-dialog"
@@ -847,12 +798,7 @@
     "escape",
     "returnvalue",
     "form method dialog",
-    "confirm",
-    "okno dialogowe",
-    "modalne",
-    "potwierdzenie",
-    "pułapka fokusu",
-    "zasłona"
+    "confirm"
    ],
    "sections": {
     "summary": "`md-dialog` wraps a native `<dialog>` opened with `showModal()`, adds M3 styling, enter and exit animations, a scrim and\na focus trap, and exposes the native `returnValue` / `form method=\"dialog\"` contract. M3UI's `MDialog` is a Vue\nTeleport modal with its own Escape stack and scroll lock; the two differ mostly in focus handling and how the result of\nthe dialog is reported.",
@@ -939,7 +885,6 @@
    "group": "material-web",
    "file": "content/material-web/components/divider.md",
    "title": "Divider: md-divider",
-   "titlePl": "Separator (divider)",
    "summary": "1px outline-variant line, full width, with inset, inset-start and inset-end (16dp) and no ARIA role of its own; M3UI MDivider adds vertical and labelled forms, role=separator, and a 64dp left inset.",
    "mdElements": [
     "md-divider",
@@ -962,11 +907,7 @@
     "hr",
     "inset",
     "outline variant",
-    "role separator",
-    "linia",
-    "rozdzielacz",
-    "podział",
-    "wcięcie"
+    "role separator"
    ],
    "sections": {
     "summary": "A divider is a 1px line separating content. `md-divider` is a purely visual element; semantics come from the author.\n\nLabs gb has `md-gb-divider` on the latest tokens (source: material-web@875a8b6:labs/gb/components/all.ts); the stable element is described below.",
@@ -1025,7 +966,6 @@
    "group": "material-web",
    "file": "content/material-web/components/elevation.md",
    "title": "Elevation: md-elevation",
-   "titlePl": "Wzniesienie (cień)",
    "summary": "Helper element that paints the M3 two-layer shadow for --md-elevation-level 0–5 inside a position:relative parent and animates between levels; M3UI uses shadow-elevation-1..5 utilities and surface-container colours instead of a component or surface tint.",
    "mdElements": [
     "md-elevation"
@@ -1044,12 +984,7 @@
     "box-shadow",
     "surface tint",
     "shadow-elevation",
-    "depth",
-    "wzniesienie",
-    "cień",
-    "poziom",
-    "głębia",
-    "tonalna"
+    "depth"
    ],
    "sections": {
     "summary": "Material 3 has six elevation levels (0, 1, 3, 6, 8, 12dp, named level0 to level5). `md-elevation` renders the shadows\nfor a level so any surface can use them; it has no properties of its own.",
@@ -1096,7 +1031,6 @@
    "group": "material-web",
    "file": "content/material-web/components/fab.md",
    "title": "Floating action buttons: md-fab, md-branded-fab, md-gb-fab",
-   "titlePl": "Pływający przycisk akcji (FAB)",
    "summary": "The primary screen action: stable md-fab has surface/primary/secondary/tertiary colors and small/medium/large sizes (40/56/96dp), extended with a label; Expressive tokens add primary vs primary-container colors and an 80dp medium size.",
    "mdElements": [
     "md-fab",
@@ -1120,10 +1054,7 @@
     "primary action",
     "lowered",
     "speed dial",
-    "fab menu",
-    "główna akcja",
-    "przycisk pływający",
-    "rozszerzony fab"
+    "fab menu"
    ],
    "sections": {
     "summary": "A FAB carries the single most important action of a screen. Material Web's `md-fab` is a plain button with an icon\nslot and optional `label` (extended FAB). M3UI's `MFab` adds a speed dial, a custom expanding panel and scroll-driven\ncollapse; `MFabMenu` is the M3 Expressive FAB menu.",
@@ -1218,7 +1149,6 @@
    "group": "material-web",
    "file": "content/material-web/components/field.md",
    "title": "Field: md-filled-field, md-outlined-field",
-   "titlePl": "Pole (kontener pola formularza)",
    "summary": "Internal container behind text fields and selects: filled (extra-small top corners, bottom indicator) or outlined (1px outline with a label notch) with floating label, supporting text, error text role=alert, counter and start/end slots; M3UI has no public field component, MTextField and MSelect implement it.",
    "mdElements": [
     "md-filled-field",
@@ -1244,13 +1174,7 @@
     "error text",
     "counter",
     "notch",
-    "label",
-    "pole",
-    "kontener pola",
-    "etykieta pływająca",
-    "tekst pomocniczy",
-    "komunikat błędu",
-    "licznik"
+    "label"
    ],
    "sections": {
     "summary": "The field elements draw the shared chrome of text-like controls: container, label, start and end content, supporting\ntext. They are used inside `md-filled-text-field`, `md-outlined-text-field` and the selects; the slotted input is\nsupplied by the host component. They are documented only in source (no catalog page). For the user-facing component\nsee `text-field.md`.",
@@ -1305,7 +1229,6 @@
    "group": "material-web",
    "file": "content/material-web/components/focus-ring.md",
    "title": "Focus ring: md-focus-ring",
-   "titlePl": "Pierścień fokusu",
    "summary": "Animated 3dp keyboard-focus indicator in secondary colour, attached to a control by parent, for= or attach(); shown only on :focus-visible, hidden on pointerdown and aria-hidden; M3UI exposes it as the v-focus-ring directive (3dp outline, 2dp offset, no animation).",
    "mdElements": [
     "md-focus-ring"
@@ -1327,10 +1250,6 @@
     "outline",
     "accessibility",
     "a11y",
-    "pierścień fokusu",
-    "wskaźnik fokusu",
-    "fokus klawiatury",
-    "dostępność",
     "v-focus-ring"
    ],
    "sections": {
@@ -1386,7 +1305,6 @@
    "group": "material-web",
    "file": "content/material-web/components/icon.md",
    "title": "Icon: md-icon",
-   "titlePl": "Ikona",
    "summary": "24px inline-flex slot for a Material Symbols ligature, code point or SVG; font Material Symbols Outlined, fill via font-variation-settings, aria-hidden by default (opt out with aria-hidden=false); M3UI MIcon renders the ligature name with size, filled and an optional label that makes it role=img.",
    "mdElements": [
     "md-icon"
@@ -1408,12 +1326,7 @@
     "svg",
     "fill",
     "font-variation-settings",
-    "aria-hidden",
-    "ikona",
-    "symbole",
-    "wypełnienie",
-    "czcionka ikon",
-    "etykieta ikony"
+    "aria-hidden"
    ],
    "sections": {
     "summary": "`md-icon` is a thin wrapper that sizes and aligns whatever icon you slot: a Material Symbols ligature name, a code\npoint, or an inline `<svg>`. Most Material Web components accept icons through `slot=\"icon\"`, `slot=\"start\"` etc.",
@@ -1464,7 +1377,6 @@
    "group": "material-web",
    "file": "content/material-web/components/icon-button.md",
    "title": "Icon buttons: md-icon-button, md-filled/filled-tonal/outlined-icon-button, md-gb-icon-button",
-   "titlePl": "Przyciski z ikoną",
    "summary": "Icon-only buttons in four styles with toggle support; stable 40dp with a 48dp touch target, gb Expressive adds sizes xs–xl, narrow/default/wide widths and square shape.",
    "mdElements": [
     "md-icon-button",
@@ -1488,11 +1400,7 @@
     "standard icon button",
     "filled icon button",
     "aria-label",
-    "selected icon",
-    "przycisk ikony",
-    "ikona",
-    "przełącznik ikony",
-    "etykieta dostępności"
+    "selected icon"
    ],
    "sections": {
     "summary": "Icon buttons show one icon and need an accessible name. Material Web splits styles into four elements and supports\ntoggling with a second icon in `slot=\"selected\"`. M3UI's `MIconButton` takes the icon name as a prop and becomes a\ntoggle when `checked` is bound.",
@@ -1575,7 +1483,6 @@
    "group": "material-web",
    "file": "content/material-web/components/list.md",
    "title": "List: md-list, md-list-item",
-   "titlePl": "Lista",
    "summary": "Vertical list of 56/72/88dp rows (one to three lines) with overline, headline, supporting text and start/end slots; items are text, button or link; roving tabindex with wrapping arrows, Home/End; M3UI MList/MListItem adds expandable, segmented, selectable (listbox) and trailing controls.",
    "mdElements": [
     "md-list",
@@ -1607,13 +1514,7 @@
     "trailing",
     "avatar",
     "divider",
-    "roving tabindex",
-    "lista",
-    "element listy",
-    "wiersz",
-    "awatar",
-    "rozdzielacz",
-    "wiersze"
+    "roving tabindex"
    ],
    "sections": {
     "summary": "`md-list` is a `role=\"list\"` container whose `md-list-item` children render as `li`, `a` or `button` depending on\n`type` (`text` default, `button`, `link`). It provides rows of one, two or three lines with leading and trailing\ncontent. M3UI covers the same visual ground and adds expandable rows, segmented lists, selectable (listbox) lists and\nbuilt-in trailing checkbox/switch.\n\nLabs gb also has `md-gb-list` and `md-gb-list-item` on the latest (Expressive) tokens; they are not detailed here (source: material-web@875a8b6:labs/gb/components/all.ts).",
@@ -1692,7 +1593,6 @@
    "group": "material-web",
    "file": "content/material-web/components/menu.md",
    "title": "Menu: md-menu, md-menu-item, md-sub-menu",
-   "titlePl": "Menu",
    "summary": "Anchored popup with role=menu, items with roving tabindex, wrap-around arrows, typeahead, Escape and focus-out closing, restore-focus and cascading sub-menus (ArrowRight/Left, 400ms hover delay); 112dp min width, extra-small corners, level2; M3UI MMenu has arrows and Escape but no role, typeahead, Home/End or focus return.",
    "mdElements": [
     "md-menu",
@@ -1726,12 +1626,7 @@
     "positioning",
     "popover",
     "role menu",
-    "menuitem",
-    "menu rozwijane",
-    "podmenu",
-    "element menu",
-    "kotwica",
-    "nawigacja klawiaturą"
+    "menuitem"
    ],
    "sections": {
     "summary": "`md-menu` is a popup surface positioned against an anchor element. It is a real ARIA `menu`: items are in a roving\ntabindex, arrow keys wrap, typing jumps to a matching item, Escape and focus leaving close it, and focus returns to the\nelement that had it before opening. `md-sub-menu` nests menus. M3UI's `MMenu` covers positioning, submenus and Escape,\nbut has less keyboard and ARIA machinery.\n\nLabs gb adds `md-gb-menu`, `md-gb-menu-group` and `md-gb-menu-item` (the Expressive menu, comparable to M3UI's `variant=\"expressive\"`); they are not detailed here (source: material-web@875a8b6:labs/gb/components/all.ts).",
@@ -1834,7 +1729,6 @@
    "group": "material-web",
    "file": "content/material-web/components/nav-rail.md",
    "title": "Navigation rail: md-gb-nav-rail, md-gb-nav-rail-item (labs gb, Expressive)",
-   "titlePl": "Boczny pasek nawigacji (rail)",
    "summary": "Labs gb rail: 96dp wide, 64dp items with a 56×32dp indicator, optional expanded state 220–360dp, collapsible, modal, alignment top/center/bottom, vertical or horizontal item layout, header slot, toggle button with aria-expanded; M3UI MNavigationRail is a nav with w-20, expanded and modal states and Escape through the stack.",
    "mdElements": [
     "md-gb-nav-rail",
@@ -1860,12 +1754,7 @@
     "nav item",
     "badge",
     "expressive",
-    "labs gb",
-    "boczny pasek",
-    "nawigacja",
-    "rozwinięty",
-    "zwijany",
-    "element nawigacji"
+    "labs gb"
    ],
    "sections": {
     "summary": "The rail holds three to seven destinations on medium and large screens. The Expressive rail can expand into a wider\ndrawer-like panel. Stable Material Web has no rail; `md-gb-nav-rail` is in labs gb.",
@@ -1928,7 +1817,6 @@
    "group": "material-web",
    "file": "content/material-web/components/navigation-bar.md",
    "title": "Navigation bar: md-navigation-bar, md-navigation-tab (labs)",
-   "titlePl": "Dolny pasek nawigacji",
    "summary": "Labs bottom navigation: 80dp bar, 64×32dp pill indicator, tab icons and labels with optional badge, role=tablist/tab, roving tabindex with arrows and End, active-index; M3UI MNavigationBar and MShortNavigationBar are buttons in a nav with no roles.",
    "mdElements": [
     "md-navigation-bar",
@@ -1956,12 +1844,7 @@
     "tablist",
     "pill indicator",
     "badge",
-    "labs",
-    "pasek nawigacji",
-    "dolna nawigacja",
-    "zakładka nawigacji",
-    "wskaźnik",
-    "plakietka"
+    "labs"
    ],
    "sections": {
     "summary": "The navigation bar switches between 3 to 5 top-level destinations on compact screens. Material Web has a labs version\n(`md-navigation-bar` with `md-navigation-tab` children) and an Expressive one in `labs/gb` (`md-gb-nav-bar`).",
@@ -2016,7 +1899,6 @@
    "group": "material-web",
    "file": "content/material-web/components/navigation-drawer.md",
    "title": "Navigation drawer: md-navigation-drawer, md-navigation-drawer-modal (labs)",
-   "titlePl": "Szuflada nawigacji",
    "summary": "Labs drawer, standard (inline, surface) and modal (scrim, level1, Escape closes, role=dialog), 360dp wide, 56dp items with a 336dp pill indicator, pivot start/end; M3UI MNavigationDrawer takes sections of items and adds collapsed, sides, swipe and accordion modes.",
    "mdElements": [
     "md-navigation-drawer",
@@ -2040,12 +1922,7 @@
     "modal drawer",
     "standard drawer",
     "scrim",
-    "labs",
-    "szuflada nawigacji",
-    "menu boczne",
-    "panel boczny",
-    "modalna",
-    "nawigacja boczna"
+    "labs"
    ],
    "sections": {
     "summary": "The drawer holds destinations for large or tablet layouts, or slides over the content as a modal on compact screens.\nIn Material Web labs it is only the container: you slot your own items (for example `md-list`).",
@@ -2104,7 +1981,6 @@
    "group": "material-web",
    "file": "content/material-web/overview.md",
    "title": "Material Web as an M3 reference: status, layers and how to use it",
-   "titlePl": "Material Web jako wzorzec M3: stan, warstwy i jak z niego korzystać",
    "summary": "Google's Lit implementation of Material 3, in maintenance mode: stable md-* components follow pre-Expressive tokens (v0_192), labs/gb follows the latest Expressive tokens; use it for M3 facts, never for M3UI API.",
    "mdElements": [],
    "mdStatus": null,
@@ -2120,11 +1996,7 @@
     "maintenance mode",
     "lit",
     "web components",
-    "labs",
-    "wzorzec",
-    "implementacja referencyjna",
-    "specyfikacja",
-    "tryb utrzymania"
+    "labs"
    ],
    "sections": {
     "summary": "Material Web (MWC, npm `@material/web` 2.5.0) is Google's open-source implementation of Material 3 as Lit web\ncomponents (`<md-filled-button>`, `<md-outlined-text-field>`…). In this knowledge base it is a **P3 source**: it tells\nyou what M3 specifies (token names and values, sizes, states, keyboard and ARIA behaviour), written as code. It is\n**not** a source for the M3UI API: M3UI is a separate Vue library with its own props and behaviour, and a Material Web\nattribute never implies an M3UI prop (P1 rule in `docs/prompts/m3ui-mcp-biblioteka.md`).",
@@ -2215,7 +2087,6 @@
    "group": "material-web",
    "file": "content/material-web/components/progress.md",
    "title": "Progress: md-linear-progress, md-circular-progress",
-   "titlePl": "Wskaźnik postępu",
    "summary": "Linear (4dp track and indicator) and circular (48dp, 4dp stroke) progress with value/max (0–1 default), indeterminate and four-color modes, role=progressbar with aria-valuemin/max/now; M3UI MProgressBar and MCircleProgressBar use a 0–100 value, add wavy variants, and take label as visible text.",
    "mdElements": [
     "md-linear-progress",
@@ -2243,13 +2114,7 @@
     "determinate",
     "four color",
     "progressbar role",
-    "buffer",
-    "wskaźnik postępu",
-    "pasek postępu",
-    "koło",
-    "ładowanie",
-    "nieokreślony",
-    "wartość"
+    "buffer"
    ],
    "sections": {
     "summary": "Both Material Web indicators share one base class with `value`, `max`, `indeterminate` and `four-color`, and render\n`role=\"progressbar\"`. Stable Material Web only has the classic flat indicators; the Expressive wavy forms and the\nshape-morphing loading indicator exist only in M3UI.",
@@ -2316,7 +2181,6 @@
    "group": "material-web",
    "file": "content/material-web/components/radio.md",
    "title": "Radio button: md-radio, md-gb-radio",
-   "titlePl": "Przycisk opcji (radio)",
    "summary": "20dp radio icon in a 40dp state layer and 48dp touch target; radios sharing a name form one tab stop with arrow-key selection (single-selection controller); the author supplies role=radiogroup and its label.",
    "mdElements": [
     "md-radio",
@@ -2339,10 +2203,7 @@
     "radiogroup",
     "single selection",
     "arrow keys",
-    "roving tabindex",
-    "przycisk opcji",
-    "wybór jednej opcji",
-    "grupa opcji"
+    "roving tabindex"
    ],
    "sections": {
     "summary": "Radios pick exactly one option from a short visible list. Material Web implements the APG radio-group keyboard model\nitself; M3UI renders native radios and leaves grouping to the browser, but without a shared `name`.",
@@ -2397,7 +2258,6 @@
    "group": "material-web",
    "file": "content/material-web/components/ripple.md",
    "title": "Ripple: md-ripple",
-   "titlePl": "Efekt fali (ripple)",
    "summary": "Hover and pressed state layer plus a touch-aware press ripple (450ms grow, 150ms touch delay, 225ms minimum hold) attached to a position:relative control; M3UI offers the v-ripple directive (pointerdown ripple only) and v-state-layer (hover 8%, focus/press 10%).",
    "mdElements": [
     "md-ripple"
@@ -2421,12 +2281,7 @@
     "press effect",
     "interaction",
     "v-ripple",
-    "v-state-layer",
-    "efekt fali",
-    "warstwa stanu",
-    "naciśnięcie",
-    "interakcja",
-    "dotyk"
+    "v-state-layer"
    ],
    "sections": {
     "summary": "`md-ripple` paints the two M3 interaction layers on a control: the **state layer** (a tint on hover and press) and the\n**ripple** (a growing circle from the press point). Material Web fuses both in one element; M3UI separates them into\n`v-ripple` and `v-state-layer`.",
@@ -2493,7 +2348,6 @@
    "group": "material-web",
    "file": "content/material-web/components/segmented-button.md",
    "title": "Segmented button: md-outlined-segmented-button(-set) (labs)",
-   "titlePl": "Przycisk segmentowy",
    "summary": "Labs outlined segmented buttons in a set: 40dp, full-round outer corners, 1px outline, secondary-container when selected, check mark unless no-checkmark, multiselect on the set, role=group with aria-pressed; M3UI MSegmentedButton takes an options array, density, colour and the same group/aria-pressed semantics.",
    "mdElements": [
     "md-outlined-segmented-button",
@@ -2517,12 +2371,7 @@
     "multi select",
     "toggle group",
     "aria-pressed",
-    "labs",
-    "przycisk segmentowy",
-    "grupa przycisków",
-    "wybór pojedynczy",
-    "wielokrotny",
-    "przełącznik grupy"
+    "labs"
    ],
    "sections": {
     "summary": "Segmented buttons let the user pick one or several of two to five related options. Material Web has only the outlined\nform in labs; the M3 Expressive successor is the connected **button group** (`md-gb-button-group`, labs/gb).",
@@ -2573,7 +2422,6 @@
    "group": "material-web",
    "file": "content/material-web/components/select.md",
    "title": "Select: md-filled-select, md-outlined-select, md-select-option",
-   "titlePl": "Lista wyboru (select)",
    "summary": "Form-associated single-value select on md-field + md-menu: role=combobox with a listbox of options, 56dp field, 48dp options, typeahead, open keys Space/Enter/ArrowUp/Down, error text, required; M3UI MSelect is an object-valued v-model with docked or modal mode and no form name or typeahead.",
    "mdElements": [
     "md-filled-select",
@@ -2602,13 +2450,7 @@
     "filled",
     "outlined",
     "required",
-    "error text",
-    "lista rozwijana",
-    "wybór",
-    "pole wyboru",
-    "opcja",
-    "formularz",
-    "walidacja"
+    "error text"
    ],
    "sections": {
     "summary": "`md-filled-select` and `md-outlined-select` are text-field-looking controls that open an `md-menu` of\n`md-select-option` items. The select is form associated (`name`, `value`, `required`, validity) and exposes the ARIA\ncombobox pattern. M3UI's `MSelect` is the same visual idea driven by an `options` array.",
@@ -2687,7 +2529,6 @@
    "group": "material-web",
    "file": "content/material-web/components/slider.md",
    "title": "Slider: md-slider, md-gb-slider",
-   "titlePl": "Suwak",
    "summary": "Stable md-slider is the pre-Expressive slider (4dp track, 20dp round handle) built on native range inputs; Expressive tokens use a 4×44dp bar handle and track heights 16/24/40/56/96dp for sizes xs–xl.",
    "mdElements": [
     "md-slider",
@@ -2711,12 +2552,7 @@
     "step",
     "continuous",
     "discrete",
-    "centered slider",
-    "suwak",
-    "zakres",
-    "wartość",
-    "krok",
-    "przedział"
+    "centered slider"
    ],
    "sections": {
     "summary": "A slider picks a value or a range from a continuous or stepped scale. Stable Material Web still ships the\npre-Expressive look; its labs `md-gb-slider` and the latest tokens follow M3 Expressive, which M3UI's `MSlider` also\nimplements (bar thumb, thick rounded track with a gap, sizes xs–xl).",
@@ -2814,7 +2650,6 @@
    "group": "material-web",
    "file": "content/material-web/components/snackbar.md",
    "title": "Snackbar: md-gb-snackbar (labs gb, Expressive)",
-   "titlePl": "Snackbar (komunikat)",
    "summary": "Labs gb snackbar: 48dp min height, 344–672dp wide, inverse-surface, 150ms open and 75ms close, action and close buttons, 5s auto-dismiss paused on hover and focus, Escape dismisses, role=status with aria-live polite; M3UI useToast + MSnackbar have variants and a progress bar but no live region.",
    "mdElements": [
     "md-gb-snackbar"
@@ -2839,10 +2674,6 @@
     "action",
     "timeout",
     "labs gb",
-    "komunikat",
-    "powiadomienie",
-    "automatyczne zamknięcie",
-    "czytnik ekranu",
     "region live"
    ],
    "sections": {
@@ -2898,7 +2729,6 @@
    "group": "material-web",
    "file": "content/material-web/SOURCE.md",
    "title": "Material Web: pinned source",
-   "titlePl": "Material Web: przypięte źródło",
    "summary": "Where the Material Web clone used by content/material-web comes from, at which commit, and under which licence.",
    "mdElements": [],
    "mdStatus": null,
@@ -2909,10 +2739,7 @@
     "source",
     "sha",
     "license",
-    "apache",
-    "źródło",
-    "licencja",
-    "wersja"
+    "apache"
    ],
    "sections": {
     "summary": "Material Web (`@material/web`) is Google's reference implementation of Material 3 as Lit web components. It is a\n**P3 source** for this knowledge base: it documents the M3 specification in code (token names and values, dimensions,\nstates, keyboard and ARIA behaviour). It says nothing about the M3UI API; every M3UI statement in\n`content/material-web/` is checked against `node_modules/@m3ui-vue/m3ui-vue` (P1).",
@@ -2945,7 +2772,6 @@
    "group": "material-web",
    "file": "content/material-web/components/split-button.md",
    "title": "Split button: md-gb-split-button (labs gb, Expressive)",
-   "titlePl": "Przycisk dzielony",
    "summary": "Labs gb split button: a leading main-action button and a trailing menu button (popovertarget) 2dp apart, colours filled/elevated/tonal/outlined, sizes xs–xl, selected while the popover is open; M3UI MSplitButton takes label, icon and items, with aria-haspopup menu on the toggle.",
    "mdElements": [
     "md-gb-split-button"
@@ -2969,11 +2795,7 @@
     "main action",
     "dropdown",
     "expressive",
-    "labs gb",
-    "przycisk dzielony",
-    "akcja główna",
-    "menu rozwijane",
-    "strzałka"
+    "labs gb"
    ],
    "sections": {
     "summary": "A split button pairs a primary action with a menu of alternatives. The labs gb element only lays out and styles two\nbuttons you provide; the menu is a native popover.",
@@ -3028,7 +2850,6 @@
    "group": "material-web",
    "file": "content/material-web/components/switch.md",
    "title": "Switch: md-switch, md-gb-switch",
-   "titlePl": "Przełącznik",
    "summary": "52×32dp track with a handle that grows 16→24→28dp (unselected, selected/with icon, pressed); native checkbox with role=switch, form-associated; optional icons.",
    "mdElements": [
     "md-switch",
@@ -3048,11 +2869,7 @@
     "toggle",
     "role switch",
     "on off",
-    "icons",
-    "przełącznik",
-    "włącz",
-    "wyłącz",
-    "ustawienie"
+    "icons"
    ],
    "sections": {
     "summary": "A switch turns one setting on or off immediately. Material Web renders `<input type=\"checkbox\" role=\"switch\">`;\nM3UI renders `<input type=\"checkbox\">` without the switch role.",
@@ -3099,7 +2916,6 @@
    "group": "material-web",
    "file": "content/material-web/components/tabs.md",
    "title": "Tabs: md-tabs, md-primary-tab, md-secondary-tab",
-   "titlePl": "Karty (zakładki)",
    "summary": "Tab bar with role=tablist/tab, roving tabindex, ArrowLeft/Right wrap, Home/End and optional auto-activate; primary tabs 48/64dp with a 3dp rounded indicator, secondary tabs 48dp with a 2dp indicator; M3UI MTabs is a row of plain buttons with a spring indicator and no tab roles or arrow keys.",
    "mdElements": [
     "md-tabs",
@@ -3127,12 +2943,7 @@
     "indicator",
     "auto activate",
     "scrollable",
-    "aria-controls",
-    "zakładki",
-    "karty",
-    "pasek kart",
-    "wskaźnik",
-    "panel zakładki"
+    "aria-controls"
    ],
    "sections": {
     "summary": "`md-tabs` is a `tablist` of `md-primary-tab` or `md-secondary-tab` elements. It owns selection, the moving indicator,\nscrolling of an overflowing bar and keyboard navigation. Tab panels are plain elements you wire with `aria-controls`.\nM3UI's `MTabs` renders the same two looks from a `tabs` array but as plain buttons.\n\nLabs gb has `md-gb-tabs` and `md-gb-tab` on the latest tokens (source: material-web@875a8b6:labs/gb/components/all.ts); the stable elements are described below.",
@@ -3211,7 +3022,6 @@
    "group": "material-web",
    "file": "content/material-web/components/text-field.md",
    "title": "Text field: md-filled-text-field, md-outlined-text-field",
-   "titlePl": "Pole tekstowe",
    "summary": "Filled and outlined text fields built on md-*-field: native input or textarea, floating label, supporting/error text with role=alert, character counter, prefix/suffix, constraint validation; input wired with aria-invalid and aria-describedby.",
    "mdElements": [
     "md-filled-text-field",
@@ -3242,13 +3052,7 @@
     "prefix",
     "suffix",
     "validation",
-    "inputmode",
-    "pole tekstowe",
-    "pole wprowadzania",
-    "etykieta",
-    "komunikat błędu",
-    "walidacja",
-    "licznik znaków"
+    "inputmode"
    ],
    "sections": {
     "summary": "Text fields let users type text. Material Web's elements are full form controls (validation, form value, input\nattributes passed through). M3UI's `MTextField` is a styled v-model input with label, hint and error text, and a\nseparate family of specialised fields (`MNumberField`, `MMaskField`, `MSearchField`, `MPhoneInput`…).",
@@ -3327,7 +3131,6 @@
    "group": "material-web",
    "file": "content/material-web/tokens.md",
    "title": "md.sys.* tokens (Material Web) mapped to M3UI theme tokens",
-   "titlePl": "Tokeny md.sys.* (Material Web) i ich odpowiedniki w motywie M3UI",
    "summary": "System tokens for color, typescale, shape, elevation, motion and state from Material Web, with the M3UI Tailwind class or CSS variable for each and every difference or gap stated explicitly; full values in tokens.json.",
    "mdElements": [],
    "mdStatus": null,
@@ -3344,14 +3147,7 @@
     "spring",
     "state layer",
     "tailwind",
-    "css variables",
-    "tokeny",
-    "kolory",
-    "typografia",
-    "kształt",
-    "cień",
-    "ruch",
-    "zaokrąglenie"
+    "css variables"
    ],
    "sections": {
     "summary": "Material Web names its design tokens `md.sys.<group>.<name>` (CSS: `--md-sys-<group>-<name>`). M3UI exposes the same\nroles as Tailwind v4 theme variables (`--color-*`, `--text-*`, `--radius-*`, `--shadow-*`, `--ease-*`, `--duration-*`)\nand therefore as utilities (`bg-primary`, `text-title-medium`, `rounded-xl`, `shadow-elevation-2`, `ease-emphasized`)\n(source: pkg:src/styles/theme.css:16-267; pkg:dist/api.json). This page lists the mapping and every difference.\n`tokens.json` (generated by `gen-tokens.ts` in this folder) holds all values side by side.\n\nTwo Material Web token sets matter (see `overview.md`):\n\n- **latest** (`tokens/versions/latest/sass`, Expressive, design system 34.0.21): used by `labs/gb` and by this page.\n- **v0_192** (pre-Expressive): what the stable `md-*` components compile with. Where v0_192 differs it is noted.",
@@ -3481,7 +3277,6 @@
    "group": "material-web",
    "file": "content/material-web/components/toolbar.md",
    "title": "Toolbar: md-gb-toolbar (labs gb, Expressive)",
-   "titlePl": "Pasek narzędzi",
    "summary": "Labs gb toolbar of buttons and icon buttons: floating pill (64dp tall or 64dp wide vertical) or docked full-width bar (64dp, square), colour standard or vibrant, slots leading/default/trailing; no role of its own; M3UI MToolbar adds a paired FAB, collapse on scroll and surface/primary/secondary/tertiary colours.",
    "mdElements": [
     "md-gb-toolbar"
@@ -3506,12 +3301,7 @@
     "standard",
     "actions",
     "expressive",
-    "labs gb",
-    "pasek narzędzi",
-    "pływający",
-    "zadokowany",
-    "pionowy",
-    "akcje"
+    "labs gb"
    ],
    "sections": {
     "summary": "A toolbar groups the actions that apply to the current content. M3 Expressive defines a floating toolbar (a pill that\nhovers over content) and a docked one (a full-width bar). Stable Material Web has none; `md-gb-toolbar` is in labs gb.",

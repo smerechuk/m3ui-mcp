@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MBadge }
 related: [MIconButton, MAvatar, MNavigationBar, MNavigationRail, MChip, MListItem]
-keywords: [badge, notification count, dot indicator, unread, counter, overlay indicator, max 99+, plakietka, licznik, powiadomienie, kropka, nieprzeczytane, wskaźnik, liczba, nakładka]
+keywords: [badge, notification count, dot indicator, unread, counter, overlay indicator, max 99+]
 sources:
   - "pkg:src/components/MBadge.vue"
   - "pkg:src/components/MNavigationBar.vue"

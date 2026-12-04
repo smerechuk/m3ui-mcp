@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MShader }
 related: [MAspectRatio, MSpinner, MSlider]
-keywords: [shader, webgl, webgl2, webgpu, glsl, wgsl, canvas, shadertoy, graphics, animation, efekt, grafika, płótno, animacja]
+keywords: [shader, webgl, webgl2, webgpu, glsl, wgsl, canvas, shadertoy, graphics, animation]
 sources:
   - "pkg:src/components/MShader.vue"
   - "pkg:src/__tests__/MShader.test.ts"

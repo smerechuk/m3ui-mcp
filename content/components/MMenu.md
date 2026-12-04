@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MMenu }
 related: [MMenuItem, MMenuDivider, MContextMenu, MSplitButton, MSelect, MIconButton, MBottomSheet]
-keywords: [menu, dropdown, dropdown menu, popup menu, overflow menu, actions menu, submenu, menu rozwijane, menu kontekstowe, lista rozwijana, podmenu, więcej akcji, trzy kropki, menu akcji]
+keywords: [menu, dropdown, dropdown menu, popup menu, overflow menu, actions menu, submenu]
 sources:
   - "pkg:src/components/MMenu.vue"
   - "pkg:src/components/MMenuItem.vue"

@@ -3,13 +3,12 @@ id: material-web-snackbar
 kind: spec
 group: material-web
 title: "Snackbar: md-gb-snackbar (labs gb, Expressive)"
-titlePl: "Snackbar (komunikat)"
 summary: "Labs gb snackbar: 48dp min height, 344–672dp wide, inverse-surface, 150ms open and 75ms close, action and close buttons, 5s auto-dismiss paused on hover and focus, Escape dismisses, role=status with aria-live polite; M3UI useToast + MSnackbar have variants and a progress bar but no live region."
 mdElements: [md-gb-snackbar]
 mdStatus: labs-gb
 m3ui: [MSnackbar, useToast]
 m3: { component: "Snackbar", url: "https://m3.material.io/components/snackbar", expressive: false }
-keywords: [snackbar, toast, notification, aria-live, role status, auto dismiss, action, timeout, labs gb, komunikat, powiadomienie, automatyczne zamknięcie, czytnik ekranu, region live]
+keywords: [snackbar, toast, notification, aria-live, role status, auto dismiss, action, timeout, labs gb, region live]
 sources:
   - "material-web@875a8b6:labs/gb/components/snackbar/snackbar-element.ts:15-300"
   - "material-web@875a8b6:labs/gb/components/snackbar/snackbar-element.ts:376-470"

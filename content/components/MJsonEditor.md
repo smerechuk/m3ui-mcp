@@ -23,7 +23,7 @@ peerDependencies:
   - "@codemirror/legacy-modes"
 nuxt: { autoImport: true, name: MJsonEditor }
 related: [MCodeEditor, MJsonViewer, MMarkdown, MTextField]
-keywords: [json editor, json, validator, format, minify, codemirror, schema, config, edytor json, walidacja json, formatowanie, minifikacja, konfiguracja]
+keywords: [json editor, json, validator, format, minify, codemirror, schema, config]
 sources:
   - "pkg:src/components/MJsonEditor.vue:1-157"
   - "pkg:src/components/MCodeEditor.vue:15-102"

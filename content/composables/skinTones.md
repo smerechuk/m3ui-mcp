@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "0.9.0"
 related: [withSkinTone, toneableEmojis, emojiCategories, MEmojiSelector, MEmoji]
-keywords: [skin tones, fitzpatrick modifiers, emoji modifiers, tone swatches, light to dark, five tones, odcienie skóry, modyfikatory fitzpatricka, próbki odcieni, pięć odcieni, od jasnego do ciemnego]
+keywords: [skin tones, fitzpatrick modifiers, emoji modifiers, tone swatches, light to dark, five tones]
 sources:
   - "pkg:src/data/emojis.ts"
   - "pkg:src/components/MEmojiSelector.vue"

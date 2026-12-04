@@ -3,13 +3,12 @@ id: material-web-nav-rail
 kind: spec
 group: material-web
 title: "Navigation rail: md-gb-nav-rail, md-gb-nav-rail-item (labs gb, Expressive)"
-titlePl: "Boczny pasek nawigacji (rail)"
 summary: "Labs gb rail: 96dp wide, 64dp items with a 56×32dp indicator, optional expanded state 220–360dp, collapsible, modal, alignment top/center/bottom, vertical or horizontal item layout, header slot, toggle button with aria-expanded; M3UI MNavigationRail is a nav with w-20, expanded and modal states and Escape through the stack."
 mdElements: [md-gb-nav-rail, md-gb-nav-rail-item]
 mdStatus: labs-gb
 m3ui: [MNavigationRail, MNavigationDrawer, MNavigationSuite]
 m3: { component: "Navigation rail", url: "https://m3.material.io/components/navigation-rail", expressive: true }
-keywords: [navigation rail, side rail, expanded rail, collapsible, modal rail, nav item, badge, expressive, labs gb, boczny pasek, nawigacja, rozwinięty, zwijany, element nawigacji]
+keywords: [navigation rail, side rail, expanded rail, collapsible, modal rail, nav item, badge, expressive, labs gb]
 sources:
   - "material-web@875a8b6:labs/gb/components/navrail/nav-rail-element.ts:20-60"
   - "material-web@875a8b6:labs/gb/components/navrail/nav-rail-element.ts:125-190"

@@ -33,13 +33,13 @@ const FIELDS: Record<string, string[]> = {
   component: ['name', 'category', 'entry', 'm3', 'since', 'ssr', 'peerDependencies', 'nuxt', 'related', 'keywords', 'sources', 'verified'],
   composable: ['name', 'kind', 'entry', 'nuxt', 'ssr', 'since', 'related', 'keywords', 'covers', 'sources', 'verified'],
   directive: ['name', 'directive', 'entry', 'globallyRegistered', 'ssr', 'related', 'keywords', 'sources', 'verified'],
-  guideline: ['id', 'group', 'title', 'titlePl', 'summary', 'summaryPl', 'keywords', 'principles', 'tokens', 'sources', 'verified'],
-  nuxt: ['id', 'title', 'titlePl', 'summary', 'keywords', 'options', 'sources', 'verified'],
-  recipe: ['id', 'title', 'titlePl', 'devices', 'components', 'composables', 'guidelines', 'keywords', 'sources', 'verified'],
+  guideline: ['id', 'group', 'title', 'summary', 'keywords', 'principles', 'tokens', 'sources', 'verified'],
+  nuxt: ['id', 'title', 'summary', 'keywords', 'options', 'sources', 'verified'],
+  recipe: ['id', 'title', 'devices', 'components', 'composables', 'guidelines', 'keywords', 'sources', 'verified'],
   example: ['id', 'title', 'uses', 'components', 'composables', 'patterns', 'relevance', 'source', 'keywords', 'sources', 'verified'],
-  spec: ['id', 'kind', 'group', 'title', 'titlePl', 'summary', 'summaryPl', 'mdElements', 'mdStatus', 'm3ui', 'm3', 'keywords', 'sources', 'verified'],
+  spec: ['id', 'kind', 'group', 'title', 'summary', 'mdElements', 'mdStatus', 'm3ui', 'm3', 'keywords', 'sources', 'verified'],
 }
-const OPTIONAL_FIELDS: Record<string, string[]> = { composable: ['covers'], guideline: ['tokens'], spec: ['summaryPl', 'mdElements', 'mdStatus', 'm3ui', 'm3'] }
+const OPTIONAL_FIELDS: Record<string, string[]> = { composable: ['covers'], guideline: ['tokens'], spec: ['mdElements', 'mdStatus', 'm3ui', 'm3'] }
 
 function tailwindClassExists(ctx: CoverageContext, cls: string): boolean {
   const colors = ctx.tokenNames.get('color')
@@ -226,7 +226,7 @@ export function checkFrontmatter(ctx: CoverageContext, report: Report, f: Conten
   } else if (f.kind === 'guideline') {
     if (fm.id !== f.stem) E(`id "${String(fm.id)}" must equal the file name`)
     if (fm.group !== f.dir) E(`group must be "${f.dir}"`)
-    for (const k of ['title', 'titlePl', 'summary', 'summaryPl']) if (!isStr(fm[k])) E(`${k} must be a non-empty string`)
+    for (const k of ['title', 'summary']) if (!isStr(fm[k])) E(`${k} must be a non-empty string`)
     if (!Array.isArray(fm.principles) || !fm.principles.length) E('principles: at least one principle required')
     else {
       const ids = new Set<string>()
@@ -237,12 +237,11 @@ export function checkFrontmatter(ctx: CoverageContext, report: Report, f: Conten
           P('must be a mapping')
           return
         }
-        for (const k of Object.keys(p)) if (!['id', 'statement', 'statementPl', 'url', 'mechanisms', 'gap'].includes(k)) P(`unknown field "${k}"`)
+        for (const k of Object.keys(p)) if (!['id', 'statement', 'url', 'mechanisms', 'gap'].includes(k)) P(`unknown field "${k}"`)
         if (!(typeof p.id === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.id))) P('id must be kebab-case')
         else if (ids.has(p.id)) P('duplicate id')
         else ids.add(p.id)
         if (!isStr(p.statement)) P('statement required')
-        if (!isStr(p.statementPl)) P('statementPl required')
         if (!(typeof p.url === 'string' && /^https:\/\/\S+$/.test(p.url))) P('url must be a concrete https:// page')
         else checkRef(ctx, report, p.url, file, line)
         const mech = Array.isArray(p.mechanisms) ? p.mechanisms : []
@@ -267,8 +266,8 @@ export function checkFrontmatter(ctx: CoverageContext, report: Report, f: Conten
         if (!isStr(t.token) || !ctx.tokenNames.get(t.group)?.has(t.token)) {
           E(`tokens[${i}]: "${String(t.token)}" is not a ${t.group} token in api.json theme${suggest(String(t.token), ctx.tokenNames.get(t.group) ?? [])}`)
         }
-        if (!isStr(t.use) || !isStr(t.usePl)) E(`tokens[${i}]: use and usePl required`)
-        for (const k of Object.keys(t)) if (!['token', 'group', 'use', 'usePl'].includes(k)) E(`tokens[${i}]: unknown field "${k}"`)
+        if (!isStr(t.use)) E(`tokens[${i}]: use required`)
+        for (const k of Object.keys(t)) if (!['token', 'group', 'use'].includes(k)) E(`tokens[${i}]: unknown field "${k}"`)
       })
     }
   } else if (f.kind === 'spec') {
@@ -276,7 +275,7 @@ export function checkFrontmatter(ctx: CoverageContext, report: Report, f: Conten
     if (fm.id !== `material-web-${base}`) E(`id "${String(fm.id)}" must be "material-web-${base}"`)
     if (fm.kind !== 'spec') E('kind must be "spec"')
     if (fm.group !== 'material-web') E('group must be "material-web"')
-    for (const k of ['title', 'titlePl', 'summary']) if (!isStr(fm[k])) E(`${k} must be a non-empty string`)
+    for (const k of ['title', 'summary']) if (!isStr(fm[k])) E(`${k} must be a non-empty string`)
     if ('mdElements' in fm) {
       if (!isStrArr(fm.mdElements) || !fm.mdElements.length || fm.mdElements.some((n) => !/^md-[a-z][a-z0-9-]*$/.test(n))) E('mdElements must be a non-empty list of md-* tag names')
       else for (const n of fm.mdElements) {
@@ -302,12 +301,12 @@ export function checkFrontmatter(ctx: CoverageContext, report: Report, f: Conten
     }
   } else if (f.kind === 'nuxt') {
     if (fm.id !== f.stem) E(`id "${String(fm.id)}" must equal the file name`)
-    for (const k of ['title', 'titlePl', 'summary']) if (!isStr(fm[k])) E(`${k} must be a non-empty string`)
+    for (const k of ['title', 'summary']) if (!isStr(fm[k])) E(`${k} must be a non-empty string`)
     if (!isStrArr(fm.options)) E('options must be a list')
     else for (const o of fm.options) if (!ctx.nuxtOptions.has(o)) E(`options: "${o}" is not a ModuleOptions key${suggest(o, ctx.nuxtOptions)}`)
   } else if (f.kind === 'recipe') {
     if (fm.id !== f.stem) E(`id "${String(fm.id)}" must equal the file name`)
-    for (const k of ['title', 'titlePl']) if (!isStr(fm[k])) E(`${k} must be a non-empty string`)
+    for (const k of ['title']) if (!isStr(fm[k])) E(`${k} must be a non-empty string`)
     if (!isStrArr(fm.devices) || !fm.devices.length || fm.devices.some((d) => !DEVICES.includes(d))) E(`devices must be a non-empty list of ${DEVICES.join(' | ')}`)
     if (!isStrArr(fm.components)) E('components must be a list')
     else for (const n of fm.components) if (!ctx.components.has(n)) E(`components: "${n}" is not in api.json${suggest(n, ctx.components.keys())}`)
@@ -420,7 +419,7 @@ export function checkMdTokens(ctx: CoverageContext, report: Report): void {
 }
 
 export function checkAuxJson(ctx: CoverageContext, report: Report): void {
-  const { synonyms, iconsPl } = ctx.model.content
+  const { synonyms } = ctx.model.content
   if (synonyms.error) report.error('json', synonyms.file, null, `invalid JSON: ${synonyms.error}`)
   else if (synonyms.value) {
     const s = synonyms.value
@@ -432,16 +431,6 @@ export function checkAuxJson(ctx: CoverageContext, report: Report): void {
         if (!isStrArr(g) || g.length < 2) report.error('synonyms', synonyms.file, null, `groups[${i}] must list at least two strings`)
         else if (g.some((x) => x !== x.toLowerCase())) report.error('synonyms', synonyms.file, null, `groups[${i}] must be lowercase`)
       })
-    }
-  }
-  if (iconsPl.error) report.error('json', iconsPl.file, null, `invalid JSON: ${iconsPl.error}`)
-  else if (iconsPl.value) {
-    const known = new Set(ctx.model.icons.items.map((i) => i.name))
-    if (iconsPl.value.schemaVersion !== 1 || typeof iconsPl.value.icons !== 'object' || iconsPl.value.icons === null) {
-      report.error('icons-pl', iconsPl.file, null, '{ schemaVersion: 1, icons: { name: [...] } } required')
-    } else for (const [name, list] of Object.entries(iconsPl.value.icons)) {
-      if (known.size && !known.has(name)) report.error('icons-pl', iconsPl.file, null, `icon "${name}" is not in Material Symbols metadata`)
-      if (!isStrArr(list)) report.error('icons-pl', iconsPl.file, null, `icons.${name} must be a list of strings`)
     }
   }
 }

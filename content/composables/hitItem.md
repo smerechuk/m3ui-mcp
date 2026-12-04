@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [eraseAt, inLasso, itemBox, textBox, MDrawCanvas]
-keywords: [hit test, hit detection, pick, click on item, select item, point in shape, tolerance, eraser, stroke eraser, test trafienia, wykrywanie kliknięcia, wybór elementu, punkt w kształcie, tolerancja, gumka, zaznaczanie]
+keywords: [hit test, hit detection, pick, click on item, select item, point in shape, tolerance, eraser, stroke eraser]
 sources:
   - "pkg:src/composables/drawGeometry.ts:239-279"
   - "pkg:src/components/MDrawCanvas.vue:439-473"

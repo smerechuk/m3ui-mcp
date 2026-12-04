@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MSnackbar }
 related: [useToast, useNotification, MAlert, MDialog, MSpinner]
-keywords: [snackbar, toast, notification, undo, transient message, feedback, action toast, loading toast, komunikat, powiadomienie, cofnij, krótki komunikat, wiadomość tymczasowa, potwierdzenie zapisu]
+keywords: [snackbar, toast, notification, undo, transient message, feedback, action toast, loading toast]
 sources:
   - "pkg:src/components/MSnackbar.vue"
   - "pkg:src/composables/useToast.ts"

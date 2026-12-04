@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MEmojiSelector }
 related: [MEmoji, MEmojiButton, MChatBubble, MSearchField, emojiCategories, withSkinTone]
-keywords: [emoji picker, emoji selector, skin tone, recent emojis, cldr, unicode, search emoji, wybór emoji, emotikony, odcień skóry, ostatnio używane]
+keywords: [emoji picker, emoji selector, skin tone, recent emojis, cldr, unicode, search emoji]
 sources:
   - "pkg:src/components/MEmojiSelector.vue"
   - "pkg:src/data/emojis.ts"

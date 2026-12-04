@@ -224,21 +224,21 @@ describe('Material Web jako rodzaj "spec"', () => {
     expect(dataFile('manifest.json').repositories['material-web']).toBe(t.source.sha)
   })
 
-  it.skipIf(!hasMw)('indeks wyszukiwania zwraca specyfikację po nazwie elementu md-* i po polsku', () => {
+  it.skipIf(!hasMw)('indeks wyszukiwania zwraca specyfikację po nazwie elementu md-* i po opisie', () => {
     const si = dataFile('search-index.json')
     const docs = new Map(si.documents.map((d) => [d.id, d]))
     expect(docs.get('spec:material-web-button').kind).toBe('spec')
     const mini = MiniSearch.loadJSON(JSON.stringify(si.index), { idField: si.options.idField, fields: si.options.fields, storeFields: si.options.storeFields })
     const hit = (q) => mini.search(q, si.options.searchOptions).slice(0, 5).map((r) => r.id)
     expect(hit('md-filled-button')).toContain('spec:material-web-button')
-    expect(hit('cel dotykowy przycisk')).toContain('spec:material-web-button')
+    expect(hit('button touch target')).toContain('spec:material-web-button')
   })
 
   it('własny katalog treści z kartą spec trafia do specs.json i do indeksu', () => {
     const dir = fs.mkdtempSync(path.join(tmp, 'mw-'))
     fs.mkdirSync(path.join(dir, 'material-web', 'components'), { recursive: true })
     fs.writeFileSync(path.join(dir, 'material-web', 'components', 'demo.md'), [
-      '---', 'id: material-web-demo', 'kind: spec', 'group: material-web', 'title: "Demo spec"', 'titlePl: "Demo"', 'summary: "A demo."',
+      '---', 'id: material-web-demo', 'kind: spec', 'group: material-web', 'title: "Demo spec"', 'summary: "A demo."',
       'mdElements: [md-demo-thing]', 'mdStatus: stable', 'm3ui: [MButton, MNoSuch]', 'keywords: [demo, thing, a, b]',
       'sources: ["material-web@875a8b6:README.md:1-3,10-12"]', 'verified: { by: "t", at: "2026-11-26", method: source-read }', '---', '',
       '## Summary', '', 'Demo summary.', '', '## Keyboard: details', '', 'Space activates.', '',

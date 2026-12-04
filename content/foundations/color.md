@@ -2,14 +2,11 @@
 id: color
 group: foundations
 title: "Color roles"
-titlePl: "Role kolorów"
 summary: "Pick colors by role (surface, container, on-color pairs, outline) instead of by hue; M3UI exposes every M3 role as a Tailwind utility and a --color-* variable."
-summaryPl: "Kolor wybieraj według roli (powierzchnia, kontener, para on-, obrys), nie odcienia; M3UI wystawia każdą rolę M3 jako klasę Tailwind i zmienną --color-*."
-keywords: [color, colour, color roles, surface, container, on-color, primary, secondary, tertiary, outline, error, success, kolor, kolory, role kolorów, tło, powierzchnia, kontener, obrys]
+keywords: [color, colour, color roles, surface, container, on-color, primary, secondary, tertiary, outline, error, success]
 principles:
   - id: roles-not-hues
     statement: "Assign colors by role, never by raw hue: accents (primary, secondary, tertiary) for emphasis, surfaces for large low-emphasis areas, outline for boundaries, error for problems."
-    statementPl: "Kolory przypisuj według roli, nigdy surowego odcienia: akcenty (primary, secondary, tertiary) dla nacisku, powierzchnie dla dużych spokojnych obszarów, outline dla granic, error dla problemów."
     url: "https://m3.material.io/styles/color/roles"
     mechanisms:
       - kind: css-var
@@ -21,7 +18,6 @@ principles:
     gap: null
   - id: on-color-pairing
     statement: "Text and icons on a filled role use its matching on-role (primary with on-primary, secondary-container with on-secondary-container); other pairings may lose contrast when the scheme or contrast level changes."
-    statementPl: "Tekst i ikony na wypełnionej roli dostają jej parę on- (primary z on-primary, secondary-container z on-secondary-container); inne połączenia mogą stracić kontrast po zmianie schematu lub poziomu kontrastu."
     url: "https://m3.material.io/styles/color/roles"
     mechanisms:
       - kind: token
@@ -33,7 +29,6 @@ principles:
     gap: null
   - id: containers-are-fills
     statement: "Container roles fill foreground elements such as buttons, chips and cards; they are not text colors."
-    statementPl: "Role container wypełniają elementy pierwszego planu (przyciski, chipy, karty); nie są kolorem tekstu."
     url: "https://m3.material.io/styles/color/roles"
     mechanisms:
       - kind: token
@@ -42,7 +37,6 @@ principles:
     gap: null
   - id: surface-container-ladder
     statement: "Express nesting and depth with the five surface-container tones (lowest, low, default, high, highest) instead of shadows; brighter or dimmer surfaces separate regions."
-    statementPl: "Zagnieżdżenie i głębię wyrażaj pięcioma tonami surface-container (lowest, low, domyślny, high, highest), a nie cieniem; surface-dim i surface-bright oddzielają obszary."
     url: "https://m3.material.io/styles/color/roles"
     mechanisms:
       - kind: token
@@ -54,7 +48,6 @@ principles:
     gap: null
   - id: variant-means-lower-emphasis
     statement: "Roles ending in variant (on-surface-variant, outline-variant) are the lower-emphasis twin: secondary text, decorative dividers."
-    statementPl: "Role z końcówką variant (on-surface-variant, outline-variant) to słabszy odpowiednik: tekst pomocniczy, dekoracyjne linie podziału."
     url: "https://m3.material.io/styles/color/roles"
     mechanisms:
       - kind: token
@@ -66,7 +59,6 @@ principles:
     gap: null
   - id: fixed-accents
     statement: "Fixed accent roles keep the same tone in light and dark; use them only when an element must look identical in both themes."
-    statementPl: "Role fixed mają ten sam ton w jasnym i ciemnym motywie; używaj ich tylko wtedy, gdy element ma wyglądać tak samo w obu."
     url: "https://m3.material.io/styles/color/roles"
     mechanisms:
       - kind: token
@@ -75,7 +67,6 @@ principles:
     gap: null
   - id: inverse-for-contrast-moments
     statement: "Inverse roles (inverse-surface, inverse-on-surface, inverse-primary) create a reversed surface for elements that must stand out from the page, such as snackbars."
-    statementPl: "Role inverse (inverse-surface, inverse-on-surface, inverse-primary) tworzą odwróconą powierzchnię dla elementów, które mają odcinać się od strony, np. snackbarów."
     url: "https://m3.material.io/styles/color/roles"
     mechanisms:
       - kind: token
@@ -84,7 +75,6 @@ principles:
     gap: null
   - id: semantic-status-colors
     statement: "M3 defines only error as a status role; success and warning are app-level custom colors that should be generated with the same tonal logic."
-    statementPl: "M3 definiuje tylko error jako rolę stanu; success i warning to kolory własne aplikacji, które powinny powstać tą samą logiką tonalną."
     url: "https://m3.material.io/styles/color/advanced/define-new-colors"
     mechanisms:
       - kind: token
@@ -98,211 +88,159 @@ tokens:
   - token: primary
     group: color
     use: "Main accent: filled buttons, active states, key icons"
-    usePl: "Główny akcent: wypełnione przyciski, stany aktywne, kluczowe ikony"
   - token: on-primary
     group: color
     use: "Text and icons on primary"
-    usePl: "Tekst i ikony na primary"
   - token: primary-container
     group: color
     use: "Prominent fill for a key element (FAB, hero card) on a surface"
-    usePl: "Wyraźne wypełnienie kluczowego elementu (FAB, główna karta) na powierzchni"
   - token: on-primary-container
     group: color
     use: "Text and icons on primary-container"
-    usePl: "Tekst i ikony na primary-container"
   - token: secondary-container
     group: color
     use: "Tonal buttons, selected navigation indicator, selected chips"
-    usePl: "Przyciski tonalne, wskaźnik wybranej nawigacji, wybrane chipy"
   - token: on-secondary-container
     group: color
     use: "Text and icons on secondary-container"
-    usePl: "Tekst i ikony na secondary-container"
   - token: tertiary-container
     group: color
     use: "Contrasting accent fill to balance primary/secondary or flag attention"
-    usePl: "Kontrastowe wypełnienie akcentu, równoważy primary/secondary albo zwraca uwagę"
   - token: error
     group: color
     use: "Error text, icons and destructive actions"
-    usePl: "Tekst i ikony błędu, akcje niszczące"
   - token: error-container
     group: color
     use: "Background of an error banner or field message"
-    usePl: "Tło baneru lub komunikatu błędu"
   - token: success-container
     group: color
     use: "Background of a success message (M3UI extension)"
-    usePl: "Tło komunikatu sukcesu (rozszerzenie M3UI)"
   - token: surface
     group: color
     use: "Page background"
-    usePl: "Tło strony"
   - token: on-surface
     group: color
     use: "Default text and icons"
-    usePl: "Domyślny tekst i ikony"
   - token: on-surface-variant
     group: color
     use: "Supporting, secondary text and inactive icons"
-    usePl: "Tekst pomocniczy, drugorzędny i nieaktywne ikony"
   - token: surface-container-lowest
     group: color
     use: "Lowest-emphasis container, e.g. a field background on a busy page"
-    usePl: "Kontener o najniższym nacisku, np. tło pola na gęstej stronie"
   - token: surface-container-low
     group: color
     use: "Card or sheet background on a surface"
-    usePl: "Tło karty lub arkusza na powierzchni"
   - token: surface-container
     group: color
     use: "Navigation bar, toolbar, scrolled top app bar"
-    usePl: "Pasek nawigacji, toolbar, przewinięty górny pasek"
   - token: surface-container-high
     group: color
     use: "Dialogs, menus, raised panels"
-    usePl: "Dialogi, menu, uniesione panele"
   - token: surface-container-highest
     group: color
     use: "Highest container: filled text field, selected rows on a container"
-    usePl: "Najwyższy kontener: wypełnione pole tekstowe, zaznaczone wiersze na kontenerze"
   - token: surface-dim
     group: color
     use: "Dimmed region that should recede (side rail, background area)"
-    usePl: "Przygaszony obszar, który ma się cofnąć (boczny pasek, tło)"
   - token: outline
     group: color
     use: "Important boundaries: text field outline, focusable borders"
-    usePl: "Ważne granice: obrys pola tekstowego, obramowania elementów aktywnych"
   - token: outline-variant
     group: color
     use: "Decorative dividers and card outlines"
-    usePl: "Dekoracyjne linie podziału i obrysy kart"
   - token: inverse-surface
     group: color
     use: "Reversed surface: snackbar, tooltip, dark hero card on a light page"
-    usePl: "Odwrócona powierzchnia: snackbar, podpowiedź, ciemna karta na jasnej stronie"
   - token: scrim
     group: color
     use: "Dimming layer behind modal dialogs and sheets"
-    usePl: "Warstwa przyciemnienia za modalnym dialogiem i arkuszem"
   - token: secondary
     group: color
     use: "Less prominent accent than primary: filter chips, secondary actions"
-    usePl: "Słabszy akcent niż primary: chipy filtrów, akcje drugorzędne"
   - token: on-secondary
     group: color
     use: "Text and icons on secondary"
-    usePl: "Tekst i ikony na secondary"
   - token: tertiary
     group: color
     use: "Contrasting accent that balances primary and secondary or draws attention to one element"
-    usePl: "Kontrastowy akcent równoważący primary i secondary albo zwracający uwagę na jeden element"
   - token: on-tertiary
     group: color
     use: "Text and icons on tertiary"
-    usePl: "Tekst i ikony na tertiary"
   - token: on-tertiary-container
     group: color
     use: "Text and icons on tertiary-container"
-    usePl: "Tekst i ikony na tertiary-container"
   - token: on-error
     group: color
     use: "Text and icons on error (a filled destructive button)"
-    usePl: "Tekst i ikony na error (wypełniony przycisk usuwania)"
   - token: on-error-container
     group: color
     use: "Text and icons on error-container (an error banner or field message)"
-    usePl: "Tekst i ikony na error-container (baner lub komunikat błędu)"
   - token: success
     group: color
     use: "Success status color (library extension, not an M3 role): a filled confirmation, a positive value"
-    usePl: "Kolor powodzenia (rozszerzenie biblioteki, nie rola M3): wypełnione potwierdzenie, wartość dodatnia"
   - token: on-success
     group: color
     use: "Text and icons on success"
-    usePl: "Tekst i ikony na success"
   - token: on-success-container
     group: color
     use: "Text and icons on success-container (a success banner or message)"
-    usePl: "Tekst i ikony na success-container (baner lub komunikat powodzenia)"
   - token: primary-fixed
     group: color
     use: "Primary fill with the same tone in light and dark themes"
-    usePl: "Wypełnienie primary o tym samym tonie w jasnym i ciemnym motywie"
   - token: primary-fixed-dim
     group: color
     use: "Stronger primary-fixed fill, same in both themes"
-    usePl: "Mocniejsze wypełnienie primary-fixed, takie samo w obu motywach"
   - token: on-primary-fixed
     group: color
     use: "Text and icons on primary-fixed or primary-fixed-dim"
-    usePl: "Tekst i ikony na primary-fixed lub primary-fixed-dim"
   - token: on-primary-fixed-variant
     group: color
     use: "Lower-emphasis text and icons on primary-fixed"
-    usePl: "Słabszy tekst i ikony na primary-fixed"
   - token: secondary-fixed
     group: color
     use: "Secondary fill with the same tone in light and dark themes"
-    usePl: "Wypełnienie secondary o tym samym tonie w jasnym i ciemnym motywie"
   - token: secondary-fixed-dim
     group: color
     use: "Stronger secondary-fixed fill, same in both themes"
-    usePl: "Mocniejsze wypełnienie secondary-fixed, takie samo w obu motywach"
   - token: on-secondary-fixed
     group: color
     use: "Text and icons on secondary-fixed or secondary-fixed-dim"
-    usePl: "Tekst i ikony na secondary-fixed lub secondary-fixed-dim"
   - token: on-secondary-fixed-variant
     group: color
     use: "Lower-emphasis text and icons on secondary-fixed"
-    usePl: "Słabszy tekst i ikony na secondary-fixed"
   - token: tertiary-fixed
     group: color
     use: "Tertiary fill with the same tone in light and dark themes"
-    usePl: "Wypełnienie tertiary o tym samym tonie w jasnym i ciemnym motywie"
   - token: tertiary-fixed-dim
     group: color
     use: "Stronger tertiary-fixed fill, same in both themes"
-    usePl: "Mocniejsze wypełnienie tertiary-fixed, takie samo w obu motywach"
   - token: on-tertiary-fixed
     group: color
     use: "Text and icons on tertiary-fixed or tertiary-fixed-dim"
-    usePl: "Tekst i ikony na tertiary-fixed lub tertiary-fixed-dim"
   - token: on-tertiary-fixed-variant
     group: color
     use: "Lower-emphasis text and icons on tertiary-fixed"
-    usePl: "Słabszy tekst i ikony na tertiary-fixed"
   - token: background
     group: color
     use: "Older name for the page background kept for compatibility; prefer surface"
-    usePl: "Starsza nazwa tła strony, zachowana dla zgodności; używaj surface"
   - token: on-background
     group: color
     use: "Text on background; prefer on-surface"
-    usePl: "Tekst na background; używaj on-surface"
   - token: surface-variant
     group: color
     use: "Older contrasting surface role; prefer a surface-container tone"
-    usePl: "Starsza rola kontrastowej powierzchni; używaj tonu surface-container"
   - token: surface-bright
     group: color
     use: "Brightest surface, stays bright in the dark theme: an area that must stand apart"
-    usePl: "Najjaśniejsza powierzchnia, jasna także w ciemnym motywie: obszar, który ma się wyróżniać"
   - token: shadow
     group: color
     use: "Color of elevation shadows"
-    usePl: "Kolor cieni uniesienia"
   - token: inverse-on-surface
     group: color
     use: "Text and icons on inverse-surface (snackbar, tooltip)"
-    usePl: "Tekst i ikony na inverse-surface (snackbar, podpowiedź)"
   - token: inverse-primary
     group: color
     use: "Action color on inverse-surface (the snackbar's action button)"
-    usePl: "Kolor akcji na inverse-surface (przycisk akcji w snackbarze)"
 sources:
   - "https://m3.material.io/styles/color/roles"
   - "https://m3.material.io/styles/color/advanced/define-new-colors"

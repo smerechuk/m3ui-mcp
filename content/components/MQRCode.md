@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: ["qrcode-generator"]
 nuxt: { autoImport: true, name: MQRCode }
 related: [MBarcode, MCopyButton, MCard]
-keywords: [qr code, qrcode, matrix barcode, svg, 2d code, scanner, link, label, kod qr, fotokod, etykieta, skaner, magazyn]
+keywords: [qr code, qrcode, matrix barcode, svg, 2d code, scanner, link, label, skaner]
 sources:
   - "pkg:src/qrcode.ts"
   - "pkg:src/components/MQRCode.vue"

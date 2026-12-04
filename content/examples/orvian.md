@@ -10,7 +10,7 @@ source:
   path: "src/examples/orvian"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/orvian"
   site: "https://m3ui.dev/examples/orvian"
-keywords: [map, maplibre, gis, layers, identify, base map, measure, mapa, warstwy, mapa bazowa, pomiar, wyszukiwanie miejsc]
+keywords: [map, maplibre, gis, layers, identify, base map, measure]
 sources:
   - "docs@a6d865f:src/examples/orvian/README.md"
   - "docs@a6d865f:src/examples/registry.ts:120-128"

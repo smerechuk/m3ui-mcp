@@ -90,10 +90,10 @@ describe.each(datasets)('narzędzia na $label', (ds) => {
     expect(call(getLocaleKeys, { prefix: 'zzz-brak' }, ctx).text).toContain('No keys match')
   })
 
-  it('list_guidelines i get_guideline: id, słowa polskie', () => {
+  it('list_guidelines i get_guideline: id i słowa', () => {
     expect(call(listGuidelines, {}, ctx).text).toContain('color')
     expect(call(getGuideline, { topic: 'color' }, ctx).isError).toBe(false)
-    expect(call(getGuideline, { topic: 'kolory', lang: 'pl' }, ctx).text.length).toBeGreaterThan(50)
+    expect(call(getGuideline, { topic: 'colors' }, ctx).text.length).toBeGreaterThan(50)
   })
 
   it('check_template: poprawny kod nie daje błędów', () => {
@@ -226,7 +226,6 @@ describe('rodzaj spec (Material Web)', () => {
       kind: 'spec',
       group: 'material-web',
       title: 'Buttons: md-filled-button and md-gb-button',
-      titlePl: 'Przyciski: md-*-button',
       summary: 'Common buttons in five variants with a 48dp touch target.',
       mdElements: ['md-filled-button', 'md-gb-button'],
       mdStatus: 'stable',

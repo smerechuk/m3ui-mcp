@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: caveats
 since: "1.0.3"
 related: [fieldLabel, identifyFeatures, orvianAdapter, MMapFeatureInfo, MMapIdentify, MMapHover]
-keywords: [format value, number mask, prefix, suffix, feature property, thousands separator, decimals, intl number format, html lang, map attribute, formatowanie wartości, maska liczby, prefiks, sufiks, separator tysięcy, miejsca dziesiętne, atrybut obiektu]
+keywords: [format value, number mask, prefix, suffix, feature property, thousands separator, decimals, intl number format, html lang, map attribute]
 sources:
   - "pkg:src/composables/mapAdapters.ts"
   - "pkg:src/__tests__/MMapLayers.test.ts"

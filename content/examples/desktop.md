@@ -10,7 +10,7 @@ source:
   path: "src/examples/desktop"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/desktop"
   site: "https://m3ui.dev/examples/desktop"
-keywords: [desktop, window manager, taskbar, start menu, windows, snap, pulpit, okna, pasek zadań, menu start, przyciąganie okien]
+keywords: [desktop, window manager, taskbar, start menu, windows, snap, menu start]
 sources:
   - "docs@a6d865f:src/examples/desktop/README.md"
   - "docs@a6d865f:src/examples/registry.ts:21-29"

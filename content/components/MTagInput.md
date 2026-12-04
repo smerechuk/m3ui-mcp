@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTagInput }
 related: [MTextField, MMultiAutocomplete, MMultiSelect, MChip]
-keywords: [tag input, tags, chips input, token field, free text tags, enter to add, comma separated, multi value, pole tagów, tagi, etykiety, lista wartości, kody, wiele wartości, enter, przecinek]
+keywords: [tag input, tags, chips input, token field, free text tags, enter to add, comma separated, multi value, enter]
 sources:
   - "pkg:src/components/MTagInput.vue:16-60"
   - "pkg:src/components/MTagInput.vue:64-141"

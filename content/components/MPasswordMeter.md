@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MPasswordMeter }
 related: [MTextField, MProgressBar, MPinInput]
-keywords: [password strength, password meter, strength bar, score, validation, sign up, register, siła hasła, miernik hasła, pasek siły, hasło, rejestracja, walidacja, bezpieczeństwo]
+keywords: [password strength, password meter, strength bar, score, validation, sign up, register]
 sources:
   - "pkg:src/components/MPasswordMeter.vue:1-63"
   - "pkg:src/__tests__/MPasswordMeter.test.ts:6-43"

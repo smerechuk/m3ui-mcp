@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "0.9.2"
 related: [generateScheme, schemeToCss, useColorPalette, useThemeTokens, MScheme]
-keywords: [scheme roles, color roles, color tokens, role names, primary, surface container, on-primary, fixed roles, role list, role kolorów, nazwy ról, tokeny kolorów, schemat kolorów, lista ról]
+keywords: [scheme roles, color roles, color tokens, role names, primary, surface container, on-primary, fixed roles, role list]
 sources:
   - "pkg:src/composables/dynamicColor.ts"
   - "pkg:src/composables/_themeTransition.ts"

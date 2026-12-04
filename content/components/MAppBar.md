@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MAppBar }
 related: [MTopAppBar, MAppBarWithSearch, MBottomAppBar, MToolbar, MIconButton]
-keywords: [app bar, header bar, simple header, title bar, slot bar, generic bar, top bar, pasek aplikacji, pasek tytułowy, nagłówek, prosty nagłówek, pasek górny, tytuł ekranu]
+keywords: [app bar, header bar, simple header, title bar, slot bar, generic bar, top bar]
 sources:
   - "pkg:src/components/MAppBar.vue:1-58"
   - "pkg:src/components/MIconButton.vue:17-33"

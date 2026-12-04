@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTooltip }
 related: [vTooltip, MIconButton, MButton, MMenu]
-keywords: [tooltip, hint, hover label, rich tooltip, plain tooltip, long press, label, help text, podpowiedź, dymek, etykieta, opis po najechaniu, długie przytrzymanie, wskazówka]
+keywords: [tooltip, hint, hover label, rich tooltip, plain tooltip, long press, label, help text]
 sources:
   - "pkg:src/components/MTooltip.vue"
   - "pkg:src/composables/_tooltipTrigger.ts"

@@ -29,10 +29,7 @@
     "matchesfilter",
     "countrules",
     "operatorsfor",
-    "filter_operators",
-    "filtr",
-    "budowniczy filtrów",
-    "filtrowanie wierszy"
+    "filter_operators"
    ],
    "sections": {
     "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combinator?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field)` — creates an incomplete `FilterRule` with the field's first operator; add a value and optionally override the operator to make it active.\n- `createGroup(combinator?)` — creates a nested `FilterGroup`.\n- `operatorsFor(field)` — returns the operators available for a field.\n- `countRules(filter)` — number of complete rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `isComplete(rule)` — whether a rule takes part in filtering: valueless operators always, `between` with at least one end, others with a non-empty value; incomplete rules match everything (source: pkg:src/composables/filterBuilder.ts:89-96).\n\nThe form-schema helpers `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` belong to `MFormRenderer`, not to the filter: see get_composable({\"name\":\"fieldVisible\"}).",
@@ -114,12 +111,7 @@
     "columnname",
     "formatnumber",
     "shiftformula",
-    "formulaerror",
-    "arkusz",
-    "formuła",
-    "komórka",
-    "obliczenia",
-    "tabela"
+    "formulaerror"
    ],
    "sections": {
     "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class returned when a formula cannot be evaluated; instances have a `code` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
@@ -195,11 +187,7 @@
     "dynamic color",
     "active seed",
     "setseed",
-    "data-palette seed",
-    "paleta seed",
-    "kolor źródłowy",
-    "identyfikator palety",
-    "dynamiczny kolor"
+    "data-palette seed"
    ],
    "sections": {
     "summary": "The string `'seed'`: the palette id in use while a generated (dynamic colour) scheme is active, as set by `useColorPalette().setSeed()` or `createM3UI({ seed })` (source: pkg:src/composables/useColorPalette.ts:69-70).",
@@ -292,11 +280,7 @@
     "sec-ch-viewport-height",
     "response header",
     "chromium",
-    "exact window size first visit",
-    "podpowiedzi klienta",
-    "nagłówek odpowiedzi",
-    "rozmiar okna",
-    "pierwsza wizyta"
+    "exact window size first visit"
    ],
    "sections": {
     "summary": "The string `'Sec-CH-Viewport-Width, Sec-CH-Viewport-Height'`: the HTTP client hints that carry the browser window's size (Chromium), meant as the value of the `Accept-CH` and `Critical-CH` response headers (source: pkg:src/composables/viewportHints.ts:12-17; pkg:src/__tests__/viewportHints.test.ts:38-40).",
@@ -412,14 +396,7 @@
     "next working day",
     "previous working day",
     "holidays",
-    "calendar",
-    "termin",
-    "dodaj dni robocze",
-    "następny dzień roboczy",
-    "poprzedni dzień roboczy",
-    "święta",
-    "kalendarz",
-    "data realizacji"
+    "calendar"
    ],
    "sections": {
     "summary": "Returns the date `n` working days after `date` (before it when `n` is negative) as `YYYY-MM-DD`, skipping weekends and holidays of a `GanttCalendar`; with `n = 0` a day off moves to the next working day (source: pkg:src/composables/ganttSchedule.ts:181-193).",
@@ -538,13 +515,7 @@
     "emoji pool",
     "unicode emoji",
     "random pool",
-    "emoji data",
-    "wszystkie emoji",
-    "lista emoji",
-    "płaska lista",
-    "zestaw emoji",
-    "losowe emoji",
-    "dane emoji"
+    "emoji data"
    ],
    "sections": {
     "summary": "`allEmojis` is one flat array with every emoji of `emojiCategories`, in category order. It is the default pool of `randomEmoji` and of `MEmojiButton` (source: pkg:src/data/emojis.ts:41-46; pkg:src/components/MEmojiButton.vue:36-40).",
@@ -651,16 +622,7 @@
     "annuity",
     "french system",
     "german system",
-    "loan calculator",
-    "harmonogram spłat",
-    "rata kredytu",
-    "kredyt hipoteczny",
-    "raty równe",
-    "raty malejące",
-    "oprocentowanie",
-    "kalkulator kredytu",
-    "leasing",
-    "spłata"
+    "loan calculator"
    ],
    "sections": {
     "summary": "`amortize({ principal, rate, years, system?, periodsPerYear? })` builds the payment schedule of a loan: for each period the payment, the part that repays the principal, the interest and the balance left, plus the first and last payment and the totals. It is the maths under `MMortgageCalculator`, usable on its own (source: pkg:src/composables/mortgage.ts:1-70; pkg:src/components/MMortgageCalculator.vue:72-75).",
@@ -762,12 +724,7 @@
     "svg path",
     "closed arrow",
     "open arrow",
-    "target angle",
-    "strzałka",
-    "grot",
-    "znacznik",
-    "koniec krawędzi",
-    "kąt"
+    "target angle"
    ],
    "sections": {
     "summary": "`arrowPath(x, y, angle, size = 10, closed = false)` returns the SVG path of an arrowhead whose tip is at `(x, y)` pointing along `angle` (radians): two strokes when open, the outline of a filled triangle when closed. Pair it with the `targetAngle` / `sourceAngle` that the path functions return (source: pkg:src/composables/flowPaths.ts:308-318).",
@@ -875,12 +832,7 @@
     "columnname",
     "formatnumber",
     "shiftformula",
-    "formulaerror",
-    "arkusz",
-    "formuła",
-    "komórka",
-    "obliczenia",
-    "tabela"
+    "formulaerror"
    ],
    "sections": {
     "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class returned when a formula cannot be evaluated; instances have a `code` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
@@ -954,9 +906,7 @@
     "layoutrows",
     "clampitem",
     "widget layout",
-    "drag and drop",
-    "układ widgetów",
-    "siatka pulpitu"
+    "drag and drop"
    ],
    "sections": {
     "summary": "Layout utilities exported from `MDashboardGrid` for programmatic manipulation of grid layouts.\n\n- `moveItem(layout, item, x, y, cols)` — moves an item to a new position, pushing others aside.\n- `compactLayout(layout, cols)` — floats all items upward to remove gaps.\n- `normalizeLayout(layout, cols)` — clamps and de-overlaps items into a valid state; use to validate a layout from storage.\n- `layoutRows(layout)` — returns the number of rows the layout occupies.\n- `clampItem(item, cols)` — clamps a single item's position and size to stay within the column count.\n\nThe `v-model` of `MDashboardGrid` is a `GridItem[]` array; these functions return a new array (immutable updates).",
@@ -1030,12 +980,7 @@
     "columnname",
     "formatnumber",
     "shiftformula",
-    "formulaerror",
-    "arkusz",
-    "formuła",
-    "komórka",
-    "obliczenia",
-    "tabela"
+    "formulaerror"
    ],
    "sections": {
     "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class returned when a formula cannot be evaluated; instances have a `code` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
@@ -1109,12 +1054,7 @@
     "columnname",
     "formatnumber",
     "shiftformula",
-    "formulaerror",
-    "arkusz",
-    "formuła",
-    "komórka",
-    "obliczenia",
-    "tabela"
+    "formulaerror"
    ],
    "sections": {
     "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class returned when a formula cannot be evaluated; instances have a `code` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
@@ -1188,9 +1128,7 @@
     "layoutrows",
     "clampitem",
     "widget layout",
-    "drag and drop",
-    "układ widgetów",
-    "siatka pulpitu"
+    "drag and drop"
    ],
    "sections": {
     "summary": "Layout utilities exported from `MDashboardGrid` for programmatic manipulation of grid layouts.\n\n- `moveItem(layout, item, x, y, cols)` — moves an item to a new position, pushing others aside.\n- `compactLayout(layout, cols)` — floats all items upward to remove gaps.\n- `normalizeLayout(layout, cols)` — clamps and de-overlaps items into a valid state; use to validate a layout from storage.\n- `layoutRows(layout)` — returns the number of rows the layout occupies.\n- `clampItem(item, cols)` — clamps a single item's position and size to stay within the column count.\n\nThe `v-model` of `MDashboardGrid` is a `GridItem[]` array; these functions return a new array (immutable updates).",
@@ -1268,15 +1206,7 @@
     "circle",
     "aspect ratio",
     "straight line",
-    "angle snapping",
-    "ograniczenie",
-    "przyciąganie",
-    "kąt 45",
-    "kwadrat",
-    "koło",
-    "prosta linia",
-    "klawisz shift",
-    "rysowanie kształtów"
+    "angle snapping"
    ],
    "sections": {
     "summary": "The Shift behaviour of the shape tools as a function: given a shape kind, its start and the current pointer, it returns the end point that makes lines and arrows snap to multiples of 45 degrees and rectangles and ellipses become squares and circles (source: pkg:src/composables/drawGeometry.ts:193-204).",
@@ -1382,10 +1312,7 @@
     "matchesfilter",
     "countrules",
     "operatorsfor",
-    "filter_operators",
-    "filtr",
-    "budowniczy filtrów",
-    "filtrowanie wierszy"
+    "filter_operators"
    ],
    "sections": {
     "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combinator?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field)` — creates an incomplete `FilterRule` with the field's first operator; add a value and optionally override the operator to make it active.\n- `createGroup(combinator?)` — creates a nested `FilterGroup`.\n- `operatorsFor(field)` — returns the operators available for a field.\n- `countRules(filter)` — number of complete rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `isComplete(rule)` — whether a rule takes part in filtering: valueless operators always, `between` with at least one end, others with a non-empty value; incomplete rules match everything (source: pkg:src/composables/filterBuilder.ts:89-96).\n\nThe form-schema helpers `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` belong to `MFormRenderer`, not to the filter: see get_composable({\"name\":\"fieldVisible\"}).",
@@ -1469,10 +1396,7 @@
     "matchesfilter",
     "countrules",
     "operatorsfor",
-    "filter_operators",
-    "filtr",
-    "budowniczy filtrów",
-    "filtrowanie wierszy"
+    "filter_operators"
    ],
    "sections": {
     "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combinator?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field)` — creates an incomplete `FilterRule` with the field's first operator; add a value and optionally override the operator to make it active.\n- `createGroup(combinator?)` — creates a nested `FilterGroup`.\n- `operatorsFor(field)` — returns the operators available for a field.\n- `countRules(filter)` — number of complete rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `isComplete(rule)` — whether a rule takes part in filtering: valueless operators always, `between` with at least one end, others with a non-empty value; incomplete rules match everything (source: pkg:src/composables/filterBuilder.ts:89-96).\n\nThe form-schema helpers `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` belong to `MFormRenderer`, not to the filter: see get_composable({\"name\":\"fieldVisible\"}).",
@@ -1556,10 +1480,7 @@
     "matchesfilter",
     "countrules",
     "operatorsfor",
-    "filter_operators",
-    "filtr",
-    "budowniczy filtrów",
-    "filtrowanie wierszy"
+    "filter_operators"
    ],
    "sections": {
     "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combinator?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field)` — creates an incomplete `FilterRule` with the field's first operator; add a value and optionally override the operator to make it active.\n- `createGroup(combinator?)` — creates a nested `FilterGroup`.\n- `operatorsFor(field)` — returns the operators available for a field.\n- `countRules(filter)` — number of complete rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `isComplete(rule)` — whether a rule takes part in filtering: valueless operators always, `between` with at least one end, others with a non-empty value; incomplete rules match everything (source: pkg:src/composables/filterBuilder.ts:89-96).\n\nThe form-schema helpers `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` belong to `MFormRenderer`, not to the filter: see get_composable({\"name\":\"fieldVisible\"}).",
@@ -1654,12 +1575,7 @@
     "persistpalette",
     "storageprefix",
     "cookies",
-    "locale",
-    "konfiguracja",
-    "instalacja",
-    "motyw domyślny",
-    "paleta domyślna",
-    "ciasteczka"
+    "locale"
    ],
    "sections": {
     "summary": "The Vue plugin factory of M3UI: `app.use(createM3UI(options))` registers the 11 global directives and applies the app-wide defaults (palette or seed colour, contrast, locale, `theme-color` meta, cookies, storage prefix, SSR initial state, reading direction, press ripple) (source: pkg:src/plugin.ts:139-196). In Nuxt the `@m3ui-vue/nuxt` module calls it for you from the `m3ui` config key (source: nuxt:dist/runtime/plugin.js:40).",
@@ -1807,10 +1723,7 @@
     "matchesfilter",
     "countrules",
     "operatorsfor",
-    "filter_operators",
-    "filtr",
-    "budowniczy filtrów",
-    "filtrowanie wierszy"
+    "filter_operators"
    ],
    "sections": {
     "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combinator?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field)` — creates an incomplete `FilterRule` with the field's first operator; add a value and optionally override the operator to make it active.\n- `createGroup(combinator?)` — creates a nested `FilterGroup`.\n- `operatorsFor(field)` — returns the operators available for a field.\n- `countRules(filter)` — number of complete rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `isComplete(rule)` — whether a rule takes part in filtering: valueless operators always, `between` with at least one end, others with a non-empty value; incomplete rules match everything (source: pkg:src/composables/filterBuilder.ts:89-96).\n\nThe form-schema helpers `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` belong to `MFormRenderer`, not to the filter: see get_composable({\"name\":\"fieldVisible\"}).",
@@ -1892,12 +1805,7 @@
     "columnname",
     "formatnumber",
     "shiftformula",
-    "formulaerror",
-    "arkusz",
-    "formuła",
-    "komórka",
-    "obliczenia",
-    "tabela"
+    "formulaerror"
    ],
    "sections": {
     "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class returned when a formula cannot be evaluated; instances have a `code` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
@@ -1976,15 +1884,7 @@
     "deadline",
     "delay",
     "dependencies",
-    "longest chain",
-    "ścieżka krytyczna",
-    "luz",
-    "zapas czasu",
-    "wąskie gardło",
-    "termin zakończenia",
-    "opóźnienie",
-    "zależności",
-    "najdłuższy łańcuch"
+    "longest chain"
    ],
    "sections": {
     "summary": "Pure function that returns the critical path over the tasks' current dates: the tasks with no slack (a delay would delay the last task's end), the dependencies that hold them together, every task's slack in days, and the finish date (source: pkg:src/composables/ganttSchedule.ts:317-321; pkg:src/composables/ganttSchedule.ts:59-68).",
@@ -2115,16 +2015,7 @@
     "emphasized",
     "spatial",
     "effects",
-    "tween",
-    "ruch",
-    "tokeny ruchu",
-    "sprężyna",
-    "krzywa",
-    "czas trwania",
-    "animacja",
-    "przejście",
-    "czas animacji",
-    "schemat ruchu"
+    "tween"
    ],
    "sections": {
     "summary": "Material 3's motion tokens as JavaScript values: `motionSprings` (spring specs `{ dampingRatio, stiffness }` of the Standard and Expressive motion schemes), `motionEasings` (cubic-bezier control points), `motionDurations` (milliseconds) and `cubicBezier(x1, y1, x2, y2)` (a curve as a function of progress). The easings and durations also exist as CSS variables; the springs only make sense in JavaScript, with `useSpring` or your own loop (source: pkg:src/composables/motion.ts:1-4; pkg:src/composables/motion.ts:14-73; lib@63e26b0:CHANGELOG.md:650).",
@@ -2253,13 +2144,7 @@
     "base locale",
     "locale template",
     "translation base",
-    "missing keys",
-    "domyślna lokalizacja",
-    "angielskie teksty",
-    "baza tłumaczenia",
-    "brakujące klucze",
-    "własne tłumaczenie",
-    "polski preset"
+    "missing keys"
    ],
    "sections": {
     "summary": "The complete English `M3Locale` object the library falls back to: every built-in string with `lang: 'en'`. It is the base that `useLocale()` merges any provided locale over, and the reference for writing a locale of your own (source: pkg:src/composables/useLocale.ts:938-939; pkg:src/composables/useLocale.ts:1754).",
@@ -2370,10 +2255,7 @@
     "describecron",
     "nextcronruns",
     "cron expression",
-    "schedule",
-    "harmonogram",
-    "wyrażenie cron",
-    "następne uruchomienia"
+    "schedule"
    ],
    "sections": {
     "summary": "Cron expression utilities exported from `MCronField`.\n\n- `parseCron(expression)` — parses a cron string into `{ minute, hour, dayOfMonth, month, dayOfWeek }` with expanded values; throws on invalid input.\n- `isValidCron(expression)` — returns `true` when the expression is valid (ranges, steps, lists, macros supported).\n- `describeCron(expression, locale?)` — human-readable description of the schedule in the given locale: `'At 9:00 AM, Monday to Friday'`. Understands macros (`@daily`, `@weekly`).\n- `nextCronRuns(expression, count?, from?)` — array of the next `count` `Date` objects when the expression would fire, starting from `from` (defaults to now).",
@@ -2454,14 +2336,7 @@
     "bin",
     "card type",
     "cvc length",
-    "card prefix",
-    "karta płatnicza",
-    "rodzaj karty",
-    "sieć kartowa",
-    "numer karty",
-    "długość cvc",
-    "prefiks karty",
-    "wykrywanie karty"
+    "card prefix"
    ],
    "sections": {
     "summary": "`detectCardBrand(number)` returns the card network of a full or partial card number from its leading digits, together with that network's valid lengths, digit grouping, security-code length and whether it uses the Luhn checksum. It is the lookup behind `MCreditCardInput` and the other card helpers (source: pkg:src/composables/cardBrand.ts:45-53; pkg:src/components/MCreditCardInput.vue:78-85).",
@@ -2560,10 +2435,7 @@
     "line diff",
     "word diff",
     "comparison",
-    "compare",
-    "porównanie tekstu",
-    "różnice",
-    "zmiany"
+    "compare"
    ],
    "sections": {
     "summary": "Text diff utilities exported from `MDiffViewer`. Use these when you need the diff data without the visual component.\n\n- `diffLines(oldText, newText)` — Myers line diff; returns `DiffLine[]` with `type` (`'equal'|'added'|'removed'`), `oldLine`, `newLine`, and `text`.\n- `diffWords(oldLine, newLine)` — word-level diff of two strings; returns `DiffToken[]` with `type` and `text`.\n- `diffStats(lines)` — counts `{ added, removed }` from a `diffLines` result.\n\nNo dependencies: these are plain functions, no editor required.",
@@ -2638,10 +2510,7 @@
     "line diff",
     "word diff",
     "comparison",
-    "compare",
-    "porównanie tekstu",
-    "różnice",
-    "zmiany"
+    "compare"
    ],
    "sections": {
     "summary": "Text diff utilities exported from `MDiffViewer`. Use these when you need the diff data without the visual component.\n\n- `diffLines(oldText, newText)` — Myers line diff; returns `DiffLine[]` with `type` (`'equal'|'added'|'removed'`), `oldLine`, `newLine`, and `text`.\n- `diffWords(oldLine, newLine)` — word-level diff of two strings; returns `DiffToken[]` with `type` and `text`.\n- `diffStats(lines)` — counts `{ added, removed }` from a `diffLines` result.\n\nNo dependencies: these are plain functions, no editor required.",
@@ -2716,10 +2585,7 @@
     "line diff",
     "word diff",
     "comparison",
-    "compare",
-    "porównanie tekstu",
-    "różnice",
-    "zmiany"
+    "compare"
    ],
    "sections": {
     "summary": "Text diff utilities exported from `MDiffViewer`. Use these when you need the diff data without the visual component.\n\n- `diffLines(oldText, newText)` — Myers line diff; returns `DiffLine[]` with `type` (`'equal'|'added'|'removed'`), `oldLine`, `newLine`, and `text`.\n- `diffWords(oldLine, newLine)` — word-level diff of two strings; returns `DiffToken[]` with `type` and `text`.\n- `diffStats(lines)` — counts `{ added, removed }` from a `diffLines` result.\n\nNo dependencies: these are plain functions, no editor required.",
@@ -2795,13 +2661,7 @@
     "generate id",
     "stroke id",
     "drawing item",
-    "identifier",
-    "identyfikator",
-    "unikalny id",
-    "nowy element",
-    "id rysunku",
-    "generator identyfikatorów",
-    "rysowanie"
+    "identifier"
    ],
    "sections": {
     "summary": "Returns a short unique-enough id (`d` + time in base 36 + a counter) for a new drawing item. The canvas uses it for every stroke, shape and text it creates, and `eraseAt` for the pieces of a cut stroke (source: pkg:src/composables/drawGeometry.ts:52-53; pkg:src/components/MDrawCanvas.vue:414; pkg:src/composables/drawGeometry.ts:305).",
@@ -2915,11 +2775,7 @@
     "sameas",
     "isempty",
     "form validation",
-    "rules",
-    "walidacja",
-    "reguły",
-    "wymagane",
-    "walidator pola"
+    "rules"
    ],
    "sections": {
     "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
@@ -2996,15 +2852,7 @@
     "gestures",
     "flags",
     "emoji picker",
-    "categories",
-    "emotikony",
-    "kategorie emoji",
-    "lista emoji",
-    "uśmiechy",
-    "gesty",
-    "flagi",
-    "dane emoji",
-    "wybór emoji"
+    "categories"
    ],
    "sections": {
     "summary": "`emojiCategories` is the library's Unicode emoji data: an array of eleven categories, each with an `id`, an English `label`, a Material Symbols `icon` and the list of `emojis`. It feeds `MEmojiSelector` and `MEmojiButton` and is exported so you can build your own emoji grids, filters and pools (source: pkg:src/data/emojis.ts:1-24; pkg:src/components/MEmojiSelector.vue:135).",
@@ -3109,12 +2957,7 @@
     "default value",
     "normalize options",
     "value field",
-    "json form",
-    "formularz ze schematu",
-    "pole warunkowe",
-    "widoczność pola",
-    "wartość pusta",
-    "opcje pola"
+    "json form"
    ],
    "sections": {
     "summary": "The four helpers `MFormRenderer` uses on a `FormSchema`, exported for code that reads the same schema itself (a server that validates or stores the submitted values, a summary page, a custom renderer). `fieldVisible(field, values)` says whether a field shows for the current values (its `visibleWhen`); `isValueField(field)` whether it holds a value at all (headings and dividers don't); `emptyValue(field)` what it holds before anything is typed; `normalizeOptions(options)` turns a field's choices into `{ label, value }` objects (source: pkg:src/components/MFormRenderer.vue:82-114; pkg:src/index.ts:144). Added with `MFormRenderer` in 1.8.0 (source: lib@63e26b0:CHANGELOG.md:83).",
@@ -3230,14 +3073,7 @@
     "partial erase",
     "pixel eraser",
     "stroke eraser",
-    "remove",
-    "gumka",
-    "wymazywanie",
-    "przecinanie linii",
-    "dzielenie śladu",
-    "częściowe usuwanie",
-    "usuń fragment",
-    "rysowanie"
+    "remove"
    ],
    "sections": {
     "summary": "The stroke-cutting eraser as a pure function: for one item and an eraser circle `(x, y, r)`, it returns the items that remain. A stroke is cut where the circle passes and may split into several strokes; shapes and text disappear whole when touched (source: pkg:src/composables/drawGeometry.ts:281-306).",
@@ -3353,12 +3189,7 @@
     "columnname",
     "formatnumber",
     "shiftformula",
-    "formulaerror",
-    "arkusz",
-    "formuła",
-    "komórka",
-    "obliczenia",
-    "tabela"
+    "formulaerror"
    ],
    "sections": {
     "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class returned when a formula cannot be evaluated; instances have a `code` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
@@ -3435,13 +3266,7 @@
     "feature property name",
     "column title",
     "capitalize",
-    "map attribute label",
-    "etykieta pola",
-    "alias pola",
-    "nazwa właściwości",
-    "nagłówek kolumny",
-    "atrybut obiektu",
-    "wielka litera"
+    "map attribute label"
    ],
    "sections": {
     "summary": "Returns the label for a feature property: the format's `label` if there is one, otherwise the key with its first letter capitalized (source: pkg:src/composables/mapAdapters.ts:152-155).",
@@ -3532,9 +3357,7 @@
     "iscomplete",
     "sign pdf",
     "pdf signature",
-    "pdf-lib",
-    "podpis pdf",
-    "podpisywanie dokumentu"
+    "pdf-lib"
    ],
    "sections": {
     "summary": "Programmatic PDF signing utilities from `@m3ui-vue/m3ui-vue/pdf-sign`. Requires `pdfjs-dist` and `pdf-lib` as peer dependencies.\n\n- `signPdf(pdfBytes, fields, options?)` — writes signature, text, date and checkbox field values into a PDF document; returns the signed `Uint8Array`. Works headlessly (no component needed), handles pages with rotation and crop boxes.\n- `shownToUser(field, signerName?)` — returns the display string for a field in the UI (the drawn signature data URL, the typed name, today's date, etc.).\n- `fieldMissing(field)` — returns `true` when a required field has not been filled in.\n- `isComplete(fields, signerName?)` — returns `true` when all required fields for a signer are filled.",
@@ -3599,12 +3422,7 @@
     "default value",
     "normalize options",
     "value field",
-    "json form",
-    "formularz ze schematu",
-    "pole warunkowe",
-    "widoczność pola",
-    "wartość pusta",
-    "opcje pola"
+    "json form"
    ],
    "sections": {
     "summary": "The four helpers `MFormRenderer` uses on a `FormSchema`, exported for code that reads the same schema itself (a server that validates or stores the submitted values, a summary page, a custom renderer). `fieldVisible(field, values)` says whether a field shows for the current values (its `visibleWhen`); `isValueField(field)` whether it holds a value at all (headings and dividers don't); `emptyValue(field)` what it holds before anything is typed; `normalizeOptions(options)` turns a field's choices into `{ label, value }` objects (source: pkg:src/components/MFormRenderer.vue:82-114; pkg:src/index.ts:144). Added with `MFormRenderer` in 1.8.0 (source: lib@63e26b0:CHANGELOG.md:83).",
@@ -3718,10 +3536,7 @@
     "matchesfilter",
     "countrules",
     "operatorsfor",
-    "filter_operators",
-    "filtr",
-    "budowniczy filtrów",
-    "filtrowanie wierszy"
+    "filter_operators"
    ],
    "sections": {
     "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combinator?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field)` — creates an incomplete `FilterRule` with the field's first operator; add a value and optionally override the operator to make it active.\n- `createGroup(combinator?)` — creates a nested `FilterGroup`.\n- `operatorsFor(field)` — returns the operators available for a field.\n- `countRules(filter)` — number of complete rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `isComplete(rule)` — whether a rule takes part in filtering: valueless operators always, `between` with at least one end, others with a non-empty value; incomplete rules match everything (source: pkg:src/composables/filterBuilder.ts:89-96).\n\nThe form-schema helpers `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` belong to `MFormRenderer`, not to the filter: see get_composable({\"name\":\"fieldVisible\"}).",
@@ -3808,15 +3623,7 @@
     "fountain",
     "order placed",
     "task done",
-    "canvas effect",
-    "konfetti",
-    "świętowanie",
-    "efekt sukcesu",
-    "wystrzał",
-    "deszcz konfetti",
-    "zamówienie złożone",
-    "zadanie ukończone",
-    "animacja sukcesu"
+    "canvas effect"
    ],
    "sections": {
     "summary": "A burst, rain or fountain of confetti pieces in Material 3's expressive shapes and the theme's colours, drawn on one canvas over the page, for the end of a flow (an order placed, a task done). `useConfetti()` returns `fire`; `fireConfetti(origin?, options?)` is the same thing as a plain function for code outside components (source: pkg:src/composables/useConfetti.ts:1-4; pkg:src/composables/useConfetti.ts:111-174).",
@@ -3931,15 +3738,7 @@
     "live reaction",
     "thumbs up",
     "favorite",
-    "reakcja",
-    "reakcje",
-    "unoszące się emoji",
-    "serduszko",
-    "lajk",
-    "animacja polubienia",
-    "emotikony",
-    "pływające emoji",
-    "polub"
+    "reakcje"
    ],
    "sections": {
     "summary": "An emoji, short text or Material Symbol pops up at a point and floats away swaying, like reactions over a live stream. `useReactions()` returns `react`, the same function as `fireReaction(origin, content, options)` (source: pkg:src/composables/useReactions.ts:1-4; pkg:src/composables/useReactions.ts:118-124).",
@@ -4053,13 +3852,7 @@
     "flag",
     "country code",
     "emoji flag",
-    "language flag",
-    "flaga",
-    "flaga kraju",
-    "emoji flagi",
-    "kod kraju",
-    "kraj",
-    "wskaźnik regionalny"
+    "language flag"
    ],
    "sections": {
     "summary": "`flagEmoji(iso2)` returns the flag emoji of a two-letter country code by turning each letter into a Unicode regional-indicator symbol: `flagEmoji('PL')` is the Polish flag. `MPhoneInput` uses it for its country button and list (source: pkg:src/composables/phoneNumber.ts:134-137; pkg:src/components/MPhoneInput.vue:390; pkg:src/components/MPhoneInput.vue:468).",
@@ -4163,15 +3956,7 @@
     "plant",
     "restroom",
     "stairs",
-    "legend",
-    "nazwa elementu",
-    "rodzaj dekoracji",
-    "plan sali",
-    "tłumaczenie",
-    "drzwi",
-    "okno",
-    "schody",
-    "legenda"
+    "legend"
    ],
    "sections": {
     "summary": "`floorDecorName(kind, kinds, locale)` returns the display name of a floor plan decor kind: for the nine built-in kinds it is the translation from the app's locale, unless you renamed the kind; for kinds of your own it is their `label`, or the key when there is none. `MFloorPlanToolbar` and `MFloorPlanInspector` use it, and so can your own pickers and lists (source: pkg:src/composables/useFloorPlan.ts:72-77; pkg:src/components/MFloorPlanToolbar.vue:57-62; pkg:src/components/MFloorPlanInspector.vue:165).",
@@ -4274,13 +4059,7 @@
     "4242 4242",
     "input mask",
     "credit card",
-    "display card",
-    "formatowanie numeru karty",
-    "maska karty",
-    "grupowanie cyfr",
-    "spacje",
-    "numer karty",
-    "wyświetlanie karty"
+    "display card"
    ],
    "sections": {
     "summary": "`formatCardNumber(number)` keeps the digits of a string and inserts spaces where the detected network prints them: `\"4242424242424242\"` becomes `\"4242 4242 4242 4242\"`, an Amex number `\"3782 822463 10005\"` (source: pkg:src/composables/cardBrand.ts:73-83; pkg:src/__tests__/MCreditCardInput.test.ts:28-31).",
@@ -4385,14 +4164,7 @@
     "decimals",
     "intl number format",
     "html lang",
-    "map attribute",
-    "formatowanie wartości",
-    "maska liczby",
-    "prefiks",
-    "sufiks",
-    "separator tysięcy",
-    "miejsca dziesiętne",
-    "atrybut obiektu"
+    "map attribute"
    ],
    "sections": {
     "summary": "Turns a feature property into display text: a number is formatted through a mask in the page's language, then `prefix` and `suffix` are added; empty values give `''` (source: pkg:src/composables/mapAdapters.ts:157-177).",
@@ -4482,12 +4254,7 @@
     "columnname",
     "formatnumber",
     "shiftformula",
-    "formulaerror",
-    "arkusz",
-    "formuła",
-    "komórka",
-    "obliczenia",
-    "tabela"
+    "formulaerror"
    ],
    "sections": {
     "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class returned when a formula cannot be evaluated; instances have a `code` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
@@ -4564,13 +4331,7 @@
     "international format",
     "phone mask",
     "stored number",
-    "display number",
-    "formatowanie telefonu",
-    "numer telefonu",
-    "wyświetl numer",
-    "maska telefonu",
-    "zapisany numer",
-    "format międzynarodowy"
+    "display number"
    ],
    "sections": {
     "summary": "`formatPhone(e164, prefer?)` turns a stored international number into a readable one for display: `+541123456789` becomes `+54 11 2345-6789`. When the input is not an international number it is returned unchanged (source: pkg:src/composables/phoneNumber.ts:121-126; pkg:src/__tests__/MPhoneInput.test.ts:10-17).",
@@ -4680,13 +4441,7 @@
     "color variant",
     "contrast",
     "brand color",
-    "color scheme",
-    "generowanie schematu",
-    "dynamiczny kolor",
-    "kolor z koloru",
-    "schemat kolorów",
-    "wariant koloru",
-    "kolor firmowy"
+    "color scheme"
    ],
    "sections": {
     "summary": "Asynchronously builds the full M3 colour scheme, light and dark, from one `#rrggbb` seed colour with Google's `material-color-utilities` (HCT); the result is a plain `{ light, dark }` map from role name (`primary`, `surface-container`...) to hex (source: pkg:src/composables/dynamicColor.ts:24-28; pkg:src/composables/dynamicColor.ts:51-78).",
@@ -4802,13 +4557,7 @@
     "identify",
     "layers by id",
     "metadata title",
-    "default adapter",
-    "adapter mapy",
-    "dowolny styl",
-    "model warstw",
-    "lista warstw",
-    "identyfikacja",
-    "adapter domyślny"
+    "default adapter"
    ],
    "sections": {
     "summary": "A ready-made `MapAdapter` that turns any MapLibre style into the layer model the map UI components read: every layer except `background` is listed under its id (or `metadata.title`), vector layers identify all their properties, and nothing is a base layer or has hover fields (source: pkg:src/composables/mapAdapters.ts:65-82).",
@@ -4916,14 +4665,7 @@
     "connector",
     "custom edge",
     "edge slot",
-    "curvature",
-    "krzywa",
-    "ścieżka krawędzi",
-    "połączenie",
-    "krawędź",
-    "własna krawędź",
-    "zakrzywienie",
-    "linia łącząca"
+    "curvature"
    ],
    "sections": {
     "summary": "`getBezierPath(params)` returns an SVG cubic-curve path between two points that leaves the source and arrives at the target square to the sides of their nodes, together with the label position and the end angles. It is the shape of the default `bezier` edge of `MFlow` and the one to call in a `#edge-<type>` slot of your own (source: pkg:src/composables/flowPaths.ts:61-78; pkg:src/components/MFlow.vue:642-647).",
@@ -5044,12 +4786,7 @@
     "rounded corners",
     "wire",
     "edges reroutable",
-    "reroute",
-    "trasa krawędzi",
-    "ścieżka przez punkty",
-    "zaokrąglone narożniki",
-    "przewód",
-    "własna trasa"
+    "reroute"
    ],
    "sections": {
     "summary": "`getRoutedPath({ ...ends, route, borderRadius? })` returns the SVG path (with label position and end angles) of an orthogonal edge that runs through a given `route`, with corners rounded like `getSmoothStepPath`. It is what `MFlow` draws for a `smoothstep` edge that has a `FlowEdge.route` (source: pkg:src/composables/flowPaths.ts:229-232; pkg:src/components/MFlow.vue:722).",
@@ -5167,14 +4904,7 @@
     "rounded corners",
     "border radius",
     "elbow connector",
-    "edge path",
-    "schemat",
-    "kąty proste",
-    "zaokrąglone narożniki",
-    "łącznik kolankowy",
-    "krawędź schodkowa",
-    "ścieżka krawędzi",
-    "promień zaokrąglenia"
+    "edge path"
    ],
    "sections": {
     "summary": "`getSmoothStepPath(params)` returns an SVG path made of right-angled steps with rounded corners between two points, leaving and arriving square to the nodes' sides, plus the label position and end angles. It is the shape of an `MFlow` edge with `type: 'smoothstep'` (source: pkg:src/composables/flowPaths.ts:234-237; pkg:src/components/MFlow.vue:642-644).",
@@ -5292,13 +5022,7 @@
     "elbow",
     "circuit",
     "wire",
-    "edge path",
-    "schemat elektryczny",
-    "ostre narożniki",
-    "kąty proste",
-    "przewód",
-    "łącznik",
-    "ścieżka krawędzi"
+    "edge path"
    ],
    "sections": {
     "summary": "`getStepPath(params)` is `getSmoothStepPath` with sharp corners: right-angled steps between two points that leave and arrive square to the nodes' sides. With a `route` it runs through the corners you choose. It is the shape of an `MFlow` edge with `type: 'step'` (source: pkg:src/composables/flowPaths.ts:303-306; pkg:src/components/MFlow.vue:644).",
@@ -5412,13 +5136,7 @@
     "direct connector",
     "line between nodes",
     "graph",
-    "network",
-    "linia prosta",
-    "krawędź",
-    "ścieżka",
-    "połączenie bezpośrednie",
-    "graf",
-    "sieć"
+    "network"
    ],
    "sections": {
     "summary": "`getStraightPath(params)` returns the SVG path of a straight line between two points, with the label position at its middle and the angle for an arrowhead. It is the shape of an `MFlow` edge with `type: 'straight'` and the default for edges that touch `circle` nodes (source: pkg:src/composables/flowPaths.ts:40-45; pkg:src/components/MFlow.vue:645; pkg:src/components/MFlow.vue:685).",
@@ -5521,13 +5239,7 @@
     "classify height",
     "landscape phone",
     "compact height",
-    "window height breakpoint",
-    "klasa wysokości",
-    "telefon poziomo",
-    "wysokość okna",
-    "niski ekran",
-    "punkt graniczny wysokości",
-    "układ adaptacyjny"
+    "window height breakpoint"
    ],
    "sections": {
     "summary": "Pure function: maps a height in px to the Material 3 height size class `'compact' | 'medium' | 'expanded'` (source: pkg:src/composables/useWindowSizeClass.ts:11; pkg:src/composables/useWindowSizeClass.ts:21-25).",
@@ -5646,14 +5358,7 @@
     "point in shape",
     "tolerance",
     "eraser",
-    "stroke eraser",
-    "test trafienia",
-    "wykrywanie kliknięcia",
-    "wybór elementu",
-    "punkt w kształcie",
-    "tolerancja",
-    "gumka",
-    "zaznaczanie"
+    "stroke eraser"
    ],
    "sections": {
     "summary": "Tells whether a point `(x, y)`, with a tolerance, touches a drawing item: strokes and shape outlines by distance to their segments, filled rects and ellipses also inside, text by its estimated box (source: pkg:src/composables/drawGeometry.ts:259-279).",
@@ -5760,13 +5465,7 @@
     "feature properties",
     "popup content",
     "own identify ui",
-    "queryrenderedfeatures",
-    "identyfikacja obiektu",
-    "informacje o obiekcie",
-    "kliknięcie w mapę",
-    "właściwości obiektu",
-    "własny panel informacji",
-    "okno informacyjne"
+    "queryrenderedfeatures"
    ],
    "sections": {
     "summary": "Given a MapLibre map, a point and a layer model, returns the features of the model's identify layers under that point (topmost first) with their properties formatted as label/value pairs: exactly what `MMapIdentify` lists on click, for a UI of your own (source: pkg:src/composables/mapAdapters.ts:190-208).",
@@ -5872,13 +5571,7 @@
     "multi select",
     "point in polygon",
     "marquee",
-    "lasso select",
-    "zaznaczanie obszarem",
-    "wielokąt",
-    "zaznaczanie wielu",
-    "zaznaczenie odręczne",
-    "punkt w wielokącie",
-    "wybór elementów"
+    "lasso select"
    ],
    "sections": {
     "summary": "Decides whether a lasso (a closed polygon drawn by the user) selects a drawing item: it does when at least half of the item's sample points lie inside the polygon (source: pkg:src/composables/drawGeometry.ts:317-329).",
@@ -5988,10 +5681,7 @@
     "matchesfilter",
     "countrules",
     "operatorsfor",
-    "filter_operators",
-    "filtr",
-    "budowniczy filtrów",
-    "filtrowanie wierszy"
+    "filter_operators"
    ],
    "sections": {
     "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combinator?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field)` — creates an incomplete `FilterRule` with the field's first operator; add a value and optionally override the operator to make it active.\n- `createGroup(combinator?)` — creates a nested `FilterGroup`.\n- `operatorsFor(field)` — returns the operators available for a field.\n- `countRules(filter)` — number of complete rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `isComplete(rule)` — whether a rule takes part in filtering: valueless operators always, `between` with at least one end, others with a non-empty value; incomplete rules match everything (source: pkg:src/composables/filterBuilder.ts:89-96).\n\nThe form-schema helpers `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` belong to `MFormRenderer`, not to the filter: see get_composable({\"name\":\"fieldVisible\"}).",
@@ -6079,11 +5769,7 @@
     "sameas",
     "isempty",
     "form validation",
-    "rules",
-    "walidacja",
-    "reguły",
-    "wymagane",
-    "walidator pola"
+    "rules"
    ],
    "sections": {
     "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
@@ -6155,13 +5841,7 @@
     "luhn",
     "card length",
     "form validation",
-    "payment form",
-    "poprawny numer karty",
-    "walidacja karty",
-    "walidacja numeru",
-    "formularz płatności",
-    "długość numeru",
-    "sprawdzenie karty"
+    "payment form"
    ],
    "sections": {
     "summary": "`isValidCardNumber(number)` is `true` when a card number is complete for its detected network (one of that network's valid lengths) and, for networks that use it, passes the Luhn checksum. It is what `MCreditCardInput` uses to flag the number field (source: pkg:src/composables/cardBrand.ts:85-91; pkg:src/components/MCreditCardInput.vue:83-86).",
@@ -6258,10 +5938,7 @@
     "describecron",
     "nextcronruns",
     "cron expression",
-    "schedule",
-    "harmonogram",
-    "wyrażenie cron",
-    "następne uruchomienia"
+    "schedule"
    ],
    "sections": {
     "summary": "Cron expression utilities exported from `MCronField`.\n\n- `parseCron(expression)` — parses a cron string into `{ minute, hour, dayOfMonth, month, dayOfWeek }` with expanded values; throws on invalid input.\n- `isValidCron(expression)` — returns `true` when the expression is valid (ranges, steps, lists, macros supported).\n- `describeCron(expression, locale?)` — human-readable description of the schedule in the given locale: `'At 9:00 AM, Monday to Friday'`. Understands macros (`@daily`, `@weekly`).\n- `nextCronRuns(expression, count?, from?)` — array of the next `count` `Date` objects when the expression would fire, starting from `from` (defaults to now).",
@@ -6338,13 +6015,7 @@
     "valid through",
     "credit card date",
     "expired card",
-    "payment form",
-    "data ważności",
-    "termin ważności karty",
-    "karta wygasła",
-    "miesiąc rok",
-    "walidacja daty",
-    "formularz płatności"
+    "payment form"
    ],
    "sections": {
     "summary": "`isValidExpiry(expiry, now?)` checks that a card expiry written as `MM/YY` is well formed and not in the past. A card is valid through the end of its expiry month (source: pkg:src/composables/cardBrand.ts:93-104).",
@@ -6445,13 +6116,7 @@
     "plausible number",
     "number length",
     "form validation",
-    "phone mask",
-    "walidacja telefonu",
-    "poprawny numer",
-    "numer telefonu",
-    "długość numeru",
-    "formularz",
-    "sprawdzenie numeru"
+    "phone mask"
    ],
    "sections": {
     "summary": "`isValidPhone(e164, prefer?)` tells whether an international number is a plausible full number for its country: its national digits must fit one of the country's masks, or, for a country without masks, be 4 to 14 digits within the 15-digit E.164 limit. It checks the shape, not whether the number exists (source: pkg:src/composables/phoneNumber.ts:3-8; pkg:src/composables/phoneNumber.ts:108-114; pkg:src/composables/phoneNumber.ts:128-132).",
@@ -6556,12 +6221,7 @@
     "default value",
     "normalize options",
     "value field",
-    "json form",
-    "formularz ze schematu",
-    "pole warunkowe",
-    "widoczność pola",
-    "wartość pusta",
-    "opcje pola"
+    "json form"
    ],
    "sections": {
     "summary": "The four helpers `MFormRenderer` uses on a `FormSchema`, exported for code that reads the same schema itself (a server that validates or stores the submitted values, a summary page, a custom renderer). `fieldVisible(field, values)` says whether a field shows for the current values (its `visibleWhen`); `isValueField(field)` whether it holds a value at all (headings and dividers don't); `emptyValue(field)` what it holds before anything is typed; `normalizeOptions(options)` turns a field's choices into `{ label, value }` objects (source: pkg:src/components/MFormRenderer.vue:82-114; pkg:src/index.ts:144). Added with `MFormRenderer` in 1.8.0 (source: lib@63e26b0:CHANGELOG.md:83).",
@@ -6679,14 +6339,7 @@
     "stroke bounds",
     "fit view",
     "crop",
-    "export area",
-    "ramka",
-    "obwiednia",
-    "granice elementu",
-    "zaznaczenie",
-    "prostokąt otaczający",
-    "kadrowanie",
-    "obszar eksportu"
+    "export area"
    ],
    "sections": {
     "summary": "The bounds of one drawing item as `{ x, y, width, height }` (`DrawBox`): points of a stroke or the two corners of a shape, padded by half the line width; for text, an estimated box (source: pkg:src/composables/drawGeometry.ts:213-229).",
@@ -6801,14 +6454,7 @@
     "shape svg",
     "text svg",
     "escape",
-    "serialize drawing",
-    "znaczniki svg",
-    "element do svg",
-    "eksport elementu",
-    "miniatura",
-    "serializacja rysunku",
-    "tekst svg",
-    "rysowanie"
+    "serialize drawing"
    ],
    "sections": {
     "summary": "One drawing item (stroke, shape or text) as an SVG markup string, with colours, opacity and text escaped. It is the building block of `toDrawSvg` (source: pkg:src/composables/drawGeometry.ts:342-358; pkg:src/composables/drawGeometry.ts:387).",
@@ -6919,16 +6565,7 @@
     "show",
     "canvas effect",
     "success effect",
-    "major milestone",
-    "fajerwerki",
-    "świętowanie",
-    "rakiety",
-    "wybuch",
-    "serce",
-    "pokaz",
-    "efekt sukcesu",
-    "kamień milowy",
-    "wielkie osiągnięcie"
+    "major milestone"
    ],
    "sections": {
     "summary": "Rockets rise from the bottom of the screen and burst, either the classic way (sparks thrown out in every direction that fall as they flicker out) or laid out along an expressive M3 shape (a ring, a heart, a flower); drawn on the same overlay canvas as `useConfetti`. `useFireworks()` returns `launch`, identical to the function `launchFireworks(options)` (source: pkg:src/composables/useFireworks.ts:1-5; pkg:src/composables/useFireworks.ts:283; pkg:src/composables/useFireworks.ts:348-351).",
@@ -7044,14 +6681,7 @@
     "sugiyama",
     "crossing reduction",
     "auto layout",
-    "node positions",
-    "układ warstwowy",
-    "graf skierowany",
-    "przepływ pracy",
-    "potok",
-    "redukcja przecięć",
-    "automatyczny układ",
-    "rozmieszczenie węzłów"
+    "node positions"
    ],
    "sections": {
     "summary": "`layoutLayered(nodes, edges, options?)` lays out a directed graph in layers: each edge points one level onwards where it can (longest path from the sources), nodes in a level are ordered to reduce crossings, and nodes line up with what they connect to without overlapping. It returns the top-left corner of each node by id (source: pkg:src/composables/flowLayout.ts:173-178; pkg:src/composables/flowLayout.ts:178-297).",
@@ -7173,9 +6803,7 @@
     "layoutrows",
     "clampitem",
     "widget layout",
-    "drag and drop",
-    "układ widgetów",
-    "siatka pulpitu"
+    "drag and drop"
    ],
    "sections": {
     "summary": "Layout utilities exported from `MDashboardGrid` for programmatic manipulation of grid layouts.\n\n- `moveItem(layout, item, x, y, cols)` — moves an item to a new position, pushing others aside.\n- `compactLayout(layout, cols)` — floats all items upward to remove gaps.\n- `normalizeLayout(layout, cols)` — clamps and de-overlaps items into a valid state; use to validate a layout from storage.\n- `layoutRows(layout)` — returns the number of rows the layout occupies.\n- `clampItem(item, cols)` — clamps a single item's position and size to stay within the column count.\n\nThe `v-model` of `MDashboardGrid` is a `GridItem[]` array; these functions return a new array (immutable updates).",
@@ -7254,14 +6882,7 @@
     "auto layout",
     "tidy tree",
     "positions",
-    "node positions",
-    "układ drzewa",
-    "schemat organizacyjny",
-    "hierarchia",
-    "mapa myśli",
-    "automatyczny układ",
-    "rozmieszczenie węzłów",
-    "pozycje węzłów"
+    "node positions"
    ],
    "sections": {
     "summary": "`layoutTree(nodes, edges, options?)` computes positions for a tree: each parent centred over its children, subtrees side by side without overlapping, every level aligned. It returns the top-left corner of each node by id and does not change the nodes (source: pkg:src/composables/flowLayout.ts:108-171).",
@@ -7386,13 +7007,7 @@
     "check digit",
     "card number",
     "credit card validation",
-    "typo detection",
-    "suma kontrolna",
-    "cyfra kontrolna",
-    "walidacja karty",
-    "algorytm luhna",
-    "numer karty",
-    "literówka"
+    "typo detection"
    ],
    "sections": {
     "summary": "`luhnCheck(number)` runs the Luhn (mod 10) checksum over the digits of a string and returns `true` when it passes. It catches mistyped digits in card numbers; it says nothing about the network, the length or whether the card exists (source: pkg:src/composables/cardBrand.ts:55-71).",
@@ -7492,10 +7107,7 @@
     "matchesfilter",
     "countrules",
     "operatorsfor",
-    "filter_operators",
-    "filtr",
-    "budowniczy filtrów",
-    "filtrowanie wierszy"
+    "filter_operators"
    ],
    "sections": {
     "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combinator?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field)` — creates an incomplete `FilterRule` with the field's first operator; add a value and optionally override the operator to make it active.\n- `createGroup(combinator?)` — creates a nested `FilterGroup`.\n- `operatorsFor(field)` — returns the operators available for a field.\n- `countRules(filter)` — number of complete rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `isComplete(rule)` — whether a rule takes part in filtering: valueless operators always, `between` with at least one end, others with a non-empty value; incomplete rules match everything (source: pkg:src/composables/filterBuilder.ts:89-96).\n\nThe form-schema helpers `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` belong to `MFormRenderer`, not to the filter: see get_composable({\"name\":\"fieldVisible\"}).",
@@ -7583,11 +7195,7 @@
     "sameas",
     "isempty",
     "form validation",
-    "rules",
-    "walidacja",
-    "reguły",
-    "wymagane",
-    "walidator pola"
+    "rules"
    ],
    "sections": {
     "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
@@ -7661,11 +7269,7 @@
     "sameas",
     "isempty",
     "form validation",
-    "rules",
-    "walidacja",
-    "reguły",
-    "wymagane",
-    "walidator pola"
+    "rules"
    ],
    "sections": {
     "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
@@ -7739,11 +7343,7 @@
     "sameas",
     "isempty",
     "form validation",
-    "rules",
-    "walidacja",
-    "reguły",
-    "wymagane",
-    "walidator pola"
+    "rules"
    ],
    "sections": {
     "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
@@ -7817,11 +7417,7 @@
     "sameas",
     "isempty",
     "form validation",
-    "rules",
-    "walidacja",
-    "reguły",
-    "wymagane",
-    "walidator pola"
+    "rules"
    ],
    "sections": {
     "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
@@ -7894,16 +7490,7 @@
     "emphasized",
     "spatial",
     "effects",
-    "tween",
-    "ruch",
-    "tokeny ruchu",
-    "sprężyna",
-    "krzywa",
-    "czas trwania",
-    "animacja",
-    "przejście",
-    "czas animacji",
-    "schemat ruchu"
+    "tween"
    ],
    "sections": {
     "summary": "Material 3's motion tokens as JavaScript values: `motionSprings` (spring specs `{ dampingRatio, stiffness }` of the Standard and Expressive motion schemes), `motionEasings` (cubic-bezier control points), `motionDurations` (milliseconds) and `cubicBezier(x1, y1, x2, y2)` (a curve as a function of progress). The easings and durations also exist as CSS variables; the springs only make sense in JavaScript, with `useSpring` or your own loop (source: pkg:src/composables/motion.ts:1-4; pkg:src/composables/motion.ts:14-73; lib@63e26b0:CHANGELOG.md:650).",
@@ -8038,16 +7625,7 @@
     "emphasized",
     "spatial",
     "effects",
-    "tween",
-    "ruch",
-    "tokeny ruchu",
-    "sprężyna",
-    "krzywa",
-    "czas trwania",
-    "animacja",
-    "przejście",
-    "czas animacji",
-    "schemat ruchu"
+    "tween"
    ],
    "sections": {
     "summary": "Material 3's motion tokens as JavaScript values: `motionSprings` (spring specs `{ dampingRatio, stiffness }` of the Standard and Expressive motion schemes), `motionEasings` (cubic-bezier control points), `motionDurations` (milliseconds) and `cubicBezier(x1, y1, x2, y2)` (a curve as a function of progress). The easings and durations also exist as CSS variables; the springs only make sense in JavaScript, with `useSpring` or your own loop (source: pkg:src/composables/motion.ts:1-4; pkg:src/composables/motion.ts:14-73; lib@63e26b0:CHANGELOG.md:650).",
@@ -8182,16 +7760,7 @@
     "emphasized",
     "spatial",
     "effects",
-    "tween",
-    "ruch",
-    "tokeny ruchu",
-    "sprężyna",
-    "krzywa",
-    "czas trwania",
-    "animacja",
-    "przejście",
-    "czas animacji",
-    "schemat ruchu"
+    "tween"
    ],
    "sections": {
     "summary": "Material 3's motion tokens as JavaScript values: `motionSprings` (spring specs `{ dampingRatio, stiffness }` of the Standard and Expressive motion schemes), `motionEasings` (cubic-bezier control points), `motionDurations` (milliseconds) and `cubicBezier(x1, y1, x2, y2)` (a curve as a function of progress). The easings and durations also exist as CSS variables; the springs only make sense in JavaScript, with `useSpring` or your own loop (source: pkg:src/composables/motion.ts:1-4; pkg:src/composables/motion.ts:14-73; lib@63e26b0:CHANGELOG.md:650).",
@@ -8321,9 +7890,7 @@
     "layoutrows",
     "clampitem",
     "widget layout",
-    "drag and drop",
-    "układ widgetów",
-    "siatka pulpitu"
+    "drag and drop"
    ],
    "sections": {
     "summary": "Layout utilities exported from `MDashboardGrid` for programmatic manipulation of grid layouts.\n\n- `moveItem(layout, item, x, y, cols)` — moves an item to a new position, pushing others aside.\n- `compactLayout(layout, cols)` — floats all items upward to remove gaps.\n- `normalizeLayout(layout, cols)` — clamps and de-overlaps items into a valid state; use to validate a layout from storage.\n- `layoutRows(layout)` — returns the number of rows the layout occupies.\n- `clampItem(item, cols)` — clamps a single item's position and size to stay within the column count.\n\nThe `v-model` of `MDashboardGrid` is a `GridItem[]` array; these functions return a new array (immutable updates).",
@@ -8396,10 +7963,7 @@
     "describecron",
     "nextcronruns",
     "cron expression",
-    "schedule",
-    "harmonogram",
-    "wyrażenie cron",
-    "następne uruchomienia"
+    "schedule"
    ],
    "sections": {
     "summary": "Cron expression utilities exported from `MCronField`.\n\n- `parseCron(expression)` — parses a cron string into `{ minute, hour, dayOfMonth, month, dayOfWeek }` with expanded values; throws on invalid input.\n- `isValidCron(expression)` — returns `true` when the expression is valid (ranges, steps, lists, macros supported).\n- `describeCron(expression, locale?)` — human-readable description of the schedule in the given locale: `'At 9:00 AM, Monday to Friday'`. Understands macros (`@daily`, `@weekly`).\n- `nextCronRuns(expression, count?, from?)` — array of the next `count` `Date` objects when the expression would fire, starting from `from` (defaults to now).",
@@ -8477,14 +8041,7 @@
     "osm",
     "search provider",
     "country codes",
-    "viewbox",
-    "geokodowanie",
-    "wyszukiwanie adresu",
-    "wyszukiwanie miejsca",
-    "dostawca wyszukiwania",
-    "kody krajów",
-    "adres",
-    "miejscowość"
+    "viewbox"
    ],
    "sections": {
     "summary": "Builds a `MapSearchProvider` for `MMapSearch` that asks OpenStreetMap's Nominatim geocoder (`/search`, `jsonv2`) and returns `{ label, lngLat, bbox?, type? }` places (source: pkg:src/composables/mapSearch.ts:30-56).",
@@ -8578,9 +8135,7 @@
     "layoutrows",
     "clampitem",
     "widget layout",
-    "drag and drop",
-    "układ widgetów",
-    "siatka pulpitu"
+    "drag and drop"
    ],
    "sections": {
     "summary": "Layout utilities exported from `MDashboardGrid` for programmatic manipulation of grid layouts.\n\n- `moveItem(layout, item, x, y, cols)` — moves an item to a new position, pushing others aside.\n- `compactLayout(layout, cols)` — floats all items upward to remove gaps.\n- `normalizeLayout(layout, cols)` — clamps and de-overlaps items into a valid state; use to validate a layout from storage.\n- `layoutRows(layout)` — returns the number of rows the layout occupies.\n- `clampItem(item, cols)` — clamps a single item's position and size to stay within the column count.\n\nThe `v-model` of `MDashboardGrid` is a `GridItem[]` array; these functions return a new array (immutable updates).",
@@ -8657,12 +8212,7 @@
     "default value",
     "normalize options",
     "value field",
-    "json form",
-    "formularz ze schematu",
-    "pole warunkowe",
-    "widoczność pola",
-    "wartość pusta",
-    "opcje pola"
+    "json form"
    ],
    "sections": {
     "summary": "The four helpers `MFormRenderer` uses on a `FormSchema`, exported for code that reads the same schema itself (a server that validates or stores the submitted values, a summary page, a custom renderer). `fieldVisible(field, values)` says whether a field shows for the current values (its `visibleWhen`); `isValueField(field)` whether it holds a value at all (headings and dividers don't); `emptyValue(field)` what it holds before anything is typed; `normalizeOptions(options)` turns a field's choices into `{ label, value }` objects (source: pkg:src/components/MFormRenderer.vue:82-114; pkg:src/index.ts:144). Added with `MFormRenderer` in 1.8.0 (source: lib@63e26b0:CHANGELOG.md:83).",
@@ -8776,10 +8326,7 @@
     "matchesfilter",
     "countrules",
     "operatorsfor",
-    "filter_operators",
-    "filtr",
-    "budowniczy filtrów",
-    "filtrowanie wierszy"
+    "filter_operators"
    ],
    "sections": {
     "summary": "Helper functions for `MFilterBuilder`'s JSON filter model.\n\n- `createFilter(rules?, combinator?)` — creates an empty `FilterGroup` (the root of a filter).\n- `createRule(field)` — creates an incomplete `FilterRule` with the field's first operator; add a value and optionally override the operator to make it active.\n- `createGroup(combinator?)` — creates a nested `FilterGroup`.\n- `operatorsFor(field)` — returns the operators available for a field.\n- `countRules(filter)` — number of complete rules (for a \"Filters (3)\" badge).\n- `FILTER_OPERATORS` — constant with all operator definitions.\n- `filterRows(rows, filter, fields)` — applies a filter to any array of rows.\n- `matchesFilter(row, filter, fields)` — tests a single row against a filter.\n- `isComplete(rule)` — whether a rule takes part in filtering: valueless operators always, `between` with at least one end, others with a non-empty value; incomplete rules match everything (source: pkg:src/composables/filterBuilder.ts:89-96).\n\nThe form-schema helpers `fieldVisible`, `isValueField`, `emptyValue` and `normalizeOptions` belong to `MFormRenderer`, not to the filter: see get_composable({\"name\":\"fieldVisible\"}).",
@@ -8874,13 +8421,7 @@
     "hover fields",
     "legend",
     "number mask",
-    "adapter orvian",
-    "metadane stylu",
-    "alias warstwy",
-    "grupy warstw",
-    "warstwa bazowa",
-    "pola identyfikacji",
-    "legenda"
+    "adapter orvian"
    ],
    "sections": {
     "summary": "Factory returning a `MapAdapter` that reads the Orvian viewers' conventions from the style's `metadata` (layer aliases, groups, base layers, identify and hover fields, number masks, legends, downloads) into the layer model that `MMapLayers`, `MMapBaseLayers`, `MMapIdentify`, `MMapHover` and `useMapLayers` use (source: pkg:src/composables/mapAdapters.ts:93-101).",
@@ -8981,9 +8522,7 @@
     "routing",
     "mmaproute",
     "map routing",
-    "turn-by-turn",
-    "trasa",
-    "dostawca tras"
+    "turn-by-turn"
    ],
    "sections": {
     "summary": "`osrmRouteProvider(options?)` creates a `MapRouteProvider` that fetches routes from an OSRM (Open Source Routing Machine) server. Pass it to `MMapRoute`'s `provider` prop. By default it uses the OSRM public demo server (`router.project-osrm.org`) — for production use a self-hosted instance or another routing service.\n\nOptions:\n- `url` — base URL of the OSRM server (default: public demo).\n- `profile` — routing profile: `'driving'` (default), `'walking'`, `'cycling'`.\n- `params` — extra query parameters passed to OSRM.\n\nTo use a different routing service, implement the `MapRouteProvider` interface: an async function `(stops: LngLat[]) => LngLat[]` that returns the route geometry.",
@@ -9054,12 +8593,7 @@
     "custom palettes",
     "palette picker",
     "40 palettes",
-    "seed color",
-    "lista palet",
-    "wbudowane palety",
-    "własna paleta",
-    "wybór palety",
-    "kolor przewodni"
+    "seed color"
    ],
    "sections": {
     "summary": "The shared array of every colour palette as `{ id, label, seed }`: the 40 built-in ones plus whatever `createM3UI({ customPalettes })` adds; `useColorPalette().palettes` returns this same array (source: pkg:src/composables/useColorPalette.ts:7-15; pkg:src/composables/useColorPalette.ts:64; pkg:src/composables/useColorPalette.ts:308-310).",
@@ -9157,12 +8691,7 @@
     "columnname",
     "formatnumber",
     "shiftformula",
-    "formulaerror",
-    "arkusz",
-    "formuła",
-    "komórka",
-    "obliczenia",
-    "tabela"
+    "formulaerror"
    ],
    "sections": {
     "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class returned when a formula cannot be evaluated; instances have a `code` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
@@ -9235,10 +8764,7 @@
     "describecron",
     "nextcronruns",
     "cron expression",
-    "schedule",
-    "harmonogram",
-    "wyrażenie cron",
-    "następne uruchomienia"
+    "schedule"
    ],
    "sections": {
     "summary": "Cron expression utilities exported from `MCronField`.\n\n- `parseCron(expression)` — parses a cron string into `{ minute, hour, dayOfMonth, month, dayOfWeek }` with expanded values; throws on invalid input.\n- `isValidCron(expression)` — returns `true` when the expression is valid (ranges, steps, lists, macros supported).\n- `describeCron(expression, locale?)` — human-readable description of the schedule in the given locale: `'At 9:00 AM, Monday to Friday'`. Understands macros (`@daily`, `@weekly`).\n- `nextCronRuns(expression, count?, from?)` — array of the next `count` `Date` objects when the expression would fire, starting from `from` (defaults to now).",
@@ -9321,13 +8847,7 @@
     "text to diagram",
     "plain text graph",
     "flowchart import",
-    "graf",
-    "import grafu",
-    "tekst na diagram",
-    "parser",
-    "klastry",
-    "schemat",
-    "diagram z tekstu"
+    "parser"
    ],
    "sections": {
     "summary": "`parseDot(source, options?)` reads a Graphviz DOT graph into `{ nodes, edges, rankdir, direction, directed, name?, label?, attrs }`, ready for `<MFlow v-model:nodes v-model:edges>`. Nodes are laid out in layers along `rankdir` (or kept at the `pos` in the text), `cluster` subgraphs become groups, and every attribute as written is kept in `data.attrs` (source: pkg:src/composables/flowFormats.ts:7-23; pkg:src/composables/flowFormats.ts:260-267).",
@@ -9435,15 +8955,7 @@
     "day first",
     "date format",
     "separator",
-    "import csv",
-    "arkusz",
-    "odczyt pliku",
-    "nagłówki",
-    "poprzednicy",
-    "format daty",
-    "dzień pierwszy",
-    "średnik",
-    "wczytaj plan"
+    "import csv"
    ],
    "sections": {
     "summary": "Reads tasks from CSV text that has a header row: the columns `toGanttCsv` writes or the names other tools use (`Task Name`, `Start Date`, `Finish`, `% Complete`, `Predecessors`), detecting the separator and reading day-first dates by default (source: pkg:src/composables/ganttFormats.ts:112-117).",
@@ -9561,12 +9073,7 @@
     "syntax error",
     "bare array",
     "envelope",
-    "wczytaj plan",
-    "import json",
-    "odczyt",
-    "przywrócenie planu",
-    "walidacja zadań",
-    "błąd składni"
+    "import json"
    ],
    "sections": {
     "summary": "Reads tasks from JSON text: what `toGanttJson` writes, a bare array of tasks, or an object with a `tasks` array; every task needs a valid `start`, ids and names are filled in when missing, and anything else throws a `SyntaxError` (source: pkg:src/composables/ganttFormats.ts:162-176).",
@@ -9689,12 +9196,7 @@
     "subgraph",
     "graph td",
     "markdown diagram",
-    "schemat blokowy",
-    "import diagramu",
-    "diagram z tekstu",
-    "parser",
-    "podgrafy",
-    "wykres przepływu"
+    "parser"
    ],
    "sections": {
     "summary": "`parseMermaid(source, options?)` reads a Mermaid flowchart (`flowchart` or `graph` with `TB`, `TD`, `BT`, `LR` or `RL`) into `{ nodes, edges, rankdir, direction, directed, attrs }` for `<MFlow v-model:nodes v-model:edges>`. Nodes are laid out in layers along the direction, subgraphs become groups, and the Mermaid shape of a node stays in `data.shape` (source: pkg:src/composables/flowFormats.ts:666-673; pkg:src/composables/flowFormats.ts:834-838).",
@@ -9802,13 +9304,7 @@
     "baseline",
     "dates auto",
     "parse",
-    "wczytaj plik projektu",
-    "import xml",
-    "hierarchia zadań",
-    "poprzednicy",
-    "linia bazowa",
-    "daty",
-    "odczyt"
+    "import xml"
    ],
    "sections": {
     "summary": "Reads a Microsoft Project XML file (MSPDI) and returns `{ name?, tasks }`: summaries from outline levels, names, start and finish, percent complete, milestones, predecessors with type and lag in days, and the first baseline (source: pkg:src/composables/ganttFormats.ts:298-366).",
@@ -9925,14 +9421,7 @@
     "dial code",
     "split number",
     "national number",
-    "00 prefix",
-    "parsowanie telefonu",
-    "numer międzynarodowy",
-    "kierunkowy",
-    "kod kraju",
-    "numer krajowy",
-    "rozbij numer",
-    "prefiks 00"
+    "00 prefix"
    ],
    "sections": {
     "summary": "`parsePhone(value, prefer?)` splits an international phone number into its country (`PhoneCountry`) and the national digits, or returns `null` when the string is not international. It understands a leading `+` or `00` and ignores spaces and punctuation, so it reads stored E.164 numbers and pasted ones alike (source: pkg:src/composables/phoneNumber.ts:52-68).",
@@ -10040,11 +9529,7 @@
     "sameas",
     "isempty",
     "form validation",
-    "rules",
-    "walidacja",
-    "reguły",
-    "wymagane",
-    "walidator pola"
+    "rules"
    ],
    "sections": {
     "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
@@ -10116,14 +9601,7 @@
     "country picker",
     "iso2",
     "phone masks",
-    "select country",
-    "lista krajów",
-    "kody kierunkowe",
-    "kierunkowy",
-    "wybór kraju",
-    "kraje",
-    "maski telefonów",
-    "kod kraju"
+    "select country"
    ],
    "sections": {
     "summary": "`phoneCountries()` returns every country the phone helpers know as `PhoneCountry` objects: `iso2` code, calling code (`dial`, no `+`) and the national `masks`. It is the data under `MPhoneInput`'s country selector, for pickers and tables of your own (source: pkg:src/composables/phoneNumber.ts:10-17; pkg:src/composables/phoneNumber.ts:33-36; pkg:src/components/MPhoneInput.vue:226-229).",
@@ -10228,13 +9706,7 @@
     "edge route",
     "reroute",
     "import wires",
-    "convert points",
-    "trasa",
-    "punkty na trasę",
-    "konwersja",
-    "łamana",
-    "przewód",
-    "import trasy"
+    "convert points"
    ],
    "sections": {
     "summary": "`pointsToRoute(points, sourcePosition?, targetPosition?)` is the inverse of `routePoints`: given the corners of an orthogonal edge (its ends first and last) it returns the `route` array that `FlowEdge.route` stores. Use it to import wires from another editor or to save a path you computed with `smoothStepPoints` (source: pkg:src/composables/flowPaths.ts:205-227).",
@@ -10346,12 +9818,7 @@
     "avatar placeholder",
     "shuffle",
     "emoji generator",
-    "losowe emoji",
-    "losuj emoji",
-    "awatar",
-    "niespodzianka",
-    "generator emoji",
-    "losowanie"
+    "generator emoji"
    ],
    "sections": {
     "summary": "`randomEmoji(from?)` returns one random emoji: from the given array, or from `allEmojis` when none is passed. `MEmojiButton` uses it to change its emoji on hover (source: pkg:src/data/emojis.ts:43-46; pkg:src/components/MEmojiButton.vue:44-46).",
@@ -10459,11 +9926,7 @@
     "sameas",
     "isempty",
     "form validation",
-    "rules",
-    "walidacja",
-    "reguły",
-    "wymagane",
-    "walidator pola"
+    "rules"
    ],
    "sections": {
     "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
@@ -10536,14 +9999,7 @@
     "progress",
     "weighted progress",
     "hierarchy",
-    "subtasks",
-    "zadanie nadrzędne",
-    "podsumowanie",
-    "faza",
-    "postęp ważony",
-    "podzadania",
-    "hierarchia",
-    "struktura prac"
+    "subtasks"
    ],
    "sections": {
     "summary": "Pure function that gives every summary task (one that has children through `parentId`) the span of its children, deepest summaries first, and a progress weighted by duration; it returns the same array when nothing changes (source: pkg:src/composables/ganttSchedule.ts:115-164).",
@@ -10666,13 +10122,7 @@
     "segments",
     "bend points",
     "wire routing",
-    "edges reroutable",
-    "trasa krawędzi",
-    "segmenty",
-    "punkty załamania",
-    "przeciąganie segmentu",
-    "przewód",
-    "trasa ortogonalna"
+    "edges reroutable"
    ],
    "sections": {
     "summary": "`routePoints({ ...ends, route })` turns an edge's `route` (the positions of its inner segments, alternately x and y) into the corner points of an orthogonal path. The end legs stretch to wherever the nodes are, and a corner is added before the target when needed to arrive square to its side, so a stored route stays orthogonal as nodes move (source: pkg:src/composables/flowPaths.ts:170-203; lib@63e26b0:CHANGELOG.md:332).",
@@ -10790,11 +10240,7 @@
     "sameas",
     "isempty",
     "form validation",
-    "rules",
-    "walidacja",
-    "reguły",
-    "wymagane",
-    "walidator pola"
+    "rules"
    ],
    "sections": {
     "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
@@ -10871,15 +10317,7 @@
     "asap",
     "working days",
     "calendar",
-    "holidays",
-    "planowanie",
-    "harmonogram",
-    "zależności",
-    "następnik",
-    "poprzednik",
-    "dni robocze",
-    "święta",
-    "przelicz plan"
+    "holidays"
    ],
    "sections": {
     "summary": "Pure function that moves tasks so that every dependency holds, keeping each task's duration; by default it only moves tasks later (`'push'`), or with `mode: 'asap'` it also pulls them back to the earliest date they can start; a `calendar` makes durations and lags count in working days (source: pkg:src/composables/ganttSchedule.ts:233-237; pkg:src/composables/ganttSchedule.ts:52-57).",
@@ -11006,12 +10444,7 @@
     "surface container",
     "on-primary",
     "fixed roles",
-    "role list",
-    "role kolorów",
-    "nazwy ról",
-    "tokeny kolorów",
-    "schemat kolorów",
-    "lista ról"
+    "role list"
    ],
    "sections": {
     "summary": "The readonly list of the 48 colour roles a generated scheme sets, as `--color-<role>` variables: primary/secondary/tertiary/error each with `on-`, `-container`, `on-…-container`; `background`; the `surface*` family; `outline`, `outline-variant`; the inverse roles; `scrim`, `shadow`; and the `*-fixed` roles of primary, secondary and tertiary (source: pkg:src/composables/dynamicColor.ts:30-47).",
@@ -11109,12 +10542,7 @@
     "custom palette css",
     "export palette",
     "palette css",
-    "copy css",
-    "schemat do css",
-    "zmienne css",
-    "eksport palety",
-    "własna paleta",
-    "css palety"
+    "copy css"
    ],
    "sections": {
     "summary": "Turns a `GeneratedScheme` into a CSS string with `--color-*` variables under `[data-palette='<id>']` (light) and `[data-palette='<id>'].dark` (dark, with `color-scheme: dark`), the same shape as the built-in `palettes.css` (source: pkg:src/composables/dynamicColor.ts:80-85).",
@@ -11210,13 +10638,7 @@
     "extract color",
     "cors",
     "blob",
-    "file picker",
-    "kolor z obrazu",
-    "kolor z logo",
-    "kolor dominujący",
-    "dynamiczny kolor",
-    "motyw z logo",
-    "plik obrazu"
+    "file picker"
    ],
    "sections": {
     "summary": "Browser-only: reads an image (URL, `<img>`, `ImageBitmap` or `Blob`/`File`) through a canvas and returns its seed colour as `#rrggbb`, picked as Android picks a wallpaper's colour; feed it to `generateScheme`, `useColorPalette().setSeed()` or `MScheme` (source: pkg:src/composables/dynamicColor.ts:115-150).",
@@ -11315,12 +10737,7 @@
     "wallpaper color",
     "rgba",
     "imagedata",
-    "source color",
-    "kolor dominujący",
-    "kolor z obrazu",
-    "piksele",
-    "kolor z logo",
-    "kwantyzacja"
+    "source color"
    ],
    "sections": {
     "summary": "Returns the seed colour (`#rrggbb`) of an image given as raw RGBA bytes (such as `ImageData.data`): the colours are quantized and scored the way Android picks a wallpaper's source colour (QuantizerCelebi + Score); fully transparent pixels are skipped (source: pkg:src/composables/dynamicColor.ts:87-109).",
@@ -11409,13 +10826,7 @@
     "maplibre-gl 6",
     "vite worker url",
     "bundler",
-    "map does not render",
-    "mapa pusta",
-    "worker mapy",
-    "pusta mapa",
-    "biała mapa",
-    "konfiguracja mapy",
-    "start aplikacji"
+    "map does not render"
    ],
    "sections": {
     "summary": "Stores one default URL of MapLibre's worker for every `MMap`; `MMap` passes it to maplibre's `setWorkerUrl()` right before it creates its first map. Without it, maplibre-gl 6 under a bundler leaves maps blank (source: pkg:src/composables/useMap.ts:9-19; pkg:src/components/MMap.vue:282-288).",
@@ -11545,11 +10956,7 @@
     "pdf viewer setup",
     "vite url import",
     "pdfjs-dist",
-    "konfiguracja pdf",
-    "worker pdf",
-    "wolne ładowanie pdf",
-    "start aplikacji",
-    "podgląd pdf"
+    "worker pdf"
    ],
    "sections": {
     "summary": "Sets the pdf.js worker URL once for the whole app, used by every `usePdf` and `MPdfViewer` that does not have its own `workerSrc` (source: pkg:src/composables/usePdf.ts:104-109; pkg:src/composables/usePdf.ts:113-124).",
@@ -11663,14 +11070,7 @@
     "clover",
     "flower",
     "heart",
-    "burst",
-    "nazwy kształtów",
-    "kształty ekspresyjne",
-    "lista kształtów",
-    "morfing kształtów",
-    "ikona kształt",
-    "avatar kształt",
-    "losowy kształt"
+    "burst"
    ],
    "sections": {
     "summary": "The array of the 35 shape names `MShape` accepts (`'Circle'`, `'Cookie9Sided'`, `'Heart'`, ...), re-exported from the `shape-morph` dependency: the Material 3 Expressive shape set (source: pkg:src/components/MShape.vue:1-3; pkg:src/components/MShape.vue:6-8; pkg:src/index.ts:263).",
@@ -11810,16 +11210,7 @@
     "rectangle",
     "ellipse",
     "outline",
-    "diagram",
-    "kształt",
-    "ścieżka svg",
-    "linia",
-    "strzałka",
-    "grot",
-    "prostokąt",
-    "elipsa",
-    "kontur",
-    "rysowanie"
+    "diagram"
    ],
    "sections": {
     "summary": "Returns the SVG path of a drawing shape (`line`, `arrow`, `rect`, `ellipse`) given its two corner points and size: `d` is to be **stroked**, and an arrow also gets a `head` path to be **filled** (source: pkg:src/composables/drawGeometry.ts:158-191).",
@@ -11927,12 +11318,7 @@
     "columnname",
     "formatnumber",
     "shiftformula",
-    "formulaerror",
-    "arkusz",
-    "formuła",
-    "komórka",
-    "obliczenia",
-    "tabela"
+    "formulaerror"
    ],
    "sections": {
     "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class returned when a formula cannot be evaluated; instances have a `code` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
@@ -12007,9 +11393,7 @@
     "iscomplete",
     "sign pdf",
     "pdf signature",
-    "pdf-lib",
-    "podpis pdf",
-    "podpisywanie dokumentu"
+    "pdf-lib"
    ],
    "sections": {
     "summary": "Programmatic PDF signing utilities from `@m3ui-vue/m3ui-vue/pdf-sign`. Requires `pdfjs-dist` and `pdf-lib` as peer dependencies.\n\n- `signPdf(pdfBytes, fields, options?)` — writes signature, text, date and checkbox field values into a PDF document; returns the signed `Uint8Array`. Works headlessly (no component needed), handles pages with rotation and crop boxes.\n- `shownToUser(field, signerName?)` — returns the display string for a field in the UI (the drawn signature data URL, the typed name, today's date, etc.).\n- `fieldMissing(field)` — returns `true` when a required field has not been filled in.\n- `isComplete(fields, signerName?)` — returns `true` when all required fields for a signer are filled.",
@@ -12072,9 +11456,7 @@
     "iscomplete",
     "sign pdf",
     "pdf signature",
-    "pdf-lib",
-    "podpis pdf",
-    "podpisywanie dokumentu"
+    "pdf-lib"
    ],
    "sections": {
     "summary": "Programmatic PDF signing utilities from `@m3ui-vue/m3ui-vue/pdf-sign`. Requires `pdfjs-dist` and `pdf-lib` as peer dependencies.\n\n- `signPdf(pdfBytes, fields, options?)` — writes signature, text, date and checkbox field values into a PDF document; returns the signed `Uint8Array`. Works headlessly (no component needed), handles pages with rotation and crop boxes.\n- `shownToUser(field, signerName?)` — returns the display string for a field in the UI (the drawn signature data URL, the typed name, today's date, etc.).\n- `fieldMissing(field)` — returns `true` when a required field has not been filled in.\n- `isComplete(fields, signerName?)` — returns `true` when all required fields for a signer are filled.",
@@ -12140,15 +11522,7 @@
     "touch",
     "ink width",
     "thinning",
-    "stroke width",
-    "nacisk",
-    "symulacja nacisku",
-    "prędkość",
-    "mysz",
-    "palec",
-    "grubość linii",
-    "rysowanie",
-    "pędzel"
+    "stroke width"
    ],
    "sections": {
     "summary": "Makes up a pressure value (0.2-1) for every point from how fast the pointer moved: slow is heavy, fast is light. It gives a mouse or a finger the varying line width a stylus produces natively; the canvas uses it when there is no real pressure (source: pkg:src/composables/drawGeometry.ts:88-98; pkg:src/components/MDrawCanvas.vue:231-234).",
@@ -12252,12 +11626,7 @@
     "emoji modifiers",
     "tone swatches",
     "light to dark",
-    "five tones",
-    "odcienie skóry",
-    "modyfikatory fitzpatricka",
-    "próbki odcieni",
-    "pięć odcieni",
-    "od jasnego do ciemnego"
+    "five tones"
    ],
    "sections": {
     "summary": "`skinTones` is the readonly tuple of the five Fitzpatrick emoji modifiers, from light to dark: `🏻 🏼 🏽 🏾 🏿`. `withSkinTone(emoji, n)` uses `skinTones[n - 1]` (source: pkg:src/data/emojis.ts:29-30; pkg:src/data/emojis.ts:33-34).",
@@ -12364,15 +11733,7 @@
     "stylus",
     "ink",
     "freehand",
-    "pointer samples",
-    "wygładzanie",
-    "wygładzić linię",
-    "punkty",
-    "drżenie ręki",
-    "odręczne",
-    "rysik",
-    "ślad",
-    "próbki wskaźnika"
+    "pointer samples"
    ],
    "sections": {
     "summary": "A pure function that smooths raw pointer samples (`[x, y, pressure]` points): every sample moves part of the way toward the pointer, samples that end up too close together are dropped, pressure is kept, and the line still ends exactly where the pointer did. It is the smoothing step `MDrawCanvas` runs before a stroke is stored (source: pkg:src/composables/drawGeometry.ts:65-86; pkg:src/components/MDrawCanvas.vue:231-236).",
@@ -12480,13 +11841,7 @@
     "step points",
     "edge geometry",
     "hit test",
-    "bend points",
-    "narożniki",
-    "łamana",
-    "punkty załamania",
-    "trasa ortogonalna",
-    "geometria krawędzi",
-    "punkty krawędzi"
+    "bend points"
    ],
    "sections": {
     "summary": "`smoothStepPoints(params)` returns the corner points `[x, y][]` of the orthogonal route that `getSmoothStepPath` and `getStepPath` draw: from the source, through the turns, to the target, with repeated and collinear points removed. Use it when you need the geometry (to draw your own corners, to measure, to hit-test) instead of the SVG string (source: pkg:src/composables/flowPaths.ts:92-138).",
@@ -12595,13 +11950,7 @@
     "drawing order",
     "layers",
     "bottom first",
-    "render order",
-    "kolejność warstw",
-    "układ warstw",
-    "sortowanie elementów",
-    "kolejność rysowania",
-    "warstwy",
-    "od spodu"
+    "render order"
    ],
    "sections": {
     "summary": "Puts drawing items in painting order: by their layer (bottom layer first), and in the order they came within a layer (source: pkg:src/composables/drawGeometry.ts:374-379).",
@@ -12709,12 +12058,7 @@
     "columnname",
     "formatnumber",
     "shiftformula",
-    "formulaerror",
-    "arkusz",
-    "formuła",
-    "komórka",
-    "obliczenia",
-    "tabela"
+    "formulaerror"
    ],
    "sections": {
     "summary": "Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component.\n\n- `createSheetEvaluator(cells)` — creates an evaluator; `.value(row, col)` returns the computed value of a cell.\n- `evaluateFormula(formula, cells, ctx?)` — evaluates a single formula string against a cell map.\n- `shiftFormula(formula, dr, dc)` — shifts relative references in a formula by row/column delta (for copy-paste).\n- `cellName(row, col)` — `(0, 0)` → `'A1'`.\n- `parseCellName(name)` — `'B3'` → `{ row: 2, col: 1 }`.\n- `columnName(col)` — `0` → `'A'`, `26` → `'AA'`.\n- `columnIndex(name)` — `'A'` → `0`, `'AA'` → `26`.\n- `spreadsheetFunctions` — record of built-in function implementations (SUM, AVERAGE, IF, etc.); extend to add custom functions.\n- `FormulaError` — class returned when a formula cannot be evaluated; instances have a `code` string (`'#DIV/0!'`, `'#REF!'`, etc.).\n- `formatNumber(value, format)` — formats a number using a spreadsheet format string (currency, date, percentage).",
@@ -12797,15 +12141,7 @@
     "pen",
     "brush",
     "marker",
-    "highlighter",
-    "ślad",
-    "ścieżka svg",
-    "kontur",
-    "odręczne",
-    "nacisk",
-    "zmienna grubość",
-    "pióro",
-    "pędzel"
+    "highlighter"
    ],
    "sections": {
     "summary": "Turns a freehand stroke (points with pressure, a width and a pen type) into the SVG `d` string of its **filled outline**: width follows pressure, ends taper, caps are round. Fill the path (do not stroke it) (source: pkg:src/composables/drawGeometry.ts:117-156).",
@@ -12922,14 +12258,7 @@
     "share image",
     "scale",
     "retina",
-    "blob",
-    "eksport png",
-    "rasteryzacja",
-    "svg na png",
-    "pobierz obraz",
-    "udostępnij obraz",
-    "skala",
-    "rysunek"
+    "blob"
    ],
    "sections": {
     "summary": "Renders an SVG document string into a PNG `Blob` in the browser, `scale` times its own size (default 2). It is what `exportPng` of the canvas uses on the output of `toDrawSvg` (source: pkg:src/composables/drawGeometry.ts:390-405; pkg:src/components/MDrawCanvas.vue:634).",
@@ -13040,14 +12369,7 @@
     "milestone",
     "overlap",
     "position",
-    "bar",
-    "rozpiętość zadania",
-    "czas trwania",
-    "początek koniec",
-    "milisekundy",
-    "kamień milowy",
-    "nakładanie",
-    "pozycja paska"
+    "bar"
    ],
    "sections": {
     "summary": "Turns a task's `start`/`end`/`type` into `{ start, end, dateOnly }`, with times in epoch milliseconds and `end` exclusive: a date-only end runs to the next midnight, and a milestone (or a task without `end`) has a zero-length span (source: pkg:src/composables/ganttSchedule.ts:87-95).",
@@ -13162,14 +12484,7 @@
     "label size",
     "annotation",
     "multiline text",
-    "hit area",
-    "ramka tekstu",
-    "rozmiar tekstu",
-    "oszacowanie",
-    "etykieta",
-    "adnotacja",
-    "tekst wielowierszowy",
-    "obszar kliknięcia"
+    "hit area"
    ],
    "sections": {
     "summary": "Estimates the box of a text item from its characters: top-left at `at`, width from the longest line, height from the number of lines. It is \"good enough to hit and select\" text, not a measurement (source: pkg:src/composables/drawGeometry.ts:206-211).",
@@ -13281,13 +12596,7 @@
     "inline script",
     "head script",
     "no flash",
-    "anti flicker",
-    "skrypt motywu",
-    "migotanie motywu",
-    "tryb ciemny przed renderem",
-    "motyw przy ładowaniu",
-    "renderowanie po stronie serwera",
-    "ciasteczka motywu"
+    "anti flicker"
    ],
    "sections": {
     "summary": "Returns a string of plain ES5 JavaScript to inline in `<head>` of a server-rendered page, so the dark class, the palette and the contrast level are already on `<html>` before the first paint instead of when the app's JS loads (source: pkg:src/composables/themeInitScript.ts:15-27; pkg:src/composables/themeInitScript.ts:36-53).",
@@ -13404,12 +12713,7 @@
     "digraph",
     "cluster",
     "neato",
-    "export",
-    "eksport grafu",
-    "serializacja",
-    "diagram na tekst",
-    "zapis do pliku",
-    "klastry"
+    "export"
    ],
    "sections": {
     "summary": "`toDot(nodes, edges, options?)` writes nodes and edges as a Graphviz DOT graph (a string): labels, circles as `shape=circle`, groups as `cluster` subgraphs, edge labels, colours, widths, dashes, arrowheads and hidden items. Attributes that `parseDot` kept in `data.attrs` are written back, so a graph read from DOT and written again is unchanged (source: pkg:src/composables/flowFormats.ts:538-602; pkg:src/__tests__/flowFormats.test.ts:156-170).",
@@ -13519,15 +12823,7 @@
     "serialize drawing",
     "save drawing",
     "download",
-    "print",
-    "eksport svg",
-    "rysunek do svg",
-    "dokument svg",
-    "miniatura",
-    "eksport strony",
-    "tło",
-    "marginesy",
-    "ukryte warstwy"
+    "print"
    ],
    "sections": {
     "summary": "Turns a drawing (`DrawItem[]`) into a standalone SVG document, optionally one page of it, with a background, padding, hidden layers and layer order. It works without the canvas, on the server too (source: pkg:src/composables/drawGeometry.ts:380-388).",
@@ -13638,13 +12934,7 @@
     "download",
     "tasks to csv",
     "separator",
-    "semicolon",
-    "eksport",
-    "arkusz kalkulacyjny",
-    "pobierz",
-    "zadania do csv",
-    "średnik",
-    "plan do pliku"
+    "semicolon"
    ],
    "sections": {
     "summary": "Writes tasks as CSV text, one row per task with a header row of `id,name,start,end,progress,type,parent,dependencies,color,baselineStart,baselineEnd` (source: pkg:src/composables/ganttFormats.ts:32; pkg:src/composables/ganttFormats.ts:42-53).",
@@ -13759,13 +13049,7 @@
     "backup",
     "lossless",
     "tasks to json",
-    "data field",
-    "eksport",
-    "zapis planu",
-    "kopia zapasowa",
-    "bez utraty danych",
-    "zadania do json",
-    "serializacja"
+    "data field"
    ],
    "sections": {
     "summary": "Serialises tasks as the JSON envelope `{ \"format\": \"m3ui-gantt\", \"version\": 1, \"tasks\": [...] }`, with every field of every task, including `data` (source: pkg:src/composables/ganttFormats.ts:157-160).",
@@ -13881,13 +13165,7 @@
     "markdown",
     "subgraph",
     "graph export",
-    "documentation",
-    "eksport diagramu",
-    "serializacja",
-    "diagram na tekst",
-    "dokumentacja",
-    "podgrafy",
-    "schemat blokowy"
+    "documentation"
    ],
    "sections": {
     "summary": "`toMermaid(nodes, edges, options?)` writes nodes and edges as a Mermaid flowchart (a string starting with `flowchart TB` or the direction you give): labels, circles as `(( ))`, the shape kept in `data.shape`, groups as subgraphs, and edges as `-->`, `---`, `-.->`, `==>`, `~~~` or `<-->` with their labels. Ids Mermaid cannot take are renamed `n1`, `n2`... (source: pkg:src/composables/flowFormats.ts:862-916).",
@@ -13989,16 +13267,9 @@
     "xml",
     "projectlibre",
     "ganttproject",
-    "mpp",
     "outline",
     "predecessors",
-    "baseline",
-    "eksport",
-    "plan projektu",
-    "plik xml",
-    "poprzednicy",
-    "linia bazowa",
-    "hierarchia zadań"
+    "baseline"
    ],
    "sections": {
     "summary": "Writes tasks as a Microsoft Project XML (MSPDI) string: outline levels for summaries, start and finish, duration, percent complete, milestones, predecessors with type and lag, and the first baseline; upstream says Project, ProjectLibre and GanttProject open it (source: pkg:src/composables/ganttFormats.ts:237-296; pkg:src/composables/ganttFormats.ts:1-3). That compatibility is upstream's claim and was not tried against those programs here.",
@@ -14114,13 +13385,7 @@
     "which emoji take a tone",
     "hands",
     "gestures",
-    "modifier support",
-    "emoji z odcieniem",
-    "zestaw emoji",
-    "odcień skóry",
-    "które emoji",
-    "dłonie",
-    "gesty"
+    "modifier support"
    ],
    "sections": {
     "summary": "`toneableEmojis` is a `Set<string>` of the base emoji that take a skin tone, where all five single-tone variants exist. Use it to decide whether to offer tones for an emoji; `withSkinTone` consults it (source: pkg:src/data/emojis.ts:26-27; pkg:src/data/emojis.ts:34).",
@@ -14228,15 +13493,7 @@
     "origin",
     "flip",
     "mirror",
-    "immutable update",
-    "przesuwanie",
-    "skalowanie",
-    "zmiana rozmiaru",
-    "transformacja",
-    "odbicie lustrzane",
-    "zaznaczenie",
-    "element rysunku",
-    "punkt odniesienia"
+    "immutable update"
    ],
    "sections": {
     "summary": "Returns a **new** drawing item moved by `(dx, dy)` and scaled by `(sx, sy)` around the origin `(ox, oy)`. It is what the canvas runs when a selection is dragged or resized by its corner (source: pkg:src/composables/drawGeometry.ts:331-340; pkg:src/components/MDrawCanvas.vue:384; pkg:src/components/MDrawCanvas.vue:391).",
@@ -14342,13 +13599,7 @@
     "combined bounds",
     "selection bounds",
     "fit content",
-    "group frame",
-    "suma ramek",
-    "obwiednia",
-    "połączone granice",
-    "zaznaczenie grupy",
-    "dopasuj do zawartości",
-    "prostokąt zbiorczy"
+    "group frame"
    ],
    "sections": {
     "summary": "The smallest box that contains a list of boxes, or `null` when the list is empty (source: pkg:src/composables/drawGeometry.ts:230-237).",
@@ -14462,11 +13713,7 @@
     "sameas",
     "isempty",
     "form validation",
-    "rules",
-    "walidacja",
-    "reguły",
-    "wymagane",
-    "walidator pola"
+    "rules"
    ],
    "sections": {
     "summary": "Built-in validation rule factories for `MForm` fields. Each returns a `ValidationRule` function `(value, ctx) => true | 'message'`. All except `required` pass on empty values so optional fields stay optional. The last argument of each factory is an optional custom error message string; messages default to locale keys.\n\n- `required()` — value must not be empty (string, array, null, undefined, false).\n- `email()` — string must look like an email address.\n- `url()` — string must look like a URL.\n- `minLength(n)` — string length or array length ≥ n.\n- `maxLength(n)` — string length or array length ≤ n.\n- `min(n)` — number ≥ n.\n- `max(n)` — number ≤ n.\n- `pattern(re)` — string matches the RegExp.\n- `sameAs(fieldName)` — value equals the named field in the same `MForm`; re-validates whenever that field changes.\n- `isEmpty(value)` — helper that returns true when a value is considered empty (useful for custom rules).",
@@ -14537,14 +13784,7 @@
     "comment box",
     "min rows",
     "max rows",
-    "grows with text",
-    "pole wieloliniowe",
-    "automatyczna wysokość",
-    "rosnące pole tekstowe",
-    "textarea rośnie",
-    "komentarz",
-    "notatka",
-    "wiersze"
+    "grows with text"
    ],
    "sections": {
     "summary": "Makes any `<textarea>` as tall as its text, between `minRows` and `maxRows`, scrolling beyond the maximum; it follows typing, width changes and programmatic text changes, and returns `resize()` for other cases (source: pkg:src/composables/useAutoGrow.ts:15-21; pkg:src/composables/useAutoGrow.ts:72-77).",
@@ -14674,14 +13914,7 @@
     "set palette",
     "setseed",
     "material you",
-    "brand color",
-    "paleta kolorów",
-    "kolor z logo",
-    "kolor firmowy",
-    "kontrast",
-    "wysoki kontrast",
-    "zmiana palety",
-    "kolor przewodni"
+    "brand color"
    ],
    "sections": {
     "summary": "Runtime control of the colour palette (one of 40 built-in ones, a custom one, or a scheme generated from any seed colour) and of the M3 contrast level; the palette is the `data-palette` attribute on `<html>`, the contrast the `data-contrast` attribute (source: pkg:src/composables/useColorPalette.ts:17-58; pkg:src/composables/useColorPalette.ts:133-148).",
@@ -14820,15 +14053,7 @@
     "fountain",
     "order placed",
     "task done",
-    "canvas effect",
-    "konfetti",
-    "świętowanie",
-    "efekt sukcesu",
-    "wystrzał",
-    "deszcz konfetti",
-    "zamówienie złożone",
-    "zadanie ukończone",
-    "animacja sukcesu"
+    "canvas effect"
    ],
    "sections": {
     "summary": "A burst, rain or fountain of confetti pieces in Material 3's expressive shapes and the theme's colours, drawn on one canvas over the page, for the end of a flow (an order placed, a task done). `useConfetti()` returns `fire`; `fireConfetti(origin?, options?)` is the same thing as a plain function for code outside components (source: pkg:src/composables/useConfetti.ts:1-4; pkg:src/composables/useConfetti.ts:111-174).",
@@ -14948,14 +14173,7 @@
     "morph",
     "expanded view",
     "controller",
-    "material motion",
-    "przejście kontenera",
-    "rozwijanie karty",
-    "widok szczegółów",
-    "element współdzielony",
-    "animacja otwarcia",
-    "karta do szczegółów",
-    "morfing"
+    "material motion"
    ],
    "sections": {
     "summary": "A small controller (`isOpen`, `item`, `source`, `open`, `close`) that connects many elements, such as a grid of cards, with one `<MContainerTransform :controller>` elsewhere: `open($event, item)` from a click makes that element grow into the expanded view, which shows `item`, and `close()` shrinks it back (source: pkg:src/composables/useContainerTransform.ts:31-59).",
@@ -15080,12 +14298,7 @@
     "typeahead",
     "input delay",
     "wait until typing stops",
-    "cancel",
-    "opóźnienie",
-    "wyszukiwanie przy pisaniu",
-    "wstrzymaj wywołanie",
-    "anulowanie",
-    "szukaj po wpisaniu"
+    "cancel"
    ],
    "sections": {
     "summary": "Wraps a function so it runs once, `ms` milliseconds after the last call, with the arguments of that last call; returns `debounced` and `cancel`, and cancels a pending call when the component unmounts (source: pkg:src/composables/useDebounce.ts:3-23; pkg:src/__tests__/useDebounce.test.ts:18-49).",
@@ -15203,14 +14416,7 @@
     "resize listener",
     "phone check",
     "responsive flag",
-    "urządzenie",
-    "czy mobilny",
-    "wykrywanie telefonu",
-    "szerokość okna",
-    "punkt graniczny 768",
-    "telefon",
-    "tablet",
-    "responsywność"
+    "tablet"
    ],
    "sections": {
     "summary": "Returns `{ isMobile }`, a shared ref that is true while `window.innerWidth` is below 768 px, backed by a single `resize` listener however many components call it (source: pkg:src/composables/useDevice.ts:3-28).",
@@ -15329,15 +14535,7 @@
     "export svg",
     "export png",
     "pages",
-    "zoom",
-    "rysowanie",
-    "kontekst rysowania",
-    "własny pasek narzędzi",
-    "narzędzie",
-    "cofnij",
-    "ponów",
-    "warstwy",
-    "eksport"
+    "zoom"
    ],
    "sections": {
     "summary": "Returns the state and actions of the enclosing `MDrawCanvas` (tool, color, size, items, selection, layers, pages, zoom, undo/redo, export) so a toolbar or panel of your own, placed inside the canvas, can drive it. `MDrawToolbar` and `MDrawLayers` are built the same way (source: pkg:src/composables/useDrawing.ts:48-53; pkg:src/components/MDrawCanvas.vue:654-679; docs@a6d865f:src/pages/composables/useDrawing.vue).",
@@ -15479,13 +14677,7 @@
     "--field-bg",
     "background detection",
     "outlined text field",
-    "notch",
-    "tło pola",
-    "etykieta pola",
-    "wycięcie etykiety",
-    "pole outlined",
-    "tło za etykietą",
-    "wykrywanie tła"
+    "notch"
    ],
    "sections": {
     "summary": "Finds the colour behind a form field and exposes it as the CSS variable `--field-bg`, so the floating label of an outlined field can \"cut\" the border with a patch of exactly the surrounding colour; it is the helper the library's own field components use (source: pkg:src/composables/useFieldBg.ts:48-66; pkg:src/components/MTextField.vue:92-93).",
@@ -15608,16 +14800,7 @@
     "show",
     "canvas effect",
     "success effect",
-    "major milestone",
-    "fajerwerki",
-    "świętowanie",
-    "rakiety",
-    "wybuch",
-    "serce",
-    "pokaz",
-    "efekt sukcesu",
-    "kamień milowy",
-    "wielkie osiągnięcie"
+    "major milestone"
    ],
    "sections": {
     "summary": "Rockets rise from the bottom of the screen and burst, either the classic way (sparks thrown out in every direction that fall as they flicker out) or laid out along an expressive M3 shape (a ring, a heart, a flower); drawn on the same overlay canvas as `useConfetti`. `useFireworks()` returns `launch`, identical to the function `launchFireworks(options)` (source: pkg:src/composables/useFireworks.ts:1-5; pkg:src/composables/useFireworks.ts:283; pkg:src/composables/useFireworks.ts:348-351).",
@@ -15739,16 +14922,7 @@
     "decor",
     "walls",
     "plan context",
-    "custom toolbar",
-    "plan sali",
-    "układ stołów",
-    "plan magazynu",
-    "edytor planu",
-    "cofnij",
-    "ponów",
-    "własny pasek narzędzi",
-    "kontekst planu",
-    "dodaj stół"
+    "custom toolbar"
    ],
    "sections": {
     "summary": "`useFloorPlan()` returns the state and actions of the enclosing `MFloorPlan` (its lists of tables, areas, walls and decor, the selection, the tool, undo/redo, `addTable`, `addDecor`, `update`, `merge`...), so you can build controls of your own inside the plan's slots. `MFloorPlanToolbar` and `MFloorPlanInspector` are built on the same object (source: pkg:src/composables/useFloorPlan.ts:8-12; pkg:src/composables/useFloorPlan.ts:60-65).",
@@ -15894,15 +15068,7 @@
     "layout",
     "palette drag",
     "screen to flow",
-    "edytor węzłów",
-    "diagram",
-    "kontekst",
-    "widok",
-    "zaznaczenie",
-    "cofnij ponów",
-    "układ automatyczny",
-    "paleta",
-    "stan grafu"
+    "diagram"
    ],
    "sections": {
     "summary": "`useFlow()` returns the state and controls of the `MFlow` canvas that encloses the calling component (nodes, edges, viewport, selection, `fitView`, `layout`, `undo`, `startDrag`, ...), so a panel in `MFlow`'s default slot or a `#node-<type>` component of yours can drive the canvas without props or events (source: pkg:src/composables/useFlow.ts:279-287; pkg:src/composables/useFlow.ts:158-223).",
@@ -16039,13 +15205,7 @@
     "custom node",
     "node slot",
     "inject",
-    "current node",
-    "węzeł",
-    "stan węzła",
-    "zaznaczony",
-    "przeciągany",
-    "własny węzeł",
-    "bieżący węzeł"
+    "current node"
    ],
    "sections": {
     "summary": "`useFlowNode()` returns the state of the node the calling component is drawn in (`id`, `node`, `selected`, `dragging`), or `null` when the component is not inside an `MFlow` node. It lets a component nested deep inside a `#node-<type>` slot read its node without prop drilling (source: pkg:src/composables/useFlow.ts:270-277; pkg:src/composables/useFlow.ts:289-292).",
@@ -16182,14 +15342,7 @@
     "selection",
     "add task",
     "link tasks",
-    "template ref",
-    "stan wykresu",
-    "sterowanie wykresem",
-    "cofnij",
-    "ponów",
-    "zaznaczenie",
-    "dodaj zadanie",
-    "ścieżka krytyczna"
+    "template ref"
    ],
    "sections": {
     "summary": "Injects the enclosing `<MGantt>`'s state and controls (`GanttContext`) into a component rendered in its default slot; it throws `useGantt() must be called inside <MGantt>` anywhere else (source: pkg:src/composables/useGantt.ts:97-105).",
@@ -16337,16 +15490,7 @@
     "language",
     "polish",
     "built-in text",
-    "ui text",
-    "lokalizacja",
-    "tłumaczenie",
-    "język",
-    "polski",
-    "teksty biblioteki",
-    "etykiety",
-    "anuluj",
-    "potwierdź",
-    "brak wyników"
+    "ui text"
    ],
    "sections": {
     "summary": "Returns the library's built-in strings (`cancel`, `confirm`, `noResults`, ...) in the app's language as a reactive `M3Locale` object: the English `defaultLocale` with the locale given to `createM3UI({ locale })` merged over it (source: pkg:src/composables/useLocale.ts:1749-1758).",
@@ -16503,14 +15647,7 @@
     "activetool",
     "own layer",
     "custom control",
-    "side panel",
-    "mapa",
-    "instancja mapy",
-    "zdarzenia mapy",
-    "kliknięcie warstwy",
-    "własna warstwa",
-    "panel boczny",
-    "narzędzie mapy"
+    "side panel"
    ],
    "sections": {
     "summary": "Gives a component inside `MMap` (or beside it, when handed the `MMap`) the MapLibre `Map`, the `maplibre-gl` module, a style-reload counter, the tool-ownership flag and three helpers (`onReady`, `on`, `onLayer`) whose listeners are removed on unmount (source: pkg:src/composables/useMap.ts:98-153).",
@@ -16658,14 +15795,7 @@
     "date filter",
     "distinct values",
     "querysourcefeatures",
-    "restore style filter",
-    "filtr mapy",
-    "filtr warstwy",
-    "wyrażenie filtru",
-    "suwak zakresu",
-    "filtr dat",
-    "unikalne wartości",
-    "przywróć filtr stylu"
+    "restore style filter"
    ],
    "sections": {
     "summary": "Filters for the layers of the enclosing `MMap`, on top of the filter the layer's style already has: `setFilter(layer, expression)` combines both, `setFilter(layer, null)` brings the style's own back, and `valuesOf(layer, property)` lists the distinct values the loaded features carry (source: pkg:src/composables/useMapFilter.ts:8-46).",
@@ -16793,15 +15923,7 @@
     "base map switcher",
     "layer groups",
     "toggle layer",
-    "basemap",
-    "warstwy mapy",
-    "lista warstw",
-    "widoczność warstwy",
-    "przezroczystość",
-    "mapa bazowa",
-    "przełącznik mapy",
-    "grupy warstw",
-    "panel warstw"
+    "basemap"
    ],
    "sections": {
     "summary": "Reads the layers of the enclosing `MMap` as its `adapter` describes them and gives you state and setters for visibility, opacity, groups and base layers, shared with every other component of that map (`MMapLayers` and `MMapBaseLayers` are built on it) (source: pkg:src/composables/useMapLayers.ts:46-55; pkg:src/composables/useMapLayers.ts:112-127).",
@@ -16935,15 +16057,7 @@
     "media session",
     "lock screen controls",
     "clock",
-    "custom player",
-    "odtwarzacz",
-    "dźwięk",
-    "wideo",
-    "odtwarzanie",
-    "pauza",
-    "przewijanie",
-    "głośność",
-    "własny odtwarzacz"
+    "custom player"
    ],
    "sections": {
     "summary": "Reactive state and controls for something that plays: it drives an `<audio>` or `<video>` element (`media` option) or, without one, runs its own clock over `duration`; the writable parts act on the media when written and, with `metadata`, the player takes the browser's Media Session (lock screen and notification controls) while it plays (source: pkg:src/composables/useMediaPlayer.ts:91-107).",
@@ -17071,13 +16185,7 @@
     "banner message",
     "app notification",
     "status message",
-    "loading notification",
-    "powiadomienie",
-    "powiadomienia",
-    "komunikat aplikacji",
-    "ciemny komunikat",
-    "stan ładowania",
-    "zamykane powiadomienie"
+    "loading notification"
    ],
    "sections": {
     "summary": "A second, plainer queue of transient messages next to `useToast`: same shape (`success`, `error`, `warning`, `info`, `loading`, `update`, `dismiss`), but rendered by an internal host as dark \"inverse surface\" cards, top-right by default, with a `closable` option (source: pkg:src/composables/useNotification.ts:108-110; pkg:src/composables/useNotification.ts:28; pkg:src/components/MNotificationHost.vue:25-46).",
@@ -17210,13 +16318,7 @@
     "nprogress",
     "loading bar",
     "trickle",
-    "upload progress",
-    "pasek postępu",
-    "pasek ładowania",
-    "postęp strony",
-    "nawigacja",
-    "ładowanie strony",
-    "przesyłanie pliku"
+    "upload progress"
    ],
    "sections": {
     "summary": "The shared state behind `MPageProgress`: one module-level `progress` (0-100) and `isActive`, with `start()`, `set(pct)` and `done()` to drive a thin loading bar at the page edge from a router guard, a fetch wrapper or by hand (source: pkg:src/composables/usePageProgress.ts:3-4; pkg:src/composables/usePageProgress.ts:47-49).",
@@ -17332,15 +16434,7 @@
     "pdf download",
     "pdf print",
     "pdf pages",
-    "document preview",
-    "podgląd pdf",
-    "miniatura pdf",
-    "wyszukiwanie w pdf",
-    "spis treści",
-    "hasło do pdf",
-    "pobieranie pdf",
-    "drukowanie pdf",
-    "strony dokumentu"
+    "document preview"
    ],
    "sections": {
     "summary": "Loads a PDF with pdf.js (from a URL, bytes or a `File` / `Blob`) and exposes loading state, password flow, pages and their sizes, outline, metadata, text search, thumbnails, download and print; it reloads when `src` changes (source: pkg:src/composables/usePdf.ts:141-152; pkg:src/composables/usePdf.ts:425).",
@@ -17467,15 +16561,7 @@
     "live reaction",
     "thumbs up",
     "favorite",
-    "reakcja",
-    "reakcje",
-    "unoszące się emoji",
-    "serduszko",
-    "lajk",
-    "animacja polubienia",
-    "emotikony",
-    "pływające emoji",
-    "polub"
+    "reakcje"
    ],
    "sections": {
     "summary": "An emoji, short text or Material Symbol pops up at a point and floats away swaying, like reactions over a live stream. `useReactions()` returns `react`, the same function as `fireReaction(origin, content, options)` (source: pkg:src/composables/useReactions.ts:1-4; pkg:src/composables/useReactions.ts:118-124).",
@@ -17595,16 +16681,7 @@
     "template ref",
     "injection",
     "undo",
-    "add event",
-    "grafik zmian",
-    "rezerwacje",
-    "konflikty",
-    "pojemność",
-    "zasoby",
-    "stanowiska",
-    "dodaj rezerwację",
-    "cofnij",
-    "przeciągnij i upuść"
+    "add event"
    ],
    "sections": {
     "summary": "Injects the enclosing `<MResourceTimeline>`'s state and controls (`ResourceTimelineContext`) into a component rendered in its default slot; it throws `useResourceTimeline() must be called inside <MResourceTimeline>` anywhere else (source: pkg:src/composables/useResourceTimeline.ts:43-76).",
@@ -17740,15 +16817,7 @@
     "stagger",
     "cascade",
     "scroll animation",
-    "appear on scroll",
-    "animacja przy przewijaniu",
-    "pojawianie się",
-    "wejście elementów",
-    "kaskada",
-    "odsłanianie",
-    "animacja wejścia",
-    "przewijanie",
-    "lista animowana"
+    "appear on scroll"
    ],
    "sections": {
     "summary": "Fades elements in (optionally sliding up, sideways or growing) as they scroll into view, on Material 3 springs played as compositor animations, cascading when several enter together; the composable form of the `v-reveal` directive (source: pkg:src/composables/useScrollReveal.ts:125-130; lib@63e26b0:CHANGELOG.md:463).",
@@ -17879,16 +16948,7 @@
     "stiffness",
     "retarget",
     "bounce",
-    "number animation",
-    "sprężyna",
-    "fizyka",
-    "animacja",
-    "ruch",
-    "tłumienie",
-    "sztywność",
-    "odbicie",
-    "płynne przejście liczb",
-    "animacja wartości"
+    "number animation"
    ],
    "sections": {
     "summary": "Springs a list of numbers toward a target: `useSpring(target, apply, spec?)` reads `target()` reactively and, whenever it changes, steps the values with spring physics and calls `apply(values)` once per animation frame, so you can write widths, radii, offsets or a counter to the DOM. It is the loop the library's own components use for shape and size changes, made public in 1.0.0 (source: pkg:src/composables/_useSpring.ts:1-6; pkg:src/composables/_useSpring.ts:21-77; lib@63e26b0:CHANGELOG.md:650).",
@@ -18023,13 +17083,7 @@
     "color scheme",
     "toggle",
     "cycle",
-    "prefers-color-scheme",
-    "tryb ciemny",
-    "tryb jasny",
-    "motyw",
-    "przełącznik motywu",
-    "ciemny motyw",
-    "tryb systemowy"
+    "prefers-color-scheme"
    ],
    "sections": {
     "summary": "Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'dark' | 'system'`, and the library applies it as the `dark` class on `<html>`; `cycle()` steps through the three values (source: pkg:src/composables/useTheme.ts:6; pkg:src/composables/useTheme.ts:26-36; pkg:src/composables/useTheme.ts:67-71).",
@@ -18168,14 +17222,7 @@
     "chartjs colors",
     "maplibre paint",
     "dynamic theme colors",
-    "live colors",
-    "kolory w js",
-    "tokeny kolorów",
-    "kolory wykresu",
-    "kolory canvas",
-    "zmienne css",
-    "odczyt koloru",
-    "motyw na wykresie"
+    "live colors"
    ],
    "sections": {
     "summary": "Returns a ref with the current value of chosen colour tokens (`['primary', 'surface']` reads `--color-primary`, `--color-surface` from `<html>`), kept current across light/dark, palette, contrast and generated-palette changes, for code that cannot use CSS variables: a canvas, a chart dataset, a map layer's paint (source: pkg:src/composables/useThemeTokens.ts:48-63).",
@@ -18299,15 +17346,7 @@
     "notification",
     "loading toast",
     "success message",
-    "error message",
-    "komunikat",
-    "powiadomienie",
-    "cofnij",
-    "wiadomość tymczasowa",
-    "potwierdzenie",
-    "błąd",
-    "sukces",
-    "ostrzeżenie"
+    "error message"
    ],
    "sections": {
     "summary": "Transient messages (\"snackbars\") from code, with no component to place: `useToast()` returns a shared list and helpers (`success`, `error`, `warning`, `info`, `loading`, `update`, `dismiss`), and the library draws them as `MSnackbar` in a host it mounts itself (source: pkg:src/composables/useToast.ts:108-110; pkg:src/composables/useToast.ts:30-37).",
@@ -18444,12 +17483,7 @@
     "commit",
     "ctrl z",
     "keyboard shortcut",
-    "archived",
-    "cofnij",
-    "ponow",
-    "historia",
-    "skrot klawiszowy",
-    "usunieto"
+    "archived"
    ],
    "sections": {
     "summary": "`useUndo()` gives undo and redo for your app's actions with M3's \"Undo\" snackbar after each one: `run()` does an action and remembers how to revert it, `undo()` and `redo()` walk the history, also from the keyboard (source: pkg:src/composables/useUndo.ts:39-44; lib@63e26b0:CHANGELOG.md:36).",
@@ -18558,15 +17592,7 @@
     "container size",
     "resize observer",
     "element size",
-    "phone tablet desktop",
-    "klasa rozmiaru okna",
-    "punkty graniczne",
-    "układ adaptacyjny",
-    "responsywność",
-    "szerokość okna",
-    "wysokość okna",
-    "telefon tablet",
-    "rozmiar elementu"
+    "phone tablet desktop"
    ],
    "sections": {
     "summary": "Reactive Material 3 window size classes: `width` and `height` in px plus `widthClass` (`compact`, `medium`, `expanded`, `large`, `extra-large`) and `heightClass` (`compact`, `medium`, `expanded`), for the browser window or, when given an element, for that element's own size (source: pkg:src/composables/useWindowSizeClass.ts:10-11; pkg:src/composables/useWindowSizeClass.ts:27-50).",
@@ -18713,12 +17739,7 @@
     "inline editor",
     "press outside",
     "exclude",
-    "zamknij po kliknięciu poza",
-    "kliknięcie poza elementem",
     "panel",
-    "rozwijane menu",
-    "edytor w wierszu",
-    "wykluczenie",
     "v-click-outside"
    ],
    "sections": {
@@ -18827,11 +17848,6 @@
     "accessibility",
     "a11y",
     "tabindex",
-    "pierścień fokusu",
-    "wskaźnik fokusu",
-    "fokus klawiatury",
-    "dostępność",
-    "obrys",
     "v-focus-ring"
    ],
    "sections": {
@@ -18953,12 +17969,6 @@
     "haptic",
     "vibrate",
     "data-long-pressing",
-    "długie przytrzymanie",
-    "przytrzymaj",
-    "akcja kontekstowa",
-    "dodatkowa akcja",
-    "wibracja",
-    "dotyk",
     "v-long-press"
    ],
    "sections": {
@@ -19081,11 +18091,6 @@
     "stagger",
     "cascade",
     "spring",
-    "pojawianie przy przewijaniu",
-    "animacja wejścia",
-    "wjazd elementu",
-    "kaskada",
-    "opóźnienie",
     "v-reveal"
    ],
    "sections": {
@@ -19204,12 +18209,6 @@
     "material ripple",
     "custom button",
     "clickable card",
-    "efekt fali",
-    "ripple na elemencie",
-    "dotyk",
-    "naciśnięcie",
-    "klikalna karta",
-    "własny przycisk",
     "v-ripple"
    ],
    "sections": {
@@ -19339,11 +18338,6 @@
     "scrolled container color",
     "data-scrolled",
     "header shadow on scroll",
-    "elewacja przy przewijaniu",
-    "nagłówek po przewinięciu",
-    "przyklejony nagłówek",
-    "pasek aplikacji",
-    "kolor po przewinięciu",
     "v-scroll-elevation"
    ],
    "sections": {
@@ -19458,11 +18452,6 @@
     "aria-busy",
     "content placeholder",
     "skeleton screen",
-    "szkielet ładowania",
-    "placeholder ładowania",
-    "stan ładowania",
-    "animacja fali",
-    "ładowanie danych",
     "v-skeleton"
    ],
    "sections": {
@@ -19586,12 +18575,6 @@
     "premium highlight",
     "decoration",
     "shape-morph",
-    "iskry",
-    "błysk",
-    "gwiazdki",
-    "wyróżnienie nowości",
-    "przyciągnięcie uwagi",
-    "dekoracja",
     "v-sparkle"
    ],
    "sections": {
@@ -19719,11 +18702,6 @@
     "interaction states",
     "clickable row",
     "hover overlay",
-    "warstwa stanu",
-    "stan najechania",
-    "stan naciśnięcia",
-    "podświetlenie wiersza",
-    "klikalna karta",
     "v-state-layer"
    ],
    "sections": {
@@ -19853,12 +18831,6 @@
     "swipe down",
     "touch-action",
     "pan-y",
-    "przesunięcie palcem",
-    "gest",
-    "machnięcie",
-    "przeciągnięcie",
-    "przesuń w lewo",
-    "przesuń w prawo",
     "v-swipe"
    ],
    "sections": {
@@ -19976,11 +18948,6 @@
     "icon button label",
     "long press tooltip",
     "hover label",
-    "dymek",
-    "podpowiedź",
-    "etykieta po najechaniu",
-    "opis ikony",
-    "długie przytrzymanie",
     "v-tooltip"
    ],
    "sections": {
@@ -20111,13 +19078,7 @@
     "first paint layout",
     "hydration mismatch layout",
     "user agent guess",
-    "m3-viewport cookie",
-    "rozmiar okna na serwerze",
-    "układ adaptacyjny ssr",
-    "nagłówki żądania",
-    "ciasteczko rozmiaru okna",
-    "pierwsze renderowanie",
-    "urządzenie z user agenta"
+    "m3-viewport cookie"
    ],
    "sections": {
     "summary": "Works out, from a request's headers, the window size the server should render the adaptive layouts at, returning `{ width, height }` or `undefined`; the result goes to `createM3UI({ initialState: { viewport } })` (source: pkg:src/composables/viewportHints.ts:59-80).",
@@ -20244,13 +19205,7 @@
     "classify width",
     "compact medium expanded large extra-large",
     "window class from pixels",
-    "responsive helper",
-    "klasa szerokości",
-    "punkt graniczny",
-    "klasyfikacja szerokości",
-    "szerokość w pikselach",
-    "responsywność",
-    "układ adaptacyjny"
+    "responsive helper"
    ],
    "sections": {
     "summary": "Pure function: maps a width in px to the Material 3 width size class `'compact' | 'medium' | 'expanded' | 'large' | 'extra-large'` (source: pkg:src/composables/useWindowSizeClass.ts:10; pkg:src/composables/useWindowSizeClass.ts:13-19).",
@@ -20364,13 +19319,7 @@
     "hand emoji",
     "thumbs up",
     "diversity",
-    "tone variant",
-    "odcień skóry",
-    "ton skóry",
-    "emoji z odcieniem",
-    "modyfikator emoji",
-    "kciuk w górę",
-    "różnorodność"
+    "tone variant"
    ],
    "sections": {
     "summary": "`withSkinTone(emoji, tone)` returns the emoji with a Fitzpatrick skin tone applied (`tone` 1 to 5, light to dark), or the emoji unchanged when `tone` is 0 or out of range, or when the emoji does not take a tone. `MEmojiSelector` uses it for its tone picker and for showing every toneable emoji in the chosen tone (source: pkg:src/data/emojis.ts:32-39; pkg:src/components/MEmojiSelector.vue:110; pkg:src/__tests__/MEmojiSelector.test.ts:93-103).",
@@ -20478,13 +19427,7 @@
     "calendar",
     "duration",
     "lead time",
-    "dni robocze",
-    "liczba dni roboczych",
-    "weekend",
-    "święta",
-    "kalendarz",
-    "czas realizacji",
-    "ile dni"
+    "weekend"
    ],
    "sections": {
     "summary": "Counts the working days from `start` to `end`, both dates included (`YYYY-MM-DD`), skipping the days off of a `GanttCalendar` (Monday to Friday and no holidays by default) (source: pkg:src/composables/ganttSchedule.ts:172-179; pkg:src/composables/ganttSchedule.ts:46-50).",

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSkeleton }
 related: [vSkeleton, MLoadingIndicator, MSpinner, MProgressBar, MEmptyState, MDataTable]
-keywords: [skeleton, placeholder, shimmer, pulse, wave, loading state, wireframe, szkielet, ładowanie, zaślepka, migotanie]
+keywords: [skeleton, placeholder, shimmer, pulse, wave, loading state, wireframe]
 sources:
   - "pkg:src/components/MSkeleton.vue"
   - "pkg:src/directives/vSkeleton.ts"

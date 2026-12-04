@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTable }
 related: [MDataTable, MVirtualTable, MTreeTable, MPagination, MList, MSkeleton, MEmptyState, MCheckbox]
-keywords: [table, data table, grid, sortable table, search, pagination, row selection, server side, rows, columns, tabela, tabela danych, siatka, sortowanie, wyszukiwanie, stronicowanie, zaznaczanie wierszy, lista zamówień, wiersze]
+keywords: [table, data table, grid, sortable table, search, pagination, row selection, server side, rows, columns]
 sources:
   - "pkg:src/components/MTable.vue"
   - "pkg:src/components/MDataTable.vue"

@@ -18,7 +18,7 @@ peerDependencies:
   - "@tiptap/extension-color"
 nuxt: { autoImport: true, name: MRichTextEditor }
 related: [MMarkdown, MCodeEditor, MTextField, MDialog, MMenu]
-keywords: [rich text editor, wysiwyg, tiptap, html editor, formatting toolbar, alignment, links, images, edytor tekstu, formatowanie html, pogrubienie, nagłówki, edytor wizualny]
+keywords: [rich text editor, wysiwyg, tiptap, html editor, formatting toolbar, alignment, links, images]
 sources:
   - "pkg:src/components/MRichTextEditor.vue:1-365"
   - "pkg:src/rich-text-editor.ts:1-2"

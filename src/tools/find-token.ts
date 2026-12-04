@@ -9,38 +9,38 @@ import type { TokenRecord } from '../types.ts'
 
 const OWN_WORDS_WEIGHT = 10
 /** Older roles kept for compatibility (their usage note ends with "prefer <successor>") rank below the successor. */
-const LEGACY_FACTOR = 0.4
+const LEGACY_FACTOR = 0.2
 const LEGACY_USE = /;\s*prefer\b/i
 const SEARCHABLE_GROUPS = ['color', 'typescale', 'radius', 'elevation', 'easing', 'duration', 'spacing'] as const
 
 /**
- * Query vocabulary (PL/EN → words from M3 role names). Search aid only: makes no claims about the API; results always
- * come from tokens.json, and rationale from `use` fields and principles (guidelines.json).
+ * Query vocabulary (everyday words → words from M3 role names). Search aid only: makes no claims about the API; results
+ * always come from tokens.json, and rationale from `use` fields and principles (guidelines.json).
  */
 const VOCABULARY: [RegExp, string][] = [
-  [/\b(tlo|tla|tle|background|bg|powierzchni\w*)\b/, 'surface background'],
-  [/\b(karta|karty|karcie|kafel\w*|card|sheet|arkusz\w*|panel\w*)\b/, 'surface container'],
-  [/\b(tekst\w*|napis\w*|text|content|ikon\w*|icon)\b/, 'on text'],
-  [/\b(pomocnicz\w*|drugorzedn\w*|podpis\w*|helper|secondary text|supporting|muted|wyciszon\w*)\b/, 'variant on-surface-variant'],
-  [/\b(blad|bledu|bledy|bledow|error|destrukcyjn\w*|destructive|usun\w*)\b/, 'error'],
-  [/\b(obramowan\w*|ramk\w*|krawedz\w*|border|outline|obrys\w*)\b/, 'outline'],
-  [/\b(separator\w*|linia|linii|divider|oddziel\w*)\b/, 'outline-variant'],
-  [/\b(glown\w*|akcent\w*|primary|brand|marka|marki)\b/, 'primary'],
-  [/\b(wyroznien\w*|accent|tertiary|trzeciorzedn\w*)\b/, 'tertiary'],
-  [/\b(odwrocon\w*|inverse|ciemny pasek)\b/, 'inverse'],
-  [/\b(zaslon\w*|przyciemn\w*|scrim|overlay|nakladk\w*)\b/, 'scrim'],
-  [/\b(naglow\w*|tytul\w*|heading|headline|title)\b/, 'headline title'],
-  [/\b(duz\w*|wielk\w*|large|big|display)\b/, 'large display'],
-  [/\b(mal\w*|drobn\w*|small|caption)\b/, 'small'],
-  [/\b(sredni\w*|medium)\b/, 'medium'],
-  [/\b(tresc\w*|akapit\w*|body|paragraph)\b/, 'body'],
-  [/\b(etykiet\w*|label|przycisk\w*|button|chip\w*)\b/, 'label'],
-  [/\b(zaokragl\w*|narozni\w*|rog\w*|radius|rounded|corner|ksztalt\w*|shape)\b/, 'radius rounded'],
-  [/\b(cien\w*|unies\w*|elevation|shadow|glebi\w*|depth)\b/, 'elevation shadow'],
-  [/\b(animac\w*|ruch\w*|przejsc\w*|motion|transition|easing|krzyw\w*)\b/, 'easing emphasized standard'],
-  [/\b(czas\w*|dlugosc\w*|duration|szybk\w*|fast|wolno|slow)\b/, 'duration short medium long'],
-  [/\b(odstep\w*|spacing|space|gap|padding|margin|margines\w*|wciecie|wciec\w*)\b/, 'space spacing'],
-  [/\b(zaznacz\w*|wybran\w*|selected|active|aktywn\w*)\b/, 'container secondary-container'],
+  [/\b(background|bg|backdrop)\b/, 'surface background'],
+  [/\b(card|tile|sheet|panel|container)\b/, 'surface container'],
+  [/\b(text|content|icon|label text)\b/, 'on text'],
+  [/\b(helper|secondary text|supporting|muted|subtle|caption text|hint)\b/, 'variant on-surface-variant'],
+  [/\b(error|destructive|danger|delete|invalid)\b/, 'error'],
+  [/\b(border|outline|stroke)\b/, 'outline'],
+  [/\b(separator|divider|line|rule)\b/, 'outline-variant'],
+  [/\b(primary|brand|main|accent)\b/, 'primary'],
+  [/\b(highlight|tertiary)\b/, 'tertiary'],
+  [/\b(inverse|inverted|dark bar)\b/, 'inverse'],
+  [/\b(scrim|overlay|dim|backdrop)\b/, 'scrim'],
+  [/\b(heading|headline|title)\b/, 'headline title'],
+  [/\b(large|big|huge|display)\b/, 'large display'],
+  [/\b(small|tiny|caption|fine print)\b/, 'small'],
+  [/\b(medium)\b/, 'medium'],
+  [/\b(body|paragraph|prose)\b/, 'body'],
+  [/\b(label|button|chip)\b/, 'label'],
+  [/\b(radius|rounded|rounding|round|corner|corners|shape)\b/, 'radius rounded'],
+  [/\b(elevation|shadow|depth|raised|lifted)\b/, 'elevation shadow'],
+  [/\b(animation|animate|motion|transition|easing|curve)\b/, 'easing emphasized standard'],
+  [/\b(duration|time|timing|fast|quick|slow|speed)\b/, 'duration short medium long'],
+  [/\b(spacing|space|gap|padding|margin|inset|indent)\b/, 'space spacing'],
+  [/\b(selected|active|checked|current)\b/, 'container secondary-container'],
 ]
 
 interface Candidate {
@@ -59,7 +59,7 @@ function engineFor(store: Store) {
   const extra = new Map<string, string[]>()
   try {
     for (const g of store.guidelines()) {
-      for (const t of g.tokens ?? []) extra.set(`${t.group}/${t.token}`, [...(extra.get(`${t.group}/${t.token}`) ?? []), t.use, t.usePl ?? ''])
+      for (const t of g.tokens ?? []) extra.set(`${t.group}/${t.token}`, [...(extra.get(`${t.group}/${t.token}`) ?? []), t.use])
     }
   } catch {
     // guidelines.json unavailable: only names and use fields from tokens.json.
@@ -68,7 +68,7 @@ function engineFor(store: Store) {
   for (const group of SEARCHABLE_GROUPS) {
     for (const token of groups[group] ?? []) {
       const id = `${group}/${token.name}`
-      list.push({ id, group, token, text: [token.use, token.usePl, ...(extra.get(id) ?? [])].filter(Boolean).join(' ') })
+      list.push({ id, group, token, text: [token.use, ...(extra.get(id) ?? [])].filter(Boolean).join(' ') })
     }
   }
   const mini = new MiniSearch<Candidate>({
@@ -114,9 +114,9 @@ export default defineTool({
   name: 'find_token',
   title: 'Find the right theme token',
   description:
-    'Suggests M3UI theme tokens for a purpose described in words (Polish or English), e.g. "tło karty na powierzchni", "tekst pomocniczy", "obramowanie pola", "title of a dialog", "animation for entering element". Returns the token, its Tailwind classes and the reason from the Material 3 color/typography/shape/motion guidelines.',
+    'Suggests M3UI theme tokens for a purpose described in words, e.g. "card background on a surface", "supporting text", "field outline", "title of a dialog", "animation for entering element". Returns the token, its Tailwind classes and the reason from the Material 3 color/typography/shape/motion guidelines.',
   shape: {
-    intent: z.string().min(2).describe('What the token is for, e.g. "tekst pomocniczy pod polem".'),
+    intent: z.string().min(2).describe('What the token is for, e.g. "supporting text under a field".'),
     group: z.enum(SEARCHABLE_GROUPS).optional().describe('Restrict to one group.'),
     limit: z.number().int().min(1).max(10).optional(),
     ...commonShape,
@@ -134,7 +134,7 @@ export default defineTool({
     }
     // The vocabulary words ("background" → "surface background") help recall but count as much as the user's own words,
     // so tokens named surface-* outranked the one whose usage note says exactly "Page background". The user's words alone
-    // add a weighted bonus (weights 10-14 scored best on 28 labeled PL/EN intents; 10 is the smallest of them).
+    // add a weighted bonus (weights 10-14 scored best on 28 labeled intents; 10 is the smallest of them).
     const own = new Map(mini.search(args.intent, searchOpts).map((r) => [String(r.id), r.score]))
     const results = mini
       .search(expanded, searchOpts)
@@ -149,7 +149,6 @@ export default defineTool({
         tailwind: c.token.tailwind ?? [],
         cssVar: c.token.cssVar ?? null,
         use: c.token.use ?? null,
-        usePl: c.token.usePl ?? null,
         score: Math.round(r.score * 100) / 100,
         why: rationale(ctx.store, c),
       }
@@ -167,8 +166,7 @@ export default defineTool({
     const lines = [`# Tokens for: "${args.intent}"`, '']
     rows.forEach((r, i) => {
       lines.push(`${i + 1}. ${code(r.token)} (${r.group}) — ${r.tailwind.map((t) => code(t)).join(' ') || code(r.cssVar)}`)
-      const use = [r.use, r.usePl].filter(Boolean).join(' / ')
-      if (use) lines.push(`   Use: ${use}`)
+      if (r.use) lines.push(`   Use: ${r.use}`)
       for (const w of r.why) lines.push(`   Why: ${w.text}${w.url ? ` (${w.url})` : ''}${w.guideline ? ` → get_guideline({"topic":"${w.guideline}"})` : ''}`)
     })
     if (fullNote) lines.push('', fullNote)

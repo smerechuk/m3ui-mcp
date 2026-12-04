@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: [maplibre-gl]
 nuxt: { autoImport: true, name: MMapSearch }
 related: [MMap, MMapControl, MMapMarker, nominatimProvider, useMap]
-keywords: [map search, geocoding, nominatim, place search, address lookup, wyszukiwanie miejsc, geokodowanie, adres na mapie]
+keywords: [map search, geocoding, nominatim, place search, address lookup]
 sources:
   - "pkg:src/components/MMap.vue:396"
   - "pkg:src/components/MMapSearch.vue:1-154"

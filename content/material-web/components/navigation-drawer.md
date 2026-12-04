@@ -3,13 +3,12 @@ id: material-web-navigation-drawer
 kind: spec
 group: material-web
 title: "Navigation drawer: md-navigation-drawer, md-navigation-drawer-modal (labs)"
-titlePl: "Szuflada nawigacji"
 summary: "Labs drawer, standard (inline, surface) and modal (scrim, level1, Escape closes, role=dialog), 360dp wide, 56dp items with a 336dp pill indicator, pivot start/end; M3UI MNavigationDrawer takes sections of items and adds collapsed, sides, swipe and accordion modes."
 mdElements: [md-navigation-drawer, md-navigation-drawer-modal]
 mdStatus: labs
 m3ui: [MNavigationDrawer, MNavigationRail, MNavigationSuite, MSideSheet]
 m3: { component: "Navigation drawer", url: "https://m3.material.io/components/navigation-drawer", expressive: false }
-keywords: [navigation drawer, side navigation, modal drawer, standard drawer, scrim, labs, szuflada nawigacji, menu boczne, panel boczny, modalna, nawigacja boczna]
+keywords: [navigation drawer, side navigation, modal drawer, standard drawer, scrim, labs]
 sources:
   - "material-web@875a8b6:labs/navigationdrawer/internal/navigation-drawer.ts:20-60"
   - "material-web@875a8b6:labs/navigationdrawer/internal/navigation-drawer-modal.ts:20-92"

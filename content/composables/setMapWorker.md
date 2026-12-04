@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.6.0"
 related: [MMap, useMap, setPdfWorker]
-keywords: [map worker, maplibre worker, setworkerurl, blank map, empty map, maplibre-gl 6, vite worker url, bundler, map does not render, mapa pusta, worker mapy, pusta mapa, biała mapa, konfiguracja mapy, start aplikacji]
+keywords: [map worker, maplibre worker, setworkerurl, blank map, empty map, maplibre-gl 6, vite worker url, bundler, map does not render]
 sources:
   - "pkg:src/composables/useMap.ts"
   - "pkg:src/components/MMap.vue"

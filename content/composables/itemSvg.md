@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [toDrawSvg, strokePath, shapePath, textBox, svgToPng, MDrawCanvas]
-keywords: [svg markup, item to svg, render item, export item, thumbnail, stroke svg, shape svg, text svg, escape, serialize drawing, znaczniki svg, element do svg, eksport elementu, miniatura, serializacja rysunku, tekst svg, rysowanie]
+keywords: [svg markup, item to svg, render item, export item, thumbnail, stroke svg, shape svg, text svg, escape, serialize drawing]
 sources:
   - "pkg:src/composables/drawGeometry.ts:55-61"
   - "pkg:src/composables/drawGeometry.ts:342-358"

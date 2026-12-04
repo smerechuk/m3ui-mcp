@@ -3,13 +3,12 @@ id: material-web-app-bar
 kind: spec
 group: material-web
 title: "App bar: md-gb-app-bar (labs gb, Expressive)"
-titlePl: "Górny pasek aplikacji"
 summary: "Labs gb top app bar with size sm/md/lg (64dp one row; 112/120dp flexible two-row, 136/152dp with subtitle) and a 56dp search variant; slots leading, trailing, subtitle, search; no ARIA role of its own; M3UI MTopAppBar offers center/small/medium/large, scroll behaviours and a navigation event."
 mdElements: [md-gb-app-bar]
 mdStatus: labs-gb
 m3ui: [MTopAppBar, MAppBar, MAppBarWithSearch, MBottomAppBar, MSearchBar]
 m3: { component: "App bars", url: "https://m3.material.io/components/app-bars", expressive: true }
-keywords: [app bar, top app bar, toolbar, title, subtitle, search app bar, scrolled, flexible, expressive, labs gb, pasek aplikacji, górny pasek, tytuł, podtytuł, wyszukiwanie, przewijanie]
+keywords: [app bar, top app bar, toolbar, title, subtitle, search app bar, scrolled, flexible, expressive, labs gb]
 sources:
   - "material-web@875a8b6:labs/gb/components/appbar/app-bar-element.ts:60-140"
   - "material-web@875a8b6:labs/gb/components/appbar/app-bar.ts:12-50"

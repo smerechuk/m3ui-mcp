@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.4.2"
 related: [parsePhone, isValidPhone, phoneCountries, flagEmoji, MPhoneInput]
-keywords: [format phone, phone display, e164, international format, phone mask, stored number, display number, formatowanie telefonu, numer telefonu, wyświetl numer, maska telefonu, zapisany numer, format międzynarodowy]
+keywords: [format phone, phone display, e164, international format, phone mask, stored number, display number]
 sources:
   - "pkg:src/composables/phoneNumber.ts"
   - "pkg:src/data/phone-countries.ts"

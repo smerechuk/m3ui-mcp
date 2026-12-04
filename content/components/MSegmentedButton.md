@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSegmentedButton }
 related: [MButtonGroup, MToggleButton, MTabs, MChip]
-keywords: [segmented button, segmented control, button group, view switch, filter switch, single select, multi select, choice, przycisk segmentowy, segmenty, przełącznik widoku, filtr, wybór jednokrotny, wybór wielokrotny, opcje]
+keywords: [segmented button, segmented control, button group, view switch, filter switch, single select, multi select, choice]
 sources:
   - "pkg:src/components/MSegmentedButton.vue:1-8"
   - "pkg:src/components/MSegmentedButton.vue:10-50"

@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: ["jsbarcode"]
 nuxt: { autoImport: true, name: MBarcode }
 related: [MQRCode, MCopyButton, MTextField]
-keywords: [barcode, ean13, code128, code39, upc, svg, scanner, label, warehouse, kod kreskowy, kody kreskowe, etykieta, skaner, magazyn, paczka]
+keywords: [barcode, ean13, code128, code39, upc, svg, scanner, label, warehouse, skaner]
 sources:
   - "pkg:src/barcode.ts"
   - "pkg:src/components/MBarcode.vue"

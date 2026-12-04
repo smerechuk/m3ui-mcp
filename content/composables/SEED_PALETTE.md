@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "0.9.2"
 related: [useColorPalette, generateScheme, schemeToCss, createM3UI]
-keywords: [seed palette, seed, palette id, dynamic color, active seed, setseed, data-palette seed, paleta seed, kolor źródłowy, identyfikator palety, dynamiczny kolor]
+keywords: [seed palette, seed, palette id, dynamic color, active seed, setseed, data-palette seed]
 sources:
   - "pkg:src/composables/useColorPalette.ts"
   - "pkg:src/plugin.ts"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MForm }
 related: [MTextField, MSelect, MCheckbox, MFormRenderer, MFormBuilder]
-keywords: [form, validation, submit, rules, schema, zod, valibot, standard schema, required, mform, walidacja, formularz, sprawdzanie danych, walidator, reguły walidacji, schemat walidacji]
+keywords: [form, validation, submit, rules, schema, zod, valibot, standard schema, required, mform]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MForm.vue:153-168"

@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSearchField }
 related: [MSearchBar, MTextField, MAppBarWithSearch, MTopAppBar, MDataTable, MCommandPalette, MSpotlightSearch]
-keywords: [search field, search input, filter, filter list, pill, search bar, find, query, clearable, wyszukiwarka, pole wyszukiwania, szukaj, filtrowanie, filtr listy, wyczyść, produkty, lista]
+keywords: [search field, search input, filter, filter list, pill, search bar, find, query, clearable]
 sources:
   - "pkg:src/components/MSearchField.vue:1-90"
   - "pkg:src/components/MSearchField.vue:92-141"

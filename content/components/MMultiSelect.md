@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MMultiSelect }
 related: [MSelect, MMultiAutocomplete, MTagInput, MCheckbox, MChip]
-keywords: [multi select, multiselect, multiple choice, checkboxes dropdown, chips, select many, filter by several, wielokrotny wybór, wybór wielu, lista wielokrotnego wyboru, wiele opcji, zaznaczanie, kategorie, filtry, znaczniki]
+keywords: [multi select, multiselect, multiple choice, checkboxes dropdown, chips, select many, filter by several]
 sources:
   - "pkg:src/components/MMultiSelect.vue:17-87"
   - "pkg:src/components/MMultiSelect.vue:103-226"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MCenter }
 related: [MFlex, MBox, MOverlay, MSpinner, MEmptyState]
-keywords: [center, align, flexbox, inline-flex, vertical center, horizontal center, wyśrodkowanie, środek, układ]
+keywords: [center, align, flexbox, inline-flex, vertical center, horizontal center]
 sources:
   - "pkg:src/components/MCenter.vue"
   - "pkg:dist/api.json"

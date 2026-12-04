@@ -3,13 +3,12 @@ id: material-web-progress
 kind: spec
 group: material-web
 title: "Progress: md-linear-progress, md-circular-progress"
-titlePl: "Wskaźnik postępu"
 summary: "Linear (4dp track and indicator) and circular (48dp, 4dp stroke) progress with value/max (0–1 default), indeterminate and four-color modes, role=progressbar with aria-valuemin/max/now; M3UI MProgressBar and MCircleProgressBar use a 0–100 value, add wavy variants, and take label as visible text."
 mdElements: [md-linear-progress, md-circular-progress]
 mdStatus: stable
 m3ui: [MProgressBar, MCircleProgressBar, MLoadingIndicator, MPageProgress]
 m3: { component: "Progress indicators", url: "https://m3.material.io/components/progress-indicators", expressive: true }
-keywords: [progress, progress bar, linear, circular, spinner, indeterminate, determinate, four color, progressbar role, buffer, wskaźnik postępu, pasek postępu, koło, ładowanie, nieokreślony, wartość]
+keywords: [progress, progress bar, linear, circular, spinner, indeterminate, determinate, four color, progressbar role, buffer]
 sources:
   - "material-web@875a8b6:docs/components/progress.md:1-410"
   - "material-web@875a8b6:progress/internal/progress.ts:20-65"

@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.0.3"
 related: [formatFieldValue, identifyFeatures, orvianAdapter, MMapFeatureInfo, MMapIdentify]
-keywords: [field label, property label, alias, feature property name, column title, capitalize, map attribute label, etykieta pola, alias pola, nazwa właściwości, nagłówek kolumny, atrybut obiektu, wielka litera]
+keywords: [field label, property label, alias, feature property name, column title, capitalize, map attribute label]
 sources:
   - "pkg:src/composables/mapAdapters.ts"
   - "pkg:src/__tests__/MMapLayers.test.ts"

@@ -3,9 +3,8 @@ id: material-web-overview
 kind: spec
 group: material-web
 title: "Material Web as an M3 reference: status, layers and how to use it"
-titlePl: "Material Web jako wzorzec M3: stan, warstwy i jak z niego korzystać"
 summary: "Google's Lit implementation of Material 3, in maintenance mode: stable md-* components follow pre-Expressive tokens (v0_192), labs/gb follows the latest Expressive tokens; use it for M3 facts, never for M3UI API."
-keywords: [material web, mwc, "@material/web", reference implementation, m3, expressive, maintenance mode, lit, web components, labs, wzorzec, implementacja referencyjna, specyfikacja, tryb utrzymania]
+keywords: [material web, mwc, "@material/web", reference implementation, m3, expressive, maintenance mode, lit, web components, labs]
 sources:
   - "material-web@875a8b6:README.md:21"
   - "material-web@875a8b6:docs/roadmap.md:25-80"

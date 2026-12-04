@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MBottomAppBar }
 related: [MToolbar, MFab, MIconButton, MNavigationBar, MShortNavigationBar, MTopAppBar]
-keywords: [bottom app bar, bottom bar, action bar, bottom actions, fab bar, flexible bottom app bar, docked toolbar, exit always, safe area, dolny pasek aplikacji, pasek akcji, dolny pasek, akcje na dole, przycisk akcji, ukrywanie przy przewijaniu]
+keywords: [bottom app bar, bottom bar, action bar, bottom actions, fab bar, flexible bottom app bar, docked toolbar, exit always, safe area]
 sources:
   - "pkg:src/components/MBottomAppBar.vue:1-181"
   - "pkg:src/__tests__/MBottomAppBar.test.ts:15-71"

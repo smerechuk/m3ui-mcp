@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MNotificationCenter }
 related: [useToast, MTimeline]
-keywords: [notifications, inbox, unread, mark as read, dismiss, swipe, notification center, bell, alerts, powiadomienia, skrzynka odbiorcza, nieprzeczytane, oznacz jako przeczytane, odrzuć]
+keywords: [notifications, inbox, unread, mark as read, dismiss, swipe, notification center, bell, alerts]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MNotificationCenter.vue:65-94"

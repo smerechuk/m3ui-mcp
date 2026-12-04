@@ -7,7 +7,7 @@ ssr: ok
 since: "1.2.2"
 covers: [fireReaction]
 related: [useConfetti, useFireworks, MIconButton, MEmojiSelector]
-keywords: [reaction, reactions, floating emoji, emoji pop, like animation, heart float, live reaction, thumbs up, favorite, reakcja, reakcje, unoszące się emoji, serduszko, lajk, animacja polubienia, emotikony, pływające emoji, polub]
+keywords: [reaction, reactions, floating emoji, emoji pop, like animation, heart float, live reaction, thumbs up, favorite, reakcje]
 sources:
   - "pkg:src/composables/useReactions.ts"
   - "pkg:src/composables/_effectCanvas.ts"

@@ -5,7 +5,7 @@ entry: "@m3ui-vue/m3ui-vue"
 globallyRegistered: true
 ssr: ok
 related: [vRipple, vStateLayer, MButton, MCard]
-keywords: [focus ring, focus indicator, focus visible, keyboard focus, outline, accessibility, a11y, tabindex, pierścień fokusu, wskaźnik fokusu, fokus klawiatury, dostępność, obrys, v-focus-ring]
+keywords: [focus ring, focus indicator, focus visible, keyboard focus, outline, accessibility, a11y, tabindex, v-focus-ring]
 sources:
   - "pkg:src/directives/vFocusRing.ts:1-60"
   - "pkg:src/styles/theme.css:445-451"

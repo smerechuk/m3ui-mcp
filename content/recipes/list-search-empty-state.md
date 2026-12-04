@@ -1,12 +1,11 @@
 ---
 id: list-search-empty-state
 title: "List with search and empty states"
-titlePl: "Lista z wyszukiwaniem i pustym stanem"
 devices: [phone, tablet, desktop]
 components: [MSearchField, MList, MListItem, MEmptyState, MSkeleton, MButton]
 composables: [useDebounce]
 guidelines: [accessibility, interaction-states]
-keywords: [list, search, filter, empty state, no results, skeleton, loading, search field, lista, wyszukiwanie, pusty stan, brak wyników, szukaj, filtr, ładowanie]
+keywords: [list, search, filter, empty state, no results, skeleton, loading, search field]
 sources:
   - "https://m3.material.io/components/lists/overview"
   - "https://m3.material.io/components/search/overview"

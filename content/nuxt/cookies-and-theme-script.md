@@ -1,9 +1,8 @@
 ---
 id: cookies-and-theme-script
 title: "Cookies and the inline theme script"
-titlePl: "Ciasteczka i skrypt motywu w nagłówku"
 summary: "The four cookies the library keeps (theme, palette, contrast, window size), how storagePrefix renames them, and the small script inlined in <head> that puts dark mode, palette and contrast on <html> before the first paint."
-keywords: [cookies, theme script, themeinitscript, storageprefix, m3-theme, m3-palette, m3-contrast, m3-viewport, csp, flash of wrong theme, ciasteczka, skrypt motywu, prefiks, migotanie motywu, polityka csp]
+keywords: [cookies, theme script, themeinitscript, storageprefix, m3-theme, m3-palette, m3-contrast, m3-viewport, csp, flash of wrong theme]
 options: [cookies, themeScript, storagePrefix]
 sources:
   - "nuxt:README.md:135-157"

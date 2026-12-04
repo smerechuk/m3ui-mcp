@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTransferList }
 related: [MCheckbox, MIconButton, MMultiSelect, MDragDropList, MList]
-keywords: [transfer list, dual list, shuttle, pick list, move items, assign, lista transferowa, dwie listy, przenoszenie elementów, przypisywanie]
+keywords: [transfer list, dual list, shuttle, pick list, move items, assign]
 sources:
   - "pkg:src/components/MTransferList.vue:1-257"
   - "pkg:src/components/_MTransferPane.vue:1-261"

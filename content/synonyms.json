@@ -2,2490 +2,631 @@
   "schemaVersion": 1,
   "groups": [
     [
-      "adnotacje",
-      "annotations",
-      "notatki w dokumencie",
-      "zakreślenia",
-      "komentarze w pdf"
-    ],
-    [
-      "akcja drugorzędna",
-      "secondary action",
-      "akcja pomocnicza",
-      "przycisk drugorzędny"
-    ],
-    [
-      "akcja główna",
-      "primary action",
-      "wezwanie do działania",
-      "cta"
-    ],
-    [
-      "akcje zbiorcze",
-      "bulk actions",
-      "operacje na zaznaczonych",
-      "masowe akcje"
+      "accessibility",
+      "a11y",
+      "aria"
     ],
     [
       "alert",
-      "ostrzeżenie",
-      "banner",
-      "komunikat",
-      "baner"
+      "banner"
     ],
     [
-      "animowana liczba",
-      "animated number",
-      "licznik animowany",
-      "toczące się cyfry"
-    ],
-    [
-      "aparat",
-      "camera",
-      "kamera",
-      "zdjęcie z aparatu",
-      "skan aparatem"
-    ],
-    [
-      "app layout",
-      "główny komponent aplikacji"
-    ],
-    [
-      "arkusz boczny",
-      "side sheet",
-      "panel boczny",
-      "wysuwany panel",
-      "panel szczegółów"
-    ],
-    [
-      "arkusz dolny",
-      "bottom sheet",
-      "dolny panel",
-      "szuflada dolna",
-      "modal sheet"
-    ],
-    [
-      "automatyczne powiększanie pola",
-      "auto grow",
-      "rosnące pole",
-      "textarea auto"
-    ],
-    [
-      "automatyczny import",
-      "auto import",
-      "auto-import",
-      "import automatyczny",
-      "bez importu"
-    ],
-    [
-      "autouzupełnianie",
-      "autocomplete",
-      "combobox",
-      "podpowiedzi",
-      "typeahead"
-    ],
-    [
-      "autouzupełnianie wielokrotne",
-      "multi autocomplete",
-      "wiele podpowiedzi",
-      "wybór wielu z podpowiedziami"
-    ],
-    [
-      "awatar",
-      "avatar",
-      "zdjęcie profilowe",
-      "inicjały",
-      "użytkownik"
-    ],
-    [
-      "badge",
-      "kropka na ikonie"
-    ],
-    [
-      "bezpieczne marginesy",
-      "safe area",
-      "notch",
-      "wcięcie ekranu",
-      "safe area inset"
-    ],
-    [
-      "bilet",
-      "ticket",
-      "bilet wejściowy",
-      "kupon",
-      "przepustka"
-    ],
-    [
-      "bilet zamówienia",
-      "order ticket",
-      "karta zamówienia",
-      "zlecenie na ekranie",
-      "kuchnia"
-    ],
-    [
-      "bottom sheet",
-      "drawer dolny"
-    ],
-    [
-      "brakujące tłumaczenia",
-      "missing translations",
-      "klucze lokalizacji",
-      "locale keys",
-      "teksty komponentów"
-    ],
-    [
-      "błąd",
-      "error",
-      "komunikat o błędzie",
-      "stan błędu",
-      "error state"
-    ],
-    [
-      "cel dotykowy",
-      "touch target",
-      "rozmiar dotyku",
-      "duży cel",
-      "duży przycisk dotykowy"
-    ],
-    [
-      "cel nawigacji",
-      "destination",
-      "miejsce docelowe",
-      "pozycja nawigacji",
-      "zakładka główna"
-    ],
-    [
-      "certyfikat",
-      "certificate",
-      "dyplom",
-      "świadectwo"
-    ],
-    [
-      "chip",
-      "żeton",
-      "tag",
-      "etykieta",
-      "filtr chip"
-    ],
-    [
-      "chipy filtrów",
-      "filter chips",
-      "filtry",
-      "filtrowanie chipami",
-      "szybkie filtry"
-    ],
-    [
-      "ciasteczka",
-      "cookies",
-      "cookie",
-      "zapamiętanie motywu"
-    ],
-    [
-      "ciało człowieka",
-      "body map",
-      "mapa ciała",
-      "schemat ciała"
-    ],
-    [
-      "cień",
-      "shadow",
-      "elevation",
-      "wysokość nad tłem",
-      "poziom cienia"
-    ],
-    [
-      "cofnij",
-      "undo",
-      "przywróć",
-      "anuluj usunięcie",
-      "cofnięcie akcji"
-    ],
-    [
-      "czas trwania animacji",
-      "duration",
-      "szybkość animacji",
-      "długość animacji"
-    ],
-    [
-      "czas względny",
-      "relative time",
-      "temu",
-      "minut temu",
-      "dawno temu"
-    ],
-    [
-      "czat",
-      "chat bubble",
-      "dymek wiadomości",
-      "wiadomość",
-      "konwersacja"
-    ],
-    [
-      "czcionka ikon",
-      "material symbols",
-      "ikony google",
-      "font ikon",
-      "ikony"
-    ],
-    [
-      "czytnik ekranu",
-      "screen reader",
-      "voiceover",
-      "talkback",
-      "odczyt ekranu"
-    ],
-    [
-      "diagram przepływu",
-      "flow",
-      "node editor",
-      "graf",
-      "schemat blokowy"
-    ],
-    [
-      "dolny pasek aplikacji",
-      "bottom app bar",
-      "dolny pasek akcji",
-      "bottom bar"
-    ],
-    [
-      "dostępność",
-      "accessibility",
-      "a11y",
-      "aria",
-      "czytnik ekranu"
-    ],
-    [
-      "drzewo",
-      "tree",
-      "struktura drzewiasta",
-      "hierarchia",
-      "drzewko"
-    ],
-    [
-      "duży",
-      "duża",
-      "duże",
-      "large",
-      "wielki"
-    ],
-    [
-      "dymek na mapie",
-      "map popup",
-      "okienko na mapie",
-      "informacje o punkcie"
-    ],
-    [
-      "długie naciśnięcie",
-      "long press",
-      "przytrzymanie",
-      "przytrzymaj",
-      "dłuższe dotknięcie"
-    ],
-    [
-      "edytor json",
-      "json editor",
-      "edycja json",
-      "edytuj json"
-    ],
-    [
-      "edytor kodu",
-      "code editor",
-      "codemirror",
-      "edytor",
-      "podświetlanie składni"
-    ],
-    [
-      "edytor planu",
-      "floor plan editor",
-      "rozmieszczanie elementów",
-      "edycja układu"
-    ],
-    [
-      "edytor tekstu",
-      "rich text editor",
-      "wysiwyg",
-      "edytor formatowany",
-      "tiptap"
-    ],
-    [
-      "efekt fali",
-      "ripple",
-      "efekt dotknięcia",
-      "fala przy kliknięciu",
-      "v ripple"
-    ],
-    [
-      "efekt graficzny",
-      "shader",
-      "webgl",
-      "animowane tło"
-    ],
-    [
-      "ekran wyniku",
-      "result",
-      "sukces",
-      "ekran sukcesu",
-      "podsumowanie operacji"
-    ],
-    [
-      "eksport csv",
-      "export csv",
-      "csv",
-      "zapis do pliku",
-      "arkusz"
-    ],
-    [
-      "ekspresyjny",
-      "expressive",
-      "m3 expressive",
-      "ekspresja",
-      "wyrazisty"
-    ],
-    [
-      "element listy",
-      "list item",
-      "wiersz listy",
-      "pozycja listy"
-    ],
-    [
-      "element menu",
-      "menu item",
-      "pozycja menu",
-      "opcja menu"
-    ],
-    [
-      "emoji",
-      "emoticon",
-      "buźka",
-      "ikona emoji",
-      "reakcja"
-    ],
-    [
-      "etykieta aria",
-      "aria label",
-      "opis dla czytnika",
-      "nazwa dostępna"
-    ],
-    [
-      "etykieta pola",
-      "label",
-      "nazwa pola",
-      "podpis pola"
-    ],
-    [
-      "etykieta przewozowa",
-      "shipping label",
-      "etykieta pdf",
-      "wydruk etykiety",
-      "list przewozowy"
-    ],
-    [
-      "fajerwerki",
-      "fireworks",
-      "efekt fajerwerków",
-      "uroczystość"
-    ],
-    [
-      "filtr mapy",
-      "map filter",
-      "filtrowanie obiektów",
-      "warstwa z filtrem"
-    ],
-    [
-      "filtrowanie",
-      "filter",
-      "filtry",
-      "filtruj",
-      "odfiltruj"
-    ],
-    [
-      "filtry zamówień",
-      "order filters",
-      "filtrowanie listy zamówień",
-      "panel filtrów"
-    ],
-    [
-      "format daty",
-      "date format",
-      "data lokalna",
-      "format czasu",
-      "formatowanie daty"
-    ],
-    [
-      "formularz",
-      "form",
-      "formularz danych",
-      "wprowadzanie danych",
-      "kartoteka"
-    ],
-    [
-      "formularz ze schematu",
-      "schema form",
-      "json form",
-      "formularz z json",
-      "formularz dynamiczny",
-      "form renderer"
-    ],
-    [
-      "galeria",
-      "lightbox",
-      "podgląd zdjęcia",
-      "powiększenie",
-      "zdjęcia pełny ekran"
-    ],
-    [
-      "generowanie schematu",
-      "generate scheme",
-      "schemat z koloru",
-      "dynamic color"
-    ],
-    [
-      "geojson",
-      "dane geograficzne",
-      "obiekty geograficzne",
-      "geometria"
-    ],
-    [
-      "globalne wyszukiwanie",
-      "spotlight search",
-      "szybkie wyszukiwanie",
-      "wyszukaj wszędzie"
-    ],
-    [
-      "grupa listy",
-      "list group",
-      "sekcje listy",
-      "pogrupowana lista",
-      "grupowanie"
-    ],
-    [
-      "grupa mierników",
-      "meter group",
-      "zużycie",
-      "wykorzystanie",
-      "pasek zajętości"
-    ],
-    [
-      "grupa opcji",
-      "radio group",
-      "wybór jednej opcji",
-      "grupa radio"
-    ],
-    [
-      "grupa przycisków",
-      "button group",
-      "grupa akcji",
-      "połączone przyciski"
-    ],
-    [
-      "grupowanie wierszy",
-      "row grouping",
-      "grupy w tabeli",
-      "sekcje w tabeli"
-    ],
-    [
-      "górny pasek",
-      "top app bar",
-      "app bar",
-      "pasek tytułowy",
-      "nagłówek ekranu"
-    ],
-    [
-      "gęstość",
-      "density",
-      "gęsty układ",
-      "kompaktowy układ",
-      "ściśnięty"
-    ],
-    [
-      "harmonogram dnia",
-      "scheduler",
-      "planista",
-      "plan dnia",
-      "agenda"
-    ],
-    [
-      "hierarchia wizualna",
-      "hierarchy",
-      "ważność elementów",
-      "nacisk",
-      "emphasis"
-    ],
-    [
-      "hydratacja",
-      "hydration",
-      "niezgodność hydratacji",
-      "hydration mismatch",
-      "ostrzeżenie hydratacji"
-    ],
-    [
-      "ikona",
-      "icon",
-      "symbol",
-      "piktogram",
-      "material symbols"
-    ],
-    [
-      "instalacja",
-      "install",
-      "setup",
-      "konfiguracja",
-      "jak zacząć"
-    ],
-    [
-      "inwentaryzacja",
-      "stocktake",
-      "liczenie",
-      "liczenie zapasów",
-      "spis z natury"
-    ],
-    [
-      "iskry",
-      "sparkle",
-      "błysk",
-      "efekt iskier",
-      "v sparkle"
-    ],
-    [
-      "jasny motyw",
-      "light theme",
-      "tryb jasny",
-      "light mode"
-    ],
-    [
-      "kadrowanie",
-      "image cropper",
-      "przycinanie zdjęcia",
-      "crop",
-      "wycinanie obrazu"
-    ],
-    [
-      "kafelek",
-      "card",
-      "karta",
-      "kafel",
-      "tile"
-    ],
-    [
-      "kalendarz dostępności",
-      "availability calendar",
-      "wolne terminy",
-      "dostępne dni",
-      "rezerwacje"
-    ],
-    [
-      "kalkulator kredytu",
-      "mortgage calculator",
-      "kalkulator hipoteczny",
-      "rata",
-      "harmonogram spłat"
-    ],
-    [
-      "karta pracy",
-      "work card",
-      "karta zadania",
-      "zadanie magazyniera"
-    ],
-    [
-      "karta płatnicza",
-      "credit card input",
-      "numer karty",
-      "karta kredytowa",
-      "dane karty"
-    ],
-    [
-      "karuzela",
-      "carousel",
-      "slider obrazów",
-      "galeria przewijana",
-      "przewijany rząd"
-    ],
-    [
-      "klawiatura ekranowa",
-      "virtual keyboard",
-      "klawiatura na ekranie",
-      "wysokość klawiatury"
-    ],
-    [
-      "klawiatura numeryczna",
-      "pos keypad",
-      "numpad",
-      "klawiatura kasy",
-      "ekran numeryczny"
-    ],
-    [
-      "klawisz",
-      "kbd",
-      "skrót klawiszowy wyświetlany",
-      "klawisz na ekranie"
-    ],
-    [
-      "kod kreskowy",
-      "barcode",
-      "ean",
-      "kreskowy",
-      "etykieta z kodem"
-    ],
-    [
-      "kod pin",
-      "pin input",
-      "kod jednorazowy",
-      "otp",
-      "kod weryfikacyjny"
-    ],
-    [
-      "kod qr",
-      "qr code",
-      "qrcode",
-      "kod dwuwymiarowy",
-      "generuj kod qr",
-      "generowanie kodu qr"
-    ],
-    [
-      "kod w polach",
-      "code input",
-      "pola na znaki",
-      "osobne pola na cyfry"
-    ],
-    [
-      "kolejność tabulatora",
-      "tab order",
-      "nawigacja klawiaturą",
-      "tab focus",
-      "klawiatura"
-    ],
-    [
-      "kolor",
-      "color",
-      "kolory",
-      "role kolorów",
-      "color roles"
-    ],
-    [
-      "kolor błędu",
-      "error color",
-      "czerwony",
-      "kolor ostrzegawczy"
-    ],
-    [
-      "kolor drugorzędny",
-      "secondary",
-      "kolor pomocniczy",
-      "wtórny"
-    ],
-    [
-      "kolor dynamiczny",
-      "dynamic color",
-      "material you",
-      "motyw z koloru"
-    ],
-    [
-      "kolor główny",
-      "primary",
-      "kolor akcentowy",
-      "akcent",
-      "primary color"
-    ],
-    [
-      "kolor paska przeglądarki",
-      "theme color",
-      "kolor paska stanu",
-      "pasek przeglądarki",
-      "meta theme color"
-    ],
-    [
-      "kolor trzeciorzędny",
-      "tertiary",
-      "trzeci kolor",
-      "uzupełniający"
-    ],
-    [
-      "kolor z logo",
-      "seed color",
-      "kolor firmy",
-      "kolor marki",
-      "kolor bazowy"
-    ],
-    [
-      "kolor z obrazka",
-      "seed from image",
-      "paleta ze zdjęcia",
-      "wyciągnij kolor"
-    ],
-    [
-      "kolumny",
-      "columns",
-      "przełączanie kolumn",
-      "widoczność kolumn",
-      "układ kolumn"
-    ],
-    [
-      "komputer",
-      "expanded",
-      "szerokie okno",
-      "okno rozszerzone",
-      "duży ekran"
-    ],
-    [
-      "komunikat o sukcesie",
-      "success message",
-      "zapisano",
-      "sukces"
-    ],
-    [
-      "komunikat pusty",
-      "no data",
-      "brak elementów",
-      "nic nie znaleziono"
-    ],
-    [
-      "komórka",
-      "cell",
-      "pole tabeli",
-      "wartość w komórce"
-    ],
-    [
-      "konfetti",
-      "confetti",
-      "świętowanie",
-      "efekt sukcesu"
-    ],
-    [
-      "konfiguracja modułu",
-      "module options",
-      "opcje modułu",
-      "nuxt config",
-      "m3ui w nuxt config"
-    ],
-    [
-      "konfigurator produktu",
-      "product configurator",
-      "wybór wariantu",
-      "konfiguracja produktu"
-    ],
-    [
-      "kontener",
-      "container",
-      "pojemnik",
-      "wrapper",
-      "opakowanie"
-    ],
-    [
-      "kontrast",
-      "contrast",
-      "wysoki kontrast",
-      "średni kontrast",
-      "poziom kontrastu"
-    ],
-    [
-      "kontur",
-      "outline",
-      "obramowanie",
-      "obwódka",
-      "krawędź"
-    ],
-    [
-      "kontur wariantu",
-      "outline variant",
-      "jasny kontur",
-      "delikatna ramka"
-    ],
-    [
-      "koszyk",
-      "basket",
-      "cart",
-      "koszyk zbiórki",
-      "wózek"
-    ],
-    [
-      "krawędź grafu",
-      "edge",
-      "połączenie",
-      "łącznik",
-      "linia między węzłami"
-    ],
-    [
-      "kreator",
-      "stepper",
-      "wizard",
-      "kroki",
-      "wieloetapowy"
-    ],
-    [
-      "kroki procesu",
-      "steps",
-      "etapy",
-      "postęp kroków",
-      "krokowy"
-    ],
-    [
-      "krzywa animacji",
-      "easing",
-      "przyspieszenie",
-      "krzywa bezier",
-      "czas animacji"
-    ],
-    [
-      "krótki pasek nawigacji",
-      "short navigation bar",
-      "niski pasek nawigacji",
-      "kompaktowy pasek"
-    ],
-    [
-      "księga zamówień",
-      "order book",
-      "giełda",
-      "oferty kupna sprzedaży"
-    ],
-    [
-      "kształt",
-      "shape",
-      "zaokrąglenie",
-      "promień narożnika",
-      "radius"
-    ],
-    [
-      "latarka",
-      "torch",
-      "flash",
-      "światło aparatu"
-    ],
-    [
-      "licznik czasu",
-      "countdown",
-      "odliczanie",
-      "minutnik"
-    ],
-    [
-      "lista",
-      "list",
-      "elementy listy",
-      "zestawienie"
-    ],
-    [
-      "lista i szczegóły",
-      "list detail",
-      "master detail",
-      "lista i panel szczegółów",
-      "dwa panele"
-    ],
-    [
-      "lista rozwijana",
-      "select",
-      "dropdown",
-      "lista wyboru",
-      "wybór z listy"
-    ],
-    [
-      "lista transferu",
-      "transfer list",
-      "dwie listy",
-      "przenoszenie między listami",
-      "dual list"
-    ],
-    [
-      "logowanie",
-      "sign in",
-      "zaloguj",
-      "login",
-      "ekran logowania"
-    ],
-    [
-      "lokalizacja",
-      "locale",
-      "i18n",
-      "tłumaczenie",
-      "język"
-    ],
-    [
-      "lokalizacja magazynowa",
-      "storage location",
-      "półka",
-      "regał",
-      "miejsce magazynowe"
-    ],
-    [
-      "magazyn",
-      "warehouse",
-      "magazynier",
-      "wms",
-      "hala"
-    ],
-    [
-      "mapa",
-      "map",
-      "maplibre",
-      "mapa interaktywna",
-      "gis"
-    ],
-    [
-      "mapa bazowa",
-      "base map",
-      "podkład mapy",
-      "baselayer",
-      "mapa podkładowa"
-    ],
-    [
-      "mapa cieplna kalendarza",
-      "calendar heatmap",
-      "aktywność w dniach",
-      "mapa aktywności"
-    ],
-    [
-      "mapa miejsc",
-      "seat map",
-      "plan miejsc",
-      "rozmieszczenie miejsc",
-      "mapa siedzeń"
-    ],
-    [
-      "mapa strony",
-      "sitemap",
-      "spis stron",
-      "lista ekranów"
-    ],
-    [
-      "markdown",
-      "renderowanie markdown",
-      "md",
-      "tekst markdown"
-    ],
-    [
-      "menu",
-      "menu rozwijane",
-      "popup menu",
-      "lista akcji",
-      "dropdown menu"
-    ],
-    [
-      "menu",
-      "popup",
-      "popover",
-      "okienko rozwijane"
-    ],
-    [
-      "menu fab",
-      "fab menu",
-      "rozwijany fab",
-      "speed dial",
-      "menu akcji"
-    ],
-    [
-      "menu kontekstowe",
-      "context menu",
-      "prawy przycisk",
-      "menu podręczne",
-      "long press menu"
-    ],
-    [
-      "mini wykres",
-      "sparkline",
-      "wykres w linii",
-      "trend",
-      "wykres w wierszu"
-    ],
-    [
-      "minimapa",
-      "minimap",
-      "podgląd całości",
-      "mała mapa"
-    ],
-    [
-      "modal wyboru daty",
-      "date picker modal",
-      "okno wyboru daty",
-      "dialog daty"
-    ],
-    [
-      "modalny",
-      "modal",
-      "blokujący",
-      "okno modalne"
-    ],
-    [
-      "moduł nuxt",
-      "nuxt module",
-      "m3ui nuxt",
-      "moduł m3ui"
-    ],
-    [
-      "morfing kształtów",
-      "shape morph",
-      "zmiana kształtu",
-      "animowany kształt",
-      "morph"
-    ],
-    [
-      "motyw",
-      "theme",
-      "tryb ciemny",
-      "dark mode",
-      "ciemny motyw"
-    ],
-    [
-      "motyw systemowy",
-      "system theme",
-      "zgodnie z systemem",
-      "automatyczny motyw"
-    ],
-    [
-      "murowana siatka",
-      "masonry",
-      "układ mozaikowy",
-      "cegiełki",
-      "pinterest"
-    ],
-    [
-      "na kolorze",
-      "on color",
-      "kolor tekstu na tle",
-      "on primary",
-      "kontrast tekstu"
-    ],
-    [
-      "nadpisanie stylu",
-      "override",
-      "zmiana wyglądu",
-      "dostosowanie stylu",
-      "customizacja"
-    ],
-    [
-      "nagłówek listy",
-      "list subheader",
-      "podtytuł listy",
-      "nagłówek grupy"
-    ],
-    [
-      "nakładka",
-      "overlay",
-      "warstwa",
-      "zasłona",
-      "scrim"
-    ],
-    [
-      "nakładka ładowania",
-      "loading overlay",
-      "blokada ekranu",
-      "zablokuj ekran"
-    ],
-    [
-      "narzędzia rysowania",
-      "draw toolbar",
-      "pędzel",
-      "pióro",
-      "gumka"
-    ],
-    [
-      "nawigacja",
-      "navigation",
-      "przejścia między ekranami",
-      "routing",
-      "trasa"
-    ],
-    [
-      "nawigacja adaptacyjna",
-      "navigation suite",
-      "adaptive navigation",
-      "responsywna nawigacja",
-      "nawigacja dopasowana"
-    ],
-    [
-      "nazwa ikony",
-      "icon name",
-      "nazwy ikon",
-      "wybór ikony",
-      "jaka ikona"
-    ],
-    [
-      "nieskończone przewijanie",
-      "infinite scroll",
-      "endless scroll",
-      "doładowanie",
-      "wczytaj więcej"
-    ],
-    [
-      "obwódka fokusa",
-      "focus ring",
-      "fokus",
-      "zaznaczenie klawiaturą",
-      "focus"
-    ],
-    [
-      "ocena",
-      "rating",
-      "gwiazdki",
-      "oceny",
-      "ocena gwiazdkowa"
-    ],
-    [
-      "odontogram",
-      "zęby",
-      "schemat uzębienia"
-    ],
-    [
-      "odstęp",
-      "spacer",
-      "margines",
-      "odstępnik",
-      "przerwa"
-    ],
-    [
-      "odsłanianie przy przewijaniu",
-      "scroll reveal",
-      "pojawianie się",
-      "animacja przy przewijaniu",
-      "reveal"
-    ],
-    [
-      "odtwarzacz audio",
-      "audio player",
-      "dźwięk",
-      "muzyka",
-      "odtwarzanie dźwięku"
-    ],
-    [
-      "odtwarzacz wideo",
-      "video player",
-      "film",
-      "wideo",
-      "odtwarzanie filmu"
-    ],
-    [
-      "odświeżanie przeciągnięciem",
-      "pull to refresh",
-      "pociągnij aby odświeżyć",
-      "odśwież listę"
-    ],
-    [
-      "ograniczenie ruchu",
-      "reduced motion",
-      "bez animacji",
-      "mniej ruchu",
-      "prefers reduced motion"
-    ],
-    [
-      "okno dialogowe",
-      "dialog",
-      "modal",
-      "okienko",
-      "popup"
-    ],
-    [
-      "okno przesuwalne",
-      "window",
-      "okno przeciągane",
-      "floating window",
-      "okno w oknie"
-    ],
-    [
-      "okno rozmiaru",
-      "window size class",
-      "klasa rozmiaru okna",
-      "breakpoint",
-      "punkt przełamania"
-    ],
-    [
-      "okruszki",
-      "breadcrumbs",
-      "ścieżka nawigacji",
-      "ścieżka",
-      "nawigacja okruszkowa"
-    ],
-    [
-      "opcjonalna zależność",
-      "optional peer",
-      "peer dependency",
-      "wymagany pakiet",
-      "dodatkowy pakiet"
-    ],
-    [
-      "orientacja",
-      "orientation",
-      "pion poziom",
-      "obrót ekranu",
-      "portrait landscape"
-    ],
-    [
-      "ostrzeżenie o zmianach",
-      "unsaved changes",
-      "niezapisane zmiany",
-      "porzuć zmiany"
-    ],
-    [
-      "oś czasu",
-      "timeline",
-      "historia zdarzeń",
-      "chronologia",
-      "dziennik zdarzeń"
-    ],
-    [
-      "oś zasobów",
-      "resource timeline",
-      "grafik zmian",
-      "grafik",
-      "zasoby w czasie"
-    ],
-    [
-      "paginacja tabeli",
-      "table pagination",
-      "liczba wierszy na stronie",
-      "wierszy na stronę"
-    ],
-    [
-      "pakowanie",
-      "packing",
-      "pakowanie zamówień",
-      "stanowisko pakowania"
-    ],
-    [
-      "paleta",
-      "palette",
-      "palety kolorów",
-      "zestaw kolorów",
-      "motyw kolorystyczny"
-    ],
-    [
-      "paleta poleceń",
-      "command palette",
-      "szybkie polecenia",
-      "ctrl k",
-      "menu poleceń"
-    ],
-    [
-      "panel kierownika",
-      "admin panel",
-      "panel administratora",
-      "zarządzanie",
-      "dashboard kierownika"
-    ],
-    [
-      "panel pomocniczy",
-      "supporting pane",
-      "dodatkowy panel",
-      "panel boczny pomocniczy",
-      "filtry w panelu"
-    ],
-    [
-      "panel rozwijany",
-      "expansion panel",
-      "akordeon",
-      "accordion",
-      "zwijana sekcja"
-    ],
-    [
-      "panel statystyk",
-      "dashboard",
-      "pulpit",
-      "kokpit",
-      "raport w skrócie"
-    ],
-    [
-      "paragon",
-      "receipt",
-      "rachunek",
-      "dowód zakupu",
-      "wydruk paragonu"
-    ],
-    [
-      "pasek nakładkowy",
-      "bar",
-      "pasek akcji",
-      "snack bar"
-    ],
-    [
-      "pasek narzędzi",
-      "toolbar",
-      "narzędzia",
-      "toolbar expressive",
-      "pasek skrótów"
-    ],
-    [
-      "pasek nawigacji",
-      "navigation bar",
-      "dolny pasek",
-      "bottom navigation",
-      "nawigacja dolna"
-    ],
-    [
-      "pasek postępu",
-      "progress bar",
-      "linear progress",
-      "postęp",
-      "wskaźnik postępu"
-    ],
-    [
-      "pasek przewijania odtwarzania",
-      "seek bar",
-      "przewijanie nagrania",
-      "pasek odtwarzania"
-    ],
-    [
-      "pasek stanu",
-      "status bar",
-      "pasek systemu",
-      "status bar telefonu"
-    ],
-    [
-      "pasek wyszukiwania",
-      "search bar",
-      "szukaj na górze",
-      "wyszukiwanie w pasku"
-    ],
-    [
-      "pasek z wyszukiwaniem",
       "app bar with search",
-      "pasek aplikacji z wyszukiwarką",
       "top bar search"
     ],
     [
-      "pełny ekran",
-      "fullscreen",
-      "tryb pełnoekranowy",
-      "cały ekran"
+      "app layout",
+      "layout"
     ],
     [
-      "pisanie na maszynie",
-      "typewriter",
-      "efekt pisania",
-      "tekst pojawiający się"
-    ],
-    [
-      "pisanie od prawej",
-      "rtl",
-      "right to left",
-      "arabski",
-      "kierunek tekstu"
-    ],
-    [
-      "plakietka",
-      "badge",
-      "licznik",
-      "znaczek",
-      "odznaka"
-    ],
-    [
-      "plan magazynu",
-      "warehouse floor plan",
-      "plan hali",
-      "układ lokalizacji",
-      "mapa magazynu"
-    ],
-    [
-      "plan pomieszczeń",
-      "floor plan",
-      "plan sali",
-      "układ stolików",
-      "plan pięter"
-    ],
-    [
-      "podgląd json",
-      "json viewer",
-      "drzewo json",
-      "pokaż json"
-    ],
-    [
-      "podpis",
-      "signature pad",
-      "podpis odręczny",
-      "pole na podpis",
-      "podpis dotykowy"
-    ],
-    [
-      "podpowiedź pola",
-      "helper text",
-      "tekst pomocniczy",
-      "opis pola",
-      "hint"
-    ],
-    [
-      "podpowiedź przy najechaniu",
-      "podpowiedź",
-      "tooltip",
-      "dymek",
-      "etykieta po najechaniu",
-      "hint"
-    ],
-    [
-      "podtytuł",
-      "subtitle",
-      "nagłówek drugiego poziomu",
-      "opis pod tytułem"
-    ],
-    [
-      "podział paneli",
-      "splitter",
-      "dzielnik",
-      "zmiana rozmiaru paneli",
-      "resizable"
-    ],
-    [
-      "pojemnik koloru",
-      "container color",
-      "kolor kontenera",
-      "primary container"
-    ],
-    [
-      "pokaz slajdów",
-      "slideshow",
-      "prezentacja zdjęć",
-      "automatyczna karuzela"
-    ],
-    [
-      "pole hasła",
-      "password field",
-      "hasło",
-      "ukryj hasło"
-    ],
-    [
-      "pole liczbowe",
-      "number field",
-      "pole numeryczne",
-      "liczba w polu",
-      "input number"
-    ],
-    [
-      "pole tekstowe",
-      "text field",
-      "input",
-      "pole formularza",
-      "textfield"
-    ],
-    [
-      "pole wielowierszowe",
-      "textarea",
-      "tekst wielowierszowy",
-      "długi tekst",
-      "notatka"
-    ],
-    [
-      "pole wyboru",
-      "checkbox",
-      "zaznaczenie",
-      "ptaszek",
-      "zgoda"
-    ],
-    [
-      "pole wymagane",
-      "required field",
-      "obowiązkowe",
-      "wymagane"
-    ],
-    [
-      "pole wyszukiwania",
-      "search field",
-      "szukaj",
-      "wyszukiwarka",
-      "pole szukaj"
-    ],
-    [
-      "pole z maską",
-      "mask field",
-      "maska wprowadzania",
-      "format wprowadzania",
-      "input mask"
-    ],
-    [
-      "polskie teksty",
-      "polish locale",
-      "polski",
-      "język polski",
-      "tłumaczenie na polski"
-    ],
-    [
-      "pomiar na mapie",
-      "map measure",
-      "linijka",
-      "odległość na mapie",
-      "pomiar odległości"
-    ],
-    [
-      "porównanie przed po",
-      "before after",
-      "suwak porównania",
-      "porównanie obrazów"
-    ],
-    [
-      "postęp kołowy",
-      "circle progress",
-      "kółko postępu",
-      "okrągły postęp"
-    ],
-    [
-      "postęp strony",
-      "page progress",
-      "pasek ładowania strony",
-      "nprogress"
-    ],
-    [
-      "potwierdzenie",
-      "confirm dialog",
-      "czy na pewno",
-      "potwierdź usunięcie",
-      "destructive action"
-    ],
-    [
-      "potwierdzenie usunięcia",
-      "delete confirmation",
-      "usuń trwale",
-      "operacja nieodwracalna"
-    ],
-    [
-      "powiadomienia systemowe",
-      "notification",
-      "powiadomienie przeglądarki",
-      "notifications"
-    ],
-    [
-      "powiadomienie",
-      "snackbar",
-      "toast",
-      "komunikat tymczasowy",
-      "powiadomienie ulotne"
-    ],
-    [
-      "powierzchnia",
-      "surface",
-      "tło",
-      "background",
-      "warstwa tła"
-    ],
-    [
-      "powrót",
-      "back",
-      "wstecz",
-      "przycisk wstecz",
-      "back button"
-    ],
-    [
-      "poziom wysokości",
-      "elevation level",
-      "warstwy",
-      "głębia",
-      "depth"
-    ],
-    [
-      "pozycja bezwzględna",
-      "absolute",
-      "absolutne pozycjonowanie",
-      "pozycja absolute"
-    ],
-    [
-      "praca w rękawicach",
-      "gloves",
-      "duże elementy",
-      "obsługa jedną ręką"
-    ],
-    [
-      "prefiks przechowywania",
-      "storage prefix",
-      "prefiks kluczy",
-      "osobne ustawienia aplikacji"
-    ],
-    [
-      "priorytet",
-      "priority",
-      "pilne",
-      "pilność",
-      "ważne"
-    ],
-    [
-      "produkt",
-      "product",
-      "towar",
-      "artykuł",
-      "sku"
-    ],
-    [
-      "profil",
-      "profile",
-      "konto",
-      "moje konto",
-      "dane użytkownika"
-    ],
-    [
-      "proporcje",
       "aspect ratio",
-      "stosunek boków",
-      "proporcja obrazu",
       "16 9"
     ],
     [
-      "prosta karuzela",
-      "simple carousel",
-      "zwykła karuzela",
-      "slajdy"
+      "auto grow",
+      "textarea auto"
     ],
     [
-      "przeciągnij i upuść",
-      "drag and drop",
-      "dnd",
-      "upuść plik",
-      "przeciąganie"
+      "auto import",
+      "auto-import"
     ],
     [
-      "przedrostek composables",
-      "composables prefix",
-      "usem3",
-      "nazwy usem3",
-      "prefix m3"
+      "autocomplete",
+      "combobox",
+      "typeahead"
     ],
     [
-      "przeglądarka pdf",
-      "pdf viewer",
-      "pdf",
-      "dokument pdf",
-      "podgląd pdf"
+      "back",
+      "back button"
     ],
     [
-      "przejście",
-      "transition",
-      "animacja wejścia",
-      "animacja wyjścia",
-      "przejście elementu"
+      "bar",
+      "snack bar"
     ],
     [
-      "przejście kontenera",
-      "container transform",
-      "animacja przejścia"
+      "barcode",
+      "ean"
     ],
     [
-      "przesunięcie",
-      "przesuń",
-      "swipe to dismiss",
-      "przesuń aby usunąć",
-      "swipe",
-      "gest przesunięcia"
+      "base map",
+      "baselayer"
     ],
     [
-      "przesyłka",
-      "shipment",
-      "wysyłka",
-      "paczka",
-      "etykieta paczki"
+      "bottom app bar",
+      "bottom bar"
     ],
     [
-      "przewijany czas",
-      "time scroll",
-      "koło godzin",
-      "przewijanie godzin"
+      "bottom sheet",
+      "modal sheet"
     ],
     [
-      "przewijany obszar",
-      "scrollable",
-      "przewijanie",
-      "scroll",
-      "obszar przewijany"
-    ],
-    [
-      "przezroczyste tło",
-      "scrim",
-      "przyciemnienie",
-      "przyciemnione tło"
-    ],
-    [
-      "przełącznik",
-      "switch",
-      "toggle",
-      "włącz wyłącz",
-      "suwak wł wył"
-    ],
-    [
-      "przełącznik motywu",
-      "theme toggle",
-      "zmiana motywu",
-      "przełączanie trybu"
-    ],
-    [
-      "przycisk",
       "button",
-      "guzik",
       "btn"
     ],
     [
-      "przycisk akcji",
-      "fab",
-      "floating action button",
-      "pływający przycisk",
-      "główna akcja"
+      "card",
+      "tile"
     ],
     [
-      "przycisk dzielony",
-      "split button",
-      "przycisk z menu",
-      "przycisk z rozwijaną listą"
+      "chart",
+      "diagram"
     ],
     [
-      "przycisk eksportu",
-      "export button",
-      "eksportuj",
-      "pobierz dane"
+      "chip",
+      "tag"
     ],
     [
-      "przycisk ikonowy",
-      "icon button",
-      "przycisk z ikoną",
-      "ikona jako przycisk"
+      "client only",
+      "clientonly"
     ],
     [
-      "przycisk kopiowania",
-      "copy button",
-      "kopiuj do schowka",
-      "schowek"
+      "code editor",
+      "codemirror"
     ],
     [
-      "przycisk obrysowany",
-      "outlined button",
-      "przycisk z obwódką",
-      "przycisk konturowy"
+      "color",
+      "color roles"
     ],
     [
-      "przycisk opcji",
-      "radio",
-      "radio button",
-      "opcja wyboru",
-      "jedna z wielu"
+      "command palette",
+      "ctrl k"
     ],
     [
-      "przycisk przełączany",
-      "toggle button",
-      "przycisk wł wył",
-      "przycisk dwustanowy"
-    ],
-    [
-      "przycisk segmentowy",
-      "segmented button",
-      "przełącznik segmentowy",
-      "wybór segmentu",
-      "segmentowy"
-    ],
-    [
-      "przycisk tekstowy",
-      "text button",
-      "przycisk bez tła",
-      "link jako przycisk"
-    ],
-    [
-      "przycisk wypełniony",
-      "filled button",
-      "przycisk główny",
-      "przycisk tonalny"
-    ],
-    [
-      "przyklejony",
-      "sticky",
-      "przyklejony nagłówek",
-      "przypięty",
-      "pozycja sticky"
-    ],
-    [
-      "quiz",
-      "test wiedzy",
-      "pytania",
-      "ankieta z punktami"
-    ],
-    [
-      "reakcje",
-      "reactions",
-      "emotikony reakcji",
-      "reakcja emoji"
-    ],
-    [
-      "renderowanie serwerowe",
-      "ssr",
-      "server side rendering",
-      "render po stronie serwera"
-    ],
-    [
-      "responsywność",
-      "responsive",
-      "rwd",
-      "dopasowanie do ekranu",
-      "zmiana układu"
-    ],
-    [
-      "rola użytkownika",
-      "user role",
-      "uprawnienia",
-      "dostęp",
-      "kierownik magazynier"
-    ],
-    [
-      "rozmiar ikony",
-      "icon size",
-      "wielkość ikony",
-      "ikona duża"
-    ],
-    [
-      "rozmiar komponentu",
       "component size",
-      "rozmiary",
       "small medium large",
       "xs xl"
     ],
     [
-      "rozmiar przycisku",
-      "button size",
-      "duży przycisk",
-      "przycisk xl"
+      "composables prefix",
+      "usem3",
+      "prefix m3"
     ],
     [
-      "rozmiar tekstu",
-      "font size",
-      "wielkość czcionki",
-      "rozmiar czcionki"
+      "confirm dialog",
+      "destructive action"
     ],
     [
-      "rozwijane wiersze",
-      "expandable rows",
-      "szczegóły wiersza",
-      "wiersz rozwijany"
+      "container",
+      "wrapper"
     ],
     [
-      "ruch",
-      "motion",
-      "animacja",
-      "animation",
-      "animacje"
+      "container color",
+      "primary container"
     ],
     [
-      "rysowanie",
-      "draw canvas",
-      "płótno",
-      "szkicownik",
-      "tablica rysunkowa"
+      "context menu",
+      "long press menu"
     ],
     [
-      "schemat kolorów",
-      "scheme",
-      "mscheme",
-      "kolor z obrazu",
-      "kolor dynamiczny"
+      "cookies",
+      "cookie"
     ],
     [
-      "sekcja",
-      "section",
-      "blok",
-      "segment",
-      "część strony"
+      "css variable",
+      "css custom property",
+      "token css"
     ],
     [
-      "separator",
-      "divider",
-      "linia podziału",
-      "kreska",
-      "rozdzielacz"
+      "dialog",
+      "modal",
+      "popup"
     ],
     [
-      "separator menu",
-      "menu divider",
-      "linia w menu",
-      "rozdzielacz menu"
+      "drag and drop",
+      "dnd"
     ],
     [
-      "siatka",
-      "grid",
-      "kolumny",
-      "układ siatki",
-      "siatka kolumn"
+      "drag drop list",
+      "reorder"
     ],
     [
-      "side sheet",
-      "panel wysuwany",
-      "slideover"
+      "dynamic color",
+      "material you"
     ],
     [
-      "siła hasła",
-      "password meter",
-      "miernik hasła",
-      "złożoność hasła"
+      "elevation level",
+      "depth"
     ],
     [
-      "skala typograficzna",
-      "type scale",
-      "rozmiary tekstu",
-      "skala tekstu",
-      "typescale"
+      "emoji",
+      "emoticon"
     ],
     [
-      "skaner",
-      "scanner",
-      "skanowanie",
-      "skanuj kod",
-      "skan"
+      "emphasized text",
+      "emphasized"
     ],
     [
-      "skanowanie kodu",
-      "scan screen",
-      "ekran skanowania",
-      "ekran skanera",
-      "ekran skanera na telefonie",
-      "czytnik kodów",
-      "skaner telefonu"
+      "error",
+      "error state"
     ],
     [
-      "skok do treści",
-      "skip link",
-      "pomiń nawigację",
-      "dostępność nawigacji"
+      "expansion panel",
+      "accordion"
     ],
     [
-      "skrypt motywu",
-      "theme script",
-      "theme init script",
-      "skrypt w nagłówku",
-      "migotanie motywu"
+      "export csv",
+      "csv"
     ],
     [
-      "skrót klawiszowy",
+      "expressive",
+      "m3 expressive"
+    ],
+    [
+      "fab",
+      "floating action button"
+    ],
+    [
+      "flow",
+      "node editor"
+    ],
+    [
+      "flow node",
+      "node"
+    ],
+    [
+      "focus ring",
+      "focus"
+    ],
+    [
+      "generate scheme",
+      "dynamic color"
+    ],
+    [
+      "helper text",
+      "hint"
+    ],
+    [
+      "hierarchy",
+      "emphasis"
+    ],
+    [
       "hotkey",
       "hotkeys",
       "shortcut",
       "keyboard shortcut"
     ],
     [
-      "sortowanie",
-      "sort",
-      "sortuj",
-      "porządkuj",
-      "kolejność wierszy"
+      "hydration",
+      "hydration mismatch"
     ],
     [
-      "sortowanie po stronie serwera",
-      "server side sort",
-      "serwerowe stronicowanie",
-      "dane z serwera"
+      "icon",
+      "symbol",
+      "material symbols"
     ],
     [
-      "sortowanie przez przeciąganie",
-      "drag drop list",
-      "zmiana kolejności",
-      "lista do przestawiania",
-      "reorder"
+      "image cropper",
+      "crop"
     ],
     [
-      "sprężyna",
-      "spring",
-      "fizyka ruchu",
-      "animacja sprężynowa",
-      "sprężysty ruch"
+      "infinite scroll",
+      "endless scroll"
     ],
     [
-      "stan interakcji",
-      "state layer",
-      "nakładka stanu",
-      "hover",
-      "najechanie"
+      "install",
+      "setup"
     ],
     [
-      "stan magazynowy",
-      "stock level",
-      "ilość na stanie",
-      "zapas",
-      "stany"
+      "kanban",
+      "board"
     ],
     [
-      "stan pusty",
-      "empty state",
-      "brak danych",
-      "pusta lista",
-      "brak wyników"
+      "light theme",
+      "light mode"
     ],
     [
-      "status zamówienia",
-      "order status",
-      "etap zamówienia",
-      "status",
-      "stan zamówienia"
+      "list detail",
+      "master detail"
     ],
     [
-      "statystyka",
-      "stat card",
-      "kpi",
-      "wskaźnik",
-      "karta statystyki"
+      "loading indicator",
+      "loading"
     ],
     [
-      "stopka",
-      "footer",
-      "dolna część strony",
-      "footer strony"
+      "locale",
+      "i18n"
     ],
     [
-      "stos",
-      "stack",
-      "flex",
-      "układ elastyczny",
-      "flexbox"
+      "map",
+      "maplibre",
+      "gis"
     ],
     [
-      "stronicowanie",
-      "pagination",
-      "paginacja",
-      "numery stron",
-      "podział na strony"
+      "map marker",
+      "marker"
     ],
     [
-      "stylowanie",
-      "styling",
-      "style",
-      "css",
-      "klasy css"
-    ],
-    [
-      "sumy",
-      "totals",
-      "podsumowanie kolumny",
-      "wiersz sumy"
-    ],
-    [
-      "suwak",
-      "slider",
-      "zakres wartości",
-      "range",
-      "pokrętło"
-    ],
-    [
-      "synchronizacja",
-      "sync",
-      "odświeżanie danych",
-      "aktualizacja z serwera",
-      "synchronizuj"
-    ],
-    [
-      "szkielet ładowania",
-      "skeleton",
-      "placeholder",
-      "szkielet",
-      "wczytywanie szkieletu"
-    ],
-    [
-      "szuflada nawigacji",
-      "navigation drawer",
-      "menu boczne",
-      "drawer",
-      "panel nawigacji"
-    ],
-    [
-      "szukanie miejsc",
       "map search",
-      "geokodowanie",
-      "adres na mapie",
       "nominatim"
     ],
     [
-      "szukanie w tabeli",
-      "table search",
-      "wyszukiwanie w danych",
-      "filtr tekstowy"
+      "markdown",
+      "md"
     ],
     [
-      "szyna nawigacji",
+      "mask field",
+      "input mask"
+    ],
+    [
+      "masonry",
+      "pinterest"
+    ],
+    [
+      "material design",
+      "m3",
+      "material 3"
+    ],
+    [
+      "menu",
+      "popup menu",
+      "dropdown menu"
+    ],
+    [
+      "menu",
+      "popup",
+      "popover"
+    ],
+    [
+      "menu fab",
+      "fab menu",
+      "speed dial"
+    ],
+    [
+      "missing translations",
+      "locale keys"
+    ],
+    [
+      "module options",
+      "nuxt config"
+    ],
+    [
+      "motion",
+      "animation"
+    ],
+    [
+      "multi select",
+      "multiselect"
+    ],
+    [
+      "navigation",
+      "routing"
+    ],
+    [
+      "navigation bar",
+      "bottom navigation"
+    ],
+    [
+      "navigation drawer",
+      "drawer"
+    ],
+    [
       "navigation rail",
-      "boczny pasek",
-      "rail",
-      "nawigacja boczna"
+      "rail"
     ],
     [
-      "tabela",
+      "navigation suite",
+      "adaptive navigation"
+    ],
+    [
+      "notification",
+      "notifications"
+    ],
+    [
+      "number field",
+      "input number"
+    ],
+    [
+      "nuxt module",
+      "m3ui nuxt"
+    ],
+    [
+      "on color",
+      "on primary"
+    ],
+    [
+      "optional peer",
+      "peer dependency"
+    ],
+    [
+      "order status",
+      "status"
+    ],
+    [
+      "overlay",
+      "scrim"
+    ],
+    [
+      "page progress",
+      "nprogress"
+    ],
+    [
+      "pdf viewer",
+      "pdf"
+    ],
+    [
+      "pin input",
+      "otp"
+    ],
+    [
+      "pos keypad",
+      "numpad"
+    ],
+    [
+      "primary",
+      "primary color"
+    ],
+    [
+      "primary action",
+      "cta"
+    ],
+    [
+      "progress bar",
+      "linear progress"
+    ],
+    [
+      "qr code",
+      "qrcode"
+    ],
+    [
+      "radio",
+      "radio button"
+    ],
+    [
+      "reduced motion",
+      "prefers reduced motion"
+    ],
+    [
+      "rich text editor",
+      "wysiwyg",
+      "tiptap"
+    ],
+    [
+      "ripple",
+      "v ripple"
+    ],
+    [
+      "rounded corners",
+      "rounded"
+    ],
+    [
+      "rtl",
+      "right to left"
+    ],
+    [
+      "safe area",
+      "notch",
+      "safe area inset"
+    ],
+    [
+      "schema form",
+      "json form",
+      "form renderer"
+    ],
+    [
+      "scheme",
+      "mscheme"
+    ],
+    [
+      "scroll reveal",
+      "reveal"
+    ],
+    [
+      "scrollable",
+      "scroll"
+    ],
+    [
+      "select",
+      "dropdown"
+    ],
+    [
+      "separator",
+      "divider"
+    ],
+    [
+      "separator menu",
+      "menu divider"
+    ],
+    [
+      "shader",
+      "webgl"
+    ],
+    [
+      "shadow",
+      "elevation"
+    ],
+    [
+      "shape",
+      "radius"
+    ],
+    [
+      "shape morph",
+      "morph"
+    ],
+    [
+      "side sheet",
+      "slideover"
+    ],
+    [
+      "skeleton",
+      "placeholder"
+    ],
+    [
+      "slider",
+      "range"
+    ],
+    [
+      "snackbar",
+      "toast"
+    ],
+    [
+      "sparkle",
+      "v sparkle"
+    ],
+    [
+      "sparkline",
+      "trend"
+    ],
+    [
+      "spinner",
+      "loader"
+    ],
+    [
+      "splitter",
+      "resizable"
+    ],
+    [
+      "ssr",
+      "server side rendering"
+    ],
+    [
+      "stack",
+      "flex",
+      "flexbox"
+    ],
+    [
+      "stat card",
+      "kpi"
+    ],
+    [
+      "state layer",
+      "hover"
+    ],
+    [
+      "stepper",
+      "wizard"
+    ],
+    [
+      "style",
+      "css"
+    ],
+    [
+      "surface",
+      "background"
+    ],
+    [
+      "swipe to dismiss",
+      "swipe"
+    ],
+    [
+      "switch",
+      "toggle"
+    ],
+    [
+      "tab order",
+      "tab focus"
+    ],
+    [
       "table",
-      "tabela danych",
-      "data table",
-      "siatka danych"
+      "data table"
     ],
     [
-      "tabela wirtualna",
-      "virtual table",
-      "duża tabela",
-      "wirtualizacja",
-      "tysiące wierszy"
-    ],
-    [
-      "tabela z drzewem",
-      "tree table",
-      "tabela hierarchiczna",
-      "tabela rozwijana"
-    ],
-    [
-      "tablet",
-      "średnie okno",
-      "okno średnie",
-      "średni ekran"
-    ],
-    [
-      "tablica kanban",
-      "kanban",
-      "tablica zadań",
-      "board",
-      "karty zadań"
-    ],
-    [
-      "tagi",
-      "tag input",
-      "etykiety wpisywane",
-      "wpisywanie tagów",
-      "lista tagów"
+      "tabs",
+      "tab bar"
     ],
     [
       "tailwind",
-      "tailwind css",
-      "klasy tailwind",
-      "narzędzia css"
-    ],
-    [
-      "tekst",
-      "text",
-      "akapit",
-      "paragraf",
-      "treść"
-    ],
-    [
-      "tekst wyróżniony",
-      "emphasized text",
-      "pogrubiony tytuł",
-      "wyraźny nagłówek",
-      "emphasized"
-    ],
-    [
-      "telefon",
-      "phone input",
-      "numer telefonu",
-      "kierunkowy",
-      "pole telefonu"
-    ],
-    [
-      "telefon pionowo",
-      "compact",
-      "wąskie okno",
-      "okno kompaktowe",
-      "mały ekran"
+      "tailwind css"
     ],
     [
       "terminal",
-      "konsola",
-      "xterm",
-      "wiersz poleceń",
-      "log na żywo"
+      "xterm"
     ],
     [
-      "terminarz",
-      "calendar view",
-      "kalendarz miesięczny",
-      "widok miesiąca",
-      "kalendarz wydarzeń"
+      "text field",
+      "input"
     ],
     [
       "text field",
       "form field"
     ],
     [
-      "token",
-      "design token",
-      "tokeny projektowe",
-      "tokeny koloru",
-      "tokeny"
+      "theme",
+      "dark mode"
     ],
     [
-      "tonalny",
-      "tonal",
-      "tonalne tło",
-      "ton koloru"
+      "theme color",
+      "meta theme color"
     ],
     [
-      "tryb offline",
-      "offline",
-      "bez sieci",
-      "praca offline",
-      "kolejka offline"
+      "theme script",
+      "theme init script"
     ],
     [
-      "tylko do odczytu",
-      "readonly",
-      "bez edycji",
-      "tylko odczyt"
-    ],
-    [
-      "tylko po stronie klienta",
-      "client only",
-      "clientonly",
-      "bez ssr",
-      "tylko w przeglądarce"
-    ],
-    [
-      "typografia",
-      "typography",
-      "typescale",
-      "krój pisma",
-      "czcionka",
-      "font"
-    ],
-    [
-      "tytuł",
       "title",
-      "nagłówek",
-      "nagłówek tekstu",
       "heading"
     ],
     [
-      "uchwyt",
-      "drag handle",
-      "uchwyt do przeciągania",
-      "rączka"
+      "token",
+      "design token"
     ],
     [
-      "układ aplikacji",
-      "app layout",
-      "szkielet aplikacji",
-      "layout",
-      "powłoka aplikacji"
+      "toolbar",
+      "toolbar expressive"
     ],
     [
-      "układ drzewa",
-      "tree layout",
-      "automatyczny układ",
-      "rozmieszczenie węzłów"
+      "tooltip",
+      "hint"
     ],
     [
-      "ustawienia",
-      "settings",
-      "strona ustawień",
-      "preferencje",
-      "konfiguracja konta"
+      "top app bar",
+      "app bar"
     ],
     [
-      "walidacja",
-      "validation",
-      "błąd pola",
-      "komunikat błędu",
-      "poprawność danych"
+      "torch",
+      "flash"
     ],
     [
-      "waluta",
-      "currency",
-      "kwota",
-      "format kwoty",
-      "formatowanie liczb"
-    ],
-    [
-      "warstwy mapy",
-      "map layers",
-      "warstwy",
-      "legenda mapy",
-      "przełączanie warstw"
-    ],
-    [
-      "wartość domyślna",
-      "default value",
-      "domyślnie",
-      "domyślna"
-    ],
-    [
-      "wgrywanie plików",
-      "file upload",
-      "plik",
-      "prześlij plik",
-      "dodaj plik"
-    ],
-    [
-      "wielokrotny wybór",
-      "multi select",
-      "wybór wielu",
-      "multiselect",
-      "wiele opcji"
-    ],
-    [
-      "wiersz",
-      "row",
-      "rekord",
-      "pozycja tabeli"
-    ],
-    [
-      "wirujący wskaźnik",
-      "spinner",
-      "kółko ładowania",
-      "loader"
-    ],
-    [
-      "wskazówki o oknie",
-      "viewport hints",
-      "client hints",
-      "rozmiar okna na serwerze"
-    ],
-    [
-      "wskaźnik ładowania",
-      "loading indicator",
-      "ładowanie",
-      "loading",
-      "wczytywanie"
-    ],
-    [
-      "wskaźniki życiowe",
-      "vitals chart",
-      "parametry życiowe",
-      "wykres pacjenta"
-    ],
-    [
-      "wybór daty",
-      "date picker",
-      "kalendarz",
-      "data",
-      "wybierz datę"
-    ],
-    [
-      "wybór emoji",
-      "emoji selector",
-      "panel emoji",
-      "wybierz emoji"
-    ],
-    [
-      "wybór godziny",
-      "time picker",
-      "czas",
-      "godzina",
-      "zegar wyboru"
-    ],
-    [
-      "wybór koloru",
-      "color picker",
-      "paleta kolorów",
-      "próbnik koloru",
-      "kolor"
-    ],
-    [
-      "wycieczka po aplikacji",
       "tour",
-      "przewodnik",
-      "onboarding",
-      "samouczek"
+      "onboarding"
     ],
     [
-      "wykres",
-      "chart",
-      "diagram",
-      "wykres liniowy",
-      "wykres słupkowy"
+      "transfer list",
+      "dual list"
     ],
     [
-      "wykres gantta",
-      "gantt",
-      "harmonogram projektu",
-      "ścieżka krytyczna",
-      "plan projektu"
+      "type scale",
+      "typescale"
     ],
     [
-      "wykres giełdowy",
-      "candlestick chart",
-      "świece",
-      "notowania",
-      "wykres świecowy"
+      "typography",
+      "typescale",
+      "font"
     ],
     [
-      "wylogowanie",
-      "sign out",
-      "wyloguj",
-      "logout",
-      "zakończ sesję"
+      "viewport hints",
+      "client hints"
     ],
     [
-      "wymiary ekranu",
-      "viewport",
-      "rozmiar okna",
-      "szerokość okna",
-      "rozmiar widoku"
+      "warehouse",
+      "wms"
     ],
     [
-      "wyłączony",
-      "disabled",
-      "nieaktywny",
-      "zablokowany"
+      "window",
+      "floating window"
     ],
     [
-      "wyśrodkowanie",
-      "center",
-      "środek",
-      "wyśrodkuj",
-      "centrowanie"
-    ],
-    [
-      "wyświetlacz",
-      "display",
-      "tekst display"
-    ],
-    [
-      "węzeł",
-      "flow node",
-      "element diagramu",
-      "node",
-      "wierzchołek"
-    ],
-    [
-      "własna paleta",
-      "custom palette",
-      "własne kolory",
-      "paleta firmowa",
-      "motyw firmowy"
-    ],
-    [
-      "zakres dat",
-      "date range picker",
-      "przedział dat",
-      "data od do",
-      "okres"
-    ],
-    [
-      "zakładki",
-      "tabs",
-      "karty zakładek",
-      "tab bar",
-      "zakładka"
-    ],
-    [
-      "zamówienie",
-      "order",
-      "zamówienia",
-      "lista zamówień",
-      "zlecenie"
-    ],
-    [
-      "zaokrąglone rogi",
-      "rounded corners",
-      "narożniki",
-      "rounded",
-      "promień"
-    ],
-    [
-      "zasady material",
-      "material design",
-      "m3",
-      "material 3",
-      "wytyczne"
-    ],
-    [
-      "zaznaczanie",
-      "selection",
-      "zaznacz wiersze",
-      "wybór wierszy",
-      "zaznaczone"
-    ],
-    [
-      "zbieranie",
-      "picking",
-      "zbiórka",
-      "kompletacja",
-      "kompletowanie"
-    ],
-    [
-      "zmienne css",
-      "css variable",
-      "css custom property",
-      "token css",
-      "zmienna"
-    ],
-    [
-      "znacznik na mapie",
-      "map marker",
-      "pinezka",
-      "punkt na mapie",
-      "marker"
+      "window size class",
+      "breakpoint"
     ]
   ]
 }

@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MListGroup }
 related: [MList, MListItem, MListSubheader, MCard]
-keywords: [list group, section, titled group, segmented group, grouped settings, nested list, group heading, grupa listy, sekcja, grupa wierszy, ustawienia, tytuł grupy, lista segmentowana, karta ustawień]
+keywords: [list group, section, titled group, segmented group, grouped settings, nested list, group heading]
 sources:
   - "pkg:src/components/MListGroup.vue"
   - "pkg:src/components/MList.vue"

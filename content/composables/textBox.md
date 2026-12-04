@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [itemBox, hitItem, itemSvg, unionBox, MDrawCanvas]
-keywords: [text box, text bounds, text size estimate, label size, annotation, multiline text, hit area, ramka tekstu, rozmiar tekstu, oszacowanie, etykieta, adnotacja, tekst wielowierszowy, obszar kliknięcia]
+keywords: [text box, text bounds, text size estimate, label size, annotation, multiline text, hit area]
 sources:
   - "pkg:src/composables/drawGeometry.ts:34-41"
   - "pkg:src/composables/drawGeometry.ts:206-211"

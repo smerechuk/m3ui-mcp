@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFullscreen }
 related: [MOverlay, MFixed, MAbsolute, MLoadingOverlay, MLoadingIndicator, MDialog]
-keywords: [fullscreen, full screen, splash screen, loading screen, cover viewport, backdrop, fixed overlay, pełny ekran, ekran startowy, ekran ładowania, nakładka na cały ekran, tło modalne, zakrycie strony, z-index]
+keywords: [fullscreen, full screen, splash screen, loading screen, cover viewport, backdrop, fixed overlay, z-index]
 sources:
   - "pkg:src/components/MFullscreen.vue:1-31"
   - "docs@a6d865f:src/pages/components/layout/MFullscreen.vue"

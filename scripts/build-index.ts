@@ -723,7 +723,6 @@ export function loadContent(paths: any): any {
   return {
     files,
     synonyms: optionalJson('synonyms.json'),
-    iconsPl: optionalJson('icons-pl.json'),
     mdTokens: optionalJson('material-web/tokens.json'),
     mdMapping: optionalJson('material-web/mapping.json'),
     gaps: optionalMd('gaps.md')
@@ -1014,22 +1013,22 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
   const typeUsage = computeTypeUsage(api)
   const types = sortBy(api.types, (t: any) => t.name).map((t: any) => ({ name: t.name, entry: t.import, source: t.source, usedBy: typeUsage.get(t.name) }))
 
-  // ── guidelines.json (needed before tokens.json: use/usePl)
+  // ── guidelines.json (needed before tokens.json: use)
   const guidelineCards = byKind('guideline')
   const guidelines = sortBy(guidelineCards, (f: any) => String(f.frontmatter.id ?? f.stem)).map((f: any) => {
     const fm = f.frontmatter
     return {
       id: String(fm.id ?? f.stem),
       group: strOrNull(fm.group) ?? f.dir,
-      title: strOrNull(fm.title), titlePl: strOrNull(fm.titlePl),
-      summary: strOrNull(fm.summary), summaryPl: strOrNull(fm.summaryPl),
+      title: strOrNull(fm.title),
+      summary: strOrNull(fm.summary),
       keywords: arr(fm.keywords),
       principles: arr(fm.principles).map((p: any) => ({
-        id: strOrNull(p?.id), statement: strOrNull(p?.statement), statementPl: strOrNull(p?.statementPl), url: strOrNull(p?.url),
+        id: strOrNull(p?.id), statement: strOrNull(p?.statement), url: strOrNull(p?.url),
         mechanisms: arr(p?.mechanisms).map((m: any) => ({ kind: strOrNull(m?.kind), ref: strOrNull(m?.ref), note: strOrNull(m?.note) })),
         gap: strOrNull(p?.gap)
       })),
-      tokens: arr(fm.tokens).map((t: any) => ({ token: strOrNull(t?.token), group: strOrNull(t?.group), use: strOrNull(t?.use), usePl: strOrNull(t?.usePl) })),
+      tokens: arr(fm.tokens).map((t: any) => ({ token: strOrNull(t?.token), group: strOrNull(t?.group), use: strOrNull(t?.use) })),
       sections: { ...f.sectionValues },
       sources: curatedSources(fm, lock),
       verified: verifiedOf(fm)
@@ -1039,7 +1038,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
   for (const g of guidelines) for (const t of g.tokens) {
     const key = `${t.group}/${t.token}`
     if (tokenUse.has(key)) warn(`content/${g.group}/${g.id}.md: token ${key} already described by ${tokenUse.get(key).from} (first kept)`)
-    else tokenUse.set(key, { use: t.use, usePl: t.usePl, from: g.id })
+    else tokenUse.set(key, { use: t.use, from: g.id })
   }
 
   // ── tokens.json
@@ -1047,46 +1046,46 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
   const darkBlock = p1.theme.blocks.find((b: any) => b.selector === '.dark')
   const themeVar = (name: string) => themeBlock?.vars.get(name) ?? null
   const src = (line: number | null) => (line ? `pkg:src/styles/theme.css:${line}` : null)
-  const use = (group: string, name: string) => tokenUse.get(`${group}/${name}`) ?? { use: null, usePl: null }
+  const use = (group: string, name: string) => tokenUse.get(`${group}/${name}`) ?? { use: null }
   const missingToken = (group: string, name: string) => warn(`tokens: ${group}/${name} not found in src/styles/theme.css (value null)`)
   const tokenGroups: Record<string, any[]> = {
     color: api.theme.colors.map((n: string) => {
       const light = themeVar(`--color-${n}`)
       if (!light) missingToken('color', n)
       const dark = darkBlock?.vars.get(`--color-${n}`) ?? light
-      return { name: n, cssVar: `--color-${n}`, tailwind: [`bg-${n}`, `text-${n}`, `border-${n}`], value: light ? { light: light.value, dark: dark.value } : null, ...pick(use('color', n), ['use', 'usePl']), source: src(light?.line) }
+      return { name: n, cssVar: `--color-${n}`, tailwind: [`bg-${n}`, `text-${n}`, `border-${n}`], value: light ? { light: light.value, dark: dark.value } : null, ...pick(use('color', n), ['use']), source: src(light?.line) }
     }),
     typescale: api.theme.text.map((n: string) => {
       const size = themeVar(`--text-${n}`)
       if (!size) missingToken('typescale', n)
       const sub = (k: string) => themeVar(`--text-${n}--${k}`)?.value ?? null
-      return { name: n, cssVar: `--text-${n}`, tailwind: [`text-${n}`], value: size ? { fontSize: size.value, lineHeight: sub('line-height'), fontWeight: sub('font-weight'), letterSpacing: sub('letter-spacing') } : null, ...pick(use('typescale', n), ['use', 'usePl']), source: src(size?.line) }
+      return { name: n, cssVar: `--text-${n}`, tailwind: [`text-${n}`], value: size ? { fontSize: size.value, lineHeight: sub('line-height'), fontWeight: sub('font-weight'), letterSpacing: sub('letter-spacing') } : null, ...pick(use('typescale', n), ['use']), source: src(size?.line) }
     }),
     radius: api.theme.radius.map((n: string) => {
       const v = themeVar(`--radius-${n}`)
       if (!v) missingToken('radius', n)
-      return { name: n, cssVar: `--radius-${n}`, tailwind: [`rounded-${n}`], value: v?.value ?? null, ...pick(use('radius', n), ['use', 'usePl']), source: src(v?.line) }
+      return { name: n, cssVar: `--radius-${n}`, tailwind: [`rounded-${n}`], value: v?.value ?? null, ...pick(use('radius', n), ['use']), source: src(v?.line) }
     }),
     elevation: api.theme.shadow.map((n: string) => {
       const v = themeVar(`--shadow-${n}`)
       if (!v) missingToken('elevation', n)
-      return { name: n, cssVar: `--shadow-${n}`, tailwind: [`shadow-${n}`], value: v?.value ?? null, ...pick(use('elevation', n), ['use', 'usePl']), source: src(v?.line) }
+      return { name: n, cssVar: `--shadow-${n}`, tailwind: [`shadow-${n}`], value: v?.value ?? null, ...pick(use('elevation', n), ['use']), source: src(v?.line) }
     }),
     easing: api.theme.ease.map((n: string) => {
       const v = themeVar(`--ease-${n}`)
       if (!v) missingToken('easing', n)
-      return { name: n, cssVar: `--ease-${n}`, tailwind: [`ease-${n}`], value: v?.value ?? null, ...pick(use('easing', n), ['use', 'usePl']), source: src(v?.line) }
+      return { name: n, cssVar: `--ease-${n}`, tailwind: [`ease-${n}`], value: v?.value ?? null, ...pick(use('easing', n), ['use']), source: src(v?.line) }
     }),
     duration: api.theme.duration.map((n: string) => {
       const v = themeVar(`--duration-${n}`)
       if (!v) missingToken('duration', n)
-      return { name: n, cssVar: `--duration-${n}`, tailwind: [`duration-(--duration-${n})`], value: v?.value ?? null, ...pick(use('duration', n), ['use', 'usePl']), source: src(v?.line) }
+      return { name: n, cssVar: `--duration-${n}`, tailwind: [`duration-(--duration-${n})`], value: v?.value ?? null, ...pick(use('duration', n), ['use']), source: src(v?.line) }
     }),
     // The 8dp spacing scale (1.10.0) is not listed in api.json: read it from the @theme block, where Tailwind builds p-space-*, gap-space-*, … from it.
     spacing: [...(themeBlock?.vars.keys() ?? [])].filter((k: string) => /^--spacing-space-\d+$/.test(k)).map((k: string) => {
       const v = themeBlock!.vars.get(k)!
       const n = k.replace('--spacing-', '')
-      return { name: n, cssVar: k, tailwind: [`p-${n}`, `gap-${n}`, `m-${n}`], value: v.value, use: use('spacing', n).use ?? `M3 spacing step (${v.value}, 8dp grid): padding, gap and margin utilities such as p-${n}, gap-${n}, ms-${n}, size-${n}.`, usePl: use('spacing', n).usePl ?? `Krok odstępów M3 (${v.value}, siatka 8dp): padding, gap i margines, np. p-${n}, gap-${n}, ms-${n}, size-${n}.`, source: src(v.line) }
+      return { name: n, cssVar: k, tailwind: [`p-${n}`, `gap-${n}`, `m-${n}`], value: v.value, use: use('spacing', n).use ?? `M3 spacing step (${v.value}, 8dp grid): padding, gap and margin utilities such as p-${n}, gap-${n}, ms-${n}, size-${n}.`, source: src(v.line) }
     }),
     palettes: api.theme.palettes.map((n: string) => {
       const line = p1.paletteLines.get(n)
@@ -1120,7 +1119,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
   const inherited = p1.m3uiOptions.filter((o: any) => o.name !== 'locale' && !ownNames.has(o.name)).map((o: any) => ({ ...o, from: 'plugin' }))
   const nuxtDocs = sortBy(byKind('nuxt'), (f: any) => String(f.frontmatter.id ?? f.stem)).map((f: any) => ({
     id: String(f.frontmatter.id ?? f.stem),
-    title: strOrNull(f.frontmatter.title), titlePl: strOrNull(f.frontmatter.titlePl), summary: strOrNull(f.frontmatter.summary),
+    title: strOrNull(f.frontmatter.title), summary: strOrNull(f.frontmatter.summary),
     keywords: arr(f.frontmatter.keywords), options: arr(f.frontmatter.options),
     sections: { ...f.sectionValues }, examples: examplesOut(f.examples),
     sources: curatedSources(f.frontmatter, lock), verified: verifiedOf(f.frontmatter)
@@ -1145,7 +1144,6 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
   }
 
   // ── icons.json
-  const iconsPl = content.iconsPl.value?.icons ?? {}
   let icons: any = { schemaVersion: SCHEMA_VERSION, source: null, families: [], items: [] }
   if (cache?.icons) {
     const meta = cache.icons
@@ -1156,18 +1154,16 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
       source: { url: dl?.url ?? null, sha256: dl?.sha256 ?? null, license: 'Apache-2.0' },
       families,
       items: sortBy(meta.icons.filter((i: any) => families.some((f: string) => !arr(i.unsupported_families).includes(f))), (i: any) => i.name).map((i: any) => ({
-        name: i.name, categories: arr(i.categories), tags: arr(i.tags), popularity: i.popularity ?? null, pl: arr(iconsPl[i.name])
+        name: i.name, categories: arr(i.categories), tags: arr(i.tags), popularity: i.popularity ?? null
       }))
     }
-    const known = new Set(icons.items.map((i: any) => i.name))
-    for (const n of Object.keys(iconsPl).sort(cmp)) if (!known.has(n)) warn(`content/icons-pl.json: icon "${n}" is not in Material Symbols metadata`)
   }
 
   // ── recipes.json
   const recipes = sortBy(byKind('recipe'), (f: any) => String(f.frontmatter.id ?? f.stem)).map((f: any) => {
     const fm = f.frontmatter
     return {
-      id: String(fm.id ?? f.stem), title: strOrNull(fm.title), titlePl: strOrNull(fm.titlePl),
+      id: String(fm.id ?? f.stem), title: strOrNull(fm.title),
       devices: arr(fm.devices), components: arr(fm.components), composables: arr(fm.composables), guidelines: arr(fm.guidelines),
       keywords: arr(fm.keywords),
       sections: { ...f.sectionValues }, examples: examplesOut(f.examples),
@@ -1213,7 +1209,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
     const sections = Object.fromEntries(Object.entries(f.sectionValues).filter(([, v]: [string, any]) => v != null))
     return {
       id, group: 'material-web', file: f.file,
-      title: strOrNull(fm.title), titlePl: strOrNull(fm.titlePl), summary: strOrNull(fm.summary),
+      title: strOrNull(fm.title), summary: strOrNull(fm.summary),
       mdElements: arr(fm.mdElements), mdStatus: strOrNull(fm.mdStatus), m3ui: arr(fm.m3ui),
       m3: fm.m3 && typeof fm.m3 === 'object' ? { component: strOrNull(fm.m3.component), url: strOrNull(fm.m3.url), expressive: fm.m3.expressive === true } : null,
       keywords: arr(fm.keywords), sections,
@@ -1250,7 +1246,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
     const cat = catLabel.get(c.category)
     doc({
       kind: 'component', name: c.name, title: c.name, summary: firstSentence(c.sections.summary) || firstSentence(c.description), category: c.category, entry: c.entry, keywords: c.keywords,
-      text: [splitWords(c.name), c.description, firstSentence(c.sections.summary, 400), cat?.label, cat?.labelPl, c.m3?.component,
+      text: [splitWords(c.name), c.description, firstSentence(c.sections.summary, 400), cat?.label, c.m3?.component,
         ...c.api.props.map((p: any) => p.name), ...c.api.events.map((e: any) => e.name), ...c.api.slots.map((s: any) => s.name)]
     })
   }
@@ -1269,26 +1265,26 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
   }
   for (const [group, list] of Object.entries(tokenGroups)) {
     for (const t of list) {
-      doc({ kind: 'token', name: `${group}/${t.name}`, title: t.tailwind ? t.tailwind[0] : t.name, summary: t.use ?? t.label ?? '', category: group, text: [group, splitWords(t.name), t.cssVar, ...(t.tailwind ?? []), t.use, t.usePl, t.label] })
+      doc({ kind: 'token', name: `${group}/${t.name}`, title: t.tailwind ? t.tailwind[0] : t.name, summary: t.use ?? t.label ?? '', category: group, text: [group, splitWords(t.name), t.cssVar, ...(t.tailwind ?? []), t.use, t.label] })
     }
   }
   for (const g of guidelines) {
-    doc({ kind: 'guideline', name: g.id, title: g.title ?? g.id, summary: g.summary ?? '', category: g.group, keywords: g.keywords, text: [g.titlePl, g.summaryPl, ...g.principles.flatMap((p: any) => [p.statement, p.statementPl, ...p.mechanisms.map((m: any) => m.ref)])] })
+    doc({ kind: 'guideline', name: g.id, title: g.title ?? g.id, summary: g.summary ?? '', category: g.group, keywords: g.keywords, text: [...g.principles.flatMap((p: any) => [p.statement, ...p.mechanisms.map((m: any) => m.ref)])] })
   }
   for (const r of recipes) {
-    doc({ kind: 'recipe', name: r.id, title: r.title ?? r.id, summary: firstSentence(r.sections.when) || r.titlePl || '', keywords: r.keywords, text: [r.titlePl, ...r.components, ...r.composables, ...r.devices, firstSentence(r.sections.when, 400)] })
+    doc({ kind: 'recipe', name: r.id, title: r.title ?? r.id, summary: firstSentence(r.sections.when) || '', keywords: r.keywords, text: [...r.components, ...r.composables, ...r.devices, firstSentence(r.sections.when, 400)] })
   }
   for (const e of examples) {
     doc({ kind: 'example', name: e.id, title: e.title ?? e.id, summary: firstSentence(e.sections.summary) || '', keywords: e.keywords, text: [...e.uses, ...e.components, ...e.patterns] })
   }
   for (const d of nuxtDocs) {
-    doc({ kind: 'nuxt', name: d.id, title: d.title ?? d.id, summary: d.summary ?? '', keywords: d.keywords, text: [d.titlePl, ...d.options] })
+    doc({ kind: 'nuxt', name: d.id, title: d.title ?? d.id, summary: d.summary ?? '', keywords: d.keywords, text: [...d.options] })
   }
   for (const sp of specs) {
     const sectionSummaries = Object.entries(sp.sections).filter(([k]: [string, any]) => k !== 'summary').map(([, v]: [string, any]) => firstSentence(v, 240))
     doc({
       kind: 'spec', name: sp.id, title: sp.title ?? sp.id, summary: sp.summary ?? '', category: sp.group, keywords: sp.keywords,
-      text: [sp.titlePl, ...sp.mdElements, ...sp.m3ui, sp.m3?.component, sp.mdStatus, ...sectionSummaries]
+      text: [...sp.mdElements, ...sp.m3ui, sp.m3?.component, sp.mdStatus, ...sectionSummaries]
     })
   }
   for (const o of nuxt.options) {
@@ -1296,7 +1292,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
   }
   for (const i of icons.items) {
     const tags = uniqSorted(i.tags.map((t: string) => t.toLowerCase()).filter((t: string) => !i.name.split('_').includes(t)))
-    doc({ kind: 'icon', name: i.name, title: i.name, summary: i.pl.join(', '), keywords: i.pl, text: [i.name.replace(/_/g, ' '), ...i.categories.map((c: string) => c.toLowerCase()), ...tags] })
+    doc({ kind: 'icon', name: i.name, title: i.name, summary: tags.slice(0, 6).join(', '), text: [i.name.replace(/_/g, ' '), ...i.categories.map((c: string) => c.toLowerCase()), ...tags] })
   }
   const searchOptions = {
     idField: 'id',

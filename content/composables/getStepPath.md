@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [getSmoothStepPath, getRoutedPath, smoothStepPoints, routePoints, getStraightPath, getBezierPath, MFlow]
-keywords: [step edge, sharp corners, orthogonal, right angle, elbow, circuit, wire, edge path, schemat elektryczny, ostre narożniki, kąty proste, przewód, łącznik, ścieżka krawędzi]
+keywords: [step edge, sharp corners, orthogonal, right angle, elbow, circuit, wire, edge path]
 sources:
   - "pkg:src/composables/flowPaths.ts"
   - "pkg:src/components/MFlow.vue"

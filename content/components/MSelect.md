@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSelect }
 related: [MAutocomplete, MMultiSelect, MRadioGroup, MSegmentedButton, MMenu, MTextField]
-keywords: [select, dropdown, drop down, combobox, listbox, options, picker, exposed dropdown menu, modal select, lista rozwijana, lista wyboru, wybór, opcje, rozwijane menu, pole wyboru, magazyn, status]
+keywords: [select, dropdown, drop down, combobox, listbox, options, picker, exposed dropdown menu, modal select, status]
 sources:
   - "pkg:src/components/MSelect.vue:16-71"
   - "pkg:src/components/MSelect.vue:73-181"

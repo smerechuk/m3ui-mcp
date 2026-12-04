@@ -2,14 +2,11 @@
 id: expressive-components
 group: expressive
 title: "Expressive components and their M3UI equivalents"
-titlePl: "Komponenty Expressive i ich odpowiedniki w M3UI"
 summary: "The M3 Expressive component set (button sizes XS-XL, button groups, split button, FAB menu, toolbars, loading indicator, wavy progress, sliders, flexible app bars, short navigation bar, expanded rail) mapped to the M3UI component and prop that implements each, with what is missing."
-summaryPl: "Zestaw komponentów M3 Expressive (rozmiary przycisków XS-XL, grupy przycisków, split button, FAB menu, paski narzędzi, wskaźnik ładowania, falisty postęp, suwaki, elastyczne paski aplikacji, krótki pasek nawigacji, rozwinięta szyna) z odpowiednikiem w M3UI dla każdego i informacją o brakach."
-keywords: [expressive components, button group, split button, fab menu, toolbar, loading indicator, wavy progress, short navigation bar, flexible app bar, toggle button, button size, slider, komponenty expressive, grupa przycisków, pasek narzędzi, falisty postęp, rozmiar przycisku]
+keywords: [expressive components, button group, split button, fab menu, toolbar, loading indicator, wavy progress, short navigation bar, flexible app bar, toggle button, button size, slider]
 principles:
   - id: button-sizes
     statement: "Common buttons and icon buttons come in five sizes (XS to XL) and two shapes (round, square); larger sizes are for prominent actions."
-    statementPl: "Zwykłe przyciski i przyciski ikonowe mają pięć rozmiarów (XS do XL) i dwa kształty (okrągły, kwadratowy); większe rozmiary służą wyróżnionym akcjom."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: prop
@@ -21,7 +18,6 @@ principles:
     gap: "gaps.md#icon-button-width"
   - id: toggle-button
     statement: "A standalone toggle button selects or deselects one state and changes shape when selected."
-    statementPl: "Samodzielny przycisk przełączany wybiera lub odznacza jeden stan i zmienia kształt po wybraniu."
     url: "https://m3.material.io/components/buttons/guidelines"
     mechanisms:
       - kind: component
@@ -30,7 +26,6 @@ principles:
     gap: null
   - id: button-groups
     statement: "Button groups present related actions or options as a set; standard (separated) or connected (joined), single or multi select."
-    statementPl: "Grupy przycisków przedstawiają powiązane akcje lub opcje jako zestaw; standardowe (oddzielone) albo połączone, z wyborem pojedynczym lub wielokrotnym."
     url: "https://m3.material.io/components/button-groups/accessibility"
     mechanisms:
       - kind: component
@@ -42,7 +37,6 @@ principles:
     gap: "gaps.md#touch-target-48"
   - id: split-button
     statement: "A split button pairs a main action with a menu of alternatives."
-    statementPl: "Split button łączy główną akcję z menu alternatyw."
     url: "https://m3.material.io/components/all-buttons"
     mechanisms:
       - kind: component
@@ -51,7 +45,6 @@ principles:
     gap: null
   - id: fab-and-fab-menu
     statement: "The FAB is the most prominent button; extended FABs carry a label; a FAB menu opens a short list of labelled actions."
-    statementPl: "FAB to najbardziej wyeksponowany przycisk; rozszerzone FAB-y mają etykietę; FAB menu otwiera krótką listę opisanych akcji."
     url: "https://m3.material.io/components/all-buttons"
     mechanisms:
       - kind: component
@@ -63,7 +56,6 @@ principles:
     gap: null
   - id: toolbars
     statement: "Toolbars group frequent actions, docked to an edge or floating, optionally with a paired FAB, and collapse on scroll."
-    statementPl: "Paski narzędzi grupują częste akcje, zadokowane do krawędzi lub pływające, opcjonalnie z parą FAB, i zwijają się podczas przewijania."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: component
@@ -72,7 +64,6 @@ principles:
     gap: null
   - id: loading-indicator
     statement: "The loading indicator is a morphing shape for short waits; use progress indicators when progress is known."
-    statementPl: "Wskaźnik ładowania to morfujący kształt dla krótkich oczekiwań; gdy postęp jest znany, użyj wskaźników postępu."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: component
@@ -84,7 +75,6 @@ principles:
     gap: null
   - id: wavy-progress
     statement: "Progress indicators can use a wavy active track for emphasis; linear and circular forms."
-    statementPl: "Wskaźniki postępu mogą używać falistego aktywnego toru dla podkreślenia; formy liniowa i kołowa."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: prop
@@ -96,7 +86,6 @@ principles:
     gap: null
   - id: sliders
     statement: "Sliders come in several sizes with a vertical bar thumb and a track with a gap."
-    statementPl: "Suwaki mają kilka rozmiarów, pionowy kciuk w kształcie paska i tor z przerwą."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: component
@@ -105,7 +94,6 @@ principles:
     gap: null
   - id: app-bars
     statement: "App bars gain flexible medium and large layouts with a subtitle; the bottom app bar has a shorter flexible form."
-    statementPl: "Paski aplikacji zyskują elastyczne układy medium i large z podtytułem; dolny pasek ma krótszą formę elastyczną."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: prop
@@ -120,7 +108,6 @@ principles:
     gap: null
   - id: navigation-expressive
     statement: "Navigation gets a shorter bar (64dp) and a rail that can expand with labels."
-    statementPl: "Nawigacja zyskuje krótszy pasek (64dp) i szynę, którą można rozwinąć z etykietami."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: component

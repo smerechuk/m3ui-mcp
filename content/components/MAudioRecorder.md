@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MAudioRecorder }
 related: [MCameraCapture, MFileUpload]
-keywords: [audio, recorder, voice, microphone, waveform, recording, voice note, nagrywanie, mikrofon, notatka głosowa, fala dźwiękowa, nagranie audio]
+keywords: [audio, recorder, voice, microphone, waveform, recording, voice note]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MAudioRecorder.vue:1-334"

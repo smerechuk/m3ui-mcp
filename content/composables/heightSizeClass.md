@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "0.8.7"
 related: [widthSizeClass, useWindowSizeClass, MNavigationSuite]
-keywords: [height size class, classify height, landscape phone, compact height, window height breakpoint, klasa wysokości, telefon poziomo, wysokość okna, niski ekran, punkt graniczny wysokości, układ adaptacyjny]
+keywords: [height size class, classify height, landscape phone, compact height, window height breakpoint]
 sources:
   - "pkg:src/composables/useWindowSizeClass.ts"
   - "pkg:src/components/MNavigationSuite.vue"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MCandlestickChart }
 related: [MOrderBook, MChart, MSparkline, MVitalsChart, useLocale]
-keywords: [candlestick, ohlc, stock chart, trading chart, price chart, svg chart, volume, moving average, wykres świecowy, świecowy, wykres giełdowy, świeczki, giełda, kursy, wolumen, średnia krocząca]
+keywords: [candlestick, ohlc, stock chart, trading chart, price chart, svg chart, volume, moving average]
 sources:
   - "pkg:src/components/MCandlestickChart.vue"
   - "pkg:src/composables/useLocale.ts"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MEmptyState }
 related: [MResult, MButton, MIcon, MSkeleton, MDataTable]
-keywords: [empty state, placeholder, no results, no data, zero state, fallback, pusty stan, brak wyników, brak danych, pusta lista]
+keywords: [empty state, placeholder, no results, no data, zero state, fallback]
 sources:
   - "pkg:src/components/MEmptyState.vue"
   - "pkg:src/__tests__/ssr.test.ts"

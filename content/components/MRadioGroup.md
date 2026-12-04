@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MRadioGroup }
 related: [MRadio, MSegmentedButton, MSelect, MCheckbox]
-keywords: [radio group, radio buttons, single choice, options, one of many, row, column, grupa radio, wybór jednej opcji, opcje, lista opcji, poziomo, pionowo]
+keywords: [radio group, radio buttons, single choice, options, one of many, row, column]
 sources:
   - "pkg:src/components/MRadioGroup.vue:1-52"
   - "pkg:src/components/MRadio.vue:1-156"

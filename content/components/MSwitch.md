@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSwitch }
 related: [MCheckbox, MRadioGroup, MListItem, MToggleButton]
-keywords: [switch, toggle, on off, setting, preference, enable, disable, przełącznik, włącz, wyłącz, ustawienie, preferencja, suwak włącz wyłącz]
+keywords: [switch, toggle, on off, setting, preference, enable, disable]
 sources:
   - "pkg:src/components/MSwitch.vue:1-314"
   - "pkg:dist/api.json"

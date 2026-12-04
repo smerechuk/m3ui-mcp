@@ -5,7 +5,7 @@ entry: "@m3ui-vue/m3ui-vue"
 globallyRegistered: true
 ssr: ok
 related: [vStateLayer, vFocusRing, MButton, MIconButton, MFab, useTheme]
-keywords: [ripple, press ripple, touch feedback, press effect, tap feedback, material ripple, custom button, clickable card, efekt fali, ripple na elemencie, dotyk, naciśnięcie, klikalna karta, własny przycisk, v-ripple]
+keywords: [ripple, press ripple, touch feedback, press effect, tap feedback, material ripple, custom button, clickable card, v-ripple]
 sources:
   - "pkg:src/directives/vRipple.ts:1-86"
   - "pkg:src/styles/theme.css:405-425"

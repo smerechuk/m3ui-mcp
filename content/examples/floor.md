@@ -10,7 +10,7 @@ source:
   path: "src/examples/floor"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/floor"
   site: "https://m3ui.dev/examples/floor"
-keywords: [floor plan, restaurant, tables, seating, layout editor, inspector, plan sali, plan pomieszczeń, stoliki, edytor układu, magazyn plan]
+keywords: [floor plan, restaurant, tables, seating, layout editor, inspector]
 sources:
   - "docs@a6d865f:src/examples/floor/README.md"
   - "docs@a6d865f:src/examples/registry.ts:210-218"

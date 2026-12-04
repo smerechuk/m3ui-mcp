@@ -1,9 +1,8 @@
 ---
 id: fonts-and-icons
 title: "Fonts and icons in Nuxt: Roboto and Material Symbols"
-titlePl: "Fonty i ikony w Nuxt: Roboto i Material Symbols"
 summary: "The library ships the CSS rule for icons but no font files: a Nuxt app loads Material Symbols Outlined (and optionally Roboto) itself, either from Google Fonts in app.head.link or self-hosted through the css array, and can swap the text font with the --font-sans token."
-keywords: [nuxt, nuxt module, moduł nuxt, m3ui nuxt, fonts, icons, material symbols, roboto, fontsource, google fonts, self-hosted, offline, pwa, app.head, font-sans, fonty, ikony, czcionka, krój, bez sieci]
+keywords: [nuxt, nuxt module, m3ui nuxt, fonts, icons, material symbols, roboto, fontsource, google fonts, self-hosted, offline, pwa, app.head, font-sans]
 options: [css]
 sources:
   - "pkg:README.md:33-89"

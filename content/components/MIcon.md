@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MIcon }
 related: [MIconButton, MButton, MAvatar, MBadge, MListItem, MChip]
-keywords: [icon, material symbol, glyph, ligature, filled icon, icon name, decorative icon, aria-label, ikona, symbol, glif, nazwa ikony, wypełniona ikona, etykieta ikony, ikonka]
+keywords: [icon, material symbol, glyph, ligature, filled icon, icon name, decorative icon, aria-label, symbol]
 sources:
   - "pkg:src/components/MIcon.vue"
   - "pkg:src/components/MListItem.vue"

@@ -3,8 +3,7 @@
  "questions": [
   {
    "id": "q01",
-   "lang": "pl",
-   "query": "pole z maską telefonu",
+   "query": "phone mask input field",
    "expected": [
     "component:MPhoneInput",
     "component:MMaskField"
@@ -12,8 +11,7 @@
   },
   {
    "id": "q02",
-   "lang": "pl",
-   "query": "pasek postępu w kroku",
+   "query": "progress bar in a step",
    "expected": [
     "component:MProgressBar",
     "component:MStepper",
@@ -22,8 +20,7 @@
   },
   {
    "id": "q03",
-   "lang": "pl",
-   "query": "jak dać ekranowi kolor z logo firmy",
+   "query": "give the screen a color from the company logo",
    "expected": [
     "guideline:dynamic-color-and-palettes",
     "composable:generateScheme",
@@ -34,8 +31,7 @@
   },
   {
    "id": "q04",
-   "lang": "pl",
-   "query": "token md.sys.color.surface-container w M3UI",
+   "query": "token md.sys.color.surface-container in M3UI",
    "expected": [
     "spec:material-web-tokens",
     "token:color/surface-container",
@@ -44,16 +40,14 @@
   },
   {
    "id": "q05",
-   "lang": "pl",
-   "query": "ekran skanera na telefonie",
+   "query": "scanner screen on a phone",
    "expected": [
     "recipe:mobile-scan-screen"
    ]
   },
   {
    "id": "q06",
-   "lang": "pl",
-   "query": "potwierdzenie usunięcia dialog",
+   "query": "delete confirmation dialog",
    "expected": [
     "component:MConfirmDialog",
     "recipe:confirm-destructive-action",
@@ -62,8 +56,7 @@
   },
   {
    "id": "q07",
-   "lang": "pl",
-   "query": "tabela z wyborem kolumn i paginacją",
+   "query": "table with column picker and pagination",
    "expected": [
     "component:MDataTable",
     "recipe:data-table"
@@ -71,8 +64,7 @@
   },
   {
    "id": "q08",
-   "lang": "pl",
-   "query": "przyklejony nagłówek",
+   "query": "sticky header",
    "expected": [
     "component:MSticky",
     "directive:vScrollElevation",
@@ -81,8 +73,7 @@
   },
   {
    "id": "q09",
-   "lang": "pl",
-   "query": "nawigacja adaptacyjna telefon tablet",
+   "query": "adaptive navigation phone tablet",
    "expected": [
     "component:MNavigationSuite",
     "recipe:adaptive-navigation",
@@ -91,8 +82,7 @@
   },
   {
    "id": "q10",
-   "lang": "pl",
-   "query": "ukryte elementy dla czytnika ekranu",
+   "query": "visually hidden content for screen readers",
    "expected": [
     "guideline:accessibility",
     "spec:material-web-a11y-patterns"
@@ -100,8 +90,7 @@
   },
   {
    "id": "q11",
-   "lang": "pl",
-   "query": "przeciąganie listy zadań",
+   "query": "drag to reorder task list",
    "expected": [
     "component:MDragDropList",
     "component:MKanban"
@@ -109,32 +98,28 @@
   },
   {
    "id": "q12",
-   "lang": "pl",
-   "query": "podpis odręczny",
+   "query": "handwritten signature",
    "expected": [
     "component:MSignaturePad"
    ]
   },
   {
    "id": "q13",
-   "lang": "pl",
-   "query": "kod kreskowy na etykiecie",
+   "query": "barcode on a label",
    "expected": [
     "component:MBarcode"
    ]
   },
   {
    "id": "q14",
-   "lang": "pl",
-   "query": "wykres świecowy",
+   "query": "candlestick chart",
    "expected": [
     "component:MCandlestickChart"
    ]
   },
   {
    "id": "q15",
-   "lang": "pl",
-   "query": "edycja planu magazynu",
+   "query": "warehouse floor plan editor",
    "expected": [
     "component:MFloorPlan",
     "component:MFloorPlanInspector",
@@ -144,8 +129,7 @@
   },
   {
    "id": "q16",
-   "lang": "pl",
-   "query": "okno dialogowe",
+   "query": "modal dialog window",
    "expected": [
     "component:MDialog",
     "component:MConfirmDialog"
@@ -153,8 +137,7 @@
   },
   {
    "id": "q17",
-   "lang": "pl",
-   "query": "powiadomienie toast z cofnięciem",
+   "query": "toast notification with undo",
    "expected": [
     "recipe:snackbar-undo",
     "composable:useToast",
@@ -163,8 +146,7 @@
   },
   {
    "id": "q18",
-   "lang": "pl",
-   "query": "wybór wielu opcji z podpowiedziami",
+   "query": "multi select with suggestions",
    "expected": [
     "component:MMultiAutocomplete",
     "component:MAutocomplete"
@@ -172,8 +154,7 @@
   },
   {
    "id": "q19",
-   "lang": "pl",
-   "query": "chipy do filtrowania listy",
+   "query": "chips to filter a list",
    "expected": [
     "recipe:filter-chips",
     "component:MChip"
@@ -181,8 +162,7 @@
   },
   {
    "id": "q20",
-   "lang": "pl",
-   "query": "dolny arkusz z akcjami",
+   "query": "bottom sheet with actions",
    "expected": [
     "component:MBottomSheet",
     "recipe:bottom-sheet-actions",
@@ -191,16 +171,14 @@
   },
   {
    "id": "q21",
-   "lang": "pl",
-   "query": "panel boczny wysuwany ze szczegółami",
+   "query": "side sheet with details",
    "expected": [
     "component:MSideSheet"
    ]
   },
   {
    "id": "q22",
-   "lang": "pl",
-   "query": "duży pływający przycisk skanuj",
+   "query": "large floating scan button",
    "expected": [
     "component:MFab",
     "component:MFabMenu",
@@ -209,16 +187,14 @@
   },
   {
    "id": "q23",
-   "lang": "pl",
-   "query": "przełącznik segmentowy wyboru opcji",
+   "query": "segmented button to pick an option",
    "expected": [
     "component:MSegmentedButton"
    ]
   },
   {
    "id": "q24",
-   "lang": "pl",
-   "query": "polskie tłumaczenie tekstów komponentów",
+   "query": "polish translation of component texts",
    "expected": [
     "recipe:polish-locale",
     "composable:useLocale",
@@ -227,8 +203,7 @@
   },
   {
    "id": "q25",
-   "lang": "pl",
-   "query": "szkielet ładowania listy",
+   "query": "loading skeleton for a list",
    "expected": [
     "component:MSkeleton",
     "directive:vSkeleton",
@@ -237,8 +212,7 @@
   },
   {
    "id": "q26",
-   "lang": "pl",
-   "query": "brak wyników pusty stan",
+   "query": "no results empty state",
    "expected": [
     "component:MEmptyState",
     "recipe:list-search-empty-state"
@@ -246,8 +220,7 @@
   },
   {
    "id": "q27",
-   "lang": "pl",
-   "query": "walidacja formularza błędy pól",
+   "query": "form validation field errors",
    "expected": [
     "recipe:form-validation",
     "component:MTextField"
@@ -255,8 +228,7 @@
   },
   {
    "id": "q28",
-   "lang": "pl",
-   "query": "karta statystyki w panelu kierownika",
+   "query": "stat card on a manager dashboard",
    "expected": [
     "component:MStatCard",
     "recipe:dashboard-stat-card"
@@ -264,8 +236,7 @@
   },
   {
    "id": "q29",
-   "lang": "pl",
-   "query": "lista i szczegóły na tablecie",
+   "query": "list and detail on a tablet",
    "expected": [
     "component:MListDetail",
     "recipe:list-detail-adaptive"
@@ -273,8 +244,7 @@
   },
   {
    "id": "q30",
-   "lang": "pl",
-   "query": "górny pasek z wyszukiwarką",
+   "query": "top app bar with search",
    "expected": [
     "component:MAppBarWithSearch",
     "recipe:top-app-bar-search",
@@ -283,16 +253,14 @@
   },
   {
    "id": "q31",
-   "lang": "pl",
-   "query": "tabela z wirtualizacją tysięcy wierszy",
+   "query": "table virtualization thousands of rows",
    "expected": [
     "component:MVirtualTable"
    ]
   },
   {
    "id": "q32",
-   "lang": "pl",
-   "query": "wybór zakresu dat w kalendarzu",
+   "query": "date range picker calendar",
    "expected": [
     "component:MDateRangePicker",
     "component:MDateRangePickerModal"
@@ -300,16 +268,14 @@
   },
   {
    "id": "q33",
-   "lang": "pl",
-   "query": "pole na kod pin jednorazowy",
+   "query": "one time pin code input",
    "expected": [
     "component:MPinInput"
    ]
   },
   {
    "id": "q34",
-   "lang": "pl",
-   "query": "klawiatura numeryczna do ilości",
+   "query": "numeric keypad for quantity",
    "expected": [
     "component:MPosKeypad",
     "component:MNumberField"
@@ -317,16 +283,14 @@
   },
   {
    "id": "q35",
-   "lang": "pl",
-   "query": "wgrywanie plików przeciągnij i upuść",
+   "query": "file upload drag and drop",
    "expected": [
     "component:MFileUpload"
    ]
   },
   {
    "id": "q36",
-   "lang": "pl",
-   "query": "skróty klawiszowe w panelu",
+   "query": "keyboard shortcuts in a panel",
    "expected": [
     "component:MHotkeys",
     "component:MCommandPalette"
@@ -334,8 +298,7 @@
   },
   {
    "id": "q37",
-   "lang": "pl",
-   "query": "przesuń wiersz aby usunąć",
+   "query": "swipe row to delete",
    "expected": [
     "component:MSwipeToDismiss",
     "directive:vSwipe"
@@ -343,8 +306,7 @@
   },
   {
    "id": "q38",
-   "lang": "pl",
-   "query": "podgląd dokumentu pdf etykiety",
+   "query": "pdf label document preview",
    "expected": [
     "component:MPdfViewer",
     "composable:usePdf"
@@ -352,16 +314,14 @@
   },
   {
    "id": "q39",
-   "lang": "pl",
-   "query": "generowanie kodu qr",
+   "query": "generate qr code",
    "expected": [
     "component:MQRCode"
    ]
   },
   {
    "id": "q40",
-   "lang": "pl",
-   "query": "tryb ciemny i wysoki kontrast",
+   "query": "dark mode and high contrast",
    "expected": [
     "guideline:dark-mode-and-contrast",
     "recipe:theme-palette-contrast",
@@ -370,24 +330,21 @@
   },
   {
    "id": "q41",
-   "lang": "pl",
-   "query": "bezpieczne odstępy i rozmiar dotyku 48dp",
+   "query": "safe spacing and 48dp touch target",
    "expected": [
     "guideline:accessibility"
    ]
   },
   {
    "id": "q42",
-   "lang": "pl",
-   "query": "kiedy nie używać ekspresyjnych animacji",
+   "query": "when not to use expressive motion",
    "expected": [
     "guideline:when-not-to"
    ]
   },
   {
    "id": "q43",
-   "lang": "pl",
-   "query": "zapamiętanie motywu w ciasteczkach nuxt",
+   "query": "persist theme in cookie nuxt",
    "expected": [
     "nuxt:cookies-and-theme-script",
     "nuxt:module-options"
@@ -395,8 +352,7 @@
   },
   {
    "id": "q44",
-   "lang": "pl",
-   "query": "błąd hydratacji w nuxt ssr",
+   "query": "hydration mismatch in nuxt ssr",
    "expected": [
     "nuxt:ssr-and-hydration",
     "nuxt:pitfalls"
@@ -404,24 +360,21 @@
   },
   {
    "id": "q45",
-   "lang": "pl",
-   "query": "prefiks useM3 auto import w nuxt",
+   "query": "useM3 prefix auto import in nuxt",
    "expected": [
     "nuxt:auto-imports"
    ]
   },
   {
    "id": "q46",
-   "lang": "pl",
-   "query": "przewijanie do doładowania kolejnych danych",
+   "query": "infinite scroll load more data",
    "expected": [
     "component:MInfiniteScroll"
    ]
   },
   {
    "id": "q47",
-   "lang": "pl",
-   "query": "harmonogram zmian pracowników",
+   "query": "employee shift schedule",
    "expected": [
     "component:MResourceTimeline",
     "example:shifts"
@@ -429,8 +382,7 @@
   },
   {
    "id": "q48",
-   "lang": "pl",
-   "query": "ikona skanera kodów kreskowych",
+   "query": "barcode scanner icon",
    "kind": "icon",
    "expected": [
     "icon:barcode_scanner",
@@ -440,7 +392,6 @@
   },
   {
    "id": "q49",
-   "lang": "en",
    "query": "MButton",
    "expected": [
     "component:MButton"
@@ -448,7 +399,6 @@
   },
   {
    "id": "q50",
-   "lang": "en",
    "query": "<m-navigation-drawer>",
    "expected": [
     "component:MNavigationDrawer"
@@ -456,7 +406,6 @@
   },
   {
    "id": "q51",
-   "lang": "en",
    "query": "useM3Theme",
    "expected": [
     "composable:useTheme"
@@ -464,7 +413,6 @@
   },
   {
    "id": "q52",
-   "lang": "en",
    "query": "v-ripple",
    "expected": [
     "directive:vRipple"
@@ -472,7 +420,6 @@
   },
   {
    "id": "q53",
-   "lang": "en",
    "query": "MConfirmDialg",
    "expected": [
     "component:MConfirmDialog"
@@ -480,7 +427,6 @@
   },
   {
    "id": "q54",
-   "lang": "en",
    "query": "split button with menu",
    "expected": [
     "component:MSplitButton",
@@ -489,7 +435,6 @@
   },
   {
    "id": "q55",
-   "lang": "en",
    "query": "floating action button menu",
    "expected": [
     "component:MFabMenu",
@@ -498,7 +443,6 @@
   },
   {
    "id": "q56",
-   "lang": "en",
    "query": "pull to refresh list",
    "expected": [
     "component:MPullToRefresh"
@@ -506,7 +450,6 @@
   },
   {
    "id": "q57",
-   "lang": "en",
    "query": "hierarchical tree table",
    "expected": [
     "component:MTreeTable"
@@ -514,7 +457,6 @@
   },
   {
    "id": "q58",
-   "lang": "en",
    "query": "transfer items between two lists",
    "expected": [
     "component:MTransferList"
@@ -522,7 +464,6 @@
   },
   {
    "id": "q59",
-   "lang": "en",
    "query": "gantt chart critical path",
    "expected": [
     "component:MGantt",
@@ -532,7 +473,6 @@
   },
   {
    "id": "q60",
-   "lang": "en",
    "query": "interactive map with geojson layer",
    "expected": [
     "component:MMapGeoJson",
@@ -541,7 +481,6 @@
   },
   {
    "id": "q61",
-   "lang": "en",
    "query": "spring physics motion",
    "expected": [
     "guideline:springs",
@@ -551,7 +490,6 @@
   },
   {
    "id": "q62",
-   "lang": "en",
    "query": "shape morphing abstract shapes",
    "expected": [
     "guideline:shape-morph",
@@ -560,7 +498,6 @@
   },
   {
    "id": "q63",
-   "lang": "en",
    "query": "GanttColumn",
    "expected": [
     "type:GanttColumn"
@@ -568,7 +505,6 @@
   },
   {
    "id": "q64",
-   "lang": "en",
    "query": "M3Locale",
    "expected": [
     "type:M3Locale"
@@ -576,7 +512,6 @@
   },
   {
    "id": "q65",
-   "lang": "en",
    "query": "surface-container-high",
    "kind": "token",
    "expected": [
@@ -585,7 +520,6 @@
   },
   {
    "id": "q66",
-   "lang": "en",
    "query": "md-outlined-text-field",
    "expected": [
     "spec:material-web-text-field"
@@ -593,7 +527,6 @@
   },
   {
    "id": "q67",
-   "lang": "en",
    "query": "md-gb-button-group",
    "expected": [
     "spec:material-web-button-group"
@@ -601,7 +534,6 @@
   },
   {
    "id": "q68",
-   "lang": "en",
    "query": "supporting pane canonical layout",
    "expected": [
     "component:MSupportingPane",
@@ -610,7 +542,6 @@
   },
   {
    "id": "q69",
-   "lang": "en",
    "query": "debounce search input",
    "expected": [
     "composable:useDebounce"
@@ -618,7 +549,6 @@
   },
   {
    "id": "q70",
-   "lang": "en",
    "query": "confetti celebration",
    "expected": [
     "composable:useConfetti",
@@ -627,7 +557,6 @@
   },
   {
    "id": "q71",
-   "lang": "en",
    "query": "rich text editor wysiwyg",
    "expected": [
     "component:MRichTextEditor"
@@ -635,7 +564,6 @@
   },
   {
    "id": "q72",
-   "lang": "en",
    "query": "flow node graph editor",
    "expected": [
     "component:MFlow",
@@ -645,7 +573,6 @@
   },
   {
    "id": "q73",
-   "lang": "en",
    "query": "M3UIOptions",
    "expected": [
     "type:M3UIOptions"
@@ -653,7 +580,6 @@
   },
   {
    "id": "q74",
-   "lang": "en",
    "query": "ToastOptions",
    "expected": [
     "type:ToastOptions",
@@ -662,8 +588,7 @@
   },
   {
    "id": "q75",
-   "lang": "pl",
-   "query": "typ opcji animacji sprężyn",
+   "query": "spring animation options type",
    "expected": [
     "type:SpringSpec",
     "composable:useSpring"
@@ -671,7 +596,6 @@
   },
   {
    "id": "q76",
-   "lang": "en",
    "query": "primary color role token",
    "kind": "token",
    "expected": [
@@ -681,8 +605,7 @@
   },
   {
    "id": "q77",
-   "lang": "pl",
-   "query": "token typografii wyświetlacza duży",
+   "query": "display large typography token",
    "kind": "token",
    "expected": [
     "token:typescale/display-large"
@@ -690,8 +613,7 @@
   },
   {
    "id": "q78",
-   "lang": "pl",
-   "query": "ikona ustawień konfiguracji",
+   "query": "settings configuration icon",
    "kind": "icon",
    "expected": [
     "icon:settings",
@@ -700,7 +622,6 @@
   },
   {
    "id": "q79",
-   "lang": "en",
    "query": "home navigation icon",
    "kind": "icon",
    "expected": [
@@ -709,7 +630,6 @@
   },
   {
    "id": "q80",
-   "lang": "en",
    "query": "md-checkbox material web",
    "expected": [
     "spec:material-web-checkbox"
@@ -717,7 +637,6 @@
   },
   {
    "id": "q81",
-   "lang": "en",
    "query": "md-tabs",
    "expected": [
     "spec:material-web-tabs"
@@ -725,8 +644,7 @@
   },
   {
    "id": "q82",
-   "lang": "pl",
-   "query": "material web przycisk akcji pływający",
+   "query": "material web floating action button",
    "expected": [
     "spec:material-web-fab",
     "component:MFab"
@@ -734,16 +652,14 @@
   },
   {
    "id": "q83",
-   "lang": "pl",
-   "query": "toast na serwerze nuxt",
+   "query": "toast on the server nuxt",
    "expected": [
     "nuxt:server-state"
    ]
   },
   {
    "id": "q84",
-   "lang": "pl",
-   "query": "ClientOnly mapa nuxt",
+   "query": "ClientOnly map nuxt",
    "expected": [
     "nuxt:optional-peers",
     "component:MMap"
@@ -751,15 +667,13 @@
   },
   {
    "id": "q85",
-   "lang": "pl",
-   "query": "ikony nie wyświetlają się w nuxt",
+   "query": "icons not showing in nuxt",
    "expected": [
     "nuxt:fonts-and-icons"
    ]
   },
   {
    "id": "q86",
-   "lang": "en",
    "query": "nuxt layout with adaptive navigation and links",
    "expected": [
     "nuxt:app-structure",
@@ -768,8 +682,7 @@
   },
   {
    "id": "q87",
-   "lang": "pl",
-   "query": "pasek ładowania strony w nuxt middleware",
+   "query": "page loading bar in nuxt middleware",
    "expected": [
     "nuxt:server-state",
     "component:MPageProgress",
@@ -778,7 +691,6 @@
   },
   {
    "id": "q88",
-   "lang": "en",
    "query": "maplibre peer not installed nuxt component missing",
    "expected": [
     "nuxt:optional-peers"

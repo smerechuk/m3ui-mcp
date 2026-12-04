@@ -2,14 +2,11 @@
 id: shape
 group: foundations
 title: "Shape and the corner radius scale"
-titlePl: "Kształt i skala zaokrągleń"
 summary: "Corners come from a ten-step scale (none to full, with the Expressive steps large-increased, extra-large-increased and extra-extra-large) plus 35 abstract shapes; M3UI maps the scale to rounded-* utilities and the shapes to MShape."
-summaryPl: "Narożniki pochodzą z dziesięciostopniowej skali (od none do full, z krokami Expressive large-increased, extra-large-increased i extra-extra-large) oraz 35 abstrakcyjnych kształtów; M3UI odwzorowuje skalę klasami rounded-*, a kształty komponentem MShape."
-keywords: [shape, corner radius, rounded, radius scale, pill, abstract shapes, kształt, zaokrąglenie, promień narożnika, pigułka, narożniki]
+keywords: [shape, corner radius, rounded, radius scale, pill, abstract shapes]
 principles:
   - id: radius-scale
     statement: "Take corner radii from the scale: none 0, extra-small 4, small 8, medium 12, large 16, large-increased 20, extra-large 28, extra-large-increased 32, extra-extra-large 48, full; do not invent in-between values."
-    statementPl: "Promienie narożników bierz ze skali: none 0, extra-small 4, small 8, medium 12, large 16, large-increased 20, extra-large 28, extra-large-increased 32, extra-extra-large 48, full; nie wymyślaj wartości pośrednich."
     url: "https://m3.material.io/styles/shape/corner-radius-scale"
     mechanisms:
       - kind: css-var
@@ -21,7 +18,6 @@ principles:
     gap: null
   - id: size-scales-roundness
     statement: "Larger components take larger corners: chips and small fields small/medium, cards medium, sheets and dialogs extra-large, buttons and FAB per size tier."
-    statementPl: "Większe komponenty mają większe narożniki: chipy i małe pola small/medium, karty medium, arkusze i dialogi extra-large, przyciski i FAB według rozmiaru."
     url: "https://m3.material.io/styles/shape/corner-radius-scale"
     mechanisms:
       - kind: prop
@@ -33,7 +29,6 @@ principles:
     gap: null
   - id: full-is-full
     statement: "Fully rounded corners are a token of their own (full), not 50% of the size."
-    statementPl: "Pełne zaokrąglenie to osobny token (full), a nie 50% rozmiaru."
     url: "https://m3.material.io/styles/shape/overview-principles"
     mechanisms:
       - kind: class
@@ -42,7 +37,6 @@ principles:
     gap: null
   - id: shape-for-emphasis
     statement: "Use abstract shapes deliberately to add emphasis or decoration (avatars, image masks, empty space); breaking the surrounding shape style draws attention."
-    statementPl: "Abstrakcyjnych kształtów używaj celowo, dla nacisku lub ozdoby (awatary, maski zdjęć, puste miejsca); wyłamanie się z otaczającego stylu kształtu przyciąga uwagę."
     url: "https://m3.material.io/styles/shape/overview-principles"
     mechanisms:
       - kind: component
@@ -54,7 +48,6 @@ principles:
     gap: null
   - id: asymmetric-corners
     statement: "Individual corners can differ to build asymmetric shapes (top-rounded sheets, connected groups with small inner corners)."
-    statementPl: "Poszczególne narożniki mogą się różnić, tworząc kształty asymetryczne (arkusz zaokrąglony u góry, połączone grupy z małymi wewnętrznymi narożnikami)."
     url: "https://m3.material.io/styles/shape/corner-radius-scale"
     mechanisms:
       - kind: prop
@@ -66,7 +59,6 @@ principles:
     gap: null
   - id: smaller-looks-less-important
     statement: "Shape signals importance: a small or square shape on an essential action can make it look minor."
-    statementPl: "Kształt sygnalizuje ważność: mały lub kanciasty kształt kluczowej akcji może sprawić, że wygląda na drugorzędną."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: prop
@@ -77,35 +69,27 @@ tokens:
   - token: xs
     group: radius
     use: "Extra-small 4px: tooltips, small badges, snackbar"
-    usePl: "Extra-small 4px: podpowiedzi, małe plakietki, snackbar"
   - token: sm
     group: radius
     use: "Small 8px: chips, menus, text field top corners"
-    usePl: "Small 8px: chipy, menu, górne narożniki pola"
   - token: md
     group: radius
     use: "Medium 12px: cards, small FAB, squared small buttons"
-    usePl: "Medium 12px: karty, mały FAB, kwadratowe małe przyciski"
   - token: lg
     group: radius
     use: "Large 16px: FAB, navigation drawer, squared medium buttons"
-    usePl: "Large 16px: FAB, szuflada nawigacji, kwadratowe średnie przyciski"
   - token: lg-increased
     group: radius
     use: "Large increased 20px (Expressive): larger cards and containers"
-    usePl: "Large increased 20px (Expressive): większe karty i kontenery"
   - token: xl
     group: radius
     use: "Extra-large 28px: dialogs, bottom sheets, large FAB"
-    usePl: "Extra-large 28px: dialogi, dolne arkusze, duży FAB"
   - token: xl-increased
     group: radius
     use: "Extra-large increased 32px (Expressive): hero containers"
-    usePl: "Extra-large increased 32px (Expressive): główne kontenery"
   - token: xxl
     group: radius
     use: "Extra-extra-large 48px (Expressive): very large surfaces, hero imagery"
-    usePl: "Extra-extra-large 48px (Expressive): bardzo duże powierzchnie, główne grafiki"
 sources:
   - "https://m3.material.io/styles/shape/corner-radius-scale"
   - "https://m3.material.io/styles/shape/overview-principles"

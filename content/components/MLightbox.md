@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MLightbox }
 related: [MCarousel, MSimpleCarousel, MDialog, MOverlay, MIconButton, MSpinner]
-keywords: [lightbox, image viewer, gallery, zoom, pinch, fullscreen, photo, preview, modal, podgląd zdjęcia, galeria, powiększenie, pełny ekran]
+keywords: [lightbox, image viewer, gallery, zoom, pinch, fullscreen, photo, preview, modal]
 sources:
   - "pkg:src/components/MLightbox.vue"
   - "pkg:src/composables/_useScrollLock.ts"

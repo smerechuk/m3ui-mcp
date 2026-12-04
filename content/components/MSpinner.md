@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSpinner }
 related: [MLoadingIndicator, MCircleProgressBar, MProgressBar, MButton, MLoadingOverlay, MSkeleton]
-keywords: [spinner, loading, busy, activity indicator, wavy, circular, indeterminate, small loader, ładowanie, kółko ładowania, wskaźnik ładowania, trwa wczytywanie, oczekiwanie]
+keywords: [spinner, loading, busy, activity indicator, wavy, circular, indeterminate, small loader]
 sources:
   - "pkg:src/components/MSpinner.vue"
   - "pkg:src/__tests__/MSpinner.test.ts"

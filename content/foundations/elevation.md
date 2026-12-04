@@ -2,14 +2,11 @@
 id: elevation
 group: foundations
 title: "Elevation"
-titlePl: "Elewacja (uniesienie)"
 summary: "Elevation is distance on the z-axis in six levels (0-5); M3 shows it mostly with tonal surface colors and uses shadows sparingly. M3UI has shadow-elevation-1…5 utilities and components that already pick their level."
-summaryPl: "Elewacja to odległość na osi z w sześciu poziomach (0-5); M3 wyraża ją głównie tonem powierzchni, a cień stosuje oszczędnie. M3UI ma klasy shadow-elevation-1…5, a komponenty same dobierają poziom."
-keywords: [elevation, shadow, depth, z-axis, surface tint, levels, elewacja, cień, głębia, uniesienie, warstwy]
+keywords: [elevation, shadow, depth, z-axis, surface tint, levels]
 principles:
   - id: six-levels
     statement: "Use the six elevation levels (0, 1, 2, 3, 4, 5 ≈ 0, 1, 3, 6, 8, 12dp); resting elements sit on levels 0-3, levels 4-5 are for hover and drag."
-    statementPl: "Używaj sześciu poziomów elewacji (0, 1, 2, 3, 4, 5 ≈ 0, 1, 3, 6, 8, 12dp); elementy w spoczynku leżą na poziomach 0-3, poziomy 4-5 są dla najechania i przeciągania."
     url: "https://m3.material.io/styles/elevation/applying-elevation"
     mechanisms:
       - kind: token
@@ -18,7 +15,6 @@ principles:
     gap: null
   - id: color-before-shadow
     statement: "Prefer tonal surface color to show depth; add a shadow only when a surface needs protection from the background or should invite interaction."
-    statementPl: "Głębię pokazuj najpierw tonem powierzchni; cień dodawaj tylko, gdy powierzchnia potrzebuje odcięcia od tła albo ma zapraszać do interakcji."
     url: "https://m3.material.io/styles/elevation/overview"
     mechanisms:
       - kind: token
@@ -30,7 +26,6 @@ principles:
     gap: null
   - id: keep-default-levels
     statement: "Keep components at their default elevation and use few levels per screen; fewer levels give each more power."
-    statementPl: "Zostaw komponentom ich domyślną elewację i używaj niewielu poziomów na ekranie; im mniej poziomów, tym większa ich siła."
     url: "https://m3.material.io/styles/elevation/overview"
     mechanisms:
       - kind: component
@@ -39,7 +34,6 @@ principles:
     gap: null
   - id: elevation-on-interaction
     statement: "Elevation can rise on hover or drag to signal interactivity, and drop while pressed."
-    statementPl: "Elewacja może rosnąć przy najechaniu lub przeciąganiu, by sygnalizować interaktywność, i opadać przy naciśnięciu."
     url: "https://m3.material.io/styles/elevation/applying-elevation"
     mechanisms:
       - kind: prop
@@ -51,7 +45,6 @@ principles:
     gap: null
   - id: scrolled-app-bar
     statement: "A top app bar sits at level 0 and changes to the scrolled container color (and level 2) when content scrolls under it."
-    statementPl: "Górny pasek leży na poziomie 0 i zmienia się na kolor kontenera przewinięcia (i poziom 2), gdy treść przewija się pod nim."
     url: "https://m3.material.io/styles/elevation/tokens"
     mechanisms:
       - kind: prop
@@ -63,7 +56,6 @@ principles:
     gap: null
   - id: scrim-for-modals
     statement: "Modal surfaces sit above a scrim that dims the content behind them."
-    statementPl: "Powierzchnie modalne leżą nad warstwą przyciemnienia (scrim), która przygasza treść pod nimi."
     url: "https://m3.material.io/styles/elevation/applying-elevation"
     mechanisms:
       - kind: token
@@ -74,23 +66,18 @@ tokens:
   - token: elevation-1
     group: elevation
     use: "Level 1: elevated card, elevated button, modal bottom sheet"
-    usePl: "Poziom 1: karta elevated, przycisk elevated, modalny dolny arkusz"
   - token: elevation-2
     group: elevation
     use: "Level 2: scrolled app bar, menu, navigation bar, toolbar, rich tooltip"
-    usePl: "Poziom 2: przewinięty pasek, menu, dolna nawigacja, toolbar, rozbudowana podpowiedź"
   - token: elevation-3
     group: elevation
     use: "Level 3: FAB, modal dialog, search, date and time pickers"
-    usePl: "Poziom 3: FAB, dialog modalny, wyszukiwarka, wybór daty i godziny"
   - token: elevation-4
     group: elevation
     use: "Level 4: hovered level-3 element"
-    usePl: "Poziom 4: element z poziomu 3 po najechaniu"
   - token: elevation-5
     group: elevation
     use: "Level 5: dragged element"
-    usePl: "Poziom 5: przeciągany element"
 sources:
   - "https://m3.material.io/styles/elevation/overview"
   - "https://m3.material.io/styles/elevation/applying-elevation"

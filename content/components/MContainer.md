@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MContainer }
 related: [MAppLayout, MSection, MBox, MGrid, MResponsive]
-keywords: [container, max-width, responsive, layout, centered, fluid, padding, breakpoint, kontener, szerokość, wyśrodkowany, układ]
+keywords: [container, max-width, responsive, layout, centered, fluid, padding, breakpoint]
 sources:
   - "pkg:src/components/MContainer.vue"
   - "pkg:src/styles/theme.css"

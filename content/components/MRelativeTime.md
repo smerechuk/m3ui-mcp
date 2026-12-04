@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MRelativeTime }
 related: [MCountdown, MAnimatedNumber, MOrderTicket]
-keywords: [relative time, time ago, timestamp, time element, intl, auto refresh, czas względny, temu, znacznik czasu, data]
+keywords: [relative time, time ago, timestamp, time element, intl, auto refresh, data]
 sources:
   - "pkg:src/components/MRelativeTime.vue:1-74"
   - "pkg:src/__tests__/MRelativeTime.test.ts:5-43"

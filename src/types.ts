@@ -123,7 +123,6 @@ export interface TokenRecord {
   tailwind?: string[]
   value?: { light?: string | null; dark?: string | null } | string | null
   use?: string | null
-  usePl?: string | null
   label?: string | null
   contrast?: string[]
   source?: string | null
@@ -143,7 +142,6 @@ export interface LocaleFile {
 export interface NuxtDoc {
   id: string
   title: string
-  titlePl?: string | null
   summary: string | null
   options: string[]
   sections: Sections | null
@@ -167,7 +165,6 @@ export interface IconRecord {
   categories: string[]
   tags: string[]
   popularity: number | null
-  pl: string[]
 }
 
 export interface IconsFile {
@@ -180,7 +177,6 @@ export interface IconsFile {
 export interface Principle {
   id: string
   statement: string
-  statementPl?: string | null
   url: string
   mechanisms: { kind: string; ref: string; note?: string | null }[]
   gap: string | null
@@ -196,12 +192,10 @@ export interface GuidelineRecord {
   mdStatus?: string | null
   m3ui?: string[]
   title: string
-  titlePl?: string | null
   summary: string | null
-  summaryPl?: string | null
   keywords: string[]
   principles: Principle[]
-  tokens?: { token: string; group: string; use: string; usePl?: string | null }[]
+  tokens?: { token: string; group: string; use: string }[]
   sections: Sections | null
   sources: SourceRef[] | null
   verified?: Verified | null
@@ -210,7 +204,6 @@ export interface GuidelineRecord {
 export interface RecipeRecord {
   id: string
   title: string
-  titlePl?: string | null
   devices: string[]
   components: string[]
   composables: string[]

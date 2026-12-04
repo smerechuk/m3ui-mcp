@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MDialog }
 related: [MConfirmDialog, MBottomSheet, MSideSheet, MOverlay, MButton, MIconButton, MDatePickerModal]
-keywords: [dialog, modal, popup, alert dialog, full-screen dialog, scrim, overlay, confirm, form dialog, okno dialogowe, okno modalne, wyskakujące okno, pełny ekran, formularz w oknie, zasłona]
+keywords: [dialog, modal, popup, alert dialog, full-screen dialog, scrim, overlay, confirm, form dialog]
 sources:
   - "pkg:src/components/MDialog.vue"
   - "pkg:src/__tests__/MDialog.test.ts"

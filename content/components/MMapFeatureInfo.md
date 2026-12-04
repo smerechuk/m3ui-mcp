@@ -9,7 +9,7 @@ peerDependencies:
   - maplibre-gl
 nuxt: { autoImport: true, name: MMapFeatureInfo }
 related: [MMapIdentify, MMap, MMapPopup, MMapHover, identifyFeatures, formatFieldValue, fieldLabel]
-keywords: [feature info, identify results, map attributes, feature properties, popup content, informacje o obiekcie, atrybuty obiektu, szczegóły mapy]
+keywords: [feature info, identify results, map attributes, feature properties, popup content]
 sources:
   - "pkg:src/components/MMapFeatureInfo.vue:1-41"
   - "pkg:src/components/MMapIdentify.vue:96-102"

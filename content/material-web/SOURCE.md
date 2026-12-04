@@ -3,9 +3,8 @@ id: material-web-source
 kind: spec
 group: material-web
 title: "Material Web: pinned source"
-titlePl: "Material Web: przypięte źródło"
 summary: "Where the Material Web clone used by content/material-web comes from, at which commit, and under which licence."
-keywords: [material web, source, sha, license, apache, źródło, licencja, wersja]
+keywords: [material web, source, sha, license, apache]
 sources:
   - "material-web@875a8b6:package.json"
   - "material-web@875a8b6:LICENSE"

@@ -3,13 +3,12 @@ id: material-web-list
 kind: spec
 group: material-web
 title: "List: md-list, md-list-item"
-titlePl: "Lista"
 summary: "Vertical list of 56/72/88dp rows (one to three lines) with overline, headline, supporting text and start/end slots; items are text, button or link; roving tabindex with wrapping arrows, Home/End; M3UI MList/MListItem adds expandable, segmented, selectable (listbox) and trailing controls."
 mdElements: [md-list, md-list-item, md-gb-list, md-gb-list-item]
 mdStatus: stable
 m3ui: [MList, MListItem, MListGroup, MListSubheader]
 m3: { component: "Lists", url: "https://m3.material.io/components/lists", expressive: false }
-keywords: [list, list item, one-line, two-line, three-line, supporting text, overline, leading, trailing, avatar, divider, roving tabindex, lista, element listy, wiersz, awatar, rozdzielacz, wiersze]
+keywords: [list, list item, one-line, two-line, three-line, supporting text, overline, leading, trailing, avatar, divider, roving tabindex]
 sources:
   - "material-web@875a8b6:docs/components/list.md:1-440"
   - "material-web@875a8b6:list/internal/list.ts:25-70"

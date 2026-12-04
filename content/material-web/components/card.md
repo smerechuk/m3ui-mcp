@@ -3,13 +3,12 @@ id: material-web-card
 kind: spec
 group: material-web
 title: "Card: md-elevated-card, md-filled-card, md-outlined-card (labs)"
-titlePl: "Karta"
 summary: "Labs containers with three variants (elevated level1, filled highest, outlined 1px), 12dp corners, no built-in interactivity, header/media/actions layout left to the author; M3UI MCard adds title/subtitle/image slots, clickable role=button and disabled."
 mdElements: [md-elevated-card, md-filled-card, md-outlined-card, md-gb-card]
 mdStatus: labs
 m3ui: [MCard, MStatCard]
 m3: { component: "Cards", url: "https://m3.material.io/components/cards", expressive: false }
-keywords: [card, elevated, filled, outlined, container, surface, labs, karta, kontener, powierzchnia, elementy karty, klikalna karta]
+keywords: [card, elevated, filled, outlined, container, surface, labs]
 sources:
   - "material-web@875a8b6:labs/card/elevated-card.ts"
   - "material-web@875a8b6:labs/card/internal/card.ts"

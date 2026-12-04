@@ -1,12 +1,11 @@
 ---
 id: list-detail-adaptive
 title: "List and detail that adapts from phone to wide window"
-titlePl: "Lista i szczegóły adaptujące się od telefonu do szerokiego okna"
 devices: [phone, tablet, desktop]
 components: [MListDetail, MList, MListItem, MTopAppBar, MCard, MEmptyState, MButton]
 composables: []
 guidelines: [layout-adaptive, interaction-states]
-keywords: [list detail, master detail, two pane, split view, adaptive, order details, responsive, back, lista i szczegóły, dwa panele, szczegóły zamówienia, adaptacyjny, wstecz, widok podzielony]
+keywords: [list detail, master detail, two pane, split view, adaptive, order details, responsive, back]
 sources:
   - "https://m3.material.io/foundations/layout/canonical-examples/list-detail"
   - "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"

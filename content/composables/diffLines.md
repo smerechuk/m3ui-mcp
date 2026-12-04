@@ -7,7 +7,7 @@ ssr: ok
 since: "1.6.1"
 covers: [diffWords, diffStats]
 related: [MDiffViewer]
-keywords: [diff, difflines, diffwords, diffstats, text diff, line diff, word diff, comparison, compare, porównanie tekstu, różnice, zmiany]
+keywords: [diff, difflines, diffwords, diffstats, text diff, line diff, word diff, comparison, compare]
 sources:
   - "pkg:dist/api.json"
 verified:

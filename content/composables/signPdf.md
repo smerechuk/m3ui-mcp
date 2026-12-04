@@ -7,7 +7,7 @@ ssr: ok
 since: "1.8.0"
 covers: [shownToUser, fieldMissing]
 related: [MPdfSigner, MPdfViewer]
-keywords: [pdf sign, signpdf, showntouser, fieldmissing, iscomplete, sign pdf, pdf signature, pdf-lib, podpis pdf, podpisywanie dokumentu]
+keywords: [pdf sign, signpdf, showntouser, fieldmissing, iscomplete, sign pdf, pdf signature, pdf-lib]
 sources:
   - "pkg:dist/api.json"
 verified:

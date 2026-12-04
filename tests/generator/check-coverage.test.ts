@@ -139,7 +139,7 @@ describe.skipIf(!hasCache)('check-coverage: komponent', () => {
 const hasMaterialWeb = fs.existsSync(path.join(paths.cache, 'material-web'))
 describe.skipIf(!hasCache || !hasMaterialWeb)('check-coverage: Material Web (spec)', () => {
   const spec = ({ id = 'material-web-demo', m3ui = '[MButton]', md = '[md-filled-button]', sources = ['material-web@875a8b6:README.md:1-3,5-6'], body = '## Summary\n\nDemo. (source: material-web@875a8b6:README.md:1)\n' } = {}) => [
-    '---', `id: ${id}`, 'kind: spec', 'group: material-web', 'title: "Demo"', 'titlePl: "Demo"', 'summary: "Demo spec."', `mdElements: ${md}`, 'mdStatus: stable', `m3ui: ${m3ui}`,
+    '---', `id: ${id}`, 'kind: spec', 'group: material-web', 'title: "Demo"', 'summary: "Demo spec."', `mdElements: ${md}`, 'mdStatus: stable', `m3ui: ${m3ui}`,
     'keywords: [demo, spec, a, b]', `sources: [${sources.map((s) => `"${s}"`).join(', ')}]`, VERIFIED, '---', '', body,
   ].join('\n')
 

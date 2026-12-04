@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [itemBox, textBox, toDrawSvg, MDrawCanvas]
-keywords: [union, bounding box, merge boxes, combined bounds, selection bounds, fit content, group frame, suma ramek, obwiednia, połączone granice, zaznaczenie grupy, dopasuj do zawartości, prostokąt zbiorczy]
+keywords: [union, bounding box, merge boxes, combined bounds, selection bounds, fit content, group frame]
 sources:
   - "pkg:src/composables/drawGeometry.ts:50"
   - "pkg:src/composables/drawGeometry.ts:230-237"

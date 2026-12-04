@@ -10,7 +10,7 @@ source:
   path: "src/examples/chat"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/chat"
   site: "https://m3ui.dev/examples/chat"
-keywords: [chat, messaging, list detail, conversation, bubble, czat, wiadomości, lista i szczegóły, rozmowa, dymek]
+keywords: [chat, messaging, list detail, conversation, bubble]
 sources:
   - "docs@a6d865f:src/examples/chat/README.md"
   - "docs@a6d865f:src/examples/registry.ts:30-38"

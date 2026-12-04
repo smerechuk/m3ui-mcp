@@ -5,7 +5,7 @@ entry: "@m3ui-vue/m3ui-vue"
 globallyRegistered: true
 ssr: ok
 related: [MTooltip, MIconButton, MFab, vLongPress]
-keywords: [tooltip, hint, label on hover, plain tooltip, icon button label, long press tooltip, hover label, dymek, podpowiedź, etykieta po najechaniu, opis ikony, długie przytrzymanie, v-tooltip]
+keywords: [tooltip, hint, label on hover, plain tooltip, icon button label, long press tooltip, hover label, v-tooltip]
 sources:
   - "pkg:src/directives/vTooltip.ts:1-128"
   - "pkg:src/composables/_tooltipTrigger.ts:1-184"

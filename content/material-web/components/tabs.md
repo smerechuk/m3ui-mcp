@@ -3,13 +3,12 @@ id: material-web-tabs
 kind: spec
 group: material-web
 title: "Tabs: md-tabs, md-primary-tab, md-secondary-tab"
-titlePl: "Karty (zakładki)"
 summary: "Tab bar with role=tablist/tab, roving tabindex, ArrowLeft/Right wrap, Home/End and optional auto-activate; primary tabs 48/64dp with a 3dp rounded indicator, secondary tabs 48dp with a 2dp indicator; M3UI MTabs is a row of plain buttons with a spring indicator and no tab roles or arrow keys."
 mdElements: [md-tabs, md-primary-tab, md-secondary-tab, md-gb-tabs, md-gb-tab]
 mdStatus: stable
 m3ui: [MTabs]
 m3: { component: "Tabs", url: "https://m3.material.io/components/tabs", expressive: false }
-keywords: [tabs, tab bar, primary tabs, secondary tabs, tablist, tabpanel, indicator, auto activate, scrollable, aria-controls, zakładki, karty, pasek kart, wskaźnik, panel zakładki]
+keywords: [tabs, tab bar, primary tabs, secondary tabs, tablist, tabpanel, indicator, auto activate, scrollable, aria-controls]
 sources:
   - "material-web@875a8b6:docs/components/tabs.md:1-440"
   - "material-web@875a8b6:tabs/internal/tabs.ts:104"

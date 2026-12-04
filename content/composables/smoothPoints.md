@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [simulatePressure, strokePath, MDrawCanvas, useDrawing]
-keywords: [smooth, smoothing, stroke, points, jitter, low pass, stylus, ink, freehand, pointer samples, wygładzanie, wygładzić linię, punkty, drżenie ręki, odręczne, rysik, ślad, próbki wskaźnika]
+keywords: [smooth, smoothing, stroke, points, jitter, low pass, stylus, ink, freehand, pointer samples]
 sources:
   - "pkg:src/composables/drawGeometry.ts:65-86"
   - "pkg:src/components/MDrawCanvas.vue:231-236"

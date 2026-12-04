@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFlowNode }
 related: [MFlow, MFlowHandle, MFlowControls, MFlowMinimap, useFlowNode]
-keywords: [flow node, node card, vertex, handle, flow, slot, węzeł, karta węzła, schemat, graf]
+keywords: [flow node, node card, vertex, handle, flow, slot]
 sources:
   - "pkg:src/components/MFlowNode.vue:1-98"
   - "pkg:src/components/_MFlowNodeShell.vue:19-38"

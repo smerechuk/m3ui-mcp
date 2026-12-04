@@ -7,7 +7,7 @@ ssr: ok
 since: "1.6.1"
 covers: [compactLayout, normalizeLayout, layoutRows, clampItem]
 related: [MDashboardGrid]
-keywords: [dashboard grid, moveitem, compactlayout, normalizelayout, layoutrows, clampitem, widget layout, drag and drop, układ widgetów, siatka pulpitu]
+keywords: [dashboard grid, moveitem, compactlayout, normalizelayout, layoutrows, clampitem, widget layout, drag and drop]
 sources:
   - "pkg:dist/api.json"
 verified:

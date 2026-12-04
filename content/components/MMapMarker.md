@@ -9,7 +9,7 @@ peerDependencies:
   - maplibre-gl
 nuxt: { autoImport: true, name: MMapMarker }
 related: [MMap, MMapPopup, MMapIdentify, MMapSearch, MMapMeasure, useMap]
-keywords: [map marker, pin, location, coordinates, draggable marker, popup, znacznik mapy, pinezka, lokalizacja, punkt na mapie]
+keywords: [map marker, pin, location, coordinates, draggable marker, popup]
 sources:
   - "pkg:src/components/MMapMarker.vue:1-109"
   - "pkg:src/components/MMap.vue:607-610"

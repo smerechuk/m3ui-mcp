@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MMeterGroup }
 related: [MProgressBar, MSparkline, MStatCard, MChart]
-keywords: [meter group, segmented bar, storage breakdown, quota bar, proportion bar, legend, pasek podziału, zużycie, proporcje, legenda, pojemność]
+keywords: [meter group, segmented bar, storage breakdown, quota bar, proportion bar, legend]
 sources:
   - "pkg:src/components/MMeterGroup.vue:1-196"
   - "pkg:src/__tests__/MMeterGroup.test.ts:11-43"

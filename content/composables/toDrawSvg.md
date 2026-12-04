@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [itemSvg, sortByLayer, unionBox, itemBox, svgToPng, MDrawCanvas, useDrawing]
-keywords: [export svg, drawing to svg, svg document, thumbnail, page export, background, padding, hidden layers, serialize drawing, save drawing, download, print, eksport svg, rysunek do svg, dokument svg, miniatura, eksport strony, tło, marginesy, ukryte warstwy]
+keywords: [export svg, drawing to svg, svg document, thumbnail, page export, background, padding, hidden layers, serialize drawing, save drawing, download, print]
 sources:
   - "pkg:src/composables/drawGeometry.ts:360-388"
   - "pkg:src/components/MDrawCanvas.vue:621-634"

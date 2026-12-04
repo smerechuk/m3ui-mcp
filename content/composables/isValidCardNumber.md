@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.4.0"
 related: [detectCardBrand, luhnCheck, formatCardNumber, isValidExpiry, MCreditCardInput, MTextField]
-keywords: [validate card number, card validation, credit card, luhn, card length, form validation, payment form, poprawny numer karty, walidacja karty, walidacja numeru, formularz płatności, długość numeru, sprawdzenie karty]
+keywords: [validate card number, card validation, credit card, luhn, card length, form validation, payment form]
 sources:
   - "pkg:src/composables/cardBrand.ts"
   - "pkg:src/components/MCreditCardInput.vue"

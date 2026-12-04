@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MTrackingTimeline }
 related: [MMapRoute, MTimeline, MCollapse, MProgressBar]
-keywords: [tracking, delivery, timeline, order status, shipment, ride, eta, arrival, steps, progress, śledzenie, dostawa, oś czasu, status zamówienia, przesyłka, przyjazd, kroki, postęp]
+keywords: [tracking, delivery, timeline, order status, shipment, ride, eta, arrival, steps, progress]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MTrackingTimeline.vue:82-93"

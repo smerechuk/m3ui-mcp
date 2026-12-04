@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3PageProgress }
 ssr: caveats
 since: "0.6.2"
 related: [MPageProgress, MProgressBar, MLoadingIndicator, MLoadingOverlay]
-keywords: [page progress, top progress bar, route loading, navigation progress, nprogress, loading bar, trickle, upload progress, pasek postępu, pasek ładowania, postęp strony, nawigacja, ładowanie strony, przesyłanie pliku]
+keywords: [page progress, top progress bar, route loading, navigation progress, nprogress, loading bar, trickle, upload progress]
 sources:
   - "pkg:src/composables/usePageProgress.ts"
   - "pkg:src/components/MPageProgress.vue"

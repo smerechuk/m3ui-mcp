@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MWindow }
 related: [MDialog, MSideSheet, MBottomSheet, MBar, MSplitter, MOverlay]
-keywords: [window, floating window, draggable window, resizable window, desktop ui, multi window, minimize maximize, snap, taskbar, mdi, floating panel, okno, okno pływające, przeciągane okno, zmiana rozmiaru, minimalizuj, maksymalizuj, panel pływający, pulpit]
+keywords: [window, floating window, draggable window, resizable window, desktop ui, multi window, minimize maximize, snap, taskbar, mdi, floating panel]
 sources:
   - "pkg:src/components/MWindow.vue"
   - "pkg:src/__tests__/MWindow.test.ts"

@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3ResourceTimeline }
 ssr: caveats
 since: "1.3.0"
 related: [MResourceTimeline, MGanttControls, useGantt, taskSpan]
-keywords: [resource timeline, bookings, shifts, conflicts, capacity, schedule rows, drag and drop, template ref, injection, undo, add event, grafik zmian, rezerwacje, konflikty, pojemność, zasoby, stanowiska, dodaj rezerwację, cofnij, przeciągnij i upuść]
+keywords: [resource timeline, bookings, shifts, conflicts, capacity, schedule rows, drag and drop, template ref, injection, undo, add event]
 sources:
   - "pkg:src/composables/_useTimeAxis.ts"
   - "pkg:src/composables/useResourceTimeline.ts"

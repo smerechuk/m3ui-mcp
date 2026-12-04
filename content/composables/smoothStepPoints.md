@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: null
 related: [getSmoothStepPath, getStepPath, routePoints, pointsToRoute, getRoutedPath, MFlow]
-keywords: [corners, polyline, orthogonal route, step points, edge geometry, hit test, bend points, narożniki, łamana, punkty załamania, trasa ortogonalna, geometria krawędzi, punkty krawędzi]
+keywords: [corners, polyline, orthogonal route, step points, edge geometry, hit test, bend points]
 sources:
   - "pkg:src/composables/flowPaths.ts"
   - "pkg:src/components/MFlow.vue"

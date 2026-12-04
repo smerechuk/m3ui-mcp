@@ -9,7 +9,7 @@ peerDependencies:
   - maplibre-gl
 nuxt: { autoImport: true, name: MMapControl }
 related: [MMap, MMapLayers, MMapBaseLayers, MMapFilter, MMapMeasure, MMapHover, MMapSearch, useMap]
-keywords: [map control, corner control, maplibre control, toolbar, expandable panel, control group, kontrolka mapy, przycisk na mapie, panel na mapie, narożnik]
+keywords: [map control, corner control, maplibre control, toolbar, expandable panel, control group]
 sources:
   - "nuxt:dist/module.mjs:15"
   - "nuxt:dist/module.mjs:50-61"

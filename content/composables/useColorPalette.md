@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3ColorPalette }
 ssr: caveats
 since: "0.1.0"
 related: [useTheme, createM3UI, palettes, SEED_PALETTE, generateScheme, seedFromImage, themeInitScript, useThemeTokens, MScheme]
-keywords: [palette, color palette, seed color, dynamic color, contrast, high contrast, set palette, setseed, material you, brand color, paleta kolorów, kolor z logo, kolor firmowy, kontrast, wysoki kontrast, zmiana palety, kolor przewodni]
+keywords: [palette, color palette, seed color, dynamic color, contrast, high contrast, set palette, setseed, material you, brand color]
 sources:
   - "pkg:src/composables/useColorPalette.ts"
   - "pkg:src/composables/dynamicColor.ts"

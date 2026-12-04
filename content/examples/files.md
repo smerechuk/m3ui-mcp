@@ -10,7 +10,7 @@ source:
   path: "src/examples/files"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/files"
   site: "https://m3ui.dev/examples/files"
-keywords: [files, drive, pdf viewer, file browser, breadcrumbs, multi select, upload, pliki, dysk, przeglądarka plików, zaznaczanie, wgrywanie]
+keywords: [files, drive, pdf viewer, file browser, breadcrumbs, multi select, upload]
 sources:
   - "docs@a6d865f:src/examples/files/README.md"
   - "docs@a6d865f:src/examples/registry.ts:138-146"

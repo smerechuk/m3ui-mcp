@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: [maplibre-gl]
 nuxt: { autoImport: true, name: MMapCluster }
 related: [MMap, MMapDraw, MMapRoute, MMapGeoJson]
-keywords: [map cluster, cluster, points, geojson, heatmap, bubbles, zoom, group, mapa skupiska, skupianie punktów, bąbelki, grupowanie]
+keywords: [map cluster, cluster, points, geojson, heatmap, bubbles, zoom, group]
 sources:
   - "pkg:src/components/MMapCluster.vue:1-295"
   - "pkg:src/composables/useLocale.ts:1151"

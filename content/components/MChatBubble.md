@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MChatBubble }
 related: [MAvatar, MIcon, MEmojiSelector, MLightbox, MListDetail]
-keywords: [chat bubble, message, messaging, conversation, typing indicator, read receipt, avatar, dymek czatu, wiadomość, pisanie, status odczytu]
+keywords: [chat bubble, message, messaging, conversation, typing indicator, read receipt, avatar]
 sources:
   - "pkg:src/components/MChatBubble.vue"
   - "pkg:src/composables/useLocale.ts"

@@ -1,9 +1,8 @@
 ---
 id: auto-imports
 title: "Auto-imports: components and useM3* composables"
-titlePl: "Automatyczne importy: komponenty i composables useM3*"
 summary: "The module registers all 240 components under their own names (optional-peer entry points only when the peer is installed) and the 30 use* values with an M3 prefix; everything else (functions, constants, types, directives' imports) is imported from the package."
-keywords: [auto-import, components, composables, usem3theme, usem3toast, prefix, optional peer, import, automatyczny import, komponenty, przedrostek, zależność opcjonalna, nazwy usem3]
+keywords: [auto-import, components, composables, usem3theme, usem3toast, prefix, optional peer, import]
 options: [components, composables]
 sources:
   - "nuxt:dist/module.mjs:5-18"

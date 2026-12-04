@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFabMenu }
 related: [MFab, MSplitButton, MMenu, MBottomAppBar]
-keywords: [fab menu, floating menu, floating action menu, expandable fab, quick actions, menu of actions, create menu, pływające menu, menu akcji, szybkie akcje, rozwijany przycisk, dodaj menu, wiele akcji]
+keywords: [fab menu, floating menu, floating action menu, expandable fab, quick actions, menu of actions, create menu]
 sources:
   - "pkg:src/components/MFabMenu.vue:12-20"
   - "pkg:src/components/MFabMenu.vue:22-63"

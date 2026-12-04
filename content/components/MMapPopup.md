@@ -9,7 +9,7 @@ peerDependencies:
   - maplibre-gl
 nuxt: { autoImport: true, name: MMapPopup }
 related: [MMap, MMapMarker, MMapIdentify, MMapHover, MMapFeatureInfo, useMap]
-keywords: [map popup, info window, tooltip, overlay, coordinates, callout, okienko na mapie, dymek, szczegóły punktu]
+keywords: [map popup, info window, tooltip, overlay, coordinates, callout]
 sources:
   - "pkg:src/components/MMapPopup.vue:1-103"
   - "pkg:src/components/MMap.vue:201"

@@ -2,14 +2,11 @@
 id: dynamic-color-and-palettes
 group: foundations
 title: "Dynamic color, palettes and seed colors"
-titlePl: "Kolor dynamiczny, palety i kolor źródłowy"
 summary: "A whole light/dark scheme comes from one source color (hand-picked brand color, image or palette); M3UI offers 40 built-in palettes, seed generation with Material Color Utilities and per-subtree schemes with MScheme."
-summaryPl: "Cały schemat jasny i ciemny powstaje z jednego koloru źródłowego (kolor marki, obraz lub paleta); M3UI ma 40 palet, generowanie ze seeda przez Material Color Utilities i schematy dla fragmentu drzewa przez MScheme."
-keywords: [dynamic color, seed color, source color, palette, scheme, brand color, material you, tonal spot, content color, kolor dynamiczny, kolor źródłowy, paleta, motyw, kolor marki, kolor z logo, schemat kolorów]
+keywords: [dynamic color, seed color, source color, palette, scheme, brand color, material you, tonal spot, content color]
 principles:
   - id: one-source-color
     statement: "Build the scheme from a single source color run through Material's algorithm, so every role keeps accessible contrast; do not hand-edit individual roles."
-    statementPl: "Buduj schemat z jednego koloru źródłowego przepuszczonego przez algorytm Material, aby każda rola zachowała dostępny kontrast; nie poprawiaj ról pojedynczo ręcznie."
     url: "https://m3.material.io/styles/color/system/how-the-system-works"
     mechanisms:
       - kind: composable
@@ -24,7 +21,6 @@ principles:
     gap: null
   - id: choose-source-type
     statement: "Choose the source by what matters most: a hand-picked brand color for a branded product, a content image for media-centric screens, the user's choice for personalization."
-    statementPl: "Źródło wybieraj według tego, co najważniejsze: ręcznie dobrany kolor marki dla produktu z marką, obraz treści dla ekranów skupionych na mediach, wybór użytkownika dla personalizacji."
     url: "https://m3.material.io/styles/color/dynamic/choosing-a-source"
     mechanisms:
       - kind: composable
@@ -39,7 +35,6 @@ principles:
     gap: null
   - id: content-color-locally
     statement: "Content-based color works best on elements adjacent to the source image, not necessarily the whole app."
-    statementPl: "Kolor z treści najlepiej działa na elementach przy obrazie źródłowym, niekoniecznie w całej aplikacji."
     url: "https://m3.material.io/styles/color/dynamic/choosing-a-source"
     mechanisms:
       - kind: component
@@ -51,7 +46,6 @@ principles:
     gap: null
   - id: scheme-variants
     statement: "A scheme variant decides how strongly the source color spreads: tonal spot is calm and seed-led; content and fidelity keep the source hue most visible; neutral and monochrome are near-gray."
-    statementPl: "Wariant schematu decyduje, jak mocno rozchodzi się kolor źródłowy: tonal spot jest spokojny, content i fidelity najwierniej oddają odcień źródła, neutral i monochrome są prawie szare."
     url: "https://m3.material.io/styles/color/system/how-the-system-works"
     mechanisms:
       - kind: prop
@@ -63,7 +57,6 @@ principles:
     gap: null
   - id: static-colors-stay
     statement: "Static (semantic) colors stay fixed while the dynamic scheme changes; they may be harmonized toward primary."
-    statementPl: "Kolory statyczne (semantyczne) zostają stałe, gdy schemat dynamiczny się zmienia; można je harmonizować w stronę primary."
     url: "https://m3.material.io/styles/color/advanced/define-new-colors"
     mechanisms:
       - kind: token
@@ -72,7 +65,6 @@ principles:
     gap: "gaps.md#static-color-harmonization"
   - id: named-palettes-and-custom
     statement: "Offer a curated set of schemes when free color choice is not wanted; custom palettes must define both light and dark."
-    statementPl: "Gdy swobodny wybór koloru nie jest pożądany, daj wybór spośród gotowych schematów; własna paleta musi mieć wersję jasną i ciemną."
     url: "https://m3.material.io/styles/color/static/baseline"
     mechanisms:
       - kind: option
@@ -87,7 +79,6 @@ principles:
     gap: null
   - id: theme-color-meta
     statement: "Extend the scheme to system chrome where the platform allows (status bar, browser bar) so the app feels whole."
-    statementPl: "Rozciągnij schemat na elementy systemu, gdzie platforma pozwala (pasek stanu, pasek przeglądarki), by aplikacja była spójna."
     url: "https://m3.material.io/styles/color/dynamic/user-generated-source"
     mechanisms:
       - kind: option

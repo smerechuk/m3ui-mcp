@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [strokePath, constrain, itemSvg, toDrawSvg, itemBox, MDrawCanvas]
-keywords: [shape, svg path, line, arrow, arrowhead, rectangle, ellipse, outline, diagram, kształt, ścieżka svg, linia, strzałka, grot, prostokąt, elipsa, kontur, rysowanie]
+keywords: [shape, svg path, line, arrow, arrowhead, rectangle, ellipse, outline, diagram]
 sources:
   - "pkg:src/composables/drawGeometry.ts:8-9"
   - "pkg:src/composables/drawGeometry.ts:25-33"

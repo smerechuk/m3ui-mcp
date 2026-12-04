@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFlex }
 related: [MStack, MGrid, MBox, MSpacer, MContainer]
-keywords: [flex, flexbox, layout, row, column, alignment, justify, gap, wrap, inline-flex, układ elastyczny, wiersz, kolumna, wyrównanie, odstęp, zawijanie]
+keywords: [flex, flexbox, layout, row, column, alignment, justify, gap, wrap, inline-flex]
 sources:
   - "pkg:src/components/MFlex.vue:1-74"
   - "pkg:src/__tests__/ssr.test.ts:65-77"

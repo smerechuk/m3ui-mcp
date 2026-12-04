@@ -1,12 +1,11 @@
 ---
 id: theme-palette-contrast
 title: "Theme, palette and contrast switch with persistence in the Nuxt module"
-titlePl: "Przełącznik motywu, palety i kontrastu z zapisem przez moduł Nuxt"
 devices: [phone, tablet, desktop]
 components: [MSegmentedButton, MSection, MColorPicker, MButton, MTopAppBar]
 composables: [useTheme, useColorPalette, useDebounce, seedFromImage]
 guidelines: [dark-mode-and-contrast, dynamic-color-and-palettes, color]
-keywords: [theme, dark mode, palette, contrast, high contrast, seed color, dynamic color, brand color, persistence, cookie, theme switch, motyw, tryb ciemny, paleta, kontrast, kolor firmowy, kolor z logo, zapis ustawień, przełącznik motywu, wygląd]
+keywords: [theme, dark mode, palette, contrast, high contrast, seed color, dynamic color, brand color, persistence, cookie, theme switch]
 sources:
   - "https://m3.material.io/styles/color/system/how-the-system-works"
   - "https://m3.material.io/styles/color/dynamic-color/overview"

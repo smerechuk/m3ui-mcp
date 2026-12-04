@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSparkline }
 related: [MChart, MCandlestickChart, MVitalsChart, MStatCard, MMeterGroup]
-keywords: [sparkline, trend chart, mini chart, svg chart, line chart, area chart, bar chart, wykres liniowy, mini wykres, trend, słupek]
+keywords: [sparkline, trend chart, mini chart, svg chart, line chart, area chart, bar chart, trend]
 sources:
   - "pkg:src/components/MSparkline.vue:1-250"
   - "pkg:src/__tests__/MSparkline.test.ts:28-96"

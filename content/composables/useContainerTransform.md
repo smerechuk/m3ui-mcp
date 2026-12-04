@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3ContainerTransform }
 ssr: ok
 since: "1.1.4"
 related: [MContainerTransform, MCard, MDialog, MBottomSheet, useSpring]
-keywords: [container transform, shared element, expand card, hero transition, card to detail, open from element, morph, expanded view, controller, material motion, przejście kontenera, rozwijanie karty, widok szczegółów, element współdzielony, animacja otwarcia, karta do szczegółów, morfing]
+keywords: [container transform, shared element, expand card, hero transition, card to detail, open from element, morph, expanded view, controller, material motion]
 sources:
   - "pkg:src/composables/useContainerTransform.ts"
   - "pkg:src/components/MContainerTransform.vue"

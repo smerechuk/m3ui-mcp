@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MAnimatedNumber }
 related: [MCountdown, MRelativeTime, MStatCard, MSparkline, motionSprings]
-keywords: [animated number, odometer, counter, rolling digits, currency, duration, time, intl, spring, animowana liczba, licznik, obracające się cyfry, waluta, czas trwania]
+keywords: [animated number, odometer, counter, rolling digits, currency, duration, time, intl, spring]
 sources:
   - "pkg:src/components/MAnimatedNumber.vue:1-327"
   - "pkg:src/__tests__/MAnimatedNumber.test.ts:16-128"

@@ -10,7 +10,7 @@ source:
   path: "src/examples/flick"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/flick"
   site: "https://m3ui.dev/examples/flick"
-keywords: [flick, video, player, shader, shorts, mini player, navigation drawer, odtwarzacz, wideo, miniodtwarzacz, szkielet ładowania]
+keywords: [flick, video, player, shader, shorts, mini player, navigation drawer]
 sources:
   - "docs@a6d865f:src/examples/flick/README.md"
   - "docs@a6d865f:src/examples/registry.ts:111-119"

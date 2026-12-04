@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3Notification }
 ssr: caveats
 since: "0.4.0"
 related: [useToast, MAlert, MSnackbar]
-keywords: [notification, notifications, dark toast, inverse surface, banner message, app notification, status message, loading notification, powiadomienie, powiadomienia, komunikat aplikacji, ciemny komunikat, stan ładowania, zamykane powiadomienie]
+keywords: [notification, notifications, dark toast, inverse surface, banner message, app notification, status message, loading notification]
 sources:
   - "pkg:src/composables/useNotification.ts"
   - "pkg:src/composables/useToast.ts"

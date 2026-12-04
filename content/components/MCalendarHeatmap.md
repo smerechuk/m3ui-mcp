@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MCalendarHeatmap }
 related: [MCalendar, MDatePicker, MSparkline, MStatCard, MTooltip]
-keywords: [calendar heatmap, activity grid, contribution graph, daily activity, heatmap, select day, kalendarz aktywności, mapa ciepła, dni, statystyki dzienne]
+keywords: [calendar heatmap, activity grid, contribution graph, daily activity, heatmap, select day]
 sources:
   - "pkg:src/components/MCalendarHeatmap.vue:1-349"
   - "pkg:src/__tests__/MCalendarHeatmap.test.ts:11-79"

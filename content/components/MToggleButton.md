@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MToggleButton }
 related: [MButton, MIconButton, MButtonGroup, MSegmentedButton]
-keywords: [toggle button, toggle, on off, switch button, checked button, filter toggle, selectable button, shape morph, przycisk przełączany, przełącznik, włącz wyłącz, filtr, zaznaczony przycisk, przycisk wyboru]
+keywords: [toggle button, toggle, on off, switch button, checked button, filter toggle, selectable button, shape morph]
 sources:
   - "pkg:src/components/MToggleButton.vue:14-34"
   - "pkg:src/components/MToggleButton.vue:53-107"

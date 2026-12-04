@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MKbd }
 related: [MHotkeys, MCommandPalette, MSpotlightSearch, MTooltip, MChip]
-keywords: [kbd, keyboard shortcut, hotkey hint, key chip, keycap, separator, skrót klawiszowy, klawisz, podpowiedź skrótu, skróty]
+keywords: [kbd, keyboard shortcut, hotkey hint, key chip, keycap, separator]
 sources:
   - "pkg:src/components/MKbd.vue:1-42"
   - "pkg:src/__tests__/MKbd.test.ts:5-33"

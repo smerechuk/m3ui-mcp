@@ -2,14 +2,11 @@
 id: emphasis-and-hierarchy
 group: expressive
 title: "Emphasis and visual hierarchy"
-titlePl: "Nacisk i hierarchia wizualna"
 summary: "Show importance with a few levers (button emphasis level, color role, size, emphasized type, containment, spacing, placement); each screen gets one dominant action, and M3UI maps these levers to MButton variant/size, MFab, emphasized type tokens and card variants."
-summaryPl: "Ważność pokazuj kilkoma dźwigniami (poziom nacisku przycisku, rola koloru, rozmiar, typografia emphasized, wydzielenie kontenerem, odstępy, położenie); każdy ekran ma jedną dominującą akcję, a M3UI odwzorowuje dźwignie na MButton variant/size, MFab, tokeny typografii emphasized i warianty kart."
-keywords: [hierarchy, emphasis, primary action, filled, tonal, outlined, text button, fab, typography, containment, spacing, placement, hierarchia, nacisk, główna akcja, przycisk, rozmiar, odstępy, kontener, kolejność ważności]
+keywords: [hierarchy, emphasis, primary action, filled, tonal, outlined, text button, fab, typography, containment, spacing, placement]
 principles:
   - id: one-dominant-action
     statement: "Each screen has one high-emphasis control for its primary action; everything else is visibly less important."
-    statementPl: "Każdy ekran ma jedną kontrolkę wysokiego nacisku dla głównej akcji; wszystko inne jest wyraźnie mniej ważne."
     url: "https://m3.material.io/components/all-buttons"
     mechanisms:
       - kind: prop
@@ -21,7 +18,6 @@ principles:
     gap: null
   - id: emphasis-ladder
     statement: "Pair buttons by adjacent emphasis levels: filled with outlined or text, outlined with text."
-    statementPl: "Łącz przyciski o sąsiednich poziomach nacisku: filled z outlined lub text, outlined z text."
     url: "https://m3.material.io/components/all-buttons"
     mechanisms:
       - kind: prop
@@ -33,7 +29,6 @@ principles:
     gap: null
   - id: size-for-importance
     statement: "Size is an emphasis lever: make the key control larger; the largest sizes are for hero buttons, not everyday UI."
-    statementPl: "Rozmiar jest dźwignią nacisku: kluczową kontrolkę zrób większą; największe rozmiary są dla przycisków hero, nie dla codziennego interfejsu."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: prop
@@ -45,7 +40,6 @@ principles:
     gap: null
   - id: type-for-emphasis
     statement: "Use heavier or larger type for the key number or headline, and baseline type around it."
-    statementPl: "Dla kluczowej liczby lub nagłówka używaj cięższego lub większego kroju, a wokół niego kroju bazowego."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: token
@@ -60,7 +54,6 @@ principles:
     gap: "gaps.md#mtext-emphasized-variant"
   - id: color-for-hierarchy
     statement: "Use contrasting color roles to rank elements: primary for the key action, secondary or tertiary for supporting ones, neutral surfaces for the rest."
-    statementPl: "Rangi elementów ustalaj kontrastującymi rolami koloru: primary dla kluczowej akcji, secondary lub tertiary dla wspierających, neutralne powierzchnie dla reszty."
     url: "https://m3.material.io/foundations/usability/overview"
     mechanisms:
       - kind: token
@@ -72,7 +65,6 @@ principles:
     gap: null
   - id: containment-groups
     statement: "Group related content in containers and separate groups with space; supportive items sit in subtle containers, key ones in prominent fills."
-    statementPl: "Powiązane treści grupuj w kontenerach, a grupy rozdzielaj odstępem; elementy wspierające leżą w subtelnych kontenerach, kluczowe w wyraźnych wypełnieniach."
     url: "https://m3.material.io/foundations/usability/applying-m-3-expressive"
     mechanisms:
       - kind: component
@@ -84,7 +76,6 @@ principles:
     gap: null
   - id: placement-in-reach
     statement: "Put the primary action where the thumb reaches, at the bottom of the screen, and keep it the last, most prominent element in the vertical flow."
-    statementPl: "Główną akcję umieść tam, gdzie sięga kciuk, na dole ekranu, jako ostatni i najbardziej wyeksponowany element przepływu pionowego."
     url: "https://m3.material.io/foundations/usability/applying-m-3-expressive"
     mechanisms:
       - kind: component

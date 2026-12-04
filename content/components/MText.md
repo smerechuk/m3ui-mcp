@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MText }
 related: [MTitle, MSubtitle, MSection, MTypewriter]
-keywords: [text, typography, type scale, display, headline, title, body, label, truncate, line clamp, semantic tag, tekst, typografia, nagłówek, przycinanie, skala typograficzna]
+keywords: [text, typography, type scale, display, headline, title, body, label, truncate, line clamp, semantic tag]
 sources:
   - "pkg:src/components/MText.vue:1-122"
   - "pkg:src/styles/theme.css:155-205"

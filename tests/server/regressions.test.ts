@@ -151,10 +151,10 @@ describe('limity JSON i ich kolejne wywołania', () => {
     expect(parsed.truncated?.next?.args.maxChars).toBe(30000)
     expect(parsed.truncated?.next?.args.usedByLimit).toBeUndefined()
   })
-  it('get_guideline zachowuje lang="pl" w stopce Next przy przycięciu Markdown', () => {
-    const r = call(getGuideline, { topic: 'color', lang: 'pl', maxChars: 1000 }, ctx)
+  it('get_guideline nie przyjmuje już parametru lang (warstwa polska usunięta)', () => {
+    const r = call(getGuideline, { topic: 'color', maxChars: 1000 }, ctx)
     expect(r.isError).toBe(false)
-    expect(r.text).toContain('"lang":"pl"')
+    expect(r.text).not.toContain('"lang"')
   })
 
   it('get_tokens w trybie JSON paginuje po offset i zachowuje format json', () => {
@@ -360,9 +360,8 @@ describe('regresje find_token', () => {
 
   it('własne słowa zapytania wygrywają ze słowami słownika (tło strony to surface)', () => {
     expect(first('page background')[0]).toBe('surface')
-    expect(first('tło strony')[0]).toBe('surface')
-    expect(first('tekst pomocniczy')[0]).toBe('on-surface-variant')
-    expect(first('linia podziału')[0]).toBe('outline-variant')
+    expect(first('supporting text')[0]).toBe('on-surface-variant')
+    expect(first('divider line')[0]).toBe('outline-variant')
   })
 
   it('starsze role (background, surface-variant) nie wyprzedzają następców', () => {
@@ -374,14 +373,14 @@ describe('regresje find_token', () => {
 
   it('tokeny z nowymi opisami użycia są znajdowane', () => {
     expect(first('snackbar action')[0]).toBe('inverse-primary')
-    expect(first('kolor sukcesu')[0]).toMatch(/^success/)
-    expect(first('szybka animacja')[0]).toMatch(/^short-/)
+    expect(first('success color')[0]).toMatch(/^success/)
+    expect(first('quick animation')[0]).toMatch(/^short-/)
   })
 
   it('przy zaokrągleniach podpowiada rounded-full (nie ma go w skali motywu)', () => {
-    expect(call(findToken, { intent: 'zaokrąglenie przycisku' }, ctx).text).toContain('`rounded-full`')
+    expect(call(findToken, { intent: 'button corner rounding' }, ctx).text).toContain('`rounded-full`')
     expect(JSON.parse(call(findToken, { intent: 'button corner radius', format: 'json' }, ctx).text).data.note).toContain('rounded-full')
-    expect(call(findToken, { intent: 'tło strony' }, ctx).text).not.toContain('rounded-full')
+    expect(call(findToken, { intent: 'page background' }, ctx).text).not.toContain('rounded-full')
   })
 })
 
@@ -424,17 +423,16 @@ describe('regresje search (synonimy)', () => {
   const ctx = createContext()
   const top = (query: string, n = 3) => JSON.parse(call(search, { query, format: 'json', limit: n }, ctx).text).data.results.map((r: { name: string }) => r.name)
 
-  it('fraza „lista rozwijana” nie dociąga grupy samego słowa „lista”', () => {
-    expect(ctx.engine.expansions('lista rozwijana')).not.toContain('list')
-    expect(top('lista rozwijana', 2)).toContain('MSelect')
+  it('fraza „dropdown list” prowadzi do MSelect', () => {
+    expect(top('dropdown list', 2)).toContain('MSelect')
   })
 
-  it('„podpowiedź” to także MTooltip, nie tylko autouzupełnianie', () => {
-    expect(top('podpowiedź')).toContain('MTooltip')
+  it('„hint” to także MTooltip, nie tylko autouzupełnianie', () => {
+    expect(top('hint')).toContain('MTooltip')
   })
 
   it('formularz ze schematu JSON prowadzi do MFormRenderer', () => {
-    expect(top('formularz ze schematu json')).toContain('MFormRenderer')
+    expect(top('form from json schema')).toContain('MFormRenderer')
   })
 })
 
@@ -581,12 +579,11 @@ describe('wyszukiwanie: słowo „lista” nie przeważa nad frazą', () => {
   const first = (query: string) => ctx.engine.search(query, { limit: 1 })[0]?.name
 
   it('fraza z synonimów liczy się w całości, a rozwinięcia bez sumowania', () => {
-    expect(first('lista rozwijana')).toBe('MSelect')
     expect(first('dropdown select')).toBe('MSelect')
     expect(first('drag and drop list')).toBe('MDragDropList')
   })
 
-  it('„wiersze” nie są synonimem listy', () => {
-    expect(['filterRows', 'createFilter']).toContain(first('filtrowanie wierszy'))
+  it('„rows” nie są synonimem listy', () => {
+    expect(['filterRows', 'createFilter']).toContain(first('filter rows'))
   })
 })

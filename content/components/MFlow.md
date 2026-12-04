@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MFlow }
 related: [MFlowNode, MFlowHandle, MFlowControls, MFlowMinimap, useFlow, useFlowNode, layoutTree, layoutLayered, parseDot, parseMermaid]
-keywords: [flow, node editor, graph, workflow, diagram, canvas, edges, nodes, zoom, pan, layout, diagram przepływu, edytor węzłów, graf, schemat, połączenia]
+keywords: [flow, node editor, graph, workflow, diagram, canvas, edges, nodes, zoom, pan, layout]
 sources:
   - "pkg:src/components/MFlow.vue:12-67"
   - "pkg:src/components/MFlow.vue:93-250"

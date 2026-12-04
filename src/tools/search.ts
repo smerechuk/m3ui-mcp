@@ -8,9 +8,9 @@ export default defineTool({
   name: 'search',
   title: 'Search the M3UI knowledge base',
   description:
-    'Start here. Ranked search over M3UI components, composables, directives, types, theme tokens, Material 3 / Expressive guidelines, screen recipes, example apps, Material Symbols icons and Nuxt module docs. Understands Polish and English (e.g. "okno dialogowe", "pole z maską telefonu", "tabela z kolumnami i filtrem"), typos and prefixes; an exact name is always first. Each result gives the next call to make (get_component, get_guideline, …).',
+    'Start here. Ranked search over M3UI components, composables, directives, types, theme tokens, Material 3 / Expressive guidelines, screen recipes, example apps, Material Symbols icons and Nuxt module docs. Understands names and descriptions (e.g. "dialog", "phone mask field", "table with columns and filter"), typos and prefixes; an exact name is always first. Each result gives the next call to make (get_component, get_guideline, …).',
   shape: {
-    query: z.string().min(1).describe('Name or description of what you need, in English or Polish.'),
+    query: z.string().min(1).describe('Name or description of what you need (English).'),
     kind: z.enum(SEARCH_KINDS as [string, ...string[]]).optional().describe('Limit to one kind of entry.'),
     category: z.string().optional().describe('Component category id (buttons, inputs, feedback, data-display, navigation, layout, …).'),
     limit: z.number().int().min(1).max(50).optional().describe('Number of results (default 10).'),

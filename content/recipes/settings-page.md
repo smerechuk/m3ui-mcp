@@ -1,12 +1,11 @@
 ---
 id: settings-page
 title: "Settings page"
-titlePl: "Strona ustawień"
 devices: [phone, tablet, desktop]
 components: [MTopAppBar, MSection, MList, MListItem, MSwitch, MSegmentedButton, MSelect, MButton, MDivider]
 composables: [useToast]
 guidelines: [interaction-states, accessibility, layout-adaptive]
-keywords: [settings, preferences, switch, toggle, segmented button, list, options, profile, ustawienia, preferencje, przełącznik, opcje, konto, wyloguj, zapamiętanie ustawień]
+keywords: [settings, preferences, switch, toggle, segmented button, list, options, profile]
 sources:
   - "https://m3.material.io/components/lists/overview"
   - "https://m3.material.io/components/switch/overview"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFileUpload }
 related: [MImageCropper, MIconButton, MSpinner, MProgressBar, MButton]
-keywords: [file upload, dropzone, drag and drop, file picker, preview, upload progress, przesyłanie plików, wgrywanie pliku, strefa upuszczania, podgląd zdjęcia, załącznik]
+keywords: [file upload, dropzone, drag and drop, file picker, preview, upload progress]
 sources:
   - "pkg:src/components/MFileUpload.vue:1-336"
   - "pkg:src/__tests__/MFileUpload.test.ts:21-78"

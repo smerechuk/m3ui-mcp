@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSubtitle }
 related: [MText, MTitle, MSection]
-keywords: [subtitle, secondary text, muted text, caption, body text, description, podtytuł, tekst pomocniczy, opis, tekst drugorzędny]
+keywords: [subtitle, secondary text, muted text, caption, body text, description]
 sources:
   - "pkg:src/components/MSubtitle.vue:1-38"
   - "pkg:src/components/MText.vue:49-51"

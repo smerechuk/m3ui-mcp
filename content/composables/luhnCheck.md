@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.4.0"
 related: [detectCardBrand, isValidCardNumber, formatCardNumber, isValidExpiry, MCreditCardInput]
-keywords: [luhn, mod 10, checksum, check digit, card number, credit card validation, typo detection, suma kontrolna, cyfra kontrolna, walidacja karty, algorytm luhna, numer karty, literówka]
+keywords: [luhn, mod 10, checksum, check digit, card number, credit card validation, typo detection]
 sources:
   - "pkg:src/composables/cardBrand.ts"
   - "pkg:src/components/MCreditCardInput.vue"

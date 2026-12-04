@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSpotlightSearch }
 related: [MCommandPalette, MSearchBar, MSearchField, MKbd, MSpinner]
-keywords: [spotlight, search overlay, async search, global search, hotkey, debounce, wyszukiwanie, nakładka wyszukiwania, szukaj, wyniki]
+keywords: [spotlight, search overlay, async search, global search, hotkey, debounce]
 sources:
   - "pkg:src/components/MSpotlightSearch.vue:1-281"
   - "pkg:src/composables/_useScrollLock.ts:1-41"

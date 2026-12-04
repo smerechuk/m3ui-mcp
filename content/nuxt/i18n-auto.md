@@ -1,9 +1,8 @@
 ---
 id: i18n-auto
 title: "Built-in text and locale: 'auto' with @nuxtjs/i18n"
-titlePl: "Teksty wbudowane i język: 'auto' z @nuxtjs/i18n"
 summary: "How the module chooses the text built into components (pagination, pickers, dialogs): English by default, a preset code, your own strings, or 'auto' to follow @nuxtjs/i18n; there is no Polish preset, so a Polish app passes its own strings."
-keywords: [locale, i18n, nuxtjs i18n, auto, preset, translation, polish, m3locale, language, tłumaczenie, polski, język, teksty komponentów, lokalizacja, brak polskiego zestawu]
+keywords: [locale, i18n, nuxtjs i18n, auto, preset, translation, polish, m3locale, language]
 options: [locale]
 sources:
   - "nuxt:dist/module.d.mts:4-22"

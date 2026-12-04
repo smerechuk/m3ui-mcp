@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MCircleProgressBar }
 related: [MProgressBar, MLoadingIndicator, MSpinner, MStatCard, MPageProgress]
-keywords: [circular progress, ring, progress ring, donut, percent, determinate, indeterminate, wavy, gauge, kółko postępu, pierścień, postęp, procent, koło, okrągły wskaźnik, ładowanie]
+keywords: [circular progress, ring, progress ring, donut, percent, determinate, indeterminate, wavy, gauge]
 sources:
   - "pkg:src/components/MCircleProgressBar.vue"
   - "pkg:src/__tests__/MProgressBar.test.ts"

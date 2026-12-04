@@ -2,14 +2,11 @@
 id: interaction-states
 group: foundations
 title: "Interaction states: state layers, ripple, focus ring"
-titlePl: "Stany interakcji: warstwy stanu, ripple, obwódka fokusa"
 summary: "M3 shows hover, focus, pressed, dragged and disabled with a tinted state layer of fixed opacity (8/10/10/16 percent) and a 3dp secondary focus ring; M3UI gives them as v-state-layer, v-ripple and v-focus-ring, and the components apply them for you."
-summaryPl: "M3 pokazuje hover, fokus, wciśnięcie, przeciąganie i wyłączenie półprzezroczystą warstwą stanu o stałej przezroczystości (8/10/10/16 procent) oraz obwódką fokusa 3dp w kolorze secondary; M3UI daje je jako v-state-layer, v-ripple i v-focus-ring, a komponenty stosują je same."
-keywords: [state layer, hover, focus, pressed, dragged, disabled, ripple, focus ring, focus-visible, long press, swipe, stany, warstwa stanu, fokus, wciśnięcie, przeciąganie, wyłączony, przytrzymanie, przesunięcie]
+keywords: [state layer, hover, focus, pressed, dragged, disabled, ripple, focus ring, focus-visible, long press, swipe]
 principles:
   - id: state-layer-opacities
     statement: "Mark an element's state with an overlay in the content color at fixed opacities: hover 8%, focus 10%, pressed 10%, dragged 16%; only one state layer at a time."
-    statementPl: "Stan elementu oznacz nakładką w kolorze zawartości o stałej przezroczystości: hover 8%, fokus 10%, wciśnięcie 10%, przeciąganie 16%; w danej chwili tylko jedna warstwa stanu."
     url: "https://m3.material.io/foundations/interaction/states/state-layers"
     mechanisms:
       - kind: directive
@@ -21,7 +18,6 @@ principles:
     gap: "gaps.md#state-layer-opacity-drift"
   - id: disabled-looks-disabled
     statement: "A disabled control drops to 38% content opacity and gets no state layer; it need not meet contrast ratios."
-    statementPl: "Wyłączony element spada do 38% przezroczystości zawartości i nie dostaje warstwy stanu; nie musi spełniać wymagań kontrastu."
     url: "https://m3.material.io/foundations/interaction/states/state-layers"
     mechanisms:
       - kind: token
@@ -30,7 +26,6 @@ principles:
     gap: null
   - id: ripple-on-press
     statement: "A press adds a ripple expanding from the touch point, in the content color, clipped to the element's shape."
-    statementPl: "Wciśnięcie dodaje ripple rozchodzący się z punktu dotyku, w kolorze zawartości, przycięty do kształtu elementu."
     url: "https://m3.material.io/foundations/interaction/states/applying-states"
     mechanisms:
       - kind: directive
@@ -42,7 +37,6 @@ principles:
     gap: null
   - id: visible-keyboard-focus
     statement: "Every interactive element shows a clear focus indicator for keyboard users, not for mouse or touch."
-    statementPl: "Każdy element interaktywny pokazuje wyraźny wskaźnik fokusa dla użytkowników klawiatury, nie dla myszy ani dotyku."
     url: "https://m3.material.io/components/app-bars/accessibility"
     mechanisms:
       - kind: directive
@@ -51,7 +45,6 @@ principles:
     gap: "gaps.md#focus-ring-variants"
   - id: no-hover-on-touch
     statement: "Do not rely on hover for anything essential; touch screens have none, and state must still be readable from press and focus."
-    statementPl: "Nie opieraj niczego istotnego na hoverze; ekrany dotykowe go nie mają, a stan musi być czytelny także z wciśnięcia i fokusa."
     url: "https://m3.material.io/foundations/interaction/states/state-layers"
     mechanisms:
       - kind: class
@@ -60,7 +53,6 @@ principles:
     gap: null
   - id: gestures-need-alternatives
     statement: "Gestures (long press, swipe) must have a visible alternative; they speed up experts, they do not replace buttons."
-    statementPl: "Gesty (przytrzymanie, przesunięcie) muszą mieć widoczną alternatywę; przyspieszają pracę, ale nie zastępują przycisków."
     url: "https://m3.material.io/foundations/interaction/gestures"
     mechanisms:
       - kind: directive
@@ -75,7 +67,6 @@ principles:
     gap: null
   - id: scroll-elevation
     statement: "A top app bar changes its surface when content scrolls beneath it, instead of carrying a shadow at rest."
-    statementPl: "Górny pasek aplikacji zmienia powierzchnię, gdy treść przewija się pod nim, zamiast mieć cień w spoczynku."
     url: "https://m3.material.io/components/app-bars/overview"
     mechanisms:
       - kind: directive

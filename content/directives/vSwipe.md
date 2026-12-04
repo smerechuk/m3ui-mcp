@@ -5,7 +5,7 @@ entry: "@m3ui-vue/m3ui-vue"
 globallyRegistered: true
 ssr: ok
 related: [MSwipeToDismiss, vLongPress, MCarousel, MTabs]
-keywords: [swipe, swipe gesture, flick, drag gesture, touch gesture, swipe left, swipe right, swipe up, swipe down, touch-action, pan-y, przesunięcie palcem, gest, machnięcie, przeciągnięcie, przesuń w lewo, przesuń w prawo, v-swipe]
+keywords: [swipe, swipe gesture, flick, drag gesture, touch gesture, swipe left, swipe right, swipe up, swipe down, touch-action, pan-y, v-swipe]
 sources:
   - "pkg:src/directives/vSwipe.ts:1-197"
   - "pkg:src/plugin.ts:149"

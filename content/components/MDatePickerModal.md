@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MDatePickerModal }
 related: [MDatePicker, MDateRangePickerModal, MTimePickerModal, MDialog]
-keywords: [date picker modal, modal calendar, dialog date picker, date input mode, kalendarz modalny, okno wyboru daty, data, wpisywanie daty]
+keywords: [date picker modal, modal calendar, dialog date picker, date input mode, data]
 sources:
   - "pkg:src/components/MDatePickerModal.vue:18-42"
   - "pkg:src/components/MDatePickerModal.vue:56-165"

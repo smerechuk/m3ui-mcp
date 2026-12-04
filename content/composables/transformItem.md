@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [itemBox, unionBox, inLasso, MDrawCanvas, useDrawing]
-keywords: [transform, move, translate, scale, resize, drag selection, origin, flip, mirror, immutable update, przesuwanie, skalowanie, zmiana rozmiaru, transformacja, odbicie lustrzane, zaznaczenie, element rysunku, punkt odniesienia]
+keywords: [transform, move, translate, scale, resize, drag selection, origin, flip, mirror, immutable update]
 sources:
   - "pkg:src/composables/drawGeometry.ts:331-340"
   - "pkg:src/components/MDrawCanvas.vue:376-392"

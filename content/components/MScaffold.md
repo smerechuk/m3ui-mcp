@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MScaffold }
 related: [MTopAppBar, MNavigationBar, MFab, MSnackbar, useUndo, useToast, MListDetail]
-keywords: [scaffold, app frame, app shell, layout, top app bar, bottom bar, fab, snackbar host, snackbar, page layout, szkielet aplikacji, uklad strony, pasek gorny, pasek dolny, przycisk akcji, komunikat]
+keywords: [scaffold, app frame, app shell, layout, top app bar, bottom bar, fab, snackbar host, snackbar, page layout]
 sources:
   - "pkg:src/components/MScaffold.vue"
   - "pkg:dist/api.json"

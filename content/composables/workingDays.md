@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [addWorkingDays, scheduleTasks, criticalPath, taskSpan, MGantt, MResourceTimeline]
-keywords: [working days, business days, workdays, count days, holidays, calendar, duration, lead time, dni robocze, liczba dni roboczych, weekend, święta, kalendarz, czas realizacji, ile dni]
+keywords: [working days, business days, workdays, count days, holidays, calendar, duration, lead time, weekend]
 sources:
   - "pkg:src/composables/ganttSchedule.ts"
   - "pkg:src/composables/_ganttTime.ts"

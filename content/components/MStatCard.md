@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MStatCard }
 related: [MCard, MAnimatedNumber, MSparkline, MMeterGroup, MSkeleton]
-keywords: [stat card, kpi card, metric card, trend, dashboard, skeleton, karta statystyk, kafelek kpi, metryka, wskaźnik]
+keywords: [stat card, kpi card, metric card, trend, dashboard, skeleton]
 sources:
   - "pkg:src/components/MStatCard.vue:1-69"
   - "pkg:src/components/MIcon.vue:31-38"

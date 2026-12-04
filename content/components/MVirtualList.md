@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MVirtualList }
 related: [MList, MListItem, MScrollField, MDataTable, MCircleProgressBar]
-keywords: [virtual list, virtualized, windowing, long list, infinite scroll, load more, end reached, scroll to index, lista wirtualna, dluga lista, doladowanie, przewijanie]
+keywords: [virtual list, virtualized, windowing, long list, infinite scroll, load more, end reached, scroll to index]
 sources:
   - "pkg:src/components/MVirtualList.vue"
   - "pkg:dist/api.json"

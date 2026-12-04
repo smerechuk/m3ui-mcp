@@ -9,7 +9,7 @@ peerDependencies:
   - maplibre-gl
 nuxt: { autoImport: true, name: MMapGeoJson }
 related: [MMap, MMapFilter, MMapIdentify, MMapHover, MMapPopup, useMap, useThemeTokens]
-keywords: [geojson, map layer, vector layer, polygon, polyline, points, cluster, theme colors, warstwa geojson, poligony, trasy, punkty, dane przestrzenne]
+keywords: [geojson, map layer, vector layer, polygon, polyline, points, cluster, theme colors]
 sources:
   - "pkg:src/composables/_mapStyle.ts:8-10"
   - "pkg:src/components/MMapIdentify.vue:49"

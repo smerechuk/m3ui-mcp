@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MLoadingOverlay }
 related: [MSpinner, MLoadingIndicator, MProgressBar, MSkeleton, MPageProgress, MDialog]
-keywords: [loading overlay, busy, spinner overlay, blocking loader, fullscreen loader, loading screen, saving, wait, blur, nakładka ładowania, ładowanie, zajęty, czekaj, zapisywanie, blokada ekranu, kręciołek, pełny ekran]
+keywords: [loading overlay, busy, spinner overlay, blocking loader, fullscreen loader, loading screen, saving, wait, blur]
 sources:
   - "pkg:src/components/MLoadingOverlay.vue"
   - "pkg:src/components/MSpinner.vue"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTreeTable }
 related: [MTree, MTable, MDataTable, MList, MExpansionPanel]
-keywords: [tree table, hierarchical table, nested rows, expandable rows, tree grid, file system, org chart, locations, tabela drzewiasta, drzewo, zagnieżdżone wiersze, hierarchia, lokalizacje magazynowe, struktura]
+keywords: [tree table, hierarchical table, nested rows, expandable rows, tree grid, file system, org chart, locations]
 sources:
   - "pkg:src/components/MTreeTable.vue"
   - "pkg:src/components/MTable.vue"

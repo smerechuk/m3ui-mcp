@@ -3,13 +3,12 @@ id: material-web-split-button
 kind: spec
 group: material-web
 title: "Split button: md-gb-split-button (labs gb, Expressive)"
-titlePl: "Przycisk dzielony"
 summary: "Labs gb split button: a leading main-action button and a trailing menu button (popovertarget) 2dp apart, colours filled/elevated/tonal/outlined, sizes xs–xl, selected while the popover is open; M3UI MSplitButton takes label, icon and items, with aria-haspopup menu on the toggle."
 mdElements: [md-gb-split-button]
 mdStatus: labs-gb
 m3ui: [MSplitButton, MButtonGroup, MMenu]
 m3: { component: "Split button", url: "https://m3.material.io/components/split-button", expressive: true }
-keywords: [split button, menu button, popover, popovertarget, main action, dropdown, expressive, labs gb, przycisk dzielony, akcja główna, menu rozwijane, strzałka]
+keywords: [split button, menu button, popover, popovertarget, main action, dropdown, expressive, labs gb]
 sources:
   - "material-web@875a8b6:labs/gb/components/splitbutton/split-button-element.ts:22-132"
   - "material-web@875a8b6:labs/gb/components/splitbutton/split-button.ts:11-14"

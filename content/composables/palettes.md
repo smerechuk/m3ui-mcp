@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: null
 related: [useColorPalette, createM3UI, SEED_PALETTE, generateScheme, MScheme]
-keywords: [palettes, palette list, built-in palettes, custom palettes, palette picker, 40 palettes, seed color, lista palet, wbudowane palety, własna paleta, wybór palety, kolor przewodni]
+keywords: [palettes, palette list, built-in palettes, custom palettes, palette picker, 40 palettes, seed color]
 sources:
   - "pkg:src/composables/useColorPalette.ts"
   - "pkg:src/plugin.ts"

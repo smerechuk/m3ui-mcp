@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MButton }
 related: [MIconButton, MToggleButton, MSplitButton, MButtonGroup, MFab, MExportButton]
-keywords: [button, cta, action, submit, filled button, tonal button, outlined button, text button, elevated button, loading button, przycisk, akcja, zatwierdź, wyślij, zapisz, główne działanie, przycisk ładowania]
+keywords: [button, cta, action, submit, filled button, tonal button, outlined button, text button, elevated button, loading button]
 sources:
   - "pkg:src/components/MButton.vue:15-71"
   - "pkg:src/components/MButton.vue:73-97"

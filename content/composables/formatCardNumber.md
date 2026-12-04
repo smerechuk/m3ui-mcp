@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.4.0"
 related: [detectCardBrand, luhnCheck, isValidCardNumber, isValidExpiry, MCreditCardInput, MTextField]
-keywords: [format card number, card number mask, spaces, grouping, 4242 4242, input mask, credit card, display card, formatowanie numeru karty, maska karty, grupowanie cyfr, spacje, numer karty, wyświetlanie karty]
+keywords: [format card number, card number mask, spaces, grouping, 4242 4242, input mask, credit card, display card]
 sources:
   - "pkg:src/composables/cardBrand.ts"
   - "pkg:src/components/MCreditCardInput.vue"

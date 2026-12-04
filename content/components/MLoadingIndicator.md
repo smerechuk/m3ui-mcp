@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MLoadingIndicator }
 related: [MSpinner, MCircleProgressBar, MProgressBar, MPullToRefresh, MLoadingOverlay, MSkeleton]
-keywords: [loading indicator, morphing shape, expressive loader, contained, activity, wait, indeterminate, loading state, wskaźnik ładowania, ładowanie, animowany kształt, oczekiwanie, wczytywanie, ekspresyjny]
+keywords: [loading indicator, morphing shape, expressive loader, contained, activity, wait, indeterminate, loading state]
 sources:
   - "pkg:src/components/MLoadingIndicator.vue"
   - "pkg:dist/api.json"

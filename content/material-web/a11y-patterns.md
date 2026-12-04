@@ -3,9 +3,8 @@ id: material-web-a11y-patterns
 kind: spec
 group: material-web
 title: "Accessibility patterns in Material Web and how M3UI compares"
-titlePl: "Wzorce dostępności w Material Web i porównanie z M3UI"
 summary: "Focus ring, roving tabindex, list and menu keyboard navigation, tabs and chip-set arrows, dialog focus trap and Escape, tooltip and select behaviour in Material Web, each compared with M3UI (src/composables, directives and components): what M3UI does, what it leaves to you."
-keywords: [accessibility, a11y, aria, focus ring, focus-visible, roving tabindex, focus trap, escape stack, scroll lock, typeahead, tablist, listbox, dialog, keyboard, dostępność, nawigacja klawiaturą, pułapka fokusu, fokus, klawiatura, czytnik ekranu]
+keywords: [accessibility, a11y, aria, focus ring, focus-visible, roving tabindex, focus trap, escape stack, scroll lock, typeahead, tablist, listbox, dialog, keyboard]
 sources:
   - "material-web@875a8b6:focus/internal/focus-ring.ts:66-92"
   - "material-web@875a8b6:list/internal/list-controller.ts:78-200"

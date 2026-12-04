@@ -1,12 +1,11 @@
 ---
 id: bottom-sheet-actions
 title: "Bottom sheet with actions"
-titlePl: "Arkusz dolny z akcjami"
 devices: [phone, tablet, desktop]
 components: [MBottomSheet, MList, MListItem, MButton, MIconButton, MMenu, MMenuItem, MSideSheet]
 composables: [useWindowSizeClass, useToast]
 guidelines: [layout-adaptive, accessibility, motion]
-keywords: [bottom sheet, action sheet, modal sheet, row actions, context menu, side sheet, partial sheet, arkusz dolny, akcje wiersza, menu kontekstowe, arkusz boczny, wybór akcji, długie przytrzymanie]
+keywords: [bottom sheet, action sheet, modal sheet, row actions, context menu, side sheet, partial sheet]
 sources:
   - "https://m3.material.io/components/bottom-sheets/overview"
   - "https://m3.material.io/components/side-sheets/overview"

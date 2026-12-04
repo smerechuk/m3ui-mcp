@@ -3,13 +3,12 @@ id: material-web-menu
 kind: spec
 group: material-web
 title: "Menu: md-menu, md-menu-item, md-sub-menu"
-titlePl: "Menu"
 summary: "Anchored popup with role=menu, items with roving tabindex, wrap-around arrows, typeahead, Escape and focus-out closing, restore-focus and cascading sub-menus (ArrowRight/Left, 400ms hover delay); 112dp min width, extra-small corners, level2; M3UI MMenu has arrows and Escape but no role, typeahead, Home/End or focus return."
 mdElements: [md-menu, md-menu-item, md-sub-menu, md-gb-menu, md-gb-menu-group, md-gb-menu-item]
 mdStatus: stable
 m3ui: [MMenu, MMenuItem, MMenuDivider, MContextMenu]
 m3: { component: "Menus", url: "https://m3.material.io/components/menus", expressive: false }
-keywords: [menu, dropdown, menu item, sub menu, cascading, typeahead, roving tabindex, anchor, positioning, popover, role menu, menuitem, menu rozwijane, podmenu, element menu, kotwica, nawigacja klawiaturą]
+keywords: [menu, dropdown, menu item, sub menu, cascading, typeahead, roving tabindex, anchor, positioning, popover, role menu, menuitem]
 sources:
   - "material-web@875a8b6:docs/components/menu.md:1-640"
   - "material-web@875a8b6:menu/internal/menu.ts:273-322"

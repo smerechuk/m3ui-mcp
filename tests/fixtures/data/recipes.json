@@ -4,7 +4,6 @@
   {
    "id": "confirm-destructive-action",
    "title": "Confirm a destructive action",
-   "titlePl": "Potwierdzenie destrukcyjnej akcji",
    "devices": [
     "phone",
     "desktop"

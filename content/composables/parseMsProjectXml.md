@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [toMsProjectXml, parseGanttCsv, parseGanttJson, scheduleTasks, MGantt]
-keywords: [import, microsoft project, mspdi, xml, projectlibre, ganttproject, outline, predecessors, baseline, dates auto, parse, wczytaj plik projektu, import xml, hierarchia zadań, poprzednicy, linia bazowa, daty, odczyt]
+keywords: [import, microsoft project, mspdi, xml, projectlibre, ganttproject, outline, predecessors, baseline, dates auto, parse, import xml]
 sources:
   - "pkg:src/composables/ganttFormats.ts"
   - "pkg:src/composables/_ganttTime.ts"

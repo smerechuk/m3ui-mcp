@@ -1,12 +1,11 @@
 ---
 id: mobile-scan-screen
 title: "Scan screen for a phone: large targets, one main action, clear feedback"
-titlePl: "Ekran skanowania na telefonie: duże cele dotykowe, jedno główne działanie, wyraźna informacja zwrotna"
 devices: [phone, tablet]
 components: [MTopAppBar, MCard, MIcon, MProgressBar, MTextField, MButton, MBottomSheet, MList, MListItem]
 composables: [useWindowSizeClass]
 guidelines: [accessibility, interaction-states, layout-adaptive]
-keywords: [scanner, telefon, barcode, warehouse, picking, touch targets, gloves, haptic, hardware scanner, ekran skanera, skanowanie telefonem, camera, skan, skaner, kod kreskowy, magazyn, zbieranie, rękawice, czytnik]
+keywords: [scanner, barcode, warehouse, picking, touch targets, gloves, haptic, hardware scanner, camera, skaner]
 sources:
   - "https://m3.material.io/foundations/designing/structure"
   - "https://m3.material.io/foundations/accessible-design/accessibility-basics"

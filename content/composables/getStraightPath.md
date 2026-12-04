@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [getBezierPath, getSmoothStepPath, getStepPath, arrowPath, MFlow]
-keywords: [straight line, edge path, direct connector, line between nodes, graph, network, linia prosta, krawędź, ścieżka, połączenie bezpośrednie, graf, sieć]
+keywords: [straight line, edge path, direct connector, line between nodes, graph, network]
 sources:
   - "pkg:src/composables/flowPaths.ts"
   - "pkg:src/components/MFlow.vue"

@@ -2,14 +2,11 @@
 id: shape-morph
 group: expressive
 title: "Shape library and shape morph"
-titlePl: "Biblioteka kształtów i morfing"
 summary: "M3 Expressive adds 35 abstract shapes and spring-driven morphing between shapes for decoration, state and feedback; M3UI has MShape (all 35 names, spring morph), toggle buttons that morph pill to square, and a morphing MLoadingIndicator."
-summaryPl: "M3 Expressive dodaje 35 abstrakcyjnych kształtów i morfing sprężynowy między nimi do dekoracji, stanu i informacji zwrotnej; M3UI ma MShape (wszystkie 35 nazw, morfing sprężynowy), przyciski przełączane zmieniające kształt z pigułki w kwadrat oraz morfujący MLoadingIndicator."
-keywords: [shape morph, morphing, abstract shapes, cookie, flower, burst, avatar crop, toggle button, loading indicator, kształt, morfing, kształty abstrakcyjne, przycięcie awatara, przycisk przełączany, wskaźnik ładowania]
+keywords: [shape morph, morphing, abstract shapes, cookie, flower, burst, avatar crop, toggle button, loading indicator]
 principles:
   - id: shape-library
     statement: "Use the 35-shape library for decorative detail such as image crops and avatars, mixing round and square shapes for contrast."
-    statementPl: "Bibliotekę 35 kształtów stosuj do dekoracyjnych detali, takich jak przycinanie obrazów i awatary, mieszając kształty okrągłe i kwadratowe dla kontrastu."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: component
@@ -21,7 +18,6 @@ principles:
     gap: null
   - id: morph-with-spatial-spring
     statement: "Morph between shapes on the Expressive spatial spring, so the change feels physical rather than a cross-fade."
-    statementPl: "Morfuj między kształtami na sprężynie przestrzennej Expressive, aby zmiana była fizyczna, a nie przenikaniem."
     url: "https://m3.material.io/styles/shape/shape-morph"
     mechanisms:
       - kind: prop
@@ -33,7 +29,6 @@ principles:
     gap: null
   - id: morph-signals-state
     statement: "Use morph for state: a toggle changes from round to square when selected and squishes while pressed."
-    statementPl: "Morfingu używaj do pokazania stanu: przycisk przełączany zmienia się z okrągłego na kwadratowy po wybraniu i ściska się podczas wciśnięcia."
     url: "https://m3.material.io/components/buttons/guidelines"
     mechanisms:
       - kind: component
@@ -48,7 +43,6 @@ principles:
     gap: null
   - id: morph-as-feedback
     statement: "A continuously morphing shape is an expressive way to show a wait; keep it small and respect reduced motion."
-    statementPl: "Nieustannie morfujący kształt to ekspresyjny sposób pokazania oczekiwania; niech będzie mały i respektuje ograniczenie ruchu."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: component
@@ -57,7 +51,6 @@ principles:
     gap: null
   - id: contrast-in-shape
     statement: "Break from the surrounding shape style to draw attention to one element, and avoid shrinking essential actions into small shapes."
-    statementPl: "Odejdź od otaczającego stylu kształtów, by zwrócić uwagę na jeden element, i unikaj zmniejszania istotnych akcji do małych kształtów."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: prop
@@ -66,7 +59,6 @@ principles:
     gap: null
   - id: web-has-no-official-api
     statement: "M3 provides shape morph through platform APIs (Compose); a web library must supply its own implementation."
-    statementPl: "M3 udostępnia morfing kształtów przez API platformowe (Compose); biblioteka webowa musi dostarczyć własną implementację."
     url: "https://m3.material.io/styles/shape/shape-morph"
     mechanisms:
       - kind: component

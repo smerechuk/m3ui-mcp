@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MCommentThread }
 related: [MReactions, MAvatarGroup, MChatBubble, MMentionField, MAvatar]
-keywords: [comments, comment thread, replies, discussion, mentions, reactions, komentarze, odpowiedzi, dyskusja, wątek, wzmianki]
+keywords: [comments, comment thread, replies, discussion, mentions, reactions]
 sources:
   - "pkg:src/components/MCommentThread.vue"
   - "pkg:src/components/_commentThread.ts"

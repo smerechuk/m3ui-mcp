@@ -5,7 +5,7 @@ entry: "@m3ui-vue/m3ui-vue"
 globallyRegistered: true
 ssr: ok
 related: [MShape, MBadge, MChip, vReveal]
-keywords: [sparkle, twinkle, stars, glitter, new feature highlight, attention, premium highlight, decoration, shape-morph, iskry, błysk, gwiazdki, wyróżnienie nowości, przyciągnięcie uwagi, dekoracja, v-sparkle]
+keywords: [sparkle, twinkle, stars, glitter, new feature highlight, attention, premium highlight, decoration, shape-morph, v-sparkle]
 sources:
   - "pkg:src/directives/vSparkle.ts:1-180"
   - "pkg:src/plugin.ts:152"

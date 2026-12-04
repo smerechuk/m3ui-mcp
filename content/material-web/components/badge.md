@@ -3,13 +3,12 @@ id: material-web-badge
 kind: spec
 group: material-web
 title: "Badge: md-badge (labs)"
-titlePl: "Plakietka (badge)"
 summary: "Labs element: 6dp dot or 16dp large badge with a text value, error colours, corner-full; no ARIA of its own; M3UI MBadge overlays a count (max 99) or dot on a child with colour and position options."
 mdElements: [md-badge, md-gb-badge]
 mdStatus: labs
 m3ui: [MBadge]
 m3: { component: "Badges", url: "https://m3.material.io/components/badges", expressive: false }
-keywords: [badge, notification, count, dot, indicator, labs, plakietka, licznik, powiadomienie, kropka, wskaźnik]
+keywords: [badge, notification, count, dot, indicator, labs]
 sources:
   - "material-web@875a8b6:labs/badge/internal/badge.ts:10-24"
   - "material-web@875a8b6:labs/badge/internal/_badge.scss:40-75"

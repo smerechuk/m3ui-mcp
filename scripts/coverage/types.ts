@@ -173,7 +173,6 @@ export interface BuiltResult {
     content: {
       files: ContentFile[]
       synonyms: OptionalJson<{ schemaVersion?: number; groups?: unknown[] }>
-      iconsPl: OptionalJson<{ schemaVersion?: number; icons?: Record<string, unknown> }>
       mdTokens: OptionalJson<Record<string, unknown> & { source?: { sha?: string; files?: unknown[] } }>
       gaps: { text: string; file: string } | null
     }

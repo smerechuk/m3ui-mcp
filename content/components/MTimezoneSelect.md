@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MTimezoneSelect }
 related: [MCountrySelect, MDatePicker, MAutocomplete]
-keywords: [timezone, time zone, iana, utc, offset, picker, select, strefa czasowa, wybór strefy, utc offset, czas lokalny]
+keywords: [timezone, time zone, iana, utc, offset, picker, select, utc offset]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MTimezoneSelect.vue:58-106"

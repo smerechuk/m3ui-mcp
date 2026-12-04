@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: [maplibre-gl]
 nuxt: { autoImport: true, name: MMapDraw }
 related: [MMap, MMapCluster, MMapRoute]
-keywords: [map draw, geojson, draw shapes, polygon, line, point, map editor, vector edit, rysowanie na mapie, kształty, wielokąt, linia, punkt, edytor mapy]
+keywords: [map draw, geojson, draw shapes, polygon, line, point, map editor, vector edit]
 sources:
   - "pkg:src/components/MMapDraw.vue:1-602"
   - "pkg:dist/api.json"

@@ -7,7 +7,7 @@ ssr: ok
 since: "1.7.0"
 covers: [email, url, minLength, maxLength, min, max, pattern, sameAs, isEmpty]
 related: [MForm, MTextField, MSelect, MCheckbox]
-keywords: [validation rules, required, email, url, min, max, pattern, sameas, isempty, form validation, rules, walidacja, reguły, wymagane, walidator pola]
+keywords: [validation rules, required, email, url, min, max, pattern, sameas, isempty, form validation, rules]
 sources:
   - "pkg:dist/api.json"
 verified:

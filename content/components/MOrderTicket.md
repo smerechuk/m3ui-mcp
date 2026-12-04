@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MOrderTicket }
 related: [MTicket, MReceipt, MCountdown, MChip, MButton]
-keywords: [order ticket, kitchen ticket, kds, comanda, queue card, checklist, timer, sla, zlecenie, bilet zamówienia, kompletacja, licznik czasu, lista pozycji]
+keywords: [order ticket, kitchen ticket, kds, comanda, queue card, checklist, timer, sla]
 sources:
   - "pkg:src/components/MOrderTicket.vue:1-217"
   - "pkg:src/__tests__/MOrderTicket.test.ts:13-68"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: [maplibre-gl]
 nuxt: { autoImport: true, name: MMapRoute }
 related: [MMap, MTrackingTimeline, MMapDraw, MMapCluster]
-keywords: [map route, delivery, tracking, vehicle, path, navigation, stops, routing, osrm, trasa, mapa, dostawa, śledzenie, pojazd, nawigacja, przystanki]
+keywords: [map route, delivery, tracking, vehicle, path, navigation, stops, routing, osrm]
 sources:
   - "pkg:src/components/MMapRoute.vue:1-524"
   - "pkg:src/composables/mapRouting.ts:1-55"

@@ -3,13 +3,12 @@ id: material-web-checkbox
 kind: spec
 group: material-web
 title: "Checkbox: md-checkbox, md-gb-checkbox"
-titlePl: "Pole wyboru (checkbox)"
 summary: "18dp box with 2dp corners and 2dp outline in a 40dp state layer and 48dp touch target; form-associated with required/value/validity; indeterminate exposed as aria-checked=mixed."
 mdElements: [md-checkbox, md-gb-checkbox]
 mdStatus: stable
 m3ui: [MCheckbox]
 m3: { component: "Checkbox", url: "https://m3.material.io/components/checkbox", expressive: false }
-keywords: [checkbox, indeterminate, mixed, form, required, aria-label, touch target, pole wyboru, zaznaczenie, zaznacz wszystko, częściowo zaznaczony]
+keywords: [checkbox, indeterminate, mixed, form, required, aria-label, touch target]
 sources:
   - "material-web@875a8b6:docs/components/checkbox.md:66-122"
   - "material-web@875a8b6:checkbox/internal/checkbox.ts:65-178"

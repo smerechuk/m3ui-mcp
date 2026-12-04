@@ -7,7 +7,7 @@ ssr: ok
 since: "1.8.0"
 covers: [isValueField, emptyValue, normalizeOptions]
 related: [MFormRenderer, MFormBuilder, MForm]
-keywords: [form schema, visiblewhen, conditional field, field visible, empty value, default value, normalize options, value field, json form, formularz ze schematu, pole warunkowe, widoczność pola, wartość pusta, opcje pola]
+keywords: [form schema, visiblewhen, conditional field, field visible, empty value, default value, normalize options, value field, json form]
 sources:
   - "pkg:src/components/MFormRenderer.vue:1-114"
   - "pkg:src/components/MFormRenderer.vue:185"

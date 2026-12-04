@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MDrawToolbar }
 related: [MDrawCanvas, MDrawLayers, useDrawing, MColorPickerModal]
-keywords: [draw toolbar, tools, colors, sizes, undo, redo, drawing, pasek narzędzi, kolory, rozmiary, rysowanie]
+keywords: [draw toolbar, tools, colors, sizes, undo, redo, drawing]
 sources:
   - "pkg:src/components/MDrawToolbar.vue:1-171"
   - "pkg:src/composables/useDrawing.ts:46-53"

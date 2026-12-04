@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MGantt }
 related: [MGanttControls, MResourceTimeline, useGantt, scheduleTasks, criticalPath, rollupSummaries, toGanttCsv, toGanttJson, toMsProjectXml]
-keywords: [gantt, timeline, project plan, schedule, tasks, dependencies, critical path, milestones, wykres gantta, harmonogram, zadania, zależności, ścieżka krytyczna, kamień milowy]
+keywords: [gantt, timeline, project plan, schedule, tasks, dependencies, critical path, milestones]
 sources:
   - "pkg:src/components/MGantt.vue:1-134"
   - "pkg:src/components/MGantt.vue:140-378"

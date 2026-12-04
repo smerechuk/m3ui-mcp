@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSplitter }
 related: [MDragHandle, MListDetail, MSupportingPane, MScrollable, MFlex]
-keywords: [splitter, resizable panes, split view, resize handle, divider drag, two panels, panele zmienne, dzielnik, przeciągany podział, zmiana szerokości paneli, widok dzielony, uchwyt, dwa panele, edytor z podglądem]
+keywords: [splitter, resizable panes, split view, resize handle, divider drag, two panels]
 sources:
   - "pkg:src/components/MSplitter.vue:1-135"
   - "pkg:src/components/MDragHandle.vue:1-54"

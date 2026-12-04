@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.2.0"
 related: [VIEWPORT_HINTS, createM3UI, useWindowSizeClass, themeInitScript, MNavigationSuite, MListDetail, MSupportingPane]
-keywords: [viewport from headers, server side window size, ssr viewport, client hints, sec-ch-viewport-width, adaptive layout ssr, first paint layout, hydration mismatch layout, user agent guess, m3-viewport cookie, rozmiar okna na serwerze, układ adaptacyjny ssr, nagłówki żądania, ciasteczko rozmiaru okna, pierwsze renderowanie, urządzenie z user agenta]
+keywords: [viewport from headers, server side window size, ssr viewport, client hints, sec-ch-viewport-width, adaptive layout ssr, first paint layout, hydration mismatch layout, user agent guess, m3-viewport cookie]
 sources:
   - "pkg:src/composables/viewportHints.ts"
   - "pkg:src/composables/_storageKeys.ts"

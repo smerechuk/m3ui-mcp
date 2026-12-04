@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MEmojiButton }
 related: [MEmoji, MEmojiSelector, MIconButton, useReactions]
-keywords: [emoji button, random emoji, hover, reaction, trigger, button, przycisk emoji, reakcja, losowa emotikona]
+keywords: [emoji button, random emoji, hover, reaction, trigger, button]
 sources:
   - "pkg:src/components/MEmojiButton.vue"
   - "pkg:src/data/emojis.ts"

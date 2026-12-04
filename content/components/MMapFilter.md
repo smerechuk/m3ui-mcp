@@ -9,7 +9,7 @@ peerDependencies:
   - maplibre-gl
 nuxt: { autoImport: true, name: MMapFilter }
 related: [MMap, MMapGeoJson, MMapLayers, MMapControl, MChip, useMapFilter, useMap]
-keywords: [map filter, filter chips, layer filter, attribute filter, property filter, filtrowanie mapy, filtr warstwy, chipy filtra]
+keywords: [map filter, filter chips, layer filter, attribute filter, property filter]
 sources:
   - "pkg:src/components/MMapGeoJson.vue:54-61"
   - "pkg:src/components/MMapFilter.vue:1-83"

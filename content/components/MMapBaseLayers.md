@@ -9,7 +9,7 @@ peerDependencies:
   - maplibre-gl
 nuxt: { autoImport: true, name: MMapBaseLayers }
 related: [MMap, MMapLayers, MMapControl, useMapLayers, orvianAdapter, genericAdapter]
-keywords: [base layers, basemap, satellite, tile switcher, thumbnail, map style, warstwy bazowe, podkład mapowy, mapa satelitarna, przełącznik]
+keywords: [base layers, basemap, satellite, tile switcher, thumbnail, map style]
 sources:
   - "pkg:src/components/MMapBaseLayers.vue:1-71"
   - "pkg:src/components/MMap.vue:452-459"

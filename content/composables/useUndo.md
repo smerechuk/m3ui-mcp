@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3Undo }
 ssr: caveats
 since: "1.10.0"
 related: [useToast, MScaffold, MSnackbar, useNotification]
-keywords: [undo, redo, history, snackbar, commit, ctrl z, keyboard shortcut, archived, cofnij, ponow, historia, skrot klawiszowy, usunieto]
+keywords: [undo, redo, history, snackbar, commit, ctrl z, keyboard shortcut, archived]
 sources:
   - "pkg:src/composables/useUndo.ts"
   - "pkg:src/composables/useToast.ts"

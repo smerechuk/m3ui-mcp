@@ -23,7 +23,7 @@ peerDependencies:
   - "@codemirror/legacy-modes"
 nuxt: { autoImport: true, name: MCodeEditor }
 related: [MJsonEditor, MJsonViewer, MMarkdown, MTerminal, MCopyButton]
-keywords: [code editor, codemirror, syntax highlighting, source code, snippet, line numbers, read only, copy code, edytor kodu, podświetlanie składni, numeracja linii, kod źródłowy, tylko do odczytu, kopiuj kod]
+keywords: [code editor, codemirror, syntax highlighting, source code, snippet, line numbers, read only, copy code]
 sources:
   - "pkg:src/components/MCodeEditor.vue:1-358"
   - "pkg:src/code-editor.ts:1-3"

@@ -1,12 +1,11 @@
 ---
 id: form-validation
 title: "Form with validation and field errors"
-titlePl: "Formularz z walidacją i błędami pól"
 devices: [phone, tablet, desktop]
 components: [MTextField, MSelect, MCheckbox, MButton, MAlert]
 composables: [useToast, useWindowSizeClass]
 guidelines: [accessibility, interaction-states]
-keywords: [form, validation, error, field error, required, submit, zod, input, formularz, walidacja, błąd pola, wymagane, wysyłanie, logowanie, rejestracja]
+keywords: [form, validation, error, field error, required, submit, zod, input]
 sources:
   - "https://m3.material.io/components/text-fields/overview"
   - "https://m3.material.io/foundations/usability/overview"

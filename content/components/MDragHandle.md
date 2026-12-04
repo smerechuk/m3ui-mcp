@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MDragHandle }
 related: [MSplitter, MBottomSheet, MSideSheet, MDivider, useSpring]
-keywords: [drag handle, resize handle, grabber, capsule, pane divider, bottom sheet handle, uchwyt, uchwyt przeciągania, kapsuła, zmiana rozmiaru, dzielnik paneli, drag, przeciąganie]
+keywords: [drag handle, resize handle, grabber, capsule, pane divider, bottom sheet handle, drag]
 sources:
   - "pkg:src/components/MDragHandle.vue:1-54"
   - "pkg:src/components/MSplitter.vue:124-128"

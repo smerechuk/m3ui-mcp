@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [scheduleTasks, criticalPath, taskSpan, useGantt, MGantt]
-keywords: [rollup, summary task, parent task, phase, wbs, progress, weighted progress, hierarchy, subtasks, zadanie nadrzędne, podsumowanie, faza, postęp ważony, podzadania, hierarchia, struktura prac]
+keywords: [rollup, summary task, parent task, phase, wbs, progress, weighted progress, hierarchy, subtasks]
 sources:
   - "pkg:src/composables/ganttSchedule.ts"
   - "pkg:src/__tests__/ganttSchedule.test.ts"

@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "0.9.2"
 related: [generateScheme, schemeRoles, useColorPalette, SEED_PALETTE, themeInitScript]
-keywords: [scheme to css, css variables, data-palette, generate css, custom palette css, export palette, palette css, copy css, schemat do css, zmienne css, eksport palety, własna paleta, css palety]
+keywords: [scheme to css, css variables, data-palette, generate css, custom palette css, export palette, palette css, copy css]
 sources:
   - "pkg:src/composables/dynamicColor.ts"
   - "pkg:src/composables/useColorPalette.ts"

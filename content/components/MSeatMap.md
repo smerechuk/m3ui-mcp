@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSeatMap }
 related: [MFloorPlan, MIcon, MAvailabilityCalendar, MChip]
-keywords: [seat map, seat picker, theater, cinema, plane, booking, mapa miejsc, wybór miejsc, rezerwacja miejsc, kino, samolot]
+keywords: [seat map, seat picker, theater, cinema, plane, booking]
 sources:
   - "pkg:src/components/MSeatMap.vue:1-432"
   - "pkg:src/__tests__/MSeatMap.test.ts:11-76"

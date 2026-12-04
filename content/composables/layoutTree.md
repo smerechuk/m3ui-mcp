@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [layoutLayered, useFlow, MFlow, parseDot, parseMermaid, getSmoothStepPath]
-keywords: [tree layout, org chart, hierarchy, mind map, auto layout, tidy tree, positions, node positions, układ drzewa, schemat organizacyjny, hierarchia, mapa myśli, automatyczny układ, rozmieszczenie węzłów, pozycje węzłów]
+keywords: [tree layout, org chart, hierarchy, mind map, auto layout, tidy tree, positions, node positions]
 sources:
   - "pkg:src/composables/flowLayout.ts"
   - "pkg:src/components/MFlow.vue"

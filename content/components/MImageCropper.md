@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MImageCropper }
 related: [MFileUpload, MIconButton, MChip, MAvatar]
-keywords: [image cropper, crop, rotate, flip, avatar, aspect ratio, canvas, blob, kadrowanie zdjęcia, przycinanie obrazu, obrót, odbicie lustrzane, awatar]
+keywords: [image cropper, crop, rotate, flip, avatar, aspect ratio, canvas, blob]
 sources:
   - "pkg:src/components/MImageCropper.vue:1-507"
   - "pkg:src/__tests__/MImageCropper.test.ts:29-89"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MCopyButton }
 related: [MIconButton, MTooltip, MTextField]
-keywords: [copy button, copy to clipboard, clipboard, copy text, copied feedback, copy icon, kopiuj, kopiowanie, schowek, skopiowano, przycisk kopiowania, kopiuj do schowka, numer, identyfikator]
+keywords: [copy button, copy to clipboard, clipboard, copy text, copied feedback, copy icon]
 sources:
   - "pkg:src/components/MCopyButton.vue:11-45"
   - "pkg:src/components/MCopyButton.vue:47-65"

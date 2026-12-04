@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSpreadsheet }
 related: [MDataTable, MJsonEditor]
-keywords: [spreadsheet, excel, grid, formula, cells, table editor, sheet, copy paste, undo redo, frozen, arkusz kalkulacyjny, formuła, komórki, tabela edytowalna, kopiowanie wklejanie, cofnij, zamrożone kolumny]
+keywords: [spreadsheet, excel, grid, formula, cells, table editor, sheet, copy paste, undo redo, frozen]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MSpreadsheet.vue:25-95"

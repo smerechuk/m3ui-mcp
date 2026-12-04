@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3Pdf }
 ssr: caveats
 since: "1.3.0"
 related: [MPdfViewer, setPdfWorker, MDialog, MProgressBar, MTextField]
-keywords: [pdf, pdfjs, pdf.js, pdf viewer, pdf thumbnail, pdf search, pdf outline, pdf password, pdf download, pdf print, pdf pages, document preview, podgląd pdf, miniatura pdf, wyszukiwanie w pdf, spis treści, hasło do pdf, pobieranie pdf, drukowanie pdf, strony dokumentu]
+keywords: [pdf, pdfjs, pdf.js, pdf viewer, pdf thumbnail, pdf search, pdf outline, pdf password, pdf download, pdf print, pdf pages, document preview]
 sources:
   - "pkg:src/composables/usePdf.ts"
   - "pkg:src/components/MPdfViewer.vue"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MNumberField }
 related: [MTextField, MSlider, MMaskField, MPinInput, MSeekBar]
-keywords: [number field, numeric input, stepper, spinner, increment, decrement, quantity, min max, clamp, pole liczbowe, liczba, ilość, krok, plus minus, stepper ilości, sztuki]
+keywords: [number field, numeric input, stepper, spinner, increment, decrement, quantity, min max, clamp, plus minus]
 sources:
   - "pkg:src/components/MNumberField.vue:16-110"
   - "pkg:src/components/MNumberField.vue:155-227"

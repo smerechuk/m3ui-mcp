@@ -3,13 +3,12 @@ id: material-web-icon-button
 kind: spec
 group: material-web
 title: "Icon buttons: md-icon-button, md-filled/filled-tonal/outlined-icon-button, md-gb-icon-button"
-titlePl: "Przyciski z ikoną"
 summary: "Icon-only buttons in four styles with toggle support; stable 40dp with a 48dp touch target, gb Expressive adds sizes xs–xl, narrow/default/wide widths and square shape."
 mdElements: [md-icon-button, md-filled-icon-button, md-filled-tonal-icon-button, md-outlined-icon-button, md-gb-icon-button]
 mdStatus: stable
 m3ui: [MIconButton]
 m3: { component: "Icon buttons", url: "https://m3.material.io/components/icon-buttons", expressive: true }
-keywords: [icon button, toggle icon button, standard icon button, filled icon button, aria-label, selected icon, przycisk ikony, ikona, przełącznik ikony, etykieta dostępności]
+keywords: [icon button, toggle icon button, standard icon button, filled icon button, aria-label, selected icon]
 sources:
   - "material-web@875a8b6:docs/components/icon-button.md:54-230"
   - "material-web@875a8b6:iconbutton/internal/icon-button.ts:25-180"

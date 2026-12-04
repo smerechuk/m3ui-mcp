@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MContextMenu }
 related: [MMenu, MMenuItem, MMenuDivider, MBottomSheet, MHotkeys]
-keywords: [context menu, right click, contextmenu, pointer menu, popup at cursor, menu kontekstowe, prawy przycisk myszy, menu pod kursorem, akcje wiersza, tabela admin]
+keywords: [context menu, right click, contextmenu, pointer menu, popup at cursor]
 sources:
   - "pkg:src/components/MContextMenu.vue"
   - "pkg:src/components/MMenu.vue"

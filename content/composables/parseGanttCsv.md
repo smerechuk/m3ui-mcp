@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [toGanttCsv, parseGanttJson, parseMsProjectXml, scheduleTasks, MGantt]
-keywords: [import, csv, spreadsheet, excel, parse, read file, headers, predecessors, day first, date format, separator, import csv, arkusz, odczyt pliku, nagłówki, poprzednicy, format daty, dzień pierwszy, średnik, wczytaj plan]
+keywords: [import, csv, spreadsheet, excel, parse, read file, headers, predecessors, day first, date format, separator, import csv]
 sources:
   - "pkg:src/composables/ganttFormats.ts"
   - "pkg:src/__tests__/ganttFormats.test.ts"

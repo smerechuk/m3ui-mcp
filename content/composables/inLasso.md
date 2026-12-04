@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [hitItem, itemBox, transformItem, MDrawCanvas, useDrawing]
-keywords: [lasso, select by area, polygon selection, free selection, multi select, point in polygon, marquee, lasso select, zaznaczanie obszarem, wielokąt, zaznaczanie wielu, zaznaczenie odręczne, punkt w wielokącie, wybór elementów]
+keywords: [lasso, select by area, polygon selection, free selection, multi select, point in polygon, marquee, lasso select]
 sources:
   - "pkg:src/composables/drawGeometry.ts:246-257"
   - "pkg:src/composables/drawGeometry.ts:308-329"

@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.4.0"
 related: [MMortgageCalculator, MTextField, MList]
-keywords: [amortization, loan schedule, mortgage, payment plan, installments, interest, principal, annuity, french system, german system, loan calculator, harmonogram spłat, rata kredytu, kredyt hipoteczny, raty równe, raty malejące, oprocentowanie, kalkulator kredytu, leasing, spłata]
+keywords: [amortization, loan schedule, mortgage, payment plan, installments, interest, principal, annuity, french system, german system, loan calculator]
 sources:
   - "pkg:src/composables/mortgage.ts"
   - "pkg:src/components/MMortgageCalculator.vue"

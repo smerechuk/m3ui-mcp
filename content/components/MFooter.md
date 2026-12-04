@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFooter }
 related: [MAppLayout, MSection, MDivider, MBottomAppBar, MIconButton]
-keywords: [footer, page footer, site footer, legal links, copyright, social links, brand, stopka, stopka strony, prawa autorskie, linki prawne, media społecznościowe, dolna część strony, regulamin]
+keywords: [footer, page footer, site footer, legal links, copyright, social links, brand]
 sources:
   - "pkg:src/components/MFooter.vue:1-60"
   - "pkg:src/components/MAppLayout.vue:44-47"

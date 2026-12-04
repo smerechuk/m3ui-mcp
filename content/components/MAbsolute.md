@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MAbsolute }
 related: [MRelative, MFixed, MSticky, MOverlay, MBadge, MBox, MAspectRatio]
-keywords: [absolute, position, positioning, offset, placement, inset, overlay, corner, badge, pozycjonowanie, absolutne, narożnik, przesunięcie, nakładka, etykieta]
+keywords: [absolute, position, positioning, offset, placement, inset, overlay, corner, badge]
 sources:
   - "pkg:src/components/MAbsolute.vue"
   - "pkg:dist/api.json"

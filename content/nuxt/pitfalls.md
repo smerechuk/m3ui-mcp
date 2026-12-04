@@ -1,9 +1,8 @@
 ---
 id: pitfalls
 title: "Nuxt module pitfalls"
-titlePl: "Pułapki modułu Nuxt"
 summary: "A checklist of what goes wrong when using M3UI in Nuxt: silent no-op without the library, missing optional peers, empty composable prefix, JSON-only options, theme and contrast CSS, first-visit flashes, versions, CSP and naming collisions."
-keywords: [pitfalls, gotchas, nuxt, troubleshooting, hydration warning, unknown component, contrast, version mismatch, csp, pułapki, rozwiązywanie problemów, nieznany komponent, kontrast, wersje, błędy hydratacji]
+keywords: [pitfalls, gotchas, nuxt, troubleshooting, hydration warning, unknown component, contrast, version mismatch, csp]
 options: [components, composables, cookies, viewportHints, mapWorker, locale]
 sources:
   - "nuxt:README.md:13-16"

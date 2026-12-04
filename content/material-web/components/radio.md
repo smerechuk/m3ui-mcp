@@ -3,13 +3,12 @@ id: material-web-radio
 kind: spec
 group: material-web
 title: "Radio button: md-radio, md-gb-radio"
-titlePl: "Przycisk opcji (radio)"
 summary: "20dp radio icon in a 40dp state layer and 48dp touch target; radios sharing a name form one tab stop with arrow-key selection (single-selection controller); the author supplies role=radiogroup and its label."
 mdElements: [md-radio, md-gb-radio]
 mdStatus: stable
 m3ui: [MRadio, MRadioGroup]
 m3: { component: "Radio button", url: "https://m3.material.io/components/radio-button", expressive: false }
-keywords: [radio, radio button, radio group, radiogroup, single selection, arrow keys, roving tabindex, przycisk opcji, wybór jednej opcji, grupa opcji]
+keywords: [radio, radio button, radio group, radiogroup, single selection, arrow keys, roving tabindex]
 sources:
   - "material-web@875a8b6:docs/components/radio.md:56-130"
   - "material-web@875a8b6:radio/internal/radio.ts:76-93"

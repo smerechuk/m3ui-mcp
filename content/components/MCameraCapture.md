@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MCameraCapture }
 related: [MQRScanner, MFileUpload, MAudioRecorder]
-keywords: [camera, photo, capture, selfie, picture, front camera, back camera, aparat, zdjęcie, robienie zdjęć, przechwytywanie obrazu, kamera]
+keywords: [camera, photo, capture, selfie, picture, front camera, back camera]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MCameraCapture.vue:1-156"

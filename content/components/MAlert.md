@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MAlert }
 related: [MSnackbar, MDialog, MConfirmDialog, MEmptyState, MResult, MButton]
-keywords: [alert, banner, inline message, notice, info, success, warning, error, callout, status message, komunikat, baner, ostrzeżenie, błąd, informacja, powiadomienie w treści, komunikat błędu]
+keywords: [alert, banner, inline message, notice, info, success, warning, error, callout, status message]
 sources:
   - "pkg:src/components/MAlert.vue"
   - "pkg:src/__tests__/MAlert.test.ts"

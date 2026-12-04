@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [parseGanttCsv, toGanttJson, toMsProjectXml, MGantt]
-keywords: [export, csv, spreadsheet, excel, download, tasks to csv, separator, semicolon, eksport, arkusz kalkulacyjny, pobierz, zadania do csv, średnik, plan do pliku]
+keywords: [export, csv, spreadsheet, excel, download, tasks to csv, separator, semicolon]
 sources:
   - "pkg:src/composables/ganttFormats.ts"
   - "pkg:src/__tests__/ganttFormats.test.ts"

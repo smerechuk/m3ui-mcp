@@ -7,7 +7,7 @@ ssr: ok
 since: "1.0.0"
 covers: [motionEasings, motionDurations, cubicBezier]
 related: [useSpring, useScrollReveal, useContainerTransform, MShape]
-keywords: [motion tokens, spring, springs, easing, duration, cubic-bezier, emphasized, spatial, effects, tween, ruch, tokeny ruchu, sprężyna, krzywa, czas trwania, animacja, przejście, czas animacji, schemat ruchu]
+keywords: [motion tokens, spring, springs, easing, duration, cubic-bezier, emphasized, spatial, effects, tween]
 sources:
   - "pkg:src/composables/motion.ts"
   - "pkg:src/styles/theme.css:91-146"

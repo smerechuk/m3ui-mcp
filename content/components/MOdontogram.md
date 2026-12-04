@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MOdontogram }
 related: [MBodyMap, MIcon, MButton, MTooltip]
-keywords: [odontogram, dental chart, teeth, fdi, universal, tooth surface, stomatologia, zęby, diagram zębowy, próchnica]
+keywords: [odontogram, dental chart, teeth, fdi, universal, tooth surface]
 sources:
   - "pkg:src/components/MOdontogram.vue:1-462"
   - "pkg:src/__tests__/MOdontogram.test.ts:20-93"

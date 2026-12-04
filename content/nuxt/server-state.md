@@ -1,9 +1,8 @@
 ---
 id: server-state
 title: "Shared state on the server: toasts, notifications, page progress"
-titlePl: "Stan współdzielony na serwerze: toasty, powiadomienia, pasek postępu"
 summary: "useM3Toast, useM3Notification, useM3PageProgress and the effect composables keep module-level state that every server request shares. Call their actions in the browser only (event handlers, onMounted, client plugins, import.meta.client), never during server rendering, in server middleware or in a fetch hook that also runs on the server."
-keywords: [nuxt, nuxt module, moduł nuxt, m3ui nuxt, ssr, shared state, cross-request, toast, notification, page progress, middleware, plugin, import.meta.client, onmounted, usefetch, page:start, stan współdzielony, toast na serwerze, pasek ładowania, wyciek między żądaniami]
+keywords: [nuxt, nuxt module, m3ui nuxt, ssr, shared state, cross-request, toast, notification, page progress, middleware, plugin, import.meta.client, onmounted, usefetch, page:start]
 options: [composables]
 sources:
   - "pkg:src/composables/useToast.ts:23-37"

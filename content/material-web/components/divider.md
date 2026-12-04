@@ -3,13 +3,12 @@ id: material-web-divider
 kind: spec
 group: material-web
 title: "Divider: md-divider"
-titlePl: "Separator (divider)"
 summary: "1px outline-variant line, full width, with inset, inset-start and inset-end (16dp) and no ARIA role of its own; M3UI MDivider adds vertical and labelled forms, role=separator, and a 64dp left inset."
 mdElements: [md-divider, md-gb-divider]
 mdStatus: stable
 m3ui: [MDivider, MMenuDivider, MListSubheader]
 m3: { component: "Divider", url: "https://m3.material.io/components/divider", expressive: false }
-keywords: [divider, separator, hr, inset, outline variant, role separator, linia, rozdzielacz, podział, wcięcie]
+keywords: [divider, separator, hr, inset, outline variant, role separator]
 sources:
   - "material-web@875a8b6:docs/components/divider.md:1-140"
   - "material-web@875a8b6:divider/internal/divider.ts:10-27"

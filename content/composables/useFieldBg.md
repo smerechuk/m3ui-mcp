@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3FieldBg }
 ssr: ok
 since: null
 related: [MTextField, MSelect, MAutocomplete, MCard, MScheme]
-keywords: [field background, outlined label, label cutout, floating label, --field-bg, background detection, outlined text field, notch, tło pola, etykieta pola, wycięcie etykiety, pole outlined, tło za etykietą, wykrywanie tła]
+keywords: [field background, outlined label, label cutout, floating label, --field-bg, background detection, outlined text field, notch]
 sources:
   - "pkg:src/composables/useFieldBg.ts"
   - "pkg:src/components/MTextField.vue"

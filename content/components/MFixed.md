@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFixed }
 related: [MAbsolute, MSticky, MOverlay, MFab, MBottomAppBar]
-keywords: [fixed, viewport, pinned, floating, placement, offset, inset, z-index, przypięty, okno przeglądarki, pływający, pozycjonowanie]
+keywords: [fixed, viewport, pinned, floating, placement, offset, inset, z-index]
 sources:
   - "pkg:src/components/MFixed.vue"
   - "pkg:src/components/MAbsolute.vue"

@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MSwipeToDismiss }
 related: [vSwipe, MList, MListItem, MCard, MSnackbar]
-keywords: [swipe to dismiss, swipe action, gesture, archive, delete, list row, przesuń aby odrzucić, gest przesunięcia, usuwanie przesunięciem, archiwizuj]
+keywords: [swipe to dismiss, swipe action, gesture, archive, delete, list row]
 sources:
   - "pkg:src/components/MSwipeToDismiss.vue:1-247"
   - "pkg:src/__tests__/MSwipeToDismiss.test.ts:15-104"

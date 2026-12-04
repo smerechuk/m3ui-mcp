@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.4"
 related: [routePoints, getRoutedPath, smoothStepPoints, getStepPath, MFlow]
-keywords: [route, corners to route, polyline to route, edge route, reroute, import wires, convert points, trasa, punkty na trasę, konwersja, łamana, przewód, import trasy]
+keywords: [route, corners to route, polyline to route, edge route, reroute, import wires, convert points]
 sources:
   - "pkg:src/composables/flowPaths.ts"
   - "pkg:src/composables/useFlow.ts"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTimeline }
 related: [MStepper, MList, MCard, MChip, MAvatar, MIcon, MGantt, MResourceTimeline]
-keywords: [timeline, event history, activity log, order tracking, progress steps, milestones, audit trail, vertical timeline, horizontal timeline, grouped by day, oś czasu, historia zdarzeń, historia zamówienia, śledzenie, etapy, kroki postępu, dziennik, log aktywności, grupowanie po dniach]
+keywords: [timeline, event history, activity log, order tracking, progress steps, milestones, audit trail, vertical timeline, horizontal timeline, grouped by day]
 sources:
   - "pkg:src/components/MTimeline.vue"
   - "pkg:src/components/MIcon.vue"

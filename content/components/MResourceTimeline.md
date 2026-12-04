@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MResourceTimeline }
 related: [MGantt, MGanttControls, useResourceTimeline, MTimePicker, MDatePicker]
-keywords: [resource timeline, schedule, shifts, bookings, roster, capacity, conflicts, lanes, harmonogram zasobów, zmiany, rezerwacje, obłożenie, konflikty]
+keywords: [resource timeline, schedule, shifts, bookings, roster, capacity, conflicts, lanes]
 sources:
   - "pkg:src/components/MResourceTimeline.vue:1-110"
   - "pkg:src/components/MResourceTimeline.vue:115-268"

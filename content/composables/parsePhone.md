@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.4.2"
 related: [formatPhone, isValidPhone, phoneCountries, flagEmoji, MPhoneInput]
-keywords: [parse phone, international number, e164, country code, calling code, dial code, split number, national number, 00 prefix, parsowanie telefonu, numer międzynarodowy, kierunkowy, kod kraju, numer krajowy, rozbij numer, prefiks 00]
+keywords: [parse phone, international number, e164, country code, calling code, dial code, split number, national number, 00 prefix]
 sources:
   - "pkg:src/composables/phoneNumber.ts"
   - "pkg:src/data/phone-countries.ts"

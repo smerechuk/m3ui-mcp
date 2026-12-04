@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MDivider }
 related: [MList, MListItem, MListSubheader, MMenuDivider, MCard]
-keywords: [divider, separator, horizontal rule, vertical divider, labelled divider, inset divider, hr, line, rozdzielacz, linia pozioma, linia pionowa, podział, etykieta, wcięcie, kreska]
+keywords: [divider, separator, horizontal rule, vertical divider, labelled divider, inset divider, hr, line]
 sources:
   - "pkg:src/components/MDivider.vue"
   - "pkg:src/components/MListItem.vue"

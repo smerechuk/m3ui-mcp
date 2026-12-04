@@ -9,7 +9,7 @@ peerDependencies:
   - maplibre-gl
 nuxt: { autoImport: true, name: MMap }
 related: [MMapMarker, MMapPopup, MMapGeoJson, MMapControl, MMapLayers, MMapBaseLayers, MMapIdentify, MMapHover, MMapMeasure, MMapFilter, MMapSearch, useMap, setMapWorker]
-keywords: [map, maplibre, gis, geojson, mvt, tiles, vector map, coordinates, viewport, mapa, mapy, lokalizacja, współrzędne, kafelki, styl mapy]
+keywords: [map, maplibre, gis, geojson, mvt, tiles, vector map, coordinates, viewport]
 sources:
   - "pkg:src/components/MMap.vue:1-611"
   - "pkg:src/components/_MMapAttribution.vue:1-82"

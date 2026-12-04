@@ -5,7 +5,7 @@ entry: "@m3ui-vue/m3ui-vue"
 globallyRegistered: true
 ssr: ok
 related: [useScrollReveal, vSparkle, MShape]
-keywords: [reveal, scroll reveal, scroll animation, fade in on scroll, appear on scroll, entrance animation, stagger, cascade, spring, pojawianie przy przewijaniu, animacja wejścia, wjazd elementu, kaskada, opóźnienie, v-reveal]
+keywords: [reveal, scroll reveal, scroll animation, fade in on scroll, appear on scroll, entrance animation, stagger, cascade, spring, v-reveal]
 sources:
   - "pkg:src/directives/vReveal.ts:1-57"
   - "pkg:src/composables/useScrollReveal.ts:6-112"

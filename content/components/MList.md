@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MList }
 related: [MListItem, MListGroup, MListSubheader, MDivider, MNavigationDrawer, MSelect, MDataTable]
-keywords: [list, list container, listbox, selectable list, segmented list, navigation list, dense list, dividers, settings list, lista, kontener listy, lista wyboru, lista segmentowana, lista nawigacji, wiersze, rozdzielacze, ustawienia]
+keywords: [list, list container, listbox, selectable list, segmented list, navigation list, dense list, dividers, settings list]
 sources:
   - "pkg:src/components/MList.vue"
   - "pkg:src/components/MListItem.vue"

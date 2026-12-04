@@ -55,7 +55,6 @@
   {
    "id": "module-options",
    "title": "Module options",
-   "titlePl": "Opcje modułu",
    "summary": "Fixture summary of module options.",
    "options": [
     "cookies",

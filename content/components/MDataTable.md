@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MDataTable }
 related: [MTable, MVirtualTable, MTreeTable, MPagination, MList, MSkeleton, MEmptyState, MCheckbox, MIconButton]
-keywords: [data table, table, grid, datagrid, sortable, column resize, column toggle, expandable rows, striped, dense, sticky header, server side, tabela, tabela danych, kolumny, rozwijane wiersze, sortowanie, zaznaczanie, panel kierownika, stronicowanie]
+keywords: [data table, table, grid, datagrid, sortable, column resize, column toggle, expandable rows, striped, dense, sticky header, server side]
 sources:
   - "pkg:src/components/MDataTable.vue"
   - "pkg:src/components/MTable.vue"

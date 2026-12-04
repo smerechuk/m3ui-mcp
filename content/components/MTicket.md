@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTicket }
 related: [MOrderTicket, MReceipt, MCertificate, MQRCode, MBarcode, MCard]
-keywords: [ticket, boarding pass, stub, perforated, route, voucher, event pass, bilet, karta pokładowa, kupon, oderwany odcinek, etykieta]
+keywords: [ticket, boarding pass, stub, perforated, route, voucher, event pass]
 sources:
   - "pkg:src/components/MTicket.vue:1-209"
   - "pkg:src/__tests__/MTicket.test.ts:5-38"

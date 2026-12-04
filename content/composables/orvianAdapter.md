@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.0.3"
 related: [MMap, MMapLayers, MMapBaseLayers, MMapIdentify, MMapHover, MMapFeatureInfo, genericAdapter, useMapLayers, identifyFeatures, formatFieldValue]
-keywords: [orvian, adapter, mvt-rs, style metadata, layer alias, layer groups, base layer, identify fields, hover fields, legend, number mask, adapter orvian, metadane stylu, alias warstwy, grupy warstw, warstwa bazowa, pola identyfikacji, legenda]
+keywords: [orvian, adapter, mvt-rs, style metadata, layer alias, layer groups, base layer, identify fields, hover fields, legend, number mask, adapter orvian]
 sources:
   - "pkg:src/composables/mapAdapters.ts"
   - "pkg:src/components/MMap.vue"

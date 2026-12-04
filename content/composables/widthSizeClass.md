@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "0.8.7"
 related: [heightSizeClass, useWindowSizeClass, useDevice, viewportFromHeaders]
-keywords: [width size class, breakpoint function, classify width, compact medium expanded large extra-large, window class from pixels, responsive helper, klasa szerokości, punkt graniczny, klasyfikacja szerokości, szerokość w pikselach, responsywność, układ adaptacyjny]
+keywords: [width size class, breakpoint function, classify width, compact medium expanded large extra-large, window class from pixels, responsive helper]
 sources:
   - "pkg:src/composables/useWindowSizeClass.ts"
   - "pkg:src/__tests__/adaptiveLayouts.test.ts"

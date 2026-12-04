@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MScrollable }
 related: [MInfiniteScroll, MPullToRefresh, MContainer, MBox, MText]
-keywords: [scrollable, scroll container, overflow, scrollbar, indicator, non-interactive scrollbar, fade, horizontal scroll, vertical scroll, przewijanie, pasek przewijania, wskaźnik przewijania, obszar przewijany]
+keywords: [scrollable, scroll container, overflow, scrollbar, indicator, non-interactive scrollbar, fade, horizontal scroll, vertical scroll]
 sources:
   - "pkg:src/components/MScrollable.vue:1-335"
   - "pkg:src/composables/_useSpring.ts:81"

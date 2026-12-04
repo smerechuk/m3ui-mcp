@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MNavigationBar }
 related: [MShortNavigationBar, MNavigationRail, MNavigationDrawer, MNavigationSuite, MTabs, MBadge, MBottomAppBar]
-keywords: [navigation bar, bottom navigation, bottom nav, tab bar, mobile navigation, pill indicator, badge, destinations, nawigacja dolna, pasek nawigacji, dolna nawigacja, zakładki dolne, sekcje aplikacji, plakietka, wskaźnik aktywnej pozycji]
+keywords: [navigation bar, bottom navigation, bottom nav, tab bar, mobile navigation, pill indicator, badge, destinations]
 sources:
   - "pkg:src/components/MNavigationBar.vue:1-64"
   - "pkg:src/components/MShortNavigationBar.vue:13-23"

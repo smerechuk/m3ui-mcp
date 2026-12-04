@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MKanban }
 related: [MDragDropList, MCard, MChip, MIcon, MButton]
-keywords: [kanban, board, drag and drop, columns, cards, wip limit, workflow, tablica kanban, kolumny, karty, przeciągnij i upuść, limit wip]
+keywords: [kanban, board, drag and drop, columns, cards, wip limit, workflow, limit wip]
 sources:
   - "pkg:src/components/MKanban.vue:1-814"
   - "pkg:src/__tests__/MKanban.test.ts:48-150"

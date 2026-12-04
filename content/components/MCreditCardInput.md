@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MCreditCardInput }
 related: [MTextField, MMaskField, MPhoneInput, MPinInput, MForm, detectCardBrand, luhnCheck, formatCardNumber, isValidCardNumber, isValidExpiry]
-keywords: [credit card, card input, payment card, card number, expiry, cvc, cvv, luhn, card brand, card preview, karta płatnicza, numer karty, data ważności, kod cvc, płatność, formularz płatności, visa, mastercard]
+keywords: [credit card, card input, payment card, card number, expiry, cvc, cvv, luhn, card brand, card preview, visa, mastercard]
 sources:
   - "pkg:src/components/MCreditCardInput.vue:1-127"
   - "pkg:src/components/MCreditCardInput.vue:129-253"

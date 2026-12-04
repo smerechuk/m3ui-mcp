@@ -10,7 +10,7 @@ source:
   path: "src/examples/sketchbook"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/sketchbook"
   site: "https://m3ui.dev/examples/sketchbook"
-keywords: [sketchbook, drawing, canvas, pen, layers, notebook, whiteboard, rysowanie, szkicownik, płótno, warstwy, notatnik]
+keywords: [sketchbook, drawing, canvas, pen, layers, notebook, whiteboard]
 sources:
   - "docs@a6d865f:src/examples/sketchbook/README.md"
   - "docs@a6d865f:src/examples/registry.ts:201-209"

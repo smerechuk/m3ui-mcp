@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3FloorPlan }
 ssr: caveats
 since: "1.3.1"
 related: [MFloorPlan, MFloorPlanToolbar, MFloorPlanInspector, floorDecorName, useLocale, MButton, MIconButton]
-keywords: [floor plan, seating chart, table layout, room editor, undo redo, add table, decor, walls, plan context, custom toolbar, plan sali, układ stołów, plan magazynu, edytor planu, cofnij, ponów, własny pasek narzędzi, kontekst planu, dodaj stół]
+keywords: [floor plan, seating chart, table layout, room editor, undo redo, add table, decor, walls, plan context, custom toolbar]
 sources:
   - "pkg:src/composables/useFloorPlan.ts"
   - "pkg:src/components/MFloorPlan.vue"

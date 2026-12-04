@@ -10,7 +10,7 @@ source:
   path: "src/examples/music"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/music"
   site: "https://m3ui.dev/examples/music"
-keywords: [music, player, queue, playlist, bottom sheet, drag and drop, seek bar, muzyka, odtwarzacz, kolejka, zmiana kolejności, arkusz dolny]
+keywords: [music, player, queue, playlist, bottom sheet, drag and drop, seek bar]
 sources:
   - "docs@a6d865f:src/examples/music/README.md"
   - "docs@a6d865f:src/examples/registry.ts:48-56"

@@ -10,7 +10,7 @@ source:
   path: "src/examples/dashboard"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/dashboard"
   site: "https://m3ui.dev/examples/dashboard"
-keywords: [dashboard, analytics, stat card, chart, data table, command palette, panel kierownika, statystyki, wykres, tabela danych, paleta poleceń]
+keywords: [dashboard, analytics, stat card, chart, data table, command palette]
 sources:
   - "docs@a6d865f:src/examples/dashboard/README.md"
   - "docs@a6d865f:src/examples/registry.ts:39-47"

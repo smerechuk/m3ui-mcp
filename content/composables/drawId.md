@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [eraseAt, MDrawCanvas, useDrawing, strokePath]
-keywords: [id, unique id, item id, generate id, stroke id, drawing item, identifier, identyfikator, unikalny id, nowy element, id rysunku, generator identyfikatorów, rysowanie]
+keywords: [id, unique id, item id, generate id, stroke id, drawing item, identifier]
 sources:
   - "pkg:src/composables/drawGeometry.ts:10-24"
   - "pkg:src/composables/drawGeometry.ts:52-53"

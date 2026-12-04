@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [toDot, parseMermaid, toMermaid, layoutLayered, layoutTree, MFlow, useFlow]
-keywords: [dot, graphviz, import graph, parse graph, digraph, cluster, rankdir, text to diagram, plain text graph, flowchart import, graf, import grafu, tekst na diagram, parser, klastry, schemat, diagram z tekstu]
+keywords: [dot, graphviz, import graph, parse graph, digraph, cluster, rankdir, text to diagram, plain text graph, flowchart import, parser]
 sources:
   - "pkg:src/composables/flowFormats.ts"
   - "pkg:src/__tests__/flowFormats.test.ts"

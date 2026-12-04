@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MExportButton }
 related: [MButton, MDataTable, MTable]
-keywords: [export button, download button, csv export, json export, save as file, download data, export table, eksport, eksportuj, pobierz, plik csv, plik json, zapisz do pliku, pobieranie danych]
+keywords: [export button, download button, csv export, json export, save as file, download data, export table]
 sources:
   - "pkg:src/components/MExportButton.vue:11-39"
   - "pkg:src/components/MExportButton.vue:41-81"

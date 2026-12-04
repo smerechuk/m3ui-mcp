@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MRelative }
 related: [MAbsolute, MBox, MAspectRatio, MSticky, MFixed]
-keywords: [relative, position, container, parent, wrapper, anchor, positioning context, pozycjonowanie, relatywne, kontener, rodzic, otoczka]
+keywords: [relative, position, container, parent, wrapper, anchor, positioning context]
 sources:
   - "pkg:src/components/MRelative.vue"
   - "pkg:src/components/MAspectRatio.vue"

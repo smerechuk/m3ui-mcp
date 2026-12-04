@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [unionBox, textBox, hitItem, toDrawSvg, transformItem, MDrawCanvas]
-keywords: [bounding box, bounds, item bounds, selection box, rectangle, stroke bounds, fit view, crop, export area, ramka, obwiednia, granice elementu, zaznaczenie, prostokąt otaczający, kadrowanie, obszar eksportu]
+keywords: [bounding box, bounds, item bounds, selection box, rectangle, stroke bounds, fit view, crop, export area]
 sources:
   - "pkg:src/composables/drawGeometry.ts:50"
   - "pkg:src/composables/drawGeometry.ts:206-229"

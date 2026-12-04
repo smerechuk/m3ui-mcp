@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MAvailabilityCalendar }
 related: [MDateRangePicker, MDateRangePickerModal, MCalendarHeatmap, MButton, MIconButton]
-keywords: [availability calendar, booking calendar, check-in, check-out, nightly price, rental calendar, rezerwacja, kalendarz dostępności, noclegi, wynajem, cennik]
+keywords: [availability calendar, booking calendar, check-in, check-out, nightly price, rental calendar]
 sources:
   - "pkg:src/components/MAvailabilityCalendar.vue:24-67"
   - "pkg:src/components/MAvailabilityCalendar.vue:69-319"

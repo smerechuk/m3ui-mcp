@@ -1,12 +1,11 @@
 ---
 id: loading-states
 title: "Loading states: indicator, skeleton, progress"
-titlePl: "Stany ładowania: wskaźnik, szkielet, postęp"
 devices: [phone, tablet, desktop]
 components: [MLoadingIndicator, MSkeleton, MProgressBar, MCircleProgressBar, MLoadingOverlay, MPullToRefresh, MPageProgress, MButton, MList, MListItem]
 composables: [usePageProgress]
 guidelines: [motion, accessibility, expressive-components]
-keywords: [loading, spinner, skeleton, progress bar, loading indicator, pull to refresh, overlay, determinate, indeterminate, ładowanie, wskaźnik, szkielet, pasek postępu, odświeżanie, nakładka, trwa zapis]
+keywords: [loading, spinner, skeleton, progress bar, loading indicator, pull to refresh, overlay, determinate, indeterminate]
 sources:
   - "https://m3.material.io/components/progress-indicators/overview"
   - "https://m3.material.io/components/loading-indicator/overview"

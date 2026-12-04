@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.2.0"
 related: [viewportFromHeaders, createM3UI, useWindowSizeClass]
-keywords: [viewport hints, client hints, accept-ch, critical-ch, sec-ch-viewport-width, sec-ch-viewport-height, response header, chromium, exact window size first visit, podpowiedzi klienta, nagłówek odpowiedzi, rozmiar okna, pierwsza wizyta]
+keywords: [viewport hints, client hints, accept-ch, critical-ch, sec-ch-viewport-width, sec-ch-viewport-height, response header, chromium, exact window size first visit]
 sources:
   - "pkg:src/composables/viewportHints.ts"
   - "pkg:src/__tests__/viewportHints.test.ts"

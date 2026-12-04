@@ -2,14 +2,11 @@
 id: dark-mode-and-contrast
 group: foundations
 title: "Dark theme and contrast levels"
-titlePl: "Motyw ciemny i poziomy kontrastu"
 summary: "M3 has a light and a dark scheme and three user-selectable contrast levels (standard, medium 3:1, high 7:1); M3UI toggles a .dark class on html (useTheme) and a data-contrast attribute (useColorPalette, createM3UI contrast), with a head script that sets both before first paint."
-summaryPl: "M3 ma schemat jasny i ciemny oraz trzy poziomy kontrastu wybierane przez użytkownika (standard, medium 3:1, high 7:1); M3UI przełącza klasę .dark na html (useTheme) i atrybut data-contrast (useColorPalette, createM3UI contrast), a skrypt w head ustawia oba przed pierwszym malowaniem."
-keywords: [dark mode, dark theme, light theme, contrast, high contrast, medium contrast, prefers-color-scheme, prefers-contrast, theme switch, theme-color, tryb ciemny, motyw ciemny, kontrast, wysoki kontrast, przełącznik motywu, magazyn]
+keywords: [dark mode, dark theme, light theme, contrast, high contrast, medium contrast, prefers-color-scheme, prefers-contrast, theme switch, theme-color]
 principles:
   - id: both-schemes-from-roles
     statement: "Build screens from color roles only; the same roles resolve to a light or a dark scheme, so no per-theme styling is needed."
-    statementPl: "Ekrany buduj wyłącznie z ról koloru; te same role przyjmują wartości schematu jasnego lub ciemnego, więc nie potrzeba stylów osobnych dla motywów."
     url: "https://m3.material.io/styles/color/system/how-the-system-works"
     mechanisms:
       - kind: css-var
@@ -21,7 +18,6 @@ principles:
     gap: null
   - id: follow-system-by-default
     statement: "Default to the system setting and let the user override it; remember the choice."
-    statementPl: "Domyślnie podążaj za ustawieniem systemu i pozwól użytkownikowi je zmienić; zapamiętaj wybór."
     url: "https://m3.material.io/styles/color/system/how-the-system-works"
     mechanisms:
       - kind: composable
@@ -30,7 +26,6 @@ principles:
     gap: null
   - id: three-contrast-levels
     statement: "Offer standard, medium (about 3:1 for those who need more but dislike glare) and high (7:1) contrast, applied on top of light or dark."
-    statementPl: "Oferuj kontrast standardowy, średni (ok. 3:1 dla osób, które potrzebują więcej, ale męczy je oślepianie) i wysoki (7:1), nałożone na jasny lub ciemny motyw."
     url: "https://m3.material.io/styles/color/system/how-the-system-works"
     mechanisms:
       - kind: composable
@@ -42,7 +37,6 @@ principles:
     gap: null
   - id: no-flash-on-load
     statement: "Apply theme and contrast before the first paint so the page never flashes the wrong scheme."
-    statementPl: "Stosuj motyw i kontrast przed pierwszym malowaniem, aby strona nie błyskała niewłaściwym schematem."
     url: "https://m3.material.io/styles/color/system/how-the-system-works"
     mechanisms:
       - kind: composable
@@ -54,7 +48,6 @@ principles:
     gap: null
   - id: browser-chrome-matches
     statement: "Colour the browser or status bar to match the top app bar, in both themes."
-    statementPl: "Koloruj pasek przeglądarki lub statusu tak, aby pasował do górnego paska aplikacji, w obu motywach."
     url: "https://m3.material.io/styles/color/system/how-the-system-works"
     mechanisms:
       - kind: option
@@ -63,7 +56,6 @@ principles:
     gap: null
   - id: dark-is-not-inverted
     statement: "Dark surfaces are slightly tinted, low-glare neutrals, not pure black and not an inverted light theme; hierarchy is kept by container roles instead of shadows."
-    statementPl: "Ciemne powierzchnie to lekko zabarwione, mało rażące neutralne kolory, nie czerń i nie odwrócony motyw jasny; hierarchię zachowują role kontenerów zamiast cieni."
     url: "https://m3.material.io/styles/color/system/overview"
     mechanisms:
       - kind: token

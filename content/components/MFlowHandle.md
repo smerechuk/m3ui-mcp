@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFlowHandle }
 related: [MFlow, MFlowNode, useFlow, useFlowNode]
-keywords: [flow handle, port, connector, socket, edge anchor, node, custom node, port połączenia, gniazdo, węzeł, krawędź]
+keywords: [flow handle, port, connector, socket, edge anchor, node, custom node]
 sources:
   - "pkg:src/components/MFlowHandle.vue:1-62"
   - "pkg:src/components/MFlow.vue:548-639"

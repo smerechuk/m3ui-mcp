@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFloorPlanInspector }
 related: [MFloorPlan, MFloorPlanToolbar, useFloorPlan, floorDecorName]
-keywords: [floor plan inspector, properties panel, edit table, merge, split, zone, wall, decor, inspektor planu, właściwości, edycja]
+keywords: [floor plan inspector, properties panel, edit table, merge, split, zone, wall, decor]
 sources:
   - "pkg:src/components/MFloorPlan.vue:1291-1304"
   - "pkg:src/components/MFloorPlan.vue:1605-1618"

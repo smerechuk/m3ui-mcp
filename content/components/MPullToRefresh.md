@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MPullToRefresh }
 related: [MLoadingIndicator, MInfiniteScroll, MList, MSwipeToDismiss, MLoadingOverlay]
-keywords: [pull to refresh, refresh, swipe down, reload list, scroll container, drag to refresh, przeciągnij, odśwież, odświeżanie listy, pociągnij w dół, lista, przewijanie, mobilne odświeżanie]
+keywords: [pull to refresh, refresh, swipe down, reload list, scroll container, drag to refresh]
 sources:
   - "pkg:src/components/MPullToRefresh.vue"
   - "pkg:src/__tests__/MPullToRefresh.test.ts"

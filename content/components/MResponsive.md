@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MResponsive }
 related: [MNavigationSuite, MListDetail, MSupportingPane, useWindowSizeClass, useDevice, MBox]
-keywords: [responsive, breakpoint, show hide, visibility by screen size, tailwind breakpoints, css only, mobile only, desktop only, responsywność, punkt przerwania, pokaż ukryj, tylko telefon, tylko komputer, widoczność według szerokości, ukrywanie na telefonie]
+keywords: [responsive, breakpoint, show hide, visibility by screen size, tailwind breakpoints, css only, mobile only, desktop only]
 sources:
   - "pkg:src/components/MResponsive.vue:1-57"
   - "pkg:src/styles/theme.css:2"

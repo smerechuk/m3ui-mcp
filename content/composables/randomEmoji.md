@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: caveats
 since: null
 related: [allEmojis, emojiCategories, withSkinTone, MEmojiButton, MEmoji, MEmojiSelector]
-keywords: [random emoji, emoji pick, surprise, avatar placeholder, shuffle, emoji generator, losowe emoji, losuj emoji, awatar, niespodzianka, generator emoji, losowanie]
+keywords: [random emoji, emoji pick, surprise, avatar placeholder, shuffle, emoji generator, generator emoji]
 sources:
   - "pkg:src/data/emojis.ts"
   - "pkg:src/components/MEmojiSelector.vue"

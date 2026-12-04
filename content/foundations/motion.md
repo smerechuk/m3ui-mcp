@@ -2,14 +2,11 @@
 id: motion
 group: foundations
 title: "Motion: easing, duration and transitions"
-titlePl: "Ruch: krzywe, czasy i przejścia"
 summary: "M3 motion is spring-based (motion schemes) with easing and duration tokens as the CSS fallback, and four transition patterns (container transform, shared axis, fade through, fade); M3UI ships --ease-*/--duration-* tokens, motion constants in JS, useSpring, MTransition and MContainerTransform."
-summaryPl: "Ruch M3 opiera się na sprężynach (schematy ruchu), a tokeny krzywych i czasów są rezerwą dla CSS; są cztery wzorce przejść (container transform, shared axis, fade through, fade). M3UI ma tokeny --ease-*/--duration-*, stałe ruchu w JS, useSpring, MTransition i MContainerTransform."
-keywords: [motion, animation, easing, duration, transition, shared axis, fade through, container transform, reduced motion, ruch, animacja, przejście, krzywa, czas trwania, ograniczenie ruchu]
+keywords: [motion, animation, easing, duration, transition, shared axis, fade through, container transform, reduced motion]
 principles:
   - id: motion-schemes
     statement: "Pick one motion scheme for the product (expressive with bounce, or standard and calmer) and apply it through tokens, so the whole app can switch schemes without retuning each animation."
-    statementPl: "Wybierz jeden schemat ruchu dla produktu (expressive ze sprężystością albo spokojniejszy standard) i stosuj go przez tokeny, aby cała aplikacja mogła zmienić schemat bez strojenia każdej animacji."
     url: "https://m3.material.io/styles/motion/overview/how-it-works"
     mechanisms:
       - kind: composable
@@ -18,7 +15,6 @@ principles:
     gap: "gaps.md#app-motion-scheme"
   - id: easing-duration-pairs
     statement: "When a curve is needed instead of a spring, pair easing and duration by what the element does: emphasized 500ms on screen, emphasized-decelerate 400ms entering, emphasized-accelerate 200ms leaving; standard 300/250/200ms for small utility motion."
-    statementPl: "Gdy zamiast sprężyny potrzebna jest krzywa, łącz krzywą i czas według ruchu elementu: emphasized 500 ms na ekranie, emphasized-decelerate 400 ms przy wejściu, emphasized-accelerate 200 ms przy wyjściu; standard 300/250/200 ms dla drobnego ruchu użytkowego."
     url: "https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration"
     mechanisms:
       - kind: token
@@ -36,7 +32,6 @@ principles:
     gap: null
   - id: enter-exit-asymmetry
     statement: "Elements entering decelerate to rest; elements leaving for good accelerate out and take less time than entering."
-    statementPl: "Elementy wchodzące zwalniają do spoczynku; elementy znikające na stałe przyspieszają przy wyjściu i trwają krócej niż wejście."
     url: "https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration"
     mechanisms:
       - kind: token
@@ -45,7 +40,6 @@ principles:
     gap: null
   - id: transition-patterns
     statement: "Choose the transition by the relationship between views: container transform when an element expands into its detail, shared axis for forward/back or sibling steps, fade through for unrelated destinations, fade for elements entering or leaving within the screen."
-    statementPl: "Przejście wybieraj według relacji widoków: container transform, gdy element rozwija się w szczegóły; shared axis dla przód/wstecz i kroków; fade through dla niepowiązanych miejsc; fade dla elementów pojawiających się i znikających na ekranie."
     url: "https://m3.material.io/styles/motion/transitions/applying-transitions"
     mechanisms:
       - kind: component
@@ -60,7 +54,6 @@ principles:
     gap: null
   - id: container-transform-sparingly
     statement: "Container transform is the most dramatic pattern: reserve it for hero moments and shallow hierarchies, not deep utility navigation."
-    statementPl: "Container transform to najbardziej dramatyczny wzorzec: zostaw go dla kluczowych momentów i płytkich hierarchii, nie dla głębokiej nawigacji użytkowej."
     url: "https://m3.material.io/styles/motion/transitions/applying-transitions"
     mechanisms:
       - kind: prop
@@ -69,7 +62,6 @@ principles:
     gap: null
   - id: motion-with-purpose
     statement: "Motion should guide attention and explain change; use it sparingly because it can distract."
-    statementPl: "Ruch ma prowadzić uwagę i tłumaczyć zmianę; stosuj go oszczędnie, bo może rozpraszać."
     url: "https://m3.material.io/foundations/usability/overview"
     mechanisms:
       - kind: directive
@@ -78,7 +70,6 @@ principles:
     gap: null
   - id: respect-reduced-motion
     statement: "Honor the user's reduced-motion setting: use subtle fades instead of sliding or scaling, and turn off decorative effects such as parallax and shape morphing."
-    statementPl: "Respektuj ustawienie ograniczenia ruchu: zamiast przesuwania i skalowania używaj subtelnego zanikania, a efekty ozdobne, jak paralaksa i morfing kształtów, wyłączaj."
     url: "https://m3.material.io/styles/motion/transitions/applying-transitions"
     mechanisms:
       - kind: composable
@@ -92,91 +83,69 @@ tokens:
   - token: emphasized
     group: easing
     use: "Default for transitions that begin and end on screen (CSS stand-in: same as standard)"
-    usePl: "Domyślna dla przejść zaczynających i kończących się na ekranie (w CSS równa standard)"
   - token: emphasized-decelerate
     group: easing
     use: "Elements entering the screen"
-    usePl: "Elementy wchodzące na ekran"
   - token: emphasized-accelerate
     group: easing
     use: "Elements leaving the screen for good"
-    usePl: "Elementy opuszczające ekran na stałe"
   - token: standard
     group: easing
     use: "Small utility transitions (hover, toggles)"
-    usePl: "Drobne przejścia użytkowe (najechanie, przełączniki)"
   - token: standard-decelerate
     group: easing
     use: "Small elements entering"
-    usePl: "Małe elementy wchodzące"
   - token: standard-accelerate
     group: easing
     use: "Small elements leaving"
-    usePl: "Małe elementy wychodzące"
   - token: short-2
     group: duration
     use: "100ms: state layer, ripple fade, tiny feedback"
-    usePl: "100 ms: warstwa stanu, zanik ripple, drobna informacja zwrotna"
   - token: short-4
     group: duration
     use: "200ms: exits, small components"
-    usePl: "200 ms: wyjścia, małe komponenty"
   - token: medium-1
     group: duration
     use: "250ms: standard enter of a small element"
-    usePl: "250 ms: standardowe wejście małego elementu"
   - token: medium-2
     group: duration
     use: "300ms: standard on-screen change"
-    usePl: "300 ms: standardowa zmiana na ekranie"
   - token: medium-4
     group: duration
     use: "400ms: emphasized enter (sheets, dialogs)"
-    usePl: "400 ms: wyraźne wejście (arkusze, dialogi)"
   - token: long-2
     group: duration
     use: "500ms: emphasized on-screen transition, container transform"
-    usePl: "500 ms: wyraźne przejście na ekranie, container transform"
   - token: short-1
     group: duration
     use: "50ms: fastest utility feedback (short = small, utility-focused motion)"
-    usePl: "50 ms: najszybsza drobna informacja zwrotna (short = mały, użytkowy ruch)"
   - token: short-3
     group: duration
     use: "150ms: small utility motion such as a selection control or icon change"
-    usePl: "150 ms: drobny użytkowy ruch, np. kontrolka wyboru lub zmiana ikony"
   - token: medium-3
     group: duration
     use: "350ms: element that moves or grows across part of the screen (medium)"
-    usePl: "350 ms: element przesuwający się lub rosnący na części ekranu (medium)"
   - token: long-1
     group: duration
     use: "450ms: large, expressive transition (long)"
-    usePl: "450 ms: duże, wyraziste przejście (long)"
   - token: long-3
     group: duration
     use: "550ms: large, expressive transition (long)"
-    usePl: "550 ms: duże, wyraziste przejście (long)"
   - token: long-4
     group: duration
     use: "600ms: longest of the long transitions"
-    usePl: "600 ms: najdłuższe z długich przejść"
   - token: extra-long-1
     group: duration
     use: "700ms: slow ambient or background motion (extra-long)"
-    usePl: "700 ms: powolny ruch tła lub otoczenia (extra-long)"
   - token: extra-long-2
     group: duration
     use: "800ms: slow ambient or background motion"
-    usePl: "800 ms: powolny ruch tła lub otoczenia"
   - token: extra-long-3
     group: duration
     use: "900ms: slow ambient or background motion"
-    usePl: "900 ms: powolny ruch tła lub otoczenia"
   - token: extra-long-4
     group: duration
     use: "1000ms: slowest ambient motion"
-    usePl: "1000 ms: najwolniejszy ruch otoczenia"
 sources:
   - "https://m3.material.io/styles/motion/overview/how-it-works"
   - "https://m3.material.io/styles/motion/overview/specs"

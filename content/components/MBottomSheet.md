@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MBottomSheet }
 related: [MBottomSheetScaffold, MSideSheet, MDialog, MConfirmDialog, MMenu, MNavigationDrawer]
-keywords: [bottom sheet, modal sheet, drawer, action sheet, slide up panel, drag handle, partial expanded, half screen, mobile panel, arkusz dolny, panel wysuwany z dołu, szuflada, okno modalne, akcje na telefonie, przeciągnij aby zamknąć, uchwyt]
+keywords: [bottom sheet, modal sheet, drawer, action sheet, slide up panel, drag handle, partial expanded, half screen, mobile panel]
 sources:
   - "pkg:src/components/MBottomSheet.vue"
   - "pkg:src/composables/_useSheetMotion.ts"

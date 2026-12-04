@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MShortNavigationBar }
 related: [MNavigationBar, MNavigationRail, MNavigationSuite, MNavigationDrawer, MBadge, MTabs, MBottomAppBar]
-keywords: [short navigation bar, bottom navigation, expressive navigation bar, 64dp bar, centered navigation, landscape navigation, icon beside label, disabled item, link items, nawigacja dolna, krótki pasek nawigacji, pasek nawigacji, nawigacja pozioma, wyłączona pozycja, linki w nawigacji, dolna nawigacja ekspresyjna]
+keywords: [short navigation bar, bottom navigation, expressive navigation bar, 64dp bar, centered navigation, landscape navigation, icon beside label, disabled item, link items]
 sources:
   - "pkg:src/components/MShortNavigationBar.vue:1-147"
   - "pkg:src/composables/_useItemLink.ts:1-19"

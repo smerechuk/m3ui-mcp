@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MDragDropList }
 related: [MList, MListItem, MIcon, MTransferList, MKanban]
-keywords: [drag and drop, reorder, sortable list, list, handle, touch drag, keyboard reorder, lista przeciągana, zmiana kolejności, sortowanie, uchwyt]
+keywords: [drag and drop, reorder, sortable list, list, handle, touch drag, keyboard reorder]
 sources:
   - "pkg:src/components/MDragDropList.vue:1-560"
   - "pkg:src/__tests__/MDragDropList.test.ts:30-194"

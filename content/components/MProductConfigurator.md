@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MProductConfigurator }
 related: [MRadio, MCheckbox, MIconButton, MButton, MChip]
-keywords: [product configurator, variants, options, swatches, chips, quantity, pricing, availability, konfigurator produktu, warianty, opcje, cena, dostępność]
+keywords: [product configurator, variants, options, swatches, chips, quantity, pricing, availability]
 sources:
   - "pkg:src/components/MProductConfigurator.vue:1-40"
   - "pkg:src/components/MProductConfigurator.vue:67-231"

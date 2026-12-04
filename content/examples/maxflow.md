@@ -10,7 +10,7 @@ source:
   path: "src/examples/maxflow"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/maxflow"
   site: "https://m3ui.dev/examples/maxflow"
-keywords: [max flow, graph algorithm, visualisation, edmonds karp, dinic, flow network, algorytm, wizualizacja, graf, maksymalny przepływ, krok po kroku]
+keywords: [max flow, graph algorithm, visualisation, edmonds karp, dinic, flow network]
 sources:
   - "docs@a6d865f:src/examples/maxflow/README.md"
   - "docs@a6d865f:src/examples/registry.ts:165-173"

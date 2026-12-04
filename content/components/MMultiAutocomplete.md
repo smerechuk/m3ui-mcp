@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MMultiAutocomplete }
 related: [MAutocomplete, MMultiSelect, MTagInput, MCheckbox, MChip]
-keywords: [multi autocomplete, multi value autocomplete, chips input, typeahead multiple, searchable multi select, tokens, wielokrotne autouzupełnianie, wiele wartości, podpowiedzi, wybór wielu z podpowiedziami, chipsy, wyszukiwanie i wybór, odbiorcy, kategorie, tagi]
+keywords: [multi autocomplete, multi value autocomplete, chips input, typeahead multiple, searchable multi select, tokens]
 sources:
   - "pkg:src/components/MMultiAutocomplete.vue:21-61"
   - "pkg:src/components/MMultiAutocomplete.vue:96-323"

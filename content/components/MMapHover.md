@@ -9,7 +9,7 @@ peerDependencies:
   - maplibre-gl
 nuxt: { autoImport: true, name: MMapHover }
 related: [MMap, MMapPopup, MMapControl, MMapIdentify, orvianAdapter, formatFieldValue, fieldLabel]
-keywords: [map hover, tooltip, feature preview, pointer info, mouseover, podgląd na mapie, najechanie kursorem, dymek informacyjny]
+keywords: [map hover, tooltip, feature preview, pointer info, mouseover]
 sources:
   - "pkg:src/components/MMap.vue:565-605"
   - "pkg:src/components/MMap.vue:452-469"

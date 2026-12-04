@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MBeforeAfter }
 related: [MLightbox, MSlider, MImageCropper, MAspectRatio]
-keywords: [before after, comparison, image compare, split view, slider, diff, divider, przed i po, porównanie zdjęć, suwak porównania]
+keywords: [before after, comparison, image compare, split view, slider, diff, divider]
 sources:
   - "pkg:src/components/MBeforeAfter.vue"
   - "pkg:src/composables/useLocale.ts"

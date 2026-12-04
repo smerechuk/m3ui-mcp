@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MSimpleCarousel }
 related: [MCarousel, MLightbox, MCard, MIconButton, MScrollable]
-keywords: [carousel, simple carousel, slider, slides, autoplay, indicators, arrows, scroll snap, hero, karuzela, slajdy, pokaz slajdów, autoodtwarzanie, strzałki]
+keywords: [carousel, simple carousel, slider, slides, autoplay, indicators, arrows, scroll snap, hero]
 sources:
   - "pkg:src/components/MSimpleCarousel.vue"
   - "pkg:src/composables/useLocale.ts"

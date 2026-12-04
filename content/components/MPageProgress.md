@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MPageProgress }
 related: [usePageProgress, MProgressBar, MLoadingOverlay, MLoadingIndicator, MSnackbar]
-keywords: [page progress, top loading bar, route loading, nprogress, navigation progress, loading bar, pasek ładowania strony, pasek na górze, nawigacja, przejście między stronami, ładowanie strony, postęp strony]
+keywords: [page progress, top loading bar, route loading, nprogress, navigation progress, loading bar]
 sources:
   - "pkg:src/components/MPageProgress.vue"
   - "pkg:src/composables/usePageProgress.ts"

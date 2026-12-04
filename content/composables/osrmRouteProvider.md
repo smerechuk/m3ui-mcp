@@ -7,7 +7,7 @@ ssr: ok
 since: "1.6.1"
 covers: []
 related: [MMapRoute]
-keywords: [osrm, route provider, osrmrouteprovider, routing, mmaproute, map routing, turn-by-turn, trasa, dostawca tras]
+keywords: [osrm, route provider, osrmrouteprovider, routing, mmaproute, map routing, turn-by-turn]
 sources:
   - "pkg:dist/api.json"
 verified:

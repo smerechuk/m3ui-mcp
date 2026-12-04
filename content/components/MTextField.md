@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTextField }
 related: [MNumberField, MMaskField, MSearchField, MTagInput, MSelect, MAutocomplete, MPinInput, MPhoneInput]
-keywords: [text field, text input, input, textarea, multiline, filled, outlined, floating label, clearable, password, email, debounce, pole tekstowe, pole tekstu, pole wprowadzania, wielowierszowe, etykieta, hasło, formularz, walidacja]
+keywords: [text field, text input, input, textarea, multiline, filled, outlined, floating label, clearable, password, email, debounce]
 sources:
   - "pkg:src/components/MTextField.vue:19-67"
   - "pkg:src/components/MTextField.vue:77-91"

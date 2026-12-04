@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MBox }
 related: [MCard, MSection, MCenter, MRelative, MShape]
-keywords: [box, surface, container, padding, radius, elevation, shadow, border, polymorphic, pudełko, powierzchnia, obramowanie, cień, zaokrąglenie]
+keywords: [box, surface, container, padding, radius, elevation, shadow, border, polymorphic]
 sources:
   - "pkg:src/components/MBox.vue"
   - "pkg:dist/api.json"

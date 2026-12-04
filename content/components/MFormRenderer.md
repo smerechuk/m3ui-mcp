@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFormRenderer }
 related: [MFormBuilder, MForm, MTextField, MSelect]
-keywords: [form renderer, schema form, json form, dynamic form, form schema, schema-driven, low code, formularz dynamiczny, schemat formularza, formularz z json, generator formularza]
+keywords: [form renderer, schema form, json form, dynamic form, form schema, schema-driven, low code]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MFormRenderer.vue:206-211"

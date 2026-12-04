@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MPhoneInput }
 related: [MTextField, MMaskField, MCreditCardInput, MSelect, MForm, formatPhone, isValidPhone, parsePhone]
-keywords: [phone input, phone number, telephone, country code, calling code, e164, flag, country selector, international, pole telefonu, numer telefonu, telefon, kierunkowy, kraj, flaga, międzynarodowy, sms, kontakt]
+keywords: [phone input, phone number, telephone, country code, calling code, e164, flag, country selector, international, sms]
 sources:
   - "pkg:src/components/MPhoneInput.vue:1-127"
   - "pkg:src/components/MPhoneInput.vue:157-226"

@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTimePickerModal }
 related: [MTimePicker, MTimeScroll, MDatePickerModal, MDialog]
-keywords: [time picker modal, clock dial, scroll time picker, keyboard time input, am pm, zegar modalny, wybór godziny, tarcza zegara]
+keywords: [time picker modal, clock dial, scroll time picker, keyboard time input, am pm]
 sources:
   - "pkg:src/components/MTimePickerModal.vue:17-42"
   - "pkg:src/components/MTimePickerModal.vue:44-293"

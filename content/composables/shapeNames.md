@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "0.8.1"
 related: [MShape, useConfetti, useFireworks, vSparkle, useTheme]
-keywords: [shape names, expressive shapes, material shapes, shape morph, shape list, cookie shape, clover, flower, heart, burst, nazwy kształtów, kształty ekspresyjne, lista kształtów, morfing kształtów, ikona kształt, avatar kształt, losowy kształt]
+keywords: [shape names, expressive shapes, material shapes, shape morph, shape list, cookie shape, clover, flower, heart, burst]
 sources:
   - "pkg:src/components/MShape.vue"
   - "pkg:src/index.ts"

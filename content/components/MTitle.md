@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTitle }
 related: [MText, MSubtitle, MSection]
-keywords: [title, heading, headline, h1, h2, h3, typography, nagłówek, tytuł, sekcja, typografia]
+keywords: [title, heading, headline, h1, h2, h3, typography]
 sources:
   - "pkg:src/components/MTitle.vue:1-38"
   - "pkg:src/components/MText.vue:39-45"

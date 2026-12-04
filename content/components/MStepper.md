@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MStepper }
 related: [MTimeline, MTabs, MProgressBar, MButton, MDialog]
-keywords: [stepper, wizard, steps, multi-step, progress steps, step indicator, checkout, kreator, kroki, wieloetapowy, etapy, wskaźnik kroków, krok po kroku, formularz wieloetapowy]
+keywords: [stepper, wizard, steps, multi-step, progress steps, step indicator, checkout]
 sources:
   - "pkg:src/components/MStepper.vue"
   - "docs@a6d865f:src/pages/components/navigation/MStepper.vue"

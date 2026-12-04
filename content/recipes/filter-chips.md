@@ -1,12 +1,11 @@
 ---
 id: filter-chips
 title: "Filter bar with M3 chips"
-titlePl: "Filtry z chipami"
 devices: [phone, tablet, desktop]
 components: [MChip, MSearchBar, MButton, MList, MListItem, MEmptyState]
 composables: []
 guidelines: [interaction-states, accessibility, layout-adaptive]
-keywords: [filter, chips, filter chip, toggle, search, tag filter, reset filters, filtry, chipy, wyszukiwanie, status, etykiety]
+keywords: [filter, chips, filter chip, toggle, search, tag filter, reset filters, status]
 sources:
   - "https://m3.material.io/components/chips/overview"
   - "https://m3.material.io/components/chips/guidelines"

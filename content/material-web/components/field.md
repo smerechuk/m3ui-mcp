@@ -3,13 +3,12 @@ id: material-web-field
 kind: spec
 group: material-web
 title: "Field: md-filled-field, md-outlined-field"
-titlePl: "Pole (kontener pola formularza)"
 summary: "Internal container behind text fields and selects: filled (extra-small top corners, bottom indicator) or outlined (1px outline with a label notch) with floating label, supporting text, error text role=alert, counter and start/end slots; M3UI has no public field component, MTextField and MSelect implement it."
 mdElements: [md-filled-field, md-outlined-field]
 mdStatus: stable
 m3ui: [MTextField, MSelect]
 m3: { component: "Text fields", url: "https://m3.material.io/components/text-fields", expressive: false }
-keywords: [field, container, filled, outlined, floating label, supporting text, error text, counter, notch, label, pole, kontener pola, etykieta pływająca, tekst pomocniczy, komunikat błędu, licznik]
+keywords: [field, container, filled, outlined, floating label, supporting text, error text, counter, notch, label]
 sources:
   - "material-web@875a8b6:field/internal/field.ts:20-260"
   - "material-web@875a8b6:field/internal/_shared.scss:30-55"

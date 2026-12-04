@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3ScrollReveal }
 ssr: caveats
 since: "1.2.0"
 related: [vReveal, useSpring, motionSprings, MContainerTransform]
-keywords: [scroll reveal, reveal on scroll, fade in, entrance animation, intersection observer, stagger, cascade, scroll animation, appear on scroll, animacja przy przewijaniu, pojawianie się, wejście elementów, kaskada, odsłanianie, animacja wejścia, przewijanie, lista animowana]
+keywords: [scroll reveal, reveal on scroll, fade in, entrance animation, intersection observer, stagger, cascade, scroll animation, appear on scroll]
 sources:
   - "pkg:src/composables/useScrollReveal.ts"
   - "pkg:src/composables/_springAnimation.ts"

@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MIconButton }
 related: [MButton, MToggleButton, MCopyButton, MFab, MTooltip]
-keywords: [icon button, toggle icon button, icon toggle, action icon, favorite, star, close, back, torch, flashlight, przycisk ikony, przycisk z ikoną, ikona akcji, przełącznik ikony, ulubione, latarka, zamknij]
+keywords: [icon button, toggle icon button, icon toggle, action icon, favorite, star, close, back, torch, flashlight]
 sources:
   - "pkg:src/components/MIconButton.vue:13-65"
   - "pkg:src/components/MIconButton.vue:69-97"

@@ -9,7 +9,7 @@ peerDependencies:
   - pdfjs-dist
 nuxt: { autoImport: true, name: MPdfViewer }
 related: [usePdf, setPdfWorker, MProgressBar, MLoadingIndicator, MTextField, MMenu]
-keywords: [pdf viewer, pdf, pdf.js, annotations, highlight, ink, search, outline, thumbnails, print, download, przeglądarka pdf, adnotacje, zakreślacz, wyszukiwanie, spis treści, miniatury, drukuj]
+keywords: [pdf viewer, pdf, pdf.js, annotations, highlight, ink, search, outline, thumbnails, print, download]
 sources:
   - "pkg:src/components/MPdfViewer.vue:1-1270"
   - "pkg:src/components/_MPdfPage.vue:1-456"

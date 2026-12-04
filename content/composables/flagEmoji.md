@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.4.2"
 related: [phoneCountries, parsePhone, formatPhone, MPhoneInput, MEmoji]
-keywords: [flag emoji, country flag, iso2, regional indicator, flag, country code, emoji flag, language flag, flaga, flaga kraju, emoji flagi, kod kraju, kraj, wskaźnik regionalny]
+keywords: [flag emoji, country flag, iso2, regional indicator, flag, country code, emoji flag, language flag]
 sources:
   - "pkg:src/composables/phoneNumber.ts"
   - "pkg:src/components/MPhoneInput.vue"

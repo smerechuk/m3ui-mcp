@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MPinInput }
 related: [MTextField, MMaskField, MPosKeypad, MPasswordMeter]
-keywords: [pin, pin input, otp, one time code, verification code, code input, boxes, activation key, masked, kod pin, kod jednorazowy, kod weryfikacyjny, pola kodu, klucz aktywacyjny, ukryty kod]
+keywords: [pin, pin input, otp, one time code, verification code, code input, boxes, activation key, masked]
 sources:
   - "pkg:src/components/MPinInput.vue:1-226"
   - "pkg:src/__tests__/MPinInput.test.ts:6-138"

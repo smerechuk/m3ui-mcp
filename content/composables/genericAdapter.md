@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.0.3"
 related: [MMap, MMapLayers, MMapIdentify, MMapHover, orvianAdapter, useMapLayers, identifyFeatures]
-keywords: [adapter, map adapter, generic style, any maplibre style, layer model, layer list, identify, layers by id, metadata title, default adapter, adapter mapy, dowolny styl, model warstw, lista warstw, identyfikacja, adapter domyślny]
+keywords: [adapter, map adapter, generic style, any maplibre style, layer model, layer list, identify, layers by id, metadata title, default adapter]
 sources:
   - "pkg:src/composables/mapAdapters.ts"
   - "pkg:src/components/MMap.vue"

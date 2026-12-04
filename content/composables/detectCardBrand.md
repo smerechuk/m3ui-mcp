@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.4.0"
 related: [luhnCheck, formatCardNumber, isValidCardNumber, isValidExpiry, MCreditCardInput, MTextField]
-keywords: [credit card, card brand, card network, visa, mastercard, amex, bin, card type, cvc length, card prefix, karta płatnicza, rodzaj karty, sieć kartowa, numer karty, długość cvc, prefiks karty, wykrywanie karty]
+keywords: [credit card, card brand, card network, visa, mastercard, amex, bin, card type, cvc length, card prefix]
 sources:
   - "pkg:src/composables/cardBrand.ts"
   - "pkg:src/components/MCreditCardInput.vue"

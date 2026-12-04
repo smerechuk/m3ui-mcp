@@ -21,7 +21,7 @@ for (const e of every(store.examples(), 3)) cases.push(['get_example', { id: e.i
 for (const v of store.values().filter((x) => x.kind === 'directive')) cases.push(['get_directive', { name: v.name }])
 for (const topic of ['module-options', 'optional-peers', 'server-state']) cases.push(['get_setup', { target: 'nuxt', topic }])
 cases.push(['get_setup', {}], ['get_setup', { target: 'nuxt' }], ['get_tokens', {}], ['get_tokens', { group: 'color' }], ['get_locale_keys', {}])
-for (const q of ['button', 'kolor tła', 'tabela danych']) cases.push(['search', { query: q }], ['search_icons', { query: q }], ['find_token', { intent: q }])
+for (const q of ['button', 'background color', 'data table']) cases.push(['search', { query: q }], ['search_icons', { query: q }], ['find_token', { intent: q }])
 for (const t of ['list_components', 'list_composables', 'list_guidelines', 'list_recipes', 'list_examples']) cases.push([t, {}])
 
 function call(tool: string, args: Record<string, unknown>, depth: number, problems: string[]) {

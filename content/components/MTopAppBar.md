@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTopAppBar }
 related: [MAppBar, MAppBarWithSearch, MSearchBar, MIconButton, MNavigationDrawer, MBottomAppBar, MToolbar]
-keywords: [top app bar, app bar, header, page title, title bar, large app bar, medium app bar, center aligned, collapsing toolbar, scroll behavior, subtitle, flexible, pasek aplikacji, górny pasek, nagłówek strony, tytuł ekranu, przycisk wstecz, zwijany nagłówek, przewijanie]
+keywords: [top app bar, app bar, header, page title, title bar, large app bar, medium app bar, center aligned, collapsing toolbar, scroll behavior, subtitle, flexible]
 sources:
   - "pkg:src/components/MTopAppBar.vue:1-327"
   - "pkg:src/__tests__/MTopAppBar.test.ts:31-99"

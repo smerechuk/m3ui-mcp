@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFab }
 related: [MFabMenu, MButton, MIconButton, MBottomAppBar, MToolbar, MSplitButton]
-keywords: [fab, floating action button, extended fab, speed dial, floating button, primary action, create button, add button, new item, pływający przycisk, przycisk akcji, szybka akcja, dodaj, nowy, główna akcja ekranu, rozwijany fab]
+keywords: [fab, floating action button, extended fab, speed dial, floating button, primary action, create button, add button, new item]
 sources:
   - "pkg:src/components/MFab.vue:15-20"
   - "pkg:src/components/MFab.vue:24-85"

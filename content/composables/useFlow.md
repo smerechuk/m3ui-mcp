@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3Flow }
 ssr: caveats
 since: "1.3.0"
 related: [useFlowNode, MFlow, MFlowControls, MFlowMinimap, MFlowHandle, layoutTree, layoutLayered]
-keywords: [flow, node editor, canvas, context, viewport, fit view, selection, undo redo, layout, palette drag, screen to flow, edytor węzłów, diagram, kontekst, widok, zaznaczenie, cofnij ponów, układ automatyczny, paleta, stan grafu]
+keywords: [flow, node editor, canvas, context, viewport, fit view, selection, undo redo, layout, palette drag, screen to flow, diagram]
 sources:
   - "pkg:src/composables/useFlow.ts"
   - "pkg:src/components/MFlow.vue"

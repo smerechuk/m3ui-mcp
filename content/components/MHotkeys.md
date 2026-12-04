@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MHotkeys }
 related: [MKbd, MCommandPalette, MSpotlightSearch, MContextMenu]
-keywords: [hotkeys, keyboard shortcuts, keybindings, mod, shortcut overlay, skróty klawiszowe, klawiatura, skrót, podpowiedź skrótów, skróty w panelu, obsługa skrótów]
+keywords: [hotkeys, keyboard shortcuts, keybindings, mod, shortcut overlay]
 sources:
   - "pkg:src/components/MHotkeys.vue:1-129"
   - "pkg:src/__tests__/MHotkeys.test.ts:12-57"

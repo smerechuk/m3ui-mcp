@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3Drawing }
 ssr: caveats
 since: "1.3.0"
 related: [MDrawCanvas, MDrawToolbar, MDrawLayers, toDrawSvg, svgToPng, drawId]
-keywords: [drawing, draw context, canvas state, custom toolbar, tool, undo, redo, layers, export svg, export png, pages, zoom, rysowanie, kontekst rysowania, własny pasek narzędzi, narzędzie, cofnij, ponów, warstwy, eksport]
+keywords: [drawing, draw context, canvas state, custom toolbar, tool, undo, redo, layers, export svg, export png, pages, zoom]
 sources:
   - "pkg:src/composables/useDrawing.ts:1-53"
   - "pkg:src/composables/drawGeometry.ts:381-388"

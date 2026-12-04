@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MCommandPalette }
 related: [MSpotlightSearch, MSearchBar, MHotkeys, MKbd, MDialog]
-keywords: [command palette, quick actions, keyboard shortcut, cmd k, ctrl k, commands, paleta poleceń, szybkie akcje, skrót klawiszowy, wyszukiwarka poleceń]
+keywords: [command palette, quick actions, keyboard shortcut, cmd k, ctrl k, commands]
 sources:
   - "pkg:src/components/MCommandPalette.vue:1-236"
   - "pkg:src/composables/_useScrollLock.ts:1-41"

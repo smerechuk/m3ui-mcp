@@ -10,7 +10,7 @@ source:
   path: "src/examples/store"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/store"
   site: "https://m3ui.dev/examples/store"
-keywords: [store, shop, checkout, stepper, supporting pane, filters, validation, mask field, sklep, koszyk, kreator, filtry, walidacja formularza, zamówienie]
+keywords: [store, shop, checkout, stepper, supporting pane, filters, validation, mask field]
 sources:
   - "docs@a6d865f:src/examples/store/README.md"
   - "docs@a6d865f:src/examples/registry.ts:102-110"

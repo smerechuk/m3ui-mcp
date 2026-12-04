@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3Locale }
 ssr: ok
 since: "0.1.0"
 related: [defaultLocale, createM3UI, MConfirmDialog, MRelativeTime, useToast]
-keywords: [locale, i18n, translation, internationalization, strings, labels, language, polish, built-in text, ui text, lokalizacja, tłumaczenie, język, polski, teksty biblioteki, etykiety, anuluj, potwierdź, brak wyników]
+keywords: [locale, i18n, translation, internationalization, strings, labels, language, polish, built-in text, ui text]
 sources:
   - "pkg:src/composables/useLocale.ts"
   - "pkg:src/plugin.ts"

@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MDrawCanvas }
 related: [MDrawToolbar, MDrawLayers, useDrawing, toDrawSvg, svgToPng, MSignaturePad]
-keywords: [draw, canvas, sketch, stylus, pressure, pen, eraser, lasso, svg, png, rysowanie, płótno, szkicownik, rysik, gumka, warstwy]
+keywords: [draw, canvas, sketch, stylus, pressure, pen, eraser, lasso, svg, png]
 sources:
   - "pkg:src/components/MDrawCanvas.vue:1-123"
   - "pkg:src/components/MDrawCanvas.vue:124-238"

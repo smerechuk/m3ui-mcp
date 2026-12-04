@@ -5,9 +5,7 @@
    "id": "accessibility",
    "group": "foundations",
    "title": "Accessibility: targets, contrast, focus, names, reduced motion",
-   "titlePl": "Dostępność: cele dotyku, kontrast, fokus, nazwy, ograniczony ruch",
    "summary": "M3 asks for 48dp touch targets, 4.5:1 text contrast, visible focus, labelled icons and calm motion; M3UI covers contrast through roles and levels, focus and labels in components, but not 48dp expansion or dialog focus management, which you must add.",
-   "summaryPl": "M3 wymaga celów dotyku 48dp, kontrastu tekstu 4,5:1, widocznego fokusa, opisanych ikon i spokojnego ruchu; M3UI zapewnia kontrast przez role i poziomy, fokus i etykiety w komponentach, ale nie rozszerza celów do 48dp ani nie zarządza fokusem w dialogach, to musisz dodać sam.",
    "keywords": [
     "accessibility",
     "a11y",
@@ -18,23 +16,12 @@
     "aria",
     "screen reader",
     "keyboard",
-    "reduced motion",
-    "rozmiar dotyku",
-    "bezpieczne odstępy",
-    "dostępność",
-    "cel dotyku",
-    "kontrast",
-    "fokus",
-    "czytnik ekranu",
-    "klawiatura",
-    "ograniczenie ruchu",
-    "etykieta"
+    "reduced motion"
    ],
    "principles": [
     {
      "id": "touch-target-48",
      "statement": "Make every touch target at least 48x48dp, even when the visible control is smaller; larger when users are in a hurry or wear gloves.",
-     "statementPl": "Każdy cel dotyku ma mieć co najmniej 48x48dp, nawet gdy widoczny element jest mniejszy; większy, gdy użytkownicy się spieszą lub mają rękawice.",
      "url": "https://m3.material.io/foundations/designing/structure",
      "mechanisms": [
       {
@@ -58,7 +45,6 @@
     {
      "id": "text-contrast",
      "statement": "Text needs 4.5:1 against its background (3:1 for large text and graphics); disabled states are exempt.",
-     "statementPl": "Tekst wymaga kontrastu 4,5:1 względem tła (3:1 dla dużego tekstu i grafik); stany wyłączone są zwolnione.",
      "url": "https://m3.material.io/foundations/designing/color-contrast",
      "mechanisms": [
       {
@@ -77,7 +63,6 @@
     {
      "id": "focus-visible-and-order",
      "statement": "Keyboard users see where focus is and move through controls in a logical order; every action is reachable without a pointer.",
-     "statementPl": "Użytkownik klawiatury widzi, gdzie jest fokus, i porusza się po kontrolkach w logicznej kolejności; każda akcja jest dostępna bez wskaźnika.",
      "url": "https://m3.material.io/components/app-bars/accessibility",
      "mechanisms": [
       {
@@ -96,7 +81,6 @@
     {
      "id": "name-every-control",
      "statement": "Every control has an accessible name: visible text, an aria-label, or a content description for icons; announce changes politely.",
-     "statementPl": "Każda kontrolka ma nazwę dostępną: widoczny tekst, aria-label lub opis zawartości dla ikon; zmiany ogłaszaj uprzejmie.",
      "url": "https://m3.material.io/blog/material-3-compose-1-1",
      "mechanisms": [
       {
@@ -120,7 +104,6 @@
     {
      "id": "modal-focus-and-escape",
      "statement": "A modal moves focus into itself, keeps it there, closes on Escape and returns focus to the trigger.",
-     "statementPl": "Okno modalne przenosi fokus do siebie, zatrzymuje go w środku, zamyka się klawiszem Escape i zwraca fokus do wyzwalacza.",
      "url": "https://m3.material.io/components/dialogs/accessibility",
      "mechanisms": [
       {
@@ -139,7 +122,6 @@
     {
      "id": "reduce-motion",
      "statement": "When the user asks for reduced motion, replace movement with simple fades or no animation and stop decorative effects.",
-     "statementPl": "Gdy użytkownik prosi o ograniczenie ruchu, zamień przesuwanie na proste zanikanie lub brak animacji i zatrzymaj efekty ozdobne.",
      "url": "https://m3.material.io/styles/motion/transitions/applying-transitions",
      "mechanisms": [
       {
@@ -163,7 +145,6 @@
     {
      "id": "dont-rely-on-color-alone",
      "statement": "Never convey state by color alone; add an icon, text or shape change.",
-     "statementPl": "Nie przekazuj stanu samym kolorem; dodaj ikonę, tekst lub zmianę kształtu.",
      "url": "https://m3.material.io/foundations/designing/color-contrast",
      "mechanisms": [
       {
@@ -300,9 +281,7 @@
    "id": "color",
    "group": "foundations",
    "title": "Color roles",
-   "titlePl": "Role kolorów",
    "summary": "Pick colors by role (surface, container, on-color pairs, outline) instead of by hue; M3UI exposes every M3 role as a Tailwind utility and a --color-* variable.",
-   "summaryPl": "Kolor wybieraj według roli (powierzchnia, kontener, para on-, obrys), nie odcienia; M3UI wystawia każdą rolę M3 jako klasę Tailwind i zmienną --color-*.",
    "keywords": [
     "color",
     "colour",
@@ -315,20 +294,12 @@
     "tertiary",
     "outline",
     "error",
-    "success",
-    "kolor",
-    "kolory",
-    "role kolorów",
-    "tło",
-    "powierzchnia",
-    "kontener",
-    "obrys"
+    "success"
    ],
    "principles": [
     {
      "id": "roles-not-hues",
      "statement": "Assign colors by role, never by raw hue: accents (primary, secondary, tertiary) for emphasis, surfaces for large low-emphasis areas, outline for boundaries, error for problems.",
-     "statementPl": "Kolory przypisuj według roli, nigdy surowego odcienia: akcenty (primary, secondary, tertiary) dla nacisku, powierzchnie dla dużych spokojnych obszarów, outline dla granic, error dla problemów.",
      "url": "https://m3.material.io/styles/color/roles",
      "mechanisms": [
       {
@@ -347,7 +318,6 @@
     {
      "id": "on-color-pairing",
      "statement": "Text and icons on a filled role use its matching on-role (primary with on-primary, secondary-container with on-secondary-container); other pairings may lose contrast when the scheme or contrast level changes.",
-     "statementPl": "Tekst i ikony na wypełnionej roli dostają jej parę on- (primary z on-primary, secondary-container z on-secondary-container); inne połączenia mogą stracić kontrast po zmianie schematu lub poziomu kontrastu.",
      "url": "https://m3.material.io/styles/color/roles",
      "mechanisms": [
       {
@@ -366,7 +336,6 @@
     {
      "id": "containers-are-fills",
      "statement": "Container roles fill foreground elements such as buttons, chips and cards; they are not text colors.",
-     "statementPl": "Role container wypełniają elementy pierwszego planu (przyciski, chipy, karty); nie są kolorem tekstu.",
      "url": "https://m3.material.io/styles/color/roles",
      "mechanisms": [
       {
@@ -380,7 +349,6 @@
     {
      "id": "surface-container-ladder",
      "statement": "Express nesting and depth with the five surface-container tones (lowest, low, default, high, highest) instead of shadows; brighter or dimmer surfaces separate regions.",
-     "statementPl": "Zagnieżdżenie i głębię wyrażaj pięcioma tonami surface-container (lowest, low, domyślny, high, highest), a nie cieniem; surface-dim i surface-bright oddzielają obszary.",
      "url": "https://m3.material.io/styles/color/roles",
      "mechanisms": [
       {
@@ -399,7 +367,6 @@
     {
      "id": "variant-means-lower-emphasis",
      "statement": "Roles ending in variant (on-surface-variant, outline-variant) are the lower-emphasis twin: secondary text, decorative dividers.",
-     "statementPl": "Role z końcówką variant (on-surface-variant, outline-variant) to słabszy odpowiednik: tekst pomocniczy, dekoracyjne linie podziału.",
      "url": "https://m3.material.io/styles/color/roles",
      "mechanisms": [
       {
@@ -418,7 +385,6 @@
     {
      "id": "fixed-accents",
      "statement": "Fixed accent roles keep the same tone in light and dark; use them only when an element must look identical in both themes.",
-     "statementPl": "Role fixed mają ten sam ton w jasnym i ciemnym motywie; używaj ich tylko wtedy, gdy element ma wyglądać tak samo w obu.",
      "url": "https://m3.material.io/styles/color/roles",
      "mechanisms": [
       {
@@ -432,7 +398,6 @@
     {
      "id": "inverse-for-contrast-moments",
      "statement": "Inverse roles (inverse-surface, inverse-on-surface, inverse-primary) create a reversed surface for elements that must stand out from the page, such as snackbars.",
-     "statementPl": "Role inverse (inverse-surface, inverse-on-surface, inverse-primary) tworzą odwróconą powierzchnię dla elementów, które mają odcinać się od strony, np. snackbarów.",
      "url": "https://m3.material.io/styles/color/roles",
      "mechanisms": [
       {
@@ -446,7 +411,6 @@
     {
      "id": "semantic-status-colors",
      "statement": "M3 defines only error as a status role; success and warning are app-level custom colors that should be generated with the same tonal logic.",
-     "statementPl": "M3 definiuje tylko error jako rolę stanu; success i warning to kolory własne aplikacji, które powinny powstać tą samą logiką tonalną.",
      "url": "https://m3.material.io/styles/color/advanced/define-new-colors",
      "mechanisms": [
       {
@@ -467,314 +431,262 @@
     {
      "token": "primary",
      "group": "color",
-     "use": "Main accent: filled buttons, active states, key icons",
-     "usePl": "Główny akcent: wypełnione przyciski, stany aktywne, kluczowe ikony"
+     "use": "Main accent: filled buttons, active states, key icons"
     },
     {
      "token": "on-primary",
      "group": "color",
-     "use": "Text and icons on primary",
-     "usePl": "Tekst i ikony na primary"
+     "use": "Text and icons on primary"
     },
     {
      "token": "primary-container",
      "group": "color",
-     "use": "Prominent fill for a key element (FAB, hero card) on a surface",
-     "usePl": "Wyraźne wypełnienie kluczowego elementu (FAB, główna karta) na powierzchni"
+     "use": "Prominent fill for a key element (FAB, hero card) on a surface"
     },
     {
      "token": "on-primary-container",
      "group": "color",
-     "use": "Text and icons on primary-container",
-     "usePl": "Tekst i ikony na primary-container"
+     "use": "Text and icons on primary-container"
     },
     {
      "token": "secondary-container",
      "group": "color",
-     "use": "Tonal buttons, selected navigation indicator, selected chips",
-     "usePl": "Przyciski tonalne, wskaźnik wybranej nawigacji, wybrane chipy"
+     "use": "Tonal buttons, selected navigation indicator, selected chips"
     },
     {
      "token": "on-secondary-container",
      "group": "color",
-     "use": "Text and icons on secondary-container",
-     "usePl": "Tekst i ikony na secondary-container"
+     "use": "Text and icons on secondary-container"
     },
     {
      "token": "tertiary-container",
      "group": "color",
-     "use": "Contrasting accent fill to balance primary/secondary or flag attention",
-     "usePl": "Kontrastowe wypełnienie akcentu, równoważy primary/secondary albo zwraca uwagę"
+     "use": "Contrasting accent fill to balance primary/secondary or flag attention"
     },
     {
      "token": "error",
      "group": "color",
-     "use": "Error text, icons and destructive actions",
-     "usePl": "Tekst i ikony błędu, akcje niszczące"
+     "use": "Error text, icons and destructive actions"
     },
     {
      "token": "error-container",
      "group": "color",
-     "use": "Background of an error banner or field message",
-     "usePl": "Tło baneru lub komunikatu błędu"
+     "use": "Background of an error banner or field message"
     },
     {
      "token": "success-container",
      "group": "color",
-     "use": "Background of a success message (M3UI extension)",
-     "usePl": "Tło komunikatu sukcesu (rozszerzenie M3UI)"
+     "use": "Background of a success message (M3UI extension)"
     },
     {
      "token": "surface",
      "group": "color",
-     "use": "Page background",
-     "usePl": "Tło strony"
+     "use": "Page background"
     },
     {
      "token": "on-surface",
      "group": "color",
-     "use": "Default text and icons",
-     "usePl": "Domyślny tekst i ikony"
+     "use": "Default text and icons"
     },
     {
      "token": "on-surface-variant",
      "group": "color",
-     "use": "Supporting, secondary text and inactive icons",
-     "usePl": "Tekst pomocniczy, drugorzędny i nieaktywne ikony"
+     "use": "Supporting, secondary text and inactive icons"
     },
     {
      "token": "surface-container-lowest",
      "group": "color",
-     "use": "Lowest-emphasis container, e.g. a field background on a busy page",
-     "usePl": "Kontener o najniższym nacisku, np. tło pola na gęstej stronie"
+     "use": "Lowest-emphasis container, e.g. a field background on a busy page"
     },
     {
      "token": "surface-container-low",
      "group": "color",
-     "use": "Card or sheet background on a surface",
-     "usePl": "Tło karty lub arkusza na powierzchni"
+     "use": "Card or sheet background on a surface"
     },
     {
      "token": "surface-container",
      "group": "color",
-     "use": "Navigation bar, toolbar, scrolled top app bar",
-     "usePl": "Pasek nawigacji, toolbar, przewinięty górny pasek"
+     "use": "Navigation bar, toolbar, scrolled top app bar"
     },
     {
      "token": "surface-container-high",
      "group": "color",
-     "use": "Dialogs, menus, raised panels",
-     "usePl": "Dialogi, menu, uniesione panele"
+     "use": "Dialogs, menus, raised panels"
     },
     {
      "token": "surface-container-highest",
      "group": "color",
-     "use": "Highest container: filled text field, selected rows on a container",
-     "usePl": "Najwyższy kontener: wypełnione pole tekstowe, zaznaczone wiersze na kontenerze"
+     "use": "Highest container: filled text field, selected rows on a container"
     },
     {
      "token": "surface-dim",
      "group": "color",
-     "use": "Dimmed region that should recede (side rail, background area)",
-     "usePl": "Przygaszony obszar, który ma się cofnąć (boczny pasek, tło)"
+     "use": "Dimmed region that should recede (side rail, background area)"
     },
     {
      "token": "outline",
      "group": "color",
-     "use": "Important boundaries: text field outline, focusable borders",
-     "usePl": "Ważne granice: obrys pola tekstowego, obramowania elementów aktywnych"
+     "use": "Important boundaries: text field outline, focusable borders"
     },
     {
      "token": "outline-variant",
      "group": "color",
-     "use": "Decorative dividers and card outlines",
-     "usePl": "Dekoracyjne linie podziału i obrysy kart"
+     "use": "Decorative dividers and card outlines"
     },
     {
      "token": "inverse-surface",
      "group": "color",
-     "use": "Reversed surface: snackbar, tooltip, dark hero card on a light page",
-     "usePl": "Odwrócona powierzchnia: snackbar, podpowiedź, ciemna karta na jasnej stronie"
+     "use": "Reversed surface: snackbar, tooltip, dark hero card on a light page"
     },
     {
      "token": "scrim",
      "group": "color",
-     "use": "Dimming layer behind modal dialogs and sheets",
-     "usePl": "Warstwa przyciemnienia za modalnym dialogiem i arkuszem"
+     "use": "Dimming layer behind modal dialogs and sheets"
     },
     {
      "token": "secondary",
      "group": "color",
-     "use": "Less prominent accent than primary: filter chips, secondary actions",
-     "usePl": "Słabszy akcent niż primary: chipy filtrów, akcje drugorzędne"
+     "use": "Less prominent accent than primary: filter chips, secondary actions"
     },
     {
      "token": "on-secondary",
      "group": "color",
-     "use": "Text and icons on secondary",
-     "usePl": "Tekst i ikony na secondary"
+     "use": "Text and icons on secondary"
     },
     {
      "token": "tertiary",
      "group": "color",
-     "use": "Contrasting accent that balances primary and secondary or draws attention to one element",
-     "usePl": "Kontrastowy akcent równoważący primary i secondary albo zwracający uwagę na jeden element"
+     "use": "Contrasting accent that balances primary and secondary or draws attention to one element"
     },
     {
      "token": "on-tertiary",
      "group": "color",
-     "use": "Text and icons on tertiary",
-     "usePl": "Tekst i ikony na tertiary"
+     "use": "Text and icons on tertiary"
     },
     {
      "token": "on-tertiary-container",
      "group": "color",
-     "use": "Text and icons on tertiary-container",
-     "usePl": "Tekst i ikony na tertiary-container"
+     "use": "Text and icons on tertiary-container"
     },
     {
      "token": "on-error",
      "group": "color",
-     "use": "Text and icons on error (a filled destructive button)",
-     "usePl": "Tekst i ikony na error (wypełniony przycisk usuwania)"
+     "use": "Text and icons on error (a filled destructive button)"
     },
     {
      "token": "on-error-container",
      "group": "color",
-     "use": "Text and icons on error-container (an error banner or field message)",
-     "usePl": "Tekst i ikony na error-container (baner lub komunikat błędu)"
+     "use": "Text and icons on error-container (an error banner or field message)"
     },
     {
      "token": "success",
      "group": "color",
-     "use": "Success status color (library extension, not an M3 role): a filled confirmation, a positive value",
-     "usePl": "Kolor powodzenia (rozszerzenie biblioteki, nie rola M3): wypełnione potwierdzenie, wartość dodatnia"
+     "use": "Success status color (library extension, not an M3 role): a filled confirmation, a positive value"
     },
     {
      "token": "on-success",
      "group": "color",
-     "use": "Text and icons on success",
-     "usePl": "Tekst i ikony na success"
+     "use": "Text and icons on success"
     },
     {
      "token": "on-success-container",
      "group": "color",
-     "use": "Text and icons on success-container (a success banner or message)",
-     "usePl": "Tekst i ikony na success-container (baner lub komunikat powodzenia)"
+     "use": "Text and icons on success-container (a success banner or message)"
     },
     {
      "token": "primary-fixed",
      "group": "color",
-     "use": "Primary fill with the same tone in light and dark themes",
-     "usePl": "Wypełnienie primary o tym samym tonie w jasnym i ciemnym motywie"
+     "use": "Primary fill with the same tone in light and dark themes"
     },
     {
      "token": "primary-fixed-dim",
      "group": "color",
-     "use": "Stronger primary-fixed fill, same in both themes",
-     "usePl": "Mocniejsze wypełnienie primary-fixed, takie samo w obu motywach"
+     "use": "Stronger primary-fixed fill, same in both themes"
     },
     {
      "token": "on-primary-fixed",
      "group": "color",
-     "use": "Text and icons on primary-fixed or primary-fixed-dim",
-     "usePl": "Tekst i ikony na primary-fixed lub primary-fixed-dim"
+     "use": "Text and icons on primary-fixed or primary-fixed-dim"
     },
     {
      "token": "on-primary-fixed-variant",
      "group": "color",
-     "use": "Lower-emphasis text and icons on primary-fixed",
-     "usePl": "Słabszy tekst i ikony na primary-fixed"
+     "use": "Lower-emphasis text and icons on primary-fixed"
     },
     {
      "token": "secondary-fixed",
      "group": "color",
-     "use": "Secondary fill with the same tone in light and dark themes",
-     "usePl": "Wypełnienie secondary o tym samym tonie w jasnym i ciemnym motywie"
+     "use": "Secondary fill with the same tone in light and dark themes"
     },
     {
      "token": "secondary-fixed-dim",
      "group": "color",
-     "use": "Stronger secondary-fixed fill, same in both themes",
-     "usePl": "Mocniejsze wypełnienie secondary-fixed, takie samo w obu motywach"
+     "use": "Stronger secondary-fixed fill, same in both themes"
     },
     {
      "token": "on-secondary-fixed",
      "group": "color",
-     "use": "Text and icons on secondary-fixed or secondary-fixed-dim",
-     "usePl": "Tekst i ikony na secondary-fixed lub secondary-fixed-dim"
+     "use": "Text and icons on secondary-fixed or secondary-fixed-dim"
     },
     {
      "token": "on-secondary-fixed-variant",
      "group": "color",
-     "use": "Lower-emphasis text and icons on secondary-fixed",
-     "usePl": "Słabszy tekst i ikony na secondary-fixed"
+     "use": "Lower-emphasis text and icons on secondary-fixed"
     },
     {
      "token": "tertiary-fixed",
      "group": "color",
-     "use": "Tertiary fill with the same tone in light and dark themes",
-     "usePl": "Wypełnienie tertiary o tym samym tonie w jasnym i ciemnym motywie"
+     "use": "Tertiary fill with the same tone in light and dark themes"
     },
     {
      "token": "tertiary-fixed-dim",
      "group": "color",
-     "use": "Stronger tertiary-fixed fill, same in both themes",
-     "usePl": "Mocniejsze wypełnienie tertiary-fixed, takie samo w obu motywach"
+     "use": "Stronger tertiary-fixed fill, same in both themes"
     },
     {
      "token": "on-tertiary-fixed",
      "group": "color",
-     "use": "Text and icons on tertiary-fixed or tertiary-fixed-dim",
-     "usePl": "Tekst i ikony na tertiary-fixed lub tertiary-fixed-dim"
+     "use": "Text and icons on tertiary-fixed or tertiary-fixed-dim"
     },
     {
      "token": "on-tertiary-fixed-variant",
      "group": "color",
-     "use": "Lower-emphasis text and icons on tertiary-fixed",
-     "usePl": "Słabszy tekst i ikony na tertiary-fixed"
+     "use": "Lower-emphasis text and icons on tertiary-fixed"
     },
     {
      "token": "background",
      "group": "color",
-     "use": "Older name for the page background kept for compatibility; prefer surface",
-     "usePl": "Starsza nazwa tła strony, zachowana dla zgodności; używaj surface"
+     "use": "Older name for the page background kept for compatibility; prefer surface"
     },
     {
      "token": "on-background",
      "group": "color",
-     "use": "Text on background; prefer on-surface",
-     "usePl": "Tekst na background; używaj on-surface"
+     "use": "Text on background; prefer on-surface"
     },
     {
      "token": "surface-variant",
      "group": "color",
-     "use": "Older contrasting surface role; prefer a surface-container tone",
-     "usePl": "Starsza rola kontrastowej powierzchni; używaj tonu surface-container"
+     "use": "Older contrasting surface role; prefer a surface-container tone"
     },
     {
      "token": "surface-bright",
      "group": "color",
-     "use": "Brightest surface, stays bright in the dark theme: an area that must stand apart",
-     "usePl": "Najjaśniejsza powierzchnia, jasna także w ciemnym motywie: obszar, który ma się wyróżniać"
+     "use": "Brightest surface, stays bright in the dark theme: an area that must stand apart"
     },
     {
      "token": "shadow",
      "group": "color",
-     "use": "Color of elevation shadows",
-     "usePl": "Kolor cieni uniesienia"
+     "use": "Color of elevation shadows"
     },
     {
      "token": "inverse-on-surface",
      "group": "color",
-     "use": "Text and icons on inverse-surface (snackbar, tooltip)",
-     "usePl": "Tekst i ikony na inverse-surface (snackbar, podpowiedź)"
+     "use": "Text and icons on inverse-surface (snackbar, tooltip)"
     },
     {
      "token": "inverse-primary",
      "group": "color",
-     "use": "Action color on inverse-surface (the snackbar's action button)",
-     "usePl": "Kolor akcji na inverse-surface (przycisk akcji w snackbarze)"
+     "use": "Action color on inverse-surface (the snackbar's action button)"
     }
    ],
    "sections": {
@@ -856,9 +768,7 @@
    "id": "dark-mode-and-contrast",
    "group": "foundations",
    "title": "Dark theme and contrast levels",
-   "titlePl": "Motyw ciemny i poziomy kontrastu",
    "summary": "M3 has a light and a dark scheme and three user-selectable contrast levels (standard, medium 3:1, high 7:1); M3UI toggles a .dark class on html (useTheme) and a data-contrast attribute (useColorPalette, createM3UI contrast), with a head script that sets both before first paint.",
-   "summaryPl": "M3 ma schemat jasny i ciemny oraz trzy poziomy kontrastu wybierane przez użytkownika (standard, medium 3:1, high 7:1); M3UI przełącza klasę .dark na html (useTheme) i atrybut data-contrast (useColorPalette, createM3UI contrast), a skrypt w head ustawia oba przed pierwszym malowaniem.",
    "keywords": [
     "dark mode",
     "dark theme",
@@ -869,19 +779,12 @@
     "prefers-color-scheme",
     "prefers-contrast",
     "theme switch",
-    "theme-color",
-    "tryb ciemny",
-    "motyw ciemny",
-    "kontrast",
-    "wysoki kontrast",
-    "przełącznik motywu",
-    "magazyn"
+    "theme-color"
    ],
    "principles": [
     {
      "id": "both-schemes-from-roles",
      "statement": "Build screens from color roles only; the same roles resolve to a light or a dark scheme, so no per-theme styling is needed.",
-     "statementPl": "Ekrany buduj wyłącznie z ról koloru; te same role przyjmują wartości schematu jasnego lub ciemnego, więc nie potrzeba stylów osobnych dla motywów.",
      "url": "https://m3.material.io/styles/color/system/how-the-system-works",
      "mechanisms": [
       {
@@ -900,7 +803,6 @@
     {
      "id": "follow-system-by-default",
      "statement": "Default to the system setting and let the user override it; remember the choice.",
-     "statementPl": "Domyślnie podążaj za ustawieniem systemu i pozwól użytkownikowi je zmienić; zapamiętaj wybór.",
      "url": "https://m3.material.io/styles/color/system/how-the-system-works",
      "mechanisms": [
       {
@@ -914,7 +816,6 @@
     {
      "id": "three-contrast-levels",
      "statement": "Offer standard, medium (about 3:1 for those who need more but dislike glare) and high (7:1) contrast, applied on top of light or dark.",
-     "statementPl": "Oferuj kontrast standardowy, średni (ok. 3:1 dla osób, które potrzebują więcej, ale męczy je oślepianie) i wysoki (7:1), nałożone na jasny lub ciemny motyw.",
      "url": "https://m3.material.io/styles/color/system/how-the-system-works",
      "mechanisms": [
       {
@@ -933,7 +834,6 @@
     {
      "id": "no-flash-on-load",
      "statement": "Apply theme and contrast before the first paint so the page never flashes the wrong scheme.",
-     "statementPl": "Stosuj motyw i kontrast przed pierwszym malowaniem, aby strona nie błyskała niewłaściwym schematem.",
      "url": "https://m3.material.io/styles/color/system/how-the-system-works",
      "mechanisms": [
       {
@@ -952,7 +852,6 @@
     {
      "id": "browser-chrome-matches",
      "statement": "Colour the browser or status bar to match the top app bar, in both themes.",
-     "statementPl": "Koloruj pasek przeglądarki lub statusu tak, aby pasował do górnego paska aplikacji, w obu motywach.",
      "url": "https://m3.material.io/styles/color/system/how-the-system-works",
      "mechanisms": [
       {
@@ -966,7 +865,6 @@
     {
      "id": "dark-is-not-inverted",
      "statement": "Dark surfaces are slightly tinted, low-glare neutrals, not pure black and not an inverted light theme; hierarchy is kept by container roles instead of shadows.",
-     "statementPl": "Ciemne powierzchnie to lekko zabarwione, mało rażące neutralne kolory, nie czerń i nie odwrócony motyw jasny; hierarchię zachowują role kontenerów zamiast cieni.",
      "url": "https://m3.material.io/styles/color/system/overview",
      "mechanisms": [
       {
@@ -1066,9 +964,7 @@
    "id": "dynamic-color-and-palettes",
    "group": "foundations",
    "title": "Dynamic color, palettes and seed colors",
-   "titlePl": "Kolor dynamiczny, palety i kolor źródłowy",
    "summary": "A whole light/dark scheme comes from one source color (hand-picked brand color, image or palette); M3UI offers 40 built-in palettes, seed generation with Material Color Utilities and per-subtree schemes with MScheme.",
-   "summaryPl": "Cały schemat jasny i ciemny powstaje z jednego koloru źródłowego (kolor marki, obraz lub paleta); M3UI ma 40 palet, generowanie ze seeda przez Material Color Utilities i schematy dla fragmentu drzewa przez MScheme.",
    "keywords": [
     "dynamic color",
     "seed color",
@@ -1078,20 +974,12 @@
     "brand color",
     "material you",
     "tonal spot",
-    "content color",
-    "kolor dynamiczny",
-    "kolor źródłowy",
-    "paleta",
-    "motyw",
-    "kolor marki",
-    "kolor z logo",
-    "schemat kolorów"
+    "content color"
    ],
    "principles": [
     {
      "id": "one-source-color",
      "statement": "Build the scheme from a single source color run through Material's algorithm, so every role keeps accessible contrast; do not hand-edit individual roles.",
-     "statementPl": "Buduj schemat z jednego koloru źródłowego przepuszczonego przez algorytm Material, aby każda rola zachowała dostępny kontrast; nie poprawiaj ról pojedynczo ręcznie.",
      "url": "https://m3.material.io/styles/color/system/how-the-system-works",
      "mechanisms": [
       {
@@ -1115,7 +1003,6 @@
     {
      "id": "choose-source-type",
      "statement": "Choose the source by what matters most: a hand-picked brand color for a branded product, a content image for media-centric screens, the user's choice for personalization.",
-     "statementPl": "Źródło wybieraj według tego, co najważniejsze: ręcznie dobrany kolor marki dla produktu z marką, obraz treści dla ekranów skupionych na mediach, wybór użytkownika dla personalizacji.",
      "url": "https://m3.material.io/styles/color/dynamic/choosing-a-source",
      "mechanisms": [
       {
@@ -1139,7 +1026,6 @@
     {
      "id": "content-color-locally",
      "statement": "Content-based color works best on elements adjacent to the source image, not necessarily the whole app.",
-     "statementPl": "Kolor z treści najlepiej działa na elementach przy obrazie źródłowym, niekoniecznie w całej aplikacji.",
      "url": "https://m3.material.io/styles/color/dynamic/choosing-a-source",
      "mechanisms": [
       {
@@ -1158,7 +1044,6 @@
     {
      "id": "scheme-variants",
      "statement": "A scheme variant decides how strongly the source color spreads: tonal spot is calm and seed-led; content and fidelity keep the source hue most visible; neutral and monochrome are near-gray.",
-     "statementPl": "Wariant schematu decyduje, jak mocno rozchodzi się kolor źródłowy: tonal spot jest spokojny, content i fidelity najwierniej oddają odcień źródła, neutral i monochrome są prawie szare.",
      "url": "https://m3.material.io/styles/color/system/how-the-system-works",
      "mechanisms": [
       {
@@ -1177,7 +1062,6 @@
     {
      "id": "static-colors-stay",
      "statement": "Static (semantic) colors stay fixed while the dynamic scheme changes; they may be harmonized toward primary.",
-     "statementPl": "Kolory statyczne (semantyczne) zostają stałe, gdy schemat dynamiczny się zmienia; można je harmonizować w stronę primary.",
      "url": "https://m3.material.io/styles/color/advanced/define-new-colors",
      "mechanisms": [
       {
@@ -1191,7 +1075,6 @@
     {
      "id": "named-palettes-and-custom",
      "statement": "Offer a curated set of schemes when free color choice is not wanted; custom palettes must define both light and dark.",
-     "statementPl": "Gdy swobodny wybór koloru nie jest pożądany, daj wybór spośród gotowych schematów; własna paleta musi mieć wersję jasną i ciemną.",
      "url": "https://m3.material.io/styles/color/static/baseline",
      "mechanisms": [
       {
@@ -1215,7 +1098,6 @@
     {
      "id": "theme-color-meta",
      "statement": "Extend the scheme to system chrome where the platform allows (status bar, browser bar) so the app feels whole.",
-     "statementPl": "Rozciągnij schemat na elementy systemu, gdzie platforma pozwala (pasek stanu, pasek przeglądarki), by aplikacja była spójna.",
      "url": "https://m3.material.io/styles/color/dynamic/user-generated-source",
      "mechanisms": [
       {
@@ -1311,27 +1193,19 @@
    "id": "elevation",
    "group": "foundations",
    "title": "Elevation",
-   "titlePl": "Elewacja (uniesienie)",
    "summary": "Elevation is distance on the z-axis in six levels (0-5); M3 shows it mostly with tonal surface colors and uses shadows sparingly. M3UI has shadow-elevation-1…5 utilities and components that already pick their level.",
-   "summaryPl": "Elewacja to odległość na osi z w sześciu poziomach (0-5); M3 wyraża ją głównie tonem powierzchni, a cień stosuje oszczędnie. M3UI ma klasy shadow-elevation-1…5, a komponenty same dobierają poziom.",
    "keywords": [
     "elevation",
     "shadow",
     "depth",
     "z-axis",
     "surface tint",
-    "levels",
-    "elewacja",
-    "cień",
-    "głębia",
-    "uniesienie",
-    "warstwy"
+    "levels"
    ],
    "principles": [
     {
      "id": "six-levels",
      "statement": "Use the six elevation levels (0, 1, 2, 3, 4, 5 ≈ 0, 1, 3, 6, 8, 12dp); resting elements sit on levels 0-3, levels 4-5 are for hover and drag.",
-     "statementPl": "Używaj sześciu poziomów elewacji (0, 1, 2, 3, 4, 5 ≈ 0, 1, 3, 6, 8, 12dp); elementy w spoczynku leżą na poziomach 0-3, poziomy 4-5 są dla najechania i przeciągania.",
      "url": "https://m3.material.io/styles/elevation/applying-elevation",
      "mechanisms": [
       {
@@ -1345,7 +1219,6 @@
     {
      "id": "color-before-shadow",
      "statement": "Prefer tonal surface color to show depth; add a shadow only when a surface needs protection from the background or should invite interaction.",
-     "statementPl": "Głębię pokazuj najpierw tonem powierzchni; cień dodawaj tylko, gdy powierzchnia potrzebuje odcięcia od tła albo ma zapraszać do interakcji.",
      "url": "https://m3.material.io/styles/elevation/overview",
      "mechanisms": [
       {
@@ -1364,7 +1237,6 @@
     {
      "id": "keep-default-levels",
      "statement": "Keep components at their default elevation and use few levels per screen; fewer levels give each more power.",
-     "statementPl": "Zostaw komponentom ich domyślną elewację i używaj niewielu poziomów na ekranie; im mniej poziomów, tym większa ich siła.",
      "url": "https://m3.material.io/styles/elevation/overview",
      "mechanisms": [
       {
@@ -1378,7 +1250,6 @@
     {
      "id": "elevation-on-interaction",
      "statement": "Elevation can rise on hover or drag to signal interactivity, and drop while pressed.",
-     "statementPl": "Elewacja może rosnąć przy najechaniu lub przeciąganiu, by sygnalizować interaktywność, i opadać przy naciśnięciu.",
      "url": "https://m3.material.io/styles/elevation/applying-elevation",
      "mechanisms": [
       {
@@ -1397,7 +1268,6 @@
     {
      "id": "scrolled-app-bar",
      "statement": "A top app bar sits at level 0 and changes to the scrolled container color (and level 2) when content scrolls under it.",
-     "statementPl": "Górny pasek leży na poziomie 0 i zmienia się na kolor kontenera przewinięcia (i poziom 2), gdy treść przewija się pod nim.",
      "url": "https://m3.material.io/styles/elevation/tokens",
      "mechanisms": [
       {
@@ -1416,7 +1286,6 @@
     {
      "id": "scrim-for-modals",
      "statement": "Modal surfaces sit above a scrim that dims the content behind them.",
-     "statementPl": "Powierzchnie modalne leżą nad warstwą przyciemnienia (scrim), która przygasza treść pod nimi.",
      "url": "https://m3.material.io/styles/elevation/applying-elevation",
      "mechanisms": [
       {
@@ -1432,32 +1301,27 @@
     {
      "token": "elevation-1",
      "group": "elevation",
-     "use": "Level 1: elevated card, elevated button, modal bottom sheet",
-     "usePl": "Poziom 1: karta elevated, przycisk elevated, modalny dolny arkusz"
+     "use": "Level 1: elevated card, elevated button, modal bottom sheet"
     },
     {
      "token": "elevation-2",
      "group": "elevation",
-     "use": "Level 2: scrolled app bar, menu, navigation bar, toolbar, rich tooltip",
-     "usePl": "Poziom 2: przewinięty pasek, menu, dolna nawigacja, toolbar, rozbudowana podpowiedź"
+     "use": "Level 2: scrolled app bar, menu, navigation bar, toolbar, rich tooltip"
     },
     {
      "token": "elevation-3",
      "group": "elevation",
-     "use": "Level 3: FAB, modal dialog, search, date and time pickers",
-     "usePl": "Poziom 3: FAB, dialog modalny, wyszukiwarka, wybór daty i godziny"
+     "use": "Level 3: FAB, modal dialog, search, date and time pickers"
     },
     {
      "token": "elevation-4",
      "group": "elevation",
-     "use": "Level 4: hovered level-3 element",
-     "usePl": "Poziom 4: element z poziomu 3 po najechaniu"
+     "use": "Level 4: hovered level-3 element"
     },
     {
      "token": "elevation-5",
      "group": "elevation",
-     "use": "Level 5: dragged element",
-     "usePl": "Poziom 5: przeciągany element"
+     "use": "Level 5: dragged element"
     }
    ],
    "sections": {
@@ -1511,9 +1375,7 @@
    "id": "emphasis-and-hierarchy",
    "group": "expressive",
    "title": "Emphasis and visual hierarchy",
-   "titlePl": "Nacisk i hierarchia wizualna",
    "summary": "Show importance with a few levers (button emphasis level, color role, size, emphasized type, containment, spacing, placement); each screen gets one dominant action, and M3UI maps these levers to MButton variant/size, MFab, emphasized type tokens and card variants.",
-   "summaryPl": "Ważność pokazuj kilkoma dźwigniami (poziom nacisku przycisku, rola koloru, rozmiar, typografia emphasized, wydzielenie kontenerem, odstępy, położenie); każdy ekran ma jedną dominującą akcję, a M3UI odwzorowuje dźwignie na MButton variant/size, MFab, tokeny typografii emphasized i warianty kart.",
    "keywords": [
     "hierarchy",
     "emphasis",
@@ -1526,21 +1388,12 @@
     "typography",
     "containment",
     "spacing",
-    "placement",
-    "hierarchia",
-    "nacisk",
-    "główna akcja",
-    "przycisk",
-    "rozmiar",
-    "odstępy",
-    "kontener",
-    "kolejność ważności"
+    "placement"
    ],
    "principles": [
     {
      "id": "one-dominant-action",
      "statement": "Each screen has one high-emphasis control for its primary action; everything else is visibly less important.",
-     "statementPl": "Każdy ekran ma jedną kontrolkę wysokiego nacisku dla głównej akcji; wszystko inne jest wyraźnie mniej ważne.",
      "url": "https://m3.material.io/components/all-buttons",
      "mechanisms": [
       {
@@ -1559,7 +1412,6 @@
     {
      "id": "emphasis-ladder",
      "statement": "Pair buttons by adjacent emphasis levels: filled with outlined or text, outlined with text.",
-     "statementPl": "Łącz przyciski o sąsiednich poziomach nacisku: filled z outlined lub text, outlined z text.",
      "url": "https://m3.material.io/components/all-buttons",
      "mechanisms": [
       {
@@ -1578,7 +1430,6 @@
     {
      "id": "size-for-importance",
      "statement": "Size is an emphasis lever: make the key control larger; the largest sizes are for hero buttons, not everyday UI.",
-     "statementPl": "Rozmiar jest dźwignią nacisku: kluczową kontrolkę zrób większą; największe rozmiary są dla przycisków hero, nie dla codziennego interfejsu.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {
@@ -1597,7 +1448,6 @@
     {
      "id": "type-for-emphasis",
      "statement": "Use heavier or larger type for the key number or headline, and baseline type around it.",
-     "statementPl": "Dla kluczowej liczby lub nagłówka używaj cięższego lub większego kroju, a wokół niego kroju bazowego.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {
@@ -1621,7 +1471,6 @@
     {
      "id": "color-for-hierarchy",
      "statement": "Use contrasting color roles to rank elements: primary for the key action, secondary or tertiary for supporting ones, neutral surfaces for the rest.",
-     "statementPl": "Rangi elementów ustalaj kontrastującymi rolami koloru: primary dla kluczowej akcji, secondary lub tertiary dla wspierających, neutralne powierzchnie dla reszty.",
      "url": "https://m3.material.io/foundations/usability/overview",
      "mechanisms": [
       {
@@ -1640,7 +1489,6 @@
     {
      "id": "containment-groups",
      "statement": "Group related content in containers and separate groups with space; supportive items sit in subtle containers, key ones in prominent fills.",
-     "statementPl": "Powiązane treści grupuj w kontenerach, a grupy rozdzielaj odstępem; elementy wspierające leżą w subtelnych kontenerach, kluczowe w wyraźnych wypełnieniach.",
      "url": "https://m3.material.io/foundations/usability/applying-m-3-expressive",
      "mechanisms": [
       {
@@ -1659,7 +1507,6 @@
     {
      "id": "placement-in-reach",
      "statement": "Put the primary action where the thumb reaches, at the bottom of the screen, and keep it the last, most prominent element in the vertical flow.",
-     "statementPl": "Główną akcję umieść tam, gdzie sięga kciuk, na dole ekranu, jako ostatni i najbardziej wyeksponowany element przepływu pionowego.",
      "url": "https://m3.material.io/foundations/usability/applying-m-3-expressive",
      "mechanisms": [
       {
@@ -1744,9 +1591,7 @@
    "id": "expressive-components",
    "group": "expressive",
    "title": "Expressive components and their M3UI equivalents",
-   "titlePl": "Komponenty Expressive i ich odpowiedniki w M3UI",
    "summary": "The M3 Expressive component set (button sizes XS-XL, button groups, split button, FAB menu, toolbars, loading indicator, wavy progress, sliders, flexible app bars, short navigation bar, expanded rail) mapped to the M3UI component and prop that implements each, with what is missing.",
-   "summaryPl": "Zestaw komponentów M3 Expressive (rozmiary przycisków XS-XL, grupy przycisków, split button, FAB menu, paski narzędzi, wskaźnik ładowania, falisty postęp, suwaki, elastyczne paski aplikacji, krótki pasek nawigacji, rozwinięta szyna) z odpowiednikiem w M3UI dla każdego i informacją o brakach.",
    "keywords": [
     "expressive components",
     "button group",
@@ -1759,18 +1604,12 @@
     "flexible app bar",
     "toggle button",
     "button size",
-    "slider",
-    "komponenty expressive",
-    "grupa przycisków",
-    "pasek narzędzi",
-    "falisty postęp",
-    "rozmiar przycisku"
+    "slider"
    ],
    "principles": [
     {
      "id": "button-sizes",
      "statement": "Common buttons and icon buttons come in five sizes (XS to XL) and two shapes (round, square); larger sizes are for prominent actions.",
-     "statementPl": "Zwykłe przyciski i przyciski ikonowe mają pięć rozmiarów (XS do XL) i dwa kształty (okrągły, kwadratowy); większe rozmiary służą wyróżnionym akcjom.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {
@@ -1789,7 +1628,6 @@
     {
      "id": "toggle-button",
      "statement": "A standalone toggle button selects or deselects one state and changes shape when selected.",
-     "statementPl": "Samodzielny przycisk przełączany wybiera lub odznacza jeden stan i zmienia kształt po wybraniu.",
      "url": "https://m3.material.io/components/buttons/guidelines",
      "mechanisms": [
       {
@@ -1803,7 +1641,6 @@
     {
      "id": "button-groups",
      "statement": "Button groups present related actions or options as a set; standard (separated) or connected (joined), single or multi select.",
-     "statementPl": "Grupy przycisków przedstawiają powiązane akcje lub opcje jako zestaw; standardowe (oddzielone) albo połączone, z wyborem pojedynczym lub wielokrotnym.",
      "url": "https://m3.material.io/components/button-groups/accessibility",
      "mechanisms": [
       {
@@ -1822,7 +1659,6 @@
     {
      "id": "split-button",
      "statement": "A split button pairs a main action with a menu of alternatives.",
-     "statementPl": "Split button łączy główną akcję z menu alternatyw.",
      "url": "https://m3.material.io/components/all-buttons",
      "mechanisms": [
       {
@@ -1836,7 +1672,6 @@
     {
      "id": "fab-and-fab-menu",
      "statement": "The FAB is the most prominent button; extended FABs carry a label; a FAB menu opens a short list of labelled actions.",
-     "statementPl": "FAB to najbardziej wyeksponowany przycisk; rozszerzone FAB-y mają etykietę; FAB menu otwiera krótką listę opisanych akcji.",
      "url": "https://m3.material.io/components/all-buttons",
      "mechanisms": [
       {
@@ -1855,7 +1690,6 @@
     {
      "id": "toolbars",
      "statement": "Toolbars group frequent actions, docked to an edge or floating, optionally with a paired FAB, and collapse on scroll.",
-     "statementPl": "Paski narzędzi grupują częste akcje, zadokowane do krawędzi lub pływające, opcjonalnie z parą FAB, i zwijają się podczas przewijania.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {
@@ -1869,7 +1703,6 @@
     {
      "id": "loading-indicator",
      "statement": "The loading indicator is a morphing shape for short waits; use progress indicators when progress is known.",
-     "statementPl": "Wskaźnik ładowania to morfujący kształt dla krótkich oczekiwań; gdy postęp jest znany, użyj wskaźników postępu.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {
@@ -1888,7 +1721,6 @@
     {
      "id": "wavy-progress",
      "statement": "Progress indicators can use a wavy active track for emphasis; linear and circular forms.",
-     "statementPl": "Wskaźniki postępu mogą używać falistego aktywnego toru dla podkreślenia; formy liniowa i kołowa.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {
@@ -1907,7 +1739,6 @@
     {
      "id": "sliders",
      "statement": "Sliders come in several sizes with a vertical bar thumb and a track with a gap.",
-     "statementPl": "Suwaki mają kilka rozmiarów, pionowy kciuk w kształcie paska i tor z przerwą.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {
@@ -1921,7 +1752,6 @@
     {
      "id": "app-bars",
      "statement": "App bars gain flexible medium and large layouts with a subtitle; the bottom app bar has a shorter flexible form.",
-     "statementPl": "Paski aplikacji zyskują elastyczne układy medium i large z podtytułem; dolny pasek ma krótszą formę elastyczną.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {
@@ -1945,7 +1775,6 @@
     {
      "id": "navigation-expressive",
      "statement": "Navigation gets a shorter bar (64dp) and a rail that can expand with labels.",
-     "statementPl": "Nawigacja zyskuje krótszy pasek (64dp) i szynę, którą można rozwinąć z etykietami.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {
@@ -2054,9 +1883,7 @@
    "id": "i18n",
    "group": "foundations",
    "title": "Internationalization: locale strings, dates, right-to-left",
-   "titlePl": "Internacjonalizacja: teksty lokalizacji, daty, pismo od prawej do lewej",
    "summary": "Material expects layouts to mirror for right-to-left languages and text to be translatable; M3UI keeps every built-in label in an M3Locale object (768 keys, English default, presets for es fr pt de ja zh ko ar, no Polish preset), takes dates and numbers from Intl with locale.lang, and mirrors its components when the page has dir=rtl (since 1.9.0).",
-   "summaryPl": "Material oczekuje odbijania układów dla języków pisanych od prawej do lewej i tłumaczalnego tekstu; M3UI trzyma wszystkie wbudowane etykiety w obiekcie M3Locale (768 kluczy, domyślnie angielski, presety es fr pt de ja zh ko ar, brak presetu polskiego), daty i liczby bierze z Intl przez locale.lang, a komponenty odbija, gdy strona ma dir=rtl (od 1.9.0).",
    "keywords": [
     "i18n",
     "locale",
@@ -2069,20 +1896,12 @@
     "date format",
     "plural",
     "m3locale",
-    "uselocale",
-    "lokalizacja",
-    "tłumaczenie",
-    "polski",
-    "język",
-    "daty",
-    "liczba mnoga",
-    "teksty"
+    "uselocale"
    ],
    "principles": [
     {
      "id": "translate-built-in-strings",
      "statement": "Every string a component shows or announces (labels, empty states, aria text) must be in the user's language, not only your own copy.",
-     "statementPl": "Każdy tekst, który komponent pokazuje lub odczytuje (etykiety, puste stany, teksty aria), ma być w języku użytkownika, a nie tylko Twoje własne napisy.",
      "url": "https://m3ui.dev/getting-started/i18n.md",
      "mechanisms": [
       {
@@ -2106,7 +1925,6 @@
     {
      "id": "lang-drives-formatting",
      "statement": "Dates, numbers, currencies and week starts follow the language and region, not a fixed format.",
-     "statementPl": "Daty, liczby, waluty i początek tygodnia wynikają z języka i regionu, a nie ze stałego formatu.",
      "url": "https://m3ui.dev/getting-started/i18n.md",
      "mechanisms": [
       {
@@ -2125,7 +1943,6 @@
     {
      "id": "placeholders-and-plurals",
      "statement": "Messages with counts need language-aware plural forms; a single template string cannot express them.",
-     "statementPl": "Komunikaty z liczbami wymagają form liczby mnogiej zależnych od języka; pojedynczy szablon tego nie wyrazi.",
      "url": "https://m3ui.dev/getting-started/i18n.md",
      "mechanisms": [
       {
@@ -2139,7 +1956,6 @@
     {
      "id": "mirror-for-rtl",
      "statement": "In right-to-left languages mirror layout, navigation direction and directional icons; panes, carousels and progress move to the right.",
-     "statementPl": "W językach pisanych od prawej do lewej odbijaj układ, kierunek nawigacji i ikony kierunkowe; panele, karuzele i postęp przechodzą na prawą stronę.",
      "url": "https://m3.material.io/foundations/layout/bidirectionality-rtl",
      "mechanisms": [
       {
@@ -2173,7 +1989,6 @@
     {
      "id": "room-for-longer-text",
      "statement": "Translated text grows or shrinks; layouts must tolerate longer labels without clipping.",
-     "statementPl": "Przetłumaczony tekst się wydłuża lub skraca; układy muszą znosić dłuższe etykiety bez ucinania.",
      "url": "https://m3.material.io/styles/typography/applying-type",
      "mechanisms": [
       {
@@ -2321,9 +2136,7 @@
    "id": "icons",
    "group": "foundations",
    "title": "Icons: Material Symbols, fill and accessible names",
-   "titlePl": "Ikony: Material Symbols, wypełnienie i nazwy dostępne",
    "summary": "M3 icons are the Material Symbols variable font (24dp default, fill for the selected state, icon plus label for clarity); M3UI renders them with MIcon (name, size, filled, label) and loads the font from you, not from the package.",
-   "summaryPl": "Ikony M3 to czcionka zmienna Material Symbols (domyślnie 24dp, wypełnienie dla stanu wybranego, ikona z etykietą dla jasności); M3UI rysuje je komponentem MIcon (name, size, filled, label), a czcionkę musisz załadować sam, pakiet jej nie zawiera.",
    "keywords": [
     "icon",
     "icons",
@@ -2334,19 +2147,12 @@
     "outlined",
     "font",
     "aria-label",
-    "decorative",
-    "ikona",
-    "ikony",
-    "wypełnienie",
-    "czcionka",
-    "etykieta",
-    "dostępność"
+    "decorative"
    ],
    "principles": [
     {
      "id": "variable-font-axes",
      "statement": "Icons are one variable font with four axes (weight, fill, grade, optical size); tune the axes instead of mixing icon sets, so icons match the text weight and stay crisp at every size.",
-     "statementPl": "Ikony to jedna czcionka zmienna z czterema osiami (grubość, wypełnienie, stopień, rozmiar optyczny); dostrajaj osie zamiast mieszać zestawy ikon, aby pasowały do grubości tekstu i były ostre w każdym rozmiarze.",
      "url": "https://m3.material.io/styles/icons/applying-icons",
      "mechanisms": [
       {
@@ -2365,7 +2171,6 @@
     {
      "id": "default-size-24",
      "statement": "The standard icon is 24dp; other sizes follow the component that holds it (20 in small buttons, 32 and 40 in the large Expressive buttons).",
-     "statementPl": "Standardowa ikona ma 24dp; inne rozmiary wynikają z komponentu, który ją zawiera (20 w małych przyciskach, 32 i 40 w dużych przyciskach Expressive).",
      "url": "https://m3.material.io/styles/icons/designing-icons",
      "mechanisms": [
       {
@@ -2384,7 +2189,6 @@
     {
      "id": "fill-means-selected",
      "statement": "Show the unselected state with an outlined icon and the selected state with a filled one (navigation destinations, toggle buttons); if a glyph has no filled form, increase its weight instead.",
-     "statementPl": "Stan niewybrany pokazuj ikoną konturową, a wybrany wypełnioną (cele nawigacji, przyciski przełączane); jeśli glif nie ma wersji wypełnionej, zwiększ jego grubość.",
      "url": "https://m3.material.io/components/navigation-bar/accessibility",
      "mechanisms": [
       {
@@ -2408,7 +2212,6 @@
     {
      "id": "icon-needs-clear-meaning",
      "statement": "An icon-only control must use a symbol whose meaning is obvious; otherwise add a text label, and on web show a tooltip that names the action.",
-     "statementPl": "Przycisk z samą ikoną musi używać symbolu o oczywistym znaczeniu; w innym razie dodaj etykietę tekstową, a w sieci tooltip z nazwą akcji.",
      "url": "https://m3.material.io/components/icon-buttons/overview",
      "mechanisms": [
       {
@@ -2432,7 +2235,6 @@
     {
      "id": "accessible-name-or-decoration",
      "statement": "Every icon either carries a content description or is decorative; never leave the glyph name to be read out.",
-     "statementPl": "Każda ikona ma albo opis zawartości, albo jest dekoracją; nie pozwalaj, by czytnik odczytywał nazwę glifu.",
      "url": "https://m3.material.io/blog/material-3-compose-1-1",
      "mechanisms": [
       {
@@ -2446,7 +2248,6 @@
     {
      "id": "icon-target-48",
      "statement": "A 24dp symbol gets a 48dp interactive target by default (40dp for a 20dp symbol on dense, pointer-first layouts).",
-     "statementPl": "Symbol 24dp ma domyślnie cel interakcji 48dp (40dp dla symbolu 20dp w gęstych układach z myszą).",
      "url": "https://m3.material.io/styles/icons/applying-icons",
      "mechanisms": [
       {
@@ -2542,9 +2343,7 @@
    "id": "interaction-states",
    "group": "foundations",
    "title": "Interaction states: state layers, ripple, focus ring",
-   "titlePl": "Stany interakcji: warstwy stanu, ripple, obwódka fokusa",
    "summary": "M3 shows hover, focus, pressed, dragged and disabled with a tinted state layer of fixed opacity (8/10/10/16 percent) and a 3dp secondary focus ring; M3UI gives them as v-state-layer, v-ripple and v-focus-ring, and the components apply them for you.",
-   "summaryPl": "M3 pokazuje hover, fokus, wciśnięcie, przeciąganie i wyłączenie półprzezroczystą warstwą stanu o stałej przezroczystości (8/10/10/16 procent) oraz obwódką fokusa 3dp w kolorze secondary; M3UI daje je jako v-state-layer, v-ripple i v-focus-ring, a komponenty stosują je same.",
    "keywords": [
     "state layer",
     "hover",
@@ -2556,21 +2355,12 @@
     "focus ring",
     "focus-visible",
     "long press",
-    "swipe",
-    "stany",
-    "warstwa stanu",
-    "fokus",
-    "wciśnięcie",
-    "przeciąganie",
-    "wyłączony",
-    "przytrzymanie",
-    "przesunięcie"
+    "swipe"
    ],
    "principles": [
     {
      "id": "state-layer-opacities",
      "statement": "Mark an element's state with an overlay in the content color at fixed opacities: hover 8%, focus 10%, pressed 10%, dragged 16%; only one state layer at a time.",
-     "statementPl": "Stan elementu oznacz nakładką w kolorze zawartości o stałej przezroczystości: hover 8%, fokus 10%, wciśnięcie 10%, przeciąganie 16%; w danej chwili tylko jedna warstwa stanu.",
      "url": "https://m3.material.io/foundations/interaction/states/state-layers",
      "mechanisms": [
       {
@@ -2589,7 +2379,6 @@
     {
      "id": "disabled-looks-disabled",
      "statement": "A disabled control drops to 38% content opacity and gets no state layer; it need not meet contrast ratios.",
-     "statementPl": "Wyłączony element spada do 38% przezroczystości zawartości i nie dostaje warstwy stanu; nie musi spełniać wymagań kontrastu.",
      "url": "https://m3.material.io/foundations/interaction/states/state-layers",
      "mechanisms": [
       {
@@ -2603,7 +2392,6 @@
     {
      "id": "ripple-on-press",
      "statement": "A press adds a ripple expanding from the touch point, in the content color, clipped to the element's shape.",
-     "statementPl": "Wciśnięcie dodaje ripple rozchodzący się z punktu dotyku, w kolorze zawartości, przycięty do kształtu elementu.",
      "url": "https://m3.material.io/foundations/interaction/states/applying-states",
      "mechanisms": [
       {
@@ -2622,7 +2410,6 @@
     {
      "id": "visible-keyboard-focus",
      "statement": "Every interactive element shows a clear focus indicator for keyboard users, not for mouse or touch.",
-     "statementPl": "Każdy element interaktywny pokazuje wyraźny wskaźnik fokusa dla użytkowników klawiatury, nie dla myszy ani dotyku.",
      "url": "https://m3.material.io/components/app-bars/accessibility",
      "mechanisms": [
       {
@@ -2636,7 +2423,6 @@
     {
      "id": "no-hover-on-touch",
      "statement": "Do not rely on hover for anything essential; touch screens have none, and state must still be readable from press and focus.",
-     "statementPl": "Nie opieraj niczego istotnego na hoverze; ekrany dotykowe go nie mają, a stan musi być czytelny także z wciśnięcia i fokusa.",
      "url": "https://m3.material.io/foundations/interaction/states/state-layers",
      "mechanisms": [
       {
@@ -2650,7 +2436,6 @@
     {
      "id": "gestures-need-alternatives",
      "statement": "Gestures (long press, swipe) must have a visible alternative; they speed up experts, they do not replace buttons.",
-     "statementPl": "Gesty (przytrzymanie, przesunięcie) muszą mieć widoczną alternatywę; przyspieszają pracę, ale nie zastępują przycisków.",
      "url": "https://m3.material.io/foundations/interaction/gestures",
      "mechanisms": [
       {
@@ -2674,7 +2459,6 @@
     {
      "id": "scroll-elevation",
      "statement": "A top app bar changes its surface when content scrolls beneath it, instead of carrying a shadow at rest.",
-     "statementPl": "Górny pasek aplikacji zmienia powierzchnię, gdy treść przewija się pod nim, zamiast mieć cień w spoczynku.",
      "url": "https://m3.material.io/components/app-bars/overview",
      "mechanisms": [
       {
@@ -2779,9 +2563,7 @@
    "id": "layout-adaptive",
    "group": "foundations",
    "title": "Adaptive layout: window size classes and canonical layouts",
-   "titlePl": "Układ adaptacyjny: klasy rozmiaru okna i układy kanoniczne",
    "summary": "M3 changes layout at width breakpoints (compact, medium, expanded, large, extra-large) and offers three canonical layouts (list-detail, supporting pane, feed); M3UI has useWindowSizeClass plus components that measure their own width: MNavigationSuite, MListDetail, MSupportingPane.",
-   "summaryPl": "M3 zmienia układ na progach szerokości (compact, medium, expanded, large, extra-large) i oferuje trzy układy kanoniczne (list-detail, supporting pane, feed); M3UI ma useWindowSizeClass oraz komponenty mierzące własną szerokość: MNavigationSuite, MListDetail, MSupportingPane.",
    "keywords": [
     "adaptive",
     "responsive",
@@ -2796,19 +2578,12 @@
     "navigation rail",
     "navigation bar",
     "tablet",
-    "phone",
-    "adaptacyjny",
-    "responsywny",
-    "punkt przerwania",
-    "klasa rozmiaru okna",
-    "telefon",
-    "lista i szczegóły"
+    "phone"
    ],
    "principles": [
     {
      "id": "size-classes",
      "statement": "Design for width classes, not devices: compact under 600, medium 600-839, expanded 840-1199, large 1200-1599, extra-large from 1600; most vertically scrolling apps only need the width classes.",
-     "statementPl": "Projektuj dla klas szerokości, nie urządzeń: compact poniżej 600, medium 600-839, expanded 840-1199, large 1200-1599, extra-large od 1600; większość aplikacji przewijanych pionowo wystarczy same klasy szerokości.",
      "url": "https://m3.material.io/blog/material-you-large-screens",
      "mechanisms": [
       {
@@ -2827,7 +2602,6 @@
     {
      "id": "measure-the-container",
      "statement": "Adapt to the space a component actually gets (a column, a dialog, a split-screen window), not only to the physical screen.",
-     "statementPl": "Dostosowuj się do miejsca, które komponent faktycznie dostaje (kolumna, dialog, okno w trybie podzielonym), a nie tylko do ekranu fizycznego.",
      "url": "https://m3.material.io/foundations/layout/canonical-examples/overview",
      "mechanisms": [
       {
@@ -2846,7 +2620,6 @@
     {
      "id": "list-detail",
      "statement": "List-detail shows one pane at compact widths (list or detail, with a way back) and two panes side by side from expanded; medium may use either, one pane recommended.",
-     "statementPl": "List-detail pokazuje jeden panel przy szerokości compact (lista albo szczegóły, z drogą powrotną) i dwa obok siebie od expanded; medium może użyć obu opcji, zalecany jest jeden panel.",
      "url": "https://m3.material.io/foundations/layout/canonical-examples/list-detail",
      "mechanisms": [
       {
@@ -2865,7 +2638,6 @@
     {
      "id": "supporting-pane",
      "statement": "A supporting pane sits beside the main content when there is room for two panes and moves below it, or into a bottom sheet, when there is not.",
-     "statementPl": "Panel pomocniczy leży obok głównej treści, gdy jest miejsce na dwa panele, a przesuwa się pod nią lub do arkusza dolnego, gdy go brak.",
      "url": "https://m3.material.io/foundations/layout/canonical-examples/overview",
      "mechanisms": [
       {
@@ -2884,7 +2656,6 @@
     {
      "id": "navigation-follows-width",
      "statement": "Switch the navigation component by size: a bottom navigation bar on compact windows, a navigation rail on larger ones, a drawer for deep or wide structures.",
-     "statementPl": "Komponent nawigacji zmieniaj według rozmiaru: dolny pasek nawigacji dla okien compact, szyna nawigacji dla większych, szuflada dla głębokich lub szerokich struktur.",
      "url": "https://m3.material.io/foundations/layout/applying-layout/window-size-classes",
      "mechanisms": [
       {
@@ -2913,7 +2684,6 @@
     {
      "id": "css-breakpoints-for-simple-cases",
      "statement": "Use plain CSS breakpoints for show/hide of fixed pieces; reach for size classes when structure, not visibility, changes.",
-     "statementPl": "Do prostego pokazywania i ukrywania stałych elementów używaj zwykłych punktów przerwania CSS; po klasy rozmiaru sięgaj, gdy zmienia się struktura, a nie widoczność.",
      "url": "https://m3.material.io/foundations/layout/applying-layout/window-size-classes",
      "mechanisms": [
       {
@@ -2927,7 +2697,6 @@
     {
      "id": "server-render-at-real-size",
      "statement": "Render the first paint at the user's real window size, not compact, so adaptive layouts do not flash the phone layout on a desktop.",
-     "statementPl": "Pierwsze renderowanie wykonuj w rzeczywistym rozmiarze okna użytkownika, a nie compact, aby układy adaptacyjne nie błyskały układem telefonu na komputerze.",
      "url": "https://m3.material.io/foundations/layout/applying-layout/window-size-classes",
      "mechanisms": [
       {
@@ -2946,7 +2715,6 @@
     {
      "id": "shell-slots",
      "statement": "A product shell has stable regions: navigation, top bar, content, optional bottom bar and a primary action.",
-     "statementPl": "Powłoka produktu ma stałe obszary: nawigacja, górny pasek, treść, opcjonalny dolny pasek i główna akcja.",
      "url": "https://m3.material.io/foundations/layout/understanding-layout/overview",
      "mechanisms": [
       {
@@ -3051,9 +2819,7 @@
    "id": "motion",
    "group": "foundations",
    "title": "Motion: easing, duration and transitions",
-   "titlePl": "Ruch: krzywe, czasy i przejścia",
    "summary": "M3 motion is spring-based (motion schemes) with easing and duration tokens as the CSS fallback, and four transition patterns (container transform, shared axis, fade through, fade); M3UI ships --ease-*/--duration-* tokens, motion constants in JS, useSpring, MTransition and MContainerTransform.",
-   "summaryPl": "Ruch M3 opiera się na sprężynach (schematy ruchu), a tokeny krzywych i czasów są rezerwą dla CSS; są cztery wzorce przejść (container transform, shared axis, fade through, fade). M3UI ma tokeny --ease-*/--duration-*, stałe ruchu w JS, useSpring, MTransition i MContainerTransform.",
    "keywords": [
     "motion",
     "animation",
@@ -3063,19 +2829,12 @@
     "shared axis",
     "fade through",
     "container transform",
-    "reduced motion",
-    "ruch",
-    "animacja",
-    "przejście",
-    "krzywa",
-    "czas trwania",
-    "ograniczenie ruchu"
+    "reduced motion"
    ],
    "principles": [
     {
      "id": "motion-schemes",
      "statement": "Pick one motion scheme for the product (expressive with bounce, or standard and calmer) and apply it through tokens, so the whole app can switch schemes without retuning each animation.",
-     "statementPl": "Wybierz jeden schemat ruchu dla produktu (expressive ze sprężystością albo spokojniejszy standard) i stosuj go przez tokeny, aby cała aplikacja mogła zmienić schemat bez strojenia każdej animacji.",
      "url": "https://m3.material.io/styles/motion/overview/how-it-works",
      "mechanisms": [
       {
@@ -3089,7 +2848,6 @@
     {
      "id": "easing-duration-pairs",
      "statement": "When a curve is needed instead of a spring, pair easing and duration by what the element does: emphasized 500ms on screen, emphasized-decelerate 400ms entering, emphasized-accelerate 200ms leaving; standard 300/250/200ms for small utility motion.",
-     "statementPl": "Gdy zamiast sprężyny potrzebna jest krzywa, łącz krzywą i czas według ruchu elementu: emphasized 500 ms na ekranie, emphasized-decelerate 400 ms przy wejściu, emphasized-accelerate 200 ms przy wyjściu; standard 300/250/200 ms dla drobnego ruchu użytkowego.",
      "url": "https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration",
      "mechanisms": [
       {
@@ -3118,7 +2876,6 @@
     {
      "id": "enter-exit-asymmetry",
      "statement": "Elements entering decelerate to rest; elements leaving for good accelerate out and take less time than entering.",
-     "statementPl": "Elementy wchodzące zwalniają do spoczynku; elementy znikające na stałe przyspieszają przy wyjściu i trwają krócej niż wejście.",
      "url": "https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration",
      "mechanisms": [
       {
@@ -3132,7 +2889,6 @@
     {
      "id": "transition-patterns",
      "statement": "Choose the transition by the relationship between views: container transform when an element expands into its detail, shared axis for forward/back or sibling steps, fade through for unrelated destinations, fade for elements entering or leaving within the screen.",
-     "statementPl": "Przejście wybieraj według relacji widoków: container transform, gdy element rozwija się w szczegóły; shared axis dla przód/wstecz i kroków; fade through dla niepowiązanych miejsc; fade dla elementów pojawiających się i znikających na ekranie.",
      "url": "https://m3.material.io/styles/motion/transitions/applying-transitions",
      "mechanisms": [
       {
@@ -3156,7 +2912,6 @@
     {
      "id": "container-transform-sparingly",
      "statement": "Container transform is the most dramatic pattern: reserve it for hero moments and shallow hierarchies, not deep utility navigation.",
-     "statementPl": "Container transform to najbardziej dramatyczny wzorzec: zostaw go dla kluczowych momentów i płytkich hierarchii, nie dla głębokiej nawigacji użytkowej.",
      "url": "https://m3.material.io/styles/motion/transitions/applying-transitions",
      "mechanisms": [
       {
@@ -3170,7 +2925,6 @@
     {
      "id": "motion-with-purpose",
      "statement": "Motion should guide attention and explain change; use it sparingly because it can distract.",
-     "statementPl": "Ruch ma prowadzić uwagę i tłumaczyć zmianę; stosuj go oszczędnie, bo może rozpraszać.",
      "url": "https://m3.material.io/foundations/usability/overview",
      "mechanisms": [
       {
@@ -3184,7 +2938,6 @@
     {
      "id": "respect-reduced-motion",
      "statement": "Honor the user's reduced-motion setting: use subtle fades instead of sliding or scaling, and turn off decorative effects such as parallax and shape morphing.",
-     "statementPl": "Respektuj ustawienie ograniczenia ruchu: zamiast przesuwania i skalowania używaj subtelnego zanikania, a efekty ozdobne, jak paralaksa i morfing kształtów, wyłączaj.",
      "url": "https://m3.material.io/styles/motion/transitions/applying-transitions",
      "mechanisms": [
       {
@@ -3205,134 +2958,112 @@
     {
      "token": "emphasized",
      "group": "easing",
-     "use": "Default for transitions that begin and end on screen (CSS stand-in: same as standard)",
-     "usePl": "Domyślna dla przejść zaczynających i kończących się na ekranie (w CSS równa standard)"
+     "use": "Default for transitions that begin and end on screen (CSS stand-in: same as standard)"
     },
     {
      "token": "emphasized-decelerate",
      "group": "easing",
-     "use": "Elements entering the screen",
-     "usePl": "Elementy wchodzące na ekran"
+     "use": "Elements entering the screen"
     },
     {
      "token": "emphasized-accelerate",
      "group": "easing",
-     "use": "Elements leaving the screen for good",
-     "usePl": "Elementy opuszczające ekran na stałe"
+     "use": "Elements leaving the screen for good"
     },
     {
      "token": "standard",
      "group": "easing",
-     "use": "Small utility transitions (hover, toggles)",
-     "usePl": "Drobne przejścia użytkowe (najechanie, przełączniki)"
+     "use": "Small utility transitions (hover, toggles)"
     },
     {
      "token": "standard-decelerate",
      "group": "easing",
-     "use": "Small elements entering",
-     "usePl": "Małe elementy wchodzące"
+     "use": "Small elements entering"
     },
     {
      "token": "standard-accelerate",
      "group": "easing",
-     "use": "Small elements leaving",
-     "usePl": "Małe elementy wychodzące"
+     "use": "Small elements leaving"
     },
     {
      "token": "short-2",
      "group": "duration",
-     "use": "100ms: state layer, ripple fade, tiny feedback",
-     "usePl": "100 ms: warstwa stanu, zanik ripple, drobna informacja zwrotna"
+     "use": "100ms: state layer, ripple fade, tiny feedback"
     },
     {
      "token": "short-4",
      "group": "duration",
-     "use": "200ms: exits, small components",
-     "usePl": "200 ms: wyjścia, małe komponenty"
+     "use": "200ms: exits, small components"
     },
     {
      "token": "medium-1",
      "group": "duration",
-     "use": "250ms: standard enter of a small element",
-     "usePl": "250 ms: standardowe wejście małego elementu"
+     "use": "250ms: standard enter of a small element"
     },
     {
      "token": "medium-2",
      "group": "duration",
-     "use": "300ms: standard on-screen change",
-     "usePl": "300 ms: standardowa zmiana na ekranie"
+     "use": "300ms: standard on-screen change"
     },
     {
      "token": "medium-4",
      "group": "duration",
-     "use": "400ms: emphasized enter (sheets, dialogs)",
-     "usePl": "400 ms: wyraźne wejście (arkusze, dialogi)"
+     "use": "400ms: emphasized enter (sheets, dialogs)"
     },
     {
      "token": "long-2",
      "group": "duration",
-     "use": "500ms: emphasized on-screen transition, container transform",
-     "usePl": "500 ms: wyraźne przejście na ekranie, container transform"
+     "use": "500ms: emphasized on-screen transition, container transform"
     },
     {
      "token": "short-1",
      "group": "duration",
-     "use": "50ms: fastest utility feedback (short = small, utility-focused motion)",
-     "usePl": "50 ms: najszybsza drobna informacja zwrotna (short = mały, użytkowy ruch)"
+     "use": "50ms: fastest utility feedback (short = small, utility-focused motion)"
     },
     {
      "token": "short-3",
      "group": "duration",
-     "use": "150ms: small utility motion such as a selection control or icon change",
-     "usePl": "150 ms: drobny użytkowy ruch, np. kontrolka wyboru lub zmiana ikony"
+     "use": "150ms: small utility motion such as a selection control or icon change"
     },
     {
      "token": "medium-3",
      "group": "duration",
-     "use": "350ms: element that moves or grows across part of the screen (medium)",
-     "usePl": "350 ms: element przesuwający się lub rosnący na części ekranu (medium)"
+     "use": "350ms: element that moves or grows across part of the screen (medium)"
     },
     {
      "token": "long-1",
      "group": "duration",
-     "use": "450ms: large, expressive transition (long)",
-     "usePl": "450 ms: duże, wyraziste przejście (long)"
+     "use": "450ms: large, expressive transition (long)"
     },
     {
      "token": "long-3",
      "group": "duration",
-     "use": "550ms: large, expressive transition (long)",
-     "usePl": "550 ms: duże, wyraziste przejście (long)"
+     "use": "550ms: large, expressive transition (long)"
     },
     {
      "token": "long-4",
      "group": "duration",
-     "use": "600ms: longest of the long transitions",
-     "usePl": "600 ms: najdłuższe z długich przejść"
+     "use": "600ms: longest of the long transitions"
     },
     {
      "token": "extra-long-1",
      "group": "duration",
-     "use": "700ms: slow ambient or background motion (extra-long)",
-     "usePl": "700 ms: powolny ruch tła lub otoczenia (extra-long)"
+     "use": "700ms: slow ambient or background motion (extra-long)"
     },
     {
      "token": "extra-long-2",
      "group": "duration",
-     "use": "800ms: slow ambient or background motion",
-     "usePl": "800 ms: powolny ruch tła lub otoczenia"
+     "use": "800ms: slow ambient or background motion"
     },
     {
      "token": "extra-long-3",
      "group": "duration",
-     "use": "900ms: slow ambient or background motion",
-     "usePl": "900 ms: powolny ruch tła lub otoczenia"
+     "use": "900ms: slow ambient or background motion"
     },
     {
      "token": "extra-long-4",
      "group": "duration",
-     "use": "1000ms: slowest ambient motion",
-     "usePl": "1000 ms: najwolniejszy ruch otoczenia"
+     "use": "1000ms: slowest ambient motion"
     }
    ],
    "sections": {
@@ -3426,9 +3157,7 @@
    "id": "principles",
    "group": "expressive",
    "title": "M3 Expressive: what it is and how to apply it",
-   "titlePl": "M3 Expressive: czym jest i jak go stosować",
    "summary": "M3 Expressive is Material 3 plus more emphasis (size, shape, color, type, spring motion) used on purpose to guide attention; keep familiar patterns, spend expression on one or two key moments, and check usability before keeping it.",
-   "summaryPl": "M3 Expressive to Material 3 z większym naciskiem (rozmiar, kształt, kolor, typografia, ruch sprężynowy) użytym celowo, by prowadzić uwagę; zachowaj znane wzorce, wydawaj ekspresję na jeden–dwa kluczowe momenty i sprawdzaj użyteczność, zanim ją zostawisz.",
    "keywords": [
     "expressive",
     "m3 expressive",
@@ -3437,19 +3166,12 @@
     "hero moment",
     "emotion",
     "attention",
-    "usability",
-    "ekspresja",
-    "ekspresywny",
-    "badania",
-    "kluczowy moment",
-    "uwaga",
-    "użyteczność"
+    "usability"
    ],
    "principles": [
     {
      "id": "expression-serves-usability",
      "statement": "Expression exists to help people find and understand what matters; judge every expressive choice by whether the key action is found faster and the task stays clear.",
-     "statementPl": "Ekspresja ma pomagać znajdować i rozumieć to, co ważne; każdy wybór oceniaj tym, czy kluczową akcję znajduje się szybciej, a zadanie pozostaje jasne.",
      "url": "https://design.google/library/expressive-material-design-google-research",
      "mechanisms": [
       {
@@ -3468,7 +3190,6 @@
     {
      "id": "research-evidence",
      "statement": "Google's research (46 studies, 18,000+ participants) found people spot key UI up to four times faster with expressive designs and older adults keep up with younger ones; but changes that broke familiar patterns hurt usability.",
-     "statementPl": "Badania Google (46 badań, ponad 18 000 uczestników) wykazały, że ludzie znajdują kluczowe elementy interfejsu nawet czterokrotnie szybciej w projektach ekspresywnych, a starsi dorównują młodszym; lecz zmiany łamiące znane wzorce pogarszały użyteczność.",
      "url": "https://design.google/library/expressive-material-design-google-research",
      "mechanisms": [
       {
@@ -3482,7 +3203,6 @@
     {
      "id": "keep-familiar-patterns",
      "statement": "Keep established patterns (vertical lists, labelled actions, standard navigation) and layer expression on top, especially in sensitive or high-stakes flows.",
-     "statementPl": "Zachowaj ustalone wzorce (pionowe listy, opisane akcje, standardową nawigację) i nakładaj na nie ekspresję, szczególnie w delikatnych lub ważnych przepływach.",
      "url": "https://design.google/library/expressive-material-design-google-research",
      "mechanisms": [
       {
@@ -3501,7 +3221,6 @@
     {
      "id": "tactics-toolbox",
      "statement": "Use a small toolbox: a variety of shapes, color for hierarchy, size, containment, emphasized typography and spring motion; combine only a few at a time.",
-     "statementPl": "Używaj małego zestawu narzędzi: różnorodnych kształtów, koloru dla hierarchii, rozmiaru, wydzielania kontenerem, typografii emphasized i ruchu sprężynowego; łącz tylko kilka naraz.",
      "url": "https://m3.material.io/foundations/usability/overview",
      "mechanisms": [
       {
@@ -3530,7 +3249,6 @@
     {
      "id": "hero-moments",
      "statement": "Reserve full expression for one or two hero moments, tied to key or emotional interactions; too many make the product overwhelming.",
-     "statementPl": "Pełną ekspresję zarezerwuj na jeden–dwa kluczowe momenty, związane z ważnymi lub emocjonalnymi interakcjami; zbyt wiele przytłacza produkt.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {
@@ -3554,7 +3272,6 @@
     {
      "id": "motion-scheme-choice",
      "statement": "Pick the Expressive or the Standard motion scheme once for the product at theme level.",
-     "statementPl": "Schemat ruchu Expressive albo Standard wybierz raz dla produktu na poziomie motywu.",
      "url": "https://m3.material.io/blog/m3-expressive-motion-theming",
      "mechanisms": [
       {
@@ -3568,7 +3285,6 @@
     {
      "id": "expressive-needs-compose-api",
      "statement": "Shape morph and the shape library are platform APIs; M3 itself says there is no official web implementation.",
-     "statementPl": "Morfing kształtów i biblioteka kształtów to API platformowe; sam M3 mówi, że nie ma oficjalnej implementacji dla sieci.",
      "url": "https://m3.material.io/styles/shape/shape-morph",
      "mechanisms": [
       {
@@ -3660,27 +3376,19 @@
    "id": "shape",
    "group": "foundations",
    "title": "Shape and the corner radius scale",
-   "titlePl": "Kształt i skala zaokrągleń",
    "summary": "Corners come from a ten-step scale (none to full, with the Expressive steps large-increased, extra-large-increased and extra-extra-large) plus 35 abstract shapes; M3UI maps the scale to rounded-* utilities and the shapes to MShape.",
-   "summaryPl": "Narożniki pochodzą z dziesięciostopniowej skali (od none do full, z krokami Expressive large-increased, extra-large-increased i extra-extra-large) oraz 35 abstrakcyjnych kształtów; M3UI odwzorowuje skalę klasami rounded-*, a kształty komponentem MShape.",
    "keywords": [
     "shape",
     "corner radius",
     "rounded",
     "radius scale",
     "pill",
-    "abstract shapes",
-    "kształt",
-    "zaokrąglenie",
-    "promień narożnika",
-    "pigułka",
-    "narożniki"
+    "abstract shapes"
    ],
    "principles": [
     {
      "id": "radius-scale",
      "statement": "Take corner radii from the scale: none 0, extra-small 4, small 8, medium 12, large 16, large-increased 20, extra-large 28, extra-large-increased 32, extra-extra-large 48, full; do not invent in-between values.",
-     "statementPl": "Promienie narożników bierz ze skali: none 0, extra-small 4, small 8, medium 12, large 16, large-increased 20, extra-large 28, extra-large-increased 32, extra-extra-large 48, full; nie wymyślaj wartości pośrednich.",
      "url": "https://m3.material.io/styles/shape/corner-radius-scale",
      "mechanisms": [
       {
@@ -3699,7 +3407,6 @@
     {
      "id": "size-scales-roundness",
      "statement": "Larger components take larger corners: chips and small fields small/medium, cards medium, sheets and dialogs extra-large, buttons and FAB per size tier.",
-     "statementPl": "Większe komponenty mają większe narożniki: chipy i małe pola small/medium, karty medium, arkusze i dialogi extra-large, przyciski i FAB według rozmiaru.",
      "url": "https://m3.material.io/styles/shape/corner-radius-scale",
      "mechanisms": [
       {
@@ -3718,7 +3425,6 @@
     {
      "id": "full-is-full",
      "statement": "Fully rounded corners are a token of their own (full), not 50% of the size.",
-     "statementPl": "Pełne zaokrąglenie to osobny token (full), a nie 50% rozmiaru.",
      "url": "https://m3.material.io/styles/shape/overview-principles",
      "mechanisms": [
       {
@@ -3732,7 +3438,6 @@
     {
      "id": "shape-for-emphasis",
      "statement": "Use abstract shapes deliberately to add emphasis or decoration (avatars, image masks, empty space); breaking the surrounding shape style draws attention.",
-     "statementPl": "Abstrakcyjnych kształtów używaj celowo, dla nacisku lub ozdoby (awatary, maski zdjęć, puste miejsca); wyłamanie się z otaczającego stylu kształtu przyciąga uwagę.",
      "url": "https://m3.material.io/styles/shape/overview-principles",
      "mechanisms": [
       {
@@ -3751,7 +3456,6 @@
     {
      "id": "asymmetric-corners",
      "statement": "Individual corners can differ to build asymmetric shapes (top-rounded sheets, connected groups with small inner corners).",
-     "statementPl": "Poszczególne narożniki mogą się różnić, tworząc kształty asymetryczne (arkusz zaokrąglony u góry, połączone grupy z małymi wewnętrznymi narożnikami).",
      "url": "https://m3.material.io/styles/shape/corner-radius-scale",
      "mechanisms": [
       {
@@ -3770,7 +3474,6 @@
     {
      "id": "smaller-looks-less-important",
      "statement": "Shape signals importance: a small or square shape on an essential action can make it look minor.",
-     "statementPl": "Kształt sygnalizuje ważność: mały lub kanciasty kształt kluczowej akcji może sprawić, że wygląda na drugorzędną.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {
@@ -3786,50 +3489,42 @@
     {
      "token": "xs",
      "group": "radius",
-     "use": "Extra-small 4px: tooltips, small badges, snackbar",
-     "usePl": "Extra-small 4px: podpowiedzi, małe plakietki, snackbar"
+     "use": "Extra-small 4px: tooltips, small badges, snackbar"
     },
     {
      "token": "sm",
      "group": "radius",
-     "use": "Small 8px: chips, menus, text field top corners",
-     "usePl": "Small 8px: chipy, menu, górne narożniki pola"
+     "use": "Small 8px: chips, menus, text field top corners"
     },
     {
      "token": "md",
      "group": "radius",
-     "use": "Medium 12px: cards, small FAB, squared small buttons",
-     "usePl": "Medium 12px: karty, mały FAB, kwadratowe małe przyciski"
+     "use": "Medium 12px: cards, small FAB, squared small buttons"
     },
     {
      "token": "lg",
      "group": "radius",
-     "use": "Large 16px: FAB, navigation drawer, squared medium buttons",
-     "usePl": "Large 16px: FAB, szuflada nawigacji, kwadratowe średnie przyciski"
+     "use": "Large 16px: FAB, navigation drawer, squared medium buttons"
     },
     {
      "token": "lg-increased",
      "group": "radius",
-     "use": "Large increased 20px (Expressive): larger cards and containers",
-     "usePl": "Large increased 20px (Expressive): większe karty i kontenery"
+     "use": "Large increased 20px (Expressive): larger cards and containers"
     },
     {
      "token": "xl",
      "group": "radius",
-     "use": "Extra-large 28px: dialogs, bottom sheets, large FAB",
-     "usePl": "Extra-large 28px: dialogi, dolne arkusze, duży FAB"
+     "use": "Extra-large 28px: dialogs, bottom sheets, large FAB"
     },
     {
      "token": "xl-increased",
      "group": "radius",
-     "use": "Extra-large increased 32px (Expressive): hero containers",
-     "usePl": "Extra-large increased 32px (Expressive): główne kontenery"
+     "use": "Extra-large increased 32px (Expressive): hero containers"
     },
     {
      "token": "xxl",
      "group": "radius",
-     "use": "Extra-extra-large 48px (Expressive): very large surfaces, hero imagery",
-     "usePl": "Extra-extra-large 48px (Expressive): bardzo duże powierzchnie, główne grafiki"
+     "use": "Extra-extra-large 48px (Expressive): very large surfaces, hero imagery"
     }
    ],
    "sections": {
@@ -3891,9 +3586,7 @@
    "id": "shape-morph",
    "group": "expressive",
    "title": "Shape library and shape morph",
-   "titlePl": "Biblioteka kształtów i morfing",
    "summary": "M3 Expressive adds 35 abstract shapes and spring-driven morphing between shapes for decoration, state and feedback; M3UI has MShape (all 35 names, spring morph), toggle buttons that morph pill to square, and a morphing MLoadingIndicator.",
-   "summaryPl": "M3 Expressive dodaje 35 abstrakcyjnych kształtów i morfing sprężynowy między nimi do dekoracji, stanu i informacji zwrotnej; M3UI ma MShape (wszystkie 35 nazw, morfing sprężynowy), przyciski przełączane zmieniające kształt z pigułki w kwadrat oraz morfujący MLoadingIndicator.",
    "keywords": [
     "shape morph",
     "morphing",
@@ -3903,19 +3596,12 @@
     "burst",
     "avatar crop",
     "toggle button",
-    "loading indicator",
-    "kształt",
-    "morfing",
-    "kształty abstrakcyjne",
-    "przycięcie awatara",
-    "przycisk przełączany",
-    "wskaźnik ładowania"
+    "loading indicator"
    ],
    "principles": [
     {
      "id": "shape-library",
      "statement": "Use the 35-shape library for decorative detail such as image crops and avatars, mixing round and square shapes for contrast.",
-     "statementPl": "Bibliotekę 35 kształtów stosuj do dekoracyjnych detali, takich jak przycinanie obrazów i awatary, mieszając kształty okrągłe i kwadratowe dla kontrastu.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {
@@ -3934,7 +3620,6 @@
     {
      "id": "morph-with-spatial-spring",
      "statement": "Morph between shapes on the Expressive spatial spring, so the change feels physical rather than a cross-fade.",
-     "statementPl": "Morfuj między kształtami na sprężynie przestrzennej Expressive, aby zmiana była fizyczna, a nie przenikaniem.",
      "url": "https://m3.material.io/styles/shape/shape-morph",
      "mechanisms": [
       {
@@ -3953,7 +3638,6 @@
     {
      "id": "morph-signals-state",
      "statement": "Use morph for state: a toggle changes from round to square when selected and squishes while pressed.",
-     "statementPl": "Morfingu używaj do pokazania stanu: przycisk przełączany zmienia się z okrągłego na kwadratowy po wybraniu i ściska się podczas wciśnięcia.",
      "url": "https://m3.material.io/components/buttons/guidelines",
      "mechanisms": [
       {
@@ -3977,7 +3661,6 @@
     {
      "id": "morph-as-feedback",
      "statement": "A continuously morphing shape is an expressive way to show a wait; keep it small and respect reduced motion.",
-     "statementPl": "Nieustannie morfujący kształt to ekspresyjny sposób pokazania oczekiwania; niech będzie mały i respektuje ograniczenie ruchu.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {
@@ -3991,7 +3674,6 @@
     {
      "id": "contrast-in-shape",
      "statement": "Break from the surrounding shape style to draw attention to one element, and avoid shrinking essential actions into small shapes.",
-     "statementPl": "Odejdź od otaczającego stylu kształtów, by zwrócić uwagę na jeden element, i unikaj zmniejszania istotnych akcji do małych kształtów.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {
@@ -4005,7 +3687,6 @@
     {
      "id": "web-has-no-official-api",
      "statement": "M3 provides shape morph through platform APIs (Compose); a web library must supply its own implementation.",
-     "statementPl": "M3 udostępnia morfing kształtów przez API platformowe (Compose); biblioteka webowa musi dostarczyć własną implementację.",
      "url": "https://m3.material.io/styles/shape/shape-morph",
      "mechanisms": [
       {
@@ -4085,9 +3766,7 @@
    "id": "springs",
    "group": "expressive",
    "title": "Spring motion: spatial and effects springs",
-   "titlePl": "Ruch sprężynowy: sprężyny przestrzenne i efektów",
    "summary": "M3 motion uses springs: spatial springs move and reshape things (may overshoot), effects springs fade and recolor (never overshoot), each in fast, default and slow; M3UI exports both schemes as motionSprings, a useSpring helper, and uses the Standard scheme in most components.",
-   "summaryPl": "Ruch M3 opiera się na sprężynach: sprężyny przestrzenne przesuwają i zmieniają kształt (mogą przeregulować), sprężyny efektów zmieniają przezroczystość i kolor (nigdy nie przeregulowują), każda w wersji fast, default i slow; M3UI eksportuje oba schematy jako motionSprings, pomocnik useSpring i w większości komponentów używa schematu Standard.",
    "keywords": [
     "spring",
     "springs",
@@ -4101,19 +3780,12 @@
     "usespring",
     "motionsprings",
     "fast",
-    "slow",
-    "sprężyna",
-    "ruch",
-    "tłumienie",
-    "sztywność",
-    "odbicie",
-    "animacja"
+    "slow"
    ],
    "principles": [
     {
      "id": "two-kinds-of-spring",
      "statement": "Animate position, size and shape with spatial springs (they may overshoot and settle); animate color and opacity with effects springs (no overshoot).",
-     "statementPl": "Położenie, rozmiar i kształt animuj sprężynami przestrzennymi (mogą przeregulować i się ustalić); kolor i przezroczystość sprężynami efektów (bez przeregulowania).",
      "url": "https://m3.material.io/blog/m3-expressive-motion-theming",
      "mechanisms": [
       {
@@ -4127,7 +3799,6 @@
     {
      "id": "speed-by-size",
      "statement": "Use the default speed for most motion, fast for small elements, slow for large ones.",
-     "statementPl": "Dla większości ruchu używaj prędkości default, fast dla małych elementów, slow dla dużych.",
      "url": "https://m3.material.io/styles/motion/overview/how-it-works",
      "mechanisms": [
       {
@@ -4141,7 +3812,6 @@
     {
      "id": "choose-scheme-once",
      "statement": "Choose Standard (utilitarian, minimal bounce) or Expressive (bouncier) once at theme level; tokens do not name the scheme.",
-     "statementPl": "Wybierz Standard (użytkowy, minimalne odbicie) albo Expressive (bardziej sprężysty) raz na poziomie motywu; tokeny nie zawierają nazwy schematu.",
      "url": "https://m3.material.io/styles/motion/overview/how-it-works",
      "mechanisms": [
       {
@@ -4155,7 +3825,6 @@
     {
      "id": "springs-in-js",
      "statement": "Drive your own animations from spring tokens instead of fixed tween durations, so they match the system.",
-     "statementPl": "Własne animacje napędzaj tokenami sprężyn zamiast stałych czasów tween, aby pasowały do systemu.",
      "url": "https://m3.material.io/blog/m3-expressive-motion-theming",
      "mechanisms": [
       {
@@ -4174,7 +3843,6 @@
     {
      "id": "tween-fallback",
      "statement": "Where a spring is impractical (CSS only), use the easing and duration tokens as the fallback.",
-     "statementPl": "Gdy sprężyna jest niepraktyczna (tylko CSS), użyj tokenów krzywych i czasów jako rezerwy.",
      "url": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs",
      "mechanisms": [
       {
@@ -4193,7 +3861,6 @@
     {
      "id": "animate-transform-not-layout",
      "statement": "Prefer compositor-friendly properties (transform, opacity) for springs on lists.",
-     "statementPl": "Dla sprężyn na listach preferuj właściwości przyjazne kompozytorowi (transform, opacity).",
      "url": "https://m3.material.io/styles/motion/overview/how-it-works",
      "mechanisms": [
       {
@@ -4277,9 +3944,7 @@
    "id": "typography",
    "group": "foundations",
    "title": "Typography and the type scale",
-   "titlePl": "Typografia i skala pisma",
    "summary": "Use the 15 baseline type styles (display, headline, title, body, label × large/medium/small) for hierarchy and the 15 emphasized styles for selection, key actions and editorial moments; M3UI ships both as text-* utilities.",
-   "summaryPl": "Hierarchię buduj 15 stylami bazowymi (display, headline, title, body, label × large/medium/small), a 15 stylów emphasized stosuj do zaznaczeń, kluczowych akcji i akcentów redakcyjnych; M3UI ma oba zestawy jako klasy text-*.",
    "keywords": [
     "typography",
     "type scale",
@@ -4289,20 +3954,12 @@
     "title",
     "body",
     "label",
-    "emphasized",
-    "typografia",
-    "skala pisma",
-    "czcionka",
-    "nagłówek",
-    "tekst",
-    "etykieta",
-    "pogrubienie"
+    "emphasized"
    ],
    "principles": [
     {
      "id": "five-roles",
      "statement": "Map text to its role: display for short hero numbers or words, headline for screen and section titles, title for medium-emphasis headings in components, body for reading text, label for UI text in buttons, chips and tabs.",
-     "statementPl": "Dopasuj tekst do roli: display dla krótkich, dużych liczb lub słów, headline dla tytułów ekranu i sekcji, title dla nagłówków w komponentach, body dla tekstu do czytania, label dla tekstu interfejsu w przyciskach, chipach i zakładkach.",
      "url": "https://m3.material.io/styles/typography/applying-type",
      "mechanisms": [
       {
@@ -4326,7 +3983,6 @@
     {
      "id": "emphasized-for-emphasis",
      "statement": "Emphasized styles have the same size as their baseline twin but a heavier weight; use them for selected states, unread items, primary actions and headlines, alongside baseline styles, not instead of them.",
-     "statementPl": "Style emphasized mają rozmiar bliźniaczego stylu bazowego, ale większą grubość; używaj ich dla zaznaczeń, nieprzeczytanych elementów, głównych akcji i nagłówków, obok stylów bazowych, a nie zamiast nich.",
      "url": "https://m3.material.io/styles/typography/type-scale-tokens",
      "mechanisms": [
       {
@@ -4340,7 +3996,6 @@
     {
      "id": "components-default-baseline",
      "statement": "Material components use baseline styles by default; switch a component's text to emphasized deliberately where it signals importance.",
-     "statementPl": "Komponenty Material domyślnie używają stylów bazowych; tekst komponentu przełączaj na emphasized świadomie, tam gdzie sygnalizuje ważność.",
      "url": "https://m3.material.io/styles/typography/type-scale-tokens",
      "mechanisms": [
       {
@@ -4354,7 +4009,6 @@
     {
      "id": "limited-styles-per-screen",
      "statement": "Use few styles per screen and let size, weight and color build the hierarchy; too many sizes blur it.",
-     "statementPl": "Na jednym ekranie używaj niewielu stylów; hierarchię budują rozmiar, grubość i kolor, a nadmiar rozmiarów ją zaciera.",
      "url": "https://m3.material.io/styles/typography/applying-type",
      "mechanisms": [
       {
@@ -4373,7 +4027,6 @@
     {
      "id": "legible-contrast",
      "statement": "Body and label text need at least 4.5:1 contrast with the background, large text at least 3:1.",
-     "statementPl": "Tekst body i label wymaga kontrastu co najmniej 4,5:1 z tłem, duży tekst co najmniej 3:1.",
      "url": "https://m3.material.io/styles/typography/applying-type",
      "mechanisms": [
       {
@@ -4387,7 +4040,6 @@
     {
      "id": "brand-and-plain-typefaces",
      "statement": "A type scale can use a brand typeface for display and headline styles and a plain typeface for title, body and label.",
-     "statementPl": "Skala pisma może używać kroju markowego dla display i headline oraz zwykłego kroju dla title, body i label.",
      "url": "https://m3.material.io/styles/typography/type-scale-tokens",
      "mechanisms": [
       {
@@ -4401,7 +4053,6 @@
     {
      "id": "truncate-with-care",
      "statement": "Prefer wrapping to truncation for meaningful text; when space forces truncation, keep the full text reachable.",
-     "statementPl": "Zamiast ucinać ważny tekst, zawijaj go; gdy brak miejsca wymusza ucięcie, pełny tekst musi być osiągalny.",
      "url": "https://m3.material.io/styles/typography/applying-type",
      "mechanisms": [
       {
@@ -4427,104 +4078,87 @@
     {
      "token": "display-large",
      "group": "typescale",
-     "use": "One big number or word as the hero of a screen",
-     "usePl": "Jedna duża liczba lub słowo jako bohater ekranu"
+     "use": "One big number or word as the hero of a screen"
     },
     {
      "token": "display-small",
      "group": "typescale",
-     "use": "Large KPI number on a stat card",
-     "usePl": "Duża liczba wskaźnika na karcie statystyki"
+     "use": "Large KPI number on a stat card"
     },
     {
      "token": "headline-medium",
      "group": "typescale",
-     "use": "Screen title on a phone",
-     "usePl": "Tytuł ekranu na telefonie"
+     "use": "Screen title on a phone"
     },
     {
      "token": "headline-small",
      "group": "typescale",
-     "use": "Section title, dialog title",
-     "usePl": "Tytuł sekcji, tytuł dialogu"
+     "use": "Section title, dialog title"
     },
     {
      "token": "title-large",
      "group": "typescale",
-     "use": "Top app bar title, card title with emphasis",
-     "usePl": "Tytuł górnego paska, wyraźny tytuł karty"
+     "use": "Top app bar title, card title with emphasis"
     },
     {
      "token": "title-medium",
      "group": "typescale",
-     "use": "List item headline, card title",
-     "usePl": "Tytuł elementu listy, tytuł karty"
+     "use": "List item headline, card title"
     },
     {
      "token": "title-small",
      "group": "typescale",
-     "use": "Small heading inside a component, table group heading",
-     "usePl": "Mały nagłówek w komponencie, nagłówek grupy w tabeli"
+     "use": "Small heading inside a component, table group heading"
     },
     {
      "token": "body-large",
      "group": "typescale",
-     "use": "Default reading text on phones (body default in theme.css)",
-     "usePl": "Domyślny tekst do czytania na telefonie (domyślny dla body w theme.css)"
+     "use": "Default reading text on phones (body default in theme.css)"
     },
     {
      "token": "body-medium",
      "group": "typescale",
-     "use": "Supporting text, table cells in a dense panel",
-     "usePl": "Tekst pomocniczy, komórki tabeli w gęstym panelu"
+     "use": "Supporting text, table cells in a dense panel"
     },
     {
      "token": "body-small",
      "group": "typescale",
-     "use": "Captions, timestamps, helper text under fields",
-     "usePl": "Podpisy, znaczniki czasu, tekst pomocy pod polem"
+     "use": "Captions, timestamps, helper text under fields"
     },
     {
      "token": "label-large",
      "group": "typescale",
-     "use": "Button and tab labels",
-     "usePl": "Etykiety przycisków i zakładek"
+     "use": "Button and tab labels"
     },
     {
      "token": "label-medium",
      "group": "typescale",
-     "use": "Chip labels, navigation bar labels",
-     "usePl": "Etykiety chipów i dolnej nawigacji"
+     "use": "Chip labels, navigation bar labels"
     },
     {
      "token": "label-small",
      "group": "typescale",
-     "use": "Badges, tiny metadata",
-     "usePl": "Plakietki, drobne metadane"
+     "use": "Badges, tiny metadata"
     },
     {
      "token": "title-medium-emphasized",
      "group": "typescale",
-     "use": "Selected or unread list item headline",
-     "usePl": "Tytuł wybranego lub nieprzeczytanego elementu listy"
+     "use": "Selected or unread list item headline"
     },
     {
      "token": "headline-small-emphasized",
      "group": "typescale",
-     "use": "Editorial headline that must lead the screen",
-     "usePl": "Nagłówek redakcyjny, który ma prowadzić ekran"
+     "use": "Editorial headline that must lead the screen"
     },
     {
      "token": "label-large-emphasized",
      "group": "typescale",
-     "use": "Label of the primary action",
-     "usePl": "Etykieta głównej akcji"
+     "use": "Label of the primary action"
     },
     {
      "token": "display-small-emphasized",
      "group": "typescale",
-     "use": "Hero count that should dominate (e.g. items left to pick)",
-     "usePl": "Dominująca liczba (np. sztuk do zebrania)"
+     "use": "Hero count that should dominate (e.g. items left to pick)"
     }
    ],
    "sections": {
@@ -4590,9 +4224,7 @@
    "id": "when-not-to",
    "group": "expressive",
    "title": "When expression hurts: keep it calm",
-   "titlePl": "Kiedy ekspresja szkodzi: zachowaj spokój",
    "summary": "Skip or dial down Expressive for dense data work, sensitive or high-stakes flows, familiar controls, repeated high-frequency tasks, low-end devices and users who prefer calm; use Standard springs, baseline type, small buttons and plain lists, which M3UI supports by default.",
-   "summaryPl": "Pomiń lub osłab Expressive w gęstej pracy z danymi, delikatnych i ważnych przepływach, przy znanych kontrolkach, częstych zadaniach, słabych urządzeniach i dla użytkowników preferujących spokój; użyj sprężyn Standard, kroju bazowego, małych przycisków i zwykłych list, co M3UI wspiera domyślnie.",
    "keywords": [
     "when not to",
     "restraint",
@@ -4602,23 +4234,12 @@
     "admin",
     "overuse",
     "usability",
-    "performance",
-    "kiedy nie",
-    "kiedy nie używać",
-    "ekspresyjne animacje",
-    "umiar",
-    "spokój",
-    "gęste dane",
-    "tabele",
-    "panel kierownika",
-    "nadużycie",
-    "wydajność"
+    "performance"
    ],
    "principles": [
     {
      "id": "dont-break-patterns",
      "statement": "Do not replace familiar patterns (vertical lists, labelled actions, standard navigation) with novel ones for the sake of style.",
-     "statementPl": "Nie zastępuj znanych wzorców (pionowe listy, opisane akcje, standardowa nawigacja) nowymi dla samego stylu.",
      "url": "https://design.google/library/expressive-material-design-google-research",
      "mechanisms": [
       {
@@ -4642,7 +4263,6 @@
     {
      "id": "sensitive-flows-stay-plain",
      "statement": "In sensitive or high-stakes flows (money, destructive actions, legal text) keep the interface conventional and unambiguous.",
-     "statementPl": "W delikatnych lub ważnych przepływach (pieniądze, akcje destrukcyjne, tekst prawny) utrzymaj interfejs konwencjonalny i jednoznaczny.",
      "url": "https://design.google/library/expressive-material-design-google-research",
      "mechanisms": [
       {
@@ -4661,7 +4281,6 @@
     {
      "id": "one-emphasis-at-a-time",
      "statement": "If everything is emphasized nothing is; combine only a few tactics on a screen and keep most elements at baseline.",
-     "statementPl": "Gdy wszystko jest wyróżnione, nic nie jest; łącz na ekranie tylko kilka taktyk, a większość elementów zostaw na poziomie bazowym.",
      "url": "https://m3.material.io/foundations/usability/overview",
      "mechanisms": [
       {
@@ -4680,7 +4299,6 @@
     {
      "id": "calm-motion-for-utility",
      "statement": "Use the Standard motion scheme (minimal bounce) for utility work; reserve bouncy Expressive motion for lively moments.",
-     "statementPl": "Do pracy użytkowej używaj schematu ruchu Standard (minimalne odbicie); bouncy Expressive zachowaj na żywsze momenty.",
      "url": "https://m3.material.io/styles/motion/overview/how-it-works",
      "mechanisms": [
       {
@@ -4694,7 +4312,6 @@
     {
      "id": "respect-preferences",
      "statement": "Some users prefer calmer designs or reduced motion; honour system settings and never make a task depend on an animation.",
-     "statementPl": "Część użytkowników woli spokojniejszy wygląd lub ograniczony ruch; respektuj ustawienia systemu i nigdy nie uzależniaj zadania od animacji.",
      "url": "https://design.google/library/expressive-material-design-google-research",
      "mechanisms": [
       {
@@ -4713,7 +4330,6 @@
     {
      "id": "performance-budget",
      "statement": "Decoration must not cost responsiveness; avoid many animated elements on weak hardware.",
-     "statementPl": "Dekoracja nie może kosztować responsywności; unikaj wielu animowanych elementów na słabym sprzęcie.",
      "url": "https://m3.material.io/foundations/usability/overview",
      "mechanisms": [
       {
@@ -4732,7 +4348,6 @@
     {
      "id": "dont-shrink-essentials",
      "statement": "Do not make essential actions small or subtle to fit a decorative layout; small shapes make actions look less important.",
-     "statementPl": "Nie zmniejszaj i nie wyciszaj istotnych akcji, by zmieścić dekoracyjny układ; małe kształty sprawiają, że akcje wyglądają na mniej ważne.",
      "url": "https://m3.material.io/blog/building-with-m3-expressive",
      "mechanisms": [
       {

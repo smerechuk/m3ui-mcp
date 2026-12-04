@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: client-only
 since: "1.1.3"
 related: [seedFromPixels, generateScheme, useColorPalette, MScheme, MFileUpload]
-keywords: [seed from image, dominant color, image color, logo color, wallpaper color, material you, extract color, cors, blob, file picker, kolor z obrazu, kolor z logo, kolor dominujący, dynamiczny kolor, motyw z logo, plik obrazu]
+keywords: [seed from image, dominant color, image color, logo color, wallpaper color, material you, extract color, cors, blob, file picker]
 sources:
   - "pkg:src/composables/dynamicColor.ts"
   - "pkg:src/components/MScheme.vue"

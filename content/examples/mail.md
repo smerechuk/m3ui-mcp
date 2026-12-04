@@ -10,7 +10,7 @@ source:
   path: "src/examples/mail"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/mail"
   site: "https://m3ui.dev/examples/mail"
-keywords: [mail, email client, adaptive drawer, swipe to dismiss, undo toast, bulk actions, pull to refresh, poczta, akcje zbiorcze, cofnij, przesunięcie, lista i szczegóły]
+keywords: [mail, email client, adaptive drawer, swipe to dismiss, undo toast, bulk actions, pull to refresh]
 sources:
   - "docs@a6d865f:src/examples/mail/README.md"
   - "docs@a6d865f:src/examples/registry.ts:57-65"

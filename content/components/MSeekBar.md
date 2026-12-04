@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MSeekBar }
 related: [MSlider, MAudioPlayer, MVideoPlayer, useMediaPlayer, MProgressBar]
-keywords: [seek bar, scrubber, progress, timeline, playback, audio, video, chapters, buffered, wavy, player, pasek postępu, przewijanie, odtwarzanie, nagranie, rozdziały, czas, suwak czasu]
+keywords: [seek bar, scrubber, progress, timeline, playback, audio, video, chapters, buffered, wavy, player]
 sources:
   - "pkg:src/components/MSeekBar.vue:1-593"
   - "pkg:src/__tests__/MSeekBar.test.ts:23-165"

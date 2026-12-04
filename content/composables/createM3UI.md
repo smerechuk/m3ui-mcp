@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: caveats
 since: "0.1.0"
 related: [useTheme, useColorPalette, useLocale, themeInitScript, viewportFromHeaders, useWindowSizeClass, vRipple]
-keywords: [createm3ui, plugin, vue plugin, app.use, setup, install, options, palette, seed, contrast, custompalettes, persistpalette, storageprefix, cookies, locale, konfiguracja, instalacja, motyw domyślny, paleta domyślna, ciasteczka]
+keywords: [createm3ui, plugin, vue plugin, app.use, setup, install, options, palette, seed, contrast, custompalettes, persistpalette, storageprefix, cookies, locale]
 sources:
   - "pkg:src/directives/vRipple.ts"
   - "nuxt:dist/module.d.mts"

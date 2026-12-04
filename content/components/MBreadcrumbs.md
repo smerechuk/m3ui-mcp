@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MBreadcrumbs }
 related: [MTopAppBar, MAppBar, MNavigationDrawer, MTabs, MIcon]
-keywords: [breadcrumbs, breadcrumb, trail, path, hierarchy, location, okruszki, ścieżka nawigacji, ścieżka, lokalizacja, hierarchia, wstecz]
+keywords: [breadcrumbs, breadcrumb, trail, path, hierarchy, location]
 sources:
   - "pkg:src/components/MBreadcrumbs.vue"
   - "pkg:dist/index.d.ts"

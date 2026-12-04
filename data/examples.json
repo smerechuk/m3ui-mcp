@@ -60,9 +60,6 @@
     "flow canvas",
     "n8n",
     "zapier",
-    "kreator przepływów",
-    "automatyzacja",
-    "edytor węzłów",
     "diagram"
    ],
    "sections": {
@@ -142,12 +139,7 @@
     "messaging",
     "list detail",
     "conversation",
-    "bubble",
-    "czat",
-    "wiadomości",
-    "lista i szczegóły",
-    "rozmowa",
-    "dymek"
+    "bubble"
    ],
    "sections": {
     "summary": "A messaging app built only from M3UI parts. `MListDetail` shows the chat list and the open conversation side by side from 840px, and one at a time below that, with messages drawn as `MChatBubble` runs. (source: docs@a6d865f:src/examples/chat/README.md:20-30; docs@a6d865f:src/examples/registry.ts:30-38)",
@@ -243,10 +235,6 @@
     "flow",
     "worker",
     "tutorial",
-    "symulator",
-    "układy logiczne",
-    "samouczek",
-    "płótno",
     "diagram"
    ],
    "sections": {
@@ -420,12 +408,7 @@
     "stat card",
     "chart",
     "data table",
-    "command palette",
-    "panel kierownika",
-    "statystyki",
-    "wykres",
-    "tabela danych",
-    "paleta poleceń"
+    "command palette"
    ],
    "sections": {
     "summary": "Store analytics built only from M3UI parts: key numbers with trends, revenue over time against the previous period, sales by channel and country, and full order and customer tables. Navigation is an `MNavigationSuite`, and Ctrl/Cmd+K opens an `MCommandPalette`. (source: docs@a6d865f:src/examples/dashboard/README.md:22-33; docs@a6d865f:src/examples/registry.ts:39-47)",
@@ -508,11 +491,7 @@
     "start menu",
     "windows",
     "snap",
-    "pulpit",
-    "okna",
-    "pasek zadań",
-    "menu start",
-    "przyciąganie okien"
+    "menu start"
    ],
    "sections": {
     "summary": "A desktop environment in the browser: wallpaper, icons, a taskbar with a start menu, and a set of small apps (files, notes, tasks, calendar, music, calculator, browser, terminal, settings) running in `MWindow`s you can drag, snap and minimize. (source: docs@a6d865f:src/examples/desktop/README.md:6-29; docs@a6d865f:src/examples/desktop/README.md:30-47; docs@a6d865f:src/examples/registry.ts:21-29)",
@@ -612,11 +591,7 @@
     "pull to refresh",
     "masonry",
     "stories",
-    "plaza",
-    "strumień",
-    "przewijanie nieskończone",
-    "odświeżanie przeciągnięciem",
-    "nowe wpisy"
+    "plaza"
    ],
    "sections": {
     "summary": "Plaza, a social feed: a timeline that refreshes when you pull and loads more when you reach the end, stories, posts with photos and polls, likes with a double tap, an endless photo wall, profiles, notifications and a composer with a character ring. (source: docs@a6d865f:src/examples/feed/README.md:6-32; docs@a6d865f:src/examples/feed/README.md:33-44; docs@a6d865f:src/examples/registry.ts:75-83)",
@@ -712,12 +687,7 @@
     "file browser",
     "breadcrumbs",
     "multi select",
-    "upload",
-    "pliki",
-    "dysk",
-    "przeglądarka plików",
-    "zaznaczanie",
-    "wgrywanie"
+    "upload"
    ],
    "sections": {
     "summary": "A cloud drive where every file opens for real: PDFs you search, zoom and annotate, videos and music that play, photos in a lightbox. It covers folders, recent, starred and trash with undo, grid or list view, multi-select, context menus and drag-and-drop uploads. (source: docs@a6d865f:src/examples/files/README.md:6-26; docs@a6d865f:src/examples/files/README.md:27-38; docs@a6d865f:src/examples/registry.ts:138-146)",
@@ -823,11 +793,7 @@
     "shader",
     "shorts",
     "mini player",
-    "navigation drawer",
-    "odtwarzacz",
-    "wideo",
-    "miniodtwarzacz",
-    "szkielet ładowania"
+    "navigation drawer"
    ],
    "sections": {
     "summary": "A video site whose videos play for real, each one a live fragment shader: a home grid with topics and Shorts, a player with seek previews, speed, quality, theater and full screen, comments, a mini player you swipe away, vertical Shorts, channels, search and playlists. (source: docs@a6d865f:src/examples/flick/README.md:6-29; docs@a6d865f:src/examples/flick/README.md:30-57; docs@a6d865f:src/examples/registry.ts:111-119)",
@@ -907,12 +873,7 @@
     "tables",
     "seating",
     "layout editor",
-    "inspector",
-    "plan sali",
-    "plan pomieszczeń",
-    "stoliki",
-    "edytor układu",
-    "magazyn plan"
+    "inspector"
    ],
    "sections": {
     "summary": "Floor, a restaurant floor plan with two modes: service (seat parties, join tables, watch the waitlist) and layout (edit rooms with a toolbar and an inspector). It is the showcase for `MFloorPlan`, `MFloorPlanToolbar` and `MFloorPlanInspector`. (source: docs@a6d865f:src/examples/floor/README.md:7-19; docs@a6d865f:src/examples/floor/README.md:20-34; docs@a6d865f:src/examples/registry.ts:210-218)",
@@ -1013,11 +974,7 @@
     "terminal",
     "timeline",
     "split button",
-    "spotlight",
-    "drzewo plików",
-    "edytor kodu",
-    "dziennik zdarzeń",
-    "szybkie wyszukiwanie"
+    "spotlight"
    ],
    "sections": {
     "summary": "A code hosting site that browses the real source of the other examples: a file tree beside the code, rendered READMEs, edits you commit or propose as pull requests with a diff, issues, a merge box and CI runs with live logs in a terminal. (source: docs@a6d865f:src/examples/forge/README.md:6-33; docs@a6d865f:src/examples/forge/README.md:34-41; docs@a6d865f:src/examples/registry.ts:66-74)",
@@ -1113,12 +1070,7 @@
     "swipe to dismiss",
     "undo toast",
     "bulk actions",
-    "pull to refresh",
-    "poczta",
-    "akcje zbiorcze",
-    "cofnij",
-    "przesunięcie",
-    "lista i szczegóły"
+    "pull to refresh"
    ],
    "sections": {
     "summary": "An email client built only from M3UI parts: folders, labels and search, conversations with attachments, bulk actions with undo, snooze, swipe to archive and pull to refresh on phones, a rich-text composer with scheduled send, and Gmail-style keyboard shortcuts. (source: docs@a6d865f:src/examples/mail/README.md:6-25; docs@a6d865f:src/examples/mail/README.md:26-46; docs@a6d865f:src/examples/registry.ts:57-65)",
@@ -1198,12 +1150,7 @@
     "visualisation",
     "edmonds karp",
     "dinic",
-    "flow network",
-    "algorytm",
-    "wizualizacja",
-    "graf",
-    "maksymalny przepływ",
-    "krok po kroku"
+    "flow network"
    ],
    "sections": {
     "summary": "An interactive teaching tool for maximum flow (Edmonds-Karp, Dinic and a wave variant) drawn on `MFlow` without any custom slots. Each algorithm records its steps as frames that the page can step through or play, ending with the minimum cut. (source: docs@a6d865f:src/examples/maxflow/README.md:20-41; docs@a6d865f:src/examples/registry.ts:165-173)",
@@ -1295,12 +1242,7 @@
     "playlist",
     "bottom sheet",
     "drag and drop",
-    "seek bar",
-    "muzyka",
-    "odtwarzacz",
-    "kolejka",
-    "zmiana kolejności",
-    "arkusz dolny"
+    "seek bar"
    ],
    "sections": {
     "summary": "A music streaming app whose songs actually play, generated live with the Web Audio API: home shelves, search, albums, artists, a library and playlists, a queue you reorder by dragging, and a full-screen player with a visualizer. (source: docs@a6d865f:src/examples/music/README.md:6-32; docs@a6d865f:src/examples/music/README.md:33-48; docs@a6d865f:src/examples/registry.ts:48-56)",
@@ -1382,12 +1324,7 @@
     "hierarchy",
     "drag to reparent",
     "fold",
-    "flow",
-    "schemat organizacyjny",
-    "hierarchia",
-    "drzewo",
-    "zwijanie",
-    "przenoszenie"
+    "flow"
    ],
    "sections": {
     "summary": "An organization chart on `MFlow` with `layout=\"tree\"`: cards spring to new places whenever someone is folded, unfolded or moved, people can be dragged under another manager, and search unfolds the way to a person and flies to them. (source: docs@a6d865f:src/examples/org/README.md:20-31; docs@a6d865f:src/examples/registry.ts:156-164)",
@@ -1468,12 +1405,7 @@
     "layers",
     "identify",
     "base map",
-    "measure",
-    "mapa",
-    "warstwy",
-    "mapa bazowa",
-    "pomiar",
-    "wyszukiwanie miejsc"
+    "measure"
    ],
    "sections": {
     "summary": "A public map viewer for the styles of an MVT Server, built on `MMap` and the map family; it is the showcase for `MMap`. Layer management, click-to-identify, hover info and measuring are components that read the style's metadata through the `orvianAdapter()`, over an invented town generated in the browser. (source: docs@a6d865f:src/examples/orvian/README.md:1-25; docs@a6d865f:src/examples/registry.ts:120-128)",
@@ -1573,12 +1505,7 @@
     "hotkeys",
     "undo history",
     "toolbar",
-    "layers",
-    "edytor zdjęć",
-    "pasek menu",
-    "skróty klawiszowe",
-    "historia zmian",
-    "warstwy"
+    "layers"
    ],
    "sections": {
     "summary": "A photo editor with a menu bar, right-click menus and toolbars: light and color adjustments with a histogram, filters, crop and straighten, layers you paint, write and stick on, an undo history and export, with phone-first modes on small screens. (source: docs@a6d865f:src/examples/photo/README.md:9-30; docs@a6d865f:src/examples/photo/README.md:31-44; docs@a6d865f:src/examples/registry.ts:93-101)",
@@ -1675,12 +1602,7 @@
     "mscheme",
     "seed color",
     "shape morph",
-    "cook mode",
-    "przepisy",
-    "kolor dynamiczny",
-    "kolor z obrazka",
-    "schemat kolorów",
-    "morfing kształtów"
+    "cook mode"
    ],
    "sections": {
     "summary": "A cooking app that shows off Material You's content color: every dish builds its own color scheme from a seed, so cards and pages wear the dish's colors. It has shelves of dishes cut into expressive shapes, recipes that scale with servings, a full-screen cook mode with timers, saved dishes and a merged grocery list. (source: docs@a6d865f:src/examples/recipes/README.md:30-45; docs@a6d865f:src/examples/registry.ts:129-137)",
@@ -1777,12 +1699,7 @@
     "critical path",
     "dependencies",
     "baseline",
-    "ms project",
-    "harmonogram",
-    "plan projektu",
-    "ścieżka krytyczna",
-    "zależności",
-    "import eksport"
+    "ms project"
    ],
    "sections": {
     "summary": "A project planner on `MGantt` with `MGanttControls`: drag bars to move or resize, set progress, link tasks with dependencies, auto-schedule in working days, see the critical path and baselines, and import or export CSV, JSON and Microsoft Project XML. (source: docs@a6d865f:src/examples/roadmap/README.md:18-30; docs@a6d865f:src/examples/registry.ts:174-182)",
@@ -1862,12 +1779,7 @@
     "resource timeline",
     "schedule",
     "staff",
-    "overlap",
-    "zmiany",
-    "grafik",
-    "harmonogram pracowników",
-    "nakładanie",
-    "planowanie zmian"
+    "overlap"
    ],
    "sections": {
     "summary": "A staff rota on `MResourceTimeline` (with `MGanttControls`): drag a shift along a row or onto another person's row, pull its ends to resize, add shifts by dragging across empty time, and watch overlaps and weekly hours against each contract. (source: docs@a6d865f:src/examples/shifts/README.md:19-31; docs@a6d865f:src/examples/registry.ts:183-191)",
@@ -1943,12 +1855,7 @@
     "pen",
     "layers",
     "notebook",
-    "whiteboard",
-    "rysowanie",
-    "szkicownik",
-    "płótno",
-    "warstwy",
-    "notatnik"
+    "whiteboard"
    ],
    "sections": {
     "summary": "A sketchbook on `MDrawCanvas` with `MDrawToolbar` and `MDrawLayers`: documents are plain data, either an infinite board or a notebook of pages, with thumbnails and exports produced by the library's pure helpers. (source: docs@a6d865f:src/examples/sketchbook/README.md:17-28; docs@a6d865f:src/examples/registry.ts:201-209)",
@@ -2044,13 +1951,7 @@
     "supporting pane",
     "filters",
     "validation",
-    "mask field",
-    "sklep",
-    "koszyk",
-    "kreator",
-    "filtry",
-    "walidacja formularza",
-    "zamówienie"
+    "mask field"
    ],
    "sections": {
     "summary": "A home-goods shop from browsing to checkout: a hero carousel, filters beside the grid (in a sheet on phones), product pages with a gallery and reviews, a cart with coupons and a four-step checkout with validated forms. (source: docs@a6d865f:src/examples/store/README.md:23-32; docs@a6d865f:src/examples/registry.ts:102-110)",
@@ -2148,12 +2049,7 @@
     "scheduler",
     "tour",
     "pin input",
-    "fab menu",
-    "podróże",
-    "karuzela",
-    "plan podróży",
-    "wycieczka po aplikacji",
-    "kod pin"
+    "fab menu"
    ],
    "sections": {
     "summary": "A travel app for finding places and planning trips: full-screen stories, a hero carousel and rows of destinations, destination pages, a trip planner with dates and interests, a day-by-day itinerary on `MScheduler`, and a boarding pass you check in to with a code. (source: docs@a6d865f:src/examples/travel/README.md:8-28; docs@a6d865f:src/examples/travel/README.md:29-40; docs@a6d865f:src/examples/registry.ts:84-92)",

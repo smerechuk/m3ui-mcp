@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MListItem }
 related: [MList, MListGroup, MListSubheader, MAvatar, MIcon, MSwitch, MCheckbox, MChip, MBadge, MIconButton]
-keywords: [list item, row, headline, supporting text, overline, leading icon, trailing switch, avatar, expandable row, clickable row, wiersz listy, element listy, tekst pomocniczy, ikona, przełącznik, awatar, rozwijany wiersz, klikalny wiersz]
+keywords: [list item, row, headline, supporting text, overline, leading icon, trailing switch, avatar, expandable row, clickable row]
 sources:
   - "pkg:src/components/MListItem.vue"
   - "pkg:src/components/MList.vue"

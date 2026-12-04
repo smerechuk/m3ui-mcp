@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MAvatar }
 related: [MListItem, MChip, MBadge, MIcon, MChatBubble]
-keywords: [avatar, initials, user circle, profile picture, person badge, monogram, awatar, inicjały, użytkownik, osoba, profil, kółko z inicjałami, pracownik]
+keywords: [avatar, initials, user circle, profile picture, person badge, monogram]
 sources:
   - "pkg:src/components/MAvatar.vue"
   - "pkg:src/components/MListItem.vue"

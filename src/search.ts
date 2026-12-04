@@ -42,16 +42,12 @@ const KIND_WEIGHT: Partial<Record<SearchKind, number>> = { icon: 0.3, token: 0.7
 const RANK = { exact: 2, alias: 1, text: 0 } as const
 
 const STOP_WORDS = new Set([
-  // EN
   'a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'for', 'from', 'how', 'i', 'in', 'is', 'it', 'of', 'on', 'or',
   'the', 'to', 'use', 'what', 'when', 'which', 'with',
-  // PL
-  'aby', 'albo', 'co', 'czy', 'czym', 'do', 'dla', 'jak', 'jaki', 'jaka', 'jakie', 'jest', 'lub', 'na', 'nie', 'od',
-  'po', 'przy', 'sie', 'to', 'w', 'we', 'z', 'za', 'ze', // 'to' homograph: EN preposition, PL demonstrative
 ])
 
 // Light suffix stripping (PL inflection, EN plural). Applied identically to index and queries, alongside the full form.
-const ENDINGS = ['owania', 'owanie', 'ami', 'ach', 'ego', 'emu', 'ych', 'ymi', 'owi', 'iem', 'ow', 'om', 'ie', 'ia', 'ii', 'es', 'a', 'e', 'i', 'o', 'u', 'y', 's']
+const ENDINGS = ['es', 's']
 
 function stem(term: string): string | null {
   if (term.length < 5 || /\d/.test(term)) return null

@@ -3,13 +3,12 @@ id: material-web-elevation
 kind: spec
 group: material-web
 title: "Elevation: md-elevation"
-titlePl: "Wzniesienie (cień)"
 summary: "Helper element that paints the M3 two-layer shadow for --md-elevation-level 0–5 inside a position:relative parent and animates between levels; M3UI uses shadow-elevation-1..5 utilities and surface-container colours instead of a component or surface tint."
 mdElements: [md-elevation]
 mdStatus: stable
 m3ui: []
 m3: { component: "Elevation", url: "https://m3.material.io/styles/elevation", expressive: false }
-keywords: [elevation, shadow, level, box-shadow, surface tint, shadow-elevation, depth, wzniesienie, cień, poziom, głębia, tonalna]
+keywords: [elevation, shadow, level, box-shadow, surface tint, shadow-elevation, depth]
 sources:
   - "material-web@875a8b6:docs/components/elevation.md:1-125"
   - "material-web@875a8b6:elevation/internal/_elevation.scss:40-176"

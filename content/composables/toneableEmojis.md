@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "0.9.0"
 related: [withSkinTone, skinTones, emojiCategories, allEmojis, MEmojiSelector]
-keywords: [skin tone, toneable emoji, emoji set, fitzpatrick, which emoji take a tone, hands, gestures, modifier support, emoji z odcieniem, zestaw emoji, odcień skóry, które emoji, dłonie, gesty]
+keywords: [skin tone, toneable emoji, emoji set, fitzpatrick, which emoji take a tone, hands, gestures, modifier support]
 sources:
   - "pkg:src/data/emojis.ts"
   - "pkg:src/components/MEmojiSelector.vue"

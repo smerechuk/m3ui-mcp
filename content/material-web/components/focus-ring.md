@@ -3,13 +3,12 @@ id: material-web-focus-ring
 kind: spec
 group: material-web
 title: "Focus ring: md-focus-ring"
-titlePl: "Pierścień fokusu"
 summary: "Animated 3dp keyboard-focus indicator in secondary colour, attached to a control by parent, for= or attach(); shown only on :focus-visible, hidden on pointerdown and aria-hidden; M3UI exposes it as the v-focus-ring directive (3dp outline, 2dp offset, no animation)."
 mdElements: [md-focus-ring]
 mdStatus: stable
 m3ui: [vFocusRing]
 m3: { component: "Focus indicators (accessibility)", url: "https://m3.material.io/foundations/designing/focus-indicators", expressive: false }
-keywords: [focus ring, focus indicator, focus-visible, keyboard focus, outline, accessibility, a11y, pierścień fokusu, wskaźnik fokusu, fokus klawiatury, dostępność, v-focus-ring]
+keywords: [focus ring, focus indicator, focus-visible, keyboard focus, outline, accessibility, a11y, v-focus-ring]
 sources:
   - "material-web@875a8b6:docs/components/focus-ring.md:1-174"
   - "material-web@875a8b6:focus/internal/focus-ring.ts:20-110"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFilterBuilder }
 related: [MDataTable, MForm]
-keywords: [filter, filter builder, conditions, rules, and or, query builder, data filter, visual filter, filtr, kreator filtrów, warunki, reguły, filtrowanie danych, zapytanie]
+keywords: [filter, filter builder, conditions, rules, and or, query builder, data filter, visual filter]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MFilterBuilder.vue:1-47"

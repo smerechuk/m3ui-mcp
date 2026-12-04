@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFloorPlanToolbar }
 related: [MFloorPlan, MFloorPlanInspector, useFloorPlan, floorDecorName]
-keywords: [floor plan toolbar, tools, add table, add decor, wall, zone, undo, redo, pasek narzędzi planu, dodaj stół, ściana, strefa]
+keywords: [floor plan toolbar, tools, add table, add decor, wall, zone, undo, redo]
 sources:
   - "pkg:src/components/MFloorPlan.vue:1619-1638"
   - "pkg:src/components/MFloorPlanToolbar.vue:1-129"

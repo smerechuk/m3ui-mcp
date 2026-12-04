@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MChip }
 related: [MTagInput, MBadge, MButton, MSegmentedButton, MAvatar, MIcon, MListItem, MSelect]
-keywords: [chip, tag, label, status, filter chip, assist chip, input chip, suggestion chip, removable, pill, tone, etykieta, filtr, chip filtrujący, usuwalny, plakietka statusu, znacznik, filtry zamówień]
+keywords: [chip, tag, label, status, filter chip, assist chip, input chip, suggestion chip, removable, pill, tone]
 sources:
   - "pkg:src/components/MChip.vue"
   - "pkg:src/__tests__/MChip.test.ts"

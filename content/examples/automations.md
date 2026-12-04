@@ -10,7 +10,7 @@ source:
   path: "src/examples/automations"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/automations"
   site: "https://m3ui.dev/examples/automations"
-keywords: [workflow builder, automation, node editor, flow canvas, n8n, zapier, kreator przepływów, automatyzacja, edytor węzłów, diagram]
+keywords: [workflow builder, automation, node editor, flow canvas, n8n, zapier, diagram]
 sources:
   - "docs@a6d865f:src/examples/automations/README.md"
   - "docs@a6d865f:src/examples/registry.ts:147-155"

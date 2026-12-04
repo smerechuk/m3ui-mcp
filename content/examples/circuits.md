@@ -10,7 +10,7 @@ source:
   path: "src/examples/circuits"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/circuits"
   site: "https://m3ui.dev/examples/circuits"
-keywords: [circuits, logic simulator, bitloom, flow, worker, tutorial, symulator, układy logiczne, samouczek, płótno, diagram]
+keywords: [circuits, logic simulator, bitloom, flow, worker, tutorial, diagram]
 sources:
   - "docs@a6d865f:src/examples/circuits/README.md"
   - "docs@a6d865f:src/examples/registry.ts:192-200"

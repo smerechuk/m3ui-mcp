@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MMortgageCalculator }
 related: [amortize, MNumberField, MSlider, MButton, MChart]
-keywords: [mortgage calculator, loan calculator, amortization, french system, german system, monthly payment, kalkulator kredytu, kredyt hipoteczny, rata, harmonogram spłat]
+keywords: [mortgage calculator, loan calculator, amortization, french system, german system, monthly payment]
 sources:
   - "pkg:src/components/MMortgageCalculator.vue:1-258"
   - "pkg:src/composables/mortgage.ts:1-70"

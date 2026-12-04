@@ -10,7 +10,7 @@ peerDependencies:
   - highlight.js
 nuxt: { autoImport: true, name: MMarkdown }
 related: [MCodeEditor, MRichTextEditor, MText]
-keywords: [markdown, markdown-it, highlight.js, documentation, readme, code block, syntax highlighting, copy code, renderowanie markdown, dokumentacja, podświetlanie składni, bloki kodu]
+keywords: [markdown, markdown-it, highlight.js, documentation, readme, code block, syntax highlighting, copy code]
 sources:
   - "pkg:src/components/MMarkdown.vue:1-293"
   - "pkg:src/markdown.ts:1"

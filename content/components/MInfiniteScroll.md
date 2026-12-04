@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MInfiniteScroll }
 related: [MPullToRefresh, MSpinner, MList, MVirtualTable, MPagination]
-keywords: [infinite scroll, pagination, load more, lazy load, intersection observer, sentinel, nieskończone przewijanie, doładowywanie, stronicowanie, lista, przewijanie, doładowanie kolejnych danych, przewijanie z doładowaniem, wczytaj więcej]
+keywords: [infinite scroll, pagination, load more, lazy load, intersection observer, sentinel]
 sources:
   - "pkg:src/components/MInfiniteScroll.vue:1-89"
   - "pkg:src/composables/useLocale.ts:137-138"

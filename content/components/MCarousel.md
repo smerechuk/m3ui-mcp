@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MCarousel }
 related: [MSimpleCarousel, MLightbox, MCard, MScrollable, MAspectRatio]
-keywords: [carousel, multi-browse, hero, uncontained, full-screen, gallery, slider, swipe, snap, keyline, karuzela, galeria, slajdy, przewijanie, karty]
+keywords: [carousel, multi-browse, hero, uncontained, full-screen, gallery, slider, swipe, snap, keyline]
 sources:
   - "pkg:src/components/MCarousel.vue"
   - "pkg:src/composables/_carouselStrategy.ts"

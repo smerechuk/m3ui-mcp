@@ -3,13 +3,12 @@ id: material-web-fab
 kind: spec
 group: material-web
 title: "Floating action buttons: md-fab, md-branded-fab, md-gb-fab"
-titlePl: "Pływający przycisk akcji (FAB)"
 summary: "The primary screen action: stable md-fab has surface/primary/secondary/tertiary colors and small/medium/large sizes (40/56/96dp), extended with a label; Expressive tokens add primary vs primary-container colors and an 80dp medium size."
 mdElements: [md-fab, md-branded-fab, md-gb-fab]
 mdStatus: stable
 m3ui: [MFab, MFabMenu]
 m3: { component: "Floating action button", url: "https://m3.material.io/components/floating-action-button", expressive: true }
-keywords: [fab, floating action button, extended fab, primary action, lowered, speed dial, fab menu, główna akcja, przycisk pływający, rozszerzony fab]
+keywords: [fab, floating action button, extended fab, primary action, lowered, speed dial, fab menu]
 sources:
   - "material-web@875a8b6:docs/components/fab.md:69-340"
   - "material-web@875a8b6:fab/internal/shared.ts:21-50"

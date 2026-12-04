@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.0.3"
 related: [MMapSearch, MMap, useMap]
-keywords: [nominatim, geocoder, geocoding, address search, place search, openstreetmap, osm, search provider, country codes, viewbox, geokodowanie, wyszukiwanie adresu, wyszukiwanie miejsca, dostawca wyszukiwania, kody krajów, adres, miejscowość]
+keywords: [nominatim, geocoder, geocoding, address search, place search, openstreetmap, osm, search provider, country codes, viewbox]
 sources:
   - "pkg:src/composables/mapSearch.ts"
   - "pkg:src/components/MMapSearch.vue"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MVideoPlayer }
 related: [MAudioPlayer, useMediaPlayer, MSeekBar, MSlider, MLoadingIndicator, MMenu]
-keywords: [video player, media3, hls, subtitles, webvtt, fullscreen, picture in picture, chapters, gestures, odtwarzacz wideo, napisy, pełny ekran, rozdziały]
+keywords: [video player, media3, hls, subtitles, webvtt, fullscreen, picture in picture, chapters, gestures]
 sources:
   - "pkg:src/components/MVideoPlayer.vue:1-839"
   - "pkg:src/composables/useMediaPlayer.ts:1-406"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: ["chart.js", "vue-chartjs"]
 nuxt: { autoImport: true, name: MChart }
 related: [MSparkline, MCandlestickChart, MVitalsChart, MStatCard, useThemeTokens, useTheme, useColorPalette]
-keywords: [chart, line chart, bar chart, pie chart, doughnut chart, radar chart, chartjs, graph, wykres, wykres liniowy, wykres słupkowy, wykres kołowy, statystyki, dashboard]
+keywords: [chart, line chart, bar chart, pie chart, doughnut chart, radar chart, chartjs, graph, dashboard]
 sources:
   - "pkg:src/chart.ts"
   - "pkg:src/components/MChart.vue"

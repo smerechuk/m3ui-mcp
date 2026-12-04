@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MQuiz }
 related: [MProgressBar, MButton, MIconButton, MRadioGroup, MCheckbox]
-keywords: [quiz, assessment, test, questionnaire, onboarding, exam, scoring, test wiedzy, egzamin, szkolenie, pytania]
+keywords: [quiz, assessment, test, questionnaire, onboarding, exam, scoring]
 sources:
   - "pkg:src/components/MQuiz.vue:1-531"
   - "pkg:src/__tests__/MQuiz.test.ts:8-104"

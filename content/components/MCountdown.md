@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MCountdown }
 related: [MAnimatedNumber, MRelativeTime, MOrderTicket, MProgressBar]
-keywords: [countdown, timer, deadline, days hours minutes seconds, remaining time, rolling digits, odliczanie, minutnik, czas do końca, termin, zegar]
+keywords: [countdown, timer, deadline, days hours minutes seconds, remaining time, rolling digits, minutnik, zegar]
 sources:
   - "pkg:src/components/MCountdown.vue:1-200"
   - "pkg:src/__tests__/MCountdown.test.ts:16-75"

@@ -1,9 +1,8 @@
 ---
 id: module-options
 title: "Module options"
-titlePl: "Opcje modułu"
 summary: "Everything under `m3ui` in nuxt.config: the library's own plugin options (palette, seed, contrast, locale, themeColor, storagePrefix…) plus the module's switches for auto-imports, CSS, cookies, viewport hints, the theme script and the MapLibre worker."
-keywords: [nuxt, module, m3ui, nuxt.config, options, palette, storageprefix, themecolor, defaults, moduł nuxt, opcje, konfiguracja, ustawienia, motyw, paleta]
+keywords: [nuxt, module, m3ui, nuxt.config, options, palette, storageprefix, themecolor, defaults]
 options: [components, composables, css, cookies, viewportHints, themeScript, mapWorker, locale, storagePrefix, dir, ripple]
 sources:
   - "nuxt:dist/module.d.mts:16-78"

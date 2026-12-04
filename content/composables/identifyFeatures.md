@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: client-only
 since: "1.0.3"
 related: [MMapIdentify, MMapFeatureInfo, useMap, useMapLayers, orvianAdapter, genericAdapter, formatFieldValue, fieldLabel]
-keywords: [identify, feature info, click on map, query rendered features, feature properties, popup content, own identify ui, queryrenderedfeatures, identyfikacja obiektu, informacje o obiekcie, kliknięcie w mapę, właściwości obiektu, własny panel informacji, okno informacyjne]
+keywords: [identify, feature info, click on map, query rendered features, feature properties, popup content, own identify ui, queryrenderedfeatures]
 sources:
   - "pkg:src/composables/mapAdapters.ts"
   - "pkg:src/components/MMapIdentify.vue"

@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: null
 related: [useFloorPlan, MFloorPlan, MFloorPlanToolbar, MFloorPlanInspector, useLocale]
-keywords: [floor plan, decor name, decor kind, localized name, door, window, plant, restroom, stairs, legend, nazwa elementu, rodzaj dekoracji, plan sali, tłumaczenie, drzwi, okno, schody, legenda]
+keywords: [floor plan, decor name, decor kind, localized name, door, window, plant, restroom, stairs, legend]
 sources:
   - "pkg:src/composables/useFloorPlan.ts"
   - "pkg:src/components/MFloorPlan.vue"

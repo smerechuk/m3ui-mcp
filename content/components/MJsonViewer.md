@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MJsonViewer }
 related: [MJsonEditor, MCodeEditor, MTree]
-keywords: [json viewer, json tree, inspector, collapsible, read only, debug, payload, podgląd json, drzewo json, inspektor danych, rozwijane węzły]
+keywords: [json viewer, json tree, inspector, collapsible, read only, debug, payload]
 sources:
   - "pkg:src/components/MJsonViewer.vue:1-129"
   - "pkg:src/composables/useLocale.ts:173-174"

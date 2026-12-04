@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MCountrySelect }
 related: [MPhoneInput, MTimezoneSelect, MAutocomplete]
-keywords: [country, select, picker, flag, iso, alpha-2, international, kraj, wybór kraju, flaga, lista krajów, numer kierunkowy]
+keywords: [country, select, picker, flag, iso, alpha-2, international]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MCountrySelect.vue:58-79"

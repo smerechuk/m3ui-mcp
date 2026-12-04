@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: [pdfjs-dist, pdf-lib]
 nuxt: { autoImport: true, name: MPdfSigner }
 related: [MPdfViewer, MSignaturePad]
-keywords: [pdf, sign, signature, esign, e-signature, fill pdf, pdf fields, digital signature, signing flow, pdf signer, podpisywanie pdf, podpis elektroniczny, wypełnianie pdf, pola pdf, podpis]
+keywords: [pdf, sign, signature, esign, e-signature, fill pdf, pdf fields, digital signature, signing flow, pdf signer]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MPdfSigner.vue:1-433"

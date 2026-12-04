@@ -2,14 +2,11 @@
 id: principles
 group: expressive
 title: "M3 Expressive: what it is and how to apply it"
-titlePl: "M3 Expressive: czym jest i jak go stosować"
 summary: "M3 Expressive is Material 3 plus more emphasis (size, shape, color, type, spring motion) used on purpose to guide attention; keep familiar patterns, spend expression on one or two key moments, and check usability before keeping it."
-summaryPl: "M3 Expressive to Material 3 z większym naciskiem (rozmiar, kształt, kolor, typografia, ruch sprężynowy) użytym celowo, by prowadzić uwagę; zachowaj znane wzorce, wydawaj ekspresję na jeden–dwa kluczowe momenty i sprawdzaj użyteczność, zanim ją zostawisz."
-keywords: [expressive, m3 expressive, material expressive, research, hero moment, emotion, attention, usability, ekspresja, ekspresywny, badania, kluczowy moment, uwaga, użyteczność]
+keywords: [expressive, m3 expressive, material expressive, research, hero moment, emotion, attention, usability]
 principles:
   - id: expression-serves-usability
     statement: "Expression exists to help people find and understand what matters; judge every expressive choice by whether the key action is found faster and the task stays clear."
-    statementPl: "Ekspresja ma pomagać znajdować i rozumieć to, co ważne; każdy wybór oceniaj tym, czy kluczową akcję znajduje się szybciej, a zadanie pozostaje jasne."
     url: "https://design.google/library/expressive-material-design-google-research"
     mechanisms:
       - kind: prop
@@ -21,7 +18,6 @@ principles:
     gap: null
   - id: research-evidence
     statement: "Google's research (46 studies, 18,000+ participants) found people spot key UI up to four times faster with expressive designs and older adults keep up with younger ones; but changes that broke familiar patterns hurt usability."
-    statementPl: "Badania Google (46 badań, ponad 18 000 uczestników) wykazały, że ludzie znajdują kluczowe elementy interfejsu nawet czterokrotnie szybciej w projektach ekspresywnych, a starsi dorównują młodszym; lecz zmiany łamiące znane wzorce pogarszały użyteczność."
     url: "https://design.google/library/expressive-material-design-google-research"
     mechanisms:
       - kind: component
@@ -30,7 +26,6 @@ principles:
     gap: null
   - id: keep-familiar-patterns
     statement: "Keep established patterns (vertical lists, labelled actions, standard navigation) and layer expression on top, especially in sensitive or high-stakes flows."
-    statementPl: "Zachowaj ustalone wzorce (pionowe listy, opisane akcje, standardową nawigację) i nakładaj na nie ekspresję, szczególnie w delikatnych lub ważnych przepływach."
     url: "https://design.google/library/expressive-material-design-google-research"
     mechanisms:
       - kind: component
@@ -42,7 +37,6 @@ principles:
     gap: null
   - id: tactics-toolbox
     statement: "Use a small toolbox: a variety of shapes, color for hierarchy, size, containment, emphasized typography and spring motion; combine only a few at a time."
-    statementPl: "Używaj małego zestawu narzędzi: różnorodnych kształtów, koloru dla hierarchii, rozmiaru, wydzielania kontenerem, typografii emphasized i ruchu sprężynowego; łącz tylko kilka naraz."
     url: "https://m3.material.io/foundations/usability/overview"
     mechanisms:
       - kind: token
@@ -60,7 +54,6 @@ principles:
     gap: null
   - id: hero-moments
     statement: "Reserve full expression for one or two hero moments, tied to key or emotional interactions; too many make the product overwhelming."
-    statementPl: "Pełną ekspresję zarezerwuj na jeden–dwa kluczowe momenty, związane z ważnymi lub emocjonalnymi interakcjami; zbyt wiele przytłacza produkt."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: composable
@@ -75,7 +68,6 @@ principles:
     gap: null
   - id: motion-scheme-choice
     statement: "Pick the Expressive or the Standard motion scheme once for the product at theme level."
-    statementPl: "Schemat ruchu Expressive albo Standard wybierz raz dla produktu na poziomie motywu."
     url: "https://m3.material.io/blog/m3-expressive-motion-theming"
     mechanisms:
       - kind: composable
@@ -84,7 +76,6 @@ principles:
     gap: "gaps.md#app-motion-scheme"
   - id: expressive-needs-compose-api
     statement: "Shape morph and the shape library are platform APIs; M3 itself says there is no official web implementation."
-    statementPl: "Morfing kształtów i biblioteka kształtów to API platformowe; sam M3 mówi, że nie ma oficjalnej implementacji dla sieci."
     url: "https://m3.material.io/styles/shape/shape-morph"
     mechanisms:
       - kind: component

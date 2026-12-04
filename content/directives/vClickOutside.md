@@ -5,7 +5,7 @@ entry: "@m3ui-vue/m3ui-vue"
 globallyRegistered: true
 ssr: ok
 related: [MMenu, MDialog, MTextField, MButton]
-keywords: [click outside, outside click, close on outside click, dismiss, popover, dropdown, inline editor, press outside, exclude, zamknij po kliknięciu poza, kliknięcie poza elementem, panel, rozwijane menu, edytor w wierszu, wykluczenie, v-click-outside]
+keywords: [click outside, outside click, close on outside click, dismiss, popover, dropdown, inline editor, press outside, exclude, panel, v-click-outside]
 sources:
   - "pkg:src/directives/vClickOutside.ts:1-90"
   - "pkg:src/plugin.ts:150"

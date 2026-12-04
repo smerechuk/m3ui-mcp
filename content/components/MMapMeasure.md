@@ -9,7 +9,7 @@ peerDependencies:
   - maplibre-gl
 nuxt: { autoImport: true, name: MMapMeasure }
 related: [MMap, MMapControl, MMapMarker, MMapIdentify, useMap, useThemeTokens]
-keywords: [map measure, distance, area, geodesic, polygon area, measurement, pomiar na mapie, odległość, powierzchnia, mierzenie]
+keywords: [map measure, distance, area, geodesic, polygon area, measurement]
 sources:
   - "pkg:src/components/MMap.vue:466-469"
   - "pkg:src/components/MMap.vue:396"

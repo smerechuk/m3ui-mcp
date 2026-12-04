@@ -3,13 +3,12 @@ id: material-web-switch
 kind: spec
 group: material-web
 title: "Switch: md-switch, md-gb-switch"
-titlePl: "Przełącznik"
 summary: "52×32dp track with a handle that grows 16→24→28dp (unselected, selected/with icon, pressed); native checkbox with role=switch, form-associated; optional icons."
 mdElements: [md-switch, md-gb-switch]
 mdStatus: stable
 m3ui: [MSwitch]
 m3: { component: "Switch", url: "https://m3.material.io/components/switch", expressive: false }
-keywords: [switch, toggle, role switch, on off, icons, przełącznik, włącz, wyłącz, ustawienie]
+keywords: [switch, toggle, role switch, on off, icons]
 sources:
   - "material-web@875a8b6:docs/components/switch.md:60-130"
   - "material-web@875a8b6:switch/internal/switch.ts:61-238"

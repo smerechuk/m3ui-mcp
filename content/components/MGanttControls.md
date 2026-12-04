@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MGanttControls }
 related: [MGantt, MResourceTimeline, useGantt, useResourceTimeline, MSegmentedButton, MIconButton]
-keywords: [gantt controls, timeline toolbar, scale, zoom, fit, today, fold, undo, redo, pasek narzędzi, skala, powiększenie, dzisiaj]
+keywords: [gantt controls, timeline toolbar, scale, zoom, fit, today, fold, undo, redo]
 sources:
   - "pkg:src/components/MGanttControls.vue:1-105"
   - "pkg:src/composables/useGantt.ts:72-95"

@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MMenuDivider }
 related: [MMenu, MMenuItem, MContextMenu, MDivider]
-keywords: [menu divider, separator, menu group, gap, expressive menu, rounded groups, linia w menu, podział menu, grupa pozycji, odstęp]
+keywords: [menu divider, separator, menu group, gap, expressive menu, rounded groups]
 sources:
   - "pkg:src/components/MMenuDivider.vue"
   - "pkg:src/components/MMenu.vue"

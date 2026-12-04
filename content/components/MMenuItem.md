@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MMenuItem }
 related: [MMenu, MMenuDivider, MContextMenu, MListItem, MIcon]
-keywords: [menu item, menu entry, dropdown item, checkable item, selectable item, submenu item, shortcut, danger action, pozycja menu, element menu, opcja menu, skrót klawiszowy, przełącznik w menu, akcja destrukcyjna]
+keywords: [menu item, menu entry, dropdown item, checkable item, selectable item, submenu item, shortcut, danger action]
 sources:
   - "pkg:src/components/MMenuItem.vue"
   - "pkg:src/components/MMenu.vue"

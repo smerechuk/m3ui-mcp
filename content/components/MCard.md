@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MCard }
 related: [MList, MListItem, MStatCard, MButton, MChip, MDivider, MExpansionPanel, MDialog]
-keywords: [card, surface, container, elevated card, filled card, outlined card, clickable card, panel, tile, media card, karta, kafelek, kontener, powierzchnia, karta klikalna, karta z obrazem]
+keywords: [card, surface, container, elevated card, filled card, outlined card, clickable card, panel, tile, media card]
 sources:
   - "pkg:src/components/MCard.vue"
   - "pkg:dist/api.json"

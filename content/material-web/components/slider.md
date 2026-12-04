@@ -3,13 +3,12 @@ id: material-web-slider
 kind: spec
 group: material-web
 title: "Slider: md-slider, md-gb-slider"
-titlePl: "Suwak"
 summary: "Stable md-slider is the pre-Expressive slider (4dp track, 20dp round handle) built on native range inputs; Expressive tokens use a 4×44dp bar handle and track heights 16/24/40/56/96dp for sizes xs–xl."
 mdElements: [md-slider, md-gb-slider]
 mdStatus: stable
 m3ui: [MSlider, MSeekBar]
 m3: { component: "Sliders", url: "https://m3.material.io/components/sliders", expressive: true }
-keywords: [slider, range slider, value label, ticks, step, continuous, discrete, centered slider, suwak, zakres, wartość, krok, przedział]
+keywords: [slider, range slider, value label, ticks, step, continuous, discrete, centered slider]
 sources:
   - "material-web@875a8b6:docs/components/slider.md:62-112"
   - "material-web@875a8b6:docs/components/slider.md:161-219"

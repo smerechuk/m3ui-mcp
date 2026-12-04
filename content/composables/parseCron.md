@@ -7,7 +7,7 @@ ssr: ok
 since: "1.6.1"
 covers: [isValidCron, describeCron, nextCronRuns]
 related: [MCronField]
-keywords: [cron, parsecron, isvalidcron, describecron, nextcronruns, cron expression, schedule, harmonogram, wyrażenie cron, następne uruchomienia]
+keywords: [cron, parsecron, isvalidcron, describecron, nextcronruns, cron expression, schedule]
 sources:
   - "pkg:dist/api.json"
 verified:

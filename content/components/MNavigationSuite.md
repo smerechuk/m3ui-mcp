@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MNavigationSuite }
 related: [MShortNavigationBar, MNavigationRail, MNavigationBar, MNavigationDrawer, MFab, MAppLayout, useWindowSizeClass, MListDetail]
-keywords: [navigation suite, adaptive navigation, bottom bar, navigation rail, responsive navigation, window size class, nawigacja adaptacyjna, dolny pasek, boczny pasek nawigacji, szyna nawigacji, nawigacja telefon tablet, menu główne aplikacji, ekran magazyniera, zakładki dolne, przełączanie widoków]
+keywords: [navigation suite, adaptive navigation, bottom bar, navigation rail, responsive navigation, window size class]
 sources:
   - "pkg:src/components/MNavigationSuite.vue:34-106"
   - "pkg:src/composables/useWindowSizeClass.ts:10-25"

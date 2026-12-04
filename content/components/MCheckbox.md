@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MCheckbox }
 related: [MSwitch, MRadioGroup, MListItem, MChip]
-keywords: [checkbox, check box, tick, select all, indeterminate, mixed, consent, terms, pole wyboru, zaznaczenie, zaznacz wszystko, częściowo zaznaczony, zgoda, regulamin, wiersz tabeli]
+keywords: [checkbox, check box, tick, select all, indeterminate, mixed, consent, terms]
 sources:
   - "pkg:src/components/MCheckbox.vue:1-126"
   - "pkg:dist/api.json"

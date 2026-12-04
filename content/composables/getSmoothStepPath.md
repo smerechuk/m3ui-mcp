@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [getStepPath, smoothStepPoints, getRoutedPath, getBezierPath, getStraightPath, routePoints, MFlow]
-keywords: [smoothstep, step edge, orthogonal, right angle, rounded corners, border radius, elbow connector, edge path, schemat, kąty proste, zaokrąglone narożniki, łącznik kolankowy, krawędź schodkowa, ścieżka krawędzi, promień zaokrąglenia]
+keywords: [smoothstep, step edge, orthogonal, right angle, rounded corners, border radius, elbow connector, edge path]
 sources:
   - "pkg:src/composables/flowPaths.ts"
   - "pkg:src/components/MFlow.vue"

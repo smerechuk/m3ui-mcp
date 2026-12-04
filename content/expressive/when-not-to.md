@@ -2,14 +2,11 @@
 id: when-not-to
 group: expressive
 title: "When expression hurts: keep it calm"
-titlePl: "Kiedy ekspresja szkodzi: zachowaj spokój"
 summary: "Skip or dial down Expressive for dense data work, sensitive or high-stakes flows, familiar controls, repeated high-frequency tasks, low-end devices and users who prefer calm; use Standard springs, baseline type, small buttons and plain lists, which M3UI supports by default."
-summaryPl: "Pomiń lub osłab Expressive w gęstej pracy z danymi, delikatnych i ważnych przepływach, przy znanych kontrolkach, częstych zadaniach, słabych urządzeniach i dla użytkowników preferujących spokój; użyj sprężyn Standard, kroju bazowego, małych przycisków i zwykłych list, co M3UI wspiera domyślnie."
-keywords: [when not to, restraint, calm, dense, tables, admin, overuse, usability, performance, kiedy nie, kiedy nie używać, ekspresyjne animacje, umiar, spokój, gęste dane, tabele, panel kierownika, nadużycie, wydajność]
+keywords: [when not to, restraint, calm, dense, tables, admin, overuse, usability, performance]
 principles:
   - id: dont-break-patterns
     statement: "Do not replace familiar patterns (vertical lists, labelled actions, standard navigation) with novel ones for the sake of style."
-    statementPl: "Nie zastępuj znanych wzorców (pionowe listy, opisane akcje, standardowa nawigacja) nowymi dla samego stylu."
     url: "https://design.google/library/expressive-material-design-google-research"
     mechanisms:
       - kind: component
@@ -24,7 +21,6 @@ principles:
     gap: null
   - id: sensitive-flows-stay-plain
     statement: "In sensitive or high-stakes flows (money, destructive actions, legal text) keep the interface conventional and unambiguous."
-    statementPl: "W delikatnych lub ważnych przepływach (pieniądze, akcje destrukcyjne, tekst prawny) utrzymaj interfejs konwencjonalny i jednoznaczny."
     url: "https://design.google/library/expressive-material-design-google-research"
     mechanisms:
       - kind: component
@@ -36,7 +32,6 @@ principles:
     gap: null
   - id: one-emphasis-at-a-time
     statement: "If everything is emphasized nothing is; combine only a few tactics on a screen and keep most elements at baseline."
-    statementPl: "Gdy wszystko jest wyróżnione, nic nie jest; łącz na ekranie tylko kilka taktyk, a większość elementów zostaw na poziomie bazowym."
     url: "https://m3.material.io/foundations/usability/overview"
     mechanisms:
       - kind: token
@@ -48,7 +43,6 @@ principles:
     gap: null
   - id: calm-motion-for-utility
     statement: "Use the Standard motion scheme (minimal bounce) for utility work; reserve bouncy Expressive motion for lively moments."
-    statementPl: "Do pracy użytkowej używaj schematu ruchu Standard (minimalne odbicie); bouncy Expressive zachowaj na żywsze momenty."
     url: "https://m3.material.io/styles/motion/overview/how-it-works"
     mechanisms:
       - kind: composable
@@ -57,7 +51,6 @@ principles:
     gap: "gaps.md#app-motion-scheme"
   - id: respect-preferences
     statement: "Some users prefer calmer designs or reduced motion; honour system settings and never make a task depend on an animation."
-    statementPl: "Część użytkowników woli spokojniejszy wygląd lub ograniczony ruch; respektuj ustawienia systemu i nigdy nie uzależniaj zadania od animacji."
     url: "https://design.google/library/expressive-material-design-google-research"
     mechanisms:
       - kind: composable
@@ -69,7 +62,6 @@ principles:
     gap: "gaps.md#reduced-motion-springs"
   - id: performance-budget
     statement: "Decoration must not cost responsiveness; avoid many animated elements on weak hardware."
-    statementPl: "Dekoracja nie może kosztować responsywności; unikaj wielu animowanych elementów na słabym sprzęcie."
     url: "https://m3.material.io/foundations/usability/overview"
     mechanisms:
       - kind: component
@@ -81,7 +73,6 @@ principles:
     gap: null
   - id: dont-shrink-essentials
     statement: "Do not make essential actions small or subtle to fit a decorative layout; small shapes make actions look less important."
-    statementPl: "Nie zmniejszaj i nie wyciszaj istotnych akcji, by zmieścić dekoracyjny układ; małe kształty sprawiają, że akcje wyglądają na mniej ważne."
     url: "https://m3.material.io/blog/building-with-m3-expressive"
     mechanisms:
       - kind: prop

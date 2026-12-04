@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MVirtualTable }
 related: [MTable, MDataTable, MTreeTable, MInfiniteScroll, MList]
-keywords: [virtual table, virtual scroll, windowed list, large table, thousands of rows, big data, performance, long list, tabela wirtualna, wirtualne przewijanie, duża tabela, tysiące wierszy, długa lista, wydajność, stan magazynowy]
+keywords: [virtual table, virtual scroll, windowed list, large table, thousands of rows, big data, performance, long list]
 sources:
   - "pkg:src/components/MVirtualTable.vue"
   - "pkg:src/components/MTable.vue"

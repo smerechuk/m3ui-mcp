@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [scheduleTasks, rollupSummaries, workingDays, useGantt, MGantt, MResourceTimeline]
-keywords: [task span, duration, start end, milliseconds, exclusive end, date only, milestone, overlap, position, bar, rozpiętość zadania, czas trwania, początek koniec, milisekundy, kamień milowy, nakładanie, pozycja paska]
+keywords: [task span, duration, start end, milliseconds, exclusive end, date only, milestone, overlap, position, bar]
 sources:
   - "pkg:src/composables/ganttSchedule.ts"
   - "pkg:src/composables/_ganttTime.ts"

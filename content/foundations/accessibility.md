@@ -2,14 +2,11 @@
 id: accessibility
 group: foundations
 title: "Accessibility: targets, contrast, focus, names, reduced motion"
-titlePl: "Dostępność: cele dotyku, kontrast, fokus, nazwy, ograniczony ruch"
 summary: "M3 asks for 48dp touch targets, 4.5:1 text contrast, visible focus, labelled icons and calm motion; M3UI covers contrast through roles and levels, focus and labels in components, but not 48dp expansion or dialog focus management, which you must add."
-summaryPl: "M3 wymaga celów dotyku 48dp, kontrastu tekstu 4,5:1, widocznego fokusa, opisanych ikon i spokojnego ruchu; M3UI zapewnia kontrast przez role i poziomy, fokus i etykiety w komponentach, ale nie rozszerza celów do 48dp ani nie zarządza fokusem w dialogach, to musisz dodać sam."
-keywords: [accessibility, a11y, touch target, 48dp, contrast, focus, aria, screen reader, keyboard, reduced motion, rozmiar dotyku, bezpieczne odstępy, dostępność, cel dotyku, kontrast, fokus, czytnik ekranu, klawiatura, ograniczenie ruchu, etykieta]
+keywords: [accessibility, a11y, touch target, 48dp, contrast, focus, aria, screen reader, keyboard, reduced motion]
 principles:
   - id: touch-target-48
     statement: "Make every touch target at least 48x48dp, even when the visible control is smaller; larger when users are in a hurry or wear gloves."
-    statementPl: "Każdy cel dotyku ma mieć co najmniej 48x48dp, nawet gdy widoczny element jest mniejszy; większy, gdy użytkownicy się spieszą lub mają rękawice."
     url: "https://m3.material.io/foundations/designing/structure"
     mechanisms:
       - kind: prop
@@ -24,7 +21,6 @@ principles:
     gap: "gaps.md#touch-target-48"
   - id: text-contrast
     statement: "Text needs 4.5:1 against its background (3:1 for large text and graphics); disabled states are exempt."
-    statementPl: "Tekst wymaga kontrastu 4,5:1 względem tła (3:1 dla dużego tekstu i grafik); stany wyłączone są zwolnione."
     url: "https://m3.material.io/foundations/designing/color-contrast"
     mechanisms:
       - kind: token
@@ -36,7 +32,6 @@ principles:
     gap: null
   - id: focus-visible-and-order
     statement: "Keyboard users see where focus is and move through controls in a logical order; every action is reachable without a pointer."
-    statementPl: "Użytkownik klawiatury widzi, gdzie jest fokus, i porusza się po kontrolkach w logicznej kolejności; każda akcja jest dostępna bez wskaźnika."
     url: "https://m3.material.io/components/app-bars/accessibility"
     mechanisms:
       - kind: directive
@@ -48,7 +43,6 @@ principles:
     gap: null
   - id: name-every-control
     statement: "Every control has an accessible name: visible text, an aria-label, or a content description for icons; announce changes politely."
-    statementPl: "Każda kontrolka ma nazwę dostępną: widoczny tekst, aria-label lub opis zawartości dla ikon; zmiany ogłaszaj uprzejmie."
     url: "https://m3.material.io/blog/material-3-compose-1-1"
     mechanisms:
       - kind: prop
@@ -63,7 +57,6 @@ principles:
     gap: null
   - id: modal-focus-and-escape
     statement: "A modal moves focus into itself, keeps it there, closes on Escape and returns focus to the trigger."
-    statementPl: "Okno modalne przenosi fokus do siebie, zatrzymuje go w środku, zamyka się klawiszem Escape i zwraca fokus do wyzwalacza."
     url: "https://m3.material.io/components/dialogs/accessibility"
     mechanisms:
       - kind: component
@@ -75,7 +68,6 @@ principles:
     gap: "gaps.md#dialog-focus-management"
   - id: reduce-motion
     statement: "When the user asks for reduced motion, replace movement with simple fades or no animation and stop decorative effects."
-    statementPl: "Gdy użytkownik prosi o ograniczenie ruchu, zamień przesuwanie na proste zanikanie lub brak animacji i zatrzymaj efekty ozdobne."
     url: "https://m3.material.io/styles/motion/transitions/applying-transitions"
     mechanisms:
       - kind: composable
@@ -90,7 +82,6 @@ principles:
     gap: "gaps.md#reduced-motion-springs"
   - id: dont-rely-on-color-alone
     statement: "Never convey state by color alone; add an icon, text or shape change."
-    statementPl: "Nie przekazuj stanu samym kolorem; dodaj ikonę, tekst lub zmianę kształtu."
     url: "https://m3.material.io/foundations/designing/color-contrast"
     mechanisms:
       - kind: component

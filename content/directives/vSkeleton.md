@@ -5,7 +5,7 @@ entry: "@m3ui-vue/m3ui-vue"
 globallyRegistered: true
 ssr: ok
 related: [MSkeleton, MProgressBar, MLoadingIndicator, MCard, MAvatar]
-keywords: [skeleton, loading placeholder, loading state, shimmer, pulse, wave, aria-busy, content placeholder, skeleton screen, szkielet ładowania, placeholder ładowania, stan ładowania, animacja fali, ładowanie danych, v-skeleton]
+keywords: [skeleton, loading placeholder, loading state, shimmer, pulse, wave, aria-busy, content placeholder, skeleton screen, v-skeleton]
 sources:
   - "pkg:src/directives/vSkeleton.ts:1-87"
   - "pkg:src/styles/theme.css:453-488"

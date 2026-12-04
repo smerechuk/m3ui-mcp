@@ -7,7 +7,7 @@ ssr: ok
 since: "1.1.3"
 covers: [fireConfetti]
 related: [useFireworks, useReactions, MShape, useToast]
-keywords: [confetti, celebration, party, success effect, burst, rain, fountain, order placed, task done, canvas effect, konfetti, świętowanie, efekt sukcesu, wystrzał, deszcz konfetti, zamówienie złożone, zadanie ukończone, animacja sukcesu]
+keywords: [confetti, celebration, party, success effect, burst, rain, fountain, order placed, task done, canvas effect]
 sources:
   - "pkg:src/composables/useConfetti.ts"
   - "pkg:src/composables/_effectCanvas.ts"

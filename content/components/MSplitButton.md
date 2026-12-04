@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSplitButton }
 related: [MButton, MMenu, MButtonGroup, MFab]
-keywords: [split button, dropdown button, button with menu, primary action with alternatives, more actions, menu button, button menu, przycisk dzielony, przycisk z menu, lista rozwijana, akcja główna, więcej akcji, alternatywne akcje]
+keywords: [split button, dropdown button, button with menu, primary action with alternatives, more actions, menu button, button menu]
 sources:
   - "pkg:src/components/MSplitButton.vue:16-21"
   - "pkg:src/components/MSplitButton.vue:23-48"

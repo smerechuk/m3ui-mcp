@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [usePdf, MPdfViewer, setMapWorker]
-keywords: [pdf worker, pdfjs worker, pdf.worker.min.mjs, worker src, pdf main thread, pdf slow, pdf viewer setup, vite url import, pdfjs-dist, konfiguracja pdf, worker pdf, wolne ładowanie pdf, start aplikacji, podgląd pdf]
+keywords: [pdf worker, pdfjs worker, pdf.worker.min.mjs, worker src, pdf main thread, pdf slow, pdf viewer setup, vite url import, pdfjs-dist, worker pdf]
 sources:
   - "pkg:src/composables/usePdf.ts"
   - "pkg:src/components/MPdfViewer.vue"

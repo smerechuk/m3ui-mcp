@@ -3,9 +3,8 @@ id: material-web-tokens
 kind: spec
 group: material-web
 title: "md.sys.* tokens (Material Web) mapped to M3UI theme tokens"
-titlePl: "Tokeny md.sys.* (Material Web) i ich odpowiedniki w motywie M3UI"
 summary: "System tokens for color, typescale, shape, elevation, motion and state from Material Web, with the M3UI Tailwind class or CSS variable for each and every difference or gap stated explicitly; full values in tokens.json."
-keywords: [tokens, design tokens, md.sys.color, typescale, shape, elevation, motion, spring, state layer, tailwind, css variables, tokeny, kolory, typografia, kształt, cień, ruch, zaokrąglenie]
+keywords: [tokens, design tokens, md.sys.color, typescale, shape, elevation, motion, spring, state layer, tailwind, css variables]
 sources:
   - "material-web@875a8b6:tokens/versions/latest/sass/_md-ref-palette.scss"
   - "material-web@875a8b6:tokens/versions/latest/sass/_md-sys-color.scss"

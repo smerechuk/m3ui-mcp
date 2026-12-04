@@ -2,14 +2,11 @@
 id: springs
 group: expressive
 title: "Spring motion: spatial and effects springs"
-titlePl: "Ruch sprężynowy: sprężyny przestrzenne i efektów"
 summary: "M3 motion uses springs: spatial springs move and reshape things (may overshoot), effects springs fade and recolor (never overshoot), each in fast, default and slow; M3UI exports both schemes as motionSprings, a useSpring helper, and uses the Standard scheme in most components."
-summaryPl: "Ruch M3 opiera się na sprężynach: sprężyny przestrzenne przesuwają i zmieniają kształt (mogą przeregulować), sprężyny efektów zmieniają przezroczystość i kolor (nigdy nie przeregulowują), każda w wersji fast, default i slow; M3UI eksportuje oba schematy jako motionSprings, pomocnik useSpring i w większości komponentów używa schematu Standard."
-keywords: [spring, springs, motion, spatial, effects, damping ratio, stiffness, bounce, overshoot, usespring, motionsprings, fast, slow, sprężyna, ruch, tłumienie, sztywność, odbicie, animacja]
+keywords: [spring, springs, motion, spatial, effects, damping ratio, stiffness, bounce, overshoot, usespring, motionsprings, fast, slow]
 principles:
   - id: two-kinds-of-spring
     statement: "Animate position, size and shape with spatial springs (they may overshoot and settle); animate color and opacity with effects springs (no overshoot)."
-    statementPl: "Położenie, rozmiar i kształt animuj sprężynami przestrzennymi (mogą przeregulować i się ustalić); kolor i przezroczystość sprężynami efektów (bez przeregulowania)."
     url: "https://m3.material.io/blog/m3-expressive-motion-theming"
     mechanisms:
       - kind: composable
@@ -18,7 +15,6 @@ principles:
     gap: null
   - id: speed-by-size
     statement: "Use the default speed for most motion, fast for small elements, slow for large ones."
-    statementPl: "Dla większości ruchu używaj prędkości default, fast dla małych elementów, slow dla dużych."
     url: "https://m3.material.io/styles/motion/overview/how-it-works"
     mechanisms:
       - kind: composable
@@ -27,7 +23,6 @@ principles:
     gap: null
   - id: choose-scheme-once
     statement: "Choose Standard (utilitarian, minimal bounce) or Expressive (bouncier) once at theme level; tokens do not name the scheme."
-    statementPl: "Wybierz Standard (użytkowy, minimalne odbicie) albo Expressive (bardziej sprężysty) raz na poziomie motywu; tokeny nie zawierają nazwy schematu."
     url: "https://m3.material.io/styles/motion/overview/how-it-works"
     mechanisms:
       - kind: composable
@@ -36,7 +31,6 @@ principles:
     gap: "gaps.md#app-motion-scheme"
   - id: springs-in-js
     statement: "Drive your own animations from spring tokens instead of fixed tween durations, so they match the system."
-    statementPl: "Własne animacje napędzaj tokenami sprężyn zamiast stałych czasów tween, aby pasowały do systemu."
     url: "https://m3.material.io/blog/m3-expressive-motion-theming"
     mechanisms:
       - kind: composable
@@ -48,7 +42,6 @@ principles:
     gap: null
   - id: tween-fallback
     statement: "Where a spring is impractical (CSS only), use the easing and duration tokens as the fallback."
-    statementPl: "Gdy sprężyna jest niepraktyczna (tylko CSS), użyj tokenów krzywych i czasów jako rezerwy."
     url: "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs"
     mechanisms:
       - kind: css-var
@@ -60,7 +53,6 @@ principles:
     gap: null
   - id: animate-transform-not-layout
     statement: "Prefer compositor-friendly properties (transform, opacity) for springs on lists."
-    statementPl: "Dla sprężyn na listach preferuj właściwości przyjazne kompozytorowi (transform, opacity)."
     url: "https://m3.material.io/styles/motion/overview/how-it-works"
     mechanisms:
       - kind: component

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFlowMinimap }
 related: [MFlow, MFlowControls, MFlowNode, useFlow]
-keywords: [minimap, overview, navigator, flow, viewport, pan, zoom, minimapa, podgląd, nawigacja, schemat]
+keywords: [minimap, overview, navigator, flow, viewport, pan, zoom]
 sources:
   - "pkg:src/components/MFlowMinimap.vue:1-134"
   - "pkg:src/composables/_flowPanel.ts:1-13"

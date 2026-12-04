@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3Debounce }
 ssr: ok
 since: null
 related: [MSearchField, MAutocomplete, MMultiAutocomplete, MTextField]
-keywords: [debounce, delay, throttle, search as you type, typeahead, input delay, wait until typing stops, cancel, opóźnienie, wyszukiwanie przy pisaniu, wstrzymaj wywołanie, anulowanie, szukaj po wpisaniu]
+keywords: [debounce, delay, throttle, search as you type, typeahead, input delay, wait until typing stops, cancel]
 sources:
   - "pkg:src/composables/useDebounce.ts"
   - "pkg:src/__tests__/useDebounce.test.ts"

@@ -2,14 +2,11 @@
 id: icons
 group: foundations
 title: "Icons: Material Symbols, fill and accessible names"
-titlePl: "Ikony: Material Symbols, wypełnienie i nazwy dostępne"
 summary: "M3 icons are the Material Symbols variable font (24dp default, fill for the selected state, icon plus label for clarity); M3UI renders them with MIcon (name, size, filled, label) and loads the font from you, not from the package."
-summaryPl: "Ikony M3 to czcionka zmienna Material Symbols (domyślnie 24dp, wypełnienie dla stanu wybranego, ikona z etykietą dla jasności); M3UI rysuje je komponentem MIcon (name, size, filled, label), a czcionkę musisz załadować sam, pakiet jej nie zawiera."
-keywords: [icon, icons, material symbols, symbols, fill, filled, outlined, font, aria-label, decorative, ikona, ikony, wypełnienie, czcionka, etykieta, dostępność]
+keywords: [icon, icons, material symbols, symbols, fill, filled, outlined, font, aria-label, decorative]
 principles:
   - id: variable-font-axes
     statement: "Icons are one variable font with four axes (weight, fill, grade, optical size); tune the axes instead of mixing icon sets, so icons match the text weight and stay crisp at every size."
-    statementPl: "Ikony to jedna czcionka zmienna z czterema osiami (grubość, wypełnienie, stopień, rozmiar optyczny); dostrajaj osie zamiast mieszać zestawy ikon, aby pasowały do grubości tekstu i były ostre w każdym rozmiarze."
     url: "https://m3.material.io/styles/icons/applying-icons"
     mechanisms:
       - kind: component
@@ -21,7 +18,6 @@ principles:
     gap: "gaps.md#micon-axes"
   - id: default-size-24
     statement: "The standard icon is 24dp; other sizes follow the component that holds it (20 in small buttons, 32 and 40 in the large Expressive buttons)."
-    statementPl: "Standardowa ikona ma 24dp; inne rozmiary wynikają z komponentu, który ją zawiera (20 w małych przyciskach, 32 i 40 w dużych przyciskach Expressive)."
     url: "https://m3.material.io/styles/icons/designing-icons"
     mechanisms:
       - kind: prop
@@ -33,7 +29,6 @@ principles:
     gap: null
   - id: fill-means-selected
     statement: "Show the unselected state with an outlined icon and the selected state with a filled one (navigation destinations, toggle buttons); if a glyph has no filled form, increase its weight instead."
-    statementPl: "Stan niewybrany pokazuj ikoną konturową, a wybrany wypełnioną (cele nawigacji, przyciski przełączane); jeśli glif nie ma wersji wypełnionej, zwiększ jego grubość."
     url: "https://m3.material.io/components/navigation-bar/accessibility"
     mechanisms:
       - kind: prop
@@ -48,7 +43,6 @@ principles:
     gap: null
   - id: icon-needs-clear-meaning
     statement: "An icon-only control must use a symbol whose meaning is obvious; otherwise add a text label, and on web show a tooltip that names the action."
-    statementPl: "Przycisk z samą ikoną musi używać symbolu o oczywistym znaczeniu; w innym razie dodaj etykietę tekstową, a w sieci tooltip z nazwą akcji."
     url: "https://m3.material.io/components/icon-buttons/overview"
     mechanisms:
       - kind: prop
@@ -63,7 +57,6 @@ principles:
     gap: null
   - id: accessible-name-or-decoration
     statement: "Every icon either carries a content description or is decorative; never leave the glyph name to be read out."
-    statementPl: "Każda ikona ma albo opis zawartości, albo jest dekoracją; nie pozwalaj, by czytnik odczytywał nazwę glifu."
     url: "https://m3.material.io/blog/material-3-compose-1-1"
     mechanisms:
       - kind: prop
@@ -72,7 +65,6 @@ principles:
     gap: null
   - id: icon-target-48
     statement: "A 24dp symbol gets a 48dp interactive target by default (40dp for a 20dp symbol on dense, pointer-first layouts)."
-    statementPl: "Symbol 24dp ma domyślnie cel interakcji 48dp (40dp dla symbolu 20dp w gęstych układach z myszą)."
     url: "https://m3.material.io/styles/icons/applying-icons"
     mechanisms:
       - kind: prop

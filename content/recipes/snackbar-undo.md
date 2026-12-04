@@ -1,12 +1,11 @@
 ---
 id: snackbar-undo
 title: "Snackbar (toast) with an Undo action"
-titlePl: "Snackbar (toast) z akcją Cofnij"
 devices: [phone, tablet, desktop]
 components: [MButton, MListItem, MList]
 composables: [useToast, useUndo]
 guidelines: [accessibility, motion]
-keywords: [snackbar, toast, undo, notification, feedback, action, loading toast, powiadomienie, cofnij, komunikat, potwierdzenie, wyświetl, informacja zwrotna]
+keywords: [snackbar, toast, undo, notification, feedback, action, loading toast]
 sources:
   - "lib@63e26b0:CHANGELOG.md:36"
   - "pkg:src/composables/useUndo.ts"

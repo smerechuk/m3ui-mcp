@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MListDetail }
 related: [MSupportingPane, MSplitter, MList, MListItem, MNavigationSuite, useWindowSizeClass, MSideSheet]
-keywords: [list detail, master detail, two pane, adaptive layout, canonical layout, inbox, split view, lista i szczegóły, widok główny i szczegóły, dwa panele, układ adaptacyjny, lista zamówień, szczegóły zamówienia, przycisk wstecz, telefon tablet]
+keywords: [list detail, master detail, two pane, adaptive layout, canonical layout, inbox, split view]
 sources:
   - "pkg:src/components/MListDetail.vue:1-159"
   - "nuxt:README.md:155-163"

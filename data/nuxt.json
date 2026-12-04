@@ -328,12 +328,10 @@
   {
    "id": "app-structure",
    "title": "App structure in Nuxt: app.vue, layouts, navigation and links",
-   "titlePl": "Struktura aplikacji w Nuxt: app.vue, layouty, nawigacja i linki",
    "summary": "Where the app frame goes in a Nuxt app (MNavigationSuite or MScaffold in a layout, MPageProgress once in app.vue), how navigation items with `to` become RouterLinks through Nuxt's router, and why the route, not v-model, should drive the selected destination.",
    "keywords": [
     "nuxt",
     "nuxt module",
-    "moduł nuxt",
     "m3ui nuxt",
     "app.vue",
     "layout",
@@ -345,12 +343,7 @@
     "navigation suite",
     "scaffold",
     "useroute",
-    "links",
-    "struktura aplikacji",
-    "układ",
-    "nawigacja",
-    "linki",
-    "szkielet aplikacji"
+    "links"
    ],
    "options": [
     "cookies",
@@ -409,7 +402,6 @@
   {
    "id": "auto-imports",
    "title": "Auto-imports: components and useM3* composables",
-   "titlePl": "Automatyczne importy: komponenty i composables useM3*",
    "summary": "The module registers all 240 components under their own names (optional-peer entry points only when the peer is installed) and the 30 use* values with an M3 prefix; everything else (functions, constants, types, directives' imports) is imported from the package.",
    "keywords": [
     "auto-import",
@@ -419,12 +411,7 @@
     "usem3toast",
     "prefix",
     "optional peer",
-    "import",
-    "automatyczny import",
-    "komponenty",
-    "przedrostek",
-    "zależność opcjonalna",
-    "nazwy usem3"
+    "import"
    ],
    "options": [
     "components",
@@ -511,7 +498,6 @@
   {
    "id": "cookies-and-theme-script",
    "title": "Cookies and the inline theme script",
-   "titlePl": "Ciasteczka i skrypt motywu w nagłówku",
    "summary": "The four cookies the library keeps (theme, palette, contrast, window size), how storagePrefix renames them, and the small script inlined in <head> that puts dark mode, palette and contrast on <html> before the first paint.",
    "keywords": [
     "cookies",
@@ -523,12 +509,7 @@
     "m3-contrast",
     "m3-viewport",
     "csp",
-    "flash of wrong theme",
-    "ciasteczka",
-    "skrypt motywu",
-    "prefiks",
-    "migotanie motywu",
-    "polityka csp"
+    "flash of wrong theme"
    ],
    "options": [
     "cookies",
@@ -614,12 +595,10 @@
   {
    "id": "fonts-and-icons",
    "title": "Fonts and icons in Nuxt: Roboto and Material Symbols",
-   "titlePl": "Fonty i ikony w Nuxt: Roboto i Material Symbols",
    "summary": "The library ships the CSS rule for icons but no font files: a Nuxt app loads Material Symbols Outlined (and optionally Roboto) itself, either from Google Fonts in app.head.link or self-hosted through the css array, and can swap the text font with the --font-sans token.",
    "keywords": [
     "nuxt",
     "nuxt module",
-    "moduł nuxt",
     "m3ui nuxt",
     "fonts",
     "icons",
@@ -631,12 +610,7 @@
     "offline",
     "pwa",
     "app.head",
-    "font-sans",
-    "fonty",
-    "ikony",
-    "czcionka",
-    "krój",
-    "bez sieci"
+    "font-sans"
    ],
    "options": [
     "css"
@@ -700,7 +674,6 @@
   {
    "id": "i18n-auto",
    "title": "Built-in text and locale: 'auto' with @nuxtjs/i18n",
-   "titlePl": "Teksty wbudowane i język: 'auto' z @nuxtjs/i18n",
    "summary": "How the module chooses the text built into components (pagination, pickers, dialogs): English by default, a preset code, your own strings, or 'auto' to follow @nuxtjs/i18n; there is no Polish preset, so a Polish app passes its own strings.",
    "keywords": [
     "locale",
@@ -711,13 +684,7 @@
     "translation",
     "polish",
     "m3locale",
-    "language",
-    "tłumaczenie",
-    "polski",
-    "język",
-    "teksty komponentów",
-    "lokalizacja",
-    "brak polskiego zestawu"
+    "language"
    ],
    "options": [
     "locale"
@@ -819,7 +786,6 @@
   {
    "id": "module-options",
    "title": "Module options",
-   "titlePl": "Opcje modułu",
    "summary": "Everything under `m3ui` in nuxt.config: the library's own plugin options (palette, seed, contrast, locale, themeColor, storagePrefix…) plus the module's switches for auto-imports, CSS, cookies, viewport hints, the theme script and the MapLibre worker.",
    "keywords": [
     "nuxt",
@@ -830,13 +796,7 @@
     "palette",
     "storageprefix",
     "themecolor",
-    "defaults",
-    "moduł nuxt",
-    "opcje",
-    "konfiguracja",
-    "ustawienia",
-    "motyw",
-    "paleta"
+    "defaults"
    ],
    "options": [
     "components",
@@ -924,12 +884,10 @@
   {
    "id": "optional-peers",
    "title": "Optional entry points in Nuxt: maps, charts, PDF, editors",
-   "titlePl": "Opcjonalne punkty wejścia w Nuxt: mapy, wykresy, PDF, edytory",
    "summary": "The module auto-imports a component or composable of an optional entry point (chart, map, pdf, code-editor…) only when its peer package resolves at build time; otherwise the whole entry point is skipped and the tag renders as an unknown element. Workers for maps and PDFs are set in client plugins.",
    "keywords": [
     "nuxt",
     "nuxt module",
-    "moduł nuxt",
     "m3ui nuxt",
     "optional",
     "peer dependency",
@@ -943,9 +901,6 @@
     "setpdfworker",
     "restart",
     "clientonly",
-    "zależność opcjonalna",
-    "mapa",
-    "wykres",
     "pdf"
    ],
    "options": [
@@ -1010,7 +965,6 @@
   {
    "id": "pitfalls",
    "title": "Nuxt module pitfalls",
-   "titlePl": "Pułapki modułu Nuxt",
    "summary": "A checklist of what goes wrong when using M3UI in Nuxt: silent no-op without the library, missing optional peers, empty composable prefix, JSON-only options, theme and contrast CSS, first-visit flashes, versions, CSP and naming collisions.",
    "keywords": [
     "pitfalls",
@@ -1021,13 +975,7 @@
     "unknown component",
     "contrast",
     "version mismatch",
-    "csp",
-    "pułapki",
-    "rozwiązywanie problemów",
-    "nieznany komponent",
-    "kontrast",
-    "wersje",
-    "błędy hydratacji"
+    "csp"
    ],
    "options": [
     "components",
@@ -1122,12 +1070,10 @@
   {
    "id": "server-state",
    "title": "Shared state on the server: toasts, notifications, page progress",
-   "titlePl": "Stan współdzielony na serwerze: toasty, powiadomienia, pasek postępu",
    "summary": "useM3Toast, useM3Notification, useM3PageProgress and the effect composables keep module-level state that every server request shares. Call their actions in the browser only (event handlers, onMounted, client plugins, import.meta.client), never during server rendering, in server middleware or in a fetch hook that also runs on the server.",
    "keywords": [
     "nuxt",
     "nuxt module",
-    "moduł nuxt",
     "m3ui nuxt",
     "ssr",
     "shared state",
@@ -1140,11 +1086,7 @@
     "import.meta.client",
     "onmounted",
     "usefetch",
-    "page:start",
-    "stan współdzielony",
-    "toast na serwerze",
-    "pasek ładowania",
-    "wyciek między żądaniami"
+    "page:start"
    ],
    "options": [
     "composables"
@@ -1214,7 +1156,6 @@
   {
    "id": "ssr-and-hydration",
    "title": "Server rendering and hydration",
-   "titlePl": "Renderowanie na serwerze i hydratacja",
    "summary": "How the module lets the server render the user's theme and the adaptive layouts at the right size, what it cannot know (system preferences, first-visit window size) and how the first client frame is kept identical to the server's HTML.",
    "keywords": [
     "ssr",
@@ -1226,12 +1167,7 @@
     "clientonly",
     "initialstate",
     "ishydrating",
-    "client hints",
-    "renderowanie serwerowe",
-    "hydratacja",
-    "rozmiar okna",
-    "niezgodność",
-    "pierwsza wizyta"
+    "client hints"
    ],
    "options": [
     "cookies",

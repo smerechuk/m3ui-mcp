@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [scheduleTasks, rollupSummaries, useGantt, workingDays, MGantt]
-keywords: [critical path, slack, float, bottleneck, project end, deadline, delay, dependencies, longest chain, ścieżka krytyczna, luz, zapas czasu, wąskie gardło, termin zakończenia, opóźnienie, zależności, najdłuższy łańcuch]
+keywords: [critical path, slack, float, bottleneck, project end, deadline, delay, dependencies, longest chain]
 sources:
   - "pkg:src/composables/ganttSchedule.ts"
   - "pkg:src/__tests__/ganttSchedule.test.ts"

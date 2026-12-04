@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "0.9.0"
 related: [toneableEmojis, skinTones, emojiCategories, allEmojis, randomEmoji, MEmojiSelector, MEmoji]
-keywords: [skin tone, fitzpatrick, emoji modifier, emoji tone, hand emoji, thumbs up, diversity, tone variant, odcień skóry, ton skóry, emoji z odcieniem, modyfikator emoji, kciuk w górę, różnorodność]
+keywords: [skin tone, fitzpatrick, emoji modifier, emoji tone, hand emoji, thumbs up, diversity, tone variant]
 sources:
   - "pkg:src/data/emojis.ts"
   - "pkg:src/components/MEmojiSelector.vue"

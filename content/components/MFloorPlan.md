@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFloorPlan }
 related: [MFloorPlanToolbar, MFloorPlanInspector, useFloorPlan, floorDecorName]
-keywords: [floor plan, tables, layout, zones, walls, decor, seats, zoom, export svg, plan sali, magazyn, strefy, ściany, rozmieszczenie]
+keywords: [floor plan, tables, layout, zones, walls, decor, seats, zoom, export svg]
 sources:
   - "pkg:src/components/MFloorPlan.vue:1-120"
   - "pkg:src/components/MFloorPlan.vue:121-275"

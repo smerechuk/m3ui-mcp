@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MDashboardGrid }
 related: [MStack, MSplitter]
-keywords: [dashboard, widget, grid, drag, resize, layout, responsive, spring, rearrange, dashboard grid, kafelki, pulpit nawigacyjny, układ, przeciąganie, zmiana rozmiaru, widżet]
+keywords: [dashboard, widget, grid, drag, resize, layout, responsive, spring, rearrange, dashboard grid]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MDashboardGrid.vue"

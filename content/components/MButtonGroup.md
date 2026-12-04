@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MButtonGroup }
 related: [MSegmentedButton, MToggleButton, MButton, MSplitButton]
-keywords: [button group, connected buttons, segmented, single select, multi select, toggle group, mode switch, view switch, group of buttons, grupa przycisków, przyciski połączone, wybór jednokrotny, wybór wielokrotny, przełącznik trybu, tryb pracy, wybór opcji]
+keywords: [button group, connected buttons, segmented, single select, multi select, toggle group, mode switch, view switch, group of buttons]
 sources:
   - "pkg:src/components/MButtonGroup.vue:1-8"
   - "pkg:src/components/MButtonGroup.vue:22-48"

@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3Toast }
 ssr: caveats
 since: "0.1.0"
 related: [useNotification, MAlert, MProgressBar, useConfetti, MSnackbar]
-keywords: [toast, snackbar, message, feedback, undo, transient, notification, loading toast, success message, error message, komunikat, powiadomienie, cofnij, wiadomość tymczasowa, potwierdzenie, błąd, sukces, ostrzeżenie]
+keywords: [toast, snackbar, message, feedback, undo, transient, notification, loading toast, success message, error message]
 sources:
   - "pkg:src/composables/useToast.ts"
   - "pkg:src/composables/useNotification.ts"

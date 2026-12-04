@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [getSmoothStepPath, getStepPath, getStraightPath, arrowPath, useFlow, MFlow]
-keywords: [bezier, curve, edge path, svg path, cubic, connector, custom edge, edge slot, curvature, krzywa, ścieżka krawędzi, połączenie, krawędź, własna krawędź, zakrzywienie, linia łącząca]
+keywords: [bezier, curve, edge path, svg path, cubic, connector, custom edge, edge slot, curvature]
 sources:
   - "pkg:src/composables/flowPaths.ts"
   - "pkg:src/components/MFlow.vue"

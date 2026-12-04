@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: null
 related: [allEmojis, randomEmoji, withSkinTone, toneableEmojis, skinTones, MEmojiSelector, MEmojiButton, MEmoji]
-keywords: [emoji, emoji categories, emoji list, unicode emoji, emoji data, smileys, gestures, flags, emoji picker, categories, emotikony, kategorie emoji, lista emoji, uśmiechy, gesty, flagi, dane emoji, wybór emoji]
+keywords: [emoji, emoji categories, emoji list, unicode emoji, emoji data, smileys, gestures, flags, emoji picker, categories]
 sources:
   - "pkg:src/data/emojis.ts"
   - "pkg:src/components/MEmojiSelector.vue"

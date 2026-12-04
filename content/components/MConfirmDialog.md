@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MConfirmDialog }
 related: [MDialog, MButton, MSnackbar, useToast]
-keywords: [confirm dialog, confirmation, are you sure, destructive action, delete confirmation, danger, alert dialog, potwierdzenie, okno potwierdzenia, czy na pewno, usuwanie, akcja destrukcyjna, anuluj, zatwierdź]
+keywords: [confirm dialog, confirmation, are you sure, destructive action, delete confirmation, danger, alert dialog]
 sources:
   - "pkg:src/components/MConfirmDialog.vue"
   - "pkg:src/components/MDialog.vue"

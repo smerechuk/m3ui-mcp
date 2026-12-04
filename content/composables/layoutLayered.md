@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [layoutTree, useFlow, MFlow, parseDot, parseMermaid, getSmoothStepPath]
-keywords: [layered layout, dag, directed graph, workflow, pipeline, sugiyama, crossing reduction, auto layout, node positions, układ warstwowy, graf skierowany, przepływ pracy, potok, redukcja przecięć, automatyczny układ, rozmieszczenie węzłów]
+keywords: [layered layout, dag, directed graph, workflow, pipeline, sugiyama, crossing reduction, auto layout, node positions]
 sources:
   - "pkg:src/composables/flowLayout.ts"
   - "pkg:src/components/MFlow.vue"

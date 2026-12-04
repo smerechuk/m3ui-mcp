@@ -10,7 +10,7 @@ source:
   path: "src/examples/photo"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/photo"
   site: "https://m3ui.dev/examples/photo"
-keywords: [photo editor, menu bar, context menu, hotkeys, undo history, toolbar, layers, edytor zdjęć, pasek menu, skróty klawiszowe, historia zmian, warstwy]
+keywords: [photo editor, menu bar, context menu, hotkeys, undo history, toolbar, layers]
 sources:
   - "docs@a6d865f:src/examples/photo/README.md"
   - "docs@a6d865f:src/examples/registry.ts:93-101"

@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MProgressBar }
 related: [MCircleProgressBar, MLoadingIndicator, MSpinner, MPageProgress, MSkeleton]
-keywords: [progress bar, linear progress, determinate, indeterminate, wavy, loading bar, upload progress, percent, pasek postępu, postęp, ładowanie, wskaźnik postępu, procent, nieokreślony, falisty]
+keywords: [progress bar, linear progress, determinate, indeterminate, wavy, loading bar, upload progress, percent]
 sources:
   - "pkg:src/components/MProgressBar.vue"
   - "pkg:src/__tests__/MProgressBar.test.ts"

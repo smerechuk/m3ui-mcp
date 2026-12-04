@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.0.2"
 related: [createM3UI, useTheme, useColorPalette, viewportFromHeaders]
-keywords: [theme init script, flash of wrong theme, fouc, dark mode before paint, ssr theme, inline script, head script, no flash, anti flicker, skrypt motywu, migotanie motywu, tryb ciemny przed renderem, motyw przy ładowaniu, renderowanie po stronie serwera, ciasteczka motywu]
+keywords: [theme init script, flash of wrong theme, fouc, dark mode before paint, ssr theme, inline script, head script, no flash, anti flicker]
 sources:
   - "pkg:src/composables/themeInitScript.ts"
   - "pkg:src/composables/_storageKeys.ts"

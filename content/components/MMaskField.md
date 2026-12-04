@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MMaskField }
 related: [MTextField, MNumberField, MPhoneInput, MCreditCardInput, MPinInput]
-keywords: [mask field, input mask, masked input, pattern, format, postcode, zip code, date, time, phone, digits, pole z maską, maska, kod pocztowy, cyfry, nip, pesel, data, godzina]
+keywords: [mask field, input mask, masked input, pattern, format, postcode, zip code, date, time, phone, digits, nip, pesel, data]
 sources:
   - "pkg:src/components/MMaskField.vue:15-26"
   - "pkg:src/components/MMaskField.vue:28-64"

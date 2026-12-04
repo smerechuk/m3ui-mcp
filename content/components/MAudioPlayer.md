@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MAudioPlayer }
 related: [MVideoPlayer, useMediaPlayer, MSeekBar, MSlider, MIconButton]
-keywords: [audio player, music player, mini player, podcast, media session, seek bar, shuffle, repeat, odtwarzacz audio, muzyka, miniodtwarzacz, głośność]
+keywords: [audio player, music player, mini player, podcast, media session, seek bar, shuffle, repeat]
 sources:
   - "pkg:src/components/MAudioPlayer.vue:1-319"
   - "pkg:src/composables/useMediaPlayer.ts:1-406"

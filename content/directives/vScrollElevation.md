@@ -5,7 +5,7 @@ entry: "@m3ui-vue/m3ui-vue"
 globallyRegistered: true
 ssr: ok
 related: [MAppBar, MAppLayout, vReveal, useScrollReveal]
-keywords: [scroll elevation, scrolled app bar, top app bar on scroll, sticky header, scrolled container color, data-scrolled, header shadow on scroll, elewacja przy przewijaniu, nagłówek po przewinięciu, przyklejony nagłówek, pasek aplikacji, kolor po przewinięciu, v-scroll-elevation]
+keywords: [scroll elevation, scrolled app bar, top app bar on scroll, sticky header, scrolled container color, data-scrolled, header shadow on scroll, v-scroll-elevation]
 sources:
   - "pkg:src/directives/vScrollElevation.ts:1-116"
   - "pkg:src/plugin.ts:147"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MRating }
 related: [MSlider, MSegmentedButton, MIcon]
-keywords: [rating, stars, star rating, review, score, feedback, half star, ocena, gwiazdki, gwiazdy, recenzja, punktacja, opinia, ocena produktu]
+keywords: [rating, stars, star rating, review, score, feedback, half star]
 sources:
   - "pkg:src/components/MRating.vue:1-223"
   - "pkg:src/__tests__/MRating.test.ts:20-70"

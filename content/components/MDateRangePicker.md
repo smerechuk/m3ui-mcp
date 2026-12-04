@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MDateRangePicker }
 related: [MDateRangePickerModal, MDatePicker, MDatePickerModal, MAvailabilityCalendar]
-keywords: [date range picker, range calendar, start end date, date filter, period picker, zakres dat, przedział dat, kalendarz zakresu, okres]
+keywords: [date range picker, range calendar, start end date, date filter, period picker]
 sources:
   - "pkg:src/components/MDateRangePicker.vue:19-72"
   - "pkg:src/components/MDateRangePicker.vue:74-202"

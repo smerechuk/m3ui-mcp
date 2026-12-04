@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MSearchBar }
 related: [MAppBarWithSearch, MTopAppBar, MSearchField, MSpotlightSearch, MCommandPalette, MAutocomplete, MList]
-keywords: [search bar, search view, expanding search, fullscreen search, docked search, search results, searchbox, suggestions, find, wyszukiwarka, pasek wyszukiwania, wyszukiwanie pełnoekranowe, podpowiedzi, wyniki wyszukiwania, szukaj, pole wyszukiwania]
+keywords: [search bar, search view, expanding search, fullscreen search, docked search, search results, searchbox, suggestions, find]
 sources:
   - "pkg:src/components/MSearchBar.vue:1-283"
   - "pkg:src/components/MAppBarWithSearch.vue:211-230"

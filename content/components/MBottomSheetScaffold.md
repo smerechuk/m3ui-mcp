@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MBottomSheetScaffold }
 related: [MBottomSheet, MSideSheet, MSupportingPane, MListDetail, MTopAppBar]
-keywords: [standard bottom sheet, non-modal bottom sheet, persistent sheet, peek, map sheet, bottom sheet scaffold, partial expanded, drag handle, supporting content, mobile layout, arkusz dolny, stały panel dolny, panel wysuwany, bez przyciemnienia, mapa z panelem, ekran z panelem dolnym]
+keywords: [standard bottom sheet, non-modal bottom sheet, persistent sheet, peek, map sheet, bottom sheet scaffold, partial expanded, drag handle, supporting content, mobile layout]
 sources:
   - "pkg:src/components/MBottomSheetScaffold.vue"
   - "pkg:src/__tests__/MBottomSheetScaffold.test.ts"

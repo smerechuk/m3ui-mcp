@@ -1,9 +1,8 @@
 ---
 id: app-structure
 title: "App structure in Nuxt: app.vue, layouts, navigation and links"
-titlePl: "Struktura aplikacji w Nuxt: app.vue, layouty, nawigacja i linki"
 summary: "Where the app frame goes in a Nuxt app (MNavigationSuite or MScaffold in a layout, MPageProgress once in app.vue), how navigation items with `to` become RouterLinks through Nuxt's router, and why the route, not v-model, should drive the selected destination."
-keywords: [nuxt, nuxt module, moduł nuxt, m3ui nuxt, app.vue, layout, nuxtlayout, nuxtpage, nuxtlink, routerlink, navigation, navigation suite, scaffold, useroute, links, struktura aplikacji, układ, nawigacja, linki, szkielet aplikacji]
+keywords: [nuxt, nuxt module, m3ui nuxt, app.vue, layout, nuxtlayout, nuxtpage, nuxtlink, routerlink, navigation, navigation suite, scaffold, useroute, links]
 options: [cookies, viewportHints]
 sources:
   - "pkg:src/composables/_useItemLink.ts:12-18"

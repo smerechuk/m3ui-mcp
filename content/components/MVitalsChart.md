@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MVitalsChart }
 related: [MChart, MBodyMap, MSparkline, MStatCard, useLocale]
-keywords: [vitals, flowsheet, health chart, medical chart, heart rate, blood pressure, spo2, temperature, time series, parametry życiowe, ciśnienie, tętno, wykres medyczny, karta pacjenta]
+keywords: [vitals, flowsheet, health chart, medical chart, heart rate, blood pressure, spo2, temperature, time series]
 sources:
   - "pkg:src/components/MVitalsChart.vue"
   - "pkg:src/composables/useLocale.ts"

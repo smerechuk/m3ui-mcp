@@ -33,13 +33,7 @@
     "inset",
     "overlay",
     "corner",
-    "badge",
-    "pozycjonowanie",
-    "absolutne",
-    "narożnik",
-    "przesunięcie",
-    "nakładka",
-    "etykieta"
+    "badge"
    ],
    "api": {
     "props": [
@@ -234,12 +228,7 @@
     "search",
     "place",
     "nominatim",
-    "autocomplete",
-    "adres",
-    "geokodowanie",
-    "wyszukiwanie adresu",
-    "miejsce",
-    "formularz adresowy"
+    "autocomplete"
    ],
    "api": {
     "props": [
@@ -527,14 +516,7 @@
     "warning",
     "error",
     "callout",
-    "status message",
-    "komunikat",
-    "baner",
-    "ostrzeżenie",
-    "błąd",
-    "informacja",
-    "powiadomienie w treści",
-    "komunikat błędu"
+    "status message"
    ],
    "api": {
     "props": [
@@ -699,12 +681,7 @@
     "duration",
     "time",
     "intl",
-    "spring",
-    "animowana liczba",
-    "licznik",
-    "obracające się cyfry",
-    "waluta",
-    "czas trwania"
+    "spring"
    ],
    "api": {
     "props": [
@@ -893,13 +870,7 @@
     "title bar",
     "slot bar",
     "generic bar",
-    "top bar",
-    "pasek aplikacji",
-    "pasek tytułowy",
-    "nagłówek",
-    "prosty nagłówek",
-    "pasek górny",
-    "tytuł ekranu"
+    "top bar"
    ],
    "api": {
     "props": [
@@ -1071,13 +1042,7 @@
     "search in header",
     "hide on scroll",
     "transparent search",
-    "scroll behavior",
-    "pasek z wyszukiwarką",
-    "nagłówek z wyszukiwaniem",
-    "górny pasek wyszukiwania",
-    "szukaj",
-    "ukrywanie przy przewijaniu",
-    "wyszukiwarka w nagłówku"
+    "scroll behavior"
    ],
    "api": {
     "props": [
@@ -1359,14 +1324,7 @@
     "admin layout",
     "drawer header content footer",
     "page shell",
-    "dashboard layout",
-    "szkielet aplikacji",
-    "układ strony",
-    "panel administracyjny",
-    "pasek boczny",
-    "nagłówek",
-    "stopka",
-    "układ z menu bocznym"
+    "dashboard layout"
    ],
    "api": {
     "props": [
@@ -1530,11 +1488,7 @@
     "video",
     "container",
     "crop",
-    "proportion",
-    "proporcje",
-    "obraz",
-    "wideo",
-    "proporcja"
+    "proportion"
    ],
    "api": {
     "props": [
@@ -1651,11 +1605,7 @@
     "media session",
     "seek bar",
     "shuffle",
-    "repeat",
-    "odtwarzacz audio",
-    "muzyka",
-    "miniodtwarzacz",
-    "głośność"
+    "repeat"
    ],
    "api": {
     "props": [
@@ -2044,12 +1994,7 @@
     "microphone",
     "waveform",
     "recording",
-    "voice note",
-    "nagrywanie",
-    "mikrofon",
-    "notatka głosowa",
-    "fala dźwiękowa",
-    "nagranie audio"
+    "voice note"
    ],
    "api": {
     "props": [
@@ -2242,14 +2187,7 @@
     "type ahead",
     "searchable select",
     "filter options",
-    "suggestions",
-    "podpowiedzi",
-    "autouzupełnianie",
-    "lista z wyszukiwaniem",
-    "pole z podpowiedziami",
-    "wyszukiwanie opcji",
-    "produkt",
-    "kontrahent"
+    "suggestions"
    ],
    "api": {
     "props": [
@@ -2583,12 +2521,7 @@
     "check-in",
     "check-out",
     "nightly price",
-    "rental calendar",
-    "rezerwacja",
-    "kalendarz dostępności",
-    "noclegi",
-    "wynajem",
-    "cennik"
+    "rental calendar"
    ],
    "api": {
     "props": [
@@ -2882,14 +2815,7 @@
     "user circle",
     "profile picture",
     "person badge",
-    "monogram",
-    "awatar",
-    "inicjały",
-    "użytkownik",
-    "osoba",
-    "profil",
-    "kółko z inicjałami",
-    "pracownik"
+    "monogram"
    ],
    "api": {
     "props": [
@@ -3048,11 +2974,7 @@
     "avatar stack",
     "presence",
     "members",
-    "collaborators",
-    "grupa awatarów",
-    "obecność",
-    "uczestnicy",
-    "użytkownicy"
+    "collaborators"
    ],
    "api": {
     "props": [
@@ -3230,15 +3152,7 @@
     "unread",
     "counter",
     "overlay indicator",
-    "max 99+",
-    "plakietka",
-    "licznik",
-    "powiadomienie",
-    "kropka",
-    "nieprzeczytane",
-    "wskaźnik",
-    "liczba",
-    "nakładka"
+    "max 99+"
    ],
    "api": {
     "props": [
@@ -3430,13 +3344,7 @@
     "minimize maximize close",
     "drag region",
     "desktop app",
-    "app region",
-    "pasek tytułu",
-    "okno aplikacji",
-    "przyciski okna",
-    "aplikacja desktopowa",
-    "przeciąganie okna",
-    "ramka okna"
+    "app region"
    ],
    "api": {
     "props": [
@@ -3670,12 +3578,7 @@
     "scanner",
     "label",
     "warehouse",
-    "kod kreskowy",
-    "kody kreskowe",
-    "etykieta",
-    "skaner",
-    "magazyn",
-    "paczka"
+    "skaner"
    ],
    "api": {
     "props": [
@@ -3882,10 +3785,7 @@
     "split view",
     "slider",
     "diff",
-    "divider",
-    "przed i po",
-    "porównanie zdjęć",
-    "suwak porównania"
+    "divider"
    ],
    "api": {
     "props": [
@@ -4134,14 +4034,7 @@
     "medical",
     "silhouette",
     "svg",
-    "heatmap",
-    "mapa ciała",
-    "ból",
-    "uraz",
-    "sylwetka",
-    "medycyna",
-    "pacjent",
-    "bhp"
+    "heatmap"
    ],
    "api": {
     "props": [
@@ -4358,13 +4251,7 @@
     "flexible bottom app bar",
     "docked toolbar",
     "exit always",
-    "safe area",
-    "dolny pasek aplikacji",
-    "pasek akcji",
-    "dolny pasek",
-    "akcje na dole",
-    "przycisk akcji",
-    "ukrywanie przy przewijaniu"
+    "safe area"
    ],
    "api": {
     "props": [
@@ -4556,14 +4443,7 @@
     "drag handle",
     "partial expanded",
     "half screen",
-    "mobile panel",
-    "arkusz dolny",
-    "panel wysuwany z dołu",
-    "szuflada",
-    "okno modalne",
-    "akcje na telefonie",
-    "przeciągnij aby zamknąć",
-    "uchwyt"
+    "mobile panel"
    ],
    "api": {
     "props": [
@@ -4788,13 +4668,7 @@
     "partial expanded",
     "drag handle",
     "supporting content",
-    "mobile layout",
-    "arkusz dolny",
-    "stały panel dolny",
-    "panel wysuwany",
-    "bez przyciemnienia",
-    "mapa z panelem",
-    "ekran z panelem dolnym"
+    "mobile layout"
    ],
    "api": {
     "props": [
@@ -4989,12 +4863,7 @@
     "elevation",
     "shadow",
     "border",
-    "polymorphic",
-    "pudełko",
-    "powierzchnia",
-    "obramowanie",
-    "cień",
-    "zaokrąglenie"
+    "polymorphic"
    ],
    "api": {
     "props": [
@@ -5151,13 +5020,7 @@
     "trail",
     "path",
     "hierarchy",
-    "location",
-    "okruszki",
-    "ścieżka nawigacji",
-    "ścieżka",
-    "lokalizacja",
-    "hierarchia",
-    "wstecz"
+    "location"
    ],
    "api": {
     "props": [
@@ -5306,14 +5169,7 @@
     "outlined button",
     "text button",
     "elevated button",
-    "loading button",
-    "przycisk",
-    "akcja",
-    "zatwierdź",
-    "wyślij",
-    "zapisz",
-    "główne działanie",
-    "przycisk ładowania"
+    "loading button"
    ],
    "api": {
     "props": [
@@ -5615,14 +5471,7 @@
     "toggle group",
     "mode switch",
     "view switch",
-    "group of buttons",
-    "grupa przycisków",
-    "przyciski połączone",
-    "wybór jednokrotny",
-    "wybór wielokrotny",
-    "przełącznik trybu",
-    "tryb pracy",
-    "wybór opcji"
+    "group of buttons"
    ],
    "api": {
     "props": [
@@ -5875,12 +5724,7 @@
     "monthly calendar",
     "events",
     "schedule",
-    "date click",
-    "kalendarz",
-    "kalendarz miesięczny",
-    "siatka miesiąca",
-    "wydarzenia",
-    "terminarz"
+    "date click"
    ],
    "api": {
     "props": [
@@ -6065,11 +5909,7 @@
     "contribution graph",
     "daily activity",
     "heatmap",
-    "select day",
-    "kalendarz aktywności",
-    "mapa ciepła",
-    "dni",
-    "statystyki dzienne"
+    "select day"
    ],
    "api": {
     "props": [
@@ -6367,12 +6207,7 @@
     "selfie",
     "picture",
     "front camera",
-    "back camera",
-    "aparat",
-    "zdjęcie",
-    "robienie zdjęć",
-    "przechwytywanie obrazu",
-    "kamera"
+    "back camera"
    ],
    "api": {
     "props": [
@@ -6576,15 +6411,7 @@
     "price chart",
     "svg chart",
     "volume",
-    "moving average",
-    "wykres świecowy",
-    "świecowy",
-    "wykres giełdowy",
-    "świeczki",
-    "giełda",
-    "kursy",
-    "wolumen",
-    "średnia krocząca"
+    "moving average"
    ],
    "api": {
     "props": [
@@ -6819,13 +6646,7 @@
     "clickable card",
     "panel",
     "tile",
-    "media card",
-    "karta",
-    "kafelek",
-    "kontener",
-    "powierzchnia",
-    "karta klikalna",
-    "karta z obrazem"
+    "media card"
    ],
    "api": {
     "props": [
@@ -7053,12 +6874,7 @@
     "slider",
     "swipe",
     "snap",
-    "keyline",
-    "karuzela",
-    "galeria",
-    "slajdy",
-    "przewijanie",
-    "karty"
+    "keyline"
    ],
    "api": {
     "props": [
@@ -7337,10 +7153,7 @@
     "flexbox",
     "inline-flex",
     "vertical center",
-    "horizontal center",
-    "wyśrodkowanie",
-    "środek",
-    "układ"
+    "horizontal center"
    ],
    "api": {
     "props": [
@@ -7458,13 +7271,7 @@
     "printable",
     "a4",
     "signature",
-    "seal",
-    "certyfikat",
-    "dyplom",
-    "zaświadczenie",
-    "wydruk",
-    "podpis",
-    "pieczęć"
+    "seal"
    ],
    "api": {
     "props": [
@@ -7726,11 +7533,6 @@
     "radar chart",
     "chartjs",
     "graph",
-    "wykres",
-    "wykres liniowy",
-    "wykres słupkowy",
-    "wykres kołowy",
-    "statystyki",
     "dashboard"
    ],
    "api": {
@@ -7908,11 +7710,7 @@
     "conversation",
     "typing indicator",
     "read receipt",
-    "avatar",
-    "dymek czatu",
-    "wiadomość",
-    "pisanie",
-    "status odczytu"
+    "avatar"
    ],
    "api": {
     "props": [
@@ -8144,14 +7942,7 @@
     "indeterminate",
     "mixed",
     "consent",
-    "terms",
-    "pole wyboru",
-    "zaznaczenie",
-    "zaznacz wszystko",
-    "częściowo zaznaczony",
-    "zgoda",
-    "regulamin",
-    "wiersz tabeli"
+    "terms"
    ],
    "api": {
     "props": [
@@ -8433,14 +8224,7 @@
     "suggestion chip",
     "removable",
     "pill",
-    "tone",
-    "etykieta",
-    "filtr",
-    "chip filtrujący",
-    "usuwalny",
-    "plakietka statusu",
-    "znacznik",
-    "filtry zamówień"
+    "tone"
    ],
    "api": {
     "props": [
@@ -8699,14 +8483,7 @@
     "determinate",
     "indeterminate",
     "wavy",
-    "gauge",
-    "kółko postępu",
-    "pierścień",
-    "postęp",
-    "procent",
-    "koło",
-    "okrągły wskaźnik",
-    "ładowanie"
+    "gauge"
    ],
    "api": {
     "props": [
@@ -8922,13 +8699,7 @@
     "snippet",
     "line numbers",
     "read only",
-    "copy code",
-    "edytor kodu",
-    "podświetlanie składni",
-    "numeracja linii",
-    "kod źródłowy",
-    "tylko do odczytu",
-    "kopiuj kod"
+    "copy code"
    ],
    "api": {
     "props": [
@@ -9228,12 +8999,7 @@
     "height",
     "accordion",
     "show more",
-    "show hide",
-    "animacja",
-    "zwijanie",
-    "rozwijanie",
-    "wysuwanie",
-    "animacja wysokości"
+    "show hide"
    ],
    "api": {
     "props": [
@@ -9372,11 +9138,7 @@
     "eyedropper",
     "swatches",
     "presets",
-    "recent colors",
-    "próbnik kolorów",
-    "wybór koloru",
-    "paleta",
-    "przezroczystość"
+    "recent colors"
    ],
    "api": {
     "props": [
@@ -9694,10 +9456,7 @@
     "dialog color picker",
     "swatches",
     "alpha",
-    "eyedropper",
-    "próbnik kolorów modalny",
-    "okno wyboru koloru",
-    "paleta"
+    "eyedropper"
    ],
    "api": {
     "props": [
@@ -9942,11 +9701,7 @@
     "keyboard shortcut",
     "cmd k",
     "ctrl k",
-    "commands",
-    "paleta poleceń",
-    "szybkie akcje",
-    "skrót klawiszowy",
-    "wyszukiwarka poleceń"
+    "commands"
    ],
    "api": {
     "props": [
@@ -10185,12 +9940,7 @@
     "replies",
     "discussion",
     "mentions",
-    "reactions",
-    "komentarze",
-    "odpowiedzi",
-    "dyskusja",
-    "wątek",
-    "wzmianki"
+    "reactions"
    ],
    "api": {
     "props": [
@@ -10407,14 +10157,7 @@
     "destructive action",
     "delete confirmation",
     "danger",
-    "alert dialog",
-    "potwierdzenie",
-    "okno potwierdzenia",
-    "czy na pewno",
-    "usuwanie",
-    "akcja destrukcyjna",
-    "anuluj",
-    "zatwierdź"
+    "alert dialog"
    ],
    "api": {
     "props": [
@@ -10621,11 +10364,7 @@
     "centered",
     "fluid",
     "padding",
-    "breakpoint",
-    "kontener",
-    "szerokość",
-    "wyśrodkowany",
-    "układ"
+    "breakpoint"
    ],
    "api": {
     "props": [
@@ -10772,11 +10511,7 @@
     "hero transition",
     "shared element",
     "dialog",
-    "fullscreen",
-    "animacja przejścia",
-    "transformacja kontenera",
-    "powiększenie karty",
-    "przejście widoku"
+    "fullscreen"
    ],
    "api": {
     "props": [
@@ -10995,12 +10730,7 @@
     "right click",
     "contextmenu",
     "pointer menu",
-    "popup at cursor",
-    "menu kontekstowe",
-    "prawy przycisk myszy",
-    "menu pod kursorem",
-    "akcje wiersza",
-    "tabela admin"
+    "popup at cursor"
    ],
    "api": {
     "props": [
@@ -11176,15 +10906,7 @@
     "clipboard",
     "copy text",
     "copied feedback",
-    "copy icon",
-    "kopiuj",
-    "kopiowanie",
-    "schowek",
-    "skopiowano",
-    "przycisk kopiowania",
-    "kopiuj do schowka",
-    "numer",
-    "identyfikator"
+    "copy icon"
    ],
    "api": {
     "props": [
@@ -11403,10 +11125,7 @@
     "days hours minutes seconds",
     "remaining time",
     "rolling digits",
-    "odliczanie",
     "minutnik",
-    "czas do końca",
-    "termin",
     "zegar"
    ],
    "api": {
@@ -11622,12 +11341,7 @@
     "flag",
     "iso",
     "alpha-2",
-    "international",
-    "kraj",
-    "wybór kraju",
-    "flaga",
-    "lista krajów",
-    "numer kierunkowy"
+    "international"
    ],
    "api": {
     "props": [
@@ -11881,12 +11595,6 @@
     "luhn",
     "card brand",
     "card preview",
-    "karta płatnicza",
-    "numer karty",
-    "data ważności",
-    "kod cvc",
-    "płatność",
-    "formularz płatności",
     "visa",
     "mastercard"
    ],
@@ -12206,10 +11914,6 @@
     "recurring",
     "scheduler",
     "cron builder",
-    "wyrażenie cron",
-    "harmonogram",
-    "cykliczny",
-    "planowanie zadań",
     "cron editor"
    ],
    "api": {
@@ -12462,13 +12166,7 @@
     "responsive",
     "spring",
     "rearrange",
-    "dashboard grid",
-    "kafelki",
-    "pulpit nawigacyjny",
-    "układ",
-    "przeciąganie",
-    "zmiana rozmiaru",
-    "widżet"
+    "dashboard grid"
    ],
    "api": {
     "props": [
@@ -12651,15 +12349,7 @@
     "striped",
     "dense",
     "sticky header",
-    "server side",
-    "tabela",
-    "tabela danych",
-    "kolumny",
-    "rozwijane wiersze",
-    "sortowanie",
-    "zaznaczanie",
-    "panel kierownika",
-    "stronicowanie"
+    "server side"
    ],
    "api": {
     "props": [
@@ -13083,11 +12773,7 @@
     "dropdown calendar",
     "min max date",
     "year picker",
-    "kalendarz",
-    "wybór daty",
-    "data",
-    "pole daty",
-    "zakres lat"
+    "data"
    ],
    "api": {
     "props": [
@@ -13462,10 +13148,7 @@
     "modal calendar",
     "dialog date picker",
     "date input mode",
-    "kalendarz modalny",
-    "okno wyboru daty",
-    "data",
-    "wpisywanie daty"
+    "data"
    ],
    "api": {
     "props": [
@@ -13698,11 +13381,7 @@
     "range calendar",
     "start end date",
     "date filter",
-    "period picker",
-    "zakres dat",
-    "przedział dat",
-    "kalendarz zakresu",
-    "okres"
+    "period picker"
    ],
    "api": {
     "props": [
@@ -14084,11 +13763,7 @@
     "date range modal",
     "modal range picker",
     "dialog date range",
-    "period dialog",
-    "zakres dat modalny",
-    "okno wyboru zakresu",
-    "okres",
-    "kalendarz"
+    "period dialog"
    ],
    "api": {
     "props": [
@@ -14335,13 +14010,7 @@
     "scrim",
     "overlay",
     "confirm",
-    "form dialog",
-    "okno dialogowe",
-    "okno modalne",
-    "wyskakujące okno",
-    "pełny ekran",
-    "formularz w oknie",
-    "zasłona"
+    "form dialog"
    ],
    "api": {
     "props": [
@@ -14583,12 +14252,7 @@
     "unified",
     "changes",
     "code review",
-    "diff viewer",
-    "porównanie tekstu",
-    "zmiany",
-    "podgląd różnic",
-    "recenzja kodu",
-    "diff kodu"
+    "diff viewer"
    ],
    "api": {
     "props": [
@@ -14807,14 +14471,7 @@
     "labelled divider",
     "inset divider",
     "hr",
-    "line",
-    "rozdzielacz",
-    "linia pozioma",
-    "linia pionowa",
-    "podział",
-    "etykieta",
-    "wcięcie",
-    "kreska"
+    "line"
    ],
    "api": {
     "props": [
@@ -14964,11 +14621,7 @@
     "list",
     "handle",
     "touch drag",
-    "keyboard reorder",
-    "lista przeciągana",
-    "zmiana kolejności",
-    "sortowanie",
-    "uchwyt"
+    "keyboard reorder"
    ],
    "api": {
     "props": [
@@ -15161,13 +14814,7 @@
     "capsule",
     "pane divider",
     "bottom sheet handle",
-    "uchwyt",
-    "uchwyt przeciągania",
-    "kapsuła",
-    "zmiana rozmiaru",
-    "dzielnik paneli",
-    "drag",
-    "przeciąganie"
+    "drag"
    ],
    "api": {
     "props": [
@@ -15303,13 +14950,7 @@
     "eraser",
     "lasso",
     "svg",
-    "png",
-    "rysowanie",
-    "płótno",
-    "szkicownik",
-    "rysik",
-    "gumka",
-    "warstwy"
+    "png"
    ],
    "api": {
     "props": [
@@ -15780,11 +15421,7 @@
     "visibility",
     "lock",
     "reorder",
-    "drawing",
-    "warstwy",
-    "widoczność",
-    "blokada",
-    "rysowanie"
+    "drawing"
    ],
    "api": {
     "props": [],
@@ -15900,11 +15537,7 @@
     "sizes",
     "undo",
     "redo",
-    "drawing",
-    "pasek narzędzi",
-    "kolory",
-    "rozmiary",
-    "rysowanie"
+    "drawing"
    ],
    "api": {
     "props": [
@@ -16078,10 +15711,7 @@
     "emoticon",
     "unicode",
     "symbol",
-    "inline emoji",
-    "emotikona",
-    "reakcja",
-    "znak"
+    "inline emoji"
    ],
    "api": {
     "props": [
@@ -16219,10 +15849,7 @@
     "hover",
     "reaction",
     "trigger",
-    "button",
-    "przycisk emoji",
-    "reakcja",
-    "losowa emotikona"
+    "button"
    ],
    "api": {
     "props": [
@@ -16395,11 +16022,7 @@
     "recent emojis",
     "cldr",
     "unicode",
-    "search emoji",
-    "wybór emoji",
-    "emotikony",
-    "odcień skóry",
-    "ostatnio używane"
+    "search emoji"
    ],
    "api": {
     "props": [
@@ -16621,11 +16244,7 @@
     "no results",
     "no data",
     "zero state",
-    "fallback",
-    "pusty stan",
-    "brak wyników",
-    "brak danych",
-    "pusta lista"
+    "fallback"
    ],
    "api": {
     "props": [
@@ -16782,13 +16401,7 @@
     "disclosure",
     "details",
     "faq",
-    "section",
-    "panel rozwijany",
-    "akordeon",
-    "zwijany",
-    "rozwijana sekcja",
-    "szczegóły",
-    "sekcja"
+    "section"
    ],
    "api": {
     "props": [
@@ -17022,14 +16635,7 @@
     "json export",
     "save as file",
     "download data",
-    "export table",
-    "eksport",
-    "eksportuj",
-    "pobierz",
-    "plik csv",
-    "plik json",
-    "zapisz do pliku",
-    "pobieranie danych"
+    "export table"
    ],
    "api": {
     "props": [
@@ -17247,14 +16853,7 @@
     "primary action",
     "create button",
     "add button",
-    "new item",
-    "pływający przycisk",
-    "przycisk akcji",
-    "szybka akcja",
-    "dodaj",
-    "nowy",
-    "główna akcja ekranu",
-    "rozwijany fab"
+    "new item"
    ],
    "api": {
     "props": [
@@ -17587,13 +17186,7 @@
     "expandable fab",
     "quick actions",
     "menu of actions",
-    "create menu",
-    "pływające menu",
-    "menu akcji",
-    "szybkie akcje",
-    "rozwijany przycisk",
-    "dodaj menu",
-    "wiele akcji"
+    "create menu"
    ],
    "api": {
     "props": [
@@ -17861,12 +17454,7 @@
     "drag and drop",
     "file picker",
     "preview",
-    "upload progress",
-    "przesyłanie plików",
-    "wgrywanie pliku",
-    "strefa upuszczania",
-    "podgląd zdjęcia",
-    "załącznik"
+    "upload progress"
    ],
    "api": {
     "props": [
@@ -18184,13 +17772,7 @@
     "and or",
     "query builder",
     "data filter",
-    "visual filter",
-    "filtr",
-    "kreator filtrów",
-    "warunki",
-    "reguły",
-    "filtrowanie danych",
-    "zapytanie"
+    "visual filter"
    ],
    "api": {
     "props": [
@@ -18339,11 +17921,7 @@
     "placement",
     "offset",
     "inset",
-    "z-index",
-    "przypięty",
-    "okno przeglądarki",
-    "pływający",
-    "pozycjonowanie"
+    "z-index"
    ],
    "api": {
     "props": [
@@ -18544,13 +18122,7 @@
     "justify",
     "gap",
     "wrap",
-    "inline-flex",
-    "układ elastyczny",
-    "wiersz",
-    "kolumna",
-    "wyrównanie",
-    "odstęp",
-    "zawijanie"
+    "inline-flex"
    ],
    "api": {
     "props": [
@@ -18715,12 +18287,7 @@
     "decor",
     "seats",
     "zoom",
-    "export svg",
-    "plan sali",
-    "magazyn",
-    "strefy",
-    "ściany",
-    "rozmieszczenie"
+    "export svg"
    ],
    "api": {
     "props": [
@@ -19443,10 +19010,7 @@
     "split",
     "zone",
     "wall",
-    "decor",
-    "inspektor planu",
-    "właściwości",
-    "edycja"
+    "decor"
    ],
    "api": {
     "props": [
@@ -19635,11 +19199,7 @@
     "wall",
     "zone",
     "undo",
-    "redo",
-    "pasek narzędzi planu",
-    "dodaj stół",
-    "ściana",
-    "strefa"
+    "redo"
    ],
    "api": {
     "props": [
@@ -19838,12 +19398,7 @@
     "nodes",
     "zoom",
     "pan",
-    "layout",
-    "diagram przepływu",
-    "edytor węzłów",
-    "graf",
-    "schemat",
-    "połączenia"
+    "layout"
    ],
    "api": {
     "props": [
@@ -20633,12 +20188,7 @@
     "undo",
     "redo",
     "toolbar",
-    "flow",
-    "panel sterowania",
-    "powiększenie",
-    "blokada",
-    "cofnij",
-    "ponów"
+    "flow"
    ],
    "api": {
     "props": [
@@ -20828,11 +20378,7 @@
     "socket",
     "edge anchor",
     "node",
-    "custom node",
-    "port połączenia",
-    "gniazdo",
-    "węzeł",
-    "krawędź"
+    "custom node"
    ],
    "api": {
     "props": [
@@ -21010,11 +20556,7 @@
     "flow",
     "viewport",
     "pan",
-    "zoom",
-    "minimapa",
-    "podgląd",
-    "nawigacja",
-    "schemat"
+    "zoom"
    ],
    "api": {
     "props": [
@@ -21181,11 +20723,7 @@
     "vertex",
     "handle",
     "flow",
-    "slot",
-    "węzeł",
-    "karta węzła",
-    "schemat",
-    "graf"
+    "slot"
    ],
    "api": {
     "props": [
@@ -21395,14 +20933,7 @@
     "legal links",
     "copyright",
     "social links",
-    "brand",
-    "stopka",
-    "stopka strony",
-    "prawa autorskie",
-    "linki prawne",
-    "media społecznościowe",
-    "dolna część strony",
-    "regulamin"
+    "brand"
    ],
    "api": {
     "props": [
@@ -21552,13 +21083,7 @@
     "valibot",
     "standard schema",
     "required",
-    "mform",
-    "walidacja",
-    "formularz",
-    "sprawdzanie danych",
-    "walidator",
-    "reguły walidacji",
-    "schemat walidacji"
+    "mform"
    ],
    "api": {
     "props": [
@@ -21762,12 +21287,7 @@
     "no code",
     "low code",
     "schema",
-    "visual editor",
-    "kreator formularzy",
-    "projektant formularzy",
-    "przeciągnij i upuść",
-    "bez kodu",
-    "edytor wizualny"
+    "visual editor"
    ],
    "api": {
     "props": [
@@ -21897,11 +21417,7 @@
     "dynamic form",
     "form schema",
     "schema-driven",
-    "low code",
-    "formularz dynamiczny",
-    "schemat formularza",
-    "formularz z json",
-    "generator formularza"
+    "low code"
    ],
    "api": {
     "props": [
@@ -22128,12 +21644,6 @@
     "cover viewport",
     "backdrop",
     "fixed overlay",
-    "pełny ekran",
-    "ekran startowy",
-    "ekran ładowania",
-    "nakładka na cały ekran",
-    "tło modalne",
-    "zakrycie strony",
     "z-index"
    ],
    "api": {
@@ -22263,13 +21773,7 @@
     "tasks",
     "dependencies",
     "critical path",
-    "milestones",
-    "wykres gantta",
-    "harmonogram",
-    "zadania",
-    "zależności",
-    "ścieżka krytyczna",
-    "kamień milowy"
+    "milestones"
    ],
    "api": {
     "props": [
@@ -22804,11 +22308,7 @@
     "today",
     "fold",
     "undo",
-    "redo",
-    "pasek narzędzi",
-    "skala",
-    "powiększenie",
-    "dzisiaj"
+    "redo"
    ],
    "api": {
     "props": [
@@ -23011,13 +22511,7 @@
     "responsive grid",
     "breakpoints",
     "layout",
-    "gap",
-    "siatka",
-    "kolumny",
-    "układ siatki",
-    "responsywna siatka",
-    "punkty przerwania",
-    "karty"
+    "gap"
    ],
    "api": {
     "props": [
@@ -23186,13 +22680,7 @@
     "keyboard shortcuts",
     "keybindings",
     "mod",
-    "shortcut overlay",
-    "skróty klawiszowe",
-    "klawiatura",
-    "skrót",
-    "podpowiedź skrótów",
-    "skróty w panelu",
-    "obsługa skrótów"
+    "shortcut overlay"
    ],
    "api": {
     "props": [
@@ -23336,13 +22824,7 @@
     "icon name",
     "decorative icon",
     "aria-label",
-    "ikona",
-    "symbol",
-    "glif",
-    "nazwa ikony",
-    "wypełniona ikona",
-    "etykieta ikony",
-    "ikonka"
+    "symbol"
    ],
    "api": {
     "props": [
@@ -23569,14 +23051,7 @@
     "close",
     "back",
     "torch",
-    "flashlight",
-    "przycisk ikony",
-    "przycisk z ikoną",
-    "ikona akcji",
-    "przełącznik ikony",
-    "ulubione",
-    "latarka",
-    "zamknij"
+    "flashlight"
    ],
    "api": {
     "props": [
@@ -23902,12 +23377,7 @@
     "avatar",
     "aspect ratio",
     "canvas",
-    "blob",
-    "kadrowanie zdjęcia",
-    "przycinanie obrazu",
-    "obrót",
-    "odbicie lustrzane",
-    "awatar"
+    "blob"
    ],
    "api": {
     "props": [
@@ -24207,15 +23677,7 @@
     "load more",
     "lazy load",
     "intersection observer",
-    "sentinel",
-    "nieskończone przewijanie",
-    "doładowywanie",
-    "stronicowanie",
-    "lista",
-    "przewijanie",
-    "doładowanie kolejnych danych",
-    "przewijanie z doładowaniem",
-    "wczytaj więcej"
+    "sentinel"
    ],
    "api": {
     "props": [
@@ -24422,12 +23884,7 @@
     "minify",
     "codemirror",
     "schema",
-    "config",
-    "edytor json",
-    "walidacja json",
-    "formatowanie",
-    "minifikacja",
-    "konfiguracja"
+    "config"
    ],
    "api": {
     "props": [
@@ -24688,11 +24145,7 @@
     "collapsible",
     "read only",
     "debug",
-    "payload",
-    "podgląd json",
-    "drzewo json",
-    "inspektor danych",
-    "rozwijane węzły"
+    "payload"
    ],
    "api": {
     "props": [
@@ -24862,10 +24315,6 @@
     "cards",
     "wip limit",
     "workflow",
-    "tablica kanban",
-    "kolumny",
-    "karty",
-    "przeciągnij i upuść",
     "limit wip"
    ],
    "api": {
@@ -25066,11 +24515,7 @@
     "hotkey hint",
     "key chip",
     "keycap",
-    "separator",
-    "skrót klawiszowy",
-    "klawisz",
-    "podpowiedź skrótu",
-    "skróty"
+    "separator"
    ],
    "api": {
     "props": [
@@ -25231,11 +24676,7 @@
     "fullscreen",
     "photo",
     "preview",
-    "modal",
-    "podgląd zdjęcia",
-    "galeria",
-    "powiększenie",
-    "pełny ekran"
+    "modal"
    ],
    "api": {
     "props": [
@@ -25525,15 +24966,7 @@
     "navigation list",
     "dense list",
     "dividers",
-    "settings list",
-    "lista",
-    "kontener listy",
-    "lista wyboru",
-    "lista segmentowana",
-    "lista nawigacji",
-    "wiersze",
-    "rozdzielacze",
-    "ustawienia"
+    "settings list"
    ],
    "api": {
     "props": [
@@ -25796,15 +25229,7 @@
     "adaptive layout",
     "canonical layout",
     "inbox",
-    "split view",
-    "lista i szczegóły",
-    "widok główny i szczegóły",
-    "dwa panele",
-    "układ adaptacyjny",
-    "lista zamówień",
-    "szczegóły zamówienia",
-    "przycisk wstecz",
-    "telefon tablet"
+    "split view"
    ],
    "api": {
     "props": [
@@ -26061,14 +25486,7 @@
     "segmented group",
     "grouped settings",
     "nested list",
-    "group heading",
-    "grupa listy",
-    "sekcja",
-    "grupa wierszy",
-    "ustawienia",
-    "tytuł grupy",
-    "lista segmentowana",
-    "karta ustawień"
+    "group heading"
    ],
    "api": {
     "props": [
@@ -26237,15 +25655,7 @@
     "trailing switch",
     "avatar",
     "expandable row",
-    "clickable row",
-    "wiersz listy",
-    "element listy",
-    "tekst pomocniczy",
-    "ikona",
-    "przełącznik",
-    "awatar",
-    "rozwijany wiersz",
-    "klikalny wiersz"
+    "clickable row"
    ],
    "api": {
     "props": [
@@ -26639,12 +26049,7 @@
     "list heading",
     "label",
     "group label",
-    "inset subheader",
-    "nagłówek sekcji",
-    "podtytuł listy",
-    "etykieta grupy",
-    "sekcja listy",
-    "nagłówek listy"
+    "inset subheader"
    ],
    "api": {
     "props": [
@@ -26794,13 +26199,7 @@
     "activity",
     "wait",
     "indeterminate",
-    "loading state",
-    "wskaźnik ładowania",
-    "ładowanie",
-    "animowany kształt",
-    "oczekiwanie",
-    "wczytywanie",
-    "ekspresyjny"
+    "loading state"
    ],
    "api": {
     "props": [
@@ -26953,15 +26352,7 @@
     "loading screen",
     "saving",
     "wait",
-    "blur",
-    "nakładka ładowania",
-    "ładowanie",
-    "zajęty",
-    "czekaj",
-    "zapisywanie",
-    "blokada ekranu",
-    "kręciołek",
-    "pełny ekran"
+    "blur"
    ],
    "api": {
     "props": [
@@ -27144,13 +26535,7 @@
     "tiles",
     "vector map",
     "coordinates",
-    "viewport",
-    "mapa",
-    "mapy",
-    "lokalizacja",
-    "współrzędne",
-    "kafelki",
-    "styl mapy"
+    "viewport"
    ],
    "api": {
     "props": [
@@ -27518,11 +26903,7 @@
     "satellite",
     "tile switcher",
     "thumbnail",
-    "map style",
-    "warstwy bazowe",
-    "podkład mapowy",
-    "mapa satelitarna",
-    "przełącznik"
+    "map style"
    ],
    "api": {
     "props": [
@@ -27712,11 +27093,7 @@
     "heatmap",
     "bubbles",
     "zoom",
-    "group",
-    "mapa skupiska",
-    "skupianie punktów",
-    "bąbelki",
-    "grupowanie"
+    "group"
    ],
    "api": {
     "props": [
@@ -27950,11 +27327,7 @@
     "maplibre control",
     "toolbar",
     "expandable panel",
-    "control group",
-    "kontrolka mapy",
-    "przycisk na mapie",
-    "panel na mapie",
-    "narożnik"
+    "control group"
    ],
    "api": {
     "props": [
@@ -28149,13 +27522,7 @@
     "line",
     "point",
     "map editor",
-    "vector edit",
-    "rysowanie na mapie",
-    "kształty",
-    "wielokąt",
-    "linia",
-    "punkt",
-    "edytor mapy"
+    "vector edit"
    ],
    "api": {
     "props": [
@@ -28371,10 +27738,7 @@
     "identify results",
     "map attributes",
     "feature properties",
-    "popup content",
-    "informacje o obiekcie",
-    "atrybuty obiektu",
-    "szczegóły mapy"
+    "popup content"
    ],
    "api": {
     "props": [
@@ -28530,10 +27894,7 @@
     "filter chips",
     "layer filter",
     "attribute filter",
-    "property filter",
-    "filtrowanie mapy",
-    "filtr warstwy",
-    "chipy filtra"
+    "property filter"
    ],
    "api": {
     "props": [
@@ -28740,12 +28101,7 @@
     "polyline",
     "points",
     "cluster",
-    "theme colors",
-    "warstwa geojson",
-    "poligony",
-    "trasy",
-    "punkty",
-    "dane przestrzenne"
+    "theme colors"
    ],
    "api": {
     "props": [
@@ -28971,10 +28327,7 @@
     "tooltip",
     "feature preview",
     "pointer info",
-    "mouseover",
-    "podgląd na mapie",
-    "najechanie kursorem",
-    "dymek informacyjny"
+    "mouseover"
    ],
    "api": {
     "props": [
@@ -29164,11 +28517,7 @@
     "map query",
     "feature attributes",
     "inspect map",
-    "popup",
-    "identyfikacja",
-    "kliknięcie obiektu",
-    "inspekcja mapy",
-    "atrybuty"
+    "popup"
    ],
    "api": {
     "props": [
@@ -29391,12 +28740,7 @@
     "opacity",
     "legend",
     "groups",
-    "visibility",
-    "warstwy mapy",
-    "lista warstw",
-    "przezroczystość",
-    "legenda",
-    "widoczność"
+    "visibility"
    ],
    "api": {
     "props": [
@@ -29592,11 +28936,7 @@
     "location",
     "coordinates",
     "draggable marker",
-    "popup",
-    "znacznik mapy",
-    "pinezka",
-    "lokalizacja",
-    "punkt na mapie"
+    "popup"
    ],
    "api": {
     "props": [
@@ -29814,11 +29154,7 @@
     "area",
     "geodesic",
     "polygon area",
-    "measurement",
-    "pomiar na mapie",
-    "odległość",
-    "powierzchnia",
-    "mierzenie"
+    "measurement"
    ],
    "api": {
     "props": [
@@ -30055,10 +29391,7 @@
     "tooltip",
     "overlay",
     "coordinates",
-    "callout",
-    "okienko na mapie",
-    "dymek",
-    "szczegóły punktu"
+    "callout"
    ],
    "api": {
     "props": [
@@ -30275,14 +29608,7 @@
     "navigation",
     "stops",
     "routing",
-    "osrm",
-    "trasa",
-    "mapa",
-    "dostawa",
-    "śledzenie",
-    "pojazd",
-    "nawigacja",
-    "przystanki"
+    "osrm"
    ],
    "api": {
     "props": [
@@ -30592,10 +29918,7 @@
     "geocoding",
     "nominatim",
     "place search",
-    "address lookup",
-    "wyszukiwanie miejsc",
-    "geokodowanie",
-    "adres na mapie"
+    "address lookup"
    ],
    "api": {
     "props": [
@@ -30804,11 +30127,7 @@
     "readme",
     "code block",
     "syntax highlighting",
-    "copy code",
-    "renderowanie markdown",
-    "dokumentacja",
-    "podświetlanie składni",
-    "bloki kodu"
+    "copy code"
    ],
    "api": {
     "props": [
@@ -30977,14 +30296,9 @@
     "time",
     "phone",
     "digits",
-    "pole z maską",
-    "maska",
-    "kod pocztowy",
-    "cyfry",
     "nip",
     "pesel",
-    "data",
-    "godzina"
+    "data"
    ],
    "api": {
     "props": [
@@ -31307,12 +30621,7 @@
     "waterfall",
     "variable height",
     "resize observer",
-    "responsive columns",
-    "układ kafelkowy",
-    "mur",
-    "kolumny o różnej wysokości",
-    "kafelki",
-    "galeria"
+    "responsive columns"
    ],
    "api": {
     "props": [
@@ -31478,13 +30787,7 @@
     "autocomplete",
     "composer",
     "chat",
-    "comment",
-    "wzmianki",
-    "tagi",
-    "komentarz",
-    "czat",
-    "automatyczne uzupełnianie",
-    "wyzwalacz"
+    "comment"
    ],
    "api": {
     "props": [
@@ -31834,14 +31137,7 @@
     "popup menu",
     "overflow menu",
     "actions menu",
-    "submenu",
-    "menu rozwijane",
-    "menu kontekstowe",
-    "lista rozwijana",
-    "podmenu",
-    "więcej akcji",
-    "trzy kropki",
-    "menu akcji"
+    "submenu"
    ],
    "api": {
     "props": [
@@ -32058,11 +31354,7 @@
     "menu group",
     "gap",
     "expressive menu",
-    "rounded groups",
-    "linia w menu",
-    "podział menu",
-    "grupa pozycji",
-    "odstęp"
+    "rounded groups"
    ],
    "api": {
     "props": [
@@ -32207,13 +31499,7 @@
     "selectable item",
     "submenu item",
     "shortcut",
-    "danger action",
-    "pozycja menu",
-    "element menu",
-    "opcja menu",
-    "skrót klawiszowy",
-    "przełącznik w menu",
-    "akcja destrukcyjna"
+    "danger action"
    ],
    "api": {
     "props": [
@@ -32447,12 +31733,7 @@
     "storage breakdown",
     "quota bar",
     "proportion bar",
-    "legend",
-    "pasek podziału",
-    "zużycie",
-    "proporcje",
-    "legenda",
-    "pojemność"
+    "legend"
    ],
    "api": {
     "props": [
@@ -32714,11 +31995,7 @@
     "amortization",
     "french system",
     "german system",
-    "monthly payment",
-    "kalkulator kredytu",
-    "kredyt hipoteczny",
-    "rata",
-    "harmonogram spłat"
+    "monthly payment"
    ],
    "api": {
     "props": [
@@ -32952,16 +32229,7 @@
     "chips input",
     "typeahead multiple",
     "searchable multi select",
-    "tokens",
-    "wielokrotne autouzupełnianie",
-    "wiele wartości",
-    "podpowiedzi",
-    "wybór wielu z podpowiedziami",
-    "chipsy",
-    "wyszukiwanie i wybór",
-    "odbiorcy",
-    "kategorie",
-    "tagi"
+    "tokens"
    ],
    "api": {
     "props": [
@@ -33322,15 +32590,7 @@
     "checkboxes dropdown",
     "chips",
     "select many",
-    "filter by several",
-    "wielokrotny wybór",
-    "wybór wielu",
-    "lista wielokrotnego wyboru",
-    "wiele opcji",
-    "zaznaczanie",
-    "kategorie",
-    "filtry",
-    "znaczniki"
+    "filter by several"
    ],
    "api": {
     "props": [
@@ -33704,14 +32964,7 @@
     "mobile navigation",
     "pill indicator",
     "badge",
-    "destinations",
-    "nawigacja dolna",
-    "pasek nawigacji",
-    "dolna nawigacja",
-    "zakładki dolne",
-    "sekcje aplikacji",
-    "plakietka",
-    "wskaźnik aktywnej pozycji"
+    "destinations"
    ],
    "api": {
     "props": [
@@ -33885,15 +33138,8 @@
     "side menu",
     "side navigation",
     "modal drawer",
-    "hamburger menu",
     "collapsed sidebar",
-    "nested navigation",
-    "szuflada nawigacji",
-    "menu boczne",
-    "panel boczny",
-    "pasek boczny",
-    "zwijany panel",
-    "nawigacja admin"
+    "nested navigation"
    ],
    "api": {
     "props": [
@@ -34178,14 +33424,7 @@
     "tablet navigation",
     "desktop navigation",
     "rail with fab",
-    "boczna nawigacja",
-    "pasek boczny",
-    "nawigacja pionowa",
-    "szyna nawigacyjna",
-    "rozwijana nawigacja",
-    "panel boczny",
-    "tablet",
-    "nawigacja modalna"
+    "tablet"
    ],
    "api": {
     "props": [
@@ -34422,16 +33661,7 @@
     "bottom bar",
     "navigation rail",
     "responsive navigation",
-    "window size class",
-    "nawigacja adaptacyjna",
-    "dolny pasek",
-    "boczny pasek nawigacji",
-    "szyna nawigacji",
-    "nawigacja telefon tablet",
-    "menu główne aplikacji",
-    "ekran magazyniera",
-    "zakładki dolne",
-    "przełączanie widoków"
+    "window size class"
    ],
    "api": {
     "props": [
@@ -34659,12 +33889,7 @@
     "swipe",
     "notification center",
     "bell",
-    "alerts",
-    "powiadomienia",
-    "skrzynka odbiorcza",
-    "nieprzeczytane",
-    "oznacz jako przeczytane",
-    "odrzuć"
+    "alerts"
    ],
    "api": {
     "props": [
@@ -34837,13 +34062,7 @@
     "quantity",
     "min max",
     "clamp",
-    "pole liczbowe",
-    "liczba",
-    "ilość",
-    "krok",
-    "plus minus",
-    "stepper ilości",
-    "sztuki"
+    "plus minus"
    ],
    "api": {
     "props": [
@@ -35174,11 +34393,7 @@
     "teeth",
     "fdi",
     "universal",
-    "tooth surface",
-    "stomatologia",
-    "zęby",
-    "diagram zębowy",
-    "próchnica"
+    "tooth surface"
    ],
    "api": {
     "props": [
@@ -35405,12 +34620,7 @@
     "spread",
     "trading",
     "exchange",
-    "financial",
-    "arkusz zleceń",
-    "głębokość rynku",
-    "oferty kupna",
-    "oferty sprzedaży",
-    "giełda"
+    "financial"
    ],
    "api": {
     "props": [
@@ -35638,12 +34848,7 @@
     "queue card",
     "checklist",
     "timer",
-    "sla",
-    "zlecenie",
-    "bilet zamówienia",
-    "kompletacja",
-    "licznik czasu",
-    "lista pozycji"
+    "sla"
    ],
    "api": {
     "props": [
@@ -35892,11 +35097,7 @@
     "fullscreen",
     "teleport",
     "escape",
-    "scroll lock",
-    "nakładka",
-    "zasłona",
-    "pełny ekran",
-    "tło modalne"
+    "scroll lock"
    ],
    "api": {
     "props": [
@@ -36082,13 +35283,7 @@
     "route loading",
     "nprogress",
     "navigation progress",
-    "loading bar",
-    "pasek ładowania strony",
-    "pasek na górze",
-    "nawigacja",
-    "przejście między stronami",
-    "ładowanie strony",
-    "postęp strony"
+    "loading bar"
    ],
    "api": {
     "props": [
@@ -36242,13 +35437,7 @@
     "previous next",
     "range label",
     "paging",
-    "table footer",
-    "paginacja",
-    "strony",
-    "następna strona",
-    "poprzednia strona",
-    "stronicowanie",
-    "numer strony"
+    "table footer"
    ],
    "api": {
     "props": [
@@ -36402,14 +35591,7 @@
     "score",
     "validation",
     "sign up",
-    "register",
-    "siła hasła",
-    "miernik hasła",
-    "pasek siły",
-    "hasło",
-    "rejestracja",
-    "walidacja",
-    "bezpieczeństwo"
+    "register"
    ],
    "api": {
     "props": [
@@ -36556,12 +35738,7 @@
     "pdf fields",
     "digital signature",
     "signing flow",
-    "pdf signer",
-    "podpisywanie pdf",
-    "podpis elektroniczny",
-    "wypełnianie pdf",
-    "pola pdf",
-    "podpis"
+    "pdf signer"
    ],
    "api": {
     "props": [
@@ -36784,14 +35961,7 @@
     "outline",
     "thumbnails",
     "print",
-    "download",
-    "przeglądarka pdf",
-    "adnotacje",
-    "zakreślacz",
-    "wyszukiwanie",
-    "spis treści",
-    "miniatury",
-    "drukuj"
+    "download"
    ],
    "api": {
     "props": [
@@ -37202,15 +36372,7 @@
     "flag",
     "country selector",
     "international",
-    "pole telefonu",
-    "numer telefonu",
-    "telefon",
-    "kierunkowy",
-    "kraj",
-    "flaga",
-    "międzynarodowy",
-    "sms",
-    "kontakt"
+    "sms"
    ],
    "api": {
     "props": [
@@ -37567,13 +36729,7 @@
     "code input",
     "boxes",
     "activation key",
-    "masked",
-    "kod pin",
-    "kod jednorazowy",
-    "kod weryfikacyjny",
-    "pola kodu",
-    "klucz aktywacyjny",
-    "ukryty kod"
+    "masked"
    ],
    "api": {
     "props": [
@@ -37873,14 +37029,7 @@
     "pin",
     "cash register",
     "touch keypad",
-    "kiosk",
-    "klawiatura numeryczna",
-    "ilość",
-    "kwota",
-    "kasa",
-    "ekran dotykowy",
-    "kod pin",
-    "wprowadzanie liczby"
+    "kiosk"
    ],
    "api": {
     "props": [
@@ -38164,12 +37313,7 @@
     "chips",
     "quantity",
     "pricing",
-    "availability",
-    "konfigurator produktu",
-    "warianty",
-    "opcje",
-    "cena",
-    "dostępność"
+    "availability"
    ],
    "api": {
     "props": [
@@ -38448,14 +37592,7 @@
     "wavy",
     "loading bar",
     "upload progress",
-    "percent",
-    "pasek postępu",
-    "postęp",
-    "ładowanie",
-    "wskaźnik postępu",
-    "procent",
-    "nieokreślony",
-    "falisty"
+    "percent"
    ],
    "api": {
     "props": [
@@ -38650,14 +37787,7 @@
     "swipe down",
     "reload list",
     "scroll container",
-    "drag to refresh",
-    "przeciągnij",
-    "odśwież",
-    "odświeżanie listy",
-    "pociągnij w dół",
-    "lista",
-    "przewijanie",
-    "mobilne odświeżanie"
+    "drag to refresh"
    ],
    "api": {
     "props": [
@@ -38843,11 +37973,7 @@
     "scanner",
     "link",
     "label",
-    "kod qr",
-    "fotokod",
-    "etykieta",
-    "skaner",
-    "magazyn"
+    "skaner"
    ],
    "api": {
     "props": [
@@ -39052,12 +38178,7 @@
     "camera",
     "reader",
     "skaner",
-    "kod qr",
-    "kod kreskowy",
-    "skanowanie",
-    "czytnik kodów",
-    "ean",
-    "skanowanie towarów"
+    "ean"
    ],
    "api": {
     "props": [
@@ -39267,11 +38388,7 @@
     "questionnaire",
     "onboarding",
     "exam",
-    "scoring",
-    "test wiedzy",
-    "egzamin",
-    "szkolenie",
-    "pytania"
+    "scoring"
    ],
    "api": {
     "props": [
@@ -39506,12 +38623,7 @@
     "single choice",
     "option",
     "one of many",
-    "custom layout",
-    "przycisk radio",
-    "wybór jednej opcji",
-    "opcja",
-    "pojedynczy wybór",
-    "własny układ"
+    "custom layout"
    ],
    "api": {
     "props": [
@@ -39688,13 +38800,7 @@
     "options",
     "one of many",
     "row",
-    "column",
-    "grupa radio",
-    "wybór jednej opcji",
-    "opcje",
-    "lista opcji",
-    "poziomo",
-    "pionowo"
+    "column"
    ],
    "api": {
     "props": [
@@ -39946,14 +39052,7 @@
     "review",
     "score",
     "feedback",
-    "half star",
-    "ocena",
-    "gwiazdki",
-    "gwiazdy",
-    "recenzja",
-    "punktacja",
-    "opinia",
-    "ocena produktu"
+    "half star"
    ],
    "api": {
     "props": [
@@ -40222,8 +39321,7 @@
     "emoji picker",
     "reakcje",
     "emoji",
-    "polubienia",
-    "reakcja"
+    "polubienia"
    ],
    "api": {
     "props": [
@@ -40404,12 +39502,7 @@
     "tax",
     "discount",
     "change",
-    "print",
-    "paragon",
-    "rachunek",
-    "wydruk termiczny",
-    "podsumowanie",
-    "rabat"
+    "print"
    ],
    "api": {
     "props": [
@@ -40649,12 +39742,7 @@
     "parent",
     "wrapper",
     "anchor",
-    "positioning context",
-    "pozycjonowanie",
-    "relatywne",
-    "kontener",
-    "rodzic",
-    "otoczka"
+    "positioning context"
    ],
    "api": {
     "props": [],
@@ -40765,9 +39853,6 @@
     "time element",
     "intl",
     "auto refresh",
-    "czas względny",
-    "temu",
-    "znacznik czasu",
     "data"
    ],
    "api": {
@@ -40917,12 +40002,7 @@
     "roster",
     "capacity",
     "conflicts",
-    "lanes",
-    "harmonogram zasobów",
-    "zmiany",
-    "rezerwacje",
-    "obłożenie",
-    "konflikty"
+    "lanes"
    ],
    "api": {
     "props": [
@@ -41434,14 +40514,7 @@
     "tailwind breakpoints",
     "css only",
     "mobile only",
-    "desktop only",
-    "responsywność",
-    "punkt przerwania",
-    "pokaż ukryj",
-    "tylko telefon",
-    "tylko komputer",
-    "widoczność według szerokości",
-    "ukrywanie na telefonie"
+    "desktop only"
    ],
    "api": {
     "props": [
@@ -41583,11 +40656,7 @@
     "403",
     "500",
     "confirmation",
-    "outcome",
-    "wynik",
-    "sukces",
-    "błąd",
-    "strona błędu"
+    "outcome"
    ],
    "api": {
     "props": [
@@ -41753,12 +40822,7 @@
     "formatting toolbar",
     "alignment",
     "links",
-    "images",
-    "edytor tekstu",
-    "formatowanie html",
-    "pogrubienie",
-    "nagłówki",
-    "edytor wizualny"
+    "images"
    ],
    "api": {
     "props": [
@@ -42036,13 +41100,7 @@
     "fab",
     "snackbar host",
     "snackbar",
-    "page layout",
-    "szkielet aplikacji",
-    "uklad strony",
-    "pasek gorny",
-    "pasek dolny",
-    "przycisk akcji",
-    "komunikat"
+    "page layout"
    ],
    "api": {
     "props": [
@@ -42203,12 +41261,7 @@
     "time grid",
     "timetable",
     "all day",
-    "calendar grid",
-    "harmonogram",
-    "grafik",
-    "widok tygodnia",
-    "widok dnia",
-    "siatka godzin"
+    "calendar grid"
    ],
    "api": {
     "props": [
@@ -42505,11 +41558,7 @@
     "content color",
     "seed color",
     "palette preview",
-    "theme scope",
-    "schemat kolorów",
-    "kolor dynamiczny",
-    "kolor z obrazu",
-    "podgląd palety"
+    "theme scope"
    ],
    "api": {
     "props": [
@@ -42700,14 +41749,7 @@
     "picker",
     "expressive",
     "time scroll",
-    "hours minutes",
-    "pokrętło",
-    "koło wyboru",
-    "przewijane pole",
-    "wybór liczby",
-    "godziny",
-    "minuty",
-    "ilość"
+    "hours minutes"
    ],
    "api": {
     "props": [
@@ -42925,11 +41967,7 @@
     "non-interactive scrollbar",
     "fade",
     "horizontal scroll",
-    "vertical scroll",
-    "przewijanie",
-    "pasek przewijania",
-    "wskaźnik przewijania",
-    "obszar przewijany"
+    "vertical scroll"
    ],
    "api": {
     "props": [
@@ -43117,14 +42155,7 @@
     "search results",
     "searchbox",
     "suggestions",
-    "find",
-    "wyszukiwarka",
-    "pasek wyszukiwania",
-    "wyszukiwanie pełnoekranowe",
-    "podpowiedzi",
-    "wyniki wyszukiwania",
-    "szukaj",
-    "pole wyszukiwania"
+    "find"
    ],
    "api": {
     "props": [
@@ -43396,15 +42427,7 @@
     "search bar",
     "find",
     "query",
-    "clearable",
-    "wyszukiwarka",
-    "pole wyszukiwania",
-    "szukaj",
-    "filtrowanie",
-    "filtr listy",
-    "wyczyść",
-    "produkty",
-    "lista"
+    "clearable"
    ],
    "api": {
     "props": [
@@ -43643,12 +42666,7 @@
     "theater",
     "cinema",
     "plane",
-    "booking",
-    "mapa miejsc",
-    "wybór miejsc",
-    "rezerwacja miejsc",
-    "kino",
-    "samolot"
+    "booking"
    ],
    "api": {
     "props": [
@@ -43948,13 +42966,7 @@
     "actions",
     "divider",
     "page section",
-    "settings section",
-    "sekcja",
-    "nagłówek sekcji",
-    "podtytuł",
-    "akcje",
-    "dzielnik",
-    "blok treści"
+    "settings section"
    ],
    "api": {
     "props": [
@@ -44137,14 +43149,7 @@
     "chapters",
     "buffered",
     "wavy",
-    "player",
-    "pasek postępu",
-    "przewijanie",
-    "odtwarzanie",
-    "nagranie",
-    "rozdziały",
-    "czas",
-    "suwak czasu"
+    "player"
    ],
    "api": {
     "props": [
@@ -44461,14 +43466,7 @@
     "filter switch",
     "single select",
     "multi select",
-    "choice",
-    "przycisk segmentowy",
-    "segmenty",
-    "przełącznik widoku",
-    "filtr",
-    "wybór jednokrotny",
-    "wybór wielokrotny",
-    "opcje"
+    "choice"
    ],
    "api": {
     "props": [
@@ -44752,13 +43750,6 @@
     "picker",
     "exposed dropdown menu",
     "modal select",
-    "lista rozwijana",
-    "lista wyboru",
-    "wybór",
-    "opcje",
-    "rozwijane menu",
-    "pole wyboru",
-    "magazyn",
     "status"
    ],
    "api": {
@@ -45105,11 +44096,7 @@
     "canvas",
     "shadertoy",
     "graphics",
-    "animation",
-    "efekt",
-    "grafika",
-    "płótno",
-    "animacja"
+    "animation"
    ],
    "api": {
     "props": [
@@ -45362,15 +44349,7 @@
     "heart",
     "burst",
     "avatar shape",
-    "decorative shape",
-    "kształt",
-    "kształt ekspresyjny",
-    "morfing",
-    "przycinanie obrazu",
-    "maska",
-    "dekoracja",
-    "ikona w kształcie",
-    "awatar"
+    "decorative shape"
    ],
    "api": {
     "props": [
@@ -45566,14 +44545,7 @@
     "landscape navigation",
     "icon beside label",
     "disabled item",
-    "link items",
-    "nawigacja dolna",
-    "krótki pasek nawigacji",
-    "pasek nawigacji",
-    "nawigacja pozioma",
-    "wyłączona pozycja",
-    "linki w nawigacji",
-    "dolna nawigacja ekspresyjna"
+    "link items"
    ],
    "api": {
     "props": [
@@ -45770,14 +44742,7 @@
     "detail panel",
     "filter panel",
     "edit panel",
-    "modal side sheet",
-    "panel boczny",
-    "panel z prawej",
-    "szczegóły zamówienia",
-    "filtry",
-    "edycja",
-    "wysuwany panel",
-    "panel szczegółów"
+    "modal side sheet"
    ],
    "api": {
     "props": [
@@ -45962,14 +44927,7 @@
     "canvas",
     "draw",
     "proof of delivery",
-    "acceptance",
-    "podpis",
-    "pole podpisu",
-    "odręczny podpis",
-    "potwierdzenie odbioru",
-    "odbiór",
-    "rysowanie",
-    "płótno"
+    "acceptance"
    ],
    "api": {
     "props": [
@@ -46248,12 +45206,7 @@
     "indicators",
     "arrows",
     "scroll snap",
-    "hero",
-    "karuzela",
-    "slajdy",
-    "pokaz slajdów",
-    "autoodtwarzanie",
-    "strzałki"
+    "hero"
    ],
    "api": {
     "props": [
@@ -46493,11 +45446,7 @@
     "pulse",
     "wave",
     "loading state",
-    "wireframe",
-    "szkielet",
-    "ładowanie",
-    "zaślepka",
-    "migotanie"
+    "wireframe"
    ],
    "api": {
     "props": [
@@ -46683,14 +45632,7 @@
     "value picker",
     "drag",
     "track",
-    "thumb",
-    "suwak",
-    "zakres",
-    "głośność",
-    "jasność",
-    "przeciągnij",
-    "wartość",
-    "przedział"
+    "thumb"
    ],
    "api": {
     "props": [
@@ -47059,13 +46001,7 @@
     "transient message",
     "feedback",
     "action toast",
-    "loading toast",
-    "komunikat",
-    "powiadomienie",
-    "cofnij",
-    "krótki komunikat",
-    "wiadomość tymczasowa",
-    "potwierdzenie zapisu"
+    "loading toast"
    ],
    "api": {
     "props": [
@@ -47201,11 +46137,7 @@
     "grow",
     "gap",
     "alignment",
-    "push",
-    "odstęp",
-    "rozpychacz",
-    "układ",
-    "pasek narzędzi"
+    "push"
    ],
    "api": {
     "props": [],
@@ -47305,10 +46237,7 @@
     "line chart",
     "area chart",
     "bar chart",
-    "wykres liniowy",
-    "mini wykres",
-    "trend",
-    "słupek"
+    "trend"
    ],
    "api": {
     "props": [
@@ -47544,12 +46473,7 @@
     "wavy",
     "circular",
     "indeterminate",
-    "small loader",
-    "ładowanie",
-    "kółko ładowania",
-    "wskaźnik ładowania",
-    "trwa wczytywanie",
-    "oczekiwanie"
+    "small loader"
    ],
    "api": {
     "props": [
@@ -47694,13 +46618,7 @@
     "primary action with alternatives",
     "more actions",
     "menu button",
-    "button menu",
-    "przycisk dzielony",
-    "przycisk z menu",
-    "lista rozwijana",
-    "akcja główna",
-    "więcej akcji",
-    "alternatywne akcje"
+    "button menu"
    ],
    "api": {
     "props": [
@@ -47946,15 +46864,7 @@
     "split view",
     "resize handle",
     "divider drag",
-    "two panels",
-    "panele zmienne",
-    "dzielnik",
-    "przeciągany podział",
-    "zmiana szerokości paneli",
-    "widok dzielony",
-    "uchwyt",
-    "dwa panele",
-    "edytor z podglądem"
+    "two panels"
    ],
    "api": {
     "props": [
@@ -48120,11 +47030,7 @@
     "async search",
     "global search",
     "hotkey",
-    "debounce",
-    "wyszukiwanie",
-    "nakładka wyszukiwania",
-    "szukaj",
-    "wyniki"
+    "debounce"
    ],
    "api": {
     "props": [
@@ -48397,14 +47303,7 @@
     "sheet",
     "copy paste",
     "undo redo",
-    "frozen",
-    "arkusz kalkulacyjny",
-    "formuła",
-    "komórki",
-    "tabela edytowalna",
-    "kopiowanie wklejanie",
-    "cofnij",
-    "zamrożone kolumny"
+    "frozen"
    ],
    "api": {
     "props": [
@@ -48718,12 +47617,7 @@
     "divider",
     "spacing",
     "gap",
-    "stos",
-    "układ pionowy",
-    "układ poziomy",
-    "separator",
-    "odstęp",
-    "lista elementów"
+    "separator"
    ],
    "api": {
     "props": [
@@ -48894,11 +47788,7 @@
     "metric card",
     "trend",
     "dashboard",
-    "skeleton",
-    "karta statystyk",
-    "kafelek kpi",
-    "metryka",
-    "wskaźnik"
+    "skeleton"
    ],
    "api": {
     "props": [
@@ -49078,14 +47968,7 @@
     "multi-step",
     "progress steps",
     "step indicator",
-    "checkout",
-    "kreator",
-    "kroki",
-    "wieloetapowy",
-    "etapy",
-    "wskaźnik kroków",
-    "krok po kroku",
-    "formularz wieloetapowy"
+    "checkout"
    ],
    "api": {
     "props": [
@@ -49237,11 +48120,7 @@
     "scroll",
     "pinned",
     "top",
-    "section header",
-    "przyklejony",
-    "nagłówek",
-    "przewijanie",
-    "lista"
+    "section header"
    ],
    "api": {
     "props": [
@@ -49368,11 +48247,7 @@
     "muted text",
     "caption",
     "body text",
-    "description",
-    "podtytuł",
-    "tekst pomocniczy",
-    "opis",
-    "tekst drugorzędny"
+    "description"
    ],
    "api": {
     "props": [
@@ -49537,14 +48412,7 @@
     "adaptive layout",
     "canonical layout",
     "bottom sheet on phone",
-    "summary panel",
-    "panel boczny",
-    "panel pomocniczy",
-    "podsumowanie obok treści",
-    "układ adaptacyjny",
-    "filtry w arkuszu",
-    "koszyk obok produktu",
-    "szczegóły obok listy"
+    "summary panel"
    ],
    "api": {
     "props": [
@@ -49812,11 +48680,7 @@
     "gesture",
     "archive",
     "delete",
-    "list row",
-    "przesuń aby odrzucić",
-    "gest przesunięcia",
-    "usuwanie przesunięciem",
-    "archiwizuj"
+    "list row"
    ],
    "api": {
     "props": [
@@ -50017,13 +48881,7 @@
     "setting",
     "preference",
     "enable",
-    "disable",
-    "przełącznik",
-    "włącz",
-    "wyłącz",
-    "ustawienie",
-    "preferencja",
-    "suwak włącz wyłącz"
+    "disable"
    ],
    "api": {
     "props": [
@@ -50283,16 +49141,7 @@
     "row selection",
     "server side",
     "rows",
-    "columns",
-    "tabela",
-    "tabela danych",
-    "siatka",
-    "sortowanie",
-    "wyszukiwanie",
-    "stronicowanie",
-    "zaznaczanie wierszy",
-    "lista zamówień",
-    "wiersze"
+    "columns"
    ],
    "api": {
     "props": [
@@ -50617,13 +49466,7 @@
     "primary tabs",
     "secondary tabs",
     "indicator",
-    "scrollable tabs",
-    "zakładki",
-    "karty",
-    "pasek zakładek",
-    "przełącznik widoków",
-    "wskaźnik",
-    "przewijane zakładki"
+    "scrollable tabs"
    ],
    "api": {
     "props": [
@@ -50796,14 +49639,7 @@
     "enter to add",
     "comma separated",
     "multi value",
-    "pole tagów",
-    "tagi",
-    "etykiety",
-    "lista wartości",
-    "kody",
-    "wiele wartości",
-    "enter",
-    "przecinek"
+    "enter"
    ],
    "api": {
     "props": [
@@ -51143,11 +49979,7 @@
     "shell",
     "log viewer",
     "stdout",
-    "command prompt",
-    "terminal interaktywny",
-    "konsola",
-    "logi",
-    "wiersz poleceń"
+    "command prompt"
    ],
    "api": {
     "props": [
@@ -51350,12 +50182,7 @@
     "label",
     "truncate",
     "line clamp",
-    "semantic tag",
-    "tekst",
-    "typografia",
-    "nagłówek",
-    "przycinanie",
-    "skala typograficzna"
+    "semantic tag"
    ],
    "api": {
     "props": [
@@ -51556,15 +50383,7 @@
     "clearable",
     "password",
     "email",
-    "debounce",
-    "pole tekstowe",
-    "pole tekstu",
-    "pole wprowadzania",
-    "wielowierszowe",
-    "etykieta",
-    "hasło",
-    "formularz",
-    "walidacja"
+    "debounce"
    ],
    "api": {
     "props": [
@@ -51983,12 +50802,7 @@
     "perforated",
     "route",
     "voucher",
-    "event pass",
-    "bilet",
-    "karta pokładowa",
-    "kupon",
-    "oderwany odcinek",
-    "etykieta"
+    "event pass"
    ],
    "api": {
     "props": [
@@ -52219,11 +51033,7 @@
     "clock input",
     "dropdown time",
     "schedule",
-    "wybór czasu",
-    "godzina",
-    "minuta",
-    "zegar",
-    "harmonogram"
+    "zegar"
    ],
    "api": {
     "props": [
@@ -52533,10 +51343,7 @@
     "clock dial",
     "scroll time picker",
     "keyboard time input",
-    "am pm",
-    "zegar modalny",
-    "wybór godziny",
-    "tarcza zegara"
+    "am pm"
    ],
    "api": {
     "props": [
@@ -52775,10 +51582,7 @@
     "time wheel",
     "expressive time picker",
     "am pm",
-    "hour minute wheel",
-    "rolka czasu",
-    "wybór godziny",
-    "pokrętło"
+    "hour minute wheel"
    ],
    "api": {
     "props": [
@@ -52966,16 +51770,7 @@
     "audit trail",
     "vertical timeline",
     "horizontal timeline",
-    "grouped by day",
-    "oś czasu",
-    "historia zdarzeń",
-    "historia zamówienia",
-    "śledzenie",
-    "etapy",
-    "kroki postępu",
-    "dziennik",
-    "log aktywności",
-    "grupowanie po dniach"
+    "grouped by day"
    ],
    "api": {
     "props": [
@@ -53241,10 +52036,7 @@
     "offset",
     "picker",
     "select",
-    "strefa czasowa",
-    "wybór strefy",
-    "utc offset",
-    "czas lokalny"
+    "utc offset"
    ],
    "api": {
     "props": [
@@ -53479,11 +52271,7 @@
     "h1",
     "h2",
     "h3",
-    "typography",
-    "nagłówek",
-    "tytuł",
-    "sekcja",
-    "typografia"
+    "typography"
    ],
    "api": {
     "props": [
@@ -53647,13 +52435,7 @@
     "checked button",
     "filter toggle",
     "selectable button",
-    "shape morph",
-    "przycisk przełączany",
-    "przełącznik",
-    "włącz wyłącz",
-    "filtr",
-    "zaznaczony przycisk",
-    "przycisk wyboru"
+    "shape morph"
    ],
    "api": {
     "props": [
@@ -53869,13 +52651,7 @@
     "fab toolbar",
     "collapse on scroll",
     "pill toolbar",
-    "expressive toolbar",
-    "pasek narzędzi",
-    "pływający pasek narzędzi",
-    "przypięty pasek",
-    "akcje",
-    "zwijanie przy przewijaniu",
-    "pasek akcji"
+    "expressive toolbar"
    ],
    "api": {
     "props": [
@@ -54112,13 +52888,7 @@
     "plain tooltip",
     "long press",
     "label",
-    "help text",
-    "podpowiedź",
-    "dymek",
-    "etykieta",
-    "opis po najechaniu",
-    "długie przytrzymanie",
-    "wskazówka"
+    "help text"
    ],
    "api": {
     "props": [
@@ -54329,14 +53099,7 @@
     "collapsing toolbar",
     "scroll behavior",
     "subtitle",
-    "flexible",
-    "pasek aplikacji",
-    "górny pasek",
-    "nagłówek strony",
-    "tytuł ekranu",
-    "przycisk wstecz",
-    "zwijany nagłówek",
-    "przewijanie"
+    "flexible"
    ],
    "api": {
     "props": [
@@ -54586,11 +53349,7 @@
     "onboarding",
     "coach marks",
     "spotlight",
-    "step guide",
-    "przewodnik",
-    "samouczek",
-    "podpowiedzi krok po kroku",
-    "wdrożenie"
+    "step guide"
    ],
    "api": {
     "props": [
@@ -54838,15 +53597,7 @@
     "eta",
     "arrival",
     "steps",
-    "progress",
-    "śledzenie",
-    "dostawa",
-    "oś czasu",
-    "status zamówienia",
-    "przesyłka",
-    "przyjazd",
-    "kroki",
-    "postęp"
+    "progress"
    ],
    "api": {
     "props": [
@@ -55041,11 +53792,7 @@
     "shuttle",
     "pick list",
     "move items",
-    "assign",
-    "lista transferowa",
-    "dwie listy",
-    "przenoszenie elementów",
-    "przypisywanie"
+    "assign"
    ],
    "api": {
     "props": [
@@ -55329,11 +54076,7 @@
     "shared axis",
     "fade through",
     "navigation transition",
-    "view switch",
-    "animacja przejścia",
-    "zmiana widoku",
-    "nawigacja",
-    "przejście"
+    "view switch"
    ],
    "api": {
     "props": [
@@ -55494,15 +54237,7 @@
     "folders",
     "categories",
     "checkable tree",
-    "cascade selection",
-    "drzewo",
-    "widok drzewa",
-    "hierarchia",
-    "węzły",
-    "rozwijanie",
-    "kategorie",
-    "lokalizacje",
-    "zaznaczanie kaskadowe"
+    "cascade selection"
    ],
    "api": {
     "props": [
@@ -55726,13 +54461,7 @@
     "tree grid",
     "file system",
     "org chart",
-    "locations",
-    "tabela drzewiasta",
-    "drzewo",
-    "zagnieżdżone wiersze",
-    "hierarchia",
-    "lokalizacje magazynowe",
-    "struktura"
+    "locations"
    ],
    "api": {
     "props": [
@@ -55939,10 +54668,7 @@
     "cursor",
     "animated text",
     "phrases",
-    "grapheme",
-    "maszyna do pisania",
-    "animowany tekst",
-    "kursor"
+    "grapheme"
    ],
    "api": {
     "props": [
@@ -56172,11 +54898,7 @@
     "fullscreen",
     "picture in picture",
     "chapters",
-    "gestures",
-    "odtwarzacz wideo",
-    "napisy",
-    "pełny ekran",
-    "rozdziały"
+    "gestures"
    ],
    "api": {
     "props": [
@@ -56631,11 +55353,7 @@
     "infinite scroll",
     "load more",
     "end reached",
-    "scroll to index",
-    "lista wirtualna",
-    "dluga lista",
-    "doladowanie",
-    "przewijanie"
+    "scroll to index"
    ],
    "api": {
     "props": [
@@ -56888,14 +55606,7 @@
     "thousands of rows",
     "big data",
     "performance",
-    "long list",
-    "tabela wirtualna",
-    "wirtualne przewijanie",
-    "duża tabela",
-    "tysiące wierszy",
-    "długa lista",
-    "wydajność",
-    "stan magazynowy"
+    "long list"
    ],
    "api": {
     "props": [
@@ -57076,12 +55787,7 @@
     "blood pressure",
     "spo2",
     "temperature",
-    "time series",
-    "parametry życiowe",
-    "ciśnienie",
-    "tętno",
-    "wykres medyczny",
-    "karta pacjenta"
+    "time series"
    ],
    "api": {
     "props": [
@@ -57261,15 +55967,7 @@
     "snap",
     "taskbar",
     "mdi",
-    "floating panel",
-    "okno",
-    "okno pływające",
-    "przeciągane okno",
-    "zmiana rozmiaru",
-    "minimalizuj",
-    "maksymalizuj",
-    "panel pływający",
-    "pulpit"
+    "floating panel"
    ],
    "api": {
     "props": [

@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSlider }
 related: [MSeekBar, MNumberField, MRating, MProgressBar]
-keywords: [slider, range, range slider, centered, volume, brightness, value picker, drag, track, thumb, suwak, zakres, głośność, jasność, przeciągnij, wartość, przedział]
+keywords: [slider, range, range slider, centered, volume, brightness, value picker, drag, track, thumb]
 sources:
   - "pkg:src/components/MSlider.vue:1-786"
   - "pkg:src/__tests__/MSlider.test.ts:71-190"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MOrderBook }
 related: [MCandlestickChart, MTable, MAnimatedNumber, MIcon, useLocale]
-keywords: [order book, market depth, bids, asks, spread, trading, exchange, financial, arkusz zleceń, głębokość rynku, oferty kupna, oferty sprzedaży, giełda]
+keywords: [order book, market depth, bids, asks, spread, trading, exchange, financial]
 sources:
   - "pkg:src/components/MOrderBook.vue"
   - "pkg:src/composables/useLocale.ts"

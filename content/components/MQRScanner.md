@@ -8,7 +8,7 @@ ssr: client-only
 peerDependencies: []
 nuxt: { autoImport: true, name: MQRScanner }
 related: [MCameraCapture, MTextField]
-keywords: [qr, barcode, scanner, scan, barcodedetector, camera, reader, skaner, kod qr, kod kreskowy, skanowanie, czytnik kodów, ean, skanowanie towarów]
+keywords: [qr, barcode, scanner, scan, barcodedetector, camera, reader, skaner, ean]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MQRScanner.vue:1-177"

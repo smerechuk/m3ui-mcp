@@ -8,7 +8,6 @@ import type { SearchKind } from '../src/types.ts'
 
 interface EvalQuestion {
   id: string
-  lang: 'pl' | 'en'
   query: string
   kind?: SearchKind | null
   expected: string[]
@@ -31,10 +30,8 @@ describe('ewaluacja wyszukiwania (tests/eval.json)', () => {
   const evalFile = JSON.parse(fs.readFileSync(EVAL_PATH, 'utf8')) as EvalFile
   const questions = evalFile.questions
 
-  it('zestaw ewaluacyjny spełnia wymagania ilościowe i językowe (bez zapytań o migrację Nuxt UI)', () => {
+  it('zestaw ewaluacyjny spełnia wymagania ilościowe (bez zapytań o migrację Nuxt UI)', () => {
     expect(questions.length).toBeGreaterThanOrEqual(64)
-    const polishCount = questions.filter((q) => q.lang === 'pl').length
-    expect(polishCount).toBeGreaterThanOrEqual(Math.ceil(questions.length / 2))
     for (const q of questions) {
       expect(q.expected.length, `pytanie ${q.id} musi mieć oczekiwane trafienia`).toBeGreaterThan(0)
       expect(q.query, `pytanie ${q.id} nie może dotyczyć migracji z U* Nuxt UI`).not.toMatch(/\bU[A-Z]\w*\b/)
@@ -67,12 +64,11 @@ describe('ewaluacja wyszukiwania (tests/eval.json)', () => {
     }
 
     const total = questions.length
-    const polishQuestions = questions.filter((q) => q.lang === 'pl').length
     const top1Rate = top1Hits / total
     const top3Rate = top3Hits / total
 
     const summary = [
-      `Eval summary: total=${total}, polish=${polishQuestions}`,
+      `Eval summary: total=${total}`,
       `top1=${top1Hits}/${total} (${(top1Rate * 100).toFixed(1)}%, threshold ${(TOP1_THRESHOLD * 100).toFixed(0)}%)`,
       `top3=${top3Hits}/${total} (${(top3Rate * 100).toFixed(1)}%, threshold ${(TOP3_THRESHOLD * 100).toFixed(0)}%)`,
       missedTop1.length ? `Missed top-1 (${missedTop1.length}):\n  ${missedTop1.join('\n  ')}` : 'Missed top-1: none',

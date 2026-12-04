@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.4.2"
 related: [parsePhone, formatPhone, isValidPhone, flagEmoji, MPhoneInput]
-keywords: [phone countries, country list, calling codes, dial codes, country picker, iso2, phone masks, select country, lista krajów, kody kierunkowe, kierunkowy, wybór kraju, kraje, maski telefonów, kod kraju]
+keywords: [phone countries, country list, calling codes, dial codes, country picker, iso2, phone masks, select country]
 sources:
   - "pkg:src/composables/phoneNumber.ts"
   - "pkg:src/data/phone-countries.ts"

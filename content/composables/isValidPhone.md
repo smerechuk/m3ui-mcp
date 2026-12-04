@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.4.2"
 related: [parsePhone, formatPhone, phoneCountries, flagEmoji, MPhoneInput]
-keywords: [validate phone, phone validation, e164, plausible number, number length, form validation, phone mask, walidacja telefonu, poprawny numer, numer telefonu, długość numeru, formularz, sprawdzenie numeru]
+keywords: [validate phone, phone validation, e164, plausible number, number length, form validation, phone mask]
 sources:
   - "pkg:src/composables/phoneNumber.ts"
   - "pkg:src/data/phone-countries.ts"

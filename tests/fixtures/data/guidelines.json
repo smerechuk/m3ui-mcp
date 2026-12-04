@@ -5,9 +5,7 @@
    "id": "color",
    "group": "foundations",
    "title": "Color roles",
-   "titlePl": "Role kolorów",
    "summary": "Fixture color summary.",
-   "summaryPl": "Fixture podsumowanie koloru.",
    "keywords": [
     "color",
     "kolor",
@@ -18,7 +16,6 @@
     {
      "id": "surface-hierarchy",
      "statement": "Fixture: use surface container roles for depth.",
-     "statementPl": "Fixture: używaj ról surface container.",
      "url": "https://m3.material.io/styles/color/roles",
      "mechanisms": [
       {
@@ -34,8 +31,7 @@
     {
      "token": "surface-container",
      "group": "color",
-     "use": "Card or sheet background on a surface",
-     "usePl": "Tło karty lub arkusza na powierzchni"
+     "use": "Card or sheet background on a surface"
     }
    ],
    "sections": {
@@ -61,9 +57,7 @@
    "id": "springs",
    "group": "expressive",
    "title": "Spring motion",
-   "titlePl": "Ruch sprężynowy",
    "summary": "Fixture springs summary.",
-   "summaryPl": "Fixture sprężyny.",
    "keywords": [
     "motion",
     "spring",
@@ -75,7 +69,6 @@
     {
      "id": "spatial-vs-effects",
      "statement": "Fixture: spatial springs move, effects springs fade.",
-     "statementPl": "Fixture.",
      "url": "https://m3.material.io/styles/motion/overview",
      "mechanisms": [
       {

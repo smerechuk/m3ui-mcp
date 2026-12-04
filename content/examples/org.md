@@ -10,7 +10,7 @@ source:
   path: "src/examples/org"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/org"
   site: "https://m3ui.dev/examples/org"
-keywords: [org chart, tree layout, hierarchy, drag to reparent, fold, flow, schemat organizacyjny, hierarchia, drzewo, zwijanie, przenoszenie]
+keywords: [org chart, tree layout, hierarchy, drag to reparent, fold, flow]
 sources:
   - "docs@a6d865f:src/examples/org/README.md"
   - "docs@a6d865f:src/examples/registry.ts:156-164"

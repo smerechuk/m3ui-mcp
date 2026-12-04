@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSticky }
 related: [MScrollable, MFixed, MRelative, MBox, MSection]
-keywords: [sticky, header, scroll, pinned, top, section header, przyklejony, nagłówek, przewijanie, lista]
+keywords: [sticky, header, scroll, pinned, top, section header]
 sources:
   - "pkg:src/components/MSticky.vue"
   - "pkg:src/components/MOverlay.vue"

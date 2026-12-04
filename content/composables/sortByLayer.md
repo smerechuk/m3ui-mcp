@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [toDrawSvg, itemSvg, hitItem, MDrawLayers, MDrawCanvas, useDrawing]
-keywords: [layer order, z order, stacking, sort items, drawing order, layers, bottom first, render order, kolejność warstw, układ warstw, sortowanie elementów, kolejność rysowania, warstwy, od spodu]
+keywords: [layer order, z order, stacking, sort items, drawing order, layers, bottom first, render order]
 sources:
   - "pkg:src/composables/drawGeometry.ts:44-49"
   - "pkg:src/composables/drawGeometry.ts:360-379"

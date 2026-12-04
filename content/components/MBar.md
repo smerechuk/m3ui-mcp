@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MBar }
 related: [MWindow, MTopAppBar, MAppBar, MToolbar, MIconButton]
-keywords: [title bar, electron, frameless window, window controls, minimize maximize close, drag region, desktop app, app region, pasek tytułu, okno aplikacji, przyciski okna, aplikacja desktopowa, przeciąganie okna, ramka okna]
+keywords: [title bar, electron, frameless window, window controls, minimize maximize close, drag region, desktop app, app region]
 sources:
   - "pkg:src/components/MBar.vue"
   - "lib@63e26b0:CHANGELOG.md"

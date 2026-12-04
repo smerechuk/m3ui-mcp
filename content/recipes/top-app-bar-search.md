@@ -1,12 +1,11 @@
 ---
 id: top-app-bar-search
 title: "Top app bar with search"
-titlePl: "Górny pasek z wyszukiwaniem"
 devices: [phone, tablet, desktop]
 components: [MAppBarWithSearch, MTopAppBar, MList, MListItem, MIconButton, MMenu, MMenuItem, MEmptyState]
 composables: [useDebounce]
 guidelines: [layout-adaptive, accessibility, motion]
-keywords: [top app bar, search bar, app bar with search, search, scroll behavior, title bar, header, pasek górny, wyszukiwanie, pasek wyszukiwania, nagłówek, przewijanie, szukaj produktu]
+keywords: [top app bar, search bar, app bar with search, search, scroll behavior, title bar, header]
 sources:
   - "https://m3.material.io/components/app-bars/overview"
   - "https://m3.material.io/components/app-bars/accessibility"

@@ -3,13 +3,12 @@ id: material-web-text-field
 kind: spec
 group: material-web
 title: "Text field: md-filled-text-field, md-outlined-text-field"
-titlePl: "Pole tekstowe"
 summary: "Filled and outlined text fields built on md-*-field: native input or textarea, floating label, supporting/error text with role=alert, character counter, prefix/suffix, constraint validation; input wired with aria-invalid and aria-describedby."
 mdElements: [md-filled-text-field, md-outlined-text-field]
 mdStatus: stable
 m3ui: [MTextField, MNumberField, MMaskField, MSearchField]
 m3: { component: "Text fields", url: "https://m3.material.io/components/text-fields", expressive: false }
-keywords: [text field, input, textarea, filled, outlined, floating label, supporting text, error text, character counter, prefix, suffix, validation, inputmode, pole tekstowe, pole wprowadzania, etykieta, komunikat błędu, walidacja, licznik znaków]
+keywords: [text field, input, textarea, filled, outlined, floating label, supporting text, error text, character counter, prefix, suffix, validation, inputmode]
 sources:
   - "material-web@875a8b6:docs/components/text-field.md:45-420"
   - "material-web@875a8b6:docs/components/text-field.md:500-585"

@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MOverlay }
 related: [MDialog, MLoadingOverlay, MCenter, MFixed, MLightbox, MSideSheet, MBottomSheet]
-keywords: [overlay, scrim, backdrop, modal, fullscreen, teleport, escape, scroll lock, nakładka, zasłona, pełny ekran, tło modalne]
+keywords: [overlay, scrim, backdrop, modal, fullscreen, teleport, escape, scroll lock]
 sources:
   - "pkg:src/components/MOverlay.vue"
   - "pkg:src/__tests__/MOverlay.test.ts"

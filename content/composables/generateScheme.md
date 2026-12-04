@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "0.9.2"
 related: [schemeToCss, schemeRoles, seedFromImage, seedFromPixels, useColorPalette, MScheme, createM3UI]
-keywords: [generate scheme, dynamic color, seed color, hct, material color utilities, tonal spot, color variant, contrast, brand color, color scheme, generowanie schematu, dynamiczny kolor, kolor z koloru, schemat kolorów, wariant koloru, kolor firmowy]
+keywords: [generate scheme, dynamic color, seed color, hct, material color utilities, tonal spot, color variant, contrast, brand color, color scheme]
 sources:
   - "pkg:src/composables/dynamicColor.ts"
   - "pkg:src/composables/useColorPalette.ts"

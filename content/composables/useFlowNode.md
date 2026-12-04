@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3FlowNode }
 ssr: caveats
 since: "1.3.0"
 related: [useFlow, MFlow, MFlowNode, MFlowHandle]
-keywords: [flow node, node state, selected, dragging, custom node, node slot, inject, current node, węzeł, stan węzła, zaznaczony, przeciągany, własny węzeł, bieżący węzeł]
+keywords: [flow node, node state, selected, dragging, custom node, node slot, inject, current node]
 sources:
   - "pkg:src/composables/_flowSlot.ts"
   - "pkg:src/composables/useFlow.ts"

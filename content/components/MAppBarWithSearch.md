@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MAppBarWithSearch }
 related: [MSearchBar, MTopAppBar, MAppBar, MSearchField, MIconButton, MList]
-keywords: [app bar with search, search app bar, top search bar, search header, search in header, hide on scroll, transparent search, scroll behavior, pasek z wyszukiwarką, nagłówek z wyszukiwaniem, górny pasek wyszukiwania, szukaj, ukrywanie przy przewijaniu, wyszukiwarka w nagłówku]
+keywords: [app bar with search, search app bar, top search bar, search header, search in header, hide on scroll, transparent search, scroll behavior]
 sources:
   - "pkg:src/components/MAppBarWithSearch.vue:1-236"
   - "pkg:src/components/MSearchBar.vue:77-89"

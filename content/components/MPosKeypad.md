@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MPosKeypad }
 related: [MPinInput, MNumberField, MTextField, MButton]
-keywords: [keypad, numpad, number pad, pos, point of sale, quantity, amount, pin, cash register, touch keypad, kiosk, klawiatura numeryczna, ilość, kwota, kasa, ekran dotykowy, kod pin, wprowadzanie liczby]
+keywords: [keypad, numpad, number pad, pos, point of sale, quantity, amount, pin, cash register, touch keypad, kiosk]
 sources:
   - "pkg:src/components/MPosKeypad.vue:1-407"
   - "pkg:src/__tests__/MPosKeypad.test.ts:23-116"

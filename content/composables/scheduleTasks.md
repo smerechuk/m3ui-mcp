@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [criticalPath, rollupSummaries, addWorkingDays, workingDays, taskSpan, useGantt, MGantt]
-keywords: [schedule, reschedule, dependencies, predecessor, successor, lag, as soon as possible, asap, working days, calendar, holidays, planowanie, harmonogram, zależności, następnik, poprzednik, dni robocze, święta, przelicz plan]
+keywords: [schedule, reschedule, dependencies, predecessor, successor, lag, as soon as possible, asap, working days, calendar, holidays]
 sources:
   - "pkg:src/composables/ganttSchedule.ts"
   - "pkg:src/composables/_ganttTime.ts"

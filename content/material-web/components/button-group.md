@@ -3,13 +3,12 @@ id: material-web-button-group
 kind: spec
 group: material-web
 title: "Button group: md-gb-button-group (labs gb, Expressive)"
-titlePl: "Grupa przycisków"
 summary: "Labs gb group of buttons, variant standard (spaced) or connected, selection none/single/multiple, required, shared change/input events, shape morph with inner corner sizes; groups children by aria-pressed; M3UI MButtonGroup mirrors variants and selection with options, sizes xs–xl and role=group."
 mdElements: [md-gb-button-group]
 mdStatus: labs-gb
 m3ui: [MButtonGroup, MSegmentedButton, MToggleButton, MSplitButton]
 m3: { component: "Button groups", url: "https://m3.material.io/components/button-groups", expressive: true }
-keywords: [button group, connected, standard, single selection, multiple selection, toggle group, expressive, labs gb, segmented, grupa przycisków, połączone, wybór, wielokrotny wybór, przełącznik]
+keywords: [button group, connected, standard, single selection, multiple selection, toggle group, expressive, labs gb, segmented]
 sources:
   - "material-web@875a8b6:labs/gb/components/buttongroup/button-group-element.ts:80-135"
   - "material-web@875a8b6:labs/gb/components/buttongroup/button-group-element.ts:265-290"

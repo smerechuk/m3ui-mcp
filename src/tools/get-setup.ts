@@ -165,13 +165,13 @@ function docOf(file: NuxtFile, topic: string): NuxtDoc | undefined {
   const docs = file.docs ?? []
   return (
     docs.find(d => d.id === topic)
-    ?? docs.find(d => normalize(d.id) === t || normalize(d.title) === normalize(topic) || (d.titlePl && normalize(d.titlePl) === normalize(topic)))
+    ?? docs.find(d => normalize(d.id) === t || normalize(d.title) === normalize(topic))
     ?? docs.find(d => (d.options ?? []).some(o => o.toLowerCase() === topic.toLowerCase()))
   )
 }
 
 function renderDoc(d: NuxtDoc): string {
-  const lines = [`## ${d.title}${d.titlePl ? ` / ${d.titlePl}` : ''}`]
+  const lines = [`## ${d.title}`]
   if (d.summary) lines.push('', d.summary)
   for (const key of Object.keys(d.sections ?? {})) {
     const body = d.sections?.[key]

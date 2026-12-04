@@ -5,7 +5,7 @@ entry: "@m3ui-vue/m3ui-vue"
 globallyRegistered: true
 ssr: ok
 related: [vRipple, vFocusRing, MButton, MCard]
-keywords: [state layer, hover state, pressed state, focus state, dragged state, hover tint, interaction states, clickable row, hover overlay, warstwa stanu, stan najechania, stan naciśnięcia, podświetlenie wiersza, klikalna karta, v-state-layer]
+keywords: [state layer, hover state, pressed state, focus state, dragged state, hover tint, interaction states, clickable row, hover overlay, v-state-layer]
 sources:
   - "pkg:src/directives/vStateLayer.ts:1-83"
   - "pkg:src/styles/theme.css:427-443"

@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [parseGanttJson, toGanttCsv, toMsProjectXml, MGantt]
-keywords: [export, json, serialize, save plan, backup, lossless, tasks to json, data field, eksport, zapis planu, kopia zapasowa, bez utraty danych, zadania do json, serializacja]
+keywords: [export, json, serialize, save plan, backup, lossless, tasks to json, data field]
 sources:
   - "pkg:src/composables/ganttFormats.ts"
   - "pkg:src/__tests__/ganttFormats.test.ts"

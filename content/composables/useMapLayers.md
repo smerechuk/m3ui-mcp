@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3MapLayers }
 ssr: caveats
 since: "1.0.3"
 related: [MMap, MMapLayers, MMapBaseLayers, useMap, useMapFilter, orvianAdapter, genericAdapter]
-keywords: [map layers, layer list, layer panel, layer visibility, layer opacity, base layer, base map switcher, layer groups, toggle layer, basemap, warstwy mapy, lista warstw, widoczność warstwy, przezroczystość, mapa bazowa, przełącznik mapy, grupy warstw, panel warstw]
+keywords: [map layers, layer list, layer panel, layer visibility, layer opacity, base layer, base map switcher, layer groups, toggle layer, basemap]
 sources:
   - "pkg:src/composables/useMapLayers.ts"
   - "pkg:src/composables/useMap.ts"

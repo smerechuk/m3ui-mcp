@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MGrid }
 related: [MFlex, MStack, MMasonry, MContainer, MBox]
-keywords: [grid, css grid, columns, responsive grid, breakpoints, layout, gap, siatka, kolumny, układ siatki, responsywna siatka, punkty przerwania, karty]
+keywords: [grid, css grid, columns, responsive grid, breakpoints, layout, gap]
 sources:
   - "pkg:src/components/MGrid.vue:1-111"
   - "pkg:src/__tests__/ssr.test.ts:65-77"

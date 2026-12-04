@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MContainerTransform }
 related: [useContainerTransform, MDialog, MSideSheet, MBottomSheet, MTransition, MCard]
-keywords: [container transform, morph, expand, hero transition, shared element, dialog, fullscreen, animacja przejścia, transformacja kontenera, powiększenie karty, przejście widoku]
+keywords: [container transform, morph, expand, hero transition, shared element, dialog, fullscreen]
 sources:
   - "pkg:src/components/MContainerTransform.vue:1-321"
   - "pkg:src/composables/useContainerTransform.ts:1-59"

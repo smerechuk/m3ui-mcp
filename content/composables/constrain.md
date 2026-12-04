@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [shapePath, MDrawCanvas, useDrawing, hitItem]
-keywords: [constrain, snap, shift, 45 degrees, square, circle, aspect ratio, straight line, angle snapping, ograniczenie, przyciąganie, kąt 45, kwadrat, koło, prosta linia, klawisz shift, rysowanie kształtów]
+keywords: [constrain, snap, shift, 45 degrees, square, circle, aspect ratio, straight line, angle snapping]
 sources:
   - "pkg:src/composables/drawGeometry.ts:193-204"
   - "pkg:src/components/MDrawCanvas.vue:369"

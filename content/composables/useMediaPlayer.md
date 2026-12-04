@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3MediaPlayer }
 ssr: ok
 since: "1.3.0"
 related: [MAudioPlayer, MVideoPlayer, MSeekBar, MSlider, MIconButton]
-keywords: [media player, audio, video, play, pause, seek, volume, playback rate, media session, lock screen controls, clock, custom player, odtwarzacz, dźwięk, wideo, odtwarzanie, pauza, przewijanie, głośność, własny odtwarzacz]
+keywords: [media player, audio, video, play, pause, seek, volume, playback rate, media session, lock screen controls, clock, custom player]
 sources:
   - "pkg:src/composables/useMediaPlayer.ts"
   - "pkg:src/components/MAudioPlayer.vue"

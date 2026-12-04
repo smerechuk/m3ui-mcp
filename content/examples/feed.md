@@ -10,7 +10,7 @@ source:
   path: "src/examples/feed"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/feed"
   site: "https://m3ui.dev/examples/feed"
-keywords: [feed, timeline, infinite scroll, pull to refresh, masonry, stories, plaza, strumień, przewijanie nieskończone, odświeżanie przeciągnięciem, nowe wpisy]
+keywords: [feed, timeline, infinite scroll, pull to refresh, masonry, stories, plaza]
 sources:
   - "docs@a6d865f:src/examples/feed/README.md"
   - "docs@a6d865f:src/examples/registry.ts:75-83"

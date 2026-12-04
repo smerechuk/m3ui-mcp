@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3ThemeTokens }
 ssr: caveats
 since: "1.2.0"
 related: [useTheme, useColorPalette, generateScheme, MChart, MScheme]
-keywords: [theme tokens, color tokens in js, css variable value, canvas colors, chart colors, chartjs colors, maplibre paint, dynamic theme colors, live colors, kolory w js, tokeny kolorów, kolory wykresu, kolory canvas, zmienne css, odczyt koloru, motyw na wykresie]
+keywords: [theme tokens, color tokens in js, css variable value, canvas colors, chart colors, chartjs colors, maplibre paint, dynamic theme colors, live colors]
 sources:
   - "pkg:src/composables/useThemeTokens.ts"
   - "pkg:src/composables/_themeTransition.ts"

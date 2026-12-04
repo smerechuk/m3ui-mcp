@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [workingDays, scheduleTasks, criticalPath, taskSpan, MGantt]
-keywords: [add working days, business days, due date, deadline, next working day, previous working day, holidays, calendar, termin, dodaj dni robocze, następny dzień roboczy, poprzedni dzień roboczy, święta, kalendarz, data realizacji]
+keywords: [add working days, business days, due date, deadline, next working day, previous working day, holidays, calendar]
 sources:
   - "pkg:src/composables/ganttSchedule.ts"
   - "pkg:src/composables/_ganttTime.ts"

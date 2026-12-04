@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.4"
 related: [pointsToRoute, getRoutedPath, smoothStepPoints, getStepPath, getSmoothStepPath, MFlow]
-keywords: [route, orthogonal route, edge route, reroute, segments, bend points, wire routing, edges reroutable, trasa krawędzi, segmenty, punkty załamania, przeciąganie segmentu, przewód, trasa ortogonalna]
+keywords: [route, orthogonal route, edge route, reroute, segments, bend points, wire routing, edges reroutable]
 sources:
   - "pkg:src/composables/flowPaths.ts"
   - "pkg:src/composables/useFlow.ts"

@@ -3,13 +3,12 @@ id: material-web-select
 kind: spec
 group: material-web
 title: "Select: md-filled-select, md-outlined-select, md-select-option"
-titlePl: "Lista wyboru (select)"
 summary: "Form-associated single-value select on md-field + md-menu: role=combobox with a listbox of options, 56dp field, 48dp options, typeahead, open keys Space/Enter/ArrowUp/Down, error text, required; M3UI MSelect is an object-valued v-model with docked or modal mode and no form name or typeahead."
 mdElements: [md-filled-select, md-outlined-select, md-select-option]
 mdStatus: stable
 m3ui: [MSelect, MMultiSelect, MAutocomplete]
 m3: { component: "Menus: exposed dropdown menu", url: "https://m3.material.io/components/menus", expressive: false }
-keywords: [select, dropdown, combobox, listbox, option, form associated, typeahead, filled, outlined, required, error text, lista rozwijana, wybór, pole wyboru, opcja, formularz, walidacja]
+keywords: [select, dropdown, combobox, listbox, option, form associated, typeahead, filled, outlined, required, error text]
 sources:
   - "material-web@875a8b6:docs/components/select.md:1-380"
   - "material-web@875a8b6:select/internal/select.ts:140-150"

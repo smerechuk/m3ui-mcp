@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3Theme }
 ssr: caveats
 since: "0.1.0"
 related: [useColorPalette, createM3UI, themeInitScript, useThemeTokens, MIconButton, MSegmentedButton]
-keywords: [theme, dark mode, light mode, system theme, color scheme, toggle, cycle, prefers-color-scheme, tryb ciemny, tryb jasny, motyw, przełącznik motywu, ciemny motyw, tryb systemowy]
+keywords: [theme, dark mode, light mode, system theme, color scheme, toggle, cycle, prefers-color-scheme]
 sources:
   - "pkg:src/composables/useTheme.ts"
   - "pkg:src/composables/_storageKeys.ts"

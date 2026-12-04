@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MStack }
 related: [MFlex, MDivider, MGrid, MSection, MList]
-keywords: [stack, flex stack, vertical stack, horizontal stack, divider, spacing, gap, stos, układ pionowy, układ poziomy, separator, odstęp, lista elementów]
+keywords: [stack, flex stack, vertical stack, horizontal stack, divider, spacing, gap, separator]
 sources:
   - "pkg:src/components/MStack.vue:1-79"
   - "pkg:src/__tests__/ssr.test.ts:65-77"

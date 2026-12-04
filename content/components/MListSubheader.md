@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MListSubheader }
 related: [MList, MListItem, MListGroup, MDivider]
-keywords: [list subheader, section header, list heading, label, group label, inset subheader, nagłówek sekcji, podtytuł listy, etykieta grupy, sekcja listy, nagłówek listy]
+keywords: [list subheader, section header, list heading, label, group label, inset subheader]
 sources:
   - "pkg:src/components/MListSubheader.vue"
   - "pkg:src/components/MList.vue"

@@ -3,13 +3,12 @@ id: material-web-ripple
 kind: spec
 group: material-web
 title: "Ripple: md-ripple"
-titlePl: "Efekt fali (ripple)"
 summary: "Hover and pressed state layer plus a touch-aware press ripple (450ms grow, 150ms touch delay, 225ms minimum hold) attached to a position:relative control; M3UI offers the v-ripple directive (pointerdown ripple only) and v-state-layer (hover 8%, focus/press 10%)."
 mdElements: [md-ripple]
 mdStatus: stable
 m3ui: [vRipple, vStateLayer]
 m3: { component: "State layers and ripple", url: "https://m3.material.io/foundations/interaction/states/overview", expressive: false }
-keywords: [ripple, state layer, hover, pressed, touch, press effect, interaction, v-ripple, v-state-layer, efekt fali, warstwa stanu, naciśnięcie, interakcja, dotyk]
+keywords: [ripple, state layer, hover, pressed, touch, press effect, interaction, v-ripple, v-state-layer]
 sources:
   - "material-web@875a8b6:docs/components/ripple.md:1-252"
   - "material-web@875a8b6:ripple/internal/ripple.ts:17-23"

@@ -7,7 +7,7 @@ ssr: ok
 since: "1.2.2"
 covers: [launchFireworks]
 related: [useConfetti, useReactions, MShape]
-keywords: [fireworks, celebration, rockets, burst, heart firework, show, canvas effect, success effect, major milestone, fajerwerki, świętowanie, rakiety, wybuch, serce, pokaz, efekt sukcesu, kamień milowy, wielkie osiągnięcie]
+keywords: [fireworks, celebration, rockets, burst, heart firework, show, canvas effect, success effect, major milestone]
 sources:
   - "pkg:src/composables/useFireworks.ts"
   - "pkg:src/composables/_effectCanvas.ts"

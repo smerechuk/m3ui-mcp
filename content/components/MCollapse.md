@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MCollapse }
 related: [MExpansionPanel, MTransition]
-keywords: [collapse, expand, animate, height, accordion, show more, show hide, animacja, zwijanie, rozwijanie, wysuwanie, animacja wysokości]
+keywords: [collapse, expand, animate, height, accordion, show more, show hide]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MCollapse.vue"

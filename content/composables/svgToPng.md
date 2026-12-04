@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: client-only
 since: "1.3.0"
 related: [toDrawSvg, itemSvg, MDrawCanvas, useDrawing, MExportButton]
-keywords: [svg to png, export png, rasterize, canvas to blob, download image, share image, scale, retina, blob, eksport png, rasteryzacja, svg na png, pobierz obraz, udostępnij obraz, skala, rysunek]
+keywords: [svg to png, export png, rasterize, canvas to blob, download image, share image, scale, retina, blob]
 sources:
   - "pkg:src/composables/drawGeometry.ts:390-405"
   - "pkg:src/components/MDrawCanvas.vue:634"

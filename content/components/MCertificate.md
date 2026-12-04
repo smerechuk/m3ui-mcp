@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MCertificate }
 related: [MSignaturePad, MQRCode, MReceipt, MTicket, MButton]
-keywords: [certificate, diploma, award, printable, a4, signature, seal, certyfikat, dyplom, zaświadczenie, wydruk, podpis, pieczęć]
+keywords: [certificate, diploma, award, printable, a4, signature, seal]
 sources:
   - "pkg:src/components/MCertificate.vue:1-351"
   - "pkg:src/__tests__/MCertificate.test.ts:5-32"

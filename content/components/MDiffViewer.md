@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MDiffViewer }
 related: [MCodeEditor, MRichTextEditor]
-keywords: [diff, compare, text diff, side by side, unified, changes, code review, diff viewer, porównanie tekstu, zmiany, podgląd różnic, recenzja kodu, diff kodu]
+keywords: [diff, compare, text diff, side by side, unified, changes, code review, diff viewer]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MDiffViewer.vue:1-234"

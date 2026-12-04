@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [parseMermaid, toDot, parseDot, MFlow, useFlow]
-keywords: [mermaid, export flowchart, serialize, diagram to text, markdown, subgraph, graph export, documentation, eksport diagramu, serializacja, diagram na tekst, dokumentacja, podgrafy, schemat blokowy]
+keywords: [mermaid, export flowchart, serialize, diagram to text, markdown, subgraph, graph export, documentation]
 sources:
   - "pkg:src/composables/flowFormats.ts"
   - "pkg:src/__tests__/flowFormats.test.ts"

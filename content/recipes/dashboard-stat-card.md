@@ -1,12 +1,11 @@
 ---
 id: dashboard-stat-card
 title: "Dashboard metric and KPI cards"
-titlePl: "Karta statystyki i KPI w panelu"
 devices: [phone, tablet, desktop]
 components: [MStatCard, MSparkline, MGrid, MSection]
 composables: []
 guidelines: [color, layout-adaptive, emphasis-and-hierarchy]
-keywords: [dashboard, stat card, kpi, metric, trend, sparkline, skeleton, panel kierownika, statystyka, wykres, wskaźnik]
+keywords: [dashboard, stat card, kpi, metric, trend, sparkline, skeleton]
 sources:
   - "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"
   - "https://m3.material.io/styles/color/roles"

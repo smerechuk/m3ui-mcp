@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MAppLayout }
 related: [MNavigationDrawer, MTopAppBar, MFab, MAbsolute, MNavigationSuite, MFooter]
-keywords: [app shell, layout, app layout, sidebar layout, admin layout, drawer header content footer, page shell, dashboard layout, szkielet aplikacji, układ strony, panel administracyjny, pasek boczny, nagłówek, stopka, układ z menu bocznym]
+keywords: [app shell, layout, app layout, sidebar layout, admin layout, drawer header content footer, page shell, dashboard layout]
 sources:
   - "pkg:src/components/MAppLayout.vue"
   - "pkg:src/components/MTopAppBar.vue:57-58"

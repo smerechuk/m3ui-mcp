@@ -2,14 +2,11 @@
 id: typography
 group: foundations
 title: "Typography and the type scale"
-titlePl: "Typografia i skala pisma"
 summary: "Use the 15 baseline type styles (display, headline, title, body, label × large/medium/small) for hierarchy and the 15 emphasized styles for selection, key actions and editorial moments; M3UI ships both as text-* utilities."
-summaryPl: "Hierarchię buduj 15 stylami bazowymi (display, headline, title, body, label × large/medium/small), a 15 stylów emphasized stosuj do zaznaczeń, kluczowych akcji i akcentów redakcyjnych; M3UI ma oba zestawy jako klasy text-*."
-keywords: [typography, type scale, font, text style, headline, title, body, label, emphasized, typografia, skala pisma, czcionka, nagłówek, tekst, etykieta, pogrubienie]
+keywords: [typography, type scale, font, text style, headline, title, body, label, emphasized]
 principles:
   - id: five-roles
     statement: "Map text to its role: display for short hero numbers or words, headline for screen and section titles, title for medium-emphasis headings in components, body for reading text, label for UI text in buttons, chips and tabs."
-    statementPl: "Dopasuj tekst do roli: display dla krótkich, dużych liczb lub słów, headline dla tytułów ekranu i sekcji, title dla nagłówków w komponentach, body dla tekstu do czytania, label dla tekstu interfejsu w przyciskach, chipach i zakładkach."
     url: "https://m3.material.io/styles/typography/applying-type"
     mechanisms:
       - kind: token
@@ -24,7 +21,6 @@ principles:
     gap: null
   - id: emphasized-for-emphasis
     statement: "Emphasized styles have the same size as their baseline twin but a heavier weight; use them for selected states, unread items, primary actions and headlines, alongside baseline styles, not instead of them."
-    statementPl: "Style emphasized mają rozmiar bliźniaczego stylu bazowego, ale większą grubość; używaj ich dla zaznaczeń, nieprzeczytanych elementów, głównych akcji i nagłówków, obok stylów bazowych, a nie zamiast nich."
     url: "https://m3.material.io/styles/typography/type-scale-tokens"
     mechanisms:
       - kind: token
@@ -33,7 +29,6 @@ principles:
     gap: "gaps.md#mtext-emphasized-variant"
   - id: components-default-baseline
     statement: "Material components use baseline styles by default; switch a component's text to emphasized deliberately where it signals importance."
-    statementPl: "Komponenty Material domyślnie używają stylów bazowych; tekst komponentu przełączaj na emphasized świadomie, tam gdzie sygnalizuje ważność."
     url: "https://m3.material.io/styles/typography/type-scale-tokens"
     mechanisms:
       - kind: class
@@ -42,7 +37,6 @@ principles:
     gap: "gaps.md#mtext-emphasized-variant"
   - id: limited-styles-per-screen
     statement: "Use few styles per screen and let size, weight and color build the hierarchy; too many sizes blur it."
-    statementPl: "Na jednym ekranie używaj niewielu stylów; hierarchię budują rozmiar, grubość i kolor, a nadmiar rozmiarów ją zaciera."
     url: "https://m3.material.io/styles/typography/applying-type"
     mechanisms:
       - kind: prop
@@ -54,7 +48,6 @@ principles:
     gap: null
   - id: legible-contrast
     statement: "Body and label text need at least 4.5:1 contrast with the background, large text at least 3:1."
-    statementPl: "Tekst body i label wymaga kontrastu co najmniej 4,5:1 z tłem, duży tekst co najmniej 3:1."
     url: "https://m3.material.io/styles/typography/applying-type"
     mechanisms:
       - kind: token
@@ -63,7 +56,6 @@ principles:
     gap: null
   - id: brand-and-plain-typefaces
     statement: "A type scale can use a brand typeface for display and headline styles and a plain typeface for title, body and label."
-    statementPl: "Skala pisma może używać kroju markowego dla display i headline oraz zwykłego kroju dla title, body i label."
     url: "https://m3.material.io/styles/typography/type-scale-tokens"
     mechanisms:
       - kind: css-var
@@ -72,7 +64,6 @@ principles:
     gap: "gaps.md#brand-typeface-token"
   - id: truncate-with-care
     statement: "Prefer wrapping to truncation for meaningful text; when space forces truncation, keep the full text reachable."
-    statementPl: "Zamiast ucinać ważny tekst, zawijaj go; gdy brak miejsca wymusza ucięcie, pełny tekst musi być osiągalny."
     url: "https://m3.material.io/styles/typography/applying-type"
     mechanisms:
       - kind: prop
@@ -89,71 +80,54 @@ tokens:
   - token: display-large
     group: typescale
     use: "One big number or word as the hero of a screen"
-    usePl: "Jedna duża liczba lub słowo jako bohater ekranu"
   - token: display-small
     group: typescale
     use: "Large KPI number on a stat card"
-    usePl: "Duża liczba wskaźnika na karcie statystyki"
   - token: headline-medium
     group: typescale
     use: "Screen title on a phone"
-    usePl: "Tytuł ekranu na telefonie"
   - token: headline-small
     group: typescale
     use: "Section title, dialog title"
-    usePl: "Tytuł sekcji, tytuł dialogu"
   - token: title-large
     group: typescale
     use: "Top app bar title, card title with emphasis"
-    usePl: "Tytuł górnego paska, wyraźny tytuł karty"
   - token: title-medium
     group: typescale
     use: "List item headline, card title"
-    usePl: "Tytuł elementu listy, tytuł karty"
   - token: title-small
     group: typescale
     use: "Small heading inside a component, table group heading"
-    usePl: "Mały nagłówek w komponencie, nagłówek grupy w tabeli"
   - token: body-large
     group: typescale
     use: "Default reading text on phones (body default in theme.css)"
-    usePl: "Domyślny tekst do czytania na telefonie (domyślny dla body w theme.css)"
   - token: body-medium
     group: typescale
     use: "Supporting text, table cells in a dense panel"
-    usePl: "Tekst pomocniczy, komórki tabeli w gęstym panelu"
   - token: body-small
     group: typescale
     use: "Captions, timestamps, helper text under fields"
-    usePl: "Podpisy, znaczniki czasu, tekst pomocy pod polem"
   - token: label-large
     group: typescale
     use: "Button and tab labels"
-    usePl: "Etykiety przycisków i zakładek"
   - token: label-medium
     group: typescale
     use: "Chip labels, navigation bar labels"
-    usePl: "Etykiety chipów i dolnej nawigacji"
   - token: label-small
     group: typescale
     use: "Badges, tiny metadata"
-    usePl: "Plakietki, drobne metadane"
   - token: title-medium-emphasized
     group: typescale
     use: "Selected or unread list item headline"
-    usePl: "Tytuł wybranego lub nieprzeczytanego elementu listy"
   - token: headline-small-emphasized
     group: typescale
     use: "Editorial headline that must lead the screen"
-    usePl: "Nagłówek redakcyjny, który ma prowadzić ekran"
   - token: label-large-emphasized
     group: typescale
     use: "Label of the primary action"
-    usePl: "Etykieta głównej akcji"
   - token: display-small-emphasized
     group: typescale
     use: "Hero count that should dominate (e.g. items left to pick)"
-    usePl: "Dominująca liczba (np. sztuk do zebrania)"
 sources:
   - "https://m3.material.io/styles/typography/applying-type"
   - "https://m3.material.io/styles/typography/type-scale-tokens"

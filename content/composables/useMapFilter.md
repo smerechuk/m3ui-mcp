@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3MapFilter }
 ssr: caveats
 since: "1.0.3"
 related: [MMap, MMapFilter, useMap, useMapLayers]
-keywords: [map filter, layer filter, setfilter, filter expression, range slider filter, date filter, distinct values, querysourcefeatures, restore style filter, filtr mapy, filtr warstwy, wyrażenie filtru, suwak zakresu, filtr dat, unikalne wartości, przywróć filtr stylu]
+keywords: [map filter, layer filter, setfilter, filter expression, range slider filter, date filter, distinct values, querysourcefeatures, restore style filter]
 sources:
   - "pkg:src/composables/useMapFilter.ts"
   - "pkg:src/composables/useMap.ts"

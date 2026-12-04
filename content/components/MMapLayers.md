@@ -9,7 +9,7 @@ peerDependencies:
   - maplibre-gl
 nuxt: { autoImport: true, name: MMapLayers }
 related: [MMap, MMapBaseLayers, MMapControl, MMapFilter, MMapIdentify, useMapLayers, genericAdapter, orvianAdapter]
-keywords: [map layers, layer list, layer switcher, opacity, legend, groups, visibility, warstwy mapy, lista warstw, przezroczystość, legenda, widoczność]
+keywords: [map layers, layer list, layer switcher, opacity, legend, groups, visibility]
 sources:
   - "pkg:src/components/MMap.vue:122-125"
   - "pkg:src/components/MMap.vue:396"

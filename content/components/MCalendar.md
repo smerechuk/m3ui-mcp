@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MCalendar }
 related: [MScheduler, MDatePicker, MCalendarHeatmap, MAvailabilityCalendar, MTimeline]
-keywords: [calendar, month grid, monthly calendar, events, schedule, date click, kalendarz, kalendarz miesięczny, siatka miesiąca, wydarzenia, terminarz]
+keywords: [calendar, month grid, monthly calendar, events, schedule, date click]
 sources:
   - "pkg:src/components/MCalendar.vue:1-200"
   - "pkg:src/composables/useLocale.ts:19-20"

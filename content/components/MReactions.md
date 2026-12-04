@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MReactions }
 related: [MCommentThread, MChatBubble, MChip, MEmojiSelector, MMenu]
-keywords: [reactions, emoji reactions, likes, chips, emoji picker, reakcje, emoji, polubienia, reakcja]
+keywords: [reactions, emoji reactions, likes, chips, emoji picker, reakcje, emoji, polubienia]
 sources:
   - "pkg:src/components/MReactions.vue"
   - "pkg:src/composables/useLocale.ts"

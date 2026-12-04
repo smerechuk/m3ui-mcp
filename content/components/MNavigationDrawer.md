@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MNavigationDrawer }
 related: [MNavigationRail, MNavigationBar, MNavigationSuite, MAppLayout, MSideSheet, MTopAppBar, MBottomSheet]
-keywords: [navigation drawer, sidebar, side menu, side navigation, modal drawer, hamburger menu, collapsed sidebar, nested navigation, szuflada nawigacji, menu boczne, panel boczny, pasek boczny, zwijany panel, nawigacja admin]
+keywords: [navigation drawer, sidebar, side menu, side navigation, modal drawer, collapsed sidebar, nested navigation]
 sources:
   - "pkg:src/plugin.ts"
   - "pkg:src/components/MNavigationDrawer.vue"

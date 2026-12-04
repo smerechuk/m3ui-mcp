@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MShape }
 related: [shapeNames, MAspectRatio, MAvatar, MIcon, MLoadingIndicator, useConfetti, vSparkle, useSpring]
-keywords: [shape, expressive shape, shape morph, clip path, cookie shape, flower, heart, burst, avatar shape, decorative shape, kształt, kształt ekspresyjny, morfing, przycinanie obrazu, maska, dekoracja, ikona w kształcie, awatar]
+keywords: [shape, expressive shape, shape morph, clip path, cookie shape, flower, heart, burst, avatar shape, decorative shape]
 sources:
   - "pkg:src/components/MShape.vue:1-127"
   - "pkg:src/__tests__/MShape.test.ts:5-56"

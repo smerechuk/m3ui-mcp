@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MEmoji }
 related: [MEmojiButton, MEmojiSelector, MIcon]
-keywords: [emoji, icon, emoticon, unicode, symbol, inline emoji, emotikona, reakcja, znak]
+keywords: [emoji, icon, emoticon, unicode, symbol, inline emoji]
 sources:
   - "pkg:src/components/MEmoji.vue"
   - "pkg:src/__tests__/ssr.test.ts"

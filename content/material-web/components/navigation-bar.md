@@ -3,13 +3,12 @@ id: material-web-navigation-bar
 kind: spec
 group: material-web
 title: "Navigation bar: md-navigation-bar, md-navigation-tab (labs)"
-titlePl: "Dolny pasek nawigacji"
 summary: "Labs bottom navigation: 80dp bar, 64×32dp pill indicator, tab icons and labels with optional badge, role=tablist/tab, roving tabindex with arrows and End, active-index; M3UI MNavigationBar and MShortNavigationBar are buttons in a nav with no roles."
 mdElements: [md-navigation-bar, md-navigation-tab, md-gb-nav-bar, md-gb-nav-bar-item]
 mdStatus: labs
 m3ui: [MNavigationBar, MShortNavigationBar, MNavigationRail, MNavigationSuite]
 m3: { component: "Navigation bar", url: "https://m3.material.io/components/navigation-bar", expressive: true }
-keywords: [navigation bar, bottom navigation, bottom bar, tab, tablist, pill indicator, badge, labs, pasek nawigacji, dolna nawigacja, zakładka nawigacji, wskaźnik, plakietka]
+keywords: [navigation bar, bottom navigation, bottom bar, tab, tablist, pill indicator, badge, labs]
 sources:
   - "material-web@875a8b6:labs/navigationbar/internal/navigation-bar.ts:23-160"
   - "material-web@875a8b6:labs/navigationtab/internal/navigation-tab.ts:29-130"

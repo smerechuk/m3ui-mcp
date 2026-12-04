@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTree }
 related: [MTreeTable, MList, MCheckbox, MExpansionPanel, MNavigationDrawer, MIcon]
-keywords: [tree, tree view, hierarchy, nested nodes, expand collapse, folders, categories, checkable tree, cascade selection, drzewo, widok drzewa, hierarchia, węzły, rozwijanie, kategorie, lokalizacje, zaznaczanie kaskadowe]
+keywords: [tree, tree view, hierarchy, nested nodes, expand collapse, folders, categories, checkable tree, cascade selection]
 sources:
   - "pkg:src/components/MTree.vue"
   - "pkg:src/components/_MTreeNode.vue"

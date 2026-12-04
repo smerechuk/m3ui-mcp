@@ -10,7 +10,7 @@ source:
   path: "src/examples/shifts"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/shifts"
   site: "https://m3ui.dev/examples/shifts"
-keywords: [shifts, rota, resource timeline, schedule, staff, overlap, zmiany, grafik, harmonogram pracowników, nakładanie, planowanie zmian]
+keywords: [shifts, rota, resource timeline, schedule, staff, overlap]
 sources:
   - "docs@a6d865f:src/examples/shifts/README.md"
   - "docs@a6d865f:src/examples/registry.ts:183-191"

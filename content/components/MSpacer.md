@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSpacer }
 related: [MFlex, MStack, MToolbar, MCenter]
-keywords: [spacer, flex, grow, gap, alignment, push, odstęp, rozpychacz, układ, pasek narzędzi]
+keywords: [spacer, flex, grow, gap, alignment, push]
 sources:
   - "pkg:src/components/MSpacer.vue"
   - "pkg:dist/api.json"

@@ -42,8 +42,7 @@
     "total",
     "two lines"
    ],
-   "popularity": 73736,
-   "pl": []
+   "popularity": 73736
   },
   {
    "name": "close",
@@ -80,8 +79,7 @@
     "x",
     "x mark"
    ],
-   "popularity": 137239,
-   "pl": []
+   "popularity": 137239
   },
   {
    "name": "delete",
@@ -120,11 +118,7 @@
     "trash",
     "waste"
    ],
-   "popularity": 71784,
-   "pl": [
-    "usuń",
-    "kosz"
-   ]
+   "popularity": 71784
   },
   {
    "name": "home",
@@ -182,8 +176,7 @@
     "website",
     "window"
    ],
-   "popularity": 168883,
-   "pl": []
+   "popularity": 168883
   },
   {
    "name": "inventory_2",
@@ -223,12 +216,7 @@
     "three dimensional",
     "warehouse"
    ],
-   "popularity": 11016,
-   "pl": [
-    "magazyn",
-    "paczka",
-    "karton"
-   ]
+   "popularity": 11016
   },
   {
    "name": "qr_code_scanner",
@@ -274,12 +262,7 @@
     "urls",
     "website"
    ],
-   "popularity": 7412,
-   "pl": [
-    "skaner",
-    "skanuj",
-    "kod kreskowy"
-   ]
+   "popularity": 7412
   },
   {
    "name": "search",
@@ -320,11 +303,7 @@
     "view",
     "zoom"
    ],
-   "popularity": 184408,
-   "pl": [
-    "szukaj",
-    "wyszukaj"
-   ]
+   "popularity": 184408
   },
   {
    "name": "settings",
@@ -369,8 +348,7 @@
     "system",
     "tools"
    ],
-   "popularity": 120857,
-   "pl": []
+   "popularity": 120857
   }
  ]
 }

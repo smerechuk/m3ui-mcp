@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MNavigationRail }
 related: [MNavigationBar, MShortNavigationBar, MNavigationDrawer, MNavigationSuite, MFab, MFabMenu, MBadge, MTopAppBar]
-keywords: [navigation rail, side navigation, vertical navigation, wide navigation rail, expanded rail, modal rail, sidebar, tablet navigation, desktop navigation, rail with fab, boczna nawigacja, pasek boczny, nawigacja pionowa, szyna nawigacyjna, rozwijana nawigacja, panel boczny, tablet, nawigacja modalna]
+keywords: [navigation rail, side navigation, vertical navigation, wide navigation rail, expanded rail, modal rail, sidebar, tablet navigation, desktop navigation, rail with fab, tablet]
 sources:
   - "pkg:src/components/MNavigationRail.vue:1-642"
   - "pkg:src/composables/_useItemLink.ts:1-19"

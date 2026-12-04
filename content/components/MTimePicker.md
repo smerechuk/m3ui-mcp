@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTimePicker }
 related: [MTimePickerModal, MTimeScroll, MDatePicker, MScrollField]
-keywords: [time picker, hour minute, clock input, dropdown time, schedule, wybór czasu, godzina, minuta, zegar, harmonogram]
+keywords: [time picker, hour minute, clock input, dropdown time, schedule, zegar]
 sources:
   - "pkg:src/components/MTimePicker.vue:14-47"
   - "pkg:src/components/MTimePicker.vue:49-149"

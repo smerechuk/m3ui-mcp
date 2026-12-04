@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MScheduler }
 related: [MCalendar, MResourceTimeline, MGantt, MTimePicker, MDatePicker]
-keywords: [scheduler, week view, day view, time grid, timetable, all day, calendar grid, harmonogram, grafik, widok tygodnia, widok dnia, siatka godzin]
+keywords: [scheduler, week view, day view, time grid, timetable, all day, calendar grid]
 sources:
   - "pkg:src/components/MScheduler.vue:1-425"
   - "pkg:src/__tests__/MScheduler.test.ts:14-122"

@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3Gantt }
 ssr: caveats
 since: "1.3.0"
 related: [MGantt, MGanttControls, useResourceTimeline, scheduleTasks, criticalPath, rollupSummaries]
-keywords: [gantt, chart state, controls, injection, undo, redo, zoom, scroll to task, selection, add task, link tasks, template ref, stan wykresu, sterowanie wykresem, cofnij, ponów, zaznaczenie, dodaj zadanie, ścieżka krytyczna]
+keywords: [gantt, chart state, controls, injection, undo, redo, zoom, scroll to task, selection, add task, link tasks, template ref]
 sources:
   - "pkg:src/composables/_useTimeAxis.ts"
   - "pkg:src/composables/useGantt.ts"

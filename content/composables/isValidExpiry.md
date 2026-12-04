@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.4.0"
 related: [isValidCardNumber, detectCardBrand, luhnCheck, formatCardNumber, MCreditCardInput]
-keywords: [card expiry, expiration date, mm/yy, valid through, credit card date, expired card, payment form, data ważności, termin ważności karty, karta wygasła, miesiąc rok, walidacja daty, formularz płatności]
+keywords: [card expiry, expiration date, mm/yy, valid through, credit card date, expired card, payment form]
 sources:
   - "pkg:src/composables/cardBrand.ts"
   - "pkg:src/components/MCreditCardInput.vue"

@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3Spring }
 ssr: ok
 since: "1.0.0"
 related: [motionSprings, motionEasings, motionDurations, cubicBezier, useScrollReveal, useContainerTransform, MShape]
-keywords: [spring, physics, animation, motion, spatial, effects, damping, stiffness, retarget, bounce, number animation, sprężyna, fizyka, animacja, ruch, tłumienie, sztywność, odbicie, płynne przejście liczb, animacja wartości]
+keywords: [spring, physics, animation, motion, spatial, effects, damping, stiffness, retarget, bounce, number animation]
 sources:
   - "pkg:src/composables/_useSpring.ts"
   - "pkg:src/composables/motion.ts"

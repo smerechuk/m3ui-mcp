@@ -11,7 +11,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MTabs }
 related: [MSegmentedButton, MNavigationBar, MNavigationRail, MChip, MStepper]
-keywords: [tabs, tab bar, tab row, primary tabs, secondary tabs, indicator, scrollable tabs, zakładki, karty, pasek zakładek, przełącznik widoków, wskaźnik, przewijane zakładki]
+keywords: [tabs, tab bar, tab row, primary tabs, secondary tabs, indicator, scrollable tabs]
 sources:
   - "pkg:src/components/MTabs.vue"
   - "pkg:src/__tests__/MTabs.test.ts"

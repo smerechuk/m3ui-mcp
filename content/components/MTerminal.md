@@ -10,7 +10,7 @@ peerDependencies:
   - "@xterm/addon-fit"
 nuxt: { autoImport: true, name: MTerminal }
 related: [MCodeEditor, MJsonViewer, MScrollable]
-keywords: [terminal, xterm, console, cli, shell, log viewer, stdout, command prompt, terminal interaktywny, konsola, logi, wiersz poleceń]
+keywords: [terminal, xterm, console, cli, shell, log viewer, stdout, command prompt]
 sources:
   - "pkg:src/components/MTerminal.vue:1-177"
   - "pkg:src/terminal.ts:1"

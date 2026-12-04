@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MExpansionPanel }
 related: [MListGroup, MTree, MCard, MTabs, MStepper]
-keywords: [expansion panel, accordion, collapsible, collapse, expand, disclosure, details, faq, section, panel rozwijany, akordeon, zwijany, rozwijana sekcja, szczegóły, sekcja]
+keywords: [expansion panel, accordion, collapsible, collapse, expand, disclosure, details, faq, section]
 sources:
   - "pkg:src/components/MExpansionPanel.vue"
   - "pkg:dist/api.json"

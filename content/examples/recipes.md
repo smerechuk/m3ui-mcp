@@ -10,7 +10,7 @@ source:
   path: "src/examples/recipes"
   github: "https://github.com/SrWither/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/recipes"
   site: "https://m3ui.dev/examples/recipes"
-keywords: [recipes, dynamic color, content color, mscheme, seed color, shape morph, cook mode, przepisy, kolor dynamiczny, kolor z obrazka, schemat kolorów, morfing kształtów]
+keywords: [recipes, dynamic color, content color, mscheme, seed color, shape morph, cook mode]
 sources:
   - "docs@a6d865f:src/examples/recipes/README.md"
   - "docs@a6d865f:src/examples/registry.ts:129-137"

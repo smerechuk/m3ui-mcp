@@ -2,14 +2,11 @@
 id: layout-adaptive
 group: foundations
 title: "Adaptive layout: window size classes and canonical layouts"
-titlePl: "Układ adaptacyjny: klasy rozmiaru okna i układy kanoniczne"
 summary: "M3 changes layout at width breakpoints (compact, medium, expanded, large, extra-large) and offers three canonical layouts (list-detail, supporting pane, feed); M3UI has useWindowSizeClass plus components that measure their own width: MNavigationSuite, MListDetail, MSupportingPane."
-summaryPl: "M3 zmienia układ na progach szerokości (compact, medium, expanded, large, extra-large) i oferuje trzy układy kanoniczne (list-detail, supporting pane, feed); M3UI ma useWindowSizeClass oraz komponenty mierzące własną szerokość: MNavigationSuite, MListDetail, MSupportingPane."
-keywords: [adaptive, responsive, breakpoint, window size class, compact, medium, expanded, list-detail, supporting pane, feed, navigation rail, navigation bar, tablet, phone, adaptacyjny, responsywny, punkt przerwania, klasa rozmiaru okna, telefon, lista i szczegóły]
+keywords: [adaptive, responsive, breakpoint, window size class, compact, medium, expanded, list-detail, supporting pane, feed, navigation rail, navigation bar, tablet, phone]
 principles:
   - id: size-classes
     statement: "Design for width classes, not devices: compact under 600, medium 600-839, expanded 840-1199, large 1200-1599, extra-large from 1600; most vertically scrolling apps only need the width classes."
-    statementPl: "Projektuj dla klas szerokości, nie urządzeń: compact poniżej 600, medium 600-839, expanded 840-1199, large 1200-1599, extra-large od 1600; większość aplikacji przewijanych pionowo wystarczy same klasy szerokości."
     url: "https://m3.material.io/blog/material-you-large-screens"
     mechanisms:
       - kind: composable
@@ -21,7 +18,6 @@ principles:
     gap: null
   - id: measure-the-container
     statement: "Adapt to the space a component actually gets (a column, a dialog, a split-screen window), not only to the physical screen."
-    statementPl: "Dostosowuj się do miejsca, które komponent faktycznie dostaje (kolumna, dialog, okno w trybie podzielonym), a nie tylko do ekranu fizycznego."
     url: "https://m3.material.io/foundations/layout/canonical-examples/overview"
     mechanisms:
       - kind: composable
@@ -33,7 +29,6 @@ principles:
     gap: null
   - id: list-detail
     statement: "List-detail shows one pane at compact widths (list or detail, with a way back) and two panes side by side from expanded; medium may use either, one pane recommended."
-    statementPl: "List-detail pokazuje jeden panel przy szerokości compact (lista albo szczegóły, z drogą powrotną) i dwa obok siebie od expanded; medium może użyć obu opcji, zalecany jest jeden panel."
     url: "https://m3.material.io/foundations/layout/canonical-examples/list-detail"
     mechanisms:
       - kind: component
@@ -45,7 +40,6 @@ principles:
     gap: null
   - id: supporting-pane
     statement: "A supporting pane sits beside the main content when there is room for two panes and moves below it, or into a bottom sheet, when there is not."
-    statementPl: "Panel pomocniczy leży obok głównej treści, gdy jest miejsce na dwa panele, a przesuwa się pod nią lub do arkusza dolnego, gdy go brak."
     url: "https://m3.material.io/foundations/layout/canonical-examples/overview"
     mechanisms:
       - kind: component
@@ -57,7 +51,6 @@ principles:
     gap: null
   - id: navigation-follows-width
     statement: "Switch the navigation component by size: a bottom navigation bar on compact windows, a navigation rail on larger ones, a drawer for deep or wide structures."
-    statementPl: "Komponent nawigacji zmieniaj według rozmiaru: dolny pasek nawigacji dla okien compact, szyna nawigacji dla większych, szuflada dla głębokich lub szerokich struktur."
     url: "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"
     mechanisms:
       - kind: component
@@ -75,7 +68,6 @@ principles:
     gap: null
   - id: css-breakpoints-for-simple-cases
     statement: "Use plain CSS breakpoints for show/hide of fixed pieces; reach for size classes when structure, not visibility, changes."
-    statementPl: "Do prostego pokazywania i ukrywania stałych elementów używaj zwykłych punktów przerwania CSS; po klasy rozmiaru sięgaj, gdy zmienia się struktura, a nie widoczność."
     url: "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"
     mechanisms:
       - kind: component
@@ -84,7 +76,6 @@ principles:
     gap: null
   - id: server-render-at-real-size
     statement: "Render the first paint at the user's real window size, not compact, so adaptive layouts do not flash the phone layout on a desktop."
-    statementPl: "Pierwsze renderowanie wykonuj w rzeczywistym rozmiarze okna użytkownika, a nie compact, aby układy adaptacyjne nie błyskały układem telefonu na komputerze."
     url: "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"
     mechanisms:
       - kind: option
@@ -96,7 +87,6 @@ principles:
     gap: null
   - id: shell-slots
     statement: "A product shell has stable regions: navigation, top bar, content, optional bottom bar and a primary action."
-    statementPl: "Powłoka produktu ma stałe obszary: nawigacja, górny pasek, treść, opcjonalny dolny pasek i główna akcja."
     url: "https://m3.material.io/foundations/layout/understanding-layout/overview"
     mechanisms:
       - kind: component

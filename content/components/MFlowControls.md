@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MFlowControls }
 related: [MFlow, MFlowMinimap, MFlowNode, MFlowHandle, useFlow, MIconButton]
-keywords: [flow controls, zoom, fit view, lock, undo, redo, toolbar, flow, panel sterowania, powiększenie, blokada, cofnij, ponów]
+keywords: [flow controls, zoom, fit view, lock, undo, redo, toolbar, flow]
 sources:
   - "pkg:src/components/MFlowControls.vue:1-110"
   - "pkg:src/composables/_flowPanel.ts:1-13"

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MPagination }
 related: [MDataTable, MTable, MInfiniteScroll, MIconButton, MSearchField]
-keywords: [pagination, pager, page, previous next, range label, paging, table footer, paginacja, strony, następna strona, poprzednia strona, stronicowanie, numer strony]
+keywords: [pagination, pager, page, previous next, range label, paging, table footer]
 sources:
   - "pkg:src/components/MPagination.vue"
   - "pkg:src/__tests__/MPagination.test.ts"

@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [getBezierPath, getSmoothStepPath, getStepPath, getStraightPath, MFlow]
-keywords: [arrow, arrowhead, marker, edge end, svg path, closed arrow, open arrow, target angle, strzałka, grot, znacznik, koniec krawędzi, kąt]
+keywords: [arrow, arrowhead, marker, edge end, svg path, closed arrow, open arrow, target angle]
 sources:
   - "pkg:src/composables/flowPaths.ts"
   - "pkg:src/components/_MFlowEdge.vue"

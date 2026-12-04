@@ -3,13 +3,12 @@ id: material-web-toolbar
 kind: spec
 group: material-web
 title: "Toolbar: md-gb-toolbar (labs gb, Expressive)"
-titlePl: "Pasek narzędzi"
 summary: "Labs gb toolbar of buttons and icon buttons: floating pill (64dp tall or 64dp wide vertical) or docked full-width bar (64dp, square), colour standard or vibrant, slots leading/default/trailing; no role of its own; M3UI MToolbar adds a paired FAB, collapse on scroll and surface/primary/secondary/tertiary colours."
 mdElements: [md-gb-toolbar]
 mdStatus: labs-gb
 m3ui: [MToolbar, MFabMenu, MBottomAppBar]
 m3: { component: "Toolbars", url: "https://m3.material.io/components/toolbars", expressive: true }
-keywords: [toolbar, floating toolbar, docked toolbar, vertical, vibrant, standard, actions, expressive, labs gb, pasek narzędzi, pływający, zadokowany, pionowy, akcje]
+keywords: [toolbar, floating toolbar, docked toolbar, vertical, vibrant, standard, actions, expressive, labs gb]
 sources:
   - "material-web@875a8b6:labs/gb/components/toolbar/toolbar-element.ts:20-100"
   - "material-web@875a8b6:labs/gb/components/toolbar/toolbar.ts:11-20"

@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [shapePath, smoothPoints, simulatePressure, itemSvg, toDrawSvg, MDrawCanvas]
-keywords: [stroke, path, svg path, outline, freehand, pressure, variable width, ink, pen, brush, marker, highlighter, ślad, ścieżka svg, kontur, odręczne, nacisk, zmienna grubość, pióro, pędzel]
+keywords: [stroke, path, svg path, outline, freehand, pressure, variable width, ink, pen, brush, marker, highlighter]
 sources:
   - "pkg:src/composables/drawGeometry.ts:5-24"
   - "pkg:src/composables/drawGeometry.ts:55-61"

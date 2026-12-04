@@ -4,7 +4,7 @@
 
 A local MCP server (stdio) with a complete, verified knowledge base for **`@m3ui-vue/m3ui-vue` (1.10.2)**, the optional **`@m3ui-vue/nuxt` (0.7.0)** module, and **Material Design 3** / **M3 Expressive** guidelines — designed for any **Vue 3** project (Vite, SPA, SSR, Astro) or **Nuxt 3/4**.
 
-Search supports both **English and Polish** — queries, synonyms, stemming and stop-words work in either language.
+Search works on English names and descriptions, with synonyms, typo tolerance and prefixes.
 
 All API tables (`props`, `events`, `slots`, `exposed`, `types`, `tokens`, `locale`) are generated automatically from the package's `dist/api.json` and `.d.ts` files (P1). Curated descriptions, M3 principles, screen recipes, and verified per-component SFC examples live in `content/`.
 
@@ -88,7 +88,7 @@ follow-up call (e.g. with `sections` or `offset`). Errors return `isError` with 
 | `list_composables`, `get_composable`, `get_directive` | `entry?`, `kind?` / `name` | Composables, functions, constants, directives (`useM3*` names in Nuxt) |
 | `get_type` | `name` | Type source and usage sites |
 | `get_tokens`, `find_token` | `group?` / `intent` | Tokens with Tailwind classes; token suggestion from a description ("card background on surface") |
-| `list_guidelines`, `get_guideline` | `group?` / `topic`, `lang?`, `sections?` | M3 and Expressive guidelines plus Material Web cards (kind `spec`, group `material-web`: M3 facts, not M3UI API) |
+| `list_guidelines`, `get_guideline` | `group?` / `topic`, `sections?` | M3 and Expressive guidelines plus Material Web cards (kind `spec`, group `material-web`: M3 facts, not M3UI API) |
 | `list_recipes`, `get_recipe` | `device?` / `id`, `sections?` | Screen patterns with code |
 | `list_examples`, `get_example` | `relevance?` / `id` | Summaries of the upstream example apps |
 | `get_demo_source` | `component`, `offset?` | Demo page from `.cache` (read-only, no license) |

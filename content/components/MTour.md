@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTour }
 related: [MTooltip, MDialog, MButton, MIcon]
-keywords: [tour, walkthrough, onboarding, coach marks, spotlight, step guide, przewodnik, samouczek, podpowiedzi krok po kroku, wdrożenie]
+keywords: [tour, walkthrough, onboarding, coach marks, spotlight, step guide]
 sources:
   - "pkg:src/components/MTour.vue:1-403"
   - "pkg:src/__tests__/MTour.test.ts:31-102"

@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MTimeScroll }
 related: [MScrollField, MTimePickerModal, MTimePicker]
-keywords: [time scroll, scroll wheel, time wheel, expressive time picker, am pm, hour minute wheel, rolka czasu, wybór godziny, pokrętło]
+keywords: [time scroll, scroll wheel, time wheel, expressive time picker, am pm, hour minute wheel]
 sources:
   - "pkg:src/components/MTimeScroll.vue:14-78"
   - "pkg:src/components/MTimeScroll.vue:80-161"

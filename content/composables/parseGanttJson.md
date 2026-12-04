@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [toGanttJson, parseGanttCsv, parseMsProjectXml, scheduleTasks, MGantt]
-keywords: [import, json, parse, load plan, restore, validate tasks, syntax error, bare array, envelope, wczytaj plan, import json, odczyt, przywrócenie planu, walidacja zadań, błąd składni]
+keywords: [import, json, parse, load plan, restore, validate tasks, syntax error, bare array, envelope, import json]
 sources:
   - "pkg:src/composables/ganttFormats.ts"
   - "pkg:src/__tests__/ganttFormats.test.ts"

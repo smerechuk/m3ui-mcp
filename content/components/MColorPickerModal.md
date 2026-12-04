@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MColorPickerModal }
 related: [MColorPicker, MDialog]
-keywords: [color picker modal, modal color, dialog color picker, swatches, alpha, eyedropper, próbnik kolorów modalny, okno wyboru koloru, paleta]
+keywords: [color picker modal, modal color, dialog color picker, swatches, alpha, eyedropper]
 sources:
   - "pkg:src/components/MColorPickerModal.vue:18-42"
   - "pkg:src/components/MColorPickerModal.vue:50-88"

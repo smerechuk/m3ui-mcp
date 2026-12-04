@@ -3,13 +3,12 @@ id: material-web-chips
 kind: spec
 group: material-web
 title: "Chips: md-chip-set, md-assist-chip, md-filter-chip, md-input-chip, md-suggestion-chip, md-gb-chip"
-titlePl: "Chipy (filtry, sugestie, wprowadzone wartości)"
 summary: "Four M3 chip types in a chip set that is one tab stop with arrow-key navigation (role toolbar); multi-action chips move between primary and remove actions with arrows; 32dp, corner-small."
 mdElements: [md-chip-set, md-assist-chip, md-filter-chip, md-input-chip, md-suggestion-chip, md-gb-chip]
 mdStatus: stable
 m3ui: [MChip, MTagInput]
 m3: { component: "Chips", url: "https://m3.material.io/components/chips", expressive: false }
-keywords: [chip, chips, chip set, filter chip, assist chip, input chip, suggestion chip, removable, roving tabindex, filtr, etykieta, tag, usuń, zestaw chipów]
+keywords: [chip, chips, chip set, filter chip, assist chip, input chip, suggestion chip, removable, roving tabindex, tag]
 sources:
   - "material-web@875a8b6:docs/components/chip.md:49-345"
   - "material-web@875a8b6:chips/internal/chip-set.ts:30-90"

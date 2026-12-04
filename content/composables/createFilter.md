@@ -7,7 +7,7 @@ ssr: ok
 since: "1.6.1"
 covers: [createRule, createGroup, operatorsFor, countRules, FILTER_OPERATORS, filterRows, matchesFilter, isComplete]
 related: [MFilterBuilder, MForm]
-keywords: [filter, filter builder, createfilter, createrule, filterrows, matchesfilter, countrules, operatorsfor, filter_operators, filtr, budowniczy filtrów, filtrowanie wierszy]
+keywords: [filter, filter builder, createfilter, createrule, filterrows, matchesfilter, countrules, operatorsfor, filter_operators]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/composables/filterBuilder.ts:89-96"

@@ -3,13 +3,12 @@ id: material-web-dialog
 kind: spec
 group: material-web
 title: "Dialog: md-dialog"
-titlePl: "Okno dialogowe"
 summary: "Modal dialog on a native <dialog>: 280–560dp wide, extra-large corners, headline/content/actions slots, scrim at 32%, built-in focus trap, Escape and scrim click cancel, alert type, form method=dialog and returnValue; M3UI MDialog has Escape stack and scroll lock but no focus trap."
 mdElements: [md-dialog]
 mdStatus: stable
 m3ui: [MDialog, MConfirmDialog]
 m3: { component: "Dialogs", url: "https://m3.material.io/components/dialogs", expressive: false }
-keywords: [dialog, modal, alertdialog, scrim, focus trap, escape, returnvalue, form method dialog, confirm, okno dialogowe, modalne, potwierdzenie, pułapka fokusu, zasłona]
+keywords: [dialog, modal, alertdialog, scrim, focus trap, escape, returnvalue, form method dialog, confirm]
 sources:
   - "material-web@875a8b6:docs/components/dialog.md:20-150"
   - "material-web@875a8b6:dialog/internal/dialog.ts:176-252"

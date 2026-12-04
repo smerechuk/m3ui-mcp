@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MBodyMap }
 related: [MOdontogram, MVitalsChart, MSeatMap, useLocale]
-keywords: [body map, anatomy, pain map, injury, medical, silhouette, svg, heatmap, mapa ciała, ból, uraz, sylwetka, medycyna, pacjent, bhp]
+keywords: [body map, anatomy, pain map, injury, medical, silhouette, svg, heatmap]
 sources:
   - "pkg:src/components/MBodyMap.vue"
   - "pkg:src/composables/useLocale.ts"

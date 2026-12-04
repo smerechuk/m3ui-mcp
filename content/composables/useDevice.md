@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3Device }
 ssr: caveats
 since: "0.4.0"
 related: [useWindowSizeClass, widthSizeClass, viewportFromHeaders, MResponsive]
-keywords: [device, is mobile, mobile detection, viewport width, breakpoint 768, resize listener, phone check, responsive flag, urządzenie, czy mobilny, wykrywanie telefonu, szerokość okna, punkt graniczny 768, telefon, tablet, responsywność]
+keywords: [device, is mobile, mobile detection, viewport width, breakpoint 768, resize listener, phone check, responsive flag, tablet]
 sources:
   - "pkg:src/composables/useDevice.ts"
   - "pkg:src/__tests__/ssr.test.ts"

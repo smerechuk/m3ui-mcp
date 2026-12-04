@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MDateRangePickerModal }
 related: [MDateRangePicker, MDatePickerModal, MDatePicker, MAvailabilityCalendar, MDialog]
-keywords: [date range modal, modal range picker, dialog date range, period dialog, zakres dat modalny, okno wyboru zakresu, okres, kalendarz]
+keywords: [date range modal, modal range picker, dialog date range, period dialog]
 sources:
   - "pkg:src/components/MDateRangePickerModal.vue:18-46"
   - "pkg:src/components/MDateRangePickerModal.vue:60-145"

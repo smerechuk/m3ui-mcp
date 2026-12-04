@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3Map }
 ssr: caveats
 since: "1.0.3"
 related: [MMap, MMapMarker, MMapGeoJson, MMapControl, useMapLayers, useMapFilter, setMapWorker]
-keywords: [map, maplibre, maplibre-gl, map instance, map events, layer events, on layer click, onready, styleversion, activetool, own layer, custom control, side panel, mapa, instancja mapy, zdarzenia mapy, kliknięcie warstwy, własna warstwa, panel boczny, narzędzie mapy]
+keywords: [map, maplibre, maplibre-gl, map instance, map events, layer events, on layer click, onready, styleversion, activetool, own layer, custom control, side panel]
 sources:
   - "pkg:src/composables/useMap.ts"
   - "pkg:src/components/MMap.vue"

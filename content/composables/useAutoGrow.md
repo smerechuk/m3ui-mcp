@@ -6,7 +6,7 @@ nuxt: { autoImport: true, name: useM3AutoGrow }
 ssr: ok
 since: "1.2.0"
 related: [MTextField, MSearchField]
-keywords: [textarea, auto grow, autosize, auto resize, multiline, chat composer, comment box, min rows, max rows, grows with text, pole wieloliniowe, automatyczna wysokość, rosnące pole tekstowe, textarea rośnie, komentarz, notatka, wiersze]
+keywords: [textarea, auto grow, autosize, auto resize, multiline, chat composer, comment box, min rows, max rows, grows with text]
 sources:
   - "pkg:src/composables/useAutoGrow.ts"
   - "pkg:src/components/MTextField.vue"

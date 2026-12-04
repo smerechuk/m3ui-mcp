@@ -1,9 +1,8 @@
 ---
 id: ssr-and-hydration
 title: "Server rendering and hydration"
-titlePl: "Renderowanie na serwerze i hydratacja"
 summary: "How the module lets the server render the user's theme and the adaptive layouts at the right size, what it cannot know (system preferences, first-visit window size) and how the first client frame is kept identical to the server's HTML."
-keywords: [ssr, hydration, server rendering, viewport, window size, mismatch, clientonly, initialstate, ishydrating, client hints, renderowanie serwerowe, hydratacja, rozmiar okna, niezgodność, pierwsza wizyta]
+keywords: [ssr, hydration, server rendering, viewport, window size, mismatch, clientonly, initialstate, ishydrating, client hints]
 options: [cookies, viewportHints, themeScript]
 sources:
   - "nuxt:README.md:13-16"

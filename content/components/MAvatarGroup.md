@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MAvatarGroup }
 related: [MAvatar, MBadge, MCommentThread, MChip]
-keywords: [avatar group, avatar stack, presence, members, collaborators, grupa awatarów, obecność, uczestnicy, użytkownicy]
+keywords: [avatar group, avatar stack, presence, members, collaborators]
 sources:
   - "pkg:src/components/MAvatarGroup.vue"
   - "pkg:src/composables/useLocale.ts"

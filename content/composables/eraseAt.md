@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [hitItem, drawId, transformItem, MDrawCanvas, useDrawing]
-keywords: [eraser, erase, cut stroke, split stroke, partial erase, pixel eraser, stroke eraser, remove, gumka, wymazywanie, przecinanie linii, dzielenie śladu, częściowe usuwanie, usuń fragment, rysowanie]
+keywords: [eraser, erase, cut stroke, split stroke, partial erase, pixel eraser, stroke eraser, remove]
 sources:
   - "pkg:src/composables/drawGeometry.ts:52-53"
   - "pkg:src/composables/drawGeometry.ts:239-245"

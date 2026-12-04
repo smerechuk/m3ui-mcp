@@ -5,7 +5,7 @@ entry: "@m3ui-vue/m3ui-vue"
 globallyRegistered: true
 ssr: ok
 related: [vTooltip, vSwipe, MSwipeToDismiss, MTooltip]
-keywords: [long press, press and hold, hold, touch and hold, context action, secondary action, haptic, vibrate, data-long-pressing, długie przytrzymanie, przytrzymaj, akcja kontekstowa, dodatkowa akcja, wibracja, dotyk, v-long-press]
+keywords: [long press, press and hold, hold, touch and hold, context action, secondary action, haptic, vibrate, data-long-pressing, v-long-press]
 sources:
   - "pkg:src/directives/vLongPress.ts:1-134"
   - "pkg:src/plugin.ts:148"

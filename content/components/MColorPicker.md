@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MColorPicker }
 related: [MColorPickerModal, MTextField]
-keywords: [color picker, hex, rgb, hsl, alpha, opacity, eyedropper, swatches, presets, recent colors, próbnik kolorów, wybór koloru, paleta, przezroczystość]
+keywords: [color picker, hex, rgb, hsl, alpha, opacity, eyedropper, swatches, presets, recent colors]
 sources:
   - "pkg:src/components/MColorPicker.vue:17-50"
   - "pkg:src/components/MColorPicker.vue:53-132"

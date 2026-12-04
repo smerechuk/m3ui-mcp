@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.1.3"
 related: [seedFromImage, generateScheme, useColorPalette, MScheme]
-keywords: [seed from pixels, dominant color, image color, quantize, wallpaper color, rgba, imagedata, source color, kolor dominujący, kolor z obrazu, piksele, kolor z logo, kwantyzacja]
+keywords: [seed from pixels, dominant color, image color, quantize, wallpaper color, rgba, imagedata, source color]
 sources:
   - "pkg:src/composables/dynamicColor.ts"
   - "pkg:src/__tests__/MScheme.test.ts"

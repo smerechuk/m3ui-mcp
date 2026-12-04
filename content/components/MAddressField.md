@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: [maplibre-gl]
 nuxt: { autoImport: true, name: MAddressField }
 related: [MMapSearch, MTextField, MForm]
-keywords: [address, geocode, geocoding, search, place, nominatim, autocomplete, adres, geokodowanie, wyszukiwanie adresu, miejsce, formularz adresowy]
+keywords: [address, geocode, geocoding, search, place, nominatim, autocomplete]
 sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MAddressField.vue:1-338"

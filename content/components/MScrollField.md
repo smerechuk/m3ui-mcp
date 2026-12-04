@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MScrollField }
 related: [MTimeScroll, MNumberField, MSelect, MSlider, MTimePicker]
-keywords: [scroll field, scroll wheel, wheel picker, number wheel, drum, endless wheel, picker, expressive, time scroll, hours minutes, pokrętło, koło wyboru, przewijane pole, wybór liczby, godziny, minuty, ilość]
+keywords: [scroll field, scroll wheel, wheel picker, number wheel, drum, endless wheel, picker, expressive, time scroll, hours minutes]
 sources:
   - "pkg:src/components/MScrollField.vue:1-51"
   - "pkg:src/components/MScrollField.vue:104-113"

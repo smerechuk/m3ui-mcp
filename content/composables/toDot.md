@@ -6,7 +6,7 @@ nuxt: { autoImport: false, name: null }
 ssr: ok
 since: "1.3.0"
 related: [parseDot, toMermaid, parseMermaid, MFlow, useFlow]
-keywords: [dot, graphviz, export graph, serialize, diagram to text, digraph, cluster, neato, export, eksport grafu, serializacja, diagram na tekst, zapis do pliku, klastry]
+keywords: [dot, graphviz, export graph, serialize, diagram to text, digraph, cluster, neato, export]
 sources:
   - "pkg:src/composables/flowFormats.ts"
   - "pkg:src/__tests__/flowFormats.test.ts"

@@ -1,12 +1,11 @@
 ---
 id: multi-step-wizard
 title: "Multi-step wizard flow"
-titlePl: "Kreator wielokrokowy"
 devices: [phone, tablet, desktop]
 components: [MStepper, MButton, MTextField, MSelect, MAlert, MCard]
 composables: [useToast]
 guidelines: [interaction-states, accessibility, layout-adaptive]
-keywords: [wizard, stepper, multi-step, steps, onboarding, linear, validation, kreator, kroki, wielokrokowy, formularz]
+keywords: [wizard, stepper, multi-step, steps, onboarding, linear, validation]
 sources:
   - "https://m3.material.io/foundations/usability/overview"
   - "pkg:src/components/MStepper.vue:1-70"

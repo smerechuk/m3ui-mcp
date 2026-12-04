@@ -1,12 +1,11 @@
 ---
 id: fab-and-fab-menu
 title: "FAB and FAB menu"
-titlePl: "Przycisk FAB i menu FAB"
 devices: [phone, tablet, desktop]
 components: [MFab, MFabMenu, MNavigationSuite]
 composables: [useWindowSizeClass]
 guidelines: [expressive-components, accessibility, interaction-states]
-keywords: [fab, floating action button, extended fab, fab menu, speed dial, primary action, add, scan, collapse on scroll, przycisk pływający, akcja główna, dodaj, skanuj, menu przycisku, zwijanie przy przewijaniu]
+keywords: [fab, floating action button, extended fab, fab menu, speed dial, primary action, add, scan, collapse on scroll]
 sources:
   - "https://m3.material.io/components/floating-action-button/overview"
   - "https://m3.material.io/components/floating-action-button-menu/overview"

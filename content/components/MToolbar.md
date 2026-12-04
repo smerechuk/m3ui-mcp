@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MToolbar }
 related: [MFab, MIconButton, MButtonGroup, MBottomAppBar, MDivider, MAppBar]
-keywords: [toolbar, floating toolbar, docked toolbar, action bar, tool strip, vertical toolbar, fab toolbar, collapse on scroll, pill toolbar, expressive toolbar, pasek narzędzi, pływający pasek narzędzi, przypięty pasek, akcje, zwijanie przy przewijaniu, pasek akcji]
+keywords: [toolbar, floating toolbar, docked toolbar, action bar, tool strip, vertical toolbar, fab toolbar, collapse on scroll, pill toolbar, expressive toolbar]
 sources:
   - "pkg:src/components/MToolbar.vue:1-330"
   - "pkg:src/__tests__/MToolbar.test.ts:25-157"
