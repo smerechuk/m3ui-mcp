@@ -51,7 +51,7 @@ export function renderValue(v: ValueRecord, ctx: Context, requested?: readonly s
       parts.push({ key, markdown: `## Signature\n\n\`\`\`ts\n${v.signature}\n\`\`\`\n\n${v.description}` })
       continue
     }
-    let body: string | null = null
+    let body: string | null
     if (key === 'demo') body = demo(v, card)
     else if (key === 'examples') {
       body = card.sections?.examples ? sectionBody(card.sections.examples) : null

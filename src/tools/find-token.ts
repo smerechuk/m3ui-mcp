@@ -91,7 +91,7 @@ function engineFor(store: Store) {
 
 function rationale(store: Store, c: Candidate): { text: string; url: string | null; guideline: string | null }[] {
   const out: { text: string; url: string | null; guideline: string | null }[] = []
-  let guidelines: ReturnType<Store['guidelines']> = []
+  let guidelines: ReturnType<Store['guidelines']>
   try {
     guidelines = store.guidelines()
   } catch {

@@ -22,6 +22,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { defaultPaths, TOOL_ROOT, toPosix } from './build-index.ts'
+import type { Paths } from './build-index.ts'
 
 // ─── Line mapping (pure) ─────────────────────────────────────────────────────────────────────────
 
@@ -163,7 +164,13 @@ function commitSide(repoDir: string, sha: string): Side {
 
 const REPO_PREFIX: Record<string, string> = { 'm3ui-vue': 'lib', 'm3ui-vue-nuxt': 'nuxtrepo', 'm3ui-vue-docs': 'docs', 'material-web': 'material-web' }
 
-function sources(oldLock: any, newLock: any, paths: any): Source[] {
+/** The parts of SOURCES.lock.json this script reads (an older lock may lack either). */
+interface SourcesLock {
+  packages?: Record<string, { version?: string }>
+  repositories?: Record<string, { sha?: string }>
+}
+
+function sources(oldLock: SourcesLock | null, newLock: SourcesLock | null, paths: Paths): Source[] {
   const out: Source[] = []
   const pkgs: Array<[string, string, string]> = [['pkg', '@m3ui-vue/m3ui-vue', paths.pkg], ['nuxt', '@m3ui-vue/nuxt', paths.nuxt]]
   for (const [prefix, name, dir] of pkgs) {
@@ -208,9 +215,10 @@ function diffHunks(oldText: string, newText: string, tmp: string): Hunk[] {
   try {
     git(tmp, '-c', 'core.autocrlf=false', 'diff', '--no-index', '--no-color', '-U0', a, b)
     return []
-  } catch (e: any) {
+  } catch (e) {
     // git diff --no-index exits with 1 when the files differ
-    if (e.status === 1) return parseHunks(String(e.stdout))
+    const failed = e as { status?: number, stdout?: unknown }
+    if (failed.status === 1) return parseHunks(String(failed.stdout))
     throw e
   }
 }

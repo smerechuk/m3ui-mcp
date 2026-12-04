@@ -65,7 +65,7 @@ export function cleanName(raw: string): string {
   const suffixed = /^\s*([A-Za-z_$][\w$]*)(?:<.*>)?(?:\(\s*\))?(?:\[\])*\s*$/.exec(raw)
   return (suffixed ? suffixed[1]! : raw)
     .trim()
-    .replace(/^["'`<\/]+|["'`>\/]+$/g, '')
+    .replace(/^["'`</]+|["'`>/]+$/g, '')
     .replace(/\.vue$/i, '')
     .trim()
 }

@@ -408,7 +408,7 @@ function distance(a: string, b: string): number {
 
 function countLines(ctx: CoverageContext, key: string, read: () => string | null): number | null {
   if (!ctx.lineCounts.has(key)) {
-    let n: number | null = null
+    let n: number | null
     try {
       const text = read()
       ctx.fileTexts.set(key, text)

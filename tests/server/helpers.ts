@@ -33,11 +33,11 @@ export function ctxFor(ds: Dataset): Context {
 
 export function call(tool: AnyTool, args: Record<string, unknown>, ctx: Context) {
   const result = runTool(tool, args, ctx)
-  // data: structuredContent, what a client receives next to the text
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // data: structuredContent, what a client receives next to the text (any: each test reads its own tool's fields)
   return {
     text: result.content.map((c) => c.text).join('\n'),
     isError: result.isError === true,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     data: result.structuredContent as any,
     code: (result._meta as { errorCode?: string } | undefined)?.errorCode ?? null,
   }

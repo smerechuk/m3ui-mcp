@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { code, notFound, table, text } from '../format.ts'
 import { closest, normalize } from '../text.ts'
-import { MAIN_ENTRY, defineTool, sectionBody, sectionTitle } from '../tool.ts'
+import { defineTool, sectionBody, sectionTitle } from '../tool.ts'
 import type { NuxtDoc, NuxtFile } from '../types.ts'
 
 const VUE_SETUP = `## Vue 3 + Vite (SPA / SSR)

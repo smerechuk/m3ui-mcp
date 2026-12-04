@@ -445,7 +445,7 @@ declare module 'vue-router' {
 // The bin argument is the JavaScript entry of vue-tsc / tsc, run with the current Node: node_modules/.bin/* is a shell script
 // or a .cmd shim on Windows and cannot be spawned directly.
 function runChecker(bin: string, cfgPath: string, tmpDir: string, metaByRel: Map<string, any>): any[] {
-  let rawOut = ''
+  let rawOut: string
   let ok = true
   try {
     rawOut = execFileSync(process.execPath, [bin, '-p', cfgPath], { encoding: 'utf8', stdio: 'pipe', maxBuffer: 16 * 1024 * 1024 })

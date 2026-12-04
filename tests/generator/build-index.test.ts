@@ -272,7 +272,7 @@ describe('odnośniki do źródeł', () => {
 
   it('kilka zakresów wierszy: kotwica = pierwszy zakres, kontrola = najdalszy wiersz', () => {
     expect(parseRef('material-web@875a8b6:a/b.ts:13,81-110')).toMatchObject({ from: 13, to: 13, max: 110, bad: false })
-    expect(parseRef('pkg:src/x.vue:566-573,739-746')).toMatchObject({ from: 566, to: 566 === 566 ? 573 : 0, max: 746 })
+    expect(parseRef('pkg:src/x.vue:566-573,739-746')).toMatchObject({ from: 566, to: 573, max: 746 })
   })
 
   it('odrzuca niepoprawne odnośniki i zakresy odwrócone', () => {

@@ -2,7 +2,7 @@ import { z } from 'zod'
 import type { Part } from '../format.ts'
 import { code, joinParts, notFound, sourcesLine, table, withData } from '../format.ts'
 import { aliasUnion } from '../template.ts'
-import { MAIN_ENTRY, defineTool, findComponent, findValue, sectionBody, sectionTitle, suggestComponents } from '../tool.ts'
+import { defineTool, findComponent, findValue, sectionBody, sectionTitle, suggestComponents } from '../tool.ts'
 import type { ComponentRecord } from '../types.ts'
 
 export const COMPONENT_SECTIONS = [
@@ -138,7 +138,7 @@ export function demoMarkdown(c: ComponentRecord): string | null {
 function curatedParts(c: ComponentRecord, keys: readonly string[]): Part[] {
   const parts: Part[] = []
   for (const key of keys) {
-    let body: string | null = null
+    let body: string | null
     if (key === 'examples') body = examplesMarkdown(c)
     else if (key === 'demo') body = demoMarkdown(c)
     else body = c.sections?.[key] ? sectionBody(c.sections[key] as string) : null

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { allTools } from '../../src/tools/index.ts'
 import checkTemplate from '../../src/tools/check-template.ts'
 import getComponent from '../../src/tools/get-component.ts'
@@ -9,6 +9,8 @@ import listGuidelines from '../../src/tools/list-guidelines.ts'
 import search from '../../src/tools/search.ts'
 import { call, ctxFor, datasets, readJson, tempData, writeJson } from './helpers.ts'
 import { createContext } from '../../src/create-server.ts'
+import { defineTool } from '../../src/tool.ts'
+import { DataError } from '../../src/data.ts'
 import type { SearchDocument, GuidelineRecord, ListFile } from '../../src/types.ts'
 
 describe('rejestr narzędzi', () => {
@@ -262,5 +264,20 @@ describe('rodzaj spec (Material Web)', () => {
   it('list_guidelines pokazuje grupę material-web i filtruje', () => {
     expect(call(listGuidelines, { group: 'material-web' }, ctx).text).toContain('material-web-button')
     expect(call(listGuidelines, { group: 'foundations' }, ctx).text).not.toContain('material-web-button')
+  })
+})
+
+describe('błędy narzędzi', () => {
+  const ctx = createContext()
+  it('nieoczekiwany wyjątek to internal_error z wpisem na stderr, brak danych to cache_missing', () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const broken = defineTool({ name: 'broken', title: 'Broken', description: 'Test.', shape: {}, handler() { throw new Error('boom') } })
+    const r = call(broken, {}, ctx)
+    expect(r).toMatchObject({ isError: true, code: 'internal_error', data: undefined })
+    expect(r.text).toContain('boom')
+    expect(logged).toHaveBeenCalled()
+    logged.mockRestore()
+    const missing = defineTool({ name: 'missing', title: 'Missing', description: 'Test.', shape: {}, handler() { throw new DataError('x.json', 'no data') } })
+    expect(call(missing, {}, ctx).code).toBe('cache_missing')
   })
 })

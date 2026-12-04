@@ -138,7 +138,7 @@ export const uniqSorted = (arr: any[]): any[] => [...new Set(arr)].sort(cmp)
 export const toPosix = (p: string): string => p.split(path.sep).join('/')
 export const sha256 = (text: any): string => crypto.createHash('sha256').update(text).digest('hex')
 export const stringify = (value: any): string => JSON.stringify(value, null, 1) + '\n'
-export const readText = (file: string): string => fs.readFileSync(file, 'utf8').replace(/^﻿/, '').replace(/\r\n?/g, '\n')
+export const readText = (file: string): string => fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
 export const readJson = (file: string): any => JSON.parse(readText(file))
 export const exists = (file: string): boolean => fs.existsSync(file)
 
@@ -189,7 +189,10 @@ export function firstSentence(text: string | null | undefined, max = 200): strin
 
 // ─── Paths ─────────────────────────────────────────────────────────────────────────────────────────
 
-export function defaultPaths(overrides: Record<string, string | null | undefined> = {}): any {
+/** Where the generator reads and writes: installed packages, source cache, curated content, lock file, output. */
+export interface Paths { pkg: string; nuxt: string; cache: string; content: string; lock: string; out: string }
+
+export function defaultPaths(overrides: Record<string, string | null | undefined> = {}): Paths {
   const clean = Object.fromEntries(Object.entries(overrides).filter(([, v]) => v != null))
   return {
     pkg: packageDir('@m3ui-vue/m3ui-vue'),
@@ -359,7 +362,7 @@ export function parseContentFile(text: string, kind: string, file: string): any 
   const examples = codeSection ? extractCodeBlocks(codeSection.rawLines, codeSection.bodyLine) : []
   return {
     file, kind, frontmatter, fmError: error, body, bodyLine, preamble,
-    sections: mapped.map(({ rawLines, ...rest }: any) => rest),
+    sections: mapped.map(({ rawLines: _rawLines, ...rest }: any) => rest),
     allCode: mapped.flatMap((s: any) => extractCodeBlocks(s.rawLines, s.bodyLine).map((b: any) => ({ ...b, section: s.key }))),
     sectionValues, examples, textRefs: extractTextRefs(body, bodyLine)
   }

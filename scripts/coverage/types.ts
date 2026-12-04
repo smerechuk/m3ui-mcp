@@ -35,7 +35,6 @@ export interface BatchSelection {
 }
 
 export interface Paths {
-  root: string
   pkg: string
   nuxt: string
   cache: string
