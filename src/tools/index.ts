@@ -1,7 +1,6 @@
 // Registry of the public MCP tools (order = order in tools/list: from search to code validation). The other modules in
-// this directory are internal tools that these eight delegate to.
-import checkTemplate from './check-template.ts'
-import { getApi, getExample, getGuideline, getRecipe, getSetup, search, tokens } from './public.ts'
+// this directory are internal tools that these eight delegate to (public.ts).
+import { checkTemplate, getApi, getExample, getGuideline, getRecipe, getSetup, search, tokens } from './public.ts'
 import type { ToolDefinition } from '../tool.ts'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

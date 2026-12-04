@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { code, commonShape, formatOf, jsonList, jsonPartsResult, MAX_MAX_CHARS, limitMarkdown, limitOf, notFound, table, text } from '../format.ts'
+import { code, notFound, table, text } from '../format.ts'
 import { closest, normalize } from '../text.ts'
 import { MAIN_ENTRY, defineTool, sectionBody, sectionTitle } from '../tool.ts'
 import type { NuxtDoc, NuxtFile } from '../types.ts'
@@ -190,28 +190,12 @@ export default defineTool({
   shape: {
     target: z.enum(['vue', 'nuxt']).optional().describe('"vue" for Vue 3 (Vite / SPA / SSR) or "nuxt" for @m3ui-vue/nuxt. Omit for an overview.'),
     topic: z.string().optional().describe('Topic id or option name (Vue: "css", "plugin", "fonts", "ssr"; Nuxt: doc id like "module-options", "ssr-and-hydration", "cookies-and-theme-script", "auto-imports", "i18n-auto", "pitfalls", "optional-peers", "fonts-and-icons", "server-state", "app-structure", or any `m3ui.*` option).'),
-    sections: z.array(z.enum(['vueTopics', 'nuxtDocs'])).optional().describe('Overview sections to return after a truncated JSON response.'),
-    optionLimit: z.number().int().min(1).max(1000).optional().describe('Maximum Nuxt options in JSON after a truncated response.'),
-    ...commonShape
   },
   handler(args, { store }) {
-    const format = formatOf(args)
     const nuxt = store.nuxt()
     const optional = Object.entries(nuxt.optionalEntries ?? {})
 
     if (!args.target && !args.topic) {
-      if (format === 'json') {
-        return jsonPartsResult('setup-overview', {
-          targets: ['vue', 'nuxt'],
-          mainPackage: MAIN_ENTRY,
-          nuxtModule: nuxt.module ?? null,
-          optionalEntries: nuxt.optionalEntries,
-          localePresets: nuxt.localePresets,
-        }, [
-          { key: 'vueTopics', markdown: '', json: VUE_TOPICS.map(t => ({ id: t.id, title: t.title, summary: t.summary })) },
-          { key: 'nuxtDocs', markdown: '', json: (nuxt.docs ?? []).map(d => ({ id: d.id, title: d.title, summary: d.summary })) },
-        ].filter(p => !args.sections?.length || args.sections.includes(p.key as 'vueTopics' | 'nuxtDocs')), limitOf(args), omitted => ({ tool: 'get_setup', args: { sections: omitted, format: 'json', maxChars: MAX_MAX_CHARS } }))
-      }
       const overview = [
         '# Setup overview: choose Vue 3 or Nuxt',
         '',
@@ -220,7 +204,7 @@ export default defineTool({
         '',
         'Next: `get_setup({"target":"vue"})` or `get_setup({"target":"nuxt"})`.',
       ].join('\n')
-      return text(limitMarkdown(overview, limitOf(args), { tool: 'get_setup', args: { target: 'vue' } }))
+      return text(overview)
     }
 
     const target = args.target ?? 'vue'
@@ -232,41 +216,21 @@ export default defineTool({
           const hint = args.target
             ? `Available Vue topics: ${VUE_TOPICS.map(t => t.id).join(', ')}.`
             : `Available Vue topics: ${VUE_TOPICS.map(t => t.id).join(', ')}. For Nuxt-specific topics (cookies, ssr, composable auto-imports, …) pass target: "nuxt".`
-          return notFound(format, `setup topic ${args.topic}`, closest(args.topic, VUE_TOPICS.map(t => t.id), 4), hint)
+          return notFound(`setup topic ${args.topic}`, closest(args.topic, VUE_TOPICS.map(t => t.id), 4), hint)
         }
-        if (format === 'json') return jsonPartsResult('setup-topic', { target }, [
-          { key: 'topic', markdown: vt.body, json: vt },
-        ], limitOf(args), () => ({ tool: 'get_setup', args: { target, topic: vt.id, format: 'json', maxChars: MAX_MAX_CHARS } }))
-        return text(limitMarkdown(`## ${vt.title}\n\n${vt.body}`, limitOf(args), null))
+        return text(`## ${vt.title}\n\n${vt.body}`)
       }
 
       const doc = docOf(nuxt, args.topic)
       const opt = nuxt.options.find(o => o.name.toLowerCase() === args.topic?.toLowerCase())
       if (!doc && !opt) {
         const names = [...(nuxt.docs ?? []).map(d => d.id), ...nuxt.options.map(o => o.name)]
-        return notFound(format, `setup topic ${args.topic}`, closest(args.topic, names, 4), 'Call get_setup({"target":"nuxt"}) for the full list.')
+        return notFound(`setup topic ${args.topic}`, closest(args.topic, names, 4), 'Call get_setup({"target":"nuxt"}) for the full list.')
       }
-      if (format === 'json') return jsonPartsResult('setup-topic', { target, option: opt ?? null }, doc ? [{ key: 'doc', markdown: '', json: doc }] : [], limitOf(args), () => ({ tool: 'get_setup', args: { target, topic: args.topic, format: 'json', maxChars: MAX_MAX_CHARS } }))
       const parts: string[] = []
       if (opt) parts.push(`## Option \`m3ui.${opt.name}\`\n\n- Type: ${code(opt.type)}\n- Default: ${opt.default ? code(opt.default) : 'none (module default)'}\n- ${opt.description}${opt.source ? `\n\n(source: ${opt.source})` : ''}`)
       if (doc) parts.push(renderDoc(doc))
-      return text(limitMarkdown(parts.join('\n\n'), limitOf(args), { tool: 'get_setup', args: { target, topic: args.topic, maxChars: 30000 } }))
-    }
-
-    if (format === 'json') {
-      const base = {
-        target,
-        markdown: target === 'nuxt' ? NUXT_SETUP : VUE_SETUP,
-        module: target === 'nuxt' ? nuxt.module : null,
-        localePresets: nuxt.localePresets,
-        optionalEntries: nuxt.optionalEntries,
-      }
-      if (target === 'nuxt') {
-        return jsonList('setup', base, 'options', args.optionLimit ? nuxt.options.slice(0, args.optionLimit) : nuxt.options, limitOf(args), shown => ({
-          tool: 'get_setup', args: { target, optionLimit: shown || 1, format: 'json' },
-        }))
-      }
-      return jsonList('setup', base, 'topics', VUE_TOPICS, limitOf(args), () => null)
+      return text(parts.join('\n\n'))
     }
 
     const lines: string[] = [target === 'nuxt' ? `# Setup: Nuxt module ${nuxt.module?.name ?? '@m3ui-vue/nuxt'} ${nuxt.module?.version ?? ''}`.trim() : '# Setup: Vue 3 + Vite (SPA / SSR)', '']
@@ -294,6 +258,6 @@ export default defineTool({
       lines.push('', '## Module docs', '', ...nuxt.docs.map(d => `- **${d.id}** — ${d.title}: ${d.summary ?? ''} → get_setup({"target":"nuxt","topic":"${d.id}"})`))
     }
     lines.push('', target === 'nuxt' ? 'Option details: get_setup({"target":"nuxt","topic":"<option>"}). Components: search({"kind":"component"}). Theme tokens: tokens().' : 'Topic details: get_setup({"target":"vue","topic":"<id>"}). Components: search({"kind":"component"}). Theme tokens: tokens().')
-    return text(limitMarkdown(lines.join('\n'), limitOf(args), { tool: 'get_setup', args: { target, maxChars: 30000 } }, 'Use `topic` for one guide or option.'))
+    return text(lines.join('\n'))
   }
 })

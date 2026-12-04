@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { commonShape, formatOf, jsonList, limitMarkdown, limitOf, text } from '../format.ts'
+import { withData } from '../format.ts'
 import type { AttrNode, DirNode, ElNode } from '../template.ts'
 import { aliasUnion, hasNuxtSignals, isElement, literalString, parseTemplate, scriptImports, simpleExp, staticArg, stringUnion, tagToPascal, walkElements } from '../template.ts'
 import { closest, kebab, looseKey } from '../text.ts'
@@ -448,17 +448,13 @@ export default defineTool({
   shape: {
     code: z.string().min(1).describe('Vue SFC (<template>/<script setup>) or a template fragment such as "<MButton variant=\\"filled\\">Save</MButton>".'),
     target: z.enum(['auto', 'vue', 'nuxt']).optional().describe('"vue": explicit imports required; "nuxt": auto-imports + useM3* composables. Default "auto": detects Nuxt from <!-- nuxt -->, useM3*, or Nuxt tags/macros, otherwise checks as Vue (skipping import checks on bare <template> fragments without <script>).'),
-    ...commonShape
   },
   handler(args, ctx) {
-    const format = formatOf(args)
     const r = checkTemplate(args.code, ctx, args.target ?? 'auto')
     const verdict = r.counts.error ? 'errors found' : r.counts.warning ? 'no errors, warnings to review' : 'ok'
-    // Errors first, then warnings, then notes (each by line), so a long list of notes never pushes an error past maxChars.
+    // Errors first, then warnings, then notes (each by line), so a long list of notes never pushes an error off the first page.
     const issues = [...r.issues].sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] || a.line - b.line || a.column - b.column)
-    if (format === 'json') {
-      return jsonList('template-check', { valid: r.counts.error === 0, verdict, mode: r.mode, counts: r.counts, components: r.components, entriesNeeded: r.entriesNeeded }, 'issues', issues, limitOf(args), () => null)
-    }
+    const data = { valid: r.counts.error === 0, verdict, mode: r.mode, counts: r.counts, components: r.components, entriesNeeded: r.entriesNeeded, issues }
     const modeLabel = !r.hasScript && (args.target ?? 'auto') === 'auto' && r.mode === 'vue'
       ? 'Template fragment (no <script>)'
       : r.mode === 'nuxt'
@@ -485,6 +481,6 @@ export default defineTool({
       lines.push(`- ${where} ${SEVERITY_LABEL[i.severity]} [${i.code}] ${i.message}${i.suggestion ? ` → ${i.suggestion}` : ''}`)
     }
     if (!r.issues.length) lines.push('No problems found.')
-    return text(limitMarkdown(lines.join('\n'), limitOf(args), null, 'Fix the first errors and run check_template again.'))
+    return withData(lines.join('\n'), data)
   }
 })

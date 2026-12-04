@@ -25,7 +25,9 @@ describe('serwer MCP przez InMemoryTransport', async () => {
       expect(t.annotations?.readOnlyHint, t.name).toBe(true)
     }
     const check = tools.find(t => t.name === 'check_template')
-    expect(Object.keys(check?.inputSchema.properties ?? {})).toEqual(expect.arrayContaining(['code', 'target', 'format', 'maxChars']))
+    expect(Object.keys(check?.inputSchema.properties ?? {})).toEqual(['code', 'target', 'page'])
+    // Tools with structured answers declare their schema; the rest return text only
+    expect(tools.filter(t => t.outputSchema).map(t => t.name).sort()).toEqual(['check_template', 'get_api', 'search', 'tokens'])
   })
 
   it('tools/call: wynik, błąd danych wejściowych i błąd walidacji argumentów', async () => {

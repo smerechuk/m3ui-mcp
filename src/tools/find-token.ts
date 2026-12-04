@@ -1,7 +1,7 @@
 import MiniSearch from 'minisearch'
 import { z } from 'zod'
 import type { Store } from '../data.ts'
-import { code, commonShape, formatOf, jsonList, limitMarkdown, limitOf, text } from '../format.ts'
+import { code, withData } from '../format.ts'
 import { processTerm, tokenize } from '../search.ts'
 import { normalize } from '../text.ts'
 import { defineTool } from '../tool.ts'
@@ -119,10 +119,8 @@ export default defineTool({
     intent: z.string().min(2).describe('What the token is for, e.g. "supporting text under a field".'),
     group: z.enum(SEARCHABLE_GROUPS).optional().describe('Restrict to one group.'),
     limit: z.number().int().min(1).max(10).optional(),
-    ...commonShape,
   },
   handler(args, ctx) {
-    const format = formatOf(args)
     const { mini, byId } = engineFor(ctx.store)
     const norm = normalize(args.intent)
     const expanded = [args.intent, ...VOCABULARY.filter(([re]) => re.test(norm)).map(([, words]) => words), ...ctx.engine.expansions(args.intent)].join(' ')
@@ -158,11 +156,8 @@ export default defineTool({
     const fullNote = rows.some((r) => r.group === 'radius')
       ? 'Fully rounded corners (pill buttons, chips, circles): Tailwind `rounded-full`, not a theme token; do not use 50% or a large scale step. → get_guideline({"topic":"shape"})'
       : null
-    if (format === 'json') {
-      // Fewer suggestions fit a small limit; the best ones come first, so no continuation is needed
-      return jsonList('token-suggestions', { intent: args.intent, ...(fullNote ? { note: fullNote } : {}) }, 'results', rows, limitOf(args), () => null)
-    }
-    if (!rows.length) return text(`No token found for "${args.intent}". Browse tokens({"group":"color"}) or get_guideline({"topic":"color"}).`)
+    const data = { mode: 'intent', intent: args.intent, ...(fullNote ? { note: fullNote } : {}), items: rows }
+    if (!rows.length) return withData(`No token found for "${args.intent}". Browse tokens({"group":"color"}) or get_guideline({"topic":"color"}).`, data)
     const lines = [`# Tokens for: "${args.intent}"`, '']
     rows.forEach((r, i) => {
       lines.push(`${i + 1}. ${code(r.token)} (${r.group}) — ${r.tailwind.map((t) => code(t)).join(' ') || code(r.cssVar)}`)
@@ -173,6 +168,6 @@ export default defineTool({
     if (rows.every((r) => !r.use && r.why.length === 0)) {
       lines.push('', '_Matched by token name only (no curated usage note): check the color/typography guideline before using it._')
     }
-    return text(limitMarkdown(lines.join('\n'), limitOf(args), null))
+    return withData(lines.join('\n'), data)
   },
 })

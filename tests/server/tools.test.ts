@@ -18,7 +18,9 @@ describe('rejestr narzędzi', () => {
     expect(names).toEqual(['search', 'get_api', 'get_guideline', 'get_recipe', 'get_example', 'tokens', 'get_setup', 'check_template'])
     for (const t of allTools) {
       expect(t.description.length, t.name).toBeGreaterThan(80)
-      expect(Object.keys(t.shape), t.name).toEqual(expect.arrayContaining(['format', 'maxChars']))
+      expect(Object.keys(t.shape), t.name).not.toContain('format')
+      expect(Object.keys(t.shape), t.name).not.toContain('maxChars')
+      expect(Object.keys(t.shape), t.name).toContain('page')
     }
   })
 
@@ -48,19 +50,21 @@ describe.each(datasets)('narzędzia na $label', (ds) => {
     expect(typo).toContain('MButton')
   })
 
-  it('search: filtr kind i JSON', () => {
-    const r = call(search, { query: 'color', kind: 'guideline', format: 'json' }, ctx)
-    const data = JSON.parse(r.text)
-    expect(data.ok).toBe(true)
-    expect(data.data.results.every((x: { kind: string }) => x.kind === 'guideline')).toBe(true)
+  it('search: filtr kind i dane (structuredContent)', () => {
+    const r = call(search, { query: 'color', kind: 'guideline' }, ctx)
+    expect(r.isError).toBe(false)
+    expect(r.data.items.length).toBeGreaterThan(0)
+    expect(r.data.items.every((x: { kind: string }) => x.kind === 'guideline')).toBe(true)
   })
 
-  it('get_component: karta, sekcje, limit długości i brak komponentu z podpowiedzią', () => {
+  it('get_component: karta, sekcje, dane API i brak komponentu z podpowiedzią', () => {
     const full = call(getComponent, { name: 'MButton' }, ctx)
     expect(full.isError).toBe(false)
     expect(full.text).toContain('variant')
-    const small = call(getComponent, { name: 'MButton', maxChars: 1000 }, ctx)
-    expect(small.text.length).toBeLessThanOrEqual(1300)
+    expect(full.data.api.props.some((p: { name: string }) => p.name === 'variant')).toBe(true)
+    const props = call(getComponent, { name: 'MButton', sections: ['props'] }, ctx)
+    expect(props.text).toContain('### Props')
+    expect(props.text).not.toContain('## Pitfalls')
     const miss = call(getComponent, { name: 'MButon' }, ctx)
     expect(miss.isError).toBe(true)
     expect(miss.text).toContain('MButton')
@@ -85,8 +89,8 @@ describe.each(datasets)('narzędzia na $label', (ds) => {
   })
 
   it('get_locale_keys: prefiks, komponent, zapytanie', () => {
-    const all = call(getLocaleKeys, { format: 'json', maxChars: 30000 }, ctx)
-    expect(JSON.parse(all.text).data.keys.length).toBeGreaterThan(5)
+    const all = call(getLocaleKeys, {}, ctx)
+    expect(all.text.split('\n').filter((l) => l.startsWith('| `')).length).toBeGreaterThan(5)
     expect(call(getLocaleKeys, { prefix: 'search' }, ctx).text).toContain('`search`')
     expect(call(getLocaleKeys, { component: 'MSelect' }, ctx).isError).toBe(false)
     expect(call(getLocaleKeys, { prefix: 'zzz-brak' }, ctx).text).toContain('No keys match')
@@ -99,15 +103,14 @@ describe.each(datasets)('narzędzia na $label', (ds) => {
   })
 
   it('check_template: poprawny kod nie daje błędów', () => {
-    const r = call(checkTemplate, { code: '<MButton variant="filled" @click="save">Zapisz</MButton>', format: 'json' }, ctx)
-    const data = JSON.parse(r.text).data
-    expect(data.valid).toBe(true)
+    const r = call(checkTemplate, { code: '<MButton variant="filled" @click="save">Zapisz</MButton>' }, ctx)
+    expect(r.data.valid).toBe(true)
   })
 })
 
 describe('check_template na fixtures', () => {
   const ctx = ctxFor(datasets[0]!)
-  const run = (code: string, extra: Record<string, unknown> = {}) => JSON.parse(call(checkTemplate, { code, format: 'json', ...extra }, ctx).text).data as {
+  const run = (code: string, extra: Record<string, unknown> = {}) => call(checkTemplate, { code, ...extra }, ctx).data as {
     valid: boolean
     mode: string
     components: string[]
@@ -242,9 +245,9 @@ describe('rodzaj spec (Material Web)', () => {
   const ctx = createContext({ dataDir: dir })
 
   it('search znajduje karty spec i filtruje po kind=spec', () => {
-    const r = JSON.parse(call(search, { query: 'md-filled-button', kind: 'spec', format: 'json' }, ctx).text)
-    expect(r.data.results[0]).toMatchObject({ kind: 'spec', name: 'material-web-button' })
-    expect(r.data.results[0].next).toEqual({ tool: 'get_guideline', args: { topic: 'material-web-button' } })
+    const r = call(search, { query: 'md-filled-button', kind: 'spec' }, ctx)
+    expect(r.data.items[0]).toMatchObject({ kind: 'spec', name: 'material-web-button' })
+    expect(r.data.items[0].next).toEqual({ tool: 'get_guideline', args: { topic: 'material-web-button' } })
   })
 
   it('get_guideline czyta kartę spec i zaznacza, że to nie API M3UI', () => {

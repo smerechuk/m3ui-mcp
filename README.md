@@ -76,20 +76,23 @@ Stdio server (`node src/server.ts`, Node 24, no build step). Works offline on `d
 overridden with `M3UI_MCP_DATA` and `M3UI_MCP_CACHE` env vars. Cold start is ~0.4 s: data files and the search
 index are loaded on first use, the `@vue/compiler-sfc` parser on first `check_template` call.
 
-Every tool accepts `format` (`markdown` by default, or `json`) and `maxChars` (default 6000, max 30000). Responses
-longer than the limit are truncated at a line boundary and end with a `Next: …` line containing a ready-to-use
-follow-up call (e.g. with `sections` or `offset`). Errors return `isError` with a "Did you mean" suggestion.
+Every tool answers in Markdown and accepts `page`. An answer longer than 8000 characters is split into pages (before a
+heading where possible, code blocks closed and reopened) and ends with `Page n of m. Next: …`, the same call with the
+next page. `search`, `get_api`, `tokens` and `check_template` also return `structuredContent` described by an
+`outputSchema` (results, the component API, tokens, issues) with the same `pagination`; the data is never cut. Errors
+return `isError` with a "Did you mean" suggestion and the code (`not_found`, `invalid_input`, `cache_missing`,
+`internal_error`) in `_meta.errorCode`.
 
 | Tool | Input | Returns |
 |---|---|---|
-| `search` | `query?`, `kind?` (component, composable, directive, type, token, guideline, recipe, example, icon, nuxt, spec), `category?`, `entry?`, `m3Only?`, `ssr?`, `limit?` | With `query`: ranked results with a one-sentence description and the next call (exact name first; synonyms, typos, prefixes; kind `icon` ranks Material Symbols names). Without `query`: lists components by category, or composables, directives, guidelines, recipes, examples, tokens for that `kind` |
-| `get_api` | `name`, `sections?`, `offset?`, `usedByLimit?` | The card of a component, composable, function, directive or exported type (kind detected from the name): API from `api.json` + curated description; section `demo-source` returns the upstream demo page from `.cache` (read-only, no license) |
-| `get_guideline` | `topic?`, `group?`, `sections?` | M3 and Expressive guidelines plus Material Web cards (kind `spec`, group `material-web`: M3 facts, not M3UI API); without `topic` the list |
-| `get_recipe` | `id?`, `device?`, `sections?` | Screen patterns with code; without `id` the list |
-| `get_example` | `id?`, `relevance?`, `sections?` | Summaries of the upstream example apps; without `id` the list |
-| `tokens` | `intent?`, `group?`, `limit?`, `offset?` | Token suggestions for a purpose ("card background on surface"), a whole group with Tailwind classes, or an overview |
-| `get_setup` | `target?` (vue, nuxt), `topic?`, `prefix?`, `component?`, `query?` | Vue 3 setup (Vite/SPA/SSR: `css`, `plugin`, `fonts`, `ssr`) and Nuxt setup (docs, `m3ui.*` options), locale presets and entry points; topic `locale-keys` lists `M3Locale` keys with English text and usage |
-| `check_template` | `code`, `target?` (auto, vue, nuxt) | Unknown components, props, events, slots, out-of-union values, missing required prop, wrong `v-model`, missing/wrong import (`@m3ui-vue/m3ui-vue/chart`, …), `use*` vs `useM3*` names; line numbers |
+| `search` | `query?`, `kind?` (component, composable, directive, type, token, guideline, recipe, example, icon, nuxt, spec), `category?`, `entry?`, `m3Only?`, `ssr?`, `limit?`, `page?` | With `query`: ranked results with a one-sentence description and the next call (exact name first; synonyms, typos, prefixes; kind `icon` ranks Material Symbols names). Without `query`: lists components by category, or composables, directives, guidelines, recipes, examples, tokens for that `kind` |
+| `get_api` | `name`, `sections?`, `page?` | The card of a component, composable, function, directive or exported type (kind detected from the name): API from `api.json` + curated description; section `demo-source` returns the upstream demo page from `.cache` (read-only, no license) |
+| `get_guideline` | `topic?`, `group?`, `sections?`, `page?` | M3 and Expressive guidelines plus Material Web cards (kind `spec`, group `material-web`: M3 facts, not M3UI API); without `topic` the list |
+| `get_recipe` | `id?`, `device?`, `sections?`, `page?` | Screen patterns with code; without `id` the list |
+| `get_example` | `id?`, `relevance?`, `sections?`, `page?` | Summaries of the upstream example apps; without `id` the list |
+| `tokens` | `intent?`, `group?`, `limit?`, `page?` | Token suggestions for a purpose ("card background on surface"), a whole group with Tailwind classes, or an overview |
+| `get_setup` | `target?` (vue, nuxt), `topic?`, `prefix?`, `component?`, `query?`, `page?` | Vue 3 setup (Vite/SPA/SSR: `css`, `plugin`, `fonts`, `ssr`) and Nuxt setup (docs, `m3ui.*` options), locale presets and entry points; topic `locale-keys` lists `M3Locale` keys with English text and usage |
+| `check_template` | `code`, `target?` (auto, vue, nuxt), `page?` | Unknown components, props, events, slots, out-of-union values, missing required prop, wrong `v-model`, missing/wrong import (`@m3ui-vue/m3ui-vue/chart`, …), `use*` vs `useM3*` names; line numbers |
 
 Resources: `m3ui://component/{name}` (full card) and `m3ui://guideline/{topic}` (guideline or `spec` card), with
 listing and auto-complete. Prompt `m3ui_build_screen` (arguments `description`, `device?`, `framework?`) guides the

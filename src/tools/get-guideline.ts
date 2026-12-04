@@ -1,14 +1,14 @@
 import { z } from 'zod'
 import type { Part } from '../format.ts'
-import { code, commonShape, fitMarkdown, fitParts, formatOf, jsonPartsResult, MAX_MAX_CHARS, limitOf, notFound, sourcesLine, table, text, truncationFooter } from '../format.ts'
+import { code, joinParts, notFound, sourcesLine, table, text } from '../format.ts'
 import { closest } from '../text.ts'
 import type { Context } from '../tool.ts'
 import { defineTool, findById, sectionBody, sectionTitle } from '../tool.ts'
 import type { GuidelineRecord } from '../types.ts'
 
 const GUIDELINE_SECTIONS = ['reference', 'summary', 'principles', 'details', 'm3ui', 'guide', 'pitfalls', 'tokens'] as const
-// Default order (no `sections`): the short "In M3UI" and pitfalls come before the long "Principles in detail", which
-// used to fill the default maxChars so that neither was shown in any of the 18 guidelines.
+// Default order (no `sections`): the short "In M3UI" and pitfalls come before the long "Principles in detail", so the
+// first page of a long guideline holds them.
 const GUIDELINE_DEFAULT_ORDER: readonly string[] = ['reference', 'summary', 'principles', 'm3ui', 'pitfalls', 'guide', 'tokens', 'details']
 
 export function findGuideline(ctx: Context, topic: string): GuidelineRecord | undefined {
@@ -32,10 +32,10 @@ function guidelineParts(g: GuidelineRecord): Part[] {
       g.m3ui?.length ? `M3UI counterparts: ${g.m3ui.join(', ')}` : '',
     ].filter(Boolean)
     const note = 'Material Web reference (Google implementation of M3): a source of M3 facts, NOT the M3UI API. Use get_api for M3UI props.'
-    parts.push({ key: 'reference', markdown: [`> ${note}`, ...bits.map((b) => `- ${b}`)].join('\n'), json: { note, mdElements: g.mdElements ?? [], mdStatus: g.mdStatus ?? null, m3ui: g.m3ui ?? [] } })
+    parts.push({ key: 'reference', markdown: [`> ${note}`, ...bits.map((b) => `- ${b}`)].join('\n') })
   }
   const summary = g.summary ?? (g.sections?.summary ? sectionBody(g.sections.summary) : null)
-  if (summary) parts.push({ key: 'summary', markdown: summary, json: { summary } })
+  if (summary) parts.push({ key: 'summary', markdown: summary })
   if (g.principles?.length) {
     const blocks = g.principles.map((p) => {
       const lines = [`### ${p.id}`, '', p.statement]
@@ -44,11 +44,11 @@ function guidelineParts(g: GuidelineRecord): Part[] {
       lines.push(`- Source: ${p.url}`)
       return lines.join('\n')
     })
-    parts.push({ key: 'principles', markdown: `## Principles\n\n${blocks.join('\n\n')}`, json: g.principles })
+    parts.push({ key: 'principles', markdown: `## Principles\n\n${blocks.join('\n\n')}` })
   }
   const sec = (key: string, title?: string) => {
     const md = g.sections?.[key]
-    if (md) parts.push({ key: key === 'principles' ? 'details' : key, markdown: `## ${title ?? sectionTitle(key)}\n\n${sectionBody(md)}`, json: md })
+    if (md) parts.push({ key: key === 'principles' ? 'details' : key, markdown: `## ${title ?? sectionTitle(key)}\n\n${sectionBody(md)}` })
   }
   sec('principles', 'Principles in detail')
   sec('m3ui')
@@ -58,38 +58,18 @@ function guidelineParts(g: GuidelineRecord): Part[] {
     parts.push({
       key: 'tokens',
       markdown: `## Tokens\n\n${table(['Token', 'Group', 'Use'], g.tokens.map((t) => [code(t.token), t.group, t.use]))}`,
-      json: g.tokens,
     })
   }
   return parts
 }
 
-function renderGuideline(g: GuidelineRecord, opts: { max: number; json: boolean; sections?: readonly string[] | undefined }) {
+function renderGuideline(g: GuidelineRecord, opts: { sections?: readonly string[] | undefined }) {
   const all = guidelineParts(g)
   const parts = opts.sections?.length
     ? all.filter((p) => opts.sections?.includes(p.key))
     : [...all].sort((a, b) => GUIDELINE_DEFAULT_ORDER.indexOf(a.key) - GUIDELINE_DEFAULT_ORDER.indexOf(b.key))
-  if (opts.json) {
-    const base = { id: g.id, group: g.group, title: g.title, keywords: g.keywords, sources: g.sources, verified: g.verified ?? null }
-    return jsonPartsResult('guideline', base, parts, opts.max, omitted => ({
-      tool: 'get_guideline',
-      args: { topic: g.id, sections: omitted, format: 'json', maxChars: MAX_MAX_CHARS },
-    }), undefined, ['sources', 'keywords', 'verified'])
-  }
   const head = [`# ${g.title}`, `${g.group} · id: ${code(g.id)}`].join('\n')
-  const sources = sourcesLine(g.sources)
-  const build = (budget: number) => {
-    const fit = fitParts(parts, budget, (p) => p.markdown.length, { skip: !opts.sections?.length })
-    let out = [head, ...fit.included.map((p) => p.markdown)].join('\n\n')
-    if (sources && !fit.omitted.length && !fit.partial) out += `\n\n${sources}`
-    if (fit.omitted.length || fit.partial) {
-      out += truncationFooter(fit.omittedChars, fit.omitted.length ? { tool: 'get_guideline', args: { topic: g.id, sections: fit.omitted } } : null, fit.partial ? `Section "${fit.partial}" was cut; raise maxChars.` : undefined)
-    }
-    return out
-  }
-  // The sources line is printed only when nothing is cut, so the first budget leaves it out: subtracting it left
-  // a small limit with an empty page. When everything fits but the sources push past the limit, fitMarkdown shrinks.
-  return text(fitMarkdown(build, opts.max, opts.max - head.length - 260))
+  return text([head, joinParts(parts), sourcesLine(g.sources)].filter(Boolean).join('\n\n'))
 }
 
 export default defineTool({
@@ -100,12 +80,10 @@ export default defineTool({
   shape: {
     topic: z.string().min(1).describe('Guideline id or a description.'),
     sections: z.array(z.enum(GUIDELINE_SECTIONS)).optional(),
-    ...commonShape,
   },
   handler(args, ctx) {
-    const format = formatOf(args)
     const g = findGuideline(ctx, args.topic)
-    if (!g) return notFound(format, args.topic, closest(args.topic, ctx.store.guidelines().map((x) => x.id), 3), 'get_guideline without a topic lists them.')
-    return renderGuideline(g, { max: limitOf(args), json: format === 'json', sections: args.sections })
+    if (!g) return notFound(args.topic, closest(args.topic, ctx.store.guidelines().map((x) => x.id), 3), 'get_guideline without a topic lists them.')
+    return renderGuideline(g, { sections: args.sections })
   },
 })

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { code, commonShape, formatOf, jsonList, limitMarkdown, limitOf, text } from '../format.ts'
+import { code, withData } from '../format.ts'
 import { processTerm, tokenize } from '../search.ts'
 import { normalize } from '../text.ts'
 import { defineTool } from '../tool.ts'
@@ -41,10 +41,8 @@ export default defineTool({
   shape: {
     query: z.string().min(1),
     limit: z.number().int().min(1).max(50).optional().describe('Default 15.'),
-    ...commonShape,
   },
   handler(args, ctx) {
-    const format = formatOf(args)
     const file = ctx.store.icons()
     const expansions = ctx.engine.expansions(args.query)
     const qTerms = [...new Set([...terms(args.query), ...expansions.flatMap(terms)])]
@@ -53,19 +51,13 @@ export default defineTool({
       .filter((s) => s.score > 0)
       .sort((a, b) => b.score - a.score || (b.icon.popularity ?? 0) - (a.icon.popularity ?? 0) || (a.icon.name < b.icon.name ? -1 : 1))
       .slice(0, args.limit ?? 15)
-    if (format === 'json') {
-      const rows = scored.map(s => ({ ...s.icon, score: s.score }))
-      return jsonList('icons', { query: args.query, expansions, source: file.source }, 'results', rows, limitOf(args), shown => ({
-        tool: 'search',
-        args: { query: args.query, kind: 'icon', limit: shown || 1, format: 'json' },
-      }))
-    }
-    if (!scored.length) return text(`No Material Symbols icon matches "${args.query}". Try an English word (e.g. "scanner", "box", "delete").`)
+    const data = { mode: 'icons', query: args.query, expansions, items: scored.map((s) => ({ ...s.icon, score: s.score })) }
+    if (!scored.length) return withData(`No Material Symbols icon matches "${args.query}". Try an English word (e.g. "scanner", "box", "delete").`, data)
     const lines = [`# Icons: "${args.query}"`, '']
     scored.forEach((s, i) => {
       lines.push(`${i + 1}. ${code(s.icon.name)} — ${(s.icon.tags ?? []).slice(0, 6).join(', ')}`)
     })
     lines.push('', `Use the name as the \`icon\` prop value, e.g. icon="${scored[0]!.icon.name}". Families: ${file.families.join(', ')}. Source: Material Symbols metadata (${file.source.license}).`)
-    return text(limitMarkdown(lines.join('\n'), limitOf(args), null))
+    return withData(lines.join('\n'), data)
   },
 })

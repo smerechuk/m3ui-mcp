@@ -5,7 +5,7 @@ import { afterAll, describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { createContext, SERVER_VERSION } from '../../src/create-server.ts'
 import { findComponent, findValue } from '../../src/tool.ts'
-import { fitParts, jsonList } from '../../src/format.ts'
+import { PAGE_CHARS, splitPages } from '../../src/format.ts'
 import type { AnyTool } from '../../src/tools/index.ts'
 import { allTools } from '../../src/tools/index.ts'
 import getDemoSource from '../../src/tools/get-demo-source.ts'
@@ -21,13 +21,13 @@ import { getRecipe } from '../../src/tools/recipes.ts'
 import getType from '../../src/tools/get-type.ts'
 import search from '../../src/tools/search.ts'
 import checkTemplate from '../../src/tools/check-template.ts'
-import { getApi, getSetup as getSetupPublic } from '../../src/tools/public.ts'
+import { getApi, search as searchPublic, getSetup as getSetupPublic } from '../../src/tools/public.ts'
 import { call, readJson, tempData, writeJson } from './helpers.ts'
 import type { ComponentRecord, ListFile } from '../../src/types.ts'
 
 describe('regresje check_template na pełnych danych', () => {
   const ctx = createContext()
-  const check = (code: string) => JSON.parse(call(checkTemplate, { code, format: 'json' }, ctx).text).data
+  const check = (code: string) => call(checkTemplate, { code }, ctx).data
 
   it('błąd nie ginie za limitem przy wielu notatkach native-event (najpierw błędy, notatki zwinięte)', () => {
     const buttons = Array.from({ length: 80 }, (_, i) => `  <MButton variant="text" @click="go(${i})">A${i}</MButton>`).join('\n')
@@ -90,97 +90,73 @@ ${buttons}
   })
 })
 
-describe('limity JSON i ich kolejne wywołania', () => {
+describe('stronicowanie odpowiedzi', () => {
   const ctx = createContext()
-  const invokeNext = (tool: AnyTool, args: Record<string, unknown>) => {
-    const first = call(tool, args, ctx)
-    expect(first.isError, first.text).toBe(false)
-    expect(first.text.length).toBeLessThanOrEqual(Number(args.maxChars))
-    const parsed = JSON.parse(first.text)
-    if (!parsed.truncated?.next) return parsed
-    const next = parsed.truncated.next
-    const nextTool = allTools.find(t => t.name === next.tool)
-    expect(nextTool, next.tool).toBeDefined()
-    const resumed = call(nextTool!, next.args, ctx)
-    expect(resumed.isError, resumed.text).toBe(false)
-    expect(resumed.text.length).toBeLessThanOrEqual(next.args.maxChars)
-    expect(JSON.parse(resumed.text).truncated).toBeNull()
-    return parsed
+  // Wszystkie strony jednej odpowiedzi: idzie po pagination.next (dane) albo po linii „Next:” (sam tekst)
+  const allPages = (tool: AnyTool, args: Record<string, unknown>) => {
+    const pages: ReturnType<typeof call>[] = []
+    let current: Record<string, unknown> | null = args
+    while (current && pages.length < 20) {
+      const r = call(tool, current, ctx)
+      expect(r.isError, r.text).toBe(false)
+      pages.push(r)
+      const m = /Page \d+ of \d+\. Next: [a-z_]+\((\{.*\})\)$/.exec(r.text)
+      const next = r.data ? r.data.pagination.next?.args : m ? JSON.parse(m[1]!) : undefined
+      if (next) expect(() => z.object(tool.shape).strict().parse(next)).not.toThrow()
+      current = next ?? null
+    }
+    return pages
   }
 
-  it('get_recipe nie dołącza kodu pominiętej sekcji w examples', () => {
-    const parsed = invokeNext(getRecipe, { id: 'form-validation', format: 'json', maxChars: 4000 })
-    expect(parsed.data.code).toBeUndefined()
-    expect(parsed.data.examples).toBeUndefined()
-    expect(parsed.truncated.omitted).toContain('code')
-  })
-  it('get_recipe przy zbyt małym limicie zwraca jawny too_large zamiast przekroczyć limit', () => {
-    const result = call(getRecipe, { id: 'form-validation', format: 'json', maxChars: 2500 }, ctx)
-    expect(result.text.length).toBeLessThanOrEqual(2500)
-    if (result.isError) expect(JSON.parse(result.text).error.code).toBe('too_large')
-  })
-  it('get_type zachowuje limit lub zwraca jawny too_large', () => {
-    const result = call(getType, { name: 'M3Locale', format: 'json', maxChars: 1000 }, ctx)
-    expect(result.text.length).toBeLessThanOrEqual(1000)
-    if (result.isError) expect(JSON.parse(result.text).error.code).toBe('too_large')
-    else {
-      // usedBy is either present or named as omitted (a long declaration takes the whole page)
-      const body = JSON.parse(result.text)
-      expect(body.data.usedBy !== undefined || body.truncated?.omitted.includes('usedBy')).toBe(true)
+  it('długa karta komponentu: strony w limicie, Next prowadzi do kolejnej, ostatnia bez Next', () => {
+    const pages = allPages(getApi, { name: 'MDataTable' })
+    expect(pages.length).toBeGreaterThan(1)
+    for (const [i, p] of pages.entries()) {
+      expect(p.text.length).toBeLessThanOrEqual(PAGE_CHARS + 300)
+      expect(p.data.pagination).toMatchObject({ page: i + 1, pages: pages.length })
     }
+    expect(pages.at(-1)!.data.pagination.next).toBeNull()
+    const all = pages.map((p) => p.text).join('\n')
+    expect(all).toContain('## Pitfalls')
+    expect(all).toContain('### Props')
   })
-  it('get_component Next zwraca całe pominięte sekcje', () => {
-    const parsed = invokeNext(getComponent, { name: 'MDataTable', format: 'json', maxChars: 3000 })
-    expect(parsed.truncated.omitted.length).toBeGreaterThan(0)
+
+  it('klucze M3Locale (get_setup locale-keys) stronicują z tym samym topic', () => {
+    const pages = allPages(getSetupPublic, { topic: 'locale-keys' })
+    expect(pages.length).toBeGreaterThan(1)
+    expect(pages[0]!.text).toMatch(/Next: get_setup\(\{"topic":"locale-keys","page":2\}\)$/)
+    expect(pages[1]!.text).not.toBe(pages[0]!.text)
   })
-  it('klucze M3Locale (get_setup locale-keys) stronicują przez offset i zwracają poprawne Next zgodne ze schematem', () => {
-    const first = call(getLocaleKeys, { format: 'json', maxChars: 30000 }, ctx)
-    expect(first.isError).toBe(false)
-    const p1 = JSON.parse(first.text)
-    expect(p1.truncated?.next?.tool).toBe('get_setup')
-    expect(p1.truncated.next.args.topic).toBe('locale-keys')
-    const schema = z.object(getSetupPublic.shape).strict()
-    expect(() => schema.parse(p1.truncated.next.args)).not.toThrow()
-    const second = call(getSetupPublic, p1.truncated.next.args, ctx)
-    expect(second.isError).toBe(false)
-    const p2 = JSON.parse(second.text)
-    expect(p2.data.offset).toBe(p1.data.keys.length)
-    expect(p2.data.keys[0].key).not.toBe(p1.data.keys[0].key)
+
+  it('typ: pełne źródło w danych, tekst podzielony na strony', () => {
+    const r = call(getType, { name: 'M3Locale' }, ctx)
+    expect(r.isError).toBe(false)
+    expect(r.data.source).toBe(ctx.store.typeMap().get('M3Locale')!.source)
+    for (const p of allPages(getApi, { name: 'M3Locale' })) expect(p.text.length).toBeLessThanOrEqual(PAGE_CHARS + 300)
   })
-  it('get_type Next przy obcięciu używa pełnego limitu bez ucinania usedByLimit=1', () => {
-    const parsed = invokeNext(getType, { name: 'TimelineEvent', format: 'json', maxChars: 1500 })
-    expect(parsed.truncated?.omitted).toContain('usedBy')
-    expect(parsed.truncated?.next?.args.maxChars).toBe(30000)
-    expect(parsed.truncated?.next?.args.usedByLimit).toBeUndefined()
+
+  it('tokeny grupy: wszystkie w danych, bez offset', () => {
+    const r = call(getTokens, { group: 'color' }, ctx)
+    expect(r.data.items.length).toBeGreaterThan(20)
+    expect(Object.keys(getTokens.shape)).not.toContain('offset')
   })
+
+  it('splitPages: strona kończy się przed nagłówkiem, a przecięty blok kodu jest zamknięty i otwarty ponownie', () => {
+    const md = ['# T', 'a'.repeat(120), '## B', '```ts', ...Array.from({ length: 30 }, (_, i) => `const x${i} = ${i}`), '```', 'koniec'].join('\n')
+    const pages = splitPages(md, 200)
+    expect(pages.length).toBeGreaterThan(1)
+    for (const p of pages) {
+      expect(p.length).toBeLessThanOrEqual(220)
+      expect((p.match(/^```/gm) ?? []).length % 2).toBe(0)
+    }
+    expect(pages[1]!.startsWith('## B')).toBe(true)
+    expect(pages.join('\n')).toContain('koniec')
+  })
+
   it('get_guideline nie przyjmuje już parametru lang (warstwa polska usunięta)', () => {
-    const r = call(getGuideline, { topic: 'color', maxChars: 1000 }, ctx)
+    const r = call(getGuideline, { topic: 'color' }, ctx)
     expect(r.isError).toBe(false)
     expect(r.text).not.toContain('"lang"')
-  })
-
-  it('get_tokens w trybie JSON paginuje po offset i zachowuje format json', () => {
-    const p1 = JSON.parse(call(getTokens, { group: 'color', format: 'json', maxChars: 2000 }, ctx).text)
-    expect(p1.truncated).toBeTruthy()
-    expect(p1.truncated.next.args.format).toBe('json')
-    expect(p1.truncated.next.args.offset).toBeGreaterThan(0)
-    const p2 = JSON.parse(call(getTokens, p1.truncated.next.args, ctx).text)
-    expect(p2.data.tokens.length).toBeGreaterThan(0)
-    expect(p2.data.tokens[0].name).not.toBe(p1.data.tokens[0].name)
-  })
-
-  it('list_components z category w JSON proponuje wyższy maxChars zamiast null', () => {
-    const r = JSON.parse(call(listComponents, { category: 'inputs', format: 'json', maxChars: 1000 }, ctx).text)
-    expect(r.truncated).toBeTruthy()
-    expect(r.truncated.next?.args.maxChars).toBe(30000)
-  })
-
-  it('jsonList przy too_large zwraca truncated.next === null zamiast nieskończonej pętli', () => {
-    const res = jsonList('test', {}, 'items', [{ long: 'x'.repeat(200) }], 100, (n) => ({ tool: 'test', args: { offset: n } }))
-    expect(res.isError).toBe(true)
-    const r = JSON.parse(res.content[0]!.text)
-    expect(r.error?.code).toBe('too_large')
-    expect(r.truncated?.next).toBeNull()
   })
 
   it('SERVER_VERSION odpowiada wersji z package.json', () => {
@@ -192,7 +168,7 @@ describe('limity JSON i ich kolejne wywołania', () => {
 describe('regresje wyszukiwania', () => {
   const ctx = createContext()
   const ids = (query: string, kind?: string) =>
-    JSON.parse(call(search, { query, ...(kind ? { kind } : {}), format: 'json', limit: 5 }, ctx).text).data.results.map((r: { id: string }) => r.id)
+    call(search, { query, ...(kind ? { kind } : {}), limit: 5 }, ctx).data.items.map((r: { id: string }) => r.id)
 
   it('md-* nie wywołuje synonimu markdown i nie podbija MMarkdown przed spec Material Web', () => {
     expect(ids('md-tabs')[0]).not.toBe('component:MMarkdown')
@@ -266,19 +242,16 @@ describe('normalizacja nazw w findComponent i findValue', () => {
 describe('get_component: pułapki w domyślnym wyniku', () => {
   const ctx = createContext()
 
-  it('domyślnie pokazuje Pitfalls zaraz po API i podsumowaniu, a resztę wskazuje w Next', () => {
+  it('domyślnie pokazuje Pitfalls zaraz po API i podsumowaniu, przed Usage i na pierwszej stronie', () => {
     const md = call(getComponent, { name: 'MButton' }, ctx).text
     expect(md).toContain('## Pitfalls')
     expect(md.indexOf('## Summary')).toBeLessThan(md.indexOf('## Pitfalls'))
-    expect(md.length).toBeLessThanOrEqual(6000)
-    // Next wskazuje dokładnie te sekcje, których nie pokazano
-    const next = /Next: get_api\(\{"name":"MButton","sections":(\[[^\]]*\])/.exec(md)
-    expect(next).not.toBeNull()
-    for (const key of JSON.parse(next![1]!) as string[]) expect(md).not.toContain(`\n## ${key[0]!.toUpperCase()}${key.slice(1)}\n`)
+    expect(md.indexOf('## Pitfalls')).toBeLessThan(md.indexOf('## Usage'))
+    expect(call(getApi, { name: 'MButton' }, ctx).text).toContain('## Pitfalls')
   })
 
   it('jawne sections zachowują kolejność karty', () => {
-    const md = call(getComponent, { name: 'MButton', sections: ['pitfalls', 'usage'], maxChars: 30000 }, ctx).text
+    const md = call(getComponent, { name: 'MButton', sections: ['pitfalls', 'usage'] }, ctx).text
     expect(md.indexOf('## Usage')).toBeLessThan(md.indexOf('## Pitfalls'))
   })
 })
@@ -294,14 +267,6 @@ describe('get_composable: pułapki w domyślnym wyniku', () => {
 describe('domyślny widok przepisów i wytycznych', () => {
   const ctx = createContext()
 
-  it('fitParts z skip pomija za długą część i bierze krótsze po niej', () => {
-    const p = (key: string, n: number) => ({ key, markdown: 'x'.repeat(n), json: null })
-    const fit = fitParts([p('a', 50), p('b', 500), p('c', 30)], 100, (x) => x.markdown.length, { skip: true })
-    expect(fit.included.map((x) => x.key)).toEqual(['a', 'c'])
-    expect(fit.omitted).toEqual(['b'])
-    expect(fitParts([p('a', 50), p('b', 500), p('c', 30)], 100, (x) => x.markdown.length).omitted).toEqual(['b', 'c'])
-  })
-
   it('przepis pokazuje kod przed listą komponentów, a wytyczna sekcję In M3UI', () => {
     const recipe = call(getRecipe, { id: 'dashboard-stat-card' }, ctx).text
     expect(recipe).toContain('## Code')
@@ -313,7 +278,7 @@ describe('domyślny widok przepisów i wytycznych', () => {
 
 describe('typy-aliasy unii i typy wewnętrzne', () => {
   const ctx = createContext()
-  const check = (code: string) => JSON.parse(call(checkTemplate, { code, format: 'json' }, ctx).text).data
+  const check = (code: string) => call(checkTemplate, { code }, ctx).data
 
   it('check_template sprawdza wartości propsa typowanego aliasem unii (także typu wewnętrznego)', () => {
     const scanner = check('<MQRScanner facing="front" />')
@@ -332,7 +297,7 @@ describe('typy-aliasy unii i typy wewnętrzne', () => {
 
 describe('aliasy unii rozpisane na kilka linii i mieszane z napisami', () => {
   const ctx = createContext()
-  const bad = (code: string) => JSON.parse(call(checkTemplate, { code, format: 'json' }, ctx).text).data.issues.filter((i: { code: string }) => i.code === 'bad-value')
+  const bad = (code: string) => call(checkTemplate, { code }, ctx).data.issues.filter((i: { code: string }) => i.code === 'bad-value')
 
   it('sprawdza MText variant (alias wielolinijkowy) i MNavigationSuite layout ("auto" | alias)', () => {
     expect(bad('<MText variant="huge">x</MText>')[0]?.message).toContain('title-large')
@@ -344,21 +309,21 @@ describe('aliasy unii rozpisane na kilka linii i mieszane z napisami', () => {
 
 describe('tabela propsów rozpisuje wartości aliasu unii', () => {
   it('MQRScanner facing pokazuje CameraFacing wraz z wartościami', () => {
-    const md = call(getComponent, { name: 'MQRScanner', sections: ['props'], maxChars: 30000 }, createContext()).text
+    const md = call(getComponent, { name: 'MQRScanner', sections: ['props'] }, createContext()).text
     expect(md).toMatch(/`CameraFacing`: `'user' \\| 'environment'`/)
   })
 })
 
-describe('JSON propsów z wartościami aliasu', () => {
-  it('MQRScanner facing ma values w formacie JSON', () => {
-    const data = JSON.parse(call(getComponent, { name: 'MQRScanner', sections: ['props'], format: 'json', maxChars: 30000 }, createContext()).text).data
+describe('dane propsów z wartościami aliasu', () => {
+  it('MQRScanner facing ma values w danych (structuredContent)', () => {
+    const data = call(getComponent, { name: 'MQRScanner', sections: ['props'] }, createContext()).data
     expect(data.api.props.find((p: { name: string }) => p.name === 'facing').values).toEqual(['user', 'environment'])
   })
 })
 
 describe('regresje find_token', () => {
   const ctx = createContext()
-  const first = (intent: string) => JSON.parse(call(findToken, { intent, format: 'json', limit: 3 }, ctx).text).data.results.map((r: { token: string }) => r.token)
+  const first = (intent: string) => call(findToken, { intent, limit: 3 }, ctx).data.items.map((r: { token: string }) => r.token)
 
   it('własne słowa zapytania wygrywają ze słowami słownika (tło strony to surface)', () => {
     expect(first('page background')[0]).toBe('surface')
@@ -381,13 +346,13 @@ describe('regresje find_token', () => {
 
   it('przy zaokrągleniach podpowiada rounded-full (nie ma go w skali motywu)', () => {
     expect(call(findToken, { intent: 'button corner rounding' }, ctx).text).toContain('`rounded-full`')
-    expect(JSON.parse(call(findToken, { intent: 'button corner radius', format: 'json' }, ctx).text).data.note).toContain('rounded-full')
+    expect(call(findToken, { intent: 'button corner radius' }, ctx).data.note).toContain('rounded-full')
     expect(call(findToken, { intent: 'page background' }, ctx).text).not.toContain('rounded-full')
   })
 })
 
 describe('regresje typów exposed', () => {
-  const exposed = (name: string) => JSON.parse(call(getComponent, { name, sections: ['exposed'], format: 'json', maxChars: 30000 }, createContext()).text).data.api.exposed as { name: string; type: string }[]
+  const exposed = (name: string) => call(getComponent, { name, sections: ['exposed'] }, createContext()).data.api.exposed as { name: string; type: string }[]
   const typeOf = (name: string, member: string) => exposed(name).find((x) => x.name === member)?.type
 
   it('bez zbędnego „| undefined” przy parametrach opcjonalnych i wyniku void', () => {
@@ -406,7 +371,7 @@ describe('regresje typów exposed', () => {
 
 describe('regresje pomocników MFormRenderer', () => {
   const ctx = createContext()
-  const json = (name: string) => JSON.parse(call(getComposable, { name, format: 'json', maxChars: 40000 }, ctx).text).data
+  const json = (name: string) => call(getComposable, { name }, ctx).data
 
   it('podpis i opis z deklaracji w .vue, gdy api.json ma puste', () => {
     const v = json('emptyValue')
@@ -417,13 +382,13 @@ describe('regresje pomocników MFormRenderer', () => {
 
   it('opisane na karcie fieldVisible, nie createFilter', () => {
     for (const name of ['fieldVisible', 'isValueField', 'emptyValue', 'normalizeOptions']) expect(json(name).coveredBy).toBe('fieldVisible')
-    expect(call(getComposable, { name: 'createFilter', maxChars: 40000 }, ctx).text).not.toMatch(/fieldMissing/)
+    expect(call(getComposable, { name: 'createFilter' }, ctx).text).not.toMatch(/fieldMissing/)
   })
 })
 
 describe('regresje search (synonimy)', () => {
   const ctx = createContext()
-  const top = (query: string, n = 3) => JSON.parse(call(search, { query, format: 'json', limit: n }, ctx).text).data.results.map((r: { name: string }) => r.name)
+  const top = (query: string, n = 3) => call(search, { query, limit: n }, ctx).data.items.map((r: { name: string }) => r.name)
 
   it('fraza „dropdown list” prowadzi do MSelect', () => {
     expect(top('dropdown list', 2)).toContain('MSelect')
@@ -445,7 +410,7 @@ describe('regresje podpowiadanych wywołań', () => {
   const works = (tool: string, args: Record<string, unknown>) => !call(byName.get(tool) as AnyTool, args, ctx).isError
 
   it('search: opcja modułu Nuxt prowadzi do get_setup z samą nazwą opcji', () => {
-    const results = JSON.parse(call(search, { query: 'nuxt locale', format: 'json', limit: 20 }, ctx).text).data.results as { kind: string; next: { tool: string; args: Record<string, unknown> } }[]
+    const results = call(search, { query: 'nuxt locale', limit: 20 }, ctx).data.items as { kind: string; next: { tool: string; args: Record<string, unknown> } }[]
     const options = results.filter((r) => r.kind === 'nuxt')
     expect(options.length).toBeGreaterThan(0)
     for (const r of options) expect(works(r.next.tool, r.next.args)).toBe(true)
@@ -453,7 +418,7 @@ describe('regresje podpowiadanych wywołań', () => {
 
   it('karta wartości opisanej na innej karcie wskazuje demo tamtej karty', () => {
     for (const name of ['fireConfetti', 'fireReaction', 'launchFireworks']) {
-      const calls = suggested(call(getComposable, { name, maxChars: 60000 }, ctx).text).filter(([t, a]) => t === 'get_api' && (a.sections as string[] | undefined)?.includes('demo-source'))
+      const calls = suggested(call(getComposable, { name }, ctx).text).filter(([t, a]) => t === 'get_api' && (a.sections as string[] | undefined)?.includes('demo-source'))
       expect(calls.length).toBeGreaterThan(0)
       for (const [tool, args] of calls) expect(works(tool, args)).toBe(true)
     }
@@ -463,46 +428,20 @@ describe('regresje podpowiadanych wywołań', () => {
 describe('regresje stronicowania', () => {
   const ctx = createContext()
 
-  it('JSON przy domyślnym limicie: zamiast błędu pomija długie pola i je nazywa', () => {
-    const res = call(getComponent, { name: 'MDatePicker', format: 'json' }, ctx)
-    expect(res.isError).toBeFalsy()
-    const body = JSON.parse(res.text)
-    expect(body.data.omittedFields).toContain('sources')
-    expect(res.text.length).toBeLessThanOrEqual(6000)
-  })
-
-  it('podpowiedź „cała sekcja” daje limit, przy którym sekcja się mieści (bez zapętlenia)', () => {
-    const first = call(getComponent, { name: 'MButton', sections: ['demo'], maxChars: 1000 }, ctx).text
-    const m = first.match(/for all of it call get_api\((\{.*?\})\)/)
-    expect(m).not.toBeNull()
-    const again = call(getComponent, JSON.parse(m![1]!), ctx).text
-    expect(again).not.toMatch(/was cut/)
-  })
-
   it('linia „Used by example apps” w Demo tylko raz', () => {
-    const md = call(getComponent, { name: 'MButton', sections: ['demo'], maxChars: 20000 }, ctx).text
+    const md = call(getComponent, { name: 'MButton', sections: ['demo'] }, ctx).text
     expect(md.match(/Used by example apps/g)).toHaveLength(1)
   })
 })
 
-describe('regresje kontynuacji list i typów', () => {
+describe('regresje list w search', () => {
   const ctx = createContext()
 
-  it('list_composables: Next po zawężeniu nie wskazuje samego siebie', () => {
-    const first = JSON.parse(call(listComposables, { format: 'json' }, ctx).text)
-    const next = first.truncated.next
-    expect(next.args).toMatchObject({ entry: 'main', kind: 'composable' })
-    const second = JSON.parse(call(listComposables, next.args, ctx).text)
-    if (second.truncated) expect(second.truncated.next?.args).not.toEqual(next.args)
-  })
-
-  it('get_type: długa deklaracja w JSON przy domyślnym limicie to początek źródła, nie błąd', () => {
-    const res = call(getType, { name: 'M3Locale', format: 'json' }, ctx)
-    expect(res.isError).toBeFalsy()
-    const body = JSON.parse(res.text)
-    expect(body.data.sourceChars.shown).toBeLessThan(body.data.sourceChars.total)
-    expect(body.truncated.next.args.maxChars).toBe(30000)
-    expect(call(getType, body.truncated.next.args, ctx).isError).toBeFalsy()
+  it('lista composables bez kwerendy: pełna w danych, kolejne strony tego samego rodzaju', () => {
+    const first = call(searchPublic, { kind: 'composable' }, ctx)
+    expect(first.data.items.length).toBeGreaterThan(10)
+    const next = first.data.pagination.next
+    if (next) expect(call(searchPublic, next.args, ctx).data.mode).toBe(first.data.mode)
   })
 })
 
@@ -511,7 +450,7 @@ describe('regresje rozpoznawania nazw', () => {
 
   it('przyrostki wywołania, tablicy i argumentów typu nie są częścią nazwy', () => {
     expect(call(getComposable, { name: 'useToast()' }, ctx).isError).toBeFalsy()
-    expect(call(getType, { name: 'M3Locale[]', maxChars: 30000 }, ctx).isError).toBeFalsy()
+    expect(call(getType, { name: 'M3Locale[]' }, ctx).isError).toBeFalsy()
     expect(call(getType, { name: 'FlowNode<T>' }, ctx).text).toMatch(/^# FlowNode/)
     expect(call(getComponent, { name: '<MButton>' }, ctx).text).toMatch(/^# MButton/)
   })
@@ -546,26 +485,12 @@ describe('regresje rozpoznawania nazw', () => {
   })
 })
 
-describe('małe limity i dopasowanie przepisu', () => {
+describe('dopasowanie przepisu', () => {
   const ctx = createContext()
-
-  it('wytyczna i przepis przy maxChars 1000 mają treść, nie sam nagłówek', () => {
-    const guideline = call(getGuideline, { topic: 'motion', maxChars: 1000 }, ctx)
-    expect(guideline.isError).toBeFalsy()
-    expect(guideline.text.length).toBeLessThanOrEqual(1000)
-    // Nagłówek ma dwie linie; przed stopką ma być jeszcze opis lub sekcja
-    expect(guideline.text.split('\n---\n')[0]!.split('\n').slice(2).join('').trim().length).toBeGreaterThan(200)
-    const recipe = call(getRecipe, { id: 'form-validation', maxChars: 1000 }, ctx)
-    expect(recipe.isError).toBeFalsy()
-    expect(recipe.text.length).toBeLessThanOrEqual(1000)
-    expect(recipe.text).toMatch(/\n## /)
-  })
 
   it('przepis znaleziony wyszukiwaniem mówi, że to najbliższe dopasowanie', () => {
     const md = call(getRecipe, { id: 'login' }, ctx)
     expect(md.text).toContain('No recipe with id "login"')
-    const json = JSON.parse(call(getRecipe, { id: 'login', format: 'json' }, ctx).text)
-    expect(json.data?.note ?? json.note).toContain('closest match')
     expect(call(getRecipe, { id: 'form-validation' }, ctx).text).not.toContain('closest match')
   })
 })
@@ -582,8 +507,7 @@ describe('nazwy z przedrostkiem biblioteki i powtórzenia w „nie znaleziono”
     const text = call(getComponent, { name: 'ripple' }, ctx).text
     expect(text).toContain('get_api({"name":"vRipple"})')
     expect(text).not.toContain('Did you mean')
-    const json = JSON.parse(call(getComponent, { name: 'ripple', format: 'json' }, ctx).text)
-    expect(json.error.suggestions).toEqual(['vRipple'])
+    expect(call(getComponent, { name: 'ripple' }, ctx).code).toBe('not_found')
   })
 })
 

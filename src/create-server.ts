@@ -98,7 +98,7 @@ export function createServer(options: CreateServerOptions = {}): { server: McpSe
   for (const def of allTools) {
     server.registerTool(
       def.name,
-      { title: def.title, description: def.description, inputSchema: def.shape, annotations: { title: def.title, ...READ_ONLY } },
+      { title: def.title, description: def.description, inputSchema: def.shape, ...(def.outputSchema ? { outputSchema: def.outputSchema } : {}), annotations: { title: def.title, ...READ_ONLY } },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (args: any) => runTool(def, args, ctx)
     )
@@ -121,7 +121,7 @@ export function createServer(options: CreateServerOptions = {}): { server: McpSe
       const name = asString(variables.name)
       const c = findComponent(ctx.store, name)
       if (!c) throw new McpError(ErrorCode.InvalidParams, `Unknown component: ${name}`)
-      return resourceText(uri, firstText(runTool(getComponent, { name: c.name, maxChars: 30000 }, ctx)))
+      return resourceText(uri, firstText(runTool(getComponent, { name: c.name }, ctx)))
     }
   )
 
@@ -148,7 +148,7 @@ export function createServer(options: CreateServerOptions = {}): { server: McpSe
         throw error
       }
       if (!id) throw new McpError(ErrorCode.InvalidParams, `Unknown guideline: ${topic}`)
-      return resourceText(uri, firstText(runTool(getGuideline, { topic: id, maxChars: 30000 }, ctx)))
+      return resourceText(uri, firstText(runTool(getGuideline, { topic: id }, ctx)))
     }
   )
 

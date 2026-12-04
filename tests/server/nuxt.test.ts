@@ -48,9 +48,8 @@ describe('check_template: client-only components', () => {
 
 describe('list_components: ssr filter', () => {
   it('lists only components with the requested status', async () => {
-    const res = await listComponents.handler({ ssr: 'client-only', format: 'json' } as never, ctx as never)
-    const body = JSON.parse((res as { content: { text: string }[] }).content[0]!.text)
-    const items = body.data.items as { name: string, ssr: string }[]
+    const res = await listComponents.handler({ ssr: 'client-only' } as never, ctx as never)
+    const items = (res as unknown as { structuredContent: { items: { name: string, ssr: string }[] } }).structuredContent.items
     expect(items.length).toBeGreaterThan(0)
     expect(items.every(i => i.ssr === 'client-only')).toBe(true)
     expect(items.map(i => i.name)).toContain('MQRScanner')

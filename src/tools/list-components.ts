@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { categoryLabel, categoryOrder } from '../categories.ts'
-import { callString, code, commonShape, errorResult, firstSentence, formatOf, jsonList, limitMarkdown, limitOf, MAX_MAX_CHARS, text } from '../format.ts'
+import { callString, code, errorResult, firstSentence, withData } from '../format.ts'
 import { closest } from '../text.ts'
 import { MAIN_ENTRY, defineTool } from '../tool.ts'
 import type { ComponentRecord } from '../types.ts'
@@ -19,15 +19,12 @@ export default defineTool({
     entry: z.string().optional().describe('Import entry point, e.g. "@m3ui-vue/m3ui-vue" or "@m3ui-vue/m3ui-vue/map" (or just "map").'),
     m3Only: z.boolean().optional().describe('Only components that map to a Material 3 spec component.'),
     ssr: z.enum(['ok', 'caveats', 'client-only']).optional().describe('Server-rendering status from the card (useful in Nuxt): "caveats" and "client-only" list the components to check before SSR.'),
-    ...commonShape,
   },
   handler(args, { store }) {
-    const format = formatOf(args)
-    const max = limitOf(args)
     const all = store.components()
     const categories = [...new Set(all.map((c) => c.category))]
     if (args.category && !categories.includes(args.category)) {
-      return errorResult(format, 'invalid_input', `Unknown category "${args.category}". Known: ${categories.sort((a, b) => categoryOrder(a) - categoryOrder(b)).join(', ')}.`, closest(args.category, categories, 3))
+      return errorResult('invalid_input', `Unknown category "${args.category}". Known: ${categories.sort((a, b) => categoryOrder(a) - categoryOrder(b)).join(', ')}.`, closest(args.category, categories, 3))
     }
     let entry = args.entry?.trim()
     if (entry && !entry.startsWith('@')) entry = `${MAIN_ENTRY}/${entry.replace(/^\/+/, '')}`
@@ -35,14 +32,12 @@ export default defineTool({
       .filter((c) => (!args.category || c.category === args.category) && (!entry || c.entry === entry) && (!args.m3Only || c.m3 !== null) && (!args.ssr || c.ssr === args.ssr))
       .sort((a, b) => categoryOrder(a.category) - categoryOrder(b.category) || (a.name < b.name ? -1 : 1))
 
-    if (format === 'json') {
-      const rows = items.map((c) => ({ name: c.name, category: c.category, entry: c.entry, summary: summaryOf(c), m3: c.m3?.component ?? null, ssr: c.ssr, curated: c.curated }))
-      return jsonList('component-list', { filters: { category: args.category ?? null, entry: entry ?? null, m3Only: args.m3Only ?? false, ssr: args.ssr ?? null } }, 'items', rows, max, () => {
-        if (!args.category) return { tool: 'search', args: { kind: 'component', category: rows[0]?.category ?? 'buttons', format: 'json' } }
-        return max < MAX_MAX_CHARS ? { tool: 'search', args: { kind: 'component', category: args.category, ...(entry ? { entry } : {}), ...(args.m3Only ? { m3Only: true } : {}), ...(args.ssr ? { ssr: args.ssr } : {}), format: 'json', maxChars: MAX_MAX_CHARS } } : null
-      })
+    const data = {
+      mode: 'list',
+      filters: { category: args.category ?? null, entry: entry ?? null, m3Only: args.m3Only ?? false, ssr: args.ssr ?? null },
+      items: items.map((c) => ({ name: c.name, category: c.category, entry: c.entry, summary: summaryOf(c), m3: c.m3?.component ?? null, ssr: c.ssr, curated: c.curated })),
     }
-    if (!items.length) return text('No components match these filters.')
+    if (!items.length) return withData('No components match these filters.', data)
 
     const groups = new Map<string, ComponentRecord[]>()
     for (const c of items) groups.set(c.category, [...(groups.get(c.category) ?? []), c])
@@ -56,8 +51,8 @@ export default defineTool({
         full.push(`- **${c.name}**${entryNote}${ssrNote}: ${summaryOf(c)}`)
       }
     }
-    const fullText = full.join('\n')
-    if (fullText.length <= max) return text(fullText)
+    // Without a filter the 240 one-line descriptions would fill several pages: names per category instead
+    if (args.category || entry || args.m3Only || args.ssr) return withData(full.join('\n'), data)
 
     const compact: string[] = [`# Components (${items.length}) — compact; use \`category\` for one-line descriptions`]
     for (const [cat, list] of groups) {
@@ -65,6 +60,6 @@ export default defineTool({
     }
     const first = [...groups.keys()][0]
     compact.push('', `Next: ${callString({ tool: 'search', args: { kind: 'component', category: first, ...(args.ssr ? { ssr: args.ssr } : {}) } })} or get_api({"name":"…"})`)
-    return text(limitMarkdown(compact.join('\n'), max, { tool: 'search', args: { kind: 'component', category: first } }))
+    return withData(compact.join('\n'), data)
   },
 })

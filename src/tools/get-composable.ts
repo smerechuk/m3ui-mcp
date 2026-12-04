@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { commonShape, formatOf, limitOf, notFound } from '../format.ts'
+import { notFound } from '../format.ts'
 import { VALUE_SECTIONS, renderValue } from '../render-value.ts'
 import { defineTool, findValue, suggestValues } from '../tool.ts'
 
@@ -11,14 +11,12 @@ export default defineTool({
   shape: {
     name: z.string().min(1).describe('Name, e.g. "useToast" (also accepts Nuxt alias "useM3Toast").'),
     sections: z.array(z.enum(VALUE_SECTIONS)).optional().describe('Sections to return, in card order. Default: all, with summary, returns and pitfalls right after the API ("api" = signature).'),
-    ...commonShape,
   },
   handler(args, ctx) {
-    const format = formatOf(args)
     const v = findValue(ctx.store, args.name)
     if (!v) {
-      return notFound(format, args.name, suggestValues(ctx.store, args.name), 'Use search({"query":"…","kind":"composable"}).')
+      return notFound(args.name, suggestValues(ctx.store, args.name), 'Use search({"query":"…","kind":"composable"}).')
     }
-    return renderValue(v, ctx, format, limitOf(args), 'get_api', args.sections)
+    return renderValue(v, ctx, args.sections)
   },
 })

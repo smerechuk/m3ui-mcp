@@ -3,8 +3,8 @@ import { z as zod } from 'zod'
 import type { z } from 'zod'
 import type { Store } from './data.ts'
 import { DataError } from './data.ts'
-import type { CommonArgs, ToolResult } from './format.ts'
-import { errorResult, formatOf } from './format.ts'
+import type { ToolResult } from './format.ts'
+import { errorResult } from './format.ts'
 import type { SearchEngine } from './search.ts'
 import { camel, closest, normalize, pascal } from './text.ts'
 import type { ComponentRecord, ValueRecord } from './types.ts'
@@ -21,6 +21,8 @@ export interface ToolDefinition<S extends z.core.$ZodShape = z.core.$ZodShape> {
   title: string
   description: string
   shape: S
+  /** Schema of structuredContent (loose: extra fields allowed); a tool with it returns structuredContent on every successful call. */
+  outputSchema?: z.ZodObject
   handler: (args: z.infer<z.ZodObject<S>>, ctx: Context) => ToolResult
 }
 
@@ -33,9 +35,10 @@ export function runTool<S extends z.core.$ZodShape>(def: ToolDefinition<S>, args
   try {
     return def.handler(args, ctx)
   } catch (error) {
-    const format = formatOf(args as CommonArgs)
-    if (error instanceof DataError) return errorResult(format, 'cache_missing', error.message)
-    return errorResult(format, 'invalid_input', `Tool ${def.name} failed: ${error instanceof Error ? error.message : String(error)}`)
+    if (error instanceof DataError) return errorResult('cache_missing', error.message)
+    // A bug, not a bad argument: say so and leave the stack on stderr (stdout carries the protocol)
+    console.error(`[m3ui-mcp] ${def.name} failed:`, error)
+    return errorResult('internal_error', `Tool ${def.name} failed: ${error instanceof Error ? error.message : String(error)}`)
   }
 }
 
@@ -49,7 +52,7 @@ export function delegate(def: ToolDefinition<any>, args: Record<string, unknown>
   const parsed = zod.object(def.shape).safeParse(clean)
   if (!parsed.success) {
     const message = parsed.error.issues.map((i) => `${i.path.join('.') || 'arguments'}: ${i.message}`).join('; ')
-    return errorResult(formatOf(args as CommonArgs), 'invalid_input', message)
+    return errorResult('invalid_input', message)
   }
   return def.handler(parsed.data, ctx)
 }
