@@ -1,7 +1,7 @@
 // Internal list and card tools for screen recipes (public get_recipe in public.ts).
 import { z } from 'zod'
 import type { Part } from '../format.ts'
-import { callString, joinParts, list, notFound, sourcesLine, text } from '../format.ts'
+import { callString, joinParts, list, notFound, sourcesLine, text, withData } from '../format.ts'
 import type { SearchHit } from '../search.ts'
 import { processTerm, tokenize } from '../search.ts'
 import type { RecipeRecord } from '../types.ts'
@@ -111,6 +111,7 @@ export const getRecipe = defineTool({
       `id: \`${r.id}\` · devices: ${r.devices.join(', ')} · components: ${list(r.components)}${r.composables?.length ? ` · composables: ${r.composables.join(', ')}` : ''}${r.guidelines?.length ? ` · guidelines: ${r.guidelines.join(', ')}` : ''}`,
     ].join('\n')
     const matched = exact ? null : `_No recipe has the id "${args.id}"; this one matches the description. Other recipes: get_recipe() without an id._`
-    return text([head, matched, joinParts(parts), sourcesLine(r.sources)].filter(Boolean).join('\n\n'))
+    // The resolved id in data: get_recipe pages with it, so "Next:" names the recipe, not the description
+    return withData([head, matched, joinParts(parts), sourcesLine(r.sources)].filter(Boolean).join('\n\n'), { id: r.id })
   },
 })

@@ -53688,7 +53688,7 @@
     "camera",
     "skaner"
    ],
-   "text": "MTopAppBar MCard MIcon MProgressBar MTextField MButton MBottomSheet MList MListItem useWindowSizeClass phone tablet Use it for every step where a picker or packer confirms a thing by reading its code: a product at a location, a basket label, a parcel."
+   "text": "MTopAppBar MCard MIcon MProgressBar MTextField MButton MBottomSheet MQRScanner MList MListItem useWindowSizeClass phone tablet Use it for every step where a picker or packer confirms a thing by reading its code: a product at a location, a basket label, a parcel."
   },
   {
    "id": "recipe:multi-step-wizard",
@@ -53822,7 +53822,7 @@
     "options",
     "profile"
    ],
-   "text": "MTopAppBar MSection MList MListItem MSwitch MSegmentedButton MSelect MButton MDivider useToast phone tablet desktop Use it for per-user or per-device preferences that change how the app behaves and are applied at once: scanner feedback, keep-screen-on, start screen, appearance, language of the interface, sign out."
+   "text": "MTopAppBar MSection MList MListGroup MListItem MSwitch MSegmentedButton MSelect MButton MDivider useToast phone tablet desktop Use it for per-user or per-device preferences that change how the app behaves and are applied at once: scanner feedback, keep-screen-on, start screen, appearance, language of the interface, sign out."
   },
   {
    "id": "recipe:snackbar-undo",
@@ -54955,11 +54955,11 @@
    "kind": "token",
    "name": "color/primary",
    "title": "bg-primary",
-   "summary": "Main accent: filled buttons, active states, key icons",
+   "summary": "Main accent: filled buttons, active states, key icons, links in running text",
    "category": "color",
    "entry": null,
    "keywords": [],
-   "text": "color primary --color-primary bg-primary text-primary border-primary Main accent: filled buttons, active states, key icons"
+   "text": "color primary --color-primary bg-primary text-primary border-primary Main accent: filled buttons, active states, key icons, links in running text"
   },
   {
    "id": "token:color/primary-container",
@@ -56550,11 +56550,11 @@
    "kind": "token",
    "name": "typescale/title-large",
    "title": "text-title-large",
-   "summary": "Top app bar title, card title with emphasis",
+   "summary": "Top app bar title, card title with emphasis, a price or total next to body text (title-large-emphasized to stress it)",
    "category": "typescale",
    "entry": null,
    "keywords": [],
-   "text": "typescale title large --text-title-large text-title-large Top app bar title, card title with emphasis"
+   "text": "typescale title large --text-title-large text-title-large Top app bar title, card title with emphasis, a price or total next to body text (title-large-emphasized to stress it)"
   },
   {
    "id": "token:typescale/title-large-emphasized",

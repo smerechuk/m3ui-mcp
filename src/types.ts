@@ -27,6 +27,8 @@ export interface ApiProp {
   default: string | null
   description: string
   model: boolean
+  /** Named values of a `string` prop the source checks against a const list (`MChip.tone`); other strings are allowed too */
+  named?: string[]
 }
 
 export interface ApiEvent {

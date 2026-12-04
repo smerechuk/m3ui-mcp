@@ -42,6 +42,9 @@ const VOCABULARY: [RegExp, string][] = [
   [/\b(duration|time|timing|fast|quick|slow|speed)\b/, 'duration short medium long'],
   [/\b(spacing|space|gap|padding|margin|inset|indent)\b/, 'space spacing'],
   [/\b(selected|active|checked|current)\b/, 'container secondary-container'],
+  [/\b(link|links|hyperlink|url|clickable text)\b/, 'primary'],
+  [/\b(price|amount|total|sum|money|cost|figure|number|stat|kpi)\b/, 'title large primary'],
+  [/\b(emphasis|emphasize|emphasized|bold|strong|prominent)\b/, 'emphasized title'],
 ]
 
 interface Candidate {

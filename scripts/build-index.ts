@@ -111,6 +111,24 @@ export function attrsTarget(sfc: string): string | null {
   return target ? label(target) : null
 }
 
+/**
+ * Named values of a plain `string` prop that the source compares with a const list, e.g.
+ * `const NAMED_TONES = ['neutral', …] as const` and `NAMED_TONES.includes(props.tone)`: the type says only `string`.
+ */
+export function namedPropValues(src: string, prop: string): string[] | null {
+  for (const m of src.matchAll(/const (\w+) = \[([^\]]*)\] as const/g)) {
+    if (!new RegExp(`\\b${m[1]}\\b[^\\n]*\\.includes\\(\\s*props\\.${prop}\\b`).test(src)) continue
+    const values = [...(m[2] ?? '').matchAll(/'([^']*)'|"([^"]*)"/g)].map((v) => v[1] ?? v[2] ?? '')
+    if (values.length) return values
+  }
+  return null
+}
+
+function componentSource(pkgDir: string, component: string): string {
+  const file = path.join(pkgDir, 'src', 'components', `${component}.vue`)
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''
+}
+
 function sfcTarget(pkgDir: string, component: string): string | null {
   const file = path.join(pkgDir, 'src', 'components', `${component}.vue`)
   return fs.existsSync(file) ? attrsTarget(fs.readFileSync(file, 'utf8')) : null
@@ -1021,7 +1039,10 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
       related: arr(fm?.related),
       keywords: arr(fm?.keywords),
       api: {
-        props: c.props.map((p: any) => ({ name: p.name, type: p.type, required: p.required, default: p.default, description: p.description, model: p.model })),
+        props: c.props.map((p: any) => {
+          const named = p.type === 'string' ? namedPropValues(componentSource(paths.pkg, c.name), p.name) : null
+          return { name: p.name, type: p.type, required: p.required, default: p.default, description: p.description, model: p.model, ...(named ? { named } : {}) }
+        }),
         events: c.events.map((e: any) => ({ name: e.name, args: e.args, description: e.description })),
         slots: c.slots.map((s: any) => ({ name: s.name, bindings: s.bindings, description: s.description })),
         exposed: c.exposed.map((x: any) => ({ name: x.name, type: exposedType(paths.pkg, c.name, x.name, x.type), description: x.description })),

@@ -18,8 +18,9 @@ import { getRecipe } from '../../src/tools/recipes.ts'
 import getType from '../../src/tools/get-type.ts'
 import search from '../../src/tools/search.ts'
 import checkTemplate from '../../src/tools/check-template.ts'
-import { getApi, search as searchPublic, getSetup as getSetupPublic } from '../../src/tools/public.ts'
+import { getApi, getRecipe as getRecipePublic, search as searchPublic, getSetup as getSetupPublic } from '../../src/tools/public.ts'
 import { call, readJson, tempData, writeJson } from './helpers.ts'
+import { namedPropValues } from '../../scripts/build-index.ts'
 import type { ComponentRecord, ListFile } from '../../src/types.ts'
 
 describe('regresje check_template na pełnych danych', () => {
@@ -571,5 +572,39 @@ describe('wyszukiwanie: słowo „lista” nie przeważa nad frazą', () => {
 
   it('„rows” nie są synonimem listy', () => {
     expect(['filterRows', 'createFilter']).toContain(first('filter rows'))
+  })
+})
+
+describe('braki z trzeciego pomiaru (run3)', () => {
+  const ctx = createContext()
+
+  it('prop typu string porównywany ze stałą listą pokazuje nazwane wartości (MChip tone)', () => {
+    const src = "const NAMED_TONES = ['neutral', 'primary'] as const\nconst custom = () => !(NAMED_TONES as readonly string[]).includes(props.tone)"
+    expect(namedPropValues(src, 'tone')).toEqual(['neutral', 'primary'])
+    expect(namedPropValues(src, 'color')).toBeNull()
+    const md = call(getComponent, { name: 'MChip', sections: ['props'] }, ctx).text
+    expect(md).toMatch(/`tone` \| `string`: `'neutral' \\| 'primary'.*or any other string/)
+  })
+
+  it('sygnatura composable ma kształty typów biblioteki z linią importu (useToast → ToastOptions)', () => {
+    const md = call(getComposable, { name: 'useToast', sections: ['api'] }, ctx).text
+    expect(md).toContain('### Types')
+    expect(md).toContain("import type { ToastOptions } from '@m3ui-vue/m3ui-vue'")
+    expect(md).toContain('interface ToastAction')
+  })
+
+  it('funkcja bez auto-importu w Nuxcie mówi o tym w nagłówku (reguły walidacji)', () => {
+    expect(call(getComposable, { name: 'required' }, ctx).text.split('\n')[1]).toContain('(Nuxt too: not auto-imported)')
+  })
+
+  it('tokens: link w tekście to primary, cena to title-large', () => {
+    const top = (intent: string) => (call(findToken, { intent }, ctx).data as { items: { token: string }[] }).items[0]?.token
+    expect(top('text link color')).toBe('primary')
+    expect(top('price emphasis')).toBe('title-large')
+  })
+
+  it('get_recipe z opisem: „Next:” podaje id przepisu, nie opis', () => {
+    const md = call(getRecipePublic, { id: 'theme palette contrast switch' }, ctx).text
+    expect(md).toContain('Next: get_recipe({"id":"theme-palette-contrast","page":2})')
   })
 })

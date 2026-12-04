@@ -54,7 +54,7 @@ function propsTable(c: ComponentRecord, lookup?: (name: string) => string | unde
   const models = new Set(c.api.models ?? [])
   const rows = c.api.props.map((p) => [
     `${code(p.name)}${p.model || models.has(p.name) ? ' (v-model)' : ''}${p.required ? ' (required)' : ''}`,
-    typeCell(p.type, lookup),
+    p.named ? `${code(p.type)}: ${code(p.named.map((v) => `'${v}'`).join(' | '))} or any other string` : typeCell(p.type, lookup),
     code(p.default),
     p.description,
   ])

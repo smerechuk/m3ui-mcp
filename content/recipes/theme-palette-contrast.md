@@ -146,8 +146,9 @@ import { seedFromImage } from '@m3ui-vue/m3ui-vue'
 const props = defineProps<{ brandColor: string | null }>()
 const emit = defineEmits<{ save: [color: string] }>()
 
-const { setSeed, setPersistPalette } = useM3ColorPalette()
-const color = ref(props.brandColor ?? '')
+const { seed, setSeed, setPersistPalette } = useM3ColorPalette()
+// MColorPicker needs a color string: the saved color, the active seed, or M3's baseline purple
+const color = ref(props.brandColor ?? seed.value?.seed ?? '#6750a4')
 const failed = ref(false)
 
 // The company color comes from the database, not the device: the library must not persist it in localStorage.
@@ -218,6 +219,33 @@ const options = [
   />
 </template>
 ```
+
+### Brand color in plain Vue
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { MColorPicker, useColorPalette, useDebounce } from '@m3ui-vue/m3ui-vue'
+
+const { seed, setSeed } = useColorPalette()
+// MColorPicker needs a color string: start from the active seed, or from M3's baseline purple when there is none yet
+const color = ref(seed.value?.seed ?? '#6750a4')
+
+// The picker reports every pointer move; build the scheme only once the input settles
+const { debounced: applySeed } = useDebounce((value: string) => { void setSeed(value) }, 250)
+
+function onPick(value: string) {
+  color.value = value
+  applySeed(value)
+}
+</script>
+
+<template>
+  <MColorPicker :model-value="color" label="Kolor firmy" @update:model-value="onPick" />
+</template>
+```
+
+The Nuxt example above works the same in plain Vue with these imports (`useColorPalette`, `useDebounce`) in place of the auto-imported `useM3ColorPalette` and `useM3Debounce`.
 
 ## Phone
 

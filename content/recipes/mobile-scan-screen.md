@@ -2,7 +2,7 @@
 id: mobile-scan-screen
 title: "Scan screen for a phone: large targets, one main action, clear feedback"
 devices: [phone, tablet]
-components: [MTopAppBar, MCard, MIcon, MProgressBar, MTextField, MButton, MBottomSheet, MList, MListItem]
+components: [MTopAppBar, MCard, MIcon, MProgressBar, MTextField, MButton, MBottomSheet, MQRScanner, MList, MListItem]
 composables: [useWindowSizeClass]
 guidelines: [accessibility, interaction-states, layout-adaptive]
 keywords: [scanner, barcode, warehouse, picking, touch targets, gloves, haptic, hardware scanner, camera, skaner]
@@ -22,6 +22,8 @@ sources:
   - "pkg:src/styles/theme.css:57-58"
   - "pkg:src/styles/theme.css:297-298"
   - "pkg:src/components/MDialog.vue:106-147"
+  - "pkg:src/components/MQRScanner.vue:2-7"
+  - "pkg:src/components/MQRScanner.vue:33-48"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -44,7 +46,7 @@ Do not use it as a general list screen. If the person must also browse many item
 - `MButton` with `size="md"` (56 px, `text-title-medium`): the only large action; the sizes are `xs` 32, `sm` 40, `md` 56, `lg` 96, `xl` 136 px, and the default `sm` is below a 44 px glove target (source: pkg:src/components/MButton.vue:36-47; pkg:src/components/MButton.vue:136-146).
 - `MBottomSheet` with `max-height="92vh"`: hosts the camera view; `fullHeight` is deprecated in favour of `max-height` (source: pkg:src/components/MBottomSheet.vue:24-32).
 - `MList` and `MListItem`: the last few scans.
-- The reader itself is not in M3UI: `MQRCode` and `MBarcode` draw codes, they do not read them. Reading is a keyboard wedge (the reader types the digits and Enter), `BarcodeDetector` or a library on a video stream (see the `camera-scan` recipe).
+- `MQRScanner` reads codes with the camera: QR and barcodes (`formats`), with the browser's `BarcodeDetector` or your own `detector` (jsQR, ZXing) where there is none (Firefox, Safari on desktop). It emits each code once (`detect` with `{ rawValue, format }`, and the v-model), ignores the same code for 2 seconds, and `once` stops the camera after the first read; it needs https or localhost (source: pkg:src/components/MQRScanner.vue:2-7; pkg:src/components/MQRScanner.vue:33-48). It has no torch (flashlight) control. `MQRCode` and `MBarcode` only draw codes. A hardware reader needs no component: it types the digits and Enter into the focused `MTextField`.
 
 ## M3 guideline
 
@@ -172,7 +174,7 @@ onMounted(() => field.value?.focus())
     </div>
 
     <MBottomSheet v-model="cameraOpen" title="Skanuj aparatem" max-height="92vh">
-      <slot name="camera" :on-code="onCamera" />
+      <MQRScanner v-if="cameraOpen" autostart once :formats="['ean_13', 'ean_8', 'code_128', 'qr_code']" @detect="onCamera($event.rawValue)" />
     </MBottomSheet>
   </div>
 </template>
@@ -256,5 +258,6 @@ On a tablet (600 px and up) put the list of lines in a second column and keep th
 - `MBottomSheet` with `fullHeight` is deprecated; use `max-height="92vh"`. The sheet is for the camera view only; a sheet inside a sheet is hard to close on a phone.
 - The result box is one element whose `role` flips between `alert` and `status` and whose text changes. A live region is announced reliably when it is inserted, not when its role changes, and two identical wrong scans in a row produce the same text and no new announcement. Add `:key="counter"` (a number you increase on every scan) to the result box so each scan inserts a fresh element.
 - `MDialog` and `MBottomSheet` render their content through `Teleport to="body"`, and `MDialog` renders it on the first render when `modelValue` starts as `true`. For a scan screen that opens a confirmation dialog on load (for example a "resume session" prompt), set the flag in `onMounted` so the server HTML and the first client render match (source: pkg:src/components/MDialog.vue:106-147; pkg:src/components/MBottomSheet.vue:212).
-- A camera stream reports the same code on every frame. Count one reading once (ignore the same code for a second or two) or one product becomes five pieces; a reader or typed code needs no such guard.
+- A camera stream sees the same code on every frame. `MQRScanner` already ignores a repeated code for 2 seconds and `once` closes the reading after the first, as above; with your own video reader count one reading once yourself, or one product becomes five pieces (source: pkg:src/components/MQRScanner.vue:2-7).
+- `MQRScanner` has no torch control; in a dark warehouse aisle rely on the hardware reader or typed code, or build your own camera view with `getUserMedia` and the `torch` track constraint.
 - Do not rely on sound alone in a warehouse; it is often too loud to hear. Sound and vibration are options, the visual answer is not.

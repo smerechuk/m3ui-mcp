@@ -198,7 +198,8 @@ export const getRecipe = defineTool({
     const result = args.id?.trim()
       ? delegate(getRecipeCard, { id: args.id, sections: args.sections }, ctx)
       : delegate(listRecipes, { device: args.device }, ctx)
-    return paged('get_recipe', args, result, false)
+    const id = result.structuredContent?.id
+    return paged('get_recipe', typeof id === 'string' ? { ...args, id } : args, result, false)
   },
 })
 

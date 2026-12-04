@@ -130,7 +130,40 @@ onMounted(load)
 </template>
 ```
 
-In Nuxt load the data with `useFetch` / `useAsyncData` and take `pending`, `error` and `data` from it in place of the three refs: the `state` computed stays the same.
+### The same states in Nuxt with useFetch
+
+```vue
+<!-- nuxt -->
+<script setup lang="ts">
+interface Project { id: number, name: string, updated: string }
+
+// pending, error and data replace the three refs; refresh() is the retry
+const { data, pending, error, refresh } = await useFetch<Project[]>('/api/projects', { default: () => [] })
+
+const state = computed(() => (pending.value ? 'loading' : error.value ? 'error' : data.value.length ? 'list' : 'empty'))
+</script>
+
+<template>
+  <main class="mx-auto flex min-h-dvh max-w-3xl flex-col gap-4 bg-surface p-4">
+    <h1 class="text-headline-small text-on-surface">Projekty</h1>
+
+    <div v-if="state === 'loading'" class="flex flex-1 items-center justify-center">
+      <MLoadingIndicator :size="64" label="Wczytywanie projektów" />
+    </div>
+    <MResult v-else-if="state === 'error'" status="error" title="Brak połączenia" description="Nie udało się wczytać projektów.">
+      <template #actions>
+        <MButton icon="refresh" @click="refresh()">Spróbuj ponownie</MButton>
+      </template>
+    </MResult>
+    <MEmptyState v-else-if="state === 'empty'" icon="folder_open" title="Nie masz jeszcze projektów" />
+    <MList v-else dividers>
+      <MListItem v-for="p in data" :key="p.id" :title="p.name" :subtitle="`Zmieniono ${p.updated}`" icon="folder" />
+    </MList>
+  </main>
+</template>
+```
+
+With `await useFetch` the server renders the list (or the error) already, so the page usually opens without the loading state; `pending` shows on `refresh()` and on client-side navigation. Add the `aria-live` announcement from the example above in the same way. M3UI components are auto-imported in Nuxt; `computed` and `useFetch` too.
 
 ## Phone
 

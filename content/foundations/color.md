@@ -87,7 +87,7 @@ principles:
 tokens:
   - token: primary
     group: color
-    use: "Main accent: filled buttons, active states, key icons"
+    use: "Main accent: filled buttons, active states, key icons, links in running text"
   - token: on-primary
     group: color
     use: "Text and icons on primary"

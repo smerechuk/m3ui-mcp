@@ -64,7 +64,7 @@ A compact pager: a range label ("11–20 of 25"), a page label ("Page 2 of 3") a
 
 - Auto-imported as `<MPagination>`. Strings come from `useLocale()`, which reads the app locale provided by `createM3UI({ locale })` or the Nuxt module's `locale` option (source: pkg:src/composables/useLocale.ts:1745-1758; pkg:src/plugin.ts:190-192).
 - Without any locale the text is English: "1–10 of 25", "Page 1 of 3", "Previous page", "Next page". Before 0.8.8 the texts were hardcoded Spanish (source: pkg:src/composables/useLocale.ts:942; pkg:src/composables/useLocale.ts:1121-1124; lib@63e26b0:CHANGELOG.md:762).
-- The library has no Polish preset. A Polish app supplies the four keys itself, plus `noResults` (see the Polish example below, and `content/nuxt/i18n-auto.md`).
+- The library has no Polish preset. A Polish app supplies the four keys itself, plus `noResults` (Examples, "Scenario: Polish texts for the admin table footer", and the `polish-locale` recipe).
 
 ## Examples
 
@@ -176,7 +176,7 @@ const total = computed(() => data.value?.total ?? 0)
 ## Pitfalls
 
 - The default `noResults` and the four pagination keys are English. A Polish app that forgets them shows English text (see SSR / Nuxt).
-- Changing the filter without resetting `page` can leave you past the last page (see Behavior); reset it in a watcher as above.
+- Changing the filter without resetting `page` can leave you past the last page (see Behavior); reset it in a watcher (Examples, "Advanced: server-side paging that resets on a filter change").
 - `perPage` of 0 gives `Infinity` pages (`NaN` when `total` is also 0) in the page label and a range label like "1–0 of 25": never pass 0 (inferred from source: pkg:src/components/MPagination.vue:24-32).
 - The component paginates nothing: with `MDataTable` check whether the table already pages internally so you do not stack two pagers.
 

@@ -215,7 +215,7 @@ async function verify(value: string) {
 - With `masked`, browsers and password managers may treat the boxes as password fields; the autocomplete hint stays one-time-code
   (source: pkg:src/components/MPinInput.vue:203; pkg:src/components/MPinInput.vue:205).
 - Alphanumeric accepts only `a-z`, `A-Z` and `0-9`; case is kept, so normalize before comparing (source: pkg:src/components/MPinInput.vue:77).
-- Resetting the code: set `v-model` to an empty string; the boxes clear, but focus does not return to the first box on its own
+- Resetting the code: set `v-model` to an empty string; the boxes clear, but focus does not return to the first box on its own. The component exposes only `validate()` and `resetValidation()`, no `focus()`: wrap it in an element with a template ref and call `nextTick(() => wrapper.value?.querySelector('input')?.focus())`, as the `otp-verification` recipe does (source: pkg:src/components/MPinInput.vue:234-239)
   (inferred from source: pkg:src/components/MPinInput.vue:84-87; pkg:src/components/MPinInput.vue:161-167).
 - `length` is ignored when `groups` is set (source: pkg:src/components/MPinInput.vue:54).
 - A PIN entered on a shared screen should use `masked`, otherwise the digits stay visible in the boxes.

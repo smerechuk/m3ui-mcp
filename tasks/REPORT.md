@@ -145,8 +145,13 @@ Wynik **29/30**. Średnio **12,2** wywołania MCP na zadanie, przy 14 w run1 i 1
   - Z `stores` jako `ref<Store[]>` błąd znika; zmiana nazw zmiennych nic nie daje.
   - `check_template` tego nie wykrył.
 
-  Do zbadania: typy slotu `MMap`/`MMapMarker` albo osobliwość `vue-tsc`. Jeśli przyczyna leży w bibliotece, potrzebny
-  jest pitfall w karcie.
+  **Przyczyna (zbadana po pomiarze):** błąd `vue-tsc` 3.3.14, czyli heurystyki „dotValue” w `@vue/language-core`. Zwykła
+  stała z adnotacją typu (`const stores: Store[] = […]`) dostaje w szablonie fałszywe `.value`, gdy w tym samym szablonie
+  jest `{{ stores.length }}` i atrybut z adresem `https://…` na komponencie.
+  - Odtwarza się bez M3UI, np. na `MCard` z takim atrybutem.
+  - Znika bez któregokolwiek z tych dwóch elementów albo z `ref`.
+
+  Kod agenta, biblioteka i MCP są poprawne. Funkcjonalnie wynik to 30/30.
 
 ### Braki z notatek run3
 
@@ -195,3 +200,32 @@ Wynik **29/30**. Średnio **12,2** wywołania MCP na zadanie, przy 14 w run1 i 1
   auto-importowane, więc było to uzasadnione).
 - Agent `invoice-form-dynamic` powtarzał część wywołań.
 - Żaden agent nie czytał plików repozytorium.
+
+### Poprawki po run3
+
+- **Indeks:** prop typu `string` porównywany w źródle ze stałą listą (`NAMED_TONES.includes(props.tone)`) pokazuje teraz
+  nazwane wartości. Dotyczy `MChip.tone` i `MButton.color`, a reguła zadziała też w następnych wersjach biblioteki.
+- **Composables:**
+  - sygnatura ma sekcję „Types” z kształtami typów biblioteki i liniami importu (`useToast` → `ToastOptions`, `Toast`,
+    `ToastAction`, `ToastPosition`);
+  - funkcje bez auto-importu mówią w nagłówku „Nuxt too: not auto-imported” (reguły walidacji).
+- **`tokens`:** „link w tekście” prowadzi do `primary`, a „cena” do `title-large`.
+- **`get_recipe`:** przepis otwarty z opisu ma w linii „Next:” swoje id.
+- **Karty:**
+  - `useToast`: host montuje się sam, w Vue i w Nuxcie;
+  - `MNotificationCenter`: `time` zamiast `createdAt` i klucze `notif*`;
+  - `MPagination`: odsyłacze po nazwie przykładu;
+  - `MCalendarHeatmap`: hydracja w pitfallach;
+  - `MPinInput`: brak `focus()` i obejście;
+  - `MHotkeys`: składnia i Shift z cyframi;
+  - `MMap`: `flyTo` przez `map`;
+  - `MMapMarker`: `togglePopup()`;
+  - `useLocale`: nagłówek przykładu dla czystego Vue.
+- **Przepisy:**
+  - `mobile-scan-screen` używa `MQRScanner` (koniec sprzeczności „czytnik nie w M3UI”, brak latarki opisany);
+  - `loading-error-empty` ma wariant Nuxt z `useFetch`;
+  - `settings-page` wymienia `MListGroup`;
+  - `theme-palette-contrast` ma kolor firmy w czystym Vue i wartość startową `MColorPicker`.
+- **Nadal otwarte:** brakujące przepisy (siatka produktów, logowanie z hasłem, rezerwacja, edycja profilu, wyszukiwarka
+  z URL, faktura, mapa z listą) oraz braki samej biblioteki: licznik `MTextField`, obraz `MAvatar`, komunikat
+  odrzuconych plików `MFileUpload`, locale `MReceipt`.

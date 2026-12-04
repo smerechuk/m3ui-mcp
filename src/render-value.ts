@@ -4,6 +4,7 @@ import { sectionBody, sectionTitle } from './tool.ts'
 import type { Part, ToolResult } from './format.ts'
 import { code, joinParts, sourcesLine, withData } from './format.ts'
 import type { ValueRecord } from './types.ts'
+import { importNote } from './tools/get-type.ts'
 
 export const VALUE_SECTIONS = ['api', 'summary', 'usage', 'returns', 'lifecycle', 'behavior', 'a11y', 'ssr', 'examples', 'pitfalls', 'demo'] as const
 // Default order (no `sections`): pitfalls right after the API, summary and returns, as for components (a long answer
@@ -15,7 +16,7 @@ function header(v: ValueRecord, card: ValueRecord): string {
   const bits = [code(v.entry), v.kind]
   if (v.kind === 'directive') bits.push(v.globallyRegistered ? 'registered globally by createM3UI()' : `import { ${v.name} } from '${v.entry}'`)
   else if (v.nuxt?.autoImport && v.nuxt.name) bits.push(`Vue: ${v.name}() · Nuxt auto-import: ${v.nuxt.name}()`)
-  else bits.push(`import { ${v.name} } from '${v.entry}'`)
+  else bits.push(`import { ${v.name} } from '${v.entry}'${v.nuxt && !v.nuxt.autoImport ? ' (Nuxt too: not auto-imported)' : ''}`)
   const ssr = v.ssr ?? card.ssr
   if (ssr) bits.push(`SSR: ${ssr}`)
   const lines = [title, bits.join(' · ')]
@@ -42,13 +43,38 @@ function demo(v: ValueRecord, card: ValueRecord): string | null {
   return lines.length ? lines.join('\n') : null
 }
 
+/**
+ * The library's own types named in a signature (`ToastOptions` in useToast), one level deep, with their import line:
+ * a signature alone does not say what to pass. Long declarations are left to get_api({"name":"<Type>"}).
+ */
+function signatureTypes(signature: string, ctx: Context): string | null {
+  const map = ctx.store.typeMap()
+  const names: string[] = []
+  const scan = (text: string) => {
+    for (const m of text.matchAll(/\b[A-Z]\w+\b/g)) if (map.has(m[0]) && !names.includes(m[0])) names.push(m[0])
+  }
+  scan(signature)
+  for (const n of [...names]) scan(map.get(n)!.source)
+  const blocks: string[] = []
+  const long: string[] = []
+  for (const n of names) {
+    const t = map.get(n)!
+    if (t.source.length > 1200 || blocks.length >= 6) long.push(code(n))
+    else blocks.push(`${importNote(n, t.entry)}\n\n\`\`\`ts\n${t.source}\n\`\`\``)
+  }
+  if (long.length) blocks.push(`Also used: ${long.join(', ')}; get_api with the type name shows it.`)
+  return blocks.length ? `### Types\n\n${blocks.join('\n\n')}` : null
+}
+
 export function renderValue(v: ValueRecord, ctx: Context, requested?: readonly string[]): ToolResult {
   const card = (v.coveredBy && v.coveredBy !== v.name ? ctx.store.valueMap().get(v.coveredBy) : undefined) ?? v
   const keys = requested && requested.length ? VALUE_SECTIONS.filter((k) => requested.includes(k)) : [...VALUE_DEFAULT_ORDER]
   const parts: Part[] = []
   for (const key of keys) {
     if (key === 'api') {
-      parts.push({ key, markdown: `## Signature\n\n\`\`\`ts\n${v.signature}\n\`\`\`\n\n${v.description}` })
+      const types = signatureTypes(v.signature, ctx)
+      const body = [`\`\`\`ts\n${v.signature}\n\`\`\``, v.description, types].filter(Boolean).join('\n\n')
+      parts.push({ key, markdown: `## Signature\n\n${body}` })
       continue
     }
     let body: string | null

@@ -91,7 +91,7 @@ tokens:
     use: "Section title, dialog title"
   - token: title-large
     group: typescale
-    use: "Top app bar title, card title with emphasis"
+    use: "Top app bar title, card title with emphasis, a price or total next to body text (title-large-emphasized to stress it)"
   - token: title-medium
     group: typescale
     use: "List item headline, card title"

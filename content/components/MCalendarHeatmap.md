@@ -169,6 +169,7 @@ const pickedDay = ref<string | null>(null)
 
 ## Pitfalls
 
+- Without `end` the grid ends at "now" on the server and again in the browser: in Nuxt or any SSR this can give a hydration mismatch (another time zone, a render across midnight). Pass `end` (and `start` or `weeks`) from a value both sides share (source: pkg:src/components/MCalendarHeatmap.vue:107-110).
 - String values for `start` and `end` are parsed as `new Date(v + 'T00:00:00')` and must be `YYYY-MM-DD` (passing full ISO timestamps with `Z` produces `Invalid Date`) (source: pkg:src/components/MCalendarHeatmap.vue:96).
 - `data` lookup matches exact `YYYY-MM-DD` keys; ISO timestamps with time components will not match any cell (source: pkg:src/components/MCalendarHeatmap.vue:146-148).
 - Tooltip positioning reads `getBoundingClientRect()` relative to the outer `.m3-heatmap` root and uses `-translate-x-1/2 -translate-y-full`; cells near the left/right edges can be clipped by an ancestor with `overflow: hidden` (inferred from source: pkg:src/components/MCalendarHeatmap.vue:207-212; pkg:src/components/MCalendarHeatmap.vue:324-331).

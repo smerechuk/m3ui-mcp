@@ -2,7 +2,7 @@
 id: settings-page
 title: "Settings page"
 devices: [phone, tablet, desktop]
-components: [MTopAppBar, MSection, MList, MListItem, MSwitch, MSegmentedButton, MSelect, MButton, MDivider]
+components: [MTopAppBar, MSection, MList, MListGroup, MListItem, MSwitch, MSegmentedButton, MSelect, MButton, MDivider]
 composables: [useToast]
 guidelines: [interaction-states, accessibility, layout-adaptive]
 keywords: [settings, preferences, switch, toggle, segmented button, list, options, profile]
@@ -15,6 +15,7 @@ sources:
   - "pkg:src/components/MListItem.vue:332-361"
   - "pkg:src/components/MListItem.vue:534-546"
   - "pkg:src/components/MSwitch.vue:233-264"
+  - "pkg:src/components/MListGroup.vue:2-9"
   - "pkg:src/components/MSwitch.vue:233-236"
   - "pkg:src/components/MSegmentedButton.vue:11-31"
   - "pkg:src/components/MSegmentedButton.vue:53-83"
@@ -37,6 +38,7 @@ Do not use it for data entry that has to be saved as a whole (a company profile 
 - `MTopAppBar`: the title and a back arrow.
 - `MSection`: a titled group with optional subtitle, actions and divider (source: pkg:src/components/MSection.vue:2-12).
 - `MList` (`segmented` gives each row its own rounded background, `dividers` draws lines) and `MListItem` (`title`, `subtitle`, `icon`, `trailing="switch"` with `v-model:trailing-value`, `to`) (source: pkg:src/components/MList.vue:15-42; pkg:src/components/MListItem.vue:2-17).
+- `MListGroup` (`title`, `inset`): the alternative to one `MSection` per group when all settings live in one `MList`: each group is a titled nested list, and in a `segmented` list a rounded block of its own, like the grouped cards of Android settings (source: pkg:src/components/MListGroup.vue:2-9).
 - `MSwitch`: a native checkbox drawn as a switch, `label`, `color`, `icon` (source: pkg:src/components/MSwitch.vue:233-264).
 - `MSegmentedButton`: two to five options of one choice (`options` with `{ value, label, icon }`, `v-model`) (source: pkg:src/components/MSegmentedButton.vue:11-31).
 - `MSelect`: one choice from many, `mode="modal"` on a phone.

@@ -25,7 +25,7 @@ verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-r
 
 ## Summary
 
-Transient messages ("snackbars") from code, with no component to place: `useToast()` returns a shared list and helpers (`success`, `error`, `warning`, `info`, `loading`, `update`, `dismiss`), and the library draws them as `MSnackbar` in a host it mounts itself (source: pkg:src/composables/useToast.ts:108-110; pkg:src/composables/useToast.ts:30-37).
+Transient messages ("snackbars") from code, with no component to place: `useToast()` returns a shared list and helpers (`success`, `error`, `warning`, `info`, `loading`, `update`, `dismiss`), and the library draws them as `MSnackbar` in a host it mounts itself (source: pkg:src/composables/useToast.ts:108-110; pkg:src/composables/useToast.ts:30-37). You place no host component, in Vue and in Nuxt (`useM3Toast()` there) alike: the first toast mounts it.
 
 ## Usage
 

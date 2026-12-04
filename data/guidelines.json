@@ -431,7 +431,7 @@
     {
      "token": "primary",
      "group": "color",
-     "use": "Main accent: filled buttons, active states, key icons"
+     "use": "Main accent: filled buttons, active states, key icons, links in running text"
     },
     {
      "token": "on-primary",
@@ -4098,7 +4098,7 @@
     {
      "token": "title-large",
      "group": "typescale",
-     "use": "Top app bar title, card title with emphasis"
+     "use": "Top app bar title, card title with emphasis, a price or total next to body text (title-large-emphasized to stress it)"
     },
     {
      "token": "title-medium",

@@ -92,7 +92,7 @@ const today = new Intl.DateTimeFormat(locale.lang, { dateStyle: 'full' }).format
 </template>
 ```
 
-### Advanced: switchable language through a ref given to the plugin
+### Advanced (plain Vue): switch the language while the app runs, through a ref given to the plugin
 
 ```ts
 import { createApp, h, ref } from 'vue'
