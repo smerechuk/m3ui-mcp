@@ -260,7 +260,6 @@ export interface SearchIndexFile {
   engine?: string
   options?: unknown
   documents: SearchDocument[]
-  index?: unknown
   /**
    * PL↔EN synonym groups (content/synonyms.json) bundled by the generator.
    * Two supported formats (see `Store.synonymGroups()`):

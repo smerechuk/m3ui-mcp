@@ -36,7 +36,7 @@ export default defineTool({
     }
     if (!fs.existsSync(file)) {
       const links = [github, site].filter(Boolean).join(' · ')
-      const message = `Local copy of ${DOCS_REPO} is missing (${file}). Run \`npm run fetch-sources\` in the m3ui-mcp directory, then call again. Online: ${links || 'https://m3ui.dev'}`
+      const message = `No local copy of ${DOCS_REPO} (${file}); read the demo online: ${links || 'https://m3ui.dev'}. A local copy needs a clone of m3ui-mcp with \`npm run fetch-sources\`, or M3UI_MCP_CACHE pointing at a directory that holds ${DOCS_REPO}.`
       return errorResult('cache_missing', message)
     }
     const resolvedDocsRoot = fs.realpathSync(docsRoot)

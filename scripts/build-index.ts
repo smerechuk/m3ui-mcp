@@ -15,7 +15,6 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import YAML from 'yaml'
-import MiniSearch from 'minisearch'
 import ts from 'typescript'
 import { CATEGORIES } from '../src/categories.ts'
 
@@ -1301,9 +1300,9 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
     searchOptions: { boost: { name: 5, title: 3, keywords: 2, summary: 1.5 }, prefix: true, fuzzy: 0.2 }
   }
   const sortedDocs = sortBy(docs, (d: any) => d.id)
-  const mini = new MiniSearch({ idField: searchOptions.idField, fields: searchOptions.fields, storeFields: searchOptions.storeFields })
-  mini.addAll(sortedDocs.map((d: any) => ({ ...d, keywords: d.keywords.join(' ') })))
-  const searchIndex = { schemaVersion: SCHEMA_VERSION, engine: `minisearch@${MINISEARCH_VERSION}`, options: searchOptions, documents: sortedDocs, index: mini.toJSON() }
+  // Documents only: the server builds its MiniSearch index from them on the first search (with its own tokenizer and
+  // PL↔EN synonyms), so a serialized index would be 3 MB nobody reads.
+  const searchIndex = { schemaVersion: SCHEMA_VERSION, engine: `minisearch@${MINISEARCH_VERSION}`, options: searchOptions, documents: sortedDocs }
 
   // ── files
   const wrap = (items: any) => ({ schemaVersion: SCHEMA_VERSION, items })
