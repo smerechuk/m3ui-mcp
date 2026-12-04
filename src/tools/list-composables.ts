@@ -1,5 +1,6 @@
 import { z } from 'zod'
-import { callString, code, commonShape, firstSentence, formatOf, jsonList, limitMarkdown, limitOf, text } from '../format.ts'
+import { MAX_MAX_CHARS, callString, code, commonShape, firstSentence, formatOf, jsonList, limitMarkdown, limitOf, text } from '../format.ts'
+import type { NextCall } from '../format.ts'
 import { MAIN_ENTRY, defineTool } from '../tool.ts'
 import type { ValueRecord } from '../types.ts'
 
@@ -26,9 +27,18 @@ export default defineTool({
       .sort((a, b) => (a.entry === b.entry ? 0 : a.entry === MAIN_ENTRY ? -1 : b.entry === MAIN_ENTRY ? 1 : a.entry < b.entry ? -1 : 1) || KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || (a.name < b.name ? -1 : 1))
     const sentence = (v: ValueRecord) => firstSentence(v.sections?.summary ?? v.description, 130)
 
+    // Without filters, Next narrows to the main entry's composables; once filtered, it can only raise the limit (the
+    // narrowing call pointed to itself and looped).
+    const nextCall = (json: boolean): NextCall | null => {
+      const fmt = json ? { format: 'json' } : {}
+      if (!args.entry && !args.kind) return { tool: 'list_composables', args: { entry: 'main', kind: 'composable', ...fmt } }
+      if (max >= MAX_MAX_CHARS) return null
+      return { tool: 'list_composables', args: { ...(args.entry ? { entry: args.entry } : {}), ...(args.kind ? { kind: args.kind } : {}), ...fmt, maxChars: MAX_MAX_CHARS } }
+    }
+
     if (format === 'json') {
       const rows = items.map((v) => ({ name: v.name, kind: v.kind, entry: v.entry, nuxt: v.nuxt?.name ?? null, directive: v.directive, summary: sentence(v), curated: v.curated }))
-      return jsonList('value-list', { filters: { entry: entry ?? null, kind: args.kind ?? null } }, 'items', rows, max, () => ({ tool: 'list_composables', args: { entry: 'main', kind: 'composable', format: 'json' } }))
+      return jsonList('value-list', { filters: { entry: entry ?? null, kind: args.kind ?? null } }, 'items', rows, max, () => nextCall(true))
     }
     if (!items.length) return text('No values match these filters.')
     const groups = new Map<string, ValueRecord[]>()
@@ -51,8 +61,8 @@ export default defineTool({
       const [e, kind] = key.split('\u0000')
       compact.push('', `**${e}** — ${kind} (${list.length}): ${list.map((v) => (v.kind === 'directive' ? v.directive ?? v.name : v.name)).join(', ')}`)
     }
-    const next = { tool: 'list_composables', args: { entry: 'main', kind: 'composable' } }
-    compact.push('', `Next: ${callString(next)} or get_composable({"name":"…"})`)
+    const next = nextCall(false)
+    compact.push('', `Next: ${next ? `${callString(next)} or ` : ''}get_composable({"name":"…"})`)
     return text(limitMarkdown(compact.join('\n'), max, next))
   },
 })

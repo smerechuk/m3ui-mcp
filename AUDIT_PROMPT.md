@@ -1,181 +1,66 @@
 # m3ui-mcp audit prompt
 
-Use this prompt to fully audit the m3ui-mcp knowledge base against the current state
-of `@m3ui-vue/m3ui-vue` and `@m3ui-vue/nuxt`. Run it whenever a new library version is
-released or before a significant commit.
+Use this prompt to audit the m3ui-mcp knowledge base against a new release of `@m3ui-vue/m3ui-vue` or
+`@m3ui-vue/nuxt`, or before a significant commit. The mechanical steps (sources, line references, API diff, index,
+checks) are one command described in README, "Update procedure"; this prompt covers the judgment that follows.
 
 ---
 
 ## Prompt
 
-You are auditing the **m3ui-mcp** project — a stdio MCP server whose knowledge base must
-accurately reflect `@m3ui-vue/m3ui-vue` and `@m3ui-vue/nuxt` (Nuxt-only project).
-The working directory is the root of `m3ui-mcp`. Work through every check below in order,
-fix every issue you find, rebuild data after all fixes, and report a summary at the end.
+You are auditing **m3ui-mcp**, a stdio MCP server whose knowledge base must accurately reflect `@m3ui-vue/m3ui-vue`
+(any Vue 3 project) and the optional `@m3ui-vue/nuxt` module. The working directory is the repository root. Work through
+the steps in order, fix every issue you find, and report a summary at the end.
 
----
+### 1. Versions and the update run
 
-### 1. Library version check
+- Compare the versions in `package.json` with the latest releases on npm (`npm view @m3ui-vue/m3ui-vue version`,
+  `npm view @m3ui-vue/nuxt version`). If newer ones exist, `npm install -D` them.
+- Run `npm run update`. It prints the review list for the next steps; keep its output.
 
-- Read `package.json` and note the pinned versions of `@m3ui-vue/m3ui-vue` and `@m3ui-vue/nuxt`.
-- Read the installed package's `node_modules/@m3ui-vue/m3ui-vue/package.json` to confirm the
-  actual installed version matches.
-- Fetch the latest release from https://github.com/SrWither/m3ui-vue-nuxt/releases and
-  https://www.npmjs.com/package/@m3ui-vue/m3ui-vue to check whether a newer version exists.
-- If a newer version exists, update `package.json` and run `npm install`, then continue
-  the audit with the updated package.
+### 2. Behaviour changes (CHANGELOG and changed code)
 
----
+- Read the CHANGELOG entries since the previous version (`.cache/m3ui-vue/CHANGELOG.md`). For every change api.json
+  cannot show (render strategy, SSR/hydration, layout classes, default sizes, removed fallbacks), update the `Behavior`,
+  `Styling`, `SSR / Nuxt` or `Pitfalls` section of the card, with a `(source: pkg:...)` line range.
+- Go through `.cache/rebase-refs.md`: for each claim whose cited code changed, read the new code and fix the claim.
+  Read the diff of each changed file that no card cites.
+- When every claim is checked: `npm run check-coverage -- --pin-refs`.
 
-### 2. API diff — what changed
+### 3. API changes and coverage
 
-Run:
-```
-node --experimental-strip-types scripts/diff-api.ts
-```
-Note every added, removed, or changed component/value/entry. These drive the remaining checks.
-
----
-
-### 3. Coverage check
-
-Run:
-```
-node --experimental-strip-types scripts/check-coverage.ts
-```
-Target: **100 %** for components, values, and entries. For every missing item:
-- New **component** → create `content/components/<Name>.md` with sections:
-  `## Summary`, `## Examples` (≥ 3 code examples), `## Demo`.
-  Valid section headings: Summary · Usage · Anatomy and variants · Behavior · Styling ·
-  Accessibility · SSR / Nuxt · Examples · Pitfalls · Demo.
-- New **standalone function / composable** → create `content/composables/<name>.md` with
-  `## Summary` and `## Examples`.
-  If the function is a satellite of an existing composable, add it to that card's `covers:`
-  frontmatter field instead (the `covers` field only works in composable cards, not component cards).
-- New **entry point** → ensure at least one composable card has `entry: "@m3ui-vue/m3ui-vue/<entry>"`.
+From the `diff-api` output and `check-coverage` errors (target: 100% for components, values and entries):
+- New **component**: `content/components/<Name>.md` with `## Summary`, `## Examples` (≥ 3 examples) and `## Demo`.
+  Allowed headings: Summary · Usage · Anatomy and variants · Behavior · Styling · Accessibility · SSR / Nuxt · Examples ·
+  Pitfalls · Demo.
+- New **function or composable**: `content/composables/<name>.md` (`## Summary`, `## Examples`), or a `covers:` entry
+  in the card of the composable it belongs to.
+- New **entry point**: a composable card with `entry: "@m3ui-vue/m3ui-vue/<entry>"`.
+- **Removed or renamed** API: update every card, `covers:`/`related:` list and recipe `components:`/`composables:` that
+  names it; delete the card of a removed component.
 
 Allowed `verified.method` values: `source-read | test-read | demo-read | m3-docs | git-history | inferred`.
+Use the version an item first appeared in for `since:`.
 
----
+### 4. gaps.md and recipes
 
-### 4. Removed or renamed API
+- For each section of `content/gaps.md`, check that the limitation still exists in the installed source. Remove the
+  resolved ones (and the item in the list at the top), and update the references to them:
+  `grep -rn '<removed-anchor>' content/`.
+- In `content/recipes/`, check that no prose claims the library lacks something it now has, and that references to
+  `gaps.md` sections use current titles.
+- Update the version in the `content/gaps.md` heading and in README (the tests fail until they match `package.json`).
 
-For every item the diff reports as removed or renamed:
-- Find all content cards that reference it (component cards, composable cards, `covers:` lists,
-  `related:` lists, recipe `components:` / `composables:` frontmatter).
-- Update or remove the references.
-- If a component was removed, delete or archive its card.
+### 5. Template checker
 
----
+- New `check-demos` findings (printed by `npm run update`) are either a false positive of `check_template` (fix
+  `src/tools/check-template.ts`; a runtime slot name goes to `DYNAMIC_SLOTS` with a `// source:` line) or a real change
+  in the library. After review: `node scripts/check-demos.ts --target <vue|nuxt> --update-baseline`.
 
-### 5. gaps.md accuracy
+### 6. Final check and report
 
-Read `content/gaps.md`. For each gap section, verify that the limitation it describes still
-exists in the installed package source. If a gap has been resolved (e.g. a new component or
-prop was added that covers it):
-- Remove the gap section from `gaps.md`.
-- Update the "Most important practical limitations" numbered list at the top.
-- Search all content files for references to the removed section anchor and update them.
-
-Command to find references:
-```
-grep -rn '<removed-anchor>\|"<Section title>"' content/
-```
-
----
-
-### 6. Recipe accuracy
-
-For each file in `content/recipes/`:
-- Check that every component and composable listed in the frontmatter `components:` /
-  `composables:` fields still exists in the installed package.
-- Check that no prose makes false claims about what the library can or cannot do
-  (e.g. "M3UI has no X" when X was added in a later version).
-- Check that all `gaps.md` section references use the current English section title
-  (not an old Polish name or a removed section).
-
-Command to find all gaps.md references in recipes:
-```
-grep -rn 'gaps\.md' content/recipes/
-```
-
----
-
-### 7. Language consistency — no Polish in documentation
-
-Code examples may contain Polish UI strings (labels, placeholders, toast messages) — these
-are intentional for the Polish-speaking target audience.
-
-The following must be in English:
-- All `//` code comments inside fenced code blocks.
-- All markdown section headings (`##`, `###`).
-- All prose paragraphs outside of frontmatter.
-- `gaps.md` section titles referenced from other files.
-
-Commands:
-```
-grep -rn '^\s*//.*[ąęóśźżćńłĄĘÓŚŹŻĆŃŁ]' content/ --include='*.md'
-grep -rn '^##\+.*[ąęóśźżćńłĄĘÓŚŹŻĆŃŁ]' content/ --include='*.md'
-```
-
-Exception: `content/recipes/polish-locale.md` — section-label comments inside the locale
-object (`// Common`, `// Table`, etc.) are documentation for Polish translators and must be
-in English; the Polish string *values* in that file are intentional.
-
----
-
-### 8. Version references
-
-Update all hardcoded version strings in:
-- `content/gaps.md` heading (`@m3ui-vue/m3ui-vue X.Y.Z`)
-- `README.md` (version badge / mention)
-- Any `since:` frontmatter field in new cards (use the version the item first appeared in,
-  from the package changelog or `diff-api.ts` output).
-
----
-
-### 9. Rebuild and final check
-
-```
-node --experimental-strip-types scripts/build-index.ts
-node --experimental-strip-types scripts/check-coverage.ts
-npm run verify
-```
-
-The build must complete with 0 errors (warnings about `demo path "undocumented"` are acceptable).
-Coverage must be 100 % for components, values, and entries.
-`npm run verify` must pass with 0 errors — it runs `build-index --check`, `check-coverage`,
-TypeScript compilation of the project, TypeScript compilation of scripts, and the full test
-suite (including `examples.test.ts` which typechecks every code block in content files via
-`vue-tsc`). Fix any TypeScript errors in examples before closing the audit.
-
----
-
-### 9b. Tool sweeps (does the MCP still agree with the real library?)
-
-```
-node --experimental-strip-types scripts/check-demos.ts
-node --experimental-strip-types scripts/check-demos.ts --target nuxt
-```
-
-This runs `check_template` over all 500+ upstream demo pages and example apps. Compare the findings with the previous run:
-- A new finding on a valid construct (a slot, prop or event that exists) is a **false positive of the tool**: fix `src/tools/check-template.ts`
-  (for runtime slot names such as `cell-<key>` or `item-<n>` add the component to `DYNAMIC_SLOTS`; `tests/server/dynamic-slots.test.ts` fails
-  when the new library version adds such a component).
-- A finding on code that the docs print as text (inside a string or `<pre>`), or on a typo in the upstream demo, is noise.
-- A new finding on something the library really changed means `data/` is stale: run `npm run build-index`.
-
-Then read the library `CHANGELOG.md` entries since the last audit and look for **behaviour changes that api.json cannot show** (render
-strategy, SSR/hydration, layout classes, default sizes, `shrink-0`/`w-max`-style CSS, removed fallbacks). Every such change belongs in
-the `SSR / Nuxt`, `Styling`, `Behavior` or `Pitfalls` section of the card, with a `(source: pkg:...)` line range.
-
-### 10. Report
-
-After all fixes, produce a concise summary:
-- Library versions before → after.
-- Number of new component cards created.
-- Number of new composable cards created / `covers:` entries added.
-- Gaps removed from `gaps.md`.
-- Recipes updated.
-- Code comments translated.
-- Any remaining warnings or known issues that could not be automated.
+- `npm run verify` must pass with 0 errors. It runs `build-index --check`, `check-coverage` and both typechecks, then
+  the tests: every code block in `content/` is typechecked with `vue-tsc`, and Polish comments or headings in cards are
+  errors.
+- Report: versions before → after; new component and composable cards; `covers:` entries added; gaps removed; recipes
+  updated; claims fixed after `ref-drift`; anything you could not verify.

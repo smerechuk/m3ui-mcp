@@ -197,6 +197,9 @@ export function jsonResult(kind: string, data: unknown, truncated: Truncated | n
 /**
  * Assembles a JSON response from independent parts, measuring the full envelope after each change.
  * An omitted part does not appear anywhere else in the response; Next requests it with a larger limit.
+ * When the metadata alone (with the pagination footer) does not fit, the `optionalFields` of `base` (long lists such
+ * as sources and keywords) are dropped and named in `omittedFields`, instead of failing: a component with many
+ * sources failed even at the default limit.
  */
 export function jsonPartsResult(
   kind: string,
@@ -205,6 +208,23 @@ export function jsonPartsResult(
   maxChars: number,
   next: (omitted: string[], maxChars: number) => NextCall,
   apply: (data: Record<string, unknown>, part: Part) => Record<string, unknown> = (data, part) => ({ ...data, [part.key]: part.fullJson ?? part.json }),
+  optionalFields: readonly string[] = [],
+): ToolResult {
+  const first = fitJsonParts(kind, base, parts, maxChars, next, apply)
+  const dropped = optionalFields.filter((k) => k in base)
+  if (!first.isError || !dropped.length) return first
+  const slim: Record<string, unknown> = { ...base, omittedFields: dropped }
+  for (const k of dropped) delete slim[k]
+  return fitJsonParts(kind, slim, parts, maxChars, next, apply)
+}
+
+function fitJsonParts(
+  kind: string,
+  base: Record<string, unknown>,
+  parts: Part[],
+  maxChars: number,
+  next: (omitted: string[], maxChars: number) => NextCall,
+  apply: (data: Record<string, unknown>, part: Part) => Record<string, unknown>,
 ): ToolResult {
   const size = (data: Record<string, unknown>, truncated: Truncated | null) => JSON.stringify({
     ok: true, kind, data, truncated,
@@ -300,7 +320,9 @@ export function errorResult(format: Format, code: ErrorCode, message: string, su
 export function notFound(format: Format, what: string, suggestions: string[], hint?: string): ToolResult {
   const message = `Not found: ${what}.`
   if (format === 'json') return errorResult(format, 'not_found', hint ? `${message} ${hint}` : message, suggestions)
-  const tail = suggestions.length ? ` Did you mean: ${suggestions.join(', ')}?` : ''
+  // "Did you mean: vRipple? vRipple is a directive…": the hint already names them, so the question only repeats it
+  const named = hint && suggestions.length && suggestions.every((s) => hint.includes(s))
+  const tail = suggestions.length && !named ? ` Did you mean: ${suggestions.join(', ')}?` : ''
   return text(`${message}${tail}${hint ? ` ${hint}` : ''}`, true)
 }
 

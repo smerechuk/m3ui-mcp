@@ -114,26 +114,28 @@ printf '%s\n' \
 
 ## Update procedure after a new M3UI release
 
-1. Bump `@m3ui-vue/m3ui-vue` or `@m3ui-vue/nuxt` in `package.json` (`npm install ...`).
-2. Fetch new P2 sources and update `SOURCES.lock.json`:
+The mechanical part is one command; what is left is reading the short lists it prints.
+
+1. Install the new versions and run the update:
    ```bash
-   node scripts/fetch-sources.ts --update
+   npm install -D @m3ui-vue/m3ui-vue@<new> @m3ui-vue/nuxt@<new>
+   npm run update
    ```
-   *(Note: a SHA change for `m3ui-vue-docs` requires updating `docs@<sha7>:` references in cards if the docs repo moved forward.)*
-3. Check API differences between `data/` and the new `dist/api.json`:
-   ```bash
-   node scripts/diff-api.ts
-   ```
-4. `diff-api` sees only the API. Also read the release's CHANGELOG entry and diff the package `src/` against the previous version: a change in `theme.css` (a Tailwind variant, a token) changes components whose own code did not change (1.10.2: the `m3-rtl:` variant moved every mirrored component). Shift `pkg:` line references in changed files (`check-coverage` reports dead lines), then review and update the affected cards in `content/`.
-5. Rebuild the index, check coverage, examples and tests:
-   ```bash
-   npm run build-index
-   npm run check-coverage
-   node scripts/check-examples.ts
-   node scripts/check-demos.ts --target nuxt   # check_template over the upstream demos: false positives show up here
-   npm run typecheck
-   npm test
-   ```
+   `scripts/update.ts` runs, in order:
+   - `fetch-sources --update`: new tags and docs in `.cache/`, new `SOURCES.lock.json`;
+   - `rebase-refs`: every line reference (`pkg:src/x.vue:74-82`, `lib@<sha>:CHANGELOG.md:1198`, …) in `content/` and `src/` is moved to the same code in the new version, with the new commit hash. The old version comes from `npm pack` and `git fetch` of the old commit;
+   - `diff-api`: API changes against `data/`;
+   - `build-index`, `check-coverage` and `check-demos` for both targets.
+2. Read what it lists:
+   - the CHANGELOG entries since the last release: behaviour api.json cannot show (render strategy, SSR, layout classes, defaults). A change in `theme.css` changes components whose own code did not change.
+   - `.cache/rebase-refs.md`: claims whose cited lines changed, and changed library files that no card cites;
+   - `diff-api`: new, removed and renamed API (new cards, `covers:` entries, references to update);
+   - `check-coverage` errors. `ref-drift` means the code under a claim changed. Fix the claim if needed, then accept the current code with `npm run check-coverage -- --pin-refs` (rewrites `refs.lock.json`);
+   - new `check-demos` findings. Each is either a false positive of `check_template` (fix `src/tools/check-template.ts`; runtime slot names go to `DYNAMIC_SLOTS` with a `source:` line) or a real library change. Accept them with `node scripts/check-demos.ts --target <vue|nuxt> --update-baseline`;
+   - `content/gaps.md` and the recipes: limitations the new version may have removed.
+3. `npm run verify`. Version numbers in this README and in the `content/gaps.md` heading are checked by the tests.
+
+Rules written from the library source, in cards or in the server code, carry a `(source: …)` reference. That keeps them inside steps 1–2: they are moved, fingerprinted and flagged like every other claim.
 
 ## Tests & verification
 

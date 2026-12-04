@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 // Runs the check_template tool over every demo page and example app of the upstream docs repository (.cache/m3ui-vue-docs)
-// and prints the findings grouped by rule. Use it after each library update (AUDIT_PROMPT.md step 9b):
-//   node scripts/check-demos.ts [--target vue|nuxt] [--json]
+// and prints the findings grouped by rule. Use it after each library update (README, "Update procedure"):
+//   node scripts/check-demos.ts [--target vue|nuxt] [--json] [--all] [--update-baseline]
+//
+// The findings of the last review are kept in scripts/check-demos.baseline.json (per target): a run prints only what is
+// new or gone since then, so an update means reading a few lines, not all of them again. --all prints every finding,
+// --update-baseline accepts the current findings after review. Exit code 1 when there are new findings.
 //
 // The upstream demos are written by the library authors, so a finding is one of three things:
 //   1. a bug in the demo itself (a real typo upstream; nothing to do here),
@@ -21,6 +25,9 @@ const args = process.argv.slice(2)
 const targetArg = args.indexOf('--target')
 const target = (targetArg >= 0 ? args[targetArg + 1] : 'vue') as 'vue' | 'nuxt'
 const asJson = args.includes('--json')
+const showAll = args.includes('--all')
+const updateBaseline = args.includes('--update-baseline')
+const baselineFile = path.join(root, 'scripts', 'check-demos.baseline.json')
 
 if (!fs.existsSync(docs)) {
   console.error('check-demos: .cache/m3ui-vue-docs is missing: run "npm run fetch-sources"')
@@ -53,13 +60,30 @@ for (const file of files) {
   }
 }
 
-if (asJson) {
-  console.log(JSON.stringify({ target, files: files.length, filesWithErrors, groups: Object.fromEntries(groups) }, null, 2))
+// A finding without its line number: a demo that only moved is not new
+const findingKey = (rule: string, f: Finding) => `${rule} | ${f.file} | ${f.tag ?? ''} | ${f.message}`
+const current = [...new Set([...groups].flatMap(([rule, list]) => list.map((f) => findingKey(rule, f))))].sort()
+const baseline: Record<string, string[]> = fs.existsSync(baselineFile) ? JSON.parse(fs.readFileSync(baselineFile, 'utf8')) : {}
+const known = new Set(baseline[target] ?? [])
+const added = current.filter((k) => !known.has(k))
+const gone = [...known].filter((k) => !current.includes(k))
+
+if (updateBaseline) {
+  fs.writeFileSync(baselineFile, JSON.stringify({ ...baseline, [target]: current }, null, 1) + '\n')
+  console.log(`check-demos (target ${target}): baseline updated with ${current.length} findings`)
+} else if (asJson) {
+  console.log(JSON.stringify({ target, files: files.length, filesWithErrors, added, gone, groups: Object.fromEntries(groups) }, null, 2))
 } else {
-  console.log(`check-demos (target ${target}): ${files.length} files, ${filesWithErrors} with errors`)
-  for (const [key, list] of [...groups].sort((a, b) => b[1].length - a[1].length)) {
-    console.log(`\n${key}  x${list.length}`)
-    for (const f of list.slice(0, 8)) console.log(`  ${f.file}:${f.line} ${f.message}`)
-    if (list.length > 8) console.log(`  … ${list.length - 8} more (use --json)`)
+  console.log(`check-demos (target ${target}): ${files.length} files, ${filesWithErrors} with errors, ${current.length} findings (${added.length} new, ${gone.length} gone since the baseline)`)
+  if (showAll || !baseline[target]) {
+    for (const [key, list] of [...groups].sort((a, b) => b[1].length - a[1].length)) {
+      console.log(`\n${key}  x${list.length}`)
+      for (const f of list.slice(0, 8)) console.log(`  ${f.file}:${f.line} ${f.message}`)
+      if (list.length > 8) console.log(`  … ${list.length - 8} more (use --json)`)
+    }
   }
+  if (added.length) console.log(`\nNew since the baseline (a false positive of check_template, or a real library change):\n${added.map((k) => `  + ${k}`).join('\n')}`)
+  if (gone.length) console.log(`\nGone since the baseline:\n${gone.map((k) => `  - ${k}`).join('\n')}`)
+  if (baseline[target] && (added.length || gone.length)) console.log('\nAfter review: node scripts/check-demos.ts --target ' + target + ' --update-baseline')
 }
+if (!updateBaseline && baseline[target] && added.length) process.exitCode = 1

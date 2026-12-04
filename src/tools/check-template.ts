@@ -31,18 +31,20 @@ const NATIVE_EVENTS = new Set([
 ])
 
 /** Patterns exposed in the package source; api.json cannot encode names that depend on columns, steps, or node types. */
+// Each entry cites the code that names the slot at run time: check-coverage pins those lines (refs.lock.json), so a
+// library update that renames or drops such a slot shows up as "ref-drift" instead of a silent false negative.
 export const DYNAMIC_SLOTS: Record<string, RegExp[]> = {
-  MDataTable: [/^cell-.+$/],
-  MTable: [/^cell-.+$/],
-  MTreeTable: [/^cell-.+$/],
-  MVirtualTable: [/^cell-.+$/],
-  MGantt: [/^cell-.+$/],
-  MFormRenderer: [/^field-.+$/],
-  MTimeline: [/^item-\d+$/],
-  MStepper: [/^step-\d+$/],
-  MFlow: [/^edge-.+$/, /^node-.+$/],
+  MDataTable: [/^cell-.+$/], // source: pkg:src/components/MDataTable.vue:559
+  MTable: [/^cell-.+$/], // source: pkg:src/components/MTable.vue:433
+  MTreeTable: [/^cell-.+$/], // source: pkg:src/components/MTreeTable.vue:158,163
+  MVirtualTable: [/^cell-.+$/], // source: pkg:src/components/MVirtualTable.vue:149
+  MGantt: [/^cell-.+$/], // source: pkg:src/components/MGantt.vue:1429
+  MFormRenderer: [/^field-.+$/], // source: pkg:src/components/MFormRenderer.vue:296
+  MTimeline: [/^item-\d+$/], // source: pkg:src/components/MTimeline.vue:95
+  MStepper: [/^step-\d+$/], // source: pkg:src/components/MStepper.vue:166-167
+  MFlow: [/^edge-.+$/, /^node-.+$/], // source: pkg:src/components/MFlow.vue:41-42
   // MTree forwards every slot to its recursive nodes (_MTreeNode renders `label` and `trailing`); api.json lists none.
-  MTree: [/^(label|trailing)$/],
+  MTree: [/^(label|trailing)$/], // source: pkg:src/components/_MTreeNode.vue:134; pkg:src/components/_MTreeNode.vue:146
 }
 
 function hasSlot(c: ComponentRecord, name: string): boolean {
@@ -210,11 +212,12 @@ function propState(el: ElNode, name: string): { present: boolean, value: string 
 const isFalse = (s: { present: boolean, value: string | null }) => !s.present || s.value === 'false'
 
 /**
- * Library behaviours that api.json cannot express and that break at run time (found by reading the 1.10.1 source; each rule
+ * Library behaviours that api.json cannot express and that break at run time (each rule cites the code it was read from and
  * names the card with the details). They are warnings: the template is valid, the result is not what it looks like.
  */
 function checkHazards(run: Run, el: ElNode, c: ComponentRecord, tag: string, mode: 'nuxt' | 'vue') {
   // Grouped expressive menus re-render their VNodes through `<component :is="() => group">`: Nuxt SSR reports a hydration mismatch (MMenu card, Pitfalls).
+  // source: pkg:src/components/MMenu.vue:439; pkg:src/components/MContextMenu.vue:360
   if ((c.name === 'MMenu' || c.name === 'MContextMenu') && mode === 'nuxt' && propState(el, 'variant').value === 'expressive') {
     const gapped = [...walkElements(el.children)].find(child => child.tagType === 1 && tagToPascal(child.tag) === 'MMenuDivider' && !isFalse(propState(child, 'gap')))
     if (gapped) {
@@ -222,6 +225,7 @@ function checkHazards(run: Run, el: ElNode, c: ComponentRecord, tag: string, mod
     }
   }
   // An untyped MChip is one <button> when clickable, and removable adds a second <button> inside it: invalid HTML, the parser closes the outer one while hydrating.
+  // source: pkg:src/components/MChip.vue:239-240; pkg:src/components/MChip.vue:257-258
   if (c.name === 'MChip' && !propState(el, 'type').present && !isFalse(propState(el, 'clickable')) && !isFalse(propState(el, 'removable'))) {
     push(run, el, 'warning', 'nested-interactive', `${tag} with both clickable and removable renders a <button> inside a <button> (invalid HTML; hydration mismatch in SSR).`, 'Use type="input" (separate remove button) or drop clickable.', tag)
   }
@@ -306,6 +310,7 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
         push(run, el, 'info', 'nuxt-optional-peer', `In Nuxt, ${c.name} (${c.entry}) is auto-imported only when ${c.peerDependencies.join(', ')} is installed in the app; without it the module skips the whole entry point and <${tag}> renders as an unknown element.`, `npm i ${c.peerDependencies.join(' ')} and restart nuxt dev (the module checks at build time); see get_setup({"target":"nuxt","topic":"optional-peers"}).`, tag)
       }
       // MQRScanner differs between server and client only when no `detector` is passed (MQRScanner.vue: `supported` reads window.BarcodeDetector).
+      // source: pkg:src/components/MQRScanner.vue:66
       const ssrSafe = c.name === 'MQRScanner' && propState(el, 'detector').present
       if (c.ssr === 'client-only' && !ssrSafe && !insideClientOnly.has(el)) {
         push(run, el, 'warning', 'ssr-client-only', `${tag} is marked client-only: rendered on the server it can produce different HTML from the first client render (hydration mismatch).`, `Wrap it in <ClientOnly> or read get_component({"name":"${c.name}","sections":["ssr"]}) for the exact condition.`, tag)

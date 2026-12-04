@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { Part } from '../format.ts'
-import { code, commonShape, fitParts, formatOf, jsonPartsResult, MAX_MAX_CHARS, limitOf, notFound, sourcesLine, table, text, truncationFooter } from '../format.ts'
+import { code, commonShape, fitMarkdown, fitParts, formatOf, jsonPartsResult, MAX_MAX_CHARS, limitOf, notFound, sourcesLine, table, text, truncationFooter } from '../format.ts'
 import { closest } from '../text.ts'
 import type { Context } from '../tool.ts'
 import { defineTool, findById, sectionBody, sectionTitle } from '../tool.ts'
@@ -75,17 +75,22 @@ function renderGuideline(g: GuidelineRecord, opts: { pl: boolean; max: number; j
     return jsonPartsResult('guideline', base, parts, opts.max, omitted => ({
       tool: 'get_guideline',
       args: { topic: g.id, sections: omitted, format: 'json', ...(opts.pl ? { lang: 'pl' } : {}), maxChars: MAX_MAX_CHARS },
-    }))
+    }), undefined, ['sources', 'keywords', 'verified'])
   }
   const head = [`# ${opts.pl && g.titlePl ? g.titlePl : g.title}${g.titlePl && !opts.pl ? ` (${g.titlePl})` : ''}`, `${g.group} · id: ${code(g.id)}`].join('\n')
   const sources = sourcesLine(g.sources)
-  const fit = fitParts(parts, opts.max - head.length - sources.length - 260, (p) => p.markdown.length, { skip: !opts.sections?.length })
-  let out = [head, ...fit.included.map((p) => p.markdown)].join('\n\n')
-  if (sources && !fit.omitted.length && !fit.partial) out += `\n\n${sources}`
-  if (fit.omitted.length || fit.partial) {
-    out += truncationFooter(fit.omittedChars, fit.omitted.length ? { tool: 'get_guideline', args: { topic: g.id, sections: fit.omitted, ...(opts.pl ? { lang: 'pl' } : {}) } } : null, fit.partial ? `Section "${fit.partial}" was cut; raise maxChars.` : undefined)
+  const build = (budget: number) => {
+    const fit = fitParts(parts, budget, (p) => p.markdown.length, { skip: !opts.sections?.length })
+    let out = [head, ...fit.included.map((p) => p.markdown)].join('\n\n')
+    if (sources && !fit.omitted.length && !fit.partial) out += `\n\n${sources}`
+    if (fit.omitted.length || fit.partial) {
+      out += truncationFooter(fit.omittedChars, fit.omitted.length ? { tool: 'get_guideline', args: { topic: g.id, sections: fit.omitted, ...(opts.pl ? { lang: 'pl' } : {}) } } : null, fit.partial ? `Section "${fit.partial}" was cut; raise maxChars.` : undefined)
+    }
+    return out
   }
-  return text(out)
+  // The sources line is printed only when nothing is cut, so the first budget leaves it out: subtracting it left
+  // a small limit with an empty page. When everything fits but the sources push past the limit, fitMarkdown shrinks.
+  return text(fitMarkdown(build, opts.max, opts.max - head.length - 260))
 }
 
 export default defineTool({

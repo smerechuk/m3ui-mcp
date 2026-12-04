@@ -33,12 +33,23 @@ export default defineTool({
             : text(limitMarkdown(body, limitOf(args), null))
         }
       }
+      // ButtonVariant, TextFieldSize: often a prop typed with an inline union, which has no named type of its own
+      for (const c of store.components()) {
+        const stem = c.name.replace(/^M/, '')
+        if (!name.startsWith(stem) || name.length === stem.length) continue
+        const prop = name.slice(stem.length, stem.length + 1).toLowerCase() + name.slice(stem.length + 1)
+        const def = c.api.props.find((p) => p.name === prop)
+        if (def) {
+          return notFound(format, args.name, closest(name, map.keys(), 3), `${c.name}'s \`${prop}\` prop is typed \`${def.type}\` without a named type: get_component(${JSON.stringify({ name: c.name, sections: ['props'] })}).`)
+        }
+      }
       return notFound(format, args.name, closest(name, map.keys(), 3))
     }
     const base = { name: t.name, entry: t.entry, source: t.source }
     if (format === 'json') {
       const usage = args.usedByLimit ? t.usedBy.slice(0, args.usedByLimit) : t.usedBy
-      return jsonPartsResult('type', base, [{ key: 'usedBy', markdown: '', json: usage }], limitOf(args), (_omitted, maxChars) => ({
+      const max = limitOf(args)
+      const result = jsonPartsResult('type', base, [{ key: 'usedBy', markdown: '', json: usage }], max, (_omitted, maxChars) => ({
         tool: 'get_type',
         args: {
           name: t.name,
@@ -47,6 +58,23 @@ export default defineTool({
           ...(maxChars < MAX_MAX_CHARS ? { usedByLimit: 20 } : {}),
         },
       }))
+      if (!result.isError) return result
+      // A long declaration (M3Locale: over 23,000 characters) did not fit even the default limit and JSON has no
+      // pages for it: show its first lines that fit and point to the largest limit.
+      const next = max < MAX_MAX_CHARS ? { tool: 'get_type', args: { name: t.name, format: 'json', maxChars: MAX_MAX_CHARS } } : null
+      const envelope = (source: string) => {
+        const shown = { ...base, source, sourceChars: { shown: source.length, total: t.source.length } }
+        return jsonResult('type', shown, { omitted: [`source[${source.length}..${t.source.length - 1}]`, 'usedBy'], next })
+      }
+      let cut = Math.max(0, max - 900)
+      for (let i = 0; i < 8; i++) {
+        const nl = t.source.lastIndexOf('\n', cut)
+        const piece = t.source.slice(0, nl > 0 ? nl : cut)
+        const out = envelope(piece)
+        if ((out.content[0] as { text: string }).text.length <= max || cut === 0) return out
+        cut = Math.floor(cut * 0.8)
+      }
+      return result
     }
     const groups = new Map<string, string[]>()
     for (const u of t.usedBy ?? []) groups.set(u.kind, [...(groups.get(u.kind) ?? []), `${u.name} (${u.where})`])

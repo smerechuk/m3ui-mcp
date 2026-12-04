@@ -34,9 +34,11 @@ function demo(v: ValueRecord, card: ValueRecord): string | null {
   const lines: string[] = []
   if (card.sections?.demo) lines.push(sectionBody(card.sections.demo))
   const d = v.demo ?? card.demo
+  // A value described on another card (fireConfetti on useConfetti) has the demo page of that card
+  const owner = v.demo ? v : card
   if (d && (d.site || d.page)) {
     const links = [d.site && `[m3ui.dev](${d.site})`, d.llmsMd && `[.md](${d.llmsMd})`].filter(Boolean)
-    lines.push(`- Demo page: ${links.join(' · ') || d.page}${d.page ? ` — local: get_demo_source({"component":"${v.name}"})` : ''}`)
+    lines.push(`- Demo page: ${links.join(' · ') || d.page}${d.page ? ` — local: get_demo_source({"component":"${owner.name}"})` : ''}`)
   }
   return lines.length ? lines.join('\n') : null
 }
@@ -99,7 +101,7 @@ export function renderValue(
     }), (data, part) => {
       if (part.key === 'api') return { ...data, ...part.json as object }
       return { ...data, sections: { ...data.sections as Record<string, unknown>, [part.key]: part.fullJson ?? part.json } }
-    })
+    }, ['sources', 'keywords', 'verified', 'related'])
   }
 
   const head = header(v, card)
@@ -113,5 +115,7 @@ export function renderValue(
     }
     return out
   }
-  return text(fitMarkdown(build, max, max - head.length - sources.length - 260))
+  // The sources line is printed only when nothing is cut, so the first budget leaves it out: subtracting it left
+  // a small limit with an empty page. When everything fits but the sources push past the limit, fitMarkdown shrinks.
+  return text(fitMarkdown(build, max, max - head.length - 260))
 }

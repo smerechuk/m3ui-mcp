@@ -219,6 +219,12 @@ export interface CoverageContext {
   issues: Map<string, Set<number>>
   peerPackages: Set<string>
   lineCounts: Map<string, number | null>
+  /** Texts of cited files (same keys as lineCounts), for the fingerprints of cited lines */
+  fileTexts: Map<string, string | null>
+  /** refs.lock.json: reference → fingerprint of its lines when the claim was last checked (null: no file) */
+  refPins: Record<string, string> | null
+  /** Fingerprints computed in this run (written by --pin-refs) */
+  seenPins: Map<string, string>
   mdOwners: Map<string, string>
 }
 

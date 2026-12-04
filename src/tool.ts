@@ -38,9 +38,13 @@ export function runTool<S extends z.core.$ZodShape>(def: ToolDefinition<S>, args
   }
 }
 
-/** Cleans a name provided by the model: `<MButton>`, `m-button`, `"MButton"`, `MButton.vue`. */
+/**
+ * Cleans a name provided by the model: `<MButton>`, `m-button`, `"MButton"`, `MButton.vue`, and the call, array and
+ * type-argument suffixes of `useToast()`, `M3Locale[]`, `FlowNode<T>` (they are not part of the name).
+ */
 export function cleanName(raw: string): string {
-  return raw
+  const suffixed = /^\s*([A-Za-z_$][\w$]*)(?:<.*>)?(?:\(\s*\))?(?:\[\])*\s*$/.exec(raw)
+  return (suffixed ? suffixed[1]! : raw)
     .trim()
     .replace(/^["'`<\/]+|["'`>\/]+$/g, '')
     .replace(/\.vue$/i, '')
@@ -52,7 +56,9 @@ export function findComponent(store: Store, raw: string): ComponentRecord | unde
   const map = store.componentMap()
   const lower = store.componentMapLower()
   const dashed = name.replace(/\s+/g, '-')
-  const candidates = [name, pascal(dashed), 'M' + pascal(dashed)]
+  // M3Button, m3-button: the library name used as a prefix (no component starts with M3)
+  const unprefixed = dashed.replace(/^m3-?(?=[a-z])/i, '')
+  const candidates = [name, pascal(dashed), 'M' + pascal(dashed), 'M' + pascal(unprefixed)]
   for (const c of candidates) {
     const hit = map.get(c) ?? lower.get(c.toLowerCase())
     if (hit) return hit
@@ -62,6 +68,11 @@ export function findComponent(store: Store, raw: string): ComponentRecord | unde
 
 export function suggestComponents(store: Store, raw: string, ctx?: Context): string[] {
   const name = cleanName(raw)
+  // A material-web tag (md-filled-button) is closer in meaning than in spelling: search maps it to MButton
+  if (ctx && /^md-/i.test(name)) {
+    const hits = ctx.engine.search(name, { kind: 'component', limit: 3 }).map((h) => h.name)
+    if (hits.length) return hits
+  }
   const near = closest(name, store.componentMap().keys(), 3)
   if (near.length || !ctx) return near
   return ctx.engine

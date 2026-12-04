@@ -131,7 +131,8 @@ export function nextFor(doc: SearchDocument): NextCall {
     case 'icon':
       return { tool: 'search_icons', args: { query: doc.name } }
     case 'nuxt':
-      return { tool: 'get_setup', args: { target: 'nuxt', topic: doc.name } }
+      // Option documents are named option/<name>; get_setup takes the bare option name
+      return { tool: 'get_setup', args: { target: 'nuxt', topic: doc.name.replace(/^option\//, '') } }
   }
 }
 
@@ -226,14 +227,22 @@ export class SearchEngine {
     return this.prepare().docs.get(id)
   }
 
-  /** Query expansions from synonym groups (phrases from groups that appear in the query). */
+  /**
+   * Query expansions from synonym groups (phrases from groups that appear in the query). A group matched only by words
+   * that lie inside a longer phrase matched by another group is left out: "lista rozwijana" means a select, so the
+   * group of "lista" (list, rows) would only pull MList above MSelect.
+   */
   expansions(query: string): string[] {
     const q = normalize(query)
+    const matched = this.prepare()
+      .synonyms.map((group) => ({ group, hits: group.norm.filter((p) => containsPhrase(q, p)) }))
+      .filter((m) => m.hits.length > 0)
+    const longer = matched.flatMap((m) => m.hits.filter((p) => p.includes(' ')))
+    const inside = (p: string) => longer.some((l) => l !== p && containsPhrase(l, p))
     const out = new Set<string>()
-    for (const group of this.prepare().synonyms) {
-      if (group.norm.some((p) => containsPhrase(q, p))) {
-        for (let i = 0; i < group.phrases.length; i++) if (!containsPhrase(q, group.norm[i]!)) out.add(group.phrases[i]!)
-      }
+    for (const { group, hits } of matched) {
+      if (hits.every(inside)) continue
+      for (let i = 0; i < group.phrases.length; i++) if (!containsPhrase(q, group.norm[i]!)) out.add(group.phrases[i]!)
     }
     return [...out]
   }
@@ -331,18 +340,34 @@ export class SearchEngine {
       return s * (KIND_WEIGHT[doc.kind] ?? 1)
     }
     if (cleaned) {
-      for (const r of p.mini.search(cleaned, searchOpts)) {
+      // A multi-word synonym phrase in the query ("lista rozwijana") is searched as a whole: with OR its single words
+      // win on their own ("lista" in MList's name outweighed MSelect, which has both words).
+      const qNorm = normalize(cleaned)
+      const phrases = p.synonyms.flatMap((g) => g.norm).filter((ph) => ph.includes(' ') && containsPhrase(qNorm, ph))
+      const inPhrase = (w: string) => phrases.some((ph) => ph.split(' ').some((pw) => w.startsWith(pw) && w.length - pw.length <= 3))
+      const rest = qNorm.split(' ').filter((w) => w && !inPhrase(w))
+      const query = phrases.length
+        ? { combineWith: 'OR' as const, queries: [...phrases.map((ph) => ({ combineWith: 'AND' as const, queries: ph.split(' ').filter((w) => processTerm(w)) })), ...rest] }
+        : cleaned
+      for (const r of p.mini.search(query, searchOpts)) {
         const doc = p.docs.get(String(r.id))
         if (doc) bump(doc, weigh(doc, r.score), 'text')
       }
     }
     const extra = this.expansions(cleaned)
     if (extra.length) {
+      // A document counts only its best synonym phrase, and without the name boost: "lista rozwijana" expands to "lista
+      // wyboru" and "wybór z listy", and summing them with the ×5 weight of "list" in MList's name put MList above MSelect.
+      const synonymOpts = { ...searchOpts, combineWith: 'AND' as const, boost: { ...searchOpts.boost, name: 1 } }
+      const best = new Map<string, number>()
       for (const phrase of extra) {
-        for (const r of p.mini.search(phrase, { ...searchOpts, combineWith: 'AND' as const })) {
-          const doc = p.docs.get(String(r.id))
-          if (doc) bump(doc, weigh(doc, r.score) * 0.8, 'text')
-        }
+        for (const r of p.mini.search(phrase, synonymOpts)) best.set(String(r.id), Math.max(best.get(String(r.id)) ?? 0, r.score))
+      }
+      for (const [id, score] of best) {
+        const doc = p.docs.get(id)
+        if (doc) bump(doc, weigh(doc, score) * 0.8, 'text')
+      }
+      for (const phrase of extra) {
         // A synonym phrase matching a name (dialog → MDialog) also boosts the document.
         const key = phrase.toLowerCase().replace(/\s+/g, '')
         for (const k of [key, 'm' + key, 'use' + key]) {

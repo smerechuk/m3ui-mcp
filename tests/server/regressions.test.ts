@@ -16,6 +16,7 @@ import getGuideline from '../../src/tools/get-guideline.ts'
 import getLocaleKeys from '../../src/tools/get-locale-keys.ts'
 import getTokens from '../../src/tools/get-tokens.ts'
 import listComponents from '../../src/tools/list-components.ts'
+import listComposables from '../../src/tools/list-composables.ts'
 import { getRecipe } from '../../src/tools/recipes.ts'
 import getType from '../../src/tools/get-type.ts'
 import search from '../../src/tools/search.ts'
@@ -121,7 +122,11 @@ describe('limity JSON i ich kolejne wywołania', () => {
     const result = call(getType, { name: 'M3Locale', format: 'json', maxChars: 1000 }, ctx)
     expect(result.text.length).toBeLessThanOrEqual(1000)
     if (result.isError) expect(JSON.parse(result.text).error.code).toBe('too_large')
-    else expect(JSON.parse(result.text).data.usedBy).toBeDefined()
+    else {
+      // usedBy is either present or named as omitted (a long declaration takes the whole page)
+      const body = JSON.parse(result.text)
+      expect(body.data.usedBy !== undefined || body.truncated?.omitted.includes('usedBy')).toBe(true)
+    }
   })
   it('get_component Next zwraca całe pominięte sekcje', () => {
     const parsed = invokeNext(getComponent, { name: 'MDataTable', format: 'json', maxChars: 3000 })
@@ -263,7 +268,11 @@ describe('get_component: pułapki w domyślnym wyniku', () => {
     const md = call(getComponent, { name: 'MButton' }, ctx).text
     expect(md).toContain('## Pitfalls')
     expect(md.indexOf('## Summary')).toBeLessThan(md.indexOf('## Pitfalls'))
-    expect(md).toMatch(/Next: get_component\(\{"name":"MButton","sections":\["usage"/)
+    expect(md.length).toBeLessThanOrEqual(6000)
+    // Next wskazuje dokładnie te sekcje, których nie pokazano
+    const next = /Next: get_component\(\{"name":"MButton","sections":(\[[^\]]*\])/.exec(md)
+    expect(next).not.toBeNull()
+    for (const key of JSON.parse(next![1]!) as string[]) expect(md).not.toContain(`\n## ${key[0]!.toUpperCase()}${key.slice(1)}\n`)
   })
 
   it('jawne sections zachowują kolejność karty', () => {
@@ -408,5 +417,176 @@ describe('regresje pomocników MFormRenderer', () => {
   it('opisane na karcie fieldVisible, nie createFilter', () => {
     for (const name of ['fieldVisible', 'isValueField', 'emptyValue', 'normalizeOptions']) expect(json(name).coveredBy).toBe('fieldVisible')
     expect(call(getComposable, { name: 'createFilter', maxChars: 40000 }, ctx).text).not.toMatch(/fieldMissing/)
+  })
+})
+
+describe('regresje search (synonimy)', () => {
+  const ctx = createContext()
+  const top = (query: string, n = 3) => JSON.parse(call(search, { query, format: 'json', limit: n }, ctx).text).data.results.map((r: { name: string }) => r.name)
+
+  it('fraza „lista rozwijana” nie dociąga grupy samego słowa „lista”', () => {
+    expect(ctx.engine.expansions('lista rozwijana')).not.toContain('list')
+    expect(top('lista rozwijana', 2)).toContain('MSelect')
+  })
+
+  it('„podpowiedź” to także MTooltip, nie tylko autouzupełnianie', () => {
+    expect(top('podpowiedź')).toContain('MTooltip')
+  })
+
+  it('formularz ze schematu JSON prowadzi do MFormRenderer', () => {
+    expect(top('formularz ze schematu json')).toContain('MFormRenderer')
+  })
+})
+
+describe('regresje podpowiadanych wywołań', () => {
+  const ctx = createContext()
+  const byName = new Map(allTools.map((t) => [t.name, t]))
+  const suggested = (text: string) => [...text.matchAll(/\b([a-z_]+)\((\{[^()\n]*?\})\)/g)].filter((m) => byName.has(m[1]!)).map((m) => [m[1]!, JSON.parse(m[2]!)] as const)
+  const works = (tool: string, args: Record<string, unknown>) => !call(byName.get(tool) as AnyTool, args, ctx).isError
+
+  it('search: opcja modułu Nuxt prowadzi do get_setup z samą nazwą opcji', () => {
+    const results = JSON.parse(call(search, { query: 'nuxt locale', format: 'json', limit: 20 }, ctx).text).data.results as { kind: string; next: { tool: string; args: Record<string, unknown> } }[]
+    const options = results.filter((r) => r.kind === 'nuxt')
+    expect(options.length).toBeGreaterThan(0)
+    for (const r of options) expect(works(r.next.tool, r.next.args)).toBe(true)
+  })
+
+  it('karta wartości opisanej na innej karcie wskazuje demo tamtej karty', () => {
+    for (const name of ['fireConfetti', 'fireReaction', 'launchFireworks']) {
+      const calls = suggested(call(getComposable, { name, maxChars: 60000 }, ctx).text).filter(([t]) => t === 'get_demo_source')
+      expect(calls.length).toBeGreaterThan(0)
+      for (const [tool, args] of calls) expect(works(tool, args)).toBe(true)
+    }
+  })
+})
+
+describe('regresje stronicowania', () => {
+  const ctx = createContext()
+
+  it('JSON przy domyślnym limicie: zamiast błędu pomija długie pola i je nazywa', () => {
+    const res = call(getComponent, { name: 'MDatePicker', format: 'json' }, ctx)
+    expect(res.isError).toBeFalsy()
+    const body = JSON.parse(res.text)
+    expect(body.data.omittedFields).toContain('sources')
+    expect(res.text.length).toBeLessThanOrEqual(6000)
+  })
+
+  it('podpowiedź „cała sekcja” daje limit, przy którym sekcja się mieści (bez zapętlenia)', () => {
+    const first = call(getComponent, { name: 'MButton', sections: ['demo'], maxChars: 1000 }, ctx).text
+    const m = first.match(/for all of it call get_component\((\{.*?\})\)/)
+    expect(m).not.toBeNull()
+    const again = call(getComponent, JSON.parse(m![1]!), ctx).text
+    expect(again).not.toMatch(/was cut/)
+  })
+
+  it('linia „Used by example apps” w Demo tylko raz', () => {
+    const md = call(getComponent, { name: 'MButton', sections: ['demo'], maxChars: 20000 }, ctx).text
+    expect(md.match(/Used by example apps/g)).toHaveLength(1)
+  })
+})
+
+describe('regresje kontynuacji list i typów', () => {
+  const ctx = createContext()
+
+  it('list_composables: Next po zawężeniu nie wskazuje samego siebie', () => {
+    const first = JSON.parse(call(listComposables, { format: 'json' }, ctx).text)
+    const next = first.truncated.next
+    expect(next.args).toMatchObject({ entry: 'main', kind: 'composable' })
+    const second = JSON.parse(call(listComposables, next.args, ctx).text)
+    if (second.truncated) expect(second.truncated.next?.args).not.toEqual(next.args)
+  })
+
+  it('get_type: długa deklaracja w JSON przy domyślnym limicie to początek źródła, nie błąd', () => {
+    const res = call(getType, { name: 'M3Locale', format: 'json' }, ctx)
+    expect(res.isError).toBeFalsy()
+    const body = JSON.parse(res.text)
+    expect(body.data.sourceChars.shown).toBeLessThan(body.data.sourceChars.total)
+    expect(body.truncated.next.args.maxChars).toBe(30000)
+    expect(call(getType, body.truncated.next.args, ctx).isError).toBeFalsy()
+  })
+})
+
+describe('regresje rozpoznawania nazw', () => {
+  const ctx = createContext()
+
+  it('przyrostki wywołania, tablicy i argumentów typu nie są częścią nazwy', () => {
+    expect(call(getComposable, { name: 'useToast()' }, ctx).isError).toBeFalsy()
+    expect(call(getType, { name: 'M3Locale[]', maxChars: 30000 }, ctx).isError).toBeFalsy()
+    expect(call(getType, { name: 'FlowNode<T>' }, ctx).text).toMatch(/^# FlowNode/)
+    expect(call(getComponent, { name: '<MButton>' }, ctx).text).toMatch(/^# MButton/)
+  })
+
+  it('dyrektywa pytana jako komponent wskazuje get_directive', () => {
+    const res = call(getComponent, { name: 'v-ripple' }, ctx)
+    expect(res.isError).toBe(true)
+    expect(res.text).toContain('get_directive({"name":"vRipple"})')
+  })
+
+  it('znacznik material-web podpowiada odpowiednik M3UI', () => {
+    expect(call(getComponent, { name: 'md-filled-button' }, ctx).text).toMatch(/Did you mean: MButton/)
+  })
+
+  it('get_type: nazwa w stylu ButtonVariant wskazuje prop z typem wpisanym wprost', () => {
+    expect(call(getType, { name: 'ButtonVariant' }, ctx).text).toContain('get_component({"name":"MButton","sections":["props"]})')
+  })
+
+  it('search: pusta kwerenda bez przypadkowych podpowiedzi', () => {
+    expect(call(search, { query: '' }, ctx).text).not.toContain('Did you mean')
+  })
+})
+
+describe('małe limity i dopasowanie przepisu', () => {
+  const ctx = createContext()
+
+  it('wytyczna i przepis przy maxChars 1000 mają treść, nie sam nagłówek', () => {
+    const guideline = call(getGuideline, { topic: 'motion', maxChars: 1000 }, ctx)
+    expect(guideline.isError).toBeFalsy()
+    expect(guideline.text.length).toBeLessThanOrEqual(1000)
+    // Nagłówek ma dwie linie; przed stopką ma być jeszcze opis lub sekcja
+    expect(guideline.text.split('\n---\n')[0]!.split('\n').slice(2).join('').trim().length).toBeGreaterThan(200)
+    const recipe = call(getRecipe, { id: 'form-validation', maxChars: 1000 }, ctx)
+    expect(recipe.isError).toBeFalsy()
+    expect(recipe.text.length).toBeLessThanOrEqual(1000)
+    expect(recipe.text).toMatch(/\n## /)
+  })
+
+  it('przepis znaleziony wyszukiwaniem mówi, że to najbliższe dopasowanie', () => {
+    const md = call(getRecipe, { id: 'login' }, ctx)
+    expect(md.text).toContain('No recipe with id "login"')
+    const json = JSON.parse(call(getRecipe, { id: 'login', format: 'json' }, ctx).text)
+    expect(json.data?.note ?? json.note).toContain('closest match')
+    expect(call(getRecipe, { id: 'form-validation' }, ctx).text).not.toContain('closest match')
+  })
+})
+
+describe('nazwy z przedrostkiem biblioteki i powtórzenia w „nie znaleziono”', () => {
+  const ctx = createContext()
+
+  it('M3Button i m3-button prowadzą do MButton', () => {
+    expect(findComponent(ctx.store, 'M3Button')?.name).toBe('MButton')
+    expect(findComponent(ctx.store, 'm3-button')?.name).toBe('MButton')
+  })
+
+  it('dyrektywa pytana jako komponent: bez „Did you mean” powtarzającego wskazówkę', () => {
+    const text = call(getComponent, { name: 'ripple' }, ctx).text
+    expect(text).toContain('get_directive({"name":"vRipple"})')
+    expect(text).not.toContain('Did you mean')
+    const json = JSON.parse(call(getComponent, { name: 'ripple', format: 'json' }, ctx).text)
+    expect(json.error.suggestions).toEqual(['vRipple'])
+  })
+})
+
+describe('wyszukiwanie: słowo „lista” nie przeważa nad frazą', () => {
+  const ctx = createContext()
+  const first = (query: string) => ctx.engine.search(query, { limit: 1 })[0]?.name
+
+  it('fraza z synonimów liczy się w całości, a rozwinięcia bez sumowania', () => {
+    expect(first('lista rozwijana')).toBe('MSelect')
+    expect(first('dropdown select')).toBe('MSelect')
+    expect(first('drag and drop list')).toBe('MDragDropList')
+  })
+
+  it('„wiersze” nie są synonimem listy', () => {
+    expect(['filterRows', 'createFilter']).toContain(first('filtrowanie wierszy'))
   })
 })

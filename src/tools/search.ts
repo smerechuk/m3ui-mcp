@@ -24,7 +24,9 @@ export default defineTool({
       limit: args.limit,
     })
     const expansions = engine.expansions(args.query)
-    const suggestions = hits.length ? [] : closest(args.query, engine.names(args.kind as (typeof SEARCH_KINDS)[number] | undefined), 5)
+    // An empty or one-letter query has no near names worth offering (it suggested icons such as 1k, 2d)
+    const meaningful = (args.query.match(/[\p{L}\p{N}]/gu) ?? []).length >= 2
+    const suggestions = hits.length || !meaningful ? [] : closest(args.query, engine.names(args.kind as (typeof SEARCH_KINDS)[number] | undefined), 5)
     if (format === 'json') {
       const rows = hits.map(({ match: _match, ...h }) => h)
       return jsonList('search', { query: args.query, expansions, suggestions }, 'results', rows, limitOf(args), shown => ({

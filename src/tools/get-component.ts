@@ -16,7 +16,7 @@ import {
   truncationFooter,
 } from '../format.ts'
 import { aliasUnion } from '../template.ts'
-import { MAIN_ENTRY, defineTool, findComponent, sectionBody, sectionTitle, suggestComponents } from '../tool.ts'
+import { MAIN_ENTRY, defineTool, findComponent, findValue, sectionBody, sectionTitle, suggestComponents } from '../tool.ts'
 import type { ComponentRecord } from '../types.ts'
 
 export const COMPONENT_SECTIONS = [
@@ -146,7 +146,8 @@ export function demoMarkdown(c: ComponentRecord): string | null {
     if (links.length || d.page) {
       lines.push(`- Demo page${d.host ? ` (hosted on ${d.host})` : ''}: ${links.join(' · ')}${d.page ? ` — local: get_demo_source({"component":"${c.name}"})` : ''}`)
     }
-    if (d.usedByExamples?.length) lines.push(`- Used by example apps: ${d.usedByExamples.join(', ')} (get_example)`)
+    // Cards that already list the example apps in their Demo section would show the line twice
+    if (d.usedByExamples?.length && !curated?.includes('Used by example apps')) lines.push(`- Used by example apps: ${d.usedByExamples.join(', ')} (get_example)`)
   }
   return lines.length ? lines.join('\n') : null
 }
@@ -209,7 +210,12 @@ export default defineTool({
     const format = formatOf(args)
     const max = limitOf(args)
     const c = findComponent(store, args.name)
-    if (!c) return notFound(format, args.name, suggestComponents(store, args.name, { store, engine }), 'Use search({"query":"…","kind":"component"}).')
+    if (!c) {
+      // v-ripple, useToast: a directive or composable asked for as a component; point to its own tool
+      const v = findValue(store, args.name)
+      if (v) return notFound(format, args.name, [v.name], `${v.name} is a ${v.kind}, not a component: ${v.kind === 'directive' ? 'get_directive' : 'get_composable'}(${JSON.stringify({ name: v.name })}).`)
+      return notFound(format, args.name, suggestComponents(store, args.name, { store, engine }), 'Use search({"query":"…","kind":"component"}).')
+    }
 
     const keys = expandSections(args.sections)
     const apiKeys = keys.filter((k) => (API_PARTS as readonly string[]).includes(k))
@@ -258,7 +264,7 @@ export default defineTool({
         }
         if (part.key === 'examples' || part.key === 'demo') return { ...data, [part.key]: part.json }
         return { ...data, sections: { ...data.sections as Record<string, unknown>, [part.key]: part.json } }
-      })
+      }, ['sources', 'keywords', 'verified', 'related'])
     }
 
     const build = (budget: number) => {
@@ -271,14 +277,17 @@ export default defineTool({
         let note: string | undefined
         if (fit.partial) {
           const whole = parts.find((p) => p.key === fit.partial)
-          const need = Math.min(30000, (whole?.markdown.length ?? 0) + header.length + 600)
+          // The whole section, the header and the sources line (printed once nothing is cut), plus the footer
+          const need = Math.min(30000, (whole?.markdown.length ?? 0) + header.length + sources.length + 600)
           note = `Section "${fit.partial}" was cut; for all of it call get_component(${JSON.stringify({ name: c.name, sections: [fit.partial], maxChars: need })}).`
         }
         out += truncationFooter(fit.omittedChars, fit.omitted.length ? next : null, note)
       }
       return out
     }
-    return text(fitMarkdown(build, max, max - header.length - sources.length - 260))
+    // The sources line is printed only when nothing is cut, so the first budget leaves it out: subtracting it left
+    // a small limit with an empty page. When everything fits but the sources push past the limit, fitMarkdown shrinks.
+    return text(fitMarkdown(build, max, max - header.length - 260))
   },
 })
 

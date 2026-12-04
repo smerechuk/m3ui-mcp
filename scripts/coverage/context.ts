@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import {
   CATEGORIES,
   LIB,
@@ -232,8 +233,34 @@ export function createContext(paths: Paths, built: BuiltResult): CoverageContext
     issues,
     peerPackages: new Set(Object.keys({ ...(p1.pkgJson.peerDependencies ?? {}), ...(p1.pkgJson.peerDependenciesMeta ?? {}) })),
     lineCounts: new Map(),
+    fileTexts: new Map(),
+    refPins: readPins(refsLockPath(paths)),
+    seenPins: new Map(),
     mdOwners: new Map(),
   }
+}
+
+/** refs.lock.json sits next to SOURCES.lock.json. */
+export function refsLockPath(paths: Paths): string {
+  return path.join(path.dirname(paths.lock), 'refs.lock.json')
+}
+
+function readPins(file: string): Record<string, string> | null {
+  try {
+    return (JSON.parse(fs.readFileSync(file, 'utf8')) as { pins?: Record<string, string> }).pins ?? {}
+  } catch {
+    return null
+  }
+}
+
+/** Fingerprint of the cited lines of a reference (ranges `a-b,c-d`), trailing spaces and line endings ignored. */
+export function linesFingerprint(text: string, lines: string): string {
+  const all = text.replace(/\r\n/g, '\n').split('\n')
+  const picked = lines.split(',').flatMap((r) => {
+    const [a, b] = r.split('-').map(Number) as [number, number | undefined]
+    return all.slice(a - 1, b ?? a).map((l) => l.trimEnd())
+  })
+  return createHash('sha1').update(picked.join('\n')).digest('hex').slice(0, 12)
 }
 
 const ctxLockSha = (lock: LockFile | null): string | null => lock?.repositories?.['material-web']?.sha ?? null
@@ -384,6 +411,7 @@ function countLines(ctx: CoverageContext, key: string, read: () => string | null
     let n: number | null = null
     try {
       const text = read()
+      ctx.fileTexts.set(key, text)
       n = text === null ? null : text.replace(/\n$/, '').split('\n').length
     } catch {
       n = null
@@ -411,7 +439,20 @@ export function checkRef(ctx: CoverageContext, report: Report, ref: string, file
       report.error('dead-link', file, line, `${what} does not exist: "${ref}"`)
       return
     }
-    if (p.max != null && p.max > n) report.error('dead-link', file, line, `line ${p.max} out of range (file has ${n} lines): "${ref}"`)
+    if (p.max != null && p.max > n) {
+      report.error('dead-link', file, line, `line ${p.max} out of range (file has ${n} lines): "${ref}"`)
+      return
+    }
+    // The cited lines are pinned in refs.lock.json: a different fingerprint means the code under the claim changed since
+    // it was checked (a new library version; rebase-refs moved the numbers but cannot judge the claim). A whole-file
+    // reference (1-N, the file list of a card) is not pinned.
+    const lines = /:(\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*)$/.exec(ref)?.[1]
+    const text = ctx.fileTexts.get(key)
+    if (!lines || text == null || (p.from === 1 && p.max === n)) return
+    const print = linesFingerprint(text, lines)
+    ctx.seenPins.set(ref, print)
+    const pinned = ctx.refPins?.[ref]
+    if (pinned && pinned !== print) report.error('ref-drift', file, line, `the code cited by "${ref}" changed since the claim was checked: read it, fix the claim if needed, then run npm run check-coverage -- --pin-refs`)
   }
   const local = (base: string, rel: string) => () => {
     if (rel.includes('*')) return globExists(base, rel) ? '\n' : null

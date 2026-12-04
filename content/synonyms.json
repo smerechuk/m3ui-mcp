@@ -419,6 +419,14 @@
       "kartoteka"
     ],
     [
+      "formularz ze schematu",
+      "schema form",
+      "json form",
+      "formularz z json",
+      "formularz dynamiczny",
+      "form renderer"
+    ],
+    [
       "galeria",
       "lightbox",
       "podgląd zdjęcia",
@@ -852,7 +860,6 @@
       "lista",
       "list",
       "elementy listy",
-      "wiersze",
       "zestawienie"
     ],
     [
@@ -1392,6 +1399,7 @@
     ],
     [
       "podpowiedź przy najechaniu",
+      "podpowiedź",
       "tooltip",
       "dymek",
       "etykieta po najechaniu",
