@@ -1,6 +1,6 @@
 {
   "name": "m3ui-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
   "description": "Local stdio MCP server with a curated, verified knowledge base for @m3ui-vue/m3ui-vue (Vue 3), @m3ui-vue/nuxt, and Material Design 3 / M3 Expressive",
   "license": "MIT",
