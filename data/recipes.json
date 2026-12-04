@@ -134,6 +134,108 @@
    }
   },
   {
+   "id": "booking-date-time",
+   "title": "Booking: service, a date field with a calendar, free time slots, contact details",
+   "devices": [
+    "phone",
+    "tablet",
+    "desktop"
+   ],
+   "components": [
+    "MSegmentedButton",
+    "MDatePicker",
+    "MDatePickerModal",
+    "MChip",
+    "MTextField",
+    "MButton",
+    "MForm"
+   ],
+   "composables": [],
+   "guidelines": [
+    "accessibility",
+    "interaction-states"
+   ],
+   "keywords": [
+    "booking",
+    "reservation",
+    "appointment",
+    "schedule a visit",
+    "date picker field",
+    "date field",
+    "time slot",
+    "available hours",
+    "calendar trigger",
+    "book a table",
+    "pick a date"
+   ],
+   "sections": {
+    "when": "Use it to book a visit, a service or a table: the person picks what, then a day in a calendar that opens from a field, then one of the free hours of that day, and leaves a name and a phone number. One screen, top to bottom, with a summary right above the button.\n\nFor nights in a hotel or a rental with prices per day use `MAvailabilityCalendar` (a range with unavailable days); for a resource plan with many people use `MScheduler`.",
+    "components": "- `MSegmentedButton` (`options` of `{ value, label, icon? }`, `v-model`): the service, two to five options.\n- `MDatePicker`: a field that opens a calendar below it. `v-model` is a `YYYY-MM-DD` string or `null`, `min` / `max` limit the days, `locale` sets month and day names, and it takes `required` and `rules` like the other fields (source: pkg:src/components/MDatePicker.vue:2-6; pkg:src/components/MDatePicker.vue:29-32; pkg:src/components/MDatePicker.vue:59-63).\n- `MDatePickerModal` (`v-model`, `v-model:show`): the same calendar in a centred dialog with a typed-date mode, opened by any trigger of yours (source: pkg:src/components/MDatePickerModal.vue:2-7; pkg:src/components/MDatePickerModal.vue:21-22).\n- `MChip type=\"filter\"`: the free hours as one choice; each chip has `aria-pressed` (source: pkg:src/components/MChip.vue:122; pkg:src/components/MChip.vue:208).\n- `MForm`, `MTextField` and `MButton` for the contact details and the submit (source: pkg:src/components/MForm.vue:2-37).",
+    "guideline": "Ask in the order of the decision: what, when, who. Show only what can be chosen (no taken hours to click on), keep the choice visible after it is made, and repeat it in words before the final action so the person checks it once.",
+    "code": "### Visit booking with a date field and free hours\n\n```vue\n<script setup lang=\"ts\">\nimport { computed, reactive, ref, watch } from 'vue'\nimport { MButton, MChip, MDatePicker, MForm, MSegmentedButton, MTextField, required } from '@m3ui-vue/m3ui-vue'\nimport type { SegmentedOption } from '@m3ui-vue/m3ui-vue'\n\ntype Service = 'consult' | 'install' | 'service'\nconst services: SegmentedOption<Service>[] = [\n  { value: 'consult', label: 'Konsultacja', icon: 'chat' },\n  { value: 'install', label: 'Montaż', icon: 'build' },\n  { value: 'service', label: 'Serwis', icon: 'handyman' },\n]\n\n// YYYY-MM-DD in local time: toISOString() would give yesterday after midnight in Poland\nfunction isoDay(d: Date): string {\n  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`\n}\nconst today = isoDay(new Date())\nconst lastDay = isoDay(new Date(Date.now() + 60 * 86400000))\n\nconst form = reactive({ service: 'consult' as Service, date: null as string | null, slot: null as string | null, name: '', phone: '' })\nconst slots = ref<string[]>([])\nconst loadingSlots = ref(false)\nconst sending = ref(false)\nconst done = ref(false)\n\n// Replace with your API: free hours of one day for one service\nasync function fetchSlots(date: string, service: Service): Promise<string[]> {\n  await new Promise((resolve) => setTimeout(resolve, 300))\n  const weekend = [0, 6].includes(new Date(`${date}T12:00:00`).getDay())\n  return weekend ? [] : service === 'install' ? ['08:00', '12:00'] : ['09:00', '10:30', '12:00', '14:30', '16:00']\n}\n\nwatch(() => [form.date, form.service] as const, async ([date, service]) => {\n  form.slot = null\n  slots.value = []\n  if (!date) return\n  loadingSlots.value = true\n  try {\n    slots.value = await fetchSlots(date, service)\n  } finally {\n    loadingSlots.value = false\n  }\n})\n\nconst summary = computed(() => {\n  if (!form.date || !form.slot) return ''\n  const day = new Date(`${form.date}T12:00:00`).toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' })\n  const what = services.find((s) => s.value === form.service)?.label\n  return `${what}, ${day}, godz. ${form.slot}`\n})\n\nasync function onSubmit() {\n  if (!form.slot) return\n  sending.value = true\n  try {\n    await new Promise((resolve) => setTimeout(resolve, 600)) // your POST\n    done.value = true\n  } finally {\n    sending.value = false\n  }\n}\n</script>\n\n<template>\n  <main class=\"mx-auto flex max-w-lg flex-col gap-6 bg-surface p-4\">\n    <h1 class=\"text-headline-small text-on-surface\">Umów wizytę</h1>\n\n    <p v-if=\"done\" role=\"status\" class=\"rounded-lg bg-success-container p-4 text-body-large text-on-success-container\">\n      Zarezerwowano: {{ summary }}. Potwierdzenie wyślemy SMS-em.\n    </p>\n\n    <MForm v-else class=\"flex flex-col gap-6\" @submit=\"onSubmit\">\n      <section class=\"flex flex-col gap-2\">\n        <h2 class=\"text-title-medium text-on-surface\">Usługa</h2>\n        <MSegmentedButton v-model=\"form.service\" :options=\"services\" name=\"service\" />\n      </section>\n\n      <section class=\"flex flex-col gap-2\">\n        <h2 class=\"text-title-medium text-on-surface\">Termin</h2>\n        <MDatePicker\n          v-model=\"form.date\"\n          name=\"date\"\n          label=\"Dzień wizyty\"\n          locale=\"pl-PL\"\n          :min=\"today\"\n          :max=\"lastDay\"\n          hint=\"Do 60 dni naprzód\"\n          required\n          :rules=\"[required('Wybierz dzień')]\"\n        />\n        <p v-if=\"loadingSlots\" class=\"text-body-medium text-on-surface-variant\">Sprawdzanie wolnych godzin…</p>\n        <p v-else-if=\"form.date && !slots.length\" class=\"text-body-medium text-on-surface-variant\">\n          Tego dnia nie ma wolnych godzin. Wybierz inny dzień.\n        </p>\n        <div v-else-if=\"slots.length\" role=\"group\" aria-label=\"Wolne godziny\" class=\"flex flex-wrap gap-2\">\n          <MChip\n            v-for=\"s in slots\"\n            :key=\"s\"\n            type=\"filter\"\n            :selected=\"form.slot === s\"\n            @update:selected=\"form.slot = $event ? s : null\"\n          >\n            {{ s }}\n          </MChip>\n        </div>\n      </section>\n\n      <section class=\"flex flex-col gap-4\">\n        <h2 class=\"text-title-medium text-on-surface\">Dane kontaktowe</h2>\n        <MTextField v-model=\"form.name\" name=\"name\" label=\"Imię i nazwisko\" autocomplete=\"name\" required :rules=\"[required('Wpisz imię i nazwisko')]\" />\n        <MTextField v-model=\"form.phone\" name=\"phone\" label=\"Telefon\" type=\"tel\" autocomplete=\"tel\" required :rules=\"[required('Wpisz numer telefonu')]\" />\n      </section>\n\n      <p class=\"text-body-large text-on-surface\" aria-live=\"polite\">{{ summary || 'Wybierz dzień i godzinę.' }}</p>\n      <MButton type=\"submit\" :disabled=\"!form.slot\" :loading=\"sending\" class=\"w-full\">Zarezerwuj</MButton>\n    </MForm>\n  </main>\n</template>\n```\n\n### Your own trigger with the modal calendar\n\n```vue\n<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { MButton, MDatePickerModal } from '@m3ui-vue/m3ui-vue'\n\nconst date = ref<string | null>(null)\nconst open = ref(false)\nconst label = computed(() => (date.value\n  ? new Date(`${date.value}T12:00:00`).toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric', month: 'long' })\n  : 'Wybierz dzień'))\n</script>\n\n<template>\n  <MButton variant=\"outlined\" icon=\"calendar_month\" @click=\"open = true\">{{ label }}</MButton>\n  <MDatePickerModal v-model=\"date\" v-model:show=\"open\" title=\"Dzień wizyty\" locale=\"pl-PL\" />\n</template>\n```",
+    "phone": "The dropdown calendar of `MDatePicker` is anchored under the field and fits a phone in portrait; if the field sits low on a short screen, use the modal variant above, which is centred and also offers typing a date. The hours wrap into rows of chips; keep them to one day's worth (up to about twelve). The submit button spans the width at the bottom of the form.",
+    "wide": "Keep one column (`max-w-lg`): a booking read top to bottom is faster than one spread across a wide page. A second column can show the place (address, map, opening hours) and the summary, which then stays visible while the person scrolls.",
+    "pitfalls": "- `min` and `max` are compared as `YYYY-MM-DD` strings: pass zero-padded local dates. `new Date().toISOString().slice(0, 10)` is the UTC date and is one day off around midnight in Poland (source: pkg:src/composables/_useCalendarMonth.ts:44-48).\n- `MDatePicker` can block only a range (`min` / `max`), not single days such as Sundays or full days: show the free hours per day as above and say when a day has none, or use `MAvailabilityCalendar` with `unavailable` for a calendar that greys out days.\n- Parse a `YYYY-MM-DD` value as local noon (``new Date(`${date}T12:00:00`)``) before formatting it; `new Date('2026-12-04')` is UTC midnight and shows the previous day west of Greenwich.\n- Reset the chosen hour when the day or the service changes, as the `watch` above does, or the summary shows an hour that was never offered for the new day.\n- The hours come from the server at the moment of display; another person can book the same hour in the meantime. Check again on submit and show a clear message (\"Ta godzina właśnie została zajęta\") with the hours reloaded.\n- Without `locale` the calendar uses the app locale; in a Polish app set `lang: 'pl'` in the app locale or pass `locale=\"pl-PL\"` as above (source: pkg:src/components/MDatePicker.vue:59-63)."
+   },
+   "examples": [
+    {
+     "title": "Visit booking with a date field and free hours",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { computed, reactive, ref, watch } from 'vue'\nimport { MButton, MChip, MDatePicker, MForm, MSegmentedButton, MTextField, required } from '@m3ui-vue/m3ui-vue'\nimport type { SegmentedOption } from '@m3ui-vue/m3ui-vue'\n\ntype Service = 'consult' | 'install' | 'service'\nconst services: SegmentedOption<Service>[] = [\n  { value: 'consult', label: 'Konsultacja', icon: 'chat' },\n  { value: 'install', label: 'Montaż', icon: 'build' },\n  { value: 'service', label: 'Serwis', icon: 'handyman' },\n]\n\n// YYYY-MM-DD in local time: toISOString() would give yesterday after midnight in Poland\nfunction isoDay(d: Date): string {\n  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`\n}\nconst today = isoDay(new Date())\nconst lastDay = isoDay(new Date(Date.now() + 60 * 86400000))\n\nconst form = reactive({ service: 'consult' as Service, date: null as string | null, slot: null as string | null, name: '', phone: '' })\nconst slots = ref<string[]>([])\nconst loadingSlots = ref(false)\nconst sending = ref(false)\nconst done = ref(false)\n\n// Replace with your API: free hours of one day for one service\nasync function fetchSlots(date: string, service: Service): Promise<string[]> {\n  await new Promise((resolve) => setTimeout(resolve, 300))\n  const weekend = [0, 6].includes(new Date(`${date}T12:00:00`).getDay())\n  return weekend ? [] : service === 'install' ? ['08:00', '12:00'] : ['09:00', '10:30', '12:00', '14:30', '16:00']\n}\n\nwatch(() => [form.date, form.service] as const, async ([date, service]) => {\n  form.slot = null\n  slots.value = []\n  if (!date) return\n  loadingSlots.value = true\n  try {\n    slots.value = await fetchSlots(date, service)\n  } finally {\n    loadingSlots.value = false\n  }\n})\n\nconst summary = computed(() => {\n  if (!form.date || !form.slot) return ''\n  const day = new Date(`${form.date}T12:00:00`).toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' })\n  const what = services.find((s) => s.value === form.service)?.label\n  return `${what}, ${day}, godz. ${form.slot}`\n})\n\nasync function onSubmit() {\n  if (!form.slot) return\n  sending.value = true\n  try {\n    await new Promise((resolve) => setTimeout(resolve, 600)) // your POST\n    done.value = true\n  } finally {\n    sending.value = false\n  }\n}\n</script>\n\n<template>\n  <main class=\"mx-auto flex max-w-lg flex-col gap-6 bg-surface p-4\">\n    <h1 class=\"text-headline-small text-on-surface\">Umów wizytę</h1>\n\n    <p v-if=\"done\" role=\"status\" class=\"rounded-lg bg-success-container p-4 text-body-large text-on-success-container\">\n      Zarezerwowano: {{ summary }}. Potwierdzenie wyślemy SMS-em.\n    </p>\n\n    <MForm v-else class=\"flex flex-col gap-6\" @submit=\"onSubmit\">\n      <section class=\"flex flex-col gap-2\">\n        <h2 class=\"text-title-medium text-on-surface\">Usługa</h2>\n        <MSegmentedButton v-model=\"form.service\" :options=\"services\" name=\"service\" />\n      </section>\n\n      <section class=\"flex flex-col gap-2\">\n        <h2 class=\"text-title-medium text-on-surface\">Termin</h2>\n        <MDatePicker\n          v-model=\"form.date\"\n          name=\"date\"\n          label=\"Dzień wizyty\"\n          locale=\"pl-PL\"\n          :min=\"today\"\n          :max=\"lastDay\"\n          hint=\"Do 60 dni naprzód\"\n          required\n          :rules=\"[required('Wybierz dzień')]\"\n        />\n        <p v-if=\"loadingSlots\" class=\"text-body-medium text-on-surface-variant\">Sprawdzanie wolnych godzin…</p>\n        <p v-else-if=\"form.date && !slots.length\" class=\"text-body-medium text-on-surface-variant\">\n          Tego dnia nie ma wolnych godzin. Wybierz inny dzień.\n        </p>\n        <div v-else-if=\"slots.length\" role=\"group\" aria-label=\"Wolne godziny\" class=\"flex flex-wrap gap-2\">\n          <MChip\n            v-for=\"s in slots\"\n            :key=\"s\"\n            type=\"filter\"\n            :selected=\"form.slot === s\"\n            @update:selected=\"form.slot = $event ? s : null\"\n          >\n            {{ s }}\n          </MChip>\n        </div>\n      </section>\n\n      <section class=\"flex flex-col gap-4\">\n        <h2 class=\"text-title-medium text-on-surface\">Dane kontaktowe</h2>\n        <MTextField v-model=\"form.name\" name=\"name\" label=\"Imię i nazwisko\" autocomplete=\"name\" required :rules=\"[required('Wpisz imię i nazwisko')]\" />\n        <MTextField v-model=\"form.phone\" name=\"phone\" label=\"Telefon\" type=\"tel\" autocomplete=\"tel\" required :rules=\"[required('Wpisz numer telefonu')]\" />\n      </section>\n\n      <p class=\"text-body-large text-on-surface\" aria-live=\"polite\">{{ summary || 'Wybierz dzień i godzinę.' }}</p>\n      <MButton type=\"submit\" :disabled=\"!form.slot\" :loading=\"sending\" class=\"w-full\">Zarezerwuj</MButton>\n    </MForm>\n  </main>\n</template>"
+    },
+    {
+     "title": "Your own trigger with the modal calendar",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { MButton, MDatePickerModal } from '@m3ui-vue/m3ui-vue'\n\nconst date = ref<string | null>(null)\nconst open = ref(false)\nconst label = computed(() => (date.value\n  ? new Date(`${date.value}T12:00:00`).toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric', month: 'long' })\n  : 'Wybierz dzień'))\n</script>\n\n<template>\n  <MButton variant=\"outlined\" icon=\"calendar_month\" @click=\"open = true\">{{ label }}</MButton>\n  <MDatePickerModal v-model=\"date\" v-model:show=\"open\" title=\"Dzień wizyty\" locale=\"pl-PL\" />\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MDatePicker.vue:2-6",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MDatePicker.vue#L2-L6"
+    },
+    {
+     "ref": "pkg:src/components/MDatePicker.vue:29-32",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MDatePicker.vue#L29-L32"
+    },
+    {
+     "ref": "pkg:src/components/MDatePicker.vue:59-63",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MDatePicker.vue#L59-L63"
+    },
+    {
+     "ref": "pkg:src/components/MDatePickerModal.vue:2-7",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MDatePickerModal.vue#L2-L7"
+    },
+    {
+     "ref": "pkg:src/components/MDatePickerModal.vue:21-22",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MDatePickerModal.vue#L21-L22"
+    },
+    {
+     "ref": "pkg:src/composables/_useCalendarMonth.ts:44-48",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/composables/_useCalendarMonth.ts#L44-L48"
+    },
+    {
+     "ref": "pkg:src/components/MChip.vue:122",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MChip.vue#L122"
+    },
+    {
+     "ref": "pkg:src/components/MChip.vue:208",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MChip.vue#L208"
+    },
+    {
+     "ref": "pkg:src/components/MForm.vue:2-37",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MForm.vue#L2-L37"
+    }
+   ],
+   "verified": {
+    "by": "R3",
+    "at": "2026-12-04",
+    "method": "source-read"
+   }
+  },
+  {
    "id": "bottom-sheet-actions",
    "title": "Bottom sheet with actions",
    "devices": [
@@ -1239,6 +1341,91 @@
    }
   },
   {
+   "id": "invoice-line-items",
+   "title": "Invoice form with dynamic line items: add and remove rows, VAT per line, live totals",
+   "devices": [
+    "tablet",
+    "desktop",
+    "phone"
+   ],
+   "components": [
+    "MForm",
+    "MTextField",
+    "MNumberField",
+    "MSelect",
+    "MIconButton",
+    "MButton",
+    "MDivider"
+   ],
+   "composables": [],
+   "guidelines": [
+    "accessibility",
+    "interaction-states"
+   ],
+   "keywords": [
+    "invoice",
+    "line items",
+    "dynamic rows",
+    "add row",
+    "remove row",
+    "repeater",
+    "order lines",
+    "quote",
+    "vat",
+    "net gross",
+    "totals",
+    "form array"
+   ],
+   "sections": {
+    "when": "Use it for an invoice, a quote or an order typed by hand: a list of lines (name, quantity, unit, net price, VAT rate), a button that adds a line and puts the cursor in it, a delete button per line, and totals (net, VAT by rate, gross) that update as you type.\n\nFor a long list edited like a spreadsheet (hundreds of rows, paste from Excel) use `MSpreadsheet`; for a read-only order use a table (`data-table` recipe).",
+    "components": "- `MNumberField` (`v-model` is a `number` or `null` when empty, `min`, `step`, `stepper`): quantity and price. It is an `<input type=\"number\">`, and every change (typing, stepper, arrows) emits at once (source: pkg:src/components/MNumberField.vue:2-7; pkg:src/components/MNumberField.vue:112-125; pkg:src/components/MNumberField.vue:231).\n- `MTextField` for the item name; its template ref exposes `focus()` (source: pkg:src/components/MTextField.vue:191-210).\n- `MSelect` for the VAT rate, `MIconButton` with `label` for \"Usuń pozycję\" (the label is its accessible name) (source: pkg:src/components/MIconButton.vue:17-18).\n- `MForm` validates all lines on submit and focuses the first invalid field (source: pkg:src/components/MForm.vue:2-37).",
+    "guideline": "Each line reads left to right in the order of the paper invoice, with the computed value at the end and visibly not editable. Adding is one obvious action under the list; deleting is a quiet icon per line. The totals stay in one place and change with every keystroke, so the person sees the effect at once.",
+    "code": "### Line items with live totals\n\n```vue\n<script setup lang=\"ts\">\nimport { computed, nextTick, ref } from 'vue'\nimport { MButton, MDivider, MForm, MIconButton, MNumberField, MSelect, MTextField, required } from '@m3ui-vue/m3ui-vue'\nimport type { SelectOption } from '@m3ui-vue/m3ui-vue'\n\ninterface Line { id: number, name: string, qty: number | null, unit: string, price: number | null, vat: number }\n\nconst vatOptions: SelectOption[] = [\n  { label: '23%', value: 23 },\n  { label: '8%', value: 8 },\n  { label: '5%', value: 5 },\n  { label: '0%', value: 0 },\n]\nconst unitOptions: SelectOption[] = ['szt.', 'kg', 'm', 'godz.'].map((u) => ({ label: u, value: u }))\n\nlet nextId = 1\nconst newLine = (): Line => ({ id: nextId++, name: '', qty: 1, unit: 'szt.', price: null, vat: 23 })\nconst lines = ref<Line[]>([newLine()])\n\n// Money in grosze (integers): 0.1 + 0.2 in floating point is not 0.3\nconst grosze = (zl: number) => Math.round(zl * 100)\nconst lineNet = (l: Line) => grosze((l.qty ?? 0) * (l.price ?? 0))\nconst money = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' })\nconst zl = (g: number) => money.format(g / 100)\n\nconst totals = computed(() => {\n  const byRate = new Map<number, { net: number, vat: number }>()\n  for (const l of lines.value) {\n    const t = byRate.get(l.vat) ?? { net: 0, vat: 0 }\n    t.net += lineNet(l)\n    byRate.set(l.vat, t)\n  }\n  // VAT is computed on the sum per rate, as on a Polish invoice, not per line\n  for (const [rate, t] of byRate) t.vat = Math.round((t.net * rate) / 100)\n  const net = [...byRate.values()].reduce((s, t) => s + t.net, 0)\n  const vat = [...byRate.values()].reduce((s, t) => s + t.vat, 0)\n  return { byRate: [...byRate].sort((a, b) => b[0] - a[0]), net, vat, gross: net + vat }\n})\n\n// Focus the name of a new line: one ref per line id\nconst nameFields = new Map<number, { focus: () => void }>()\nfunction setNameRef(id: number, el: unknown) {\n  if (el) nameFields.set(id, el as { focus: () => void })\n  else nameFields.delete(id)\n}\n\nasync function addLine() {\n  const line = newLine()\n  lines.value.push(line)\n  await nextTick()\n  nameFields.get(line.id)?.focus()\n}\n\nfunction removeLine(index: number) {\n  lines.value.splice(index, 1)\n  if (!lines.value.length) lines.value.push(newLine())\n}\n\nfunction onSubmit() {\n  // your POST: lines.value with prices in grosze, totals.value\n}\n</script>\n\n<template>\n  <MForm class=\"mx-auto flex max-w-5xl flex-col gap-4 bg-surface p-4\" @submit=\"onSubmit\">\n    <h1 class=\"text-headline-small text-on-surface\">Nowa faktura</h1>\n\n    <ol class=\"flex flex-col gap-3\">\n      <li\n        v-for=\"(line, i) in lines\"\n        :key=\"line.id\"\n        class=\"grid grid-cols-2 items-start gap-2 rounded-lg bg-surface-container-low p-3 md:grid-cols-[minmax(12rem,1fr)_7rem_6rem_9rem_6rem_8rem_auto] md:bg-transparent md:p-0\"\n      >\n        <MTextField\n          :ref=\"(el) => setNameRef(line.id, el)\"\n          v-model=\"line.name\"\n          :name=\"`lines.${i}.name`\"\n          :label=\"`Pozycja ${i + 1}`\"\n          class=\"col-span-2 md:col-span-1\"\n          required\n          :rules=\"[required('Wpisz nazwę')]\"\n        />\n        <MNumberField v-model=\"line.qty\" :name=\"`lines.${i}.qty`\" label=\"Ilość\" :min=\"0\" :step=\"1\" :stepper=\"false\" required />\n        <MSelect v-model=\"line.unit\" :options=\"unitOptions\" label=\"J.m.\" />\n        <MNumberField v-model=\"line.price\" :name=\"`lines.${i}.price`\" label=\"Cena netto\" :min=\"0\" :step=\"0.01\" :stepper=\"false\" required />\n        <MSelect v-model=\"line.vat\" :options=\"vatOptions\" label=\"VAT\" />\n        <p class=\"self-center text-end text-body-large text-on-surface\" :aria-label=\"`Wartość netto pozycji ${i + 1}`\">\n          {{ zl(lineNet(line)) }}\n        </p>\n        <MIconButton icon=\"delete\" :label=\"`Usuń pozycję ${i + 1}`\" class=\"self-center justify-self-end\" @click=\"removeLine(i)\" />\n      </li>\n    </ol>\n\n    <MButton variant=\"tonal\" icon=\"add\" class=\"self-start\" @click=\"addLine\">Dodaj pozycję</MButton>\n\n    <MDivider />\n\n    <dl class=\"ms-auto grid w-full max-w-xs grid-cols-[1fr_auto] gap-x-6 gap-y-1 text-body-large text-on-surface\" aria-live=\"polite\">\n      <template v-for=\"[rate, t] in totals.byRate\" :key=\"rate\">\n        <dt class=\"text-on-surface-variant\">VAT {{ rate }}% od {{ zl(t.net) }}</dt>\n        <dd class=\"text-end\">{{ zl(t.vat) }}</dd>\n      </template>\n      <dt>Razem netto</dt>\n      <dd class=\"text-end\">{{ zl(totals.net) }}</dd>\n      <dt>VAT</dt>\n      <dd class=\"text-end\">{{ zl(totals.vat) }}</dd>\n      <dt class=\"text-title-large\">Do zapłaty</dt>\n      <dd class=\"text-end text-title-large\">{{ zl(totals.gross) }}</dd>\n    </dl>\n\n    <MButton type=\"submit\" class=\"self-end\">Zapisz fakturę</MButton>\n  </MForm>\n</template>\n```",
+    "phone": "Below `md` each line becomes a card of two columns (`grid-cols-2` in `bg-surface-container-low`): the name across the top, then quantity and unit, price and VAT, the value and the delete button. A seven-column row does not fit a phone, and a horizontally scrolling form is hard to fill in.",
+    "wide": "From `md` the line is one row of fixed columns, the name taking the free space; the totals sit under the amounts on the right, where accountants look for them. Keep the form within `max-w-5xl`: wider rows separate the name from its price.",
+    "pitfalls": "- Key the rows by a stable `id`, never by the index: with `:key=\"i\"` deleting line 2 moves the typed text of line 3 into it.\n- Compute money in integer grosze and round once per step; floating point sums (`0.1 + 0.2`) give `0.30000000000000004` and totals one grosz off.\n- The VAT on a Polish invoice is computed on the net sum per rate, not per line and summed; the two can differ by a grosz or more.\n- An emptied `MNumberField` gives `null`, not `0`; treat `null` as \"not typed\" in the totals (`?? 0`) and as an error in validation (source: pkg:src/components/MNumberField.vue:112-125).\n- Field `name`s in an `MForm` must be unique per line (`lines.0.qty`), or the errors of one line show on another.\n- The delete button needs a name that says which line it removes (\"Usuń pozycję 3\"); a list of identical \"Usuń\" buttons is useless with a screen reader.\n- Keep at least one line: removing the last one leaves a form with nothing to fill in, so a fresh empty line replaces it."
+   },
+   "examples": [
+    {
+     "title": "Line items with live totals",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { computed, nextTick, ref } from 'vue'\nimport { MButton, MDivider, MForm, MIconButton, MNumberField, MSelect, MTextField, required } from '@m3ui-vue/m3ui-vue'\nimport type { SelectOption } from '@m3ui-vue/m3ui-vue'\n\ninterface Line { id: number, name: string, qty: number | null, unit: string, price: number | null, vat: number }\n\nconst vatOptions: SelectOption[] = [\n  { label: '23%', value: 23 },\n  { label: '8%', value: 8 },\n  { label: '5%', value: 5 },\n  { label: '0%', value: 0 },\n]\nconst unitOptions: SelectOption[] = ['szt.', 'kg', 'm', 'godz.'].map((u) => ({ label: u, value: u }))\n\nlet nextId = 1\nconst newLine = (): Line => ({ id: nextId++, name: '', qty: 1, unit: 'szt.', price: null, vat: 23 })\nconst lines = ref<Line[]>([newLine()])\n\n// Money in grosze (integers): 0.1 + 0.2 in floating point is not 0.3\nconst grosze = (zl: number) => Math.round(zl * 100)\nconst lineNet = (l: Line) => grosze((l.qty ?? 0) * (l.price ?? 0))\nconst money = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' })\nconst zl = (g: number) => money.format(g / 100)\n\nconst totals = computed(() => {\n  const byRate = new Map<number, { net: number, vat: number }>()\n  for (const l of lines.value) {\n    const t = byRate.get(l.vat) ?? { net: 0, vat: 0 }\n    t.net += lineNet(l)\n    byRate.set(l.vat, t)\n  }\n  // VAT is computed on the sum per rate, as on a Polish invoice, not per line\n  for (const [rate, t] of byRate) t.vat = Math.round((t.net * rate) / 100)\n  const net = [...byRate.values()].reduce((s, t) => s + t.net, 0)\n  const vat = [...byRate.values()].reduce((s, t) => s + t.vat, 0)\n  return { byRate: [...byRate].sort((a, b) => b[0] - a[0]), net, vat, gross: net + vat }\n})\n\n// Focus the name of a new line: one ref per line id\nconst nameFields = new Map<number, { focus: () => void }>()\nfunction setNameRef(id: number, el: unknown) {\n  if (el) nameFields.set(id, el as { focus: () => void })\n  else nameFields.delete(id)\n}\n\nasync function addLine() {\n  const line = newLine()\n  lines.value.push(line)\n  await nextTick()\n  nameFields.get(line.id)?.focus()\n}\n\nfunction removeLine(index: number) {\n  lines.value.splice(index, 1)\n  if (!lines.value.length) lines.value.push(newLine())\n}\n\nfunction onSubmit() {\n  // your POST: lines.value with prices in grosze, totals.value\n}\n</script>\n\n<template>\n  <MForm class=\"mx-auto flex max-w-5xl flex-col gap-4 bg-surface p-4\" @submit=\"onSubmit\">\n    <h1 class=\"text-headline-small text-on-surface\">Nowa faktura</h1>\n\n    <ol class=\"flex flex-col gap-3\">\n      <li\n        v-for=\"(line, i) in lines\"\n        :key=\"line.id\"\n        class=\"grid grid-cols-2 items-start gap-2 rounded-lg bg-surface-container-low p-3 md:grid-cols-[minmax(12rem,1fr)_7rem_6rem_9rem_6rem_8rem_auto] md:bg-transparent md:p-0\"\n      >\n        <MTextField\n          :ref=\"(el) => setNameRef(line.id, el)\"\n          v-model=\"line.name\"\n          :name=\"`lines.${i}.name`\"\n          :label=\"`Pozycja ${i + 1}`\"\n          class=\"col-span-2 md:col-span-1\"\n          required\n          :rules=\"[required('Wpisz nazwę')]\"\n        />\n        <MNumberField v-model=\"line.qty\" :name=\"`lines.${i}.qty`\" label=\"Ilość\" :min=\"0\" :step=\"1\" :stepper=\"false\" required />\n        <MSelect v-model=\"line.unit\" :options=\"unitOptions\" label=\"J.m.\" />\n        <MNumberField v-model=\"line.price\" :name=\"`lines.${i}.price`\" label=\"Cena netto\" :min=\"0\" :step=\"0.01\" :stepper=\"false\" required />\n        <MSelect v-model=\"line.vat\" :options=\"vatOptions\" label=\"VAT\" />\n        <p class=\"self-center text-end text-body-large text-on-surface\" :aria-label=\"`Wartość netto pozycji ${i + 1}`\">\n          {{ zl(lineNet(line)) }}\n        </p>\n        <MIconButton icon=\"delete\" :label=\"`Usuń pozycję ${i + 1}`\" class=\"self-center justify-self-end\" @click=\"removeLine(i)\" />\n      </li>\n    </ol>\n\n    <MButton variant=\"tonal\" icon=\"add\" class=\"self-start\" @click=\"addLine\">Dodaj pozycję</MButton>\n\n    <MDivider />\n\n    <dl class=\"ms-auto grid w-full max-w-xs grid-cols-[1fr_auto] gap-x-6 gap-y-1 text-body-large text-on-surface\" aria-live=\"polite\">\n      <template v-for=\"[rate, t] in totals.byRate\" :key=\"rate\">\n        <dt class=\"text-on-surface-variant\">VAT {{ rate }}% od {{ zl(t.net) }}</dt>\n        <dd class=\"text-end\">{{ zl(t.vat) }}</dd>\n      </template>\n      <dt>Razem netto</dt>\n      <dd class=\"text-end\">{{ zl(totals.net) }}</dd>\n      <dt>VAT</dt>\n      <dd class=\"text-end\">{{ zl(totals.vat) }}</dd>\n      <dt class=\"text-title-large\">Do zapłaty</dt>\n      <dd class=\"text-end text-title-large\">{{ zl(totals.gross) }}</dd>\n    </dl>\n\n    <MButton type=\"submit\" class=\"self-end\">Zapisz fakturę</MButton>\n  </MForm>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MNumberField.vue:2-7",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MNumberField.vue#L2-L7"
+    },
+    {
+     "ref": "pkg:src/components/MNumberField.vue:112-125",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MNumberField.vue#L112-L125"
+    },
+    {
+     "ref": "pkg:src/components/MNumberField.vue:231",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MNumberField.vue#L231"
+    },
+    {
+     "ref": "pkg:src/components/MTextField.vue:191-210",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTextField.vue#L191-L210"
+    },
+    {
+     "ref": "pkg:src/components/MIconButton.vue:17-18",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MIconButton.vue#L17-L18"
+    },
+    {
+     "ref": "pkg:src/components/MForm.vue:2-37",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MForm.vue#L2-L37"
+    }
+   ],
+   "verified": {
+    "by": "R3",
+    "at": "2026-12-04",
+    "method": "source-read"
+   }
+  },
+  {
    "id": "kanban-board",
    "title": "Kanban board: columns of cards moved by drag and drop",
    "devices": [
@@ -1774,6 +1961,115 @@
    "verified": {
     "by": "R2",
     "at": "2026-12-02",
+    "method": "source-read"
+   }
+  },
+  {
+   "id": "login-password-toggle",
+   "title": "Login form: e-mail and password with a show/hide toggle, remember me, server error",
+   "devices": [
+    "phone",
+    "tablet",
+    "desktop"
+   ],
+   "components": [
+    "MForm",
+    "MTextField",
+    "MIconButton",
+    "MCheckbox",
+    "MButton",
+    "MPasswordMeter"
+   ],
+   "composables": [],
+   "guidelines": [
+    "accessibility",
+    "interaction-states"
+   ],
+   "keywords": [
+    "login",
+    "sign in",
+    "log in",
+    "password",
+    "show password",
+    "hide password",
+    "password visibility",
+    "remember me",
+    "forgot password",
+    "auth form",
+    "password strength"
+   ],
+   "sections": {
+    "when": "Use it for the sign-in screen of an app: an e-mail (or login) and a password, an eye button that shows the password as plain text, \"remember me\", a link to password reset, and one clear message when the server rejects the login.\n\nFor registration with rules on every field see the `form-validation` recipe; a strength bar (`MPasswordMeter`) belongs there, not on the login screen.",
+    "components": "- `MForm`: renders `<form novalidate>`, checks the fields' `rules` on submit, focuses the first invalid field, emits `submit` with the values by field `name`, and shows server errors from its `errors` prop on the named field (source: pkg:src/components/MForm.vue:2-37).\n- `MTextField` with `type` bound to `'password'` or `'text'`; `type` goes straight to the `<input>` (source: pkg:src/components/MTextField.vue:29-30; pkg:src/components/MTextField.vue:254). The `#trailing` slot holds the eye button and replaces the clear button (source: pkg:src/components/MTextField.vue:2-10; pkg:src/components/MTextField.vue:274-275).\n- `MIconButton` with `v-model:checked` becomes a toggle with `aria-pressed`; `label` is its accessible name (`aria-label`) and `checkedIcon` the icon while pressed (source: pkg:src/components/MIconButton.vue:4-6; pkg:src/components/MIconButton.vue:17-18; pkg:src/components/MIconButton.vue:233-234).\n- `MCheckbox` for \"Zapamiętaj mnie\", `MButton type=\"submit\"` with `loading`, which also disables it while the request runs (source: pkg:src/components/MButton.vue:194-205).\n- The rules `required()` and `email()` come from the package; import them in Nuxt too (functions are not auto-imported).",
+    "guideline": "One column, the fields in the order people expect, one filled button as the main action and the secondary actions as text buttons or links. An error says what to do next and stays next to the field it concerns; a failed login does not say which of the two fields was wrong.",
+    "code": "### Sign in with show/hide password\n\n```vue\n<script setup lang=\"ts\">\nimport { reactive, ref } from 'vue'\nimport { MButton, MCheckbox, MForm, MIconButton, MTextField, email, required } from '@m3ui-vue/m3ui-vue'\n\nconst values = reactive({ email: '', password: '', remember: true })\nconst showPassword = ref(false)\nconst signingIn = ref(false)\n// Server errors by field name: MForm shows them on the field and hides each one when that field is edited\nconst serverErrors = ref<Record<string, string>>({})\n\n// Replace with your API call; it throws when the credentials are wrong\nasync function signIn(data: typeof values): Promise<void> {\n  await new Promise((resolve) => setTimeout(resolve, 800))\n  if (data.password !== 'demo1234') throw new Error('invalid')\n}\n\nasync function onSubmit(submitted: typeof values) {\n  signingIn.value = true\n  serverErrors.value = {}\n  try {\n    await signIn(submitted)\n    // navigate to the app here\n  }\n  catch {\n    // Do not say which field was wrong: that tells an attacker which e-mails have accounts\n    serverErrors.value = { password: 'Nieprawidłowy e-mail lub hasło' }\n    values.password = ''\n  }\n  finally {\n    signingIn.value = false\n  }\n}\n</script>\n\n<template>\n  <main class=\"flex min-h-dvh items-center justify-center bg-surface p-4\">\n    <MForm class=\"flex w-full max-w-sm flex-col gap-4\" :errors=\"serverErrors\" @submit=\"onSubmit\">\n      <h1 class=\"text-headline-small text-on-surface\">Zaloguj się</h1>\n\n      <MTextField\n        v-model=\"values.email\"\n        name=\"email\"\n        label=\"E-mail\"\n        type=\"email\"\n        autocomplete=\"username\"\n        required\n        :rules=\"[required('Wpisz adres e-mail'), email('Wpisz poprawny adres e-mail')]\"\n      />\n\n      <MTextField\n        v-model=\"values.password\"\n        name=\"password\"\n        label=\"Hasło\"\n        :type=\"showPassword ? 'text' : 'password'\"\n        autocomplete=\"current-password\"\n        required\n        :rules=\"[required('Wpisz hasło')]\"\n      >\n        <template #trailing>\n          <MIconButton\n            v-model:checked=\"showPassword\"\n            icon=\"visibility\"\n            checked-icon=\"visibility_off\"\n            :label=\"showPassword ? 'Ukryj hasło' : 'Pokaż hasło'\"\n          />\n        </template>\n      </MTextField>\n\n      <div class=\"flex flex-wrap items-center justify-between gap-2\">\n        <MCheckbox v-model=\"values.remember\" name=\"remember\" label=\"Zapamiętaj mnie\" />\n        <a href=\"/reset-hasla\" class=\"text-label-large text-primary hover:underline\">Nie pamiętasz hasła?</a>\n      </div>\n\n      <MButton type=\"submit\" :loading=\"signingIn\" class=\"w-full\">Zaloguj się</MButton>\n    </MForm>\n  </main>\n</template>\n```\n\n### Password strength on a registration form\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MPasswordMeter, MTextField, minLength } from '@m3ui-vue/m3ui-vue'\n\nconst password = ref('')\nconst score = ref(-1)\n</script>\n\n<template>\n  <div class=\"flex flex-col gap-2\">\n    <MTextField\n      v-model=\"password\"\n      name=\"password\"\n      label=\"Nowe hasło\"\n      type=\"password\"\n      autocomplete=\"new-password\"\n      hint=\"Co najmniej 10 znaków\"\n      :rules=\"[minLength(10, 'Hasło musi mieć co najmniej 10 znaków')]\"\n    />\n    <MPasswordMeter\n      :value=\"password\"\n      :min-length=\"10\"\n      :labels=\"['Bardzo słabe', 'Słabe', 'Średnie', 'Dobre', 'Silne']\"\n      @score=\"score = $event\"\n    />\n    <p class=\"sr-only\" aria-live=\"polite\">{{ score >= 3 ? 'Hasło jest wystarczająco silne' : '' }}</p>\n  </div>\n</template>\n```",
+    "phone": "The form is one column of at most `max-w-sm`, centred; on a phone it fills the width with 16 px margins. `type=\"email\"` gives the e-mail keyboard. The eye button is 40 px, inside the field's 56 px height, so it is easy to hit with a thumb.",
+    "wide": "Keep the form narrow even on a large screen: a 1200 px wide password field looks broken. Put a picture or the product name in a second column if the page feels empty, never a second form.",
+    "pitfalls": "- `autocomplete=\"username\"` on the login field and `current-password` on the password let password managers fill both; a new password takes `new-password`. Without them the browser may offer nothing.\n- The eye button must keep its accessible name in step with its state (\"Pokaż hasło\" / \"Ukryj hasło\") or use one constant name (\"Pokaż hasło\") with `aria-pressed`, which `v-model:checked` adds; an icon alone is not a name (source: pkg:src/components/MIconButton.vue:233-234).\n- The `#trailing` slot replaces the clear button: with the eye button there is no `clearable` on the password field (source: pkg:src/components/MTextField.vue:2-10).\n- After a failed login clear the password, not the e-mail, and keep the error on the password field. The error comes back from `MForm` until the person edits that field.\n- `MPasswordMeter` labels are English by default (\"Very weak\" … \"Strong\"); pass `labels` in Polish. It is five bars and a text with no live region, so announce a change yourself if it matters (source: pkg:src/components/MPasswordMeter.vue:2-6; pkg:src/components/MPasswordMeter.vue:50-61).\n- Never put the password in a URL, a log or local storage; \"remember me\" means a longer server session, not a stored password."
+   },
+   "examples": [
+    {
+     "title": "Sign in with show/hide password",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { reactive, ref } from 'vue'\nimport { MButton, MCheckbox, MForm, MIconButton, MTextField, email, required } from '@m3ui-vue/m3ui-vue'\n\nconst values = reactive({ email: '', password: '', remember: true })\nconst showPassword = ref(false)\nconst signingIn = ref(false)\n// Server errors by field name: MForm shows them on the field and hides each one when that field is edited\nconst serverErrors = ref<Record<string, string>>({})\n\n// Replace with your API call; it throws when the credentials are wrong\nasync function signIn(data: typeof values): Promise<void> {\n  await new Promise((resolve) => setTimeout(resolve, 800))\n  if (data.password !== 'demo1234') throw new Error('invalid')\n}\n\nasync function onSubmit(submitted: typeof values) {\n  signingIn.value = true\n  serverErrors.value = {}\n  try {\n    await signIn(submitted)\n    // navigate to the app here\n  }\n  catch {\n    // Do not say which field was wrong: that tells an attacker which e-mails have accounts\n    serverErrors.value = { password: 'Nieprawidłowy e-mail lub hasło' }\n    values.password = ''\n  }\n  finally {\n    signingIn.value = false\n  }\n}\n</script>\n\n<template>\n  <main class=\"flex min-h-dvh items-center justify-center bg-surface p-4\">\n    <MForm class=\"flex w-full max-w-sm flex-col gap-4\" :errors=\"serverErrors\" @submit=\"onSubmit\">\n      <h1 class=\"text-headline-small text-on-surface\">Zaloguj się</h1>\n\n      <MTextField\n        v-model=\"values.email\"\n        name=\"email\"\n        label=\"E-mail\"\n        type=\"email\"\n        autocomplete=\"username\"\n        required\n        :rules=\"[required('Wpisz adres e-mail'), email('Wpisz poprawny adres e-mail')]\"\n      />\n\n      <MTextField\n        v-model=\"values.password\"\n        name=\"password\"\n        label=\"Hasło\"\n        :type=\"showPassword ? 'text' : 'password'\"\n        autocomplete=\"current-password\"\n        required\n        :rules=\"[required('Wpisz hasło')]\"\n      >\n        <template #trailing>\n          <MIconButton\n            v-model:checked=\"showPassword\"\n            icon=\"visibility\"\n            checked-icon=\"visibility_off\"\n            :label=\"showPassword ? 'Ukryj hasło' : 'Pokaż hasło'\"\n          />\n        </template>\n      </MTextField>\n\n      <div class=\"flex flex-wrap items-center justify-between gap-2\">\n        <MCheckbox v-model=\"values.remember\" name=\"remember\" label=\"Zapamiętaj mnie\" />\n        <a href=\"/reset-hasla\" class=\"text-label-large text-primary hover:underline\">Nie pamiętasz hasła?</a>\n      </div>\n\n      <MButton type=\"submit\" :loading=\"signingIn\" class=\"w-full\">Zaloguj się</MButton>\n    </MForm>\n  </main>\n</template>"
+    },
+    {
+     "title": "Password strength on a registration form",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MPasswordMeter, MTextField, minLength } from '@m3ui-vue/m3ui-vue'\n\nconst password = ref('')\nconst score = ref(-1)\n</script>\n\n<template>\n  <div class=\"flex flex-col gap-2\">\n    <MTextField\n      v-model=\"password\"\n      name=\"password\"\n      label=\"Nowe hasło\"\n      type=\"password\"\n      autocomplete=\"new-password\"\n      hint=\"Co najmniej 10 znaków\"\n      :rules=\"[minLength(10, 'Hasło musi mieć co najmniej 10 znaków')]\"\n    />\n    <MPasswordMeter\n      :value=\"password\"\n      :min-length=\"10\"\n      :labels=\"['Bardzo słabe', 'Słabe', 'Średnie', 'Dobre', 'Silne']\"\n      @score=\"score = $event\"\n    />\n    <p class=\"sr-only\" aria-live=\"polite\">{{ score >= 3 ? 'Hasło jest wystarczająco silne' : '' }}</p>\n  </div>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MTextField.vue:2-10",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTextField.vue#L2-L10"
+    },
+    {
+     "ref": "pkg:src/components/MTextField.vue:29-30",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTextField.vue#L29-L30"
+    },
+    {
+     "ref": "pkg:src/components/MTextField.vue:254",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTextField.vue#L254"
+    },
+    {
+     "ref": "pkg:src/components/MTextField.vue:274-275",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTextField.vue#L274-L275"
+    },
+    {
+     "ref": "pkg:src/components/MIconButton.vue:4-6",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MIconButton.vue#L4-L6"
+    },
+    {
+     "ref": "pkg:src/components/MIconButton.vue:17-18",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MIconButton.vue#L17-L18"
+    },
+    {
+     "ref": "pkg:src/components/MIconButton.vue:233-234",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MIconButton.vue#L233-L234"
+    },
+    {
+     "ref": "pkg:src/components/MForm.vue:2-37",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MForm.vue#L2-L37"
+    },
+    {
+     "ref": "pkg:src/components/MButton.vue:194-205",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MButton.vue#L194-L205"
+    },
+    {
+     "ref": "pkg:src/components/MPasswordMeter.vue:2-6",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MPasswordMeter.vue#L2-L6"
+    },
+    {
+     "ref": "pkg:src/components/MPasswordMeter.vue:50-61",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MPasswordMeter.vue#L50-L61"
+    }
+   ],
+   "verified": {
+    "by": "R3",
+    "at": "2026-12-04",
     "method": "source-read"
    }
   },
@@ -2439,6 +2735,286 @@
    }
   },
   {
+   "id": "product-grid",
+   "title": "Product grid: cards with image, price and rating, filter chips, sort, add to cart",
+   "devices": [
+    "phone",
+    "tablet",
+    "desktop"
+   ],
+   "components": [
+    "MCard",
+    "MChip",
+    "MSelect",
+    "MRating",
+    "MButton",
+    "MEmptyState"
+   ],
+   "composables": [
+    "useToast"
+   ],
+   "guidelines": [
+    "accessibility",
+    "layout-adaptive"
+   ],
+   "keywords": [
+    "product grid",
+    "product list",
+    "catalog",
+    "shop",
+    "store",
+    "e-commerce",
+    "product card",
+    "price",
+    "rating",
+    "add to cart",
+    "filter",
+    "sort",
+    "category chips"
+   ],
+   "sections": {
+    "when": "Use it for a catalog page: products as cards in a grid that adapts to the width, category filters as chips above it, a sort order, and an \"add to cart\" action on each card. The detail page of one product is a separate screen; the card links to it.\n\nFor a dense list of products with many columns (stock, SKU, supplier) use a table instead (`data-table` recipe).",
+    "components": "- `MCard`: `image` + `imageAlt` (a full-bleed `<img>`, `imageHeight` as a Tailwind height class, default `h-48`), `title` / `subtitle` or the `#header` slot, the default slot for the price and rating, `#actions` for the buttons. The `title` prop renders an `<h3>` (source: pkg:src/components/MCard.vue:2-10; pkg:src/components/MCard.vue:148-163).\n- `MChip type=\"filter\"` with `v-model:selected`: one chip per category; it has `aria-pressed` (source: pkg:src/components/MChip.vue:122; pkg:src/components/MChip.vue:208).\n- `MSelect` (`options` of `{ label, value }`) for the sort order.\n- `MRating readonly`: stars as an image whose accessible name is the value, e.g. \"4.5 / 5\" (source: pkg:src/components/MRating.vue:26-27; pkg:src/components/MRating.vue:205; pkg:src/components/MRating.vue:221-223).\n- `MButton` for \"Do koszyka\", `MEmptyState` when the filters leave nothing, `useToast` to confirm the cart.",
+    "guideline": "A card holds one subject with one main action. The image first, then the name, then what decides the purchase (price, rating), and the action last. Keep the cards of one grid the same height and the same layout, so the eye compares like with like.",
+    "code": "### Catalog with filters, sort and add to cart\n\n```vue\n<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { MButton, MCard, MChip, MEmptyState, MRating, MSelect, useToast } from '@m3ui-vue/m3ui-vue'\nimport type { SelectOption } from '@m3ui-vue/m3ui-vue'\n\ninterface Product { id: number, name: string, category: string, price: number, rating: number, reviews: number, image: string }\n\nconst products = ref<Product[]>([\n  { id: 1, name: 'Karton 30×20×15', category: 'Kartony', price: 2.49, rating: 4.6, reviews: 128, image: '/img/karton.jpg' },\n  { id: 2, name: 'Taśma pakowa brązowa', category: 'Taśmy', price: 6.9, rating: 4.2, reviews: 54, image: '/img/tasma.jpg' },\n  { id: 3, name: 'Folia bąbelkowa 50 m', category: 'Wypełniacze', price: 39, rating: 4.8, reviews: 211, image: '/img/folia.jpg' },\n  { id: 4, name: 'Koperta bąbelkowa C5', category: 'Koperty', price: 0.89, rating: 3.9, reviews: 17, image: '/img/koperta.jpg' },\n])\n\nconst categories = computed(() => [...new Set(products.value.map((p) => p.category))])\nconst chosen = ref<string[]>([])\nconst sort = ref<'popular' | 'price-asc' | 'price-desc'>('popular')\nconst sortOptions: SelectOption[] = [\n  { label: 'Najpopularniejsze', value: 'popular' },\n  { label: 'Cena: od najniższej', value: 'price-asc' },\n  { label: 'Cena: od najwyższej', value: 'price-desc' },\n]\n\nconst price = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' })\nconst toast = useToast()\n\nconst shown = computed(() => {\n  const list = products.value.filter((p) => !chosen.value.length || chosen.value.includes(p.category))\n  if (sort.value === 'price-asc') return [...list].sort((a, b) => a.price - b.price)\n  if (sort.value === 'price-desc') return [...list].sort((a, b) => b.price - a.price)\n  return [...list].sort((a, b) => b.reviews - a.reviews)\n})\n\nfunction toggle(category: string, on: boolean) {\n  chosen.value = on ? [...chosen.value, category] : chosen.value.filter((c) => c !== category)\n}\n\nfunction addToCart(product: Product) {\n  toast.success(`Dodano do koszyka: ${product.name}`)\n}\n</script>\n\n<template>\n  <main class=\"mx-auto flex max-w-6xl flex-col gap-4 bg-surface p-4\">\n    <header class=\"flex flex-wrap items-end justify-between gap-4\">\n      <h1 class=\"text-headline-small text-on-surface\">Materiały do pakowania</h1>\n      <MSelect v-model=\"sort\" :options=\"sortOptions\" label=\"Sortuj\" variant=\"outlined\" class=\"w-56\" />\n    </header>\n\n    <div class=\"flex gap-2 overflow-x-auto pb-1\" role=\"group\" aria-label=\"Kategorie\">\n      <MChip\n        v-for=\"c in categories\"\n        :key=\"c\"\n        type=\"filter\"\n        :selected=\"chosen.includes(c)\"\n        @update:selected=\"toggle(c, $event)\"\n      >\n        {{ c }}\n      </MChip>\n    </div>\n\n    <p class=\"text-body-medium text-on-surface-variant\" aria-live=\"polite\">Produkty: {{ shown.length }}</p>\n\n    <ul v-if=\"shown.length\" class=\"grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4\">\n      <li v-for=\"p in shown\" :key=\"p.id\" class=\"flex\">\n        <MCard variant=\"outlined\" class=\"flex w-full flex-col\" :image=\"p.image\" :image-alt=\"p.name\" image-height=\"h-40\">\n          <template #header>\n            <h2 class=\"text-title-medium text-on-surface\">\n              <a :href=\"`/produkt/${p.id}`\" class=\"hover:underline\">{{ p.name }}</a>\n            </h2>\n          </template>\n          <div class=\"flex flex-1 flex-col gap-1 px-4\">\n            <p class=\"text-title-large text-on-surface\">{{ price.format(p.price) }}</p>\n            <div class=\"flex items-center gap-2\">\n              <MRating :model-value=\"p.rating\" readonly half-increments :size=\"18\" />\n              <span class=\"text-body-small text-on-surface-variant\">{{ p.rating.toLocaleString('pl-PL') }} ({{ p.reviews }})</span>\n            </div>\n          </div>\n          <template #actions>\n            <MButton variant=\"tonal\" icon=\"add_shopping_cart\" class=\"w-full\" @click=\"addToCart(p)\">Do koszyka</MButton>\n          </template>\n        </MCard>\n      </li>\n    </ul>\n\n    <MEmptyState\n      v-else\n      icon=\"filter_alt_off\"\n      title=\"Brak produktów w tych kategoriach\"\n      description=\"Odznacz część filtrów, aby zobaczyć więcej.\"\n    >\n      <template #actions>\n        <MButton variant=\"text\" @click=\"chosen = []\">Wyczyść filtry</MButton>\n      </template>\n    </MEmptyState>\n  </main>\n</template>\n```",
+    "phone": "`repeat(auto-fill, minmax(14rem, 1fr))` gives one column below about 480 px and two from there, with no breakpoints to maintain. On a narrow phone two columns of 14 rem do not fit, so the grid stays at one; if you want two small cards side by side, lower the minimum to about 10 rem and shorten the card (`image-height=\"h-32\"`, the button as an `MIconButton`). The chips scroll sideways in one row instead of wrapping into three.",
+    "wide": "Keep the grid at a readable width (`max-w-6xl`): four or five columns are enough. On a desktop move the filters into a side column (checkboxes per category, price range) and keep the chips for phones.",
+    "pitfalls": "- Do not make the whole card `clickable` when it has its own button: a clickable `MCard` is a `role=\"button\"` with `tabindex`, and a button inside a button is invalid and confusing for screen readers. Link the name instead, as above (source: pkg:src/components/MCard.vue:18-22; pkg:src/components/MCard.vue:142-143).\n- The `title` prop renders an `<h3>`. Under a page `<h1>` with no `<h2>` in between that skips a level: use the `#header` slot with your own `<h2>` as above (source: pkg:src/components/MCard.vue:161-163).\n- `imageAlt` defaults to an empty string, so without it the picture is decorative. That is right only when the name next to it says everything; for a product photo the name is usually enough (source: pkg:src/components/MCard.vue:148-156).\n- The rating's accessible name is the plain value (\"4.5 / 5\", with a dot) whatever the app language; keep the visible number and the review count next to the stars (source: pkg:src/components/MRating.vue:205).\n- Cards of one row stretch to the same height only if the card fills its cell: `class=\"flex\"` on the `<li>` and `w-full flex-col` on the card, with `flex-1` on the middle part so the button stays at the bottom.\n- Format prices with `Intl.NumberFormat` and the right currency; never build \"2.49 zł\" by hand."
+   },
+   "examples": [
+    {
+     "title": "Catalog with filters, sort and add to cart",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { MButton, MCard, MChip, MEmptyState, MRating, MSelect, useToast } from '@m3ui-vue/m3ui-vue'\nimport type { SelectOption } from '@m3ui-vue/m3ui-vue'\n\ninterface Product { id: number, name: string, category: string, price: number, rating: number, reviews: number, image: string }\n\nconst products = ref<Product[]>([\n  { id: 1, name: 'Karton 30×20×15', category: 'Kartony', price: 2.49, rating: 4.6, reviews: 128, image: '/img/karton.jpg' },\n  { id: 2, name: 'Taśma pakowa brązowa', category: 'Taśmy', price: 6.9, rating: 4.2, reviews: 54, image: '/img/tasma.jpg' },\n  { id: 3, name: 'Folia bąbelkowa 50 m', category: 'Wypełniacze', price: 39, rating: 4.8, reviews: 211, image: '/img/folia.jpg' },\n  { id: 4, name: 'Koperta bąbelkowa C5', category: 'Koperty', price: 0.89, rating: 3.9, reviews: 17, image: '/img/koperta.jpg' },\n])\n\nconst categories = computed(() => [...new Set(products.value.map((p) => p.category))])\nconst chosen = ref<string[]>([])\nconst sort = ref<'popular' | 'price-asc' | 'price-desc'>('popular')\nconst sortOptions: SelectOption[] = [\n  { label: 'Najpopularniejsze', value: 'popular' },\n  { label: 'Cena: od najniższej', value: 'price-asc' },\n  { label: 'Cena: od najwyższej', value: 'price-desc' },\n]\n\nconst price = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' })\nconst toast = useToast()\n\nconst shown = computed(() => {\n  const list = products.value.filter((p) => !chosen.value.length || chosen.value.includes(p.category))\n  if (sort.value === 'price-asc') return [...list].sort((a, b) => a.price - b.price)\n  if (sort.value === 'price-desc') return [...list].sort((a, b) => b.price - a.price)\n  return [...list].sort((a, b) => b.reviews - a.reviews)\n})\n\nfunction toggle(category: string, on: boolean) {\n  chosen.value = on ? [...chosen.value, category] : chosen.value.filter((c) => c !== category)\n}\n\nfunction addToCart(product: Product) {\n  toast.success(`Dodano do koszyka: ${product.name}`)\n}\n</script>\n\n<template>\n  <main class=\"mx-auto flex max-w-6xl flex-col gap-4 bg-surface p-4\">\n    <header class=\"flex flex-wrap items-end justify-between gap-4\">\n      <h1 class=\"text-headline-small text-on-surface\">Materiały do pakowania</h1>\n      <MSelect v-model=\"sort\" :options=\"sortOptions\" label=\"Sortuj\" variant=\"outlined\" class=\"w-56\" />\n    </header>\n\n    <div class=\"flex gap-2 overflow-x-auto pb-1\" role=\"group\" aria-label=\"Kategorie\">\n      <MChip\n        v-for=\"c in categories\"\n        :key=\"c\"\n        type=\"filter\"\n        :selected=\"chosen.includes(c)\"\n        @update:selected=\"toggle(c, $event)\"\n      >\n        {{ c }}\n      </MChip>\n    </div>\n\n    <p class=\"text-body-medium text-on-surface-variant\" aria-live=\"polite\">Produkty: {{ shown.length }}</p>\n\n    <ul v-if=\"shown.length\" class=\"grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4\">\n      <li v-for=\"p in shown\" :key=\"p.id\" class=\"flex\">\n        <MCard variant=\"outlined\" class=\"flex w-full flex-col\" :image=\"p.image\" :image-alt=\"p.name\" image-height=\"h-40\">\n          <template #header>\n            <h2 class=\"text-title-medium text-on-surface\">\n              <a :href=\"`/produkt/${p.id}`\" class=\"hover:underline\">{{ p.name }}</a>\n            </h2>\n          </template>\n          <div class=\"flex flex-1 flex-col gap-1 px-4\">\n            <p class=\"text-title-large text-on-surface\">{{ price.format(p.price) }}</p>\n            <div class=\"flex items-center gap-2\">\n              <MRating :model-value=\"p.rating\" readonly half-increments :size=\"18\" />\n              <span class=\"text-body-small text-on-surface-variant\">{{ p.rating.toLocaleString('pl-PL') }} ({{ p.reviews }})</span>\n            </div>\n          </div>\n          <template #actions>\n            <MButton variant=\"tonal\" icon=\"add_shopping_cart\" class=\"w-full\" @click=\"addToCart(p)\">Do koszyka</MButton>\n          </template>\n        </MCard>\n      </li>\n    </ul>\n\n    <MEmptyState\n      v-else\n      icon=\"filter_alt_off\"\n      title=\"Brak produktów w tych kategoriach\"\n      description=\"Odznacz część filtrów, aby zobaczyć więcej.\"\n    >\n      <template #actions>\n        <MButton variant=\"text\" @click=\"chosen = []\">Wyczyść filtry</MButton>\n      </template>\n    </MEmptyState>\n  </main>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MCard.vue:2-10",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCard.vue#L2-L10"
+    },
+    {
+     "ref": "pkg:src/components/MCard.vue:18-22",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCard.vue#L18-L22"
+    },
+    {
+     "ref": "pkg:src/components/MCard.vue:142-143",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCard.vue#L142-L143"
+    },
+    {
+     "ref": "pkg:src/components/MCard.vue:148-163",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCard.vue#L148-L163"
+    },
+    {
+     "ref": "pkg:src/components/MCard.vue:148-156",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCard.vue#L148-L156"
+    },
+    {
+     "ref": "pkg:src/components/MCard.vue:161-163",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MCard.vue#L161-L163"
+    },
+    {
+     "ref": "pkg:src/components/MChip.vue:122",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MChip.vue#L122"
+    },
+    {
+     "ref": "pkg:src/components/MChip.vue:208",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MChip.vue#L208"
+    },
+    {
+     "ref": "pkg:src/components/MRating.vue:26-27",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MRating.vue#L26-L27"
+    },
+    {
+     "ref": "pkg:src/components/MRating.vue:205",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MRating.vue#L205"
+    },
+    {
+     "ref": "pkg:src/components/MRating.vue:221-223",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MRating.vue#L221-L223"
+    }
+   ],
+   "verified": {
+    "by": "R3",
+    "at": "2026-12-04",
+    "method": "source-read"
+   }
+  },
+  {
+   "id": "profile-edit",
+   "title": "Edit profile: photo with a round crop, personal fields, save only what changed",
+   "devices": [
+    "phone",
+    "tablet",
+    "desktop"
+   ],
+   "components": [
+    "MAvatar",
+    "MImageCropper",
+    "MDialog",
+    "MForm",
+    "MTextField",
+    "MButton",
+    "MConfirmDialog"
+   ],
+   "composables": [
+    "useToast"
+   ],
+   "guidelines": [
+    "accessibility",
+    "interaction-states"
+   ],
+   "keywords": [
+    "profile",
+    "edit profile",
+    "account settings",
+    "user profile",
+    "avatar upload",
+    "profile photo",
+    "crop image",
+    "change photo",
+    "personal data",
+    "unsaved changes"
+   ],
+   "sections": {
+    "when": "Use it for the \"Mój profil\" screen: the person's photo (initials while there is none) with a \"change photo\" action that crops it to a circle, the name, e-mail, phone and a short bio, and one \"Zapisz\" that is enabled only when something changed.\n\nFor app preferences (theme, notifications, language) see the `settings-page` recipe; they save at once and need no \"Zapisz\".",
+    "components": "- `MAvatar` (`name`, `size`): initials in a circle. It has no image prop: it never shows a photo, so show the photo with your own round `<img>` and fall back to `MAvatar` (source: pkg:src/components/MAvatar.vue:2-5).\n- `MImageCropper` with `shape=\"circle\"` and `:aspect=\"1\"`: drag and resize a frame on the picked picture, rotate and flip. `src` takes the `File` itself; the template ref's `toBlob({ width, height, type, quality })` draws the result, round with a transparent outside for a circle (source: pkg:src/components/MImageCropper.vue:2-14; pkg:src/components/MImageCropper.vue:29-37; pkg:src/components/MImageCropper.vue:386-390; pkg:src/components/MImageCropper.vue:437).\n- `MDialog` holds the cropper; `MForm` and `MTextField` (`multiline` for the bio) the fields; `MButton` save and cancel (source: pkg:src/components/MForm.vue:2-37).\n- `useToast` confirms the save; `MConfirmDialog` asks before leaving with unsaved changes.",
+    "guideline": "Show the current state first (the photo and the data as they are), edit in place, and make the save action reflect reality: disabled while nothing changed, busy while it saves, confirmed when done. A destructive or lossy step (leaving with unsaved changes) asks first.",
+    "code": "### Profile with photo crop and dirty tracking\n\n```vue\n<script setup lang=\"ts\">\nimport { computed, onBeforeUnmount, reactive, ref, useTemplateRef } from 'vue'\nimport { MAvatar, MButton, MDialog, MForm, MImageCropper, MTextField, email, required, useToast } from '@m3ui-vue/m3ui-vue'\n\ninterface Profile { name: string, email: string, phone: string, bio: string }\n\n// What the server has: the form compares against it\nconst saved = ref<Profile>({ name: 'Anna Kowalska', email: 'anna@firma.pl', phone: '', bio: '' })\nconst form = reactive<Profile>({ ...saved.value })\nconst photoUrl = ref<string | null>(null)\nconst newPhoto = ref<Blob | null>(null)\n\nconst dirty = computed(() => newPhoto.value !== null || (Object.keys(form) as (keyof Profile)[]).some((k) => form[k] !== saved.value[k]))\nconst saving = ref(false)\nconst toast = useToast()\n\n// Photo: native file input → cropper in a dialog → a 256 px round PNG\nconst fileInput = useTemplateRef<HTMLInputElement>('fileInput')\nconst cropper = useTemplateRef<InstanceType<typeof MImageCropper>>('cropper')\nconst picked = ref<File | null>(null)\nconst cropOpen = ref(false)\n\nfunction onFile(event: Event) {\n  const file = (event.target as HTMLInputElement).files?.[0]\n  ;(event.target as HTMLInputElement).value = '' // picking the same file again fires change again\n  if (!file) return\n  picked.value = file\n  cropOpen.value = true\n}\n\nasync function applyCrop() {\n  const blob = await cropper.value?.toBlob({ width: 256, height: 256, type: 'image/png' })\n  if (!blob) return\n  if (photoUrl.value) URL.revokeObjectURL(photoUrl.value)\n  photoUrl.value = URL.createObjectURL(blob)\n  newPhoto.value = blob\n  cropOpen.value = false\n}\n\nasync function onSubmit() {\n  saving.value = true\n  try {\n    await new Promise((resolve) => setTimeout(resolve, 600)) // your PATCH with form + newPhoto (FormData)\n    saved.value = { ...form }\n    newPhoto.value = null\n    toast.success('Zapisano profil')\n  } catch {\n    toast.error('Nie udało się zapisać profilu. Spróbuj ponownie.')\n  } finally {\n    saving.value = false\n  }\n}\n\nfunction cancel() {\n  Object.assign(form, saved.value)\n  newPhoto.value = null\n}\n\nonBeforeUnmount(() => { if (photoUrl.value) URL.revokeObjectURL(photoUrl.value) })\n</script>\n\n<template>\n  <main class=\"mx-auto flex max-w-lg flex-col gap-6 bg-surface p-4\">\n    <h1 class=\"text-headline-small text-on-surface\">Mój profil</h1>\n\n    <section class=\"flex items-center gap-4\">\n      <img v-if=\"photoUrl\" :src=\"photoUrl\" alt=\"\" class=\"size-20 rounded-full object-cover\">\n      <MAvatar v-else :name=\"form.name\" :size=\"80\" />\n      <div class=\"flex flex-col items-start gap-1\">\n        <MButton variant=\"tonal\" icon=\"photo_camera\" @click=\"fileInput?.click()\">Zmień zdjęcie</MButton>\n        <span class=\"text-body-small text-on-surface-variant\">JPG lub PNG, przytniesz je do koła</span>\n      </div>\n      <input ref=\"fileInput\" type=\"file\" accept=\"image/jpeg,image/png,image/webp\" class=\"hidden\" @change=\"onFile\">\n    </section>\n\n    <MForm class=\"flex flex-col gap-4\" @submit=\"onSubmit\">\n      <MTextField v-model=\"form.name\" name=\"name\" label=\"Imię i nazwisko\" autocomplete=\"name\" required :rules=\"[required('Wpisz imię i nazwisko')]\" />\n      <MTextField v-model=\"form.email\" name=\"email\" label=\"E-mail\" type=\"email\" autocomplete=\"email\" required :rules=\"[email('Wpisz poprawny adres e-mail')]\" />\n      <MTextField v-model=\"form.phone\" name=\"phone\" label=\"Telefon\" type=\"tel\" autocomplete=\"tel\" hint=\"Opcjonalnie\" />\n      <MTextField v-model=\"form.bio\" name=\"bio\" label=\"O mnie\" multiline auto-grow :max-rows=\"6\" hint=\"Kilka zdań widocznych dla zespołu\" />\n\n      <div class=\"flex justify-end gap-2\">\n        <MButton variant=\"text\" :disabled=\"!dirty || saving\" @click=\"cancel\">Anuluj</MButton>\n        <MButton type=\"submit\" :disabled=\"!dirty\" :loading=\"saving\">Zapisz</MButton>\n      </div>\n    </MForm>\n\n    <MDialog v-model=\"cropOpen\" title=\"Przytnij zdjęcie\" max-width=\"max-w-md\">\n      <MImageCropper v-if=\"picked\" ref=\"cropper\" :src=\"picked\" shape=\"circle\" :aspect=\"1\" alt=\"Wybrane zdjęcie\" />\n      <template #actions>\n        <MButton variant=\"text\" @click=\"cropOpen = false\">Anuluj</MButton>\n        <MButton @click=\"applyCrop\">Użyj zdjęcia</MButton>\n      </template>\n    </MDialog>\n  </main>\n</template>\n```",
+    "phone": "One column with the photo block on top; the cropper dialog takes most of the screen, and the frame is moved by dragging (with arrows on a keyboard). Keep \"Anuluj\" and \"Zapisz\" at the end of the form; on a long form a bottom bar with them saves scrolling.",
+    "wide": "The same narrow column (`max-w-lg`), optionally with a side navigation of account sections (Profil, Bezpieczeństwo, Powiadomienia). Do not spread the fields into two columns: a profile is short, and one column reads faster.",
+    "pitfalls": "- `MAvatar` has no `src`: it shows initials or a fallback string, never a photo. Render the photo yourself and keep `MAvatar` for \"no photo yet\" (source: pkg:src/components/MAvatar.vue:2-5).\n- `toBlob()` resolves to `null` when there is nothing to draw (no picture loaded yet); check it, as above (source: pkg:src/components/MImageCropper.vue:386-390).\n- A picture from another origin can be cropped for export only if its server allows CORS; a picked `File` always works (source: pkg:src/components/MImageCropper.vue:2-14).\n- Revoke object URLs you create (`URL.revokeObjectURL`) when you replace or unmount them, or every new photo stays in memory.\n- Clear the file input's value after reading it, or choosing the same file again does not fire `change`.\n- Attributes such as `accept` do not reach an `MTextField`'s input (they land on its root); a file picker is a native `<input type=\"file\">` or `MFileUpload` (source: pkg:src/components/MTextField.vue:233-268).\n- Leaving the page with `dirty` true loses the edits silently; ask with an `MConfirmDialog` from your router's leave guard, and with `beforeunload` for closing the tab."
+   },
+   "examples": [
+    {
+     "title": "Profile with photo crop and dirty tracking",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { computed, onBeforeUnmount, reactive, ref, useTemplateRef } from 'vue'\nimport { MAvatar, MButton, MDialog, MForm, MImageCropper, MTextField, email, required, useToast } from '@m3ui-vue/m3ui-vue'\n\ninterface Profile { name: string, email: string, phone: string, bio: string }\n\n// What the server has: the form compares against it\nconst saved = ref<Profile>({ name: 'Anna Kowalska', email: 'anna@firma.pl', phone: '', bio: '' })\nconst form = reactive<Profile>({ ...saved.value })\nconst photoUrl = ref<string | null>(null)\nconst newPhoto = ref<Blob | null>(null)\n\nconst dirty = computed(() => newPhoto.value !== null || (Object.keys(form) as (keyof Profile)[]).some((k) => form[k] !== saved.value[k]))\nconst saving = ref(false)\nconst toast = useToast()\n\n// Photo: native file input → cropper in a dialog → a 256 px round PNG\nconst fileInput = useTemplateRef<HTMLInputElement>('fileInput')\nconst cropper = useTemplateRef<InstanceType<typeof MImageCropper>>('cropper')\nconst picked = ref<File | null>(null)\nconst cropOpen = ref(false)\n\nfunction onFile(event: Event) {\n  const file = (event.target as HTMLInputElement).files?.[0]\n  ;(event.target as HTMLInputElement).value = '' // picking the same file again fires change again\n  if (!file) return\n  picked.value = file\n  cropOpen.value = true\n}\n\nasync function applyCrop() {\n  const blob = await cropper.value?.toBlob({ width: 256, height: 256, type: 'image/png' })\n  if (!blob) return\n  if (photoUrl.value) URL.revokeObjectURL(photoUrl.value)\n  photoUrl.value = URL.createObjectURL(blob)\n  newPhoto.value = blob\n  cropOpen.value = false\n}\n\nasync function onSubmit() {\n  saving.value = true\n  try {\n    await new Promise((resolve) => setTimeout(resolve, 600)) // your PATCH with form + newPhoto (FormData)\n    saved.value = { ...form }\n    newPhoto.value = null\n    toast.success('Zapisano profil')\n  } catch {\n    toast.error('Nie udało się zapisać profilu. Spróbuj ponownie.')\n  } finally {\n    saving.value = false\n  }\n}\n\nfunction cancel() {\n  Object.assign(form, saved.value)\n  newPhoto.value = null\n}\n\nonBeforeUnmount(() => { if (photoUrl.value) URL.revokeObjectURL(photoUrl.value) })\n</script>\n\n<template>\n  <main class=\"mx-auto flex max-w-lg flex-col gap-6 bg-surface p-4\">\n    <h1 class=\"text-headline-small text-on-surface\">Mój profil</h1>\n\n    <section class=\"flex items-center gap-4\">\n      <img v-if=\"photoUrl\" :src=\"photoUrl\" alt=\"\" class=\"size-20 rounded-full object-cover\">\n      <MAvatar v-else :name=\"form.name\" :size=\"80\" />\n      <div class=\"flex flex-col items-start gap-1\">\n        <MButton variant=\"tonal\" icon=\"photo_camera\" @click=\"fileInput?.click()\">Zmień zdjęcie</MButton>\n        <span class=\"text-body-small text-on-surface-variant\">JPG lub PNG, przytniesz je do koła</span>\n      </div>\n      <input ref=\"fileInput\" type=\"file\" accept=\"image/jpeg,image/png,image/webp\" class=\"hidden\" @change=\"onFile\">\n    </section>\n\n    <MForm class=\"flex flex-col gap-4\" @submit=\"onSubmit\">\n      <MTextField v-model=\"form.name\" name=\"name\" label=\"Imię i nazwisko\" autocomplete=\"name\" required :rules=\"[required('Wpisz imię i nazwisko')]\" />\n      <MTextField v-model=\"form.email\" name=\"email\" label=\"E-mail\" type=\"email\" autocomplete=\"email\" required :rules=\"[email('Wpisz poprawny adres e-mail')]\" />\n      <MTextField v-model=\"form.phone\" name=\"phone\" label=\"Telefon\" type=\"tel\" autocomplete=\"tel\" hint=\"Opcjonalnie\" />\n      <MTextField v-model=\"form.bio\" name=\"bio\" label=\"O mnie\" multiline auto-grow :max-rows=\"6\" hint=\"Kilka zdań widocznych dla zespołu\" />\n\n      <div class=\"flex justify-end gap-2\">\n        <MButton variant=\"text\" :disabled=\"!dirty || saving\" @click=\"cancel\">Anuluj</MButton>\n        <MButton type=\"submit\" :disabled=\"!dirty\" :loading=\"saving\">Zapisz</MButton>\n      </div>\n    </MForm>\n\n    <MDialog v-model=\"cropOpen\" title=\"Przytnij zdjęcie\" max-width=\"max-w-md\">\n      <MImageCropper v-if=\"picked\" ref=\"cropper\" :src=\"picked\" shape=\"circle\" :aspect=\"1\" alt=\"Wybrane zdjęcie\" />\n      <template #actions>\n        <MButton variant=\"text\" @click=\"cropOpen = false\">Anuluj</MButton>\n        <MButton @click=\"applyCrop\">Użyj zdjęcia</MButton>\n      </template>\n    </MDialog>\n  </main>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MAvatar.vue:2-5",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MAvatar.vue#L2-L5"
+    },
+    {
+     "ref": "pkg:src/components/MImageCropper.vue:2-14",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MImageCropper.vue#L2-L14"
+    },
+    {
+     "ref": "pkg:src/components/MImageCropper.vue:29-37",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MImageCropper.vue#L29-L37"
+    },
+    {
+     "ref": "pkg:src/components/MImageCropper.vue:386-390",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MImageCropper.vue#L386-L390"
+    },
+    {
+     "ref": "pkg:src/components/MImageCropper.vue:437",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MImageCropper.vue#L437"
+    },
+    {
+     "ref": "pkg:src/components/MForm.vue:2-37",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MForm.vue#L2-L37"
+    },
+    {
+     "ref": "pkg:src/components/MTextField.vue:233-268",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MTextField.vue#L233-L268"
+    }
+   ],
+   "verified": {
+    "by": "R3",
+    "at": "2026-12-04",
+    "method": "source-read"
+   }
+  },
+  {
+   "id": "search-url-sync",
+   "title": "Search page synced with the URL: query, filters, sort and page in the address (Nuxt)",
+   "devices": [
+    "phone",
+    "tablet",
+    "desktop"
+   ],
+   "components": [
+    "MSearchField",
+    "MChip",
+    "MSelect",
+    "MList",
+    "MListItem",
+    "MPagination",
+    "MEmptyState",
+    "MLoadingIndicator",
+    "MButton"
+   ],
+   "composables": [
+    "useDebounce"
+   ],
+   "guidelines": [
+    "accessibility",
+    "interaction-states"
+   ],
+   "keywords": [
+    "search page",
+    "search results",
+    "url sync",
+    "query string",
+    "query params",
+    "shareable search",
+    "back button",
+    "filters in url",
+    "deep link",
+    "debounce search",
+    "router query"
+   ],
+   "sections": {
+    "when": "Use it for a results page that people share, bookmark or return to with the Back button: the search text, the filters, the sort order and the page number live in the URL (`/szukaj?q=karton&kat=Taśmy&sort=price&page=2`). Opening that link shows the same results, and Back goes to the previous search, not to the previous site.\n\nFor a small list filtered in memory with nothing to share see `list-search-empty-state`; this recipe asks the server for every change.",
+    "components": "- `MSearchField`: the search pill. `v-model` on every keystroke, `search` on Enter, `clear` from the clear button or Escape; it renders `<input type=\"search\">` named by `label` (source: pkg:src/components/MSearchField.vue:2-14; pkg:src/components/MSearchField.vue:70; pkg:src/components/MSearchField.vue:104-106).\n- `MChip type=\"filter\"` for categories (`aria-pressed`), `MSelect` for the sort (source: pkg:src/components/MChip.vue:208).\n- `MPagination` (`v-model:page`, `perPage`, `total`) under the results.\n- `MList` / `MListItem` for the results, `MEmptyState` for none, `MLoadingIndicator` while the first page loads.\n- `useDebounce` (Nuxt: `useM3Debounce`): the URL changes once the typing pauses, not on every key.",
+    "guideline": "The search field stays where it was, with the text the person typed; results change below it without a full reload, and the number of results is said in words. Filters show their state (selected chips) and can be cleared in one action.",
+    "code": "### Results page whose state is the URL (Nuxt)\n\n```vue\n<!-- nuxt -->\n<script setup lang=\"ts\">\nimport type { SelectOption } from '@m3ui-vue/m3ui-vue'\n\ninterface Result { id: number, name: string, category: string, price: number }\ninterface Page { items: Result[], total: number }\n\nconst PER_PAGE = 20\nconst CATEGORIES = ['Kartony', 'Taśmy', 'Koperty', 'Wypełniacze']\nconst sortOptions: SelectOption[] = [\n  { label: 'Trafność', value: 'relevance' },\n  { label: 'Cena rosnąco', value: 'price' },\n  { label: 'Nazwa A–Z', value: 'name' },\n]\n\nconst route = useRoute()\nconst router = useRouter()\n\n// The URL is the single source of truth: everything below is read from route.query\nconst first = (v: unknown) => (Array.isArray(v) ? v[0] : v)\nconst query = computed(() => ({\n  q: String(first(route.query.q) ?? ''),\n  kat: ([] as unknown[]).concat(route.query.kat ?? []).map(String).filter((c) => CATEGORIES.includes(c)),\n  sort: ['relevance', 'price', 'name'].includes(String(first(route.query.sort))) ? String(first(route.query.sort)) : 'relevance',\n  page: Math.max(1, Number(first(route.query.page)) || 1),\n}))\n\n// Writing: a new search is a new history entry (push); defaults are left out so the URL stays short\nfunction update(patch: Partial<typeof query.value>, replace = false) {\n  const next = { ...query.value, page: 1, ...patch }\n  const params: Record<string, string | string[]> = {}\n  if (next.q) params.q = next.q\n  if (next.kat.length) params.kat = next.kat\n  if (next.sort !== 'relevance') params.sort = next.sort\n  if (next.page > 1) params.page = String(next.page)\n  void (replace ? router.replace({ query: params }) : router.push({ query: params }))\n}\n\n// The field has its own text while typing; the URL follows 400 ms after the last key (replace: no entry per letter)\nconst text = ref(query.value.q)\nwatch(() => query.value.q, (q) => { if (q !== text.value) text.value = q }) // Back / Forward\nconst { debounced: typed } = useM3Debounce((value: string) => update({ q: value.trim() }, true), 400)\n\nfunction toggleCategory(c: string, on: boolean) {\n  update({ kat: on ? [...query.value.kat, c] : query.value.kat.filter((x) => x !== c) })\n}\n\n// Re-fetched whenever the URL changes, on the server for the first render too\nconst { data, pending, error, refresh } = await useFetch<Page>('/api/search', {\n  query: computed(() => ({ ...query.value, perPage: PER_PAGE })),\n  default: () => ({ items: [], total: 0 }),\n})\n\nconst price = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' })\n</script>\n\n<template>\n  <main class=\"mx-auto flex max-w-3xl flex-col gap-4 bg-surface p-4\">\n    <h1 class=\"sr-only\">Wyszukiwarka produktów</h1>\n\n    <MSearchField\n      v-model=\"text\"\n      label=\"Szukaj produktów\"\n      @update:model-value=\"typed\"\n      @search=\"update({ q: $event.trim() })\"\n      @clear=\"update({ q: '' })\"\n    />\n\n    <div class=\"flex flex-wrap items-center gap-2\">\n      <div role=\"group\" aria-label=\"Kategorie\" class=\"flex flex-wrap gap-2\">\n        <MChip\n          v-for=\"c in CATEGORIES\"\n          :key=\"c\"\n          type=\"filter\"\n          :selected=\"query.kat.includes(c)\"\n          @update:selected=\"toggleCategory(c, $event)\"\n        >\n          {{ c }}\n        </MChip>\n      </div>\n      <MSelect\n        :model-value=\"query.sort\"\n        :options=\"sortOptions\"\n        label=\"Sortuj\"\n        variant=\"outlined\"\n        class=\"ms-auto w-48\"\n        @update:model-value=\"update({ sort: String($event) })\"\n      />\n    </div>\n\n    <p class=\"text-body-medium text-on-surface-variant\" aria-live=\"polite\">\n      {{ pending ? 'Wyszukiwanie…' : `Wyniki: ${data.total}` }}\n    </p>\n\n    <div v-if=\"pending && !data.items.length\" class=\"flex justify-center py-12\">\n      <MLoadingIndicator label=\"Wyszukiwanie\" />\n    </div>\n    <MEmptyState v-else-if=\"error\" icon=\"cloud_off\" title=\"Nie udało się wyszukać\" description=\"Sprawdź połączenie i spróbuj ponownie.\">\n      <template #actions>\n        <MButton icon=\"refresh\" @click=\"refresh()\">Spróbuj ponownie</MButton>\n      </template>\n    </MEmptyState>\n    <MEmptyState\n      v-else-if=\"!data.items.length\"\n      icon=\"search_off\"\n      :title=\"query.q ? `Brak wyników dla „${query.q}”` : 'Brak wyników'\"\n      description=\"Zmień słowa albo odznacz filtry.\"\n    >\n      <template #actions>\n        <MButton variant=\"text\" @click=\"update({ q: '', kat: [] })\">Wyczyść wyszukiwanie</MButton>\n      </template>\n    </MEmptyState>\n    <template v-else>\n      <MList dividers :class=\"{ 'opacity-60': pending }\">\n        <MListItem\n          v-for=\"r in data.items\"\n          :key=\"r.id\"\n          :title=\"r.name\"\n          :subtitle=\"`${r.category} · ${price.format(r.price)}`\"\n          :to=\"`/produkt/${r.id}`\"\n        />\n      </MList>\n      <MPagination\n        v-if=\"data.total > PER_PAGE\"\n        :page=\"query.page\"\n        :per-page=\"PER_PAGE\"\n        :total=\"data.total\"\n        @update:page=\"update({ page: $event })\"\n      />\n    </template>\n  </main>\n</template>\n```\n\nIn plain Vue with Vue Router the code is the same with `useRoute` / `useRouter` imported from `vue-router`, `useDebounce` from the package, and your own fetch in a `watch(query, …, { immediate: true })`.",
+    "phone": "The search field takes the full width at the top; the chips wrap or scroll in one row, and the sort select can move into a filter sheet (`MBottomSheet`) when space is short. Keep the result count visible: on a phone it is the only sign that a filter changed anything off screen.",
+    "wide": "Put the filters in a left column (more than categories: price range, availability) and the results on the right, still driven by the same `update()`. The URL stays the same shape, so a link from a phone opens the same filters on a desktop.",
+    "pitfalls": "- Every state change goes through the URL, never into a second copy: read from `route.query` in a computed and write with `router.push` / `replace`. Two sources (a ref and the URL) drift apart on Back.\n- `route.query` values are strings or arrays of strings, chosen by whoever wrote the link: validate them (known categories, a positive page number) before use, as the computed above does.\n- Typing with `push` adds one history entry per letter, and Back walks through \"k\", \"ka\", \"kar\"…: write the typed text with `replace` and the debounce, and use `push` for deliberate changes (Enter, a chip, a page).\n- Reset `page` to 1 whenever the query, a filter or the sort changes, or the new search opens on page 7 of nothing; `update()` does it by default.\n- `MPagination` needs `perPage` above 0; with 0 it shows \"Infinity\" pages (source: pkg:src/components/MPagination.vue:24-32).\n- `MSearchField` sends `search` only on Enter; the debounced `update:modelValue` handles typing. Do not also fetch on every keystroke.\n- Keep personal data out of the URL (e-mails, phone numbers): addresses end up in logs, history and shared links."
+   },
+   "examples": [
+    {
+     "title": "Results page whose state is the URL (Nuxt)",
+     "lang": "vue",
+     "nuxt": true,
+     "code": "<!-- nuxt -->\n<script setup lang=\"ts\">\nimport type { SelectOption } from '@m3ui-vue/m3ui-vue'\n\ninterface Result { id: number, name: string, category: string, price: number }\ninterface Page { items: Result[], total: number }\n\nconst PER_PAGE = 20\nconst CATEGORIES = ['Kartony', 'Taśmy', 'Koperty', 'Wypełniacze']\nconst sortOptions: SelectOption[] = [\n  { label: 'Trafność', value: 'relevance' },\n  { label: 'Cena rosnąco', value: 'price' },\n  { label: 'Nazwa A–Z', value: 'name' },\n]\n\nconst route = useRoute()\nconst router = useRouter()\n\n// The URL is the single source of truth: everything below is read from route.query\nconst first = (v: unknown) => (Array.isArray(v) ? v[0] : v)\nconst query = computed(() => ({\n  q: String(first(route.query.q) ?? ''),\n  kat: ([] as unknown[]).concat(route.query.kat ?? []).map(String).filter((c) => CATEGORIES.includes(c)),\n  sort: ['relevance', 'price', 'name'].includes(String(first(route.query.sort))) ? String(first(route.query.sort)) : 'relevance',\n  page: Math.max(1, Number(first(route.query.page)) || 1),\n}))\n\n// Writing: a new search is a new history entry (push); defaults are left out so the URL stays short\nfunction update(patch: Partial<typeof query.value>, replace = false) {\n  const next = { ...query.value, page: 1, ...patch }\n  const params: Record<string, string | string[]> = {}\n  if (next.q) params.q = next.q\n  if (next.kat.length) params.kat = next.kat\n  if (next.sort !== 'relevance') params.sort = next.sort\n  if (next.page > 1) params.page = String(next.page)\n  void (replace ? router.replace({ query: params }) : router.push({ query: params }))\n}\n\n// The field has its own text while typing; the URL follows 400 ms after the last key (replace: no entry per letter)\nconst text = ref(query.value.q)\nwatch(() => query.value.q, (q) => { if (q !== text.value) text.value = q }) // Back / Forward\nconst { debounced: typed } = useM3Debounce((value: string) => update({ q: value.trim() }, true), 400)\n\nfunction toggleCategory(c: string, on: boolean) {\n  update({ kat: on ? [...query.value.kat, c] : query.value.kat.filter((x) => x !== c) })\n}\n\n// Re-fetched whenever the URL changes, on the server for the first render too\nconst { data, pending, error, refresh } = await useFetch<Page>('/api/search', {\n  query: computed(() => ({ ...query.value, perPage: PER_PAGE })),\n  default: () => ({ items: [], total: 0 }),\n})\n\nconst price = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' })\n</script>\n\n<template>\n  <main class=\"mx-auto flex max-w-3xl flex-col gap-4 bg-surface p-4\">\n    <h1 class=\"sr-only\">Wyszukiwarka produktów</h1>\n\n    <MSearchField\n      v-model=\"text\"\n      label=\"Szukaj produktów\"\n      @update:model-value=\"typed\"\n      @search=\"update({ q: $event.trim() })\"\n      @clear=\"update({ q: '' })\"\n    />\n\n    <div class=\"flex flex-wrap items-center gap-2\">\n      <div role=\"group\" aria-label=\"Kategorie\" class=\"flex flex-wrap gap-2\">\n        <MChip\n          v-for=\"c in CATEGORIES\"\n          :key=\"c\"\n          type=\"filter\"\n          :selected=\"query.kat.includes(c)\"\n          @update:selected=\"toggleCategory(c, $event)\"\n        >\n          {{ c }}\n        </MChip>\n      </div>\n      <MSelect\n        :model-value=\"query.sort\"\n        :options=\"sortOptions\"\n        label=\"Sortuj\"\n        variant=\"outlined\"\n        class=\"ms-auto w-48\"\n        @update:model-value=\"update({ sort: String($event) })\"\n      />\n    </div>\n\n    <p class=\"text-body-medium text-on-surface-variant\" aria-live=\"polite\">\n      {{ pending ? 'Wyszukiwanie…' : `Wyniki: ${data.total}` }}\n    </p>\n\n    <div v-if=\"pending && !data.items.length\" class=\"flex justify-center py-12\">\n      <MLoadingIndicator label=\"Wyszukiwanie\" />\n    </div>\n    <MEmptyState v-else-if=\"error\" icon=\"cloud_off\" title=\"Nie udało się wyszukać\" description=\"Sprawdź połączenie i spróbuj ponownie.\">\n      <template #actions>\n        <MButton icon=\"refresh\" @click=\"refresh()\">Spróbuj ponownie</MButton>\n      </template>\n    </MEmptyState>\n    <MEmptyState\n      v-else-if=\"!data.items.length\"\n      icon=\"search_off\"\n      :title=\"query.q ? `Brak wyników dla „${query.q}”` : 'Brak wyników'\"\n      description=\"Zmień słowa albo odznacz filtry.\"\n    >\n      <template #actions>\n        <MButton variant=\"text\" @click=\"update({ q: '', kat: [] })\">Wyczyść wyszukiwanie</MButton>\n      </template>\n    </MEmptyState>\n    <template v-else>\n      <MList dividers :class=\"{ 'opacity-60': pending }\">\n        <MListItem\n          v-for=\"r in data.items\"\n          :key=\"r.id\"\n          :title=\"r.name\"\n          :subtitle=\"`${r.category} · ${price.format(r.price)}`\"\n          :to=\"`/produkt/${r.id}`\"\n        />\n      </MList>\n      <MPagination\n        v-if=\"data.total > PER_PAGE\"\n        :page=\"query.page\"\n        :per-page=\"PER_PAGE\"\n        :total=\"data.total\"\n        @update:page=\"update({ page: $event })\"\n      />\n    </template>\n  </main>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MSearchField.vue:2-14",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSearchField.vue#L2-L14"
+    },
+    {
+     "ref": "pkg:src/components/MSearchField.vue:70",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSearchField.vue#L70"
+    },
+    {
+     "ref": "pkg:src/components/MSearchField.vue:104-106",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MSearchField.vue#L104-L106"
+    },
+    {
+     "ref": "pkg:src/components/MChip.vue:208",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MChip.vue#L208"
+    },
+    {
+     "ref": "pkg:src/components/MPagination.vue:24-32",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MPagination.vue#L24-L32"
+    }
+   ],
+   "verified": {
+    "by": "R3",
+    "at": "2026-12-04",
+    "method": "source-read"
+   }
+  },
+  {
    "id": "settings-page",
    "title": "Settings page",
    "devices": [
@@ -2731,6 +3307,94 @@
    "verified": {
     "by": "R2",
     "at": "2026-12-02",
+    "method": "source-read"
+   }
+  },
+  {
+   "id": "store-locator-map",
+   "title": "Store locator: a list of places beside a map, markers with popups, list and map in step",
+   "devices": [
+    "desktop",
+    "tablet",
+    "phone"
+   ],
+   "components": [
+    "MMap",
+    "MMapMarker",
+    "MList",
+    "MListItem",
+    "MSegmentedButton"
+   ],
+   "composables": [
+    "setMapWorker"
+   ],
+   "guidelines": [
+    "accessibility",
+    "layout-adaptive"
+   ],
+   "keywords": [
+    "store locator",
+    "map with list",
+    "locations",
+    "branches",
+    "pickup points",
+    "shops near me",
+    "markers",
+    "popup",
+    "fly to",
+    "map list sync",
+    "maplibre"
+   ],
+   "sections": {
+    "when": "Use it to show where a company is: shops, branches, pickup points. The list says what and where in words (name, address, hours), the map shows it; a click in the list moves the map there and opens the place's popup, a click on a marker selects its row.\n\nFor one address on a contact page a single `MMap` with one `MMapMarker` is enough; for thousands of points use `MMapCluster` or a GeoJSON layer instead of one marker per place.",
+    "components": "- `MMap` from `@m3ui-vue/m3ui-vue/map`: `map-style` (a style URL such as OpenFreeMap's), `v-model:center` (`[lng, lat]`) and `v-model:zoom`. It needs `maplibre-gl` installed, its CSS imported and a height; with maplibre-gl 6 call `setMapWorker()` once at startup or the map stays blank. On the server it renders an empty box (source: pkg:src/components/MMap.vue:2-10). The template ref exposes `map`, the MapLibre map, for animated moves (`flyTo`) (source: pkg:src/components/MMap.vue:374-378).\n- `MMapMarker` (`lng-lat`, `#popup` slot, `@click`): a pin in the theme's primary color; its popup opens on click. The template ref's `marker()` is the MapLibre marker, whose `togglePopup()` opens the popup from code (source: pkg:src/components/MMapMarker.vue:3-8; pkg:src/components/MMapMarker.vue:71-74; pkg:src/components/MMapMarker.vue:93-96).\n- `MList selectable` with `v-model:selected` and `MListItem :value`: the places, one selected.\n- `MSegmentedButton`: \"Lista\" / \"Mapa\" on a phone.\n- In Nuxt the module registers the worker itself (`m3ui.mapWorker`, default on) (source: nuxt:dist/module.mjs:71-86).",
+    "guideline": "The list is the main way in: everything the map shows is also readable as text, in an order that makes sense (by distance or by city). The selection is one state shown in both places, the row highlighted and the marker's popup open, so the eye can jump between them.",
+    "code": "### Places beside a map, list and markers in step\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport 'maplibre-gl/dist/maplibre-gl.css'\nimport workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'\nimport { MList, MListItem, MSegmentedButton } from '@m3ui-vue/m3ui-vue'\nimport { MMap, MMapMarker, setMapWorker } from '@m3ui-vue/m3ui-vue/map'\n\n// Once per app (main.ts is a better place); not needed in Nuxt\nsetMapWorker(workerUrl)\n\ninterface Place { id: string, name: string, address: string, hours: string, lngLat: [number, number] }\n\nconst places = ref<Place[]>([\n  { id: 'centrum', name: 'Sklep Centrum', address: 'ul. Marszałkowska 104, Warszawa', hours: 'pn–sb 9–21', lngLat: [21.0118, 52.2319] },\n  { id: 'mokotow', name: 'Sklep Mokotów', address: 'ul. Puławska 145, Warszawa', hours: 'pn–pt 8–20', lngLat: [21.0189, 52.1934] },\n  { id: 'praga', name: 'Sklep Praga', address: 'ul. Targowa 72, Warszawa', hours: 'pn–sb 10–20', lngLat: [21.0398, 52.2511] },\n])\n\nconst center = ref<[number, number]>([21.02, 52.23])\nconst zoom = ref(11)\nconst selected = ref<string | number | null>(null)\nconst view = ref<'list' | 'map'>('list')\nconst views = [\n  { value: 'list' as const, label: 'Lista', icon: 'list' },\n  { value: 'map' as const, label: 'Mapa', icon: 'map' },\n]\n\nconst mapRef = ref<InstanceType<typeof MMap> | null>(null)\n// One marker ref per place id, to open its popup from the list\nconst markers = new Map<string, InstanceType<typeof MMapMarker>>()\nfunction setMarkerRef(id: string, el: unknown) {\n  if (el) markers.set(id, el as InstanceType<typeof MMapMarker>)\n  else markers.delete(id)\n}\n\nfunction showOnMap(place: Place) {\n  selected.value = place.id\n  view.value = 'map'\n  // Animated move; the v-model center and zoom follow when the move ends\n  mapRef.value?.map?.flyTo({ center: place.lngLat, zoom: Math.max(zoom.value, 14) })\n  const marker = markers.get(place.id)?.marker()\n  if (marker && !marker.getPopup()?.isOpen()) marker.togglePopup()\n}\n</script>\n\n<template>\n  <div class=\"flex h-dvh flex-col gap-2 bg-surface p-2 md:flex-row\">\n    <MSegmentedButton v-model=\"view\" :options=\"views\" class=\"md:hidden\" />\n\n    <aside class=\"min-h-0 flex-1 overflow-y-auto rounded-xl bg-surface-container-low md:w-80 md:flex-none\" :class=\"{ 'max-md:hidden': view !== 'list' }\">\n      <h1 class=\"px-4 pb-1 pt-4 text-title-large text-on-surface\">Nasze sklepy</h1>\n      <MList v-model:selected=\"selected\" selectable>\n        <MListItem\n          v-for=\"p in places\"\n          :key=\"p.id\"\n          :value=\"p.id\"\n          icon=\"storefront\"\n          :title=\"p.name\"\n          :subtitle=\"p.address\"\n          :description=\"p.hours\"\n          @click=\"showOnMap(p)\"\n        />\n      </MList>\n    </aside>\n\n    <MMap\n      ref=\"mapRef\"\n      v-model:center=\"center\"\n      v-model:zoom=\"zoom\"\n      map-style=\"https://tiles.openfreemap.org/styles/liberty\"\n      class=\"min-h-0 flex-1 overflow-hidden rounded-xl\"\n      :class=\"{ 'max-md:hidden': view !== 'map' }\"\n    >\n      <MMapMarker\n        v-for=\"p in places\"\n        :key=\"p.id\"\n        :ref=\"(el) => setMarkerRef(p.id, el)\"\n        :lng-lat=\"p.lngLat\"\n        @click=\"selected = p.id\"\n      >\n        <template #popup>\n          <p class=\"text-title-small\">{{ p.name }}</p>\n          <p class=\"text-body-small text-on-surface-variant\">{{ p.address }}</p>\n          <p class=\"text-body-small text-on-surface-variant\">{{ p.hours }}</p>\n        </template>\n      </MMapMarker>\n    </MMap>\n  </div>\n</template>\n```",
+    "phone": "List and map side by side do not fit: a segmented button switches between them, and a tap in the list switches to the map and flies there. Hide the inactive pane with CSS (`max-md:hidden`) instead of `v-if`, so the map is not destroyed and rebuilt (with its tiles) at every switch.",
+    "wide": "From `md` the list is a fixed 320 px column on the left and the map takes the rest of the height (`h-dvh`). Order the list by distance when you know where the person is; otherwise by city, the same order as on the map from north to south is not a good substitute.",
+    "pitfalls": "- No height, no map: `MMap` has no default height. Give it one (`flex-1` in a `h-dvh` column as above, or `h-96`) and import `maplibre-gl/dist/maplibre-gl.css` (source: pkg:src/components/MMap.vue:2-10).\n- With maplibre-gl 6 and Vite, without `setMapWorker()` (or the `workerUrl` prop) the map stays blank and the console shows a worker error; Nuxt sets it up for you (source: pkg:src/components/MMap.vue:2-10; nuxt:dist/module.mjs:71-86).\n- Changing `center` / `zoom` through `v-model` jumps without animation; for a smooth move use the exposed `map`'s `flyTo` or `easeTo` (source: pkg:src/components/MMap.vue:345-359; pkg:src/components/MMap.vue:374-378).\n- `togglePopup()` closes an open popup: check `getPopup()?.isOpen()` first, as above (source: pkg:src/components/MMapMarker.vue:93-96).\n- The demo style `demotiles.maplibre.org` shows only countries. Use a real style (OpenFreeMap, MapTiler with a key, or your own tile server) and keep its attribution visible.\n- Coordinates are `[lng, lat]` (longitude first), as in GeoJSON; Google Maps links give `lat, lng`. Swapped values put Warsaw in Somalia.\n- A screen reader cannot use the map: the list must carry all the information (address, hours), and the map stays an addition."
+   },
+   "examples": [
+    {
+     "title": "Places beside a map, list and markers in step",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport 'maplibre-gl/dist/maplibre-gl.css'\nimport workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'\nimport { MList, MListItem, MSegmentedButton } from '@m3ui-vue/m3ui-vue'\nimport { MMap, MMapMarker, setMapWorker } from '@m3ui-vue/m3ui-vue/map'\n\n// Once per app (main.ts is a better place); not needed in Nuxt\nsetMapWorker(workerUrl)\n\ninterface Place { id: string, name: string, address: string, hours: string, lngLat: [number, number] }\n\nconst places = ref<Place[]>([\n  { id: 'centrum', name: 'Sklep Centrum', address: 'ul. Marszałkowska 104, Warszawa', hours: 'pn–sb 9–21', lngLat: [21.0118, 52.2319] },\n  { id: 'mokotow', name: 'Sklep Mokotów', address: 'ul. Puławska 145, Warszawa', hours: 'pn–pt 8–20', lngLat: [21.0189, 52.1934] },\n  { id: 'praga', name: 'Sklep Praga', address: 'ul. Targowa 72, Warszawa', hours: 'pn–sb 10–20', lngLat: [21.0398, 52.2511] },\n])\n\nconst center = ref<[number, number]>([21.02, 52.23])\nconst zoom = ref(11)\nconst selected = ref<string | number | null>(null)\nconst view = ref<'list' | 'map'>('list')\nconst views = [\n  { value: 'list' as const, label: 'Lista', icon: 'list' },\n  { value: 'map' as const, label: 'Mapa', icon: 'map' },\n]\n\nconst mapRef = ref<InstanceType<typeof MMap> | null>(null)\n// One marker ref per place id, to open its popup from the list\nconst markers = new Map<string, InstanceType<typeof MMapMarker>>()\nfunction setMarkerRef(id: string, el: unknown) {\n  if (el) markers.set(id, el as InstanceType<typeof MMapMarker>)\n  else markers.delete(id)\n}\n\nfunction showOnMap(place: Place) {\n  selected.value = place.id\n  view.value = 'map'\n  // Animated move; the v-model center and zoom follow when the move ends\n  mapRef.value?.map?.flyTo({ center: place.lngLat, zoom: Math.max(zoom.value, 14) })\n  const marker = markers.get(place.id)?.marker()\n  if (marker && !marker.getPopup()?.isOpen()) marker.togglePopup()\n}\n</script>\n\n<template>\n  <div class=\"flex h-dvh flex-col gap-2 bg-surface p-2 md:flex-row\">\n    <MSegmentedButton v-model=\"view\" :options=\"views\" class=\"md:hidden\" />\n\n    <aside class=\"min-h-0 flex-1 overflow-y-auto rounded-xl bg-surface-container-low md:w-80 md:flex-none\" :class=\"{ 'max-md:hidden': view !== 'list' }\">\n      <h1 class=\"px-4 pb-1 pt-4 text-title-large text-on-surface\">Nasze sklepy</h1>\n      <MList v-model:selected=\"selected\" selectable>\n        <MListItem\n          v-for=\"p in places\"\n          :key=\"p.id\"\n          :value=\"p.id\"\n          icon=\"storefront\"\n          :title=\"p.name\"\n          :subtitle=\"p.address\"\n          :description=\"p.hours\"\n          @click=\"showOnMap(p)\"\n        />\n      </MList>\n    </aside>\n\n    <MMap\n      ref=\"mapRef\"\n      v-model:center=\"center\"\n      v-model:zoom=\"zoom\"\n      map-style=\"https://tiles.openfreemap.org/styles/liberty\"\n      class=\"min-h-0 flex-1 overflow-hidden rounded-xl\"\n      :class=\"{ 'max-md:hidden': view !== 'map' }\"\n    >\n      <MMapMarker\n        v-for=\"p in places\"\n        :key=\"p.id\"\n        :ref=\"(el) => setMarkerRef(p.id, el)\"\n        :lng-lat=\"p.lngLat\"\n        @click=\"selected = p.id\"\n      >\n        <template #popup>\n          <p class=\"text-title-small\">{{ p.name }}</p>\n          <p class=\"text-body-small text-on-surface-variant\">{{ p.address }}</p>\n          <p class=\"text-body-small text-on-surface-variant\">{{ p.hours }}</p>\n        </template>\n      </MMapMarker>\n    </MMap>\n  </div>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "pkg:src/components/MMap.vue:2-10",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MMap.vue#L2-L10"
+    },
+    {
+     "ref": "pkg:src/components/MMap.vue:345-359",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MMap.vue#L345-L359"
+    },
+    {
+     "ref": "pkg:src/components/MMap.vue:374-378",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MMap.vue#L374-L378"
+    },
+    {
+     "ref": "pkg:src/components/MMapMarker.vue:3-8",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MMapMarker.vue#L3-L8"
+    },
+    {
+     "ref": "pkg:src/components/MMapMarker.vue:71-74",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MMapMarker.vue#L71-L74"
+    },
+    {
+     "ref": "pkg:src/components/MMapMarker.vue:93-96",
+     "url": "https://github.com/SrWither/m3ui-vue/blob/63e26b00567aa0b876db7e6d21bb0fc7bcff1ba3/src/components/MMapMarker.vue#L93-L96"
+    },
+    {
+     "ref": "nuxt:dist/module.mjs:71-86",
+     "url": "node_modules/@m3ui-vue/nuxt/dist/module.mjs"
+    }
+   ],
+   "verified": {
+    "by": "R3",
+    "at": "2026-12-04",
     "method": "source-read"
    }
   },

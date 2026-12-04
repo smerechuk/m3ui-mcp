@@ -53326,6 +53326,29 @@
    "text": "MNavigationSuite MFab MAppLayout MTopAppBar MNavigationDrawer MNavigationRail useWindowSizeClass phone tablet desktop Use it for the shell of the whole app: the main destinations (3 to 6) that stay visible and switch the top-level screen."
   },
   {
+   "id": "recipe:booking-date-time",
+   "kind": "recipe",
+   "name": "booking-date-time",
+   "title": "Booking: service, a date field with a calendar, free time slots, contact details",
+   "summary": "Use it to book a visit, a service or a table: the person picks what, then a day in a calendar that opens from a field, then one of the free hours of that day, and leaves a name and a phone number.",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "booking",
+    "reservation",
+    "appointment",
+    "schedule a visit",
+    "date picker field",
+    "date field",
+    "time slot",
+    "available hours",
+    "calendar trigger",
+    "book a table",
+    "pick a date"
+   ],
+   "text": "MSegmentedButton MDatePicker MDatePickerModal MChip MTextField MButton MForm phone tablet desktop Use it to book a visit, a service or a table: the person picks what, then a day in a calendar that opens from a field, then one of the free hours of that day, and leaves a name and a phone number."
+  },
+  {
    "id": "recipe:bottom-sheet-actions",
    "kind": "recipe",
    "name": "bottom-sheet-actions",
@@ -53561,6 +53584,30 @@
    "text": "MTextField MSelect MCheckbox MButton MAlert useToast useWindowSizeClass phone tablet desktop Use it for every screen that collects typed input and can reject it: login, registration, company data, a quantity or a note in a work dialog."
   },
   {
+   "id": "recipe:invoice-line-items",
+   "kind": "recipe",
+   "name": "invoice-line-items",
+   "title": "Invoice form with dynamic line items: add and remove rows, VAT per line, live totals",
+   "summary": "Use it for an invoice, a quote or an order typed by hand: a list of lines (name, quantity, unit, net price, VAT rate), a button that adds a line and puts the cursor in it, a delete button per line,…",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "invoice",
+    "line items",
+    "dynamic rows",
+    "add row",
+    "remove row",
+    "repeater",
+    "order lines",
+    "quote",
+    "vat",
+    "net gross",
+    "totals",
+    "form array"
+   ],
+   "text": "MForm MTextField MNumberField MSelect MIconButton MButton MDivider tablet desktop phone Use it for an invoice, a quote or an order typed by hand: a list of lines (name, quantity, unit, net price, VAT rate), a button that adds a line and puts the cursor in it, a delete button per line, and totals (net, VAT by rate, gross) that update as you type."
+  },
+  {
    "id": "recipe:kanban-board",
    "kind": "recipe",
    "name": "kanban-board",
@@ -53667,6 +53714,29 @@
     "indeterminate"
    ],
    "text": "MLoadingIndicator MSkeleton MProgressBar MCircleProgressBar MLoadingOverlay MPullToRefresh MPageProgress MButton MList MListItem usePageProgress phone tablet desktop Pick the indicator by what the user knows and how long it takes: | Situation | Use | |---|---| | First load of a list or a card, shape of the content is known | `MSkeleton` rows or blocks | | Short wait of unknown length (a few seconds): a button action, a refresh | `loading` on `MButton`, `MLoadingIndicator`, or `MPullToRefresh` | | A process with a known share done (upload, import, sync of N…"
+  },
+  {
+   "id": "recipe:login-password-toggle",
+   "kind": "recipe",
+   "name": "login-password-toggle",
+   "title": "Login form: e-mail and password with a show/hide toggle, remember me, server error",
+   "summary": "Use it for the sign-in screen of an app: an e-mail (or login) and a password, an eye button that shows the password as plain text, \"remember me\", a link to password reset, and one clear message when…",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "login",
+    "sign in",
+    "log in",
+    "password",
+    "show password",
+    "hide password",
+    "password visibility",
+    "remember me",
+    "forgot password",
+    "auth form",
+    "password strength"
+   ],
+   "text": "MForm MTextField MIconButton MCheckbox MButton MPasswordMeter phone tablet desktop Use it for the sign-in screen of an app: an e-mail (or login) and a password, an eye button that shows the password as plain text, \"remember me\", a link to password reset, and one clear message when the server rejects the login."
   },
   {
    "id": "recipe:mobile-scan-screen",
@@ -53805,6 +53875,76 @@
    "text": "MPosKeypad MReceipt MDialog MButton tablet phone Use it for a till on a tablet or a phone: the cashier types the amount, takes cash (the keypad shows what is still due or the change) or a card, and gets a receipt to print."
   },
   {
+   "id": "recipe:product-grid",
+   "kind": "recipe",
+   "name": "product-grid",
+   "title": "Product grid: cards with image, price and rating, filter chips, sort, add to cart",
+   "summary": "Use it for a catalog page: products as cards in a grid that adapts to the width, category filters as chips above it, a sort order, and an \"add to cart\" action on each card.",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "product grid",
+    "product list",
+    "catalog",
+    "shop",
+    "store",
+    "e-commerce",
+    "product card",
+    "price",
+    "rating",
+    "add to cart",
+    "filter",
+    "sort",
+    "category chips"
+   ],
+   "text": "MCard MChip MSelect MRating MButton MEmptyState useToast phone tablet desktop Use it for a catalog page: products as cards in a grid that adapts to the width, category filters as chips above it, a sort order, and an \"add to cart\" action on each card."
+  },
+  {
+   "id": "recipe:profile-edit",
+   "kind": "recipe",
+   "name": "profile-edit",
+   "title": "Edit profile: photo with a round crop, personal fields, save only what changed",
+   "summary": "Use it for the \"Mój profil\" screen: the person's photo (initials while there is none) with a \"change photo\" action that crops it to a circle, the name, e-mail, phone and a short bio, and one…",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "profile",
+    "edit profile",
+    "account settings",
+    "user profile",
+    "avatar upload",
+    "profile photo",
+    "crop image",
+    "change photo",
+    "personal data",
+    "unsaved changes"
+   ],
+   "text": "MAvatar MImageCropper MDialog MForm MTextField MButton MConfirmDialog useToast phone tablet desktop Use it for the \"Mój profil\" screen: the person's photo (initials while there is none) with a \"change photo\" action that crops it to a circle, the name, e-mail, phone and a short bio, and one \"Zapisz\" that is enabled only when something changed."
+  },
+  {
+   "id": "recipe:search-url-sync",
+   "kind": "recipe",
+   "name": "search-url-sync",
+   "title": "Search page synced with the URL: query, filters, sort and page in the address (Nuxt)",
+   "summary": "Use it for a results page that people share, bookmark or return to with the Back button: the search text, the filters, the sort order and the page number live in the URL…",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "search page",
+    "search results",
+    "url sync",
+    "query string",
+    "query params",
+    "shareable search",
+    "back button",
+    "filters in url",
+    "deep link",
+    "debounce search",
+    "router query"
+   ],
+   "text": "MSearchField MChip MSelect MList MListItem MPagination MEmptyState MLoadingIndicator MButton useDebounce phone tablet desktop Use it for a results page that people share, bookmark or return to with the Back button: the search text, the filters, the sort order and the page number live in the URL (`/szukaj?q=karton&kat=Taśmy&sort=price&page=2`)."
+  },
+  {
    "id": "recipe:settings-page",
    "kind": "recipe",
    "name": "settings-page",
@@ -53842,6 +53982,29 @@
     "loading toast"
    ],
    "text": "MButton MListItem MList useToast useUndo phone tablet desktop Use a snackbar for short feedback that does not block work: \"Zapisano\", \"Usunięto pozycję\" with \"Cofnij\", \"Brak połączenia, skan czeka w kolejce\"."
+  },
+  {
+   "id": "recipe:store-locator-map",
+   "kind": "recipe",
+   "name": "store-locator-map",
+   "title": "Store locator: a list of places beside a map, markers with popups, list and map in step",
+   "summary": "Use it to show where a company is: shops, branches, pickup points.",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "store locator",
+    "map with list",
+    "locations",
+    "branches",
+    "pickup points",
+    "shops near me",
+    "markers",
+    "popup",
+    "fly to",
+    "map list sync",
+    "maplibre"
+   ],
+   "text": "MMap MMapMarker MList MListItem MSegmentedButton setMapWorker desktop tablet phone Use it to show where a company is: shops, branches, pickup points."
   },
   {
    "id": "recipe:swipe-to-delete-list",

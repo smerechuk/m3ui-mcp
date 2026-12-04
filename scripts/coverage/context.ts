@@ -41,6 +41,7 @@ export const EXPECTED_IDS: Record<string, string[]> = {
     'loading-states', 'settings-page', 'theme-palette-contrast', 'polish-locale', 'mobile-scan-screen', 'multi-step-wizard',
     'filter-chips', 'dashboard-stat-card', 'otp-verification', 'kanban-board', 'chat-conversation', 'onboarding-carousel',
     'editor-toolbar', 'detail-tabs', 'chart-report', 'loading-error-empty', 'swipe-to-delete-list', 'pos-checkout',
+    'product-grid', 'login-password-toggle', 'booking-date-time', 'profile-edit', 'search-url-sync', 'invoice-line-items', 'store-locator-map',
   ],
 }
 

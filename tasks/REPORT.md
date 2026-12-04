@@ -226,6 +226,7 @@ Wynik **29/30**. Średnio **12,2** wywołania MCP na zadanie, przy 14 w run1 i 1
   - `loading-error-empty` ma wariant Nuxt z `useFetch`;
   - `settings-page` wymienia `MListGroup`;
   - `theme-palette-contrast` ma kolor firmy w czystym Vue i wartość startową `MColorPicker`.
-- **Nadal otwarte:** brakujące przepisy (siatka produktów, logowanie z hasłem, rezerwacja, edycja profilu, wyszukiwarka
-  z URL, faktura, mapa z listą) oraz braki samej biblioteki: licznik `MTextField`, obraz `MAvatar`, komunikat
+- **Nowe przepisy (kolejny commit):** `product-grid`, `login-password-toggle`, `booking-date-time`, `profile-edit`,
+  `search-url-sync`, `invoice-line-items`, `store-locator-map`. Każdy otwiera się z opisu zadania z pomiaru.
+- **Nadal otwarte:** braki samej biblioteki: licznik `MTextField`, obraz `MAvatar`, komunikat
   odrzuconych plików `MFileUpload`, locale `MReceipt`.

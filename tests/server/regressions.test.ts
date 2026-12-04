@@ -492,7 +492,7 @@ describe('dopasowanie przepisu', () => {
     expect(md).toContain('get_api({"name":"MPdfSigner"})')
     expect(md).not.toContain('## Code')
     expect(md.length).toBeLessThan(5000)
-    expect(call(getRecipe, { id: 'login' }, ctx).text).toContain('get_recipe({"id":"form-validation"})')
+    expect(call(getRecipe, { id: 'login' }, ctx).text).toContain('id: `login-password-toggle`') // od run3 jest przepis logowania
     expect(call(getRecipe, { id: 'form-validation' }, ctx).text).not.toContain('No recipe')
   })
 
@@ -606,5 +606,22 @@ describe('braki z trzeciego pomiaru (run3)', () => {
   it('get_recipe z opisem: „Next:” podaje id przepisu, nie opis', () => {
     const md = call(getRecipePublic, { id: 'theme palette contrast switch' }, ctx).text
     expect(md).toContain('Next: get_recipe({"id":"theme-palette-contrast","page":2})')
+  })
+})
+
+describe('przepisy z braków run3', () => {
+  const ctx = createContext()
+
+  it('opis zadania z pomiaru otwiera nowy przepis', () => {
+    const cases: [string, string][] = [
+      ['product grid with cards', 'product-grid'],
+      ['login form with password visibility toggle', 'login-password-toggle'],
+      ['booking form with date picker', 'booking-date-time'],
+      ['edit user profile with avatar', 'profile-edit'],
+      ['search page synced with url query', 'search-url-sync'],
+      ['invoice form with dynamic rows', 'invoice-line-items'],
+      ['store locator map with list', 'store-locator-map'],
+    ]
+    for (const [query, id] of cases) expect(call(getRecipe, { id: query }, ctx).text, query).toContain(`id: \`${id}\``)
   })
 })
