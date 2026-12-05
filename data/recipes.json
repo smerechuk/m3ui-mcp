@@ -1238,7 +1238,7 @@
     "accent color"
    ],
    "sections": {
-    "when": "Use it for a desktop app built with Electron that should look native: an M3 title bar with the app icon, menus (File, Edit, View…) and the window buttons, in the colors of your theme. The title bar and the window composable are not in `@m3ui-vue/m3ui-vue`: they come from the separate package `@m3ui-vue/electron` (MIT, repository m3ui-vue/m3ui-vue-electron; 0.3.0 at the time of writing), which needs Electron 33 or later and `@m3ui-vue/m3ui-vue` 1.13.0 (source: docs@5c4de07:src/pages/integrations/ElectronPage.vue:111-114). This knowledge base does not hold that package's API: `get_api` and `check_template` know only the library, so the props below come from its documentation pages.\n\nThe same Vue app keeps working in a browser: without the Electron bridge the window composable reports `isElectron: false` and its actions do nothing (source: docs@5c4de07:src/pages/integrations/electron/useElectronWindow.vue:84).",
+    "when": "Use it for a desktop app built with Electron that should look native: an M3 title bar with the app icon, menus (File, Edit, View…) and the window buttons, in the colors of your theme. The title bar and the window composable are not in `@m3ui-vue/m3ui-vue`: they come from the separate package `@m3ui-vue/electron` (MIT, repository m3ui-vue/m3ui-vue-electron; 0.3.0 at the time of writing), which needs Electron 33 or later and `@m3ui-vue/m3ui-vue` 1.13.0 (source: docs@5c4de07:src/pages/integrations/ElectronPage.vue:111-114). This knowledge base does not hold that package's API: `get_api` and `check_template` know only the library, so the props below come from its documentation pages.\n\nThe same Vue app keeps working in a browser: without the Electron bridge the window composable reports `isElectron: false` and its actions do nothing (source: docs@5c4de07:src/pages/integrations/electron/useElectronWindow.vue:84). For Tauri, see the `tauri-desktop-app` recipe.",
     "components": "- The package has three entries, all needed: `@m3ui-vue/electron/main` (main process: `m3WindowOptions()` for the `BrowserWindow` options and `setupM3Window(win, options)`, given the same options), `@m3ui-vue/electron/preload` (`exposeM3UI()`, or `createM3Bridge()` inside a bridge of your own) and `@m3ui-vue/electron` (the renderer: the title bar component and `useElectronWindow()`), plus the stylesheet `@m3ui-vue/electron/styles` (source: docs@5c4de07:src/pages/integrations/ElectronPage.vue:9-63).\n- Window options: `controls` (`'native'`, default: the system's buttons recolored from the theme, snap layouts on Windows, real traffic lights on macOS; or `'custom'`: drawn by the bar), `titleBarHeight` (default 40), `overlay` (native button colors before the page loads), `rememberBounds` (reopen with the last size, position and maximized state), `externalLinks` (default `true`: http(s) and mailto links that would open a window go to the system browser) (source: docs@5c4de07:src/pages/integrations/ElectronPage.vue:76-82; docs@5c4de07:src/pages/integrations/ElectronPage.vue:136-138).\n- Title bar props (documentation of the package): `title`, `icon` (an image or a Material Symbol), `menus` (`MenuBarMenu[]`, rendered by `MMenuBar`), `menusPosition` (`'inline'` or `'below'`), `menusVisibility` (`'visible'`, `'compact'`, `'toggle'` on Alt, `'hidden'`), `color` (an M3 role or CSS color, default `'surface'`), `titleAlign`, `syncNativeTheme` (default `true`), and for custom controls `buttons`, `side`, `look`. Event `menu-select(item, menuIndex)`; slots `default`, `icon`, `start`, `end` and `controls` (source: docs@5c4de07:src/pages/integrations/electron/MTitleBar.vue:120-142).\n- `useElectronWindow()`: `isElectron`, `ready`, `controls`, `platform`, `isMac`, `titleBarHeight`, `maximized`, `fullscreen`, `focused`, `accentColor` (refs), and `minimize()`, `toggleMaximize()`, `close()`, `setProgress(0–1 | 'indeterminate' | null)`, `setBadge(count)`, `requestAttention()`, `setTheme()`, `setOverlay()` (source: docs@5c4de07:src/pages/integrations/electron/useElectronWindow.vue:83-100).\n- `MMenuBar` (in the library since 1.13.0) is what the bar renders for `menus`; use it on its own for a bar of your own (source: pkg:src/components/MMenuBar.vue:37-45; lib@9f843a3:CHANGELOG.md:22).",
     "guideline": "M3 has no desktop title bar or menu bar. The package builds them from M3 roles (the bar takes a surface or container role, the native buttons follow it) and keeps Electron's native theme (dialogs, context menus, scrollbars) on the app's light or dark choice, so the window follows the same dark-mode rules as the rest of the app (source: docs@5c4de07:src/pages/integrations/electron/MTitleBar.vue:126-128).",
     "code": "The blocks below use `@m3ui-vue/electron`, which this knowledge base does not contain, so they are marked pseudo: neither type-checked nor validated by `check_template`.\n\n### Main process and preload (electron-vite folders)\n\n```ts\n// pseudo: needs electron and @m3ui-vue/electron\n// src/main/index.ts\nimport { join } from 'node:path'\nimport { app, BrowserWindow } from 'electron'\nimport { m3WindowOptions, setupM3Window, type M3WindowOptions } from '@m3ui-vue/electron/main'\n\nconst m3: M3WindowOptions = { controls: 'native', rememberBounds: true }\n\napp.whenReady().then(() => {\n  const win = new BrowserWindow({\n    width: 1100,\n    height: 720,\n    show: false,\n    ...m3WindowOptions(m3), // after width/height\n    webPreferences: { preload: join(import.meta.dirname, '../preload/index.mjs') },\n  })\n  setupM3Window(win, m3)\n  win.once('ready-to-show', () => win.show())\n})\n\n// src/preload/index.ts\n// import { exposeM3UI } from '@m3ui-vue/electron/preload'\n// exposeM3UI()\n```\n\n### Renderer: the app's root component\n\n```vue\n<!-- pseudo: needs @m3ui-vue/electron -->\n<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { MIconButton, useTheme, type MenuBarMenu } from '@m3ui-vue/m3ui-vue'\nimport { MTitleBar, useElectronWindow } from '@m3ui-vue/electron'\nimport icon from './assets/icon.png'\n\nconst { isDark, cycle } = useTheme()\nconst win = useElectronWindow()\nconst wrap = ref(true)\n\nconst menus = computed<MenuBarMenu[]>(() => [\n  { label: 'File', items: [{ label: 'New', icon: 'add', shortcut: 'Ctrl+N', id: 'new' }, { divider: true }, { label: 'Quit', icon: 'logout', danger: true, onSelect: () => win.close() }] },\n  { label: 'View', items: [{ label: 'Wrap lines', checked: wrap.value, onSelect: () => (wrap.value = !wrap.value) }] },\n])\n</script>\n\n<template>\n  <div class=\"flex h-full flex-col bg-surface text-on-surface\">\n    <MTitleBar title=\"Notes\" :icon=\"icon\" color=\"surface-container\" :menus=\"menus\">\n      <template #end>\n        <MIconButton :icon=\"isDark ? 'light_mode' : 'dark_mode'\" label=\"Theme\" @click=\"cycle()\" />\n      </template>\n    </MTitleBar>\n    <main class=\"min-h-0 flex-1 overflow-auto\">…</main>\n  </div>\n</template>\n```\n\nAdd `@import '@m3ui-vue/electron/styles'` (or `import '@m3ui-vue/electron/styles'` in `main.ts`) next to the library's styles, and `html, body, #app { height: 100%; margin: 0; overflow: hidden; }` so the bar stays on top (source: docs@5c4de07:src/pages/integrations/ElectronPage.vue:51-63).",
@@ -3601,6 +3601,116 @@
     "by": "R3",
     "at": "2026-12-04",
     "method": "source-read"
+   }
+  },
+  {
+   "id": "tauri-desktop-app",
+   "title": "Tauri desktop app: M3 title bar, menus and window state (@m3ui-vue/tauri)",
+   "devices": [
+    "desktop"
+   ],
+   "components": [
+    "MMenuBar",
+    "MIconButton"
+   ],
+   "composables": [
+    "useTheme"
+   ],
+   "guidelines": [
+    "layout-adaptive",
+    "dark-mode-and-contrast"
+   ],
+   "keywords": [
+    "tauri",
+    "tauri 2",
+    "desktop app",
+    "title bar",
+    "titlebar",
+    "window controls",
+    "decorations",
+    "frameless window",
+    "menu bar",
+    "native menu",
+    "mtitlebar",
+    "usetauriwindow",
+    "m3ui-vue/tauri",
+    "tauri-plugin-m3ui",
+    "capabilities",
+    "permissions",
+    "taskbar progress",
+    "badge",
+    "aplikacja desktopowa",
+    "pasek tytułu"
+   ],
+   "sections": {
+    "when": "Use it for a desktop app built with Tauri 2 that should look at home on each system: an M3 title bar with the app icon, menus (File, Edit, View…) and the window's buttons laid out like the desktop's, or the system's own title bar with native menus, plus the theme in the native frame, taskbar progress and badges. The title bar and the window composable are not in `@m3ui-vue/m3ui-vue`: they come from the separate package `@m3ui-vue/tauri` (repository m3ui-vue/m3ui-vue-tauri, which also holds the optional `tauri-plugin-m3ui` crate and a playground app), which needs Tauri 2 and `@m3ui-vue/m3ui-vue` 1.13.0 or later (source: docs@5c4de07:src/pages/integrations/TauriPage.vue:124-136). This knowledge base does not hold that package's API: `get_api` and `check_template` know only the library, so the props below come from its documentation pages.\n\nEverything runs in the Vue app through `@tauri-apps/api`. Outside Tauri the title bar renders as a plain bar without window buttons and the composable is inert (`isTauri: false`), so the same app also runs in a browser (source: docs@5c4de07:src/pages/integrations/tauri/MTitleBar.vue:160-162; docs@5c4de07:src/pages/integrations/tauri/useTauriWindow.vue:99-104). For Electron, see the `electron-desktop-app` recipe.",
+    "components": "- Install `@m3ui-vue/tauri` with `@tauri-apps/api`, and optionally the Rust crate `tauri-plugin-m3ui` (`cargo add` in `src-tauri`, then `.plugin(tauri_plugin_m3ui::init())` on the builder). The plugin matters on Linux only: it reads which window buttons the desktop shows (GNOME shows close alone), turns the system title bar back on in a running window under Wayland and can take a native menu away. Without it the custom buttons are always minimize, maximize and close at the end; on Windows and macOS it does nothing (source: docs@5c4de07:src/pages/integrations/TauriPage.vue:9-18; docs@5c4de07:src/pages/integrations/TauriPage.vue:143-147).\n- Title bar props (documentation of the package): `controls` (`'auto'` default: native on macOS, custom elsewhere; `'custom'`: no decorations, the bar draws the buttons and the menus as an `MMenuBar`; `'native'`: the system's title bar and menus, and on Windows and Linux the bar itself is not shown), `height` (default 40), `title`, `icon` (an image or a Material Symbol), `menus` (`MenuBarMenu[]`), `menusPosition` (`'inline'` or `'below'`), `menusVisibility` (`'visible'`, `'compact'`, `'toggle'` on Alt, `'hidden'`), `color` (an M3 role or CSS color, default `'surface'`), `titleAlign`, `syncNativeTheme` (default `true`), and for custom controls `buttons`, `side`, `look` (`'m3'` or `'traffic-lights'`). Event `menu-select(item, menuIndex)`; slots `default`, `icon`, `start`, `end` and `controls` (`{ minimize, toggleMaximize, close, maximized, focused }`) (source: docs@5c4de07:src/pages/integrations/tauri/MTitleBar.vue:123-147).\n- `useTauriWindow()`: `isTauri`, and the refs `ready`, `controls`, `platform`, `isMac`, `maximized`, `fullscreen`, `focused`, `buttonLayout` (the desktop's buttons per side, Linux with the plugin, else `null`); actions `minimize()`, `toggleMaximize()`, `close()`, `startDragging()`, `setControls(mode)`, `setProgress(0–1 | 'indeterminate' | null)`, `setBadge(count)`, `requestAttention()`, `setTheme()`. Every caller shares one state (source: docs@5c4de07:src/pages/integrations/tauri/useTauriWindow.vue:76-93; docs@5c4de07:src/pages/integrations/tauri/useTauriWindow.vue:99-104).\n- `MMenuBar` (in the library since 1.13.0) is what the bar renders for `menus` with custom controls (source: pkg:src/components/MMenuBar.vue:37-45).",
+    "guideline": "M3 has no desktop title bar or menu bar. The bar takes a surface or container role and, with `syncNativeTheme`, keeps the native frame, dialogs and menus on the app's `useTheme()` choice, so the window follows the same dark-mode rules as the rest of the app (source: docs@5c4de07:src/pages/integrations/tauri/MTitleBar.vue:131-133).",
+    "code": "The blocks below use Tauri and `@m3ui-vue/tauri`, which this knowledge base does not contain, so they are marked pseudo: neither type-checked nor validated by `check_template`.\n\n### Window and permissions (src-tauri)\n\nOpen the window the way the bar will set it, so the system title bar does not flash first: without decorations for Windows and Linux in `tauri.conf.json`, and native controls on macOS in `tauri.macos.conf.json`, which is merged over it (source: docs@5c4de07:src/pages/integrations/TauriPage.vue:20-40; docs@5c4de07:src/pages/integrations/TauriPage.vue:153-160).\n\n```json\n{\n  \"app\": {\n    \"windows\": [\n      { \"label\": \"main\", \"title\": \"Notes\", \"width\": 1100, \"height\": 720, \"decorations\": false }\n    ]\n  }\n}\n```\n\n```json\n{\n  \"app\": {\n    \"windows\": [\n      {\n        \"label\": \"main\", \"title\": \"Notes\", \"width\": 1100, \"height\": 720,\n        \"decorations\": true,\n        \"titleBarStyle\": \"Overlay\",\n        \"hiddenTitle\": true,\n        \"trafficLightPosition\": { \"x\": 16, \"y\": 20 }\n      }\n    ]\n  }\n}\n```\n\n`src-tauri/capabilities/default.json` allows what the bar and the composable call; keep only the lines you use (progress, badge and attention are for `useTauriWindow()`) (source: docs@5c4de07:src/pages/integrations/TauriPage.vue:42-59; docs@5c4de07:src/pages/integrations/TauriPage.vue:97-103):\n\n```json\n{\n  \"identifier\": \"default\",\n  \"windows\": [\"main\"],\n  \"permissions\": [\n    \"core:default\",\n    \"m3ui:default\",\n    \"core:window:allow-minimize\",\n    \"core:window:allow-toggle-maximize\",\n    \"core:window:allow-close\",\n    \"core:window:allow-start-dragging\",\n    \"core:window:allow-set-decorations\",\n    \"core:window:allow-set-title-bar-style\",\n    \"core:window:allow-set-theme\",\n    \"core:window:allow-set-progress-bar\",\n    \"core:window:allow-set-badge-count\",\n    \"core:window:allow-request-user-attention\"\n  ]\n}\n```\n\n### Renderer: the app's root component\n\n```vue\n<!-- pseudo: needs @m3ui-vue/tauri -->\n<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { MIconButton, useTheme, type MenuBarMenu } from '@m3ui-vue/m3ui-vue'\nimport { MTitleBar, useTauriWindow } from '@m3ui-vue/tauri'\nimport icon from './assets/icon.png'\n\nconst { isDark, cycle } = useTheme()\nconst win = useTauriWindow()\nconst wrap = ref(true)\n\nconst menus = computed<MenuBarMenu[]>(() => [\n  { label: 'File', items: [{ label: 'New', icon: 'add', shortcut: 'Ctrl+N', id: 'new' }, { divider: true }, { label: 'Quit', icon: 'logout', danger: true, onSelect: () => win.close() }] },\n  { label: 'View', items: [{ label: 'Word wrap', checked: wrap.value, onSelect: () => (wrap.value = !wrap.value) }] },\n])\n</script>\n\n<template>\n  <div class=\"flex h-full flex-col bg-surface text-on-surface\">\n    <MTitleBar title=\"Notes\" :icon=\"icon\" color=\"surface-container\" :menus=\"menus\">\n      <template #end>\n        <MIconButton :icon=\"isDark ? 'light_mode' : 'dark_mode'\" label=\"Theme\" @click=\"cycle()\" />\n      </template>\n    </MTitleBar>\n    <main class=\"min-h-0 flex-1 overflow-auto\">…</main>\n  </div>\n</template>\n```\n\nImport `@m3ui-vue/tauri/styles` next to the library's styles in `main.ts`, and add `html, body, #app { height: 100%; margin: 0; overflow: hidden; }` so the bar stays on top (source: docs@5c4de07:src/pages/integrations/TauriPage.vue:61-72).",
+    "phone": "Not applicable: this targets Tauri's desktop builds (Windows, macOS, Linux). If the same Vue app is also served on the web, `isTauri` is `false` there and the bar has no window buttons; render the title bar only in Tauri and use the usual adaptive navigation otherwise.",
+    "wide": "- Custom controls are the default on Windows and Linux; on Windows they lose the Windows 11 snap layouts on the maximize button (Tauri cannot draw the system's buttons over the page). Use `controls=\"native\"` there if you need them (source: docs@5c4de07:src/pages/integrations/TauriPage.vue:91-95; docs@5c4de07:src/pages/integrations/TauriPage.vue:162-165).\n- Many menus in a narrow window: `menus-visibility=\"compact\"` puts them behind one ☰ button; `menus-position=\"below\"` gives the classic row under the bar (source: docs@5c4de07:src/pages/integrations/tauri/MTitleBar.vue:129-130).\n- Long jobs: `setProgress()` on the taskbar button or dock icon (`'indeterminate'` animates only on Windows), `requestAttention()` when it ends while the user is elsewhere (source: docs@5c4de07:src/pages/integrations/tauri/useTauriWindow.vue:89-91; docs@5c4de07:src/pages/integrations/TauriPage.vue:114-116).\n- Remembered window size and links in the system browser are not in the package: use Tauri's official `window-state` and `opener` plugins (source: docs@5c4de07:src/pages/integrations/TauriPage.vue:86-89; docs@5c4de07:src/pages/integrations/TauriPage.vue:188-194).",
+    "pitfalls": "- A call without its permission in the window's capabilities is logged in the console and does nothing: a missing `allow-start-dragging` means a bar that does not move the window, a missing `allow-set-decorations` a `controls` mode that is never applied (source: docs@5c4de07:src/pages/integrations/TauriPage.vue:169-170; docs@5c4de07:src/pages/integrations/TauriPage.vue:97-103).\n- Set the window's decorations in `tauri.conf.json` to match `controls`; otherwise the system title bar shows first and disappears when the bar applies its mode (source: docs@5c4de07:src/pages/integrations/TauriPage.vue:153-155).\n- With custom controls the shortcut texts in the menus are only hints: bind the keys yourself. With native controls the native menu binds them, so do not bind them again; native menus show no icons and show `selected` as a check (source: docs@5c4de07:src/pages/integrations/tauri/MTitleBar.vue:207-217).\n- The bar drags the window from empty space; buttons, links and inputs stay clickable, and anything else that should be clickable needs `data-no-drag` (source: docs@5c4de07:src/pages/integrations/tauri/MTitleBar.vue:160-162).\n- The badge works on macOS and some Linux launchers, not on Windows (source: docs@5c4de07:src/pages/integrations/TauriPage.vue:115).\n- `check_template` does not validate the package's components: it skips names imported from `@m3ui-vue/tauri`, so typos in its props are not caught."
+   },
+   "examples": [
+    {
+     "title": "Window and permissions (src-tauri)",
+     "lang": "json",
+     "nuxt": false,
+     "code": "{\n  \"app\": {\n    \"windows\": [\n      { \"label\": \"main\", \"title\": \"Notes\", \"width\": 1100, \"height\": 720, \"decorations\": false }\n    ]\n  }\n}"
+    },
+    {
+     "title": "Window and permissions (src-tauri)",
+     "lang": "json",
+     "nuxt": false,
+     "code": "{\n  \"app\": {\n    \"windows\": [\n      {\n        \"label\": \"main\", \"title\": \"Notes\", \"width\": 1100, \"height\": 720,\n        \"decorations\": true,\n        \"titleBarStyle\": \"Overlay\",\n        \"hiddenTitle\": true,\n        \"trafficLightPosition\": { \"x\": 16, \"y\": 20 }\n      }\n    ]\n  }\n}"
+    },
+    {
+     "title": "Window and permissions (src-tauri)",
+     "lang": "json",
+     "nuxt": false,
+     "code": "{\n  \"identifier\": \"default\",\n  \"windows\": [\"main\"],\n  \"permissions\": [\n    \"core:default\",\n    \"m3ui:default\",\n    \"core:window:allow-minimize\",\n    \"core:window:allow-toggle-maximize\",\n    \"core:window:allow-close\",\n    \"core:window:allow-start-dragging\",\n    \"core:window:allow-set-decorations\",\n    \"core:window:allow-set-title-bar-style\",\n    \"core:window:allow-set-theme\",\n    \"core:window:allow-set-progress-bar\",\n    \"core:window:allow-set-badge-count\",\n    \"core:window:allow-request-user-attention\"\n  ]\n}"
+    },
+    {
+     "title": "Renderer: the app's root component",
+     "lang": "vue",
+     "nuxt": false,
+     "code": "<!-- pseudo: needs @m3ui-vue/tauri -->\n<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { MIconButton, useTheme, type MenuBarMenu } from '@m3ui-vue/m3ui-vue'\nimport { MTitleBar, useTauriWindow } from '@m3ui-vue/tauri'\nimport icon from './assets/icon.png'\n\nconst { isDark, cycle } = useTheme()\nconst win = useTauriWindow()\nconst wrap = ref(true)\n\nconst menus = computed<MenuBarMenu[]>(() => [\n  { label: 'File', items: [{ label: 'New', icon: 'add', shortcut: 'Ctrl+N', id: 'new' }, { divider: true }, { label: 'Quit', icon: 'logout', danger: true, onSelect: () => win.close() }] },\n  { label: 'View', items: [{ label: 'Word wrap', checked: wrap.value, onSelect: () => (wrap.value = !wrap.value) }] },\n])\n</script>\n\n<template>\n  <div class=\"flex h-full flex-col bg-surface text-on-surface\">\n    <MTitleBar title=\"Notes\" :icon=\"icon\" color=\"surface-container\" :menus=\"menus\">\n      <template #end>\n        <MIconButton :icon=\"isDark ? 'light_mode' : 'dark_mode'\" label=\"Theme\" @click=\"cycle()\" />\n      </template>\n    </MTitleBar>\n    <main class=\"min-h-0 flex-1 overflow-auto\">…</main>\n  </div>\n</template>"
+    }
+   ],
+   "sources": [
+    {
+     "ref": "docs@5c4de07:src/pages/integrations/TauriPage.vue:9-117",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/integrations/TauriPage.vue#L9-L117"
+    },
+    {
+     "ref": "docs@5c4de07:src/pages/integrations/TauriPage.vue:124-194",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/integrations/TauriPage.vue#L124-L194"
+    },
+    {
+     "ref": "docs@5c4de07:src/pages/integrations/tauri/MTitleBar.vue:123-147",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/integrations/tauri/MTitleBar.vue#L123-L147"
+    },
+    {
+     "ref": "docs@5c4de07:src/pages/integrations/tauri/MTitleBar.vue:154-162",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/integrations/tauri/MTitleBar.vue#L154-L162"
+    },
+    {
+     "ref": "docs@5c4de07:src/pages/integrations/tauri/MTitleBar.vue:207-217",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/integrations/tauri/MTitleBar.vue#L207-L217"
+    },
+    {
+     "ref": "docs@5c4de07:src/pages/integrations/tauri/useTauriWindow.vue:47-104",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/integrations/tauri/useTauriWindow.vue#L47-L104"
+    },
+    {
+     "ref": "pkg:src/components/MMenuBar.vue:37-45",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MMenuBar.vue#L37-L45"
+    }
+   ],
+   "verified": {
+    "by": "update-1.13.1",
+    "at": "2026-12-05",
+    "method": "demo-read"
    }
   },
   {

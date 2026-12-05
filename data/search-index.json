@@ -54623,6 +54623,38 @@
    "text": "MSwipeToDismiss MList MListItem MCheckbox MIcon MPullToRefresh MFab useToast phone tablet Use it on a phone list where removing an item is frequent and easy to undo (tasks, notifications, messages): the user swipes a row sideways, it disappears at once, and a snackbar offers \"Undo\" for a few seconds."
   },
   {
+   "id": "recipe:tauri-desktop-app",
+   "kind": "recipe",
+   "name": "tauri-desktop-app",
+   "title": "Tauri desktop app: M3 title bar, menus and window state (@m3ui-vue/tauri)",
+   "summary": "Use it for a desktop app built with Tauri 2 that should look at home on each system: an M3 title bar with the app icon, menus (File, Edit, View…) and the window's buttons laid out like the…",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "tauri",
+    "tauri 2",
+    "desktop app",
+    "title bar",
+    "titlebar",
+    "window controls",
+    "decorations",
+    "frameless window",
+    "menu bar",
+    "native menu",
+    "mtitlebar",
+    "usetauriwindow",
+    "m3ui-vue/tauri",
+    "tauri-plugin-m3ui",
+    "capabilities",
+    "permissions",
+    "taskbar progress",
+    "badge",
+    "aplikacja desktopowa",
+    "pasek tytułu"
+   ],
+   "text": "MMenuBar MIconButton useTheme desktop Use it for a desktop app built with Tauri 2 that should look at home on each system: an M3 title bar with the app icon, menus (File, Edit, View…) and the window's buttons laid out like the desktop's, or the system's own title bar with native menus, plus the theme in the native frame, taskbar progress and badges."
+  },
+  {
    "id": "recipe:theme-palette-contrast",
    "kind": "recipe",
    "name": "theme-palette-contrast",

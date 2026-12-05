@@ -23,7 +23,7 @@ verified:
 
 Use it for a desktop app built with Electron that should look native: an M3 title bar with the app icon, menus (File, Edit, View…) and the window buttons, in the colors of your theme. The title bar and the window composable are not in `@m3ui-vue/m3ui-vue`: they come from the separate package `@m3ui-vue/electron` (MIT, repository m3ui-vue/m3ui-vue-electron; 0.3.0 at the time of writing), which needs Electron 33 or later and `@m3ui-vue/m3ui-vue` 1.13.0 (source: docs@5c4de07:src/pages/integrations/ElectronPage.vue:111-114). This knowledge base does not hold that package's API: `get_api` and `check_template` know only the library, so the props below come from its documentation pages.
 
-The same Vue app keeps working in a browser: without the Electron bridge the window composable reports `isElectron: false` and its actions do nothing (source: docs@5c4de07:src/pages/integrations/electron/useElectronWindow.vue:84).
+The same Vue app keeps working in a browser: without the Electron bridge the window composable reports `isElectron: false` and its actions do nothing (source: docs@5c4de07:src/pages/integrations/electron/useElectronWindow.vue:84). For Tauri, see the `tauri-desktop-app` recipe.
 
 ## Components
 

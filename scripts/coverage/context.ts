@@ -43,6 +43,7 @@ export const EXPECTED_IDS: Record<string, string[]> = {
     'editor-toolbar', 'detail-tabs', 'chart-report', 'loading-error-empty', 'swipe-to-delete-list', 'pos-checkout',
     'product-grid', 'login-password-toggle', 'booking-date-time', 'profile-edit', 'search-url-sync', 'invoice-line-items', 'store-locator-map',
     'electron-desktop-app',
+    'tauri-desktop-app',
   ],
 }
 
