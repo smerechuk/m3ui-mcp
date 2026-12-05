@@ -14,7 +14,9 @@
     "m3ui",
     "material-design-3",
     "vue",
-    "nuxt"
+    "nuxt",
+    "material-design",
+    "ai-tools"
   ],
   "type": "module",
   "engines": {
@@ -67,5 +69,9 @@
     "typescript-eslint": "8.74.0",
     "vitest": "5.1.2",
     "vue-tsc": "3.3.14"
+  },
+  "homepage": "https://github.com/smerechuk/m3ui-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/smerechuk/m3ui-mcp/issues"
   }
 }

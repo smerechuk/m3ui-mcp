@@ -17,6 +17,19 @@ describe('docs match the versions from SOURCES.lock.json', () => {
     expect(intro).toContain(`\`@m3ui-vue/nuxt\` (${nuxt})`)
   })
 
+  it('README badges and the "What\'s inside" counts match the packages and data/manifest.json', () => {
+    const readme = read('README.md')
+    expect(readme).toContain(`m3ui--vue-${lib}-`)
+    expect(readme).toContain(`nuxt-${nuxt}-`)
+    const { counts } = JSON.parse(read('data/manifest.json'))
+    const inside = readme.split('## What\'s inside')[1]!.split('\n### ')[0]!
+    for (const [row, key] of [['Components', 'components'], ['Recipes', 'recipes'], ['Examples', 'examples'], ['Guidelines', 'guidelines'],
+      ['Icons', 'icons'], ['Types and tokens', 'types']] as const) {
+      const line = inside.split('\n').find((l) => l.startsWith(`| ${row} |`))!
+      expect(line, row).toMatch(new RegExp(`\\b${counts[key]}\\b`))
+    }
+  })
+
   it('the gaps.md heading and intro mention the current version', () => {
     const [heading, , intro] = read('content/gaps.md').split('\n')
     expect(heading).toBe(`# Gaps and limitations of \`@m3ui-vue/m3ui-vue\` ${lib}`)
