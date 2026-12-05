@@ -67,7 +67,7 @@ Since 1.11.0 the presets use plural forms, and the Nuxt module accepts every pre
 
 # Gaps against M3 and M3 Expressive guidelines
 
-The following entries are flagged by the guideline cards in `foundations/` and `expressive/` (the `gap` field). They cover mechanisms the library does not implement, or implements only partially, in version 1.13.0.
+The following entries are flagged by the guideline cards in `foundations/` and `expressive/` (the `gap` field). They cover mechanisms the library does not implement, or implements only partially, in version 1.13.1.
 
 <a id="reduced-motion-springs"></a>
 ## Reduced motion (prefers-reduced-motion)
