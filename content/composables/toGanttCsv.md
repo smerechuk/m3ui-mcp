@@ -13,9 +13,9 @@ sources:
   - "pkg:src/composables/ganttSchedule.ts"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md:452"
-  - "docs@6fd42e9:src/pages/components/gantt/MGantt.vue"
-  - "docs@6fd42e9:src/examples/roadmap/RoadmapExample.vue"
+  - "lib@ed784d6:CHANGELOG.md:481"
+  - "docs@a6729cf:src/pages/components/gantt/MGantt.vue"
+  - "docs@a6729cf:src/examples/roadmap/RoadmapExample.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---
@@ -138,5 +138,5 @@ const csv = computed(() => toGanttCsv(tasks.value))
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Import and Export demo).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Import and Export demo).
 - Example apps that use it: `roadmap` exports CSV, JSON or Microsoft Project from its top bar (https://m3ui.dev/examples/roadmap).

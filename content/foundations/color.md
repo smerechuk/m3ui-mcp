@@ -355,7 +355,7 @@ Components paint statuses with these roles: `MAlert` (`warning-container`, `succ
 `info` stays `secondary-container`), `MChip` (`tone` `warning` is a named tone), `MStatCard` and `MKanban` columns
 (`color="warning"`) (source: pkg:src/components/MAlert.vue:34-55; pkg:src/components/MSnackbar.vue:50-87;
 pkg:src/components/MChip.vue:20; pkg:src/components/MChip.vue:102; pkg:src/components/MStatCard.vue:23;
-lib@79fce0d:CHANGELOG.md:31).
+lib@ed784d6:CHANGELOG.md:60).
 
 ```vue
 <script setup lang="ts">

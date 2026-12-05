@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/MCreditCardInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/inputs/MCreditCardInput.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/inputs/MCreditCardInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -53,7 +53,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 ## Lifecycle and SSR
 
-Pure, synchronous and side-effect free; safe on the server and in the browser. No Nuxt auto-import: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:203; nuxt:dist/module.mjs:67-71).
+Pure, synchronous and side-effect free; safe on the server and in the browser. No Nuxt auto-import: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:205; nuxt:dist/module.mjs:67-71).
 
 ## Behavior
 
@@ -146,4 +146,4 @@ When building a payment or billing screen, let a payment provider's hosted field
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Helpers exported since 1.4.0 (source: lib@79fce0d:CHANGELOG.md:280).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Helpers exported since 1.4.0 (source: lib@ed784d6:CHANGELOG.md:309).

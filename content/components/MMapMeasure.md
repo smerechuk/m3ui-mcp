@@ -18,17 +18,17 @@ sources:
   - "pkg:src/composables/useMap.ts:38-42"
   - "pkg:src/composables/_useEscapeStack.ts:1-35"
   - "pkg:src/composables/useThemeTokens.ts:59-108"
-  - "pkg:src/composables/useLocale.ts:257-261"
+  - "pkg:src/composables/useLocale.ts:265-269"
   - "pkg:src/__tests__/MMapTools.test.ts:41-183"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@79fce0d:CHANGELOG.md:526"
-  - "lib@79fce0d:CHANGELOG.md:535"
-  - "lib@79fce0d:CHANGELOG.md:636"
-  - "docs@6fd42e9:src/pages/components/map/MMapMeasure.vue"
-  - "docs@6fd42e9:src/examples/orvian/OrvianExample.vue:80"
-  - "docs@6fd42e9:src/examples/registry.ts:126"
+  - "lib@ed784d6:CHANGELOG.md:555"
+  - "lib@ed784d6:CHANGELOG.md:564"
+  - "lib@ed784d6:CHANGELOG.md:665"
+  - "docs@a6729cf:src/pages/components/map/MMapMeasure.vue"
+  - "docs@a6729cf:src/examples/orvian/OrvianExample.vue:80"
+  - "docs@a6729cf:src/examples/registry.ts:126"
   - "pkg:src/components/MMapIdentify.vue:47"
 verified:
   by: "R2"
@@ -74,7 +74,7 @@ verified:
 
 ## Accessibility
 
-- Control buttons carry localized `title` (adopted into M3 tooltips and `aria-label` by `MMap`) and `aria-pressed` states (`t.mapMeasureDistance`, `t.mapMeasureArea`, `t.mapClearMeasurements`), and each measurement delete chip button has `aria-label` and `title` (`t.mapDeleteMeasurement`) with a visible focus outline (`focus-visible:outline-2 focus-visible:outline-on-primary`) (source: pkg:src/components/MMapMeasure.vue:413-454; pkg:src/composables/useLocale.ts:257-261).
+- Control buttons carry localized `title` (adopted into M3 tooltips and `aria-label` by `MMap`) and `aria-pressed` states (`t.mapMeasureDistance`, `t.mapMeasureArea`, `t.mapClearMeasurements`), and each measurement delete chip button has `aria-label` and `title` (`t.mapDeleteMeasurement`) with a visible focus outline (`focus-visible:outline-2 focus-visible:outline-on-primary`) (source: pkg:src/components/MMapMeasure.vue:413-454; pkg:src/composables/useLocale.ts:265-269).
 - Keyboard shortcuts `Enter` and `Escape` finish the active draft; vertex addition and editing are pointer/touch interactions (source: pkg:src/components/MMapMeasure.vue:224-227; pkg:src/components/MMapMeasure.vue:324-366).
 
 ## SSR / Nuxt
@@ -217,5 +217,5 @@ const activeMode = ref<'distance' | 'area' | null>(null)
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapMeasure.vue and https://m3ui.dev/components/map/mmapmeasure
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapMeasure.vue and https://m3ui.dev/components/map/mmapmeasure
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

@@ -12,17 +12,17 @@ keywords: [kanban, board, drag and drop, columns, cards, wip limit, workflow, li
 sources:
   - "pkg:src/components/MKanban.vue:1-815"
   - "pkg:src/__tests__/MKanban.test.ts:48-150"
-  - "pkg:src/composables/useLocale.ts:125"
-  - "pkg:src/composables/useLocale.ts:200-210"
-  - "pkg:src/composables/useLocale.ts:756"
-  - "pkg:src/composables/useLocale.ts:826-836"
+  - "pkg:src/composables/useLocale.ts:127"
+  - "pkg:src/composables/useLocale.ts:204-214"
+  - "pkg:src/composables/useLocale.ts:764"
+  - "pkg:src/composables/useLocale.ts:834-844"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:58-62"
-  - "lib@79fce0d:CHANGELOG.md:535"
-  - "lib@79fce0d:CHANGELOG.md:851-884"
-  - "lib@79fce0d:CHANGELOG.md:940"
-  - "docs@6fd42e9:src/pages/components/advanced/MKanban.vue"
+  - "lib@ed784d6:CHANGELOG.md:564"
+  - "lib@ed784d6:CHANGELOG.md:880-913"
+  - "lib@ed784d6:CHANGELOG.md:969"
+  - "docs@a6729cf:src/pages/components/advanced/MKanban.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -49,7 +49,7 @@ verified:
 
 - Horizontal scroll container (`overflow-x-auto snap-x snap-proximity`) holding `<section>` columns (`w-72 shrink-0 rounded-lg bg-surface-container`) (source: pkg:src/components/MKanban.vue:714-723).
 - Column header: optional color dot (`primary`, `secondary`, `tertiary`, `error`, `success`, `warning` since 1.11.0), truncated `<h3>` title, and pill counter (`count` or `count/limit`), replaced cleanly by `#column-header` (`{ column, count }`) (source: pkg:src/components/MKanban.vue:684-692; pkg:src/components/MKanban.vue:733-750).
-- Column body (`role="list"`): dashed insertion placeholder, `role="listitem"` cards (`bg-surface-container-low`, `p-4`, `rounded-md`), or an empty-column dashed box with `inbox` icon and `emptyText ?? locale.noItems` (source: pkg:src/components/MKanban.vue:753-806; lib@79fce0d:CHANGELOG.md:940).
+- Column body (`role="list"`): dashed insertion placeholder, `role="listitem"` cards (`bg-surface-container-low`, `p-4`, `rounded-md`), or an empty-column dashed box with `inbox` icon and `emptyText ?? locale.noItems` (source: pkg:src/components/MKanban.vue:753-806; lib@ed784d6:CHANGELOG.md:969).
 - Optional `#column-footer` (`{ column }`) rendered below the card list when provided (source: pkg:src/components/MKanban.vue:808-810).
 - `#card` slot receives `{ card, column, dragging }` where `dragging` is true while the card is lifted by pointer, settling, or grabbed by keyboard (source: pkg:src/components/MKanban.vue:693; pkg:src/components/MKanban.vue:789-791).
 
@@ -72,8 +72,8 @@ verified:
 ## Accessibility
 
 - Each column body has `role="list"` and an aria-label set to `column.title`; each card has `role="listitem"`, `tabindex="0"`, and aria-grabbed reflecting `grabbedId === card.id` (source: pkg:src/components/MKanban.vue:756-771).
-- Keyboard reordering: press `Space` to grab a card, `ArrowUp` / `ArrowDown` to move within the column, `ArrowLeft` / `ArrowRight` to move between adjacent columns, `Space` or `Enter` to drop, and `Escape` (with `stopPropagation()`) to cancel and restore the original board state (source: pkg:src/components/MKanban.vue:584-663; pkg:src/__tests__/MKanban.test.ts:88-99; lib@79fce0d:CHANGELOG.md:535).
-- Screen-reader announcements render in an `aria-live="assertive" aria-atomic="true"` region using locale keys `reorderGrabbed`, `reorderDropped`, `reorderCancelled`, and `kanbanMoved` (source: pkg:src/components/MKanban.vue:572-663; pkg:src/components/MKanban.vue:813; pkg:src/composables/useLocale.ts:200-210).
+- Keyboard reordering: press `Space` to grab a card, `ArrowUp` / `ArrowDown` to move within the column, `ArrowLeft` / `ArrowRight` to move between adjacent columns, `Space` or `Enter` to drop, and `Escape` (with `stopPropagation()`) to cancel and restore the original board state (source: pkg:src/components/MKanban.vue:584-663; pkg:src/__tests__/MKanban.test.ts:88-99; lib@ed784d6:CHANGELOG.md:564).
+- Screen-reader announcements render in an `aria-live="assertive" aria-atomic="true"` region using locale keys `reorderGrabbed`, `reorderDropped`, `reorderCancelled`, and `kanbanMoved` (source: pkg:src/components/MKanban.vue:572-663; pkg:src/components/MKanban.vue:813; pkg:src/composables/useLocale.ts:204-214).
 
 ## SSR / Nuxt
 
@@ -225,5 +225,5 @@ function addCard(columnId: string | number) {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MKanban.vue and https://m3ui.dev/components/advanced/mkanban
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MKanban.vue and https://m3ui.dev/components/advanced/mkanban
 - Used by example app: `desktop` (https://m3ui.dev/examples).

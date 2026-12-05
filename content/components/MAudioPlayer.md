@@ -14,12 +14,12 @@ sources:
   - "pkg:src/composables/useMediaPlayer.ts:1-406"
   - "pkg:src/media.ts:1-5"
   - "pkg:src/__tests__/MAudioPlayer.test.ts:1-75"
-  - "lib@79fce0d:CHANGELOG.md:429"
+  - "lib@ed784d6:CHANGELOG.md:458"
   - "nuxt:dist/module.mjs:7-17"
   - "nuxt:dist/module.mjs:58-63"
   - "pkg:src/components/MVideoPlayer.vue:485-491"
-  - "docs@6fd42e9:src/pages/components/media/MAudioPlayer.vue"
-  - "docs@6fd42e9:src/examples/files/components/Viewer.vue:88"
+  - "docs@a6729cf:src/pages/components/media/MAudioPlayer.vue"
+  - "docs@a6729cf:src/examples/files/components/Viewer.vue:88"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -217,5 +217,5 @@ const playing = ref(false)
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/media/MAudioPlayer.vue and https://m3ui.dev/components/media/maudioplayer
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/media/MAudioPlayer.vue and https://m3ui.dev/components/media/maudioplayer
 - Used by example apps: `files` (https://m3ui.dev/examples/files).

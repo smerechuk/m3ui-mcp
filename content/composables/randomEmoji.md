@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MEmojiSelector.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 ---
 
@@ -36,7 +36,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 ## Lifecycle and SSR
 
 - **Not deterministic**: the server and the browser would choose different emoji, so calling it during server render produces a hydration mismatch. Call it in `onMounted`, in an event handler, or use a seeded pick (see `allEmojis`, advanced example) (inferred from source: pkg:src/data/emojis.ts:44-45).
-- No other side effects or browser APIs. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:317; nuxt:dist/module.mjs:67-71).
+- No other side effects or browser APIs. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:337; nuxt:dist/module.mjs:67-71).
 
 ## Behavior
 
@@ -115,4 +115,4 @@ Do not use random emoji to signal status on warehouse screens; use `useToast` te
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MEmojiSelector.vue (the component the data belongs to). `MEmojiButton` is the in-library use (source: pkg:src/components/MEmojiButton.vue:44-46).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MEmojiSelector.vue (the component the data belongs to). `MEmojiButton` is the in-library use (source: pkg:src/components/MEmojiButton.vue:44-46).

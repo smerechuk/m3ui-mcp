@@ -6,8 +6,8 @@ metadata. Versions and checksums: `SOURCES.lock.json`.
 
 ## @m3ui-vue/m3ui-vue and @m3ui-vue/nuxt
 
-- Packages: `@m3ui-vue/m3ui-vue` (https://github.com/SrWither/m3ui-vue), `@m3ui-vue/nuxt`
-  (https://github.com/SrWither/m3ui-vue-nuxt). Both licensed MIT; copyright holder per `LICENSE` files: Fadel
+- Packages: `@m3ui-vue/m3ui-vue` (https://github.com/m3ui-vue/m3ui-vue), `@m3ui-vue/nuxt`
+  (https://github.com/m3ui-vue/m3ui-vue-nuxt). Both licensed MIT; copyright holder per `LICENSE` files: Fadel
   (GitHub account SrWither).
 - Used: descriptions and signatures from `dist/api.json`, `dist/API.md`, `.d.ts` files, token and class names
   from `src/styles/`, locale keys from `src/locales/`, module options from `dist/module.d.mts`; short source-code
@@ -49,7 +49,7 @@ SOFTWARE.
 
 ## Unlicensed content (links and original summaries only)
 
-- `SrWither/m3ui-vue-docs` (demo pages, example apps, `llms.txt`, `llms-full.txt` from https://m3ui.dev):
+- `m3ui-vue/m3ui-vue-docs` (demo pages, example apps, `llms.txt`, `llms-full.txt` from https://m3ui.dev):
   the repository carries no license. Nothing from it is copied into `data/` or `content/`: we store the path,
   SHA, URL, an original summary, and the list of components used. A working copy lives in `.cache/` (outside
   git) and is read only by the `get_demo_source` tool on the user's machine.

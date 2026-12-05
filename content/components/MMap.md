@@ -17,7 +17,7 @@ sources:
   - "pkg:src/composables/useMapLayers.ts:27-44"
   - "pkg:src/composables/_mapStyle.ts:1-45"
   - "pkg:src/composables/_storageKeys.ts:1-34"
-  - "pkg:src/composables/useLocale.ts:233-246"
+  - "pkg:src/composables/useLocale.ts:241-254"
   - "pkg:src/map.ts:1-32"
   - "pkg:src/__tests__/MMap.test.ts:36-176"
   - "pkg:src/__tests__/MMap.test.ts:294-307"
@@ -26,12 +26,12 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:7-17"
   - "nuxt:dist/module.mjs:73-88"
-  - "lib@79fce0d:CHANGELOG.md:194-195"
-  - "lib@79fce0d:CHANGELOG.md:515-526"
-  - "lib@79fce0d:CHANGELOG.md:614"
-  - "lib@79fce0d:CHANGELOG.md:633-646"
-  - "docs@6fd42e9:src/pages/components/map/MMap.vue"
-  - "docs@6fd42e9:src/examples/registry.ts:124-126"
+  - "lib@ed784d6:CHANGELOG.md:223-224"
+  - "lib@ed784d6:CHANGELOG.md:544-555"
+  - "lib@ed784d6:CHANGELOG.md:643"
+  - "lib@ed784d6:CHANGELOG.md:662-675"
+  - "docs@a6729cf:src/pages/components/map/MMap.vue"
+  - "docs@a6729cf:src/examples/registry.ts:124-126"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -40,7 +40,7 @@ verified:
 
 ## Summary
 
-`MMap` is a MapLibre GL wrapper exported from `@m3ui-vue/m3ui-vue/map` (not an M3 spec component) that styles MapLibre's controls, popups, attribution, and default markers with M3 tokens and Material Symbols icons, localizes MapLibre UI strings via `M3Locale`, exposes reactive viewport `v-model:*` bindings and local storage view persistence, and provides `MapContext` for child map components and `useMap()` (source: pkg:src/components/MMap.vue:2-20; pkg:src/components/MMap.vue:118-119; pkg:src/map.ts:1-8; lib@79fce0d:CHANGELOG.md:633).
+`MMap` is a MapLibre GL wrapper exported from `@m3ui-vue/m3ui-vue/map` (not an M3 spec component) that styles MapLibre's controls, popups, attribution, and default markers with M3 tokens and Material Symbols icons, localizes MapLibre UI strings via `M3Locale`, exposes reactive viewport `v-model:*` bindings and local storage view persistence, and provides `MapContext` for child map components and `useMap()` (source: pkg:src/components/MMap.vue:2-20; pkg:src/components/MMap.vue:118-119; pkg:src/map.ts:1-8; lib@ed784d6:CHANGELOG.md:662).
 
 ## Usage
 
@@ -53,7 +53,7 @@ verified:
 
 - Interactive restaurant/event floor plans or venue seat pickers: use `MFloorPlan` or `MSeatMap`.
 - Static raster images or anatomical diagrams: use `MLightbox` or `MBodyMap`.
-- Apps that cannot install the optional `maplibre-gl` peer dependency (`^5.0.0 || ^6.0.0`) (source: pkg:src/components/MMap.vue:7-8; lib@79fce0d:CHANGELOG.md:194).
+- Apps that cannot install the optional `maplibre-gl` peer dependency (`^5.0.0 || ^6.0.0`) (source: pkg:src/components/MMap.vue:7-8; lib@ed784d6:CHANGELOG.md:223).
 
 ## Anatomy and variants
 
@@ -82,7 +82,7 @@ verified:
 
 ## Accessibility
 
-- Built-in MapLibre controls and popup close buttons receive localized `M3Locale` strings (`mapTitle`, `mapZoomIn`, `mapZoomOut`, `mapResetBearing`, `mapFindMyLocation`, `mapEnterFullscreen`, `mapExitFullscreen`, `mapToggleAttribution`, `close`, etc.) (source: pkg:src/components/MMap.vue:188-206; pkg:src/composables/useLocale.ts:233-246).
+- Built-in MapLibre controls and popup close buttons receive localized `M3Locale` strings (`mapTitle`, `mapZoomIn`, `mapZoomOut`, `mapResetBearing`, `mapFindMyLocation`, `mapEnterFullscreen`, `mapExitFullscreen`, `mapToggleAttribution`, `close`, etc.) (source: pkg:src/components/MMap.vue:188-206; pkg:src/composables/useLocale.ts:241-254).
 - Buttons inside `.maplibregl-ctrl` keep an `aria-label` when their native `title` is moved to `data-m3-tip`, show keyboard focus rings (`inset 0 0 0 2px var(--color-secondary)`), and display the M3 tooltip on keyboard focus-visible (source: pkg:src/components/MMap.vue:218-256; pkg:src/components/MMap.vue:473-475).
 - `fullscreen` wraps the `.m3-map` root rather than just the canvas, keeping keyboard focus and tooltips functional inside fullscreen mode (source: pkg:src/components/MMap.vue:162; pkg:src/components/MMap.vue:210-211).
 
@@ -90,7 +90,7 @@ verified:
 
 - Safe on SSR: `maplibre-gl` is imported only inside the client mount hook, browser local storage is read and written only in client hooks, and the default slot stays unrendered on the server until `map` exists; `ssr.test.ts` verifies server rendering outputs the empty container without throwing (source: pkg:src/components/MMap.vue:282-324; pkg:src/components/MMap.vue:396; pkg:src/__tests__/ssr.test.ts:94-99).
 - Nuxt auto-imports `<MMap>` from `@m3ui-vue/m3ui-vue/map` **only when** `maplibre-gl` is resolvable in `nuxt.options.modulesDir` (source: nuxt:dist/module.mjs:15; nuxt:dist/module.mjs:52-63).
-- With `maplibre-gl` 6, `@m3ui-vue/nuxt` (`mapWorker: true` by default) automatically injects a client plugin calling `setMapWorker()` with `maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url`; set `m3ui: { mapWorker: false }` in `nuxt.config` if you configure the worker yourself. You still need to import `maplibre-gl/dist/maplibre-gl.css` (source: nuxt:dist/module.mjs:73-88; lib@79fce0d:CHANGELOG.md:195).
+- With `maplibre-gl` 6, `@m3ui-vue/nuxt` (`mapWorker: true` by default) automatically injects a client plugin calling `setMapWorker()` with `maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url`; set `m3ui: { mapWorker: false }` in `nuxt.config` if you configure the worker yourself. You still need to import `maplibre-gl/dist/maplibre-gl.css` (source: nuxt:dist/module.mjs:73-88; lib@ed784d6:CHANGELOG.md:224).
 
 ## Examples
 
@@ -244,7 +244,7 @@ const adapter = orvianAdapter()
 
 ## Pitfalls
 
-- **Blank map with `maplibre-gl` 6**: MapLibre 6 loads its worker from a separate file; without `setMapWorker()` or `workerUrl` under a bundler like Vite, the canvas stays blank (in Nuxt, `@m3ui-vue/nuxt` handles this automatically when `mapWorker` is `true`) (source: pkg:src/components/MMap.vue:9-10; pkg:src/components/MMap.vue:65-69; lib@79fce0d:CHANGELOG.md:195).
+- **Blank map with `maplibre-gl` 6**: MapLibre 6 loads its worker from a separate file; without `setMapWorker()` or `workerUrl` under a bundler like Vite, the canvas stays blank (in Nuxt, `@m3ui-vue/nuxt` handles this automatically when `mapWorker` is `true`) (source: pkg:src/components/MMap.vue:9-10; pkg:src/components/MMap.vue:65-69; lib@ed784d6:CHANGELOG.md:224).
 - **Missing CSS or height**: forgetting `maplibre-gl/dist/maplibre-gl.css` or omitting a height class collapses the map or breaks control/popup positioning (source: pkg:src/components/MMap.vue:7-8; pkg:src/components/MMap.vue:392-393).
 - **`persist` overrides initial `center`/`zoom`**: when `persist` is enabled and browser local storage already stores a view, saved coordinates win over `center`, `zoom`, `bearing`, and `pitch` props on mount; pass unique string keys if you render multiple persisted maps on the same origin (source: pkg:src/components/MMap.vue:60-63; pkg:src/components/MMap.vue:289-295; pkg:src/__tests__/MMap.test.ts:121-126).
 - **Viewport two-way bindings update only on `moveend`**: `update:center`, `update:zoom`, `update:bearing`, and `update:pitch` fire when a gesture or animation finishes, not on every frame during panning, and programmatic prop changes jump immediately via `jumpTo` (source: pkg:src/components/MMap.vue:314-319; pkg:src/components/MMap.vue:345-359). For an animated move use the exposed MapLibre map: `mapRef.value?.map?.flyTo({ center, zoom })` (or `easeTo`); the `v-model:center` follows on `moveend` (source: pkg:src/components/MMap.vue:374-378).
@@ -257,5 +257,5 @@ const adapter = orvianAdapter()
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMap.vue and https://m3ui.dev/components/map/mmap
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMap.vue and https://m3ui.dev/components/map/mmap
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

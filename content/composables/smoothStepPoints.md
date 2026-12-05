@@ -13,7 +13,7 @@ sources:
   - "pkg:src/__tests__/flowLayout.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
+  - "lib@ed784d6:CHANGELOG.md"
   - "https://m3ui.dev/llms-full.txt"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ---
@@ -27,7 +27,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 - Use it to build a custom orthogonal edge (a different corner style, a jump-over marker at crossings), to place a label on a chosen segment, or to turn the default route into a `route` for editing with `pointsToRoute` (source: pkg:src/composables/flowPaths.ts:92-138; pkg:src/composables/flowPaths.ts:205-227).
 - Same parameters as `getSmoothStepPath` minus `borderRadius`: the two ends, the sides (`sourcePosition` default `'bottom'`, `targetPosition` default `'top'`), `offset` (default 20), `centerX`, `centerY` (source: pkg:src/composables/flowPaths.ts:84-96).
 - Inside `MFlow` the same function gives the corners used for hit-testing and for the grips of `edgesReroutable` (source: pkg:src/components/MFlow.vue:725-732).
-- `centerX` / `centerY` were added in 1.3.8 (source: lib@79fce0d:CHANGELOG.md:302).
+- `centerX` / `centerY` were added in 1.3.8 (source: lib@ed784d6:CHANGELOG.md:331).
 - Import from `@m3ui-vue/m3ui-vue/flow`.
 
 ## Returns
@@ -55,7 +55,7 @@ Results from running the function (not rounded; ends `(0,0)` to `(200,100)` unle
 - The test pins the first two rows and the "behind" case through `pts[1]`, `pts.at(-2)` and `pts.at(-1)` (source: pkg:src/__tests__/flowLayout.test.ts:90-106).
 - A "room" case needs the ends at least `2 * offset` apart along the facing axis; closer than that the path detours (source: pkg:src/composables/flowPaths.ts:105; pkg:src/composables/flowPaths.ts:119).
 - `centerX` moves the vertical middle run, `centerY` the horizontal one; each only where such a run exists (for `right` to `left` with room, `centerX`: `[0,0] [60,0] [60,100] [200,100]` for `centerX: 60`) (inferred from source: pkg:src/composables/flowPaths.ts:107; pkg:src/composables/flowPaths.ts:115; pkg:src/composables/flowPaths.ts:120-127).
-- `MFlow` adds `centerX` / `centerY` itself when `edgeSpacing` separates parallel runs (source: pkg:src/components/MFlow.vue:722; lib@79fce0d:CHANGELOG.md:299).
+- `MFlow` adds `centerX` / `centerY` itself when `edgeSpacing` separates parallel runs (source: pkg:src/components/MFlow.vue:722; lib@ed784d6:CHANGELOG.md:328).
 
 ## Examples
 
@@ -170,8 +170,8 @@ const points = smoothStepPoints({ sourceX: 0, sourceY: 0, targetX: 100, targetY:
 - The `centerX` / `centerY` you pass are used only for the middle run of the matching case; for a perpendicular pair (a side to a top) there is no middle run and they are ignored (source: pkg:src/composables/flowPaths.ts:129-136).
 - The result is a polyline for the shape **without** the user's `route`. For an edge that has one use `routePoints`; `MFlow` itself picks one or the other the same way (source: pkg:src/components/MFlow.vue:725-732).
 - Points are plain arrays `[x, y]`, not `{ x, y }` objects (source: pkg:src/composables/flowPaths.ts:80).
-- `since` is `null` because the changelog never announces the function: the 1.3.0 entry lists the other path helpers, and 1.3.8 only mentions it as taking `centerX` / `centerY` (source: lib@79fce0d:CHANGELOG.md:442; lib@79fce0d:CHANGELOG.md:302).
+- `since` is `null` because the changelog never announces the function: the 1.3.0 entry lists the other path helpers, and 1.3.8 only mentions it as taking `centerX` / `centerY` (source: lib@ed784d6:CHANGELOG.md:471; lib@ed784d6:CHANGELOG.md:331).
 
 ## Demo
 
-- No demo page of its own; used by `MFlow`'s step edges: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.
+- No demo page of its own; used by `MFlow`'s step edges: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.

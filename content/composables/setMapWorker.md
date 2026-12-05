@@ -16,8 +16,8 @@ sources:
   - "nuxt:dist/module.mjs"
   - "nuxt:dist/module.d.mts"
   - "nuxt:README.md"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/main.ts"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/main.ts"
   - "https://m3ui.dev/composables/usemap.md"
 verified: { by: "v04-map-media-pdf", at: "2026-11-28", method: "test-read" }
 ---
@@ -30,7 +30,7 @@ Stores one default URL of MapLibre's worker for every `MMap`; `MMap` passes it t
 
 - Call it once at app startup (client side), before any `MMap` mounts. With Vite: `import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'` then `setMapWorker(workerUrl)` (source: pkg:src/composables/useMap.ts:11-16).
 - A single map can override it with the `workerUrl` prop of `MMap`; the prop wins over the global value (source: pkg:src/components/MMap.vue:66-69; pkg:src/components/MMap.vue:287; pkg:src/__tests__/MMap.test.ts:47-60).
-- maplibre-gl 5 does not need it; maplibre-gl 6 runs its worker from a separate file that the bundler has to emit (source: lib@79fce0d:CHANGELOG.md:195).
+- maplibre-gl 5 does not need it; maplibre-gl 6 runs its worker from a separate file that the bundler has to emit (source: lib@ed784d6:CHANGELOG.md:224).
 - Pass `undefined` to clear the default (source: pkg:src/composables/useMap.ts:17-19; pkg:src/__tests__/MMap.test.ts:59).
 - Why not call maplibre's own `setWorkerUrl()`: that would load `maplibre-gl` at startup, while `setMapWorker` only stores a string and `MMap` applies it after it loads maplibre for the first map (source: pkg:src/composables/useMap.ts:14-15).
 
@@ -128,5 +128,5 @@ export default defineNuxtPlugin(() => {
 
 ## Demo
 
-- The docs app calls it in its `main.ts` next to `setPdfWorker` (source: docs@6fd42e9:src/main.ts:17-19).
+- The docs app calls it in its `main.ts` next to `setPdfWorker` (source: docs@a6729cf:src/main.ts:17-19).
 - Site: https://m3ui.dev/composables/usemap (the worker is described with `useMap`).

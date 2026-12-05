@@ -14,9 +14,9 @@ sources:
   - "pkg:src/__tests__/useMediaPlayer.test.ts"
   - "pkg:src/media.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/composables/useMediaPlayer.vue"
-  - "docs@6fd42e9:src/examples/files/README.md"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/composables/useMediaPlayer.vue"
+  - "docs@a6729cf:src/examples/files/README.md"
   - "https://m3ui.dev/composables/usemediaplayer.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -187,5 +187,5 @@ const player = useM3MediaPlayer({ media: audio })
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useMediaPlayer.vue ; site: https://m3ui.dev/composables/usemediaplayer.
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useMediaPlayer.vue ; site: https://m3ui.dev/composables/usemediaplayer.
 - Example app `files` uses `MAudioPlayer` / `MVideoPlayer` (the components built on this composable) in its viewer: https://m3ui.dev/examples/files.

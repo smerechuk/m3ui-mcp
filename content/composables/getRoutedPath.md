@@ -14,7 +14,7 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
+  - "lib@ed784d6:CHANGELOG.md"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/components/_MFlowEdge.vue"
 verified: { by: "v05-flow", at: "2026-11-28", method: "source-read" }
@@ -164,4 +164,4 @@ const d = getRoutedPath({ sourceX: 0, sourceY: 0, sourcePosition: 'right', targe
 
 ## Demo
 
-- No demo page of its own; see `edgesReroutable` on the MFlow page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.
+- No demo page of its own; see `edgesReroutable` on the MFlow page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.

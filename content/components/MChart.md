@@ -16,9 +16,9 @@ sources:
   - "pkg:src/__tests__/MChart.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/advanced/MChart.vue"
-  - "docs@6fd42e9:src/examples/registry.ts"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/advanced/MChart.vue"
+  - "docs@a6729cf:src/examples/registry.ts"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -33,7 +33,7 @@ verified:
 
 ### When to use
 
-- Standard analytics visualizations (`line`, `bar`, `pie`, `doughnut`, `radar`) in manager dashboards, KPI panels, and reporting views (source: pkg:src/components/MChart.vue:10; docs@6fd42e9:src/examples/registry.ts:45).
+- Standard analytics visualizations (`line`, `bar`, `pie`, `doughnut`, `radar`) in manager dashboards, KPI panels, and reporting views (source: pkg:src/components/MChart.vue:10; docs@a6729cf:src/examples/registry.ts:45).
 - Charts that must recolor automatically when switching light/dark theme, color palette, contrast level, or seed palette (source: pkg:src/components/MChart.vue:41-50; pkg:src/__tests__/MChart.test.ts:32-47; pkg:src/__tests__/MChart.test.ts:88-99).
 
 ### When not to use
@@ -58,7 +58,7 @@ verified:
 - `useThemeTokens` resolves 17 M3 color roles from `document.documentElement` into concrete color strings because Canvas 2D cannot read CSS variables directly, and updates them after theme, `data-palette`, `data-contrast`, or generated palette style changes (source: pkg:src/components/MChart.vue:41-50; pkg:src/composables/useThemeTokens.ts:59-108).
 - For `pie` and `doughnut`, `colors` cycles once per slice (backgroundColor) and borderColor defaults to `surface`; for `line`, `bar`, and `radar`, `colors` cycles once per dataset, filling solid color on `bar` and semi-transparent tint (`0.15` for `line`, `0.2` for `radar`) underneath lines/areas (source: pkg:src/components/MChart.vue:76-97).
 - Any backgroundColor, borderColor, or pointBackgroundColor explicitly set on a dataset overrides the generated theme color (source: pkg:src/components/MChart.vue:94; pkg:src/__tests__/MChart.test.ts:66-72).
-- `--font-sans` is read from `document.documentElement` on setup and re-read on mount and after `document.fonts?.ready`, falling back to `'Roboto', system-ui, sans-serif` (source: pkg:src/components/MChart.vue:54-57; pkg:src/components/MChart.vue:100-101; lib@79fce0d:CHANGELOG.md:905).
+- `--font-sans` is read from `document.documentElement` on setup and re-read on mount and after `document.fonts?.ready`, falling back to `'Roboto', system-ui, sans-serif` (source: pkg:src/components/MChart.vue:54-57; pkg:src/components/MChart.vue:100-101; lib@ed784d6:CHANGELOG.md:934).
 - `options` overrides base settings via recursive object merge (arrays and primitives are replaced directly) (source: pkg:src/components/MChart.vue:198-211).
 
 ## Styling
@@ -201,5 +201,5 @@ const options = {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MChart.vue and https://m3ui.dev/components/advanced/mchart
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MChart.vue and https://m3ui.dev/components/advanced/mchart
 - Used by example apps: `dashboard` (https://m3ui.dev/examples).

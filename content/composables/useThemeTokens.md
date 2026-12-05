@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/_storageKeys.ts"
   - "pkg:src/components/MScheme.vue"
   - "pkg:src/__tests__/useThemeTokens.test.ts"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/composables/useThemeTokens.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/composables/useThemeTokens.vue"
   - "https://m3ui.dev/composables/usethemetokens.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
@@ -159,7 +159,7 @@ const series = computed(() => [
 </template>
 ```
 
-`MChart` already goes through `useThemeTokens` for its axes, legend and tooltips (source: lib@79fce0d:CHANGELOG.md:536), so use this composable only for colours you pass in yourself.
+`MChart` already goes through `useThemeTokens` for its axes, legend and tooltips (source: lib@ed784d6:CHANGELOG.md:565), so use this composable only for colours you pass in yourself.
 
 ## Pitfalls
 
@@ -173,4 +173,4 @@ const series = computed(() => [
 ## Demo
 
 - Docs: https://m3ui.dev/composables/usethemetokens.md
-- Source: docs@6fd42e9:src/pages/composables/useThemeTokens.vue
+- Source: docs@a6729cf:src/pages/composables/useThemeTokens.vue

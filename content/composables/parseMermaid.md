@@ -12,7 +12,7 @@ sources:
   - "pkg:src/__tests__/flowFormats.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
+  - "lib@ed784d6:CHANGELOG.md"
   - "https://m3ui.dev/llms-full.txt"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ---
@@ -185,4 +185,4 @@ const edges = ref(g.edges)
 
 ## Demo
 
-- No demo page of its own; described in the changelog entry of the flow family (source: lib@79fce0d:CHANGELOG.md:443). Site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.
+- No demo page of its own; described in the changelog entry of the flow family (source: lib@ed784d6:CHANGELOG.md:472). Site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.

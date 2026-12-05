@@ -12,8 +12,8 @@ sources:
   - "pkg:src/components/MReceipt.vue:34"
   - "pkg:src/components/MReceipt.vue:87-96"
   - "pkg:src/components/MReceipt.vue:125-134"
-  - "pkg:src/composables/useLocale.ts:1625-1628"
-  - "pkg:src/composables/useLocale.ts:1634-1637"
+  - "pkg:src/composables/useLocale.ts:1687-1690"
+  - "pkg:src/composables/useLocale.ts:1696-1699"
 verified:
   by: "R3"
   at: "2026-12-04"
@@ -126,7 +126,7 @@ function newSale() {
 </template>
 ```
 
-The keypad's "Do zapłaty", "Reszta", "Usuń" and the receipt's "Razem" come from the app locale: add the `keypad*` and `receipt*` keys of the `polish-locale` recipe and `lang: 'pl'`, or they are English and amounts are formatted as `12.50` (source: pkg:src/composables/useLocale.ts:1625-1628; pkg:src/composables/useLocale.ts:1634-1637).
+The keypad's "Do zapłaty", "Reszta", "Usuń" and the receipt's "Razem" come from the app locale: add the `keypad*` and `receipt*` keys of the `polish-locale` recipe and `lang: 'pl'`, or they are English and amounts are formatted as `12.50` (source: pkg:src/composables/useLocale.ts:1687-1690; pkg:src/composables/useLocale.ts:1696-1699).
 
 ## Phone
 

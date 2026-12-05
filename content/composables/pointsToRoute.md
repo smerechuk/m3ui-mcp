@@ -14,7 +14,7 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
+  - "lib@ed784d6:CHANGELOG.md"
   - "https://m3ui.dev/llms-full.txt"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ---
@@ -29,7 +29,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 - `sourcePosition` (default `'bottom'`) decides whether the first leg is horizontal (`left` / `right`) or vertical. Pass the side the edge really leaves from, or the axes come out swapped (source: pkg:src/composables/flowPaths.ts:206-209).
 - `targetPosition` is optional. With it, a last corner that only exists to arrive square to the target's side is **not** kept, because `routePoints` rebuilds it as the nodes move. Without it the last corner is kept (source: pkg:src/composables/flowPaths.ts:220-221).
 - The input is cleaned first (repeated and collinear points removed), so extra points on a straight run do no harm (source: pkg:src/composables/flowPaths.ts:207).
-- `MFlow` uses the same conversion when you drag a segment and when a branch splits an edge into two halves (the `routes` of the `branch` event) (source: pkg:src/components/MFlow.vue:1359; pkg:src/components/MFlow.vue:1972-1973; lib@79fce0d:CHANGELOG.md:373).
+- `MFlow` uses the same conversion when you drag a segment and when a branch splits an edge into two halves (the `routes` of the `branch` event) (source: pkg:src/components/MFlow.vue:1359; pkg:src/components/MFlow.vue:1972-1973; lib@ed784d6:CHANGELOG.md:402).
 - Import from `@m3ui-vue/m3ui-vue/flow`.
 
 ## Returns
@@ -158,4 +158,4 @@ const route = pointsToRoute([[0, 0], [50, 0], [50, 80], [100, 80]], 'right', 'le
 
 ## Demo
 
-- No demo page of its own; see `edgesReroutable` on the MFlow page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.
+- No demo page of its own; see `edgesReroutable` on the MFlow page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.

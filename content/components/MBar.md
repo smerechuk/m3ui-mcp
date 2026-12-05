@@ -11,8 +11,8 @@ related: [MWindow, MTopAppBar, MAppBar, MToolbar, MIconButton]
 keywords: [title bar, electron, frameless window, window controls, minimize maximize close, drag region, desktop app, app region]
 sources:
   - "pkg:src/components/MBar.vue"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/overlays/MBar.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/overlays/MBar.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -57,7 +57,7 @@ A draggable title bar for frameless Electron windows (`frame: false`). It only d
 
 ## Accessibility
 
-- The control buttons have `aria-label` "Minimize", "Maximize" or "Restore", and "Close". The strings are fixed English text, not taken from `M3Locale` (searched the file for locale usage; the keys `windowMinimize`, `windowMaximize` and `windowRestore` belong to `MWindow`) (inferred from source: pkg:src/components/MBar.vue:127-153; lib@79fce0d:CHANGELOG.md:814).
+- The control buttons have `aria-label` "Minimize", "Maximize" or "Restore", and "Close". The strings are fixed English text, not taken from `M3Locale` (searched the file for locale usage; the keys `windowMinimize`, `windowMaximize` and `windowRestore` belong to `MWindow`) (inferred from source: pkg:src/components/MBar.vue:127-153; lib@ed784d6:CHANGELOG.md:843).
 - Control buttons are 46 by 36 px by default, a pointer-oriented size, not a touch target (source: pkg:src/components/MBar.vue:159-165).
 - Do not put the bar's `title` in the only accessible name of the window: set `document.title` in the app (inferred from source: pkg:src/components/MBar.vue:88-154).
 
@@ -181,5 +181,5 @@ const maximized = ref(false)
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/overlays/MBar.vue; site: https://m3ui.dev/components/overlays/mbar.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/overlays/MBar.vue; site: https://m3ui.dev/components/overlays/mbar.
 - No example app uses it (checked `src/examples`).

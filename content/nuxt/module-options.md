@@ -12,7 +12,7 @@ sources:
   - "nuxt:README.md:98-113"
   - "pkg:src/plugin.ts:27-124"
   - "pkg:src/composables/themeInitScript.ts:15-54"
-  - "nuxtrepo@f3f1e3c:CHANGELOG.md:19-86"
+  - "nuxtrepo@3a11195:CHANGELOG.md:30-97"
   - "pkg:src/locales/ar.ts:4-6"
 verified:
   by: "R2"
@@ -82,7 +82,7 @@ The remaining options are passed unchanged to `createM3UI()`: `palette`, `persis
 
 ### Version requirements
 
-Options newer than the module's first release need a matching library: `cookies` 1.0.3, a first-visit device guess 1.2.0, `storagePrefix` 1.2.2, `mapWorker` 1.6.0, `dir` and the `ar` locale 1.9.0, `ripple` 1.10.0, `motionScheme`, `reducedMotion` and the `pl` locale 1.11.0 (source: nuxtrepo@f3f1e3c:CHANGELOG.md:10-14; nuxtrepo@f3f1e3c:CHANGELOG.md:22; nuxtrepo@f3f1e3c:CHANGELOG.md:32-34; nuxtrepo@f3f1e3c:CHANGELOG.md:65-68; nuxtrepo@f3f1e3c:CHANGELOG.md:94-115). The installed module 0.8.0 was tested with library 1.11.0 (source: nuxtrepo@f3f1e3c:CHANGELOG.md:16-17).
+Options newer than the module's first release need a matching library: `cookies` 1.0.3, a first-visit device guess 1.2.0, `storagePrefix` 1.2.2, `mapWorker` 1.6.0, `dir` and the `ar` locale 1.9.0, `ripple` 1.10.0, `motionScheme`, `reducedMotion` and the `pl` locale 1.11.0 (source: nuxtrepo@3a11195:CHANGELOG.md:21-25; nuxtrepo@3a11195:CHANGELOG.md:33; nuxtrepo@3a11195:CHANGELOG.md:43-45; nuxtrepo@3a11195:CHANGELOG.md:76-79; nuxtrepo@3a11195:CHANGELOG.md:105-126). The installed module 0.8.0 was tested with library 1.11.0 (source: nuxtrepo@3a11195:CHANGELOG.md:27-28).
 
 ## Examples
 

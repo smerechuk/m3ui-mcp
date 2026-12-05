@@ -17,9 +17,9 @@ sources:
   - "pkg:src/composables/_springAnimation.ts:26-74"
   - "pkg:src/__tests__/MTransition.test.ts:15-39"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:668"
-  - "lib@79fce0d:CHANGELOG.md:731"
-  - "docs@6fd42e9:src/pages/components/utility/MTransition.vue"
+  - "lib@ed784d6:CHANGELOG.md:697"
+  - "lib@ed784d6:CHANGELOG.md:760"
+  - "docs@a6729cf:src/pages/components/utility/MTransition.vue"
   - "https://m3.material.io/styles/motion/transitions/transition-patterns"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -183,5 +183,5 @@ const mode = ref<'list' | 'detail'>('list')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MTransition.vue; site: https://m3ui.dev/components/utility/mtransition.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MTransition.vue; site: https://m3ui.dev/components/utility/mtransition.
 - Not used directly in any upstream example app in `docs@a6d865f`.

@@ -18,8 +18,8 @@ sources:
   - "pkg:src/__tests__/hydration.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/runtime/plugin.js"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/composables/useWindowSizeClass.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/composables/useWindowSizeClass.vue"
   - "https://m3ui.dev/composables/usewindowsizeclass.md"
   - "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -180,5 +180,5 @@ const emit = defineEmits<{ scan: [] }>()
 ## Demo
 
 - Docs: https://m3ui.dev/composables/usewindowsizeclass.md
-- Source: docs@6fd42e9:src/pages/composables/useWindowSizeClass.vue
-- Used by many example apps, for instance docs@6fd42e9:src/examples/dashboard/DashboardExample.vue and docs@6fd42e9:src/examples/mail/MailExample.vue.
+- Source: docs@a6729cf:src/pages/composables/useWindowSizeClass.vue
+- Used by many example apps, for instance docs@a6729cf:src/examples/dashboard/DashboardExample.vue and docs@a6729cf:src/examples/mail/MailExample.vue.

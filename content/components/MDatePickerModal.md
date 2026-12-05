@@ -18,15 +18,15 @@ sources:
   - "pkg:src/components/MDatePickerModal.vue:168-272"
   - "pkg:src/components/MDialog.vue:56-72"
   - "pkg:src/composables/_useCalendarMonth.ts:24-103"
-  - "pkg:src/composables/useLocale.ts:690-703"
+  - "pkg:src/composables/useLocale.ts:698-711"
   - "pkg:src/__tests__/pickerModals.test.ts:20-112"
   - "pkg:src/__tests__/calendarMonth.test.ts:49-117"
   - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:247"
-  - "lib@79fce0d:CHANGELOG.md:612-613"
-  - "lib@79fce0d:CHANGELOG.md:1335"
-  - "docs@6fd42e9:src/pages/components/inputs/MDatePickerModal.vue"
+  - "lib@ed784d6:CHANGELOG.md:276"
+  - "lib@ed784d6:CHANGELOG.md:641-642"
+  - "lib@ed784d6:CHANGELOG.md:1364"
+  - "docs@a6729cf:src/pages/components/inputs/MDatePickerModal.vue"
   - "https://m3.material.io/components/date-pickers/overview"
   - "pkg:src/components/_MYearGrid.vue:43-53"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
@@ -195,4 +195,4 @@ const waveDate = ref<string | null>('2026-11-28')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MDatePickerModal.vue; site: https://m3ui.dev/components/inputs/mdatepickermodal.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MDatePickerModal.vue; site: https://m3ui.dev/components/inputs/mdatepickermodal.

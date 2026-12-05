@@ -14,15 +14,15 @@ sources:
   - "pkg:src/__tests__/MPagination.test.ts"
   - "pkg:src/composables/useLocale.ts"
   - "pkg:src/plugin.ts"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/navigation/MPagination.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/navigation/MPagination.vue"
   - "pkg:src/locales/pl.ts"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
 
 ## Summary
 
-A pager in two variants: `simple` (default), a range label ("11–20 of 25"), a page label ("Page 2 of 3") and previous/next icon buttons; and, since 1.11.0, `pages`, the page numbers between the arrows (1 … 4 5 6 … 20) with the current one highlighted. `showFirstLast` adds first/last buttons. It does not slice your data: you pass `page`, `perPage` and `total` and apply the page yourself (source: pkg:src/components/MPagination.vue:1-28; pkg:src/components/MPagination.vue:70-133; lib@79fce0d:CHANGELOG.md:14).
+A pager in two variants: `simple` (default), a range label ("11–20 of 25"), a page label ("Page 2 of 3") and previous/next icon buttons; and, since 1.11.0, `pages`, the page numbers between the arrows (1 … 4 5 6 … 20) with the current one highlighted. `showFirstLast` adds first/last buttons. It does not slice your data: you pass `page`, `perPage` and `total` and apply the page yourself (source: pkg:src/components/MPagination.vue:1-28; pkg:src/components/MPagination.vue:70-133; lib@ed784d6:CHANGELOG.md:43).
 
 ## Usage
 
@@ -66,9 +66,9 @@ A pager in two variants: `simple` (default), a range label ("11–20 of 25"), a 
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MPagination>`. Strings come from `useLocale()`, which reads the app locale provided by `createM3UI({ locale })` or the Nuxt module's `locale` option (source: pkg:src/composables/useLocale.ts:1819-1832; pkg:src/plugin.ts:206-208).
-- Without any locale the text is English: "1–10 of 25", "Page 1 of 3", "Previous page", "Next page". The texts are filled with `formatMessage` in the locale's `lang` (source: pkg:src/components/MPagination.vue:33-40; pkg:src/composables/useLocale.ts:1134-1137).
-- Since 1.11.0 the Polish preset covers all of them: `createM3UI({ locale: plLocale })`, or `m3ui: { locale: 'pl' }` in Nuxt (see the `polish-locale` recipe) (source: pkg:src/locales/pl.ts:195-196).
+- Auto-imported as `<MPagination>`. Strings come from `useLocale()`, which reads the app locale provided by `createM3UI({ locale })` or the Nuxt module's `locale` option (source: pkg:src/composables/useLocale.ts:1923-1936; pkg:src/plugin.ts:206-208).
+- Without any locale the text is English: "1–10 of 25", "Page 1 of 3", "Previous page", "Next page". The texts are filled with `formatMessage` in the locale's `lang` (source: pkg:src/components/MPagination.vue:33-40; pkg:src/composables/useLocale.ts:1196-1199).
+- Since 1.11.0 the Polish preset covers all of them: `createM3UI({ locale: plLocale })`, or `m3ui: { locale: 'pl' }` in Nuxt (see the `polish-locale` recipe) (source: pkg:src/locales/pl.ts:197-198).
 
 ## Examples
 
@@ -172,5 +172,5 @@ const total = computed(() => data.value?.total ?? 0)
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MPagination.vue; site: https://m3ui.dev/components/navigation/mpagination.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MPagination.vue; site: https://m3ui.dev/components/navigation/mpagination.
 - No example app uses it directly.

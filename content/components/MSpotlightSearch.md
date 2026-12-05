@@ -14,22 +14,22 @@ sources:
   - "pkg:src/composables/_useScrollLock.ts:1-41"
   - "pkg:src/composables/_useEscapeStack.ts:1-35"
   - "pkg:src/composables/useLocale.ts:8-9"
-  - "pkg:src/composables/useLocale.ts:133-136"
-  - "pkg:src/composables/useLocale.ts:207"
-  - "pkg:src/composables/useLocale.ts:661-662"
-  - "pkg:src/composables/useLocale.ts:763-766"
-  - "pkg:src/composables/useLocale.ts:833"
+  - "pkg:src/composables/useLocale.ts:135-138"
+  - "pkg:src/composables/useLocale.ts:211"
+  - "pkg:src/composables/useLocale.ts:669-670"
+  - "pkg:src/composables/useLocale.ts:771-774"
+  - "pkg:src/composables/useLocale.ts:841"
   - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:58-62"
-  - "lib@79fce0d:CHANGELOG.md:535"
-  - "lib@79fce0d:CHANGELOG.md:586"
-  - "lib@79fce0d:CHANGELOG.md:619"
-  - "lib@79fce0d:CHANGELOG.md:788"
-  - "lib@79fce0d:CHANGELOG.md:918"
-  - "lib@79fce0d:CHANGELOG.md:1024"
-  - "lib@79fce0d:CHANGELOG.md:1085"
-  - "docs@6fd42e9:src/pages/components/advanced/MSpotlightSearch.vue"
+  - "lib@ed784d6:CHANGELOG.md:564"
+  - "lib@ed784d6:CHANGELOG.md:615"
+  - "lib@ed784d6:CHANGELOG.md:648"
+  - "lib@ed784d6:CHANGELOG.md:817"
+  - "lib@ed784d6:CHANGELOG.md:947"
+  - "lib@ed784d6:CHANGELOG.md:1053"
+  - "lib@ed784d6:CHANGELOG.md:1114"
+  - "docs@a6729cf:src/pages/components/advanced/MSpotlightSearch.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -54,7 +54,7 @@ verified:
 
 ## Anatomy and variants
 
-- Teleported to `body` inside `<Transition name="m3-spot" appear>`, rendered on a `fixed inset-0 z-50 bg-scrim/32 pt-[12vh]` backdrop (source: pkg:src/components/MSpotlightSearch.vue:176-182; lib@79fce0d:CHANGELOG.md:1024).
+- Teleported to `body` inside `<Transition name="m3-spot" appear>`, rendered on a `fixed inset-0 z-50 bg-scrim/32 pt-[12vh]` backdrop (source: pkg:src/components/MSpotlightSearch.vue:176-182; lib@ed784d6:CHANGELOG.md:1053).
 - Overlay card (`max-w-xl rounded-2xl bg-surface-container-high shadow-elevation-3`):
   - Search input row: 24px `search` `MIcon` (`text-primary`), `<input type="text">` (`h-14`), and on the right either a 20px `MSpinner` when `loading` is true or a clear button (`close` icon) when query text is non-empty (source: pkg:src/components/MSpotlightSearch.vue:183-205).
   - Results panel (`max-h-96`, rendered only when trimmed query is non-empty): grouped by `category`, each result `<button>` showing optional circular `bg-primary-container` icon badge, `title`, optional `description`, and trailing `arrow_forward` icon; when `results` is empty and `!loading`, shows `search_off` icon and `noResultsText` (source: pkg:src/components/MSpotlightSearch.vue:79-89; pkg:src/components/MSpotlightSearch.vue:208-244).
@@ -67,8 +67,8 @@ verified:
 - **Results visibility**: the entire results drawer is hidden while the trimmed input is empty, even if `results` is non-empty (source: pkg:src/components/MSpotlightSearch.vue:79; pkg:src/components/MSpotlightSearch.vue:208).
 - **Selection & reset**: clicking a result or pressing `Enter` emits `select` with the `SpotlightResult`, resets the query and active index, and emits `update:modelValue` `false` (note clearing the query triggers one `search` with `""`) (source: pkg:src/components/MSpotlightSearch.vue:91-100; pkg:src/components/MSpotlightSearch.vue:163-166).
 - **Keyboard navigation**: `ArrowDown` / `ArrowUp` cycle the active index through `results` and scroll `[data-spot-active="true"]` into view; `Enter` picks the active result (source: pkg:src/components/MSpotlightSearch.vue:111-132).
-- **Global hotkey**: listens on `document` `keydown` for `e.key === props.hotkey` with no Meta/Ctrl/Alt modifier keys, ignores events when `e.defaultPrevented` or target is `INPUT`, `TEXTAREA`, or content-editable, calls `e.preventDefault()`, and opens the overlay (source: pkg:src/components/MSpotlightSearch.vue:134-147; lib@79fce0d:CHANGELOG.md:918).
-- **Scroll lock & Escape stack**: shares `_useScrollLock` and `_useEscapeStack` while `modelValue` is true; Escape or clicking the backdrop closes the overlay (source: pkg:src/components/MSpotlightSearch.vue:156-161; pkg:src/components/MSpotlightSearch.vue:181; lib@79fce0d:CHANGELOG.md:535; lib@79fce0d:CHANGELOG.md:619).
+- **Global hotkey**: listens on `document` `keydown` for `e.key === props.hotkey` with no Meta/Ctrl/Alt modifier keys, ignores events when `e.defaultPrevented` or target is `INPUT`, `TEXTAREA`, or content-editable, calls `e.preventDefault()`, and opens the overlay (source: pkg:src/components/MSpotlightSearch.vue:134-147; lib@ed784d6:CHANGELOG.md:947).
+- **Scroll lock & Escape stack**: shares `_useScrollLock` and `_useEscapeStack` while `modelValue` is true; Escape or clicking the backdrop closes the overlay (source: pkg:src/components/MSpotlightSearch.vue:156-161; pkg:src/components/MSpotlightSearch.vue:181; lib@ed784d6:CHANGELOG.md:564; lib@ed784d6:CHANGELOG.md:648).
 
 ## Styling
 
@@ -77,9 +77,9 @@ verified:
 
 ## Accessibility
 
-- Clear button has an aria-label from `clearSearch`; result items are `<button type="button">` elements (source: pkg:src/components/MSpotlightSearch.vue:197; pkg:src/components/MSpotlightSearch.vue:214-217; lib@79fce0d:CHANGELOG.md:586).
+- Clear button has an aria-label from `clearSearch`; result items are `<button type="button">` elements (source: pkg:src/components/MSpotlightSearch.vue:197; pkg:src/components/MSpotlightSearch.vue:214-217; lib@ed784d6:CHANGELOG.md:615).
 - Like `MCommandPalette`, since 1.11.0 the box is `role="dialog"` with `aria-modal="true"` and an `aria-label`, and traps focus (input focused on open, Tab kept inside, focus returned on close); there are no combobox/listbox ARIA roles (source: pkg:src/components/MSpotlightSearch.vue:159; pkg:src/components/MSpotlightSearch.vue:183-244).
-- Uses locale keys `search`, `clearSearch`, `noResults`, `navigateHint`, `openHint`, and `closeHint` (source: pkg:src/components/MSpotlightSearch.vue:191-256; pkg:src/composables/useLocale.ts:661-662; pkg:src/composables/useLocale.ts:763-766; pkg:src/composables/useLocale.ts:833).
+- Uses locale keys `search`, `clearSearch`, `noResults`, `navigateHint`, `openHint`, and `closeHint` (source: pkg:src/components/MSpotlightSearch.vue:191-256; pkg:src/composables/useLocale.ts:669-670; pkg:src/composables/useLocale.ts:771-774; pkg:src/composables/useLocale.ts:841).
 
 ## SSR / Nuxt
 
@@ -216,5 +216,5 @@ function handleSearch(query: string) {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MSpotlightSearch.vue and https://m3ui.dev/components/advanced/mspotlightsearch
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MSpotlightSearch.vue and https://m3ui.dev/components/advanced/mspotlightsearch
 - Used by example app: `forge` (https://m3ui.dev/examples).

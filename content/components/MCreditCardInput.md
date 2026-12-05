@@ -17,9 +17,9 @@ sources:
   - "pkg:src/composables/cardBrand.ts:1-104"
   - "pkg:src/__tests__/MCreditCardInput.test.ts:8-122"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:213"
-  - "lib@79fce0d:CHANGELOG.md:280"
-  - "docs@6fd42e9:src/pages/components/inputs/MCreditCardInput.vue"
+  - "lib@ed784d6:CHANGELOG.md:242"
+  - "lib@ed784d6:CHANGELOG.md:309"
+  - "docs@a6729cf:src/pages/components/inputs/MCreditCardInput.vue"
   - "pkg:src/components/MTextField.vue:260-261"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -259,5 +259,5 @@ const card = defineModel<{ number: string; expiry: string; cvc: string; name?: s
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mcreditcardinput
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCreditCardInput.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCreditCardInput.vue
 - Used by example apps: none in the registry.

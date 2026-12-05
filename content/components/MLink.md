@@ -14,14 +14,14 @@ sources:
   - "pkg:src/__tests__/MLink.test.ts"
   - "pkg:src/composables/useLocale.ts"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/navigation/MLink.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/navigation/MLink.vue"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
 
 ## Summary
 
-A text link that stays inline with the text around it. With `to` it is a vue-router `RouterLink` (a plain `<a href>` in an app without vue-router); with `href` it is always an `<a>`. Links to another site are detected from the URL and get the `noopener noreferrer` link relation, a new tab, the `open_in_new` icon and a screen-reader note; `download` makes a download link (source: pkg:src/components/MLink.vue:1-10; lib@79fce0d:CHANGELOG.md:12).
+A text link that stays inline with the text around it. With `to` it is a vue-router `RouterLink` (a plain `<a href>` in an app without vue-router); with `href` it is always an `<a>`. Links to another site are detected from the URL and get the `noopener noreferrer` link relation, a new tab, the `open_in_new` icon and a screen-reader note; `download` makes a download link (source: pkg:src/components/MLink.vue:1-10; lib@ed784d6:CHANGELOG.md:41).
 
 ## Usage
 
@@ -125,4 +125,4 @@ defineProps<{ orderId: number }>()
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/pages/components/navigation/MLink.vue; site: https://m3ui.dev/components/navigation/mlink.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/pages/components/navigation/MLink.vue; site: https://m3ui.dev/components/navigation/mlink.

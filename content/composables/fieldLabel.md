@@ -11,7 +11,7 @@ sources:
   - "pkg:src/composables/mapAdapters.ts"
   - "pkg:src/__tests__/MMapLayers.test.ts"
   - "pkg:src/map.ts"
-  - "lib@79fce0d:CHANGELOG.md"
+  - "lib@ed784d6:CHANGELOG.md"
   - "https://m3ui.dev/composables/usemaplayers.md"
 verified: { by: "v04-map-media-pdf", at: "2026-11-28", method: "test-read" }
 ---

@@ -384,6 +384,29 @@
    "text": "m before after Compares two images (or any two pieces of content) stacked on top of each other, split by a handle the user drags: a renovation, a photo edit, a redesign. Clicking anywhere moves the split there; the handle is a slider for the keyboard (arrows, Page Up/Down, Home/End). The root has no size of its own beyond the images: give it a width (and an `aspectRatio`, or a height through `class`) to make it a fixed box. `MBeforeAfter` stacks two images (or arbitrary `#before` / `#after` slot content) and clips the \"before\" layer at a draggable split percentage (`0`–`100`), supporting horizontal or vertical orientation, optional mouse-hover tracking, and keyboard slider controls . Data display modelValue before after beforeAlt afterAlt beforeLabel afterLabel orientation hover aspectRatio hideHandle step disabled update:modelValue change after before handle"
   },
   {
+   "id": "component:MBetChip",
+   "kind": "component",
+   "name": "MBetChip",
+   "title": "MBetChip",
+   "summary": "`MBetChip` is a casino chip with its value, colored by denomination (1 white, 5 red, 25 green, 100 black, 500 purple, 1000 orange, 5000 gray-blue) or by `color`.",
+   "category": "games",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "bet chip",
+    "casino chip",
+    "poker chip",
+    "token",
+    "chip rack",
+    "stake",
+    "denomination",
+    "game",
+    "żeton",
+    "żetony",
+    "stawka"
+   ],
+   "text": "m bet chip MBetChip — a casino chip with its value, colored by denomination (1 white, 5 red, 25 green, 100 black, 500 purple, 1000 orange, 5000 gray-blue, like most casinos) or by `color`. `stack` draws a pile; `selected` lifts it with a primary ring, for a chip rack where the player picks the value to bet. Clickable chips are buttons. `MBetChip` is a casino chip with its value, colored by denomination (1 white, 5 red, 25 green, 100 black, 500 purple, 1000 orange, 5000 gray-blue) or by `color`. Games value color size stack selected clickable disabled text"
+  },
+  {
    "id": "component:MBodyMap",
    "kind": "component",
    "name": "MBodyMap",
@@ -830,6 +853,27 @@
    "text": "m code editor A syntax-highlighted code editor built on CodeMirror 6, with a header bar, line numbers, and a copy button. `MCodeEditor` is a syntax-highlighted code editor built on CodeMirror 6, featuring a header bar with the active language label, an `#actions` slot, a built-in copy button, optional line numbers, word wrapping, and M3-themed light or One Dark highlighting . Editors modelValue language readonly lineNumbers theme minHeight maxHeight placeholder error errorLabel required rules validateOn validateDebounce name wrap blur update:modelValue actions"
   },
   {
+   "id": "component:MCoinFlip",
+   "kind": "component",
+   "name": "MCoinFlip",
+   "title": "MCoinFlip",
+   "summary": "`MCoinFlip` is a coin tossed in 3D that lands heads or tails.",
+   "category": "games",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "coin flip",
+    "coin toss",
+    "heads or tails",
+    "3d coin",
+    "random choice",
+    "game",
+    "rzut monetą",
+    "orzeł czy reszka",
+    "moneta"
+   ],
+   "text": "m coin flip MCoinFlip — a coin tossed in 3D that lands heads or tails. `flip('tails')` lands on that side; `flip()` draws it with `crypto.getRandomValues`. The side showing is a `v-model`. The faces are an icon and a word by default, or anything through `#heads` / `#tails` (a logo, a team's crest, a photo). `MCoinFlip` is a coin tossed in 3D that lands heads or tails. Games modelValue size color headsIcon tailsIcon duration flipOnClick disabled update:modelValue end flip-start heads tails"
+  },
+  {
    "id": "component:MCollapse",
    "kind": "component",
    "name": "MCollapse",
@@ -1241,6 +1285,29 @@
     "form dialog"
    ],
    "text": "m dialog The generic M3 modal shell — Escape, scroll lock, focus and Teleport are handled internally. Supports a centered card, a full-screen variant, and an optional icon that centers the title per spec. Focus follows the ARIA dialog pattern: on open it moves to an element with `autofocus` (or `data-autofocus`), else the first control that isn't the close button; Tab and Shift+Tab stay inside; closing returns focus to the element that opened it. The generic M3 modal: a Teleported scrim plus a centred card (or a full-screen sheet) with title, body, optional icon and an actions row. Feedback Dialogs modelValue title maxWidth maxHeight persistent fullscreen closeLabel closable bare update:modelValue default icon title actions"
+  },
+  {
+   "id": "component:MDice",
+   "kind": "component",
+   "name": "MDice",
+   "title": "MDice",
+   "summary": "`MDice` draws six-sided dice in 3D that tumble and land on their values.",
+   "category": "games",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "dice",
+    "die",
+    "roll",
+    "d6",
+    "3d dice",
+    "board game",
+    "random number",
+    "game",
+    "kości",
+    "kostka do gry",
+    "rzut kośćmi"
+   ],
+   "text": "m dice MDice — six-sided dice drawn in 3D that tumble and land on their values. `roll([3, 5])` lands on those (from your server, for anything that matters); `roll()` draws them with `crypto.getRandomValues`. The values are a `v-model`; tapping the dice rolls them (`rollOnClick`). Opposite faces add up to 7 like real dice. `MDice` draws six-sided dice in 3D that tumble and land on their values. Games modelValue count size color pipColor duration rollOnClick disabled update:modelValue end roll-start"
   },
   {
    "id": "component:MDiffViewer",
@@ -2691,6 +2758,28 @@
    "text": "m menu A trigger-based dropdown menu, composed with `MMenuItem` and `MMenuDivider`. Items support unlimited-depth nested submenus via the `#children` slot. A dropdown menu opened by clicking a trigger you provide in the `trigger` slot. Navigation Menus align submenuMode variant color maxHeight trigger default"
   },
   {
+   "id": "component:MMenuBar",
+   "kind": "component",
+   "name": "MMenuBar",
+   "title": "MMenuBar",
+   "summary": "`MMenuBar` is a desktop menu bar (File, Edit, View…): a row of menu titles that open M3 menus built from `MMenu`.",
+   "category": "navigation",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "menu bar",
+    "menubar",
+    "desktop menu",
+    "file edit view",
+    "application menu",
+    "electron",
+    "title bar menus",
+    "keyboard menus",
+    "pasek menu",
+    "menu aplikacji"
+   ],
+   "text": "m menu bar MMenuBar — a desktop menu bar (File, Edit, View…): a row of menu titles that open M3 menus. Not an M3 spec component (M3 has none), built from MMenu the way desktop menu bars behave: once one menu is open, hovering another title opens that one instead; ←/→ move between menus (from the titles or from an open menu), ↑/↓ and Enter work inside it, Escape closes it. Items come as data, with submenus, dividers, checks and shortcut hints. Fits a title bar (`@m3ui-vue/electron`'s MTitleBar takes `menus`), an MWindow's `#actions` or a toolbar. `MMenuBar` is a desktop menu bar (File, Edit, View…): a row of menu titles that open M3 menus built from `MMenu`. Navigation menus height label select"
+  },
+  {
    "id": "component:MMenuDivider",
    "kind": "component",
    "name": "MMenuDivider",
@@ -3150,6 +3239,30 @@
    "text": "m pin input One box per character for OTP/PIN/verification codes. Typing advances to the next box, backspace on an empty box goes back, and pasting a full code fills every box at once. The boxes read left to right in a right-to-left page too, as codes do. A row of single-character boxes for PIN, one-time and activation codes: typing advances to the next box, Backspace on an empty box goes back, and pasting a full code fills every box. Inputs modelValue length groups separator type masked variant error errorLabel required rules validateOn validateDebounce name hint disabled autoFocus label blur update:modelValue complete"
   },
   {
+   "id": "component:MPlayingCard",
+   "kind": "component",
+   "name": "MPlayingCard",
+   "title": "MPlayingCard",
+   "summary": "`MPlayingCard` is a French-suited playing card: corner indices, pips laid out as on a real deck for 2–10, a big suit for the ace, a framed letter for the court cards and a joker.",
+   "category": "games",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "playing card",
+    "deck",
+    "poker",
+    "blackjack",
+    "solitaire",
+    "card game",
+    "suit",
+    "rank",
+    "joker",
+    "karta do gry",
+    "talia",
+    "karty"
+   ],
+   "text": "m playing card MPlayingCard — a French-suited playing card: corner indices, the pips laid out as on a real deck for 2–10, a big suit for the ace, a framed letter for the court cards (no copyrighted art) and a joker. `faceDown` turns it over with a 3D flip; the back is a pattern in a role color, or yours through `#back`. Clickable cards are buttons, and `selected` lifts one (to pick cards from a hand). Screen readers hear \"Queen of hearts\" in the app's language. `MPlayingCard` is a French-suited playing card: corner indices, pips laid out as on a real deck for 2–10, a big suit for the ace, a framed letter for the court cards and a joker. Games rank suit faceDown width backColor selected clickable disabled redColor blackColor face back"
+  },
+  {
    "id": "component:MPosKeypad",
    "kind": "component",
    "name": "MPosKeypad",
@@ -3508,6 +3621,55 @@
    "text": "m rich text editor A WYSIWYG editor built on tiptap, with a formatting toolbar covering text styles, lists, alignment, links, and images. `MRichTextEditor` is a WYSIWYG HTML editor built on Tiptap with a formatting toolbar (paragraph/heading menu, inline styles, highlight, lists, blockquote, inline code, text alignment, undo/redo, and link/image dialogs), `v-model` HTML synchronization, `fill` scroll layout, and per-instance `labels` overrides . Editors modelValue placeholder disabled error errorLabel required rules validateOn validateDebounce name minHeight fill labels blur update:modelValue"
   },
   {
+   "id": "component:MRoulette",
+   "kind": "component",
+   "name": "MRoulette",
+   "title": "MRoulette",
+   "summary": "`MRoulette` is a roulette wheel, European (37 pockets) or American (38), in the real pocket order.",
+   "category": "games",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "roulette",
+    "roulette wheel",
+    "european roulette",
+    "american roulette",
+    "ball",
+    "casino",
+    "game",
+    "spin",
+    "ruletka",
+    "kasyno",
+    "koło ruletki"
+   ],
+   "text": "m roulette MRoulette — a roulette wheel, European (37 pockets) or American (38), in the real pocket order. `spin(number)` turns the wheel one way and sends the ball the other; the ball drops from the track, bounces, lands in the pocket you asked for and rides it while the wheel slows down. Without a number one is drawn with `crypto.getRandomValues`, but anything with money on it should pass the server's. Pair it with MRouletteTable and `settleRoulette()` for the bets. `MRoulette` is a roulette wheel, European (37 pockets) or American (38), in the real pocket order. Games variant size duration colors highlightResult label end spin-start center"
+  },
+  {
+   "id": "component:MRouletteTable",
+   "kind": "component",
+   "name": "MRouletteTable",
+   "title": "MRouletteTable",
+   "summary": "`MRouletteTable` is a roulette betting layout.",
+   "category": "games",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "roulette table",
+    "betting layout",
+    "bets",
+    "chips",
+    "split",
+    "corner",
+    "street",
+    "dozen",
+    "column",
+    "casino",
+    "game",
+    "stół do ruletki",
+    "zakłady",
+    "żetony"
+   ],
+   "text": "m roulette table MRouletteTable — a roulette betting layout. Tapping a number, the line between two numbers (split), the corner of four, the bottom edge of a column (street) or between two of them (line), or an outside box puts a chip of `chipValue` there; bets live in `v-model` as `RouletteBet[]` (numbers covered and amount), which `settleRoulette(bets, number)` pays out. A secondary click (right click, long press) takes a chip back. With `highlight` the winning number and every bet that covers it light up. Horizontal, or vertical for phones. `MRouletteTable` is a roulette betting layout. Games modelValue variant chipValue maxBet insideBets highlight disabled orientation colors update:modelValue bet"
+  },
+  {
    "id": "component:MScaffold",
    "kind": "component",
    "name": "MScaffold",
@@ -3565,6 +3727,29 @@
     "theme scope"
    ],
    "text": "m scheme Paints its content with a color scheme of its own, built from a seed color or from an image's dominant color (Material You's content color: an album, a dish or a profile photo coloring its own page), or one of the palettes (a theme picker's previews). Every `bg-*`/`text-*` M3 utility and every component inside it uses the scheme, in light or dark like the rest of the app, while the rest of the app keeps its palette. Its text color is the scheme's `on-surface`; it sets no background. `MScheme` scopes a Material 3 color scheme to a subtree of the page—generated from a hex `seed`, extracted from the dominant color of an `image` URL, or applied from a built-in/custom `palette`—so every M3 token utility and nested component inside it adopts that scheme in light or dark mode without altering the rest of the app . Utility Dynamic color seed image palette variant contrast as seed default"
+  },
+  {
+   "id": "component:MScratchCard",
+   "kind": "component",
+   "name": "MScratchCard",
+   "title": "MScratchCard",
+   "summary": "`MScratchCard` is a scratch-off: the default slot's content sits under a cover that a finger or the mouse scratches away.",
+   "category": "games",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "scratch card",
+    "scratch off",
+    "reveal",
+    "lottery ticket",
+    "coupon reveal",
+    "promo code",
+    "prize",
+    "game",
+    "zdrapka",
+    "kupon",
+    "odkryj nagrodę"
+   ],
+   "text": "m scratch card MScratchCard — a scratch-off: the slot's content sits under a cover that a finger or the mouse scratches away. Once `threshold` of it is gone the rest fades out and `revealed` fires. The cover is a color (an M3 role by default) with a hint, an image, or both. Keyboard and screen-reader users get a reveal button instead of scratching. Under the cover is ordinary markup: put the prize there (or fetch it when `revealed` fires). `MScratchCard` is a scratch-off: the default slot's content sits under a cover that a finger or the mouse scratches away. Games coverColor coverImage hint brushSize threshold disabled progress revealed default cover"
   },
   {
    "id": "component:MScrollField",
@@ -3922,6 +4107,29 @@
    "text": "m slider The M3 slider — vertical bar thumb, rounded track with gap, standard/centered/range variants, horizontal or vertical. The M3 Expressive slider: a rounded track with a vertical bar thumb and a gap around it, in standard, centered or range (two thumbs) form, horizontal or vertical, five sizes, built as a custom element (not a native range input). Inputs Sliders modelValue min max step disabled label error errorLabel required rules validateOn validateDebounce name showValue showTooltip orientation size variant stops icon color fillColor thumbIcon thumbColor blur update:modelValue"
   },
   {
+   "id": "component:MSlotMachine",
+   "kind": "component",
+   "name": "MSlotMachine",
+   "title": "MSlotMachine",
+   "summary": "`MSlotMachine` shows reels of symbols that spin and stop one after another, each with a small overshoot as it lands.",
+   "category": "games",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "slot machine",
+    "slots",
+    "reels",
+    "payline",
+    "jackpot",
+    "fruit machine",
+    "game",
+    "casino",
+    "automat",
+    "jednoręki bandyta",
+    "bębny"
+   ],
+   "text": "m slot machine MSlotMachine — reels of symbols that spin and stop one after another, each with a small overshoot as it lands. `spin(['cherry', 'cherry', 'seven'])` stops the reels on those symbols (on the middle row); without them each reel picks by `weight` with `crypto.getRandomValues`. Whether that's a win is yours to decide: pass the winning reels to `highlight` to light them. Symbols are emoji/text, Material Symbols icons or images, or anything through `#symbol`. `MSlotMachine` shows reels of symbols that spin and stop one after another, each with a small overshoot as it lands. Games symbols reels rows symbolSize duration stagger highlight payline spinButton disabled label end spin-start reel-stop symbol"
+  },
+  {
    "id": "component:MSnackbar",
    "kind": "component",
    "name": "MSnackbar",
@@ -3978,6 +4186,30 @@
     "trend"
    ],
    "text": "m sparkline A small trend chart, drawn as SVG with no chart library: a line, an area or bars, for next to a number (a stat card, a table cell, a list item). It fills its box (size it with classes; 96×28px by default), drawn at its real size so dots and bars don't stretch. When the data changes the shape springs to the new values. Screen readers get a summary (first, last, low, high) instead of the drawing. Not an M3 spec component. `MSparkline` draws a lightweight SVG trend chart (`line`, `area` or `bar`) without any external chart dependency, designed to sit inline beside metrics in cards, tables or lists . Data display data type color smooth showLast strokeWidth min max baseline interactive label animate hover"
+  },
+  {
+   "id": "component:MSpinWheel",
+   "kind": "component",
+   "name": "MSpinWheel",
+   "title": "MSpinWheel",
+   "summary": "`MSpinWheel` is a prize wheel: slices with a label (and an icon) that spin and stop under the pointer on a result.",
+   "category": "games",
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "spin wheel",
+    "prize wheel",
+    "wheel of fortune",
+    "lucky wheel",
+    "raffle",
+    "giveaway",
+    "reward",
+    "game",
+    "koło fortuny",
+    "koło nagród",
+    "losowanie",
+    "nagroda"
+   ],
+   "text": "m spin wheel MSpinWheel — a prize wheel: slices with a label (and icon) that spin and stop under the pointer on a result. The result comes from you (`spin(index)`, e.g. from your server, for anything that matters) or, without one, is picked by slice `weight` with `crypto.getRandomValues`. The stop is a friction-like deceleration played by the compositor, landing somewhere inside the slice rather than dead center; the pointer flaps at each slice it passes (`tick`, for a sound). Keyboard and screen readers: the center is a button, and the result is announced. `MSpinWheel` is a prize wheel: slices with a label (and an icon) that spin and stop under the pointer on a result. Games segments size duration turns pointer sizeByWeight centerButton landSpread disabled label labels highlightResult end tick spin-start pointer center"
   },
   {
    "id": "component:MSpinner",
@@ -4814,6 +5046,56 @@
    "text": "m window A floating, draggable, resizable window — the building block for a desktop-style multi-window UI inside your app. Drag from the title bar, resize from any edge or corner, minimize to just the title bar, maximize (or double-click the title bar) to fill its container, and click any window to bring it to front. The window in front shows a stronger title bar and elevation, the others step back. Material 3 has no window component, so this one is built from M3 pieces: surface tones, elevation levels, 32dp icon buttons with state layers, and standard motion. A floating, draggable, resizable window inside your app, for desktop-style multi-window UIs: drag from the title bar, resize from any edge or corner, minimize to the title bar, maximize to the container, and click to bring to front . Overlays modelValue title icon width height minWidth minHeight maxWidth maxHeight resizable draggable closable minimizable maximizable snap offscreen x y resetPosition update:modelValue focus close minimize maximize header actions default"
   },
   {
+   "id": "composable:AMERICAN_WHEEL",
+   "kind": "composable",
+   "name": "AMERICAN_WHEEL",
+   "title": "AMERICAN_WHEEL",
+   "summary": "The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the…",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "roulette",
+    "roulette rules",
+    "payout",
+    "settle bets",
+    "european wheel",
+    "american wheel",
+    "red numbers",
+    "pocket order",
+    "bet key",
+    "outside bets",
+    "ruletka",
+    "wypłata",
+    "zakłady"
+   ],
+   "text": "american wheel Pocket order clockwise from 0, as on a real double-zero wheel The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
+  },
+  {
+   "id": "composable:EUROPEAN_WHEEL",
+   "kind": "composable",
+   "name": "EUROPEAN_WHEEL",
+   "title": "EUROPEAN_WHEEL",
+   "summary": "The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the…",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "roulette",
+    "roulette rules",
+    "payout",
+    "settle bets",
+    "european wheel",
+    "american wheel",
+    "red numbers",
+    "pocket order",
+    "bet key",
+    "outside bets",
+    "ruletka",
+    "wypłata",
+    "zakłady"
+   ],
+   "text": "european wheel Pocket order clockwise from 0, as on a real single-zero wheel The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
+  },
+  {
    "id": "composable:FILTER_OPERATORS",
    "kind": "composable",
    "name": "FILTER_OPERATORS",
@@ -4853,6 +5135,31 @@
     "formulaerror"
    ],
    "text": "formula error A formula error, shown in the cell as its code (`#DIV/0!`, `#REF!`…) Formula engine and cell-reference helpers exported from `MSpreadsheet` for use outside the grid component."
+  },
+  {
+   "id": "composable:RED_NUMBERS",
+   "kind": "composable",
+   "name": "RED_NUMBERS",
+   "title": "RED_NUMBERS",
+   "summary": "The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the…",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "roulette",
+    "roulette rules",
+    "payout",
+    "settle bets",
+    "european wheel",
+    "american wheel",
+    "red numbers",
+    "pocket order",
+    "bet key",
+    "outside bets",
+    "ruletka",
+    "wypłata",
+    "zakłady"
+   ],
+   "text": "red numbers The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
   },
   {
    "id": "composable:SEED_PALETTE",
@@ -6667,6 +6974,31 @@
    "text": "osrm route provider Routes through an OSRM server (Open Source Routing Machine, on OpenStreetMap data): the path follows the streets as they are, and the car profile respects one-way streets and turn restrictions. Available from the `/map` entry point. `osrmRouteProvider(options?)` creates a `MapRouteProvider` that fetches routes from an OSRM (Open Source Routing Machine) server."
   },
   {
+   "id": "composable:outsideNumbers",
+   "kind": "composable",
+   "name": "outsideNumbers",
+   "title": "outsideNumbers",
+   "summary": "The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the…",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "roulette",
+    "roulette rules",
+    "payout",
+    "settle bets",
+    "european wheel",
+    "american wheel",
+    "red numbers",
+    "pocket order",
+    "bet key",
+    "outside bets",
+    "ruletka",
+    "wypłata",
+    "zakłady"
+   ],
+   "text": "outside numbers The numbers an outside bet covers (`index` 0–2 for a column or dozen; column 0 is 1, 4, 7…) The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
+  },
+  {
    "id": "composable:palettes",
    "kind": "composable",
    "name": "palettes",
@@ -6985,6 +7317,106 @@
    "text": "rollup summaries Summaries take the span of their children (deepest first) and their progress, weighted by duration. Returns the same array when nothing changes. Pure function that gives every summary task (one that has children through `parentId`) the span of its children, deepest summaries first, and a progress weighted by duration; it returns the same array when nothing changes ."
   },
   {
+   "id": "composable:rouletteBetKey",
+   "kind": "composable",
+   "name": "rouletteBetKey",
+   "title": "rouletteBetKey",
+   "summary": "The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the…",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "roulette",
+    "roulette rules",
+    "payout",
+    "settle bets",
+    "european wheel",
+    "american wheel",
+    "red numbers",
+    "pocket order",
+    "bet key",
+    "outside bets",
+    "ruletka",
+    "wypłata",
+    "zakłady"
+   ],
+   "text": "roulette bet key A key that is the same for two bets on the same spot (to merge chips) The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
+  },
+  {
+   "id": "composable:rouletteColor",
+   "kind": "composable",
+   "name": "rouletteColor",
+   "title": "rouletteColor",
+   "summary": "The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the…",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "roulette",
+    "roulette rules",
+    "payout",
+    "settle bets",
+    "european wheel",
+    "american wheel",
+    "red numbers",
+    "pocket order",
+    "bet key",
+    "outside bets",
+    "ruletka",
+    "wypłata",
+    "zakłady"
+   ],
+   "text": "roulette color The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
+  },
+  {
+   "id": "composable:roulettePayoutRate",
+   "kind": "composable",
+   "name": "roulettePayoutRate",
+   "title": "roulettePayoutRate",
+   "summary": "The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the…",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "roulette",
+    "roulette rules",
+    "payout",
+    "settle bets",
+    "european wheel",
+    "american wheel",
+    "red numbers",
+    "pocket order",
+    "bet key",
+    "outside bets",
+    "ruletka",
+    "wypłata",
+    "zakłady"
+   ],
+   "text": "roulette payout rate What a winning bet pays per unit, not counting the stake back: 35 for a number, 17 a split, 11 a street, 8 a corner, 6 the American top line, 5 a line, 2 a column or dozen, 1 the even-money bets. The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
+  },
+  {
+   "id": "composable:rouletteWheel",
+   "kind": "composable",
+   "name": "rouletteWheel",
+   "title": "rouletteWheel",
+   "summary": "The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the…",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "roulette",
+    "roulette rules",
+    "payout",
+    "settle bets",
+    "european wheel",
+    "american wheel",
+    "red numbers",
+    "pocket order",
+    "bet key",
+    "outside bets",
+    "ruletka",
+    "wypłata",
+    "zakłady"
+   ],
+   "text": "roulette wheel The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
+  },
+  {
    "id": "composable:routePoints",
    "kind": "composable",
    "name": "routePoints",
@@ -7175,6 +7607,31 @@
     "worker pdf"
    ],
    "text": "set pdf worker Sets the pdf.js worker URL for every `usePdf`/`MPdfViewer` of the app (see `PdfOptions.workerSrc`) Sets the pdf.js worker URL once for the whole app, used by every `usePdf` and `MPdfViewer` that does not have its own `workerSrc` ."
+  },
+  {
+   "id": "composable:settleRoulette",
+   "kind": "composable",
+   "name": "settleRoulette",
+   "title": "settleRoulette",
+   "summary": "The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the…",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [
+    "roulette",
+    "roulette rules",
+    "payout",
+    "settle bets",
+    "european wheel",
+    "american wheel",
+    "red numbers",
+    "pocket order",
+    "bet key",
+    "outside bets",
+    "ruletka",
+    "wypłata",
+    "zakłady"
+   ],
+   "text": "settle roulette Settles `bets` against the pocket the ball landed in The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
   },
   {
    "id": "composable:shapeNames",
@@ -8762,6 +9219,33 @@
     "diagram"
    ],
    "text": "MFlow MFlowNode MFlowHandle MFlowControls MFlowMinimap layoutLayered MSideSheet MBottomSheet MSelect MTextField useToast MBottomSheet MButton MCircleProgressBar MFab MFlow MFlowControls MFlowHandle MFlowMinimap MFlowNode MIcon MIconButton MSelect MSideSheet MTextField MTooltip flow-canvas drag-to-add inspector-side-sheet bottom-sheet-palette"
+  },
+  {
+   "id": "example:casino",
+   "kind": "example",
+   "name": "casino",
+   "title": "Casino",
+   "summary": "A play-chip casino, Fortuna, built around the games family of 1.12.0: blackjack on a felt table, European roulette with every bet on the layout, a slot machine whose paytable shows the real odds,…",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "casino",
+    "games",
+    "roulette",
+    "blackjack",
+    "slot machine",
+    "dice",
+    "coin flip",
+    "scratch card",
+    "prize wheel",
+    "playing cards",
+    "chips",
+    "kasyno",
+    "ruletka",
+    "gry",
+    "koło fortuny"
+   ],
+   "text": "MPlayingCard MBetChip MRoulette MRouletteTable MSlotMachine MDice MCoinFlip MScratchCard MSpinWheel MScheme MAnimatedNumber useConfetti MAnimatedNumber MBetChip MButton MCoinFlip MDice MIcon MIconButton MNavigationRail MPlayingCard MRoulette MRouletteTable MScheme MScratchCard MSegmentedButton MShape MShortNavigationBar MSlotMachine MSpinWheel MTooltip server-drawn-results visible-odds scheme-seed-wrapper rail-or-bottom-bar payout-from-result"
   },
   {
    "id": "example:chat",
@@ -53685,6 +54169,33 @@
    "text": "MToolbar MIconButton MTooltip MDivider MMenu MMenuItem MMenuDivider MHotkeys desktop tablet Use it above a document, a note or a canvas: a row of on/off formatting buttons (bold, italic, list), a one-of-several choice (alignment), and a \"Więcej\" menu for the rest."
   },
   {
+   "id": "recipe:electron-desktop-app",
+   "kind": "recipe",
+   "name": "electron-desktop-app",
+   "title": "Electron desktop app: M3 title bar, menus and window state (@m3ui-vue/electron)",
+   "summary": "Use it for a desktop app built with Electron that should look native: an M3 title bar with the app icon, menus (File, Edit, View…) and the window buttons, in the colors of your theme.",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "electron",
+    "desktop app",
+    "title bar",
+    "titlebar",
+    "window controls",
+    "frameless window",
+    "menu bar",
+    "mtitlebar",
+    "useelectronwindow",
+    "m3ui-vue/electron",
+    "taskbar progress",
+    "badge",
+    "accent color",
+    "aplikacja desktopowa",
+    "pasek tytułu"
+   ],
+   "text": "MMenuBar MIconButton MSegmentedButton useTheme useColorPalette desktop Use it for a desktop app built with Electron that should look native: an M3 title bar with the app icon, menus (File, Edit, View…) and the window buttons, in the colors of your theme."
+  },
+  {
    "id": "recipe:fab-and-fab-menu",
    "kind": "recipe",
    "name": "fab-and-fab-menu",
@@ -58555,6 +59066,72 @@
    "entry": "@m3ui-vue/m3ui-vue",
    "keywords": [],
    "text": "ripple value `v-ripple` value: nothing or `true` (on), `false` (off), a CSS color, or an options object."
+  },
+  {
+   "id": "type:RouletteBet",
+   "kind": "type",
+   "name": "RouletteBet",
+   "title": "RouletteBet",
+   "summary": "A bet on the table: the numbers it covers and how much is on it",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "roulette bet A bet on the table: the numbers it covers and how much is on it"
+  },
+  {
+   "id": "type:RouletteBetKind",
+   "kind": "type",
+   "name": "RouletteBetKind",
+   "title": "RouletteBetKind",
+   "summary": "export type RouletteBetKind =",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "roulette bet kind"
+  },
+  {
+   "id": "type:RouletteColor",
+   "kind": "type",
+   "name": "RouletteColor",
+   "title": "RouletteColor",
+   "summary": "export type RouletteColor = 'red' | 'black' | 'green'",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "roulette color"
+  },
+  {
+   "id": "type:RouletteNumber",
+   "kind": "type",
+   "name": "RouletteNumber",
+   "title": "RouletteNumber",
+   "summary": "Roulette rules shared by MRoulette (the wheel) and MRouletteTable (the betting layout): pocket order, colors, bets and payouts.",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "roulette number Roulette rules shared by MRoulette (the wheel) and MRouletteTable (the betting layout): pocket order, colors, bets and payouts. Pure functions, so a server can run the same payout math."
+  },
+  {
+   "id": "type:RouletteSettlement",
+   "kind": "type",
+   "name": "RouletteSettlement",
+   "title": "RouletteSettlement",
+   "summary": "export interface RouletteSettlement {",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "roulette settlement"
+  },
+  {
+   "id": "type:RouletteVariant",
+   "kind": "type",
+   "name": "RouletteVariant",
+   "title": "RouletteVariant",
+   "summary": "export type RouletteVariant = 'european' | 'american'",
+   "category": null,
+   "entry": "@m3ui-vue/m3ui-vue",
+   "keywords": [],
+   "text": "roulette variant"
   },
   {
    "id": "type:SchemeVariant",

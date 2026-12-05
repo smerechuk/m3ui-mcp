@@ -10,8 +10,8 @@ keywords: [seed from pixels, dominant color, image color, quantize, wallpaper co
 sources:
   - "pkg:src/composables/dynamicColor.ts"
   - "pkg:src/__tests__/MScheme.test.ts"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/composables/useColorPalette.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/composables/useColorPalette.vue"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
 
@@ -99,4 +99,4 @@ export async function seedFromVideoFrame(video: HTMLVideoElement): Promise<strin
 
 ## Demo
 
-- Used by `MScheme` (image seeds): docs@6fd42e9:src/pages/components/utility/MScheme.vue
+- Used by `MScheme` (image seeds): docs@a6729cf:src/pages/components/utility/MScheme.vue

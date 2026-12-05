@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/useMapLayers.ts"
   - "pkg:src/__tests__/MMapLayers.test.ts"
   - "pkg:src/map.ts"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/composables/useMapLayers.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/composables/useMapLayers.vue"
   - "https://m3ui.dev/composables/usemaplayers.md"
 verified: { by: "v04-map-media-pdf", at: "2026-11-28", method: "test-read" }
 ---
@@ -121,4 +121,4 @@ const adapter: MapAdapter = (style, context) => {
 
 ## Demo
 
-- GitHub (demo of the layer composable): https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useMapLayers.vue ; site: https://m3ui.dev/composables/usemaplayers.
+- GitHub (demo of the layer composable): https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useMapLayers.vue ; site: https://m3ui.dev/composables/usemaplayers.

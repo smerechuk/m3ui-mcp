@@ -19,18 +19,18 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md:619"
-  - "lib@79fce0d:CHANGELOG.md:648"
-  - "lib@79fce0d:CHANGELOG.md:781"
-  - "lib@79fce0d:CHANGELOG.md:1113-1118"
-  - "docs@6fd42e9:src/pages/components/data-display/MLightbox.vue"
+  - "lib@ed784d6:CHANGELOG.md:648"
+  - "lib@ed784d6:CHANGELOG.md:677"
+  - "lib@ed784d6:CHANGELOG.md:810"
+  - "lib@ed784d6:CHANGELOG.md:1142-1147"
+  - "docs@a6729cf:src/pages/components/data-display/MLightbox.vue"
   - "nuxt:dist/runtime/plugin.js:40"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MLightbox` is a full-screen, gesture-driven image viewer (`Teleport` to `body`) supporting explicit `items` or auto-detected `<img>` elements in its default slot, spring-animated container-transform opening from thumbnails, swipe navigation, pinch/wheel/double-tap zoom, and drag-to-dismiss (source: pkg:src/components/MLightbox.vue:2-28; lib@79fce0d:CHANGELOG.md:781).
+`MLightbox` is a full-screen, gesture-driven image viewer (`Teleport` to `body`) supporting explicit `items` or auto-detected `<img>` elements in its default slot, spring-animated container-transform opening from thumbnails, swipe navigation, pinch/wheel/double-tap zoom, and drag-to-dismiss (source: pkg:src/components/MLightbox.vue:2-28; lib@ed784d6:CHANGELOG.md:810).
 
 ## Usage
 
@@ -68,7 +68,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Styling
 
-- **Persistent dark chrome**: uses `bg-black`, `text-white`, and dark gradient bars intentionally (not theme `bg-scrim` or surface tokens) so photos appear on a neutral dark stage regardless of app palette (source: pkg:src/components/MLightbox.vue:815-820; lib@79fce0d:CHANGELOG.md:1033).
+- **Persistent dark chrome**: uses `bg-black`, `text-white`, and dark gradient bars intentionally (not theme `bg-scrim` or surface tokens) so photos appear on a neutral dark stage regardless of app palette (source: pkg:src/components/MLightbox.vue:815-820; lib@ed784d6:CHANGELOG.md:1062).
 - **Image corners**: `rounded` (default `true`) applies `rounded-2xl` (and interpolates `16px` radius during container transform); set `:rounded="false"` for sharp edges (source: pkg:src/components/MLightbox.vue:235; pkg:src/components/MLightbox.vue:848).
 - **Attribute fallthrough**: `$attrs` are bound onto the `<div class="contents">` slot wrapper (source: pkg:src/components/MLightbox.vue:44; pkg:src/components/MLightbox.vue:807).
 
@@ -81,7 +81,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## SSR / Nuxt
 
-- **Caveats**: renders only the default slot on the server (never teleports the dialog during SSR). When `modelValue` starts as `true` and `createM3UI({ isHydrating })` indicates hydration, opening is deferred until mounted on the client so server and initial client HTML match (source: pkg:src/components/MLightbox.vue:351-359; lib@79fce0d:CHANGELOG.md:648; pkg:src/__tests__/ssr.test.ts:55; pkg:src/__tests__/ssr.test.ts:79-82).
+- **Caveats**: renders only the default slot on the server (never teleports the dialog during SSR). When `modelValue` starts as `true` and `createM3UI({ isHydrating })` indicates hydration, opening is deferred until mounted on the client so server and initial client HTML match (source: pkg:src/components/MLightbox.vue:351-359; lib@ed784d6:CHANGELOG.md:677; pkg:src/__tests__/ssr.test.ts:55; pkg:src/__tests__/ssr.test.ts:79-82).
 - **Nuxt**: auto-imported as `<MLightbox>` (source: nuxt:dist/module.mjs).
 
 ## Examples
@@ -196,5 +196,5 @@ function download(item: PhotoItem) {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MLightbox.vue and https://m3ui.dev/components/data-display/mlightbox
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MLightbox.vue and https://m3ui.dev/components/data-display/mlightbox
 - Used by example apps: `chat`, `feed`, `files`, `mail`, `store` (https://m3ui.dev/examples).

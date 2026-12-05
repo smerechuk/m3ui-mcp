@@ -12,15 +12,15 @@ sources:
   - "pkg:src/plugin.ts:162"
   - "pkg:src/__tests__/vSkeleton.test.ts:13-48"
   - "nuxt:dist/runtime/plugin.js:40"
-  - "lib@79fce0d:CHANGELOG.md:514"
-  - "lib@79fce0d:CHANGELOG.md:521"
-  - "docs@6fd42e9:src/pages/directives/v-skeleton.vue"
+  - "lib@ed784d6:CHANGELOG.md:543"
+  - "lib@ed784d6:CHANGELOG.md:550"
+  - "docs@a6729cf:src/pages/directives/v-skeleton.vue"
 verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 ---
 
 ## Summary
 
-`v-skeleton` turns a real element into its own loading placeholder while a flag is true: it keeps its size and corners, hides its content (which still sizes it), takes `MSkeleton`'s tint and animation, ignores the pointer and becomes `aria-busy` (source: pkg:src/directives/vSkeleton.ts:59-66). Added in 1.2.0 (source: lib@79fce0d:CHANGELOG.md:514).
+`v-skeleton` turns a real element into its own loading placeholder while a flag is true: it keeps its size and corners, hides its content (which still sizes it), takes `MSkeleton`'s tint and animation, ignores the pointer and becomes `aria-busy` (source: pkg:src/directives/vSkeleton.ts:59-66). Added in 1.2.0 (source: lib@ed784d6:CHANGELOG.md:543).
 
 ## Usage
 
@@ -30,7 +30,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 
 ### When not to use
 
-- Placeholders with no real element behind them (a list of N fake rows before any data exists): use `MSkeleton` (source: docs@6fd42e9:src/pages/directives/v-skeleton.vue).
+- Placeholders with no real element behind them (a list of N fake rows before any data exists): use `MSkeleton` (source: docs@a6729cf:src/pages/directives/v-skeleton.vue).
 - Long operations with known progress: use a progress indicator (`MProgressBar`).
 
 ### Value
@@ -40,10 +40,10 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 ## Behavior
 
 - While loading the host gets `data-m3-skeleton="<animation>"` and `aria-busy="true"`; the look comes from `theme.css`, unlayered so it beats the element's own `bg-*`, `text-*`, `border-*` and `shadow-*` utilities: background `on-surface` at 10%, transparent border and text colour, no shadow, `pointer-events: none`, `user-select: none` (source: pkg:src/directives/vSkeleton.ts:28-32; pkg:src/styles/theme.css:487-496).
-- Direct children keep their layout but become `visibility: hidden`: the content still sizes the placeholder. An empty element has no size, so give it stand-in text such as `{{ user?.name ?? 'Ładowanie' }}` or a size (source: pkg:src/styles/theme.css:497; pkg:src/__tests__/vSkeleton.test.ts:43-48; docs@6fd42e9:src/pages/directives/v-skeleton.vue).
+- Direct children keep their layout but become `visibility: hidden`: the content still sizes the placeholder. An empty element has no size, so give it stand-in text such as `{{ user?.name ?? 'Ładowanie' }}` or a size (source: pkg:src/styles/theme.css:497; pkg:src/__tests__/vSkeleton.test.ts:43-48; docs@a6729cf:src/pages/directives/v-skeleton.vue).
 - `pulse` fades opacity to 50% and back over 2 s, `wave` adds a `.m3-skeleton-shimmer` span (appended as the last child) with a 1.8 s sweep, `none` is static (source: pkg:src/styles/theme.css:498-518; pkg:src/directives/vSkeleton.ts:33-46).
 - `wave` makes a statically positioned host `position: relative` (only if it was not already positioned) and restores that when loading ends (source: pkg:src/directives/vSkeleton.ts:34-38; pkg:src/directives/vSkeleton.ts:53-56; pkg:src/__tests__/vSkeleton.test.ts:26-41).
-- Corners come from the element: `rounded-full` on a line of text gives the pill of `MSkeleton`'s text variant (source: docs@6fd42e9:src/pages/directives/v-skeleton.vue).
+- Corners come from the element: `rounded-full` on a line of text gives the pill of `MSkeleton`'s text variant (source: docs@a6729cf:src/pages/directives/v-skeleton.vue).
 - When `loading` turns false everything is removed: attribute, `aria-busy`, shimmer, inline position (source: pkg:src/directives/vSkeleton.ts:49-57; pkg:src/__tests__/vSkeleton.test.ts:13-24).
 
 ## Accessibility
@@ -55,7 +55,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 
 ## SSR / Nuxt
 
-- `getSSRProps` renders `data-m3-skeleton` and `aria-busy` on the server while loading, so an SSR page shows the placeholder before hydration; the wave's shimmer layer and positioning join on the client (source: pkg:src/directives/vSkeleton.ts:68-72; lib@79fce0d:CHANGELOG.md:521).
+- `getSSRProps` renders `data-m3-skeleton` and `aria-busy` on the server while loading, so an SSR page shows the placeholder before hydration; the wave's shimmer layer and positioning join on the client (source: pkg:src/directives/vSkeleton.ts:68-72; lib@ed784d6:CHANGELOG.md:550).
 - Registered globally by the Nuxt module's plugin; no import (source: nuxt:dist/runtime/plugin.js:40; pkg:src/plugin.ts:162).
 
 ## Examples
@@ -145,12 +145,12 @@ defineProps<{ loading: boolean, number?: string, status?: string }>()
 
 ## Pitfalls
 
-- The content stays in the layout and in the DOM, only invisible: stand-in text is what sizes it (source: docs@6fd42e9:src/pages/directives/v-skeleton.vue; pkg:src/__tests__/vSkeleton.test.ts:43-48).
+- The content stays in the layout and in the DOM, only invisible: stand-in text is what sizes it (source: docs@a6729cf:src/pages/directives/v-skeleton.vue; pkg:src/__tests__/vSkeleton.test.ts:43-48).
 - While loading, the element's background, text colour, border and shadow give way to the placeholder, and it ignores the pointer, so do not put the only control of a screen under `v-skeleton` (source: pkg:src/styles/theme.css:487-496).
-- Inline text that should be only as wide as itself needs an inline element or a parent with `items-start`; a block `p` stretches (source: docs@6fd42e9:src/pages/directives/v-skeleton.vue).
+- Inline text that should be only as wide as itself needs an inline element or a parent with `items-start`; a block `p` stretches (source: docs@a6729cf:src/pages/directives/v-skeleton.vue).
 - Only direct children are hidden by the `> :not(.m3-skeleton-shimmer)` rule; descendants are hidden through inherited `visibility` unless they set their own (inferred from source: pkg:src/styles/theme.css:497).
-- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@6fd42e9:src/pages/directives/v-skeleton.vue).
+- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@a6729cf:src/pages/directives/v-skeleton.vue).
 
 ## Demo
 
-https://m3ui.dev/directives/v-skeleton (source: docs@6fd42e9:src/pages/directives/v-skeleton.vue)
+https://m3ui.dev/directives/v-skeleton (source: docs@a6729cf:src/pages/directives/v-skeleton.vue)

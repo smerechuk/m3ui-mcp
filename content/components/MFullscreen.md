@@ -11,7 +11,7 @@ related: [MOverlay, MFixed, MAbsolute, MLoadingOverlay, MLoadingIndicator, MDial
 keywords: [fullscreen, full screen, splash screen, loading screen, cover viewport, backdrop, fixed overlay, z-index]
 sources:
   - "pkg:src/components/MFullscreen.vue:1-31"
-  - "docs@6fd42e9:src/pages/components/layout/MFullscreen.vue"
+  - "docs@a6729cf:src/pages/components/layout/MFullscreen.vue"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 
@@ -165,5 +165,5 @@ const outdated = ref(false)
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MFullscreen.vue; site: https://m3ui.dev/components/layout/mfullscreen.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MFullscreen.vue; site: https://m3ui.dev/components/layout/mfullscreen.
 - No example app uses it.

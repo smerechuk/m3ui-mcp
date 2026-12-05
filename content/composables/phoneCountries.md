@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MPhoneInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/inputs/MPhoneInput.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/inputs/MPhoneInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 ---
 
@@ -43,7 +43,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous; the table is built when the module loads. Safe on the server and the client, so a country list rendered on the server matches the client. Names from `Intl` depend on the runtime's ICU data: compare the two before relying on identical text (inferred from source: pkg:src/components/MPhoneInput.vue:219-231). Not auto-imported in Nuxt (source: pkg:src/index.ts:205; nuxt:dist/module.mjs:67-71).
+Pure and synchronous; the table is built when the module loads. Safe on the server and the client, so a country list rendered on the server matches the client. Names from `Intl` depend on the runtime's ICU data: compare the two before relying on identical text (inferred from source: pkg:src/components/MPhoneInput.vue:219-231). Not auto-imported in Nuxt (source: pkg:src/index.ts:207; nuxt:dist/module.mjs:67-71).
 
 ## Behavior
 
@@ -127,4 +127,4 @@ Prefer `MPhoneInput` with `countries` set to the markets the company serves. The
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@79fce0d:CHANGELOG.md:250).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@ed784d6:CHANGELOG.md:279).

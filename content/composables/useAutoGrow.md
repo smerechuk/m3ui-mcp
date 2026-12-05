@@ -12,8 +12,8 @@ sources:
   - "pkg:src/components/MTextField.vue"
   - "pkg:src/__tests__/useAutoGrow.test.ts"
   - "pkg:src/index.ts"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/composables/useAutoGrow.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/composables/useAutoGrow.vue"
   - "https://m3ui.dev/composables/useautogrow.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -188,4 +188,4 @@ const note = defineModel<string>({ default: '' })
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useAutoGrow.vue ; site: https://m3ui.dev/composables/useautogrow. Added in 1.2.0 (source: lib@79fce0d:CHANGELOG.md:498).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useAutoGrow.vue ; site: https://m3ui.dev/composables/useautogrow. Added in 1.2.0 (source: lib@ed784d6:CHANGELOG.md:527).

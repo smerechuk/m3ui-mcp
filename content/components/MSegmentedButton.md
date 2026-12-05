@@ -19,13 +19,13 @@ sources:
   - "pkg:src/__tests__/MSegmentedButton.test.ts:5-9"
   - "pkg:src/directives/vFocusRing.ts:35-40"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:482"
-  - "lib@79fce0d:CHANGELOG.md:529"
-  - "lib@79fce0d:CHANGELOG.md:988"
+  - "lib@ed784d6:CHANGELOG.md:511"
+  - "lib@ed784d6:CHANGELOG.md:558"
+  - "lib@ed784d6:CHANGELOG.md:1017"
   - "material-web@875a8b6:labs/segmentedbuttonset/internal/segmented-button-set.ts:104-107"
   - "https://m3.material.io/components/segmented-buttons/overview"
   - "https://m3.material.io/components/button-groups/overview"
-  - "docs@6fd42e9:src/pages/components/buttons/MSegmentedButton.vue"
+  - "docs@a6729cf:src/pages/components/buttons/MSegmentedButton.vue"
   - "pkg:src/composables/_useFieldValidation.ts:51-62"
 verified:
   by: "R2"
@@ -58,14 +58,14 @@ verified:
 - Option (`SegmentedOption`): `value`, `label` (required), optional `icon` and `disabled` (source: pkg:src/components/MSegmentedButton.vue:1-8).
 - A selected segment shows a check icon in place of its own icon (18px), on a `primary-container` background by default; `color` (`primary`, `secondary`, `tertiary`) switches the selected container and label role (source: pkg:src/components/MSegmentedButton.vue:66-78; pkg:src/components/MSegmentedButton.vue:83-90).
 - `density`: `default` is 40px high with `px-6`, `comfortable` 40px with `px-4`, `compact` 32px with `px-3`. There is no `size` prop (source: pkg:src/components/MSegmentedButton.vue:63).
-- Segments `grow`, so a stretched group (a flex column, `w-full`) shares the width equally (source: pkg:src/components/MSegmentedButton.vue:61; pkg:src/__tests__/MSegmentedButton.test.ts:5-9; lib@79fce0d:CHANGELOG.md:482).
+- Segments `grow`, so a stretched group (a flex column, `w-full`) shares the width equally (source: pkg:src/components/MSegmentedButton.vue:61; pkg:src/__tests__/MSegmentedButton.test.ts:5-9; lib@ed784d6:CHANGELOG.md:511).
 
 ## Behavior
 
 - Single select (default): a click emits `update:modelValue` with the option's `value`, including when that option is already selected, so the selection cannot be cleared by clicking it again (source: pkg:src/components/MSegmentedButton.vue:38-49).
 - `multiSelect`: a click adds or removes the value in a copy of the array and emits it; there is no "at least one" rule (source: pkg:src/components/MSegmentedButton.vue:40-46).
-- Disabled options do nothing when clicked and have their label at 38% on-surface and a fainter divider (source: pkg:src/components/MSegmentedButton.vue:39; pkg:src/components/MSegmentedButton.vue:64; pkg:src/components/MSegmentedButton.vue:71-72; lib@79fce0d:CHANGELOG.md:988).
-- `v-model` is typed after the options' values (`string` or `number`, or an array of them with `multiSelect`) (source: pkg:src/components/MSegmentedButton.vue:10; lib@79fce0d:CHANGELOG.md:529).
+- Disabled options do nothing when clicked and have their label at 38% on-surface and a fainter divider (source: pkg:src/components/MSegmentedButton.vue:39; pkg:src/components/MSegmentedButton.vue:64; pkg:src/components/MSegmentedButton.vue:71-72; lib@ed784d6:CHANGELOG.md:1017).
+- `v-model` is typed after the options' values (`string` or `number`, or an array of them with `multiSelect`) (source: pkg:src/components/MSegmentedButton.vue:10; lib@ed784d6:CHANGELOG.md:558).
 - Hover and press use an 8% hover and 10% press state-layer overlay in the content color (12% pressed before 1.10.0); since 1.10.0 a press ripple as well, and still no shape morph (source: pkg:src/components/MSegmentedButton.vue:61).
 - Validation (added after the 1.x card was written): `required`, `rules`, `validateOn` (default `blur`), `validateDebounce`, `name`, `error` (boolean or message) and `errorLabel`. `useFieldValidation` runs the rules on mount (client only) but shows the message only after the group loses focus (`focusout` leaves the group, checked in a `setTimeout`), after `validate()`, or on each change with `validateOn="input"`. The group emits `blur` then. `validate()` and `resetValidation()` are exposed (source: pkg:src/components/MSegmentedButton.vue:23-82; pkg:src/composables/_useFieldValidation.ts:51-62; pkg:src/composables/_useFieldValidation.ts:93-211).
 - `required` adds a rule only when the group sits in an `MForm` or has its own `rules`; standalone with `required` and no rules it validates nothing (source: pkg:src/composables/_useFieldValidation.ts:114).
@@ -210,5 +210,5 @@ const options = [
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/buttons/MSegmentedButton.vue and https://m3ui.dev/components/buttons/msegmentedbutton
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/buttons/MSegmentedButton.vue and https://m3ui.dev/components/buttons/msegmentedbutton
 - Used by the example apps circuits, dashboard, desktop, files, floor, forge, maxflow, org, photo, store and travel: https://m3ui.dev/examples

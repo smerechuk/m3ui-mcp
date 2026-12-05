@@ -50,7 +50,7 @@
    "relevance": "low",
    "source": {
     "path": "src/examples/automations",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/automations",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/automations",
     "site": "https://m3ui.dev/examples/automations"
    },
    "keywords": [
@@ -63,25 +63,125 @@
     "diagram"
    ],
    "sections": {
-    "summary": "A workflow builder in the style of n8n or Zapier, made only of M3UI parts, with `MFlow` from the `/flow` entry point as the canvas. Steps are nodes in their category color, a condition has one handle per branch, and a test run lights the edges as it walks through the graph. (source: docs@6fd42e9:src/examples/automations/README.md:24-40; docs@6fd42e9:src/examples/registry.ts:147-155)",
-    "shows": "- Custom nodes through the `#node-step` and `#node-branch` slots, each drawing an `MFlowNode`; a condition gets one `MFlowHandle` per branch (`yes` / `no`) and an edge names its branch in `sourceHandle`. (source: docs@6fd42e9:src/examples/automations/README.md:24-40)\n- Adding a step by dragging it from a palette onto the canvas: it turns into a real node that `MFlow` drags (`addNodes` plus `startDrag`), and dropped on an edge it splices in between two steps; dropping a connection on empty canvas opens an add menu. (source: docs@6fd42e9:src/examples/automations/README.md:24-40)\n- A test run (Ctrl+Enter) that steps through the graph with a short wait per step and lights an animated `#edge-flow` edge, with arrowheads from `arrowPath`. (source: docs@6fd42e9:src/examples/automations/README.md:24-40)\n- Phone layout: the inspector becomes an `MSideSheet` and the step palette moves into an `MBottomSheet`; \"Tidy up\" uses the layered layout. (source: docs@6fd42e9:src/examples/automations/README.md:6-23; docs@6fd42e9:src/examples/automations/README.md:24-40)",
-    "patterns": "- Keep the graph (nodes, edges, name) in one composable at module level so it survives leaving the page, and let the canvas edit it through `MFlow`'s v-model. (source: docs@6fd42e9:src/examples/automations/README.md:24-40)\n- Use an inspector that is a side panel on wide windows and an `MSideSheet` on phones, and a palette that is a column on wide windows and an `MBottomSheet` on phones. (source: docs@6fd42e9:src/examples/automations/README.md:6-23)\n- Prefer the library's own commands (delete, undo, copy and paste, multi-select) over reimplementing them on the canvas. (source: docs@6fd42e9:src/examples/automations/README.md:24-40)",
+    "summary": "A workflow builder in the style of n8n or Zapier, made only of M3UI parts, with `MFlow` from the `/flow` entry point as the canvas. Steps are nodes in their category color, a condition has one handle per branch, and a test run lights the edges as it walks through the graph. (source: docs@a6729cf:src/examples/automations/README.md:24-40; docs@a6729cf:src/examples/registry.ts:147-155)",
+    "shows": "- Custom nodes through the `#node-step` and `#node-branch` slots, each drawing an `MFlowNode`; a condition gets one `MFlowHandle` per branch (`yes` / `no`) and an edge names its branch in `sourceHandle`. (source: docs@a6729cf:src/examples/automations/README.md:24-40)\n- Adding a step by dragging it from a palette onto the canvas: it turns into a real node that `MFlow` drags (`addNodes` plus `startDrag`), and dropped on an edge it splices in between two steps; dropping a connection on empty canvas opens an add menu. (source: docs@a6729cf:src/examples/automations/README.md:24-40)\n- A test run (Ctrl+Enter) that steps through the graph with a short wait per step and lights an animated `#edge-flow` edge, with arrowheads from `arrowPath`. (source: docs@a6729cf:src/examples/automations/README.md:24-40)\n- Phone layout: the inspector becomes an `MSideSheet` and the step palette moves into an `MBottomSheet`; \"Tidy up\" uses the layered layout. (source: docs@a6729cf:src/examples/automations/README.md:6-23; docs@a6729cf:src/examples/automations/README.md:24-40)",
+    "patterns": "- Keep the graph (nodes, edges, name) in one composable at module level so it survives leaving the page, and let the canvas edit it through `MFlow`'s v-model. (source: docs@a6729cf:src/examples/automations/README.md:24-40)\n- Use an inspector that is a side panel on wide windows and an `MSideSheet` on phones, and a palette that is a column on wide windows and an `MBottomSheet` on phones. (source: docs@a6729cf:src/examples/automations/README.md:6-23)\n- Prefer the library's own commands (delete, undo, copy and paste, multi-select) over reimplementing them on the canvas. (source: docs@a6729cf:src/examples/automations/README.md:24-40)",
     "useCases": "Workflow builders, visual rule editors, and automation pipelines. Even for apps built primarily around lists and tables, the responsive split of inspector and palette between a desktop side panel and mobile sheets is directly reusable for filter or detail panels.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/automations (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/automations\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/automations/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/automations (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/automations\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/automations/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/automations/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/automations/README.md"
+     "ref": "docs@a6729cf:src/examples/automations/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/automations/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:147-155",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L147-L155"
+     "ref": "docs@a6729cf:src/examples/registry.ts:147-155",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L147-L155"
     }
    ],
    "verified": {
     "by": "A5",
     "at": "2026-11-26",
+    "method": "demo-read"
+   },
+   "curated": true
+  },
+  {
+   "id": "casino",
+   "title": "Casino",
+   "uses": [
+    "MPlayingCard",
+    "MBetChip",
+    "MRoulette",
+    "MRouletteTable",
+    "MSlotMachine",
+    "MDice",
+    "MCoinFlip",
+    "MScratchCard",
+    "MSpinWheel",
+    "MScheme",
+    "MAnimatedNumber",
+    "useConfetti"
+   ],
+   "components": [
+    "MAnimatedNumber",
+    "MBetChip",
+    "MButton",
+    "MCoinFlip",
+    "MDice",
+    "MIcon",
+    "MIconButton",
+    "MNavigationRail",
+    "MPlayingCard",
+    "MRoulette",
+    "MRouletteTable",
+    "MScheme",
+    "MScratchCard",
+    "MSegmentedButton",
+    "MShape",
+    "MShortNavigationBar",
+    "MSlotMachine",
+    "MSpinWheel",
+    "MTooltip"
+   ],
+   "composables": [
+    "useConfetti",
+    "useToast",
+    "useTheme",
+    "useWindowSizeClass",
+    "settleRoulette",
+    "rouletteColor"
+   ],
+   "patterns": [
+    "server-drawn-results",
+    "visible-odds",
+    "scheme-seed-wrapper",
+    "rail-or-bottom-bar",
+    "payout-from-result"
+   ],
+   "relevance": "low",
+   "source": {
+    "path": "src/examples/casino",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/casino",
+    "site": "https://m3ui.dev/examples/casino"
+   },
+   "keywords": [
+    "casino",
+    "games",
+    "roulette",
+    "blackjack",
+    "slot machine",
+    "dice",
+    "coin flip",
+    "scratch card",
+    "prize wheel",
+    "playing cards",
+    "chips",
+    "kasyno",
+    "ruletka",
+    "gry",
+    "koło fortuny"
+   ],
+   "sections": {
+    "summary": "A play-chip casino, Fortuna, built around the games family of 1.12.0: blackjack on a felt table, European roulette with every bet on the layout, a slot machine whose paytable shows the real odds, dice, a coin toss, scratch tickets and a daily bonus wheel. Nothing is money and every result is drawn in the browser; the README points out that a real-money game draws on the server and passes the result in. (source: docs@a6729cf:src/examples/casino/README.md:1-7; docs@a6729cf:src/examples/registry.ts:228-236)",
+    "shows": "- A frame of `MNavigationRail` on wide screens and `MShortNavigationBar` on phones, the whole app inside `MScheme` with an emerald seed, so every color role (and the felt, mixed from `--color-primary`) follows light and dark. (source: docs@a6729cf:src/examples/casino/README.md:13-14; docs@a6729cf:src/examples/casino/README.md:38-39)\n- The balance on `MAnimatedNumber` in the top bar and a chip rack of `MBetChip` values as a radio group. (source: docs@a6729cf:src/examples/casino/README.md:18-19)\n- `MRoulette` with `MRouletteTable`, paid with `settleRoulette()`; `MSlotMachine` with weighted symbols; two `MDice`, `MCoinFlip` and `MScratchCard`; a bonus `MSpinWheel` with `sizeByWeight`. (source: docs@a6729cf:src/examples/casino/README.md:21-25; docs@a6729cf:src/examples/casino/README.md:33-34)\n- Blackjack with `MPlayingCard`: cards enter through a `TransitionGroup` and the hole card turns over by switching `faceDown`. (source: docs@a6729cf:src/examples/casino/README.md:35-37)",
+    "patterns": "- The component animates and reports the result (`spin()`, `roll()`, `flip()` resolve with it); the app pays from that result with its own rules. Where a result matters, draw it on the server and pass it in (`spin(17)`, `roll([3, 4])`). (source: docs@a6729cf:src/examples/casino/README.md:6-7; docs@a6729cf:src/examples/casino/README.md:30-32)\n- Show the odds: wheel slices sized by weight, and a paytable whose chances are computed from the symbol weights. (source: docs@a6729cf:src/examples/casino/README.md:33-34)\n- Game rules in a plain TypeScript module with no Vue (`blackjack.ts`), the screen state in one composable. (source: docs@a6729cf:src/examples/casino/README.md:15-16; docs@a6729cf:src/examples/casino/README.md:35-37)",
+    "useCases": "Low. Useful as a reference for a prize wheel or a scratch card in a loyalty or promotion screen (a reward drawn by the server and only animated on the client), and for `MScheme` as a way to give one area its own color seed. The casino itself is not relevant to business apps.",
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/casino (docs@a6729cf, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/casino\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/casino/README.md"
+   },
+   "sources": [
+    {
+     "ref": "docs@a6729cf:src/examples/casino/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/casino/README.md"
+    },
+    {
+     "ref": "docs@a6729cf:src/examples/registry.ts:228-236",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L228-L236"
+    }
+   ],
+   "verified": {
+    "by": "update-1.13.0",
+    "at": "2026-12-05",
     "method": "demo-read"
    },
    "curated": true
@@ -131,7 +231,7 @@
    "relevance": "medium",
    "source": {
     "path": "src/examples/chat",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/chat",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/chat",
     "site": "https://m3ui.dev/examples/chat"
    },
    "keywords": [
@@ -142,20 +242,20 @@
     "bubble"
    ],
    "sections": {
-    "summary": "A messaging app built only from M3UI parts. `MListDetail` shows the chat list and the open conversation side by side from 840px, and one at a time below that, with messages drawn as `MChatBubble` runs. (source: docs@6fd42e9:src/examples/chat/README.md:20-30; docs@6fd42e9:src/examples/registry.ts:30-38)",
-    "shows": "- `MListDetail` as the whole layout: on a phone the list fills the screen and a conversation slides over it (back keeps the list's scroll); from 840px both panes show. (source: docs@6fd42e9:src/examples/chat/README.md:20-30)\n- Message runs: only the first bubble of a run has the tail (and the avatar and name in groups); photos and voice notes go into the bubble's default slot while text uses its `text` prop. (source: docs@6fd42e9:src/examples/chat/README.md:20-30)\n- A delivery lifecycle (sent, delivered, read) and a `typing` indicator on the bubble (`text` or `audio`), driving the header status and the list preview from the same state. (source: docs@6fd42e9:src/examples/chat/README.md:20-30)\n- A composer with an auto-growing field, an emoji selector, photos from the device (object URLs, never uploaded) and a voice note recorder; photos of a chat open in `MLightbox`. (source: docs@6fd42e9:src/examples/chat/README.md:6-19; docs@6fd42e9:src/examples/chat/README.md:20-30)",
-    "patterns": "- Single shared state composable that feeds both panes, so the list preview, unread counts and the header status never disagree. (source: docs@6fd42e9:src/examples/chat/README.md:6-19; docs@6fd42e9:src/examples/chat/README.md:20-30)\n- Use `MListDetail` instead of writing breakpoints yourself; with the Nuxt module's cookies option it also renders for the user's window size on the server. (source: docs@6fd42e9:src/examples/chat/README.md:20-30; nuxt:README.md:162-164)\n- Auto-growing multi-line input through `useAutoGrow` for notes or comments. (source: docs@6fd42e9:src/examples/chat/README.md:6-19)",
+    "summary": "A messaging app built only from M3UI parts. `MListDetail` shows the chat list and the open conversation side by side from 840px, and one at a time below that, with messages drawn as `MChatBubble` runs. (source: docs@a6729cf:src/examples/chat/README.md:20-30; docs@a6729cf:src/examples/registry.ts:30-38)",
+    "shows": "- `MListDetail` as the whole layout: on a phone the list fills the screen and a conversation slides over it (back keeps the list's scroll); from 840px both panes show. (source: docs@a6729cf:src/examples/chat/README.md:20-30)\n- Message runs: only the first bubble of a run has the tail (and the avatar and name in groups); photos and voice notes go into the bubble's default slot while text uses its `text` prop. (source: docs@a6729cf:src/examples/chat/README.md:20-30)\n- A delivery lifecycle (sent, delivered, read) and a `typing` indicator on the bubble (`text` or `audio`), driving the header status and the list preview from the same state. (source: docs@a6729cf:src/examples/chat/README.md:20-30)\n- A composer with an auto-growing field, an emoji selector, photos from the device (object URLs, never uploaded) and a voice note recorder; photos of a chat open in `MLightbox`. (source: docs@a6729cf:src/examples/chat/README.md:6-19; docs@a6729cf:src/examples/chat/README.md:20-30)",
+    "patterns": "- Single shared state composable that feeds both panes, so the list preview, unread counts and the header status never disagree. (source: docs@a6729cf:src/examples/chat/README.md:6-19; docs@a6729cf:src/examples/chat/README.md:20-30)\n- Use `MListDetail` instead of writing breakpoints yourself; with the Nuxt module's cookies option it also renders for the user's window size on the server. (source: docs@a6729cf:src/examples/chat/README.md:20-30; nuxt:README.md:162-164)\n- Auto-growing multi-line input through `useAutoGrow` for notes or comments. (source: docs@a6729cf:src/examples/chat/README.md:6-19)",
     "useCases": "Medium. The list-detail split is the natural shape for an order list with an order detail on a tablet, and one pane at a time on a phone. The status progression with a visible \"in progress\" state is a model for pick and pack states. Messaging itself is not relevant.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/chat (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/chat\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/chat/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/chat (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/chat\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/chat/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/chat/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/chat/README.md"
+     "ref": "docs@a6729cf:src/examples/chat/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/chat/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:30-38",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L30-L38"
+     "ref": "docs@a6729cf:src/examples/registry.ts:30-38",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L30-L38"
     },
     {
      "ref": "nuxt:README.md:162-164",
@@ -225,7 +325,7 @@
    "relevance": "low",
    "source": {
     "path": "src/examples/circuits",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/circuits",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/circuits",
     "site": "https://m3ui.dev/examples/circuits"
    },
    "keywords": [
@@ -238,20 +338,20 @@
     "diagram"
    ],
    "sections": {
-    "summary": "Bitloom, a digital logic simulator in the spirit of Logisim Evolution, built on `MFlow` with a part drawn per node and a wire per edge. It is the largest example: a compiled event-driven simulation, a Worker for fast clocks, devices and sound, a gallery of presets and a self-checking tutorial. (source: docs@6fd42e9:src/examples/circuits/README.md:7-42; docs@6fd42e9:src/examples/circuits/README.md:43-159; docs@6fd42e9:src/examples/registry.ts:192-200)",
-    "shows": "- Parts as a `#node-part` slot with an `MFlowHandle` per pin and wires as an `#edge-wire` slot routed with `pathType: 'smoothstep'`; the wires read simulation state directly so a running clock never touches the nodes or edges and undo only sees real edits. (source: docs@6fd42e9:src/examples/circuits/README.md:43-159)\n- Only pins of the same width connect, enforced through `isValidConnection`; click a wire and drag its grips to reroute it (`edgesReroutable`), and `edgeSpacing` keeps wires from different outputs apart. (source: docs@6fd42e9:src/examples/circuits/README.md:43-159)\n- A simulation that moves into a Worker from 1 kHz up; user actions travel to it as plain data and the page draws once per frame. (source: docs@6fd42e9:src/examples/circuits/README.md:43-159)\n- A welcome gallery with a thumbnail per preset, a two-lesson tutorial whose steps check themselves against the circuit, an export to PNG or SVG, a share link that packs the project into the URL, and autosave. (source: docs@6fd42e9:src/examples/circuits/README.md:7-42; docs@6fd42e9:src/examples/circuits/README.md:43-159)",
-    "patterns": "- Keep fast-changing runtime state out of the reactive nodes and edges of the canvas; feed it to the drawing slots separately. (source: docs@6fd42e9:src/examples/circuits/README.md:43-159)\n- Do heavy work in a Worker and send it operations as data, so the interface stays smooth. (source: docs@6fd42e9:src/examples/circuits/README.md:43-159)\n- Use `MTour` for a self-checking guided tutorial (the circuits tutorial is an interactive `MTour`), and a gallery as the first screen of a first visit. (source: docs@6fd42e9:src/examples/circuits/README.md:7-42; docs@6fd42e9:src/examples/circuits/README.md:43-159)",
+    "summary": "Bitloom, a digital logic simulator in the spirit of Logisim Evolution, built on `MFlow` with a part drawn per node and a wire per edge. It is the largest example: a compiled event-driven simulation, a Worker for fast clocks, devices and sound, a gallery of presets and a self-checking tutorial. (source: docs@a6729cf:src/examples/circuits/README.md:7-42; docs@a6729cf:src/examples/circuits/README.md:43-159; docs@a6729cf:src/examples/registry.ts:192-200)",
+    "shows": "- Parts as a `#node-part` slot with an `MFlowHandle` per pin and wires as an `#edge-wire` slot routed with `pathType: 'smoothstep'`; the wires read simulation state directly so a running clock never touches the nodes or edges and undo only sees real edits. (source: docs@a6729cf:src/examples/circuits/README.md:43-159)\n- Only pins of the same width connect, enforced through `isValidConnection`; click a wire and drag its grips to reroute it (`edgesReroutable`), and `edgeSpacing` keeps wires from different outputs apart. (source: docs@a6729cf:src/examples/circuits/README.md:43-159)\n- A simulation that moves into a Worker from 1 kHz up; user actions travel to it as plain data and the page draws once per frame. (source: docs@a6729cf:src/examples/circuits/README.md:43-159)\n- A welcome gallery with a thumbnail per preset, a two-lesson tutorial whose steps check themselves against the circuit, an export to PNG or SVG, a share link that packs the project into the URL, and autosave. (source: docs@a6729cf:src/examples/circuits/README.md:7-42; docs@a6729cf:src/examples/circuits/README.md:43-159)",
+    "patterns": "- Keep fast-changing runtime state out of the reactive nodes and edges of the canvas; feed it to the drawing slots separately. (source: docs@a6729cf:src/examples/circuits/README.md:43-159)\n- Do heavy work in a Worker and send it operations as data, so the interface stays smooth. (source: docs@a6729cf:src/examples/circuits/README.md:43-159)\n- Use `MTour` for a self-checking guided tutorial (the circuits tutorial is an interactive `MTour`), and a gallery as the first screen of a first visit. (source: docs@a6729cf:src/examples/circuits/README.md:7-42; docs@a6729cf:src/examples/circuits/README.md:43-159)",
     "useCases": "Interactive diagramming, simulators, and canvas-heavy editors. Two architectural ideas transfer well to any Vue/Nuxt app: keep high-frequency state outside Vue's reactive graph, and offload heavy computation to a Web Worker. Note that the demo persists autosave directly to browser storage; in production apps, route persistence through your app's chosen state/storage layer.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/circuits (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/circuits\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/circuits/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/circuits (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/circuits\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/circuits/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/circuits/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/circuits/README.md"
+     "ref": "docs@a6729cf:src/examples/circuits/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/circuits/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:192-200",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L192-L200"
+     "ref": "docs@a6729cf:src/examples/registry.ts:192-200",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L192-L200"
     }
    ],
    "verified": {
@@ -311,7 +411,7 @@
    "relevance": "low",
    "source": {
     "path": "src/examples/clock",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/clock",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/clock",
     "site": "https://m3ui.dev/examples/clock"
    },
    "keywords": [
@@ -328,20 +428,20 @@
     "stoper"
    ],
    "sections": {
-    "summary": "A clock app, Chime, built only from M3UI parts: alarms with repeat days and Undo, a world clock with Pixel-style dials, a timer on scroll wheels with a wavy progress ring, and a stopwatch whose shape turns and morphs. It is phone first, with a navigation rail on wide screens, and rings with a chime made live. (source: docs@6fd42e9:src/examples/clock/README.md:1-5; docs@6fd42e9:src/examples/registry.ts:31-37)",
-    "shows": "- `MScaffold` as the app frame: short navigation bar, a FAB per tab and snackbars, or a rail on wide screens. (source: docs@6fd42e9:src/examples/clock/README.md:7-12)\n- Alarm cards from `MTimePickerModal`, `MSwitch`, repeat days in a connected `MButtonGroup`, a label, vibrate, Preview and Delete with Undo. (source: docs@6fd42e9:src/examples/clock/README.md:21-24)\n- Timer with `MScrollField` wheels and presets, a wavy `MCircleProgressBar` and a play/pause `MToggleButton`. (source: docs@6fd42e9:src/examples/clock/README.md:25-26)\n- `MShape` as dial and stopwatch: a sun by day, a circle by night, a shape that turns while running and springs into a circle on pause, six shapes stepping to the chime's beat on the ringing screen. (source: docs@6fd42e9:src/examples/clock/README.md:36-40)",
-    "patterns": "- One `requestAnimationFrame` loop for the whole app (`useClock`), which updates `now`, checks alarms once a minute and ends the timer. Timer and stopwatch store times (`endsAt`, `startedAt`) instead of counters, so they stay right in the background or after a slow frame. (source: docs@6fd42e9:src/examples/clock/README.md:29-33)\n- Reaching `MScaffold`'s `showSnackbar()` from the views through `provide`, and deleting through `useUndo` with its `notify` option pointed at the scaffold, so the FAB moves out of the snackbar's way and Undo restores the item. (source: docs@6fd42e9:src/examples/clock/README.md:34-36)\n- Times in other time zones with `Intl`, and a short chime synthesized with the Web Audio API. (source: docs@6fd42e9:src/examples/clock/README.md:12-17; docs@6fd42e9:src/examples/clock/README.md:41-43)",
+    "summary": "A clock app, Chime, built only from M3UI parts: alarms with repeat days and Undo, a world clock with Pixel-style dials, a timer on scroll wheels with a wavy progress ring, and a stopwatch whose shape turns and morphs. It is phone first, with a navigation rail on wide screens, and rings with a chime made live. (source: docs@a6729cf:src/examples/clock/README.md:1-5; docs@a6729cf:src/examples/registry.ts:31-37)",
+    "shows": "- `MScaffold` as the app frame: short navigation bar, a FAB per tab and snackbars, or a rail on wide screens. (source: docs@a6729cf:src/examples/clock/README.md:7-12)\n- Alarm cards from `MTimePickerModal`, `MSwitch`, repeat days in a connected `MButtonGroup`, a label, vibrate, Preview and Delete with Undo. (source: docs@a6729cf:src/examples/clock/README.md:21-24)\n- Timer with `MScrollField` wheels and presets, a wavy `MCircleProgressBar` and a play/pause `MToggleButton`. (source: docs@a6729cf:src/examples/clock/README.md:25-26)\n- `MShape` as dial and stopwatch: a sun by day, a circle by night, a shape that turns while running and springs into a circle on pause, six shapes stepping to the chime's beat on the ringing screen. (source: docs@a6729cf:src/examples/clock/README.md:36-40)",
+    "patterns": "- One `requestAnimationFrame` loop for the whole app (`useClock`), which updates `now`, checks alarms once a minute and ends the timer. Timer and stopwatch store times (`endsAt`, `startedAt`) instead of counters, so they stay right in the background or after a slow frame. (source: docs@a6729cf:src/examples/clock/README.md:29-33)\n- Reaching `MScaffold`'s `showSnackbar()` from the views through `provide`, and deleting through `useUndo` with its `notify` option pointed at the scaffold, so the FAB moves out of the snackbar's way and Undo restores the item. (source: docs@a6729cf:src/examples/clock/README.md:34-36)\n- Times in other time zones with `Intl`, and a short chime synthesized with the Web Audio API. (source: docs@a6729cf:src/examples/clock/README.md:12-17; docs@a6729cf:src/examples/clock/README.md:41-43)",
     "useCases": "Low. The \"store timestamps, not counters\" approach is a good model for any packing or pick timer that must stay right when the tab is in the background, and Delete with Undo through the scaffold's snackbar fits list screens. The clock itself is not relevant.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/clock (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/clock\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/clock/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/clock (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/clock\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/clock/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/clock/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/clock/README.md"
+     "ref": "docs@a6729cf:src/examples/clock/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/clock/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:31-37",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L31-L37"
+     "ref": "docs@a6729cf:src/examples/registry.ts:31-37",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L31-L37"
     }
    ],
    "verified": {
@@ -399,7 +499,7 @@
    "relevance": "high",
    "source": {
     "path": "src/examples/dashboard",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/dashboard",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/dashboard",
     "site": "https://m3ui.dev/examples/dashboard"
    },
    "keywords": [
@@ -411,20 +511,20 @@
     "command palette"
    ],
    "sections": {
-    "summary": "Store analytics built only from M3UI parts: key numbers with trends, revenue over time against the previous period, sales by channel and country, and full order and customer tables. Navigation is an `MNavigationSuite`, and Ctrl/Cmd+K opens an `MCommandPalette`. (source: docs@6fd42e9:src/examples/dashboard/README.md:22-33; docs@6fd42e9:src/examples/registry.ts:39-47)",
-    "shows": "- Every number derived from the orders in the selected range in one composable, with each `MStatCard` trend compared against the previous period of the same length; long ranges switch the chart to weekly buckets. (source: docs@6fd42e9:src/examples/dashboard/README.md:22-33)\n- Charts from the optional `/chart` entry point (needs the `chart.js` and `vue-chartjs` peers). `MChart` styles axes, legend and tooltips from the theme and fills unset dataset colors from its `colors` prop, so charts follow light and dark, palette and contrast changes. (source: docs@6fd42e9:src/examples/dashboard/README.md:22-33)\n- `MNavigationSuite` showing a bottom bar on phones and a rail on tablets, forced to the expanded rail on large windows with `useWindowSizeClass()` and `layout=\"rail-expanded\"`. (source: docs@6fd42e9:src/examples/dashboard/README.md:22-33)\n- An orders table with status filter chips, search, sorting, selection, expandable rows, a column toggle and an `MExportButton`; a command palette that jumps between views and changes period, theme or palette. (source: docs@6fd42e9:src/examples/dashboard/README.md:6-21; docs@6fd42e9:src/examples/dashboard/README.md:22-33)",
-    "patterns": "- Derive every dashboard figure from one filtered list and one date range, so cards, charts and tables cannot drift apart. (source: docs@6fd42e9:src/examples/dashboard/README.md:22-33)\n- Compare a metric to the previous period of equal length to feed `MStatCard` trends. (source: docs@6fd42e9:src/examples/dashboard/README.md:22-33)\n- Pass theme color roles to charts through the `colors` prop instead of hard-coding colors. (source: docs@6fd42e9:src/examples/dashboard/README.md:22-33)",
+    "summary": "Store analytics built only from M3UI parts: key numbers with trends, revenue over time against the previous period, sales by channel and country, and full order and customer tables. Navigation is an `MNavigationSuite`, and Ctrl/Cmd+K opens an `MCommandPalette`. (source: docs@a6729cf:src/examples/dashboard/README.md:22-33; docs@a6729cf:src/examples/registry.ts:39-47)",
+    "shows": "- Every number derived from the orders in the selected range in one composable, with each `MStatCard` trend compared against the previous period of the same length; long ranges switch the chart to weekly buckets. (source: docs@a6729cf:src/examples/dashboard/README.md:22-33)\n- Charts from the optional `/chart` entry point (needs the `chart.js` and `vue-chartjs` peers). `MChart` styles axes, legend and tooltips from the theme and fills unset dataset colors from its `colors` prop, so charts follow light and dark, palette and contrast changes. (source: docs@a6729cf:src/examples/dashboard/README.md:22-33)\n- `MNavigationSuite` showing a bottom bar on phones and a rail on tablets, forced to the expanded rail on large windows with `useWindowSizeClass()` and `layout=\"rail-expanded\"`. (source: docs@a6729cf:src/examples/dashboard/README.md:22-33)\n- An orders table with status filter chips, search, sorting, selection, expandable rows, a column toggle and an `MExportButton`; a command palette that jumps between views and changes period, theme or palette. (source: docs@a6729cf:src/examples/dashboard/README.md:6-21; docs@a6729cf:src/examples/dashboard/README.md:22-33)",
+    "patterns": "- Derive every dashboard figure from one filtered list and one date range, so cards, charts and tables cannot drift apart. (source: docs@a6729cf:src/examples/dashboard/README.md:22-33)\n- Compare a metric to the previous period of equal length to feed `MStatCard` trends. (source: docs@a6729cf:src/examples/dashboard/README.md:22-33)\n- Pass theme color roles to charts through the `colors` prop instead of hard-coding colors. (source: docs@a6729cf:src/examples/dashboard/README.md:22-33)",
     "useCases": "Admin and analytics interfaces: stat cards with period-over-period trends, a data table with search, sorting, and selection, and a date range filter. Note that `MChart` requires optional `chart.js` and `vue-chartjs` peer packages, and `MExportButton` adds client-side CSV export when your app needs downloadable reports (omit it if export is not required).",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/dashboard (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/dashboard\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/dashboard/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/dashboard (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/dashboard\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/dashboard/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/dashboard/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/dashboard/README.md"
+     "ref": "docs@a6729cf:src/examples/dashboard/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/dashboard/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:39-47",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L39-L47"
+     "ref": "docs@a6729cf:src/examples/registry.ts:39-47",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L39-L47"
     }
    ],
    "verified": {
@@ -481,7 +581,7 @@
    "relevance": "low",
    "source": {
     "path": "src/examples/desktop",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/desktop",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/desktop",
     "site": "https://m3ui.dev/examples/desktop"
    },
    "keywords": [
@@ -494,20 +594,20 @@
     "menu start"
    ],
    "sections": {
-    "summary": "A desktop environment in the browser: wallpaper, icons, a taskbar with a start menu, and a set of small apps (files, notes, tasks, calendar, music, calculator, browser, terminal, settings) running in `MWindow`s you can drag, snap and minimize. (source: docs@6fd42e9:src/examples/desktop/README.md:6-29; docs@6fd42e9:src/examples/desktop/README.md:30-47; docs@6fd42e9:src/examples/registry.ts:21-29)",
-    "shows": "- `MWindow` with `snap` (drag to the top to maximize, to a side for half) and `offscreen` (a window may be pushed partly off the edges), with the window's own minimize replaced through its `#actions` slot by one that hides it to the taskbar. (source: docs@6fd42e9:src/examples/desktop/README.md:30-47)\n- Bringing a window to the front from outside through a focus request in shared state that the screen turns into `MWindow`'s exposed `focus()`, while the window's `focus` event keeps the taskbar in sync. (source: docs@6fd42e9:src/examples/desktop/README.md:30-47)\n- A hidden `MWindow` unmounts its content, so each app keeps its state at module level (a plain script block next to `<script setup>`): notes, calculator, terminal session and the playing song survive minimizing. (source: docs@6fd42e9:src/examples/desktop/README.md:30-47)\n- `MListDetail` inside a window (one pane normally, two when maximized), `MKanban`, `MCalendar` and `MBreadcrumbs` in apps, and `useTheme()` and `useColorPalette()` driving the whole page from a settings app. (source: docs@6fd42e9:src/examples/desktop/README.md:6-29; docs@6fd42e9:src/examples/desktop/README.md:30-47)",
-    "patterns": "- When a container unmounts its content while hidden, keep the state outside the component instance. (source: docs@6fd42e9:src/examples/desktop/README.md:30-47)\n- Drive an imperative method of a child (`focus()`) from shared state by having the parent translate a request into the exposed call. (source: docs@6fd42e9:src/examples/desktop/README.md:30-47)",
+    "summary": "A desktop environment in the browser: wallpaper, icons, a taskbar with a start menu, and a set of small apps (files, notes, tasks, calendar, music, calculator, browser, terminal, settings) running in `MWindow`s you can drag, snap and minimize. (source: docs@a6729cf:src/examples/desktop/README.md:6-29; docs@a6729cf:src/examples/desktop/README.md:30-47; docs@a6729cf:src/examples/registry.ts:21-29)",
+    "shows": "- `MWindow` with `snap` (drag to the top to maximize, to a side for half) and `offscreen` (a window may be pushed partly off the edges), with the window's own minimize replaced through its `#actions` slot by one that hides it to the taskbar. (source: docs@a6729cf:src/examples/desktop/README.md:30-47)\n- Bringing a window to the front from outside through a focus request in shared state that the screen turns into `MWindow`'s exposed `focus()`, while the window's `focus` event keeps the taskbar in sync. (source: docs@a6729cf:src/examples/desktop/README.md:30-47)\n- A hidden `MWindow` unmounts its content, so each app keeps its state at module level (a plain script block next to `<script setup>`): notes, calculator, terminal session and the playing song survive minimizing. (source: docs@a6729cf:src/examples/desktop/README.md:30-47)\n- `MListDetail` inside a window (one pane normally, two when maximized), `MKanban`, `MCalendar` and `MBreadcrumbs` in apps, and `useTheme()` and `useColorPalette()` driving the whole page from a settings app. (source: docs@a6729cf:src/examples/desktop/README.md:6-29; docs@a6729cf:src/examples/desktop/README.md:30-47)",
+    "patterns": "- When a container unmounts its content while hidden, keep the state outside the component instance. (source: docs@a6729cf:src/examples/desktop/README.md:30-47)\n- Drive an imperative method of a child (`focus()`) from shared state by having the parent translate a request into the exposed call. (source: docs@a6729cf:src/examples/desktop/README.md:30-47)",
     "useCases": "Multi-window browser workspaces and floating-tool interfaces. Even in standard single-window apps, the module-level state pattern is useful for any overlay (dialogs, drawers, sheets) that unmounts its content while user input or a multi-step flow is in progress.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/desktop (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/desktop\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/desktop/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/desktop (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/desktop\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/desktop/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/desktop/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/desktop/README.md"
+     "ref": "docs@a6729cf:src/examples/desktop/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/desktop/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:21-29",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L21-L29"
+     "ref": "docs@a6729cf:src/examples/registry.ts:21-29",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L21-L29"
     }
    ],
    "verified": {
@@ -581,7 +681,7 @@
    "relevance": "medium",
    "source": {
     "path": "src/examples/feed",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/feed",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/feed",
     "site": "https://m3ui.dev/examples/feed"
    },
    "keywords": [
@@ -594,20 +694,20 @@
     "plaza"
    ],
    "sections": {
-    "summary": "Plaza, a social feed: a timeline that refreshes when you pull and loads more when you reach the end, stories, posts with photos and polls, likes with a double tap, an endless photo wall, profiles, notifications and a composer with a character ring. (source: docs@6fd42e9:src/examples/feed/README.md:6-32; docs@6fd42e9:src/examples/feed/README.md:33-44; docs@6fd42e9:src/examples/registry.ts:75-83)",
-    "shows": "- An endless timeline: `MInfiniteScroll` asks for the next numbered posts whenever it reaches the end, `MPullToRefresh` fetches one and reveals all waiting posts. (source: docs@6fd42e9:src/examples/feed/README.md:33-44)\n- New posts that arrive in the background wait behind a \"new posts\" pill instead of moving the list under the reader. (source: docs@6fd42e9:src/examples/feed/README.md:33-44)\n- `MNavigationSuite` choosing a bottom bar, a rail or, on large screens, an expanded rail with the compose FAB; a centered feed column with a side panel on large screens; the home view kept alive with `KeepAlive` so it keeps its scroll while you visit other pages. (source: docs@6fd42e9:src/examples/feed/README.md:33-44)\n- Smaller pieces: a composer in `MDialog` with an `MCircleProgressBar` character ring and `MEmojiButton`, `MToggleButton` for follow, `MMasonry` for the photo wall, `MSkeleton` while loading, `MTabs` for For you and Following. (source: docs@6fd42e9:src/examples/feed/README.md:6-32; docs@6fd42e9:src/examples/feed/README.md:33-44)",
-    "patterns": "- A \"new items\" pill for live data that updates while the user is reading, with pull to refresh as the explicit way to apply it. (source: docs@6fd42e9:src/examples/feed/README.md:33-44)\n- Keep a long list mounted (`KeepAlive`) when the user navigates to a detail and back, so scroll position survives. (source: docs@6fd42e9:src/examples/feed/README.md:33-44)",
+    "summary": "Plaza, a social feed: a timeline that refreshes when you pull and loads more when you reach the end, stories, posts with photos and polls, likes with a double tap, an endless photo wall, profiles, notifications and a composer with a character ring. (source: docs@a6729cf:src/examples/feed/README.md:6-32; docs@a6729cf:src/examples/feed/README.md:33-44; docs@a6729cf:src/examples/registry.ts:75-83)",
+    "shows": "- An endless timeline: `MInfiniteScroll` asks for the next numbered posts whenever it reaches the end, `MPullToRefresh` fetches one and reveals all waiting posts. (source: docs@a6729cf:src/examples/feed/README.md:33-44)\n- New posts that arrive in the background wait behind a \"new posts\" pill instead of moving the list under the reader. (source: docs@a6729cf:src/examples/feed/README.md:33-44)\n- `MNavigationSuite` choosing a bottom bar, a rail or, on large screens, an expanded rail with the compose FAB; a centered feed column with a side panel on large screens; the home view kept alive with `KeepAlive` so it keeps its scroll while you visit other pages. (source: docs@a6729cf:src/examples/feed/README.md:33-44)\n- Smaller pieces: a composer in `MDialog` with an `MCircleProgressBar` character ring and `MEmojiButton`, `MToggleButton` for follow, `MMasonry` for the photo wall, `MSkeleton` while loading, `MTabs` for For you and Following. (source: docs@a6729cf:src/examples/feed/README.md:6-32; docs@a6729cf:src/examples/feed/README.md:33-44)",
+    "patterns": "- A \"new items\" pill for live data that updates while the user is reading, with pull to refresh as the explicit way to apply it. (source: docs@a6729cf:src/examples/feed/README.md:33-44)\n- Keep a long list mounted (`KeepAlive`) when the user navigates to a detail and back, so scroll position survives. (source: docs@a6729cf:src/examples/feed/README.md:33-44)",
     "useCases": "Real-time activity feeds and order or notification streams where background updates arrive while a user is reading: a \"new items\" pill paired with `MPullToRefresh` keeps scroll position stable. `MInfiniteScroll` and `KeepAlive` across list-to-detail navigation fit long mobile lists.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/feed (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/feed\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/feed/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/feed (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/feed\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/feed/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/feed/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/feed/README.md"
+     "ref": "docs@a6729cf:src/examples/feed/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/feed/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:75-83",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L75-L83"
+     "ref": "docs@a6729cf:src/examples/registry.ts:75-83",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L75-L83"
     }
    ],
    "verified": {
@@ -677,7 +777,7 @@
    "relevance": "medium",
    "source": {
     "path": "src/examples/files",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/files",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/files",
     "site": "https://m3ui.dev/examples/files"
    },
    "keywords": [
@@ -690,20 +790,20 @@
     "upload"
    ],
    "sections": {
-    "summary": "A cloud drive where every file opens for real: PDFs you search, zoom and annotate, videos and music that play, photos in a lightbox. It covers folders, recent, starred and trash with undo, grid or list view, multi-select, context menus and drag-and-drop uploads. (source: docs@6fd42e9:src/examples/files/README.md:6-26; docs@6fd42e9:src/examples/files/README.md:27-38; docs@6fd42e9:src/examples/registry.ts:138-146)",
-    "shows": "- `MPdfViewer` with `annotate`: highlights, notes and drawings flow through `v-model:annotations` and are listed in a details panel; `usePdf` renders a PDF's first page as a thumbnail. (source: docs@6fd42e9:src/examples/files/README.md:6-26; docs@6fd42e9:src/examples/files/README.md:27-38)\n- `MVideoPlayer` and `MAudioPlayer` stepping through the other files of their kind in the folder. (source: docs@6fd42e9:src/examples/files/README.md:27-38)\n- Selection rules: click selects, Ctrl/Cmd adds, Shift takes a range, Ctrl+A selects all, double click or Enter opens; on phones a tap opens and a long press selects. (source: docs@6fd42e9:src/examples/files/README.md:27-38)\n- Layout: `MNavigationDrawer` inline on wide screens and modal on phones, details panel in an `MSideSheet` on phones, `MBreadcrumbs` or the selection's actions in the toolbar, one shared menu definition for the row menu and the right-click menu. (source: docs@6fd42e9:src/examples/files/README.md:6-26)",
-    "patterns": "- One selection model with desktop modifiers and a long-press equivalent on touch. (source: docs@6fd42e9:src/examples/files/README.md:27-38)\n- Deleting moves to trash with an undo toast rather than a confirmation dialog. (source: docs@6fd42e9:src/examples/files/README.md:6-26; docs@6fd42e9:src/examples/files/README.md:27-38)\n- Build item actions once and render them in the overflow menu and the context menu. (source: docs@6fd42e9:src/examples/files/README.md:6-26)",
+    "summary": "A cloud drive where every file opens for real: PDFs you search, zoom and annotate, videos and music that play, photos in a lightbox. It covers folders, recent, starred and trash with undo, grid or list view, multi-select, context menus and drag-and-drop uploads. (source: docs@a6729cf:src/examples/files/README.md:6-26; docs@a6729cf:src/examples/files/README.md:27-38; docs@a6729cf:src/examples/registry.ts:138-146)",
+    "shows": "- `MPdfViewer` with `annotate`: highlights, notes and drawings flow through `v-model:annotations` and are listed in a details panel; `usePdf` renders a PDF's first page as a thumbnail. (source: docs@a6729cf:src/examples/files/README.md:6-26; docs@a6729cf:src/examples/files/README.md:27-38)\n- `MVideoPlayer` and `MAudioPlayer` stepping through the other files of their kind in the folder. (source: docs@a6729cf:src/examples/files/README.md:27-38)\n- Selection rules: click selects, Ctrl/Cmd adds, Shift takes a range, Ctrl+A selects all, double click or Enter opens; on phones a tap opens and a long press selects. (source: docs@a6729cf:src/examples/files/README.md:27-38)\n- Layout: `MNavigationDrawer` inline on wide screens and modal on phones, details panel in an `MSideSheet` on phones, `MBreadcrumbs` or the selection's actions in the toolbar, one shared menu definition for the row menu and the right-click menu. (source: docs@a6729cf:src/examples/files/README.md:6-26)",
+    "patterns": "- One selection model with desktop modifiers and a long-press equivalent on touch. (source: docs@a6729cf:src/examples/files/README.md:27-38)\n- Deleting moves to trash with an undo toast rather than a confirmation dialog. (source: docs@a6729cf:src/examples/files/README.md:6-26; docs@a6729cf:src/examples/files/README.md:27-38)\n- Build item actions once and render them in the overflow menu and the context menu. (source: docs@a6729cf:src/examples/files/README.md:6-26)",
     "useCases": "Document browsers, media libraries, and multi-select management screens. Note that `MPdfViewer` and `usePdf` require the optional `pdfjs-dist` peer dependency. The desktop/touch selection model and the undo-toast-instead-of-confirm pattern apply broadly to multi-select lists and tables.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/files (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/files\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/files/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/files (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/files\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/files/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/files/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/files/README.md"
+     "ref": "docs@a6729cf:src/examples/files/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/files/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:138-146",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L138-L146"
+     "ref": "docs@a6729cf:src/examples/registry.ts:138-146",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L138-L146"
     }
    ],
    "verified": {
@@ -783,7 +883,7 @@
    "relevance": "low",
    "source": {
     "path": "src/examples/flick",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/flick",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/flick",
     "site": "https://m3ui.dev/examples/flick"
    },
    "keywords": [
@@ -796,20 +896,20 @@
     "navigation drawer"
    ],
    "sections": {
-    "summary": "A video site whose videos play for real, each one a live fragment shader: a home grid with topics and Shorts, a player with seek previews, speed, quality, theater and full screen, comments, a mini player you swipe away, vertical Shorts, channels, search and playlists. (source: docs@6fd42e9:src/examples/flick/README.md:6-29; docs@6fd42e9:src/examples/flick/README.md:30-57; docs@6fd42e9:src/examples/registry.ts:111-119)",
-    "shows": "- `MShader` playing a scene driven by a `uTime` uniform tied to the player's position, so pausing, seeking and speed change the picture, and quality sets its `pixelRatio`. (source: docs@6fd42e9:src/examples/flick/README.md:30-57)\n- A shared off-screen WebGL context draws all thumbnails and seek previews, because a browser allows only about 16 live contexts; only the player, mini player, current Short and hovered card run live. (source: docs@6fd42e9:src/examples/flick/README.md:30-57)\n- Navigation like a video site: an inline `MNavigationDrawer` full from 1200px and icon-only below, switched by a menu button, modal on a video page; `MShortNavigationBar` on phones; vertical full-screen `MCarousel` for Shorts. (source: docs@6fd42e9:src/examples/flick/README.md:30-57)\n- Page loads faked with `usePageProgress()` and `MSkeleton`; a `MSwipeToDismiss` mini player; share links with the video and time in the URL. (source: docs@6fd42e9:src/examples/flick/README.md:30-57)",
-    "patterns": "- Controls that hide after a moment of playing, with different gestures for mouse and touch (click, double click, tap, double tap to skip). (source: docs@6fd42e9:src/examples/flick/README.md:30-57)\n- Use `usePageProgress()` with skeletons for route changes that feel instant but should show progress. (source: docs@6fd42e9:src/examples/flick/README.md:30-57)",
+    "summary": "A video site whose videos play for real, each one a live fragment shader: a home grid with topics and Shorts, a player with seek previews, speed, quality, theater and full screen, comments, a mini player you swipe away, vertical Shorts, channels, search and playlists. (source: docs@a6729cf:src/examples/flick/README.md:6-29; docs@a6729cf:src/examples/flick/README.md:30-57; docs@a6729cf:src/examples/registry.ts:111-119)",
+    "shows": "- `MShader` playing a scene driven by a `uTime` uniform tied to the player's position, so pausing, seeking and speed change the picture, and quality sets its `pixelRatio`. (source: docs@a6729cf:src/examples/flick/README.md:30-57)\n- A shared off-screen WebGL context draws all thumbnails and seek previews, because a browser allows only about 16 live contexts; only the player, mini player, current Short and hovered card run live. (source: docs@a6729cf:src/examples/flick/README.md:30-57)\n- Navigation like a video site: an inline `MNavigationDrawer` full from 1200px and icon-only below, switched by a menu button, modal on a video page; `MShortNavigationBar` on phones; vertical full-screen `MCarousel` for Shorts. (source: docs@a6729cf:src/examples/flick/README.md:30-57)\n- Page loads faked with `usePageProgress()` and `MSkeleton`; a `MSwipeToDismiss` mini player; share links with the video and time in the URL. (source: docs@a6729cf:src/examples/flick/README.md:30-57)",
+    "patterns": "- Controls that hide after a moment of playing, with different gestures for mouse and touch (click, double click, tap, double tap to skip). (source: docs@a6729cf:src/examples/flick/README.md:30-57)\n- Use `usePageProgress()` with skeletons for route changes that feel instant but should show progress. (source: docs@a6729cf:src/examples/flick/README.md:30-57)",
     "useCases": "Low. The page progress plus skeleton combination and the drawer that is inline, collapsed or modal depending on window and page apply to the manager interface; the video machinery does not.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/flick (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/flick\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/flick/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/flick (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/flick\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/flick/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/flick/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/flick/README.md"
+     "ref": "docs@a6729cf:src/examples/flick/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/flick/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:111-119",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L111-L119"
+     "ref": "docs@a6729cf:src/examples/registry.ts:111-119",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L111-L119"
     }
    ],
    "verified": {
@@ -864,7 +964,7 @@
    "relevance": "medium",
    "source": {
     "path": "src/examples/floor",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/floor",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/floor",
     "site": "https://m3ui.dev/examples/floor"
    },
    "keywords": [
@@ -876,20 +976,20 @@
     "inspector"
    ],
    "sections": {
-    "summary": "Floor, a restaurant floor plan with two modes: service (seat parties, join tables, watch the waitlist) and layout (edit rooms with a toolbar and an inspector). It is the showcase for `MFloorPlan`, `MFloorPlanToolbar` and `MFloorPlanInspector`. (source: docs@6fd42e9:src/examples/floor/README.md:7-19; docs@6fd42e9:src/examples/floor/README.md:20-34; docs@6fd42e9:src/examples/registry.ts:210-218)",
-    "shows": "- The layout and the live state are kept apart: a room only stores where tables are and their seats, and what happens at each table lives in a separate map by table id; in service the plan receives tables with `status` and `badge` added, and `statuses` maps each status to a color role and an icon. (source: docs@6fd42e9:src/examples/floor/README.md:20-34)\n- Selection modes: `selectable=\"single\"` picks a table and opens its panel; joining switches to `\"multiple\"` and the plan's `merge()` joins them, with `canMerge` refusing two open bills and `merge-refused` explaining why. (source: docs@6fd42e9:src/examples/floor/README.md:20-34)\n- Overlays: the `#overlay` slot places a label beside each table in plan units through `toPx`. (source: docs@6fd42e9:src/examples/floor/README.md:20-34)\n- An `editable` plan with a toolbar (move, wall, zone, table presets, decor, duplicate, delete, undo) and an inspector that both take the plan through a template ref (`:plan`) because they sit outside it; the inspector's `#table` slot adds an app field that is one undo step like the built-in fields. (source: docs@6fd42e9:src/examples/floor/README.md:20-34)",
-    "patterns": "- Separate a static layout from a changing operational state and join them only when rendering. (source: docs@6fd42e9:src/examples/floor/README.md:20-34)\n- Map statuses to color roles and icons in one table, and show a badge for the number that matters (minutes seated, the bill). (source: docs@6fd42e9:src/examples/floor/README.md:20-34)",
+    "summary": "Floor, a restaurant floor plan with two modes: service (seat parties, join tables, watch the waitlist) and layout (edit rooms with a toolbar and an inspector). It is the showcase for `MFloorPlan`, `MFloorPlanToolbar` and `MFloorPlanInspector`. (source: docs@a6729cf:src/examples/floor/README.md:7-19; docs@a6729cf:src/examples/floor/README.md:20-34; docs@a6729cf:src/examples/registry.ts:210-218)",
+    "shows": "- The layout and the live state are kept apart: a room only stores where tables are and their seats, and what happens at each table lives in a separate map by table id; in service the plan receives tables with `status` and `badge` added, and `statuses` maps each status to a color role and an icon. (source: docs@a6729cf:src/examples/floor/README.md:20-34)\n- Selection modes: `selectable=\"single\"` picks a table and opens its panel; joining switches to `\"multiple\"` and the plan's `merge()` joins them, with `canMerge` refusing two open bills and `merge-refused` explaining why. (source: docs@a6729cf:src/examples/floor/README.md:20-34)\n- Overlays: the `#overlay` slot places a label beside each table in plan units through `toPx`. (source: docs@a6729cf:src/examples/floor/README.md:20-34)\n- An `editable` plan with a toolbar (move, wall, zone, table presets, decor, duplicate, delete, undo) and an inspector that both take the plan through a template ref (`:plan`) because they sit outside it; the inspector's `#table` slot adds an app field that is one undo step like the built-in fields. (source: docs@a6729cf:src/examples/floor/README.md:20-34)",
+    "patterns": "- Separate a static layout from a changing operational state and join them only when rendering. (source: docs@a6729cf:src/examples/floor/README.md:20-34)\n- Map statuses to color roles and icons in one table, and show a badge for the number that matters (minutes seated, the bill). (source: docs@a6729cf:src/examples/floor/README.md:20-34)",
     "useCases": "Medium, as an idea. A warehouse hall with zones and locations is a plan with live state (occupied, being counted, reserved) over a fixed layout, which is the structure this example uses; the component's model is tables and seats, so check how well it fits before relying on it.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/floor (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/floor\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/floor/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/floor (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/floor\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/floor/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/floor/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/floor/README.md"
+     "ref": "docs@a6729cf:src/examples/floor/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/floor/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:210-218",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L210-L218"
+     "ref": "docs@a6729cf:src/examples/registry.ts:210-218",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L210-L218"
     }
    ],
    "verified": {
@@ -963,7 +1063,7 @@
    "relevance": "low",
    "source": {
     "path": "src/examples/forge",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/forge",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/forge",
     "site": "https://m3ui.dev/examples/forge"
    },
    "keywords": [
@@ -977,20 +1077,20 @@
     "spotlight"
    ],
    "sections": {
-    "summary": "A code hosting site that browses the real source of the other examples: a file tree beside the code, rendered READMEs, edits you commit or propose as pull requests with a diff, issues, a merge box and CI runs with live logs in a terminal. (source: docs@6fd42e9:src/examples/forge/README.md:6-33; docs@6fd42e9:src/examples/forge/README.md:34-41; docs@6fd42e9:src/examples/registry.ts:66-74)",
-    "shows": "- Real files loaded lazily: paths are globbed at build time as raw text, the tree is built from the paths, and each file is fetched when opened while an `MSkeleton` shows. (source: docs@6fd42e9:src/examples/forge/README.md:34-41)\n- Editing in `MCodeEditor`, a diff comparing the edit with the original, and a merge control (`MSplitButton`) offering merge commit, squash or rebase. (source: docs@6fd42e9:src/examples/forge/README.md:34-41)\n- CI runs that queue, run for a few seconds and finish, with the log streaming into `MTerminal`. (source: docs@6fd42e9:src/examples/forge/README.md:34-41)\n- A file finder opened by pressing `t` outside text fields through `MSpotlightSearch`; layout with `MSplitter`, `MTabs` and `MTimeline`. (source: docs@6fd42e9:src/examples/forge/README.md:6-33; docs@6fd42e9:src/examples/forge/README.md:34-41)",
-    "patterns": "- A primary action with variants behind a split button (merge strategies, send options). (source: docs@6fd42e9:src/examples/forge/README.md:34-41)\n- A global shortcut that opens a quick finder but stays out of text fields. (source: docs@6fd42e9:src/examples/forge/README.md:34-41)",
+    "summary": "A code hosting site that browses the real source of the other examples: a file tree beside the code, rendered READMEs, edits you commit or propose as pull requests with a diff, issues, a merge box and CI runs with live logs in a terminal. (source: docs@a6729cf:src/examples/forge/README.md:6-33; docs@a6729cf:src/examples/forge/README.md:34-41; docs@a6729cf:src/examples/registry.ts:66-74)",
+    "shows": "- Real files loaded lazily: paths are globbed at build time as raw text, the tree is built from the paths, and each file is fetched when opened while an `MSkeleton` shows. (source: docs@a6729cf:src/examples/forge/README.md:34-41)\n- Editing in `MCodeEditor`, a diff comparing the edit with the original, and a merge control (`MSplitButton`) offering merge commit, squash or rebase. (source: docs@a6729cf:src/examples/forge/README.md:34-41)\n- CI runs that queue, run for a few seconds and finish, with the log streaming into `MTerminal`. (source: docs@a6729cf:src/examples/forge/README.md:34-41)\n- A file finder opened by pressing `t` outside text fields through `MSpotlightSearch`; layout with `MSplitter`, `MTabs` and `MTimeline`. (source: docs@a6729cf:src/examples/forge/README.md:6-33; docs@a6729cf:src/examples/forge/README.md:34-41)",
+    "patterns": "- A primary action with variants behind a split button (merge strategies, send options). (source: docs@a6729cf:src/examples/forge/README.md:34-41)\n- A global shortcut that opens a quick finder but stays out of text fields. (source: docs@a6729cf:src/examples/forge/README.md:34-41)",
     "useCases": "Low. `MSplitButton` and `MSpotlightSearch` are candidates for secondary actions on an order and for a quick jump to an order or location by number; `MTimeline` suits an order or collection history.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/forge (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/forge\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/forge/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/forge (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/forge\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/forge/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/forge/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/forge/README.md"
+     "ref": "docs@a6729cf:src/examples/forge/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/forge/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:66-74",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L66-L74"
+     "ref": "docs@a6729cf:src/examples/registry.ts:66-74",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L66-L74"
     }
    ],
    "verified": {
@@ -1060,7 +1160,7 @@
    "relevance": "high",
    "source": {
     "path": "src/examples/mail",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/mail",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/mail",
     "site": "https://m3ui.dev/examples/mail"
    },
    "keywords": [
@@ -1073,20 +1173,20 @@
     "pull to refresh"
    ],
    "sections": {
-    "summary": "An email client built only from M3UI parts: folders, labels and search, conversations with attachments, bulk actions with undo, snooze, swipe to archive and pull to refresh on phones, a rich-text composer with scheduled send, and Gmail-style keyboard shortcuts. (source: docs@6fd42e9:src/examples/mail/README.md:6-25; docs@6fd42e9:src/examples/mail/README.md:26-46; docs@6fd42e9:src/examples/registry.ts:57-65)",
-    "shows": "- An adaptive layout: from 840px there is a top bar, an inline drawer that collapses to a rail and one-line rows with hover actions; below that the drawer is modal. A conversation opens in place of the list, which stays mounted so scroll and selection survive. (source: docs@6fd42e9:src/examples/mail/README.md:26-46)\n- Folders as views over one list of threads: Starred, Snoozed and Sent are filters, Inbox, Archive, Spam and Trash are where a thread lives; search covers every folder except Spam and Trash. (source: docs@6fd42e9:src/examples/mail/README.md:26-46)\n- Every action (archive, delete, snooze, spam, move) works on the open conversation or on a selection and has an Undo in its toast; acting on the open conversation returns to the list. (source: docs@6fd42e9:src/examples/mail/README.md:26-46)\n- Touch behavior: swipe a row right to archive or left to delete (`MSwipeToDismiss`), long-press to start selecting, pull the list down to refresh (`MPullToRefresh`). (source: docs@6fd42e9:src/examples/mail/README.md:26-46)",
-    "patterns": "- Treat navigation entries as filters over one dataset when the record state does not change between them. (source: docs@6fd42e9:src/examples/mail/README.md:26-46)\n- Undo through a toast instead of a confirmation dialog for reversible bulk actions. (source: docs@6fd42e9:src/examples/mail/README.md:26-46)\n- Drafts that save while typing and survive closing the composer. (source: docs@6fd42e9:src/examples/mail/README.md:26-46)",
+    "summary": "An email client built only from M3UI parts: folders, labels and search, conversations with attachments, bulk actions with undo, snooze, swipe to archive and pull to refresh on phones, a rich-text composer with scheduled send, and Gmail-style keyboard shortcuts. (source: docs@a6729cf:src/examples/mail/README.md:6-25; docs@a6729cf:src/examples/mail/README.md:26-46; docs@a6729cf:src/examples/registry.ts:57-65)",
+    "shows": "- An adaptive layout: from 840px there is a top bar, an inline drawer that collapses to a rail and one-line rows with hover actions; below that the drawer is modal. A conversation opens in place of the list, which stays mounted so scroll and selection survive. (source: docs@a6729cf:src/examples/mail/README.md:26-46)\n- Folders as views over one list of threads: Starred, Snoozed and Sent are filters, Inbox, Archive, Spam and Trash are where a thread lives; search covers every folder except Spam and Trash. (source: docs@a6729cf:src/examples/mail/README.md:26-46)\n- Every action (archive, delete, snooze, spam, move) works on the open conversation or on a selection and has an Undo in its toast; acting on the open conversation returns to the list. (source: docs@a6729cf:src/examples/mail/README.md:26-46)\n- Touch behavior: swipe a row right to archive or left to delete (`MSwipeToDismiss`), long-press to start selecting, pull the list down to refresh (`MPullToRefresh`). (source: docs@a6729cf:src/examples/mail/README.md:26-46)",
+    "patterns": "- Treat navigation entries as filters over one dataset when the record state does not change between them. (source: docs@a6729cf:src/examples/mail/README.md:26-46)\n- Undo through a toast instead of a confirmation dialog for reversible bulk actions. (source: docs@a6729cf:src/examples/mail/README.md:26-46)\n- Drafts that save while typing and survive closing the composer. (source: docs@a6729cf:src/examples/mail/README.md:26-46)",
     "useCases": "High for lists of orders and collections. It combines what a phone picker or a manager needs: a list and a detail that become one pane on a phone, bulk selection with long press, swipe actions, pull to refresh and undo toasts. Swipe to dismiss on warehouse screens needs care against accidental actions with gloves or while carrying items.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/mail (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/mail\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/mail/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/mail (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/mail\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/mail/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/mail/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/mail/README.md"
+     "ref": "docs@a6729cf:src/examples/mail/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/mail/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:57-65",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L57-L65"
+     "ref": "docs@a6729cf:src/examples/registry.ts:57-65",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L57-L65"
     }
    ],
    "verified": {
@@ -1141,7 +1241,7 @@
    "relevance": "low",
    "source": {
     "path": "src/examples/maxflow",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/maxflow",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/maxflow",
     "site": "https://m3ui.dev/examples/maxflow"
    },
    "keywords": [
@@ -1153,20 +1253,20 @@
     "flow network"
    ],
    "sections": {
-    "summary": "An interactive teaching tool for maximum flow (Edmonds-Karp, Dinic and a wave variant) drawn on `MFlow` without any custom slots. Each algorithm records its steps as frames that the page can step through or play, ending with the minimum cut. (source: docs@6fd42e9:src/examples/maxflow/README.md:20-41; docs@6fd42e9:src/examples/registry.ts:165-173)",
-    "shows": "- Algorithms work on a residual graph and record every step as a frame (flows, path, levels, explanation), so the page can step back and forth. (source: docs@6fd42e9:src/examples/maxflow/README.md:20-41)\n- No slots: the vertices are `MFlow`'s own `circle` nodes and the edges its default ones, restyled for each step through node `color`, `badge` and `ring` and edge `label`, `labelTone`, `color`, `width`, `animated` and `dashed`; `MFlow` animates the changes. (source: docs@6fd42e9:src/examples/maxflow/README.md:20-41)\n- Editing while not running: double click the canvas to add a vertex (`pane-dblclick`), drag from a vertex into empty space to add a connected vertex (`connect-end`), drop a loose vertex on an edge to splice it in (`insertOnEdge`); the canvas is `locked` during a run but still pans and zooms. (source: docs@6fd42e9:src/examples/maxflow/README.md:20-41)",
-    "patterns": "- Drive a diagram's appearance from derived data by rewriting node and edge properties per step instead of writing custom slots. (source: docs@6fd42e9:src/examples/maxflow/README.md:20-41)\n- Disable editing while an animation runs but keep navigation (pan and zoom) available. (source: docs@6fd42e9:src/examples/maxflow/README.md:20-41)",
+    "summary": "An interactive teaching tool for maximum flow (Edmonds-Karp, Dinic and a wave variant) drawn on `MFlow` without any custom slots. Each algorithm records its steps as frames that the page can step through or play, ending with the minimum cut. (source: docs@a6729cf:src/examples/maxflow/README.md:20-41; docs@a6729cf:src/examples/registry.ts:165-173)",
+    "shows": "- Algorithms work on a residual graph and record every step as a frame (flows, path, levels, explanation), so the page can step back and forth. (source: docs@a6729cf:src/examples/maxflow/README.md:20-41)\n- No slots: the vertices are `MFlow`'s own `circle` nodes and the edges its default ones, restyled for each step through node `color`, `badge` and `ring` and edge `label`, `labelTone`, `color`, `width`, `animated` and `dashed`; `MFlow` animates the changes. (source: docs@a6729cf:src/examples/maxflow/README.md:20-41)\n- Editing while not running: double click the canvas to add a vertex (`pane-dblclick`), drag from a vertex into empty space to add a connected vertex (`connect-end`), drop a loose vertex on an edge to splice it in (`insertOnEdge`); the canvas is `locked` during a run but still pans and zooms. (source: docs@a6729cf:src/examples/maxflow/README.md:20-41)",
+    "patterns": "- Drive a diagram's appearance from derived data by rewriting node and edge properties per step instead of writing custom slots. (source: docs@a6729cf:src/examples/maxflow/README.md:20-41)\n- Disable editing while an animation runs but keep navigation (pan and zoom) available. (source: docs@a6729cf:src/examples/maxflow/README.md:20-41)",
     "useCases": "Low. It is a graph teaching tool. The only transferable idea is the recorded-steps model for replaying a process, for example a pick route or a state history.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/maxflow (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/maxflow\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/maxflow/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/maxflow (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/maxflow\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/maxflow/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/maxflow/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/maxflow/README.md"
+     "ref": "docs@a6729cf:src/examples/maxflow/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/maxflow/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:165-173",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L165-L173"
+     "ref": "docs@a6729cf:src/examples/registry.ts:165-173",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L165-L173"
     }
    ],
    "verified": {
@@ -1232,7 +1332,7 @@
    "relevance": "low",
    "source": {
     "path": "src/examples/music",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/music",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/music",
     "site": "https://m3ui.dev/examples/music"
    },
    "keywords": [
@@ -1245,20 +1345,20 @@
     "seek bar"
    ],
    "sections": {
-    "summary": "A music streaming app whose songs actually play, generated live with the Web Audio API: home shelves, search, albums, artists, a library and playlists, a queue you reorder by dragging, and a full-screen player with a visualizer. (source: docs@6fd42e9:src/examples/music/README.md:6-32; docs@6fd42e9:src/examples/music/README.md:33-48; docs@6fd42e9:src/examples/registry.ts:48-56)",
-    "shows": "- Deterministic generated songs: genre, tempo, key and a seed define chords, bass, drums and melody, notes are queued slightly ahead on the audio clock and the position is read from that clock. (source: docs@6fd42e9:src/examples/music/README.md:33-48)\n- Adaptive layout: from 840px a sidebar, the page, an optional queue column and a player bar; below that `MShortNavigationBar` tabs with a mini player above them and the queue in an `MBottomSheet`. (source: docs@6fd42e9:src/examples/music/README.md:33-48)\n- Queue reordering with `MDragDropList`, including by keyboard; playing from a context (album, playlist, artist, search) with \"add to queue\" items first. (source: docs@6fd42e9:src/examples/music/README.md:33-48)\n- Playlists with create, rename and delete with undo; keyboard: Space plays or pauses unless you are typing or on a control, Escape closes the full player. (source: docs@6fd42e9:src/examples/music/README.md:33-48)",
-    "patterns": "- Show the same content as a column on wide windows and as a bottom sheet on phones. (source: docs@6fd42e9:src/examples/music/README.md:33-48)\n- A global shortcut that ignores events coming from text fields and controls. (source: docs@6fd42e9:src/examples/music/README.md:33-48)",
+    "summary": "A music streaming app whose songs actually play, generated live with the Web Audio API: home shelves, search, albums, artists, a library and playlists, a queue you reorder by dragging, and a full-screen player with a visualizer. (source: docs@a6729cf:src/examples/music/README.md:6-32; docs@a6729cf:src/examples/music/README.md:33-48; docs@a6729cf:src/examples/registry.ts:48-56)",
+    "shows": "- Deterministic generated songs: genre, tempo, key and a seed define chords, bass, drums and melody, notes are queued slightly ahead on the audio clock and the position is read from that clock. (source: docs@a6729cf:src/examples/music/README.md:33-48)\n- Adaptive layout: from 840px a sidebar, the page, an optional queue column and a player bar; below that `MShortNavigationBar` tabs with a mini player above them and the queue in an `MBottomSheet`. (source: docs@a6729cf:src/examples/music/README.md:33-48)\n- Queue reordering with `MDragDropList`, including by keyboard; playing from a context (album, playlist, artist, search) with \"add to queue\" items first. (source: docs@a6729cf:src/examples/music/README.md:33-48)\n- Playlists with create, rename and delete with undo; keyboard: Space plays or pauses unless you are typing or on a control, Escape closes the full player. (source: docs@a6729cf:src/examples/music/README.md:33-48)",
+    "patterns": "- Show the same content as a column on wide windows and as a bottom sheet on phones. (source: docs@a6729cf:src/examples/music/README.md:33-48)\n- A global shortcut that ignores events coming from text fields and controls. (source: docs@a6729cf:src/examples/music/README.md:33-48)",
     "useCases": "Low. `MDragDropList` is the relevant part, for example for ordering a pick route or priorities, and the queue-as-bottom-sheet is a phone pattern for a \"next items\" list.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/music (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/music\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/music/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/music (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/music\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/music/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/music/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/music/README.md"
+     "ref": "docs@a6729cf:src/examples/music/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/music/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:48-56",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L48-L56"
+     "ref": "docs@a6729cf:src/examples/registry.ts:48-56",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L48-L56"
     }
    ],
    "verified": {
@@ -1315,7 +1415,7 @@
    "relevance": "low",
    "source": {
     "path": "src/examples/org",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/org",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/org",
     "site": "https://m3ui.dev/examples/org"
    },
    "keywords": [
@@ -1327,20 +1427,20 @@
     "flow"
    ],
    "sections": {
-    "summary": "An organization chart on `MFlow` with `layout=\"tree\"`: cards spring to new places whenever someone is folded, unfolded or moved, people can be dragged under another manager, and search unfolds the way to a person and flies to them. (source: docs@6fd42e9:src/examples/org/README.md:20-31; docs@6fd42e9:src/examples/registry.ts:156-164)",
-    "shows": "- The tree is laid out by `MFlow` itself whenever its shape changes, top down or left to right through `direction`; people who appear start at their manager's position and spring out from it. (source: docs@6fd42e9:src/examples/org/README.md:20-31)\n- Folding hides everyone below a person (`hidden` nodes) through the button under a card or a double click. (source: docs@6fd42e9:src/examples/org/README.md:20-31)\n- Re-parenting by drag: `getIntersectingNodes` finds the card under the dragged one, dropping moves the person with the whole team and a toast offers Undo; moving someone under their own team is refused. (source: docs@6fd42e9:src/examples/org/README.md:20-31)\n- Search that unfolds the path to the person, selects them and calls `setCenter` to fly there; edges have no handles and run between card sides. (source: docs@6fd42e9:src/examples/org/README.md:20-31)",
-    "patterns": "- Use hidden nodes for folding instead of removing them from the data. (source: docs@6fd42e9:src/examples/org/README.md:20-31)\n- Offer an undo toast after a drag-and-drop change that rewrites a relationship. (source: docs@6fd42e9:src/examples/org/README.md:20-31)",
+    "summary": "An organization chart on `MFlow` with `layout=\"tree\"`: cards spring to new places whenever someone is folded, unfolded or moved, people can be dragged under another manager, and search unfolds the way to a person and flies to them. (source: docs@a6729cf:src/examples/org/README.md:20-31; docs@a6729cf:src/examples/registry.ts:156-164)",
+    "shows": "- The tree is laid out by `MFlow` itself whenever its shape changes, top down or left to right through `direction`; people who appear start at their manager's position and spring out from it. (source: docs@a6729cf:src/examples/org/README.md:20-31)\n- Folding hides everyone below a person (`hidden` nodes) through the button under a card or a double click. (source: docs@a6729cf:src/examples/org/README.md:20-31)\n- Re-parenting by drag: `getIntersectingNodes` finds the card under the dragged one, dropping moves the person with the whole team and a toast offers Undo; moving someone under their own team is refused. (source: docs@a6729cf:src/examples/org/README.md:20-31)\n- Search that unfolds the path to the person, selects them and calls `setCenter` to fly there; edges have no handles and run between card sides. (source: docs@a6729cf:src/examples/org/README.md:20-31)",
+    "patterns": "- Use hidden nodes for folding instead of removing them from the data. (source: docs@a6729cf:src/examples/org/README.md:20-31)\n- Offer an undo toast after a drag-and-drop change that rewrites a relationship. (source: docs@a6729cf:src/examples/org/README.md:20-31)",
     "useCases": "Low. A tree fits a location hierarchy (hall, zone, rack, shelf) only if one is ever drawn; the folding and search-to-reveal behavior is the part to remember.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/org (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/org\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/org/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/org (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/org\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/org/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/org/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/org/README.md"
+     "ref": "docs@a6729cf:src/examples/org/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/org/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:156-164",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L156-L164"
+     "ref": "docs@a6729cf:src/examples/registry.ts:156-164",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L156-L164"
     }
    ],
    "verified": {
@@ -1395,7 +1495,7 @@
    "relevance": "low",
    "source": {
     "path": "src/examples/orvian",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/orvian",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/orvian",
     "site": "https://m3ui.dev/examples/orvian"
    },
    "keywords": [
@@ -1408,20 +1508,20 @@
     "measure"
    ],
    "sections": {
-    "summary": "A public map viewer for the styles of an MVT Server, built on `MMap` and the map family; it is the showcase for `MMap`. Layer management, click-to-identify, hover info and measuring are components that read the style's metadata through the `orvianAdapter()`, over an invented town generated in the browser. (source: docs@6fd42e9:src/examples/orvian/README.md:1-25; docs@6fd42e9:src/examples/registry.ts:120-128)",
-    "shows": "- The style's layers in groups with legends and opacity (`MMapLayers`), base maps (`MMapBaseLayers`), click for a lot's data (`MMapIdentify` with a feature-info window), hover summaries, place search, measuring and a remembered view. (source: docs@6fd42e9:src/examples/orvian/README.md:1-25; docs@6fd42e9:src/examples/registry.ts:120-128)\n- The data is made up (a seeded town of blocks, lots, streets, parks and schools) and shows the same metadata conventions a real deployment would load from an MVT Server; legends are SVG data URIs. (source: docs@6fd42e9:src/examples/orvian/README.md:20-25)\n- Screen composition: a top app bar with the style name, FABs opening the layer window and the base map window, and `MWindow` for the info window. (source: docs@6fd42e9:src/examples/orvian/README.md:10-25)",
-    "patterns": "- Open secondary map tools from FABs into floating windows instead of keeping a permanent side panel on small screens. (source: docs@6fd42e9:src/examples/orvian/README.md:10-25)\n- Feed a family of map components from one adapter so layers, legends, identify and hover share the same metadata. (source: docs@6fd42e9:src/examples/orvian/README.md:1-25)",
+    "summary": "A public map viewer for the styles of an MVT Server, built on `MMap` and the map family; it is the showcase for `MMap`. Layer management, click-to-identify, hover info and measuring are components that read the style's metadata through the `orvianAdapter()`, over an invented town generated in the browser. (source: docs@a6729cf:src/examples/orvian/README.md:1-25; docs@a6729cf:src/examples/registry.ts:120-128)",
+    "shows": "- The style's layers in groups with legends and opacity (`MMapLayers`), base maps (`MMapBaseLayers`), click for a lot's data (`MMapIdentify` with a feature-info window), hover summaries, place search, measuring and a remembered view. (source: docs@a6729cf:src/examples/orvian/README.md:1-25; docs@a6729cf:src/examples/registry.ts:120-128)\n- The data is made up (a seeded town of blocks, lots, streets, parks and schools) and shows the same metadata conventions a real deployment would load from an MVT Server; legends are SVG data URIs. (source: docs@a6729cf:src/examples/orvian/README.md:20-25)\n- Screen composition: a top app bar with the style name, FABs opening the layer window and the base map window, and `MWindow` for the info window. (source: docs@a6729cf:src/examples/orvian/README.md:10-25)",
+    "patterns": "- Open secondary map tools from FABs into floating windows instead of keeping a permanent side panel on small screens. (source: docs@a6729cf:src/examples/orvian/README.md:10-25)\n- Feed a family of map components from one adapter so layers, legends, identify and hover share the same metadata. (source: docs@a6729cf:src/examples/orvian/README.md:1-25)",
     "useCases": "GIS viewers, location-aware apps, and interactive vector maps. The `/map` entry point requires the optional `maplibre-gl` peer dependency, and the Nuxt module's `mapWorker` option applies only when it is installed.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/orvian (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/orvian\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/orvian/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/orvian (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/orvian\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/orvian/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/orvian/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/orvian/README.md"
+     "ref": "docs@a6729cf:src/examples/orvian/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/orvian/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:120-128",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L120-L128"
+     "ref": "docs@a6729cf:src/examples/registry.ts:120-128",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L120-L128"
     }
    ],
    "verified": {
@@ -1495,7 +1595,7 @@
    "relevance": "low",
    "source": {
     "path": "src/examples/photo",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/photo",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/photo",
     "site": "https://m3ui.dev/examples/photo"
    },
    "keywords": [
@@ -1508,20 +1608,20 @@
     "layers"
    ],
    "sections": {
-    "summary": "A photo editor with a menu bar, right-click menus and toolbars: light and color adjustments with a histogram, filters, crop and straighten, layers you paint, write and stick on, an undo history and export, with phone-first modes on small screens. (source: docs@6fd42e9:src/examples/photo/README.md:9-30; docs@6fd42e9:src/examples/photo/README.md:31-44; docs@6fd42e9:src/examples/registry.ts:93-101)",
-    "shows": "- One `MenuSection` definition fills the desktop menu bar and the phone menu; layer actions appear in the Layer menu, each layer's overflow menu and its right-click menu from the same component. (source: docs@6fd42e9:src/examples/photo/README.md:31-44)\n- Blend modes and filters use `keep-open` menu items so several can be tried without reopening the menu. (source: docs@6fd42e9:src/examples/photo/README.md:31-44)\n- Shortcuts as one list handed both to `MHotkeys` and to the shortcuts dialog (opened with ?). (source: docs@6fd42e9:src/examples/photo/README.md:31-44)\n- Rendering and history: the photo is processed once per look change and cached, paint layers are copy-on-write so an undo snapshot can keep the old canvas, and sliders and typing add one history step once the value settles. (source: docs@6fd42e9:src/examples/photo/README.md:31-44)",
-    "patterns": "- Define actions once and render them as menu bar, overflow menu and context menu. (source: docs@6fd42e9:src/examples/photo/README.md:31-44)\n- Settle continuous inputs (sliders, typing) into a single undo step. (source: docs@6fd42e9:src/examples/photo/README.md:31-44)",
+    "summary": "A photo editor with a menu bar, right-click menus and toolbars: light and color adjustments with a histogram, filters, crop and straighten, layers you paint, write and stick on, an undo history and export, with phone-first modes on small screens. (source: docs@a6729cf:src/examples/photo/README.md:9-30; docs@a6729cf:src/examples/photo/README.md:31-44; docs@a6729cf:src/examples/registry.ts:93-101)",
+    "shows": "- One `MenuSection` definition fills the desktop menu bar and the phone menu; layer actions appear in the Layer menu, each layer's overflow menu and its right-click menu from the same component. (source: docs@a6729cf:src/examples/photo/README.md:31-44)\n- Blend modes and filters use `keep-open` menu items so several can be tried without reopening the menu. (source: docs@a6729cf:src/examples/photo/README.md:31-44)\n- Shortcuts as one list handed both to `MHotkeys` and to the shortcuts dialog (opened with ?). (source: docs@a6729cf:src/examples/photo/README.md:31-44)\n- Rendering and history: the photo is processed once per look change and cached, paint layers are copy-on-write so an undo snapshot can keep the old canvas, and sliders and typing add one history step once the value settles. (source: docs@a6729cf:src/examples/photo/README.md:31-44)",
+    "patterns": "- Define actions once and render them as menu bar, overflow menu and context menu. (source: docs@a6729cf:src/examples/photo/README.md:31-44)\n- Settle continuous inputs (sliders, typing) into a single undo step. (source: docs@a6729cf:src/examples/photo/README.md:31-44)",
     "useCases": "Low. The single list of shortcuts shared by `MHotkeys` and a help dialog is useful if the manager interface gets keyboard shortcuts; the editor itself is not relevant.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/photo (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/photo\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/photo/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/photo (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/photo\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/photo/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/photo/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/photo/README.md"
+     "ref": "docs@a6729cf:src/examples/photo/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/photo/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:93-101",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L93-L101"
+     "ref": "docs@a6729cf:src/examples/registry.ts:93-101",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L93-L101"
     }
    ],
    "verified": {
@@ -1592,7 +1692,7 @@
    "relevance": "medium",
    "source": {
     "path": "src/examples/recipes",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/recipes",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/recipes",
     "site": "https://m3ui.dev/examples/recipes"
    },
    "keywords": [
@@ -1605,20 +1705,20 @@
     "cook mode"
    ],
    "sections": {
-    "summary": "A cooking app that shows off Material You's content color: every dish builds its own color scheme from a seed, so cards and pages wear the dish's colors. It has shelves of dishes cut into expressive shapes, recipes that scale with servings, a full-screen cook mode with timers, saved dishes and a merged grocery list. (source: docs@6fd42e9:src/examples/recipes/README.md:30-45; docs@6fd42e9:src/examples/registry.ts:129-137)",
-    "shows": "- Content color: each recipe has a `seed`; cards, the hero carousel and the grocery dots wrap themselves in `MScheme` with that seed (variant `content`), so every color utility and component inside uses the dish's scheme. (source: docs@6fd42e9:src/examples/recipes/README.md:30-45)\n- For an open recipe the scheme goes on `<html>` through `generateScheme` as `--color-*` variables, so teleported pieces (toasts, sheets, tooltips) match too; leaving the recipe removes them and the user's palette returns, and nothing is stored. (source: docs@6fd42e9:src/examples/recipes/README.md:30-45)\n- Expressive shapes: dishes are clipped with `MShape`, the hero morphs to the next shape on every tap and cook mode's background shape morphs with every step. (source: docs@6fd42e9:src/examples/recipes/README.md:30-45)\n- Cook mode keeps the screen awake with the Screen Wake Lock API where supported; timers live in shared state and keep counting when you leave. (source: docs@6fd42e9:src/examples/recipes/README.md:30-45)",
-    "patterns": "- Scope a generated scheme to a subtree with `MScheme`, and apply it to the root only while a full screen needs teleported parts to match. (source: docs@6fd42e9:src/examples/recipes/README.md:30-45)\n- Use `MShape` for decorative clipping with morph transitions rather than hand-written clip paths. (source: docs@6fd42e9:src/examples/recipes/README.md:30-45)",
+    "summary": "A cooking app that shows off Material You's content color: every dish builds its own color scheme from a seed, so cards and pages wear the dish's colors. It has shelves of dishes cut into expressive shapes, recipes that scale with servings, a full-screen cook mode with timers, saved dishes and a merged grocery list. (source: docs@a6729cf:src/examples/recipes/README.md:30-45; docs@a6729cf:src/examples/registry.ts:129-137)",
+    "shows": "- Content color: each recipe has a `seed`; cards, the hero carousel and the grocery dots wrap themselves in `MScheme` with that seed (variant `content`), so every color utility and component inside uses the dish's scheme. (source: docs@a6729cf:src/examples/recipes/README.md:30-45)\n- For an open recipe the scheme goes on `<html>` through `generateScheme` as `--color-*` variables, so teleported pieces (toasts, sheets, tooltips) match too; leaving the recipe removes them and the user's palette returns, and nothing is stored. (source: docs@a6729cf:src/examples/recipes/README.md:30-45)\n- Expressive shapes: dishes are clipped with `MShape`, the hero morphs to the next shape on every tap and cook mode's background shape morphs with every step. (source: docs@a6729cf:src/examples/recipes/README.md:30-45)\n- Cook mode keeps the screen awake with the Screen Wake Lock API where supported; timers live in shared state and keep counting when you leave. (source: docs@a6729cf:src/examples/recipes/README.md:30-45)",
+    "patterns": "- Scope a generated scheme to a subtree with `MScheme`, and apply it to the root only while a full screen needs teleported parts to match. (source: docs@a6729cf:src/examples/recipes/README.md:30-45)\n- Use `MShape` for decorative clipping with morph transitions rather than hand-written clip paths. (source: docs@a6729cf:src/examples/recipes/README.md:30-45)",
     "useCases": "Medium. It is the closest example to \"give a screen the color of a logo\": `MScheme` with a seed for a per-company scheme, and `generateScheme` for global application. Screen wake lock during a scan or pack session is the same technique as the cook mode.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/recipes (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/recipes\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/recipes/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/recipes (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/recipes\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/recipes/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/recipes/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/recipes/README.md"
+     "ref": "docs@a6729cf:src/examples/recipes/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/recipes/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:129-137",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L129-L137"
+     "ref": "docs@a6729cf:src/examples/registry.ts:129-137",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L129-L137"
     }
    ],
    "verified": {
@@ -1689,7 +1789,7 @@
    "relevance": "low",
    "source": {
     "path": "src/examples/roadmap",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/roadmap",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/roadmap",
     "site": "https://m3ui.dev/examples/roadmap"
    },
    "keywords": [
@@ -1702,20 +1802,20 @@
     "ms project"
    ],
    "sections": {
-    "summary": "A project planner on `MGantt` with `MGanttControls`: drag bars to move or resize, set progress, link tasks with dependencies, auto-schedule in working days, see the critical path and baselines, and import or export CSV, JSON and Microsoft Project XML. (source: docs@6fd42e9:src/examples/roadmap/README.md:18-30; docs@6fd42e9:src/examples/registry.ts:174-182)",
-    "shows": "- Planning gestures: drag a bar to move, its ends to resize, the triangle under it for progress; with auto schedule everything that waits on a task follows, counting working days. (source: docs@6fd42e9:src/examples/roadmap/README.md:18-30)\n- Dependencies by dragging from the dot at one bar's end to another bar (the ends decide finish to start, start to start and so on); click a dependency to remove it. (source: docs@6fd42e9:src/examples/roadmap/README.md:18-30)\n- Editing in a side panel on double click or Enter, Add task after the selection or inside a phase, row reordering by drag, Ctrl+] and Ctrl+[ to indent and outdent, Ctrl+Z to undo. (source: docs@6fd42e9:src/examples/roadmap/README.md:18-30)\n- Reading the plan: the critical path in red, how many days a task can slip on hover, baselines under each task and the header saying how far behind the plan is; files in CSV, JSON and Microsoft Project XML. (source: docs@6fd42e9:src/examples/roadmap/README.md:18-30)",
-    "patterns": "- Keep the plan as plain data and let the library compute scheduling, critical path and file formats from helper functions. (source: docs@6fd42e9:src/examples/roadmap/README.md:18-30)\n- Offer import and export in the formats other tools understand. (source: docs@6fd42e9:src/examples/roadmap/README.md:18-30)",
+    "summary": "A project planner on `MGantt` with `MGanttControls`: drag bars to move or resize, set progress, link tasks with dependencies, auto-schedule in working days, see the critical path and baselines, and import or export CSV, JSON and Microsoft Project XML. (source: docs@a6729cf:src/examples/roadmap/README.md:18-30; docs@a6729cf:src/examples/registry.ts:174-182)",
+    "shows": "- Planning gestures: drag a bar to move, its ends to resize, the triangle under it for progress; with auto schedule everything that waits on a task follows, counting working days. (source: docs@a6729cf:src/examples/roadmap/README.md:18-30)\n- Dependencies by dragging from the dot at one bar's end to another bar (the ends decide finish to start, start to start and so on); click a dependency to remove it. (source: docs@a6729cf:src/examples/roadmap/README.md:18-30)\n- Editing in a side panel on double click or Enter, Add task after the selection or inside a phase, row reordering by drag, Ctrl+] and Ctrl+[ to indent and outdent, Ctrl+Z to undo. (source: docs@a6729cf:src/examples/roadmap/README.md:18-30)\n- Reading the plan: the critical path in red, how many days a task can slip on hover, baselines under each task and the header saying how far behind the plan is; files in CSV, JSON and Microsoft Project XML. (source: docs@a6729cf:src/examples/roadmap/README.md:18-30)",
+    "patterns": "- Keep the plan as plain data and let the library compute scheduling, critical path and file formats from helper functions. (source: docs@a6729cf:src/examples/roadmap/README.md:18-30)\n- Offer import and export in the formats other tools understand. (source: docs@a6729cf:src/examples/roadmap/README.md:18-30)",
     "useCases": "Project planning, scheduling, and timeline views built with `MGantt` and `MGanttControls`, including critical path calculation and CSV/JSON/MS Project XML import and export helpers.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/roadmap (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/roadmap\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/roadmap/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/roadmap (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/roadmap\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/roadmap/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/roadmap/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/roadmap/README.md"
+     "ref": "docs@a6729cf:src/examples/roadmap/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/roadmap/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:174-182",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L174-L182"
+     "ref": "docs@a6729cf:src/examples/registry.ts:174-182",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L174-L182"
     }
    ],
    "verified": {
@@ -1770,7 +1870,7 @@
    "relevance": "medium",
    "source": {
     "path": "src/examples/shifts",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/shifts",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/shifts",
     "site": "https://m3ui.dev/examples/shifts"
    },
    "keywords": [
@@ -1782,20 +1882,20 @@
     "overlap"
    ],
    "sections": {
-    "summary": "A staff rota on `MResourceTimeline` (with `MGanttControls`): drag a shift along a row or onto another person's row, pull its ends to resize, add shifts by dragging across empty time, and watch overlaps and weekly hours against each contract. (source: docs@6fd42e9:src/examples/shifts/README.md:19-31; docs@6fd42e9:src/examples/registry.ts:183-191)",
-    "shows": "- Moving shifts: drag along a row or onto someone else's row to hand it over, pull the ends to change length, everything snaps to 15 minutes; on a phone press a moment to pick a shift up (a swipe still scrolls) and pinch to zoom. (source: docs@6fd42e9:src/examples/shifts/README.md:19-31)\n- Keyboard control with a shift focused: arrow keys move it (up and down between people), Shift with left or right changes its end. (source: docs@6fd42e9:src/examples/shifts/README.md:19-31)\n- Overlaps: two shifts of one person at once share the row and are outlined in red, a chip jumps to them, and \"Prevent overlaps\" makes a clashing drop spring back. (source: docs@6fd42e9:src/examples/shifts/README.md:19-31)\n- Hours per person this week against the contract (red when over), a closing shift that ends after midnight running into the next day, and undo for every change. (source: docs@6fd42e9:src/examples/shifts/README.md:19-31)",
-    "patterns": "- Snap to a fixed step and show derived totals per row as the user edits. (source: docs@6fd42e9:src/examples/shifts/README.md:19-31)\n- On touch, require a short press to pick something up so scrolling still works. (source: docs@6fd42e9:src/examples/shifts/README.md:19-31)",
+    "summary": "A staff rota on `MResourceTimeline` (with `MGanttControls`): drag a shift along a row or onto another person's row, pull its ends to resize, add shifts by dragging across empty time, and watch overlaps and weekly hours against each contract. (source: docs@a6729cf:src/examples/shifts/README.md:19-31; docs@a6729cf:src/examples/registry.ts:183-191)",
+    "shows": "- Moving shifts: drag along a row or onto someone else's row to hand it over, pull the ends to change length, everything snaps to 15 minutes; on a phone press a moment to pick a shift up (a swipe still scrolls) and pinch to zoom. (source: docs@a6729cf:src/examples/shifts/README.md:19-31)\n- Keyboard control with a shift focused: arrow keys move it (up and down between people), Shift with left or right changes its end. (source: docs@a6729cf:src/examples/shifts/README.md:19-31)\n- Overlaps: two shifts of one person at once share the row and are outlined in red, a chip jumps to them, and \"Prevent overlaps\" makes a clashing drop spring back. (source: docs@a6729cf:src/examples/shifts/README.md:19-31)\n- Hours per person this week against the contract (red when over), a closing shift that ends after midnight running into the next day, and undo for every change. (source: docs@a6729cf:src/examples/shifts/README.md:19-31)",
+    "patterns": "- Snap to a fixed step and show derived totals per row as the user edits. (source: docs@a6729cf:src/examples/shifts/README.md:19-31)\n- On touch, require a short press to pick something up so scrolling still works. (source: docs@a6729cf:src/examples/shifts/README.md:19-31)",
     "useCases": "Medium. Planning who works at which station and when is the kind of screen a manager might want; the product specification has to say whether it is in scope. The press-to-pick-up gesture is relevant to any drag on a phone.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/shifts (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/shifts\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/shifts/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/shifts (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/shifts\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/shifts/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/shifts/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/shifts/README.md"
+     "ref": "docs@a6729cf:src/examples/shifts/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/shifts/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:183-191",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L183-L191"
+     "ref": "docs@a6729cf:src/examples/registry.ts:183-191",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L183-L191"
     }
    ],
    "verified": {
@@ -1845,7 +1945,7 @@
    "relevance": "low",
    "source": {
     "path": "src/examples/sketchbook",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/sketchbook",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/sketchbook",
     "site": "https://m3ui.dev/examples/sketchbook"
    },
    "keywords": [
@@ -1858,20 +1958,20 @@
     "whiteboard"
    ],
    "sections": {
-    "summary": "A sketchbook on `MDrawCanvas` with `MDrawToolbar` and `MDrawLayers`: documents are plain data, either an infinite board or a notebook of pages, with thumbnails and exports produced by the library's pure helpers. (source: docs@6fd42e9:src/examples/sketchbook/README.md:17-28; docs@6fd42e9:src/examples/registry.ts:201-209)",
-    "shows": "- A document is only data (items, layers, paper, and a `mode` of `infinite` or `pages`), every edit goes through `v-model`, so saving is watching the list with a debounce. (source: docs@6fd42e9:src/examples/sketchbook/README.md:17-28)\n- Thumbnails from `toDrawSvg` as SVG data URLs, with no canvas mounted for them; export to PNG or SVG through the canvas' `exportPng()` and `exportSvg()`, either the whole board or the page in the middle of the view. (source: docs@6fd42e9:src/examples/sketchbook/README.md:17-28)\n- The pen (tool, color, size) belongs to the app and is shared by every document; the toolbar's `#end` slot holds Layers, Add a page and Fit; tracing a photo puts it under a page as `backgroundImage`. (source: docs@6fd42e9:src/examples/sketchbook/README.md:17-28)",
-    "patterns": "- Persist a canvas by watching its model, not by instrumenting each edit. (source: docs@6fd42e9:src/examples/sketchbook/README.md:17-28)\n- Generate previews from data with a pure function so list screens never mount heavy components. (source: docs@6fd42e9:src/examples/sketchbook/README.md:17-28)",
+    "summary": "A sketchbook on `MDrawCanvas` with `MDrawToolbar` and `MDrawLayers`: documents are plain data, either an infinite board or a notebook of pages, with thumbnails and exports produced by the library's pure helpers. (source: docs@a6729cf:src/examples/sketchbook/README.md:17-28; docs@a6729cf:src/examples/registry.ts:201-209)",
+    "shows": "- A document is only data (items, layers, paper, and a `mode` of `infinite` or `pages`), every edit goes through `v-model`, so saving is watching the list with a debounce. (source: docs@a6729cf:src/examples/sketchbook/README.md:17-28)\n- Thumbnails from `toDrawSvg` as SVG data URLs, with no canvas mounted for them; export to PNG or SVG through the canvas' `exportPng()` and `exportSvg()`, either the whole board or the page in the middle of the view. (source: docs@a6729cf:src/examples/sketchbook/README.md:17-28)\n- The pen (tool, color, size) belongs to the app and is shared by every document; the toolbar's `#end` slot holds Layers, Add a page and Fit; tracing a photo puts it under a page as `backgroundImage`. (source: docs@a6729cf:src/examples/sketchbook/README.md:17-28)",
+    "patterns": "- Persist a canvas by watching its model, not by instrumenting each edit. (source: docs@a6729cf:src/examples/sketchbook/README.md:17-28)\n- Generate previews from data with a pure function so list screens never mount heavy components. (source: docs@a6729cf:src/examples/sketchbook/README.md:17-28)",
     "useCases": "Low. If a signature or a quick sketch were ever needed on a delivery, `MSignaturePad` is the smaller component; the drawing canvas is a different scale of tool.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/sketchbook (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/sketchbook\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/sketchbook/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/sketchbook (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/sketchbook\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/sketchbook/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/sketchbook/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/sketchbook/README.md"
+     "ref": "docs@a6729cf:src/examples/sketchbook/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/sketchbook/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:201-209",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L201-L209"
+     "ref": "docs@a6729cf:src/examples/registry.ts:201-209",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L201-L209"
     }
    ],
    "verified": {
@@ -1940,7 +2040,7 @@
    "relevance": "high",
    "source": {
     "path": "src/examples/store",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/store",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/store",
     "site": "https://m3ui.dev/examples/store"
    },
    "keywords": [
@@ -1954,20 +2054,20 @@
     "mask field"
    ],
    "sections": {
-    "summary": "A home-goods shop from browsing to checkout: a hero carousel, filters beside the grid (in a sheet on phones), product pages with a gallery and reviews, a cart with coupons and a four-step checkout with validated forms. (source: docs@6fd42e9:src/examples/store/README.md:23-32; docs@6fd42e9:src/examples/registry.ts:102-110)",
-    "shows": "- Filters from one `MSupportingPane` with `single-pane=\"sheet\"`: a pane beside the grid on wide windows, a bottom sheet on phones. (source: docs@6fd42e9:src/examples/store/README.md:23-32)\n- A four-step checkout in `MStepper`: each step is validated when Continue is pressed, errors show on the fields and on the step, and completed steps can be revisited from the stepper or from the review's Edit buttons. (source: docs@6fd42e9:src/examples/store/README.md:23-32)\n- Forms from `MTextField`, `MMaskField`, `MSelect`, `MRadioGroup` and `MNumberField`; the finish is an `MResult` screen. (source: docs@6fd42e9:src/examples/registry.ts:102-110)\n- Product pictures generated per product and color, three views in `MLightbox`, a cart with coupon codes and a shipping threshold. (source: docs@6fd42e9:src/examples/store/README.md:23-32)",
-    "patterns": "- Validate a step on Continue, not on every keystroke, and mark the failed step in the stepper. (source: docs@6fd42e9:src/examples/store/README.md:23-32)\n- One component that is a side pane or a sheet by window size, instead of two implementations. (source: docs@6fd42e9:src/examples/store/README.md:23-32)\n- A \"fill with test data\" shortcut for demos; do not carry it into production screens. (source: docs@6fd42e9:src/examples/store/README.md:23-32)",
+    "summary": "A home-goods shop from browsing to checkout: a hero carousel, filters beside the grid (in a sheet on phones), product pages with a gallery and reviews, a cart with coupons and a four-step checkout with validated forms. (source: docs@a6729cf:src/examples/store/README.md:23-32; docs@a6729cf:src/examples/registry.ts:102-110)",
+    "shows": "- Filters from one `MSupportingPane` with `single-pane=\"sheet\"`: a pane beside the grid on wide windows, a bottom sheet on phones. (source: docs@a6729cf:src/examples/store/README.md:23-32)\n- A four-step checkout in `MStepper`: each step is validated when Continue is pressed, errors show on the fields and on the step, and completed steps can be revisited from the stepper or from the review's Edit buttons. (source: docs@a6729cf:src/examples/store/README.md:23-32)\n- Forms from `MTextField`, `MMaskField`, `MSelect`, `MRadioGroup` and `MNumberField`; the finish is an `MResult` screen. (source: docs@a6729cf:src/examples/registry.ts:102-110)\n- Product pictures generated per product and color, three views in `MLightbox`, a cart with coupon codes and a shipping threshold. (source: docs@a6729cf:src/examples/store/README.md:23-32)",
+    "patterns": "- Validate a step on Continue, not on every keystroke, and mark the failed step in the stepper. (source: docs@a6729cf:src/examples/store/README.md:23-32)\n- One component that is a side pane or a sheet by window size, instead of two implementations. (source: docs@a6729cf:src/examples/store/README.md:23-32)\n- A \"fill with test data\" shortcut for demos; do not carry it into production screens. (source: docs@a6729cf:src/examples/store/README.md:23-32)",
     "useCases": "High. The wizard with per-step validation is the model for any multi-step flow, and the filter pane that becomes a sheet on phones is the pattern for the order list filters. `MMaskField` fits formatted codes and numbers.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/store (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/store\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/store/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/store (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/store\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/store/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/store/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/store/README.md"
+     "ref": "docs@a6729cf:src/examples/store/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/store/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:102-110",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L102-L110"
+     "ref": "docs@a6729cf:src/examples/registry.ts:102-110",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L102-L110"
     }
    ],
    "verified": {
@@ -2038,7 +2138,7 @@
    "relevance": "medium",
    "source": {
     "path": "src/examples/travel",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/travel",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/travel",
     "site": "https://m3ui.dev/examples/travel"
    },
    "keywords": [
@@ -2052,20 +2152,20 @@
     "fab menu"
    ],
    "sections": {
-    "summary": "A travel app for finding places and planning trips: full-screen stories, a hero carousel and rows of destinations, destination pages, a trip planner with dates and interests, a day-by-day itinerary on `MScheduler`, and a boarding pass you check in to with a code. (source: docs@6fd42e9:src/examples/travel/README.md:8-28; docs@6fd42e9:src/examples/travel/README.md:29-40; docs@6fd42e9:src/examples/registry.ts:84-92)",
-    "shows": "- Four carousel variants side by side: `hero` for featured items, `multi-browse` rows for collections, an `uncontained` row with custom cards and a vertical `full-screen` carousel for stories; captions follow the visible part of each item through the `--m3-carousel-mask-start` and `--m3-carousel-mask-size` CSS variables. (source: docs@6fd42e9:src/examples/travel/README.md:29-40)\n- Itinerary on `MScheduler` opened on the trip's first day with `date`, showing the stay as an all-day bar and the flights, with click-to-add and click-to-remove (with undo). (source: docs@6fd42e9:src/examples/travel/README.md:29-40)\n- Check-in by typing the booking reference into `MPinInput`; a welcome tour (`MTour`) shown once and remembered; `MNavigationBar`, `MNavigationRail` and `MFabMenu` for navigation and actions. (source: docs@6fd42e9:src/examples/travel/README.md:8-28; docs@6fd42e9:src/examples/travel/README.md:29-40)",
-    "patterns": "- Choose the carousel variant by the job: hero for one featured item, multi-browse for rows, uncontained for custom cards, full-screen for immersive content. (source: docs@6fd42e9:src/examples/travel/README.md:29-40)\n- Use a code input with one cell per character when a short reference is typed or scanned. (source: docs@6fd42e9:src/examples/travel/README.md:29-40)",
+    "summary": "A travel app for finding places and planning trips: full-screen stories, a hero carousel and rows of destinations, destination pages, a trip planner with dates and interests, a day-by-day itinerary on `MScheduler`, and a boarding pass you check in to with a code. (source: docs@a6729cf:src/examples/travel/README.md:8-28; docs@a6729cf:src/examples/travel/README.md:29-40; docs@a6729cf:src/examples/registry.ts:84-92)",
+    "shows": "- Four carousel variants side by side: `hero` for featured items, `multi-browse` rows for collections, an `uncontained` row with custom cards and a vertical `full-screen` carousel for stories; captions follow the visible part of each item through the `--m3-carousel-mask-start` and `--m3-carousel-mask-size` CSS variables. (source: docs@a6729cf:src/examples/travel/README.md:29-40)\n- Itinerary on `MScheduler` opened on the trip's first day with `date`, showing the stay as an all-day bar and the flights, with click-to-add and click-to-remove (with undo). (source: docs@a6729cf:src/examples/travel/README.md:29-40)\n- Check-in by typing the booking reference into `MPinInput`; a welcome tour (`MTour`) shown once and remembered; `MNavigationBar`, `MNavigationRail` and `MFabMenu` for navigation and actions. (source: docs@a6729cf:src/examples/travel/README.md:8-28; docs@a6729cf:src/examples/travel/README.md:29-40)",
+    "patterns": "- Choose the carousel variant by the job: hero for one featured item, multi-browse for rows, uncontained for custom cards, full-screen for immersive content. (source: docs@a6729cf:src/examples/travel/README.md:29-40)\n- Use a code input with one cell per character when a short reference is typed or scanned. (source: docs@a6729cf:src/examples/travel/README.md:29-40)",
     "useCases": "Mobile and consumer apps using `MPinInput` for short codes and references, adaptive `MNavigationBar` / `MNavigationRail` shells, `MScheduler` itineraries, and `MTour` for first-run onboarding. Note that the demo persists tour completion directly in browser storage; adapt that to your app's persistence strategy if needed.",
-    "links": "- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/travel (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/travel\n- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/travel/README.md"
+    "links": "- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/travel (docs@a6d865f, no license: read it there, do not copy it into this repository)\n- Live: https://m3ui.dev/examples/travel\n- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/travel/README.md"
    },
    "sources": [
     {
-     "ref": "docs@6fd42e9:src/examples/travel/README.md",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/travel/README.md"
+     "ref": "docs@a6729cf:src/examples/travel/README.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/travel/README.md"
     },
     {
-     "ref": "docs@6fd42e9:src/examples/registry.ts:84-92",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/registry.ts#L84-L92"
+     "ref": "docs@a6729cf:src/examples/registry.ts:84-92",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/registry.ts#L84-L92"
     }
    ],
    "verified": {

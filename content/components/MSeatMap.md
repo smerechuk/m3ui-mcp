@@ -12,14 +12,14 @@ keywords: [seat map, seat picker, theater, cinema, plane, booking]
 sources:
   - "pkg:src/components/MSeatMap.vue:1-437"
   - "pkg:src/__tests__/MSeatMap.test.ts:11-76"
-  - "pkg:src/composables/useLocale.ts:527-532"
-  - "pkg:src/composables/useLocale.ts:1114-1118"
+  - "pkg:src/composables/useLocale.ts:535-540"
+  - "pkg:src/composables/useLocale.ts:1174-1178"
   - "pkg:src/__tests__/ssr.test.ts:31"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:58-62"
-  - "lib@79fce0d:CHANGELOG.md:276"
-  - "docs@6fd42e9:src/pages/components/advanced/MSeatMap.vue"
+  - "lib@ed784d6:CHANGELOG.md:305"
+  - "docs@a6729cf:src/pages/components/advanced/MSeatMap.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -67,7 +67,7 @@ verified:
 - Seats sit inside `<div role="group" :aria-label="stageText || undefined">`; stage arc and row-label spans are `aria-hidden="true"` so screen readers rely on each seat button's `aria-label` (`Seat <id>, [Category], [Price], [Occupied]`) and aria-pressed (source: pkg:src/components/MSeatMap.vue:218-226; pkg:src/components/MSeatMap.vue:294; pkg:src/components/MSeatMap.vue:302-341; pkg:src/__tests__/MSeatMap.test.ts:51-57).
 - Occupied and blocked seats get the native `disabled` attribute (`:disabled="!pickable(seat)"`) and are skipped during roving-tabindex focus movement (source: pkg:src/components/MSeatMap.vue:180-183; pkg:src/components/MSeatMap.vue:245-271; pkg:src/components/MSeatMap.vue:333).
 - Arrow keys (`ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`) move focus across aisles, blank rows, and occupied seats using roving `tabindex` (`0` on active/first selected/first pickable seat, `-1` on others) (source: pkg:src/components/MSeatMap.vue:245-284; pkg:src/__tests__/MSeatMap.test.ts:59-70).
-- Uses locale keys `seatStage`, `seatAvailable`, `seatSelected`, `seatOccupied`, and `seatLabel` (source: pkg:src/composables/useLocale.ts:527-532; pkg:src/composables/useLocale.ts:1114-1118).
+- Uses locale keys `seatStage`, `seatAvailable`, `seatSelected`, `seatOccupied`, and `seatLabel` (source: pkg:src/composables/useLocale.ts:535-540; pkg:src/composables/useLocale.ts:1174-1178).
 
 ## SSR / Nuxt
 
@@ -199,5 +199,5 @@ const categories = [
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MSeatMap.vue and https://m3ui.dev/components/advanced/mseatmap
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MSeatMap.vue and https://m3ui.dev/components/advanced/mseatmap
 - No example app in `src/examples` uses `MSeatMap`.

@@ -14,8 +14,8 @@ sources:
   - "pkg:src/components/MIconButton.vue:17-33"
   - "pkg:src/components/MTopAppBar.vue:234"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:1014"
-  - "docs@6fd42e9:src/pages/components/navigation/MAppBar.vue"
+  - "lib@ed784d6:CHANGELOG.md:1043"
+  - "docs@a6729cf:src/pages/components/navigation/MAppBar.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -53,7 +53,7 @@ has no scroll behaviour, no title typography and no navigation button of its own
 
 - Purely presentational: no state, no events, no two-way binding, no scroll handling (inferred from source: pkg:src/components/MAppBar.vue:10-58).
 - The default slot content is not styled as a title: put your own `text-title-large` element in it (the demo does the
-  same: docs@6fd42e9:src/pages/components/navigation/MAppBar.vue).
+  same: docs@a6729cf:src/pages/components/navigation/MAppBar.vue).
 - `class`, `style` and other attributes fall through to the root `<div>` (single root; inferred from source: pkg:src/components/MAppBar.vue:30).
 
 ## Styling
@@ -61,7 +61,7 @@ has no scroll behaviour, no title typography and no navigation button of its own
 - Colours, height and shadow come only from the props above; the bar is `w-full`. To change them from outside use a
   class on the component (it lands on the root) rather than copying the markup.
 - With a coloured bar the icon buttons in the slots keep their own colour (the default `MIconButton` tone is
-  `on-surface-variant`, source: lib@79fce0d:CHANGELOG.md:1014): set `MIconButton.contentColor` (an M3 role such as `on-primary`, or any CSS
+  `on-surface-variant`, source: lib@ed784d6:CHANGELOG.md:1043): set `MIconButton.contentColor` (an M3 role such as `on-primary`, or any CSS
   colour) on the button (source: pkg:src/components/MIconButton.vue:29-32; pkg:src/components/MIconButton.vue:78-82).
 
 ## Accessibility
@@ -172,6 +172,6 @@ const open = defineModel<boolean>('open', { default: false })
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MAppBar.vue
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MAppBar.vue
 - Site: https://m3ui.dev/components/navigation/mappbar (Markdown: https://m3ui.dev/components/navigation/mappbar.md)
 - Not used by any of the 22 example apps (inferred from a search of `src/examples` at docs@a6d865f).

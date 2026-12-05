@@ -16,8 +16,8 @@ sources:
   - "pkg:src/components/MRadioGroup.vue:1-54"
   - "pkg:src/components/MRadio.vue:1-175"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:1037"
-  - "docs@6fd42e9:src/pages/components/inputs/MRadioGroup.vue"
+  - "lib@ed784d6:CHANGELOG.md:1066"
+  - "docs@a6729cf:src/pages/components/inputs/MRadioGroup.vue"
   - "https://m3.material.io/components/radio-button"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
@@ -48,7 +48,7 @@ a column or row layout.
 - `direction`: `column` (default) or `row`; the row layout wraps (`flex-wrap`) with a `gap-4` (source: pkg:src/components/MRadioGroup.vue:38-41).
 - `color` and `disabled` apply to every radio; an option can also be disabled on its own with `disabled: true` in the
   option object (source: pkg:src/components/MRadioGroup.vue:48-49).
-- Each option is `{ label: string, value: unknown, description?: string, disabled?: boolean }`; `description` (since 1.11.0) is a second line under the option's label, passed to `MRadio` (source: pkg:src/components/MRadioGroup.vue:13-19; pkg:src/components/MRadioGroup.vue:107; lib@79fce0d:CHANGELOG.md:24).
+- Each option is `{ label: string, value: unknown, description?: string, disabled?: boolean }`; `description` (since 1.11.0) is a second line under the option's label, passed to `MRadio` (source: pkg:src/components/MRadioGroup.vue:13-19; pkg:src/components/MRadioGroup.vue:107; lib@ed784d6:CHANGELOG.md:53).
 
 ## Behavior
 
@@ -193,5 +193,5 @@ const options = computed(() =>
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mradiogroup
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MRadioGroup.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MRadioGroup.vue
 - Used by example apps: forge (settings code), store (checkout).

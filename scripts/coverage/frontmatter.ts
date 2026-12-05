@@ -344,7 +344,7 @@ export function checkFrontmatter(ctx: CoverageContext, report: Report, f: Conten
       const sha = ctx.lock?.repositories?.['m3ui-vue-docs']?.sha
       const idStr = String(fm.id)
       if (s.path !== `src/examples/${idStr}`) E(`source.path must be "src/examples/${idStr}"`)
-      if (sha && s.github !== `https://github.com/SrWither/m3ui-vue-docs/tree/${sha}/src/examples/${idStr}`) E(`source.github must point at docs@${sha.slice(0, 7)}`)
+      if (sha && s.github !== `https://github.com/m3ui-vue/m3ui-vue-docs/tree/${sha}/src/examples/${idStr}`) E(`source.github must point at docs@${sha.slice(0, 7)}`)
       if (s.site !== `${SITE}/examples/${idStr}`) E(`source.site must be "${SITE}/examples/${idStr}"`)
       for (const k of Object.keys(s)) if (!['path', 'github', 'site'].includes(k)) E(`source: unknown field "${k}"`)
     }

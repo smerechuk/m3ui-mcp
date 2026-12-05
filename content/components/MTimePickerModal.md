@@ -20,18 +20,18 @@ sources:
   - "pkg:src/components/MTimeScroll.vue:14-78"
   - "pkg:src/components/MScrollField.vue:260-263"
   - "pkg:src/components/MDialog.vue:56-72"
-  - "pkg:src/composables/useLocale.ts:704-710"
+  - "pkg:src/composables/useLocale.ts:712-718"
   - "pkg:src/__tests__/MTimePickerModal.test.ts:23-52"
   - "pkg:src/__tests__/pickerModals.test.ts:20-66"
   - "pkg:src/__tests__/pickerModals.test.ts:114-127"
   - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:612-613"
-  - "lib@79fce0d:CHANGELOG.md:710"
-  - "lib@79fce0d:CHANGELOG.md:721"
-  - "lib@79fce0d:CHANGELOG.md:1017"
-  - "lib@79fce0d:CHANGELOG.md:1335"
-  - "docs@6fd42e9:src/pages/components/inputs/MTimePickerModal.vue"
+  - "lib@ed784d6:CHANGELOG.md:641-642"
+  - "lib@ed784d6:CHANGELOG.md:739"
+  - "lib@ed784d6:CHANGELOG.md:750"
+  - "lib@ed784d6:CHANGELOG.md:1046"
+  - "lib@ed784d6:CHANGELOG.md:1364"
+  - "docs@a6729cf:src/pages/components/inputs/MTimePickerModal.vue"
   - "https://m3.material.io/components/time-pickers/overview"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -76,7 +76,7 @@ A centered modal time picker built on `MDialog` (`bare`), offering an interactiv
 ## Accessibility
 
 - Exposes `role="dialog"`, `aria-modal="true"`, and `aria-label` from `title || locale.selectTime` via `MDialog` (source: pkg:src/components/MTimePickerModal.vue:297; pkg:src/__tests__/pickerModals.test.ts:27-35).
-- The footer toggle `MIconButton` uses localized labels (`timeToggleKeyboard`, `timeToggleDial`, `timeToggleScroll`) (source: pkg:src/components/MTimePickerModal.vue:241-245; pkg:src/composables/useLocale.ts:708-710; lib@79fce0d:CHANGELOG.md:721).
+- The footer toggle `MIconButton` uses localized labels (`timeToggleKeyboard`, `timeToggleDial`, `timeToggleScroll`) (source: pkg:src/components/MTimePickerModal.vue:241-245; pkg:src/composables/useLocale.ts:716-718; lib@ed784d6:CHANGELOG.md:750).
 - Gaps: the clock dial surface is mouse/touch only (pointer handlers on the dial; the number buttons are focusable and named by their number, but there is no arrow-key handling), the two keyboard `<input>` elements have no `aria-label` and no `<label>`, and the AM/PM buttons are plain `<button>`s without `aria-pressed` or `role="radio"` (source: pkg:src/components/MTimePickerModal.vue:366-426; pkg:src/components/MTimePickerModal.vue:437-480).
 - Focus comes from `MDialog` since 1.11.0: on open it moves to the first control in the dialog, Tab stays inside, and focus returns to the opener on close. The keyboard-input mode still does not autofocus its hour input (source: pkg:src/components/MDialog.vue:116-126; pkg:src/components/MTimePickerModal.vue:50-51).
 
@@ -207,4 +207,4 @@ const cutoff = ref<string | null>('15:30')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MTimePickerModal.vue; site: https://m3ui.dev/components/inputs/mtimepickermodal.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MTimePickerModal.vue; site: https://m3ui.dev/components/inputs/mtimepickermodal.

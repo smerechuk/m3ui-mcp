@@ -8,12 +8,12 @@ patterns: [infinite-scroll, pull-to-refresh, new-items-pill, keep-alive-scroll, 
 relevance: medium
 source:
   path: "src/examples/feed"
-  github: "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/feed"
+  github: "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/feed"
   site: "https://m3ui.dev/examples/feed"
 keywords: [feed, timeline, infinite scroll, pull to refresh, masonry, stories, plaza]
 sources:
-  - "docs@6fd42e9:src/examples/feed/README.md"
-  - "docs@6fd42e9:src/examples/registry.ts:75-83"
+  - "docs@a6729cf:src/examples/feed/README.md"
+  - "docs@a6729cf:src/examples/registry.ts:75-83"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -24,19 +24,19 @@ verified:
 
 ## Summary
 
-Plaza, a social feed: a timeline that refreshes when you pull and loads more when you reach the end, stories, posts with photos and polls, likes with a double tap, an endless photo wall, profiles, notifications and a composer with a character ring. (source: docs@6fd42e9:src/examples/feed/README.md:6-32; docs@6fd42e9:src/examples/feed/README.md:33-44; docs@6fd42e9:src/examples/registry.ts:75-83)
+Plaza, a social feed: a timeline that refreshes when you pull and loads more when you reach the end, stories, posts with photos and polls, likes with a double tap, an endless photo wall, profiles, notifications and a composer with a character ring. (source: docs@a6729cf:src/examples/feed/README.md:6-32; docs@a6729cf:src/examples/feed/README.md:33-44; docs@a6729cf:src/examples/registry.ts:75-83)
 
 ## What it shows
 
-- An endless timeline: `MInfiniteScroll` asks for the next numbered posts whenever it reaches the end, `MPullToRefresh` fetches one and reveals all waiting posts. (source: docs@6fd42e9:src/examples/feed/README.md:33-44)
-- New posts that arrive in the background wait behind a "new posts" pill instead of moving the list under the reader. (source: docs@6fd42e9:src/examples/feed/README.md:33-44)
-- `MNavigationSuite` choosing a bottom bar, a rail or, on large screens, an expanded rail with the compose FAB; a centered feed column with a side panel on large screens; the home view kept alive with `KeepAlive` so it keeps its scroll while you visit other pages. (source: docs@6fd42e9:src/examples/feed/README.md:33-44)
-- Smaller pieces: a composer in `MDialog` with an `MCircleProgressBar` character ring and `MEmojiButton`, `MToggleButton` for follow, `MMasonry` for the photo wall, `MSkeleton` while loading, `MTabs` for For you and Following. (source: docs@6fd42e9:src/examples/feed/README.md:6-32; docs@6fd42e9:src/examples/feed/README.md:33-44)
+- An endless timeline: `MInfiniteScroll` asks for the next numbered posts whenever it reaches the end, `MPullToRefresh` fetches one and reveals all waiting posts. (source: docs@a6729cf:src/examples/feed/README.md:33-44)
+- New posts that arrive in the background wait behind a "new posts" pill instead of moving the list under the reader. (source: docs@a6729cf:src/examples/feed/README.md:33-44)
+- `MNavigationSuite` choosing a bottom bar, a rail or, on large screens, an expanded rail with the compose FAB; a centered feed column with a side panel on large screens; the home view kept alive with `KeepAlive` so it keeps its scroll while you visit other pages. (source: docs@a6729cf:src/examples/feed/README.md:33-44)
+- Smaller pieces: a composer in `MDialog` with an `MCircleProgressBar` character ring and `MEmojiButton`, `MToggleButton` for follow, `MMasonry` for the photo wall, `MSkeleton` while loading, `MTabs` for For you and Following. (source: docs@a6729cf:src/examples/feed/README.md:6-32; docs@a6729cf:src/examples/feed/README.md:33-44)
 
 ## Patterns worth reusing
 
-- A "new items" pill for live data that updates while the user is reading, with pull to refresh as the explicit way to apply it. (source: docs@6fd42e9:src/examples/feed/README.md:33-44)
-- Keep a long list mounted (`KeepAlive`) when the user navigates to a detail and back, so scroll position survives. (source: docs@6fd42e9:src/examples/feed/README.md:33-44)
+- A "new items" pill for live data that updates while the user is reading, with pull to refresh as the explicit way to apply it. (source: docs@a6729cf:src/examples/feed/README.md:33-44)
+- Keep a long list mounted (`KeepAlive`) when the user navigates to a detail and back, so scroll position survives. (source: docs@a6729cf:src/examples/feed/README.md:33-44)
 
 ## Use cases
 
@@ -44,6 +44,6 @@ Real-time activity feeds and order or notification streams where background upda
 
 ## Links
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/feed (docs@a6d865f, no license: read it there, do not copy it into this repository)
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/feed (docs@a6d865f, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/feed
-- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/feed/README.md
+- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/feed/README.md

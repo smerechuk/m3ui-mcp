@@ -16,11 +16,11 @@ sources:
   - "pkg:src/composables/motion.ts:14-31"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md:556"
-  - "lib@79fce0d:CHANGELOG.md:561"
-  - "lib@79fce0d:CHANGELOG.md:574"
-  - "docs@6fd42e9:src/pages/components/data-display/MAnimatedNumber.vue"
-  - "docs@6fd42e9:src/examples/registry.ts"
+  - "lib@ed784d6:CHANGELOG.md:585"
+  - "lib@ed784d6:CHANGELOG.md:590"
+  - "lib@ed784d6:CHANGELOG.md:603"
+  - "docs@a6729cf:src/pages/components/data-display/MAnimatedNumber.vue"
+  - "docs@a6729cf:src/examples/registry.ts"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -32,7 +32,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Live counters, totals, KPI figures, timer readouts or progress quantities that update frequently and benefit from smooth digit transitions (source: pkg:src/components/MAnimatedNumber.vue:15-35; docs@6fd42e9:src/pages/components/data-display/MAnimatedNumber.vue).
+- Live counters, totals, KPI figures, timer readouts or progress quantities that update frequently and benefit from smooth digit transitions (source: pkg:src/components/MAnimatedNumber.vue:15-35; docs@a6729cf:src/pages/components/data-display/MAnimatedNumber.vue).
 - Currency, percentage, unit or compact-notation numbers formatted via `Intl.NumberFormat` in the app's locale (source: pkg:src/components/MAnimatedNumber.vue:22-31; pkg:src/__tests__/MAnimatedNumber.test.ts:68-81).
 - Elapsed or remaining durations in seconds formatted as `m:ss` or `h:mm:ss` (`type="duration"`), or live clock/date displays (`type="datetime"` or `Date` value) (source: pkg:src/components/MAnimatedNumber.vue:47-67; pkg:src/__tests__/MAnimatedNumber.test.ts:105-127).
 
@@ -193,5 +193,5 @@ const totalLines = 42
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MAnimatedNumber.vue and https://m3ui.dev/components/data-display/manimatednumber
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MAnimatedNumber.vue and https://m3ui.dev/components/data-display/manimatednumber
 - Used by example apps: maxflow, recipes (https://m3ui.dev/examples).

@@ -1,47 +1,47 @@
 {
  "schemaVersion": 1,
  "packages": {
-  "@m3ui-vue/m3ui-vue": "1.11.0",
-  "@m3ui-vue/nuxt": "0.8.0"
+  "@m3ui-vue/m3ui-vue": "1.13.0",
+  "@m3ui-vue/nuxt": "0.8.2"
  },
  "repositories": {
-  "m3ui-vue": "79fce0dfe4065e859e6f2dcd0d80ed957dd47570",
-  "m3ui-vue-docs": "6fd42e958c0616c51b62f3bde66eb9bc8319a5ed",
-  "m3ui-vue-nuxt": "f3f1e3c36996fb54ec00438838a9654f4cec98e4",
+  "m3ui-vue": "ed784d6475d4475a9ddab48da9f76a48c441993c",
+  "m3ui-vue-docs": "a6729cff7fbc593f6aa7b004e353adb0e874ac86",
+  "m3ui-vue-nuxt": "3a11195d9b21d958c0fb871297738c04f857f86f",
   "material-web": "875a8b6b8827de2efdd51fc0c387c90b9954404a"
  },
  "counts": {
-  "components": 241,
-  "componentsCurated": 241,
-  "values": 175,
-  "valuesCurated": 175,
+  "components": 251,
+  "componentsCurated": 251,
+  "values": 184,
+  "valuesCurated": 184,
   "directives": 11,
   "directivesCurated": 11,
-  "types": 189,
+  "types": 195,
   "tokens": 183,
-  "localeKeys": 775,
+  "localeKeys": 818,
   "guidelines": 18,
-  "recipes": 35,
-  "examples": 23,
-  "examplesCurated": 23,
+  "recipes": 36,
+  "examples": 24,
+  "examplesCurated": 24,
   "specs": 36,
   "mdElements": 80,
   "icons": 3946,
-  "searchDocuments": 4889
+  "searchDocuments": 4916
  },
  "files": {
-  "components.json": "f4541c5641fdb3128ed6aa37e2e863d614a7f468921d8c55582d7467a015abc1",
-  "examples.json": "84383ad3fc7ac7ab50a9beff2e6e978654412a94ce9a2393d868f6f989637013",
-  "guidelines.json": "60be5637ac7a218b40c969bcc474ba8d84e770430070d947ec152e1b9182dd2a",
-  "icons.json": "d8be75c74b0217e94f43899f9c858634071b92ff5c5c44121fbeb2e8dae14df9",
-  "locale.json": "acd0af751fbab0fc8cf3a5b58e765ee90fabd4aaac367eaefb6aad761c58e1cd",
+  "components.json": "38614b924879844582edd1f88c313ae71540cb1457ce6809d48bd0a632790bc6",
+  "examples.json": "551253e19056e8e86e137d6250971f7c3ceb9b56bd252698c19ed31e11393d60",
+  "guidelines.json": "8f558302d915f42206c28c1b5b925bd5980c32124adfff6b6fa2a2eced8aabd7",
+  "icons.json": "72d73d8be043bb9295b8da480dbd67abdc7d50134e29f660d3239ac49a500f63",
+  "locale.json": "d0eaeb197c93d84be17bb43d961488e3eaa60692985d1a1077d06c6fab2ecf6a",
   "md-tokens.json": "f7bcbe3daf83f935e6110737fd1e53c2bf759846c42dfc2c2454757ef4f69ce7",
-  "nuxt.json": "6a2bbf69436c323f971801b0d51c5d6e89274a10e22969225699ec60e736d032",
-  "recipes.json": "bea60a644a54cb4806a560eedfc859fe27e1908e6ce3d956d5ebe2f7d92bc7c2",
-  "search-index.json": "ebded3a6ef5b22a4fdad013be859be588b216403c73a8a5a68f2ccd6411954f9",
-  "specs.json": "7ed9f807cd79fd6bc9fa682ac1bf1cb45928623ccad0556069ee7c832abe8b79",
+  "nuxt.json": "f023c4fbb030c8c6842fee5968f0abf53d1b6676b8c6987af5180850040651a6",
+  "recipes.json": "40b2da0d145fdaf72d0c376ae6c85e652f1414ea211f957085d2b475eab3897b",
+  "search-index.json": "4c49567e266f246b244689bbb8bf3bc91666bf51d38126dc3868821262cea5fa",
+  "specs.json": "a26429f50191016f4abdfeef86ebf77070594595666e9a0d181d409c561913d4",
   "tokens.json": "d1069c737577ec53a17a915f3f970fd332a709b7bb9128940952481160dfd509",
-  "types.json": "8453690efd63d5bbd9b53818d95c12c87840052b678a408dc63ad19b94ba5c7f",
-  "values.json": "79a8207c78133634102cdbbf96449ba45604afe4f3642999accd48ca9b6f9a70"
+  "types.json": "16db133608cf491b97df3fa25aee733d72634615c2de5477c1dcaef8538e893a",
+  "values.json": "5c4a0b9234dac7516e46500c0801dcbfa47eb30561d92cebe8544ab96074bc31"
  }
 }

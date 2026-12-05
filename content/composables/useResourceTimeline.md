@@ -15,9 +15,9 @@ sources:
   - "pkg:src/__tests__/MResourceTimeline.test.ts"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md:451"
-  - "docs@6fd42e9:src/pages/composables/useGantt.vue"
-  - "docs@6fd42e9:src/pages/components/gantt/MResourceTimeline.vue"
+  - "lib@ed784d6:CHANGELOG.md:480"
+  - "docs@a6729cf:src/pages/composables/useGantt.vue"
+  - "docs@a6729cf:src/pages/components/gantt/MResourceTimeline.vue"
   - "https://m3ui.dev/composables/usegantt.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -29,8 +29,8 @@ Injects the enclosing `<MResourceTimeline>`'s state and controls (`ResourceTimel
 ## Usage
 
 - Use it for panels inside the timeline: a conflicts strip, a "jump to the next clash" button, a quick-add form, an undo bar. The same context is available as the default slot prop `{ timeline }` and through the template ref (source: pkg:src/components/MResourceTimeline.vue:891; pkg:src/components/MResourceTimeline.vue:851; pkg:src/components/MResourceTimeline.vue:886).
-- The component that renders `<MResourceTimeline>` itself cannot call it (it is the provider's parent); use the template ref there, which exposes the same members with refs unwrapped (source: pkg:src/components/MResourceTimeline.vue:851; docs@6fd42e9:src/pages/composables/useGantt.vue:43-45).
-- It is the resource counterpart of `useGantt`, documented on the same page upstream (source: docs@6fd42e9:src/pages/composables/useGantt.vue:74-75).
+- The component that renders `<MResourceTimeline>` itself cannot call it (it is the provider's parent); use the template ref there, which exposes the same members with refs unwrapped (source: pkg:src/components/MResourceTimeline.vue:851; docs@a6729cf:src/pages/composables/useGantt.vue:43-45).
+- It is the resource counterpart of `useGantt`, documented on the same page upstream (source: docs@a6729cf:src/pages/composables/useGantt.vue:74-75).
 - The context has bookings, not resources: the list of rows is the `resources` prop you already hold (source: pkg:src/composables/useResourceTimeline.ts:43-67).
 
 ## Returns
@@ -209,5 +209,5 @@ const count = computed(() => timeline.conflicts.value.size)
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useGantt.vue (the `useResourceTimeline()` table) ; site: https://m3ui.dev/composables/usegantt.
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useGantt.vue (the `useResourceTimeline()` table) ; site: https://m3ui.dev/composables/usegantt.
 - Component page: https://m3ui.dev/components/gantt/mresourcetimeline. The `shifts` example app uses `MResourceTimeline` (https://m3ui.dev/examples/shifts).

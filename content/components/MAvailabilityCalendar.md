@@ -13,14 +13,14 @@ sources:
   - "pkg:src/components/MAvailabilityCalendar.vue:24-67"
   - "pkg:src/components/MAvailabilityCalendar.vue:69-319"
   - "pkg:src/components/MAvailabilityCalendar.vue:322-462"
-  - "pkg:src/composables/useLocale.ts:548-556"
-  - "pkg:src/composables/useLocale.ts:669-670"
-  - "pkg:src/composables/useLocale.ts:678"
+  - "pkg:src/composables/useLocale.ts:556-564"
+  - "pkg:src/composables/useLocale.ts:677-678"
+  - "pkg:src/composables/useLocale.ts:686"
   - "pkg:src/__tests__/MAvailabilityCalendar.test.ts:29-85"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:277"
-  - "docs@6fd42e9:src/pages/components/inputs/MAvailabilityCalendar.vue"
+  - "lib@ed784d6:CHANGELOG.md:306"
+  - "docs@a6729cf:src/pages/components/inputs/MAvailabilityCalendar.vue"
   - "pkg:src/styles/theme.css:58"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -211,4 +211,4 @@ const closedNights = ['2026-12-25', '2026-12-26', '2027-01-01']
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MAvailabilityCalendar.vue; site: https://m3ui.dev/components/inputs/mavailabilitycalendar.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MAvailabilityCalendar.vue; site: https://m3ui.dev/components/inputs/mavailabilitycalendar.

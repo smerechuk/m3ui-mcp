@@ -14,14 +14,14 @@ sources:
   - "pkg:src/components/MAppBarWithSearch.vue:211-230"
   - "pkg:src/__tests__/MAppBarWithSearch.test.ts:29-58"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:1065"
-  - "lib@79fce0d:CHANGELOG.md:688"
-  - "lib@79fce0d:CHANGELOG.md:669"
-  - "lib@79fce0d:CHANGELOG.md:535"
-  - "lib@79fce0d:CHANGELOG.md:942"
-  - "lib@79fce0d:CHANGELOG.md:497"
-  - "docs@6fd42e9:src/pages/components/navigation/MSearchBar.vue"
-  - "docs@6fd42e9:src/examples/registry.ts"
+  - "lib@ed784d6:CHANGELOG.md:1094"
+  - "lib@ed784d6:CHANGELOG.md:717"
+  - "lib@ed784d6:CHANGELOG.md:698"
+  - "lib@ed784d6:CHANGELOG.md:564"
+  - "lib@ed784d6:CHANGELOG.md:971"
+  - "lib@ed784d6:CHANGELOG.md:526"
+  - "docs@a6729cf:src/pages/components/navigation/MSearchBar.vue"
+  - "docs@a6729cf:src/examples/registry.ts"
   - "https://m3.material.io/components/search/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -37,12 +37,12 @@ view, with your results in its default slot (source: pkg:src/components/MSearchB
 
 - A search that leads to a results view or suggestions list, where the results need their own space: a product or
   location finder on a phone (`variant="fullscreen"`), a global search under a header on a desktop (`docked`).
-- As the title of an app bar: put it in the title slot of an `MTopAppBar` (`MTopAppBar.title`), or use `MAppBarWithSearch`, which adds M3's scroll colours and hide-on-scroll (source: lib@79fce0d:CHANGELOG.md:1065; docs@6fd42e9:src/pages/components/navigation/MSearchBar.vue).
+- As the title of an app bar: put it in the title slot of an `MTopAppBar` (`MTopAppBar.title`), or use `MAppBarWithSearch`, which adds M3's scroll colours and hide-on-scroll (source: lib@ed784d6:CHANGELOG.md:1094; docs@a6729cf:src/pages/components/navigation/MSearchBar.vue).
 - M3 rule: a search bar is for finding content across the app; filtering a list in place is a different, lighter pattern (https://m3.material.io/components/search/overview).
 
 ### When not to use
 
-- Filtering the list that is already on screen: `MSearchField` is a pill input that never expands (source: lib@79fce0d:CHANGELOG.md:497).
+- Filtering the list that is already on screen: `MSearchField` is a pill input that never expands (source: lib@ed784d6:CHANGELOG.md:526).
 - Keyboard-driven command or navigation search: `MCommandPalette` or `MSpotlightSearch`.
 - A field that completes a value inside a form: `MAutocomplete`.
 
@@ -50,11 +50,11 @@ view, with your results in its default slot (source: pkg:src/components/MSearchB
 
 - Collapsed bar: a `h-14` (56px) `rounded-full` pill on `surface-container-high` with a leading icon (`leadingIcon`, default
   `search`, at the end with `iconPosition="end"`), an `<input>`, a clear button once there is a query, and your `#trailing`
-  content. It is flat: no shadow in any state (source: pkg:src/components/MSearchBar.vue:163-202; pkg:src/__tests__/MAppBarWithSearch.test.ts:48-58; lib@79fce0d:CHANGELOG.md:669).
+  content. It is flat: no shadow in any state (source: pkg:src/components/MSearchBar.vue:163-202; pkg:src/__tests__/MAppBarWithSearch.test.ts:48-58; lib@ed784d6:CHANGELOG.md:698).
 - `variant`: `docked` (default) grows into a `rounded-[28px]` panel placed at the bar's position, at most `70vh` high, on
   `surface-container-high`. `fullscreen` fills the viewport with a 72px header, a back button, a 1px divider and the
   results below. `fullscreen-contained` (Expressive) fills the viewport on `surface-container-low`, keeps the input in its
-  pill (8px from the sides) and has no divider (source: pkg:src/components/MSearchBar.vue:205-262; pkg:src/__tests__/MAppBarWithSearch.test.ts:29-46; lib@79fce0d:CHANGELOG.md:688).
+  pill (8px from the sides) and has no divider (source: pkg:src/components/MSearchBar.vue:205-262; pkg:src/__tests__/MAppBarWithSearch.test.ts:29-46; lib@ed784d6:CHANGELOG.md:717).
 - Slots: `#leading` replaces the collapsed icon, `#trailing` appears in the collapsed bar and in the expanded header, the
   default slot is the results area below the input (scrolls on its own) (source: pkg:src/components/MSearchBar.vue:173-201; pkg:src/components/MSearchBar.vue:251-258).
 - `textAlign="center"` centres the placeholder and text (an iOS-like look); `loading` swaps the clear button for a spinner in the expanded header; `disabled` dims the collapsed bar to 38% and ignores pointer events (source: pkg:src/components/MSearchBar.vue:165-190; pkg:src/components/MSearchBar.vue:241-250).
@@ -65,18 +65,18 @@ view, with your results in its default slot (source: pkg:src/components/MSearchB
   opens it. After opening that way, focus moves to the input of the expanded header on the next tick. Setting `expanded` to `true` from outside (`v-model:expanded`, a hidden bar opened from your own button) does not do that: only `open()` focuses, so the panel opens without a focused input (source: pkg:src/components/MSearchBar.vue:84-88; pkg:src/components/MSearchBar.vue:102-107; pkg:src/components/MSearchBar.vue:188).
 - State: `v-model:expanded` controls it; without the prop the component keeps its own state (`ref(props.expanded ?? false)`) and still emits `update:expanded` on every change (source: pkg:src/components/MSearchBar.vue:84-89).
 - Closing: the back button, Escape (the input's key handler, and the library's Escape stack from anywhere), and for `docked` only a `mousedown` outside the bar and panel or any `scroll` that does not come from the panel (source: pkg:src/components/MSearchBar.vue:123-158).
-- Escape while expanded stops the event, so an `MDialog` around the bar is not closed by the same key press (source: pkg:src/components/MSearchBar.vue:124-128; lib@79fce0d:CHANGELOG.md:535).
+- Escape while expanded stops the event, so an `MDialog` around the bar is not closed by the same key press (source: pkg:src/components/MSearchBar.vue:124-128; lib@ed784d6:CHANGELOG.md:564).
 - Fullscreen variants lock the page scroll while expanded, through the library's shared counted lock (source: pkg:src/components/MSearchBar.vue:156).
 - Typing emits `update:modelValue` on every input, with no debounce. Enter emits `search` with the current query and leaves the panel open; submitting (or choosing a result) never closes it, you set `expanded` to `false` yourself (source: pkg:src/components/MSearchBar.vue:114-132).
 - The docked panel is positioned once, when it opens, from the collapsed bar's rectangle: it does not follow a resize while open (inferred from source: pkg:src/components/MSearchBar.vue:96-107).
 - The clear button empties the query, keeps the search open and refocuses the input (source: pkg:src/components/MSearchBar.vue:118-121).
-- The expanded panel is teleported to `<body>` (`fixed z-500`). `class`, `style` and other attributes go on the wrapper `<div>` of the collapsed bar, not on the pill and not on the panel: so `class="hidden"` hides the collapsed bar while a fullscreen search can still open from your own button through `v-model:expanded`. A docked panel is placed under the bar and needs the bar visible (source: pkg:src/components/MSearchBar.vue:27; pkg:src/components/MSearchBar.vue:162-165; pkg:src/components/MSearchBar.vue:205-211; lib@79fce0d:CHANGELOG.md:942).
+- The expanded panel is teleported to `<body>` (`fixed z-500`). `class`, `style` and other attributes go on the wrapper `<div>` of the collapsed bar, not on the pill and not on the panel: so `class="hidden"` hides the collapsed bar while a fullscreen search can still open from your own button through `v-model:expanded`. A docked panel is placed under the bar and needs the bar visible (source: pkg:src/components/MSearchBar.vue:27; pkg:src/components/MSearchBar.vue:162-165; pkg:src/components/MSearchBar.vue:205-211; lib@ed784d6:CHANGELOG.md:971).
 
 ## Styling
 
 - Colours come from roles: pill `surface-container-high`, `surface-container-highest` while inside a scrolled `MAppBarWithSearch`, panel `surface-container-high`, contained view `surface-container-low`; text `on-surface`, placeholder `on-surface-variant`, focus ring `secondary` (source: pkg:src/components/MSearchBar.vue:166-190; pkg:src/components/MSearchBar.vue:213-215).
 - Width is the parent's (`w-full`): give the component a `max-w-*` or `w-*` class, which lands on the wrapper (source: pkg:src/components/MSearchBar.vue:162).
-- Do not add a shadow: Compose's search bar is flat in every variant and the library follows it (source: lib@79fce0d:CHANGELOG.md:669).
+- Do not add a shadow: Compose's search bar is flat in every variant and the library follows it (source: lib@ed784d6:CHANGELOG.md:698).
 - Shape and heights are tokens (56px bar, 28px docked radius, 72px or 56px header); override with care, the docked panel's position is computed from the bar's rectangle (inferred from source: pkg:src/components/MSearchBar.vue:96-100).
 
 ## Accessibility
@@ -243,6 +243,6 @@ function onSearch(code: string) {
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MSearchBar.vue
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MSearchBar.vue
 - Site: https://m3ui.dev/components/navigation/msearchbar (Markdown: https://m3ui.dev/components/navigation/msearchbar.md)
-- Example apps that use it: flick, travel (docs@6fd42e9:src/examples/registry.ts).
+- Example apps that use it: flick, travel (docs@a6729cf:src/examples/registry.ts).

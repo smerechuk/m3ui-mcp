@@ -12,16 +12,16 @@ sources:
   - "pkg:src/plugin.ts:155"
   - "pkg:src/__tests__/vStateLayer.test.ts:16-53"
   - "nuxt:dist/runtime/plugin.js:40"
-  - "lib@79fce0d:CHANGELOG.md:507"
-  - "lib@79fce0d:CHANGELOG.md:521"
-  - "docs@6fd42e9:src/pages/directives/v-state-layer.vue"
+  - "lib@ed784d6:CHANGELOG.md:536"
+  - "lib@ed784d6:CHANGELOG.md:550"
+  - "docs@a6729cf:src/pages/directives/v-state-layer.vue"
   - "https://m3.material.io/foundations/interaction/states/state-layers"
 verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 ---
 
 ## Summary
 
-`v-state-layer` paints the M3 state layer on any element: a tint in the element's text colour that shows hover (8%), keyboard focus and press (10%) and dragged (16%) (source: pkg:src/styles/theme.css:461-476). It does not draw a ripple or a focus ring: pair it with `v-ripple` and `v-focus-ring`. Added in 1.2.0 (source: lib@79fce0d:CHANGELOG.md:507).
+`v-state-layer` paints the M3 state layer on any element: a tint in the element's text colour that shows hover (8%), keyboard focus and press (10%) and dragged (16%) (source: pkg:src/styles/theme.css:461-476). It does not draw a ripple or a focus ring: pair it with `v-ripple` and `v-focus-ring`. Added in 1.2.0 (source: lib@ed784d6:CHANGELOG.md:536).
 
 ## Usage
 
@@ -51,12 +51,12 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 ## Accessibility
 
 - The layer is `aria-hidden` and non-interactive (source: pkg:src/directives/vStateLayer.ts:53).
-- Focus tint appears only on keyboard focus (`:focus-visible`); a non-interactive element (`<div>`) needs `tabindex="0"` and a role to be focusable at all (source: docs@6fd42e9:src/pages/directives/v-state-layer.vue).
+- Focus tint appears only on keyboard focus (`:focus-visible`); a non-interactive element (`<div>`) needs `tabindex="0"` and a role to be focusable at all (source: docs@a6729cf:src/pages/directives/v-state-layer.vue).
 - The tint uses the text colour: keep text on its `on-*` role so the tint stays visible in light, dark and high-contrast themes (inferred from source: pkg:src/styles/theme.css:466).
 
 ## SSR / Nuxt
 
-- `getSSRProps` renders only the `data-m3-state-layer` marker on the server; the layer span is added on the client after mount (source: pkg:src/directives/vStateLayer.ts:45-49; lib@79fce0d:CHANGELOG.md:521).
+- `getSSRProps` renders only the `data-m3-state-layer` marker on the server; the layer span is added on the client after mount (source: pkg:src/directives/vStateLayer.ts:45-49; lib@ed784d6:CHANGELOG.md:550).
 - Registered globally by the Nuxt module's plugin, no import needed (source: nuxt:dist/runtime/plugin.js:40; pkg:src/plugin.ts:155).
 
 ## Examples
@@ -166,9 +166,9 @@ defineEmits<{ open: [] }>()
 
 - The layer is an extra child `<span>`; on elements that cannot hold children (`<input>`, `<img>`) it does not work (inferred from source: pkg:src/directives/vStateLayer.ts:50-53).
 - Native table rows: the layer is a `<span>` appended to the host, which is not valid inside `<tr>`; put the directive on a `div` row (or `role="row"` grid) instead (inferred from source: pkg:src/directives/vStateLayer.ts:50-53).
-- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@6fd42e9:src/pages/directives/v-state-layer.vue).
+- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@a6729cf:src/pages/directives/v-state-layer.vue).
 - Hover tint never appears on touch-only devices by design (source: pkg:src/styles/theme.css:471-473).
 
 ## Demo
 
-https://m3ui.dev/directives/v-state-layer (source: docs@6fd42e9:src/pages/directives/v-state-layer.vue)
+https://m3ui.dev/directives/v-state-layer (source: docs@a6729cf:src/pages/directives/v-state-layer.vue)

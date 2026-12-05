@@ -18,8 +18,8 @@ sources:
   - "pkg:src/components/MMapIdentify.vue"
   - "pkg:src/map.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/composables/useMap.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/composables/useMap.vue"
   - "https://m3ui.dev/composables/usemap.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -214,11 +214,11 @@ onLayer('click', 'parcels-fill', (e) => {
 - `map.value` is `undefined` during setup and on the server; do work in `onReady`, `on` or `onLayer`, or guard (source: pkg:src/composables/useMap.ts:28-29).
 - Listeners registered straight on `map.value` (not through `on` / `onLayer`) are not cleaned up for you; use the helpers, or remove them yourself (inferred from source: pkg:src/composables/useMap.ts:101-140).
 - Adding a source or layer without checking `getSource` / `getLayer` fails once a style switch has carried your layer over: MapLibre's `addSource` throws "already exists" and `addLayer` reports the same as an error event (MapLibre behavior, not stated in the package; the carrying is inferred from source: pkg:src/composables/_mapStyle.ts:3-11; pkg:src/composables/_mapStyle.ts:31-45).
-- MapLibre paint properties need plain colors; a CSS variable such as `var(--color-primary)` does not work in `paint`. Read the theme tokens yourself and re-read them when the theme changes (source: docs@6fd42e9:src/pages/composables/useMap.vue).
+- MapLibre paint properties need plain colors; a CSS variable such as `var(--color-primary)` does not work in `paint`. Read the theme tokens yourself and re-read them when the theme changes (source: docs@a6729cf:src/pages/composables/useMap.vue).
 - `MMap` needs an explicit height, and with maplibre-gl 6 under a bundler a worker URL (`setMapWorker`), or the map stays blank (source: pkg:src/components/MMap.vue:8-10).
 - The `MapSource` argument is a template ref or its `context`, not the MapLibre `Map` (source: pkg:src/composables/useMap.ts:48-52).
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useMap.vue ; site: https://m3ui.dev/composables/usemap.
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useMap.vue ; site: https://m3ui.dev/composables/usemap.
 - Example app using the map family: `orvian` (https://m3ui.dev/examples/orvian).

@@ -15,9 +15,9 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:README.md"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/composables/useToast.vue"
-  - "docs@6fd42e9:scripts/generate-llms.mjs"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/composables/useToast.vue"
+  - "docs@a6729cf:scripts/generate-llms.mjs"
   - "https://m3.material.io/components/snackbar/overview"
   - "https://m3ui.dev/composables/usetoast.md"
 verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-read" }
@@ -49,7 +49,7 @@ Transient messages ("snackbars") from code, with no component to place: `useToas
 ## Lifecycle and SSR
 
 - The host is created lazily on the first `show()`, not on `useToast()`: a `<div id="m3-toast-host">` appended to `<body>` with its own small Vue app that renders `MSnackbar`. You never place the component (source: pkg:src/composables/useToast.ts:34-41; pkg:src/composables/useToast.ts:67). The `MSnackbar` doc comment says "the first time `useToast()` is called"; the code does it in `show()` (conflict: code wins).
-- Because the host is a separate app, it does not see your app's `provide`. The library works around this for the locale: the close button label follows the locale given to `createM3UI()` (source: pkg:src/__tests__/hostLocale.test.ts:19-27; lib@79fce0d:CHANGELOG.md:764). Nothing else from your app context (other providers, i18n plugins) reaches the toast (inferred from source: pkg:src/composables/useToast.ts:40).
+- Because the host is a separate app, it does not see your app's `provide`. The library works around this for the locale: the close button label follows the locale given to `createM3UI()` (source: pkg:src/__tests__/hostLocale.test.ts:19-27; lib@ed784d6:CHANGELOG.md:793). Nothing else from your app context (other providers, i18n plugins) reaches the toast (inferred from source: pkg:src/composables/useToast.ts:40).
 - On the server `useToast()` works in `setup` (tested), and since 1.11.0 `show()` and the helpers do nothing there: they return `-1` without touching the module-level list, so a toast called during SSR can no longer leak into another request. A toast is a client thing; call it from event handlers or `onMounted` (source: pkg:src/__tests__/ssr.test.ts:202-212; pkg:src/composables/useToast.ts:63-66).
 - Nuxt: auto-imported as `useM3Toast` (module prefix `M3`) (source: nuxt:README.md:80).
 
@@ -59,7 +59,7 @@ Transient messages ("snackbars") from code, with no component to place: `useToas
 - Identical toasts merge: a new non-loading, action-less toast with the same `message`, `description` and `variant` as an existing one does not stack; it raises `count` (a badge shows from 2) and restarts that toast's timer. A toast with an `action` or `loading` never merges (source: pkg:src/composables/useToast.ts:71-84; pkg:src/components/MSnackbar.vue:98-107).
 - `update(id, { loading: false, … })` is the way to finish a loading toast: it restarts the timer with `patch.duration ?? 4000` (so an error that finishes this way gets 4000, not 6000; pass `duration`). `update` without a `loading` key changes fields only and does not touch the timer (source: pkg:src/composables/useToast.ts:107-120).
 - The action button calls `onClick`, then dismisses that toast (source: pkg:src/components/MSnackbar.vue:131-143).
-- `icon: null` hides the icon, a string is a Material Symbols name, unset uses `info`, `check_circle`, `warning` or `error` by variant; `color` replaces the variant colours with a solid background and white text (source: pkg:src/components/MSnackbar.vue:111-121; lib@79fce0d:CHANGELOG.md:1264).
+- `icon: null` hides the icon, a string is a Material Symbols name, unset uses `info`, `check_circle`, `warning` or `error` by variant; `color` replaces the variant colours with a solid background and white text (source: pkg:src/components/MSnackbar.vue:111-121; lib@ed784d6:CHANGELOG.md:1293).
 - Stacked toasts are capped only when you set `max`; a toast does not pause while hovered or focused (source: pkg:src/composables/useToast.ts:94-105) (inferred from source: pkg:src/components/MSnackbar.vue:94-166).
 
 ### Styling
@@ -204,4 +204,4 @@ defineExpose({ onScanned })
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useToast.vue ; site: https://m3ui.dev/composables/usetoast. The page also hosts `MSnackbar` (source: docs@6fd42e9:scripts/generate-llms.mjs:246).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useToast.vue ; site: https://m3ui.dev/composables/usetoast. The page also hosts `MSnackbar` (source: docs@a6729cf:scripts/generate-llms.mjs:247).

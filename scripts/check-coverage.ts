@@ -17,6 +17,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import {
+  PSEUDO_RE,
   TOOL_ROOT,
   build,
   defaultPaths,
@@ -243,7 +244,9 @@ export function runCheck(paths: Paths, { batch = null, checkData = true, pinRefs
         for (const lm of block.code.matchAll(/(?:export\s+)?(?:function|const|let)\s+(use[A-Z]\w*)\b/g)) localUses.add(lm[1]!)
       }
     }
-    for (const block of f.allCode) checkCodeBlock(ctx, report, block, f.file, localUses)
+    // Blocks marked pseudo (`// pseudo …`, `<!-- pseudo … -->`) are skipped here as in check-examples: code that
+    // needs a package outside this knowledge base (the Electron recipe's @m3ui-vue/electron) cannot be checked
+    for (const block of f.allCode) if (!PSEUDO_RE.test(block.code)) checkCodeBlock(ctx, report, block, f.file, localUses)
   }
   if (!sel || sel.groups.has('material-web')) checkMdTokens(ctx, report)
   if (!sel) {
@@ -334,6 +337,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
 
 export {
   EXPECTED_IDS,
+  PSEUDO_RE,
   TOOL_ROOT,
   anchorsOf,
   checkCodeBlock,

@@ -29,9 +29,9 @@ export const MW_REPO = 'https://github.com/material-components/material-web'
 export const LIB = '@m3ui-vue/m3ui-vue'
 export const SITE = 'https://m3ui.dev'
 export const GH = {
-  lib: 'https://github.com/SrWither/m3ui-vue',
-  nuxtrepo: 'https://github.com/SrWither/m3ui-vue-nuxt',
-  docs: 'https://github.com/SrWither/m3ui-vue-docs'
+  lib: 'https://github.com/m3ui-vue/m3ui-vue',
+  nuxtrepo: 'https://github.com/m3ui-vue/m3ui-vue-nuxt',
+  docs: 'https://github.com/m3ui-vue/m3ui-vue-docs'
 }
 
 export { CATEGORIES }
@@ -396,6 +396,9 @@ export function splitSections(body: string, firstLine = 1): any {
     sections: sections.map((s: any) => ({ heading: s.heading, line: s.line, text: s.lines.join('\n').trim(), bodyLine: s.line + 1, rawLines: s.lines }))
   }
 }
+
+/** A code block marked pseudo (`// pseudo …`, `<!-- pseudo … -->`): not type-checked by check-examples, not validated by check-coverage. */
+export const PSEUDO_RE = /(?:^|\n)\s*(?:<!--\s*pseudo\b|\/\/\s*pseudo\b)|(^|\s)pseudo(?:-?code)?(\s|$)/i
 
 /** Code blocks in a section with `###` titles above them. */
 export function extractCodeBlocks(sectionLines: string[], firstLine: number): any[] {

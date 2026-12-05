@@ -15,8 +15,8 @@ sources:
   - "pkg:src/styles/theme.css:196-202"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:1476"
-  - "docs@6fd42e9:src/pages/components/layout/MSubtitle.vue"
+  - "lib@ed784d6:CHANGELOG.md:1505"
+  - "docs@a6729cf:src/pages/components/layout/MSubtitle.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -140,4 +140,4 @@ const props = defineProps<{
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MSubtitle.vue and https://m3ui.dev/components/layout/msubtitle
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MSubtitle.vue and https://m3ui.dev/components/layout/msubtitle

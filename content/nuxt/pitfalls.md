@@ -16,8 +16,8 @@ sources:
   - "pkg:src/components/MChart.vue:103-106"
   - "nuxt:dist/module.mjs:7-18"
   - "pkg:src/plugin.ts:183-195"
-  - "nuxtrepo@f3f1e3c:CHANGELOG.md:19-86"
-  - "issue:SrWither/m3ui-vue#1"
+  - "nuxtrepo@3a11195:CHANGELOG.md:30-97"
+  - "issue:m3ui-vue/m3ui-vue#1"
   - "nuxt:dist/module.d.mts:68-73"
   - "pkg:src/locales/ar.ts:4-6"
 verified:
@@ -39,7 +39,7 @@ The module is small and mostly mechanical, so most problems come from what it qu
 - The module is beta according to its author. Report hydration warnings and rendering differences upstream (source: nuxt:README.md:13-16).
 - If `@m3ui-vue/m3ui-vue` is not installed, or its `dist/api.json` is unreadable, the module logs one error and registers nothing (source: nuxt:dist/module.mjs:44-51).
 - Keep `vue` in the app's own dependencies; with pnpm a second copy of Vue can end up on the server (source: nuxt:README.md:40-41).
-- Options need minimum library versions: `cookies` 1.0.3, device guess for the first visit 1.2.0, `storagePrefix` 1.2.2, `mapWorker` 1.6.0, `dir` and the `ar` locale 1.9.0, `ripple` 1.10.0, `motionScheme`, `reducedMotion` and the `pl` locale 1.11.0. Module 0.8.0 was tested with library 1.11.0 (source: nuxtrepo@f3f1e3c:CHANGELOG.md:10-17; nuxtrepo@f3f1e3c:CHANGELOG.md:22; nuxtrepo@f3f1e3c:CHANGELOG.md:32-34; nuxtrepo@f3f1e3c:CHANGELOG.md:65-68).
+- Options need minimum library versions: `cookies` 1.0.3, device guess for the first visit 1.2.0, `storagePrefix` 1.2.2, `mapWorker` 1.6.0, `dir` and the `ar` locale 1.9.0, `ripple` 1.10.0, `motionScheme`, `reducedMotion` and the `pl` locale 1.11.0. Module 0.8.0 was tested with library 1.11.0 (source: nuxtrepo@3a11195:CHANGELOG.md:21-28; nuxtrepo@3a11195:CHANGELOG.md:33; nuxtrepo@3a11195:CHANGELOG.md:43-45; nuxtrepo@3a11195:CHANGELOG.md:76-79).
 - The module's development stub types the `m3ui` options loosely (no palette autocompletion); the published build types them properly (source: nuxt:README.md:188-190).
 
 ### Components and imports

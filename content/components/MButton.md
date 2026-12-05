@@ -24,13 +24,13 @@ sources:
   - "pkg:src/components/MExportButton.vue:85"
   - "pkg:src/directives/vFocusRing.ts:35-40"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:496"
-  - "lib@79fce0d:CHANGELOG.md:950"
-  - "lib@79fce0d:CHANGELOG.md:973-975"
+  - "lib@ed784d6:CHANGELOG.md:525"
+  - "lib@ed784d6:CHANGELOG.md:979"
+  - "lib@ed784d6:CHANGELOG.md:1002-1004"
   - "material-web@875a8b6:docs/components/button.md:65-260"
   - "https://m3.material.io/components/buttons/overview"
   - "https://m3.material.io/components/buttons/guidelines"
-  - "docs@6fd42e9:src/pages/components/buttons/MButton.vue"
+  - "docs@a6729cf:src/pages/components/buttons/MButton.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -63,7 +63,7 @@ verified:
 - `size`: `xs` 32px, `sm` 40px (default), `md` 56px, `lg` 96px, `xl` 136px, each with its own label typescale, icon size, icon-label gap and padding. M3 describes `lg` and `xl` as hero buttons, not everyday UI (source: pkg:src/components/MButton.vue:151-157; pkg:dist/api.json).
 - `shape`: `rounded` is always a pill; `squared` radius is 12px for xs and sm, 16px for md and 28px for lg and xl (source: pkg:src/components/MButton.vue:170).
 - `color`: `primary` (default), `error`, or any CSS color string; see Styling for what a CSS color does (source: pkg:src/components/MButton.vue:77-97).
-- `icon` and `iconPos` (`leading` default, `trailing`); `iconFilled` draws the icon with the FILL axis. Padding is the same on either side (source: pkg:src/components/MButton.vue:212-220; lib@79fce0d:CHANGELOG.md:950).
+- `icon` and `iconPos` (`leading` default, `trailing`); `iconFilled` draws the icon with the FILL axis. Padding is the same on either side (source: pkg:src/components/MButton.vue:212-220; lib@ed784d6:CHANGELOG.md:979).
 - A text button has narrower horizontal padding than the other variants (source: pkg:src/components/MButton.vue:151-164).
 
 ## Behavior
@@ -74,7 +74,7 @@ verified:
 - `MButton` declares no emits: `@click` and other DOM listeners fall through to the root element (inferred from source: pkg:src/components/MButton.vue:16-73; pkg:dist/api.json).
 - Hover and press use a `before:` overlay in the content color at 8% (hover) and 10% (keyboard focus and press; 12% pressed before 1.10.0) opacity, only while enabled (source: pkg:src/components/MButton.vue:111-118).
 - The press ripple is the `v-ripple` directive: it starts on the primary-button `pointerdown` and is drawn in its own clipping layer (source: pkg:src/components/MButton.vue:210; pkg:src/directives/vRipple.ts:41-78). `rippleColor` overrides its color.
-- Disabled look follows M3: content at 38% on-surface, container (or the outlined border) at 10% (source: pkg:src/components/MButton.vue:120-137; lib@79fce0d:CHANGELOG.md:974-975).
+- Disabled look follows M3: content at 38% on-surface, container (or the outlined border) at 10% (source: pkg:src/components/MButton.vue:120-137; lib@ed784d6:CHANGELOG.md:1003-1004).
 
 ## Styling
 
@@ -90,7 +90,7 @@ verified:
 
 - The accessible name is the slot text. A button with only an icon (no slot) has no name, because `MIcon` is `aria-hidden` unless given a `label`: use `MIconButton` instead (source: pkg:src/components/MButton.vue:214-219; pkg:src/components/MIcon.vue:47-54).
 - While `loading`, the `MSpinner` has `role="status"` with the locale's "Loading" text (source: pkg:src/components/MSpinner.vue:72-73).
-- Sizes `xs` (32px) and `sm` (40px) are below the 48dp touch target M3 recommends. On a touch screen (`pointer: coarse`) an invisible `::after` box of at least 48 by 48px centred on the button takes the tap; with a mouse nothing changes. In a dense row the invisible boxes of neighbouring small buttons overlap, so keep 8px between them or use `md` (56px) on phone screens (source: pkg:src/components/MButton.vue:106-114; lib@79fce0d:CHANGELOG.md:32).
+- Sizes `xs` (32px) and `sm` (40px) are below the 48dp touch target M3 recommends. On a touch screen (`pointer: coarse`) an invisible `::after` box of at least 48 by 48px centred on the button takes the tap; with a mouse nothing changes. In a dense row the invisible boxes of neighbouring small buttons overlap, so keep 8px between them or use `md` (56px) on phone screens (source: pkg:src/components/MButton.vue:106-114; lib@ed784d6:CHANGELOG.md:61).
 - MButton adds no focus classes of its own and no `outline-none`, so keyboard users get the browser's default focus outline. To get the M3 focus ring (3px, `secondary`) add the `v-focus-ring` directive (inferred from source: pkg:src/components/MButton.vue:111-118; pkg:src/directives/vFocusRing.ts:35-40).
 - Disabled uses the native attribute, so the button leaves the tab order (source: pkg:src/components/MButton.vue:207). Material Web's focusable "soft disabled" has no equivalent here.
 
@@ -220,5 +220,5 @@ async function confirm() {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/buttons/MButton.vue and https://m3ui.dev/components/buttons/mbutton
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/buttons/MButton.vue and https://m3ui.dev/components/buttons/mbutton
 - Used by example apps: automations, circuits, clock, dashboard, desktop, feed, files, flick, floor, forge, mail, maxflow, music, photo, recipes, roadmap, shifts, sketchbook, store, travel (https://m3ui.dev/examples).

@@ -53,9 +53,9 @@ interface Download {
 }
 
 const REPOS: Repo[] = [
-  { id: 'm3ui-vue-docs', url: 'https://github.com/SrWither/m3ui-vue-docs.git', pin: { docs: '@m3ui-vue/m3ui-vue', api: 'https://api.github.com/repos/m3ui-vue/m3ui-vue-docs' }, license: 'none' },
-  { id: 'm3ui-vue', url: 'https://github.com/SrWither/m3ui-vue.git', pin: { pkg: '@m3ui-vue/m3ui-vue' }, license: 'MIT' },
-  { id: 'm3ui-vue-nuxt', url: 'https://github.com/SrWither/m3ui-vue-nuxt.git', pin: { pkg: '@m3ui-vue/nuxt' }, license: 'MIT' },
+  { id: 'm3ui-vue-docs', url: 'https://github.com/m3ui-vue/m3ui-vue-docs.git', pin: { docs: '@m3ui-vue/m3ui-vue', api: 'https://api.github.com/repos/m3ui-vue/m3ui-vue-docs' }, license: 'none' },
+  { id: 'm3ui-vue', url: 'https://github.com/m3ui-vue/m3ui-vue.git', pin: { pkg: '@m3ui-vue/m3ui-vue' }, license: 'MIT' },
+  { id: 'm3ui-vue-nuxt', url: 'https://github.com/m3ui-vue/m3ui-vue-nuxt.git', pin: { pkg: '@m3ui-vue/nuxt' }, license: 'MIT' },
   // content/material-web cites this commit (also in content/material-web/tokens.json); moving it means re-checking those cards
   { id: 'material-web', url: 'https://github.com/material-components/material-web.git', pin: { sha: '875a8b6b8827de2efdd51fc0c387c90b9954404a', version: '2.5.0' }, license: 'Apache-2.0' },
 ]
@@ -77,7 +77,7 @@ const DOWNLOADS: Download[] = [
   },
 ]
 
-const ISSUE_REPOS = ['SrWither/m3ui-vue', 'SrWither/m3ui-vue-nuxt']
+const ISSUE_REPOS = ['m3ui-vue/m3ui-vue', 'm3ui-vue/m3ui-vue-nuxt']
 
 // P1 files from node_modules whose sha256 is recorded in the lock file (diff-api and build-index detect changes).
 const PACKAGE_FILES: Record<string, string[]> = {

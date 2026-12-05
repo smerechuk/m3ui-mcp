@@ -17,8 +17,8 @@ sources:
   - "pkg:src/composables/_useSheetMotion.ts"
   - "pkg:src/composables/_useEscapeStack.ts"
   - "nuxt:dist/module.d.mts"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/overlays/MBottomSheet.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/overlays/MBottomSheet.vue"
   - "https://m3.material.io/components/bottom-sheets/overview"
   - "pkg:src/composables/_useFocusTrap.ts"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -44,7 +44,7 @@ A modal sheet that slides up from the bottom over a scrim, with a drag handle, a
 
 ## Anatomy and variants
 
-- Root: teleported to `<body>`, `fixed inset-0 z-200`, a `bg-scrim/32` scrim and a panel at most 640px wide, centred, `surface-container-low`, elevation 1, top corners 28px (source: pkg:src/components/MBottomSheet.vue:224-238; lib@79fce0d:CHANGELOG.md:991).
+- Root: teleported to `<body>`, `fixed inset-0 z-200`, a `bg-scrim/32` scrim and a panel at most 640px wide, centred, `surface-container-low`, elevation 1, top corners 28px (source: pkg:src/components/MBottomSheet.vue:224-238; lib@ed784d6:CHANGELOG.md:1020).
 - Parts top to bottom: a 48px handle with a 32 by 4px bar; the header (only with `title`): an `h2` in `text-title-large` and a close button; the content (`flex-1 overflow-y-auto`, `px-6 pb-6`); the actions strip (only with the `#actions` slot) separated by a top border (source: pkg:src/components/MBottomSheet.vue:246-293).
 - Height: `maxHeight` is any CSS length. Default `60vh`; with `partial` the default is the whole screen minus the top safe-area inset. The deprecated `fullHeight` means `92vh` (source: pkg:src/components/MBottomSheet.vue:28-32; pkg:src/components/MBottomSheet.vue:52-56).
 - `partial`: `true` is half the screen, a number from 0 to 1 is that share (clamped). It only matters when the panel is taller than that share; a shorter sheet has a single anchor and opens fully (source: pkg:src/components/MBottomSheet.vue:53-65).
@@ -53,7 +53,7 @@ A modal sheet that slides up from the bottom over a scrim, with a drag handle, a
 ## Behavior
 
 - State: `v-model` is open or closed. The sheet never opens itself; it emits `update:modelValue(false)` on a scrim click, on the close button, on Escape and on a drag-dismiss (source: pkg:src/components/MBottomSheet.vue:45-48; pkg:src/components/MBottomSheet.vue:228).
-- Escape goes through the library's Escape stack, so a dialog or menu opened over the sheet takes it first (source: pkg:src/components/MBottomSheet.vue:47-48; lib@79fce0d:CHANGELOG.md:501).
+- Escape goes through the library's Escape stack, so a dialog or menu opened over the sheet takes it first (source: pkg:src/components/MBottomSheet.vue:47-48; lib@ed784d6:CHANGELOG.md:530).
 - Motion: enter is a spring from fully off-screen, exit a fast spring, the scrim fades with its own spring; they play as Web Animations on the compositor. A drag release carries its velocity; a drag past 100px or faster than 1000 px/s leaves the current anchor, and the last anchor dismisses (source: pkg:src/composables/_useSheetMotion.ts:1-36; pkg:src/composables/_useSheetMotion.ts:50-52; pkg:src/composables/_useSheetMotion.ts:28-36).
 - With `partial`, `v-model:expanded` mirrors full (true) or partial (false); set it to move the sheet. It is emitted only when `partial` is on (source: pkg:src/components/MBottomSheet.vue:101-112).
 - With `partial` the body also drags the sheet: dragging up expands before the content scrolls; dragging down with the content scrolled to its top collapses or dismisses; a mouse wheel scrolling down on a partial sheet expands it first (source: pkg:src/components/MBottomSheet.vue:157-218).
@@ -196,7 +196,7 @@ const open = ref(false)
 - Forgetting `v-model`: without it the sheet cannot close, since all closing paths only emit `update:modelValue(false)` (source: pkg:src/components/MBottomSheet.vue:45-46).
 - `partial` is ignored for a sheet shorter than the partial share, and `update:expanded` only fires when `partial` is set (source: pkg:src/components/MBottomSheet.vue:60-65; pkg:src/components/MBottomSheet.vue:104).
 - With `partial` the panel gets `touch-none` and the body `overscroll-y-contain`: nested horizontally scrolling content works (`pan-x`), but your own vertical drag gestures inside the body compete with the sheet (source: pkg:src/components/MBottomSheet.vue:164-171; pkg:src/components/MBottomSheet.vue:238).
-- `fullHeight` is deprecated; use `max-height="92vh"` (source: pkg:src/components/MBottomSheet.vue:32; lib@79fce0d:CHANGELOG.md:615).
+- `fullHeight` is deprecated; use `max-height="92vh"` (source: pkg:src/components/MBottomSheet.vue:32; lib@ed784d6:CHANGELOG.md:644).
 - Use `dvh` units in `maxHeight` on phones, so the browser address bar does not hide the bottom of the sheet (the default `60vh` uses `vh`) (inferred from source: pkg:src/components/MBottomSheet.vue:56).
 - Opening several sheets at once stacks them at the same `z-200`; open one at a time (inferred from source: pkg:src/components/MBottomSheet.vue:226).
 - The component follows Compose's `BottomSheet` motion and shape rather than the web spec; behaviour such as the Escape key and the partial state are library choices, not M3 web rules.
@@ -204,5 +204,5 @@ const open = ref(false)
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/overlays/MBottomSheet.vue; site: https://m3ui.dev/components/overlays/mbottomsheet.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/overlays/MBottomSheet.vue; site: https://m3ui.dev/components/overlays/mbottomsheet.
 - Example apps that use it: `automations`, `flick`, `floor`, `music`, `photo`, `recipes`, `shifts` (https://m3ui.dev/examples).

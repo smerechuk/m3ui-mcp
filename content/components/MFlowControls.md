@@ -16,8 +16,8 @@ sources:
   - "pkg:src/components/MFlow.vue:258"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md:440"
-  - "docs@6fd42e9:src/pages/components/flow/MFlowControls.vue"
+  - "lib@ed784d6:CHANGELOG.md:469"
+  - "docs@a6729cf:src/pages/components/flow/MFlowControls.vue"
   - "pkg:src/components/_MFlowNodeShell.vue:58"
 verified:
   by: "R2"
@@ -158,5 +158,5 @@ const edges = ref([
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlowControls.vue; site: https://m3ui.dev/components/flow/mflowcontrols.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlowControls.vue; site: https://m3ui.dev/components/flow/mflowcontrols.
 - Example apps that use it: `automations`, `circuits`, `maxflow`, `org` (https://m3ui.dev/examples).

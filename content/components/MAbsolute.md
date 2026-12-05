@@ -12,8 +12,8 @@ keywords: [absolute, position, positioning, offset, placement, inset, overlay, c
 sources:
   - "pkg:src/components/MAbsolute.vue"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/layout/MAbsolute.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/layout/MAbsolute.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -48,7 +48,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - Numeric values for `offset`, `offsetX`, `offsetY`, `top`, `right`, `bottom`, and `left` are converted to pixel strings (`${v}px`), while strings pass through verbatim as CSS lengths (source: pkg:src/components/MAbsolute.vue:43-46).
 - With `inset` enabled, `MAbsolute` outputs `{ position: 'absolute', inset: '0', zIndex }`, ignoring `placement` and individual edge props (source: pkg:src/components/MAbsolute.vue:49-51).
 - With `placement`, `center` axes are centered by setting `top: '50%'` and/or `left: '50%'` combined with inline `transform: translateY(-50%)`, `translateX(-50%)`, or `translate(-50%, -50%)` (source: pkg:src/components/MAbsolute.vue:61-70).
-- When neither `inset`, `placement`, nor any of `top`, `right`, `bottom`, or `left` is set, both `top` and `left` default to `'8px'` (source: pkg:src/components/MAbsolute.vue:74-82; lib@79fce0d:CHANGELOG.md:1243).
+- When neither `inset`, `placement`, nor any of `top`, `right`, `bottom`, or `left` is set, both `top` and `left` default to `'8px'` (source: pkg:src/components/MAbsolute.vue:74-82; lib@ed784d6:CHANGELOG.md:1272).
 - `zIndex` has no default (`undefined`), so the element gets `z-index: auto`: it still paints above non-positioned in-flow siblings (it is positioned), and several `MAbsolute` siblings stack in DOM order unless `zIndex` is provided (source: pkg:src/components/MAbsolute.vue:38-40; pkg:src/components/MAbsolute.vue:81).
 - In `placement` mode the `top`, `right`, `bottom` and `left` props are ignored, and in manual mode `placement`, `offset`, `offsetX` and `offsetY` are ignored (the three modes do not combine). With `placement` only the axes the name implies are set: `top-right` sets `top` and `right`, never `bottom` or `left` (source: pkg:src/components/MAbsolute.vue:53-83).
 - The element has no width or height of its own, so it shrinks to its content; `center` placements translate by the element's own size (source: pkg:src/components/MAbsolute.vue:63-69; pkg:src/components/MAbsolute.vue:86-88).
@@ -143,10 +143,10 @@ const props = defineProps<{
 ## Pitfalls
 
 - Without a positioned ancestor (`MRelative`, `MAspectRatio`, or a CSS `relative` container), `MAbsolute` positions itself against the nearest ancestor with non-static positioning or the initial containing block (source: pkg:src/components/MAbsolute.vue:3-4).
-- Omitting both `placement` and all edge props does not place the element at `(0, 0)` — it falls back to `top: 8px; left: 8px` (source: pkg:src/components/MAbsolute.vue:74-82; lib@79fce0d:CHANGELOG.md:1243).
+- Omitting both `placement` and all edge props does not place the element at `(0, 0)` — it falls back to `top: 8px; left: 8px` (source: pkg:src/components/MAbsolute.vue:74-82; lib@ed784d6:CHANGELOG.md:1272).
 - `placement="center"` sets inline `transform: translate(-50%, -50%)`, so passing a CSS transform utility class directly on `MAbsolute` is overwritten by the inline style (inferred from source: pkg:src/components/MAbsolute.vue:63-70).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MAbsolute.vue; site: https://m3ui.dev/components/layout/mabsolute.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MAbsolute.vue; site: https://m3ui.dev/components/layout/mabsolute.
 - Example apps: none in `m3ui-vue-docs`.

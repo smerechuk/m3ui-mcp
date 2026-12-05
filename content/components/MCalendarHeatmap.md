@@ -15,11 +15,11 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:39"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:src/composables/_useCalendarMonth.ts:19-22"
-  - "pkg:src/composables/useLocale.ts:696-697"
+  - "pkg:src/composables/useLocale.ts:704-705"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md:248"
-  - "docs@6fd42e9:src/pages/components/data-display/MCalendarHeatmap.vue"
+  - "lib@ed784d6:CHANGELOG.md:277"
+  - "docs@a6729cf:src/pages/components/data-display/MCalendarHeatmap.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -31,7 +31,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Visualizing daily volume across weeks or a year: shipped orders per day, picking throughput, scan errors or operator attendance (docs@6fd42e9:src/pages/components/data-display/MCalendarHeatmap.vue).
+- Visualizing daily volume across weeks or a year: shipped orders per day, picking throughput, scan errors or operator attendance (docs@a6729cf:src/pages/components/data-display/MCalendarHeatmap.vue).
 - Interactive day drill-down where clicking or keyboard-navigating to a day filters a daily log via `v-model` / `@select` (source: pkg:src/components/MCalendarHeatmap.vue:23-24; pkg:src/__tests__/MCalendarHeatmap.test.ts:34-55).
 
 ### When not to use
@@ -58,7 +58,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Styling
 
 - `color` accepts M3 roles (`primary`, `secondary`, `tertiary`, `error`, `success`, `on-surface`, `on-surface-variant`, `outline`, `inverse-primary`) or any CSS color string (source: pkg:src/components/MCalendarHeatmap.vue:93-94).
-- Each in-range cell exposes `data-date="YYYY-MM-DD"` and `data-level="<0..levels-1>"` for custom CSS selectors (source: pkg:src/components/MCalendarHeatmap.vue:290-291; lib@79fce0d:CHANGELOG.md:248).
+- Each in-range cell exposes `data-date="YYYY-MM-DD"` and `data-level="<0..levels-1>"` for custom CSS selectors (source: pkg:src/components/MCalendarHeatmap.vue:290-291; lib@ed784d6:CHANGELOG.md:277).
 - Hover adds a 1px inset `on-surface` border (`38%`), keyboard focus-visible shows a 2px `secondary` ring, and the selected cell (`modelValue`) gets a 2px `on-surface` ring (source: pkg:src/components/MCalendarHeatmap.vue:339-348).
 
 ## Accessibility
@@ -177,4 +177,4 @@ const pickedDay = ref<string | null>(null)
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MCalendarHeatmap.vue and https://m3ui.dev/components/data-display/mcalendarheatmap
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MCalendarHeatmap.vue and https://m3ui.dev/components/data-display/mcalendarheatmap

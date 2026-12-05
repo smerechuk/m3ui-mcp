@@ -11,8 +11,8 @@ sources:
   - "pkg:src/composables/useColorPalette.ts"
   - "pkg:src/plugin.ts"
   - "pkg:src/__tests__/dynamicColor.test.ts"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/composables/useColorPalette.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/composables/useColorPalette.vue"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
 
@@ -89,4 +89,4 @@ const swatch = computed(() =>
 
 ## Demo
 
-- Source: docs@6fd42e9:src/pages/composables/useColorPalette.vue
+- Source: docs@a6729cf:src/pages/composables/useColorPalette.vue

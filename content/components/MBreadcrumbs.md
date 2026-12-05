@@ -12,8 +12,8 @@ keywords: [breadcrumbs, breadcrumb, trail, path, hierarchy, location]
 sources:
   - "pkg:src/components/MBreadcrumbs.vue"
   - "pkg:dist/index.d.ts"
-  - "docs@6fd42e9:src/pages/components/navigation/MBreadcrumbs.vue"
-  - "lib@79fce0d:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/navigation/MBreadcrumbs.vue"
+  - "lib@ed784d6:CHANGELOG.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -159,9 +159,9 @@ const items = [
 - `to` is decoration: nothing navigates until your `select` handler does. Do not expect a `RouterLink` (see Behavior).
 - Labels are not truncated or wrapped; very long names stretch the row and scroll it.
 - The `aria-label` is English only; if localized accessibility matters, wrap the component or add your own `<nav>` (see Accessibility).
-- The type `BreadcrumbItem` is exported from the entry point's `.d.ts` (source: pkg:dist/index.d.ts:319) and listed in the component's `types` array in `api.json` (though absent from top-level `types`); the item object is not validated, so a missing `label` renders an empty button.
+- The type `BreadcrumbItem` is exported from the entry point's `.d.ts` (source: pkg:dist/index.d.ts:336) and listed in the component's `types` array in `api.json` (though absent from top-level `types`); the item object is not validated, so a missing `label` renders an empty button.
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MBreadcrumbs.vue; site: https://m3ui.dev/components/navigation/mbreadcrumbs.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MBreadcrumbs.vue; site: https://m3ui.dev/components/navigation/mbreadcrumbs.
 - Example apps that use it: `desktop`, `files`, `forge` (https://m3ui.dev/examples).

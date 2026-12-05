@@ -24,7 +24,7 @@ sources:
   - "pkg:src/components/MDialog.vue:111-163"
   - "pkg:src/components/MQRScanner.vue:2-7"
   - "pkg:src/components/MQRScanner.vue:33-48"
-  - "lib@79fce0d:CHANGELOG.md"
+  - "lib@ed784d6:CHANGELOG.md"
   - "pkg:src/composables/_useFocusTrap.ts"
   - "pkg:src/composables/_splitAttrs.ts"
 verified:
@@ -53,7 +53,7 @@ Do not use it as a general list screen. If the person must also browse many item
 
 ## M3 guideline
 
-One screen, one primary action, placed where the thumb is, with the status shown by more than color: an icon and a sentence as well. M3 asks for touch targets of at least 48 dp and for feedback on every action; it recommends the primary action be visually dominant and the rest quieter (source: https://m3.material.io/foundations/accessible-design/accessibility-basics; https://m3.material.io/components/buttons/guidelines). M3UI offers the 56 px button and the container color roles (`success-container`, `error-container`) that carry the result; since 1.11.0 also `warning-container`, so "already scanned" uses the warning role, and each state also has its own icon and wording (source: pkg:src/styles/theme.css:58-68; lib@79fce0d:CHANGELOG.md:11).
+One screen, one primary action, placed where the thumb is, with the status shown by more than color: an icon and a sentence as well. M3 asks for touch targets of at least 48 dp and for feedback on every action; it recommends the primary action be visually dominant and the rest quieter (source: https://m3.material.io/foundations/accessible-design/accessibility-basics; https://m3.material.io/components/buttons/guidelines). M3UI offers the 56 px button and the container color roles (`success-container`, `error-container`) that carry the result; since 1.11.0 also `warning-container`, so "already scanned" uses the warning role, and each state also has its own icon and wording (source: pkg:src/styles/theme.css:58-68; lib@ed784d6:CHANGELOG.md:40).
 
 ## Code
 
@@ -257,7 +257,7 @@ On a tablet (600 px and up) put the list of lines in a second column and keep th
 ## Pitfalls
 
 - A hardware reader types into whatever has focus. Since 1.11.0 `MDialog` and the sheets move focus into themselves and return it to the opener on close, so a scan cannot land in the field behind an open dialog; but when the sheet or dialog was opened by code (not by the field), focus returns to whatever had it, so after the result call `nextTick` then `focus()` on the field (source: pkg:src/composables/_useFocusTrap.ts:3-12). Disable the field (`blocked`) while a dialog or the sheet is open.
-- Since 1.11.0 `MTextField` passes `inputmode`, `enterkeyhint`, `autocapitalize` and `aria-label` to its `<input>` as plain attributes (the second example), and `placeholder` is a prop shown while focused. A label is still required (source: pkg:src/composables/_splitAttrs.ts:3-11; lib@79fce0d:CHANGELOG.md:30).
+- Since 1.11.0 `MTextField` passes `inputmode`, `enterkeyhint`, `autocapitalize` and `aria-label` to its `<input>` as plain attributes (the second example), and `placeholder` is a prop shown while focused. A label is still required (source: pkg:src/composables/_splitAttrs.ts:3-11; lib@ed784d6:CHANGELOG.md:59).
 - `@keydown.enter` on `MTextField` works because the event bubbles to the component's root element; it is not a declared event of the component (inferred from source: pkg:src/components/MTextField.vue:96; pkg:src/components/MTextField.vue:208-227).
 - `MAlert` has no `role`; for a result that must be announced use your own `role="alert"` (errors) or `role="status"` (the rest), as above (inferred from source: pkg:src/components/MAlert.vue:70-82).
 - Use the `warning` role (since 1.11.0) for "already scanned", not a literal color in the template; color alone is not enough, so keep the icon and the sentence (source: pkg:src/styles/theme.css:58-68).

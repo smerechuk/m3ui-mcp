@@ -117,13 +117,13 @@ sources:
   - "pkg:src/composables/useConfetti.ts:118"
   - "pkg:src/composables/useScrollReveal.ts:51"
   - "pkg:src/components/MAnimatedNumber.vue:139-213"
-  - "pkg:src/composables/useLocale.ts:658-673"
+  - "pkg:src/composables/useLocale.ts:666-681"
   - "pkg:src/__tests__/MDialog.test.ts"
   - "pkg:src/components/MIcon.vue"
   - "pkg:src/components/MTransition.vue"
   - "pkg:src/components/MIconButton.vue:188-191"
   - "pkg:src/composables/_useFocusTrap.ts"
-  - "lib@79fce0d:CHANGELOG.md"
+  - "lib@ed784d6:CHANGELOG.md"
 verified:
   by: "A3"
   at: "2026-11-26"
@@ -143,7 +143,7 @@ target for small `MButton` and `MIconButton` on touch screens. Button groups, ch
 ### touch-target-48
 
 `MButton` is 32/40/56/96/136px high by tier (source: pkg:src/components/MButton.vue:152-156). Since 1.11.0 `MButton` and `MIconButton` add an
-invisible `::after` box of at least 48x48px on coarse pointers, so `xs` and `sm` are 48px targets on a phone while the drawn button keeps its size (source: pkg:src/components/MButton.vue:111-117; pkg:src/components/MIconButton.vue:188-191; lib@79fce0d:CHANGELOG.md:32).
+invisible `::after` box of at least 48x48px on coarse pointers, so `xs` and `sm` are 48px targets on a phone while the drawn button keeps its size (source: pkg:src/components/MButton.vue:111-117; pkg:src/components/MIconButton.vue:188-191; lib@ed784d6:CHANGELOG.md:61).
 `MCheckbox` keeps a 40px state layer around an 18px box (source: pkg:src/components/MCheckbox.vue:61-69), which is below
 48. Button groups: M3 asks 48x48 per button (source: https://m3.material.io/components/button-groups/accessibility);
 `MButtonGroup` heights are 32/40/56/64/80 (source: pkg:src/components/MButtonGroup.vue:90-94).
@@ -161,7 +161,7 @@ pkg:src/components/MMenu.vue); verify custom compositions by tabbing through the
 ### name-every-control
 
 `MIcon` is `aria-hidden` unless `label` is set (source: pkg:src/components/MIcon.vue:55). Strings read by screen
-readers inside components come from `M3Locale` (source: pkg:src/composables/useLocale.ts:658-673); an untranslated
+readers inside components come from `M3Locale` (source: pkg:src/composables/useLocale.ts:666-681); an untranslated
 locale reads English labels.
 
 ### modal-focus-and-escape

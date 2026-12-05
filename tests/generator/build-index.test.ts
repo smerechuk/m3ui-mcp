@@ -106,7 +106,7 @@ describe('zgodność z api.json', () => {
 
   it('każdy komponent ma kategorię ze słownika, a przy działającym .cache żaden nie jest "undocumented" (poza nowymi bez demo)', () => {
     const items = dataFile('components.json').items
-    const ids = new Set(['buttons', 'inputs', 'feedback', 'data-display', 'navigation', 'layout', 'overlays', 'tables', 'utility', 'editors', 'advanced', 'map', 'media', 'pdf', 'flow', 'gantt', 'draw', 'floorplan', 'undocumented'])
+    const ids = new Set(['buttons', 'inputs', 'feedback', 'data-display', 'navigation', 'layout', 'overlays', 'tables', 'utility', 'editors', 'advanced', 'map', 'media', 'pdf', 'flow', 'gantt', 'draw', 'floorplan', 'games', 'undocumented'])
     for (const c of items) expect(ids.has(c.category), c.name).toBe(true)
     // 22 components added in 1.8.1 have no demo pages yet — legitimately undocumented
     const knownUndocumented = new Set(['MAddressField', 'MAudioRecorder', 'MCameraCapture', 'MCollapse', 'MCountrySelect', 'MCronField', 'MDashboardGrid', 'MDiffViewer', 'MFilterBuilder', 'MForm', 'MFormBuilder', 'MFormRenderer', 'MMapCluster', 'MMapDraw', 'MMapRoute', 'MMentionField', 'MNotificationCenter', 'MPdfSigner', 'MQRScanner', 'MSpreadsheet', 'MTimezoneSelect', 'MTrackingTimeline'])
@@ -266,7 +266,7 @@ describe('odnośniki do źródeł', () => {
     expect(parseRef('lib@9a05736:CHANGELOG.md:210')).toMatchObject({ kind: 'lib', sha: '9a05736' })
     expect(parseRef('nuxtrepo@df2bc63:test/basic.test.ts:40')).toMatchObject({ kind: 'nuxtrepo' })
     expect(parseRef('material-web@875a8b6:button/internal/button.ts:21-211')).toMatchObject({ kind: 'material-web', sha: '875a8b6', from: 21, to: 211 })
-    expect(parseRef('issue:SrWither/m3ui-vue#1')).toMatchObject({ kind: 'issue', number: 1 })
+    expect(parseRef('issue:m3ui-vue/m3ui-vue#1')).toMatchObject({ kind: 'issue', number: 1 })
     expect(parseRef('https://m3.material.io/styles/color/roles')).toMatchObject({ kind: 'url' })
   })
 
@@ -283,9 +283,9 @@ describe('odnośniki do źródeł', () => {
 
   it('expandRef buduje adresy GitHub z SHA z locka (bez dist/)', () => {
     const lock = { repositories: { 'm3ui-vue': { sha: 'a'.repeat(40) }, 'm3ui-vue-docs': { sha: 'b'.repeat(40) }, 'material-web': { sha: 'c'.repeat(40) } } }
-    expect(expandRef('pkg:src/components/MButton.vue:10-12', lock).url).toBe(`https://github.com/SrWither/m3ui-vue/blob/${'a'.repeat(40)}/src/components/MButton.vue#L10-L12`)
+    expect(expandRef('pkg:src/components/MButton.vue:10-12', lock).url).toBe(`https://github.com/m3ui-vue/m3ui-vue/blob/${'a'.repeat(40)}/src/components/MButton.vue#L10-L12`)
     expect(expandRef('pkg:dist/api.json', lock).url).toBeNull()
-    expect(expandRef('docs@bbbbbbb:src/x.vue:5', lock).url).toBe(`https://github.com/SrWither/m3ui-vue-docs/blob/${'b'.repeat(40)}/src/x.vue#L5`)
+    expect(expandRef('docs@bbbbbbb:src/x.vue:5', lock).url).toBe(`https://github.com/m3ui-vue/m3ui-vue-docs/blob/${'b'.repeat(40)}/src/x.vue#L5`)
     expect(expandRef('material-web@ccccccc:a.ts', lock).url).toBe(`https://github.com/material-components/material-web/blob/${'c'.repeat(40)}/a.ts`)
     expect(expandRef('pkg:src/a.vue:1', null).url).toBeNull()
   })

@@ -18,10 +18,10 @@ sources:
   - "pkg:src/data/phone-countries.ts:23"
   - "pkg:src/__tests__/MPhoneInput.test.ts:9-97"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:250"
-  - "docs@6fd42e9:src/pages/components/inputs/MPhoneInput.vue"
+  - "lib@ed784d6:CHANGELOG.md:279"
+  - "docs@a6729cf:src/pages/components/inputs/MPhoneInput.vue"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
-  - "pkg:src/composables/useLocale.ts:945-946"
+  - "pkg:src/composables/useLocale.ts:1005-1006"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -44,7 +44,7 @@ validation like the other fields.
 
 - A national number in a fixed shape with no country: `MMaskField` with a custom pattern.
 - A display of a stored number: use the exported helpers `formatPhone`, `isValidPhone`, `parsePhone`, `phoneCountries`
-  and `flagEmoji` (source: lib@79fce0d:CHANGELOG.md:250; pkg:src/composables/phoneNumber.ts:121-137).
+  and `flagEmoji` (source: lib@ed784d6:CHANGELOG.md:279; pkg:src/composables/phoneNumber.ts:121-137).
 - Not libphonenumber: masks exist for the most used countries and the rest follow plain E.164 length rules, so it cannot
   tell mobile from landline or reject unassigned prefixes (source: pkg:src/composables/phoneNumber.ts:3-8).
 
@@ -84,7 +84,7 @@ validation like the other fields.
   `navigator.language` is read only when that locale has no usable region. The browser language is therefore NOT used by
   default: with the default `en` locale every visitor starts on US unless you pass `country`/`defaultCountry`. When
   `country` is not set the field emits `update:country` during setup with the chosen country (source: pkg:src/components/MPhoneInput.vue:111-123;
-  pkg:src/components/MPhoneInput.vue:140-141; pkg:src/composables/useLocale.ts:945-946).
+  pkg:src/components/MPhoneInput.vue:140-141; pkg:src/composables/useLocale.ts:1005-1006).
 - **Changing the country** keeps the typed digits (re-normalised for the new country) and emits the new E.164. A `country`
   prop change is followed through `watch` (source: pkg:src/components/MPhoneInput.vue:129; pkg:src/components/MPhoneInput.vue:143-149).
 - **External model changes** re-parse the number and may switch the country and emit `update:country`
@@ -240,7 +240,7 @@ const emit = defineEmits<{ valid: [ok: boolean] }>()
 
 - The browser language does not choose the country. With the default `en` app locale the field starts on US for every
   visitor; pass `country` or `defaultCountry` (or set the app locale to a regional tag such as `pl-PL`)
-  (source: pkg:src/components/MPhoneInput.vue:111-123; pkg:src/composables/useLocale.ts:945-946).
+  (source: pkg:src/components/MPhoneInput.vue:111-123; pkg:src/composables/useLocale.ts:1005-1006).
 - The bound value is E.164 with the country code, not what is shown: show it with `formatPhone` (it takes `prefer` for
   shared codes) (source: pkg:src/composables/phoneNumber.ts:121-126).
 - `update:valid` is `false` for an empty field, so an optional phone must not be treated as a failure when empty; check
@@ -267,5 +267,5 @@ const emit = defineEmits<{ valid: [ok: boolean] }>()
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mphoneinput
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue
 - Used by example apps: none in the registry.

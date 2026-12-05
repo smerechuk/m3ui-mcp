@@ -16,8 +16,8 @@ sources:
   - "pkg:src/components/MCircleProgressBar.vue"
   - "pkg:src/__tests__/MProgressBar.test.ts"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/feedback/MCircleProgressBar.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/feedback/MCircleProgressBar.vue"
   - "https://m3.material.io/components/progress-indicators/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -44,7 +44,7 @@ A ring-shaped progress indicator: a smooth `circle` arc or the Expressive `wavy`
 - `variant="wavy"` (default): a wavy ring of 12 bumps over a track; the wave amplitude is 5.5% of the radius, scrolls along the ring, has no amplitude (a plain circular arc) at or below 10%, and at 100% closes the gap and collapses to a plain circle (source: pkg:src/components/MCircleProgressBar.vue:54-59; pkg:src/components/MCircleProgressBar.vue:111-133; pkg:src/components/MCircleProgressBar.vue:304-346).
 - `variant="circle"`: a track circle plus a round-capped arc whose `stroke-dasharray` follows `value` with a 300 ms ease transition, starting at 12 o'clock (source: pkg:src/components/MCircleProgressBar.vue:364-379).
 - Indeterminate (both variants identical): a round-capped arc rotating at 1.4 s per turn while its length breathes between 5 and 176 units over 3 s (source: pkg:src/components/MCircleProgressBar.vue:316-326; pkg:src/components/MCircleProgressBar.vue:403-423).
-- Default size is 40px for `circle`, 48px for `wavy` (the wave needs room); `thickness` defaults to 4px (source: pkg:src/components/MCircleProgressBar.vue:38-40; pkg:src/components/MCircleProgressBar.vue:29-33; lib@79fce0d:CHANGELOG.md:1023).
+- Default size is 40px for `circle`, 48px for `wavy` (the wave needs room); `thickness` defaults to 4px (source: pkg:src/components/MCircleProgressBar.vue:38-40; pkg:src/components/MCircleProgressBar.vue:29-33; lib@ed784d6:CHANGELOG.md:1052).
 - A percentage label (`NN%`) is drawn in the ring when the indicator is determinate and there is no default slot; font size 11px under 60px diameter, 14px otherwise (source: pkg:src/components/MCircleProgressBar.vue:380-393).
 - `label` is a `label-small` caption above the ring (not below, despite the prop's doc comment) (source: pkg:src/components/MCircleProgressBar.vue:305).
 - M3 mapping: circular progress indicator; wavy is the Expressive form (source: https://m3.material.io/components/progress-indicators/overview).
@@ -65,7 +65,7 @@ A ring-shaped progress indicator: a smooth `circle` arc or the Expressive `wavy`
 - `trackColor`: role or CSS colour; default is the role's `-container` colour, or the ring colour at 24% for a CSS colour (source: pkg:src/components/MCircleProgressBar.vue:18-19; pkg:src/components/MCircleProgressBar.vue:44-52; pkg:src/__tests__/MProgressBar.test.ts:36-41).
 - Colours are applied as inline `stroke` styles on the SVG shapes. Unlike `MProgressBar` there are no CSS custom properties to override (source: pkg:src/components/MCircleProgressBar.vue:308-378).
 - `size` is the diameter in px; the SVG uses a 100x100 viewBox, so stroke `thickness` is in viewBox units, scaled with the size (inferred from source: pkg:src/components/MCircleProgressBar.vue:308-310).
-- The percentage text uses `--font-sans` and weight 600 in the ring colour (source: pkg:src/components/MCircleProgressBar.vue:383-389; lib@79fce0d:CHANGELOG.md:905).
+- The percentage text uses `--font-sans` and weight 600 in the ring colour (source: pkg:src/components/MCircleProgressBar.vue:383-389; lib@ed784d6:CHANGELOG.md:934).
 - Custom slot content is centred in an `absolute inset-0` flex layer; size it to fit inside the ring (source: pkg:src/components/MCircleProgressBar.vue:395-400).
 
 ## Accessibility
@@ -183,9 +183,9 @@ const percent = computed(() => (props.total ? (props.packed / props.total) * 100
 - `label` is above the ring, while the prop comment in the source says "below the circle" (source: pkg:src/components/MCircleProgressBar.vue:22-23; pkg:src/components/MCircleProgressBar.vue:305).
 - `size` below ~40px makes the wavy ring cramped; the library chose 48 for wavy so the wave amplitude does not clip (source: pkg:src/components/MCircleProgressBar.vue:38-40).
 - The only automated test covers colours (source: pkg:src/__tests__/MProgressBar.test.ts:35-41).
-- Older docs (before 0.8.0) show a flat 80px size and 3px thickness; they no longer apply (source: lib@79fce0d:CHANGELOG.md:1023).
+- Older docs (before 0.8.0) show a flat 80px size and 3px thickness; they no longer apply (source: lib@ed784d6:CHANGELOG.md:1052).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/feedback/MCircleProgressBar.vue; site: https://m3ui.dev/components/feedback/mcircleprogressbar.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/feedback/MCircleProgressBar.vue; site: https://m3ui.dev/components/feedback/mcircleprogressbar.
 - Example apps that use it: `automations`, `feed`, `recipes` (https://m3ui.dev/examples).

@@ -13,11 +13,11 @@ sources:
   - "pkg:src/__tests__/flowLayout.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/examples/automations/useWorkflow.ts"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/examples/automations/useWorkflow.ts"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/composables/flowFormats.ts"
-  - "docs@6fd42e9:src/examples/automations/README.md"
+  - "docs@a6729cf:src/examples/automations/README.md"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -196,4 +196,4 @@ const graph = computed(() => {
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. The `automations` example places its starting steps with it and offers a "tidy up" button (source: docs@6fd42e9:src/examples/automations/useWorkflow.ts:49-50; docs@6fd42e9:src/examples/automations/README.md:33).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. The `automations` example places its starting steps with it and offers a "tidy up" button (source: docs@a6729cf:src/examples/automations/useWorkflow.ts:49-50; docs@a6729cf:src/examples/automations/README.md:33).

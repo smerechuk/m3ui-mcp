@@ -42,6 +42,7 @@ export const EXPECTED_IDS: Record<string, string[]> = {
     'filter-chips', 'dashboard-stat-card', 'otp-verification', 'kanban-board', 'chat-conversation', 'onboarding-carousel',
     'editor-toolbar', 'detail-tabs', 'chart-report', 'loading-error-empty', 'swipe-to-delete-list', 'pos-checkout',
     'product-grid', 'login-password-toggle', 'booking-date-time', 'profile-edit', 'search-url-sync', 'invoice-line-items', 'store-locator-map',
+    'electron-desktop-app',
   ],
 }
 
@@ -198,7 +199,7 @@ export function createContext(paths: Paths, built: BuiltResult): CoverageContext
     if (exists(file)) {
       try {
         const parsed = JSON.parse(readText(file)) as Array<{ number: number }>
-        issues.set(`SrWither/${f}`, new Set(parsed.map((i) => i.number)))
+        issues.set(`m3ui-vue/${f}`, new Set(parsed.map((i) => i.number)))
       } catch {
         // skip corrupted issues cache
       }

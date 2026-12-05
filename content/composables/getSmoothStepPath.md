@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/flowLayout.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/flow/MFlow.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/flow/MFlow.vue"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/composables/useFlow.ts"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
@@ -48,7 +48,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 - Test: `(0,0)` leaving `right` to `(200,100)` arriving at `left` gives points `[[0,0],[100,0],[100,100],[200,100]]`, the path contains `Q100,0 100,8`, label `(100, 50)`; `right` to `top` gives `[[0,0],[200,0],[200,100]]` (source: pkg:src/__tests__/flowLayout.test.ts:89-106).
 - Exact output for that case (run once): `M0,0 L92,0 Q100,0 100,8 L100,92 Q100,100 108,100 L200,100` (inferred from source: pkg:src/composables/flowPaths.ts:239-255).
 - Target behind a `right` source (`200,0` to `0,100`, `offset: 20`): the path passes `[220,0]` and `[-20,100]` before arriving (source: pkg:src/__tests__/flowLayout.test.ts:97-102).
-- `MFlow` uses `borderRadius` 8 for `smoothstep` and 0 for `step`; an edge with its own `route` is drawn by `getRoutedPath` instead, and `edgeSpacing` feeds `centerX` / `centerY` (source: pkg:src/components/MFlow.vue:722; lib@79fce0d:CHANGELOG.md:299-302).
+- `MFlow` uses `borderRadius` 8 for `smoothstep` and 0 for `step`; an edge with its own `route` is drawn by `getRoutedPath` instead, and `edgeSpacing` feeds `centerX` / `centerY` (source: pkg:src/components/MFlow.vue:722; lib@ed784d6:CHANGELOG.md:328-331).
 
 ## Examples
 
@@ -151,4 +151,4 @@ const d = computed(() =>
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.

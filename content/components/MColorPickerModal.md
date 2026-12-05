@@ -18,15 +18,15 @@ sources:
   - "pkg:src/components/_MColorPanel.vue:241-403"
   - "pkg:src/components/MDialog.vue:55-72"
   - "pkg:src/composables/_colorUtils.ts:12-109"
-  - "pkg:src/composables/useLocale.ts:665-666"
-  - "pkg:src/composables/useLocale.ts:723-732"
+  - "pkg:src/composables/useLocale.ts:673-674"
+  - "pkg:src/composables/useLocale.ts:731-740"
   - "pkg:src/__tests__/MColorPicker.test.ts:111-141"
   - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:728"
-  - "lib@79fce0d:CHANGELOG.md:743-755"
-  - "lib@79fce0d:CHANGELOG.md:1336"
-  - "docs@6fd42e9:src/pages/components/inputs/MColorPickerModal.vue"
+  - "lib@ed784d6:CHANGELOG.md:757"
+  - "lib@ed784d6:CHANGELOG.md:772-784"
+  - "lib@ed784d6:CHANGELOG.md:1365"
+  - "docs@a6729cf:src/pages/components/inputs/MColorPickerModal.vue"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -48,7 +48,7 @@ A modal color picker built on `MDialog` (max width 328px, with `MDialog.closable
 
 ## Anatomy and variants
 
-- Built on `MDialog` (max width 328px, `MDialog.closable` false, `title` defaulting to `selectColor`) with `MDialog.actions` holding `Cancel` (`cancel`) and `Confirm` (`confirm`) text `MButton`s (source: pkg:src/components/MColorPickerModal.vue:68-87; pkg:src/composables/useLocale.ts:665-666; pkg:src/composables/useLocale.ts:723).
+- Built on `MDialog` (max width 328px, `MDialog.closable` false, `title` defaulting to `selectColor`) with `MDialog.actions` holding `Cancel` (`cancel`) and `Confirm` (`confirm`) text `MButton`s (source: pkg:src/components/MColorPickerModal.vue:68-87; pkg:src/composables/useLocale.ts:673-674; pkg:src/composables/useLocale.ts:731).
 - Body embeds the shared color panel: 2D saturation/brightness area, hue and optional `alpha` opacity sliders, split original/draft preview pill with undo button, Chromium `EyeDropper` button (`eyedropper`), `HEX`/`RGB`/`HSL` format cycler and inputs, and morphing recent/`presets` swatch grids (source: pkg:src/components/MColorPickerModal.vue:75-82; pkg:src/components/_MColorPanel.vue:241-402).
 
 ## Behavior
@@ -196,5 +196,5 @@ const labelColor = ref('#1976d2')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MColorPickerModal.vue; site: https://m3ui.dev/components/inputs/mcolorpickermodal.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MColorPickerModal.vue; site: https://m3ui.dev/components/inputs/mcolorpickermodal.
 - Used by example apps: `photo` (https://m3ui.dev/examples).

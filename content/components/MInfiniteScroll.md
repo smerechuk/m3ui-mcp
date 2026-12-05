@@ -11,10 +11,10 @@ related: [MPullToRefresh, MSpinner, MList, MVirtualTable, MPagination]
 keywords: [infinite scroll, pagination, load more, lazy load, intersection observer, sentinel]
 sources:
   - "pkg:src/components/MInfiniteScroll.vue:1-89"
-  - "pkg:src/composables/useLocale.ts:139-140"
-  - "pkg:src/composables/useLocale.ts:768-769"
+  - "pkg:src/composables/useLocale.ts:141-142"
+  - "pkg:src/composables/useLocale.ts:776-777"
   - "pkg:dist/api.json"
-  - "docs@6fd42e9:src/pages/components/utility/MInfiniteScroll.vue"
+  - "docs@a6729cf:src/pages/components/utility/MInfiniteScroll.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -57,7 +57,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Accessibility
 
 - Default loading state renders `MSpinner`, which carries `role="status"` with the locale's loading label (source: pkg:src/components/MInfiniteScroll.vue:77).
-- Locale keys used: `loadingMore` and `noMoreItems` (source: pkg:src/composables/useLocale.ts:139-140; pkg:src/composables/useLocale.ts:768-769).
+- Locale keys used: `loadingMore` and `noMoreItems` (source: pkg:src/composables/useLocale.ts:141-142; pkg:src/composables/useLocale.ts:776-777).
 - When using `#idle` for a manual "Load more" fallback button, users on tall screens can still trigger loading even if the sentinel never exits the viewport (inferred from source: pkg:src/components/MInfiniteScroll.vue:86).
 
 ## SSR / Nuxt
@@ -231,5 +231,5 @@ const ended = ref(true)
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MInfiniteScroll.vue; site: https://m3ui.dev/components/utility/minfinitescroll.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MInfiniteScroll.vue; site: https://m3ui.dev/components/utility/minfinitescroll.
 - Used by example apps: `feed` (https://m3ui.dev/examples).

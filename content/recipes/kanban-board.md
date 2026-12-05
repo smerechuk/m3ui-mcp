@@ -14,7 +14,7 @@ sources:
   - "pkg:src/components/MKanban.vue:583-640"
   - "pkg:src/components/MKanban.vue:723"
   - "pkg:src/components/MKanban.vue:813"
-  - "pkg:src/index.ts:363"
+  - "pkg:src/index.ts:383"
 verified:
   by: "R3"
   at: "2026-12-04"
@@ -29,7 +29,7 @@ Do not use it for a long list that is only sorted or filtered (use a list or `MD
 
 ## Components
 
-- `MKanban`: `v-model` with the columns (`KanbanColumn[]`: `id`, `title`, `cards`, optional `color` and `limit`); each card needs an `id` and may carry any other fields (`KanbanCard`). Both types are exported: `import type { KanbanColumn, KanbanCard } from '@m3ui-vue/m3ui-vue'` (source: pkg:src/components/MKanban.vue:23-35; pkg:src/index.ts:363).
+- `MKanban`: `v-model` with the columns (`KanbanColumn[]`: `id`, `title`, `cards`, optional `color` and `limit`); each card needs an `id` and may carry any other fields (`KanbanCard`). Both types are exported: `import type { KanbanColumn, KanbanCard } from '@m3ui-vue/m3ui-vue'` (source: pkg:src/components/MKanban.vue:23-35; pkg:src/index.ts:383).
 - Slots: `#card` (`{ card, column, dragging }`), `#column-header` (`{ column, count }`), `#column-footer` (`{ column }`), e.g. an "Add card" button. Events: `cardMove` (`{ cardId, fromColumn, toColumn, toIndex }`) after a move, `cardClick` (`{ card, columnId }`) on a click or Enter (source: pkg:src/components/MKanban.vue:46-56).
 - `limit` on a column shows `count/limit` in its header and turns it error-colored when exceeded; it does not block the move (source: pkg:src/components/MKanban.vue:28-35).
 - `MDialog` with `MTextField` and `MSelect` to add a card.

@@ -12,12 +12,12 @@ keywords: [file upload, dropzone, drag and drop, file picker, preview, upload pr
 sources:
   - "pkg:src/components/MFileUpload.vue:1-336"
   - "pkg:src/__tests__/MFileUpload.test.ts:21-78"
-  - "pkg:src/composables/useLocale.ts:40-43"
-  - "pkg:src/composables/useLocale.ts:685-688"
+  - "pkg:src/composables/useLocale.ts:42-45"
+  - "pkg:src/composables/useLocale.ts:693-696"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:840-842"
-  - "lib@79fce0d:CHANGELOG.md:874-876"
-  - "docs@6fd42e9:src/pages/components/utility/MFileUpload.vue"
+  - "lib@ed784d6:CHANGELOG.md:869-871"
+  - "lib@ed784d6:CHANGELOG.md:903-905"
+  - "docs@a6729cf:src/pages/components/utility/MFileUpload.vue"
   - "pkg:src/styles/theme.css:58"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -30,7 +30,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Uploading packing photos, damaged-parcel evidence, CSV/XML imports, or user avatars (optionally feeding the selected `File` into `MImageCropper`) (source: pkg:src/components/MFileUpload.vue:155-179; lib@79fce0d:CHANGELOG.md:460).
+- Uploading packing photos, damaged-parcel evidence, CSV/XML imports, or user avatars (optionally feeding the selected `File` into `MImageCropper`) (source: pkg:src/components/MFileUpload.vue:155-179; lib@ed784d6:CHANGELOG.md:489).
 - Tracking per-file upload progress or errors in place by mutating `entry.status` and `entry.progress` on the reactive objects emitted by `@select` or bound via `v-model` (source: pkg:src/components/MFileUpload.vue:166-174; pkg:src/__tests__/MFileUpload.test.ts:22-33).
 
 ### When not to use
@@ -49,7 +49,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Behavior
 
 - Filtering: dropped or picked files are filtered by `accept` (extension like `.png`, wildcard MIME like `image/*`, or exact MIME type) and `maxSize` (bytes); rejected files are silently omitted (source: pkg:src/components/MFileUpload.vue:136-147; pkg:src/components/MFileUpload.vue:155-161).
-- Single vs multiple: with `multiple` = `false` (default), accepting new files replaces the list with the first valid file; if all dropped/picked files are rejected, the existing file is kept intact. With `multiple`, new files are appended (source: pkg:src/components/MFileUpload.vue:177; lib@79fce0d:CHANGELOG.md:875).
+- Single vs multiple: with `multiple` = `false` (default), accepting new files replaces the list with the first valid file; if all dropped/picked files are rejected, the existing file is kept intact. With `multiple`, new files are appended (source: pkg:src/components/MFileUpload.vue:177; lib@ed784d6:CHANGELOG.md:904).
 - Reactive entries: each accepted file is wrapped with `reactive()` (`{ file, id: crypto.randomUUID(), progress: 0, status: 'pending', preview }`), so mutating `entry.status` or `entry.progress` inside a `@select` handler immediately updates the rendered row (source: pkg:src/components/MFileUpload.vue:166-174; pkg:src/__tests__/MFileUpload.test.ts:22-33).
 - Preview URL cleanup: image files (`file.type.startsWith('image/')`) get a `URL.createObjectURL(file)` preview; preview URLs are revoked via `URL.revokeObjectURL` whenever an entry leaves `files` (remove button, `clear()`, or a parent `v-model` update), and on unmount when uncontrolled (source: pkg:src/components/MFileUpload.vue:98-109; pkg:src/__tests__/MFileUpload.test.ts:47-55).
 - Events: `@select` fires with the newly accepted `UploadFile[]` (which may be `[]` if all files were rejected); `@remove` fires with the removed `UploadFile` when a row's remove button is clicked; `@blur` fires when focus leaves the zone (source: pkg:src/components/MFileUpload.vue:73-78; pkg:src/components/MFileUpload.vue:131-134; pkg:src/components/MFileUpload.vue:177-196).
@@ -67,7 +67,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - The zone is `role="button"` with `tabindex="0"` (`-1` when disabled), `aria-disabled`, `aria-invalid` and `aria-describedby` for the error; Enter and Space open the file dialog, so keyboard users can reach it without extra controls (source: pkg:src/components/MFileUpload.vue:220-245).
 - The zone has no accessible name beyond its text content (`dropText` + `selectText`); keep those texts meaningful when you override them or the `#dropzone` slot (source: pkg:src/components/MFileUpload.vue:251-262).
 - Uses `MIconButton` for removing files, named via `removeLabel` or `locale.remove` (source: pkg:src/components/MFileUpload.vue:316).
-- Locale keys used: `dropText`, `selectText`, `maxSizePrefix`, `remove` (source: pkg:src/composables/useLocale.ts:40-43; pkg:src/composables/useLocale.ts:685-688).
+- Locale keys used: `dropText`, `selectText`, `maxSizePrefix`, `remove` (source: pkg:src/composables/useLocale.ts:42-45; pkg:src/composables/useLocale.ts:693-696).
 
 ## SSR / Nuxt
 
@@ -205,5 +205,5 @@ const files = ref([])
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MFileUpload.vue; site: https://m3ui.dev/components/utility/mfileupload.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MFileUpload.vue; site: https://m3ui.dev/components/utility/mfileupload.
 - Used by example apps: `photo` (https://m3ui.dev/examples).

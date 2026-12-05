@@ -19,18 +19,18 @@ sources:
   - "pkg:src/components/MBottomSheet.vue:230-268"
   - "pkg:src/composables/useWindowSizeClass.ts:10-25"
   - "pkg:src/__tests__/adaptiveLayouts.test.ts:126-157"
-  - "lib@79fce0d:CHANGELOG.md:822"
-  - "lib@79fce0d:CHANGELOG.md:655"
+  - "lib@ed784d6:CHANGELOG.md:851"
+  - "lib@ed784d6:CHANGELOG.md:684"
   - "pkg:src/composables/_usePaneResize.ts"
-  - "docs@6fd42e9:src/pages/components/layout/MSupportingPane.vue"
-  - "docs@6fd42e9:src/examples/registry.ts"
+  - "docs@a6729cf:src/pages/components/layout/MSupportingPane.vue"
+  - "docs@a6729cf:src/examples/registry.ts"
   - "https://m3.material.io/foundations/layout/canonical-examples/supporting-pane"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-M3's supporting pane layout: the main content plus a narrower pane that supports it (summary, tools, filters, related items). From 840px the supporting pane sits beside the main one; below that it moves under it, or into a bottom sheet with `single-pane="sheet"` (source: pkg:src/components/MSupportingPane.vue:2-15; lib@79fce0d:CHANGELOG.md:822).
+M3's supporting pane layout: the main content plus a narrower pane that supports it (summary, tools, filters, related items). From 840px the supporting pane sits beside the main one; below that it moves under it, or into a bottom sheet with `single-pane="sheet"` (source: pkg:src/components/MSupportingPane.vue:2-15; lib@ed784d6:CHANGELOG.md:851).
 
 ## Usage
 
@@ -55,8 +55,8 @@ M3's supporting pane layout: the main content plus a narrower pane that supports
 - `singlePane="sheet"` (one pane only): the supporting slot is rendered inside an `MBottomSheet` with `v-model:open` and `sheetTitle` instead of in the layout; the slot scope then reports `twoPane: false` (source: pkg:src/components/MSupportingPane.vue:100; pkg:src/components/MSupportingPane.vue:150-157).
 - The two-pane breakpoint is the expanded width class: 840px of the component's own width (source: pkg:src/components/MSupportingPane.vue:64; pkg:src/composables/useWindowSizeClass.ts:10-19).
 - Slots: `main` and `supporting`, both with `{ twoPane }`, and `extra` with `{ twoPane, close }` (source: pkg:src/components/MSupportingPane.vue:54-59).
-- `resizable` (since 1.10.0): in two-pane mode a 24px `role="separator"` drag handle sits between the panes. Dragging it resizes the supporting pane, and on release it settles to the closest of `anchors` (px numbers or `'NN%'` of the space; default `[0, 360, 412, '50%', '100%']`), or to the closest anchor in the fling's direction when flung faster than 200 px/s. `0` hides the supporting pane and `'100%'` the main one. A tap or Enter on the handle goes to the next wider anchor; `resize` is emitted with the anchor it settled to. `resizeKey` stores it in `localStorage` as `m3-pane-<key>`, otherwise a resize lasts until reload (source: pkg:src/components/MSupportingPane.vue:44-49; pkg:src/components/MSupportingPane.vue:83-99; pkg:src/components/MSupportingPane.vue:121-139; pkg:src/composables/_usePaneResize.ts:5-19; pkg:src/composables/_usePaneResize.ts:104-126; lib@79fce0d:CHANGELOG.md:77).
-- Third pane, slot `extra` (since 1.10.0): shown while `showExtra` is `true` (`v-model:show-extra`; `close()` emits `update:showExtra` with `false`). From 1200px it sits beside the main and supporting panes; at 840-1199px it takes the supporting pane's place; below 840px it takes the whole space. Its width is `extraWidth` (default 360px, 412px from the large class) (source: pkg:src/components/MSupportingPane.vue:38-41; pkg:src/components/MSupportingPane.vue:71-82; pkg:src/components/MSupportingPane.vue:158-168; lib@79fce0d:CHANGELOG.md:78).
+- `resizable` (since 1.10.0): in two-pane mode a 24px `role="separator"` drag handle sits between the panes. Dragging it resizes the supporting pane, and on release it settles to the closest of `anchors` (px numbers or `'NN%'` of the space; default `[0, 360, 412, '50%', '100%']`), or to the closest anchor in the fling's direction when flung faster than 200 px/s. `0` hides the supporting pane and `'100%'` the main one. A tap or Enter on the handle goes to the next wider anchor; `resize` is emitted with the anchor it settled to. `resizeKey` stores it in `localStorage` as `m3-pane-<key>`, otherwise a resize lasts until reload (source: pkg:src/components/MSupportingPane.vue:44-49; pkg:src/components/MSupportingPane.vue:83-99; pkg:src/components/MSupportingPane.vue:121-139; pkg:src/composables/_usePaneResize.ts:5-19; pkg:src/composables/_usePaneResize.ts:104-126; lib@ed784d6:CHANGELOG.md:106).
+- Third pane, slot `extra` (since 1.10.0): shown while `showExtra` is `true` (`v-model:show-extra`; `close()` emits `update:showExtra` with `false`). From 1200px it sits beside the main and supporting panes; at 840-1199px it takes the supporting pane's place; below 840px it takes the whole space. Its width is `extraWidth` (default 360px, 412px from the large class) (source: pkg:src/components/MSupportingPane.vue:38-41; pkg:src/components/MSupportingPane.vue:71-82; pkg:src/components/MSupportingPane.vue:158-168; lib@ed784d6:CHANGELOG.md:107).
 
 ## Behavior
 
@@ -85,7 +85,7 @@ M3's supporting pane layout: the main content plus a narrower pane that supports
 ## SSR / Nuxt
 
 - Auto-imported as `<MSupportingPane>`.
-- On the server and while hydrating it renders for the viewport in `initialState`: the `m3-viewport` cookie (module option `cookies`, default `true`, any visit after the first), the client hints (only with `viewportHints`), or on a first visit a size standing for the kind of device (phone 412x915, tablet 820x1180, desktop 1280x800). Without any of them it renders for width 0, which is compact: one pane, and `singlePane="sheet"` renders the closed `MBottomSheet`. After mount it measures and switches to two panes on a wide window (source: pkg:src/composables/useWindowSizeClass.ts:53-59; pkg:src/composables/viewportHints.ts:21-52; pkg:src/composables/viewportHints.ts:71-79; nuxt:dist/runtime/plugin.js:15-18; nuxt:dist/module.d.mts:42-55; nuxt:README.md:158-166; lib@79fce0d:CHANGELOG.md:655).
+- On the server and while hydrating it renders for the viewport in `initialState`: the `m3-viewport` cookie (module option `cookies`, default `true`, any visit after the first), the client hints (only with `viewportHints`), or on a first visit a size standing for the kind of device (phone 412x915, tablet 820x1180, desktop 1280x800). Without any of them it renders for width 0, which is compact: one pane, and `singlePane="sheet"` renders the closed `MBottomSheet`. After mount it measures and switches to two panes on a wide window (source: pkg:src/composables/useWindowSizeClass.ts:53-59; pkg:src/composables/viewportHints.ts:21-52; pkg:src/composables/viewportHints.ts:71-79; nuxt:dist/runtime/plugin.js:15-18; nuxt:dist/module.d.mts:42-55; nuxt:README.md:158-166; lib@ed784d6:CHANGELOG.md:684).
 - A tablet held upright is guessed at 820px, which is still one pane (under 840px), so on a first visit it can show one pane and then switch to two once measured. With `open: true` on the server the sheet is not meant to be opened initially; keep `open` false at first render (inferred from source: pkg:src/components/MSupportingPane.vue:100).
 
 ## Examples
@@ -278,9 +278,9 @@ const showExtra = ref(false)
 - The breakpoint is the component's own width, not the window's (source: pkg:src/components/MSupportingPane.vue:64).
 - No height means no independent scroll in two panes; the main and supporting content then grow the page (source: pkg:src/components/MSupportingPane.vue:109-112).
 - In `below` mode on a phone the supporting content can be far below the fold; if it matters, use the sheet (source: pkg:src/components/MSupportingPane.vue:113-149).
-- Keep the library at 1.0.2 or newer: before it, the first client frame of a server-rendered page did not match the server HTML (source: lib@79fce0d:CHANGELOG.md:655).
+- Keep the library at 1.0.2 or newer: before it, the first client frame of a server-rendered page did not match the server HTML (source: lib@ed784d6:CHANGELOG.md:684).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MSupportingPane.vue; site: https://m3ui.dev/components/layout/msupportingpane.
-- Example app that uses it: `store` (source: docs@6fd42e9:src/examples/registry.ts:108).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MSupportingPane.vue; site: https://m3ui.dev/components/layout/msupportingpane.
+- Example app that uses it: `store` (source: docs@a6729cf:src/examples/registry.ts:108).

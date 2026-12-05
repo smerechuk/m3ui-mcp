@@ -16,9 +16,9 @@ sources:
   - "pkg:src/components/MFab.vue:374-376"
   - "pkg:src/components/MToolbar.vue:260"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:680"
-  - "lib@79fce0d:CHANGELOG.md:698"
-  - "docs@6fd42e9:src/pages/components/navigation/MBottomAppBar.vue"
+  - "lib@ed784d6:CHANGELOG.md:709"
+  - "lib@ed784d6:CHANGELOG.md:727"
+  - "docs@a6729cf:src/pages/components/navigation/MBottomAppBar.vue"
   - "https://m3.material.io/components/app-bars/overview"
 verified: { by: "B4", at: "2026-11-26", method: "test-read" }
 ---
@@ -45,19 +45,19 @@ FAB at the end, in a standard 80px bar or Expressive's shorter flexible 64px bar
 
 - Standard: an `h-20` (80px) row on `surface-container` with `px-1 pt-1`; the actions share a `flex-1` area, the `#fab` slot sits
   at the end, 12px from the top and 16px from the end edge (the library's `pt-2 pr-3` plus the row padding) (source: pkg:src/components/MBottomAppBar.vue:159-178).
-- `flexible` (Expressive's `FlexibleBottomAppBar`, `DockedToolbarTokens`): an `h-16` (64px) row with `px-4`, actions only: the template has no FAB slot for this variant (source: pkg:src/components/MBottomAppBar.vue:165-169; lib@79fce0d:CHANGELOG.md:680).
+- `flexible` (Expressive's `FlexibleBottomAppBar`, `DockedToolbarTokens`): an `h-16` (64px) row with `px-4`, actions only: the template has no FAB slot for this variant (source: pkg:src/components/MBottomAppBar.vue:165-169; lib@ed784d6:CHANGELOG.md:709).
 - `arrangement` spreads the actions: `start` (standard bar's default), `between` (flexible default), `around`, `evenly`, and `fixed` (centred, 32px apart) (source: pkg:src/components/MBottomAppBar.vue:46-52; pkg:src/__tests__/MBottomAppBar.test.ts:16-24).
 - `color`: `surface` gives `surface-container`; `primary`, `secondary` and `tertiary` give that role's `-container` colour with its `on-…-container` text, a "vibrant" bar (source: pkg:src/components/MBottomAppBar.vue:39-44).
 - A bottom safe-area padding (`env(safe-area-inset-bottom)`) is added inside the bar, below its fixed height (source: pkg:src/components/MBottomAppBar.vue:161-163).
 
 ## Behavior
 
-- An `MFab` anywhere inside the bar defaults to `secondary` and loses its shadow, as in M3 (the bar provides a flag the FAB reads); an explicit `color` on the FAB still wins, and a FAB outside the bar is unchanged (source: pkg:src/components/MBottomAppBar.vue:36-37; pkg:src/components/MFab.vue:101-105; pkg:src/components/MFab.vue:374-376; pkg:src/__tests__/MBottomAppBar.test.ts:26-35; lib@79fce0d:CHANGELOG.md:698).
+- An `MFab` anywhere inside the bar defaults to `secondary` and loses its shadow, as in M3 (the bar provides a flag the FAB reads); an explicit `color` on the FAB still wins, and a FAB outside the bar is unchanged (source: pkg:src/components/MBottomAppBar.vue:36-37; pkg:src/components/MFab.vue:101-105; pkg:src/components/MFab.vue:374-376; pkg:src/__tests__/MBottomAppBar.test.ts:26-35; lib@ed784d6:CHANGELOG.md:727).
 - `scrollBehavior="pinned"` (default) does nothing: the bar does not stick or float by itself, you place it (in a flex column below the scroller, or `fixed bottom-0`) (source: pkg:src/__tests__/MBottomAppBar.test.ts:64-70; pkg:src/components/MBottomAppBar.vue:138).
 - `exit-always` follows the scrolling element (`scrollTarget`: an element or selector; the window by default): scrolling down shrinks the bar's height from its top edge down to 0 by the scrolled delta, scrolling up grows it back, and a half-way bar snaps to the closer end 150 ms after scrolling stops, on the Fast spatial spring (source: pkg:src/__tests__/MBottomAppBar.test.ts:37-62; pkg:src/components/MBottomAppBar.vue:72-127).
 - The collapse changes the bar's own height, so it gives its space back to the layout: in a flex column the list grows. Over fixed positioning nothing reflows (inferred from source: pkg:src/components/MBottomAppBar.vue:70-75; pkg:src/components/MBottomAppBar.vue:160).
 - The scroll listener attaches after mount and when `scrollBehavior` or `scrollTarget` change (source: pkg:src/components/MBottomAppBar.vue:136-156).
-- Not ported: dragging the bar and fling decay (native momentum is used); the bar is not turned off under a screen reader (source: lib@79fce0d:CHANGELOG.md:680).
+- Not ported: dragging the bar and fling decay (native momentum is used); the bar is not turned off under a screen reader (source: lib@ed784d6:CHANGELOG.md:709).
 
 ## Styling
 
@@ -177,6 +177,6 @@ const props = defineProps<{ canUndo: boolean }>()
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MBottomAppBar.vue
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MBottomAppBar.vue
 - Site: https://m3ui.dev/components/navigation/mbottomappbar (Markdown: https://m3ui.dev/components/navigation/mbottomappbar.md)
 - Not used by any of the 22 example apps (inferred from a search of `src/examples` at docs@a6d865f).

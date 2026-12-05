@@ -16,10 +16,10 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@79fce0d:CHANGELOG.md:341"
-  - "lib@79fce0d:CHANGELOG.md:394"
-  - "lib@79fce0d:CHANGELOG.md:400"
-  - "docs@6fd42e9:src/pages/components/floorplan/MFloorPlanToolbar.vue"
+  - "lib@ed784d6:CHANGELOG.md:370"
+  - "lib@ed784d6:CHANGELOG.md:423"
+  - "lib@ed784d6:CHANGELOG.md:429"
+  - "docs@a6729cf:src/pages/components/floorplan/MFloorPlanToolbar.vue"
   - "pkg:src/components/MMenu.vue:390"
 verified:
   by: "R2"
@@ -35,8 +35,8 @@ verified:
 
 ### When to use
 
-- Floor plan layout editors that need ready-made controls for drawing walls/zones, inserting preset tables or architectural decor, duplicating/deleting picked items, and undo/redo (source: pkg:src/components/MFloorPlanToolbar.vue:26-47; docs@6fd42e9:src/pages/components/floorplan/MFloorPlanToolbar.vue).
-- Pass `:tables="[]"` when tables are created from an external inventory list instead of generic presets (source: pkg:src/components/MFloorPlanToolbar.vue:29-30; lib@79fce0d:CHANGELOG.md:394).
+- Floor plan layout editors that need ready-made controls for drawing walls/zones, inserting preset tables or architectural decor, duplicating/deleting picked items, and undo/redo (source: pkg:src/components/MFloorPlanToolbar.vue:26-47; docs@a6729cf:src/pages/components/floorplan/MFloorPlanToolbar.vue).
+- Pass `:tables="[]"` when tables are created from an external inventory list instead of generic presets (source: pkg:src/components/MFloorPlanToolbar.vue:29-30; lib@ed784d6:CHANGELOG.md:423).
 
 ### When not to use
 
@@ -168,5 +168,5 @@ const walls = ref([
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/floorplan/MFloorPlanToolbar.vue; site: https://m3ui.dev/components/floorplan/mfloorplantoolbar.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/floorplan/MFloorPlanToolbar.vue; site: https://m3ui.dev/components/floorplan/mfloorplantoolbar.
 - No standalone example app uses `MFloorPlanToolbar` directly (`floor` renders its own buttons).

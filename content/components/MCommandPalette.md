@@ -14,19 +14,19 @@ sources:
   - "pkg:src/composables/_useScrollLock.ts:1-41"
   - "pkg:src/composables/_useEscapeStack.ts:1-35"
   - "pkg:src/composables/useLocale.ts:9"
-  - "pkg:src/composables/useLocale.ts:132-136"
-  - "pkg:src/composables/useLocale.ts:662"
-  - "pkg:src/composables/useLocale.ts:762-766"
+  - "pkg:src/composables/useLocale.ts:134-138"
+  - "pkg:src/composables/useLocale.ts:670"
+  - "pkg:src/composables/useLocale.ts:770-774"
   - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:58-62"
-  - "lib@79fce0d:CHANGELOG.md:535"
-  - "lib@79fce0d:CHANGELOG.md:619"
-  - "lib@79fce0d:CHANGELOG.md:788"
-  - "lib@79fce0d:CHANGELOG.md:918"
-  - "lib@79fce0d:CHANGELOG.md:992"
-  - "lib@79fce0d:CHANGELOG.md:1085"
-  - "docs@6fd42e9:src/pages/components/advanced/MCommandPalette.vue"
+  - "lib@ed784d6:CHANGELOG.md:564"
+  - "lib@ed784d6:CHANGELOG.md:648"
+  - "lib@ed784d6:CHANGELOG.md:817"
+  - "lib@ed784d6:CHANGELOG.md:947"
+  - "lib@ed784d6:CHANGELOG.md:1021"
+  - "lib@ed784d6:CHANGELOG.md:1114"
+  - "docs@a6729cf:src/pages/components/advanced/MCommandPalette.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -52,7 +52,7 @@ verified:
 
 ## Anatomy and variants
 
-- Teleported to `body` inside `<Transition name="m3-cmd" appear>`, rendering a `fixed inset-0 z-50 bg-scrim/32 pt-[15vh]` backdrop over `MWindow` (`z-10`) (source: pkg:src/components/MCommandPalette.vue:151-157; lib@79fce0d:CHANGELOG.md:992; lib@79fce0d:CHANGELOG.md:1085).
+- Teleported to `body` inside `<Transition name="m3-cmd" appear>`, rendering a `fixed inset-0 z-50 bg-scrim/32 pt-[15vh]` backdrop over `MWindow` (`z-10`) (source: pkg:src/components/MCommandPalette.vue:151-157; lib@ed784d6:CHANGELOG.md:1021; lib@ed784d6:CHANGELOG.md:1114).
 - Dialog card (`max-w-lg rounded-xl bg-surface-container-high shadow-elevation-3`):
   - Search header: `search` `MIcon`, `<input type="text">`, and an `ESC` `<kbd>` badge (source: pkg:src/components/MCommandPalette.vue:158-173).
   - Scrollable results list (`max-h-80`): uppercase group headings (`item.group`) and full-width `<button>` rows with optional `MIcon`, `label`, and `shortcut` `<kbd>` badge, or centered `noResultsText` (source: pkg:src/components/MCommandPalette.vue:176-203).
@@ -64,7 +64,7 @@ verified:
 - **Substring filtering**: filters out `disabled: true` items and matches `query` case-insensitively (`includes`) against `item.label` or `item.group`; there is no fuzzy matching (source: pkg:src/components/MCommandPalette.vue:62-68).
 - **Grouping**: groups filtered items by `item.group ?? ''` in first-seen `Map` insertion order; flat arrow-key indexing operates over `filtered`, so visual group order should match `items` order (source: pkg:src/components/MCommandPalette.vue:70-78; pkg:src/components/MCommandPalette.vue:178-191).
 - **Keyboard & pointer interaction**: `ArrowDown` / `ArrowUp` wrap modulo `filtered.length` and call `scrollIntoView({ block: 'nearest' })` on `[data-cmd-active="true"]`; `Enter` or clicking an item emits `select` with the `CommandItem`, invokes `item.onSelect?.()`, clears the search query, resets the active index, and emits `update:modelValue` `false` (source: pkg:src/components/MCommandPalette.vue:84-116; pkg:src/components/MCommandPalette.vue:189-190).
-- **Global shortcut**: listens on `document` `keydown` for `(e.metaKey || e.ctrlKey) && e.key === props.hotkey`. Checks `e.defaultPrevented` first and calls `e.preventDefault()`, so when multiple instances are mounted only the first listener claims the keystroke (source: pkg:src/components/MCommandPalette.vue:118-128; lib@79fce0d:CHANGELOG.md:918).
+- **Global shortcut**: listens on `document` `keydown` for `(e.metaKey || e.ctrlKey) && e.key === props.hotkey`. Checks `e.defaultPrevented` first and calls `e.preventDefault()`, so when multiple instances are mounted only the first listener claims the keystroke (source: pkg:src/components/MCommandPalette.vue:118-128; lib@ed784d6:CHANGELOG.md:947).
 - **Scroll lock & Escape stack**: shares the library's reference-counted `_useScrollLock` and `_useEscapeStack` while `modelValue` is true, so pressing `Escape` closes only the topmost overlay and clicking the backdrop (`@click.self`) closes the palette. Since 1.11.0 a focus trap keeps Tab inside the box while open and returns focus to the opener on close (source: pkg:src/components/MCommandPalette.vue:137-142; pkg:src/components/MCommandPalette.vue:156; pkg:src/composables/_useScrollLock.ts:1-41; pkg:src/composables/_useEscapeStack.ts:1-35).
 - **Auto-focus**: focuses the search `<input>` on the next DOM tick whenever `modelValue` becomes `true`; since 1.11.0 the shared focus trap also keeps Tab inside the box and returns focus to the opener on close (source: pkg:src/components/MCommandPalette.vue:130-140).
 
@@ -77,7 +77,7 @@ verified:
 ## Accessibility
 
 - Results are native `<button type="button">` elements. Since 1.11.0 the box is `role="dialog"` with `aria-modal="true"` and `aria-label` (the `placeholder`, else the locale `search`), but the input and list still do not use `role="combobox"` / `role="listbox"` / `aria-activedescendant`, so arrow-key highlighting is not announced (source: pkg:src/components/MCommandPalette.vue:158-198).
-- All user-visible strings (`placeholder`, `noResultsText`, `navigateHint`, `selectHint`, `closeHint`) fall back to `useLocale()` keys `searchCommand`, `noResults`, `navigateHint`, `selectHint`, and `closeHint` (source: pkg:src/components/MCommandPalette.vue:166-215; pkg:src/composables/useLocale.ts:662; pkg:src/composables/useLocale.ts:762-766).
+- All user-visible strings (`placeholder`, `noResultsText`, `navigateHint`, `selectHint`, `closeHint`) fall back to `useLocale()` keys `searchCommand`, `noResults`, `navigateHint`, `selectHint`, and `closeHint` (source: pkg:src/components/MCommandPalette.vue:166-215; pkg:src/composables/useLocale.ts:670; pkg:src/composables/useLocale.ts:770-774).
 
 ## SSR / Nuxt
 
@@ -206,5 +206,5 @@ const items = computed(() => [
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MCommandPalette.vue and https://m3ui.dev/components/advanced/mcommandpalette
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MCommandPalette.vue and https://m3ui.dev/components/advanced/mcommandpalette
 - Used by example app: `dashboard` (https://m3ui.dev/examples).

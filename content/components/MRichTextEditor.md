@@ -24,12 +24,12 @@ sources:
   - "pkg:src/rich-text-editor.ts:1-2"
   - "pkg:src/__tests__/MRichTextEditor.test.ts:1-22"
   - "pkg:src/__tests__/ssr.test.ts:90"
-  - "lib@79fce0d:CHANGELOG.md:489"
-  - "lib@79fce0d:CHANGELOG.md:1467"
+  - "lib@ed784d6:CHANGELOG.md:518"
+  - "lib@ed784d6:CHANGELOG.md:1496"
   - "nuxt:dist/module.mjs:7-17"
   - "nuxt:dist/module.mjs:58-63"
-  - "docs@6fd42e9:src/pages/components/editors/MRichTextEditor.vue"
-  - "docs@6fd42e9:src/examples/mail/components/Composer.vue:135"
+  - "docs@a6729cf:src/pages/components/editors/MRichTextEditor.vue"
+  - "docs@a6729cf:src/examples/mail/components/Composer.vue:135"
   - "pkg:src/components/MDialog.vue:158"
 verified:
   by: "R2"
@@ -45,7 +45,7 @@ verified:
 
 ### When to use
 
-- Composing formatted HTML emails, product descriptions, internal announcements, or rich notes with visual toolbar controls (source: docs@6fd42e9:src/examples/mail/components/Composer.vue:135).
+- Composing formatted HTML emails, product descriptions, internal announcements, or rich notes with visual toolbar controls (source: docs@a6729cf:src/examples/mail/components/Composer.vue:135).
 - Fixed-height composers where the toolbar must stay pinned at the top while the document scrolls inside (`fill` prop with a flex parent such as `class="flex-1"`) (source: pkg:src/components/MRichTextEditor.vue:74-79; pkg:src/__tests__/MRichTextEditor.test.ts:14-21).
 
 ### When not to use
@@ -190,5 +190,5 @@ const notes = ref('<p>Uwagi do zamówienia</p>')
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/editors/MRichTextEditor.vue and https://m3ui.dev/components/editors/mrichtexteditor
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/editors/MRichTextEditor.vue and https://m3ui.dev/components/editors/mrichtexteditor
 - Used by example apps: `mail` (https://m3ui.dev/examples/mail).

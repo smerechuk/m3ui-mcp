@@ -13,15 +13,15 @@ sources:
   - "pkg:src/components/MScheduler.vue:1-425"
   - "pkg:src/__tests__/MScheduler.test.ts:14-122"
   - "pkg:src/composables/useLocale.ts:17-19"
-  - "pkg:src/composables/useLocale.ts:102-104"
-  - "pkg:src/composables/useLocale.ts:669-671"
-  - "pkg:src/composables/useLocale.ts:734-736"
+  - "pkg:src/composables/useLocale.ts:104-106"
+  - "pkg:src/composables/useLocale.ts:677-679"
+  - "pkg:src/composables/useLocale.ts:742-744"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:58-62"
-  - "lib@79fce0d:CHANGELOG.md:775-787"
-  - "lib@79fce0d:CHANGELOG.md:938"
-  - "docs@6fd42e9:src/pages/components/advanced/MScheduler.vue"
+  - "lib@ed784d6:CHANGELOG.md:804-816"
+  - "lib@ed784d6:CHANGELOG.md:967"
+  - "docs@a6729cf:src/pages/components/advanced/MScheduler.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -66,7 +66,7 @@ verified:
 ## Styling
 
 - Event `color` maps to M3 container tokens with a 3px colored left border: `primary` (default), `secondary`, `tertiary`, `error`, and `success` (source: pkg:src/components/MScheduler.vue:278-284; pkg:src/components/MScheduler.vue:356-357; pkg:src/components/MScheduler.vue:394-395).
-- Week view enforces `minmax(5.5rem, 1fr)` per day column inside an `overflow-auto` wrapper so narrow viewports scroll horizontally rather than collapsing columns (source: pkg:src/components/MScheduler.vue:178-180; pkg:src/components/MScheduler.vue:319-320; lib@79fce0d:CHANGELOG.md:782).
+- Week view enforces `minmax(5.5rem, 1fr)` per day column inside an `overflow-auto` wrapper so narrow viewports scroll horizontally rather than collapsing columns (source: pkg:src/components/MScheduler.vue:178-180; pkg:src/components/MScheduler.vue:319-320; lib@ed784d6:CHANGELOG.md:811).
 - **Height contract**: root is `flex flex-col overflow-hidden rounded-lg border` and the grid sits in a `min-h-0 flex-1 overflow-auto` wrapper with the day-header row `sticky top-0`. With no height on the component the grid is `(endHour - startHour) * hourHeight` px tall (default 15 h x 56 px = 840 px) and never scrolls; give the root a fixed or constrained height (`class="h-[600px]"`, or `flex-1` in a flex column) to get internal scrolling with the sticky day headers. The inner `min-w-fit` block makes week view scroll horizontally once the 4rem time gutter plus 7 x 5.5rem columns do not fit (source: pkg:src/components/MScheduler.vue:178-181; pkg:src/components/MScheduler.vue:317-322).
 
 ## Accessibility
@@ -184,5 +184,5 @@ const events = [
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MScheduler.vue and https://m3ui.dev/components/advanced/mscheduler
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MScheduler.vue and https://m3ui.dev/components/advanced/mscheduler
 - Used by example app: `travel` (https://m3ui.dev/examples).

@@ -13,7 +13,7 @@ sources:
   - "pkg:src/components/MContainer.vue"
   - "pkg:src/styles/theme.css"
   - "pkg:dist/api.json"
-  - "docs@6fd42e9:src/pages/components/layout/MContainer.vue"
+  - "docs@a6729cf:src/pages/components/layout/MContainer.vue"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 
@@ -25,7 +25,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Bounding main page body content (forms, settings, dashboard sections) to a readable maximum width with consistent side gutters (source: pkg:src/components/MContainer.vue:3; docs@6fd42e9:src/pages/components/layout/MContainer.vue:23-37).
+- Bounding main page body content (forms, settings, dashboard sections) to a readable maximum width with consistent side gutters (source: pkg:src/components/MContainer.vue:3; docs@a6729cf:src/pages/components/layout/MContainer.vue:23-37).
 - Full-width sections that still keep responsive horizontal gutters (`fluid` with `padding` true) (source: pkg:src/components/MContainer.vue:33-38).
 
 ### When not to use
@@ -133,5 +133,5 @@ const props = defineProps<{
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MContainer.vue; site: https://m3ui.dev/components/layout/mcontainer.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MContainer.vue; site: https://m3ui.dev/components/layout/mcontainer.
 - Example apps: none in `m3ui-vue-docs`.

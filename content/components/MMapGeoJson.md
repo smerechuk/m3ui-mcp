@@ -23,9 +23,9 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@79fce0d:CHANGELOG.md:526"
-  - "lib@79fce0d:CHANGELOG.md:633"
-  - "docs@6fd42e9:src/pages/components/map/MMapGeoJson.vue"
+  - "lib@ed784d6:CHANGELOG.md:555"
+  - "lib@ed784d6:CHANGELOG.md:662"
+  - "docs@a6729cf:src/pages/components/map/MMapGeoJson.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -255,4 +255,4 @@ const geojsonUrl = '/api/warehouse-zones.geojson'
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapGeoJson.vue and https://m3ui.dev/components/map/mmapgeojson
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapGeoJson.vue and https://m3ui.dev/components/map/mmapgeojson

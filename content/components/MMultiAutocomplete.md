@@ -18,13 +18,13 @@ sources:
   - "pkg:src/components/MMultiAutocomplete.vue:405-505"
   - "pkg:src/components/MMultiAutocomplete.vue:517-603"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:206"
-  - "lib@79fce0d:CHANGELOG.md:535"
-  - "lib@79fce0d:CHANGELOG.md:619"
-  - "lib@79fce0d:CHANGELOG.md:942"
-  - "lib@79fce0d:CHANGELOG.md:965"
-  - "lib@79fce0d:CHANGELOG.md:1363"
-  - "docs@6fd42e9:src/pages/components/inputs/MMultiAutocomplete.vue"
+  - "lib@ed784d6:CHANGELOG.md:235"
+  - "lib@ed784d6:CHANGELOG.md:564"
+  - "lib@ed784d6:CHANGELOG.md:648"
+  - "lib@ed784d6:CHANGELOG.md:971"
+  - "lib@ed784d6:CHANGELOG.md:994"
+  - "lib@ed784d6:CHANGELOG.md:1392"
+  - "docs@a6729cf:src/pages/components/inputs/MMultiAutocomplete.vue"
   - "https://m3.material.io/components/menus/overview"
   - "pkg:src/composables/_useFollowAnchor.ts:8-97"
 verified: { by: "c01-inputs-fields", at: "2026-11-26", method: "source-read" }
@@ -76,13 +76,13 @@ filters as you type, Enter to toggle the highlighted option and Backspace to rem
 - **Toggling** emits a new array (a value is appended when added), clears the typed text, keeps the list open and
   returns focus to the input (source: pkg:src/components/MMultiAutocomplete.vue:170-179; pkg:src/components/MMultiAutocomplete.vue:300-307).
 - **Chip removal**: the close button removes a value and refocuses the input; it is not rendered when `disabled`
-  (source: pkg:src/components/MMultiAutocomplete.vue:181-186; pkg:src/components/MMultiAutocomplete.vue:421-430; lib@79fce0d:CHANGELOG.md:965).
+  (source: pkg:src/components/MMultiAutocomplete.vue:181-186; pkg:src/components/MMultiAutocomplete.vue:421-430; lib@ed784d6:CHANGELOG.md:994).
 - **Leaving the field** (blur to outside, outside click) closes the list and discards the query; scrolling the page keeps the
   docked panel open: it is re-placed on scroll/resize and closes only when the field scrolls out of view (source: pkg:src/components/MMultiAutocomplete.vue:294; pkg:src/composables/_useFollowAnchor.ts:8-97).
 - **clearable** empties the array and closes the list (source: pkg:src/components/MMultiAutocomplete.vue:479-485).
-- The modal locks page scroll and joins the Escape stack (source: pkg:src/components/MMultiAutocomplete.vue:233-234; lib@79fce0d:CHANGELOG.md:535; lib@79fce0d:CHANGELOG.md:619).
+- The modal locks page scroll and joins the Escape stack (source: pkg:src/components/MMultiAutocomplete.vue:233-234; lib@ed784d6:CHANGELOG.md:564; lib@ed784d6:CHANGELOG.md:648).
 - A value with no matching option still shows as a chip, labelled with `String(value)` (source: pkg:src/components/MMultiAutocomplete.vue:146-162).
-- `class`, `style` and other attributes are forwarded to the field `<div>` (source: pkg:src/components/MMultiAutocomplete.vue:25-27; lib@79fce0d:CHANGELOG.md:942).
+- `class`, `style` and other attributes are forwarded to the field `<div>` (source: pkg:src/components/MMultiAutocomplete.vue:25-27; lib@ed784d6:CHANGELOG.md:971).
 - Choosing an option (click or Enter) emits a new array, clears the query and returns focus to the input, so the docked list stays open for the next pick; a value in `modelValue` that has no option still renders as `String(value)` chip (source: pkg:src/components/MMultiAutocomplete.vue:182-212).
 - Filtering is a case-insensitive `label.includes(query)` with no diacritics folding; `name` is not rendered to the DOM and only registers the field in `MForm`; `blur` has no payload and is skipped while the list is open (source: pkg:src/components/MMultiAutocomplete.vue:167-175; pkg:src/components/MMultiAutocomplete.vue:420-423).
 
@@ -90,7 +90,7 @@ filters as you type, Enter to toggle the highlighted option and Backspace to rem
 
 - M3 tokens inside the component, as for `MMultiSelect` (source: pkg:src/components/MMultiAutocomplete.vue:342-368).
 - Use `maxChips` to limit growth; chips longer than the field are cut with an ellipsis (source: pkg:src/components/MMultiAutocomplete.vue:420;
-  lib@79fce0d:CHANGELOG.md:206).
+  lib@ed784d6:CHANGELOG.md:235).
 - Give the component a width class (it goes to the field `<div>`); `fieldBg` fixes the outlined label cut-out
   (source: pkg:src/components/MMultiAutocomplete.vue:25-27).
 - Layout contract: root `div.flex.flex-col.gap-1` (receives `class`, `style` and `data-*`; since 1.11.0 other attributes and native listeners go to the search `<input>`), trigger `flex min-h-[56px] w-full min-w-0 flex-wrap gap-1.5`: chips wrap and the field grows taller; each chip is `max-w-full min-w-0` with a `truncate`d label and `v-overflow-title`. Default `maxChips` collapses extra chips into "+N" (click to expand) (source: pkg:src/components/MMultiAutocomplete.vue:370-376; pkg:src/components/MMultiAutocomplete.vue:427; pkg:src/components/MMultiAutocomplete.vue:454-461).
@@ -237,5 +237,5 @@ const locationIds = defineModel<string[]>({ default: () => [] })
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mmultiautocomplete
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MMultiAutocomplete.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MMultiAutocomplete.vue
 - Used by example apps: mail.

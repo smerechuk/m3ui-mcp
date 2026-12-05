@@ -13,9 +13,9 @@ sources:
   - "pkg:src/__tests__/usePdf.test.ts"
   - "pkg:src/pdf.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/composables/usePdf.vue"
-  - "docs@6fd42e9:src/examples/files/components/Thumb.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/composables/usePdf.vue"
+  - "docs@a6729cf:src/examples/files/components/Thumb.vue"
   - "https://m3ui.dev/composables/usepdf.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -203,5 +203,5 @@ const pdf = useM3Pdf(() => props.src)
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/usePdf.vue ; site: https://m3ui.dev/composables/usepdf.
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/usePdf.vue ; site: https://m3ui.dev/composables/usepdf.
 - Example app `files` renders a PDF's first page as a thumbnail with this composable: https://m3ui.dev/examples/files.

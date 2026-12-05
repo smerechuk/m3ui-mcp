@@ -169,7 +169,7 @@
    "tokens": [],
    "sections": {
     "summary": "M3's accessibility baseline: 48dp touch targets (source: https://m3.material.io/foundations/designing/structure), text\ncontrast 4.5:1 and 3:1 for large text (source: https://m3.material.io/foundations/designing/color-contrast), focus\nrings, labelled icons, reduced motion. M3UI gets contrast right by construction (generated role pairs and three\ncontrast levels), labels, escape handling and (since 1.11.0) modal focus traps inside components, and a 48px tap\ntarget for small `MButton` and `MIconButton` on touch screens. Button groups, checkboxes and custom controls still need their own hit area.",
-    "principles": "### touch-target-48\n\n`MButton` is 32/40/56/96/136px high by tier (source: pkg:src/components/MButton.vue:152-156). Since 1.11.0 `MButton` and `MIconButton` add an\ninvisible `::after` box of at least 48x48px on coarse pointers, so `xs` and `sm` are 48px targets on a phone while the drawn button keeps its size (source: pkg:src/components/MButton.vue:111-117; pkg:src/components/MIconButton.vue:188-191; lib@79fce0d:CHANGELOG.md:32).\n`MCheckbox` keeps a 40px state layer around an 18px box (source: pkg:src/components/MCheckbox.vue:61-69), which is below\n48. Button groups: M3 asks 48x48 per button (source: https://m3.material.io/components/button-groups/accessibility);\n`MButtonGroup` heights are 32/40/56/64/80 (source: pkg:src/components/MButtonGroup.vue:90-94).\n\n### text-contrast\n\nContrast ratio targets (source: https://m3.material.io/foundations/designing/color-contrast). See color and\ndark-mode-and-contrast for the mechanisms.\n\n### focus-visible-and-order\n\nFocus ring directive: see interaction-states. Arrow-key handling of menus is internal (source:\npkg:src/components/MMenu.vue); verify custom compositions by tabbing through them.\n\n### name-every-control\n\n`MIcon` is `aria-hidden` unless `label` is set (source: pkg:src/components/MIcon.vue:55). Strings read by screen\nreaders inside components come from `M3Locale` (source: pkg:src/composables/useLocale.ts:658-673); an untranslated\nlocale reads English labels.\n\n### modal-focus-and-escape\n\n`MDialog` has `role=\"dialog\"`, `aria-modal=\"true\"` and `aria-labelledby` pointing at the title when there is one (source: pkg:src/components/MDialog.vue:173-175),\nscroll lock and an Escape stack where only the top surface closes (source: pkg:src/components/MDialog.vue:112-113;\npkg:src/composables/_useEscapeStack.ts:1-35). Since 1.11.0 the modal surfaces share one focus trap: focus moves to an\n`autofocus` element or the first control on open, Tab stays inside the top-most surface, and focus goes back to the\nopener on close (source: pkg:src/composables/_useFocusTrap.ts:3-12; pkg:src/components/MDialog.vue:116-126).\n`MContainerTransform` does focus and return focus on its own (source: pkg:src/components/MContainerTransform.vue:182-201).\nThe page behind is not made `inert`; screen readers rely on `aria-modal`.\n\n### reduce-motion\n\nHonoured by `useScrollReveal`, confetti and friends, `MAnimatedNumber`, `MTabs`, sheets, menus and\n`MContainerTransform` (source: pkg:src/composables/useScrollReveal.ts:51; pkg:src/composables/useConfetti.ts:118;\npkg:src/components/MAnimatedNumber.vue:213; pkg:src/components/MTabs.vue:118). `MTransition` and the public `useSpring`\ndo not check it themselves (inferred from source: pkg:src/components/MTransition.vue).\n\n### dont-rely-on-color-alone\n\nUse the icon or text slots of `MChip`, `MAlert` and list items; M3 contrast guidance is about luminance, not hue\n(source: https://m3.material.io/foundations/designing/color-contrast).",
+    "principles": "### touch-target-48\n\n`MButton` is 32/40/56/96/136px high by tier (source: pkg:src/components/MButton.vue:152-156). Since 1.11.0 `MButton` and `MIconButton` add an\ninvisible `::after` box of at least 48x48px on coarse pointers, so `xs` and `sm` are 48px targets on a phone while the drawn button keeps its size (source: pkg:src/components/MButton.vue:111-117; pkg:src/components/MIconButton.vue:188-191; lib@ed784d6:CHANGELOG.md:61).\n`MCheckbox` keeps a 40px state layer around an 18px box (source: pkg:src/components/MCheckbox.vue:61-69), which is below\n48. Button groups: M3 asks 48x48 per button (source: https://m3.material.io/components/button-groups/accessibility);\n`MButtonGroup` heights are 32/40/56/64/80 (source: pkg:src/components/MButtonGroup.vue:90-94).\n\n### text-contrast\n\nContrast ratio targets (source: https://m3.material.io/foundations/designing/color-contrast). See color and\ndark-mode-and-contrast for the mechanisms.\n\n### focus-visible-and-order\n\nFocus ring directive: see interaction-states. Arrow-key handling of menus is internal (source:\npkg:src/components/MMenu.vue); verify custom compositions by tabbing through them.\n\n### name-every-control\n\n`MIcon` is `aria-hidden` unless `label` is set (source: pkg:src/components/MIcon.vue:55). Strings read by screen\nreaders inside components come from `M3Locale` (source: pkg:src/composables/useLocale.ts:666-681); an untranslated\nlocale reads English labels.\n\n### modal-focus-and-escape\n\n`MDialog` has `role=\"dialog\"`, `aria-modal=\"true\"` and `aria-labelledby` pointing at the title when there is one (source: pkg:src/components/MDialog.vue:173-175),\nscroll lock and an Escape stack where only the top surface closes (source: pkg:src/components/MDialog.vue:112-113;\npkg:src/composables/_useEscapeStack.ts:1-35). Since 1.11.0 the modal surfaces share one focus trap: focus moves to an\n`autofocus` element or the first control on open, Tab stays inside the top-most surface, and focus goes back to the\nopener on close (source: pkg:src/composables/_useFocusTrap.ts:3-12; pkg:src/components/MDialog.vue:116-126).\n`MContainerTransform` does focus and return focus on its own (source: pkg:src/components/MContainerTransform.vue:182-201).\nThe page behind is not made `inert`; screen readers rely on `aria-modal`.\n\n### reduce-motion\n\nHonoured by `useScrollReveal`, confetti and friends, `MAnimatedNumber`, `MTabs`, sheets, menus and\n`MContainerTransform` (source: pkg:src/composables/useScrollReveal.ts:51; pkg:src/composables/useConfetti.ts:118;\npkg:src/components/MAnimatedNumber.vue:213; pkg:src/components/MTabs.vue:118). `MTransition` and the public `useSpring`\ndo not check it themselves (inferred from source: pkg:src/components/MTransition.vue).\n\n### dont-rely-on-color-alone\n\nUse the icon or text slots of `MChip`, `MAlert` and list items; M3 contrast guidance is about luminance, not hue\n(source: https://m3.material.io/foundations/designing/color-contrast).",
     "m3ui": "- Pass `label` to every `MIconButton`; pass `label` to `MIcon` only when the icon stands alone.\n- Provide a Polish `locale` (see i18n) so built-in aria strings are not English.\n- Keep text on `on-*` roles; test medium and high contrast with `useColorPalette().setContrast('high')`.",
     "guide": "- **Warehouse phone**: primary actions (scan, confirm, next item) use `MButton size=\"md\"` or larger, full width, thumb\n  zone at the bottom; small `MButton`/`MIconButton` already get a 48px tap target on touch, other small controls (checkboxes, chips, custom icons) need a 48px box around them.\n- Scanner flows: give the input that receives scans `autofocus` inside the dialog; the focus trap moves focus there on\n  open, so the keyboard wedge does not type into the page behind.\n- Feedback for scan success or error: color plus icon plus text (and vibration if available), never color only; glare\n  makes color alone unreliable.\n- **Admin**: keyboard operation of tables and filters matters more than on the phone; verify Tab order and Escape in\n  stacked dialogs.",
     "pitfalls": "- The 48px tap target is invisible and may overlap a neighbour: keep at least 8px between small buttons on touch screens, or the taps land on the wrong one (inferred from source: pkg:src/components/MButton.vue:111-117).\n- `MDialog` without a title (and without a title slot) has no `aria-labelledby`; pass `title`.\n- Do not disable `v-focus-ring` to \"clean up\" the UI; keyboard users lose orientation.\n- Reduced motion on a warehouse tablet is rare, but cheap to honour: never gate a workflow on an animation ending."
@@ -205,87 +205,87 @@
     },
     {
      "ref": "pkg:src/components/MButton.vue:152-156",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButton.vue#L152-L156"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue#L152-L156"
     },
     {
      "ref": "pkg:src/components/MButtonGroup.vue:90-94",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButtonGroup.vue#L90-L94"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButtonGroup.vue#L90-L94"
     },
     {
      "ref": "pkg:src/components/MTopAppBar.vue:250-255",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTopAppBar.vue#L250-L255"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTopAppBar.vue#L250-L255"
     },
     {
      "ref": "pkg:src/components/MCheckbox.vue:61-69",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MCheckbox.vue#L61-L69"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MCheckbox.vue#L61-L69"
     },
     {
      "ref": "pkg:src/components/MDialog.vue:105-115",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MDialog.vue#L105-L115"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MDialog.vue#L105-L115"
     },
     {
      "ref": "pkg:src/components/MDialog.vue:173-175",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MDialog.vue#L173-L175"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MDialog.vue#L173-L175"
     },
     {
      "ref": "pkg:src/components/MMenu.vue",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MMenu.vue"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MMenu.vue"
     },
     {
      "ref": "pkg:src/components/MAlert.vue:36-46",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MAlert.vue#L36-L46"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MAlert.vue#L36-L46"
     },
     {
      "ref": "pkg:src/components/MChip.vue:41",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MChip.vue#L41"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MChip.vue#L41"
     },
     {
      "ref": "pkg:src/composables/_useEscapeStack.ts:1-35",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_useEscapeStack.ts#L1-L35"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useEscapeStack.ts#L1-L35"
     },
     {
      "ref": "pkg:src/components/MContainerTransform.vue:182-201",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MContainerTransform.vue#L182-L201"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MContainerTransform.vue#L182-L201"
     },
     {
      "ref": "pkg:src/composables/useConfetti.ts:118",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useConfetti.ts#L118"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useConfetti.ts#L118"
     },
     {
      "ref": "pkg:src/composables/useScrollReveal.ts:51",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useScrollReveal.ts#L51"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useScrollReveal.ts#L51"
     },
     {
      "ref": "pkg:src/components/MAnimatedNumber.vue:139-213",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MAnimatedNumber.vue#L139-L213"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MAnimatedNumber.vue#L139-L213"
     },
     {
-     "ref": "pkg:src/composables/useLocale.ts:658-673",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useLocale.ts#L658-L673"
+     "ref": "pkg:src/composables/useLocale.ts:666-681",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useLocale.ts#L666-L681"
     },
     {
      "ref": "pkg:src/__tests__/MDialog.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/MDialog.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/MDialog.test.ts"
     },
     {
      "ref": "pkg:src/components/MIcon.vue",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MIcon.vue"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIcon.vue"
     },
     {
      "ref": "pkg:src/components/MTransition.vue",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTransition.vue"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTransition.vue"
     },
     {
      "ref": "pkg:src/components/MIconButton.vue:188-191",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MIconButton.vue#L188-L191"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIconButton.vue#L188-L191"
     },
     {
      "ref": "pkg:src/composables/_useFocusTrap.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_useFocusTrap.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useFocusTrap.ts"
     },
     {
-     "ref": "lib@79fce0d:CHANGELOG.md",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/CHANGELOG.md"
+     "ref": "lib@ed784d6:CHANGELOG.md",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/CHANGELOG.md"
     }
    ],
    "verified": {
@@ -728,7 +728,7 @@
    ],
    "sections": {
     "summary": "Material 3 colors are **roles**, not swatches: every role has a job (fill an accent element, carry text on that fill,\npaint a surface, draw a boundary). M3UI defines all of them as Tailwind v4 `@theme` variables in `theme.css`\n(`--color-*`), redefines them for `.dark`, for every palette (`[data-palette]`) and for contrast levels\n(`[data-contrast]`), so a component styled with role utilities follows every theme change for free\n(source: pkg:src/styles/theme.css:23-93; pkg:src/styles/theme.css:282-338).",
-    "principles": "### roles-not-hues\n\nChoose the role that matches the element's job: accents for emphasis, surfaces for large calm areas, outline for\nboundaries, error for problems (source: https://m3.material.io/styles/color/roles). In M3UI write `bg-primary`,\n`text-on-surface-variant`, `border-outline-variant`; never a hex value or a Tailwind palette color such as `bg-green-600`,\nwhich would ignore palettes, dark mode and contrast.\n\n### on-color-pairing\n\nEach filled role has an on-role for content placed on it. Mixing pairs (text in `primary` on `primary-container`,\n`on-surface` on `secondary-container`) can break legibility when the scheme or the contrast level changes\n(source: https://m3.material.io/styles/color/roles). Components already pair correctly, e.g. filled `MButton` is\n`bg-primary text-on-primary`, tonal is `bg-secondary-container text-on-secondary-container`\n(source: pkg:src/components/MButton.vue:171-197).\n\n### containers-are-fills\n\n`*-container` roles are fills for foreground elements (buttons, chips, cards, banners); they are not meant for text\nor icons (source: https://m3.material.io/styles/color/roles).\n\n### surface-container-ladder\n\nM3 replaced shadow-based \"surface at +1…+5\" with tone-based surface containers. Nest regions by stepping up the ladder\n(`surface` → `surface-container-low` → `surface-container` → `-high` → `-highest`) and use `surface-dim` /\n`surface-bright` to separate large regions (source: https://m3.material.io/styles/color/roles). In M3UI elevated\n`MCard` is `bg-surface-container-low` with `shadow-elevation-1` (source: pkg:src/components/MCard.vue:80-104) and a\nsurface `MToolbar` is `bg-surface-container` (source: pkg:src/components/MToolbar.vue:51-52).\n\n### variant-means-lower-emphasis\n\n`on-surface-variant` is for supporting text and inactive icons; `outline-variant` for decorative dividers and card\noutlines, while `outline` marks boundaries that matter, such as a text field (source: https://m3.material.io/styles/color/roles).\n\n### fixed-accents\n\n`primary-fixed`, `primary-fixed-dim`, `on-primary-fixed`, `on-primary-fixed-variant` (and secondary/tertiary) stay the\nsame in light and dark; `theme.css` does not override them under `.dark` (source: pkg:src/styles/theme.css:39-51;\npkg:src/styles/theme.css:282-338).\n\n### inverse-for-contrast-moments\n\nInverse roles create a reversed surface (snackbar, plain tooltip, a dark card on a light page)\n(source: https://m3.material.io/styles/color/roles).\n\n### semantic-status-colors\n\nM3's scheme has `error` but no success or warning; extra semantic colors are custom colors built with the same tonal\nlogic (source: https://m3.material.io/styles/color/advanced/define-new-colors). M3UI ships two such families as library\nextensions: `success` (green) and, since 1.11.0, `warning` (amber), each as `<name>`, `on-<name>`, `<name>-container`\nand `on-<name>-container`, light and dark in `theme.css` (source: pkg:src/styles/theme.css:58-68;\npkg:src/styles/theme.css:305-313). A generated scheme (`generateScheme`, `setSeed`, `MScheme`, `schemeToCss`) adds\nboth families as M3 custom colors harmonized with the seed, as Android does (source:\npkg:src/composables/dynamicColor.ts:30-33; pkg:src/composables/dynamicColor.ts:80-97). There is no `info` role.\n\n#### Which semantic roles exist (1.11.0)\n\n| Role family | In `theme.css` | From a generated scheme (`setSeed`, `MScheme`, `schemeToCss`) | Ready-made palettes (`data-palette`) |\n|---|---|---|---|\n| `error*` | yes, light and `.dark` | yes (in `schemeRoles`) | yes |\n| `success*` | yes (#2e7d32 base) | yes, harmonized with the seed | no: the `theme.css` green |\n| `warning*` | yes (#ffb300 base, tone 40 `#7e5700`) | yes, harmonized with the seed | no: the `theme.css` amber |\n| `info*` | no | no | no |\n\n(source: pkg:src/styles/theme.css:58-68; pkg:src/styles/theme.css:305-313; pkg:src/composables/dynamicColor.ts:80-97)\n\nComponents paint statuses with these roles: `MAlert` (`warning-container`, `success-container`, `error-container`, and\n`primary-container` for `info`), `MResult type=\"warning\"`, `MSnackbar` and `useToast` (success and warning containers;\n`info` stays `secondary-container`), `MChip` (`tone` `warning` is a named tone), `MStatCard` and `MKanban` columns\n(`color=\"warning\"`) (source: pkg:src/components/MAlert.vue:34-55; pkg:src/components/MSnackbar.vue:50-87;\npkg:src/components/MChip.vue:20; pkg:src/components/MChip.vue:102; pkg:src/components/MStatCard.vue:23;\nlib@79fce0d:CHANGELOG.md:31).\n\n```vue\n<script setup lang=\"ts\">\nimport { MIcon } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <div class=\"flex items-start gap-3 rounded-md bg-warning-container p-4 text-on-warning-container\" role=\"status\">\n    <MIcon name=\"warning\" class=\"text-warning\" />\n    <p class=\"text-body-medium\">Zapas poniżej minimum: zamów dostawę.</p>\n  </div>\n</template>\n```\n\nBehaviour of the status roles:\n\n- **Ready-made palettes do not change them.** The `[data-palette='…']` blocks in `palettes.css` set only the M3 roles, so\n  `success` and `warning` keep the `theme.css` colors in every ready-made palette; a seed (`setSeed`, `MScheme`) does\n  harmonize them (source: pkg:src/composables/dynamicColor.ts:80-97).\n- **They fade on a theme switch** like the other roles: the transition list covers the `success` and `warning`\n  families (source: pkg:src/composables/_themeTransition.ts:13-20).\n- **JavaScript reads them like any role:** `useThemeTokens(['warning'] as const)` returns `colors.value.warning` (source:\n  pkg:src/composables/useThemeTokens.ts:59-63).\n- **An `info` role** is still missing: add it with your own `@theme` variables (four in light, four in `.dark`), the same\n  way the library declares `success` (source: pkg:src/styles/theme.css:16; pkg:src/styles/theme.css:58-68).",
+    "principles": "### roles-not-hues\n\nChoose the role that matches the element's job: accents for emphasis, surfaces for large calm areas, outline for\nboundaries, error for problems (source: https://m3.material.io/styles/color/roles). In M3UI write `bg-primary`,\n`text-on-surface-variant`, `border-outline-variant`; never a hex value or a Tailwind palette color such as `bg-green-600`,\nwhich would ignore palettes, dark mode and contrast.\n\n### on-color-pairing\n\nEach filled role has an on-role for content placed on it. Mixing pairs (text in `primary` on `primary-container`,\n`on-surface` on `secondary-container`) can break legibility when the scheme or the contrast level changes\n(source: https://m3.material.io/styles/color/roles). Components already pair correctly, e.g. filled `MButton` is\n`bg-primary text-on-primary`, tonal is `bg-secondary-container text-on-secondary-container`\n(source: pkg:src/components/MButton.vue:171-197).\n\n### containers-are-fills\n\n`*-container` roles are fills for foreground elements (buttons, chips, cards, banners); they are not meant for text\nor icons (source: https://m3.material.io/styles/color/roles).\n\n### surface-container-ladder\n\nM3 replaced shadow-based \"surface at +1…+5\" with tone-based surface containers. Nest regions by stepping up the ladder\n(`surface` → `surface-container-low` → `surface-container` → `-high` → `-highest`) and use `surface-dim` /\n`surface-bright` to separate large regions (source: https://m3.material.io/styles/color/roles). In M3UI elevated\n`MCard` is `bg-surface-container-low` with `shadow-elevation-1` (source: pkg:src/components/MCard.vue:80-104) and a\nsurface `MToolbar` is `bg-surface-container` (source: pkg:src/components/MToolbar.vue:51-52).\n\n### variant-means-lower-emphasis\n\n`on-surface-variant` is for supporting text and inactive icons; `outline-variant` for decorative dividers and card\noutlines, while `outline` marks boundaries that matter, such as a text field (source: https://m3.material.io/styles/color/roles).\n\n### fixed-accents\n\n`primary-fixed`, `primary-fixed-dim`, `on-primary-fixed`, `on-primary-fixed-variant` (and secondary/tertiary) stay the\nsame in light and dark; `theme.css` does not override them under `.dark` (source: pkg:src/styles/theme.css:39-51;\npkg:src/styles/theme.css:282-338).\n\n### inverse-for-contrast-moments\n\nInverse roles create a reversed surface (snackbar, plain tooltip, a dark card on a light page)\n(source: https://m3.material.io/styles/color/roles).\n\n### semantic-status-colors\n\nM3's scheme has `error` but no success or warning; extra semantic colors are custom colors built with the same tonal\nlogic (source: https://m3.material.io/styles/color/advanced/define-new-colors). M3UI ships two such families as library\nextensions: `success` (green) and, since 1.11.0, `warning` (amber), each as `<name>`, `on-<name>`, `<name>-container`\nand `on-<name>-container`, light and dark in `theme.css` (source: pkg:src/styles/theme.css:58-68;\npkg:src/styles/theme.css:305-313). A generated scheme (`generateScheme`, `setSeed`, `MScheme`, `schemeToCss`) adds\nboth families as M3 custom colors harmonized with the seed, as Android does (source:\npkg:src/composables/dynamicColor.ts:30-33; pkg:src/composables/dynamicColor.ts:80-97). There is no `info` role.\n\n#### Which semantic roles exist (1.11.0)\n\n| Role family | In `theme.css` | From a generated scheme (`setSeed`, `MScheme`, `schemeToCss`) | Ready-made palettes (`data-palette`) |\n|---|---|---|---|\n| `error*` | yes, light and `.dark` | yes (in `schemeRoles`) | yes |\n| `success*` | yes (#2e7d32 base) | yes, harmonized with the seed | no: the `theme.css` green |\n| `warning*` | yes (#ffb300 base, tone 40 `#7e5700`) | yes, harmonized with the seed | no: the `theme.css` amber |\n| `info*` | no | no | no |\n\n(source: pkg:src/styles/theme.css:58-68; pkg:src/styles/theme.css:305-313; pkg:src/composables/dynamicColor.ts:80-97)\n\nComponents paint statuses with these roles: `MAlert` (`warning-container`, `success-container`, `error-container`, and\n`primary-container` for `info`), `MResult type=\"warning\"`, `MSnackbar` and `useToast` (success and warning containers;\n`info` stays `secondary-container`), `MChip` (`tone` `warning` is a named tone), `MStatCard` and `MKanban` columns\n(`color=\"warning\"`) (source: pkg:src/components/MAlert.vue:34-55; pkg:src/components/MSnackbar.vue:50-87;\npkg:src/components/MChip.vue:20; pkg:src/components/MChip.vue:102; pkg:src/components/MStatCard.vue:23;\nlib@ed784d6:CHANGELOG.md:60).\n\n```vue\n<script setup lang=\"ts\">\nimport { MIcon } from '@m3ui-vue/m3ui-vue'\n</script>\n\n<template>\n  <div class=\"flex items-start gap-3 rounded-md bg-warning-container p-4 text-on-warning-container\" role=\"status\">\n    <MIcon name=\"warning\" class=\"text-warning\" />\n    <p class=\"text-body-medium\">Zapas poniżej minimum: zamów dostawę.</p>\n  </div>\n</template>\n```\n\nBehaviour of the status roles:\n\n- **Ready-made palettes do not change them.** The `[data-palette='…']` blocks in `palettes.css` set only the M3 roles, so\n  `success` and `warning` keep the `theme.css` colors in every ready-made palette; a seed (`setSeed`, `MScheme`) does\n  harmonize them (source: pkg:src/composables/dynamicColor.ts:80-97).\n- **They fade on a theme switch** like the other roles: the transition list covers the `success` and `warning`\n  families (source: pkg:src/composables/_themeTransition.ts:13-20).\n- **JavaScript reads them like any role:** `useThemeTokens(['warning'] as const)` returns `colors.value.warning` (source:\n  pkg:src/composables/useThemeTokens.ts:59-63).\n- **An `info` role** is still missing: add it with your own `@theme` variables (four in light, four in `.dark`), the same\n  way the library declares `success` (source: pkg:src/styles/theme.css:16; pkg:src/styles/theme.css:58-68).",
     "m3ui": "- Tokens: 52 color roles in `api.json theme.colors`, each a `--color-<role>` variable and Tailwind utilities\n  (`bg-`, `text-`, `border-`, `ring-`, `fill-`, `stroke-`, `divide-`, opacity modifiers like `bg-on-surface/10`).\n- Props that take a role: `MButton.color`, `MIconButton.color`, `MIconButton.contentColor`, `MButton.contentColor`,\n  `MChip.tone`, `MProgressBar.color`, `MText.color` (role list), `MToolbar.color`, `MAppBar.color`.\n- For values JS needs (canvas, chart datasets, MapLibre paint), read the live role with `useThemeTokens(['primary'])`\n  instead of hard-coding a color.\n- Scope a different scheme to one subtree with `MScheme` (see dynamic-color-and-palettes).",
     "guide": "- **Touch / mobile flows**: never rely on color alone for status feedback. Pair status color with an icon and clear text: success = `bg-success-container text-on-success-container` + `check_circle`; warning = `bg-warning-container text-on-warning-container` + `warning`; error = `bg-error-container text-on-error-container` + `error`. Keep the main CTA on `primary` so it stands out as the single strongest accent.\n- **High-emphasis hero cards**: use `bg-inverse-surface text-inverse-on-surface` with `text-inverse-primary` for actions, or wrap a subtree in `MScheme` with a dedicated palette/seed if nested components must recolor.\n- **Dense dashboards / admin views**: put tables on `surface`, toolbars and filters on `surface-container`, side panels on `surface-container-low`, and dividers on `outline-variant`. Use `tertiary` sparingly for attention states and `error` only for failures.\n- Custom brand colors belong in a palette or `seed` (see dynamic-color-and-palettes), not as ad-hoc hex classes in templates.",
     "pitfalls": "- Hex values or Tailwind palette classes (`text-red-600`) bypass themes and contrast tokens.\n- `success*` and `warning*` keep the `theme.css` colors under a ready-made palette (`data-palette`); only a seed harmonizes them. On a strongly colored palette check their contrast (source: pkg:src/composables/dynamicColor.ts:80-97).\n- An app that defined its own `--color-warning*` before 1.11.0 now declares the role twice; the definition that comes later in the CSS wins. Drop the app's block to use the library's role (inferred from source: pkg:src/styles/theme.css:65-68).\n- `MAlert type=\"info\"` is `primary-container`, not `secondary-container` like the info toast (source: pkg:src/components/MAlert.vue:35-39; pkg:src/components/MSnackbar.vue:51-60).\n- `on-*-container` text on a plain `surface` is not a valid pair; use `on-surface` or the accent role itself."
@@ -744,55 +744,55 @@
     },
     {
      "ref": "pkg:src/styles/theme.css:23-93",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L23-L93"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L23-L93"
     },
     {
      "ref": "pkg:src/styles/theme.css:282-338",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L282-L338"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L282-L338"
     },
     {
      "ref": "pkg:src/components/MButton.vue:171-197",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButton.vue#L171-L197"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue#L171-L197"
     },
     {
      "ref": "pkg:src/components/MAlert.vue:34-55",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MAlert.vue#L34-L55"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MAlert.vue#L34-L55"
     },
     {
      "ref": "pkg:src/components/MSnackbar.vue:50-87",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSnackbar.vue#L50-L87"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSnackbar.vue#L50-L87"
     },
     {
      "ref": "pkg:src/components/MChip.vue:20-107",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MChip.vue#L20-L107"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MChip.vue#L20-L107"
     },
     {
      "ref": "pkg:src/components/MStatCard.vue:23-39",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MStatCard.vue#L23-L39"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MStatCard.vue#L23-L39"
     },
     {
      "ref": "pkg:src/components/MScheme.vue:5-16",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MScheme.vue#L5-L16"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MScheme.vue#L5-L16"
     },
     {
      "ref": "pkg:src/composables/_themeTransition.ts:13-67",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_themeTransition.ts#L13-L67"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_themeTransition.ts#L13-L67"
     },
     {
      "ref": "pkg:src/composables/useThemeTokens.ts:59-63",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useThemeTokens.ts#L59-L63"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useThemeTokens.ts#L59-L63"
     },
     {
      "ref": "pkg:src/components/MCard.vue:80-104",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MCard.vue#L80-L104"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MCard.vue#L80-L104"
     },
     {
      "ref": "pkg:src/components/MToolbar.vue:51-52",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MToolbar.vue#L51-L52"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MToolbar.vue#L51-L52"
     },
     {
      "ref": "pkg:src/composables/dynamicColor.ts:34",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/dynamicColor.ts#L34"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/dynamicColor.ts#L34"
     }
    ],
    "verified": {
@@ -936,47 +936,47 @@
     },
     {
      "ref": "pkg:src/styles/theme.css:278-285",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L278-L285"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L278-L285"
     },
     {
      "ref": "pkg:src/styles/theme.css:343-368",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L343-L368"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L343-L368"
     },
     {
      "ref": "pkg:src/composables/useTheme.ts:9-81",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useTheme.ts#L9-L81"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useTheme.ts#L9-L81"
     },
     {
      "ref": "pkg:src/composables/useColorPalette.ts:105-136",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useColorPalette.ts#L105-L136"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useColorPalette.ts#L105-L136"
     },
     {
      "ref": "pkg:src/composables/useColorPalette.ts:296-316",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useColorPalette.ts#L296-L316"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useColorPalette.ts#L296-L316"
     },
     {
      "ref": "pkg:src/composables/themeInitScript.ts:4-54",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/themeInitScript.ts#L4-L54"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/themeInitScript.ts#L4-L54"
     },
     {
      "ref": "pkg:src/composables/_themeTransition.ts:2-49",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_themeTransition.ts#L2-L49"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_themeTransition.ts#L2-L49"
     },
     {
      "ref": "pkg:src/plugin.ts:51-68",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/plugin.ts#L51-L68"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/plugin.ts#L51-L68"
     },
     {
      "ref": "pkg:src/__tests__/contrast.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/contrast.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/contrast.test.ts"
     },
     {
      "ref": "pkg:src/__tests__/themeInitScript.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/themeInitScript.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/themeInitScript.test.ts"
     },
     {
      "ref": "pkg:package.json:100-101",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/package.json#L100-L101"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/package.json#L100-L101"
     },
     {
      "ref": "nuxt:dist/module.d.mts:42-61",
@@ -988,7 +988,7 @@
     },
     {
      "ref": "pkg:src/styles/palettes-contrast.css",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/palettes-contrast.css"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/palettes-contrast.css"
     }
    ],
    "verified": {
@@ -1177,47 +1177,47 @@
     },
     {
      "ref": "pkg:src/composables/dynamicColor.ts:6-149",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/dynamicColor.ts#L6-L149"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/dynamicColor.ts#L6-L149"
     },
     {
      "ref": "pkg:src/composables/useColorPalette.ts:7-80",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useColorPalette.ts#L7-L80"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useColorPalette.ts#L7-L80"
     },
     {
      "ref": "pkg:src/composables/useColorPalette.ts:269-320",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useColorPalette.ts#L269-L320"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useColorPalette.ts#L269-L320"
     },
     {
      "ref": "pkg:src/plugin.ts:28-68",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/plugin.ts#L28-L68"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/plugin.ts#L28-L68"
     },
     {
      "ref": "pkg:src/components/MScheme.vue:46-60",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MScheme.vue#L46-L60"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MScheme.vue#L46-L60"
     },
     {
      "ref": "pkg:src/__tests__/dynamicColor.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/dynamicColor.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/dynamicColor.test.ts"
     },
     {
      "ref": "pkg:src/__tests__/MScheme.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/MScheme.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/MScheme.test.ts"
     },
     {
      "ref": "pkg:src/__tests__/useColorPalette.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/useColorPalette.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/useColorPalette.test.ts"
     },
     {
      "ref": "pkg:src/styles/palettes.css:1-60",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/palettes.css#L1-L60"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/palettes.css#L1-L60"
     },
     {
      "ref": "pkg:README.md:385-442",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/README.md#L385-L442"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/README.md#L385-L442"
     },
     {
      "ref": "pkg:src/composables/themeInitScript.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/themeInitScript.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/themeInitScript.ts"
     }
    ],
    "verified": {
@@ -1383,23 +1383,23 @@
     },
     {
      "ref": "pkg:src/styles/theme.css:158-163",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L158-L163"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L158-L163"
     },
     {
      "ref": "pkg:src/components/MCard.vue:80-104",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MCard.vue#L80-L104"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MCard.vue#L80-L104"
     },
     {
      "ref": "pkg:src/components/MButton.vue:171-197",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButton.vue#L171-L197"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue#L171-L197"
     },
     {
      "ref": "pkg:src/components/MTopAppBar.vue:44",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTopAppBar.vue#L44"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTopAppBar.vue#L44"
     },
     {
      "ref": "pkg:src/directives/vScrollElevation.ts:10-18",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/directives/vScrollElevation.ts#L10-L18"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vScrollElevation.ts#L10-L18"
     }
    ],
    "verified": {
@@ -1591,27 +1591,27 @@
     },
     {
      "ref": "pkg:src/components/MButton.vue:42-49",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButton.vue#L42-L49"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue#L42-L49"
     },
     {
      "ref": "pkg:src/components/MButton.vue:141-156",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButton.vue#L141-L156"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue#L141-L156"
     },
     {
      "ref": "pkg:src/components/MButton.vue:173-203",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButton.vue#L173-L203"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue#L173-L203"
     },
     {
      "ref": "pkg:src/components/MFab.vue:38-41",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MFab.vue#L38-L41"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MFab.vue#L38-L41"
     },
     {
      "ref": "pkg:src/styles/theme.css:165-276",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L165-L276"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L165-L276"
     },
     {
      "ref": "pkg:src/components/MBottomAppBar.vue:1-12",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MBottomAppBar.vue#L1-L12"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MBottomAppBar.vue#L1-L12"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -1860,55 +1860,55 @@
     },
     {
      "ref": "pkg:src/components/MButton.vue:1-62",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButton.vue#L1-L62"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue#L1-L62"
     },
     {
      "ref": "pkg:src/components/MIconButton.vue:30-67",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MIconButton.vue#L30-L67"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIconButton.vue#L30-L67"
     },
     {
      "ref": "pkg:src/components/MToggleButton.vue:1-35",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MToggleButton.vue#L1-L35"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MToggleButton.vue#L1-L35"
     },
     {
      "ref": "pkg:src/components/MButtonGroup.vue:1-40",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButtonGroup.vue#L1-L40"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButtonGroup.vue#L1-L40"
     },
     {
      "ref": "pkg:src/components/MButtonGroup.vue:85-95",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButtonGroup.vue#L85-L95"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButtonGroup.vue#L85-L95"
     },
     {
      "ref": "pkg:src/components/MSplitButton.vue:1-12",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSplitButton.vue#L1-L12"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSplitButton.vue#L1-L12"
     },
     {
      "ref": "pkg:src/components/MFab.vue:30-80",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MFab.vue#L30-L80"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MFab.vue#L30-L80"
     },
     {
      "ref": "pkg:src/components/MFabMenu.vue:1-12",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MFabMenu.vue#L1-L12"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MFabMenu.vue#L1-L12"
     },
     {
      "ref": "pkg:src/components/MToolbar.vue:1-40",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MToolbar.vue#L1-L40"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MToolbar.vue#L1-L40"
     },
     {
      "ref": "pkg:src/components/MLoadingIndicator.vue:1-36",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MLoadingIndicator.vue#L1-L36"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MLoadingIndicator.vue#L1-L36"
     },
     {
      "ref": "pkg:src/components/MTopAppBar.vue:1-60",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTopAppBar.vue#L1-L60"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTopAppBar.vue#L1-L60"
     },
     {
      "ref": "pkg:src/components/MNavigationSuite.vue:1-12",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MNavigationSuite.vue#L1-L12"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationSuite.vue#L1-L12"
     },
     {
      "ref": "pkg:README.md:152-162",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/README.md#L152-L162"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/README.md#L152-L162"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -2044,11 +2044,11 @@
    ],
    "tokens": [],
    "sections": {
-    "summary": "`M3Locale` is a flat interface of 775 keys (api.json `locale`), starting with `lang` (BCP-47) and covering common\nwords, pickers, tables, aria texts, drag-and-drop announcements, editors, results and more (source:\npkg:src/composables/useLocale.ts:1-12; pkg:dist/api.json). English is built in as `defaultLocale`; presets exist for\n`es`, `fr`, `pt`, `de`, `ja`, `zh`, `ko`, the right-to-left `ar` (Arabic, since 1.9.0) and **`pl` (Polish, since\n1.11.0)** (source: pkg:src/locales/index.ts:1-10; lib@79fce0d:CHANGELOG.md:100). A partial object of your own still works:\nanything you omit stays English (source: pkg:src/composables/useLocale.ts:1823-1832). Dates\nand numbers inside components use `Intl` with `locale.lang` (source: pkg:src/components/MAvailabilityCalendar.vue:179-205).",
-    "principles": "### translate-built-in-strings\n\n`createM3UI({ locale })` accepts a partial object or ref (source: pkg:src/plugin.ts:59). `useToast()` and\n`useNotification()` mount in their own app, so the plugin also stores the locale for them (source:\npkg:src/composables/useLocale.ts:1750-1821). The Nuxt module takes a preset code, `'auto'` or your own object (source:\nnuxt:dist/module.d.mts:17-22); `'auto'` maps the `@nuxtjs/i18n` tag to a preset, English where there is none (source:\nnuxt:dist/runtime/plugin.js:35-40). Since 0.8.0 `'pl'` is one of the codes, so `locale: 'pl'` and `'auto'` with a\nPolish `@nuxtjs/i18n` language both give `plLocale` (source: nuxt:dist/module.d.mts:5-23).\n\n### lang-drives-formatting\n\nSet `lang: 'pl'` in your locale object; otherwise `Intl` formatting stays English even when the labels are Polish\n(inferred from source: pkg:src/components/MAvailabilityCalendar.vue:92-187 uses `locale.lang`, default `'en'`\npkg:src/composables/useLocale.ts:946).\n\n### placeholders-and-plurals\n\nSince 1.11.0 components fill their templates with `formatMessage(template, vars, lang)`, which understands ICU-style\nplural blocks, `{count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}`, and picks the form with\n`Intl.PluralRules` for `locale.lang` (source: pkg:src/composables/useLocale.ts:1759-1820;\npkg:src/components/MPagination.vue:38-40). `plLocale` uses such blocks for its counts (source: pkg:src/locales/pl.ts:3-4).\n`formatMessage` is exported, so your own strings can use the same syntax. A few templates are still filled with\n`String.replace` (`MBodyMap`, `MDashboardGrid`); keep plural blocks out of those keys (source:\npkg:src/components/MBodyMap.vue:109-110; pkg:src/components/MDashboardGrid.vue:260).\n\n### mirror-for-rtl\n\nSince 1.9.0 the components mirror when the page (or any ancestor) has `dir=\"rtl\"`: spacing, alignment, borders and\ncorners follow the reading direction, directional icons are drawn mirrored (`MIcon` `mirror`, by default only the\nicons that point along the text), and `MSlider`, `MSwitch`, `MProgressBar`, `MNavigationDrawer`, `MSideSheet`,\n`MSplitter`, `MListDetail`, menus and pickers follow it. `MPinInput`'s boxes, code components (`MCodeEditor`,\n`MTerminal`, `MDiffViewer`), maps, charts, timelines, canvases and media controls stay as they are (source:\nlib@79fce0d:CHANGELOG.md:99; pkg:src/components/MIcon.vue:7-33). Logical values replace physical ones where an\nedge is chosen: `MNavigationDrawer` `side` (`start` default), `MBadge` `position` (`top-end` default) and `MMenu`\n`align` (`end` default) swap sides, while `left` and `right` stay physical (source: lib@79fce0d:CHANGELOG.md:102;\npkg:src/components/MNavigationDrawer.vue:76-88). Your own markup can use the `m3-rtl:` Tailwind variant, which goes by\nthe nearest `dir`, and the `--m3-dir` variable (1 or -1) (source: pkg:src/styles/theme.css:349-355;\nlib@79fce0d:CHANGELOG.md:104). Since 1.10.2 `m3-rtl:` matches the `dir` attribute itself (`[dir='rtl']` and its\ndescendants, minus a nested `dir=\"ltr\"`) instead of `:dir(rtl)`, because Tailwind's lightningcss rewrites `:dir(rtl)`\ninto `:lang(ar)`, `:lang(he)`… checks, so a `dir=\"rtl\"` page with another `lang` was not mirrored. The one case it\nmisses is right-to-left inside left-to-right inside right-to-left, which reads as left to right (source:\npkg:src/styles/theme.css:6-11).\n\nSwitching the direction at runtime (with the language) works by setting `dir` on `<html>`: components that decide\nonce, like the drawer's edge, follow a change on `<html>` and `<body>`. A `dir` on an inner element mirrors only what is\ninside it; menus, dialogs and drawers opened from there are rendered at the end of the body and follow the page's\ndirection. Linear progress fills from the start edge, while circular progress and `MLoadingIndicator` keep turning\nclockwise, as in Compose (source: docs@6fd42e9:src/pages/RtlPage.vue:86-104; docs@6fd42e9:src/pages/RtlPage.vue:119-122).\n\nFor a server-rendered RTL app, pass `createM3UI({ dir: 'rtl' })`: the server cannot read the page's direction, so\nwithout it what is placed by the direction while rendering (the edge `MNavigationDrawer` sits on) renders left to\nright there and jumps once hydrated. The Nuxt module has a `dir` option that also sets `dir` on `<html>` (source:\npkg:src/plugin.ts:99-106; nuxt:dist/module.d.mts:67-78; lib@79fce0d:CHANGELOG.md:103). `arLocale` supplies the Arabic\nstrings only; it does not flip the layout by itself.\n### room-for-longer-text\n\nPolish labels are typically longer than English ones; check buttons, tabs, chips and rail labels at narrow widths.",
+    "summary": "`M3Locale` is a flat interface of 775 keys (api.json `locale`), starting with `lang` (BCP-47) and covering common\nwords, pickers, tables, aria texts, drag-and-drop announcements, editors, results and more (source:\npkg:src/composables/useLocale.ts:1-12; pkg:dist/api.json). English is built in as `defaultLocale`; presets exist for\n`es`, `fr`, `pt`, `de`, `ja`, `zh`, `ko`, the right-to-left `ar` (Arabic, since 1.9.0) and **`pl` (Polish, since\n1.11.0)** (source: pkg:src/locales/index.ts:1-10; lib@ed784d6:CHANGELOG.md:129). A partial object of your own still works:\nanything you omit stays English (source: pkg:src/composables/useLocale.ts:1927-1936). Dates\nand numbers inside components use `Intl` with `locale.lang` (source: pkg:src/components/MAvailabilityCalendar.vue:179-205).",
+    "principles": "### translate-built-in-strings\n\n`createM3UI({ locale })` accepts a partial object or ref (source: pkg:src/plugin.ts:59). `useToast()` and\n`useNotification()` mount in their own app, so the plugin also stores the locale for them (source:\npkg:src/composables/useLocale.ts:1854-1925). The Nuxt module takes a preset code, `'auto'` or your own object (source:\nnuxt:dist/module.d.mts:17-22); `'auto'` maps the `@nuxtjs/i18n` tag to a preset, English where there is none (source:\nnuxt:dist/runtime/plugin.js:35-40). Since 0.8.0 `'pl'` is one of the codes, so `locale: 'pl'` and `'auto'` with a\nPolish `@nuxtjs/i18n` language both give `plLocale` (source: nuxt:dist/module.d.mts:5-23).\n\n### lang-drives-formatting\n\nSet `lang: 'pl'` in your locale object; otherwise `Intl` formatting stays English even when the labels are Polish\n(inferred from source: pkg:src/components/MAvailabilityCalendar.vue:92-187 uses `locale.lang`, default `'en'`\npkg:src/composables/useLocale.ts:1006).\n\n### placeholders-and-plurals\n\nSince 1.11.0 components fill their templates with `formatMessage(template, vars, lang)`, which understands ICU-style\nplural blocks, `{count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}`, and picks the form with\n`Intl.PluralRules` for `locale.lang` (source: pkg:src/composables/useLocale.ts:1863-1924;\npkg:src/components/MPagination.vue:38-40). `plLocale` uses such blocks for its counts (source: pkg:src/locales/pl.ts:3-4).\n`formatMessage` is exported, so your own strings can use the same syntax. A few templates are still filled with\n`String.replace` (`MBodyMap`, `MDashboardGrid`); keep plural blocks out of those keys (source:\npkg:src/components/MBodyMap.vue:109-110; pkg:src/components/MDashboardGrid.vue:260).\n\n### mirror-for-rtl\n\nSince 1.9.0 the components mirror when the page (or any ancestor) has `dir=\"rtl\"`: spacing, alignment, borders and\ncorners follow the reading direction, directional icons are drawn mirrored (`MIcon` `mirror`, by default only the\nicons that point along the text), and `MSlider`, `MSwitch`, `MProgressBar`, `MNavigationDrawer`, `MSideSheet`,\n`MSplitter`, `MListDetail`, menus and pickers follow it. `MPinInput`'s boxes, code components (`MCodeEditor`,\n`MTerminal`, `MDiffViewer`), maps, charts, timelines, canvases and media controls stay as they are (source:\nlib@ed784d6:CHANGELOG.md:128; pkg:src/components/MIcon.vue:7-33). Logical values replace physical ones where an\nedge is chosen: `MNavigationDrawer` `side` (`start` default), `MBadge` `position` (`top-end` default) and `MMenu`\n`align` (`end` default) swap sides, while `left` and `right` stay physical (source: lib@ed784d6:CHANGELOG.md:131;\npkg:src/components/MNavigationDrawer.vue:76-88). Your own markup can use the `m3-rtl:` Tailwind variant, which goes by\nthe nearest `dir`, and the `--m3-dir` variable (1 or -1) (source: pkg:src/styles/theme.css:349-355;\nlib@ed784d6:CHANGELOG.md:133). Since 1.10.2 `m3-rtl:` matches the `dir` attribute itself (`[dir='rtl']` and its\ndescendants, minus a nested `dir=\"ltr\"`) instead of `:dir(rtl)`, because Tailwind's lightningcss rewrites `:dir(rtl)`\ninto `:lang(ar)`, `:lang(he)`… checks, so a `dir=\"rtl\"` page with another `lang` was not mirrored. The one case it\nmisses is right-to-left inside left-to-right inside right-to-left, which reads as left to right (source:\npkg:src/styles/theme.css:6-11).\n\nSwitching the direction at runtime (with the language) works by setting `dir` on `<html>`: components that decide\nonce, like the drawer's edge, follow a change on `<html>` and `<body>`. A `dir` on an inner element mirrors only what is\ninside it; menus, dialogs and drawers opened from there are rendered at the end of the body and follow the page's\ndirection. Linear progress fills from the start edge, while circular progress and `MLoadingIndicator` keep turning\nclockwise, as in Compose (source: docs@a6729cf:src/pages/RtlPage.vue:86-104; docs@a6729cf:src/pages/RtlPage.vue:119-122).\n\nFor a server-rendered RTL app, pass `createM3UI({ dir: 'rtl' })`: the server cannot read the page's direction, so\nwithout it what is placed by the direction while rendering (the edge `MNavigationDrawer` sits on) renders left to\nright there and jumps once hydrated. The Nuxt module has a `dir` option that also sets `dir` on `<html>` (source:\npkg:src/plugin.ts:99-106; nuxt:dist/module.d.mts:67-78; lib@ed784d6:CHANGELOG.md:132). `arLocale` supplies the Arabic\nstrings only; it does not flip the layout by itself.\n### room-for-longer-text\n\nPolish labels are typically longer than English ones; check buttons, tabs, chips and rail labels at narrow widths.",
     "m3ui": "```ts\n// Polish preset, with a few strings changed for this app\nimport { createM3UI, formatMessage } from '@m3ui-vue/m3ui-vue'\nimport { plLocale } from '@m3ui-vue/m3ui-vue/locales'\n\nexport const plugin = createM3UI({ locale: { ...plLocale, confirm: 'Zatwierdź' } })\n\n// The same plural syntax for the app's own text\nexport const ordersLabel = (n: number) =>\n  formatMessage('{n, plural, one {# zamówienie} few {# zamówienia} many {# zamówień} other {# zamówienia}}', { n }, 'pl')\n```\n\nIn Nuxt `m3ui: { locale: 'pl' }` in `nuxt.config.ts` is enough. Use `get_setup` (topic \"locale-keys\") for the full key\nlist.\n\nA right-to-left app takes the Arabic preset and, when it is server rendered, the page direction (set `dir=\"rtl\"` on\n`<html>` as well):\n\n```ts\nimport { createM3UI } from '@m3ui-vue/m3ui-vue'\nimport { arLocale } from '@m3ui-vue/m3ui-vue/locales'\n\nexport const plugin = createM3UI({ dir: 'rtl', locale: arLocale })\n```",
     "guide": "- **Scope**: translate at least the keys of components in use (dialogs, pagination, pickers, table, search,\n  sheets, snackbar, sparkline, reorder announcements), keeping UI locale strings in your app presentation layer.\n- **Mobile & accessibility**: keep status and feedback strings short; the same locale object drives `aria` text, so a\n  localized app is not read out in English by TalkBack or VoiceOver.\n- **Formatting**: dates and totals shown by M3UI components follow `locale.lang` (e.g. `'pl'`); share one `Intl` date/number\n  formatter across custom UI rather than duplicating formatters.",
-    "pitfalls": "- Forgetting `lang: 'pl'` leaves calendars and relative time in English.\n- A custom Polish object written for 1.10 has flat `{count}` strings; switch to `plLocale` (or copy its plural blocks) to get correct forms.\n- `formatMessage` needs the language: pass `locale.lang` (or `'pl'`), otherwise English plural rules pick the form.\n- RTL needs the page direction, not only a locale: `arLocale` alone changes strings, not layout. In a server-rendered app also pass `dir` to `createM3UI` (or the Nuxt `dir` option), or direction-dependent parts such as `MNavigationDrawer` jump sides after hydration.\n- Do not write `:dir(rtl)` in your own CSS that Tailwind processes: it is lowered to `:lang()` checks and ignores `dir=\"rtl\"` on a page in another language. Use `m3-rtl:`, `[dir='rtl'] .x` or `calc(… * var(--m3-dir, 1))`; the library itself does the same since 1.10.2 (source: pkg:src/styles/theme.css:6-11; lib@79fce0d:CHANGELOG.md:51).\n- Code components (`MCodeEditor`, `MTerminal`, `MDiffViewer`), `MPinInput`, maps, charts, timelines, canvases and media controls are not mirrored on purpose.\n- In the Nuxt module the object travels through module options (inferred from source: nuxt:dist/module.mjs), so keep values plain strings."
+    "pitfalls": "- Forgetting `lang: 'pl'` leaves calendars and relative time in English.\n- A custom Polish object written for 1.10 has flat `{count}` strings; switch to `plLocale` (or copy its plural blocks) to get correct forms.\n- `formatMessage` needs the language: pass `locale.lang` (or `'pl'`), otherwise English plural rules pick the form.\n- RTL needs the page direction, not only a locale: `arLocale` alone changes strings, not layout. In a server-rendered app also pass `dir` to `createM3UI` (or the Nuxt `dir` option), or direction-dependent parts such as `MNavigationDrawer` jump sides after hydration.\n- Do not write `:dir(rtl)` in your own CSS that Tailwind processes: it is lowered to `:lang()` checks and ignores `dir=\"rtl\"` on a page in another language. Use `m3-rtl:`, `[dir='rtl'] .x` or `calc(… * var(--m3-dir, 1))`; the library itself does the same since 1.10.2 (source: pkg:src/styles/theme.css:6-11; lib@ed784d6:CHANGELOG.md:80).\n- Code components (`MCodeEditor`, `MTerminal`, `MDiffViewer`), `MPinInput`, maps, charts, timelines, canvases and media controls are not mirrored on purpose.\n- In the Nuxt module the object travels through module options (inferred from source: nuxt:dist/module.mjs), so keep values plain strings."
    },
    "sources": [
     {
@@ -2060,8 +2060,8 @@
      "url": "https://m3ui.dev/getting-started/rtl"
     },
     {
-     "ref": "docs@6fd42e9:src/pages/RtlPage.vue:86-122",
-     "url": "https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/pages/RtlPage.vue#L86-L122"
+     "ref": "docs@a6729cf:src/pages/RtlPage.vue:86-122",
+     "url": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/pages/RtlPage.vue#L86-L122"
     },
     {
      "ref": "https://m3.material.io/foundations/layout/bidirectionality-rtl",
@@ -2073,35 +2073,35 @@
     },
     {
      "ref": "pkg:src/composables/useLocale.ts:1-12",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useLocale.ts#L1-L12"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useLocale.ts#L1-L12"
     },
     {
-     "ref": "pkg:src/composables/useLocale.ts:945-949",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useLocale.ts#L945-L949"
+     "ref": "pkg:src/composables/useLocale.ts:1005-1009",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useLocale.ts#L1005-L1009"
     },
     {
-     "ref": "pkg:src/composables/useLocale.ts:1748-1832",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useLocale.ts#L1748-L1832"
+     "ref": "pkg:src/composables/useLocale.ts:1852-1936",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useLocale.ts#L1852-L1936"
     },
     {
      "ref": "pkg:src/components/MIcon.vue:7-33",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MIcon.vue#L7-L33"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIcon.vue#L7-L33"
     },
     {
      "ref": "pkg:src/components/MNavigationDrawer.vue:76-88",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MNavigationDrawer.vue#L76-L88"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationDrawer.vue#L76-L88"
     },
     {
      "ref": "pkg:src/styles/theme.css:349-355",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L349-L355"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L349-L355"
     },
     {
      "ref": "pkg:src/styles/theme.css:6-11",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L6-L11"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L6-L11"
     },
     {
-     "ref": "lib@79fce0d:CHANGELOG.md:99-104",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/CHANGELOG.md#L99-L104"
+     "ref": "lib@ed784d6:CHANGELOG.md:128-133",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/CHANGELOG.md#L128-L133"
     },
     {
      "ref": "nuxt:dist/module.d.mts:67-78",
@@ -2109,47 +2109,47 @@
     },
     {
      "ref": "pkg:src/locales/index.ts:1-10",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/locales/index.ts#L1-L10"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/locales/index.ts#L1-L10"
     },
     {
      "ref": "pkg:src/locales/de.ts:1-12",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/locales/de.ts#L1-L12"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/locales/de.ts#L1-L12"
     },
     {
      "ref": "pkg:src/plugin.ts:59",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/plugin.ts#L59"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/plugin.ts#L59"
     },
     {
      "ref": "pkg:src/plugin.ts:99-106",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/plugin.ts#L99-L106"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/plugin.ts#L99-L106"
     },
     {
      "ref": "pkg:src/plugin.ts:206-209",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/plugin.ts#L206-L209"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/plugin.ts#L206-L209"
     },
     {
      "ref": "pkg:src/components/MPagination.vue:38",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MPagination.vue#L38"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MPagination.vue#L38"
     },
     {
      "ref": "pkg:src/components/MTimeline.vue:126",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTimeline.vue#L126"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTimeline.vue#L126"
     },
     {
      "ref": "pkg:src/components/MRelativeTime.vue:21",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MRelativeTime.vue#L21"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MRelativeTime.vue#L21"
     },
     {
      "ref": "pkg:src/components/MAvailabilityCalendar.vue:92-187",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MAvailabilityCalendar.vue#L92-L187"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MAvailabilityCalendar.vue#L92-L187"
     },
     {
      "ref": "pkg:src/components/MListDetail.vue:186",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MListDetail.vue#L186"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MListDetail.vue#L186"
     },
     {
      "ref": "pkg:src/components/MRating.vue:75",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MRating.vue#L75"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MRating.vue#L75"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -2169,7 +2169,7 @@
     },
     {
      "ref": "pkg:src/locales/pl.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/locales/pl.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/locales/pl.ts"
     }
    ],
    "verified": {
@@ -2344,35 +2344,35 @@
     },
     {
      "ref": "pkg:src/components/MIcon.vue:1-55",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MIcon.vue#L1-L55"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIcon.vue#L1-L55"
     },
     {
      "ref": "pkg:src/components/MIconButton.vue:38",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MIconButton.vue#L38"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIconButton.vue#L38"
     },
     {
      "ref": "pkg:src/components/MIconButton.vue:126-138",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MIconButton.vue#L126-L138"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIconButton.vue#L126-L138"
     },
     {
      "ref": "pkg:src/components/MIconButton.vue:256",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MIconButton.vue#L256"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIconButton.vue#L256"
     },
     {
      "ref": "pkg:src/components/MTopAppBar.vue:250-255",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTopAppBar.vue#L250-L255"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTopAppBar.vue#L250-L255"
     },
     {
      "ref": "pkg:src/components/MButton.vue:152-156",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButton.vue#L152-L156"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue#L152-L156"
     },
     {
      "ref": "pkg:src/styles/theme.css:372-386",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L372-L386"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L372-L386"
     },
     {
      "ref": "pkg:README.md:33-66",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/README.md#L33-L66"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/README.md#L33-L66"
     },
     {
      "ref": "nuxt:README.md:52",
@@ -2552,51 +2552,51 @@
     },
     {
      "ref": "pkg:src/directives/vStateLayer.ts:30-43",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/directives/vStateLayer.ts#L30-L43"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vStateLayer.ts#L30-L43"
     },
     {
      "ref": "pkg:src/directives/vRipple.ts:53-73",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/directives/vRipple.ts#L53-L73"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vRipple.ts#L53-L73"
     },
     {
      "ref": "pkg:src/directives/vFocusRing.ts:35-41",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/directives/vFocusRing.ts#L35-L41"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vFocusRing.ts#L35-L41"
     },
     {
      "ref": "pkg:src/directives/vLongPress.ts:49-56",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/directives/vLongPress.ts#L49-L56"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vLongPress.ts#L49-L56"
     },
     {
      "ref": "pkg:src/directives/vSwipe.ts:17-40",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/directives/vSwipe.ts#L17-L40"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vSwipe.ts#L17-L40"
     },
     {
      "ref": "pkg:src/directives/vScrollElevation.ts:1-34",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/directives/vScrollElevation.ts#L1-L34"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vScrollElevation.ts#L1-L34"
     },
     {
      "ref": "pkg:src/styles/theme.css:438-485",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L438-L485"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L438-L485"
     },
     {
      "ref": "pkg:src/components/MButton.vue:115-118",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButton.vue#L115-L118"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue#L115-L118"
     },
     {
      "ref": "pkg:src/__tests__/vStateLayer.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/vStateLayer.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/vStateLayer.test.ts"
     },
     {
      "ref": "pkg:src/__tests__/vRipple.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/vRipple.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/vRipple.test.ts"
     },
     {
      "ref": "pkg:src/__tests__/vFocusRing.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/vFocusRing.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/vFocusRing.test.ts"
     },
     {
      "ref": "pkg:src/components/MBottomSheet.vue:249",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MBottomSheet.vue#L249"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MBottomSheet.vue#L249"
     }
    ],
    "verified": {
@@ -2808,39 +2808,39 @@
     },
     {
      "ref": "pkg:src/composables/useWindowSizeClass.ts:5-27",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useWindowSizeClass.ts#L5-L27"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useWindowSizeClass.ts#L5-L27"
     },
     {
      "ref": "pkg:src/composables/useWindowSizeClass.ts:35-111",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useWindowSizeClass.ts#L35-L111"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useWindowSizeClass.ts#L35-L111"
     },
     {
      "ref": "pkg:src/components/MListDetail.vue:1-159",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MListDetail.vue#L1-L159"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MListDetail.vue#L1-L159"
     },
     {
      "ref": "pkg:src/styles/theme.css:107-127",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L107-L127"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L107-L127"
     },
     {
      "ref": "pkg:src/components/MSupportingPane.vue:1-102",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSupportingPane.vue#L1-L102"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSupportingPane.vue#L1-L102"
     },
     {
      "ref": "pkg:src/components/MNavigationSuite.vue:62-68",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MNavigationSuite.vue#L62-L68"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationSuite.vue#L62-L68"
     },
     {
      "ref": "pkg:src/components/MResponsive.vue:10-17",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MResponsive.vue#L10-L17"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MResponsive.vue#L10-L17"
     },
     {
      "ref": "pkg:src/composables/viewportHints.ts:17-56",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/viewportHints.ts#L17-L56"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/viewportHints.ts#L17-L56"
     },
     {
      "ref": "pkg:src/__tests__/adaptiveLayouts.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/adaptiveLayouts.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/adaptiveLayouts.test.ts"
     },
     {
      "ref": "nuxt:dist/module.d.mts:42-61",
@@ -2848,7 +2848,7 @@
     },
     {
      "ref": "pkg:README.md",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/README.md"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/README.md"
     },
     {
      "ref": "pkg:dist/api.json",
@@ -3165,47 +3165,47 @@
     },
     {
      "ref": "pkg:src/styles/theme.css:129-156",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L129-L156"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L129-L156"
     },
     {
      "ref": "pkg:src/composables/motion.ts:1-100",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/motion.ts#L1-L100"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/motion.ts#L1-L100"
     },
     {
      "ref": "pkg:src/__tests__/motion.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/motion.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/motion.test.ts"
     },
     {
      "ref": "pkg:src/components/MTransition.vue:16",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTransition.vue#L16"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTransition.vue#L16"
     },
     {
      "ref": "pkg:src/components/MContainerTransform.vue:33",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MContainerTransform.vue#L33"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MContainerTransform.vue#L33"
     },
     {
      "ref": "pkg:src/composables/useScrollReveal.ts:51-127",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useScrollReveal.ts#L51-L127"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useScrollReveal.ts#L51-L127"
     },
     {
      "ref": "pkg:src/components/MLoadingIndicator.vue:157-181",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MLoadingIndicator.vue#L157-L181"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MLoadingIndicator.vue#L157-L181"
     },
     {
      "ref": "pkg:src/__tests__/MTransition.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/MTransition.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/MTransition.test.ts"
     },
     {
      "ref": "pkg:src/composables/_useSpring.ts:10-84",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_useSpring.ts#L10-L84"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useSpring.ts#L10-L84"
     },
     {
      "ref": "pkg:src/components/MWindow.vue:744",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MWindow.vue#L744"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MWindow.vue#L744"
     },
     {
      "ref": "pkg:src/components/MShape.vue:59-89",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MShape.vue#L59-L89"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MShape.vue#L59-L89"
     }
    ],
    "verified": {
@@ -3397,39 +3397,39 @@
     },
     {
      "ref": "pkg:src/components/MButton.vue:141-156",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButton.vue#L141-L156"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue#L141-L156"
     },
     {
      "ref": "pkg:src/components/MFab.vue:38-41",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MFab.vue#L38-L41"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MFab.vue#L38-L41"
     },
     {
      "ref": "pkg:src/components/MShape.vue:1-70",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MShape.vue#L1-L70"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MShape.vue#L1-L70"
     },
     {
      "ref": "pkg:src/composables/motion.ts:9-31",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/motion.ts#L9-L31"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/motion.ts#L9-L31"
     },
     {
      "ref": "pkg:src/directives/vSparkle.ts:97",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/directives/vSparkle.ts#L97"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vSparkle.ts#L97"
     },
     {
      "ref": "pkg:src/composables/useConfetti.ts:118",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useConfetti.ts#L118"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useConfetti.ts#L118"
     },
     {
      "ref": "pkg:README.md:158",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/README.md#L158"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/README.md#L158"
     },
     {
      "ref": "pkg:README.md:280",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/README.md#L280"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/README.md#L280"
     },
     {
      "ref": "pkg:src/composables/_useSpring.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_useSpring.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useSpring.ts"
     }
    ],
    "verified": {
@@ -3615,31 +3615,31 @@
     },
     {
      "ref": "pkg:src/styles/theme.css:95-105",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L95-L105"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L95-L105"
     },
     {
      "ref": "pkg:src/components/MButton.vue:152-170",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButton.vue#L152-L170"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue#L152-L170"
     },
     {
      "ref": "pkg:src/components/MButtonGroup.vue:124-146",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButtonGroup.vue#L124-L146"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButtonGroup.vue#L124-L146"
     },
     {
      "ref": "pkg:src/components/MShape.vue:23",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MShape.vue#L23"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MShape.vue#L23"
     },
     {
      "ref": "pkg:src/components/MCard.vue:135",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MCard.vue#L135"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MCard.vue#L135"
     },
     {
      "ref": "pkg:src/components/MSkeleton.vue:23",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSkeleton.vue#L23"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSkeleton.vue#L23"
     },
     {
      "ref": "pkg:src/__tests__/MShape.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/MShape.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/MShape.test.ts"
     }
    ],
    "verified": {
@@ -3787,39 +3787,39 @@
     },
     {
      "ref": "pkg:src/components/MShape.vue:1-100",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MShape.vue#L1-L100"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MShape.vue#L1-L100"
     },
     {
      "ref": "pkg:src/components/MToggleButton.vue:1-60",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MToggleButton.vue#L1-L60"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MToggleButton.vue#L1-L60"
     },
     {
      "ref": "pkg:src/components/MToggleButton.vue:50-60",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MToggleButton.vue#L50-L60"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MToggleButton.vue#L50-L60"
     },
     {
      "ref": "pkg:src/components/MLoadingIndicator.vue:61-182",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MLoadingIndicator.vue#L61-L182"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MLoadingIndicator.vue#L61-L182"
     },
     {
      "ref": "pkg:src/components/MButtonGroup.vue:85-120",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButtonGroup.vue#L85-L120"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButtonGroup.vue#L85-L120"
     },
     {
      "ref": "pkg:src/components/MIconButton.vue:105-138",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MIconButton.vue#L105-L138"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIconButton.vue#L105-L138"
     },
     {
      "ref": "pkg:src/components/MButton.vue:166-169",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButton.vue#L166-L169"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue#L166-L169"
     },
     {
      "ref": "pkg:src/__tests__/MShape.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/MShape.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/MShape.test.ts"
     },
     {
      "ref": "pkg:package.json:293",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/package.json#L293"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/package.json#L293"
     }
    ],
    "verified": {
@@ -3966,51 +3966,51 @@
     },
     {
      "ref": "pkg:src/composables/motion.ts:1-31",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/motion.ts#L1-L31"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/motion.ts#L1-L31"
     },
     {
      "ref": "pkg:src/composables/_useSpring.ts:1-84",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_useSpring.ts#L1-L84"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useSpring.ts#L1-L84"
     },
     {
      "ref": "pkg:src/composables/_springAnimation.ts:20-74",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_springAnimation.ts#L20-L74"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_springAnimation.ts#L20-L74"
     },
     {
      "ref": "pkg:src/components/MTransition.vue:45-49",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTransition.vue#L45-L49"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTransition.vue#L45-L49"
     },
     {
      "ref": "pkg:src/composables/useScrollReveal.ts:51-60",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useScrollReveal.ts#L51-L60"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useScrollReveal.ts#L51-L60"
     },
     {
      "ref": "pkg:src/components/MToolbar.vue:129",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MToolbar.vue#L129"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MToolbar.vue#L129"
     },
     {
      "ref": "pkg:src/components/MAnimatedNumber.vue:182",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MAnimatedNumber.vue#L182"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MAnimatedNumber.vue#L182"
     },
     {
      "ref": "pkg:src/__tests__/motion.test.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/__tests__/motion.test.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/__tests__/motion.test.ts"
     },
     {
      "ref": "pkg:src/index.ts:48-49",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/index.ts#L48-L49"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/index.ts#L48-L49"
     },
     {
      "ref": "pkg:src/components/MShape.vue",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MShape.vue"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MShape.vue"
     },
     {
      "ref": "pkg:src/plugin.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/plugin.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/plugin.ts"
     },
     {
      "ref": "pkg:src/components/MNavigationDrawer.vue",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MNavigationDrawer.vue"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationDrawer.vue"
     }
    ],
    "verified": {
@@ -4276,31 +4276,31 @@
     },
     {
      "ref": "pkg:src/styles/theme.css:17-18",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L17-L18"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L17-L18"
     },
     {
      "ref": "pkg:src/styles/theme.css:165-276",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L165-L276"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L165-L276"
     },
     {
      "ref": "pkg:src/styles/theme.css:366-368",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L366-L368"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L366-L368"
     },
     {
      "ref": "pkg:src/components/MText.vue:10-40",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MText.vue#L10-L40"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MText.vue#L10-L40"
     },
     {
      "ref": "pkg:src/components/MText.vue:42-93",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MText.vue#L42-L93"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MText.vue#L42-L93"
     },
     {
      "ref": "pkg:README.md:69-88",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/README.md#L69-L88"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/README.md#L69-L88"
     },
     {
      "ref": "pkg:src/components/MButton.vue",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButton.vue"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue"
     }
    ],
    "verified": {
@@ -4485,19 +4485,19 @@
     },
     {
      "ref": "pkg:src/composables/motion.ts:14-31",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/motion.ts#L14-L31"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/motion.ts#L14-L31"
     },
     {
      "ref": "pkg:src/composables/useScrollReveal.ts:51",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useScrollReveal.ts#L51"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useScrollReveal.ts#L51"
     },
     {
      "ref": "pkg:src/composables/useColorPalette.ts:296-301",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useColorPalette.ts#L296-L301"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useColorPalette.ts#L296-L301"
     },
     {
      "ref": "pkg:src/components/MShape.vue:30-31",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MShape.vue#L30-L31"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MShape.vue#L30-L31"
     },
     {
      "ref": "pkg:dist/api.json",

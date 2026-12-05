@@ -20,15 +20,15 @@ sources:
   - "pkg:src/composables/_popupPosition.ts:15-41"
   - "pkg:src/composables/useFieldBg.ts:61-100"
   - "pkg:src/composables/_fieldLayout.ts:78-80"
-  - "pkg:src/composables/useLocale.ts:704"
+  - "pkg:src/composables/useLocale.ts:712"
   - "pkg:src/__tests__/popupPosition.test.ts:151-187"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:210"
-  - "lib@79fce0d:CHANGELOG.md:263"
-  - "lib@79fce0d:CHANGELOG.md:626"
-  - "lib@79fce0d:CHANGELOG.md:1173"
-  - "docs@6fd42e9:src/pages/components/inputs/MTimePicker.vue"
+  - "lib@ed784d6:CHANGELOG.md:239"
+  - "lib@ed784d6:CHANGELOG.md:292"
+  - "lib@ed784d6:CHANGELOG.md:655"
+  - "lib@ed784d6:CHANGELOG.md:1202"
+  - "docs@a6729cf:src/pages/components/inputs/MTimePicker.vue"
   - "https://m3.material.io/components/time-pickers/overview"
 verified: { by: "B1", at: "2026-11-27", method: "source-read" }
 ---
@@ -58,7 +58,7 @@ An outlined 56px field that opens a teleported dropdown grid to pick an `HH:MM` 
 
 ## Behavior
 
-- **Two-step selection**: opening resets `mode` to `'hour'` and syncs internal hour/minute from `modelValue` (defaulting to `12:00` internally when `modelValue` is `null`) (source: pkg:src/components/MTimePicker.vue:49-60; pkg:src/components/MTimePicker.vue:133-138). Clicking an hour immediately emits `${pad(h)}:${pad(selectedMinute)}` and switches `mode` to `'minute'`; clicking a minute emits `${pad(selectedHour)}:${pad(m)}`, closes the dropdown, and resets `mode` to `'hour'` (source: pkg:src/components/MTimePicker.vue:71-82; lib@79fce0d:CHANGELOG.md:1173).
+- **Two-step selection**: opening resets `mode` to `'hour'` and syncs internal hour/minute from `modelValue` (defaulting to `12:00` internally when `modelValue` is `null`) (source: pkg:src/components/MTimePicker.vue:49-60; pkg:src/components/MTimePicker.vue:133-138). Clicking an hour immediately emits `${pad(h)}:${pad(selectedMinute)}` and switches `mode` to `'minute'`; clicking a minute emits `${pad(selectedHour)}:${pad(m)}`, closes the dropdown, and resets `mode` to `'hour'` (source: pkg:src/components/MTimePicker.vue:71-82; lib@ed784d6:CHANGELOG.md:1202).
 - **Clear**: clicking the trailing `close` icon emits `null` without opening the panel (source: pkg:src/components/MTimePicker.vue:84-86; pkg:src/components/MTimePicker.vue:169-175).
 - **Popup positioning and dismissal**: measures panel width and height on enter (`maxWidth: window.innerWidth - 16px`), aligns within viewport margins, flips above the field when needed, and closes on outside `mousedown`, or when the field scrolls out of the visible area of its scroll container; while open it follows the field on scroll and resize (`useFollowAnchor`), so page scroll alone does not close it (source: pkg:src/components/MTimePicker.vue:96-149; pkg:src/composables/_popupPosition.ts:15-41; pkg:src/__tests__/popupPosition.test.ts:151-187).
 - Choosing an hour already emits `update:modelValue` (`HH:MM` with the previously selected minute, `12:00`-based default 00 when empty) and switches the panel to minutes; choosing a minute emits again and closes the panel. So the model changes after the first click, before the user finishes (source: pkg:src/components/MTimePicker.vue:84-91; pkg:src/components/MTimePicker.vue:106-117).
@@ -185,5 +185,5 @@ const pickupEnd = ref<string | null>('17:00')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MTimePicker.vue; site: https://m3ui.dev/components/inputs/mtimepicker.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MTimePicker.vue; site: https://m3ui.dev/components/inputs/mtimepicker.
 - Used by example apps: `mail`, `shifts` (https://m3ui.dev/examples).

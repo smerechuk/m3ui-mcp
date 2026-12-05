@@ -14,7 +14,7 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "docs@6fd42e9:src/pages/components/data-display/MEmptyState.vue"
+  - "docs@a6729cf:src/pages/components/data-display/MEmptyState.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -147,5 +147,5 @@ function reload() {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MEmptyState.vue and https://m3ui.dev/components/data-display/memptystate
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MEmptyState.vue and https://m3ui.dev/components/data-display/memptystate
 - Used by example apps: `feed`, `files`, `flick`, `forge`, `mail`, `music`, `recipes`, `travel` (https://m3ui.dev/examples).

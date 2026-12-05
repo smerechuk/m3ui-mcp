@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MScheme.vue"
   - "pkg:src/__tests__/dynamicColor.test.ts"
   - "pkg:src/__tests__/MScheme.test.ts"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/PalettesPage.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/PalettesPage.vue"
   - "https://m3ui.dev/styles/palettes.md"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
 ---
@@ -42,7 +42,7 @@ Asynchronously builds the full M3 colour scheme, light and dark, from one `#rrgg
 - Roles with `fixed` in the name are identical in light and dark (source: pkg:src/__tests__/dynamicColor.test.ts:17-20).
 - An unknown `variant` string falls back to `tonal-spot` (inferred from source: pkg:src/composables/dynamicColor.ts:68).
 - A role the utilities do not provide is skipped, not set to a placeholder (source: pkg:src/composables/dynamicColor.ts:75-76).
-- Since 1.11.0 the scheme also has `success`, `on-success`, `success-container`, `on-success-container` and the same four for `warning`: the library's green and amber as M3 custom colors, harmonized toward the seed's hue as Android does (source: pkg:src/composables/dynamicColor.ts:82-97; lib@79fce0d:CHANGELOG.md:11).
+- Since 1.11.0 the scheme also has `success`, `on-success`, `success-container`, `on-success-container` and the same four for `warning`: the library's green and amber as M3 custom colors, harmonized toward the seed's hue as Android does (source: pkg:src/composables/dynamicColor.ts:82-97; lib@ed784d6:CHANGELOG.md:40).
 
 ## Examples
 
@@ -133,4 +133,4 @@ export async function brandCss(seed: string) {
 ## Demo
 
 - Docs: https://m3ui.dev/styles/palettes.md
-- Source: docs@6fd42e9:src/pages/PalettesPage.vue
+- Source: docs@a6729cf:src/pages/PalettesPage.vue

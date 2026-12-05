@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "source": "pkg:src/composables/useLocale.ts:945",
+ "source": "pkg:src/composables/useLocale.ts:1005",
  "keys": [
   {
    "key": "lang",
@@ -10,19 +10,23 @@
     "MAnimatedNumber",
     "MAvailabilityCalendar",
     "MAvatarGroup",
+    "MBetChip",
     "MCalendar",
     "MCalendarHeatmap",
     "MCandlestickChart",
     "MCarousel",
     "MCertificate",
+    "MCoinFlip",
     "MCommentThread",
     "MCountdown",
     "MCountrySelect",
     "MCronField",
+    "MDataTable",
     "MDatePicker",
     "MDatePickerModal",
     "MDateRangePicker",
     "MDateRangePickerModal",
+    "MDice",
     "MDiffViewer",
     "MDrawLayers",
     "MEmojiSelector",
@@ -30,6 +34,7 @@
     "MFloorPlanInspector",
     "MFlow",
     "MGantt",
+    "MJsonViewer",
     "MLightbox",
     "MMapCluster",
     "MMeterGroup",
@@ -41,6 +46,7 @@
     "MPdfSigner",
     "MPdfViewer",
     "MPhoneInput",
+    "MPlayingCard",
     "MPosKeypad",
     "MProductConfigurator",
     "MQuiz",
@@ -48,10 +54,15 @@
     "MReceipt",
     "MRelativeTime",
     "MResourceTimeline",
+    "MRoulette",
+    "MRouletteTable",
     "MScheduler",
     "MSeatMap",
     "MSimpleCarousel",
+    "MSlotMachine",
     "MSparkline",
+    "MSpinWheel",
+    "MTable",
     "MTimePickerModal",
     "MTimeScroll",
     "MTimeline",
@@ -204,6 +215,7 @@
    "pl": null,
    "usedBy": [
     "MAppBarWithSearch",
+    "MMenuBar",
     "MReactions",
     "MSplitButton",
     "MTopAppBar",
@@ -262,7 +274,7 @@
   },
   {
    "key": "selectedCount",
-   "en": "selected",
+   "en": "{count} selected",
    "pl": null,
    "usedBy": [
     "MDataTable",
@@ -271,7 +283,7 @@
   },
   {
    "key": "recordCount",
-   "en": "record",
+   "en": "{count, plural, one {# record} other {# records}}",
    "pl": null,
    "usedBy": [
     "MDataTable"
@@ -964,6 +976,7 @@
    "en": "Selected",
    "pl": null,
    "usedBy": [
+    "MBetChip",
     "MFormBuilder",
     "MQuiz",
     "MSeatMap",
@@ -1316,7 +1329,7 @@
   },
   {
    "key": "jsonElements",
-   "en": "elements",
+   "en": "{count, plural, one {# element} other {# elements}}",
    "pl": null,
    "usedBy": [
     "MJsonViewer"
@@ -1324,7 +1337,7 @@
   },
   {
    "key": "jsonFields",
-   "en": "fields",
+   "en": "{count, plural, one {# field} other {# fields}}",
    "pl": null,
    "usedBy": [
     "MJsonViewer"
@@ -1557,6 +1570,20 @@
    "usedBy": [
     "MWindow"
    ]
+  },
+  {
+   "key": "menuBarLabel",
+   "en": "Menu bar",
+   "pl": null,
+   "usedBy": [
+    "MMenuBar"
+   ]
+  },
+  {
+   "key": "appMenuLabel",
+   "en": "Application menu",
+   "pl": null,
+   "usedBy": []
   },
   {
    "key": "paginationRange",
@@ -6409,6 +6436,341 @@
    "pl": null,
    "usedBy": [
     "MCertificate"
+   ]
+  },
+  {
+   "key": "gameSpin",
+   "en": "Spin",
+   "pl": null,
+   "usedBy": [
+    "MSlotMachine",
+    "MSpinWheel"
+   ]
+  },
+  {
+   "key": "gameSpinning",
+   "en": "Spinning…",
+   "pl": null,
+   "usedBy": [
+    "MRoulette",
+    "MSlotMachine",
+    "MSpinWheel"
+   ]
+  },
+  {
+   "key": "gameResult",
+   "en": "Result: {result}",
+   "pl": null,
+   "usedBy": [
+    "MCoinFlip",
+    "MSlotMachine",
+    "MSpinWheel"
+   ]
+  },
+  {
+   "key": "spinWheelLabel",
+   "en": "Prize wheel",
+   "pl": null,
+   "usedBy": [
+    "MSpinWheel"
+   ]
+  },
+  {
+   "key": "rouletteLabel",
+   "en": "Roulette wheel",
+   "pl": null,
+   "usedBy": [
+    "MRoulette"
+   ]
+  },
+  {
+   "key": "rouletteResult",
+   "en": "{number} {color}",
+   "pl": null,
+   "usedBy": [
+    "MRoulette"
+   ]
+  },
+  {
+   "key": "rouletteRed",
+   "en": "Red",
+   "pl": null,
+   "usedBy": [
+    "MRoulette",
+    "MRouletteTable"
+   ]
+  },
+  {
+   "key": "rouletteBlack",
+   "en": "Black",
+   "pl": null,
+   "usedBy": [
+    "MRoulette",
+    "MRouletteTable"
+   ]
+  },
+  {
+   "key": "rouletteGreen",
+   "en": "Green",
+   "pl": null,
+   "usedBy": [
+    "MRoulette"
+   ]
+  },
+  {
+   "key": "rouletteTableLabel",
+   "en": "Roulette table",
+   "pl": null,
+   "usedBy": [
+    "MRouletteTable"
+   ]
+  },
+  {
+   "key": "rouletteColumn",
+   "en": "2 to 1",
+   "pl": null,
+   "usedBy": [
+    "MRouletteTable"
+   ]
+  },
+  {
+   "key": "rouletteDozen1",
+   "en": "1st 12",
+   "pl": null,
+   "usedBy": [
+    "MRouletteTable"
+   ]
+  },
+  {
+   "key": "rouletteDozen2",
+   "en": "2nd 12",
+   "pl": null,
+   "usedBy": [
+    "MRouletteTable"
+   ]
+  },
+  {
+   "key": "rouletteDozen3",
+   "en": "3rd 12",
+   "pl": null,
+   "usedBy": [
+    "MRouletteTable"
+   ]
+  },
+  {
+   "key": "rouletteLow",
+   "en": "1–18",
+   "pl": null,
+   "usedBy": [
+    "MRouletteTable"
+   ]
+  },
+  {
+   "key": "rouletteHigh",
+   "en": "19–36",
+   "pl": null,
+   "usedBy": [
+    "MRouletteTable"
+   ]
+  },
+  {
+   "key": "rouletteEven",
+   "en": "Even",
+   "pl": null,
+   "usedBy": [
+    "MRouletteTable"
+   ]
+  },
+  {
+   "key": "rouletteOdd",
+   "en": "Odd",
+   "pl": null,
+   "usedBy": [
+    "MRouletteTable"
+   ]
+  },
+  {
+   "key": "rouletteOnSpot",
+   "en": "{amount} on it",
+   "pl": null,
+   "usedBy": [
+    "MRouletteTable"
+   ]
+  },
+  {
+   "key": "slotMachineLabel",
+   "en": "Slot machine",
+   "pl": null,
+   "usedBy": [
+    "MSlotMachine"
+   ]
+  },
+  {
+   "key": "diceRoll",
+   "en": "Roll the dice",
+   "pl": null,
+   "usedBy": [
+    "MDice"
+   ]
+  },
+  {
+   "key": "diceRolling",
+   "en": "Rolling…",
+   "pl": null,
+   "usedBy": [
+    "MDice"
+   ]
+  },
+  {
+   "key": "diceResult",
+   "en": "Rolled {values} (total {total})",
+   "pl": null,
+   "usedBy": [
+    "MDice"
+   ]
+  },
+  {
+   "key": "diceShowing",
+   "en": "Dice showing {values}",
+   "pl": null,
+   "usedBy": [
+    "MDice"
+   ]
+  },
+  {
+   "key": "coinFlip",
+   "en": "Flip the coin",
+   "pl": null,
+   "usedBy": [
+    "MCoinFlip"
+   ]
+  },
+  {
+   "key": "coinFlipping",
+   "en": "Flipping…",
+   "pl": null,
+   "usedBy": [
+    "MCoinFlip"
+   ]
+  },
+  {
+   "key": "coinHeads",
+   "en": "Heads",
+   "pl": null,
+   "usedBy": [
+    "MCoinFlip"
+   ]
+  },
+  {
+   "key": "coinTails",
+   "en": "Tails",
+   "pl": null,
+   "usedBy": [
+    "MCoinFlip"
+   ]
+  },
+  {
+   "key": "scratchHint",
+   "en": "Scratch here",
+   "pl": null,
+   "usedBy": [
+    "MScratchCard"
+   ]
+  },
+  {
+   "key": "scratchReveal",
+   "en": "Reveal",
+   "pl": null,
+   "usedBy": [
+    "MScratchCard"
+   ]
+  },
+  {
+   "key": "playingCardAce",
+   "en": "Ace",
+   "pl": null,
+   "usedBy": [
+    "MPlayingCard"
+   ]
+  },
+  {
+   "key": "playingCardJack",
+   "en": "Jack",
+   "pl": null,
+   "usedBy": [
+    "MPlayingCard"
+   ]
+  },
+  {
+   "key": "playingCardQueen",
+   "en": "Queen",
+   "pl": null,
+   "usedBy": [
+    "MPlayingCard"
+   ]
+  },
+  {
+   "key": "playingCardKing",
+   "en": "King",
+   "pl": null,
+   "usedBy": [
+    "MPlayingCard"
+   ]
+  },
+  {
+   "key": "playingCardJoker",
+   "en": "Joker",
+   "pl": null,
+   "usedBy": [
+    "MPlayingCard"
+   ]
+  },
+  {
+   "key": "playingCardSpades",
+   "en": "spades",
+   "pl": null,
+   "usedBy": [
+    "MPlayingCard"
+   ]
+  },
+  {
+   "key": "playingCardHearts",
+   "en": "hearts",
+   "pl": null,
+   "usedBy": [
+    "MPlayingCard"
+   ]
+  },
+  {
+   "key": "playingCardDiamonds",
+   "en": "diamonds",
+   "pl": null,
+   "usedBy": [
+    "MPlayingCard"
+   ]
+  },
+  {
+   "key": "playingCardClubs",
+   "en": "clubs",
+   "pl": null,
+   "usedBy": [
+    "MPlayingCard"
+   ]
+  },
+  {
+   "key": "playingCardName",
+   "en": "{rank} of {suit}",
+   "pl": null,
+   "usedBy": [
+    "MPlayingCard"
+   ]
+  },
+  {
+   "key": "playingCardFaceDown",
+   "en": "Face-down card",
+   "pl": null,
+   "usedBy": [
+    "MPlayingCard"
    ]
   }
  ],

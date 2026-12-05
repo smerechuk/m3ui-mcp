@@ -16,16 +16,16 @@ sources:
   - "pkg:src/composables/useMap.ts:58-80"
   - "pkg:src/composables/useMapLayers.ts:103-110"
   - "pkg:src/composables/mapAdapters.ts:128-136"
-  - "pkg:src/composables/useLocale.ts:254"
+  - "pkg:src/composables/useLocale.ts:262"
   - "pkg:src/__tests__/MMapLayers.test.ts:179-190"
   - "pkg:src/__tests__/MMapLayers.test.ts:192-228"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@79fce0d:CHANGELOG.md:516"
-  - "lib@79fce0d:CHANGELOG.md:634"
-  - "docs@6fd42e9:src/pages/components/map/MMapBaseLayers.vue"
-  - "docs@6fd42e9:src/examples/registry.ts:126"
+  - "lib@ed784d6:CHANGELOG.md:545"
+  - "lib@ed784d6:CHANGELOG.md:663"
+  - "docs@a6729cf:src/pages/components/map/MMapBaseLayers.vue"
+  - "docs@a6729cf:src/examples/registry.ts:126"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -195,5 +195,5 @@ const adapter = orvianAdapter()
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapBaseLayers.vue and https://m3ui.dev/components/map/mmapbaselayers
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapBaseLayers.vue and https://m3ui.dev/components/map/mmapbaselayers
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

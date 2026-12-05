@@ -15,8 +15,8 @@ sources:
   - "pkg:src/composables/_useSegmentRuns.ts:1-26"
   - "pkg:src/__tests__/MSwipeToDismiss.test.ts:15-104"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:730"
-  - "docs@6fd42e9:src/pages/components/utility/MSwipeToDismiss.vue"
+  - "lib@ed784d6:CHANGELOG.md:759"
+  - "docs@a6729cf:src/pages/components/utility/MSwipeToDismiss.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -231,5 +231,5 @@ const status = ref<'settled' | 'start-to-end' | 'end-to-start'>('settled')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MSwipeToDismiss.vue; site: https://m3ui.dev/components/utility/mswipetodismiss.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MSwipeToDismiss.vue; site: https://m3ui.dev/components/utility/mswipetodismiss.
 - Used by example apps: `flick`, `mail`, `recipes` (https://m3ui.dev/examples).

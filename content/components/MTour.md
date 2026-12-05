@@ -15,13 +15,13 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:50"
   - "pkg:src/composables/useLocale.ts:10"
   - "pkg:src/composables/useLocale.ts:17-18"
-  - "pkg:src/composables/useLocale.ts:37"
-  - "pkg:src/composables/useLocale.ts:663-683"
+  - "pkg:src/composables/useLocale.ts:39"
+  - "pkg:src/composables/useLocale.ts:671-691"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:303-310"
-  - "lib@79fce0d:CHANGELOG.md:586"
-  - "lib@79fce0d:CHANGELOG.md:992"
-  - "docs@6fd42e9:src/pages/components/utility/MTour.vue"
+  - "lib@ed784d6:CHANGELOG.md:332-339"
+  - "lib@ed784d6:CHANGELOG.md:615"
+  - "lib@ed784d6:CHANGELOG.md:1021"
+  - "docs@a6729cf:src/pages/components/utility/MTour.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -63,7 +63,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Accessibility
 
 - Tooltip container sets `role="dialog"` in modal mode or `role="region"` in `interactive` mode, with `aria-label` set to `step.title` (source: pkg:src/components/MTour.vue:313-314).
-- Close button uses `locale.close`; navigation buttons use `prevLabel ?? locale.previous`, `nextLabel ?? locale.next`, and `finishLabel ?? locale.finish` (source: pkg:src/components/MTour.vue:329; pkg:src/components/MTour.vue:363-367; pkg:src/composables/useLocale.ts:663-683).
+- Close button uses `locale.close`; navigation buttons use `prevLabel ?? locale.previous`, `nextLabel ?? locale.next`, and `finishLabel ?? locale.finish` (source: pkg:src/components/MTour.vue:329; pkg:src/components/MTour.vue:363-367; pkg:src/composables/useLocale.ts:671-691).
 - Does not trap keyboard focus or move focus into the tooltip when opened (inferred from source: pkg:src/components/MTour.vue:266-286; pkg:src/components/MTour.vue:310-317).
 
 ## SSR / Nuxt
@@ -224,5 +224,5 @@ const steps = [
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MTour.vue; site: https://m3ui.dev/components/utility/mtour.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MTour.vue; site: https://m3ui.dev/components/utility/mtour.
 - Used by example apps: `circuits`, `travel` (https://m3ui.dev/examples).

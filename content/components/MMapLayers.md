@@ -18,16 +18,16 @@ sources:
   - "pkg:src/components/_MMapLayerItem.vue:1-77"
   - "pkg:src/composables/useMapLayers.ts:52-128"
   - "pkg:src/composables/mapAdapters.ts:17-150"
-  - "pkg:src/composables/useLocale.ts:247-253"
+  - "pkg:src/composables/useLocale.ts:255-261"
   - "pkg:src/__tests__/MMapLayers.test.ts:161-177"
   - "pkg:src/__tests__/MMapLayers.test.ts:192-228"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@79fce0d:CHANGELOG.md:516"
-  - "lib@79fce0d:CHANGELOG.md:634"
-  - "docs@6fd42e9:src/pages/components/map/MMapLayers.vue"
-  - "docs@6fd42e9:src/examples/registry.ts:126"
+  - "lib@ed784d6:CHANGELOG.md:545"
+  - "lib@ed784d6:CHANGELOG.md:663"
+  - "docs@a6729cf:src/pages/components/map/MMapLayers.vue"
+  - "docs@a6729cf:src/examples/registry.ts:126"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -75,7 +75,7 @@ verified:
 ## Accessibility
 
 - Group and layer visibility buttons set dynamic `aria-label` (`t.mapShowLayer` / `t.mapHideLayer`) and `aria-pressed` states, and stop click propagation so toggling visibility does not expand/collapse the row (source: pkg:src/components/MMapLayers.vue:69-80; pkg:src/components/_MMapLayerItem.vue:21-30).
-- The opacity `MSlider` carries `label: t.mapOpacity` (`"Opacity"` by default) (source: pkg:src/components/_MMapLayerItem.vue:52; pkg:src/composables/useLocale.ts:252).
+- The opacity `MSlider` carries `label: t.mapOpacity` (`"Opacity"` by default) (source: pkg:src/components/_MMapLayerItem.vue:52; pkg:src/composables/useLocale.ts:260).
 - Group and layer header rows expand/collapse on `<div @click>` without keyboard `<button>` semantics; keyboard-only users cannot toggle expansion of collapsed groups or layer detail drawers directly (inferred from source: pkg:src/components/MMapLayers.vue:68; pkg:src/components/_MMapLayerItem.vue:20).
 
 ## SSR / Nuxt
@@ -219,5 +219,5 @@ const drawerOpen = ref(true)
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapLayers.vue and https://m3ui.dev/components/map/mmaplayers
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapLayers.vue and https://m3ui.dev/components/map/mmaplayers
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

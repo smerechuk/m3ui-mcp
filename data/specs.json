@@ -105,47 +105,47 @@
     },
     {
      "ref": "pkg:src/directives/vFocusRing.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/directives/vFocusRing.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vFocusRing.ts"
     },
     {
      "ref": "pkg:src/composables/_useEscapeStack.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_useEscapeStack.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useEscapeStack.ts"
     },
     {
      "ref": "pkg:src/composables/_useScrollLock.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_useScrollLock.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useScrollLock.ts"
     },
     {
      "ref": "pkg:src/composables/_useMenuNav.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_useMenuNav.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useMenuNav.ts"
     },
     {
      "ref": "pkg:src/composables/_tooltipTrigger.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_tooltipTrigger.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_tooltipTrigger.ts"
     },
     {
      "ref": "pkg:src/components/MDialog.vue:109-177",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MDialog.vue#L109-L177"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MDialog.vue#L109-L177"
     },
     {
      "ref": "pkg:src/components/MMenu.vue:294-388",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MMenu.vue#L294-L388"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MMenu.vue#L294-L388"
     },
     {
      "ref": "pkg:src/components/MList.vue:64-236",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MList.vue#L64-L236"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MList.vue#L64-L236"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:154-181",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSelect.vue#L154-L181"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSelect.vue#L154-L181"
     },
     {
      "ref": "pkg:src/components/MLightbox.vue:691-706",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MLightbox.vue#L691-L706"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MLightbox.vue#L691-L706"
     },
     {
      "ref": "pkg:src/composables/_useFocusTrap.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_useFocusTrap.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useFocusTrap.ts"
     }
    ],
    "verified": {
@@ -223,11 +223,11 @@
     },
     {
      "ref": "pkg:src/components/MTopAppBar.vue:60-120",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTopAppBar.vue#L60-L120"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTopAppBar.vue#L60-L120"
     },
     {
      "ref": "pkg:src/components/MTopAppBar.vue:230-260",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTopAppBar.vue#L230-L260"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTopAppBar.vue#L230-L260"
     }
    ],
    "verified": {
@@ -298,7 +298,7 @@
     },
     {
      "ref": "pkg:src/components/MBadge.vue:1-89",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MBadge.vue#L1-L89"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MBadge.vue#L1-L89"
     }
    ],
    "verified": {
@@ -418,11 +418,11 @@
     },
     {
      "ref": "pkg:src/components/MButton.vue:16-222",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButton.vue#L16-L222"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue#L16-L222"
     },
     {
      "ref": "pkg:src/components/MToggleButton.vue:179-180",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MToggleButton.vue#L179-L180"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MToggleButton.vue#L179-L180"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-button-*.scss",
@@ -506,7 +506,7 @@
     },
     {
      "ref": "pkg:src/components/MButtonGroup.vue:200-240",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MButtonGroup.vue#L200-L240"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButtonGroup.vue#L200-L240"
     }
    ],
    "verified": {
@@ -589,7 +589,7 @@
     },
     {
      "ref": "pkg:src/components/MCard.vue:81-147",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MCard.vue#L81-L147"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MCard.vue#L81-L147"
     }
    ],
    "verified": {
@@ -657,7 +657,7 @@
     },
     {
      "ref": "pkg:src/components/MCheckbox.vue:62-131",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MCheckbox.vue#L62-L131"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MCheckbox.vue#L62-L131"
     }
    ],
    "verified": {
@@ -757,7 +757,7 @@
     },
     {
      "ref": "pkg:src/components/MChip.vue:192-263",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MChip.vue#L192-L263"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MChip.vue#L192-L263"
     },
     {
      "ref": "material-web@875a8b6:docs/components/chip.md",
@@ -859,27 +859,27 @@
     },
     {
      "ref": "pkg:src/components/MDialog.vue:41-68",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MDialog.vue#L41-L68"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MDialog.vue#L41-L68"
     },
     {
      "ref": "pkg:src/components/MDialog.vue:109-114",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MDialog.vue#L109-L114"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MDialog.vue#L109-L114"
     },
     {
      "ref": "pkg:src/components/MDialog.vue:158-177",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MDialog.vue#L158-L177"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MDialog.vue#L158-L177"
     },
     {
      "ref": "pkg:src/composables/_useEscapeStack.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_useEscapeStack.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useEscapeStack.ts"
     },
     {
      "ref": "pkg:src/composables/_useScrollLock.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_useScrollLock.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useScrollLock.ts"
     },
     {
      "ref": "pkg:src/composables/_useFocusTrap.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_useFocusTrap.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useFocusTrap.ts"
     }
    ],
    "verified": {
@@ -952,7 +952,7 @@
     },
     {
      "ref": "pkg:src/components/MDivider.vue:1-32",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MDivider.vue#L1-L32"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MDivider.vue#L1-L32"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
@@ -1139,11 +1139,11 @@
     },
     {
      "ref": "pkg:src/components/MFab.vue:38-160",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MFab.vue#L38-L160"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MFab.vue#L38-L160"
     },
     {
      "ref": "pkg:src/components/MFab.vue:372-376",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MFab.vue#L372-L376"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MFab.vue#L372-L376"
     }
    ],
    "verified": {
@@ -1223,7 +1223,7 @@
     },
     {
      "ref": "pkg:src/components/MTextField.vue:101-121",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTextField.vue#L101-L121"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTextField.vue#L101-L121"
     }
    ],
    "verified": {
@@ -1295,11 +1295,11 @@
     },
     {
      "ref": "pkg:src/directives/vFocusRing.ts:1-50",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/directives/vFocusRing.ts#L1-L50"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vFocusRing.ts#L1-L50"
     },
     {
      "ref": "pkg:src/styles/theme.css:479-485",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L479-L485"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L479-L485"
     }
    ],
    "verified": {
@@ -1371,7 +1371,7 @@
     },
     {
      "ref": "pkg:src/components/MIcon.vue:1-55",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MIcon.vue#L1-L55"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIcon.vue#L1-L55"
     }
    ],
    "verified": {
@@ -1473,11 +1473,11 @@
     },
     {
      "ref": "pkg:src/components/MIconButton.vue:104-134",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MIconButton.vue#L104-L134"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIconButton.vue#L104-L134"
     },
     {
      "ref": "pkg:src/components/MIconButton.vue:256-260",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MIconButton.vue#L256-L260"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIconButton.vue#L256-L260"
     }
    ],
    "verified": {
@@ -1571,19 +1571,19 @@
     },
     {
      "ref": "pkg:src/components/MList.vue:64-236",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MList.vue#L64-L236"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MList.vue#L64-L236"
     },
     {
      "ref": "pkg:src/components/MListItem.vue:140-162",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MListItem.vue#L140-L162"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MListItem.vue#L140-L162"
     },
     {
      "ref": "pkg:src/components/MListItem.vue:210-219",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MListItem.vue#L210-L219"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MListItem.vue#L210-L219"
     },
     {
      "ref": "pkg:src/components/MListItem.vue:368-451",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MListItem.vue#L368-L451"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MListItem.vue#L368-L451"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
@@ -1707,19 +1707,19 @@
     },
     {
      "ref": "pkg:src/components/MMenu.vue:294-388",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MMenu.vue#L294-L388"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MMenu.vue#L294-L388"
     },
     {
      "ref": "pkg:src/components/MMenuItem.vue:238-273",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MMenuItem.vue#L238-L273"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MMenuItem.vue#L238-L273"
     },
     {
      "ref": "pkg:src/composables/_useMenuNav.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_useMenuNav.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useMenuNav.ts"
     },
     {
      "ref": "pkg:src/composables/_useEscapeStack.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_useEscapeStack.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useEscapeStack.ts"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
@@ -1807,11 +1807,11 @@
     },
     {
      "ref": "pkg:src/components/MNavigationRail.vue:42-52",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MNavigationRail.vue#L42-L52"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationRail.vue#L42-L52"
     },
     {
      "ref": "pkg:src/components/MNavigationRail.vue:365-398",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MNavigationRail.vue#L365-L398"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationRail.vue#L365-L398"
     }
    ],
    "verified": {
@@ -1893,7 +1893,7 @@
     },
     {
      "ref": "pkg:src/components/MNavigationBar.vue:1-64",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MNavigationBar.vue#L1-L64"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationBar.vue#L1-L64"
     }
    ],
    "verified": {
@@ -1967,15 +1967,15 @@
     },
     {
      "ref": "pkg:src/components/MNavigationDrawer.vue:66-82",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MNavigationDrawer.vue#L66-L82"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationDrawer.vue#L66-L82"
     },
     {
      "ref": "pkg:src/components/MNavigationDrawer.vue:215-228",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MNavigationDrawer.vue#L215-L228"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationDrawer.vue#L215-L228"
     },
     {
      "ref": "pkg:src/components/MNavigationDrawer.vue:507-524",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MNavigationDrawer.vue#L507-L524"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationDrawer.vue#L507-L524"
     }
    ],
    "verified": {
@@ -2159,23 +2159,23 @@
     },
     {
      "ref": "pkg:src/components/MProgressBar.vue:9-31",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MProgressBar.vue#L9-L31"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MProgressBar.vue#L9-L31"
     },
     {
      "ref": "pkg:src/components/MProgressBar.vue:362-407",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MProgressBar.vue#L362-L407"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MProgressBar.vue#L362-L407"
     },
     {
      "ref": "pkg:src/components/MCircleProgressBar.vue:12-45",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MCircleProgressBar.vue#L12-L45"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MCircleProgressBar.vue#L12-L45"
     },
     {
      "ref": "pkg:src/components/MCircleProgressBar.vue:306-316",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MCircleProgressBar.vue#L306-L316"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MCircleProgressBar.vue#L306-L316"
     },
     {
      "ref": "pkg:src/components/MLoadingIndicator.vue:186-196",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MLoadingIndicator.vue#L186-L196"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MLoadingIndicator.vue#L186-L196"
     }
    ],
    "verified": {
@@ -2248,11 +2248,11 @@
     },
     {
      "ref": "pkg:src/components/MRadio.vue:81-136",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MRadio.vue#L81-L136"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MRadio.vue#L81-L136"
     },
     {
      "ref": "pkg:src/components/MRadioGroup.vue:35-52",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MRadioGroup.vue#L35-L52"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MRadioGroup.vue#L35-L52"
     }
    ],
    "verified": {
@@ -2334,11 +2334,11 @@
     },
     {
      "ref": "pkg:src/directives/vRipple.ts:1-83",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/directives/vRipple.ts#L1-L83"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vRipple.ts#L1-L83"
     },
     {
      "ref": "pkg:src/directives/vStateLayer.ts:1-50",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/directives/vStateLayer.ts#L1-L50"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vStateLayer.ts#L1-L50"
     },
     {
      "ref": "material-web@875a8b6:ripple/internal/_ripple.scss",
@@ -2416,7 +2416,7 @@
     },
     {
      "ref": "pkg:src/components/MSegmentedButton.vue:1-91",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSegmentedButton.vue#L1-L91"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSegmentedButton.vue#L1-L91"
     }
    ],
    "verified": {
@@ -2507,23 +2507,23 @@
     },
     {
      "ref": "pkg:src/components/MSelect.vue:32-74",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSelect.vue#L32-L74"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSelect.vue#L32-L74"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:154-181",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSelect.vue#L154-L181"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSelect.vue#L154-L181"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:256-281",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSelect.vue#L256-L281"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSelect.vue#L256-L281"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:330-352",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSelect.vue#L330-L352"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSelect.vue#L330-L352"
     },
     {
      "ref": "pkg:src/components/MSelect.vue:374-404",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSelect.vue#L374-L404"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSelect.vue#L374-L404"
     }
    ],
    "verified": {
@@ -2624,19 +2624,19 @@
     },
     {
      "ref": "pkg:src/components/MSlider.vue:184-189",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSlider.vue#L184-L189"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSlider.vue#L184-L189"
     },
     {
      "ref": "pkg:src/components/MSlider.vue:323-345",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSlider.vue#L323-L345"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSlider.vue#L323-L345"
     },
     {
      "ref": "pkg:src/components/MSlider.vue:576-583",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSlider.vue#L576-L583"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSlider.vue#L576-L583"
     },
     {
      "ref": "pkg:src/components/MSlider.vue:749-758",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSlider.vue#L749-L758"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSlider.vue#L749-L758"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-slider-*.scss",
@@ -2644,7 +2644,7 @@
     },
     {
      "ref": "pkg:src/components/MSlider.vue",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSlider.vue"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSlider.vue"
     }
    ],
    "verified": {
@@ -2719,11 +2719,11 @@
     },
     {
      "ref": "pkg:src/composables/useToast.ts:9-118",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useToast.ts#L9-L118"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useToast.ts#L9-L118"
     },
     {
      "ref": "pkg:src/components/MSnackbar.vue:41-163",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSnackbar.vue#L41-L163"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSnackbar.vue#L41-L163"
     }
    ],
    "verified": {
@@ -2840,11 +2840,11 @@
     },
     {
      "ref": "pkg:src/components/MSplitButton.vue:16-31",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSplitButton.vue#L16-L31"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSplitButton.vue#L16-L31"
     },
     {
      "ref": "pkg:src/components/MSplitButton.vue:196-231",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSplitButton.vue#L196-L231"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSplitButton.vue#L196-L231"
     }
    ],
    "verified": {
@@ -2910,7 +2910,7 @@
     },
     {
      "ref": "pkg:src/components/MSwitch.vue:141-239",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MSwitch.vue#L141-L239"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSwitch.vue#L141-L239"
     }
    ],
    "verified": {
@@ -3004,15 +3004,15 @@
     },
     {
      "ref": "pkg:src/components/MTabs.vue:13-42",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTabs.vue#L13-L42"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTabs.vue#L13-L42"
     },
     {
      "ref": "pkg:src/components/MTabs.vue:164-174",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTabs.vue#L164-L174"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTabs.vue#L164-L174"
     },
     {
      "ref": "pkg:src/components/MTabs.vue:254-323",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTabs.vue#L254-L323"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTabs.vue#L254-L323"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
@@ -3117,11 +3117,11 @@
     },
     {
      "ref": "pkg:src/components/MTextField.vue:118-151",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTextField.vue#L118-L151"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTextField.vue#L118-L151"
     },
     {
      "ref": "pkg:src/components/MTextField.vue:177-252",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MTextField.vue#L177-L252"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTextField.vue#L177-L252"
     },
     {
      "ref": "material-web@875a8b6:textfield/internal/text-field.ts",
@@ -3129,7 +3129,7 @@
     },
     {
      "ref": "pkg:src/composables/_splitAttrs.ts",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/_splitAttrs.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_splitAttrs.ts"
     }
    ],
    "verified": {
@@ -3251,31 +3251,31 @@
     },
     {
      "ref": "pkg:src/styles/theme.css:16-277",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L16-L277"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L16-L277"
     },
     {
      "ref": "pkg:src/styles/theme.css:282-337",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L282-L337"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L282-L337"
     },
     {
      "ref": "pkg:src/styles/theme.css:460-477",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L460-L477"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L460-L477"
     },
     {
      "ref": "pkg:src/styles/theme.css:479-485",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/theme.css#L479-L485"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L479-L485"
     },
     {
      "ref": "pkg:src/styles/palettes-contrast.css:1-10",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/styles/palettes-contrast.css#L1-L10"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/palettes-contrast.css#L1-L10"
     },
     {
      "ref": "pkg:src/composables/motion.ts:14-79",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/motion.ts#L14-L79"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/motion.ts#L14-L79"
     },
     {
      "ref": "pkg:src/composables/useWindowSizeClass.ts:7-17",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/composables/useWindowSizeClass.ts#L7-L17"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useWindowSizeClass.ts#L7-L17"
     }
    ],
    "verified": {
@@ -3350,11 +3350,11 @@
     },
     {
      "ref": "pkg:src/components/MToolbar.vue:250-320",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MToolbar.vue#L250-L320"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MToolbar.vue#L250-L320"
     },
     {
      "ref": "pkg:src/components/MToolbar.vue",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/79fce0dfe4065e859e6f2dcd0d80ed957dd47570/src/components/MToolbar.vue"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MToolbar.vue"
     }
    ],
    "verified": {

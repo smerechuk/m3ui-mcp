@@ -12,14 +12,14 @@ keywords: [quiz, assessment, test, questionnaire, onboarding, exam, scoring]
 sources:
   - "pkg:src/components/MQuiz.vue:1-534"
   - "pkg:src/__tests__/MQuiz.test.ts:8-104"
-  - "pkg:src/composables/useLocale.ts:631-650"
-  - "pkg:src/composables/useLocale.ts:1212-1249"
+  - "pkg:src/composables/useLocale.ts:639-658"
+  - "pkg:src/composables/useLocale.ts:1274-1311"
   - "pkg:src/__tests__/ssr.test.ts:43"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:58-62"
-  - "lib@79fce0d:CHANGELOG.md:291"
-  - "docs@6fd42e9:src/pages/components/advanced/MQuiz.vue"
+  - "lib@ed784d6:CHANGELOG.md:320"
+  - "docs@a6729cf:src/pages/components/advanced/MQuiz.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -71,7 +71,7 @@ verified:
 
 - Uses `role="progressbar"` (`aria-valuenow`, `aria-valuemin`, `aria-valuemax`), `role="timer"` with localized aria-label, `role="radiogroup"` / `role="radio"` (`single` and `truefalse`), `role="group"` / `role="checkbox"` (`multiple`) with `aria-checked`, `role="status"` on the immediate feedback box, and aria-label attributes on order move buttons and text input (source: pkg:src/components/MQuiz.vue:304-410).
 - Question images render with an empty alt attribute (purely decorative relative to the prompt heading) (source: pkg:src/components/MQuiz.vue:318).
-- Uses locale keys `quizCheck`..`quizReview` (source: pkg:src/composables/useLocale.ts:631-650; pkg:src/composables/useLocale.ts:1212-1249).
+- Uses locale keys `quizCheck`..`quizReview` (source: pkg:src/composables/useLocale.ts:639-658; pkg:src/composables/useLocale.ts:1274-1311).
 
 ## SSR / Nuxt
 
@@ -228,5 +228,5 @@ const questions = [
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MQuiz.vue and https://m3ui.dev/components/advanced/mquiz
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MQuiz.vue and https://m3ui.dev/components/advanced/mquiz
 - No example app in `src/examples` uses `MQuiz`.

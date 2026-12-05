@@ -14,9 +14,9 @@ sources:
   - "pkg:src/composables/_ssrState.ts:43-80"
   - "pkg:src/composables/_storageKeys.ts:1-34"
   - "pkg:src/composables/themeInitScript.ts:15-54"
-  - "lib@79fce0d:CHANGELOG.md:639-649"
-  - "nuxtrepo@f3f1e3c:test/prefix.test.ts:5-31"
-  - "nuxtrepo@f3f1e3c:CHANGELOG.md:43-51"
+  - "lib@ed784d6:CHANGELOG.md:668-678"
+  - "nuxtrepo@3a11195:test/prefix.test.ts:5-31"
+  - "nuxtrepo@3a11195:CHANGELOG.md:54-62"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -42,13 +42,13 @@ With `cookies` on (the default), the library keeps the user's theme, palette, co
 
 All are written by script with `Max-Age=31536000` (one year), `Path=/` and `SameSite=Lax`, with the value URI-encoded; none is `HttpOnly` (source: pkg:src/plugin.ts:76-81; pkg:src/composables/_ssrState.ts:52-80; pkg:src/composables/_storageKeys.ts:5-6).
 
-When the plugin installs in the browser it copies what `localStorage` already holds into the cookies, so users from before `cookies` get them on their next visit (source: pkg:src/plugin.ts:196-204; lib@79fce0d:CHANGELOG.md:639). A cookie with no stored value (storage cleared, or set by a server) is kept and honored by `useTheme`, `useColorPalette` and the theme script; `localStorage` still wins when it has a value (source: lib@79fce0d:CHANGELOG.md:649; nuxt:README.md:157-160).
+When the plugin installs in the browser it copies what `localStorage` already holds into the cookies, so users from before `cookies` get them on their next visit (source: pkg:src/plugin.ts:196-204; lib@ed784d6:CHANGELOG.md:668). A cookie with no stored value (storage cleared, or set by a server) is kept and honored by `useTheme`, `useColorPalette` and the theme script; `localStorage` still wins when it has a value (source: lib@ed784d6:CHANGELOG.md:678; nuxt:README.md:157-160).
 
 Your server may set `m3-theme`, `m3-palette` or `m3-contrast` itself, for instance to apply a theme saved in the user's account (source: nuxt:README.md:158-160).
 
 ### storagePrefix
 
-`storagePrefix` is prepended to every cookie and storage key: `'shop'` gives `shop-m3-theme`, `shop-m3-palette`, `shop-m3-contrast`, `shop-m3-viewport` and the same for the library's other stored keys such as recent colors. It exists so apps on one domain under different paths keep separate settings, and the server then reads only its own prefixed cookies (source: nuxt:dist/module.d.mts:24-32; pkg:src/composables/_storageKeys.ts:8-19; nuxtrepo@f3f1e3c:test/prefix.test.ts:12-22). The value may contain letters, digits, `-` and `_`, and needs library 1.2.2 (source: nuxt:dist/module.d.mts:24-32; nuxtrepo@f3f1e3c:CHANGELOG.md:43-51).
+`storagePrefix` is prepended to every cookie and storage key: `'shop'` gives `shop-m3-theme`, `shop-m3-palette`, `shop-m3-contrast`, `shop-m3-viewport` and the same for the library's other stored keys such as recent colors. It exists so apps on one domain under different paths keep separate settings, and the server then reads only its own prefixed cookies (source: nuxt:dist/module.d.mts:24-32; pkg:src/composables/_storageKeys.ts:8-19; nuxtrepo@3a11195:test/prefix.test.ts:12-22). The value may contain letters, digits, `-` and `_`, and needs library 1.2.2 (source: nuxt:dist/module.d.mts:24-32; nuxtrepo@3a11195:CHANGELOG.md:54-62).
 
 ### The inline theme script
 
@@ -97,7 +97,7 @@ The cookie name in this example uses the example's prefix (inferred from source:
 
 - With a strict content security policy the inline script needs a nonce, a hash, or `themeScript: false` (inferred from source: nuxt:dist/runtime/plugin.js:41-49).
 - Changing `storagePrefix` later resets every user's theme, palette and contrast, because the old keys are no longer read (inferred from source: pkg:src/composables/_storageKeys.ts:17-19).
-- Two apps on the same origin without a prefix share cookies and `localStorage`, and the server of one reads the other's choice (source: nuxt:dist/module.d.mts:24-32; nuxtrepo@f3f1e3c:test/prefix.test.ts:12-16).
+- Two apps on the same origin without a prefix share cookies and `localStorage`, and the server of one reads the other's choice (source: nuxt:dist/module.d.mts:24-32; nuxtrepo@3a11195:test/prefix.test.ts:12-16).
 - The viewport cookie changes on every resize, so a cache keyed on cookies would fragment; keep it out of any cache key (inferred from source: pkg:src/composables/_ssrState.ts:52-65).
 - The first visit of a user with a `seed` configured shows the baseline palette until the app loads; use a named `palette` when that flash matters (source: pkg:src/composables/themeInitScript.ts:15-26).
 - These cookies hold interface preferences and a window size only; no personal data is stored by the library (source: pkg:src/composables/_ssrState.ts:43-80).

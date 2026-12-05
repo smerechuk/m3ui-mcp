@@ -8,12 +8,12 @@ patterns: [navigation-drawer-adaptive, multi-select, context-menu, undo-after-de
 relevance: medium
 source:
   path: "src/examples/files"
-  github: "https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/files"
+  github: "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/files"
   site: "https://m3ui.dev/examples/files"
 keywords: [files, drive, pdf viewer, file browser, breadcrumbs, multi select, upload]
 sources:
-  - "docs@6fd42e9:src/examples/files/README.md"
-  - "docs@6fd42e9:src/examples/registry.ts:138-146"
+  - "docs@a6729cf:src/examples/files/README.md"
+  - "docs@a6729cf:src/examples/registry.ts:138-146"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -24,20 +24,20 @@ verified:
 
 ## Summary
 
-A cloud drive where every file opens for real: PDFs you search, zoom and annotate, videos and music that play, photos in a lightbox. It covers folders, recent, starred and trash with undo, grid or list view, multi-select, context menus and drag-and-drop uploads. (source: docs@6fd42e9:src/examples/files/README.md:6-26; docs@6fd42e9:src/examples/files/README.md:27-38; docs@6fd42e9:src/examples/registry.ts:138-146)
+A cloud drive where every file opens for real: PDFs you search, zoom and annotate, videos and music that play, photos in a lightbox. It covers folders, recent, starred and trash with undo, grid or list view, multi-select, context menus and drag-and-drop uploads. (source: docs@a6729cf:src/examples/files/README.md:6-26; docs@a6729cf:src/examples/files/README.md:27-38; docs@a6729cf:src/examples/registry.ts:138-146)
 
 ## What it shows
 
-- `MPdfViewer` with `annotate`: highlights, notes and drawings flow through `v-model:annotations` and are listed in a details panel; `usePdf` renders a PDF's first page as a thumbnail. (source: docs@6fd42e9:src/examples/files/README.md:6-26; docs@6fd42e9:src/examples/files/README.md:27-38)
-- `MVideoPlayer` and `MAudioPlayer` stepping through the other files of their kind in the folder. (source: docs@6fd42e9:src/examples/files/README.md:27-38)
-- Selection rules: click selects, Ctrl/Cmd adds, Shift takes a range, Ctrl+A selects all, double click or Enter opens; on phones a tap opens and a long press selects. (source: docs@6fd42e9:src/examples/files/README.md:27-38)
-- Layout: `MNavigationDrawer` inline on wide screens and modal on phones, details panel in an `MSideSheet` on phones, `MBreadcrumbs` or the selection's actions in the toolbar, one shared menu definition for the row menu and the right-click menu. (source: docs@6fd42e9:src/examples/files/README.md:6-26)
+- `MPdfViewer` with `annotate`: highlights, notes and drawings flow through `v-model:annotations` and are listed in a details panel; `usePdf` renders a PDF's first page as a thumbnail. (source: docs@a6729cf:src/examples/files/README.md:6-26; docs@a6729cf:src/examples/files/README.md:27-38)
+- `MVideoPlayer` and `MAudioPlayer` stepping through the other files of their kind in the folder. (source: docs@a6729cf:src/examples/files/README.md:27-38)
+- Selection rules: click selects, Ctrl/Cmd adds, Shift takes a range, Ctrl+A selects all, double click or Enter opens; on phones a tap opens and a long press selects. (source: docs@a6729cf:src/examples/files/README.md:27-38)
+- Layout: `MNavigationDrawer` inline on wide screens and modal on phones, details panel in an `MSideSheet` on phones, `MBreadcrumbs` or the selection's actions in the toolbar, one shared menu definition for the row menu and the right-click menu. (source: docs@a6729cf:src/examples/files/README.md:6-26)
 
 ## Patterns worth reusing
 
-- One selection model with desktop modifiers and a long-press equivalent on touch. (source: docs@6fd42e9:src/examples/files/README.md:27-38)
-- Deleting moves to trash with an undo toast rather than a confirmation dialog. (source: docs@6fd42e9:src/examples/files/README.md:6-26; docs@6fd42e9:src/examples/files/README.md:27-38)
-- Build item actions once and render them in the overflow menu and the context menu. (source: docs@6fd42e9:src/examples/files/README.md:6-26)
+- One selection model with desktop modifiers and a long-press equivalent on touch. (source: docs@a6729cf:src/examples/files/README.md:27-38)
+- Deleting moves to trash with an undo toast rather than a confirmation dialog. (source: docs@a6729cf:src/examples/files/README.md:6-26; docs@a6729cf:src/examples/files/README.md:27-38)
+- Build item actions once and render them in the overflow menu and the context menu. (source: docs@a6729cf:src/examples/files/README.md:6-26)
 
 ## Use cases
 
@@ -45,6 +45,6 @@ Document browsers, media libraries, and multi-select management screens. Note th
 
 ## Links
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/tree/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/examples/files (docs@a6d865f, no license: read it there, do not copy it into this repository)
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/files (docs@a6d865f, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/files
-- Docs README: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/files/README.md
+- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/files/README.md

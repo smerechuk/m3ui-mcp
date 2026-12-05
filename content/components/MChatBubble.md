@@ -16,11 +16,11 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md:839"
-  - "lib@79fce0d:CHANGELOG.md:871-872"
-  - "lib@79fce0d:CHANGELOG.md:1026"
-  - "lib@79fce0d:CHANGELOG.md:1350"
-  - "docs@6fd42e9:src/pages/components/data-display/MChatBubble.vue"
+  - "lib@ed784d6:CHANGELOG.md:868"
+  - "lib@ed784d6:CHANGELOG.md:900-901"
+  - "lib@ed784d6:CHANGELOG.md:1055"
+  - "lib@ed784d6:CHANGELOG.md:1379"
+  - "docs@a6729cf:src/pages/components/data-display/MChatBubble.vue"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
 
@@ -33,7 +33,7 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ### When to use
 
 - Two-way messaging threads, operator support chats, or order activity logs with clear sent/received alignment (source: pkg:src/components/MChatBubble.vue:2-4).
-- Live typing (`typing="text"`) or voice-recording (`typing="audio"`) status bubbles while keeping the same avatar, side, tail, and color styling (source: pkg:src/components/MChatBubble.vue:126-147; lib@79fce0d:CHANGELOG.md:839).
+- Live typing (`typing="text"`) or voice-recording (`typing="audio"`) status bubbles while keeping the same avatar, side, tail, and color styling (source: pkg:src/components/MChatBubble.vue:126-147; lib@ed784d6:CHANGELOG.md:868).
 - Rich message payloads (photos, audio notes, action buttons) inside the default slot (`<div>` wrapper allows block elements) (source: pkg:src/components/MChatBubble.vue:150-151; pkg:src/__tests__/MChatBubble.test.ts:21-25).
 
 ### When not to use
@@ -52,7 +52,7 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 
 ## Behavior
 
-- **Slot overrides `text`**: `<slot>{{ text }}</slot>` renders inside a `<div>` (not `<p>`, so block children like images or buttons are valid HTML) whenever `typing` is unset (source: pkg:src/components/MChatBubble.vue:150-151; lib@79fce0d:CHANGELOG.md:871).
+- **Slot overrides `text`**: `<slot>{{ text }}</slot>` renders inside a `<div>` (not `<p>`, so block children like images or buttons are valid HTML) whenever `typing` is unset (source: pkg:src/components/MChatBubble.vue:150-151; lib@ed784d6:CHANGELOG.md:900).
 - **Status checkmarks tinting**: right-side status icons use the matching `on-primary`, `on-secondary`, or `on-tertiary` color tokens from `color` (`sent` at `/40`, `delivered` at `/60`, `read` at `100%`) (source: pkg:src/components/MChatBubble.vue:54-67; pkg:src/components/MChatBubble.vue:102; pkg:src/__tests__/MChatBubble.test.ts:27-32).
 - **Left-only / right-only props**: `avatar` and `sender` render only when `side="left"`; `status` renders only when `side="right"` (source: pkg:src/components/MChatBubble.vue:112; pkg:src/components/MChatBubble.vue:120; pkg:src/components/MChatBubble.vue:156).
 
@@ -64,7 +64,7 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 
 ## Accessibility
 
-- **Live typing indicator**: `typing` renders `role="status"` with `aria-label` from locale keys `chatTyping` (`"Typing…"`) or `chatRecordingAudio` (`"Recording audio…"`), prefixed with `${sender}: ` when `sender` is provided (source: pkg:src/components/MChatBubble.vue:106; pkg:src/components/MChatBubble.vue:127-129; pkg:src/composables/useLocale.ts:821-822; pkg:src/__tests__/MChatBubble.test.ts:6-19).
+- **Live typing indicator**: `typing` renders `role="status"` with `aria-label` from locale keys `chatTyping` (`"Typing…"`) or `chatRecordingAudio` (`"Recording audio…"`), prefixed with `${sender}: ` when `sender` is provided (source: pkg:src/components/MChatBubble.vue:106; pkg:src/components/MChatBubble.vue:127-129; pkg:src/composables/useLocale.ts:829-830; pkg:src/__tests__/MChatBubble.test.ts:6-19).
 - **Reduced motion**: `@media (prefers-reduced-motion: reduce)` stops dot, mic, and waveform animations and sets waveform bars to a static `scaleY(0.6)` (source: pkg:src/components/MChatBubble.vue:194-203).
 - **Status icon semantics**: the delivery/read `MIcon` has no `label`, so status is visual only; include text or an `sr-only` span in custom layouts if screen-reader status announcement is required (inferred from source: pkg:src/components/MChatBubble.vue:155-160).
 
@@ -154,12 +154,12 @@ const photos = [{ src: '/img/damaged-box.jpg', alt: 'Uszkodzony karton', caption
 ## Pitfalls
 
 - **`status` requires `side="right"`, and `avatar`/`sender` require `side="left"`**: passing `status` on a left bubble or `avatar`/`sender` on a right bubble renders nothing (source: pkg:src/components/MChatBubble.vue:112; pkg:src/components/MChatBubble.vue:120; pkg:src/components/MChatBubble.vue:156).
-- **`avatarSrc` came back in 1.11.0**: it was removed as dead code in 0.8.0 and now passes the photo to the internal `MAvatar`; the initials of `avatar` show while it is missing or broken. Older notes saying there is no avatar photo prop are out of date (source: pkg:src/components/MChatBubble.vue:24-27; pkg:src/components/MChatBubble.vue:111-117; lib@79fce0d:CHANGELOG.md:15).
+- **`avatarSrc` came back in 1.11.0**: it was removed as dead code in 0.8.0 and now passes the photo to the internal `MAvatar`; the initials of `avatar` show while it is missing or broken. Older notes saying there is no avatar photo prop are out of date (source: pkg:src/components/MChatBubble.vue:24-27; pkg:src/components/MChatBubble.vue:111-117; lib@ed784d6:CHANGELOG.md:44).
 - **`maxWidth` is inline and `time` is plain text**: `maxWidth` is written as inline `max-width` on the bubble column, so `max-w-*` classes passed through `class` do not win (the `class` falls to the outer full-width flex row, not to the bubble); use the prop, for example `max-width="min(80%, 28rem)"`. `time` is shown as given (a string such as `"10:32"`): the component formats nothing, which keeps SSR free of timezone and locale mismatches, but you format the time yourself, ideally on the server and client with the same zone (source: pkg:src/components/MChatBubble.vue:110; pkg:src/components/MChatBubble.vue:119; pkg:src/components/MChatBubble.vue:154).
 - **Colour choices stop at three roles**: `color` accepts only `primary`, `secondary` or `tertiary` for sent bubbles; any other value (`success`, `warning`, a hex) makes `colorMap[color]` undefined and the render throws on `side="right"`. Received bubbles are always `surface-container-high` (source: pkg:src/components/MChatBubble.vue:31; pkg:src/components/MChatBubble.vue:54-67; pkg:src/components/MChatBubble.vue:81).
 - **`typing` suppresses content, `time`, and `status`**: setting `typing="text"` or `typing="audio"` hides the `#default` slot, `text`, `time`, and `status` completely (source: pkg:src/components/MChatBubble.vue:126-162; pkg:src/__tests__/MChatBubble.test.ts:6-12).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MChatBubble.vue and https://m3ui.dev/components/data-display/mchatbubble
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MChatBubble.vue and https://m3ui.dev/components/data-display/mchatbubble
 - Used by example apps: `chat` (https://m3ui.dev/examples).

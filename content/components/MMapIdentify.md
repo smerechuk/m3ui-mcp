@@ -25,12 +25,12 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@79fce0d:CHANGELOG.md:623"
-  - "lib@79fce0d:CHANGELOG.md:634"
-  - "lib@79fce0d:CHANGELOG.md:636"
-  - "docs@6fd42e9:src/pages/components/map/MMapIdentify.vue"
-  - "docs@6fd42e9:src/examples/orvian/OrvianExample.vue:82"
-  - "docs@6fd42e9:src/examples/registry.ts:126"
+  - "lib@ed784d6:CHANGELOG.md:652"
+  - "lib@ed784d6:CHANGELOG.md:663"
+  - "lib@ed784d6:CHANGELOG.md:665"
+  - "docs@a6729cf:src/pages/components/map/MMapIdentify.vue"
+  - "docs@a6729cf:src/examples/orvian/OrvianExample.vue:82"
+  - "docs@a6729cf:src/examples/registry.ts:126"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -45,7 +45,7 @@ verified:
 
 ### When to use
 
-- Letting users click vector or GeoJSON features in a styled `MMap` to inspect formatted attributes in a popup (`popup: true`) or external panel (`:popup="false"` with `@identify` + `MMapFeatureInfo`) (source: pkg:src/components/MMapIdentify.vue:3-6; docs@6fd42e9:src/examples/orvian/OrvianExample.vue:82-103).
+- Letting users click vector or GeoJSON features in a styled `MMap` to inspect formatted attributes in a popup (`popup: true`) or external panel (`:popup="false"` with `@identify` + `MMapFeatureInfo`) (source: pkg:src/components/MMapIdentify.vue:3-6; docs@a6729cf:src/examples/orvian/OrvianExample.vue:82-103).
 - Respecting `MMap`'s `activeTool` coordination so inspecting features automatically yields while drawing or measuring (source: pkg:src/components/MMapIdentify.vue:27; pkg:src/components/MMapIdentify.vue:46-47; pkg:src/__tests__/MMapTools.test.ts:155-164).
 
 ### When not to use
@@ -228,5 +228,5 @@ function onIdentify(found: MapIdentifyResult[]) {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapIdentify.vue and https://m3ui.dev/components/map/mmapidentify
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapIdentify.vue and https://m3ui.dev/components/map/mmapidentify
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

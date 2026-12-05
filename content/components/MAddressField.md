@@ -128,4 +128,4 @@ const address = ref<MapSearchResult | null>({
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MAddressField.vue and https://m3ui.dev/components/map/maddressfield
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MAddressField.vue and https://m3ui.dev/components/map/maddressfield

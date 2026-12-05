@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MPasswordMeter.vue:1-63"
   - "pkg:src/__tests__/MPasswordMeter.test.ts:6-43"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:1133"
-  - "docs@6fd42e9:src/pages/components/inputs/MPasswordMeter.vue"
+  - "lib@ed784d6:CHANGELOG.md:1162"
+  - "docs@a6729cf:src/pages/components/inputs/MPasswordMeter.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -186,5 +186,5 @@ const labels = ['Bardzo słabe', 'Słabe', 'Średnie', 'Dobre', 'Silne']
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mpasswordmeter
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPasswordMeter.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPasswordMeter.vue
 - No example app in the docs registry uses it.

@@ -131,6 +131,13 @@ describe('check_template na fixtures', () => {
     expect(r.issues[0]!.suggestion).toContain('MButton')
   })
 
+  it('nie zgłasza komponentu M* zaimportowanego z innego pakietu lub pliku', () => {
+    const sfc = (imp: string) => `<script setup lang="ts">\n${imp}\n</script>\n<template><MTitleBar title="Notatki" /></template>`
+    expect(codes(sfc(`import { MTitleBar } from '@m3ui-vue/electron'`))).toEqual([])
+    expect(codes(sfc(`import MTitleBar from './MTitleBar.vue'`))).toEqual([])
+    expect(codes(sfc(`import { MTitleBar } from '@m3ui-vue/m3ui-vue'`))).toContain('error:unknown-component')
+  })
+
   it('zgłasza wartość spoza unii (statyczną i z literału)', () => {
     expect(codes('<MButton variant="solid">x</MButton>')).toContain('error:bad-value')
     expect(codes(`<MButton :variant="'solid'">x</MButton>`)).toContain('error:bad-value')

@@ -12,14 +12,14 @@ keywords: [calendar, month grid, monthly calendar, events, schedule, date click]
 sources:
   - "pkg:src/components/MCalendar.vue:1-200"
   - "pkg:src/composables/useLocale.ts:19-20"
-  - "pkg:src/composables/useLocale.ts:86-87"
-  - "pkg:src/composables/useLocale.ts:671-672"
-  - "pkg:src/composables/useLocale.ts:721-722"
+  - "pkg:src/composables/useLocale.ts:88-89"
+  - "pkg:src/composables/useLocale.ts:679-680"
+  - "pkg:src/composables/useLocale.ts:729-730"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:58-62"
-  - "lib@79fce0d:CHANGELOG.md:938"
-  - "docs@6fd42e9:src/pages/components/advanced/MCalendar.vue"
+  - "lib@ed784d6:CHANGELOG.md:967"
+  - "docs@a6729cf:src/pages/components/advanced/MCalendar.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -58,7 +58,7 @@ verified:
 - Month navigation (previous month, next month, go to today) mutates internal view state initialized to `new Date()`; the active month is not controlled by a prop or emitted on change (inferred from source: pkg:src/components/MCalendar.vue:51; pkg:src/components/MCalendar.vue:108-110).
 - Events are indexed strictly by exact string match on `event.date` (`YYYY-MM-DD`); multi-day ranges and time portions are not parsed (source: pkg:src/components/MCalendar.vue:62-65; pkg:src/components/MCalendar.vue:84-88).
 - Clicking a day cell emits `dateClick` with its `YYYY-MM-DD` string; clicking an event pill calls `@click.stop` and emits `eventClick` with the `CalendarEvent` object without bubbling to `dateClick` (source: pkg:src/components/MCalendar.vue:161; pkg:src/components/MCalendar.vue:185).
-- `locale` overrides `useLocale().lang` for `Intl.DateTimeFormat`; `todayLabel`, `prevMonthLabel`, and `nextMonthLabel` override `today`, `previousMonth`, and `nextMonth` locale strings, while the overflow indicator uses `more` from `useLocale()` (source: pkg:src/components/MCalendar.vue:39-44; pkg:src/components/MCalendar.vue:126-135; pkg:src/components/MCalendar.vue:194; lib@79fce0d:CHANGELOG.md:938).
+- `locale` overrides `useLocale().lang` for `Intl.DateTimeFormat`; `todayLabel`, `prevMonthLabel`, and `nextMonthLabel` override `today`, `previousMonth`, and `nextMonth` locale strings, while the overflow indicator uses `more` from `useLocale()` (source: pkg:src/components/MCalendar.vue:39-44; pkg:src/components/MCalendar.vue:126-135; pkg:src/components/MCalendar.vue:194; lib@ed784d6:CHANGELOG.md:967).
 
 ## Styling
 
@@ -69,7 +69,7 @@ verified:
 
 - Previous and next month `MIconButton` controls receive `aria-label` via `prevMonthLabel ?? locale.previousMonth` and `nextMonthLabel ?? locale.nextMonth`; the "Today" control and each event pill are native `<button type="button">` elements (source: pkg:src/components/MCalendar.vue:126-136; pkg:src/components/MCalendar.vue:179-189).
 - Day cells themselves are clickable `<div>` elements without `role="button"`, `tabindex`, or keyboard arrow navigation, so creating events via `dateClick` is pointer-only while event pills remain keyboard-focusable buttons (inferred from source: pkg:src/components/MCalendar.vue:152-162; pkg:src/components/MCalendar.vue:179-186).
-- Uses locale keys `previousMonth`, `nextMonth`, `today`, and `more` (source: pkg:src/composables/useLocale.ts:19-20; pkg:src/composables/useLocale.ts:86-87; pkg:src/composables/useLocale.ts:671-672; pkg:src/composables/useLocale.ts:721-722).
+- Uses locale keys `previousMonth`, `nextMonth`, `today`, and `more` (source: pkg:src/composables/useLocale.ts:19-20; pkg:src/composables/useLocale.ts:88-89; pkg:src/composables/useLocale.ts:679-680; pkg:src/composables/useLocale.ts:729-730).
 
 ## SSR / Nuxt
 
@@ -186,5 +186,5 @@ function addNote(date: string) {
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MCalendar.vue and https://m3ui.dev/components/advanced/mcalendar
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MCalendar.vue and https://m3ui.dev/components/advanced/mcalendar
 - Used by example app: `desktop` (https://m3ui.dev/examples).

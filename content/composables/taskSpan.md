@@ -14,8 +14,8 @@ sources:
   - "pkg:src/components/MResourceTimeline.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md:452"
-  - "docs@6fd42e9:src/pages/components/gantt/MGantt.vue"
+  - "lib@ed784d6:CHANGELOG.md:481"
+  - "docs@a6729cf:src/pages/components/gantt/MGantt.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "source-read" }
 ---
@@ -145,4 +145,4 @@ const days = computed(() => {
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Functions list).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/gantt/MGantt.vue ; site: https://m3ui.dev/components/gantt/mgantt (Functions list).

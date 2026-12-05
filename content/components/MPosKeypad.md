@@ -12,10 +12,10 @@ keywords: [keypad, numpad, number pad, pos, point of sale, quantity, amount, pin
 sources:
   - "pkg:src/components/MPosKeypad.vue:1-407"
   - "pkg:src/__tests__/MPosKeypad.test.ts:23-116"
-  - "pkg:src/composables/useLocale.ts:523-526"
+  - "pkg:src/composables/useLocale.ts:531-534"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:271"
-  - "docs@6fd42e9:src/pages/components/inputs/MPosKeypad.vue"
+  - "lib@ed784d6:CHANGELOG.md:300"
+  - "docs@a6729cf:src/pages/components/inputs/MPosKeypad.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -91,7 +91,7 @@ decimal string.
 - Keys are native buttons with `tabindex="-1"`: they are not in the Tab order; keyboard users focus the keypad root and type (source: pkg:src/components/MPosKeypad.vue:314; pkg:src/components/MPosKeypad.vue:356).
   Screen reader users who explore by touch can still activate each key.
 - Delete and clear have `aria-label` from the locale keys `keypadDelete` ("Delete") and `keypadClear` ("Clear"); the due line uses `keypadRemaining` and `keypadChange`; the money and decimal
-  separator follow `lang` of the locale (source: pkg:src/composables/useLocale.ts:523-526; pkg:src/composables/useLocale.ts:1625-1628; pkg:src/components/MPosKeypad.vue:171-193; pkg:src/components/MPosKeypad.vue:358-359).
+  separator follow `lang` of the locale (source: pkg:src/composables/useLocale.ts:531-534; pkg:src/composables/useLocale.ts:1687-1690; pkg:src/components/MPosKeypad.vue:171-193; pkg:src/components/MPosKeypad.vue:358-359).
 - Digit keys have no label beyond their text. The root has no role or name; wrap it in a labelled group (`role="group"` with `aria-label`) that says what is being entered
   (inferred from source: pkg:src/components/MPosKeypad.vue:311-316).
 - Touch: keys are 64px high, in a grid of three columns (source: pkg:src/components/MPosKeypad.vue:350-361).
@@ -100,7 +100,7 @@ decimal string.
 
 - Pure render from the props; the global key listener and vibration are only attached on the client (source: pkg:src/components/MPosKeypad.vue:287-300).
 - Number formatting uses `Intl` with the locale `lang` (default `en`); set the Polish locale so the display uses `12,50` and the right currency format. Server and client must use the same
-  locale to avoid a hydration mismatch (source: pkg:src/components/MPosKeypad.vue:171-193; pkg:src/composables/useLocale.ts:946).
+  locale to avoid a hydration mismatch (source: pkg:src/components/MPosKeypad.vue:171-193; pkg:src/composables/useLocale.ts:1006).
 - Nuxt: auto-registered as `<MPosKeypad>`.
 
 ## Examples
@@ -243,7 +243,7 @@ function submit(value: string) {
 - `keyboard="global"` binds a window listener for as long as the keypad is mounted; two global keypads on one page both react to the same keys. Keep one (source: pkg:src/components/MPosKeypad.vue:279-296).
 - A quick amount in `set` mode replaces what was typed and is capped to `max`; in `add` mode it adds (source: pkg:src/components/MPosKeypad.vue:226-232).
 - The English default strings (`Delete`, `Clear`, `Change`, `Remaining`) and `lang` need a Polish `M3Locale`; otherwise the keypad shows English labels and `12.50` formatting
-  (source: pkg:src/composables/useLocale.ts:1625-1628; pkg:src/composables/useLocale.ts:946).
+  (source: pkg:src/composables/useLocale.ts:1687-1690; pkg:src/composables/useLocale.ts:1006).
 - Unscoped global CSS: the `.m3-pos-key` and `.m3-pos-keypad` rules apply to anything with those classes (source: pkg:src/components/MPosKeypad.vue:391-406).
 
 - **Hydration**: checked, no risk. Setup and render use no `Date`, `Math.random`, `window` or `navigator`; `navigator.vibrate` runs only inside a key press, and the window listener is added in `onMounted`. The only input to the markup is `Intl.NumberFormat(locale.lang)`, so give the server and the client the same locale (source: pkg:src/components/MPosKeypad.vue:161; pkg:src/components/MPosKeypad.vue:171-193; pkg:src/components/MPosKeypad.vue:287-292).
@@ -256,5 +256,5 @@ function submit(value: string) {
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mposkeypad
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPosKeypad.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPosKeypad.vue
 - No example app in the docs registry uses it.

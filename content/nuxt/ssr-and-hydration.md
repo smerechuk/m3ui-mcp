@@ -14,12 +14,12 @@ sources:
   - "pkg:src/composables/_ssrState.ts:26-80"
   - "pkg:src/composables/_hydration.ts:3-10"
   - "pkg:src/composables/viewportHints.ts:71-81"
-  - "lib@79fce0d:CHANGELOG.md:522"
-  - "lib@79fce0d:CHANGELOG.md:593"
-  - "lib@79fce0d:CHANGELOG.md:639-655"
-  - "lib@79fce0d:CHANGELOG.md:658"
-  - "nuxtrepo@f3f1e3c:test/basic.test.ts:8-45"
-  - "nuxtrepo@f3f1e3c:test/browser.test.ts:9-30"
+  - "lib@ed784d6:CHANGELOG.md:551"
+  - "lib@ed784d6:CHANGELOG.md:622"
+  - "lib@ed784d6:CHANGELOG.md:668-684"
+  - "lib@ed784d6:CHANGELOG.md:687"
+  - "nuxtrepo@3a11195:test/basic.test.ts:8-45"
+  - "nuxtrepo@3a11195:test/browser.test.ts:9-30"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -40,7 +40,7 @@ With `cookies` on (the default) the plugin reads the cookies `m3-theme`, `m3-pal
 
 Missing or invalid cookie values fall back to the plugin's defaults by the same rules as the client: an invalid theme becomes `system`, an invalid contrast is ignored, a missing palette uses `palette`, or the baseline when a `seed` is configured (source: pkg:src/plugin.ts:135-148).
 
-What the server cannot know is the operating system's preferences. With the `system` theme the server reports `theme` as `system` (whether the page ends up dark is decided in the browser), and a `system` contrast resolves to `standard` there (source: nuxt:README.md:155-158; lib@79fce0d:CHANGELOG.md:639).
+What the server cannot know is the operating system's preferences. With the `system` theme the server reports `theme` as `system` (whether the page ends up dark is decided in the browser), and a `system` contrast resolves to `standard` there (source: nuxt:README.md:155-158; lib@ed784d6:CHANGELOG.md:668).
 
 ### Window size and adaptive layouts
 
@@ -52,11 +52,11 @@ What the server cannot know is the operating system's preferences. With the `sys
 | 2 | Client hints `Sec-CH-Viewport-Width` and `Sec-CH-Viewport-Height` | First visit, Chromium, only with `viewportHints` |
 | 3 | A guess for the kind of device (phone, tablet or desktop) from `Sec-CH-UA-Mobile` and the user agent | First visit, library 1.2.0 or later |
 
-(source: nuxt:README.md:162-169; lib@79fce0d:CHANGELOG.md:522; pkg:src/composables/_ssrState.ts:52-65)
+(source: nuxt:README.md:162-169; lib@ed784d6:CHANGELOG.md:551; pkg:src/composables/_ssrState.ts:52-65)
 
-The resolved size is stored with `useState('m3ui-viewport')` so it travels to the client in the payload (source: nuxt:dist/runtime/plugin.js:15-19; nuxtrepo@f3f1e3c:test/basic.test.ts:35-37). On the client, the cookie is read when there is no payload value (source: nuxt:dist/runtime/plugin.js:17-18).
+The resolved size is stored with `useState('m3ui-viewport')` so it travels to the client in the payload (source: nuxt:dist/runtime/plugin.js:15-19; nuxtrepo@3a11195:test/basic.test.ts:35-37). On the client, the cookie is read when there is no payload value (source: nuxt:dist/runtime/plugin.js:17-18).
 
-With `viewportHints: true` the server sends `Accept-CH`, `Critical-CH` and `Vary` for the two hint headers, and Chromium repeats the first request once with them; later visits have the cookie anyway (source: nuxt:dist/runtime/plugin.js:20-28; nuxt:README.md:167-169; nuxtrepo@f3f1e3c:test/basic.test.ts:39-44).
+With `viewportHints: true` the server sends `Accept-CH`, `Critical-CH` and `Vary` for the two hint headers, and Chromium repeats the first request once with them; later visits have the cookie anyway (source: nuxt:dist/runtime/plugin.js:20-28; nuxt:README.md:167-169; nuxtrepo@3a11195:test/basic.test.ts:39-44).
 
 ### The hydration rule
 
@@ -73,10 +73,10 @@ So when the cookie was missing or the window differs, the layout may change righ
 
 These explain odd advice in older issues and tell you the minimum versions to expect:
 
-- Importing the library used to read `localStorage`, `window` and `document` at module load; since 1.0.2 theme, palette, contrast and theme-color are applied only in the browser (source: lib@79fce0d:CHANGELOG.md:658).
-- A dialog mounted open on the server used to touch `ResizeObserver`; the open watcher now handles the server (source: lib@79fce0d:CHANGELOG.md:593).
-- `MLightbox` open on load opens once mounted while hydrating, and a choice kept only in a cookie is no longer erased (source: lib@79fce0d:CHANGELOG.md:648-649).
-- The module's own tests build fixture apps, check their server-rendered HTML and hydrate one in Chromium, failing on any hydration warning or page error; the browser test is skipped without a Chromium (source: nuxtrepo@f3f1e3c:test/browser.test.ts:9-30; nuxt:README.md:184-186).
+- Importing the library used to read `localStorage`, `window` and `document` at module load; since 1.0.2 theme, palette, contrast and theme-color are applied only in the browser (source: lib@ed784d6:CHANGELOG.md:687).
+- A dialog mounted open on the server used to touch `ResizeObserver`; the open watcher now handles the server (source: lib@ed784d6:CHANGELOG.md:622).
+- `MLightbox` open on load opens once mounted while hydrating, and a choice kept only in a cookie is no longer erased (source: lib@ed784d6:CHANGELOG.md:677-678).
+- The module's own tests build fixture apps, check their server-rendered HTML and hydrate one in Chromium, failing on any hydration warning or page error; the browser test is skipped without a Chromium (source: nuxtrepo@3a11195:test/browser.test.ts:9-30; nuxt:README.md:184-186).
 
 ### Enabling viewportHints in SSR apps
 

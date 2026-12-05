@@ -14,8 +14,8 @@ sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MTooltip.vue"
   - "pkg:src/components/MCollapse.vue"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/feedback/MExpansionPanel.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/feedback/MExpansionPanel.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -184,5 +184,5 @@ defineProps<{ notes: string }>()
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/feedback/MExpansionPanel.vue; site: https://m3ui.dev/components/feedback/mexpansionpanel.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/feedback/MExpansionPanel.vue; site: https://m3ui.dev/components/feedback/mexpansionpanel.
 - Example apps that use it: `forge` (https://m3ui.dev/examples).

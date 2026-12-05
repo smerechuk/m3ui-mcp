@@ -16,14 +16,14 @@ sources:
   - "pkg:src/components/MFormRenderer.vue:258"
   - "pkg:src/components/MFormBuilder.vue:12"
   - "pkg:src/index.ts:146"
-  - "lib@79fce0d:CHANGELOG.md:123"
+  - "lib@ed784d6:CHANGELOG.md:152"
   - "nuxt:dist/module.mjs:65-72"
 verified: { by: "loop-szukaj-dalej", at: "2026-12-04", method: "source-read" }
 ---
 
 ## Summary
 
-The four helpers `MFormRenderer` uses on a `FormSchema`, exported for code that reads the same schema itself (a server that validates or stores the submitted values, a summary page, a custom renderer). `fieldVisible(field, values)` says whether a field shows for the current values (its `visibleWhen`); `isValueField(field)` whether it holds a value at all (headings and dividers don't); `emptyValue(field)` what it holds before anything is typed; `normalizeOptions(options)` turns a field's choices into `{ label, value }` objects (source: pkg:src/components/MFormRenderer.vue:82-114; pkg:src/index.ts:146). Added with `MFormRenderer` in 1.8.0 (source: lib@79fce0d:CHANGELOG.md:123).
+The four helpers `MFormRenderer` uses on a `FormSchema`, exported for code that reads the same schema itself (a server that validates or stores the submitted values, a summary page, a custom renderer). `fieldVisible(field, values)` says whether a field shows for the current values (its `visibleWhen`); `isValueField(field)` whether it holds a value at all (headings and dividers don't); `emptyValue(field)` what it holds before anything is typed; `normalizeOptions(options)` turns a field's choices into `{ label, value }` objects (source: pkg:src/components/MFormRenderer.vue:82-114; pkg:src/index.ts:146). Added with `MFormRenderer` in 1.8.0 (source: lib@ed784d6:CHANGELOG.md:152).
 
 ## Usage
 
@@ -130,11 +130,11 @@ const initial = computed(() => Object.fromEntries((schema.value?.fields ?? []).f
 
 ## Pitfalls
 
-- They are not filter helpers: `createFilter` and `filterRows` work on `MFilterBuilder`'s `FilterGroup`, these on `MFormRenderer`'s `FormSchema` (source: pkg:src/index.ts:146; pkg:src/index.ts:356).
+- They are not filter helpers: `createFilter` and `filterRows` work on `MFilterBuilder`'s `FilterGroup`, these on `MFormRenderer`'s `FormSchema` (source: pkg:src/index.ts:146; pkg:src/index.ts:376).
 - `fieldVisible` does not check that `c.field` exists: a typo in `visibleWhen.field` reads `undefined`, so `equals` never matches and the field stays hidden.
 - `emptyValue` returns the schema's `default` object itself, not a copy: mutating the value you get changes the schema (source: pkg:src/components/MFormRenderer.vue:90).
 - `normalizeOptions` keeps option objects as they are: `{ label: 'Tak', value: 'true' }` stores the string `'true'`, not `true`.
 
 ## Demo
 
-- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MFormRenderer.vue ; site: https://m3ui.dev/components/inputs/mformrenderer.
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MFormRenderer.vue ; site: https://m3ui.dev/components/inputs/mformrenderer.

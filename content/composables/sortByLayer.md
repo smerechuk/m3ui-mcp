@@ -12,9 +12,9 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:360-379"
   - "pkg:src/components/MDrawCanvas.vue:124-133"
   - "pkg:src/components/MDrawCanvas.vue:465-473"
-  - "lib@79fce0d:CHANGELOG.md:455"
-  - "lib@79fce0d:CHANGELOG.md:457"
-  - "docs@6fd42e9:src/pages/components/draw/MDrawCanvas.vue"
+  - "lib@ed784d6:CHANGELOG.md:484"
+  - "lib@ed784d6:CHANGELOG.md:486"
+  - "docs@a6729cf:src/pages/components/draw/MDrawCanvas.vue"
   - "nuxt:dist/module.mjs:65-72"
 verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
 ---
@@ -143,4 +143,4 @@ const ordered = computed(() => sortByLayer(props.items, ['tlo', 'uwagi']))
 
 ## Demo
 
-- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Layers belong to the 1.3.0 canvas (source: lib@79fce0d:CHANGELOG.md:455).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Layers belong to the 1.3.0 canvas (source: lib@ed784d6:CHANGELOG.md:484).

@@ -17,8 +17,8 @@ sources:
   - "pkg:src/components/MListItem.vue"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "docs@6fd42e9:src/pages/components/data-display/MDivider.vue"
-  - "docs@6fd42e9:src/examples/registry.ts"
+  - "docs@a6729cf:src/pages/components/data-display/MDivider.vue"
+  - "docs@a6729cf:src/examples/registry.ts"
   - "https://m3.material.io/components/divider"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -150,5 +150,5 @@ import { MDivider, MIconButton } from '@m3ui-vue/m3ui-vue'
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MDivider.vue; site: https://m3ui.dev/components/data-display/mdivider.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MDivider.vue; site: https://m3ui.dev/components/data-display/mdivider.
 - Example applications using `MDivider`: files, maxflow, org (upstream `src/examples`).

@@ -16,8 +16,8 @@ sources:
   - "pkg:src/pdf-sign.ts:1-5"
   - "nuxt:dist/module.mjs:1-130"
 verified:
-  by: "R2"
-  at: "2026-12-02"
+  by: "update-1.13.0"
+  at: "2026-12-05"
   method: source-read
 ---
 
@@ -138,7 +138,8 @@ function onComplete() {
 - In `mode="prepare"`, the sender places fields; store `fields` and load them for each signer later with `mode="sign"`.
 - The `/pdf-sign` entry exports `MPdfSigner`, `signPdf`, `shownToUser` and `fieldMissing`. `fieldMissing(field)` takes ONE `PdfSignField` and is true when that field is required (by default `signature` and `initials` are) and has no `value`; `shownToUser(rect, box, rotate)` is a geometry helper (maps a fraction rect into the rotated page box), not a per-signer filter. There is no `isComplete` export: read the exposed `complete` boolean (source: pkg:src/composables/pdfSign.ts:26; pkg:src/composables/pdfSign.ts:35; pkg:src/pdf-sign.ts:1-3; pkg:src/components/MPdfSigner.vue:282-291).
 - **Field coordinates are fractions of the page**: `x`, `y`, `width` and `height` are 0-1 fractions, so fields stay aligned when the view is zoomed or rotated; fields of another `signer` are shown dimmed (`opacity-40`) and are not activatable (source: pkg:src/components/MPdfSigner.vue:36-41; pkg:src/components/MPdfSigner.vue:325-331).
+- Date fields are filled in the browser's language, not the app's: the date is formatted with `Intl.DateTimeFormat(undefined, dateFormat)`, so the app's M3 locale has no effect on it, as of 1.13.0. `dateFormat` sets only the parts and style; for a fixed language format the date yourself and set it as the field's `value` before signing: a date field that already has a value is not refilled (source: pkg:src/components/MPdfSigner.vue:102-104; pkg:src/components/MPdfSigner.vue:108).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/pdf/MPdfSigner.vue and https://m3ui.dev/components/pdf/mpdfsigner
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/pdf/MPdfSigner.vue and https://m3ui.dev/components/pdf/mpdfsigner

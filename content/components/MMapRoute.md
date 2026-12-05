@@ -148,4 +148,4 @@ const stops = ref<{ lngLat: [number, number] }[]>([
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapRoute.vue and https://m3ui.dev/components/map/mmaproute
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapRoute.vue and https://m3ui.dev/components/map/mmaproute

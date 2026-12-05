@@ -13,9 +13,9 @@ sources:
   - "pkg:src/styles/theme.css:101-156"
   - "pkg:src/__tests__/motion.test.ts"
   - "pkg:src/index.ts"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/MotionPage.vue"
-  - "docs@6fd42e9:src/pages/composables/useSpring.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/MotionPage.vue"
+  - "docs@a6729cf:src/pages/composables/useSpring.vue"
   - "https://m3.material.io/styles/motion/overview/how-it-works"
   - "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs"
   - "https://m3ui.dev/composables/usespring.md"
@@ -26,7 +26,7 @@ verified: { by: "v02-motion-feedback-effects", at: "2026-11-27", method: "test-r
 
 ## Summary
 
-Material 3's motion tokens as JavaScript values: `motionSprings` (spring specs `{ dampingRatio, stiffness }` of the Standard and Expressive motion schemes), `motionEasings` (cubic-bezier control points), `motionDurations` (milliseconds) and `cubicBezier(x1, y1, x2, y2)` (a curve as a function of progress). The easings and durations also exist as CSS variables; the springs only make sense in JavaScript, with `useSpring` or your own loop (source: pkg:src/composables/motion.ts:1-4; pkg:src/composables/motion.ts:14-100; lib@79fce0d:CHANGELOG.md:690).
+Material 3's motion tokens as JavaScript values: `motionSprings` (spring specs `{ dampingRatio, stiffness }` of the Standard and Expressive motion schemes), `motionEasings` (cubic-bezier control points), `motionDurations` (milliseconds) and `cubicBezier(x1, y1, x2, y2)` (a curve as a function of progress). The easings and durations also exist as CSS variables; the springs only make sense in JavaScript, with `useSpring` or your own loop (source: pkg:src/composables/motion.ts:1-4; pkg:src/composables/motion.ts:14-100; lib@ed784d6:CHANGELOG.md:719).
 
 ## Usage
 
@@ -192,4 +192,4 @@ export const appMotion = {
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/MotionPage.vue and .../src/pages/composables/useSpring.vue ; site: https://m3ui.dev/composables/usespring. Introduced in 1.0.0 (source: lib@79fce0d:CHANGELOG.md:690).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/MotionPage.vue and .../src/pages/composables/useSpring.vue ; site: https://m3ui.dev/composables/usespring. Introduced in 1.0.0 (source: lib@ed784d6:CHANGELOG.md:719).

@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/_effectCanvas.ts"
   - "pkg:src/__tests__/useFireworks.test.ts"
   - "pkg:src/index.ts"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/composables/useFireworks.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/composables/useFireworks.vue"
   - "https://m3ui.dev/composables/usefireworks.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -50,7 +50,7 @@ The stop function ends the launching of a show that has a `duration`; rockets an
 - A rocket flies 0.9-1.3 s with a trail, then bursts; a classic burst lasts about 2-2.6 s and a shaped one about 1.6-2.2 s. A shaped burst opens over 0.9 s and sags slightly; a ring also gets a smaller inner ring; a heart is never rotated, other shapes are turned at random (source: pkg:src/composables/useFireworks.ts:36-45; pkg:src/composables/useFireworks.ts:296-326; pkg:src/composables/useFireworks.ts:149).
 - 30 % of bursts use two colours alternating (source: pkg:src/composables/useFireworks.ts:309).
 - Same overlay canvas properties as `useConfetti`: fixed, `pointer-events: none`, `aria-hidden`, very high `z-index` (source: pkg:src/composables/_effectCanvas.ts:24-28; pkg:src/__tests__/useFireworks.test.ts:51-53).
-- Valid shape names are those of `MShape` / `shape-morph`; `ShapeName` is exported as a type (source: pkg:src/index.ts:267).
+- Valid shape names are those of `MShape` / `shape-morph`; `ShapeName` is exported as a type (source: pkg:src/index.ts:269).
 
 ## Examples
 
@@ -166,4 +166,4 @@ watch(() => props.done >= props.target, (reached, was) => {
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useFireworks.vue ; site: https://m3ui.dev/composables/usefireworks. Added in 1.2.2 (source: lib@79fce0d:CHANGELOG.md:469).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useFireworks.vue ; site: https://m3ui.dev/composables/usefireworks. Added in 1.2.2 (source: lib@ed784d6:CHANGELOG.md:498).

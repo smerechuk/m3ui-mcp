@@ -18,12 +18,12 @@ sources:
   - "pkg:src/components/MMultiSelect.vue:311-379"
   - "pkg:src/components/MMultiSelect.vue:409-501"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:206"
-  - "lib@79fce0d:CHANGELOG.md:587"
-  - "lib@79fce0d:CHANGELOG.md:619"
-  - "lib@79fce0d:CHANGELOG.md:942"
-  - "lib@79fce0d:CHANGELOG.md:965"
-  - "docs@6fd42e9:src/pages/components/inputs/MMultiSelect.vue"
+  - "lib@ed784d6:CHANGELOG.md:235"
+  - "lib@ed784d6:CHANGELOG.md:616"
+  - "lib@ed784d6:CHANGELOG.md:648"
+  - "lib@ed784d6:CHANGELOG.md:971"
+  - "lib@ed784d6:CHANGELOG.md:994"
+  - "docs@a6729cf:src/pages/components/inputs/MMultiSelect.vue"
   - "https://m3.material.io/components/menus/overview"
   - "pkg:src/composables/_useFollowAnchor.ts:8-97"
 verified: { by: "c01-inputs-fields", at: "2026-11-26", method: "source-read" }
@@ -73,14 +73,14 @@ the list is a panel of checkbox rows with an optional search box, docked below t
   while focus is on the trigger (source: pkg:src/components/MMultiSelect.vue:218-228; pkg:src/components/MMultiSelect.vue:321-324).
   The panel stays open while you tick several options.
 - **Chip removal**: the chip's close button removes that value without opening the list; it is not rendered when `disabled`
-  (source: pkg:src/components/MMultiSelect.vue:169-173; pkg:src/components/MMultiSelect.vue:336-344; lib@79fce0d:CHANGELOG.md:965).
+  (source: pkg:src/components/MMultiSelect.vue:169-173; pkg:src/components/MMultiSelect.vue:336-344; lib@ed784d6:CHANGELOG.md:994).
 - **clearable** shows a clear button that empties the array and closes the list (source: pkg:src/components/MMultiSelect.vue:371-379).
 - A value without a matching option still shows as a chip, using `String(value)` as the label
   (source: pkg:src/components/MMultiSelect.vue:136-141).
 - **`#no-results`** slot replaces the empty text, in the docked panel only; the modal always uses `noResultsText` or the
   locale `noResults` (source: pkg:src/components/MMultiSelect.vue:442-446; pkg:src/components/MMultiSelect.vue:492-497).
-- Page scroll is locked while the modal is open (source: pkg:src/components/MMultiSelect.vue:216; lib@79fce0d:CHANGELOG.md:619).
-- `class`, `style` and other attributes are forwarded to the field `<div>` (source: pkg:src/components/MMultiSelect.vue:293; lib@79fce0d:CHANGELOG.md:942).
+- Page scroll is locked while the modal is open (source: pkg:src/components/MMultiSelect.vue:216; lib@ed784d6:CHANGELOG.md:648).
+- `class`, `style` and other attributes are forwarded to the field `<div>` (source: pkg:src/components/MMultiSelect.vue:293; lib@ed784d6:CHANGELOG.md:971).
 - `modelValue` is an array (default `[]`); toggling emits a new array: removing keeps the order, adding appends. Comparison uses `===` or JSON equality for objects. A value in `modelValue` that is not in `options` still gets a chip labelled `String(value)` (source: pkg:src/components/MMultiSelect.vue:147-191).
 - `required` is satisfied by a non-empty array; `name` is not rendered to the DOM (trigger is a `<div>`), it only registers the field in `MForm`. `blur` has no payload and is emitted when focus leaves the root (skipped while the panel is open) (source: pkg:src/components/MMultiSelect.vue:104-120; pkg:src/components/MMultiSelect.vue:327-330).
 
@@ -89,7 +89,7 @@ the list is a panel of checkbox rows with an optional search box, docked below t
 - M3 tokens inside the component (`surface-container-highest`, `secondary-container`, `primary`, `error`); the trigger
   grows with chip rows (`min-h-[56px]`, wrapping) (source: pkg:src/components/MMultiSelect.vue:242-275).
 - Control chip count with `maxChips` rather than CSS; a chip longer than the field is cut with an ellipsis
-  (source: pkg:src/components/MMultiSelect.vue:335; lib@79fce0d:CHANGELOG.md:206).
+  (source: pkg:src/components/MMultiSelect.vue:335; lib@ed784d6:CHANGELOG.md:235).
 - Give the component a width class (forwarded to the field), otherwise it follows its content (source: pkg:src/components/MMultiSelect.vue:293).
 - The docked panel is `fixed` at `z-500`, the modal at `z-50` (source: pkg:src/components/MMultiSelect.vue:412; pkg:src/components/MMultiSelect.vue:455).
 - Layout contract: the root is a block-level `div.flex.flex-col.gap-1` (fills a block parent, content-sized as a flex item); `class`, `style` and `data-*` go to it; since 1.11.0 every other attribute (`id`, `aria-*`, native listeners) goes to the trigger (source: pkg:src/components/MMultiSelect.vue:126; pkg:src/components/MMultiSelect.vue:352-360). The trigger is `flex min-h-[56px] w-full min-w-0 flex-wrap gap-1.5`: chips wrap onto new lines and the field grows taller instead of clipping, up to `maxChips` (default 3) chips plus a "+N" overflow chip; each chip is `max-w-full min-w-0` with a `truncate`d label (full text as `title` via `v-overflow-title`), so a long label ends in an ellipsis inside the chip. Clicking "+N" expands all chips in place (an `unfold_less` chip collapses them). The trigger is `role="button"` (not `combobox`) with `aria-haspopup`, and the `placeholder` text is rendered with `opacity-0`, i.e. it is invisible: use `label` (source: pkg:src/components/MMultiSelect.vue:270-275; pkg:src/components/MMultiSelect.vue:353-408; pkg:src/components/MMultiSelect.vue:98).
@@ -98,7 +98,7 @@ the list is a panel of checkbox rows with an optional search box, docked below t
 
 - The trigger is `role="button"` with `aria-expanded`, `aria-haspopup`, `aria-controls` and `aria-labelledby` from the
   label; the docked options are a `role="group"` labelled by the field label, each a real checkbox (source: pkg:src/components/MMultiSelect.vue:315-320;
-  pkg:src/components/MMultiSelect.vue:428-441; lib@79fce0d:CHANGELOG.md:587).
+  pkg:src/components/MMultiSelect.vue:428-441; lib@ed784d6:CHANGELOG.md:616).
 - Unlike `MSelect` it is not a combobox/listbox and the trigger has no `aria-required` or `aria-invalid`
   (inferred from source: pkg:src/components/MMultiSelect.vue:312-327).
 - Chip remove buttons are named "Remove <label>" from the locale key `remove`; the clear button from `clear`; the modal
@@ -238,5 +238,5 @@ const statusIds = defineModel<number[]>({ default: () => [] })
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mmultiselect
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MMultiSelect.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MMultiSelect.vue
 - Used by example apps: forge.

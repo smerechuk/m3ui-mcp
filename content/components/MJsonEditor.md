@@ -28,14 +28,14 @@ sources:
   - "pkg:src/components/MJsonEditor.vue:1-157"
   - "pkg:src/components/MCodeEditor.vue:15-102"
   - "pkg:src/code-editor.ts:1-3"
-  - "pkg:src/composables/useLocale.ts:169-172"
-  - "pkg:src/composables/useLocale.ts:796-799"
+  - "pkg:src/composables/useLocale.ts:171-174"
+  - "pkg:src/composables/useLocale.ts:804-807"
   - "pkg:src/__tests__/ssr.test.ts:88"
-  - "lib@79fce0d:CHANGELOG.md:1027"
-  - "lib@79fce0d:CHANGELOG.md:1216-1217"
+  - "lib@ed784d6:CHANGELOG.md:1056"
+  - "lib@ed784d6:CHANGELOG.md:1245-1246"
   - "nuxt:dist/module.mjs:7-17"
   - "nuxt:dist/module.mjs:58-63"
-  - "docs@6fd42e9:src/pages/components/editors/MJsonEditor.vue"
+  - "docs@a6729cf:src/pages/components/editors/MJsonEditor.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -63,13 +63,13 @@ verified:
 
 - Root wrapper: `<div class="flex flex-col gap-0">` containing `MCodeEditor` with `MCodeEditor.language` set to JSON and an optional `<p>` error line below it when `JSON.parse()` fails (source: pkg:src/components/MJsonEditor.vue:109-156).
 - Header (`MCodeEditor.actions` slot): renders a pill badge (`bg-success-container` when valid, `bg-error-container` when invalid) and, when `!readonly`, Format (`format_indent_increase`) and Minify (`compress`) buttons before `MCodeEditor`'s copy button (source: pkg:src/components/MJsonEditor.vue:118-150).
-- `labels` (`JsonEditorLabels`): optional overrides `{ valid?, invalid?, format?, minify? }` layered over `useLocale()` keys `jsonValid`, `jsonInvalid`, `jsonFormat`, `jsonMinify` (source: pkg:src/components/MJsonEditor.vue:12-17; pkg:src/components/MJsonEditor.vue:44-50; pkg:src/composables/useLocale.ts:796-799).
+- `labels` (`JsonEditorLabels`): optional overrides `{ valid?, invalid?, format?, minify? }` layered over `useLocale()` keys `jsonValid`, `jsonInvalid`, `jsonFormat`, `jsonMinify` (source: pkg:src/components/MJsonEditor.vue:12-17; pkg:src/components/MJsonEditor.vue:44-50; pkg:src/composables/useLocale.ts:804-807).
 
 ## Behavior
 
 - On initialization, the internal editor text is created via `JSON.stringify(props.modelValue, null, 2)` (source: pkg:src/components/MJsonEditor.vue:54).
 - On every text edit, `JSON.parse()` runs: when parsing succeeds, the parse error clears and `update:modelValue` emits the parsed value; when parsing throws, the error message is captured and `update:modelValue` is NOT emitted (so the parent model stays at the last valid JSON value) (source: pkg:src/components/MJsonEditor.vue:74-83).
-- Watching `props.modelValue` compares `JSON.stringify(current) === JSON.stringify(val)` before re-serializing the editor text, preventing external updates from overwriting freshly formatted or minified whitespace on round-trip (source: pkg:src/components/MJsonEditor.vue:59-72; lib@79fce0d:CHANGELOG.md:1217).
+- Watching `props.modelValue` compares `JSON.stringify(current) === JSON.stringify(val)` before re-serializing the editor text, preventing external updates from overwriting freshly formatted or minified whitespace on round-trip (source: pkg:src/components/MJsonEditor.vue:59-72; lib@ed784d6:CHANGELOG.md:1246).
 - Clicking Format re-serializes valid text with 2-space indentation (`JSON.stringify(parsed, null, 2)`) and emits `update:modelValue`; clicking Minify serializes without whitespace (`JSON.stringify(parsed)`). Both are no-ops while the editor text has a syntax error (source: pkg:src/components/MJsonEditor.vue:85-105).
 
 ## Styling
@@ -195,4 +195,4 @@ const settings = ref({ autoPrintLabels: true, printerDpi: 203 })
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/editors/MJsonEditor.vue and https://m3ui.dev/components/editors/mjsoneditor
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/editors/MJsonEditor.vue and https://m3ui.dev/components/editors/mjsoneditor

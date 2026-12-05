@@ -3,22 +3,22 @@
   "lockVersion": 1,
   "packages": {
     "@m3ui-vue/m3ui-vue": {
-      "version": "1.11.0",
+      "version": "1.13.0",
       "license": "MIT",
       "files": {
-        "package.json": "e7b5c98285bbbcf9ba3795dfaf70e2f50a9d2a26b00af198341f94fbfe45f476",
-        "dist/api.json": "24b9560b09d9a799e11851ad70e5d50f3a7734251e1cbfb2090be746609c2a09",
-        "dist/API.md": "94f87a79a7cb873ae3bfdd7ee9285945599fc4ef1a60d3fb0719bcd8dfe8f3b2",
-        "dist/index.d.ts": "462adf73eb37140813e653ffd274d482b5ca980f5498e157923006d1526943ff",
+        "package.json": "1aae0947dddd26af280faef0165b7ba4cf0002948a6e6b5ecee0dc47494ff4e2",
+        "dist/api.json": "fafada4d5d8b09dec625dacd169fe5d858482ac1f4f2d93041ec48dc286ccd49",
+        "dist/API.md": "0c1cd0bebdb56f274812627c20d9fe8aeb170b3c8834353ae65bb06d3e1bd3c1",
+        "dist/index.d.ts": "e5ffd19df391db17ed9430cfe34d96532f160a235e358a07e647f1a944d4f1fe",
         "LICENSE": "9b51f45807ea6616603f19f3d08b12310b5c0598c53ca24709ffec58a662832a"
       }
     },
     "@m3ui-vue/nuxt": {
-      "version": "0.8.0",
+      "version": "0.8.2",
       "license": "MIT",
       "files": {
-        "package.json": "258da61f41c9b37488abc3d87091b1c84da69936810f46021e345e0d388e658f",
-        "README.md": "2c896e5e7c3fe3c95ade4c5b05c606bf33e8ce55884be9577cb6854000741ea3",
+        "package.json": "0bbdeed3301848efff364a644d0773eac9cc3389a3f9ec71fc1f97750b47dfe4",
+        "README.md": "5b24be17f47b01f76ae800dc489ee212f02be844365477f0f64c9d1cddb21726",
         "dist/module.mjs": "474dab2be43131bd28086c70c304f502d75a12a7dee9e02f78e41382a05954b1",
         "dist/module.d.mts": "d8a380e6c664629b470d75201663d6184c72efeae776392fa6da337cfcefa5c0",
         "dist/runtime/plugin.js": "209243a23ca7ce4c031fb02ef830ac00b414e8551c0a82d7b31615be0a213251",
@@ -28,31 +28,31 @@
   },
   "repositories": {
     "m3ui-vue-docs": {
-      "url": "https://github.com/SrWither/m3ui-vue-docs.git",
+      "url": "https://github.com/m3ui-vue/m3ui-vue-docs.git",
       "ref": "HEAD",
-      "sha": "6fd42e958c0616c51b62f3bde66eb9bc8319a5ed",
-      "commitDate": "2026-12-04T16:00:36-03:00",
-      "fetchedAt": "2026-12-04",
+      "sha": "a6729cff7fbc593f6aa7b004e353adb0e874ac86",
+      "commitDate": "2026-12-05T04:18:30-03:00",
+      "fetchedAt": "2026-12-05",
       "license": "none",
       "cachePath": ".cache/m3ui-vue-docs"
     },
     "m3ui-vue": {
-      "url": "https://github.com/SrWither/m3ui-vue.git",
-      "ref": "refs/tags/v1.11.0",
-      "sha": "79fce0dfe4065e859e6f2dcd0d80ed957dd47570",
-      "version": "1.11.0",
-      "commitDate": "2026-12-04T15:42:00-03:00",
-      "fetchedAt": "2026-12-04",
+      "url": "https://github.com/m3ui-vue/m3ui-vue.git",
+      "ref": "refs/tags/v1.13.0",
+      "sha": "ed784d6475d4475a9ddab48da9f76a48c441993c",
+      "version": "1.13.0",
+      "commitDate": "2026-12-05T04:02:26-03:00",
+      "fetchedAt": "2026-12-05",
       "license": "MIT",
       "cachePath": ".cache/m3ui-vue"
     },
     "m3ui-vue-nuxt": {
-      "url": "https://github.com/SrWither/m3ui-vue-nuxt.git",
-      "ref": "refs/tags/v0.8.0",
-      "sha": "f3f1e3c36996fb54ec00438838a9654f4cec98e4",
-      "version": "0.8.0",
-      "commitDate": "2026-12-04T15:50:57-03:00",
-      "fetchedAt": "2026-12-04",
+      "url": "https://github.com/m3ui-vue/m3ui-vue-nuxt.git",
+      "ref": "refs/tags/v0.8.2",
+      "sha": "3a11195d9b21d958c0fb871297738c04f857f86f",
+      "version": "0.8.2",
+      "commitDate": "2026-12-05T04:11:39-03:00",
+      "fetchedAt": "2026-12-05",
       "license": "MIT",
       "cachePath": ".cache/m3ui-vue-nuxt"
     },
@@ -62,7 +62,7 @@
       "sha": "875a8b6b8827de2efdd51fc0c387c90b9954404a",
       "version": "2.5.0",
       "commitDate": "2026-11-25T11:01:00-08:00",
-      "fetchedAt": "2026-12-04",
+      "fetchedAt": "2026-12-05",
       "license": "Apache-2.0",
       "cachePath": ".cache/material-web"
     }
@@ -70,40 +70,40 @@
   "downloads": {
     "llms.txt": {
       "url": "https://m3ui.dev/llms.txt",
-      "sha256": "0ec81e4bfc44074c7c559f4eb928dc8797524bf5c5e7bc123b3ab4775ba1e968",
-      "bytes": 61079,
-      "fetchedAt": "2026-12-04",
+      "sha256": "b2a5973917d2bceaa665d0a968f8e721f59303827e4a71a771a66df46ef7c8f6",
+      "bytes": 63692,
+      "fetchedAt": "2026-12-05",
       "license": "none (m3ui-vue-docs)",
       "cachePath": ".cache/downloads/llms.txt"
     },
     "llms-full.txt": {
       "url": "https://m3ui.dev/llms-full.txt",
-      "sha256": "22d4063cec83e84556e98a45f8db5814a9bb5fbb041cc1424ce30d671eec4ef4",
-      "bytes": 874392,
-      "fetchedAt": "2026-12-04",
+      "sha256": "604f1357242e522b4e817fb509d1689c93f98fd8b5e142e76f2b686eefbbb876",
+      "bytes": 923560,
+      "fetchedAt": "2026-12-05",
       "license": "none (m3ui-vue-docs)",
       "cachePath": ".cache/downloads/llms-full.txt"
     },
     "material-symbols-metadata": {
       "url": "https://fonts.google.com/metadata/icons?key=material_symbols&incomplete=true",
-      "sha256": "7f622b67b1de0a2f60b7c59810f86fa234d48010c3a3e52cb688038c8a2d1e86",
-      "bytes": 5836711,
-      "fetchedAt": "2026-12-04",
+      "sha256": "d7afe31a684a074e75c62fb83c5075edf97c183551836ef8207a7c0ccc1241a6",
+      "bytes": 5836725,
+      "fetchedAt": "2026-12-05",
       "license": "Apache-2.0 (Google Fonts / Material Symbols)",
       "cachePath": ".cache/downloads/material-symbols-metadata.json"
     }
   },
   "issues": {
-    "SrWither/m3ui-vue": {
+    "m3ui-vue/m3ui-vue": {
       "count": 1,
-      "sha256": "171211eb1981ad473bf29f2885a3c95f2850ea32c1bb7b7e74dc59bd38ddf72f",
-      "fetchedAt": "2026-12-04",
+      "sha256": "8e8dd5f8da71d246fbe0ada3f642537bce8997821b8f5d10cdaf39599c3f0940",
+      "fetchedAt": "2026-12-05",
       "cachePath": ".cache/issues/m3ui-vue.json"
     },
-    "SrWither/m3ui-vue-nuxt": {
+    "m3ui-vue/m3ui-vue-nuxt": {
       "count": 0,
       "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-      "fetchedAt": "2026-12-04",
+      "fetchedAt": "2026-12-05",
       "cachePath": ".cache/issues/m3ui-vue-nuxt.json"
     }
   }

@@ -14,8 +14,8 @@ sources:
   - "nuxt:dist/module.d.mts"
   - "nuxt:dist/module.mjs"
   - "nuxt:README.md"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/NuxtPage.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/NuxtPage.vue"
   - "https://m3ui.dev/getting-started/nuxt.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
@@ -103,4 +103,4 @@ const { width, widthClass } = useM3WindowSizeClass()
 ## Demo
 
 - Docs: https://m3ui.dev/getting-started/nuxt.md
-- Source: docs@6fd42e9:src/pages/NuxtPage.vue
+- Source: docs@a6729cf:src/pages/NuxtPage.vue

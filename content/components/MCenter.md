@@ -12,8 +12,8 @@ keywords: [center, align, flexbox, inline-flex, vertical center, horizontal cent
 sources:
   - "pkg:src/components/MCenter.vue"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/layout/MCenter.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/layout/MCenter.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -25,7 +25,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Centering a single loading `MSpinner`, `MEmptyState`, or icon inside a bounded container or full-screen `MOverlay` (source: docs@6fd42e9:src/pages/components/layout/MCenter.vue:20-34).
+- Centering a single loading `MSpinner`, `MEmptyState`, or icon inside a bounded container or full-screen `MOverlay` (source: docs@a6729cf:src/pages/components/layout/MCenter.vue:20-34).
 - Centering an inline badge, icon, or status dot inside a button-sized or fixed-width chip using `inline` (source: pkg:src/components/MCenter.vue:12-19).
 
 ### When not to use
@@ -44,7 +44,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Styling
 
-- `MCenter` adds no width or height of its own: pass `class="h-40"`, `class="h-full"`, or `class="min-h-64"` when vertical centering needs explicit height (source: docs@6fd42e9:src/pages/components/layout/MCenter.vue:24).
+- `MCenter` adds no width or height of its own: pass `class="h-40"`, `class="h-full"`, or `class="min-h-64"` when vertical centering needs explicit height (source: docs@a6729cf:src/pages/components/layout/MCenter.vue:24).
 - When centering stacked elements vertically (for example an icon above a label), add `class="flex-col gap-2"`.
 
 ## Accessibility
@@ -132,5 +132,5 @@ const props = defineProps<{
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MCenter.vue; site: https://m3ui.dev/components/layout/mcenter.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MCenter.vue; site: https://m3ui.dev/components/layout/mcenter.
 - Example apps: none in `m3ui-vue-docs`.

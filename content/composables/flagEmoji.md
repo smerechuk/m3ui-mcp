@@ -13,8 +13,8 @@ sources:
   - "pkg:src/data/emojis.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/inputs/MPhoneInput.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/inputs/MPhoneInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 ---
 
@@ -35,7 +35,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 
 ## Lifecycle and SSR
 
-Pure and synchronous, so server and client produce the same string. Whether it displays as a flag depends on the device's emoji font. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:205; nuxt:dist/module.mjs:67-71).
+Pure and synchronous, so server and client produce the same string. Whether it displays as a flag depends on the device's emoji font. Not auto-imported in Nuxt: import it from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:207; nuxt:dist/module.mjs:67-71).
 
 ## Behavior
 
@@ -108,4 +108,4 @@ Flags are decoration only; always keep the country name (or the code) as visible
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@79fce0d:CHANGELOG.md:250).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@ed784d6:CHANGELOG.md:279).

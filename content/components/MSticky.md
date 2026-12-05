@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MSticky.vue"
   - "pkg:src/components/MOverlay.vue"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/layout/MSticky.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/layout/MSticky.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -26,7 +26,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Group or section headers inside a scrolling list (`MScrollable` or page scroll) that should remain visible while scrolling past their items (source: docs@6fd42e9:src/pages/components/layout/MSticky.vue:21-51).
+- Group or section headers inside a scrolling list (`MScrollable` or page scroll) that should remain visible while scrolling past their items (source: docs@a6729cf:src/pages/components/layout/MSticky.vue:21-51).
 - Filter bars or summary strips that start in normal document flow and stick below a top app bar (`top` set to the bar height) once scrolled (source: pkg:src/components/MSticky.vue:11-27).
 
 ### When not to use
@@ -143,11 +143,11 @@ const props = defineProps<{
 ## Pitfalls
 
 - If any ancestor between `MSticky` and the scrolling viewport sets `overflow: hidden`, `overflow: clip`, or `overflow-x: auto`, CSS `position: sticky` stops sticking (standard CSS constraint; applies whenever wrapping `MSticky` in an `overflow-hidden` card).
-- Inside `MScrollable` or nested scroll boxes, `zIndex` defaults to `40`, which can paint above page-level overlays at lower z-index values; lower `:z-index="10"` for local scroll panels (source: pkg:src/components/MSticky.vue:16; docs@6fd42e9:src/pages/components/layout/MSticky.vue:38).
+- Inside `MScrollable` or nested scroll boxes, `zIndex` defaults to `40`, which can paint above page-level overlays at lower z-index values; lower `:z-index="10"` for local scroll panels (source: pkg:src/components/MSticky.vue:16; docs@a6729cf:src/pages/components/layout/MSticky.vue:38).
 - Without a solid surface background, scrolled rows remain visible behind the sticky element (inferred from source: pkg:src/components/MSticky.vue:30-34).
 - `position`, `top` and `z-index` are inline styles, so `class="top-4"`, `z-10` or `static` on `<MSticky>` loses to them: use the `top` (a number is px, a string is any CSS length) and `zIndex` props. Sticky also fails when an ancestor between the element and its scroller has `overflow: hidden/auto/clip` without being the scroller itself, or when the parent is only as tall as the sticky element (source: pkg:src/components/MSticky.vue:19-34).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MSticky.vue; site: https://m3ui.dev/components/layout/msticky.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MSticky.vue; site: https://m3ui.dev/components/layout/msticky.
 - Example apps: none in `m3ui-vue-docs`.

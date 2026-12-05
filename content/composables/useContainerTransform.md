@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/_containerTransform.ts"
   - "pkg:src/__tests__/MContainerTransform.test.ts"
   - "pkg:src/index.ts"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/composables/useContainerTransform.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/composables/useContainerTransform.vue"
   - "https://m3.material.io/styles/motion/transitions/transition-patterns"
   - "https://m3ui.dev/composables/usecontainertransform.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -222,4 +222,4 @@ const detail = useContainerTransform<OrderSummary>()
 
 ## Demo
 
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useContainerTransform.vue ; site: https://m3ui.dev/composables/usecontainertransform. Added in 1.1.4 (source: lib@79fce0d:CHANGELOG.md:549).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useContainerTransform.vue ; site: https://m3ui.dev/composables/usecontainertransform. Added in 1.1.4 (source: lib@ed784d6:CHANGELOG.md:578).

@@ -15,8 +15,8 @@ sources:
   - "pkg:src/styles/theme.css:176-195"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:1476"
-  - "docs@6fd42e9:src/pages/components/layout/MTitle.vue"
+  - "lib@ed784d6:CHANGELOG.md:1505"
+  - "docs@a6729cf:src/pages/components/layout/MTitle.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -136,4 +136,4 @@ import { MTitle, MSubtitle, MCard } from '@m3ui-vue/m3ui-vue'
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MTitle.vue and https://m3ui.dev/components/layout/mtitle
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MTitle.vue and https://m3ui.dev/components/layout/mtitle

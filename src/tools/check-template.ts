@@ -242,8 +242,12 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
       if (component) componentByTag.set(name, component)
     }
   }
+  // Components imported from another package or a local file (`@m3ui-vue/electron`'s MTitleBar, './MStat.vue') are
+  // not the library's: an M-prefixed name among them is not an unknown library component
+  const foreign = new Set<string>()
   for (const imp of imports) {
     for (const n of imp.names) imported.set(n, imp.from)
+    if (!imp.from.startsWith(MAIN_ENTRY)) for (const n of [...imp.names, ...(imp.defaultName ? [imp.defaultName] : [])]) foreign.add(n)
     if (imp.defaultName && imp.from.startsWith(MAIN_ENTRY) && !/[?#]/.test(imp.from)) {
       run.issues.push({
         severity: 'error',
@@ -272,7 +276,7 @@ export function checkTemplate(code: string, ctx: Context, target: 'auto' | 'nuxt
     const tag = tagToPascal(el.tag)
     const c = componentByTag.get(tag) ?? (/^M[A-Z]/.test(tag) ? map.get(tag) : undefined)
     if (!c) {
-      if (!/^M[A-Z]/.test(tag)) continue
+      if (!/^M[A-Z]/.test(tag) || foreign.has(tag)) continue
       const near = closest(tag, map.keys(), 3)
       const hit = ctx.engine.search(tag, { kind: 'component', limit: 3 }).map(h => h.name)
       const guess = [...new Set([...near, ...hit])].slice(0, 3)

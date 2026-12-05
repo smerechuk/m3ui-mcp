@@ -15,11 +15,11 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:53"
   - "pkg:src/__tests__/ssr.test.ts:71-84"
   - "pkg:src/composables/_useSpring.ts:17-84"
-  - "pkg:src/composables/useLocale.ts:847"
+  - "pkg:src/composables/useLocale.ts:855"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md:578"
-  - "docs@6fd42e9:src/pages/components/data-display/MSparkline.vue"
+  - "lib@ed784d6:CHANGELOG.md:607"
+  - "docs@a6729cf:src/pages/components/data-display/MSparkline.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -31,7 +31,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Compact trend indicators next to KPI values, inside `MStatCard.footer`, or in dense `MDataTable` rows (source: pkg:src/components/MSparkline.vue:3-4; docs@6fd42e9:src/pages/components/data-display/MSparkline.vue).
+- Compact trend indicators next to KPI values, inside `MStatCard.footer`, or in dense `MDataTable` rows (source: pkg:src/components/MSparkline.vue:3-4; docs@a6729cf:src/pages/components/data-display/MSparkline.vue).
 - Line/area trajectories with optional target `baseline`, or compact bar comparisons (including negative values relative to zero) (source: pkg:src/components/MSparkline.vue:20-34; pkg:src/__tests__/MSparkline.test.ts:63-73).
 
 ### When not to use
@@ -65,7 +65,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Accessibility
 
-- Exposes `role="img"` and an `aria-label` formatted from `t.sparklineSummary` (`"From {first} to {last}, low {min}, high {max}"` in the app's locale with up to 2 fraction digits), or the custom `label` prop (source: pkg:src/components/MSparkline.vue:174-184; pkg:src/components/MSparkline.vue:189; pkg:src/composables/useLocale.ts:847; pkg:src/__tests__/MSparkline.test.ts:28-38).
+- Exposes `role="img"` and an `aria-label` formatted from `t.sparklineSummary` (`"From {first} to {last}, low {min}, high {max}"` in the app's locale with up to 2 fraction digits), or the custom `label` prop (source: pkg:src/components/MSparkline.vue:174-184; pkg:src/components/MSparkline.vue:189; pkg:src/composables/useLocale.ts:855; pkg:src/__tests__/MSparkline.test.ts:28-38).
 - The `<svg>` itself is `aria-hidden="true"` (source: pkg:src/components/MSparkline.vue:190).
 - `interactive` uses pointer events (`pointermove` / `pointerleave`) with no keyboard cursor navigation (source: pkg:src/components/MSparkline.vue:189).
 
@@ -161,4 +161,4 @@ const props = defineProps<{
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MSparkline.vue and https://m3ui.dev/components/data-display/msparkline
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MSparkline.vue and https://m3ui.dev/components/data-display/msparkline

@@ -17,15 +17,15 @@ sources:
   - "pkg:src/styles/theme.css"
   - "pkg:src/__tests__/useTheme.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/composables/useTheme.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/composables/useTheme.vue"
   - "https://m3ui.dev/composables/usetheme.md"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
 ---
 
 ## Summary
 
-Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'dark' | 'system'`, and the library applies it as the `dark` class on `<html>`; `isDark` (since 1.11.0) says which scheme is actually showing, and `cycle()` steps through the three values (source: pkg:src/composables/useTheme.ts:6; pkg:src/composables/useTheme.ts:24-39; pkg:src/composables/useTheme.ts:70-80; lib@79fce0d:CHANGELOG.md:26).
+Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'dark' | 'system'`, and the library applies it as the `dark` class on `<html>`; `isDark` (since 1.11.0) says which scheme is actually showing, and `cycle()` steps through the three values (source: pkg:src/composables/useTheme.ts:6; pkg:src/composables/useTheme.ts:24-39; pkg:src/composables/useTheme.ts:70-80; lib@ed784d6:CHANGELOG.md:55).
 
 ## Usage
 
@@ -157,4 +157,4 @@ const { theme, cycle } = useTheme()
 ## Demo
 
 - Docs page: https://m3ui.dev/composables/usetheme.md
-- Source: docs@6fd42e9:src/pages/composables/useTheme.vue
+- Source: docs@a6729cf:src/pages/composables/useTheme.vue

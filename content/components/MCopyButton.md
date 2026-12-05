@@ -16,8 +16,8 @@ sources:
   - "pkg:src/components/MIconButton.vue:251-269"
   - "pkg:src/__tests__/MCopyButton.test.ts:5-49"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:1132"
-  - "docs@6fd42e9:src/pages/components/buttons/MCopyButton.vue"
+  - "lib@ed784d6:CHANGELOG.md:1161"
+  - "docs@a6729cf:src/pages/components/buttons/MCopyButton.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -174,5 +174,5 @@ defineProps<{ orderNumber: string }>()
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/buttons/MCopyButton.vue and https://m3ui.dev/components/buttons/mcopybutton
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/buttons/MCopyButton.vue and https://m3ui.dev/components/buttons/mcopybutton
 - Used by the example apps flick and forge: https://m3ui.dev/examples

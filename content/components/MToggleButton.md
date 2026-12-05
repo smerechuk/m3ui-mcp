@@ -20,11 +20,11 @@ sources:
   - "pkg:src/__tests__/MToggleButton.test.ts:5-26"
   - "pkg:src/directives/vRipple.ts:41-78"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:953"
+  - "lib@ed784d6:CHANGELOG.md:982"
   - "material-web@875a8b6:docs/components/button.md:65-260"
   - "https://m3.material.io/components/buttons/overview"
   - "https://m3.material.io/components/buttons/guidelines"
-  - "docs@6fd42e9:src/pages/components/buttons/MToggleButton.vue"
+  - "docs@a6729cf:src/pages/components/buttons/MToggleButton.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -33,7 +33,7 @@ verified:
 
 ## Summary
 
-`MToggleButton` is M3 Expressive's standalone toggle button: one labelled button that is either checked or not, with colors per state and a shape that morphs between a pill and a rounder-square form on a spring (source: pkg:src/components/MToggleButton.vue:14-34; lib@79fce0d:CHANGELOG.md:953).
+`MToggleButton` is M3 Expressive's standalone toggle button: one labelled button that is either checked or not, with colors per state and a shape that morphs between a pill and a rounder-square form on a spring (source: pkg:src/components/MToggleButton.vue:14-34; lib@ed784d6:CHANGELOG.md:982).
 
 ## Usage
 
@@ -185,5 +185,5 @@ const onlyUnpicked = defineModel<boolean>('onlyUnpicked', { default: false })
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/buttons/MToggleButton.vue and https://m3ui.dev/components/buttons/mtogglebutton
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/buttons/MToggleButton.vue and https://m3ui.dev/components/buttons/mtogglebutton
 - Used by the example apps feed and photo: https://m3ui.dev/examples

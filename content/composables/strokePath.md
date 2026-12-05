@@ -14,8 +14,8 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:344-348"
   - "pkg:src/components/MDrawCanvas.vue:593-600"
   - "pkg:src/__tests__/drawGeometry.test.ts:10-13"
-  - "lib@79fce0d:CHANGELOG.md:457"
-  - "docs@6fd42e9:src/pages/components/draw/MDrawCanvas.vue"
+  - "lib@ed784d6:CHANGELOG.md:486"
+  - "docs@a6729cf:src/pages/components/draw/MDrawCanvas.vue"
   - "nuxt:dist/module.mjs:65-72"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
@@ -154,4 +154,4 @@ const d = strokePath({ points: [[5, 5, 1], [60, 30, 1]], size: 6, pen: 'marker' 
 
 ## Demo
 
-- No page of its own; see https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@79fce0d:CHANGELOG.md:457).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. Added in 1.3.0 (source: lib@ed784d6:CHANGELOG.md:486).

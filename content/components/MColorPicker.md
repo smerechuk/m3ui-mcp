@@ -19,14 +19,14 @@ sources:
   - "pkg:src/composables/_colorUtils.ts:12-109"
   - "pkg:src/composables/useFieldBg.ts:61-100"
   - "pkg:src/composables/_fieldLayout.ts:78-80"
-  - "pkg:src/composables/useLocale.ts:723-732"
+  - "pkg:src/composables/useLocale.ts:731-740"
   - "pkg:src/__tests__/MColorPicker.test.ts:40-109"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:210"
-  - "lib@79fce0d:CHANGELOG.md:728"
-  - "lib@79fce0d:CHANGELOG.md:743-755"
-  - "docs@6fd42e9:src/pages/components/inputs/MColorPicker.vue"
+  - "lib@ed784d6:CHANGELOG.md:239"
+  - "lib@ed784d6:CHANGELOG.md:757"
+  - "lib@ed784d6:CHANGELOG.md:772-784"
+  - "docs@a6729cf:src/pages/components/inputs/MColorPicker.vue"
 verified: { by: "B1", at: "2026-11-27", method: "source-read" }
 ---
 
@@ -180,4 +180,4 @@ const tagColor = ref('#3f51b5')
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MColorPicker.vue; site: https://m3ui.dev/components/inputs/mcolorpicker.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MColorPicker.vue; site: https://m3ui.dev/components/inputs/mcolorpicker.

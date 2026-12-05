@@ -1,6 +1,6 @@
-# Gaps and limitations of `@m3ui-vue/m3ui-vue` 1.11.0
+# Gaps and limitations of `@m3ui-vue/m3ui-vue` 1.13.0
 
-What `@m3ui-vue/m3ui-vue` 1.11.0 (and `@m3ui-vue/nuxt` 0.8.0) does not provide directly, or implements differently from common Vue 3 / Nuxt and Material Design 3 expectations — with verified workarounds. Gaps are derived from the package source code. Limitations that 1.11.0 removed are listed at the end, under [Resolved in 1.11.0](#resolved-1-11-0), so older links still land somewhere.
+What `@m3ui-vue/m3ui-vue` 1.13.0 (and `@m3ui-vue/nuxt` 0.8.2) does not provide directly, or implements differently from common Vue 3 / Nuxt and Material Design 3 expectations — with verified workarounds. Gaps are derived from the package source code. Limitations that later releases removed are listed at the end, under [Resolved in 1.11.1](#resolved-1-11-1) and [Resolved in 1.11.0](#resolved-1-11-0), so older links still land somewhere.
 
 ## Most important practical limitations
 
@@ -27,7 +27,7 @@ Workaround: self-host the font (`material-symbols` package or a font module), id
 <a id="table-controlled-state"></a>
 ## Tables without cell renderers
 
-Since 1.11.0 `MDataTable` can be fully controlled: `v-model:sort`, `v-model:expanded` and `v-model:hidden-columns`, a `rowKey` that may be a function, `rowClass` and `caption`; a column's `hidden` is only its starting state and the column menu can show it again. `TableColumn` is exported next to `DataTableColumn`. What is still missing is a render function on the column: cells are customised with `cell-<key>` slots only. (source: pkg:src/components/MDataTable.vue:63-79; pkg:src/components/MDataTable.vue:178-184; pkg:src/index.ts:354; pkg:src/index.ts:375)
+Since 1.11.0 `MDataTable` can be fully controlled: `v-model:sort`, `v-model:expanded` and `v-model:hidden-columns`, a `rowKey` that may be a function, `rowClass` and `caption`; a column's `hidden` is only its starting state and the column menu can show it again. `TableColumn` is exported next to `DataTableColumn`. What is still missing is a render function on the column: cells are customised with `cell-<key>` slots only. (source: pkg:src/components/MDataTable.vue:64-80; pkg:src/components/MDataTable.vue:179-185; pkg:src/index.ts:374; pkg:src/index.ts:395)
 
 Workaround: use the `cell-<key>` slots; for many columns with the same rendering, loop over the column keys with a dynamic slot name (`<template v-for="c in columns" #[`cell-${c.key}`]="{ row }">`).
 
@@ -64,11 +64,10 @@ Since 1.11.0 there is a Polish preset, `plLocale`, with plural forms, and the Nu
 - `MTabs` has an underline; for segmented tab-like controls use `MSegmentedButton` or filter chips.
 - `MTooltip` in the `rich` variant supports rich content with `MKbd`; on touch it opens on long-press (or is not required at all when labels are explicit).
 - `MChart` is built on `chart.js` and `vue-chartjs`.
-- `MDataTable`'s record counter and selected-count pill still append an English `s` to the locale word when the count is not 1 ("25 rekords"); `plLocale`'s plural forms do not reach them. Pass `records-text` / `selected-text` that read acceptably, or show your own count in `#toolbar`. (source: pkg:src/components/MDataTable.vue:478; pkg:src/components/MDataTable.vue:635)
 
 # Gaps against M3 and M3 Expressive guidelines
 
-The following entries are flagged by the guideline cards in `foundations/` and `expressive/` (the `gap` field). They cover mechanisms the library does not implement, or implements only partially, in version 1.11.0.
+The following entries are flagged by the guideline cards in `foundations/` and `expressive/` (the `gap` field). They cover mechanisms the library does not implement, or implements only partially, in version 1.13.0.
 
 <a id="reduced-motion-springs"></a>
 ## Reduced motion (prefers-reduced-motion)
@@ -80,7 +79,7 @@ Workaround: in custom animations call `shouldReduceMotion()` when the animation 
 <a id="focus-ring-variants"></a>
 ## Focus indicator
 
-The `v-focus-ring` directive draws a 3 px outline in `secondary` color on keyboard focus, with options `inset`, `within`, `color` and `disabled`. Since 1.11.0 the components' own focus rings are `secondary` too, but about 80 component files still draw them with their own `focus-visible` rules, so width and offset may differ. Workaround: apply `v-focus-ring` on custom interactive elements, and unify the color with `--m3-focus-ring-color`. (source: pkg:src/styles/theme.css:479-487; lib@79fce0d:CHANGELOG.md:37)
+The `v-focus-ring` directive draws a 3 px outline in `secondary` color on keyboard focus, with options `inset`, `within`, `color` and `disabled`. Since 1.11.0 the components' own focus rings are `secondary` too, but about 80 component files still draw them with their own `focus-visible` rules, so width and offset may differ. Workaround: apply `v-focus-ring` on custom interactive elements, and unify the color with `--m3-focus-ring-color`. (source: pkg:src/styles/theme.css:479-487; lib@ed784d6:CHANGELOG.md:66)
 
 <a id="touch-target-48"></a>
 ## 48 px touch target
@@ -90,7 +89,7 @@ M3 requires a minimum touch target of 48 px. Since 1.11.0 `MButton` and `MIconBu
 <a id="state-layer-opacity-drift"></a>
 ## State layer opacity consistency
 
-The `v-state-layer` directive applies the standard M3 opacities (hover 8%, focus 10%, press 10%, drag 16%). 1.11.0 moved several more hovers to 8%, but individual components still use other modifiers (`/4`, `/12`, `/20`). Use `v-state-layer` on custom interactive elements. (source: pkg:src/styles/theme.css:460-475; lib@79fce0d:CHANGELOG.md:37)
+The `v-state-layer` directive applies the standard M3 opacities (hover 8%, focus 10%, press 10%, drag 16%). 1.11.0 moved several more hovers to 8%, but individual components still use other modifiers (`/4`, `/12`, `/20`). Use `v-state-layer` on custom interactive elements. (source: pkg:src/styles/theme.css:460-475; lib@ed784d6:CHANGELOG.md:66)
 
 <a id="static-color-harmonization"></a>
 ## Status colors with ready-made palettes
@@ -108,18 +107,24 @@ Each is a hydration or flash risk in Nuxt, none is fixed by the module:
 - The Nuxt module's `themeScript` receives no `seed`: a seed-generated palette appears only after the app loads on a first visit. (source: nuxt:dist/runtime/plugin.js:41-49)
 - `MLink` decides whether a link is external from the current host, which the server does not know: there every absolute `http(s)` URL counts as external, so an absolute link to your own site renders with a new tab and icon on the server and without them in the browser. Use relative URLs (or `to`) for your own pages, or set `external` explicitly. (inferred from source: pkg:src/components/MLink.vue:62-69)
 
+<a id="resolved-1-11-1"></a>
+# Resolved in 1.11.1
+
+<a id="count-labels"></a>
+- **Count labels**: `MDataTable`'s selected-count pill and record counter, `MTable`'s selected-count pill and `MJsonViewer`'s collapsed nodes no longer append an English `s`. `selectedCount`, `recordCount`, `jsonElements` and `jsonFields` are templates with `{count}` and plural forms in every preset (`plLocale`: "25 rekordów"). A bare word passed to `selected-text`, `records-text` or `labels` is shown after the number unchanged, so pass a template there. (source: pkg:src/composables/_countLabel.ts:8-10; pkg:src/components/MDataTable.vue:479; pkg:src/components/MDataTable.vue:636; pkg:src/locales/pl.ts:22-23; lib@ed784d6:CHANGELOG.md:35)
+
 <a id="resolved-1-11-0"></a>
 # Resolved in 1.11.0
 
 These limitations of 1.10.2 are gone; the anchors stay so older links resolve.
 
 <a id="input-attributes"></a>
-- **Text field attributes**: attributes on `MTextField`, `MNumberField`, `MSelect`, `MAutocomplete`, `MMultiSelect`, `MMultiAutocomplete`, `MTagInput`, `MMaskField`, `MPhoneInput`, `MCheckbox`, `MRadio` and `MSwitch` reach the native control (`inputmode`, `enterkeyhint`, `maxlength`, `pattern`, `aria-*`, `id`, native listeners); `class`, `style` and `data-*` stay on the outer box. `MTextField` has a `placeholder` prop; `MNumberField` writes `name` and takes its stepper labels from the locale. (source: pkg:src/composables/_splitAttrs.ts:3-11; lib@79fce0d:CHANGELOG.md:30)
+- **Text field attributes**: attributes on `MTextField`, `MNumberField`, `MSelect`, `MAutocomplete`, `MMultiSelect`, `MMultiAutocomplete`, `MTagInput`, `MMaskField`, `MPhoneInput`, `MCheckbox`, `MRadio` and `MSwitch` reach the native control (`inputmode`, `enterkeyhint`, `maxlength`, `pattern`, `aria-*`, `id`, native listeners); `class`, `style` and `data-*` stay on the outer box. `MTextField` has a `placeholder` prop; `MNumberField` writes `name` and takes its stepper labels from the locale. (source: pkg:src/composables/_splitAttrs.ts:3-11; lib@ed784d6:CHANGELOG.md:59)
 <a id="warning-color"></a>
 <a id="warning-color-role"></a>
-- **Warning color role**: `warning`, `on-warning`, `warning-container`, `on-warning-container`, used by `MAlert`, `MResult`, `MSnackbar`/`useToast`, `MChip`, `MStatCard` and `MKanban`; custom colours in `MChip` and `MButton` accept any CSS colour. See `foundations/color`. (source: pkg:src/styles/theme.css:65-68; lib@79fce0d:CHANGELOG.md:31)
+- **Warning color role**: `warning`, `on-warning`, `warning-container`, `on-warning-container`, used by `MAlert`, `MResult`, `MSnackbar`/`useToast`, `MChip`, `MStatCard` and `MKanban`; custom colours in `MChip` and `MButton` accept any CSS colour. See `foundations/color`. (source: pkg:src/styles/theme.css:65-68; lib@ed784d6:CHANGELOG.md:60)
 <a id="menu-expressive-hydration"></a>
-- **MMenu expressive groups and hydration**: fixed in `MMenu`, `MContextMenu` and `MMenuItem`. (source: lib@79fce0d:CHANGELOG.md:45)
+- **MMenu expressive groups and hydration**: fixed in `MMenu`, `MContextMenu` and `MMenuItem`. (source: lib@ed784d6:CHANGELOG.md:74)
 <a id="avatar-image"></a>
 - **Avatar with a photo**: `MAvatar` has `src`, `alt`, `icon` and a default slot; a broken photo falls back to the icon or initials. (source: pkg:src/components/MAvatar.vue:3-23)
 <a id="pagination-pages"></a>
@@ -143,11 +148,11 @@ These limitations of 1.10.2 are gone; the anchors stay so older links resolve.
 <a id="mtext-emphasized-variant"></a>
 - **Emphasized variants in MText**: `variant` accepts the 15 `-emphasized` twins. (source: pkg:src/components/MText.vue:16-21)
 <a id="dialog-focus-management"></a>
-- **Focus management in modals**: `MDialog`, `MBottomSheet`, `MSideSheet`, the modal `MNavigationDrawer` and `MNavigationRail`, `MCommandPalette` and `MSpotlightSearch` move focus in, keep Tab inside and return it. (source: pkg:src/composables/_useFocusTrap.ts:3-12; lib@79fce0d:CHANGELOG.md:40)
+- **Focus management in modals**: `MDialog`, `MBottomSheet`, `MSideSheet`, the modal `MNavigationDrawer` and `MNavigationRail`, `MCommandPalette` and `MSpotlightSearch` move focus in, keep Tab inside and return it. (source: pkg:src/composables/_useFocusTrap.ts:3-12; lib@ed784d6:CHANGELOG.md:69)
 <a id="icon-button-width"></a>
 - **Icon button width**: `MIconButton width="narrow" | "default" | "wide"`. (source: pkg:src/components/MIconButton.vue:114-124)
 <a id="locale-pl-and-plurals"></a>
-- **Polish locale and pluralisation**: `plLocale` and `formatMessage` with ICU-style plural blocks resolved by `Intl.PluralRules`. (source: pkg:src/locales/pl.ts:1-6; pkg:src/composables/useLocale.ts:1759-1784)
+- **Polish locale and pluralisation**: `plLocale` and `formatMessage` with ICU-style plural blocks resolved by `Intl.PluralRules`. (source: pkg:src/locales/pl.ts:1-6; pkg:src/composables/useLocale.ts:1863-1888)
 <a id="micon-axes"></a>
 - **Icon font axes**: `MIcon` props `weight`, `grade` and `opticalSize`. (source: pkg:src/components/MIcon.vue:25-41)
 - **First-render values**: `useDevice().isMobile` is right from the first render, and `useToast().show()` / `useNotification().show()` do nothing on the server. (source: pkg:src/composables/useDevice.ts:14-45; pkg:src/composables/useToast.ts:63-66; pkg:src/composables/useNotification.ts:60)

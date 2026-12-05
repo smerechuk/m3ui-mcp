@@ -18,15 +18,15 @@ sources:
   - "pkg:src/components/MDateRangePickerModal.vue:149-247"
   - "pkg:src/components/MDialog.vue:56-72"
   - "pkg:src/composables/_useCalendarMonth.ts:24-103"
-  - "pkg:src/composables/useLocale.ts:691"
-  - "pkg:src/composables/useLocale.ts:718-722"
+  - "pkg:src/composables/useLocale.ts:699"
+  - "pkg:src/composables/useLocale.ts:726-730"
   - "pkg:src/__tests__/pickerModals.test.ts:20-66"
   - "pkg:src/__tests__/calendarMonth.test.ts:148-162"
   - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:247"
-  - "lib@79fce0d:CHANGELOG.md:612-613"
-  - "docs@6fd42e9:src/pages/components/inputs/MDateRangePickerModal.vue"
+  - "lib@ed784d6:CHANGELOG.md:276"
+  - "lib@ed784d6:CHANGELOG.md:641-642"
+  - "docs@a6729cf:src/pages/components/inputs/MDateRangePickerModal.vue"
   - "https://m3.material.io/components/date-pickers/overview"
   - "pkg:src/components/_MYearGrid.vue:43-53"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
@@ -207,5 +207,5 @@ const range = ref<{ start: string | null; end: string | null }>({
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MDateRangePickerModal.vue; site: https://m3ui.dev/components/inputs/mdaterangepickermodal.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MDateRangePickerModal.vue; site: https://m3ui.dev/components/inputs/mdaterangepickermodal.
 - Used by example apps: `travel` (https://m3ui.dev/examples).

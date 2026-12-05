@@ -21,11 +21,11 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:README.md"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md:579"
-  - "lib@79fce0d:CHANGELOG.md:583"
-  - "lib@79fce0d:CHANGELOG.md:707"
-  - "docs@6fd42e9:src/pages/components/data-display/MIcon.vue"
-  - "docs@6fd42e9:src/examples/registry.ts"
+  - "lib@ed784d6:CHANGELOG.md:608"
+  - "lib@ed784d6:CHANGELOG.md:612"
+  - "lib@ed784d6:CHANGELOG.md:736"
+  - "docs@a6729cf:src/pages/components/data-display/MIcon.vue"
+  - "docs@a6729cf:src/examples/registry.ts"
   - "https://m3.material.io/styles/icons/overview"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
@@ -51,9 +51,9 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 
 - A single `span.material-symbols-outlined.leading-none` whose text is the symbol name; the font turns it into the glyph (source: pkg:src/components/MIcon.vue:47-54; pkg:src/styles/theme.css:375-390).
 - `size` is in px (default 24) and sets `font-size` inline (source: pkg:src/components/MIcon.vue:20-23; pkg:src/components/MIcon.vue:53).
-- `filled` sets the variation `'FILL' 1` (the Material Symbols fill axis), as M3 draws a selected icon: toggle it for selected state (source: pkg:src/components/MIcon.vue:19; pkg:src/components/MIcon.vue:53; lib@79fce0d:CHANGELOG.md:707).
-- `mirror` (since 1.9.0): in a right-to-left layout (`dir="rtl"` on the page or any ancestor) the glyph is flipped horizontally. When `mirror` is not set, only the names in the library's `MIRRORED_ICONS` set (icons that point along the reading direction: arrows, chevrons, `send`, `undo`...) are mirrored; `:mirror="true"` forces it for one icon, `:mirror="false"` turns it off (source: pkg:src/components/MIcon.vue:7-9; pkg:src/components/MIcon.vue:23-33; pkg:src/components/MIcon.vue:49; lib@79fce0d:CHANGELOG.md:101).
-- Since 1.11.0 the other Material Symbols axes are props: `weight` (`wght`, 100–700, font default 400), `grade` (`GRAD`, -50 to 200; -25 for light icons on a dark surface, 200 for emphasis) and `opticalSize` (`opsz`, 20–48; follows the font size when left out). Only the axes you set go into `font-variation-settings`; the rest keep the font's defaults (source: pkg:src/components/MIcon.vue:25-41; lib@79fce0d:CHANGELOG.md:23).
+- `filled` sets the variation `'FILL' 1` (the Material Symbols fill axis), as M3 draws a selected icon: toggle it for selected state (source: pkg:src/components/MIcon.vue:19; pkg:src/components/MIcon.vue:53; lib@ed784d6:CHANGELOG.md:736).
+- `mirror` (since 1.9.0): in a right-to-left layout (`dir="rtl"` on the page or any ancestor) the glyph is flipped horizontally. When `mirror` is not set, only the names in the library's `MIRRORED_ICONS` set (icons that point along the reading direction: arrows, chevrons, `send`, `undo`...) are mirrored; `:mirror="true"` forces it for one icon, `:mirror="false"` turns it off (source: pkg:src/components/MIcon.vue:7-9; pkg:src/components/MIcon.vue:23-33; pkg:src/components/MIcon.vue:49; lib@ed784d6:CHANGELOG.md:130).
+- Since 1.11.0 the other Material Symbols axes are props: `weight` (`wght`, 100–700, font default 400), `grade` (`GRAD`, -50 to 200; -25 for light icons on a dark surface, 200 for emphasis) and `opticalSize` (`opsz`, 20–48; follows the font size when left out). Only the axes you set go into `font-variation-settings`; the rest keep the font's defaults (source: pkg:src/components/MIcon.vue:25-41; lib@ed784d6:CHANGELOG.md:52).
 - The axes work only when the loaded font has them: the Google Fonts URL or the self-hosted file must include `wght`, `GRAD` and `opsz` ranges, or the props change nothing (inferred from source: pkg:src/components/MIcon.vue:34-41).
 
 ## Behavior
@@ -74,8 +74,8 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 
 ## Accessibility
 
-- The glyph's text is its ligature name ("arrow_drop_down"), which a screen reader would read aloud; therefore the library hides it by default (source: pkg:src/components/MIcon.vue:3-5; pkg:src/__tests__/MIcon.test.ts:6-11; lib@79fce0d:CHANGELOG.md:583).
-- If the icon conveys something that no text next to it says (a warning, a status), give it `label` (translated) (source: pkg:src/components/MIcon.vue:21-22; lib@79fce0d:CHANGELOG.md:579).
+- The glyph's text is its ligature name ("arrow_drop_down"), which a screen reader would read aloud; therefore the library hides it by default (source: pkg:src/components/MIcon.vue:3-5; pkg:src/__tests__/MIcon.test.ts:6-11; lib@ed784d6:CHANGELOG.md:612).
+- If the icon conveys something that no text next to it says (a warning, a status), give it `label` (translated) (source: pkg:src/components/MIcon.vue:21-22; lib@ed784d6:CHANGELOG.md:608).
 - If text or a labelled parent says the same, leave the icon decorative.
 - An icon beside text still needs its own contrast: use a role colour with at least 3:1 against the background (the WCAG 1.4.11 non-text contrast limit, not a statement from the M3 icons page).
 
@@ -183,11 +183,11 @@ defineProps<{ ok: boolean }>()
 - A wrong or misspelled `name` renders as plain text, not an error (inferred from source: pkg:src/components/MIcon.vue:54).
 - Without the font the layout shows long names such as `arrow_drop_down` and can break the row; load the font before first paint (source: pkg:README.md:35-56).
 - Giving `label` to an icon that sits next to the same text makes screen readers say it twice (source: pkg:src/components/MIcon.vue:21-22).
-- Before the change in the changelog every icon was announced by name; old code that adds `aria-hidden` by hand is now redundant (source: lib@79fce0d:CHANGELOG.md:583).
+- Before the change in the changelog every icon was announced by name; old code that adds `aria-hidden` by hand is now redundant (source: lib@ed784d6:CHANGELOG.md:612).
 - A `text-*` size class (for example `text-2xl`) does not change the size: use `size` (source: pkg:src/components/MIcon.vue:53).
-- Before 1.10.2 mirroring of directional icons followed the page's `lang`, not `dir`: Tailwind's lightningcss rewrote the `m3-rtl:` variant's `:dir(rtl)` into `:lang(ar)`, `:lang(he)`… checks, so a `dir="rtl"` page in another language was not mirrored. 1.10.2 matches the `dir` attribute; on an older version also set a right-to-left `lang` (source: pkg:src/styles/theme.css:6-11; lib@79fce0d:CHANGELOG.md:51; pkg:src/components/MIcon.vue:49).
+- Before 1.10.2 mirroring of directional icons followed the page's `lang`, not `dir`: Tailwind's lightningcss rewrote the `m3-rtl:` variant's `:dir(rtl)` into `:lang(ar)`, `:lang(he)`… checks, so a `dir="rtl"` page in another language was not mirrored. 1.10.2 matches the `dir` attribute; on an older version also set a right-to-left `lang` (source: pkg:src/styles/theme.css:6-11; lib@ed784d6:CHANGELOG.md:80; pkg:src/components/MIcon.vue:49).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MIcon.vue; site: https://m3ui.dev/components/data-display/micon.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MIcon.vue; site: https://m3ui.dev/components/data-display/micon.
 - Example applications using `MIcon`: automations, chat, circuits, dashboard, desktop, feed, files, flick, floor, forge, mail, maxflow, music, org, orvian, photo, recipes, roadmap, shifts, sketchbook, store, travel (upstream `src/examples`).

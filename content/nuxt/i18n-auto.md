@@ -10,19 +10,19 @@ sources:
   - "nuxt:dist/module.mjs:90-111"
   - "nuxt:dist/runtime/plugin.js:35-40"
   - "nuxt:README.md:119-136"
-  - "pkg:src/composables/useLocale.ts:1256-1278"
+  - "pkg:src/composables/useLocale.ts:1318-1340"
   - "pkg:src/composables/useLocale.ts:3-5"
-  - "pkg:src/composables/useLocale.ts:60"
-  - "pkg:src/composables/useLocale.ts:263"
-  - "pkg:src/composables/useLocale.ts:699"
+  - "pkg:src/composables/useLocale.ts:62"
+  - "pkg:src/composables/useLocale.ts:271"
+  - "pkg:src/composables/useLocale.ts:707"
   - "pkg:src/components/MRelativeTime.vue:21"
-  - "nuxtrepo@f3f1e3c:test/i18n.test.ts:5-18"
-  - "nuxtrepo@f3f1e3c:CHANGELOG.md:66-73"
-  - "issue:SrWither/m3ui-vue#1"
+  - "nuxtrepo@3a11195:test/i18n.test.ts:5-18"
+  - "nuxtrepo@3a11195:CHANGELOG.md:77-84"
+  - "issue:m3ui-vue/m3ui-vue#1"
   - "pkg:src/locales/ar.ts:4-6"
   - "pkg:src/locales/pl.ts:1-6"
-  - "nuxtrepo@f3f1e3c:CHANGELOG.md:10-14"
-  - "pkg:src/composables/useLocale.ts:1748"
+  - "nuxtrepo@3a11195:CHANGELOG.md:21-25"
+  - "pkg:src/composables/useLocale.ts:1852"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -33,7 +33,7 @@ verified:
 
 ## Summary
 
-Some components carry text of their own (a pagination "Next page", pickers, dialogs, search placeholders, heatmap legends). The module's `locale` option decides which language that text uses. It does not translate your own labels. The library ships presets for Spanish, French, Portuguese, German, Japanese, Chinese, Korean, Arabic and, since library 1.11.0 and module 0.8.0, Polish (`'pl'`, with plural forms); English is built in (source: nuxt:dist/module.d.mts:4-16; nuxt:dist/module.mjs:6; nuxtrepo@f3f1e3c:CHANGELOG.md:10-14).
+Some components carry text of their own (a pagination "Next page", pickers, dialogs, search placeholders, heatmap legends). The module's `locale` option decides which language that text uses. It does not translate your own labels. The library ships presets for Spanish, French, Portuguese, German, Japanese, Chinese, Korean, Arabic and, since library 1.11.0 and module 0.8.0, Polish (`'pl'`, with plural forms); English is built in (source: nuxt:dist/module.d.mts:4-16; nuxt:dist/module.mjs:6; nuxtrepo@3a11195:CHANGELOG.md:21-25).
 
 ## Details
 
@@ -50,13 +50,13 @@ Some components carry text of their own (a pagination "Next page", pickers, dial
 
 ### How `'auto'` resolves a language
 
-The plugin computes the strings from the i18n instance on every access: it takes the current locale's language tag (`localeProperties.value.language`, else the locale code), lower-cases it, keeps the part before the first `-`, and looks it up in the presets. Anything not found gives an empty object, which means English (source: nuxt:dist/runtime/plugin.js:35-39). So `es-AR` selects the Spanish preset and `pl-PL` the Polish one (since 0.8.0); a language without a preset shows English (source: nuxtrepo@f3f1e3c:test/i18n.test.ts:15-17; nuxt:dist/module.d.mts:5-15).
+The plugin computes the strings from the i18n instance on every access: it takes the current locale's language tag (`localeProperties.value.language`, else the locale code), lower-cases it, keeps the part before the first `-`, and looks it up in the presets. Anything not found gives an empty object, which means English (source: nuxt:dist/runtime/plugin.js:35-39). So `es-AR` selects the Spanish preset and `pl-PL` the Polish one (since 0.8.0); a language without a preset shows English (source: nuxtrepo@3a11195:test/i18n.test.ts:15-17; nuxt:dist/module.d.mts:5-15).
 
 With `'auto'` all nine presets (`es`, `fr`, `pt`, `de`, `ja`, `zh`, `ko`, `ar`, `pl`) are bundled (the README still quotes about 11 kB gzipped for the seven that existed before `ar`), because the language can change at any time. If `@nuxtjs/i18n` is not installed the module warns and uses English (source: nuxt:README.md:136; nuxt:dist/module.mjs:93-97).
 
 ### How the strings are applied
 
-The library builds the locale object in `useLocale()` by assigning its English defaults first and then the provided object, so a partial object only overrides what it lists and the rest stays English (source: pkg:src/composables/useLocale.ts:1271-1278). The configured locale is also stored for components that mount outside the app: toasts and notifications create their host with an app of their own, where the plugin's provide does not reach (source: pkg:src/composables/useLocale.ts:1258-1269).
+The library builds the locale object in `useLocale()` by assigning its English defaults first and then the provided object, so a partial object only overrides what it lists and the rest stays English (source: pkg:src/composables/useLocale.ts:1333-1340). The configured locale is also stored for components that mount outside the app: toasts and notifications create their host with an app of their own, where the plugin's provide does not reach (source: pkg:src/composables/useLocale.ts:1320-1331).
 
 The `lang` key of the object is a BCP-47 tag used by components that format with `Intl`, such as `MRelativeTime`, so a custom locale should set it (source: pkg:src/composables/useLocale.ts:3-5) (inferred from source: pkg:src/components/MRelativeTime.vue:21).
 
@@ -68,7 +68,7 @@ A locale object given in `nuxt.config.ts` is serialized with `JSON.stringify` in
 
 ### Switching the language while the app runs
 
-Only through `'auto'`: a preset code or an object is fixed at build time, and the injection key the components read is not exported. Since 0.8.0 `'auto'` covers Polish too, so a Polish and English app with `@nuxtjs/i18n` switches both (source: nuxt:dist/runtime/plugin.js:35-40; pkg:src/composables/useLocale.ts:1748).
+Only through `'auto'`: a preset code or an object is fixed at build time, and the injection key the components read is not exported. Since 0.8.0 `'auto'` covers Polish too, so a Polish and English app with `@nuxtjs/i18n` switches both (source: nuxt:dist/runtime/plugin.js:35-40; pkg:src/composables/useLocale.ts:1852).
 
 ## Examples
 
@@ -101,6 +101,6 @@ export default defineNuxtConfig({
 
 - `'auto'` and a custom object are alternatives; you cannot combine your own changed strings with automatic switching through the module option (inferred from source: nuxt:dist/runtime/plugin.js:35-40).
 - A language without a preset silently shows English under `'auto'` (source: nuxt:dist/runtime/plugin.js:38).
-- Placeholders such as `{count}` or `{used}` inside a string must be kept in a translation; the library replaces them (source: pkg:src/composables/useLocale.ts:60; pkg:src/composables/useLocale.ts:263; pkg:src/composables/useLocale.ts:699).
-- New library versions add keys (775 in 1.11.0); an old custom object keeps working but the new strings appear in English until added (source: pkg:src/composables/useLocale.ts:1271-1278).
+- Placeholders such as `{count}` or `{used}` inside a string must be kept in a translation; the library replaces them (source: pkg:src/composables/useLocale.ts:62; pkg:src/composables/useLocale.ts:271; pkg:src/composables/useLocale.ts:707).
+- New library versions add keys (775 in 1.11.0); an old custom object keeps working but the new strings appear in English until added (source: pkg:src/composables/useLocale.ts:1333-1340).
 - `locale: 'ar'` does not make the page right-to-left. Set `dir: 'rtl'` in the module options (or `app.head.htmlAttrs.dir`) so the server renders the right direction; with `'auto'` the direction does not follow an i18n language switch, so set it from your own code when the language changes (source: pkg:src/locales/ar.ts:4-6; nuxt:dist/module.mjs:38-43).

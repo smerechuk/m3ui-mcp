@@ -18,19 +18,19 @@ sources:
   - "pkg:src/index.ts"
   - "nuxt:dist/module.d.mts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/MotionPage.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/MotionPage.vue"
   - "https://m3.material.io/styles/motion/overview/how-it-works"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
 
 ## Summary
 
-Two functions that read the app's motion settings when an animation starts: `getMotionScheme()` returns `'standard'` or `'expressive'` (set once with `createM3UI({ motionScheme })`), and `shouldReduceMotion()` returns `true` when the device asks for reduced motion or the app set `createM3UI({ reducedMotion: 'always' })`. The library's own components use the same two checks since 1.11.0 (source: pkg:src/composables/motion.ts:33-58; pkg:src/plugin.ts:113-123; lib@79fce0d:CHANGELOG.md:36).
+Two functions that read the app's motion settings when an animation starts: `getMotionScheme()` returns `'standard'` or `'expressive'` (set once with `createM3UI({ motionScheme })`), and `shouldReduceMotion()` returns `true` when the device asks for reduced motion or the app set `createM3UI({ reducedMotion: 'always' })`. The library's own components use the same two checks since 1.11.0 (source: pkg:src/composables/motion.ts:33-58; pkg:src/plugin.ts:113-123; lib@ed784d6:CHANGELOG.md:65).
 
 ## Usage
 
-- Use them in your own animations so they follow the same choices as the library: pick the spring with `motionSprings[getMotionScheme()]`, and jump to the end state when `shouldReduceMotion()` is true (source: docs@6fd42e9:src/pages/MotionPage.vue:12-19).
+- Use them in your own animations so they follow the same choices as the library: pick the spring with `motionSprings[getMotionScheme()]`, and jump to the end state when `shouldReduceMotion()` is true (source: docs@a6729cf:src/pages/MotionPage.vue:12-19).
 - Set the scheme and the reduced-motion override once, at install: `createM3UI({ motionScheme: 'expressive', reducedMotion: 'always' })`; in Nuxt the module options `motionScheme` and `reducedMotion` (source: pkg:src/plugin.ts:113-123; nuxt:dist/module.d.mts:79-88).
 - M3 asks for one scheme per product: Standard for utility work, Expressive for lively products (https://m3.material.io/styles/motion/overview/how-it-works). Components that are Expressive by design (FAB menu, loading indicator, `MToolbar`, `MShape`) keep their own springs either way (source: pkg:src/plugin.ts:113-117).
 - Both are plain exports, not auto-imported in Nuxt: import them from `@m3ui-vue/m3ui-vue` (source: pkg:src/index.ts:53).
@@ -142,4 +142,4 @@ export default defineNuxtConfig({
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/pages/MotionPage.vue; site: https://m3ui.dev/styles/motion.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/6fd42e958c0616c51b62f3bde66eb9bc8319a5ed/src/pages/MotionPage.vue; site: https://m3ui.dev/styles/motion.

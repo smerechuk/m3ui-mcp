@@ -133,7 +133,7 @@
    "demo": {
     "page": "src/pages/components/layout/MAbsolute.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MAbsolute.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/layout/MAbsolute.vue",
     "site": "https://m3ui.dev/components/layout/mabsolute",
     "llmsMd": "https://m3ui.dev/components/layout/mabsolute.md",
     "usedByExamples": []
@@ -315,7 +315,7 @@
    "demo": {
     "page": "src/pages/components/buttons/MButton.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MButton.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MButton.vue",
     "site": "https://m3ui.dev/components/buttons/mbutton",
     "llmsMd": "https://m3ui.dev/components/buttons/mbutton.md",
     "usedByExamples": [
@@ -325,7 +325,7 @@
    "sources": [
     {
      "ref": "pkg:src/components/MButton.vue:1",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MButton.vue#L1"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MButton.vue#L1"
     }
    ],
    "verified": {
@@ -453,7 +453,7 @@
    "demo": {
     "page": "src/pages/components/buttons/MButtonGroup.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MButtonGroup.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MButtonGroup.vue",
     "site": "https://m3ui.dev/components/buttons/mbuttongroup",
     "llmsMd": "https://m3ui.dev/components/buttons/mbuttongroup.md",
     "usedByExamples": []
@@ -596,7 +596,7 @@
    "demo": {
     "page": "src/pages/components/data-display/MCard.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MCard.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MCard.vue",
     "site": "https://m3ui.dev/components/data-display/mcard",
     "llmsMd": "https://m3ui.dev/components/data-display/mcard.md",
     "usedByExamples": []
@@ -693,7 +693,7 @@
    "demo": {
     "page": "src/pages/components/advanced/MChart.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/advanced/MChart.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/advanced/MChart.vue",
     "site": "https://m3ui.dev/components/advanced/mchart",
     "llmsMd": "https://m3ui.dev/components/advanced/mchart.md",
     "usedByExamples": []
@@ -844,7 +844,7 @@
    "demo": {
     "page": "src/pages/components/data-display/MChip.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MChip.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MChip.vue",
     "site": "https://m3ui.dev/components/data-display/mchip",
     "llmsMd": "https://m3ui.dev/components/data-display/mchip.md",
     "usedByExamples": []
@@ -971,7 +971,7 @@
    "demo": {
     "page": "src/pages/components/feedback/MConfirmDialog.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/feedback/MConfirmDialog.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/feedback/MConfirmDialog.vue",
     "site": "https://m3ui.dev/components/feedback/mconfirmdialog",
     "llmsMd": "https://m3ui.dev/components/feedback/mconfirmdialog.md",
     "usedByExamples": []
@@ -1305,7 +1305,7 @@
    "demo": {
     "page": "src/pages/components/tables/MDataTable.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/tables/MDataTable.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/tables/MDataTable.vue",
     "site": "https://m3ui.dev/components/tables/mdatatable",
     "llmsMd": "https://m3ui.dev/components/tables/mdatatable.md",
     "usedByExamples": []
@@ -1473,7 +1473,7 @@
    "demo": {
     "page": "src/pages/components/feedback/MDialog.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/feedback/MDialog.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/feedback/MDialog.vue",
     "site": "https://m3ui.dev/components/feedback/mdialog",
     "llmsMd": "https://m3ui.dev/components/feedback/mdialog.md",
     "usedByExamples": []
@@ -1481,7 +1481,7 @@
    "sources": [
     {
      "ref": "pkg:src/components/MDialog.vue:1",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MDialog.vue#L1"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MDialog.vue#L1"
     }
    ],
    "verified": {
@@ -1661,7 +1661,7 @@
    "demo": {
     "page": "src/pages/components/buttons/MFab.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MFab.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MFab.vue",
     "site": "https://m3ui.dev/components/buttons/mfab",
     "llmsMd": "https://m3ui.dev/components/buttons/mfab.md",
     "usedByExamples": []
@@ -1804,7 +1804,7 @@
    "demo": {
     "page": "src/pages/components/buttons/MFabMenu.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MFabMenu.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MFabMenu.vue",
     "site": "https://m3ui.dev/components/buttons/mfabmenu",
     "llmsMd": "https://m3ui.dev/components/buttons/mfabmenu.md",
     "usedByExamples": []
@@ -2426,7 +2426,7 @@
    "demo": {
     "page": "src/pages/components/floorplan/MFloorPlan.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/floorplan/MFloorPlan.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/floorplan/MFloorPlan.vue",
     "site": "https://m3ui.dev/components/floorplan/mfloorplan",
     "llmsMd": "https://m3ui.dev/components/floorplan/mfloorplan.md",
     "usedByExamples": []
@@ -2434,7 +2434,7 @@
    "sources": [
     {
      "ref": "pkg:src/components/MFloorPlan.vue:1",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MFloorPlan.vue#L1"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MFloorPlan.vue#L1"
     }
    ],
    "verified": {
@@ -2605,7 +2605,7 @@
    "demo": {
     "page": "src/pages/components/buttons/MIconButton.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MIconButton.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/buttons/MIconButton.vue",
     "site": "https://m3ui.dev/components/buttons/miconbutton",
     "llmsMd": "https://m3ui.dev/components/buttons/miconbutton.md",
     "usedByExamples": []
@@ -2725,7 +2725,7 @@
    "demo": {
     "page": "src/pages/components/data-display/MList.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MList.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MList.vue",
     "site": "https://m3ui.dev/components/data-display/mlist",
     "llmsMd": "https://m3ui.dev/components/data-display/mlist.md",
     "usedByExamples": []
@@ -3013,7 +3013,7 @@
    "demo": {
     "page": "src/pages/components/data-display/MList.vue",
     "host": "MList",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MList.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/data-display/MList.vue",
     "site": "https://m3ui.dev/components/data-display/mlist",
     "llmsMd": "https://m3ui.dev/components/data-display/mlist.md",
     "usedByExamples": []
@@ -3216,7 +3216,7 @@
    "demo": {
     "page": "src/pages/components/inputs/MMaskField.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MMaskField.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MMaskField.vue",
     "site": "https://m3ui.dev/components/inputs/mmaskfield",
     "llmsMd": "https://m3ui.dev/components/inputs/mmaskfield.md",
     "usedByExamples": []
@@ -3295,7 +3295,7 @@
    "demo": {
     "page": "src/pages/components/navigation/MNavigationBar.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/navigation/MNavigationBar.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/navigation/MNavigationBar.vue",
     "site": "https://m3ui.dev/components/navigation/mnavigationbar",
     "llmsMd": "https://m3ui.dev/components/navigation/mnavigationbar.md",
     "usedByExamples": []
@@ -3393,7 +3393,7 @@
    "demo": {
     "page": "src/pages/components/inputs/MRadioGroup.vue",
     "host": "MRadioGroup",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MRadioGroup.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MRadioGroup.vue",
     "site": "https://m3ui.dev/components/inputs/mradiogroup",
     "llmsMd": "https://m3ui.dev/components/inputs/mradiogroup.md",
     "usedByExamples": []
@@ -3504,7 +3504,7 @@
    "demo": {
     "page": "src/pages/components/inputs/MRadioGroup.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MRadioGroup.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MRadioGroup.vue",
     "site": "https://m3ui.dev/components/inputs/mradiogroup",
     "llmsMd": "https://m3ui.dev/components/inputs/mradiogroup.md",
     "usedByExamples": []
@@ -3687,7 +3687,7 @@
    "demo": {
     "page": "src/pages/components/inputs/MSelect.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MSelect.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MSelect.vue",
     "site": "https://m3ui.dev/components/inputs/mselect",
     "llmsMd": "https://m3ui.dev/components/inputs/mselect.md",
     "usedByExamples": []
@@ -3761,7 +3761,7 @@
    "demo": {
     "page": "src/pages/composables/useToast.vue",
     "host": "useToast",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useToast.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/composables/useToast.vue",
     "site": "https://m3ui.dev/composables/usetoast",
     "llmsMd": "https://m3ui.dev/composables/msnackbar.md",
     "usedByExamples": []
@@ -3769,7 +3769,7 @@
    "sources": [
     {
      "ref": "pkg:src/components/MSnackbar.vue:1",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSnackbar.vue#L1"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MSnackbar.vue#L1"
     }
    ],
    "verified": {
@@ -3873,7 +3873,7 @@
    "demo": {
     "page": "src/pages/components/navigation/MTabs.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/navigation/MTabs.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/navigation/MTabs.vue",
     "site": "https://m3ui.dev/components/navigation/mtabs",
     "llmsMd": "https://m3ui.dev/components/navigation/mtabs.md",
     "usedByExamples": []
@@ -4129,7 +4129,7 @@
    "demo": {
     "page": "src/pages/components/inputs/MTextField.vue",
     "host": null,
-    "github": "https://github.com/SrWither/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MTextField.vue",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/blob/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/pages/components/inputs/MTextField.vue",
     "site": "https://m3ui.dev/components/inputs/mtextfield",
     "llmsMd": "https://m3ui.dev/components/inputs/mtextfield.md",
     "usedByExamples": []
@@ -4137,7 +4137,7 @@
    "sources": [
     {
      "ref": "pkg:src/components/MTextField.vue:1",
-     "url": "https://github.com/SrWither/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MTextField.vue#L1"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9a057369e74402f758145f953dd203827ff29a20/src/components/MTextField.vue#L1"
     }
    ],
    "verified": {

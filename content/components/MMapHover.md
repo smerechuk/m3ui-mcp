@@ -17,15 +17,15 @@ sources:
   - "pkg:src/components/MMapHover.vue:1-132"
   - "pkg:src/composables/mapAdapters.ts:138-177"
   - "pkg:src/composables/useMap.ts:98-121"
-  - "pkg:src/composables/useLocale.ts:255"
+  - "pkg:src/composables/useLocale.ts:263"
   - "pkg:src/__tests__/MMapLayers.test.ts:274-301"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@79fce0d:CHANGELOG.md:634"
-  - "docs@6fd42e9:src/pages/components/map/MMapHover.vue"
-  - "docs@6fd42e9:src/examples/orvian/OrvianExample.vue:81"
-  - "docs@6fd42e9:src/examples/registry.ts:126"
+  - "lib@ed784d6:CHANGELOG.md:663"
+  - "docs@a6729cf:src/pages/components/map/MMapHover.vue"
+  - "docs@a6729cf:src/examples/orvian/OrvianExample.vue:81"
+  - "docs@a6729cf:src/examples/registry.ts:126"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -68,7 +68,7 @@ verified:
 
 ## Accessibility
 
-- The corner toggle button has `aria-label` and a `v-tooltip` (the library's tooltip directive, no native `title` attribute) both set to `t.mapHoverInfo` (`"Info on hover"` by default), and `aria-pressed` bound to `modelValue` (source: pkg:src/components/MMapHover.vue:98-101; pkg:src/composables/useLocale.ts:255).
+- The corner toggle button has `aria-label` and a `v-tooltip` (the library's tooltip directive, no native `title` attribute) both set to `t.mapHoverInfo` (`"Info on hover"` by default), and `aria-pressed` bound to `modelValue` (source: pkg:src/components/MMapHover.vue:98-101; pkg:src/composables/useLocale.ts:263).
 - Because hover is pointer-only, pair `MMapHover` with `MMapIdentify` or an accessible list when the same information must be reachable by touch or keyboard (source: pkg:src/components/MMapHover.vue:5).
 
 ## SSR / Nuxt
@@ -208,5 +208,5 @@ const adapter = orvianAdapter()
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapHover.vue and https://m3ui.dev/components/map/mmaphover
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapHover.vue and https://m3ui.dev/components/map/mmaphover
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

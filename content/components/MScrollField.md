@@ -17,10 +17,10 @@ sources:
   - "pkg:src/components/MScrollField.vue:269-312"
   - "pkg:src/__tests__/MScrollField.test.ts:14-84"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:708"
-  - "lib@79fce0d:CHANGELOG.md:722"
-  - "lib@79fce0d:CHANGELOG.md:729"
-  - "docs@6fd42e9:src/pages/components/inputs/MScrollField.vue"
+  - "lib@ed784d6:CHANGELOG.md:737"
+  - "lib@ed784d6:CHANGELOG.md:751"
+  - "lib@ed784d6:CHANGELOG.md:758"
+  - "docs@a6729cf:src/pages/components/inputs/MScrollField.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -37,7 +37,7 @@ a time picker (`MTimeScroll` does exactly that). The bound value is the index of
 - A small bounded set that wraps around (0 to 59 minutes, months, a handful of sizes), on touch screens where dragging
   is natural (source: pkg:src/components/MScrollField.vue:2-6).
 - Two fields side by side for hour and minute, when you want the Expressive scroll look instead of the clock dial
-  (source: pkg:src/components/MScrollField.vue:5-6; lib@79fce0d:CHANGELOG.md:708).
+  (source: pkg:src/components/MScrollField.vue:5-6; lib@ed784d6:CHANGELOG.md:737).
 
 ### When not to use
 
@@ -76,7 +76,7 @@ a time picker (`MTimeScroll` does exactly that). The bound value is the index of
   (source: pkg:src/components/MScrollField.vue:252-258; pkg:src/__tests__/MScrollField.test.ts:31-42).
 - **Outside changes** to `modelValue` animate the short way around the wheel (58 to 1 on a 60-item wheel goes 59, 0, 1),
   and the wheel ignores its own value coming back through v-model while it is still moving
-  (source: pkg:src/components/MScrollField.vue:173-184; pkg:src/__tests__/MScrollField.test.ts:44-79; lib@79fce0d:CHANGELOG.md:722).
+  (source: pkg:src/components/MScrollField.vue:173-184; pkg:src/__tests__/MScrollField.test.ts:44-79; lib@ed784d6:CHANGELOG.md:751).
 - **Disabled** blocks pointer, wheel and keys, removes it from the tab order and dims it (source: pkg:src/components/MScrollField.vue:197;
   pkg:src/components/MScrollField.vue:243; pkg:src/components/MScrollField.vue:253; pkg:src/components/MScrollField.vue:283).
 - `count` of 0 or less shows nothing and never emits (source: pkg:src/components/MScrollField.vue:109; pkg:src/components/MScrollField.vue:310).
@@ -85,7 +85,7 @@ a time picker (`MTimeScroll` does exactly that). The bound value is the index of
 
 - The look is built in: spring-driven transforms and emphasized type are written to each item with inline styles each
   frame, so utility classes on the items do not apply; customize through the `#item` slot instead (source: pkg:src/components/MScrollField.vue:78-95).
-- Size it with `height`; the distance between item centers is `itemHeight` (default 52) whatever the height, so a larger `height` shows more items. `:item-height="200 / 3" :height="200"` gives the pre-1.10.0 look (source: pkg:src/components/MScrollField.vue:24-27; pkg:src/components/MScrollField.vue:41-42; lib@79fce0d:CHANGELOG.md:67; lib@79fce0d:CHANGELOG.md:87).
+- Size it with `height`; the distance between item centers is `itemHeight` (default 52) whatever the height, so a larger `height` shows more items. `:item-height="200 / 3" :height="200"` gives the pre-1.10.0 look (source: pkg:src/components/MScrollField.vue:24-27; pkg:src/components/MScrollField.vue:41-42; lib@ed784d6:CHANGELOG.md:96; lib@ed784d6:CHANGELOG.md:116).
 - The motion constants are the Compose pager and `MotionScheme` springs (snap, scroll-to, emphasis), ported literally
   (source: pkg:src/components/MScrollField.vue:41-49). The wheel does not read the library's motion tokens.
 - Focus shows a 2px `secondary` outline offset by 2px, for keyboard focus only (source: pkg:src/components/MScrollField.vue:290).
@@ -234,5 +234,5 @@ const total = computed(() => copies.value + 1)
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mscrollfield
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MScrollField.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MScrollField.vue
 - Used by example apps: clock (timer wheels for hours, minutes and seconds; https://m3ui.dev/examples). `MTimeScroll` is built from two of these fields.

@@ -18,13 +18,11 @@ import { createSSRApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createM3UI } from '@m3ui-vue/m3ui-vue'
 import {
-  walk, readText, parseContentFile, CONTENT_DIRS, TOOL_ROOT, cmp,
+  walk, readText, parseContentFile, CONTENT_DIRS, TOOL_ROOT, cmp, PSEUDO_RE,
 } from './build-index.ts'
 import { Store } from '../src/data.ts'
 import { SearchEngine } from '../src/search.ts'
 import { checkTemplate } from '../src/tools/check-template.ts'
-
-const PSEUDO_RE = /(?:^|\n)\s*(?:<!--\s*pseudo\b|\/\/\s*pseudo\b)|(^|\s)pseudo(?:-?code)?(\s|$)/i
 
 // ─── 1. Code block extraction from content/**/*.md ───────────────────────────────────────────────
 

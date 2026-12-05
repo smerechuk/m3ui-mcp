@@ -16,10 +16,10 @@ sources:
   - "pkg:src/components/MRadio.vue:1-175"
   - "pkg:src/components/MRadioGroup.vue:1-116"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:981"
-  - "lib@79fce0d:CHANGELOG.md:1007"
-  - "lib@79fce0d:CHANGELOG.md:1037"
-  - "docs@6fd42e9:src/pages/components/inputs/MRadioGroup.vue"
+  - "lib@ed784d6:CHANGELOG.md:1010"
+  - "lib@ed784d6:CHANGELOG.md:1036"
+  - "lib@ed784d6:CHANGELOG.md:1066"
+  - "docs@a6729cf:src/pages/components/inputs/MRadioGroup.vue"
   - "https://m3.material.io/components/radio-button"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
@@ -47,7 +47,7 @@ selecting it sets the shared v-model to that `value`.
 
 - A 20px SVG ring (r=8, stroke 2) with an inner dot (r=4.5) that scales in, inside a 40px circular state layer
   (source: pkg:src/components/MRadio.vue:94; pkg:src/components/MRadio.vue:132-153).
-- `description` (since 1.11.0): a second line under the label in `text-body-medium text-on-surface-variant`, linked to the input with `aria-describedby`; the ring then aligns to the top (source: pkg:src/components/MRadio.vue:25-26; pkg:src/components/MRadio.vue:39; pkg:src/components/MRadio.vue:158-160; lib@79fce0d:CHANGELOG.md:24).
+- `description` (since 1.11.0): a second line under the label in `text-body-medium text-on-surface-variant`, linked to the input with `aria-describedby`; the ring then aligns to the top (source: pkg:src/components/MRadio.vue:25-26; pkg:src/components/MRadio.vue:39; pkg:src/components/MRadio.vue:158-160; lib@ed784d6:CHANGELOG.md:53).
 - `color`: `primary` (default), `secondary`, `tertiary`, `error`: the color of the selected ring and dot
   (source: pkg:src/components/MRadio.vue:46-51).
 - Unselected ring is `on-surface-variant` and darkens to `on-surface` on hover, press and keyboard focus
@@ -67,7 +67,7 @@ selecting it sets the shared v-model to that `value`.
 - **Disabled**: the native input is disabled and the whole row is drawn at 38% opacity; the state layer is not rendered
   (source: pkg:src/components/MRadio.vue:85; pkg:src/components/MRadio.vue:109; pkg:src/components/MRadio.vue:113).
 - **Focus**: there is no ring; keyboard focus raises the state layer to 8% and darkens the unselected ring, following the
-  M3 radio tokens that define no focus indicator (source: pkg:src/components/MRadio.vue:88-92; pkg:src/components/MRadio.vue:114; lib@79fce0d:CHANGELOG.md:1007).
+  M3 radio tokens that define no focus indicator (source: pkg:src/components/MRadio.vue:88-92; pkg:src/components/MRadio.vue:114; lib@ed784d6:CHANGELOG.md:1036).
 - No slots: the label is text only (`label` prop) (source: pkg:dist/api.json).
 - **Root and attributes**: the root is one `<label class="group inline-flex gap-3 select-none">`, `items-center` (or `items-start` when a `description` shows, since 1.11.0). Since 1.11.0 `class`, `style` and `data-*` stay on it and every other attribute (`id`, `aria-label`, native listeners) goes to the `<input>`. The input is `sr-only` inside a 40px `-m-2.5` circle (source: pkg:src/components/MRadio.vue:15; pkg:src/components/MRadio.vue:42; pkg:src/components/MRadio.vue:81-86; pkg:src/components/MRadio.vue:94; pkg:src/components/MRadio.vue:103).
 - **No validation of its own**: `MRadio` has no `required`, `error`, `rules` or `name` (and does not register with an `MForm`); put it in an `MRadioGroup` for form validation (source: pkg:src/components/MRadio.vue:17-33).
@@ -201,11 +201,11 @@ const carrierId = defineModel<string | null>({ default: null })
   when both are `undefined` (inferred from source: pkg:src/components/MRadio.vue:18-22; pkg:src/components/MRadio.vue:43).
 - The component has no state of its own: without a parent that stores the emitted value, the selection never changes.
 - Disabled state dims the whole row including the text; do not add your own opacity on top
-  (source: pkg:src/components/MRadio.vue:85; lib@79fce0d:CHANGELOG.md:981).
+  (source: pkg:src/components/MRadio.vue:85; lib@ed784d6:CHANGELOG.md:1010).
 
 ## Demo
 
 - No demo page of its own: the docs repo has only the `MRadioGroup` page file (it shows `MRadioGroup` alone), while upstream's `llms.txt` generator lists `MRadio` as a separate entry hosted by the
   group page. m3ui.dev: https://m3ui.dev/components/inputs/mradio.md (the group demo: https://m3ui.dev/components/inputs/mradiogroup), GitHub:
-  https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MRadioGroup.vue
+  https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MRadioGroup.vue
 - Used by example apps (through `MRadioGroup`): forge, store.

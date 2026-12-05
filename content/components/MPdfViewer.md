@@ -16,15 +16,15 @@ sources:
   - "pkg:src/composables/usePdf.ts:1-456"
   - "pkg:src/pdf.ts:1-15"
   - "pkg:src/__tests__/MPdfViewer.test.ts:1-235"
-  - "lib@79fce0d:CHANGELOG.md:422"
-  - "lib@79fce0d:CHANGELOG.md:433-435"
+  - "lib@ed784d6:CHANGELOG.md:451"
+  - "lib@ed784d6:CHANGELOG.md:462-464"
   - "nuxt:dist/module.mjs:7-17"
   - "nuxt:dist/module.mjs:58-63"
-  - "docs@6fd42e9:src/pages/components/pdf/MPdfViewer.vue"
-  - "docs@6fd42e9:src/examples/files/components/Viewer.vue:56"
+  - "docs@a6729cf:src/pages/components/pdf/MPdfViewer.vue"
+  - "docs@a6729cf:src/examples/files/components/Viewer.vue:56"
 verified:
-  by: "R2"
-  at: "2026-12-02"
+  by: "update-1.13.0"
+  at: "2026-12-05"
   method: source-read
 ---
 
@@ -196,8 +196,9 @@ const page = ref(1)
 - When `inkWidths` has multiple items (`[1, 2, 4, 8]`), the initial pen width is `inkWidths[1]` (`2` pt), not `inkWidths[0]` (source: pkg:src/components/MPdfViewer.vue:552).
 - Annotations live solely in `v-model:annotations` JSON; `download()` and `print()` export the original PDF bytes without baking highlights, notes, or ink strokes into the PDF (source: pkg:src/components/MPdfViewer.vue:84; pkg:src/composables/usePdf.ts:372-415).
 - Remote PDF URLs are subject to browser CORS restrictions when fetched by `pdf.js` (inferred from source: pkg:src/composables/usePdf.ts:203-208).
+- A note without text is announced by screen readers as the English word "Note": the fallback name of the note marker is hardcoded and does not come from the locale, as of 1.13.0. Give notes text, or accept the English name (source: pkg:src/components/_MPdfPage.vue:449).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/pdf/MPdfViewer.vue and https://m3ui.dev/components/pdf/mpdfviewer
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/pdf/MPdfViewer.vue and https://m3ui.dev/components/pdf/mpdfviewer
 - Used by example apps: `files` (https://m3ui.dev/examples/files).

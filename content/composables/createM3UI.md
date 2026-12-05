@@ -21,7 +21,7 @@ sources:
   - "pkg:src/composables/_storageKeys.ts"
   - "pkg:src/composables/_ssrState.ts"
   - "nuxt:dist/runtime/plugin.js:35-49"
-  - "lib@79fce0d:CHANGELOG.md:732-733"
+  - "lib@ed784d6:CHANGELOG.md:761-762"
   - "https://m3ui.dev/getting-started/setup.md"
   - "pkg:src/locales/index.ts"
 verified: { by: "audit-1.10.1", at: "2026-12-02", method: "source-read" }
@@ -50,8 +50,8 @@ The Vue plugin factory of M3UI: `app.use(createM3UI(options))` registers the 11 
 | `locale` | `Partial<M3Locale>` or a ref of it; provided to the app and registered as the fallback for `useToast` hosts (source: pkg:src/plugin.ts:206-209) |
 | `storagePrefix` | Prefix for every localStorage key and cookie (`admin` gives `admin-m3-theme`...) (source: pkg:src/plugin.ts:82-89) |
 | `cookies` | Mirrors theme, palette, contrast and the window size (`m3-viewport`) into cookies so a server can render for the user (source: pkg:src/plugin.ts:76-81) |
-| `dir` | `'ltr' \| 'rtl'`, since 1.9.0. Server-side rendering of a right-to-left app: the page's reading direction. The server has no page to read it from, so without it what is placed by the direction at render time (the edge `MNavigationDrawer` sits on) renders left to right there and jumps once hydrated. Not needed in an app rendered only in the browser, where components read `dir` from the page (source: pkg:src/plugin.ts:99-106; pkg:src/plugin.ts:173; lib@79fce0d:CHANGELOG.md:103) |
-| `ripple` | `false` turns the press ripple off everywhere (buttons, chips, cards, list and menu items, selection controls, `v-ripple`), leaving the state layer as the only press feedback; same as `data-m3-ripple="off"` on `<html>`. Since 1.10.0 (source: pkg:src/plugin.ts:107-112; pkg:src/plugin.ts:164; pkg:src/directives/vRipple.ts:50-51; lib@79fce0d:CHANGELOG.md:70) |
+| `dir` | `'ltr' \| 'rtl'`, since 1.9.0. Server-side rendering of a right-to-left app: the page's reading direction. The server has no page to read it from, so without it what is placed by the direction at render time (the edge `MNavigationDrawer` sits on) renders left to right there and jumps once hydrated. Not needed in an app rendered only in the browser, where components read `dir` from the page (source: pkg:src/plugin.ts:99-106; pkg:src/plugin.ts:173; lib@ed784d6:CHANGELOG.md:132) |
+| `ripple` | `false` turns the press ripple off everywhere (buttons, chips, cards, list and menu items, selection controls, `v-ripple`), leaving the state layer as the only press feedback; same as `data-m3-ripple="off"` on `<html>`. Since 1.10.0 (source: pkg:src/plugin.ts:107-112; pkg:src/plugin.ts:164; pkg:src/directives/vRipple.ts:50-51; lib@ed784d6:CHANGELOG.md:99) |
 | `motionScheme` | `'standard'` (default) or `'expressive'`, since 1.11.0: the app's motion scheme, read by the components that follow it (sheets, drawers, menus...) when an animation starts; same as `data-m3-motion-scheme` on `<html>`. Components that are Expressive by design keep their springs; read it in your code with `getMotionScheme()` (source: pkg:src/plugin.ts:113-118; pkg:src/plugin.ts:165-169) |
 | `reducedMotion` | `'system'` (default, follows the device) or `'always'`, since 1.11.0: cuts the library's animations down whatever the device says; same as `data-m3-motion="reduce"` on `<html>`; check it with `shouldReduceMotion()` (source: pkg:src/plugin.ts:119-123; pkg:src/plugin.ts:165-169) |
 | `initialState` + `isHydrating` | SSR: what the server knows (`theme`, `palette`, `contrast`, `viewport`) and whether the client is still hydrating (source: pkg:src/plugin.ts:69-98) |
@@ -66,11 +66,11 @@ The Vue plugin factory of M3UI: `app.use(createM3UI(options))` registers the 11 
 ## Behavior
 
 - `dir` is only provided to the app (`M3_DIR_KEY`); the plugin does not write `dir` on `<html>`. Set the attribute yourself (or use the Nuxt module's `dir` option, which sets `dir` on `<html>` and passes it here). A `dir` set on an inner element is still followed by layout (source: pkg:src/plugin.ts:99-106; pkg:src/plugin.ts:173; nuxt:dist/module.d.mts:67-73; nuxt:dist/module.mjs:42-43).
-- `ripple: false` sets `data-m3-ripple="off"` on `<html>` in the browser; the `v-ripple` directive checks that attribute on every press. Its options type is `RippleOptions` (`disabled`, `color`, and since 1.10.0 `layer` and `centered`), the value type `RippleValue` also accepts `true`, `false` or a CSS color string (source: pkg:src/plugin.ts:164; pkg:src/directives/vRipple.ts:3-16; pkg:src/directives/vRipple.ts:50-63; lib@79fce0d:CHANGELOG.md:69).
+- `ripple: false` sets `data-m3-ripple="off"` on `<html>` in the browser; the `v-ripple` directive checks that attribute on every press. Its options type is `RippleOptions` (`disabled`, `color`, and since 1.10.0 `layer` and `centered`), the value type `RippleValue` also accepts `true`, `false` or a CSS color string (source: pkg:src/plugin.ts:164; pkg:src/directives/vRipple.ts:3-16; pkg:src/directives/vRipple.ts:50-63; lib@ed784d6:CHANGELOG.md:98).
 
 - `palette: 'purple'` as a default is a no-op for the attribute: purple is the `:root` baseline and gets no `data-palette` (source: pkg:src/plugin.ts:191; pkg:src/__tests__/plugin.test.ts:30-34).
 - A palette the user already picked is never overwritten on boot (source: pkg:src/__tests__/plugin.test.ts:36-43).
-- `seed` generates the scheme asynchronously and caches the CSS so the next load does not flash the baseline; a named `palette` wins over `seed` on the first visit, while at runtime the last choice wins (source: lib@79fce0d:CHANGELOG.md:732; pkg:src/composables/useColorPalette.ts:229-236).
+- `seed` generates the scheme asynchronously and caches the CSS so the next load does not flash the baseline; a named `palette` wins over `seed` on the first visit, while at runtime the last choice wins (source: lib@ed784d6:CHANGELOG.md:761; pkg:src/composables/useColorPalette.ts:229-236).
 - `customPalettes` mutate the shared module-level `palettes` array, so they are global to the JS realm, not per app instance (inferred from source: pkg:src/plugin.ts:176-180).
 - `contrast` default is skipped when a contrast is already stored (unless persistence is off) (source: pkg:src/composables/useColorPalette.ts:379-382).
 
@@ -89,7 +89,7 @@ createApp(App).use(createM3UI()).mount('#app')
 
 ### Typical: palette, contrast, theme-color and a Polish locale
 
-`lang` drives `Intl` formatting in locale-aware components (source: pkg:src/composables/useLocale.ts:4-5). There is no bundled Polish preset (only es, fr, pt, de, ja, zh, ko, ar), so pass your own partial object; unspecified keys stay English (source: pkg:src/locales/index.ts:1-8; pkg:src/composables/useLocale.ts:1823-1832).
+`lang` drives `Intl` formatting in locale-aware components (source: pkg:src/composables/useLocale.ts:4-5). There is no bundled Polish preset (only es, fr, pt, de, ja, zh, ko, ar), so pass your own partial object; unspecified keys stay English (source: pkg:src/locales/index.ts:1-8; pkg:src/composables/useLocale.ts:1927-1936).
 
 ```ts
 // main.ts
@@ -127,7 +127,7 @@ createApp({ render: () => h('div', 'Admin') })
 
 ### Right-to-left app with the Arabic preset and no ripple
 
-`dir` matters for server rendering; in a browser-only app the components read `dir` from the page. `arLocale` (since 1.9.0) is the bundled Arabic strings (source: pkg:src/locales/index.ts:1-10; lib@79fce0d:CHANGELOG.md:100).
+`dir` matters for server rendering; in a browser-only app the components read `dir` from the page. `arLocale` (since 1.9.0) is the bundled Arabic strings (source: pkg:src/locales/index.ts:1-10; lib@ed784d6:CHANGELOG.md:129).
 
 ```ts
 // main.ts
@@ -169,9 +169,9 @@ The module passes `cookies`, `initialState` and `isHydrating` itself (source: nu
 - `themeColor` takes ownership of the meta tag: an existing light/dark `media` pair becomes one tag. Chrome and Samsung Internet on Android ignore it in a normal tab while the system is dark; installed PWAs honour it (source: pkg:src/plugin.ts:60-68; pkg:src/__tests__/dynamicColor.test.ts:195-201).
 - Different `storagePrefix` values must also be given to `themeInitScript()` and `viewportFromHeaders()`, or they read the wrong keys (source: pkg:src/plugin.ts:85-89).
 - Medium and high contrast of the built-in palettes need the `palettes-contrast` stylesheet; without it the `data-contrast` attribute changes nothing for them (source: pkg:src/plugin.ts:55-57).
-- Components rendered outside the app (toasts and notifications mount their own app) only get the locale through the plugin's app-wide fallback, so install the plugin even when you do not use directives (source: pkg:src/composables/useLocale.ts:1750-1821).
+- Components rendered outside the app (toasts and notifications mount their own app) only get the locale through the plugin's app-wide fallback, so install the plugin even when you do not use directives (source: pkg:src/composables/useLocale.ts:1854-1925).
 
 ## Demo
 
 - Setup: https://m3ui.dev/getting-started/setup.md
-- Docs page source: docs@6fd42e9:src/pages/SetupPage.vue
+- Docs page source: docs@a6729cf:src/pages/SetupPage.vue

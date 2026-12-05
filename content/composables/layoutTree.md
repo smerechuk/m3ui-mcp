@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/examples/org/OrgExample.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/examples/org/OrgExample.vue"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/composables/flowFormats.ts"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
@@ -189,4 +189,4 @@ const graph = computed(() => {
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue (layouts); site: https://m3ui.dev/components/flow/mflow. The `org` example uses `layout="tree"` with `layoutOptions` (source: docs@6fd42e9:src/examples/org/OrgExample.vue:128-129); the `automations` example uses `layoutLayered` (see that card).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue (layouts); site: https://m3ui.dev/components/flow/mflow. The `org` example uses `layout="tree"` with `layoutOptions` (source: docs@a6729cf:src/examples/org/OrgExample.vue:128-129); the `automations` example uses `layoutLayered` (see that card).

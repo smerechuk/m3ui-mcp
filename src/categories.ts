@@ -18,6 +18,7 @@ export const CATEGORIES: { id: string; label: string }[] = [
   { id: 'gantt', label: 'Gantt' },
   { id: 'draw', label: 'Drawing' },
   { id: 'floorplan', label: 'Floor plan' },
+  { id: 'games', label: 'Games' },
   { id: 'undocumented', label: 'Undocumented' },
 ]
 

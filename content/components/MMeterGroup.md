@@ -14,11 +14,11 @@ sources:
   - "pkg:src/__tests__/MMeterGroup.test.ts:11-43"
   - "pkg:src/__tests__/ssr.test.ts:40"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
-  - "pkg:src/composables/useLocale.ts:698-699"
+  - "pkg:src/composables/useLocale.ts:706-707"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md:249"
-  - "docs@6fd42e9:src/pages/components/data-display/MMeterGroup.vue"
+  - "lib@ed784d6:CHANGELOG.md:278"
+  - "docs@a6729cf:src/pages/components/data-display/MMeterGroup.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -173,4 +173,4 @@ const bins = [
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MMeterGroup.vue and https://m3ui.dev/components/data-display/mmetergroup
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MMeterGroup.vue and https://m3ui.dev/components/data-display/mmetergroup

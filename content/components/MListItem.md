@@ -21,10 +21,10 @@ sources:
   - "pkg:src/__tests__/MListItemShape.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@79fce0d:CHANGELOG.md:252-255"
-  - "lib@79fce0d:CHANGELOG.md:559"
-  - "lib@79fce0d:CHANGELOG.md:745"
-  - "docs@6fd42e9:src/pages/components/data-display/MList.vue"
+  - "lib@ed784d6:CHANGELOG.md:281-284"
+  - "lib@ed784d6:CHANGELOG.md:588"
+  - "lib@ed784d6:CHANGELOG.md:774"
+  - "docs@a6729cf:src/pages/components/data-display/MList.vue"
   - "https://m3.material.io/components/lists"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
@@ -74,7 +74,7 @@ Parts left to right: state layer, optional divider line, leading, text column (o
 - **Keyboard.** A clickable non-link row is a `div role="button"` with `tabindex="0"` inside an `li`; Enter and Space activate it. Links stay `a` elements inside an `li` and keep their link role (source: pkg:src/__tests__/MListKeyboard.test.ts:56-75; pkg:src/components/MListItem.vue:152-163). Keys only act when the row itself has focus, not a control inside it (source: pkg:src/components/MListItem.vue:154).
 - **Selection.** In a `selectable` `MList` a row with `value` calls the list's `select`; `active` is true when `value` equals the list's `selected` (source: pkg:src/components/MListItem.vue:165-170; pkg:src/components/MListItem.vue:348-350).
 - **Expandable.** `expandable` renders an `li` with a header `role="button"` (`aria-expanded`, `aria-controls`) and the `children` slot in a collapse transition (300 ms open, 250 ms close, grid-rows animation). Enter/Space toggle it. `expanded` is a v-model; without it the row keeps its own state, and a change of the prop is followed (source: pkg:src/components/MListItem.vue:97-99; pkg:src/components/MListItem.vue:321-333; pkg:src/components/MListItem.vue:427-433; pkg:src/__tests__/MListItemExpandable.test.ts:19-48).
-- **Controls inside the row.** A button, link or input in `#trailing` or `#leading` has its own hover and press: pressing it neither darkens nor morphs the row, and on an expandable header a switch in `#trailing` does not toggle the row (source: pkg:src/components/MListItem.vue:278-291; pkg:src/__tests__/MListItemNestedControl.test.ts:22-76; lib@79fce0d:CHANGELOG.md:255).
+- **Controls inside the row.** A button, link or input in `#trailing` or `#leading` has its own hover and press: pressing it neither darkens nor morphs the row, and on an expandable header a switch in `#trailing` does not toggle the row (source: pkg:src/components/MListItem.vue:278-291; pkg:src/__tests__/MListItemNestedControl.test.ts:22-76; lib@ed784d6:CHANGELOG.md:284).
 - **Trailing switch or checkbox** (`trailing="switch"` / `"checkbox"`): emits `update:trailingValue` with the inverted value; the row keeps no state, so bind `trailingValue` (source: pkg:src/components/MListItem.vue:362-364; pkg:src/components/MListItem.vue:543-548).
 - **Indent.** `indent` sets the left padding of the expanded children (number = px, or a CSS length); the default is 2rem (source: pkg:src/__tests__/MListItemNestedControl.test.ts:78-87; pkg:src/components/MListItem.vue:562-566).
 
@@ -217,9 +217,9 @@ When space is short, truncate long labels with an ellipsis (`truncate`) while ke
 - Children of an expandable row are not a nested `ul`: nested `MListItem`s render as list items inside a `div`, so assistive technology does not announce a sub-list (inferred from source: pkg:src/components/MListItem.vue:427-433).
 - Without `v-model:trailingValue` a trailing switch never changes: it shows `trailingValue` and only emits (source: pkg:src/components/MListItem.vue:543-548).
 - `to` with no router logs "Failed to resolve component: router-link" (inferred from source: pkg:src/components/MListItem.vue:308).
-- Before 1.1.4 keyboard users could not reach clickable rows; do not copy old workarounds with extra `tabindex` (source: lib@79fce0d:CHANGELOG.md:568).
+- Before 1.1.4 keyboard users could not reach clickable rows; do not copy old workarounds with extra `tabindex` (source: lib@ed784d6:CHANGELOG.md:597).
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MList.vue (the page that documents `MList`, `MListItem`, `MListSubheader` and `MListGroup`); site: https://m3ui.dev/components/data-display/mlist.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MList.vue (the page that documents `MList`, `MListItem`, `MListSubheader` and `MListGroup`); site: https://m3ui.dev/components/data-display/mlist.
 - Example applications using `MListItem`: flick, music, org, photo, recipes, travel.

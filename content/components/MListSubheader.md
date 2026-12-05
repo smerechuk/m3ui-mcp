@@ -20,7 +20,7 @@ sources:
   - "pkg:src/__tests__/MListItemShape.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "docs@6fd42e9:src/pages/components/data-display/MList.vue"
+  - "docs@a6729cf:src/pages/components/data-display/MList.vue"
   - "https://m3.material.io/components/lists"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -152,5 +152,5 @@ defineProps<{ baskets: { id: string; name: string }[] }>()
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MList.vue ("Dense & Sections" and "Navigation List" demos); site: https://m3ui.dev/components/data-display/mlist.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MList.vue ("Dense & Sections" and "Navigation List" demos); site: https://m3ui.dev/components/data-display/mlist.
 - No example application uses it.

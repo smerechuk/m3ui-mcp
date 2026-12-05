@@ -14,15 +14,15 @@ sources:
   - "pkg:src/components/MMapSearch.vue:1-154"
   - "pkg:src/composables/mapSearch.ts:1-56"
   - "pkg:src/composables/useMap.ts:98-121"
-  - "pkg:src/composables/useLocale.ts:262"
+  - "pkg:src/composables/useLocale.ts:270"
   - "pkg:src/__tests__/MMapTools.test.ts:198-234"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@79fce0d:CHANGELOG.md:638"
-  - "docs@6fd42e9:src/pages/components/map/MMapSearch.vue"
-  - "docs@6fd42e9:src/examples/orvian/OrvianExample.vue:79"
-  - "docs@6fd42e9:src/examples/registry.ts:126"
+  - "lib@ed784d6:CHANGELOG.md:667"
+  - "docs@a6729cf:src/pages/components/map/MMapSearch.vue"
+  - "docs@a6729cf:src/examples/orvian/OrvianExample.vue:79"
+  - "docs@a6729cf:src/examples/registry.ts:126"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -48,7 +48,7 @@ verified:
 ## Anatomy and variants
 
 - Corner container: `<MMapControl :position="position" :group="false">` wrapping an `<MCard variant="elevated" class="w-80 max-w-[calc(100vw-5rem)] overflow-hidden">` (default `position: 'top-left'`) (source: pkg:src/components/MMapSearch.vue:29; pkg:src/components/MMapSearch.vue:39; pkg:src/components/MMapSearch.vue:116-117).
-- Search bar form (`role="search"`): leading `search` `MIcon`, `<input type="search" enterkeyhint="search">` with localized `placeholder ?? t.mapSearchPlaces` (`"Search places"`), and trailing `MSpinner` (while `loading`) or clear `MIconButton` (`t.clearSearch`) when `query` is non-empty (source: pkg:src/components/MMapSearch.vue:118-132; pkg:src/composables/useLocale.ts:262).
+- Search bar form (`role="search"`): leading `search` `MIcon`, `<input type="search" enterkeyhint="search">` with localized `placeholder ?? t.mapSearchPlaces` (`"Search places"`), and trailing `MSpinner` (while `loading`) or clear `MIconButton` (`t.clearSearch`) when `query` is non-empty (source: pkg:src/components/MMapSearch.vue:118-132; pkg:src/composables/useLocale.ts:270).
 - Results dropdown: appears beneath a `border-outline-variant` divider when `open && searched && !loading`, rendering a scrollable `MList` (`max-h-72 overflow-y-auto`) of clickable `MListItem` rows with Material Symbols icons chosen from the result's `type` (for example `city` gives `location_city`, `road` gives `road`, `park` gives `park`, `restaurant` gives `restaurant`; any other or missing type gives `location_on`), or a `search_off` empty state (`t.noResults`) (source: pkg:src/components/MMapSearch.vue:133-149).
 - Result pin (`marker`, default `true`): renders an `<MMapMarker :lng-lat="picked.lngLat" />` once a result is selected until cleared (source: pkg:src/components/MMapSearch.vue:34-35; pkg:src/components/MMapSearch.vue:152).
 
@@ -191,5 +191,5 @@ const plProvider = nominatimProvider({ countryCodes: ['pl'], language: 'pl' })
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapSearch.vue and https://m3ui.dev/components/map/mmapsearch
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapSearch.vue and https://m3ui.dev/components/map/mmapsearch
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

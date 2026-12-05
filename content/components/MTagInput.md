@@ -15,10 +15,10 @@ sources:
   - "pkg:src/components/MTagInput.vue:201-212"
   - "pkg:src/components/MTagInput.vue:215-297"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md:206"
-  - "lib@79fce0d:CHANGELOG.md:461"
-  - "lib@79fce0d:CHANGELOG.md:586"
-  - "docs@6fd42e9:src/pages/components/inputs/MTagInput.vue"
+  - "lib@ed784d6:CHANGELOG.md:235"
+  - "lib@ed784d6:CHANGELOG.md:490"
+  - "lib@ed784d6:CHANGELOG.md:615"
+  - "docs@a6729cf:src/pages/components/inputs/MTagInput.vue"
 verified: { by: "c01-inputs-fields", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -51,7 +51,7 @@ inside the field and the bound value is a `string[]`. Backspace on an empty inpu
 - The label floats when the field is focused or has tags; `leadingIcon`, `hint`, `errorLabel` and `required` behave
   as in `MTextField` (source: pkg:src/components/MTagInput.vue:187-199; pkg:src/components/MTagInput.vue:279-296).
 - Long tags are cut with an ellipsis and the full text is in a tooltip when cut (source: pkg:src/components/MTagInput.vue:246;
-  lib@79fce0d:CHANGELOG.md:206).
+  lib@ed784d6:CHANGELOG.md:235).
 - `clearable` shows a clear-all button at the right when there are tags (source: pkg:src/components/MTagInput.vue:283-291).
 
 ## Behavior
@@ -78,7 +78,7 @@ inside the field and the bound value is a `string[]`. Backspace on an empty inpu
 - **Enter never submits a form** from this field: the key is always prevented (source: pkg:src/components/MTagInput.vue:101-102).
 - Clicking anywhere in the field focuses the input; the field is not focusable when `disabled` (source: pkg:src/components/MTagInput.vue:149-153; pkg:src/components/MTagInput.vue:238).
 - The input hints a mobile keyboard `done` key and turns browser autocomplete off (source: pkg:src/components/MTagInput.vue:262-263).
-- **Exposed**: `inputEl`, `focus()`, `blur()`, `select()`, `setSelectionRange()` (source: pkg:src/components/MTagInput.vue:201-212; lib@79fce0d:CHANGELOG.md:461).
+- **Exposed**: `inputEl`, `focus()`, `blur()`, `select()`, `setSelectionRange()` (source: pkg:src/components/MTagInput.vue:201-212; lib@ed784d6:CHANGELOG.md:490).
 - The placeholder shows only while there are no tags, and with a label only while focused (source: pkg:src/components/MTagInput.vue:269).
 - Validation: `rules`, `required`, `validateOn` (default `blur`), `validateDebounce`, `name`, `error` (boolean or message), `errorLabel`, `validate()`, `resetValidation()`, payload-less `blur` (fires when focus leaves the root). `required` means a non-empty array; the rules receive the array of tags. `name` is not rendered to the DOM (source: pkg:src/components/MTagInput.vue:39-56; pkg:src/components/MTagInput.vue:84-104).
 - `maxTags` makes the input `readonly` once reached (it stays focusable, there is no message), and `Backspace` on an empty input removes the last tag (source: pkg:src/components/MTagInput.vue:122; pkg:src/components/MTagInput.vue:147-149; pkg:src/components/MTagInput.vue:314).
@@ -95,7 +95,7 @@ inside the field and the bound value is a `string[]`. Backspace on an empty inpu
 ## Accessibility
 
 - Each chip's close button is named "Remove <tag>" from the locale key `remove`; the clear-all button uses `clear`
-  (source: pkg:src/components/MTagInput.vue:248; pkg:src/components/MTagInput.vue:284; lib@79fce0d:CHANGELOG.md:586).
+  (source: pkg:src/components/MTagInput.vue:248; pkg:src/components/MTagInput.vue:284; lib@ed784d6:CHANGELOG.md:615).
 - The `<label>` has no `for` tie to the input and the input has no `aria-label`, so the field may have no accessible
   name for assistive technology; give it a `placeholder` and visible text nearby, or set `aria-label` on `inputEl`
   after mount (inferred from source: pkg:src/components/MTagInput.vue:258-281).
@@ -220,5 +220,5 @@ const codes = defineModel<string[]>({ default: () => [] })
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mtaginput
-- GitHub: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MTagInput.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MTagInput.vue
 - Used by example apps: travel.

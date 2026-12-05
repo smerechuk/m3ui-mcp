@@ -13,7 +13,7 @@ sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MDiffViewer.vue:1-234"
   - "pkg:src/composables/textDiff.ts:1-106"
-  - "pkg:src/index.ts:1-385"
+  - "pkg:src/index.ts:1-405"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -123,10 +123,10 @@ const mode = ref<'split' | 'unified'>('unified')
 ```
 
 ## Pitfalls
-- `diffLines(a, b)`, `diffWords(a, b)` and `diffStats(diff)` are pure functions exported from the main entry (not a sub-entry), usable on the server or in workers without the component. `diffStats` takes the `DiffLine[]` returned by `diffLines`, not two strings (source: pkg:src/composables/textDiff.ts:65; pkg:src/composables/textDiff.ts:86; pkg:src/composables/textDiff.ts:104; pkg:src/index.ts:203-204).
+- `diffLines(a, b)`, `diffWords(a, b)` and `diffStats(diff)` are pure functions exported from the main entry (not a sub-entry), usable on the server or in workers without the component. `diffStats` takes the `DiffLine[]` returned by `diffLines`, not two strings (source: pkg:src/composables/textDiff.ts:65; pkg:src/composables/textDiff.ts:86; pkg:src/composables/textDiff.ts:104; pkg:src/index.ts:205-206).
 - The diff algorithm is Myers (standard line diff), with word-level highlighting as a secondary pass.
 - The diff is computed synchronously in a `computed` over `original`/`modified` (a simple Myers O(ND) implementation), so very large or very different texts block the main thread on every change; use `maxHeight` to scroll inside the viewer, and precompute with `diffLines` in a worker if needed (source: pkg:src/components/MDiffViewer.vue:60-61; pkg:src/components/MDiffViewer.vue:171; pkg:src/composables/textDiff.ts:25-32).
 
 ## Demo
 
-- Docs page: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/editors/MDiffViewer.vue and https://m3ui.dev/components/editors/mdiffviewer
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/editors/MDiffViewer.vue and https://m3ui.dev/components/editors/mdiffviewer

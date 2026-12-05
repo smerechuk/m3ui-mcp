@@ -21,7 +21,7 @@
    "relevance": "high",
    "source": {
     "path": "src/examples/dashboard",
-    "github": "https://github.com/SrWither/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/dashboard",
+    "github": "https://github.com/m3ui-vue/m3ui-vue-docs/tree/51b7fdcb7c0bd017e9b8b44ca19d7d8af823a6fc/src/examples/dashboard",
     "site": "https://m3ui.dev/examples/dashboard"
    },
    "keywords": [

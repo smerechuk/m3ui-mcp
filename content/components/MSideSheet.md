@@ -17,8 +17,8 @@ sources:
   - "pkg:src/composables/_useSheetMotion.ts"
   - "pkg:src/composables/_useEscapeStack.ts"
   - "nuxt:dist/module.d.mts"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/overlays/MSideSheet.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/overlays/MSideSheet.vue"
   - "https://m3.material.io/components/side-sheets/overview"
   - "pkg:src/composables/_useFocusTrap.ts"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -26,7 +26,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Summary
 
-A modal panel that slides in from the end edge over a scrim (the right edge, or the left one on a `dir="rtl"` page), with an optional header, a scrolling body and an optional actions strip. It closes on the scrim, the close button, Escape or a drag from its inner edge (the left one, or the right one on a `dir="rtl"` page) (source: pkg:src/components/MSideSheet.vue:2-12; lib@79fce0d:CHANGELOG.md:99).
+A modal panel that slides in from the end edge over a scrim (the right edge, or the left one on a `dir="rtl"` page), with an optional header, a scrolling body and an optional actions strip. It closes on the scrim, the close button, Escape or a drag from its inner edge (the left one, or the right one on a `dir="rtl"` page) (source: pkg:src/components/MSideSheet.vue:2-12; lib@ed784d6:CHANGELOG.md:128).
 
 ## Usage
 
@@ -54,8 +54,8 @@ A modal panel that slides in from the end edge over a scrim (the right edge, or 
 ## Behavior
 
 - State: `v-model` is open or closed. The sheet never opens itself; every closing path emits `update:modelValue(false)` (source: pkg:src/components/MSideSheet.vue:30-31; pkg:src/components/MSideSheet.vue:57).
-- Escape closes it through the library's Escape stack, so a dialog or menu opened over it takes it first (source: pkg:src/components/MSideSheet.vue:32-33; lib@79fce0d:CHANGELOG.md:501).
-- Motion: it slides in as a spring from off-screen, the scrim fades separately, and a drag from the inner edge follows the pointer (the direction is mirrored on an RTL page, where `_useSheetMotion` flips its offset sign). A drag past 100px or faster than 1000 px/s dismisses, otherwise it springs back; with a user preference for reduced motion the animations are skipped (source: pkg:src/composables/_useSheetMotion.ts:1-36; pkg:src/composables/_useSheetMotion.ts:37-38; pkg:src/composables/_useSheetMotion.ts:117-123; lib@79fce0d:CHANGELOG.md:616).
+- Escape closes it through the library's Escape stack, so a dialog or menu opened over it takes it first (source: pkg:src/components/MSideSheet.vue:32-33; lib@ed784d6:CHANGELOG.md:530).
+- Motion: it slides in as a spring from off-screen, the scrim fades separately, and a drag from the inner edge follows the pointer (the direction is mirrored on an RTL page, where `_useSheetMotion` flips its offset sign). A drag past 100px or faster than 1000 px/s dismisses, otherwise it springs back; with a user preference for reduced motion the animations are skipped (source: pkg:src/composables/_useSheetMotion.ts:1-36; pkg:src/composables/_useSheetMotion.ts:37-38; pkg:src/composables/_useSheetMotion.ts:117-123; lib@ed784d6:CHANGELOG.md:645).
 - Clicks on the scrim close it; the panel itself does not stop clicks, but it is a sibling of the scrim, so clicks inside never reach it (source: pkg:src/components/MSideSheet.vue:57-60).
 - Page scrolling behind the sheet is not locked (searched for scroll lock in the file) (inferred from source: pkg:src/components/MSideSheet.vue:50-108).
 
@@ -215,5 +215,5 @@ const open = ref(false)
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/overlays/MSideSheet.vue; site: https://m3ui.dev/components/overlays/msidesheet.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/overlays/MSideSheet.vue; site: https://m3ui.dev/components/overlays/msidesheet.
 - Example apps that use it: `automations`, `circuits`, `files`, `maxflow`, `org`, `roadmap`, `sketchbook`, `store` (https://m3ui.dev/examples).

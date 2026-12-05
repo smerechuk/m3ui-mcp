@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MRelative.vue"
   - "pkg:src/components/MAspectRatio.vue"
   - "pkg:dist/api.json"
-  - "lib@79fce0d:CHANGELOG.md"
-  - "docs@6fd42e9:src/pages/components/layout/MRelative.vue"
+  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@a6729cf:src/pages/components/layout/MRelative.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -133,5 +133,5 @@ const emit = defineEmits<{ inspect: [] }>()
 
 ## Demo
 
-- Source: https://github.com/SrWither/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MRelative.vue; site: https://m3ui.dev/components/layout/mrelative.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MRelative.vue; site: https://m3ui.dev/components/layout/mrelative.
 - Example apps: none in `m3ui-vue-docs`.
