@@ -174,4 +174,4 @@ const points = smoothStepPoints({ sourceX: 0, sourceY: 0, targetX: 100, targetY:
 
 ## Demo
 
-- No demo page of its own; used by `MFlow`'s step edges: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.
+- No demo page of its own; used by `MFlow`'s step edges: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.

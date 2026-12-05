@@ -158,4 +158,4 @@ const route = pointsToRoute([[0, 0], [50, 0], [50, 80], [100, 80]], 'right', 'le
 
 ## Demo
 
-- No demo page of its own; see `edgesReroutable` on the MFlow page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.
+- No demo page of its own; see `edgesReroutable` on the MFlow page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/flow/MFlow.vue; site: https://m3ui.dev/components/flow/mflow. Function reference: https://m3ui.dev/llms-full.txt.

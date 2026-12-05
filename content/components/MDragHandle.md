@@ -174,5 +174,5 @@ For complete split-pane layouts on desktop screens, prefer `MSplitter` over buil
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MDragHandle.vue; site: https://m3ui.dev/components/layout/mdraghandle.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MDragHandle.vue; site: https://m3ui.dev/components/layout/mdraghandle.
 - No example app uses it directly; `MSplitter` does.

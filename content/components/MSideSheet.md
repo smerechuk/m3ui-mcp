@@ -215,5 +215,5 @@ const open = ref(false)
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/overlays/MSideSheet.vue; site: https://m3ui.dev/components/overlays/msidesheet.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/overlays/MSideSheet.vue; site: https://m3ui.dev/components/overlays/msidesheet.
 - Example apps that use it: `automations`, `circuits`, `files`, `maxflow`, `org`, `roadmap`, `sketchbook`, `store` (https://m3ui.dev/examples).

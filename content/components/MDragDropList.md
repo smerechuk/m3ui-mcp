@@ -211,5 +211,5 @@ const steps = ref([
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MDragDropList.vue; site: https://m3ui.dev/components/utility/mdragdroplist.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/utility/MDragDropList.vue; site: https://m3ui.dev/components/utility/mdragdroplist.
 - Used by example apps: `music`, `photo` (https://m3ui.dev/examples).

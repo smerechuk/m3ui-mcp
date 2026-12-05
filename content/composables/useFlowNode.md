@@ -166,4 +166,4 @@ const node = useM3FlowNode()
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/circuits/components/PartView.vue (the `circuits` example uses it); site: https://m3ui.dev/composables/useflow (`useFlowNode` is described on the `useFlow` page).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/examples/circuits/components/PartView.vue (the `circuits` example uses it); site: https://m3ui.dev/composables/useflow (`useFlowNode` is described on the `useFlow` page).

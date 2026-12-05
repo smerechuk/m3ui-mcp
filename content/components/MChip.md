@@ -211,5 +211,5 @@ The external status name is preserved in `title` while the span truncates it wit
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MChip.vue; site: https://m3ui.dev/components/data-display/mchip.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MChip.vue; site: https://m3ui.dev/components/data-display/mchip.
 - Example applications using `MChip`: chat, dashboard, desktop, feed, files, flick, floor, forge, mail, music, org, photo, recipes, roadmap, shifts, store, travel (upstream `src/examples`).

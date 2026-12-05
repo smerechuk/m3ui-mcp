@@ -46,6 +46,7 @@ A table that renders only the rows in or near the viewport, so thousands of rows
 - Row height is the `rowHeight` prop in pixels (default 44); rows alternate a faint background by index (source: pkg:src/components/MVirtualTable.vue:22-39; pkg:src/components/MVirtualTable.vue:142-143).
 - A cell shows the value truncated to one line, or an em dash when it is `null` or `undefined`; the per-column slot `cell-<key>` with `{ row, value }` replaces it (dynamic slot names, not in the generated API table) (source: pkg:src/components/MVirtualTable.vue:153-155).
 - The footer says how many rows exist and, when only part is rendered, which index range is mounted (source: pkg:src/components/MVirtualTable.vue:161-169).
+- The footer uses the locale: `recordCount` for the row count and `showingRange` for the mounted range, both formatted for `locale.lang` (source: pkg:src/components/MVirtualTable.vue:164-166).
 
 ## Behavior
 
@@ -68,7 +69,6 @@ A table that renders only the rows in or near the viewport, so thousands of rows
 
 - The structure is `div` elements without `role="table"`, `row`, `columnheader` or `cell`, so assistive technology does not announce a table. Only part of the rows is in the DOM, which also limits screen reader navigation. Sortable headers are not focusable and have no `aria-sort`; rows have no keyboard activation (inferred from source: pkg:src/components/MVirtualTable.vue:107-157).
 - If accessibility of the data matters, prefer `MTable` with paging, or give the page another way to reach the same content (inferred from source: pkg:src/components/MVirtualTable.vue:107-157).
-- The footer uses the locale: `recordCount` for the row count and `showingRange` for the mounted range, both formatted for `locale.lang` (source: pkg:src/components/MVirtualTable.vue:164-166).
 
 ## SSR / Nuxt
 
@@ -201,4 +201,4 @@ const rows = Array.from({ length: 2000 }, (_, i) => ({ id: i, name: `Item ${i}` 
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/tables/MVirtualTable.vue; site: https://m3ui.dev/components/tables/mvirtualtable.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/tables/MVirtualTable.vue; site: https://m3ui.dev/components/tables/mvirtualtable.

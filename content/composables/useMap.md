@@ -220,5 +220,5 @@ onLayer('click', 'parcels-fill', (e) => {
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useMap.vue ; site: https://m3ui.dev/composables/usemap.
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/composables/useMap.vue ; site: https://m3ui.dev/composables/usemap.
 - Example app using the map family: `orvian` (https://m3ui.dev/examples/orvian).

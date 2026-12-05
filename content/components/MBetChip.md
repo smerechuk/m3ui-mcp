@@ -128,4 +128,4 @@ import { MBetChip } from '@m3ui-vue/m3ui-vue'
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/pages/components/games/MBetChip.vue and https://m3ui.dev/components/games/mbetchip ; the `casino` example uses it for its chip rack.
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/games/MBetChip.vue and https://m3ui.dev/components/games/mbetchip ; the `casino` example uses it for its chip rack.

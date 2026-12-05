@@ -173,5 +173,5 @@ const code = ref('5901234567890')
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MOverlay.vue; site: https://m3ui.dev/components/layout/moverlay.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MOverlay.vue; site: https://m3ui.dev/components/layout/moverlay.
 - Used by example apps: `feed`, `music`, `recipes`, `travel` (https://m3ui.dev/examples).

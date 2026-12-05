@@ -46,6 +46,6 @@ Low. Useful as a reference for a prize wheel or a scratch card in a loyalty or p
 
 ## Links
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/casino (docs@a6729cf, no license: read it there, do not copy it into this repository)
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/casino (docs@5c4de07, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/casino
 - Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/examples/casino/README.md

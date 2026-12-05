@@ -220,5 +220,5 @@ const codes = defineModel<string[]>({ default: () => [] })
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mtaginput
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MTagInput.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MTagInput.vue
 - Used by example apps: travel.

@@ -30,8 +30,8 @@
   "searchDocuments": 4916
  },
  "files": {
-  "components.json": "b364b66232083bfdd28e1e325286c2a2827751d6a53a4665dc147a68a9229c3b",
-  "examples.json": "015281b21c6f99faef6b13a0fc9d8cddc00dbbca5f6a5706788ea5e16635822a",
+  "components.json": "7a73bfb73cde2c2411a857f8b5152a73ecf26303810bf038cada01659a208d7c",
+  "examples.json": "ee2c9a055c64569d1a686cd0605bc5b86e55179bc4a01302859d7653afc57db3",
   "guidelines.json": "786c4dd73c6d7fa252b30d287dd1e06936b5d148b689329c3f4dbc88c3007227",
   "icons.json": "9114c6c1adb3141909acb0750f2c006149eb0ed1a86144d74e03faea012fa2f0",
   "locale.json": "de583b6950bece1014426a25cbef90e4c255bd87cd93b03238bd6fe4c8ee3a3e",
@@ -42,6 +42,6 @@
   "specs.json": "e493df948701165f6faf7da356e99f99d97a9b0a5c59baec2056d3960528cea5",
   "tokens.json": "d1069c737577ec53a17a915f3f970fd332a709b7bb9128940952481160dfd509",
   "types.json": "da58185553dcf97d0b5a9b6dc0166a0de8f5ffec73a745f54872db4285ac92ce",
-  "values.json": "cc7ef6b0f8257667ffe156a2bf2bb2aed8e9f7251e7dd02cadb696e5889db88b"
+  "values.json": "c95e9c3623bac4851fa32925eb8d349bfe79eb21be67fef1609c76a44677c841"
  }
 }

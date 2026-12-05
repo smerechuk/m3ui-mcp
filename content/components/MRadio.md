@@ -207,5 +207,5 @@ const carrierId = defineModel<string | null>({ default: null })
 
 - No demo page of its own: the docs repo has only the `MRadioGroup` page file (it shows `MRadioGroup` alone), while upstream's `llms.txt` generator lists `MRadio` as a separate entry hosted by the
   group page. m3ui.dev: https://m3ui.dev/components/inputs/mradio.md (the group demo: https://m3ui.dev/components/inputs/mradiogroup), GitHub:
-  https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MRadioGroup.vue
+  https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MRadioGroup.vue
 - Used by example apps (through `MRadioGroup`): forge, store.

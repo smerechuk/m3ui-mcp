@@ -261,5 +261,5 @@ const emit = defineEmits<{ open: [id: string] }>()
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MList.vue; site: https://m3ui.dev/components/data-display/mlist (the page also hosts `MListItem`, `MListGroup`, `MListSubheader`).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MList.vue; site: https://m3ui.dev/components/data-display/mlist (the page also hosts `MListItem`, `MListGroup`, `MListSubheader`).
 - Example applications using `MList`: flick, music, org, photo, recipes, travel (upstream `src/examples`; summaries in the examples section of the knowledge base).

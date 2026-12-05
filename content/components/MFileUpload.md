@@ -205,5 +205,5 @@ const files = ref([])
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MFileUpload.vue; site: https://m3ui.dev/components/utility/mfileupload.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/utility/MFileUpload.vue; site: https://m3ui.dev/components/utility/mfileupload.
 - Used by example apps: `photo` (https://m3ui.dev/examples).

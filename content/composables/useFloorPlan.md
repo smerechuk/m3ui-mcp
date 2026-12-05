@@ -201,5 +201,5 @@ const decorKinds = {
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useFloorPlan.vue ; strip component: `src/components/demos/FloorStats.vue` in the same repo; site: https://m3ui.dev/composables/usefloorplan. Added in 1.3.1 (source: lib@9f843a3:CHANGELOG.md:442).
-- The full "Floor" example app uses the plan family (`MFloorPlan`, `MFloorPlanToolbar`, `MFloorPlanInspector`): https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/floor (source: docs@5c4de07:src/examples/floor/README.md:3-5).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/composables/useFloorPlan.vue ; strip component: `src/components/demos/FloorStats.vue` in the same repo; site: https://m3ui.dev/composables/usefloorplan. Added in 1.3.1 (source: lib@9f843a3:CHANGELOG.md:442).
+- The full "Floor" example app uses the plan family (`MFloorPlan`, `MFloorPlanToolbar`, `MFloorPlanInspector`): https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/floor (source: docs@5c4de07:src/examples/floor/README.md:3-5).

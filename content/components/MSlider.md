@@ -288,5 +288,5 @@ const darkness = defineModel<number>({ default: 10 })
 ## Demo
 
 - m3ui.dev: https://m3ui.dev/components/inputs/mslider
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MSlider.vue
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MSlider.vue
 - Used by example apps: photo (adjust, filters, layers panels), music and flick (volume), desktop, store, roadmap, maxflow.

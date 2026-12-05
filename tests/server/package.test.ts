@@ -9,7 +9,7 @@ import { ROOT } from './helpers.ts'
 describe('npm package', () => {
   it('contains the compiled server and data, without sources, content/ or .cache/', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
-    expect(pkg.bin['m3ui-mcp']).toBe('./dist/server.js')
+    expect(pkg.bin['m3ui-mcp']).toBe('dist/server.js')
     const out = execSync('npm pack --dry-run --json', { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
     const files = (JSON.parse(out.slice(out.indexOf('['))) as { files: { path: string }[] }[])[0]!.files.map((f) => f.path)
     for (const f of ['dist/server.js', 'dist/create-server.js', 'dist/tools/public.js', 'data/components.json', 'data/search-index.json', 'package.json', 'LICENSE']) expect(files).toContain(f)

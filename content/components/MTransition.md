@@ -13,6 +13,7 @@ nuxt: { autoImport: true, name: MTransition }
 related: [MContainerTransform, MTabs, MNavigationBar, MStepper]
 keywords: [transition, shared axis, fade through, navigation transition, view switch]
 sources:
+  - "docs@5c4de07:src/examples/clock/ClockExample.vue:154-156"
   - "pkg:src/components/MTransition.vue:1-149"
   - "pkg:src/composables/_springAnimation.ts:26-74"
   - "pkg:src/__tests__/MTransition.test.ts:15-39"
@@ -183,5 +184,5 @@ const mode = ref<'list' | 'detail'>('list')
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/utility/MTransition.vue; site: https://m3ui.dev/components/utility/mtransition.
-- Not used directly in any upstream example app in `docs@a6d865f`.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/utility/MTransition.vue; site: https://m3ui.dev/components/utility/mtransition.
+- The `clock` example switches its pages with `<MTransition type="fade-through">` around a keyed `<component :is>` (source: docs@5c4de07:src/examples/clock/ClockExample.vue:154-156).

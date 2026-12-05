@@ -213,6 +213,6 @@ function onNavigation() {
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MTopAppBar.vue
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/navigation/MTopAppBar.vue
 - Site: https://m3ui.dev/components/navigation/mtopappbar (Markdown: https://m3ui.dev/components/navigation/mtopappbar.md)
 - Example apps that use it: travel (docs@5c4de07:src/examples/registry.ts) and orvian (docs@5c4de07:src/examples/orvian/OrvianExample.vue; not listed in its registry `uses`).

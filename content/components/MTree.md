@@ -209,5 +209,5 @@ Locations come from your reactive data source; clicking an already selected loca
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MTree.vue; site: https://m3ui.dev/components/data-display/mtree.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MTree.vue; site: https://m3ui.dev/components/data-display/mtree.
 - Example application using it: forge (file tree beside the code) (source: docs@5c4de07:src/examples/registry.ts).

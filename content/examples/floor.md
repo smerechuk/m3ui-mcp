@@ -44,6 +44,6 @@ Medium, as an idea. A warehouse hall with zones and locations is a plan with liv
 
 ## Links
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/floor (docs@a6d865f, no license: read it there, do not copy it into this repository)
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/floor (docs@5c4de07, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/floor
-- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/floor/README.md
+- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/examples/floor/README.md

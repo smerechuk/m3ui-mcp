@@ -163,5 +163,5 @@ const rows = [
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MResponsive.vue; site: https://m3ui.dev/components/layout/mresponsive.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/layout/MResponsive.vue; site: https://m3ui.dev/components/layout/mresponsive.
 - No example app uses it.

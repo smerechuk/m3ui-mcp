@@ -195,5 +195,5 @@ const adapter = orvianAdapter()
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/map/MMapBaseLayers.vue and https://m3ui.dev/components/map/mmapbaselayers
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/map/MMapBaseLayers.vue and https://m3ui.dev/components/map/mmapbaselayers
 - Used by example app: `orvian` (https://m3ui.dev/examples/orvian)

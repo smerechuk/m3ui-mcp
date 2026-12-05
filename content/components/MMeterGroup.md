@@ -173,4 +173,4 @@ const bins = [
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MMeterGroup.vue and https://m3ui.dev/components/data-display/mmetergroup
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MMeterGroup.vue and https://m3ui.dev/components/data-display/mmetergroup

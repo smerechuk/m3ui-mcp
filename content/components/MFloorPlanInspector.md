@@ -167,5 +167,5 @@ const tables = ref([
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/floorplan/MFloorPlanInspector.vue; site: https://m3ui.dev/components/floorplan/mfloorplaninspector.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/floorplan/MFloorPlanInspector.vue; site: https://m3ui.dev/components/floorplan/mfloorplaninspector.
 - No standalone example app uses `MFloorPlanInspector` directly (`floor` builds its own sheets around `MFloorPlan`).

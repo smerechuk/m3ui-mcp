@@ -220,5 +220,5 @@ async function confirm() {
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/buttons/MButton.vue and https://m3ui.dev/components/buttons/mbutton
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/buttons/MButton.vue and https://m3ui.dev/components/buttons/mbutton
 - Used by example apps: automations, circuits, clock, dashboard, desktop, feed, files, flick, floor, forge, mail, maxflow, music, photo, recipes, roadmap, shifts, sketchbook, store, travel (https://m3ui.dev/examples).

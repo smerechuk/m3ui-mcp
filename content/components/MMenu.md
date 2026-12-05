@@ -229,5 +229,5 @@ For a destructive action open a confirmation dialog from the handler rather than
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MMenu.vue; site: https://m3ui.dev/components/navigation/mmenu (also covers `MMenuItem` and `MMenuDivider`).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/navigation/MMenu.vue; site: https://m3ui.dev/components/navigation/mmenu (also covers `MMenuItem` and `MMenuDivider`).
 - Example apps that use it: `chat`, `circuits`, `feed`, `files`, `flick`, `floor`, `forge`, `mail`, `music`, `photo`, `roadmap`, `sketchbook` (https://m3ui.dev/examples).

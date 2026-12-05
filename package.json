@@ -21,7 +21,7 @@
     "node": ">=24.11"
   },
   "bin": {
-    "m3ui-mcp": "./dist/server.js"
+    "m3ui-mcp": "dist/server.js"
   },
   "files": [
     "dist",

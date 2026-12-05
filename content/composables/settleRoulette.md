@@ -100,4 +100,4 @@ export function pay(bets: (RouletteBet & { index?: number })[], result: Roulette
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/pages/components/games/MRouletteTable.vue ; site: https://m3ui.dev/components/games/mroulettetable. The `casino` example pays roulette with `settleRoulette()`.
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/games/MRouletteTable.vue ; site: https://m3ui.dev/components/games/mroulettetable. The `casino` example pays roulette with `settleRoulette()`.

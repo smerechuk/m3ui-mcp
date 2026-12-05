@@ -185,5 +185,5 @@ const onlyUnpicked = defineModel<boolean>('onlyUnpicked', { default: false })
 
 ## Demo
 
-- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/buttons/MToggleButton.vue and https://m3ui.dev/components/buttons/mtogglebutton
+- Docs page: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/buttons/MToggleButton.vue and https://m3ui.dev/components/buttons/mtogglebutton
 - Used by the example apps feed and photo: https://m3ui.dev/examples

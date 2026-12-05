@@ -43,6 +43,6 @@ GIS viewers, location-aware apps, and interactive vector maps. The `/map` entry 
 
 ## Links
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/orvian (docs@a6d865f, no license: read it there, do not copy it into this repository)
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/orvian (docs@5c4de07, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/orvian
-- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/orvian/README.md
+- Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/examples/orvian/README.md

@@ -265,5 +265,5 @@ const edges = computed<FlowEdge[]>(() =>
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useFlow.vue; site: https://m3ui.dev/composables/useflow.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/composables/useFlow.vue; site: https://m3ui.dev/composables/useflow.
 - Apps using the flow family: `automations` (palette, tidy-up) and `circuits` (own nodes with `useFlow` and `useFlowNode`).

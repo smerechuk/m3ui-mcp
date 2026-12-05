@@ -163,4 +163,4 @@ const alarmTime = ref<string | null>('16:00')
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MTimeScroll.vue; site: https://m3ui.dev/components/inputs/mtimescroll.
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/inputs/MTimeScroll.vue; site: https://m3ui.dev/components/inputs/mtimescroll.

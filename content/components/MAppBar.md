@@ -172,6 +172,6 @@ const open = defineModel<boolean>('open', { default: false })
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MAppBar.vue
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/navigation/MAppBar.vue
 - Site: https://m3ui.dev/components/navigation/mappbar (Markdown: https://m3ui.dev/components/navigation/mappbar.md)
-- Not used by any of the 22 example apps (inferred from a search of `src/examples` at docs@a6d865f).
+- Not used by any of the 24 example apps (inferred from a search of `src/examples` at docs@5c4de07).

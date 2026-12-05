@@ -197,6 +197,6 @@ const active = computed(() => items.find((i) => route.path.startsWith(String(i.v
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/navigation/MNavigationBar.vue
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/navigation/MNavigationBar.vue
 - Site: https://m3ui.dev/components/navigation/mnavigationbar (Markdown: https://m3ui.dev/components/navigation/mnavigationbar.md)
 - Example apps that use it: travel (docs@5c4de07:src/examples/registry.ts).

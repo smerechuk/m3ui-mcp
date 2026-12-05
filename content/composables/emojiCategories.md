@@ -127,4 +127,4 @@ const category = computed(() => index.get(props.emoji) ?? null)
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MEmojiSelector.vue ; site: https://m3ui.dev/components/data-display/memojiselector. Emoji components since 0.1.10 (source: lib@9f843a3:CHANGELOG.md:1501).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/5c4de073918af4bead20f473912331222125ff80/src/pages/components/data-display/MEmojiSelector.vue ; site: https://m3ui.dev/components/data-display/memojiselector. Emoji components since 0.1.10 (source: lib@9f843a3:CHANGELOG.md:1501).
