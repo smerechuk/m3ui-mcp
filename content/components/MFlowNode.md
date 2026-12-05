@@ -18,8 +18,8 @@ sources:
   - "pkg:src/components/MFlowHandle.vue:1-6"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:469"
-  - "docs@a6729cf:src/pages/components/flow/MFlowNode.vue"
+  - "lib@9f843a3:CHANGELOG.md:480"
+  - "docs@5c4de07:src/pages/components/flow/MFlowNode.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -34,7 +34,7 @@ verified:
 
 ### When to use
 
-- Custom nodes in `MFlow` that want the standard M3 card shell (`outlined`, `filled`, or `elevated`), colored icon badge, selection ring, drag lift elevation, and automatic handles while adding a status chip in `#trailing` or interactive controls in `#default` (source: pkg:src/components/MFlowNode.vue:16-86; docs@a6729cf:src/pages/components/flow/MFlowNode.vue).
+- Custom nodes in `MFlow` that want the standard M3 card shell (`outlined`, `filled`, or `elevated`), colored icon badge, selection ring, drag lift elevation, and automatic handles while adding a status chip in `#trailing` or interactive controls in `#default` (source: pkg:src/components/MFlowNode.vue:16-86; docs@5c4de07:src/pages/components/flow/MFlowNode.vue).
 
 ### When not to use
 

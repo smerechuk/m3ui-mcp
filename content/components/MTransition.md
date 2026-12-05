@@ -17,9 +17,9 @@ sources:
   - "pkg:src/composables/_springAnimation.ts:26-74"
   - "pkg:src/__tests__/MTransition.test.ts:15-39"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:697"
-  - "lib@ed784d6:CHANGELOG.md:760"
-  - "docs@a6729cf:src/pages/components/utility/MTransition.vue"
+  - "lib@9f843a3:CHANGELOG.md:708"
+  - "lib@9f843a3:CHANGELOG.md:771"
+  - "docs@5c4de07:src/pages/components/utility/MTransition.vue"
   - "https://m3.material.io/styles/motion/transitions/transition-patterns"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---

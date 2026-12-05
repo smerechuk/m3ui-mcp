@@ -15,15 +15,15 @@ sources:
   - "pkg:src/__tests__/backlogComponents.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:103"
-  - "docs@a6729cf:src/pages/components/data-display/MReactions.vue"
+  - "lib@9f843a3:CHANGELOG.md:114"
+  - "docs@5c4de07:src/pages/components/data-display/MReactions.vue"
   - "pkg:src/components/MEmojiSelector.vue:94-110"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MReactions` shows emoji reactions under a message, comment or post: a chip per emoji with its count, filled while you are one of the reactors, and a button opening quick reactions plus the full `MEmojiSelector`. Pressing a chip or picking an emoji toggles your reaction. Use `v-model` and it counts for you, or listen to `react` and update your own data. (source: pkg:src/components/MReactions.vue:2-10; lib@ed784d6:CHANGELOG.md:103)
+`MReactions` shows emoji reactions under a message, comment or post: a chip per emoji with its count, filled while you are one of the reactors, and a button opening quick reactions plus the full `MEmojiSelector`. Pressing a chip or picking an emoji toggles your reaction. Use `v-model` and it counts for you, or listen to `react` and update your own data. (source: pkg:src/components/MReactions.vue:2-10; lib@9f843a3:CHANGELOG.md:114)
 
 ## Usage
 
@@ -51,7 +51,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Accessibility
 
-- Each chip is a button with `aria-pressed` (not set when read-only) and an `aria-label` built from the locale key `reactionCount` (`{emoji}: {count}`); the add button is labelled with `reactionAdd`. (source: pkg:src/components/MReactions.vue:79; pkg:src/components/MReactions.vue:99-100; pkg:src/components/MReactions.vue:117; pkg:src/composables/useLocale.ts:1302-1303)
+- Each chip is a button with `aria-pressed` (not set when read-only) and an `aria-label` built from the locale key `reactionCount` (`{emoji}: {count}`); the add button is labelled with `reactionAdd`. (source: pkg:src/components/MReactions.vue:79; pkg:src/components/MReactions.vue:99-100; pkg:src/components/MReactions.vue:117; pkg:src/composables/useLocale.ts:1324-1325)
 - The group has `role="group"`, and keyboard focus shows a ring. (source: pkg:src/components/MReactions.vue:83; pkg:src/components/MReactions.vue:91)
 
 ## SSR / Nuxt

@@ -14,14 +14,14 @@ sources:
   - "pkg:src/__tests__/MLink.test.ts"
   - "pkg:src/composables/useLocale.ts"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/navigation/MLink.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/navigation/MLink.vue"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
 
 ## Summary
 
-A text link that stays inline with the text around it. With `to` it is a vue-router `RouterLink` (a plain `<a href>` in an app without vue-router); with `href` it is always an `<a>`. Links to another site are detected from the URL and get the `noopener noreferrer` link relation, a new tab, the `open_in_new` icon and a screen-reader note; `download` makes a download link (source: pkg:src/components/MLink.vue:1-10; lib@ed784d6:CHANGELOG.md:41).
+A text link that stays inline with the text around it. With `to` it is a vue-router `RouterLink` (a plain `<a href>` in an app without vue-router); with `href` it is always an `<a>`. Links to another site are detected from the URL and get the `noopener noreferrer` link relation, a new tab, the `open_in_new` icon and a screen-reader note; `download` makes a download link (source: pkg:src/components/MLink.vue:1-10; lib@9f843a3:CHANGELOG.md:52).
 
 ## Usage
 

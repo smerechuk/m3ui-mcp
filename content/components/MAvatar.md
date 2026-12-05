@@ -15,15 +15,15 @@ sources:
   - "pkg:src/components/MChatBubble.vue"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/data-display/MAvatar.vue"
-  - "docs@a6729cf:src/examples/registry.ts"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/data-display/MAvatar.vue"
+  - "docs@5c4de07:src/examples/registry.ts"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
 
 ## Summary
 
-`MAvatar` is a circle showing a photo (`src`), an icon (`icon`) or up to two initials of a name. A photo that fails to load falls back to the icon or the initials, so a broken URL never shows a broken image; the default slot replaces the content entirely (source: pkg:src/components/MAvatar.vue:1-24; pkg:src/components/MAvatar.vue:35-60; lib@ed784d6:CHANGELOG.md:44). It is a library component without an M3 counterpart.
+`MAvatar` is a circle showing a photo (`src`), an icon (`icon`) or up to two initials of a name. A photo that fails to load falls back to the icon or the initials, so a broken URL never shows a broken image; the default slot replaces the content entirely (source: pkg:src/components/MAvatar.vue:1-24; pkg:src/components/MAvatar.vue:35-60; lib@9f843a3:CHANGELOG.md:55). It is a library component without an M3 counterpart.
 
 ## Usage
 
@@ -148,7 +148,7 @@ defineProps<{ picker: string; photo?: string }>()
 
 ## Pitfalls
 
-- Older notes (and models trained on them) say there is no image prop; since 1.11.0 there is `src` (source: lib@ed784d6:CHANGELOG.md:44; lib@ed784d6:CHANGELOG.md:1055).
+- Older notes (and models trained on them) say there is no image prop; since 1.11.0 there is `src` (source: lib@9f843a3:CHANGELOG.md:55; lib@9f843a3:CHANGELOG.md:1066).
 - `fallback` is used only when `name` is missing or gives no initials; it never shows next to initials, and `icon` wins over both (source: pkg:src/components/MAvatar.vue:25-33; pkg:src/components/MAvatar.vue:58-59).
 - `size` is a number of pixels, not a Tailwind class or a string like `"lg"` (source: pkg:src/components/MAvatar.vue:16-24).
 - A broken `src` fails silently into the initials: if a missing photo is an error for you (an upload), report it yourself (source: pkg:src/components/MAvatar.vue:35-37).

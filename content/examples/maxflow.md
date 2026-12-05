@@ -8,12 +8,12 @@ patterns: [step-through-visualisation, restyled-default-nodes, locked-canvas, gr
 relevance: low
 source:
   path: "src/examples/maxflow"
-  github: "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/maxflow"
+  github: "https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/maxflow"
   site: "https://m3ui.dev/examples/maxflow"
 keywords: [max flow, graph algorithm, visualisation, edmonds karp, dinic, flow network]
 sources:
-  - "docs@a6729cf:src/examples/maxflow/README.md"
-  - "docs@a6729cf:src/examples/registry.ts:165-173"
+  - "docs@5c4de07:src/examples/maxflow/README.md"
+  - "docs@5c4de07:src/examples/registry.ts:165-173"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -24,18 +24,18 @@ verified:
 
 ## Summary
 
-An interactive teaching tool for maximum flow (Edmonds-Karp, Dinic and a wave variant) drawn on `MFlow` without any custom slots. Each algorithm records its steps as frames that the page can step through or play, ending with the minimum cut. (source: docs@a6729cf:src/examples/maxflow/README.md:20-41; docs@a6729cf:src/examples/registry.ts:165-173)
+An interactive teaching tool for maximum flow (Edmonds-Karp, Dinic and a wave variant) drawn on `MFlow` without any custom slots. Each algorithm records its steps as frames that the page can step through or play, ending with the minimum cut. (source: docs@5c4de07:src/examples/maxflow/README.md:20-41; docs@5c4de07:src/examples/registry.ts:165-173)
 
 ## What it shows
 
-- Algorithms work on a residual graph and record every step as a frame (flows, path, levels, explanation), so the page can step back and forth. (source: docs@a6729cf:src/examples/maxflow/README.md:20-41)
-- No slots: the vertices are `MFlow`'s own `circle` nodes and the edges its default ones, restyled for each step through node `color`, `badge` and `ring` and edge `label`, `labelTone`, `color`, `width`, `animated` and `dashed`; `MFlow` animates the changes. (source: docs@a6729cf:src/examples/maxflow/README.md:20-41)
-- Editing while not running: double click the canvas to add a vertex (`pane-dblclick`), drag from a vertex into empty space to add a connected vertex (`connect-end`), drop a loose vertex on an edge to splice it in (`insertOnEdge`); the canvas is `locked` during a run but still pans and zooms. (source: docs@a6729cf:src/examples/maxflow/README.md:20-41)
+- Algorithms work on a residual graph and record every step as a frame (flows, path, levels, explanation), so the page can step back and forth. (source: docs@5c4de07:src/examples/maxflow/README.md:20-41)
+- No slots: the vertices are `MFlow`'s own `circle` nodes and the edges its default ones, restyled for each step through node `color`, `badge` and `ring` and edge `label`, `labelTone`, `color`, `width`, `animated` and `dashed`; `MFlow` animates the changes. (source: docs@5c4de07:src/examples/maxflow/README.md:20-41)
+- Editing while not running: double click the canvas to add a vertex (`pane-dblclick`), drag from a vertex into empty space to add a connected vertex (`connect-end`), drop a loose vertex on an edge to splice it in (`insertOnEdge`); the canvas is `locked` during a run but still pans and zooms. (source: docs@5c4de07:src/examples/maxflow/README.md:20-41)
 
 ## Patterns worth reusing
 
-- Drive a diagram's appearance from derived data by rewriting node and edge properties per step instead of writing custom slots. (source: docs@a6729cf:src/examples/maxflow/README.md:20-41)
-- Disable editing while an animation runs but keep navigation (pan and zoom) available. (source: docs@a6729cf:src/examples/maxflow/README.md:20-41)
+- Drive a diagram's appearance from derived data by rewriting node and edge properties per step instead of writing custom slots. (source: docs@5c4de07:src/examples/maxflow/README.md:20-41)
+- Disable editing while an animation runs but keep navigation (pan and zoom) available. (source: docs@5c4de07:src/examples/maxflow/README.md:20-41)
 
 ## Use cases
 
@@ -43,6 +43,6 @@ Low. It is a graph teaching tool. The only transferable idea is the recorded-ste
 
 ## Links
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/maxflow (docs@a6d865f, no license: read it there, do not copy it into this repository)
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/maxflow (docs@a6d865f, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/maxflow
 - Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/maxflow/README.md

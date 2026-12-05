@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/useConfirm.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:README.md"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/useConfirm.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/useConfirm.vue"
   - "https://m3.material.io/components/dialogs/overview"
   - "pkg:src/components/MBottomSheet.vue"
   - "pkg:src/components/MDialog.vue"
@@ -24,12 +24,12 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 
 ## Summary
 
-"Are you sure?" from code: `const { confirm } = useConfirm()`, then `await confirm({ title, message, … })` opens an `MConfirmDialog` and resolves `true` (confirmed) or `false` (Cancel, Escape, the close button or the scrim). Nothing goes in your template: like `useToast`, the dialog mounts its own host the first time it is needed (source: pkg:src/composables/useConfirm.ts:100-116; lib@ed784d6:CHANGELOG.md:42).
+"Are you sure?" from code: `const { confirm } = useConfirm()`, then `await confirm({ title, message, … })` opens an `MConfirmDialog` and resolves `true` (confirmed) or `false` (Cancel, Escape, the close button or the scrim). Nothing goes in your template: like `useToast`, the dialog mounts its own host the first time it is needed (source: pkg:src/composables/useConfirm.ts:100-116; lib@9f843a3:CHANGELOG.md:53).
 
 ## Usage
 
 - Use it for a destructive or irreversible step that needs one sentence of explanation; reversible actions are better done at once with Undo in a toast (https://m3.material.io/components/dialogs/overview).
-- Callable in any client code: a component handler, a store action, a router guard (source: docs@a6729cf:src/pages/composables/useConfirm.vue:42-46).
+- Callable in any client code: a component handler, a store action, a router guard (source: docs@5c4de07:src/pages/composables/useConfirm.vue:42-46).
 - In Nuxt it is auto-imported as `useM3Confirm()`; `useConfirm` there needs an explicit import from `@m3ui-vue/m3ui-vue` (source: nuxt:README.md:81).
 - When you need a richer dialog (a form, an icon, three outcomes), build it with `MDialog`; this composable only takes the fields below (source: pkg:src/composables/useConfirm.ts:4-20).
 
@@ -51,7 +51,7 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ## Lifecycle and SSR
 
 - Module-level state, one host for the whole app: the first `confirm()` appends `<div id="m3-confirm-host">` to `<body>` and mounts a small app of its own that renders `MConfirmDialog` (source: pkg:src/composables/useConfirm.ts:28-37; pkg:src/composables/useConfirm.ts:62-69).
-- Because the host is a separate app, it does not see your app's `provide` or plugins; the locale still reaches it, since `createM3UI()` stores it for such hosts (source: pkg:src/composables/useLocale.ts:1853-1861).
+- Because the host is a separate app, it does not see your app's `provide` or plugins; the locale still reaches it, since `createM3UI()` stores it for such hosts (source: pkg:src/composables/useLocale.ts:1885-1893).
 - On the server `confirm()` resolves `false` at once and mounts nothing (source: pkg:src/composables/useConfirm.ts:104-105).
 
 ## Behavior
@@ -138,7 +138,7 @@ async function leave() {
 ## Pitfalls
 
 - `message` is plain text: no HTML, and line breaks collapse (see `MConfirmDialog`).
-- The dialog is `MDialog` at `z-50`, under open bottom and side sheets (`z-200`); confirm after closing the sheet, not from inside it (source: pkg:src/components/MDialog.vue:164; pkg:src/components/MBottomSheet.vue:226).
+- The dialog is `MDialog` at `z-50`, under open bottom and side sheets (`z-200`); confirm after closing the sheet, not from inside it (source: pkg:src/components/MDialog.vue:165; pkg:src/components/MBottomSheet.vue:227).
 - An error thrown from `onConfirm` never reaches the caller: the promise stays pending until the user confirms again or cancels (source: pkg:src/composables/useConfirm.ts:86-98).
 - Without a locale the default buttons are English "Cancel" / "Confirm"; pass labels or install a locale preset (source: pkg:src/components/MConfirmDialog.vue:56-59).
 

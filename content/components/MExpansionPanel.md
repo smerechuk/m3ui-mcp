@@ -14,8 +14,8 @@ sources:
   - "pkg:dist/api.json"
   - "pkg:src/components/MTooltip.vue"
   - "pkg:src/components/MCollapse.vue"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/feedback/MExpansionPanel.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/feedback/MExpansionPanel.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -177,7 +177,7 @@ defineProps<{ notes: string }>()
 
 - Omitting `v-model` makes it uncontrolled; passing `:model-value="undefined"` also means uncontrolled, but `false` makes it controlled and a click will emit without changing anything unless you handle `update:modelValue` (source: pkg:src/components/MExpansionPanel.vue:33-43).
 - Closed content stays mounted (state kept, `onMounted` side effects of children already ran) but is `inert`; use `unmountOnClose` when children must be created fresh or must not run while closed (source: pkg:src/components/MCollapse.vue:29; pkg:src/components/MCollapse.vue:66).
-- The root clips overflow (`overflow-hidden`) and so does the collapse body, so menus or tooltips positioned inside the body can be cut off unless they teleport (`MTooltip` teleports to `body`) (source: pkg:src/components/MExpansionPanel.vue:69; pkg:src/components/MCollapse.vue:83-86; pkg:src/components/MTooltip.vue:79-120).
+- The root clips overflow (`overflow-hidden`) and so does the collapse body, so menus or tooltips positioned inside the body can be cut off unless they teleport (`MTooltip` teleports to `body`) (source: pkg:src/components/MExpansionPanel.vue:69; pkg:src/components/MCollapse.vue:83-86; pkg:src/components/MTooltip.vue:80-121).
 - No built-in group behavior and no `role="region"`; implement accordion logic yourself.
 - `expandable="false"` hides the whole body, it does not just remove the chevron (source: pkg:src/components/MExpansionPanel.vue:101-102).
 - Height animation is on `grid-template-rows`, which needs a browser that can animate it; older engines show the change without animation (inferred from source: pkg:src/components/MExpansionPanel.vue:95-99).

@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/MCreditCardInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/inputs/MCreditCardInput.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/inputs/MCreditCardInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -104,4 +104,4 @@ const valid = computed(() => /^\d{15}$/.test(props.code) && luhnCheck(props.code
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@ed784d6:CHANGELOG.md:309).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MCreditCardInput.vue (the component the helper belongs to). Exported since 1.4.0 (source: lib@9f843a3:CHANGELOG.md:320).

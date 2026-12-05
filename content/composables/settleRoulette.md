@@ -13,8 +13,8 @@ sources:
   - "pkg:src/index.ts:281-286"
   - "pkg:src/__tests__/games.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:25"
-  - "docs@a6729cf:src/pages/components/games/MRouletteTable.vue"
+  - "lib@9f843a3:CHANGELOG.md:36"
+  - "docs@5c4de07:src/pages/components/games/MRouletteTable.vue"
 verified:
   by: "update-1.13.0"
   at: "2026-12-05"
@@ -23,7 +23,7 @@ verified:
 
 ## Summary
 
-The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client (source: pkg:src/composables/roulette.ts:1-4; lib@ed784d6:CHANGELOG.md:25).
+The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client (source: pkg:src/composables/roulette.ts:1-4; lib@9f843a3:CHANGELOG.md:36).
 
 - `settleRoulette(bets, result)` — settles `RouletteBet[]` against the pocket the ball landed in and returns `RouletteSettlement`: `staked` (everything on the table), `returned` (winning stakes plus winnings), `net` (`returned − staked`) and `winners` (source: pkg:src/composables/roulette.ts:65-89).
 - `roulettePayoutRate(bet)` — what a winning bet pays per unit, stake not included: `Math.floor(36 / numbers.length) - 1`, so 35 for a number, 17 a split, 11 a street or trio, 8 a corner or first four, 6 the American top line, 5 a line, 2 a column or dozen, 1 the even-money bets (source: pkg:src/composables/roulette.ts:55-59).

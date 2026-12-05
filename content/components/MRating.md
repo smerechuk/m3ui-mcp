@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MRating.vue:1-223"
   - "pkg:src/__tests__/MRating.test.ts:20-70"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:886-888"
-  - "lib@ed784d6:CHANGELOG.md:897-898"
-  - "docs@a6729cf:src/pages/components/inputs/MRating.vue"
+  - "lib@9f843a3:CHANGELOG.md:897-899"
+  - "lib@9f843a3:CHANGELOG.md:908-909"
+  - "docs@5c4de07:src/pages/components/inputs/MRating.vue"
   - "pkg:src/composables/_useFieldValidation.ts:96"
 verified: { by: "c02-inputs-controls", at: "2026-11-26", method: "test-read" }
 ---
@@ -52,15 +52,15 @@ fractions such as an average of 4.3. It is not an M3 spec component; it is built
 ## Behavior
 
 - **v-model** is a number. It emits only when the value changes, so clicking the current value again keeps it (it does not toggle to 0)
-  (source: pkg:src/components/MRating.vue:92-95; pkg:src/__tests__/MRating.test.ts:33-43; lib@ed784d6:CHANGELOG.md:898).
+  (source: pkg:src/components/MRating.vue:92-95; pkg:src/__tests__/MRating.test.ts:33-43; lib@9f843a3:CHANGELOG.md:909).
 - **Pointer**: press picks the value under the pointer and starts a drag with pointer capture; moving while pressed keeps emitting;
   dragging left past the first icon emits 0 (right-to-left aware). That is the only pointer path to an empty rating
-  (source: pkg:src/components/MRating.vue:73-119; lib@ed784d6:CHANGELOG.md:887).
+  (source: pkg:src/components/MRating.vue:73-119; lib@9f843a3:CHANGELOG.md:898).
 - **Hover preview**: with a mouse, the stars preview the value under the pointer while it is not pressed; touch has no hover preview
   (source: pkg:src/components/MRating.vue:106-123).
 - **Keyboard** (focus on the root): Arrow Up and Arrow Right add one step, Arrow Down and Arrow Left subtract one (left and right swap in
   right-to-left), Home goes to 0, End to `max`. The step is 1, or 0.5 with `halfIncrements`, and the result is snapped to that grid
-  and clamped (source: pkg:src/components/MRating.vue:125-155; pkg:src/__tests__/MRating.test.ts:53-61; lib@ed784d6:CHANGELOG.md:888).
+  and clamped (source: pkg:src/components/MRating.vue:125-155; pkg:src/__tests__/MRating.test.ts:53-61; lib@9f843a3:CHANGELOG.md:899).
 - **Readonly and disabled** ignore pointer and keys (source: pkg:src/components/MRating.vue:97-98; pkg:src/__tests__/MRating.test.ts:62-70).
 - `modelValue` is clamped to `0..max` for display (source: pkg:src/components/MRating.vue:61-65).
 - Validation: `rules`, `required`, `validateOn` (default `blur`), `validateDebounce`, `name`, `error` (boolean or message), `errorLabel`, `validate()`/`resetValidation()` and a payload-less `blur`. Emptiness is `!value`, so a rating of `0` fails `required`; validation is switched off for `readonly` as well as `disabled`. `name` is not rendered to the DOM (source: pkg:src/components/MRating.vue:40-58; pkg:src/components/MRating.vue:75-96).
@@ -183,7 +183,7 @@ const value = defineModel<number>({ default: 0 })
   (source: pkg:src/components/MRating.vue:125-155).
 - The "3 / 5" text is not localized; the component has no `M3Locale` keys (inferred from source: pkg:src/components/MRating.vue:162).
 - The 0.8.6 rebuild changed the default look (outlined empty icons in `on-surface-variant`); older screenshots differ
-  (source: lib@ed784d6:CHANGELOG.md:886).
+  (source: lib@9f843a3:CHANGELOG.md:897).
 
 ## Demo
 

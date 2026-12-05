@@ -17,8 +17,8 @@ sources:
   - "pkg:src/__tests__/MCronField.test.ts:30-100"
   - "pkg:src/__tests__/cron.test.ts:9-68"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:209"
-  - "docs@a6729cf:src/pages/components/inputs/MCronField.vue"
+  - "lib@9f843a3:CHANGELOG.md:220"
+  - "docs@5c4de07:src/pages/components/inputs/MCronField.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

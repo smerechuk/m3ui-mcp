@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:289"
-  - "docs@a6729cf:src/pages/components/data-display/MCountdown.vue"
+  - "lib@9f843a3:CHANGELOG.md:300"
+  - "docs@5c4de07:src/pages/components/data-display/MCountdown.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -28,7 +28,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Dispatch cutoffs, flash-sale deadlines, scheduled maintenance windows or SLA targets counting down to zero (docs@a6729cf:src/pages/components/data-display/MCountdown.vue).
+- Dispatch cutoffs, flash-sale deadlines, scheduled maintenance windows or SLA targets counting down to zero (docs@5c4de07:src/pages/components/data-display/MCountdown.vue).
 - Compact inline timers inside toolbars or list subtitles (`variant="inline"`, `size="sm"`), or hero countdown blocks (`variant="boxes"`, `size="lg"`) (source: pkg:src/components/MCountdown.vue:37-40).
 - Custom layouts or completion states via `#default` (receiving `CountdownParts`) and `#finished` (source: pkg:src/components/MCountdown.vue:22-23; pkg:src/components/MCountdown.vue:170-171).
 

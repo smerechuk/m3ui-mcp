@@ -14,7 +14,7 @@ sources:
   - "pkg:src/composables/_ssrState.ts:43-80"
   - "pkg:src/composables/_storageKeys.ts:1-34"
   - "pkg:src/composables/themeInitScript.ts:15-54"
-  - "lib@ed784d6:CHANGELOG.md:668-678"
+  - "lib@9f843a3:CHANGELOG.md:679-689"
   - "nuxtrepo@3a11195:test/prefix.test.ts:5-31"
   - "nuxtrepo@3a11195:CHANGELOG.md:54-62"
 verified:
@@ -42,7 +42,7 @@ With `cookies` on (the default), the library keeps the user's theme, palette, co
 
 All are written by script with `Max-Age=31536000` (one year), `Path=/` and `SameSite=Lax`, with the value URI-encoded; none is `HttpOnly` (source: pkg:src/plugin.ts:76-81; pkg:src/composables/_ssrState.ts:52-80; pkg:src/composables/_storageKeys.ts:5-6).
 
-When the plugin installs in the browser it copies what `localStorage` already holds into the cookies, so users from before `cookies` get them on their next visit (source: pkg:src/plugin.ts:196-204; lib@ed784d6:CHANGELOG.md:668). A cookie with no stored value (storage cleared, or set by a server) is kept and honored by `useTheme`, `useColorPalette` and the theme script; `localStorage` still wins when it has a value (source: lib@ed784d6:CHANGELOG.md:678; nuxt:README.md:157-160).
+When the plugin installs in the browser it copies what `localStorage` already holds into the cookies, so users from before `cookies` get them on their next visit (source: pkg:src/plugin.ts:196-204; lib@9f843a3:CHANGELOG.md:679). A cookie with no stored value (storage cleared, or set by a server) is kept and honored by `useTheme`, `useColorPalette` and the theme script; `localStorage` still wins when it has a value (source: lib@9f843a3:CHANGELOG.md:689; nuxt:README.md:157-160).
 
 Your server may set `m3-theme`, `m3-palette` or `m3-contrast` itself, for instance to apply a theme saved in the user's account (source: nuxt:README.md:158-160).
 

@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:280"
-  - "docs@a6729cf:src/pages/components/data-display/MTypewriter.vue"
+  - "lib@9f843a3:CHANGELOG.md:291"
+  - "docs@5c4de07:src/pages/components/data-display/MTypewriter.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MTypewriter` animates typing one phrase or cycling through `string[]` phrases behind a blinking caret, using `Intl.Segmenter` grapheme clusters, `smartBackspace` common-prefix erasing, viewport-triggered `IntersectionObserver` start, and reduced-motion whole-phrase swapping (source: pkg:src/components/MTypewriter.vue:2-12; lib@ed784d6:CHANGELOG.md:280).
+`MTypewriter` animates typing one phrase or cycling through `string[]` phrases behind a blinking caret, using `Intl.Segmenter` grapheme clusters, `smartBackspace` common-prefix erasing, viewport-triggered `IntersectionObserver` start, and reduced-motion whole-phrase swapping (source: pkg:src/components/MTypewriter.vue:2-12; lib@9f843a3:CHANGELOG.md:291).
 
 ## Usage
 

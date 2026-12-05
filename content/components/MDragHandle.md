@@ -15,14 +15,14 @@ sources:
   - "pkg:dist/api.json"
   - "pkg:src/composables/_useSpring.ts:27-84"
   - "pkg:src/__tests__/MDragHandle.test.ts:16-34"
-  - "lib@ed784d6:CHANGELOG.md:766"
-  - "docs@a6729cf:src/pages/components/layout/MDragHandle.vue"
+  - "lib@9f843a3:CHANGELOG.md:777"
+  - "docs@5c4de07:src/pages/components/layout/MDragHandle.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-M3's drag handle: the capsule users drag to resize or move something, such as the divider between two panes. It is a port of Compose's `VerticalDragHandle`. It only draws the handle and its pressed or dragged look; the dragging is done by the parent (`MSplitter` uses it) (source: pkg:src/components/MDragHandle.vue:2-6; lib@ed784d6:CHANGELOG.md:766).
+M3's drag handle: the capsule users drag to resize or move something, such as the divider between two panes. It is a port of Compose's `VerticalDragHandle`. It only draws the handle and its pressed or dragged look; the dragging is done by the parent (`MSplitter` uses it) (source: pkg:src/components/MDragHandle.vue:2-6; lib@9f843a3:CHANGELOG.md:777).
 
 ## Usage
 

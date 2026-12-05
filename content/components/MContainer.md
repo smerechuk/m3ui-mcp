@@ -13,7 +13,7 @@ sources:
   - "pkg:src/components/MContainer.vue"
   - "pkg:src/styles/theme.css"
   - "pkg:dist/api.json"
-  - "docs@a6729cf:src/pages/components/layout/MContainer.vue"
+  - "docs@5c4de07:src/pages/components/layout/MContainer.vue"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 
@@ -25,7 +25,7 @@ verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 
 ### When to use
 
-- Bounding main page body content (forms, settings, dashboard sections) to a readable maximum width with consistent side gutters (source: pkg:src/components/MContainer.vue:3; docs@a6729cf:src/pages/components/layout/MContainer.vue:23-37).
+- Bounding main page body content (forms, settings, dashboard sections) to a readable maximum width with consistent side gutters (source: pkg:src/components/MContainer.vue:3; docs@5c4de07:src/pages/components/layout/MContainer.vue:23-37).
 - Full-width sections that still keep responsive horizontal gutters (`fluid` with `padding` true) (source: pkg:src/components/MContainer.vue:33-38).
 
 ### When not to use

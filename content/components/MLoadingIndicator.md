@@ -15,8 +15,8 @@ keywords: [loading indicator, morphing shape, expressive loader, contained, acti
 sources:
   - "pkg:src/components/MLoadingIndicator.vue"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/feedback/MLoadingIndicator.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/feedback/MLoadingIndicator.vue"
   - "https://m3.material.io/components/loading-indicator/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -30,7 +30,7 @@ The M3 Expressive loading indicator: a filled shape that keeps morphing through 
 ### When to use
 
 - A section, card, sheet or screen that loads for a short, unknown time and has no layout to show yet (an order list after a filter change). Expressive replaces the indeterminate circle with this for waits of 200 ms to a few seconds (https://m3.material.io/components/loading-indicator/overview).
-- Inside `MPullToRefresh`, where the contained variant is the indicator (source: lib@ed784d6:CHANGELOG.md:1085).
+- Inside `MPullToRefresh`, where the contained variant is the indicator (source: lib@9f843a3:CHANGELOG.md:1096).
 
 ### When not to use
 

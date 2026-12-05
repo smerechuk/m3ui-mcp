@@ -94,7 +94,7 @@ sources:
   - "pkg:src/__tests__/vStateLayer.test.ts"
   - "pkg:src/__tests__/vRipple.test.ts"
   - "pkg:src/__tests__/vFocusRing.test.ts"
-  - "pkg:src/components/MBottomSheet.vue:249"
+  - "pkg:src/components/MBottomSheet.vue:250"
 verified:
   by: "A3"
   at: "2026-11-26"
@@ -137,7 +137,7 @@ pkg:src/directives/vRipple.ts:25-40; pkg:src/styles/theme.css:439-458). Only the
 M3 requires focus rings on interactive elements (source: https://m3.material.io/components/app-bars/accessibility).
 `v-focus-ring` is an outline, so it follows corners and takes no layout space (source: pkg:src/styles/theme.css:479-485).
 Some components use their own ring instead: the bottom sheet handle draws `ring-2 ring-secondary` (source:
-pkg:src/components/MBottomSheet.vue:249); add `v-focus-ring` to custom clickable elements.
+pkg:src/components/MBottomSheet.vue:250); add `v-focus-ring` to custom clickable elements.
 
 ### no-hover-on-touch
 

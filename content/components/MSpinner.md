@@ -17,7 +17,7 @@ sources:
   - "pkg:src/__tests__/MSpinner.test.ts"
   - "pkg:dist/api.json"
   - "pkg:src/components/MSnackbar.vue"
-  - "docs@a6729cf:src/pages/components/feedback/MSpinner.vue"
+  - "docs@5c4de07:src/pages/components/feedback/MSpinner.vue"
   - "https://m3.material.io/components/progress-indicators/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---

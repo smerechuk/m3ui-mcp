@@ -12,16 +12,16 @@ related: [usePdf, setPdfWorker, MProgressBar, MLoadingIndicator, MTextField, MMe
 keywords: [pdf viewer, pdf, pdf.js, annotations, highlight, ink, search, outline, thumbnails, print, download]
 sources:
   - "pkg:src/components/MPdfViewer.vue:1-1270"
-  - "pkg:src/components/_MPdfPage.vue:1-456"
+  - "pkg:src/components/_MPdfPage.vue:1-459"
   - "pkg:src/composables/usePdf.ts:1-456"
   - "pkg:src/pdf.ts:1-15"
   - "pkg:src/__tests__/MPdfViewer.test.ts:1-235"
-  - "lib@ed784d6:CHANGELOG.md:451"
-  - "lib@ed784d6:CHANGELOG.md:462-464"
+  - "lib@9f843a3:CHANGELOG.md:462"
+  - "lib@9f843a3:CHANGELOG.md:473-475"
   - "nuxt:dist/module.mjs:7-17"
   - "nuxt:dist/module.mjs:58-63"
-  - "docs@a6729cf:src/pages/components/pdf/MPdfViewer.vue"
-  - "docs@a6729cf:src/examples/files/components/Viewer.vue:56"
+  - "docs@5c4de07:src/pages/components/pdf/MPdfViewer.vue"
+  - "docs@5c4de07:src/examples/files/components/Viewer.vue:56"
 verified:
   by: "update-1.13.0"
   at: "2026-12-05"
@@ -55,11 +55,11 @@ verified:
 
 ## Behavior
 
-- Only pages within ±1 viewport height of the scroll position render canvases and text layers; scrolled-away pages call `release()` to clear canvas memory (`canvas.width = 0`) and clean up their PDF page proxy (source: pkg:src/components/MPdfViewer.vue:256-264; pkg:src/components/_MPdfPage.vue:90-106).
+- Only pages within ±1 viewport height of the scroll position render canvases and text layers; scrolled-away pages call `release()` to clear canvas memory (`canvas.width = 0`) and clean up their PDF page proxy (source: pkg:src/components/MPdfViewer.vue:256-264; pkg:src/components/_MPdfPage.vue:91-107).
 - Current page is computed at one-third down the viewport, and `ResizeObserver` preserves that reading point whenever container width changes in fit modes (source: pkg:src/components/MPdfViewer.vue:247-255; pkg:src/components/MPdfViewer.vue:773-794; pkg:src/__tests__/MPdfViewer.test.ts:208-234).
 - Zoom: `1` equals 100% (`96/72` CSS px per PDF point), clamped between `minZoom` (`0.25`) and `maxZoom` (`8`); supports Ctrl/Cmd+wheel, `pdfjs.TouchManager` pinch, double-click toggle (`fit-width` ↔ 2× `fit-width` in `select` mode), and `Ctrl/Cmd + =/-/0` (source: pkg:src/components/MPdfViewer.vue:191-216; pkg:src/components/MPdfViewer.vue:298-375; pkg:src/components/MPdfViewer.vue:720-733).
-- Search debounces 250 ms, calls `usePdf.search()` (case- and accent-insensitive), highlights matches in `.textLayer`, and scrolls the current hit into view (source: pkg:src/components/MPdfViewer.vue:397-473; pkg:src/components/_MPdfPage.vue:137-177; pkg:src/__tests__/MPdfViewer.test.ts:69-82).
-- Annotations use PDF points from bottom-left origin; eraser (`ink_eraser` or stylus eraser end) removes `highlight`/`note` on contact and splits `ink` strokes via `eraseFrom()`, keeping up to 50 undo steps (`Ctrl/Cmd+Z`, `Delete`/`Backspace` on selected) (source: pkg:src/components/MPdfViewer.vue:34-72; pkg:src/components/MPdfViewer.vue:574-615; pkg:src/components/_MPdfPage.vue:251-305; pkg:src/__tests__/MPdfViewer.test.ts:143-185).
+- Search debounces 250 ms, calls `usePdf.search()` (case- and accent-insensitive), highlights matches in `.textLayer`, and scrolls the current hit into view (source: pkg:src/components/MPdfViewer.vue:397-473; pkg:src/components/_MPdfPage.vue:138-178; pkg:src/__tests__/MPdfViewer.test.ts:69-82).
+- Annotations use PDF points from bottom-left origin; eraser (`ink_eraser` or stylus eraser end) removes `highlight`/`note` on contact and splits `ink` strokes via `eraseFrom()`, keeping up to 50 undo steps (`Ctrl/Cmd+Z`, `Delete`/`Backspace` on selected) (source: pkg:src/components/MPdfViewer.vue:34-72; pkg:src/components/MPdfViewer.vue:574-615; pkg:src/components/_MPdfPage.vue:252-306; pkg:src/__tests__/MPdfViewer.test.ts:143-185).
 - Exposed methods via template ref: `pdf` (`PdfState`), `goToPage(p)`, `setZoom(z)`, `search(q)`, `undo()` (source: pkg:src/components/MPdfViewer.vue:813-819).
 
 ## Styling
@@ -196,7 +196,7 @@ const page = ref(1)
 - When `inkWidths` has multiple items (`[1, 2, 4, 8]`), the initial pen width is `inkWidths[1]` (`2` pt), not `inkWidths[0]` (source: pkg:src/components/MPdfViewer.vue:552).
 - Annotations live solely in `v-model:annotations` JSON; `download()` and `print()` export the original PDF bytes without baking highlights, notes, or ink strokes into the PDF (source: pkg:src/components/MPdfViewer.vue:84; pkg:src/composables/usePdf.ts:372-415).
 - Remote PDF URLs are subject to browser CORS restrictions when fetched by `pdf.js` (inferred from source: pkg:src/composables/usePdf.ts:203-208).
-- A note without text is announced by screen readers as the English word "Note": the fallback name of the note marker is hardcoded and does not come from the locale, as of 1.13.0. Give notes text, or accept the English name (source: pkg:src/components/_MPdfPage.vue:449).
+- A note without text is named by the locale's `pdfNote` (English "Note"); before 1.13.1 the fallback was a fixed English "Note" (source: pkg:src/components/_MPdfPage.vue:452; lib@9f843a3:CHANGELOG.md:17).
 
 ## Demo
 

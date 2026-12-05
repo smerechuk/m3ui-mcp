@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/games.test.ts:194-206"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:26"
-  - "docs@a6729cf:src/pages/components/games/MSlotMachine.vue"
+  - "lib@9f843a3:CHANGELOG.md:37"
+  - "docs@5c4de07:src/pages/components/games/MSlotMachine.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MSlotMachine` shows reels of symbols that spin and stop one after another, each with a small overshoot as it lands. `spin(['cherry', 'cherry', 'seven'])` stops the reels on those symbols on the middle row; without them each reel picks by `weight` with `crypto.getRandomValues`. Whether that is a win is yours to decide: pass the winning reels to `highlight` to light them (source: pkg:src/components/MSlotMachine.vue:21-32; lib@ed784d6:CHANGELOG.md:26). Not an M3 component.
+`MSlotMachine` shows reels of symbols that spin and stop one after another, each with a small overshoot as it lands. `spin(['cherry', 'cherry', 'seven'])` stops the reels on those symbols on the middle row; without them each reel picks by `weight` with `crypto.getRandomValues`. Whether that is a win is yours to decide: pass the winning reels to `highlight` to light them (source: pkg:src/components/MSlotMachine.vue:21-32; lib@9f843a3:CHANGELOG.md:37). Not an M3 component.
 
 ## Usage
 

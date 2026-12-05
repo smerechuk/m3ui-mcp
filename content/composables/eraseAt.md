@@ -14,9 +14,9 @@ sources:
   - "pkg:src/components/MDrawCanvas.vue:352-363"
   - "pkg:src/components/MDrawCanvas.vue:439-463"
   - "pkg:src/__tests__/drawGeometry.test.ts:14-27"
-  - "lib@ed784d6:CHANGELOG.md:484"
-  - "lib@ed784d6:CHANGELOG.md:486"
-  - "docs@a6729cf:src/pages/components/draw/MDrawCanvas.vue"
+  - "lib@9f843a3:CHANGELOG.md:495"
+  - "lib@9f843a3:CHANGELOG.md:497"
+  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
   - "nuxt:dist/module.mjs:65-72"
 verified: { by: "v07-draw", at: "2026-11-28", method: "test-read" }
 ---
@@ -166,4 +166,4 @@ const left = computed(() => eraseAt(arrow, 25, 0, 5).length) // 0: shapes go who
 
 ## Demo
 
-- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The cutting eraser is described in the 1.3.0 notes (source: lib@ed784d6:CHANGELOG.md:484).
+- No page of its own; see https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The cutting eraser is described in the 1.3.0 notes (source: lib@9f843a3:CHANGELOG.md:495).

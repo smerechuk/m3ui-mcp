@@ -14,8 +14,8 @@ sources:
   - "pkg:src/components/MText.vue:10-15"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:1505"
-  - "docs@a6729cf:src/pages/components/layout/MSection.vue"
+  - "lib@9f843a3:CHANGELOG.md:1516"
+  - "docs@5c4de07:src/pages/components/layout/MSection.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

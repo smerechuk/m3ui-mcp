@@ -15,16 +15,16 @@ sources:
   - "pkg:src/components/MButton.vue:38-49"
   - "pkg:src/components/MButton.vue:149-159"
   - "pkg:src/components/MTextField.vue:208-227"
-  - "pkg:src/components/MBottomSheet.vue:25-33"
-  - "pkg:src/components/MBottomSheet.vue:52-56"
+  - "pkg:src/components/MBottomSheet.vue:26-34"
+  - "pkg:src/components/MBottomSheet.vue:53-57"
   - "pkg:src/components/MProgressBar.vue:370-378"
   - "pkg:src/components/MAlert.vue:70-82"
   - "pkg:src/styles/theme.css:60-61"
   - "pkg:src/styles/theme.css:307-308"
-  - "pkg:src/components/MDialog.vue:111-163"
+  - "pkg:src/components/MDialog.vue:112-164"
   - "pkg:src/components/MQRScanner.vue:2-7"
   - "pkg:src/components/MQRScanner.vue:33-48"
-  - "lib@ed784d6:CHANGELOG.md"
+  - "lib@9f843a3:CHANGELOG.md"
   - "pkg:src/composables/_useFocusTrap.ts"
   - "pkg:src/composables/_splitAttrs.ts"
 verified:
@@ -47,13 +47,13 @@ Do not use it as a general list screen. If the person must also browse many item
 - `MProgressBar` (`value`, `label`): "3 of 12"; it renders `role="progressbar"` with `aria-valuenow` (source: pkg:src/components/MProgressBar.vue:370-378).
 - `MTextField`: the field a hardware reader types into and the manual fallback. Its element and `focus()` are exposed (`inputEl`, `focus`, `select`) (source: pkg:src/components/MTextField.vue:208-227).
 - `MButton` with `size="md"` (56 px, `text-title-medium`): the only large action; the sizes are `xs` 32, `sm` 40, `md` 56, `lg` 96, `xl` 136 px, and the default `sm` is below a 44 px glove target (source: pkg:src/components/MButton.vue:38-49; pkg:src/components/MButton.vue:149-159).
-- `MBottomSheet` with `max-height="92vh"`: hosts the camera view; `fullHeight` is deprecated in favour of `max-height` (source: pkg:src/components/MBottomSheet.vue:25-33).
+- `MBottomSheet` with `max-height="92vh"`: hosts the camera view; `fullHeight` is deprecated in favour of `max-height` (source: pkg:src/components/MBottomSheet.vue:26-34).
 - `MList` and `MListItem`: the last few scans.
 - `MQRScanner` reads codes with the camera: QR and barcodes (`formats`), with the browser's `BarcodeDetector` or your own `detector` (jsQR, ZXing) where there is none (Firefox, Safari on desktop). It emits each code once (`detect` with `{ rawValue, format }`, and the v-model), ignores the same code for 2 seconds, and `once` stops the camera after the first read; it needs https or localhost (source: pkg:src/components/MQRScanner.vue:2-7; pkg:src/components/MQRScanner.vue:33-48). It has no torch (flashlight) control. `MQRCode` and `MBarcode` only draw codes. A hardware reader needs no component: it types the digits and Enter into the focused `MTextField`.
 
 ## M3 guideline
 
-One screen, one primary action, placed where the thumb is, with the status shown by more than color: an icon and a sentence as well. M3 asks for touch targets of at least 48 dp and for feedback on every action; it recommends the primary action be visually dominant and the rest quieter (source: https://m3.material.io/foundations/accessible-design/accessibility-basics; https://m3.material.io/components/buttons/guidelines). M3UI offers the 56 px button and the container color roles (`success-container`, `error-container`) that carry the result; since 1.11.0 also `warning-container`, so "already scanned" uses the warning role, and each state also has its own icon and wording (source: pkg:src/styles/theme.css:58-68; lib@ed784d6:CHANGELOG.md:40).
+One screen, one primary action, placed where the thumb is, with the status shown by more than color: an icon and a sentence as well. M3 asks for touch targets of at least 48 dp and for feedback on every action; it recommends the primary action be visually dominant and the rest quieter (source: https://m3.material.io/foundations/accessible-design/accessibility-basics; https://m3.material.io/components/buttons/guidelines). M3UI offers the 56 px button and the container color roles (`success-container`, `error-container`) that carry the result; since 1.11.0 also `warning-container`, so "already scanned" uses the warning role, and each state also has its own icon and wording (source: pkg:src/styles/theme.css:58-68; lib@9f843a3:CHANGELOG.md:51).
 
 ## Code
 
@@ -248,7 +248,7 @@ function submit() {
 
 ## Phone
 
-Put what to do next at the top (card with the item and the place), the answer in the middle, the field and the large button at the bottom where the thumb rests. All text of the answer is at least `text-title-large`; the icon is 40 px. Use `100dvh` (`min-h-dvh`), not `100vh`, so the bar of the browser does not hide the bottom controls, and add the safe-area inset under the buttons (the library's sheet does the same for the top, source: pkg:src/components/MBottomSheet.vue:52-56). A vibration pattern distinguishes the three outcomes without looking: one short for right, two for wrong, one longer for already done. Vibration is not available in iOS Safari; the visual answer always stays.
+Put what to do next at the top (card with the item and the place), the answer in the middle, the field and the large button at the bottom where the thumb rests. All text of the answer is at least `text-title-large`; the icon is 40 px. Use `100dvh` (`min-h-dvh`), not `100vh`, so the bar of the browser does not hide the bottom controls, and add the safe-area inset under the buttons (the library's sheet does the same for the top, source: pkg:src/components/MBottomSheet.vue:53-57). A vibration pattern distinguishes the three outcomes without looking: one short for right, two for wrong, one longer for already done. Vibration is not available in iOS Safari; the visual answer always stays.
 
 ## Wide window
 
@@ -257,13 +257,13 @@ On a tablet (600 px and up) put the list of lines in a second column and keep th
 ## Pitfalls
 
 - A hardware reader types into whatever has focus. Since 1.11.0 `MDialog` and the sheets move focus into themselves and return it to the opener on close, so a scan cannot land in the field behind an open dialog; but when the sheet or dialog was opened by code (not by the field), focus returns to whatever had it, so after the result call `nextTick` then `focus()` on the field (source: pkg:src/composables/_useFocusTrap.ts:3-12). Disable the field (`blocked`) while a dialog or the sheet is open.
-- Since 1.11.0 `MTextField` passes `inputmode`, `enterkeyhint`, `autocapitalize` and `aria-label` to its `<input>` as plain attributes (the second example), and `placeholder` is a prop shown while focused. A label is still required (source: pkg:src/composables/_splitAttrs.ts:3-11; lib@ed784d6:CHANGELOG.md:59).
+- Since 1.11.0 `MTextField` passes `inputmode`, `enterkeyhint`, `autocapitalize` and `aria-label` to its `<input>` as plain attributes (the second example), and `placeholder` is a prop shown while focused. A label is still required (source: pkg:src/composables/_splitAttrs.ts:3-11; lib@9f843a3:CHANGELOG.md:70).
 - `@keydown.enter` on `MTextField` works because the event bubbles to the component's root element; it is not a declared event of the component (inferred from source: pkg:src/components/MTextField.vue:96; pkg:src/components/MTextField.vue:208-227).
 - `MAlert` has no `role`; for a result that must be announced use your own `role="alert"` (errors) or `role="status"` (the rest), as above (inferred from source: pkg:src/components/MAlert.vue:70-82).
 - Use the `warning` role (since 1.11.0) for "already scanned", not a literal color in the template; color alone is not enough, so keep the icon and the sentence (source: pkg:src/styles/theme.css:58-68).
 - `MBottomSheet` with `fullHeight` is deprecated; use `max-height="92vh"`. The sheet is for the camera view only; a sheet inside a sheet is hard to close on a phone.
 - The result box is one element whose `role` flips between `alert` and `status` and whose text changes. A live region is announced reliably when it is inserted, not when its role changes, and two identical wrong scans in a row produce the same text and no new announcement. Add `:key="counter"` (a number you increase on every scan) to the result box so each scan inserts a fresh element.
-- `MDialog` and `MBottomSheet` render their content through `Teleport to="body"`, and `MDialog` renders it on the first render when `modelValue` starts as `true`. For a scan screen that opens a confirmation dialog on load (for example a "resume session" prompt), set the flag in `onMounted` so the server HTML and the first client render match (source: pkg:src/components/MDialog.vue:111-163; pkg:src/components/MBottomSheet.vue:224).
+- `MDialog` and `MBottomSheet` render their content through `Teleport to="body"`, and `MDialog` renders it on the first render when `modelValue` starts as `true`. For a scan screen that opens a confirmation dialog on load (for example a "resume session" prompt), set the flag in `onMounted` so the server HTML and the first client render match (source: pkg:src/components/MDialog.vue:112-164; pkg:src/components/MBottomSheet.vue:225).
 - A camera stream sees the same code on every frame. `MQRScanner` already ignores a repeated code for 2 seconds and `once` closes the reading after the first, as above; with your own video reader count one reading once yourself, or one product becomes five pieces (source: pkg:src/components/MQRScanner.vue:2-7).
 - `MQRScanner` has no torch control; in a dark warehouse aisle rely on the hardware reader or typed code, or build your own camera view with `getUserMedia` and the `torch` track constraint.
 - Do not rely on sound alone in a warehouse; it is often too loud to hear. Sound and vibration are options, the visual answer is not.

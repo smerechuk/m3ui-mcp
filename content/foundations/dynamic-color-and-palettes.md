@@ -95,7 +95,7 @@ sources:
   - "pkg:src/composables/useColorPalette.ts:7-80"
   - "pkg:src/composables/useColorPalette.ts:269-320"
   - "pkg:src/plugin.ts:28-68"
-  - "pkg:src/components/MScheme.vue:46-60"
+  - "pkg:src/components/MScheme.vue:47-61"
   - "pkg:src/__tests__/dynamicColor.test.ts"
   - "pkg:src/__tests__/MScheme.test.ts"
   - "pkg:src/__tests__/useColorPalette.test.ts"
@@ -115,7 +115,7 @@ with Material Color Utilities (source: https://m3.material.io/styles/color/syste
 ways to get a scheme: a built-in **palette** (40 in `palettes.css`, applied by `data-palette` on `<html>`), a **seed**
 color generated at runtime (`generateScheme`, `useColorPalette().setSeed`, `createM3UI({ seed })`), and **MScheme**,
 which gives one subtree its own scheme from a seed, an image or a palette (source: pkg:src/composables/dynamicColor.ts:6-149;
-pkg:src/composables/useColorPalette.ts:269-320; pkg:src/components/MScheme.vue:46-60).
+pkg:src/composables/useColorPalette.ts:269-320; pkg:src/components/MScheme.vue:47-61).
 
 ## Principles
 
@@ -137,7 +137,7 @@ covers content-based color with `seedFromImage` / `seedFromPixels` and hand-pick
 
 Content color is best on elements next to the image (a player, a product page)
 (source: https://m3.material.io/styles/color/dynamic/choosing-a-source). `MScheme` scopes the scheme to its own
-element, so the rest of the app keeps its theme (source: pkg:src/components/MScheme.vue:46-60;
+element, so the rest of the app keeps its theme (source: pkg:src/components/MScheme.vue:47-61;
 pkg:src/__tests__/MScheme.test.ts).
 
 ### scheme-variants

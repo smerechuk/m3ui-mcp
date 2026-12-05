@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:71-84"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "docs@a6729cf:src/pages/components/data-display/MStatCard.vue"
-  - "docs@a6729cf:src/examples/registry.ts"
+  - "docs@5c4de07:src/pages/components/data-display/MStatCard.vue"
+  - "docs@5c4de07:src/examples/registry.ts"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -28,7 +28,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Manager or dashboard KPI grids showing single metrics (orders today, packed shipments, pending queues, return rate) with optional trend comparison (docs@a6729cf:src/pages/components/data-display/MStatCard.vue; docs@a6729cf:src/examples/registry.ts:45).
+- Manager or dashboard KPI grids showing single metrics (orders today, packed shipments, pending queues, return rate) with optional trend comparison (docs@5c4de07:src/pages/components/data-display/MStatCard.vue; docs@5c4de07:src/examples/registry.ts:45).
 - Adding a compact inline trend chart (`MSparkline`), action chip or secondary note inside `#footer` (source: pkg:src/components/MStatCard.vue:5-6; pkg:src/components/MStatCard.vue:61-68).
 
 ### When not to use

@@ -12,8 +12,8 @@ sources:
   - "pkg:src/__tests__/adaptiveLayouts.test.ts"
   - "nuxt:dist/module.mjs"
   - "pkg:src/composables/useDevice.ts"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/useWindowSizeClass.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/useWindowSizeClass.vue"
   - "https://m3ui.dev/composables/usewindowsizeclass.md"
   - "https://m3.material.io/foundations/layout/applying-layout/window-size-classes"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
@@ -25,7 +25,7 @@ Pure function: maps a width in px to the Material 3 width size class `'compact' 
 
 ## Usage
 
-- Use it where there is no component or no reactivity: server code, a test, a width you already measured (a `ResizeObserver` entry, a stored `m3-viewport` cookie) (source: docs@a6729cf:src/pages/composables/useWindowSizeClass.vue:40-46).
+- Use it where there is no component or no reactivity: server code, a test, a width you already measured (a `ResizeObserver` entry, a stored `m3-viewport` cookie) (source: docs@5c4de07:src/pages/composables/useWindowSizeClass.vue:40-46).
 - Inside a component prefer `useWindowSizeClass()`, which keeps the class reactive and handles resize, element sizes and hydration (see that card).
 - The input is in CSS px (the library treats them as dp). There is no unit handling: pass a number (source: pkg:src/composables/useWindowSizeClass.ts:5-9).
 
@@ -119,4 +119,4 @@ const preview = widthSizeClass(768)
 ## Demo
 
 - Docs: https://m3ui.dev/composables/usewindowsizeclass.md
-- Source: docs@a6729cf:src/pages/composables/useWindowSizeClass.vue
+- Source: docs@5c4de07:src/pages/composables/useWindowSizeClass.vue

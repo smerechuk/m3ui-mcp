@@ -16,10 +16,10 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:967"
-  - "lib@ed784d6:CHANGELOG.md:1163-1164"
-  - "docs@a6729cf:src/pages/components/data-display/MRelativeTime.vue"
-  - "docs@a6729cf:src/examples/registry.ts"
+  - "lib@9f843a3:CHANGELOG.md:978"
+  - "lib@9f843a3:CHANGELOG.md:1174-1175"
+  - "docs@5c4de07:src/pages/components/data-display/MRelativeTime.vue"
+  - "docs@5c4de07:src/examples/registry.ts"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -31,7 +31,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Activity feeds, order/shipment audit logs, message timestamps and "last synced" indicators where human-friendly recency matters more than exact seconds (docs@a6729cf:src/pages/components/data-display/MRelativeTime.vue; docs@a6729cf:src/examples/registry.ts:36).
+- Activity feeds, order/shipment audit logs, message timestamps and "last synced" indicators where human-friendly recency matters more than exact seconds (docs@5c4de07:src/pages/components/data-display/MRelativeTime.vue; docs@5c4de07:src/examples/registry.ts:36).
 - Past or future timestamps that should update passively without occupying multiple digits or boxes (source: pkg:src/components/MRelativeTime.vue:28-52; pkg:src/__tests__/MRelativeTime.test.ts:6-21).
 
 ### When not to use
@@ -47,7 +47,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Behavior
 
-- Locale resolution: uses `props.locale ?? appLocale.lang` from `useLocale()`, falling back to the app's configured M3UI locale automatically (source: pkg:src/components/MRelativeTime.vue:20-21; lib@ed784d6:CHANGELOG.md:1164).
+- Locale resolution: uses `props.locale ?? appLocale.lang` from `useLocale()`, falling back to the app's configured M3UI locale automatically (source: pkg:src/components/MRelativeTime.vue:20-21; lib@9f843a3:CHANGELOG.md:1175).
 - Magnitude divisions and adaptive refresh cadence (`DIVISIONS`):
   - `< 60` seconds: formats in `seconds`, refreshes every `1_000` ms (`1` s) (source: pkg:src/components/MRelativeTime.vue:29).
   - `< 60` minutes: formats in `minutes`, refreshes every `30_000` ms (`30` s) (source: pkg:src/components/MRelativeTime.vue:30).

@@ -11,7 +11,7 @@ related: [MOverlay, MFixed, MAbsolute, MLoadingOverlay, MLoadingIndicator, MDial
 keywords: [fullscreen, full screen, splash screen, loading screen, cover viewport, backdrop, fixed overlay, z-index]
 sources:
   - "pkg:src/components/MFullscreen.vue:1-31"
-  - "docs@a6729cf:src/pages/components/layout/MFullscreen.vue"
+  - "docs@5c4de07:src/pages/components/layout/MFullscreen.vue"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 

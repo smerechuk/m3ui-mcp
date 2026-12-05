@@ -15,13 +15,13 @@ sources:
   - "pkg:src/components/MNavigationSuite.vue:20-48"
   - "pkg:src/components/MNavigationSuite.vue:59-69"
   - "pkg:src/components/MNavigationSuite.vue:72-106"
-  - "pkg:src/components/MNavigationDrawer.vue:45-50"
-  - "pkg:src/components/MNavigationDrawer.vue:155-165"
-  - "pkg:src/components/MNavigationDrawer.vue:649-665"
+  - "pkg:src/components/MNavigationDrawer.vue:46-51"
+  - "pkg:src/components/MNavigationDrawer.vue:156-166"
+  - "pkg:src/components/MNavigationDrawer.vue:650-666"
   - "pkg:src/components/MAppLayout.vue:2-12"
   - "pkg:src/composables/_useItemLink.ts:1-19"
   - "pkg:src/__tests__/adaptiveLayouts.test.ts"
-  - "pkg:src/components/MNavigationRail.vue:108-116"
+  - "pkg:src/components/MNavigationRail.vue:109-117"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -39,7 +39,7 @@ Do not use the shell navigation for steps inside one task (wizard recipe) or for
 - `MNavigationSuite`: one navigation that adapts. `layout="auto"` picks by the component's own size: compact width gives a short bar at the bottom, compact height (a phone in landscape) the bar with icons beside labels, anything else a rail. Slots: default (the content, with the chosen `layout` as slot prop) and `fab`. Items are `{ value, label, icon, badge, badgeDot, disabled, to }`. Give it the app's height (`h-dvh`) (source: pkg:src/components/MNavigationSuite.vue:2-13; pkg:src/components/MNavigationSuite.vue:20-48; pkg:src/components/MNavigationSuite.vue:59-69).
 - `layout` can also force `bar`, `bar-medium`, `rail`, `rail-expanded` or `none`; `none` hides the navigation (a full-screen task). The content element is the same in every layout, so it keeps its state when the navigation swaps (source: pkg:src/components/MNavigationSuite.vue:72-106).
 - `to` on an item makes it a real link (a `RouterLink` when vue-router is installed), which gives middle-click and `aria-current` (source: pkg:src/composables/_useItemLink.ts:1-19).
-- `MNavigationDrawer`: sections of items with badges and children. `modal` (default) is a teleported sheet with a scrim; `:modal="false"` is an inline sidebar that takes part in the layout, and it has width 0 while `modelValue` is false, so pass `true` (source: pkg:src/components/MNavigationDrawer.vue:649-665).
+- `MNavigationDrawer`: sections of items with badges and children. `modal` (default) is a teleported sheet with a scrim; `:modal="false"` is an inline sidebar that takes part in the layout, and it has width 0 while `modelValue` is false, so pass `true` (source: pkg:src/components/MNavigationDrawer.vue:650-666).
 - `MNavigationRail`: used directly when you need the expanded rail or the modal flyout; `MNavigationSuite` embeds it.
 - `MAppLayout`: a slot shell (`drawer`, `header`, default, `footer`, `fab`), full viewport height by default (source: pkg:src/components/MAppLayout.vue:2-12).
 - `MFab`: the main action, in the suite's `fab` slot.
@@ -187,9 +187,9 @@ At 600 px and wider the suite shows a rail. From 840 px prefer `rail-expanded` (
 - `MNavigationSuite` has no default height. Without `h-dvh` (or a parent with a height) the bar does not sit at the bottom and the content does not scroll (source: pkg:src/components/MNavigationSuite.vue:2-13).
 - The suite classifies its own box. A suite inside a column narrower than 600 px shows a bar even on a desktop (source: pkg:src/components/MNavigationSuite.vue:59-69).
 - Without a known window size the server renders compact. With the Nuxt module the `cookies` option (default on) stores the size so the first paint is correct; otherwise a desktop sees the phone layout flash (see the `ssr-and-hydration` Nuxt page).
-- An inline `MNavigationDrawer` has width 0 while `modelValue` is false. For a persistent sidebar pass `:model-value="true"` (source: pkg:src/components/MNavigationDrawer.vue:649-665). Selecting an item closes only the modal variant (source: pkg:src/components/MNavigationDrawer.vue:155-165).
+- An inline `MNavigationDrawer` has width 0 while `modelValue` is false. For a persistent sidebar pass `:model-value="true"` (source: pkg:src/components/MNavigationDrawer.vue:650-666). Selecting an item closes only the modal variant (source: pkg:src/components/MNavigationDrawer.vue:156-166).
 - `MNavigationDrawer` takes `selected` as a separate prop and emits `select`; it is not a `v-model` selection like the bar and rail (`v-model` is its open state).
 - The `MTopAppBar` navigation button is labelled "Menu" by default; set `navigation-label` when the icon is a back arrow, and do not render the icon at all when the drawer is persistent.
-- Still true in 1.10.2: the collapsed rail (`w-20`, 80 px) draws each label in an absolutely positioned `w-14 truncate text-center` span (56 px), so a long label such as "Notifications" ends in an ellipsis; use `layout="rail-expanded"` (or `expanded` on `MNavigationRail`), which sizes the rail to the longest label between 220 and 360 px (source: pkg:src/components/MNavigationRail.vue:108-116; pkg:src/components/MNavigationRail.vue:394; pkg:src/components/MNavigationRail.vue:511-519). If you patch it in CSS, the label is a direct child of the item, which is a `<button>` without `to` and an `<a>` / `RouterLink` with it, so match `nav span.w-14.truncate`, not `nav a > ...` (source: pkg:src/composables/_useItemLink.ts:15-17). Test longer labels at 600 to 839 px.
+- Still true in 1.10.2: the collapsed rail (`w-20`, 80 px) draws each label in an absolutely positioned `w-14 truncate text-center` span (56 px), so a long label such as "Notifications" ends in an ellipsis; use `layout="rail-expanded"` (or `expanded` on `MNavigationRail`), which sizes the rail to the longest label between 220 and 360 px (source: pkg:src/components/MNavigationRail.vue:109-117; pkg:src/components/MNavigationRail.vue:395; pkg:src/components/MNavigationRail.vue:512-520). If you patch it in CSS, the label is a direct child of the item, which is a `<button>` without `to` and an `<a>` / `RouterLink` with it, so match `nav span.w-14.truncate`, not `nav a > ...` (source: pkg:src/composables/_useItemLink.ts:15-17). Test longer labels at 600 to 839 px.
 - `MNavigationSuite` root is `flex overflow-hidden`; the content sits in its own `overflow-auto` box, so window scrolling does not apply inside it and the root needs a height (source: pkg:src/components/MNavigationSuite.vue:73; pkg:src/components/MNavigationSuite.vue:87-90).
 - Do not use `useDevice().isMobile` to choose the navigation: it is a separate 768 px rule and disagrees with the size classes in the 600 to 840 px band.

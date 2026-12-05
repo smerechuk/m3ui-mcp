@@ -15,9 +15,9 @@ sources:
   - "pkg:src/__tests__/MResourceTimeline.test.ts"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:480"
-  - "docs@a6729cf:src/pages/composables/useGantt.vue"
-  - "docs@a6729cf:src/pages/components/gantt/MResourceTimeline.vue"
+  - "lib@9f843a3:CHANGELOG.md:491"
+  - "docs@5c4de07:src/pages/composables/useGantt.vue"
+  - "docs@5c4de07:src/pages/components/gantt/MResourceTimeline.vue"
   - "https://m3ui.dev/composables/usegantt.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -29,8 +29,8 @@ Injects the enclosing `<MResourceTimeline>`'s state and controls (`ResourceTimel
 ## Usage
 
 - Use it for panels inside the timeline: a conflicts strip, a "jump to the next clash" button, a quick-add form, an undo bar. The same context is available as the default slot prop `{ timeline }` and through the template ref (source: pkg:src/components/MResourceTimeline.vue:891; pkg:src/components/MResourceTimeline.vue:851; pkg:src/components/MResourceTimeline.vue:886).
-- The component that renders `<MResourceTimeline>` itself cannot call it (it is the provider's parent); use the template ref there, which exposes the same members with refs unwrapped (source: pkg:src/components/MResourceTimeline.vue:851; docs@a6729cf:src/pages/composables/useGantt.vue:43-45).
-- It is the resource counterpart of `useGantt`, documented on the same page upstream (source: docs@a6729cf:src/pages/composables/useGantt.vue:74-75).
+- The component that renders `<MResourceTimeline>` itself cannot call it (it is the provider's parent); use the template ref there, which exposes the same members with refs unwrapped (source: pkg:src/components/MResourceTimeline.vue:851; docs@5c4de07:src/pages/composables/useGantt.vue:43-45).
+- It is the resource counterpart of `useGantt`, documented on the same page upstream (source: docs@5c4de07:src/pages/composables/useGantt.vue:74-75).
 - The context has bookings, not resources: the list of rows is the `resources` prop you already hold (source: pkg:src/composables/useResourceTimeline.ts:43-67).
 
 ## Returns
@@ -204,7 +204,7 @@ const count = computed(() => timeline.conflicts.value.size)
 - `conflicts` flags nothing for bookings with an unparsable `start` (they are left out of the layout) (source: pkg:src/components/MResourceTimeline.vue:170-178).
 - `events` is the live preview during a drag; persist from `update:events`, not from this field (source: pkg:src/components/MResourceTimeline.vue:119).
 - There is no `fit` or `resources` member in this context; zooming to everything is `MGanttControls`' button, which uses a separate injection (source: pkg:src/composables/useResourceTimeline.ts:43-67; pkg:src/components/MResourceTimeline.vue:852-883).
-- `dateAt` returns a datetime (`YYYY-MM-DDTHH:mm`), while `useGantt().dateAt` returns a whole day; a date-only booking needs the first 10 characters (source: pkg:src/components/MResourceTimeline.vue:842-845; pkg:src/components/MGantt.vue:614-618).
+- `dateAt` returns a datetime (`YYYY-MM-DDTHH:mm`), while `useGantt().dateAt` returns a whole day; a date-only booking needs the first 10 characters (source: pkg:src/components/MResourceTimeline.vue:842-845; pkg:src/components/MGantt.vue:615-619).
 - `addEvents` does not generate ids and does not check for duplicates or for `overlap="prevent"` (inferred from source: pkg:src/components/MResourceTimeline.vue:724-726).
 
 ## Demo

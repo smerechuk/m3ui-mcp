@@ -3,12 +3,12 @@
   "lockVersion": 1,
   "packages": {
     "@m3ui-vue/m3ui-vue": {
-      "version": "1.13.0",
+      "version": "1.13.1",
       "license": "MIT",
       "files": {
-        "package.json": "1aae0947dddd26af280faef0165b7ba4cf0002948a6e6b5ecee0dc47494ff4e2",
-        "dist/api.json": "fafada4d5d8b09dec625dacd169fe5d858482ac1f4f2d93041ec48dc286ccd49",
-        "dist/API.md": "0c1cd0bebdb56f274812627c20d9fe8aeb170b3c8834353ae65bb06d3e1bd3c1",
+        "package.json": "511952890f23aa64a97db7e1406b350be14f6be6ccfd74a8176bf38d86a3a1aa",
+        "dist/api.json": "2f5f04ed6ebb60480bca996093eef47c7f5993b091a34d09eb7432775748e12f",
+        "dist/API.md": "5d50292a305ad41f7e4e21c7d5bf377f6e5d7b5b9ed2358ada9e232dd7dbf975",
         "dist/index.d.ts": "e5ffd19df391db17ed9430cfe34d96532f160a235e358a07e647f1a944d4f1fe",
         "LICENSE": "9b51f45807ea6616603f19f3d08b12310b5c0598c53ca24709ffec58a662832a"
       }
@@ -30,18 +30,18 @@
     "m3ui-vue-docs": {
       "url": "https://github.com/m3ui-vue/m3ui-vue-docs.git",
       "ref": "HEAD",
-      "sha": "a6729cff7fbc593f6aa7b004e353adb0e874ac86",
-      "commitDate": "2026-12-05T04:18:30-03:00",
+      "sha": "5c4de073918af4bead20f473912331222125ff80",
+      "commitDate": "2026-12-05T13:08:24-03:00",
       "fetchedAt": "2026-12-05",
       "license": "none",
       "cachePath": ".cache/m3ui-vue-docs"
     },
     "m3ui-vue": {
       "url": "https://github.com/m3ui-vue/m3ui-vue.git",
-      "ref": "refs/tags/v1.13.0",
-      "sha": "ed784d6475d4475a9ddab48da9f76a48c441993c",
-      "version": "1.13.0",
-      "commitDate": "2026-12-05T04:02:26-03:00",
+      "ref": "refs/tags/v1.13.1",
+      "sha": "9f843a36980517500a5eeed8b1f7f7bd3405b0b4",
+      "version": "1.13.1",
+      "commitDate": "2026-12-05T12:52:41-03:00",
       "fetchedAt": "2026-12-05",
       "license": "MIT",
       "cachePath": ".cache/m3ui-vue"
@@ -70,24 +70,24 @@
   "downloads": {
     "llms.txt": {
       "url": "https://m3ui.dev/llms.txt",
-      "sha256": "b2a5973917d2bceaa665d0a968f8e721f59303827e4a71a771a66df46ef7c8f6",
-      "bytes": 63692,
+      "sha256": "c6bb73362c24f1dbaa1a9b858d6faa451323e0ab243dd46716713d6d021c2fac",
+      "bytes": 64529,
       "fetchedAt": "2026-12-05",
       "license": "none (m3ui-vue-docs)",
       "cachePath": ".cache/downloads/llms.txt"
     },
     "llms-full.txt": {
       "url": "https://m3ui.dev/llms-full.txt",
-      "sha256": "604f1357242e522b4e817fb509d1689c93f98fd8b5e142e76f2b686eefbbb876",
-      "bytes": 923560,
+      "sha256": "9ac8ef2b266cda7ad05a827e2e6295399b58b667870b4c4c239634d5d53aa850",
+      "bytes": 944032,
       "fetchedAt": "2026-12-05",
       "license": "none (m3ui-vue-docs)",
       "cachePath": ".cache/downloads/llms-full.txt"
     },
     "material-symbols-metadata": {
       "url": "https://fonts.google.com/metadata/icons?key=material_symbols&incomplete=true",
-      "sha256": "d7afe31a684a074e75c62fb83c5075edf97c183551836ef8207a7c0ccc1241a6",
-      "bytes": 5836725,
+      "sha256": "ceb9474016ef01cd34f0aec7c74598257aad0825702923d5f7e5d652ab7c0c2c",
+      "bytes": 5836729,
       "fetchedAt": "2026-12-05",
       "license": "Apache-2.0 (Google Fonts / Material Symbols)",
       "cachePath": ".cache/downloads/material-symbols-metadata.json"

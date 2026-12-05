@@ -17,9 +17,9 @@ sources:
   - "pkg:src/composables/cardBrand.ts:1-104"
   - "pkg:src/__tests__/MCreditCardInput.test.ts:8-122"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:242"
-  - "lib@ed784d6:CHANGELOG.md:309"
-  - "docs@a6729cf:src/pages/components/inputs/MCreditCardInput.vue"
+  - "lib@9f843a3:CHANGELOG.md:253"
+  - "lib@9f843a3:CHANGELOG.md:320"
+  - "docs@5c4de07:src/pages/components/inputs/MCreditCardInput.vue"
   - "pkg:src/components/MTextField.vue:260-261"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---

@@ -17,15 +17,15 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:523"
-  - "lib@ed784d6:CHANGELOG.md:568"
-  - "docs@a6729cf:src/pages/components/data-display/MSkeleton.vue"
+  - "lib@9f843a3:CHANGELOG.md:534"
+  - "lib@9f843a3:CHANGELOG.md:579"
+  - "docs@5c4de07:src/pages/components/data-display/MSkeleton.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MSkeleton` renders loading placeholder shapes (`text`, `circular`, `rectangular`, `rounded`) with `pulse`, `wave`, or `none` animation, configurable `lines` for text blocks, and an M3 shape `radius` step (`none`, `xs`–`xl`, `full`, or any CSS length) (source: pkg:src/components/MSkeleton.vue:2-35; lib@ed784d6:CHANGELOG.md:523).
+`MSkeleton` renders loading placeholder shapes (`text`, `circular`, `rectangular`, `rounded`) with `pulse`, `wave`, or `none` animation, configurable `lines` for text blocks, and an M3 shape `radius` step (`none`, `xs`–`xl`, `full`, or any CSS length) (source: pkg:src/components/MSkeleton.vue:2-35; lib@9f843a3:CHANGELOG.md:534).
 
 ## Usage
 
@@ -52,7 +52,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Behavior
 
 - **Pure CSS / template component**: declares no events, slots, or exposed methods (source: pkg:src/components/MSkeleton.vue:7-60; pkg:dist/api.json).
-- **Base-layer defaults**: default `width`, `height`, and `border-radius` live in `@layer base` (`.m3-skeleton*`), so Tailwind utilities like `w-40`, `aspect-video`, or `rounded-xl` override them without `!` (source: pkg:src/components/MSkeleton.vue:62-70; pkg:src/__tests__/MSkeleton.test.ts:9-17; lib@ed784d6:CHANGELOG.md:568).
+- **Base-layer defaults**: default `width`, `height`, and `border-radius` live in `@layer base` (`.m3-skeleton*`), so Tailwind utilities like `w-40`, `aspect-video`, or `rounded-xl` override them without `!` (source: pkg:src/components/MSkeleton.vue:62-70; pkg:src/__tests__/MSkeleton.test.ts:9-17; lib@9f843a3:CHANGELOG.md:579).
 
 ## Styling
 

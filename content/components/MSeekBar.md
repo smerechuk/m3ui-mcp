@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MSeekBar.test.ts:23-165"
   - "pkg:dist/api.json"
   - "pkg:src/composables/useLocale.ts:81-84"
-  - "lib@ed784d6:CHANGELOG.md:635"
-  - "docs@a6729cf:src/pages/components/inputs/MSeekBar.vue"
+  - "lib@9f843a3:CHANGELOG.md:646"
+  - "docs@5c4de07:src/pages/components/inputs/MSeekBar.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

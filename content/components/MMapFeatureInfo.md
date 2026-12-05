@@ -19,9 +19,9 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@ed784d6:CHANGELOG.md:663"
-  - "docs@a6729cf:src/pages/components/map/MMapFeatureInfo.vue"
-  - "docs@a6729cf:src/examples/orvian/OrvianExample.vue:102"
+  - "lib@9f843a3:CHANGELOG.md:674"
+  - "docs@5c4de07:src/pages/components/map/MMapFeatureInfo.vue"
+  - "docs@5c4de07:src/examples/orvian/OrvianExample.vue:102"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -36,7 +36,7 @@ verified:
 
 ### When to use
 
-- Displaying click-to-identify results from `MMapIdentify`'s `identify` event (with the `popup` prop of `MMapIdentify` set to false) inside a floating `MWindow`, `MSideSheet`, or `MBottomSheet` instead of a map popup (source: pkg:src/components/MMapFeatureInfo.vue:4-5; docs@a6729cf:src/examples/orvian/OrvianExample.vue:82-103).
+- Displaying click-to-identify results from `MMapIdentify`'s `identify` event (with the `popup` prop of `MMapIdentify` set to false) inside a floating `MWindow`, `MSideSheet`, or `MBottomSheet` instead of a map popup (source: pkg:src/components/MMapFeatureInfo.vue:4-5; docs@5c4de07:src/examples/orvian/OrvianExample.vue:82-103).
 - Customizing how specific field values (links, status badges, clickable IDs) appear inside `MMapIdentify`'s default popup or external panel via the `#value` slot (source: pkg:src/components/MMapFeatureInfo.vue:7; pkg:src/components/MMapFeatureInfo.vue:32-36).
 
 ### When not to use

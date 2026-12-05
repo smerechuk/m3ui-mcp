@@ -12,14 +12,14 @@ keywords: [virtual list, virtualized, windowing, long list, infinite scroll, loa
 sources:
   - "pkg:src/components/MVirtualList.vue"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/data-display/MVirtualList.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/data-display/MVirtualList.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MVirtualList` is an `MList` that renders only the rows on screen plus a few around them, so thousands of items scroll smoothly. Row heights may differ: each row is measured once rendered, with `itemHeight` as the first guess (source: pkg:src/components/MVirtualList.vue:2-8; lib@ed784d6:CHANGELOG.md:101).
+`MVirtualList` is an `MList` that renders only the rows on screen plus a few around them, so thousands of items scroll smoothly. Row heights may differ: each row is measured once rendered, with `itemHeight` as the first guess (source: pkg:src/components/MVirtualList.vue:2-8; lib@9f843a3:CHANGELOG.md:112).
 
 ## Usage
 
@@ -172,4 +172,4 @@ function loadMore() {
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MVirtualList.vue; site: https://m3ui.dev/components/data-display/mvirtuallist (source: docs@a6729cf:src/pages/components/data-display/MVirtualList.vue:40-60).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/data-display/MVirtualList.vue; site: https://m3ui.dev/components/data-display/mvirtuallist (source: docs@5c4de07:src/pages/components/data-display/MVirtualList.vue:40-60).

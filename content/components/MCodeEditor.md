@@ -29,13 +29,13 @@ sources:
   - "pkg:src/code-editor.ts:1-3"
   - "pkg:package.json:158-202"
   - "pkg:src/__tests__/ssr.test.ts:87"
-  - "lib@ed784d6:CHANGELOG.md:818"
-  - "lib@ed784d6:CHANGELOG.md:931-936"
-  - "lib@ed784d6:CHANGELOG.md:970"
-  - "lib@ed784d6:CHANGELOG.md:1026-1057"
+  - "lib@9f843a3:CHANGELOG.md:829"
+  - "lib@9f843a3:CHANGELOG.md:942-947"
+  - "lib@9f843a3:CHANGELOG.md:981"
+  - "lib@9f843a3:CHANGELOG.md:1037-1068"
   - "nuxt:dist/module.mjs:7-17"
   - "nuxt:dist/module.mjs:58-63"
-  - "docs@a6729cf:src/pages/components/editors/MCodeEditor.vue"
+  - "docs@5c4de07:src/pages/components/editors/MCodeEditor.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -80,7 +80,7 @@ verified:
 ## Styling
 
 - Light-mode syntax highlighting maps Lezer tags to M3 CSS variables (`--color-primary` for keywords/types/tags, `--color-tertiary` for strings/regexps/attributes, `--color-error` for numbers/booleans/null, `--color-secondary` for functions, `--color-outline` for comments) (source: pkg:src/components/MCodeEditor.vue:145-189).
-- `.cm-scroller` sets `font-family: var(--font-mono, 'Roboto Mono', monospace)` and `line-height: 1.6`, overriding CodeMirror's default 1.4 line height (source: pkg:src/components/MCodeEditor.vue:341-359; lib@ed784d6:CHANGELOG.md:818).
+- `.cm-scroller` sets `font-family: var(--font-mono, 'Roboto Mono', monospace)` and `line-height: 1.6`, overriding CodeMirror's default 1.4 line height (source: pkg:src/components/MCodeEditor.vue:341-359; lib@9f843a3:CHANGELOG.md:829).
 - `.cm-gutters` forces `height: auto !important` and `align-self: stretch !important` inside the flex-column container so the line-number gutter stretches to the full editor height even when `minHeight` exceeds the content height (source: pkg:src/components/MCodeEditor.vue:346-353; pkg:src/components/MCodeEditor.vue:369-381).
 - Active line uses a 5% translucent `--color-on-surface` tint so selection highlights underneath (rendered on CodeMirror's lower z-index layer) remain visible (source: pkg:src/components/MCodeEditor.vue:388-395).
 - **Root and attrs**: `defineOptions({ inheritAttrs: false })` and the fallthrough attributes (`$attrs`) bound on the root `<div dir="ltr" class="flex flex-col overflow-hidden rounded-lg border">` (border `border-error` when invalid), so `class`/`style` land on the card, not on CodeMirror. The component is a fragment: the validation message `<p role="alert" class="mt-1 px-4 ...">` is a sibling after the root, outside the border (source: pkg:src/components/MCodeEditor.vue:65; pkg:src/components/MCodeEditor.vue:275-283; pkg:src/components/MCodeEditor.vue:309).
@@ -192,7 +192,7 @@ const config = ref('export default defineNuxtConfig({\n  modules: ["@m3ui-vue/nu
 
 ## Pitfalls
 
-- `language="plain"` displays the hardcoded Spanish label `"Texto"` in the header bar (the other labels are English names); the copy button tooltip and `aria-label` do use the locale (`t.codeCopy` / `t.codeCopied`) (source: pkg:src/components/MCodeEditor.vue:102-118; pkg:src/components/MCodeEditor.vue:292-297).
+- `language="plain"` shows the locale's `plainText` label in the header bar (the other languages show their English names); the copy button tooltip and `aria-label` use `t.codeCopy` / `t.codeCopied`. Before 1.13.1 the plain label was a hardcoded Spanish "Texto" (source: pkg:src/components/MCodeEditor.vue:115; pkg:src/components/MCodeEditor.vue:292-297; lib@9f843a3:CHANGELOG.md:17).
 - `loadModules()` unconditionally imports 14 `@codemirror/*` packages plus `@lezer/highlight` in parallel (15 dynamic imports in `Promise.all`); omitting any optional CodeMirror language peer dependency such as `@codemirror/lang-rust` or `@codemirror/legacy-modes` causes editor initialization to fail at runtime (source: pkg:src/components/MCodeEditor.vue:123-139; pkg:package.json:158-202).
 - Updating `language`, `theme`, `readonly`, `lineNumbers`, `wrap`, or `placeholder` recreates the underlying `EditorView`, clearing undo history and resetting cursor/scroll state (source: pkg:src/components/MCodeEditor.vue:238-262).
 - `theme="dark"` is controlled solely by the prop and does not follow the app's `.dark` class automatically; bind `:theme="theme === 'dark' ? 'dark' : 'light'"` from `useTheme()` if you want synchronized dark mode (inferred from source: pkg:src/components/MCodeEditor.vue:232).

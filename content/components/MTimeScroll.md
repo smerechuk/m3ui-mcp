@@ -19,9 +19,9 @@ sources:
   - "pkg:src/__tests__/MTimeScroll.test.ts:6-44"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:642"
-  - "lib@ed784d6:CHANGELOG.md:737-739"
-  - "docs@a6729cf:src/pages/components/inputs/MTimeScroll.vue"
+  - "lib@9f843a3:CHANGELOG.md:653"
+  - "lib@9f843a3:CHANGELOG.md:748-750"
+  - "docs@5c4de07:src/pages/components/inputs/MTimeScroll.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -33,7 +33,7 @@ M3 Expressive's scrolling time picker (ported from Compose `TimeScroll`): two en
 
 ### When to use
 
-- Touch-friendly inline time selection inside a sheet, card, or custom dialog where dragging hour and minute wheels feels natural and live `HH:MM` updates are wanted (source: pkg:src/components/MTimeScroll.vue:3-6; lib@ed784d6:CHANGELOG.md:737).
+- Touch-friendly inline time selection inside a sheet, card, or custom dialog where dragging hour and minute wheels feels natural and live `HH:MM` updates are wanted (source: pkg:src/components/MTimeScroll.vue:3-6; lib@9f843a3:CHANGELOG.md:748).
 - Inside `MTimePickerModal` automatically when `MTimePickerModal.mode="scroll"` is passed (source: pkg:src/components/MTimePickerModal.vue:431-433).
 
 ### When not to use

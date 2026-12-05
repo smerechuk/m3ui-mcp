@@ -15,8 +15,8 @@ sources:
   - "pkg:src/composables/useFlow.ts:283-287"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:469"
-  - "docs@a6729cf:src/pages/components/flow/MFlowMinimap.vue"
+  - "lib@9f843a3:CHANGELOG.md:480"
+  - "docs@5c4de07:src/pages/components/flow/MFlowMinimap.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -31,7 +31,7 @@ verified:
 
 ### When to use
 
-- Large `MFlow` graphs that extend beyond the visible canvas, so users can see their position and jump across clusters quickly (source: pkg:src/components/MFlowMinimap.vue:33-62; docs@a6729cf:src/pages/components/flow/MFlowMinimap.vue).
+- Large `MFlow` graphs that extend beyond the visible canvas, so users can see their position and jump across clusters quickly (source: pkg:src/components/MFlowMinimap.vue:33-62; docs@5c4de07:src/pages/components/flow/MFlowMinimap.vue).
 - Workflows where status colors on the minimap (`nodeColor`) help spot running, blocked, or error nodes at a glance (source: pkg:src/components/MFlowMinimap.vue:15-16; pkg:src/components/MFlowMinimap.vue:124-127).
 
 ### When not to use

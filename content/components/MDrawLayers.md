@@ -14,8 +14,8 @@ sources:
   - "pkg:src/composables/useDrawing.ts:46-53"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@ed784d6:CHANGELOG.md:485"
-  - "docs@a6729cf:src/pages/components/draw/MDrawLayers.vue"
+  - "lib@9f843a3:CHANGELOG.md:496"
+  - "docs@5c4de07:src/pages/components/draw/MDrawLayers.vue"
   - "pkg:src/composables/drawGeometry.ts:53"
 verified:
   by: "R2"
@@ -31,7 +31,7 @@ verified:
 
 ### When to use
 
-- Multi-layer `MDrawCanvas` workflows such as tracing over a locked background layer, separating annotations from base sketches, or toggling overlays cleanly (source: pkg:src/components/MDrawLayers.vue:19-42; docs@a6729cf:src/pages/components/draw/MDrawLayers.vue).
+- Multi-layer `MDrawCanvas` workflows such as tracing over a locked background layer, separating annotations from base sketches, or toggling overlays cleanly (source: pkg:src/components/MDrawLayers.vue:19-42; docs@5c4de07:src/pages/components/draw/MDrawLayers.vue).
 
 ### When not to use
 

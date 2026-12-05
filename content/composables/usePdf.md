@@ -13,9 +13,9 @@ sources:
   - "pkg:src/__tests__/usePdf.test.ts"
   - "pkg:src/pdf.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/usePdf.vue"
-  - "docs@a6729cf:src/examples/files/components/Thumb.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/usePdf.vue"
+  - "docs@5c4de07:src/examples/files/components/Thumb.vue"
   - "https://m3ui.dev/composables/usepdf.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---

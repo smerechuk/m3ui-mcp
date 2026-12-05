@@ -25,8 +25,8 @@ sources:
   - "material-web@875a8b6:tokens/_md-comp-menu-item.scss:75-97"
   - "https://m3.material.io/components/menus"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MMenu.vue:294-388"
-  - "pkg:src/components/MMenuItem.vue:238-273"
+  - "pkg:src/components/MMenu.vue:295-389"
+  - "pkg:src/components/MMenuItem.vue:239-274"
   - "pkg:src/composables/_useMenuNav.ts"
   - "pkg:src/composables/_useEscapeStack.ts"
   - "material-web@875a8b6:labs/gb/components/all.ts"
@@ -91,10 +91,10 @@ Labs gb adds `md-gb-menu`, `md-gb-menu-group` and `md-gb-menu-item` (the Express
   `MMenuDivider` has `gap`. `MContextMenu` is the same at the cursor (source: pkg:dist/api.json).
 - Keyboard: opening focuses the first item; document-level ArrowDown and ArrowUp move focus with wrap; Escape through
   the stack (a pushed submenu steps back first); outside `mousedown` and scrolling outside close
-  (source: pkg:src/components/MMenu.vue:294-388).
+  (source: pkg:src/components/MMenu.vue:295-389).
 - ARIA: `role` only on selectable items (`menuitemradio`, or `menuitemcheckbox` when `checked`), `aria-checked`,
   `aria-haspopup="menu"` and `aria-expanded` on items with children
-  (source: pkg:src/components/MMenuItem.vue:247-268). The panel and plain items have **no** `role="menu"` /
+  (source: pkg:src/components/MMenuItem.vue:248-269). The panel and plain items have **no** `role="menu"` /
   `menuitem` in the template (inferred from source).
 - Push mode: submenus replace the panel content with a shared-axis slide and swipe-back on touch
   (source: pkg:src/composables/_useMenuNav.ts).

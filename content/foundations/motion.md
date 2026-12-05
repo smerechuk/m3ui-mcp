@@ -167,7 +167,7 @@ sources:
   - "pkg:src/composables/motion.ts:1-100"
   - "pkg:src/__tests__/motion.test.ts"
   - "pkg:src/components/MTransition.vue:16"
-  - "pkg:src/components/MContainerTransform.vue:33"
+  - "pkg:src/components/MContainerTransform.vue:34"
   - "pkg:src/composables/useScrollReveal.ts:51-127"
   - "pkg:src/components/MLoadingIndicator.vue:157-181"
   - "pkg:src/__tests__/MTransition.test.ts"
@@ -220,7 +220,7 @@ Container transform, shared axis, fade through and fade (source:
 https://m3.material.io/styles/motion/transitions/applying-transitions). `MTransition` implements shared-axis and
 fade-through (source: pkg:src/components/MTransition.vue:16; pkg:src/__tests__/MTransition.test.ts);
 `MContainerTransform` + `useContainerTransform` the container transform (source:
-pkg:src/components/MContainerTransform.vue:33). Plain fade is a Vue `<Transition>` with the tokens.
+pkg:src/components/MContainerTransform.vue:34). Plain fade is a Vue `<Transition>` with the tokens.
 
 ### container-transform-sparingly
 

@@ -16,8 +16,8 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:README.md"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/useNotification.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/useNotification.vue"
   - "https://m3ui.dev/composables/usenotification.md"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
@@ -54,7 +54,7 @@ A second, plainer queue of transient messages next to `useToast`: same shape (`s
 ## Lifecycle and SSR
 
 - The host is mounted on the first `show()` in its own Vue app, as `<div id="m3-notification-host">` in `<body>`; the same arrangement as `useToast`: state is module-level. Since 1.11.0 `show()` and the helpers do nothing on the server and return `-1` (an id nothing matches), so a notification called during SSR cannot leak into another request; call it from client code (source: pkg:src/composables/useNotification.ts:30-37; pkg:src/composables/useNotification.ts:58-61; pkg:src/__tests__/ssr.test.ts:202-212).
-- The close button label follows the `createM3UI()` locale (source: pkg:src/__tests__/hostLocale.test.ts:19-27; lib@ed784d6:CHANGELOG.md:793).
+- The close button label follows the `createM3UI()` locale (source: pkg:src/__tests__/hostLocale.test.ts:19-27; lib@9f843a3:CHANGELOG.md:804).
 - Nuxt: auto-imported as `useM3Notification` (source: nuxt:README.md:83).
 
 ## Behavior
@@ -183,7 +183,7 @@ defineExpose({ onSynced })
 
 - The `closable: false` default of `loading()` survives `update(…, { loading: false })` (see Behavior).
 - Not announced to assistive technology (see Accessibility).
-- The 0.4.0 changelog entry mentions a separate notification component; the current package exports none, and the notifications are drawn by an internal host that you cannot place yourself (source: lib@ed784d6:CHANGELOG.md:1359; pkg:src/composables/useNotification.ts:2).
+- The 0.4.0 changelog entry mentions a separate notification component; the current package exports none, and the notifications are drawn by an internal host that you cannot place yourself (source: lib@9f843a3:CHANGELOG.md:1370; pkg:src/composables/useNotification.ts:2).
 - Same-text duplicates merge into a badge (see Behavior).
 
 ## Demo

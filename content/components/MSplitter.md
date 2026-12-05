@@ -14,15 +14,15 @@ sources:
   - "pkg:src/components/MDragHandle.vue:1-54"
   - "pkg:dist/api.json"
   - "pkg:src/__tests__/MDragHandle.test.ts:36-57"
-  - "lib@ed784d6:CHANGELOG.md:767"
-  - "docs@a6729cf:src/pages/components/layout/MSplitter.vue"
-  - "docs@a6729cf:src/examples/registry.ts"
+  - "lib@9f843a3:CHANGELOG.md:778"
+  - "docs@5c4de07:src/pages/components/layout/MSplitter.vue"
+  - "docs@5c4de07:src/examples/registry.ts"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-Two resizable panels divided by a draggable bar that carries M3's drag handle. Pointer drag moves the split; the bar is also a keyboard separator (source: pkg:src/components/MSplitter.vue:2-8; lib@ed784d6:CHANGELOG.md:767).
+Two resizable panels divided by a draggable bar that carries M3's drag handle. Pointer drag moves the split; the bar is also a keyboard separator (source: pkg:src/components/MSplitter.vue:2-8; lib@9f843a3:CHANGELOG.md:778).
 
 ## Usage
 
@@ -179,4 +179,4 @@ Avoid splitters on mobile or focused task screens; reserve them for wide desktop
 ## Demo
 
 - Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/layout/MSplitter.vue; site: https://m3ui.dev/components/layout/msplitter.
-- Example app that uses it: `forge` (source: docs@a6729cf:src/examples/registry.ts:72).
+- Example app that uses it: `forge` (source: docs@5c4de07:src/examples/registry.ts:72).

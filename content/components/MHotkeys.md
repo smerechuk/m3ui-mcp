@@ -13,14 +13,14 @@ sources:
   - "pkg:src/components/MHotkeys.vue:1-174"
   - "pkg:src/__tests__/MHotkeys.test.ts:12-57"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:795"
-  - "docs@a6729cf:src/pages/components/utility/MHotkeys.vue"
+  - "lib@9f843a3:CHANGELOG.md:806"
+  - "docs@5c4de07:src/pages/components/utility/MHotkeys.vue"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
 
 ## Summary
 
-`MHotkeys` registers global `document` `keydown` shortcuts while mounted and can optionally render a grouped shortcut reference list when `showOverlay` is `true` (source: pkg:src/components/MHotkeys.vue:3-6; pkg:src/components/MHotkeys.vue:129-174). A binding is a combination (`mod+k`) or, since 1.11.0, a sequence of steps separated by spaces (`g n`: G, then N within a second, as on GitHub or Gmail). It normalizes cross-platform `mod` combos (`Meta` on Apple platforms, `Ctrl` elsewhere) and suppresses shortcuts with a bare key while typing in form fields (source: pkg:src/components/MHotkeys.vue:1-16; pkg:src/components/MHotkeys.vue:30-127; lib@ed784d6:CHANGELOG.md:46).
+`MHotkeys` registers global `document` `keydown` shortcuts while mounted and can optionally render a grouped shortcut reference list when `showOverlay` is `true` (source: pkg:src/components/MHotkeys.vue:3-6; pkg:src/components/MHotkeys.vue:129-174). A binding is a combination (`mod+k`) or, since 1.11.0, a sequence of steps separated by spaces (`g n`: G, then N within a second, as on GitHub or Gmail). It normalizes cross-platform `mod` combos (`Meta` on Apple platforms, `Ctrl` elsewhere) and suppresses shortcuts with a bare key while typing in form fields (source: pkg:src/components/MHotkeys.vue:1-16; pkg:src/components/MHotkeys.vue:30-127; lib@9f843a3:CHANGELOG.md:57).
 
 ## Usage
 

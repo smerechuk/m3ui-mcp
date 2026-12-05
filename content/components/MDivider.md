@@ -17,8 +17,8 @@ sources:
   - "pkg:src/components/MListItem.vue"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "docs@a6729cf:src/pages/components/data-display/MDivider.vue"
-  - "docs@a6729cf:src/examples/registry.ts"
+  - "docs@5c4de07:src/pages/components/data-display/MDivider.vue"
+  - "docs@5c4de07:src/examples/registry.ts"
   - "https://m3.material.io/components/divider"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---

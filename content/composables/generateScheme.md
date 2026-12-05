@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MScheme.vue"
   - "pkg:src/__tests__/dynamicColor.test.ts"
   - "pkg:src/__tests__/MScheme.test.ts"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/PalettesPage.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/PalettesPage.vue"
   - "https://m3ui.dev/styles/palettes.md"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
 ---
@@ -28,7 +28,7 @@ Asynchronously builds the full M3 colour scheme, light and dark, from one `#rrgg
 - Use it when you need the colours as data (preview, export, a canvas, a server job). To apply a scheme to the page use `useColorPalette().setSeed()`; to scope one to a subtree use `MScheme`.
 - Pair it with `schemeToCss` to get CSS that behaves like a built-in palette (source: pkg:src/composables/dynamicColor.ts:99-104).
 - Options `{ variant, contrast }`: `variant` is one of `tonal-spot` (default, "Android's default: calm, seed-led"), `expressive`, `vibrant`, `fidelity`, `content`, `neutral`, `monochrome`, `rainbow`, `fruit-salad`; `contrast` is a number: 0 standard, 0.5 medium, 1 high, -1 reduced (source: pkg:src/composables/dynamicColor.ts:6-22).
-- `content` and `fidelity` keep the seed's own colour most visible; they suit schemes built from a logo or photo (source: pkg:src/components/MScheme.vue:57).
+- `content` and `fidelity` keep the seed's own colour most visible; they suit schemes built from a logo or photo (source: pkg:src/components/MScheme.vue:58).
 
 ## Lifecycle and SSR
 
@@ -42,7 +42,7 @@ Asynchronously builds the full M3 colour scheme, light and dark, from one `#rrgg
 - Roles with `fixed` in the name are identical in light and dark (source: pkg:src/__tests__/dynamicColor.test.ts:17-20).
 - An unknown `variant` string falls back to `tonal-spot` (inferred from source: pkg:src/composables/dynamicColor.ts:68).
 - A role the utilities do not provide is skipped, not set to a placeholder (source: pkg:src/composables/dynamicColor.ts:75-76).
-- Since 1.11.0 the scheme also has `success`, `on-success`, `success-container`, `on-success-container` and the same four for `warning`: the library's green and amber as M3 custom colors, harmonized toward the seed's hue as Android does (source: pkg:src/composables/dynamicColor.ts:82-97; lib@ed784d6:CHANGELOG.md:40).
+- Since 1.11.0 the scheme also has `success`, `on-success`, `success-container`, `on-success-container` and the same four for `warning`: the library's green and amber as M3 custom colors, harmonized toward the seed's hue as Android does (source: pkg:src/composables/dynamicColor.ts:82-97; lib@9f843a3:CHANGELOG.md:51).
 
 ## Examples
 
@@ -133,4 +133,4 @@ export async function brandCss(seed: string) {
 ## Demo
 
 - Docs: https://m3ui.dev/styles/palettes.md
-- Source: docs@a6729cf:src/pages/PalettesPage.vue
+- Source: docs@5c4de07:src/pages/PalettesPage.vue

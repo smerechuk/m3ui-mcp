@@ -16,17 +16,17 @@ sources:
   - "pkg:src/components/MDatePickerModal.vue:18-42"
   - "pkg:src/components/MDatePickerModal.vue:56-165"
   - "pkg:src/components/MDatePickerModal.vue:168-272"
-  - "pkg:src/components/MDialog.vue:56-72"
+  - "pkg:src/components/MDialog.vue:57-73"
   - "pkg:src/composables/_useCalendarMonth.ts:24-103"
   - "pkg:src/composables/useLocale.ts:698-711"
   - "pkg:src/__tests__/pickerModals.test.ts:20-112"
   - "pkg:src/__tests__/calendarMonth.test.ts:49-117"
   - "pkg:src/__tests__/ssr.test.ts:54-82"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:276"
-  - "lib@ed784d6:CHANGELOG.md:641-642"
-  - "lib@ed784d6:CHANGELOG.md:1364"
-  - "docs@a6729cf:src/pages/components/inputs/MDatePickerModal.vue"
+  - "lib@9f843a3:CHANGELOG.md:287"
+  - "lib@9f843a3:CHANGELOG.md:652-653"
+  - "lib@9f843a3:CHANGELOG.md:1375"
+  - "docs@5c4de07:src/pages/components/inputs/MDatePickerModal.vue"
   - "https://m3.material.io/components/date-pickers/overview"
   - "pkg:src/components/_MYearGrid.vue:43-53"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
@@ -68,7 +68,7 @@ A centered modal date picker built on `MDialog` (`bare`), combining a calendar m
 ## Styling
 
 - Uses `surface-container-high` dialog surface from `MDialog` (max width 360px), `outline-variant` divider, `primary` for selected day and focus ring, and `on-surface/25` for disabled days (source: pkg:src/components/MDatePickerModal.vue:169; pkg:src/components/MDatePickerModal.vue:187; pkg:src/components/MDatePickerModal.vue:223-260).
-- Accepts fallthrough attributes on the underlying `MDialog` (which forwards attrs to the dialog surface), while `title`, `locale`, `min`, `max`, and `yearRange` control the content (inferred from source: pkg:src/components/MDatePickerModal.vue:169; pkg:src/components/MDialog.vue:75-76).
+- Accepts fallthrough attributes on the underlying `MDialog` (which forwards attrs to the dialog surface), while `title`, `locale`, `min`, `max`, and `yearRange` control the content (inferred from source: pkg:src/components/MDatePickerModal.vue:169; pkg:src/components/MDialog.vue:76-77).
 
 ## Accessibility
 
@@ -76,13 +76,13 @@ A centered modal date picker built on `MDialog` (`bare`), combining a calendar m
 - The input-mode toggle `MIconButton` uses `locale.dateToggleInput` / `locale.dateToggleCalendar`, and the month/year switcher and year grid (`role="radiogroup"`) support full arrow-key navigation (source: pkg:src/components/MDatePickerModal.vue:179-248; pkg:src/__tests__/calendarMonth.test.ts:81-117).
 - In input mode, the `<label>` is not linked to the `<input>` via `for`/`id` (source: pkg:src/components/MDatePickerModal.vue:254-263).
 - The day cells are plain `<button>`s whose only name is the day number: no `aria-label` with the full date, no `aria-pressed`/`aria-selected`, no arrow-key navigation between days (Tab visits each enabled day); only the year grid has arrow-key navigation (source: pkg:src/components/MDatePickerModal.vue:217-237; pkg:src/components/_MYearGrid.vue:43-53).
-- Focus comes from `MDialog` since 1.11.0: on open it moves to the first control in the dialog (the close button is skipped), Tab stays inside, and focus returns to the opener on close; opening the year grid focuses a year (source: pkg:src/components/MDialog.vue:116-126; pkg:src/composables/_useFocusTrap.ts:3-12; pkg:src/components/_MYearGrid.vue:33-41).
+- Focus comes from `MDialog` since 1.11.0: on open it moves to the first control in the dialog (the close button is skipped), Tab stays inside, and focus returns to the opener on close; opening the year grid focuses a year (source: pkg:src/components/MDialog.vue:117-127; pkg:src/composables/_useFocusTrap.ts:3-12; pkg:src/components/_MYearGrid.vue:33-41).
 
 ## SSR / Nuxt
 
 - Auto-imported as `<MDatePickerModal>` in Nuxt. Passes SSR tests both closed and with `show: true` without touching browser globals before mount (source: pkg:src/__tests__/ssr.test.ts:54-82).
-- **Hydration risk checked: not a problem while closed.** Setup calls `new Date()` (`viewDate`, `todayIso`) and `Intl.DateTimeFormat`, but `MDialog` renders its content with v-if="modelValue" inside `<Teleport to="body">`, so a closed picker outputs no markup that could differ between server and client (source: pkg:src/components/MDatePickerModal.vue:58; pkg:src/components/MDatePickerModal.vue:93; pkg:src/components/MDialog.vue:158-163). Keep `show` false on the server and set it from a click or `onMounted`.
-- If `show` is already `true` during SSR, the calendar (today's circle, the month on view, `Intl` names) is built from the server's clock and is teleported to `body`, which is not part of the app's own markup, so expect a mismatch or a missing dialog; open it after mount instead (source: pkg:src/components/MDialog.vue:157-163).
+- **Hydration risk checked: not a problem while closed.** Setup calls `new Date()` (`viewDate`, `todayIso`) and `Intl.DateTimeFormat`, but `MDialog` renders its content with v-if="modelValue" inside `<Teleport to="body">`, so a closed picker outputs no markup that could differ between server and client (source: pkg:src/components/MDatePickerModal.vue:58; pkg:src/components/MDatePickerModal.vue:93; pkg:src/components/MDialog.vue:159-164). Keep `show` false on the server and set it from a click or `onMounted`.
+- If `show` is already `true` during SSR, the calendar (today's circle, the month on view, `Intl` names) is built from the server's clock and is teleported to `body`, which is not part of the app's own markup, so expect a mismatch or a missing dialog; open it after mount instead (source: pkg:src/components/MDialog.vue:158-164).
 
 - **Nuxt and `Teleport to="body"`**: Nuxt documents SSR support for teleports to the #teleports target only, and expects `<ClientOnly>` for other targets such as `body` (source: https://nuxt.com/docs/4.x/api/components/teleports). While the teleported part is closed (v-if) there is nothing to hydrate, but if a hydration warning ever names the teleport (for example after opening it before hydration finishes), wrap the component in `<ClientOnly>`.
 

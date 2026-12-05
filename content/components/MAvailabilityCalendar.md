@@ -19,8 +19,8 @@ sources:
   - "pkg:src/__tests__/MAvailabilityCalendar.test.ts:29-85"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:306"
-  - "docs@a6729cf:src/pages/components/inputs/MAvailabilityCalendar.vue"
+  - "lib@9f843a3:CHANGELOG.md:317"
+  - "docs@5c4de07:src/pages/components/inputs/MAvailabilityCalendar.vue"
   - "pkg:src/styles/theme.css:58"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---

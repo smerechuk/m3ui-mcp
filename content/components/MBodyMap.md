@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/MBodyMap.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/advanced/MBodyMap.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/advanced/MBodyMap.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -25,7 +25,7 @@ verified:
 
 ## Summary
 
-`MBodyMap` renders interactive front and back human body silhouettes in SVG where clicking or pressing keys cycles anatomical regions through configurable severity `levels` (1 by default, or multi-level scales such as mild → moderate → severe), with patient-oriented left/right sides and localized region names (source: pkg:src/components/MBodyMap.vue:17-29; lib@ed784d6:CHANGELOG.md:316).
+`MBodyMap` renders interactive front and back human body silhouettes in SVG where clicking or pressing keys cycles anatomical regions through configurable severity `levels` (1 by default, or multi-level scales such as mild → moderate → severe), with patient-oriented left/right sides and localized region names (source: pkg:src/components/MBodyMap.vue:17-29; lib@9f843a3:CHANGELOG.md:327).
 
 ## Usage
 
@@ -56,7 +56,7 @@ verified:
 - Sides follow the patient's anatomy: on the front view, the patient's `right` sits on the viewer's left (`x < 100`); on the back view, the patient's `left` sits on the viewer's left (source: pkg:src/components/MBodyMap.vue:19; pkg:src/components/MBodyMap.vue:121-123; pkg:src/__tests__/MBodyMap.test.ts:18-25).
 - Clicking an enabled region advances its level by `1` modulo `levels + 1`; returning to `0` deletes the key from the emitted `modelValue` object and emits `select` with `{ id, label, view, level }` (source: pkg:src/components/MBodyMap.vue:165-176; pkg:src/__tests__/MBodyMap.test.ts:28-49).
 - The legend is rendered whenever `levels > 1 || !!levelLabels?.length` (source: pkg:src/components/MBodyMap.vue:197; pkg:src/components/MBodyMap.vue:232).
-- Region names and front/back view titles come from `useLocale()` (`bodyFront`, `bodyBack`, `bodyRight`, `bodyLeft`, `bodyRear`, and `body*` part keys) (source: pkg:src/components/MBodyMap.vue:107-112; pkg:src/composables/useLocale.ts:1231-1252).
+- Region names and front/back view titles come from `useLocale()` (`bodyFront`, `bodyBack`, `bodyRight`, `bodyLeft`, `bodyRear`, and `body*` part keys) (source: pkg:src/components/MBodyMap.vue:107-112; pkg:src/composables/useLocale.ts:1253-1274).
 
 ## Styling
 

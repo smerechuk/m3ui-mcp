@@ -21,9 +21,9 @@ sources:
   - "pkg:dist/api.json"
   - "pkg:dist/components/MCarousel.vue.d.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:812"
-  - "lib@ed784d6:CHANGELOG.md:1468"
-  - "docs@a6729cf:src/pages/components/data-display/MCarousel.vue"
+  - "lib@9f843a3:CHANGELOG.md:823"
+  - "lib@9f843a3:CHANGELOG.md:1479"
+  - "docs@5c4de07:src/pages/components/data-display/MCarousel.vue"
   - "https://m3.material.io/components/carousel/overview"
   - "https://m3.material.io/components/carousel/guidelines"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -31,7 +31,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Summary
 
-`MCarousel` is the Material 3 carousel implementing the four M3 layouts (`multi-browse`, `uncontained`, `hero`, `full-screen`) using Compose Material 3's keyline strategy: items share a uniform focal box size and are visually masked and translated via `clip-path` and `transform` as you scroll (source: pkg:src/components/MCarousel.vue:13-42; lib@ed784d6:CHANGELOG.md:812).
+`MCarousel` is the Material 3 carousel implementing the four M3 layouts (`multi-browse`, `uncontained`, `hero`, `full-screen`) using Compose Material 3's keyline strategy: items share a uniform focal box size and are visually masked and translated via `clip-path` and `transform` as you scroll (source: pkg:src/components/MCarousel.vue:13-42; lib@9f843a3:CHANGELOG.md:823).
 
 ## Usage
 
@@ -43,7 +43,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When not to use
 
-- Fixed-width slides with built-in prev/next arrow buttons, dot indicators, or autoplay: use `MSimpleCarousel` (source: pkg:src/components/MCarousel.vue:17; lib@ed784d6:CHANGELOG.md:812).
+- Fixed-width slides with built-in prev/next arrow buttons, dot indicators, or autoplay: use `MSimpleCarousel` (source: pkg:src/components/MCarousel.vue:17; lib@9f843a3:CHANGELOG.md:823).
 - Opening an image full-screen with pinch/double-tap zoom and swipe-down dismissal: use `MLightbox`.
 - Plain scrollable rows of cards or chips without M3 keyline masking: use `MScrollable` or `MFlex`.
 
@@ -70,8 +70,8 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Styling
 
-- **Rounded corners**: each item's `clip-path` rounds corners with `var(--radius-xl)` (28dp) directly in inline `clip-path` styles (source: pkg:src/components/MCarousel.vue:220-222; lib@ed784d6:CHANGELOG.md:812).
-- **CSS variables for `#item` slots**: each item wrapper exposes `--m3-carousel-mask-start` and `--m3-carousel-mask-size` (in `px`) so custom slot content can position badges or text inside the visible unmasked slice (source: pkg:src/components/MCarousel.vue:225-226; lib@ed784d6:CHANGELOG.md:805).
+- **Rounded corners**: each item's `clip-path` rounds corners with `var(--radius-xl)` (28dp) directly in inline `clip-path` styles (source: pkg:src/components/MCarousel.vue:220-222; lib@9f843a3:CHANGELOG.md:823).
+- **CSS variables for `#item` slots**: each item wrapper exposes `--m3-carousel-mask-start` and `--m3-carousel-mask-size` (in `px`) so custom slot content can position badges or text inside the visible unmasked slice (source: pkg:src/components/MCarousel.vue:225-226; lib@9f843a3:CHANGELOG.md:816).
 - **Background and padding**: item wrappers use `bg-surface-container-highest`; `contentPadding` adds scroll-axis padding at both ends under which items scroll (source: pkg:src/components/MCarousel.vue:75; pkg:src/components/MCarousel.vue:598).
 - **Sizing**: the root is a block-level `div.m3-carousel` (`relative overflow-hidden`), so it fills the parent width. Pass `height` as a CSS length string (e.g. `"280px"`): it is written as an inline `style="height: ..."`, and for a horizontal non-`full-screen` carousel an inline `205px` is applied even when `height` is omitted, so a Tailwind `h-*` class on `<MCarousel>` loses to it. Height classes only work for `orientation="vertical"` and `variant="full-screen"`, where no inline height is set. `class` and other attrs fall through to the root (source: pkg:src/components/MCarousel.vue:154-156; pkg:src/components/MCarousel.vue:580-584).
 - **Item box**: every item wrapper is `absolute left-0 top-0 overflow-hidden` with an inline `width` (horizontal) or `height` (vertical) equal to the full unmasked item size, so content in `#item` is laid out at the full size and only revealed through the `clip-path` mask; content that depends on viewport width (centred text, right-aligned badges) sits outside the visible slice while the item is masked. Use `--m3-carousel-mask-start` / `--m3-carousel-mask-size` to stay inside it (source: pkg:src/components/MCarousel.vue:216-226; pkg:src/components/MCarousel.vue:596-604).
@@ -79,8 +79,8 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Accessibility
 
-- **Region & groups**: the root has `role="region"`, `aria-roledescription` from locale (`t.carousel`, default `"Carousel"`), and `aria-label` from the `label` prop. Always pass `label` so screen readers identify the carousel (source: pkg:src/components/MCarousel.vue:585-587; pkg:src/composables/useLocale.ts:1201; pkg:src/__tests__/MCarousel.test.ts:115-123).
-- **Item labels**: each item has `role="group"` and `aria-label` formatted from locale key `carouselItem` (`"{index} of {count}"` in English) (source: pkg:src/components/MCarousel.vue:158-160; pkg:src/components/MCarousel.vue:600-601; pkg:src/composables/useLocale.ts:1202).
+- **Region & groups**: the root has `role="region"`, `aria-roledescription` from locale (`t.carousel`, default `"Carousel"`), and `aria-label` from the `label` prop. Always pass `label` so screen readers identify the carousel (source: pkg:src/components/MCarousel.vue:585-587; pkg:src/composables/useLocale.ts:1223; pkg:src/__tests__/MCarousel.test.ts:115-123).
+- **Item labels**: each item has `role="group"` and `aria-label` formatted from locale key `carouselItem` (`"{index} of {count}"` in English) (source: pkg:src/components/MCarousel.vue:158-160; pkg:src/components/MCarousel.vue:600-601; pkg:src/composables/useLocale.ts:1224).
 - **Keyboard focus**: the root is focusable (`tabindex="0"`) with a 3px `outline-secondary` focus-visible ring (source: pkg:src/components/MCarousel.vue:582; pkg:src/components/MCarousel.vue:588).
 
 ## SSR / Nuxt
@@ -198,7 +198,7 @@ const active = ref(0)
 ## Pitfalls
 
 - **Vertical and `full-screen` carousels have no default height**: `height` only defaults to `'205px'` when `orientation="horizontal"` and `variant !== 'full-screen'`; otherwise the container collapses to `0px` unless you pass `height` or a CSS height class (source: pkg:src/components/MCarousel.vue:154-156).
-- **No arrow buttons, dots, or autoplay**: unlike `MSimpleCarousel`, `MCarousel` intentionally omits `showArrows`, `showIndicators`, and `autoplay`, and uses `v-model` instead of a `change` event (source: pkg:src/components/MCarousel.vue:17; lib@ed784d6:CHANGELOG.md:812).
+- **No arrow buttons, dots, or autoplay**: unlike `MSimpleCarousel`, `MCarousel` intentionally omits `showArrows`, `showIndicators`, and `autoplay`, and uses `v-model` instead of a `change` event (source: pkg:src/components/MCarousel.vue:17; lib@9f843a3:CHANGELOG.md:823).
 - **Generic SFC and `api.json` exposed metadata**: MCarousel.vue uses `<script setup lang="ts" generic="T = CarouselItem">`, so `InstanceType<typeof MCarousel>` does not expose methods in TypeScript, and `dist/api.json` lists `"exposed": []` even though MCarousel.vue exposes `scrollToItem`, `next`, `prev`, and `focus` (source: pkg:src/components/MCarousel.vue:12; pkg:src/components/MCarousel.vue:570-576; pkg:dist/api.json).
 - **`itemClick` is mouse/touch only**: the item wrappers carry `role="group"` and a `click` handler but no `tabindex` or key handler, so keyboard users cannot trigger `itemClick`. Put a real `<button>` or link inside `#item` for the action (source: pkg:src/components/MCarousel.vue:596-604).
 - **Only the item count rebuilds the layout**: the strategy depends on `items.length`, not the array, so replacing items with the same number of entries does not re-snap, and the per-item DOM elements are keyed by index (`:key="i"`), so `#item` state is reused across reorders (source: pkg:src/components/MCarousel.vue:127-129; pkg:src/components/MCarousel.vue:596-597).

@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/MOrderBook.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/advanced/MOrderBook.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/advanced/MOrderBook.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -25,7 +25,7 @@ verified:
 
 ## Summary
 
-`MOrderBook` displays a live exchange order book of `bids` and `asks` with cumulative depth bars, running totals, configurable price-bucket grouping (`step`), last-price direction indicator, spread calculation, change-flash animations, and clickable price levels (source: pkg:src/components/MOrderBook.vue:8-15; lib@ed784d6:CHANGELOG.md:311).
+`MOrderBook` displays a live exchange order book of `bids` and `asks` with cumulative depth bars, running totals, configurable price-bucket grouping (`step`), last-price direction indicator, spread calculation, change-flash animations, and clickable price levels (source: pkg:src/components/MOrderBook.vue:8-15; lib@9f843a3:CHANGELOG.md:322).
 
 ## Usage
 
@@ -58,7 +58,7 @@ verified:
 - Spread is computed between the best visible bid and best visible ask (`bestAsk - bestBid` and percentage relative to mid-price) (source: pkg:src/components/MOrderBook.vue:95-101).
 - Watching the computed bid and ask rows, any level whose aggregated `size` differs from the previous render triggers a 700ms `.m3-ob-flash` overlay keyed by an incrementing counter so repeated updates restart the animation (source: pkg:src/components/MOrderBook.vue:116-137; pkg:src/__tests__/MOrderBook.test.ts:42-51).
 - Clicking any row emits `select` with `{ price, size, side }` (source: pkg:src/components/MOrderBook.vue:142-144; pkg:src/__tests__/MOrderBook.test.ts:61-65).
-- Headers (`bookPrice`, `bookSize`, `bookTotal`, `bookSpread`) and `Intl.NumberFormat` locale come from `useLocale()` (source: pkg:src/components/MOrderBook.vue:18-20; pkg:src/components/MOrderBook.vue:112-114; pkg:src/components/MOrderBook.vue:151-153; pkg:src/components/MOrderBook.vue:182; pkg:src/composables/useLocale.ts:1212-1215).
+- Headers (`bookPrice`, `bookSize`, `bookTotal`, `bookSpread`) and `Intl.NumberFormat` locale come from `useLocale()` (source: pkg:src/components/MOrderBook.vue:18-20; pkg:src/components/MOrderBook.vue:112-114; pkg:src/components/MOrderBook.vue:151-153; pkg:src/components/MOrderBook.vue:182; pkg:src/composables/useLocale.ts:1234-1237).
 
 ## Styling
 

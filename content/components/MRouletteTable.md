@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/games.test.ts:167-192"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:25"
-  - "docs@a6729cf:src/pages/components/games/MRouletteTable.vue"
+  - "lib@9f843a3:CHANGELOG.md:36"
+  - "docs@5c4de07:src/pages/components/games/MRouletteTable.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MRouletteTable` is a roulette betting layout. A tap on a number, on the line between two numbers (split), on the corner of four, on the bottom edge of a column (street) or between two of them (line), or on an outside box puts a chip of `chipValue` there. The bets live in `v-model` as `RouletteBet[]` (numbers covered and amount), which `settleRoulette(bets, number)` pays out. A secondary click (right click, long press) takes a chip back, and `highlight` lights the winning number and every bet that covers it (source: pkg:src/components/MRouletteTable.vue:2-8; lib@ed784d6:CHANGELOG.md:25). Not an M3 component.
+`MRouletteTable` is a roulette betting layout. A tap on a number, on the line between two numbers (split), on the corner of four, on the bottom edge of a column (street) or between two of them (line), or on an outside box puts a chip of `chipValue` there. The bets live in `v-model` as `RouletteBet[]` (numbers covered and amount), which `settleRoulette(bets, number)` pays out. A secondary click (right click, long press) takes a chip back, and `highlight` lights the winning number and every bet that covers it (source: pkg:src/components/MRouletteTable.vue:2-8; lib@9f843a3:CHANGELOG.md:36). Not an M3 component.
 
 ## Usage
 

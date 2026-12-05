@@ -15,7 +15,7 @@ sources:
   - "pkg:src/components/MSelect.vue"
   - "pkg:src/styles/theme.css"
   - "pkg:src/index.ts"
-  - "docs@a6729cf:src/pages/composables/useFieldBg.vue"
+  - "docs@5c4de07:src/pages/composables/useFieldBg.vue"
   - "https://m3.material.io/components/text-fields/specs"
   - "https://m3ui.dev/composables/usefieldbg.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -27,7 +27,7 @@ Finds the colour behind a form field and exposes it as the CSS variable `--field
 
 ## Usage
 
-- You only need it when you build your own outlined field with a floating label that sits on the border, as the M3 outlined text field does (spec: https://m3.material.io/components/text-fields/specs). For the library's fields (`MTextField`, `MSelect`, `MAutocomplete`, `MNumberField`, pickers and others) it is already wired, and you override the colour with their `fieldBg` prop (source: pkg:src/components/MTextField.vue:83; pkg:src/components/MSelect.vue:75).
+- You only need it when you build your own outlined field with a floating label that sits on the border, as the M3 outlined text field does (spec: https://m3.material.io/components/text-fields/specs). For the library's fields (`MTextField`, `MSelect`, `MAutocomplete`, `MNumberField`, pickers and others) it is already wired, and you override the colour with their `fieldBg` prop (source: pkg:src/components/MTextField.vue:83; pkg:src/components/MSelect.vue:76).
 - Signature: `useFieldBg(containerEl, fieldBgProp)`: a `Ref<HTMLElement | null>` of the element that receives `--field-bg`, and a getter returning an explicit override or `undefined` (source: pkg:src/composables/useFieldBg.ts:61-64).
 
 ## Returns
@@ -52,7 +52,7 @@ Finds the colour behind a form field and exposes it as the CSS variable `--field
 
 ### Styling
 
-- Consume it as `bg-[var(--field-bg)]` on the label (the library does this in `MPhoneInput`), with a `px-1` patch so the border is cut around the text (source: pkg:src/components/MPhoneInput.vue:416).
+- Consume it as `bg-[var(--field-bg)]` on the label (the library does this in `MPhoneInput`), with a `px-1` patch so the border is cut around the text (source: pkg:src/components/MPhoneInput.vue:417).
 - `theme.css` declares a default `--field-bg: var(--color-surface)` (source: pkg:src/styles/theme.css:345).
 - `MCard` sets `--field-bg` for its variant (`elevated` → `surface-container-low`, `filled` → `surface-container-highest`, `outlined` → `surface`), although fields inside still detect their own (source: pkg:src/components/MCard.vue:49-55; pkg:src/components/MCard.vue:141).
 
@@ -149,7 +149,7 @@ const { resolvedFieldBg } = useM3FieldBg(wrapper, () => undefined)
 - A gradient or image background behind the field is not detected; pass an explicit colour.
 - Do not call it outside `setup`; the hooks and observer need a component instance.
 - `fieldBgProp` is a function, not a ref: pass `() => props.fieldBg`.
-- The library fields bind `--field-bg` in `:style` only when `variant === 'outlined'`; `useFieldBg` itself still writes the variable imperatively on the container, so your own template should do the same check or ignore the variable for other variants (source: pkg:src/components/MTextField.vue:234-237; pkg:src/components/MSelect.vue:290).
+- The library fields bind `--field-bg` in `:style` only when `variant === 'outlined'`; `useFieldBg` itself still writes the variable imperatively on the container, so your own template should do the same check or ignore the variable for other variants (source: pkg:src/components/MTextField.vue:234-237; pkg:src/components/MSelect.vue:291).
 - Every field instance observes `<html>` (`class`, `style`, `data-theme`) and walks its ancestors with `getComputedStyle` on each change, and `<html>` `style` writes (for example a scroll lock or a runtime theme colour) count: a page with hundreds of fields re-detects them all each time (inferred from source: pkg:src/composables/useFieldBg.ts:72-83; pkg:src/composables/useFieldBg.ts:89-93).
 - Detection stops at `<body>` before its computed colour is read, so a background set on `<body>` or `<html>` is ignored and `var(--color-surface)` is used (source: pkg:src/composables/useFieldBg.ts:77).
 

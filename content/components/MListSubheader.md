@@ -20,7 +20,7 @@ sources:
   - "pkg:src/__tests__/MListItemShape.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "docs@a6729cf:src/pages/components/data-display/MList.vue"
+  - "docs@5c4de07:src/pages/components/data-display/MList.vue"
   - "https://m3.material.io/components/lists"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---

@@ -13,7 +13,7 @@ sources:
   - "pkg:src/components/MGrid.vue:1-111"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "docs@a6729cf:src/pages/components/layout/MGrid.vue"
+  - "docs@5c4de07:src/pages/components/layout/MGrid.vue"
 verified: { by: "B3", at: "2026-11-27", method: "source-read" }
 ---
 

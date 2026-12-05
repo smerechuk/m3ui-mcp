@@ -21,9 +21,9 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@ed784d6:CHANGELOG.md:545"
-  - "lib@ed784d6:CHANGELOG.md:666"
-  - "docs@a6729cf:src/pages/components/map/MMapFilter.vue"
+  - "lib@9f843a3:CHANGELOG.md:556"
+  - "lib@9f843a3:CHANGELOG.md:677"
+  - "docs@5c4de07:src/pages/components/map/MMapFilter.vue"
 verified:
   by: "R2"
   at: "2026-12-02"

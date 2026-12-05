@@ -15,8 +15,8 @@ keywords: [tabs, tab bar, tab row, primary tabs, secondary tabs, indicator, scro
 sources:
   - "pkg:src/components/MTabs.vue"
   - "pkg:src/__tests__/MTabs.test.ts"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/navigation/MTabs.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/navigation/MTabs.vue"
   - "https://m3.material.io/components/tabs/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -44,7 +44,7 @@ A row of tab buttons that switches between sibling views, with an indicator that
 - `variant="primary"` (default): a 3px rounded indicator shorter than the tab (inset `min(20% of the tab width, 16px)` on both sides). `variant="secondary"`: a full-width 3px underline, text-first (source: pkg:src/components/MTabs.vue:129-138; pkg:src/components/MTabs.vue:282-285; pkg:src/components/MTabs.vue:316-319).
 - Tab item: `{ value, label, icon?, disabled? }`; `value` is a string or number (source: pkg:src/components/MTabs.vue:13-18).
 - Icon position: `iconPosition="top"` stacks the icon over the label in a 64px tab (default for primary), `"leading"` puts it beside the label in a 48px tab (default for secondary). Tabs without an icon are 48px (source: pkg:src/components/MTabs.vue:40; pkg:src/components/MTabs.vue:269; pkg:src/__tests__/MTabs.test.ts:14-32).
-- `scrollable=false` (default) is M3's fixed `TabRow`, `true` is `ScrollableTabRow` (source: pkg:src/components/MTabs.vue:30; lib@ed784d6:CHANGELOG.md:1028).
+- `scrollable=false` (default) is M3's fixed `TabRow`, `true` is `ScrollableTabRow` (source: pkg:src/components/MTabs.vue:30; lib@9f843a3:CHANGELOG.md:1039).
 - The type `Tab` is declared inside the component and is not exported (source: pkg:src/components/MTabs.vue:13).
 
 ## Behavior
@@ -53,14 +53,14 @@ A row of tab buttons that switches between sibling views, with an indicator that
 - Clicking a non-disabled tab emits `update:modelValue` with its `value`; a disabled tab is a disabled `<button>` and emits nothing (source: pkg:src/components/MTabs.vue:249-251; pkg:src/components/MTabs.vue:276; pkg:src/__tests__/MTabs.test.ts:34-38).
 - The indicator's offset and width are two separate spring simulations (damping 0.9, stiffness 700, the M3 DefaultSpatial token) stepped on animation frames, so switching tabs quickly retargets with the velocity carried over. This is not a CSS transition (source: pkg:src/components/MTabs.vue:56-103).
 - On mount the indicator is placed without animation; later changes of `modelValue` animate (source: pkg:src/components/MTabs.vue:221-224; pkg:src/components/MTabs.vue:240).
-- It re-measures without animation when the row or a tab resizes, and again when `document.fonts` is ready, because a Material Symbols icon is as wide as its ligature name until the font loads (source: pkg:src/components/MTabs.vue:163-229; lib@ed784d6:CHANGELOG.md:266).
+- It re-measures without animation when the row or a tab resizes, and again when `document.fonts` is ready, because a Material Symbols icon is as wide as its ligature name until the font loads (source: pkg:src/components/MTabs.vue:163-229; lib@9f843a3:CHANGELOG.md:277).
 - `scrollable`: on mount the row jumps to the active tab; when `modelValue` changes it scrolls smoothly (instantly with `prefers-reduced-motion`) so the tab is centred and clamped to the row's ends. Only the row scrolls, never the page. If the user scrolled the row by hand (wheel, touch, arrow/Home/End/PageUp/PageDown keys) it is not pulled back on a later resize, but the indicator still follows (source: pkg:src/components/MTabs.vue:105-122; pkg:src/components/MTabs.vue:168-182; pkg:src/__tests__/MTabs.test.ts:85-197).
-- A new `tabs` array reference (an inline literal re-created on every parent render) re-runs the animated update, which is a no-op when nothing moved. Hoisting the array is still cleaner (source: pkg:src/components/MTabs.vue:241-246; docs@a6729cf:src/pages/components/navigation/MTabs.vue).
+- A new `tabs` array reference (an inline literal re-created on every parent render) re-runs the animated update, which is a no-op when nothing moved. Hoisting the array is still cleaner (source: pkg:src/components/MTabs.vue:241-246; docs@5c4de07:src/pages/components/navigation/MTabs.vue).
 
 ## Styling
 
 - Colours come from role classes: active primary label `text-primary`, active secondary label `text-on-surface`, others `text-on-surface-variant`, disabled `text-on-surface/38`; the row has a `border-outline-variant` bottom border and the indicator is `bg-primary` (source: pkg:src/components/MTabs.vue:256-285; pkg:src/components/MTabs.vue:291-319).
-- Label type is `title-small` in both variants (source: pkg:src/components/MTabs.vue:265; lib@ed784d6:CHANGELOG.md:998).
+- Label type is `title-small` in both variants (source: pkg:src/components/MTabs.vue:265; lib@9f843a3:CHANGELOG.md:1009).
 - Pass `class` for layout (width, margin); it falls through to the root `<div>` because each variant has a single root and the component does not disable attribute inheritance (inferred from source: pkg:src/components/MTabs.vue:254-322). Do not restyle the indicator with `!important` rules: its `left` and `width` are written inline from the spring.
 
 ## Accessibility

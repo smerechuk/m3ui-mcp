@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MPasswordMeter.vue:1-63"
   - "pkg:src/__tests__/MPasswordMeter.test.ts:6-43"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:1162"
-  - "docs@a6729cf:src/pages/components/inputs/MPasswordMeter.vue"
+  - "lib@9f843a3:CHANGELOG.md:1173"
+  - "docs@5c4de07:src/pages/components/inputs/MPasswordMeter.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

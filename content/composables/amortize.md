@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/mortgage.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/advanced/MMortgageCalculator.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/advanced/MMortgageCalculator.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -143,4 +143,4 @@ For an instalment plan or lease breakdown in a billing or admin panel, `amortize
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MMortgageCalculator.vue (the component the function belongs to). Added in 1.4.0 (source: lib@ed784d6:CHANGELOG.md:314).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/advanced/MMortgageCalculator.vue (the component the function belongs to). Added in 1.4.0 (source: lib@9f843a3:CHANGELOG.md:325).

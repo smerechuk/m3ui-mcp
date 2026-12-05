@@ -11,11 +11,11 @@ sources:
   - "https://m3.material.io/components/side-sheets/overview"
   - "https://m3.material.io/components/menus/overview"
   - "pkg:src/components/MBottomSheet.vue:2-12"
-  - "pkg:src/components/MBottomSheet.vue:23-53"
-  - "pkg:src/components/MBottomSheet.vue:222-297"
+  - "pkg:src/components/MBottomSheet.vue:24-54"
+  - "pkg:src/components/MBottomSheet.vue:223-298"
   - "pkg:src/components/MListItem.vue:46-54"
   - "pkg:src/components/MListItem.vue:208-211"
-  - "pkg:src/components/MDialog.vue:161-166"
+  - "pkg:src/components/MDialog.vue:162-167"
   - "pkg:src/components/MSnackbar.vue:24"
   - "pkg:src/composables/_useFocusTrap.ts"
 verified:
@@ -32,14 +32,14 @@ On a wide window replace it with a menu (`MMenu`) for actions or a side sheet (`
 
 ## Components
 
-- `MBottomSheet`: `v-model`, `title`, `maxHeight` (default 60vh), `partial` (opens a tall sheet partly expanded, then drag up), `v-model:expanded`; slots `default` (scrollable) and `actions` (a bordered footer). It is teleported to the body, capped at 640 px wide with 28 px top corners, closes on scrim click, drag down, Escape and the title's close button (source: pkg:src/components/MBottomSheet.vue:2-12; pkg:src/components/MBottomSheet.vue:23-53; pkg:src/components/MBottomSheet.vue:222-297).
+- `MBottomSheet`: `v-model`, `title`, `maxHeight` (default 60vh), `partial` (opens a tall sheet partly expanded, then drag up), `v-model:expanded`; slots `default` (scrollable) and `actions` (a bordered footer). It is teleported to the body, capped at 640 px wide with 28 px top corners, closes on scrim click, drag down, Escape and the title's close button (source: pkg:src/components/MBottomSheet.vue:2-12; pkg:src/components/MBottomSheet.vue:24-54; pkg:src/components/MBottomSheet.vue:223-298).
 - `MList` and `MListItem`: the action rows; `icon`, `title`, `@click`. An item with `leading="icon-container"` and `iconContainerColor="error"` marks the destructive one (source: pkg:src/components/MListItem.vue:46-54).
 - `MMenu` with `MMenuItem` (`danger`): the wide-window equivalent. `MSideSheet`: a panel from the right edge for forms, with `title`, `width`, slots `header`, `default`, `actions`.
 - `useWindowSizeClass()` (Nuxt: `useM3WindowSizeClass`): chooses sheet or menu. `useToast`: the result of an action.
 
 ## M3 guideline
 
-A modal bottom sheet is a surface anchored to the bottom edge that holds secondary content or actions and blocks the screen behind it; it must be dismissible by drag, scrim and a back gesture or key, and the content below it stays the context (source: https://m3.material.io/components/bottom-sheets/overview). On larger windows M3 moves such content to a side sheet or a menu (source: https://m3.material.io/components/side-sheets/overview; https://m3.material.io/components/menus/overview). M3UI implements the drag handle, the partial state and Escape. It does not mark the sheet as a dialog for assistive technology (no `role="dialog"` or `aria-modal` in the template, inferred from source: pkg:src/components/MBottomSheet.vue:222-297), so give the first element in the sheet a clear heading.
+A modal bottom sheet is a surface anchored to the bottom edge that holds secondary content or actions and blocks the screen behind it; it must be dismissible by drag, scrim and a back gesture or key, and the content below it stays the context (source: https://m3.material.io/components/bottom-sheets/overview). On larger windows M3 moves such content to a side sheet or a menu (source: https://m3.material.io/components/side-sheets/overview; https://m3.material.io/components/menus/overview). M3UI implements the drag handle, the partial state and Escape. It does not mark the sheet as a dialog for assistive technology (no `role="dialog"` or `aria-modal` in the template, inferred from source: pkg:src/components/MBottomSheet.vue:223-298), so give the first element in the sheet a clear heading.
 
 ## Code
 
@@ -179,16 +179,16 @@ const open = ref(false)
 
 ## Phone
 
-The sheet is as wide as the screen up to 640 px, rows are 56 px high with one line (source: pkg:src/components/MListItem.vue:208-211), and the drag handle area is 48 px high at the top (source: pkg:src/components/MBottomSheet.vue:222-297). Put the most frequent action first and the destructive one last, with the error color. Keep the list to about five rows; for longer content set `partial` so it opens half-high and drags up. Close the sheet before starting the action: a confirmation dialog opened while the sheet is still open appears under it.
+The sheet is as wide as the screen up to 640 px, rows are 56 px high with one line (source: pkg:src/components/MListItem.vue:208-211), and the drag handle area is 48 px high at the top (source: pkg:src/components/MBottomSheet.vue:223-298). Put the most frequent action first and the destructive one last, with the error color. Keep the list to about five rows; for longer content set `partial` so it opens half-high and drags up. Close the sheet before starting the action: a confirmation dialog opened while the sheet is still open appears under it.
 
 ## Wide window
 
-Use `MMenu` for a list of actions on a row and `MSideSheet` (`w-80` by default, `w-96` for forms) for a form or details that should stay next to the content. A sheet on a wide window, even though it is limited to 640 px and centered, reads as a phone UI and blocks the whole page with a scrim (source: pkg:src/components/MBottomSheet.vue:222-297). On tablets of 600 to 839 px use the menu too.
+Use `MMenu` for a list of actions on a row and `MSideSheet` (`w-80` by default, `w-96` for forms) for a form or details that should stay next to the content. A sheet on a wide window, even though it is limited to 640 px and centered, reads as a phone UI and blocks the whole page with a scrim (source: pkg:src/components/MBottomSheet.vue:223-298). On tablets of 600 to 839 px use the menu too.
 
 ## Pitfalls
 
-- Layering: dialogs are `z-50`, side sheets and bottom sheets `z-200`, toasts `z-300` (source: pkg:src/components/MDialog.vue:161-166; pkg:src/components/MBottomSheet.vue:222-297; pkg:src/components/MSnackbar.vue:24). A `MConfirmDialog` opened from inside an open sheet renders under it. Close the sheet first, or open the dialog from the parent after `update:modelValue` becomes false.
-- Since 1.11.0 the sheet is a modal dialog that moves focus to its first control on open and gives it back on close (source: pkg:src/components/MBottomSheet.vue:76-80; pkg:src/composables/_useFocusTrap.ts:3-12). A hardware scanner therefore types into that first control (often a button, where the reader's Enter activates it) instead of the field behind; pause scanner listeners while a sheet is open, or put an `autofocus` field in the sheet when it should take scans.
+- Layering: dialogs are `z-50`, side sheets and bottom sheets `z-200`, toasts `z-300` (source: pkg:src/components/MDialog.vue:162-167; pkg:src/components/MBottomSheet.vue:223-298; pkg:src/components/MSnackbar.vue:24). A `MConfirmDialog` opened from inside an open sheet renders under it. Close the sheet first, or open the dialog from the parent after `update:modelValue` becomes false.
+- Since 1.11.0 the sheet is a modal dialog that moves focus to its first control on open and gives it back on close (source: pkg:src/components/MBottomSheet.vue:77-81; pkg:src/composables/_useFocusTrap.ts:3-12). A hardware scanner therefore types into that first control (often a button, where the reader's Enter activates it) instead of the field behind; pause scanner listeners while a sheet is open, or put an `autofocus` field in the sheet when it should take scans.
 - The content area has 24 px bottom padding and no `env(safe-area-inset-bottom)`; on a phone with a home indicator add `pb-[env(safe-area-inset-bottom)]` to the content or the `actions` row. Set `viewport-fit=cover` for the inset to be non-zero.
 - `maxHeight` defaults to 60vh (the full screen with `partial`); a long list scrolls inside the content area, but the page behind is locked.
 - Rows with `@click` become buttons (`hasClickListener`), but the sheet closes only when you set `v-model` to false; a row that does not close it leaves the user in a sheet with a finished action.

@@ -12,8 +12,8 @@ sources:
   - "pkg:src/plugin.ts"
   - "pkg:src/__tests__/useColorPalette.test.ts"
   - "pkg:src/__tests__/dynamicColor.test.ts"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/PalettesPage.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/PalettesPage.vue"
   - "https://m3ui.dev/styles/palettes.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
@@ -113,4 +113,4 @@ app.mount('#app')
 ## Demo
 
 - Docs page: https://m3ui.dev/styles/palettes.md
-- Source: docs@a6729cf:src/pages/PalettesPage.vue
+- Source: docs@5c4de07:src/pages/PalettesPage.vue

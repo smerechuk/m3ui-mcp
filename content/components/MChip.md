@@ -19,9 +19,9 @@ sources:
   - "pkg:src/composables/useLocale.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:1067"
-  - "docs@a6729cf:src/pages/components/data-display/MChip.vue"
-  - "docs@a6729cf:src/examples/registry.ts"
+  - "lib@9f843a3:CHANGELOG.md:1078"
+  - "docs@5c4de07:src/pages/components/data-display/MChip.vue"
+  - "docs@5c4de07:src/examples/registry.ts"
   - "https://m3.material.io/components/chips"
   - "pkg:src/composables/dynamicColor.ts"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -74,7 +74,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Styling
 
-- Tone maps to container roles: `neutral` and `secondary` to `secondary-container`; `primary`, `tertiary`, `error`, `success` and (since 1.11.0) `warning` to their `*-container` and `on-*-container` pairs. Prefer a named tone to a CSS colour so that dark mode, seeds and contrast follow the theme (source: pkg:src/components/MChip.vue:20; pkg:src/components/MChip.vue:97-107; lib@ed784d6:CHANGELOG.md:60).
+- Tone maps to container roles: `neutral` and `secondary` to `secondary-container`; `primary`, `tertiary`, `error`, `success` and (since 1.11.0) `warning` to their `*-container` and `on-*-container` pairs. Prefer a named tone to a CSS colour so that dark mode, seeds and contrast follow the theme (source: pkg:src/components/MChip.vue:20; pkg:src/components/MChip.vue:97-107; lib@9f843a3:CHANGELOG.md:71).
 - Any other string is a custom CSS colour: the chip sets `--chip-bg: color-mix(in srgb, <tone> 13%, transparent)` and `--chip-color: <tone>` inline and paints `bg-[var(--chip-bg)] text-[var(--chip-color)]`. Since 1.11.0 this works with every CSS colour (hex of any length, `rgb()`, `oklch()`, a name, `var(--x)`); before, the chip appended `22` to the string and only a 6-digit hex worked (source: pkg:src/components/MChip.vue:65-77; pkg:src/components/MChip.vue:90-92).
 - A custom tone is a fixed colour: it does not change in dark mode, and the text is the tone itself on a 13 % tint of it, so contrast depends on the colour you pick and on the page surface. A `disabled` chip ignores a custom tone and is grey (source: pkg:src/components/MChip.vue:83-89).
 
@@ -202,7 +202,7 @@ The external status name is preserved in `title` while the span truncates it wit
 - `clickable` is needed for a generic chip to be a button; typed chips do not need it (source: pkg:src/components/MChip.vue:242-246; pkg:src/components/MChip.vue:204-216).
 - `removable` on a typed chip other than `input` is silently ignored (inferred from source: pkg:src/components/MChip.vue:229).
 - The `#avatar` slot is used only by `input` chips (source: pkg:src/components/MChip.vue:125; pkg:src/components/MChip.vue:217-219).
-- Disabled chips no longer use one blanket opacity; do not add `opacity-*` to dim them (source: lib@ed784d6:CHANGELOG.md:1067).
+- Disabled chips no longer use one blanket opacity; do not add `opacity-*` to dim them (source: lib@9f843a3:CHANGELOG.md:1078).
 - A very long label makes a typed chip wide: it never wraps or truncates (source: pkg:src/components/MChip.vue:225).
 - `clickable` together with `removable` on a generic chip renders a `<button>` inside a `<button>` (the root is `<button>` and the remove control is a `<button>` child). That is invalid HTML: in SSR the browser parser closes the outer button before the inner one, which gives a `Hydration node mismatch` in Nuxt, and keyboard and screen-reader behaviour is unreliable. Use `type="input"` with `removable` for a chip with both actions (source: pkg:src/components/MChip.vue:241-268; pkg:src/components/MChip.vue:228-238).
 - The remove button of a generic chip has no size or focus ring of its own: it is the 16 px icon with `rounded-full` (a tiny touch target), unlike the `h-6 w-6` button of an input chip (source: pkg:src/components/MChip.vue:260-268; pkg:src/components/MChip.vue:230-238).

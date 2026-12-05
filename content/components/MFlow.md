@@ -25,10 +25,10 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts:51-795"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:328-338"
-  - "lib@ed784d6:CHANGELOG.md:401-411"
-  - "lib@ed784d6:CHANGELOG.md:467-472"
-  - "docs@a6729cf:src/pages/components/flow/MFlow.vue"
+  - "lib@9f843a3:CHANGELOG.md:339-349"
+  - "lib@9f843a3:CHANGELOG.md:412-422"
+  - "lib@9f843a3:CHANGELOG.md:478-483"
+  - "docs@5c4de07:src/pages/components/flow/MFlow.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -43,7 +43,7 @@ verified:
 
 ### When to use
 
-- Automation builders, state machines, org charts, routing pipelines, or warehouse pick-path / conveyor flow visualizers where nodes connect by handles (source: pkg:src/components/MFlow.vue:14-27; docs@a6729cf:src/pages/components/flow/MFlow.vue).
+- Automation builders, state machines, org charts, routing pipelines, or warehouse pick-path / conveyor flow visualizers where nodes connect by handles (source: pkg:src/components/MFlow.vue:14-27; docs@5c4de07:src/pages/components/flow/MFlow.vue).
 - Graphs that benefit from built-in undo/redo, copy/paste, marquee selection, edge splicing (`insertOnEdge`), or automatic `layout` (`tree`, `layered`, or a custom function) (source: pkg:src/components/MFlow.vue:150-165; pkg:src/components/MFlow.vue:1051-1065).
 
 ### When not to use
@@ -77,7 +77,7 @@ verified:
 
 ## Accessibility
 
-- Root element uses `role="application"`, `aria-roledescription="flow"`, `tabindex="0"`, and `aria-label` defaulting to the locale `flowCanvas` string (`label` overrides it), plus a polite `aria-live` region announcing moves, connections, and deletions (source: pkg:src/components/MFlow.vue:261-265; pkg:src/components/MFlow.vue:2285-2288; pkg:src/components/MFlow.vue:2357).
+- Root element uses `role="application"`, `aria-roledescription` from the locale `flowRoleDescription` ("flow diagram"; before 1.13.1 the fixed "flow"), `tabindex="0"`, and `aria-label` defaulting to the locale `flowCanvas` string (`label` overrides it), plus a polite `aria-live` region announcing moves, connections, and deletions (source: pkg:src/components/MFlow.vue:261-265; pkg:src/components/MFlow.vue:2285-2288; pkg:src/components/MFlow.vue:2357).
 - Each node shell has `role="group"`, `tabindex="0"`, `aria-roledescription`, and `aria-label`, supporting Enter/Space selection; each selectable edge `<g>` has `role="img"`, `tabindex="0"`, and Enter/Space selection (source: pkg:src/components/_MFlowNodeShell.vue:78-82; pkg:src/components/_MFlowEdge.vue:113-116).
 - Keyboard-only users cannot initiate handle-to-handle connections or edge rerouting without pointer input (inferred from source: pkg:src/components/MFlow.vue:1159-1208).
 

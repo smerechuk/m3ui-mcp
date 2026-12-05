@@ -16,14 +16,14 @@ sources:
   - "pkg:src/__tests__/games.test.ts:263-271"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:29"
-  - "docs@a6729cf:src/pages/components/games/MBetChip.vue"
+  - "lib@9f843a3:CHANGELOG.md:40"
+  - "docs@5c4de07:src/pages/components/games/MBetChip.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MBetChip` is a casino chip with its value, colored by denomination (1 white, 5 red, 25 green, 100 black, 500 purple, 1000 orange, 5000 gray-blue) or by `color`. `stack` draws a pile; `selected` lifts it with a primary ring, for a chip rack where the player picks the value to bet. Clickable chips are buttons (source: pkg:src/components/MBetChip.vue:2-8; lib@ed784d6:CHANGELOG.md:29). `MRouletteTable` uses it for the chips on the layout (source: pkg:src/components/MRouletteTable.vue:212-219). Not an M3 component, and not the M3 chip: for filters and tags use `MChip`.
+`MBetChip` is a casino chip with its value, colored by denomination (1 white, 5 red, 25 green, 100 black, 500 purple, 1000 orange, 5000 gray-blue) or by `color`. `stack` draws a pile; `selected` lifts it with a primary ring, for a chip rack where the player picks the value to bet. Clickable chips are buttons (source: pkg:src/components/MBetChip.vue:2-8; lib@9f843a3:CHANGELOG.md:40). `MRouletteTable` uses it for the chips on the layout (source: pkg:src/components/MRouletteTable.vue:212-219). Not an M3 component, and not the M3 chip: for filters and tags use `MChip`.
 
 ## Usage
 

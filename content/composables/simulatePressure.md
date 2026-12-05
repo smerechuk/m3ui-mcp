@@ -12,9 +12,9 @@ sources:
   - "pkg:src/composables/drawGeometry.ts:55-61"
   - "pkg:src/components/MDrawCanvas.vue:229-236"
   - "pkg:src/draw.ts:6-24"
-  - "lib@ed784d6:CHANGELOG.md:484"
-  - "lib@ed784d6:CHANGELOG.md:486"
-  - "docs@a6729cf:src/pages/components/draw/MDrawCanvas.vue"
+  - "lib@9f843a3:CHANGELOG.md:495"
+  - "lib@9f843a3:CHANGELOG.md:497"
+  - "docs@5c4de07:src/pages/components/draw/MDrawCanvas.vue"
   - "nuxt:dist/module.mjs:65-72"
 verified: { by: "v07-draw", at: "2026-11-28", method: "source-read" }
 ---
@@ -137,4 +137,4 @@ function end() {
 
 ## Demo
 
-- No page of its own: see https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The canvas' pen behaviour is described in https://m3ui.dev/components/draw/mdrawcanvas.md (source: lib@ed784d6:CHANGELOG.md:484).
+- No page of its own: see https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/draw/MDrawCanvas.vue ; site: https://m3ui.dev/components/draw/mdrawcanvas. The canvas' pen behaviour is described in https://m3ui.dev/components/draw/mdrawcanvas.md (source: lib@9f843a3:CHANGELOG.md:495).

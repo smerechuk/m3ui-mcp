@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MAlert.vue"
   - "pkg:src/__tests__/MAlert.test.ts"
   - "pkg:dist/api.json"
-  - "docs@a6729cf:src/pages/components/feedback/MAlert.vue"
+  - "docs@5c4de07:src/pages/components/feedback/MAlert.vue"
   - "pkg:src/components/MSnackbar.vue:50-60"
-  - "lib@ed784d6:CHANGELOG.md"
+  - "lib@9f843a3:CHANGELOG.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -50,7 +50,7 @@ An inline banner for contextual status messages in four tones (info, success, wa
 | `error` | `error` | `bg-error-container` / `text-on-error-container` | `text-error` |
 
 - The icon is fixed per type and cannot be replaced; there is no `icon` prop or slot (source: pkg:src/components/MAlert.vue:13-23).
-- `success`, `warning` and `error` use their own status roles (`warning*` since 1.11.0; it was the tertiary pair before). There is no `info` role, so `info` borrows the primary pair, while `MSnackbar` paints info with `secondary-container`: an inline info alert and an info toast differ (source: pkg:src/components/MAlert.vue:34-55; pkg:src/components/MSnackbar.vue:50-60; lib@ed784d6:CHANGELOG.md:60).
+- `success`, `warning` and `error` use their own status roles (`warning*` since 1.11.0; it was the tertiary pair before). There is no `info` role, so `info` borrows the primary pair, while `MSnackbar` paints info with `secondary-container`: an inline info alert and an info toast differ (source: pkg:src/components/MAlert.vue:34-55; pkg:src/components/MSnackbar.vue:50-60; lib@9f843a3:CHANGELOG.md:71).
 - The warning and success roles keep the `theme.css` colors under a ready-made palette and are harmonized with the seed under `setSeed` or `MScheme` (see the `color` foundation card). `MAlert` has no `color` prop or class hook to swap its container; for another status color build your own banner from role classes (source: pkg:src/components/MAlert.vue:13-28; pkg:src/components/MAlert.vue:59).
 
 ## Behavior

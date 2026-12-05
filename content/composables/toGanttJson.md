@@ -13,9 +13,9 @@ sources:
   - "pkg:src/components/MGantt.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:481"
-  - "docs@a6729cf:src/pages/components/gantt/MGantt.vue"
-  - "docs@a6729cf:src/examples/roadmap/RoadmapExample.vue"
+  - "lib@9f843a3:CHANGELOG.md:492"
+  - "docs@5c4de07:src/pages/components/gantt/MGantt.vue"
+  - "docs@5c4de07:src/examples/roadmap/RoadmapExample.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---
@@ -128,8 +128,8 @@ async function save() {
 
 ## Pitfalls
 
-- `useGantt().tasks` shows the live preview while a bar is being dragged; save from the array the chart emits through `update:tasks` instead of reading it mid-drag (source: pkg:src/components/MGantt.vue:146; pkg:src/components/MGantt.vue:839).
-- Summaries are saved with the dates you pass; arrays the chart emits are already rolled up, and the chart recomputes them on load anyway (source: pkg:src/components/MGantt.vue:145-146; pkg:src/components/MGantt.vue:155-157).
+- `useGantt().tasks` shows the live preview while a bar is being dragged; save from the array the chart emits through `update:tasks` instead of reading it mid-drag (source: pkg:src/components/MGantt.vue:147; pkg:src/components/MGantt.vue:840).
+- Summaries are saved with the dates you pass; arrays the chart emits are already rolled up, and the chart recomputes them on load anyway (source: pkg:src/components/MGantt.vue:146-147; pkg:src/components/MGantt.vue:156-158).
 - A task that holds a circular reference in `data` makes `JSON.stringify` throw a `TypeError`; the function does not guard against it (inferred from source: pkg:src/composables/ganttFormats.ts:159).
 - If your app stores device-local state in a validated persistence helper, pass this serialized payload into it rather than writing raw JSON manually.
 

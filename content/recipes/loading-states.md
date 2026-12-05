@@ -16,7 +16,7 @@ sources:
   - "pkg:src/components/MProgressBar.vue:364-405"
   - "pkg:src/components/MCircleProgressBar.vue:305-316"
   - "pkg:src/components/MSkeleton.vue:7-23"
-  - "pkg:src/components/MLoadingOverlay.vue:2-25"
+  - "pkg:src/components/MLoadingOverlay.vue:2-26"
   - "pkg:src/components/MPullToRefresh.vue:2-37"
   - "pkg:src/components/MPageProgress.vue:50-62"
   - "pkg:src/components/MButton.vue:207-219"
@@ -47,7 +47,7 @@ Do not show an indicator for a wait under about a second: it flashes. Do not use
 - `MLoadingIndicator`: the Expressive loading indicator that morphs between shapes. Props `size` (px, default 48), `contained` (on a container), `color`, `label`. It has `role="status"` and an `aria-label` from `label` or the locale's "Loading" (source: pkg:src/components/MLoadingIndicator.vue:21-27; pkg:src/components/MLoadingIndicator.vue:189-195). With reduced motion it morphs more slowly (source: pkg:src/components/MLoadingIndicator.vue:141-183).
 - `MProgressBar`: `value` 0 to 100, `indeterminate`, `variant` (`linear` default, `wavy`), `label`, `thickness`, `color`. `role="progressbar"` with `aria-valuenow` unless indeterminate (source: pkg:src/components/MProgressBar.vue:364-405). `MCircleProgressBar`: the ring (`variant` `wavy` or `circle`, `size`, default slot for text in the middle) (source: pkg:src/components/MCircleProgressBar.vue:305-316).
 - `MSkeleton`: `variant`, `width`, `height`, `lines`, `animation` `pulse`, `wave` or `none`, `radius` (source: pkg:src/components/MSkeleton.vue:7-23).
-- `MLoadingOverlay`: `visible`, `text`, `fullscreen`, `opaque`; the `content` slot is what it covers (source: pkg:src/components/MLoadingOverlay.vue:2-25).
+- `MLoadingOverlay`: `visible`, `text`, `fullscreen`, `opaque`; the `content` slot is what it covers (source: pkg:src/components/MLoadingOverlay.vue:2-26).
 - `MPullToRefresh`: `refreshing`, `threshold`, event `refresh` (source: pkg:src/components/MPullToRefresh.vue:2-37).
 - `MPageProgress` and `usePageProgress()` (Nuxt: `useM3PageProgress`): a thin bar at the top or bottom edge, wired to vue-router by default, or driven by hand with `start`, `set`, `done` (source: pkg:src/components/MPageProgress.vue:50-62).
 - `MButton` `loading`: shows a spinner and disables the button (source: pkg:src/components/MButton.vue:207-219).
@@ -217,10 +217,10 @@ Use a `wavy` or `linear` `MProgressBar` inside the toolbar or card that owns the
 ## Pitfalls
 
 - `MSkeleton` has no semantics; use `aria-busy` on the container and make sure some text or a status region tells assistive technology what is loading (inferred from source: pkg:src/components/MSkeleton.vue:7-23).
-- `MLoadingOverlay` has no `role` or `aria-live` of its own (inferred from source: pkg:src/components/MLoadingOverlay.vue:2-25) and does not trap focus: while it covers a form, keyboard users can still tab into the fields under it. Disable the controls (`:disabled`) as well.
+- `MLoadingOverlay` has no `role` or `aria-live` of its own (inferred from source: pkg:src/components/MLoadingOverlay.vue:2-26) and does not trap focus: while it covers a form, keyboard users can still tab into the fields under it. Disable the controls (`:disabled`) as well.
 - `MPageProgress` is wired to vue-router by default (`auto` true) and draws a bar on route changes; with `:auto="false"` you drive it with `usePageProgress`. Nuxt also ships `NuxtLoadingIndicator`; use one of them, not both.
 - `MPullToRefresh` wraps its own scrolling container and starts a pull only at the very top. Give it a height (`min-h-0 flex-1` in a flex column) and do not nest it in another scroll container (source: pkg:src/components/MPullToRefresh.vue:2-37).
-- `MLoadingOverlay` with `fullscreen` renders through `Teleport to="body"` and is already visible on the first render when `visible` starts as `true` (a page-level "loading" flag set during SSR). That teleport content is not part of the Nuxt server HTML, so hydration can warn; start `visible` as `false` and set it in `onMounted`, or wrap the overlay in `<ClientOnly>`. The non-fullscreen form is a `relative` wrapper (`class` and attributes land on it, `inheritAttrs` is off) with an `absolute inset-0 z-10` layer that takes the wrapper's `rounded-*` radius, and has no teleport (source: pkg:src/components/MLoadingOverlay.vue:11; pkg:src/components/MLoadingOverlay.vue:28-47; pkg:src/components/MLoadingOverlay.vue:49-68).
+- `MLoadingOverlay` with `fullscreen` renders through `Teleport to="body"` and is already visible on the first render when `visible` starts as `true` (a page-level "loading" flag set during SSR). That teleport content is not part of the Nuxt server HTML, so hydration can warn; start `visible` as `false` and set it in `onMounted`, or wrap the overlay in `<ClientOnly>`. The non-fullscreen form is a `relative` wrapper (`class` and attributes land on it, `inheritAttrs` is off) with an `absolute inset-0 z-10` layer that takes the wrapper's `rounded-*` radius, and has no teleport (source: pkg:src/components/MLoadingOverlay.vue:12; pkg:src/components/MLoadingOverlay.vue:29-48; pkg:src/components/MLoadingOverlay.vue:50-69).
 - `MPageProgress` is `aria-hidden="true"` (it has `role="progressbar"` but is not exposed to assistive technology), fixed at `z-[9999]` and `pointer-events-none`. It reads the shared module state of `usePageProgress`: `start()` creates a `setInterval` without any component lifecycle, so call it from client code only (router hooks, event handlers), never in server `setup`, where the state would be shared by every request (source: pkg:src/components/MPageProgress.vue:52-62; pkg:src/composables/usePageProgress.ts:3-23).
 - `MButton loading` disables the button; it does not announce anything. For a long action also show a toast or a status text.
 - `MProgressBar` clamps `value` to 0 to 100; a total of 0 gives `NaN` unless you guard it, as `percent` does.

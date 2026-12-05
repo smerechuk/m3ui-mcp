@@ -15,8 +15,8 @@ sources:
   - "pkg:src/composables/_useSegmentRuns.ts:1-26"
   - "pkg:src/__tests__/MSwipeToDismiss.test.ts:15-104"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:759"
-  - "docs@a6729cf:src/pages/components/utility/MSwipeToDismiss.vue"
+  - "lib@9f843a3:CHANGELOG.md:770"
+  - "docs@5c4de07:src/pages/components/utility/MSwipeToDismiss.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

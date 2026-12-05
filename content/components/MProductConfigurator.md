@@ -17,10 +17,10 @@ sources:
   - "pkg:src/__tests__/MProductConfigurator.test.ts:17-73"
   - "pkg:src/__tests__/ssr.test.ts:34"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:302"
-  - "docs@a6729cf:src/pages/components/inputs/MProductConfigurator.vue"
+  - "lib@9f843a3:CHANGELOG.md:313"
+  - "docs@5c4de07:src/pages/components/inputs/MProductConfigurator.vue"
   - "pkg:src/directives/vRipple.ts:31-33"
-  - "pkg:src/directives/vTooltip.ts:45-49"
+  - "pkg:src/directives/vTooltip.ts:46-52"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -71,7 +71,7 @@ A product variant and add-on configurator supporting `single`, `multiple` (with 
 ## SSR / Nuxt
 
 - Auto-imported as `<MProductConfigurator>` in Nuxt. Passes SSR tests in Node when given `groups` (source: pkg:src/__tests__/ssr.test.ts:34; pkg:src/__tests__/ssr.test.ts:65-77).
-- **Hydration**: checked, no risk. The markup depends only on the props (`groups`, `modelValue`, `quantity`, `basePrice`, `currency`), `Intl.NumberFormat(locale.lang)` and `useLocale`; nothing reads `Date`, `Math.random`, `window` or `navigator`. `v-ripple` and `v-tooltip` have no server-side props and their DOM work (creating the ripple layer and the tooltip `div`) happens in the browser only (source: pkg:src/components/MProductConfigurator.vue:105-231; pkg:src/directives/vTooltip.ts:45-49; pkg:src/directives/vRipple.ts:31-33).
+- **Hydration**: checked, no risk. The markup depends only on the props (`groups`, `modelValue`, `quantity`, `basePrice`, `currency`), `Intl.NumberFormat(locale.lang)` and `useLocale`; nothing reads `Date`, `Math.random`, `window` or `navigator`. `v-ripple` and `v-tooltip` have no server-side props and their DOM work (creating the ripple layer and the tooltip `div`) happens in the browser only (source: pkg:src/components/MProductConfigurator.vue:105-231; pkg:src/directives/vTooltip.ts:46-52; pkg:src/directives/vRipple.ts:31-33).
 - Group headings get the ids `m3pc-<group.key>` (not `useId`), so two configurators on one page with the same group keys produce duplicate ids and the `aria-labelledby` of the second points at the first heading (source: pkg:src/components/MProductConfigurator.vue:242-246).
 
 ## Examples

@@ -14,8 +14,8 @@ sources:
   - "pkg:src/styles/theme.css:165-215"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:1505"
-  - "docs@a6729cf:src/pages/components/layout/MText.vue"
+  - "lib@9f843a3:CHANGELOG.md:1516"
+  - "docs@5c4de07:src/pages/components/layout/MText.vue"
   - "https://m3.material.io/styles/typography/overview"
   - "pkg:src/index.ts"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
@@ -47,7 +47,7 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
   - `title-large`, `title-medium`, `title-small` → `p` (source: pkg:src/components/MText.vue:49-51).
   - `body-large`, `body-medium`, `body-small` → `p` (source: pkg:src/components/MText.vue:52-54).
   - `label-large`, `label-medium`, `label-small` → `span` (source: pkg:src/components/MText.vue:55-57).
-  - Since 1.11.0 each has an M3 Expressive `-emphasized` twin (`headline-small-emphasized`, `label-large-emphasized`…): same size and tracking, heavier weight, and the same default tag as its base variant. `TextVariant` is an exported type (source: pkg:src/components/MText.vue:10-21; pkg:src/components/MText.vue:77-92; pkg:src/components/MText.vue:125; pkg:src/index.ts:404; lib@ed784d6:CHANGELOG.md:50).
+  - Since 1.11.0 each has an M3 Expressive `-emphasized` twin (`headline-small-emphasized`, `label-large-emphasized`…): same size and tracking, heavier weight, and the same default tag as its base variant. `TextVariant` is an exported type (source: pkg:src/components/MText.vue:10-21; pkg:src/components/MText.vue:77-92; pkg:src/components/MText.vue:125; pkg:src/index.ts:404; lib@9f843a3:CHANGELOG.md:61).
 - `tag`: explicit HTML tag string overriding the auto-selected tag (source: pkg:src/components/MText.vue:27; pkg:src/components/MText.vue:125).
 - `color`: `'inherit'` (default), `'on-surface'`, `'on-surface-variant'`, `'primary'`, `'secondary'`, `'tertiary'`, `'error'` (source: pkg:src/components/MText.vue:29; pkg:src/components/MText.vue:39; pkg:src/components/MText.vue:94-102).
 - `align`: `'left'` (default, maps to `''`), `'center'` (`text-center`), `'right'` (`text-end`, a logical alignment: it sits on the left in a right-to-left page) (source: pkg:src/components/MText.vue:31; pkg:src/components/MText.vue:39; pkg:src/components/MText.vue:110-114).

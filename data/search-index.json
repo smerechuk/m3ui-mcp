@@ -9156,7 +9156,7 @@
    "kind": "example",
    "name": "casino",
    "title": "Casino",
-   "summary": "A play-chip casino, Fortuna, built around the games family of 1.12.0: blackjack on a felt table, European roulette with every bet on the layout, a slot machine whose paytable shows the real odds,…",
+   "summary": "A play-chip casino, Fortuna, built around the games family of 1.12.0: blackjack on a felt table, Jacks or Better video poker, European roulette with every bet on the layout, a slot machine whose…",
    "category": null,
    "entry": null,
    "keywords": [
@@ -9172,7 +9172,7 @@
     "playing cards",
     "chips"
    ],
-   "text": "MPlayingCard MBetChip MRoulette MRouletteTable MSlotMachine MDice MCoinFlip MScratchCard MSpinWheel MScheme MAnimatedNumber useConfetti MAnimatedNumber MBetChip MButton MCoinFlip MDice MIcon MIconButton MNavigationRail MPlayingCard MRoulette MRouletteTable MScheme MScratchCard MSegmentedButton MShape MShortNavigationBar MSlotMachine MSpinWheel MTooltip server-drawn-results visible-odds scheme-seed-wrapper rail-or-bottom-bar payout-from-result"
+   "text": "MPlayingCard MBetChip MRoulette MRouletteTable MSlotMachine MDice MCoinFlip MScratchCard MSpinWheel MScheme MAnimatedNumber MConfirmDialog useConfetti MAnimatedNumber MBetChip MButton MCoinFlip MConfirmDialog MDice MIcon MIconButton MNavigationRail MPlayingCard MRoulette MRouletteTable MScheme MScratchCard MSegmentedButton MShape MShortNavigationBar MSlotMachine MSpinWheel MTooltip server-drawn-results visible-odds scheme-seed-wrapper rail-or-bottom-bar payout-from-result"
   },
   {
    "id": "example:chat",
@@ -54907,7 +54907,7 @@
     "speed dial",
     "fab menu"
    ],
-   "text": "md-fab md-branded-fab md-gb-fab MFab MFabMenu Floating action button stable Stable `md-fab` (v0192): `variant` = `surface` (default) | `primary` | `secondary` | `tertiary`; `size` = `small` | `medium` (default) | `large`; `label` turns it into an extended FAB; `lowered` drops elevation . Icon-only FABs need `aria-label`; otherwise the visible content is announced. `MFab`: `icon` (required), `label` (extended), `expanded` (collapse an extended FAB to a plain one), `color` (`surface | primary | secondary | tertiary`, default primary; secondary inside `MBottomAppBar`), `size` (`small | regular |… | Topic | Material Web | M3UI | |---|---|---| | Default colour | `surface` | primary (`bg-primary-container text-on-primary-container`, pkg:src/components/MFab.vue:108) | | Colour model | stable: 4 variants on container roles; gb:… A FAB suits a single creation action in the manager panel (new order, new location)."
+   "text": "md-fab md-branded-fab md-gb-fab MFab MFabMenu Floating action button stable Stable `md-fab` (v0192): `variant` = `surface` (default) | `primary` | `secondary` | `tertiary`; `size` = `small` | `medium` (default) | `large`; `label` turns it into an extended FAB; `lowered` drops elevation . Icon-only FABs need `aria-label`; otherwise the visible content is announced. `MFab`: `icon` (required), `label` (extended), `expanded` (collapse an extended FAB to a plain one), `color` (`surface | primary | secondary | tertiary`, default primary; secondary inside `MBottomAppBar`), `size` (`small | regular |… | Topic | Material Web | M3UI | |---|---|---| | Default colour | `surface` | primary (`bg-primary-container text-on-primary-container`, pkg:src/components/MFab.vue:109) | | Colour model | stable: 4 variants on container roles; gb:… A FAB suits a single creation action in the manager panel (new order, new location)."
   },
   {
    "id": "spec:material-web-field",

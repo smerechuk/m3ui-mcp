@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MWindow.vue"
   - "pkg:src/__tests__/MWindow.test.ts"
   - "pkg:src/components/MDialog.vue"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/overlays/MWindow.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/overlays/MWindow.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -39,7 +39,7 @@ A floating, draggable, resizable window inside your app, for desktop-style multi
 ## Anatomy and variants
 
 - Root: a `role="dialog"` element, `absolute flex flex-col overflow-hidden bg-surface`, positioned by `left/top/width/height` inline styles inside its **parent element**. It is not teleported: the parent must be `position: relative` (or another positioned box) with a size (source: pkg:src/components/MWindow.vue:578-591; pkg:src/components/MWindow.vue:510-518).
-- Title bar: 40px, `cursor-move touch-none` when draggable; the front window is `surface-container-high` with `on-surface` title and a `primary` icon, the others are `surface-container` with `on-surface-variant` (source: pkg:src/components/MWindow.vue:598-621; lib@ed784d6:CHANGELOG.md:856).
+- Title bar: 40px, `cursor-move touch-none` when draggable; the front window is `surface-container-high` with `on-surface` title and a `primary` icon, the others are `surface-container` with `on-surface-variant` (source: pkg:src/components/MWindow.vue:598-621; lib@9f843a3:CHANGELOG.md:867).
 - Buttons in the bar, in this order after your `#actions` slot: minimize, maximize, close; each 32px with state layers, hidden by `minimizable`, `maximizable`, `closable` (all default true) (source: pkg:src/components/MWindow.vue:623-656; pkg:src/components/MWindow.vue:96-101).
 - Initial geometry: `x` 50, `y` 50, `width` `'400px'`, `height` `'300px'` (strings parsed as integers, so `%` or `rem` values are not supported). Limits: `minWidth` 200, `minHeight` 150, `maxWidth` and `maxHeight` unbounded (source: pkg:src/components/MWindow.vue:37-62; pkg:src/components/MWindow.vue:96-103; pkg:src/components/MWindow.vue:119-120).
 - Elevation: level 1 at rest, 3 for the front window, 4 while dragging; corners `rounded-xl`, square when maximized or snapped (source: pkg:src/components/MWindow.vue:585-589; pkg:src/__tests__/MWindow.test.ts:76-89).
@@ -56,8 +56,8 @@ A floating, draggable, resizable window inside your app, for desktop-style multi
 - Dragging a maximized or snapped window detaches it only after the pointer travels 40px, then the size eases back (250ms) with the grab point kept under the pointer (source: pkg:src/components/MWindow.vue:209-215; pkg:src/__tests__/MWindow.test.ts:119-156).
 - `snap`: holding the pointer within 12px of the parent's top edge previews and applies a maximize; at the left or right edge, half the container; a top corner snaps to that side, not maximize; the top-edge maximize applies only when `maximizable` is true. A preview is drawn in the parent through a Teleport (source: pkg:src/components/MWindow.vue:140; pkg:src/components/MWindow.vue:289-299; pkg:src/components/MWindow.vue:665-674; pkg:src/__tests__/MWindow.test.ts:172-211; pkg:src/__tests__/MWindow.test.ts:234-246).
 - `offscreen`: the window may leave the container up to 3/4 of its width on either side and down until only the 40px bar shows, never above the top. The container should clip it with `overflow: hidden` (source: pkg:src/components/MWindow.vue:76-81; pkg:src/__tests__/MWindow.test.ts:212-233).
-- It follows the container: a `ResizeObserver` on the parent re-clamps the geometry; windows that open later also watch the parent (source: pkg:src/components/MWindow.vue:502-518; lib@ed784d6:CHANGELOG.md:862).
-- Exposed through a template ref: `focus()`, `toggleMaximize()`, `toggleMinimize()` (source: pkg:src/components/MWindow.vue:557-562; lib@ed784d6:CHANGELOG.md:842).
+- It follows the container: a `ResizeObserver` on the parent re-clamps the geometry; windows that open later also watch the parent (source: pkg:src/components/MWindow.vue:502-518; lib@9f843a3:CHANGELOG.md:873).
+- Exposed through a template ref: `focus()`, `toggleMaximize()`, `toggleMinimize()` (source: pkg:src/components/MWindow.vue:557-562; lib@9f843a3:CHANGELOG.md:853).
 - Position and size are not persisted by the component; keep them in your own state if needed (searched the file for storage) (inferred from source: pkg:src/components/MWindow.vue:37-127).
 
 ## Styling
@@ -70,7 +70,7 @@ A floating, draggable, resizable window inside your app, for desktop-style multi
 ## Accessibility
 
 - The root has `role="dialog"` and `aria-label` equal to `title`; it is not `aria-modal` and there is no focus trap, so it behaves as a non-modal dialog. Without `title`, the dialog has no name (source: pkg:src/components/MWindow.vue:582-583).
-- Bar buttons are real buttons with `aria-label` and `title` from `M3Locale` (`windowMinimize`, `windowMaximize`, `windowRestore`, `close`) (source: pkg:src/components/MWindow.vue:629-652; lib@ed784d6:CHANGELOG.md:843).
+- Bar buttons are real buttons with `aria-label` and `title` from `M3Locale` (`windowMinimize`, `windowMaximize`, `windowRestore`, `close`) (source: pkg:src/components/MWindow.vue:629-652; lib@9f843a3:CHANGELOG.md:854).
 - Moving and resizing exist only through the pointer: there are no keyboard shortcuts for them and no Escape handling (searched for key handlers in the file). If keyboard access matters, provide an alternative way to reach the content, or the maximize button (inferred from source: pkg:src/components/MWindow.vue:185-302).
 - The bar buttons are 32px, under a 48px touch target (source: pkg:src/components/MWindow.vue:692-696).
 
@@ -177,7 +177,7 @@ onMounted(() => (open.value = true))
 - Double-clicking the title bar maximizes, but a double-click on its buttons does not (the handler skips targets inside a `button`); pointerdown on a button in `#actions` or `#header` does not start a drag either, while any other element in `#header` does start one (source: pkg:src/components/MWindow.vue:222-226; pkg:src/components/MWindow.vue:484-487).
 - Server rendering: the root is positioned with the inline `left/top/width/height` of the initial props, and `bringToFront()` (the z-index counter and the active window) runs only after mount, so on the server every window has `z-index: 10` and none looks focused. The open `v-model` window therefore appears in its unfocused look first, then jumps to front on the client; render windows after mount (`<ClientOnly>`) if that flash matters (source: pkg:src/components/MWindow.vue:123-125; pkg:src/components/MWindow.vue:521-525; pkg:src/components/MWindow.vue:598-602).
 - With `offscreen` the container must clip, otherwise the page grows scrollbars (source: pkg:src/components/MWindow.vue:76-81).
-- The z-index counter is shared module-wide and starts at 10, below the overlay scale (`MDialog` is `z-50`, the sheets `z-200`), but it grows by one on every bring-to-front (open, pointerdown, drag, resize, `focus()`) and is never reset or capped. After enough interactions a window can pass `z-50` and paint over an open `MDialog`, so do not rely on windows staying below modals; your own sticky elements above `z-10` can also cover fresh windows (source: pkg:src/components/MWindow.vue:8-11; pkg:src/components/MWindow.vue:185-190; pkg:src/components/MDialog.vue:164; lib@ed784d6:CHANGELOG.md:1114).
+- The z-index counter is shared module-wide and starts at 10, below the overlay scale (`MDialog` is `z-50`, the sheets `z-200`), but it grows by one on every bring-to-front (open, pointerdown, drag, resize, `focus()`) and is never reset or capped. After enough interactions a window can pass `z-50` and paint over an open `MDialog`, so do not rely on windows staying below modals; your own sticky elements above `z-10` can also cover fresh windows (source: pkg:src/components/MWindow.vue:8-11; pkg:src/components/MWindow.vue:185-190; pkg:src/components/MDialog.vue:165; lib@9f843a3:CHANGELOG.md:1125).
 - Touch: the title bar is `touch-none` and resize handles are 8 to 20px; usable, but small (source: pkg:src/components/MWindow.vue:602; pkg:src/components/MWindow.vue:565-573).
 
 ## Demo

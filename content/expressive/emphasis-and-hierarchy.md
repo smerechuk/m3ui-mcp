@@ -95,7 +95,7 @@ sources:
   - "pkg:src/components/MButton.vue:42-49"
   - "pkg:src/components/MButton.vue:141-156"
   - "pkg:src/components/MButton.vue:173-203"
-  - "pkg:src/components/MFab.vue:38-41"
+  - "pkg:src/components/MFab.vue:39-42"
   - "pkg:src/styles/theme.css:165-276"
   - "pkg:src/components/MBottomAppBar.vue:1-12"
   - "pkg:dist/api.json"

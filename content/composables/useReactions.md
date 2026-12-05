@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/_effectCanvas.ts"
   - "pkg:src/__tests__/useReactions.test.ts"
   - "pkg:src/index.ts"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/useReactions.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/useReactions.vue"
   - "https://m3ui.dev/composables/usereactions.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -164,4 +164,4 @@ function markDone(e: MouseEvent) {
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useReactions.vue ; site: https://m3ui.dev/composables/usereactions. Added in 1.2.2 (source: lib@ed784d6:CHANGELOG.md:499).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useReactions.vue ; site: https://m3ui.dev/composables/usereactions. Added in 1.2.2 (source: lib@9f843a3:CHANGELOG.md:510).

@@ -15,8 +15,8 @@ sources:
   - "pkg:src/__tests__/MMapLayers.test.ts"
   - "pkg:src/map.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/useMapLayers.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/useMapLayers.vue"
   - "https://m3ui.dev/composables/usemaplayers.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---

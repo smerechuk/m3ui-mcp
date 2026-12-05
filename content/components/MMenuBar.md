@@ -16,14 +16,14 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
   - "nuxtrepo@3a11195:CHANGELOG.md:11"
-  - "lib@ed784d6:CHANGELOG.md:11"
-  - "docs@a6729cf:src/pages/components/navigation/MMenuBar.vue"
+  - "lib@9f843a3:CHANGELOG.md:22"
+  - "docs@5c4de07:src/pages/components/navigation/MMenuBar.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MMenuBar` is a desktop menu bar (File, Edit, View…): a row of menu titles that open M3 menus built from `MMenu`. Once one menu is open, hovering another title opens that one instead; ←/→ move between menus, ↑/↓ and Enter work inside a menu, Escape closes it. Items are data, with icons, shortcut hints, checks, selection, dividers, submenus and `onSelect`. M3 has no menu bar, so this is not a spec component (source: pkg:src/components/MMenuBar.vue:37-45; lib@ed784d6:CHANGELOG.md:11). It fits a title bar (it is what the title bar of the separate `@m3ui-vue/electron` package renders for its `menus`), the actions slot of an `MWindow` or a toolbar (source: pkg:src/components/MMenuBar.vue:42).
+`MMenuBar` is a desktop menu bar (File, Edit, View…): a row of menu titles that open M3 menus built from `MMenu`. Once one menu is open, hovering another title opens that one instead; ←/→ move between menus, ↑/↓ and Enter work inside a menu, Escape closes it. Items are data, with icons, shortcut hints, checks, selection, dividers, submenus and `onSelect`. M3 has no menu bar, so this is not a spec component (source: pkg:src/components/MMenuBar.vue:37-45; lib@9f843a3:CHANGELOG.md:22). It fits a title bar (it is what the title bar of the separate `@m3ui-vue/electron` package renders for its `menus`), the actions slot of an `MWindow` or a toolbar (source: pkg:src/components/MMenuBar.vue:42).
 
 ## Usage
 

@@ -12,14 +12,14 @@ sources:
   - "pkg:src/composables/useToast.ts"
   - "nuxt:dist/module.mjs"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/useUndo.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/useUndo.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`useUndo()` gives undo and redo for your app's actions with M3's "Undo" snackbar after each one: `run()` does an action and remembers how to revert it, `undo()` and `redo()` walk the history, also from the keyboard (source: pkg:src/composables/useUndo.ts:39-44; lib@ed784d6:CHANGELOG.md:105).
+`useUndo()` gives undo and redo for your app's actions with M3's "Undo" snackbar after each one: `run()` does an action and remembers how to revert it, `undo()` and `redo()` walk the history, also from the keyboard (source: pkg:src/composables/useUndo.ts:39-44; lib@9f843a3:CHANGELOG.md:116).
 
 ## Usage
 
@@ -163,4 +163,4 @@ function archive(index: number) {
 
 ## Demo
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useUndo.vue; site: https://m3ui.dev/composables/useundo (source: docs@a6729cf:src/pages/composables/useUndo.vue:20-60).
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useUndo.vue; site: https://m3ui.dev/composables/useundo (source: docs@5c4de07:src/pages/composables/useUndo.vue:20-60).

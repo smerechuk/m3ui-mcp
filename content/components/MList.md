@@ -20,9 +20,9 @@ sources:
   - "pkg:src/__tests__/MListItemShape.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:588"
-  - "lib@ed784d6:CHANGELOG.md:774-775"
-  - "docs@a6729cf:src/pages/components/data-display/MList.vue"
+  - "lib@9f843a3:CHANGELOG.md:599"
+  - "lib@9f843a3:CHANGELOG.md:785-786"
+  - "docs@5c4de07:src/pages/components/data-display/MList.vue"
   - "https://m3.material.io/components/lists"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -44,7 +44,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - Tabular data with sorting, columns and selection of many rows: `MDataTable` / `MTable`.
 - A dropdown of options on a field: `MSelect`, `MAutocomplete`; a floating list of actions: `MMenu`.
 - The permanent navigation of an app: `MNavigationDrawer`, `MNavigationRail`, `MNavigationBar` (a `nav` list is only the visual language of a drawer item).
-- Long lists that need virtualization: `MList` renders every child; there is no windowing. Use `MVirtualList`, which renders only the rows on screen and keeps `MList`'s selection and selection mode (inferred from source: pkg:src/components/MList.vue:235-248; lib@ed784d6:CHANGELOG.md:101).
+- Long lists that need virtualization: `MList` renders every child; there is no windowing. Use `MVirtualList`, which renders only the rows on screen and keeps `MList`'s selection and selection mode (inferred from source: pkg:src/components/MList.vue:235-248; lib@9f843a3:CHANGELOG.md:112).
 - M3 describes lists as rows of 56, 72 or 88 dp; the library follows these heights (source: pkg:src/components/MListItem.vue:206-211; https://m3.material.io/components/lists).
 
 ## Anatomy and variants
@@ -71,7 +71,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - **Keyboard (selectable only).** The selected option, or the first one when nothing matches, is the single Tab stop. ArrowDown/ArrowUp move focus to the next or previous option, Home/End to the first or last; disabled options are skipped; the movement does not wrap at the ends (source: pkg:src/components/MList.vue:198-225; pkg:src/__tests__/MListKeyboard.test.ts:22-54). Left/Right arrows do nothing.
 - **Non-selectable lists** have no roving focus: each clickable row is its own Tab stop (source: pkg:src/__tests__/MListKeyboard.test.ts:56-68).
 - **Shared settings.** `dense`, `dividers`, `nav`, `segmented`, `selectable`, `selected` and `lines` reach rows through `provide('m-list')`, also rows nested in `MListGroup` and in an expandable row's `MListItem.children` slot (source: pkg:src/components/MList.vue:56-195; pkg:src/__tests__/MListItemShape.test.ts:88-102).
-- **Multi-select.** With `multiSelect` the checked values are the `v-model:checked` array of `(string | number)[]` and the mode is `v-model:selection-mode` (`update:checked`, `update:selectionMode`). Leave `selectionMode` unset and the list manages it (it is on while anything is checked, or after a long press); `true` keeps it on even with nothing checked. Unchecking the last row, or Escape in the list, leaves the mode; items checked in the mode swap their avatar or icon for a check, and the `leading` slot of each `MListItem` receives `{ checked, selecting }`. A press on a control inside a row (a trailing switch or button) is left to that control, and the click that ends a long press is swallowed (since 1.10.0; source: pkg:src/components/MList.vue:77-109; pkg:src/components/MList.vue:120-127; pkg:src/components/MList.vue:182-190; pkg:src/components/MListItem.vue:482; lib@ed784d6:CHANGELOG.md:97).
+- **Multi-select.** With `multiSelect` the checked values are the `v-model:checked` array of `(string | number)[]` and the mode is `v-model:selection-mode` (`update:checked`, `update:selectionMode`). Leave `selectionMode` unset and the list manages it (it is on while anything is checked, or after a long press); `true` keeps it on even with nothing checked. Unchecking the last row, or Escape in the list, leaves the mode; items checked in the mode swap their avatar or icon for a check, and the `leading` slot of each `MListItem` receives `{ checked, selecting }`. A press on a control inside a row (a trailing switch or button) is left to that control, and the click that ends a long press is swallowed (since 1.10.0; source: pkg:src/components/MList.vue:77-109; pkg:src/components/MList.vue:120-127; pkg:src/components/MList.vue:182-190; pkg:src/components/MListItem.vue:482; lib@9f843a3:CHANGELOG.md:108).
 - **Multi-select keyboard.** Space checks a row and enters selection mode; once selecting, Enter checks too; arrows, Home and End move like in a `selectable` list (source: pkg:src/components/MList.vue:202-216; pkg:src/components/MListItem.vue:156-159).
 - **Segment positions** are measured when the list is mounted and again on every change of its direct children (a MutationObserver watching child additions and removals only) (source: pkg:src/composables/_useSegmentRuns.ts:28-36).
 
@@ -257,7 +257,7 @@ const emit = defineEmits<{ open: [id: string] }>()
 - `multiSelect` rows need a `value`: a row without one cannot be checked (inferred from source: pkg:src/components/MList.vue:140-144).
 - **Row text never wraps except the supporting text of a 3-line row**: `title` and `overline` are `truncate` (single line, ellipsis) at every `lines` value, `subtitle` is `truncate` for `lines` 2 and wraps only at 3, and `description` is clamped to 2 lines at 3. A long translated title in a narrow container is therefore cut, so give the row enough width (`min-w-0` on flex parents) or put the full text in a custom default slot (source: pkg:src/components/MListItem.vue:522-529).
 - **Long-press listeners live on `window`**: with `multiSelect`, a pointer press on a row starts a 400 ms timer and adds `pointermove`/`pointerup`/`pointercancel` listeners on `window` (removed on release, when `multiSelect` turns off and on unmount); a long press also sets `document.body.style.userSelect = 'none'` until it ends, and the list adds a non-passive `touchmove` listener on the `ul` in `onMounted` (source: pkg:src/components/MList.vue:129-186; pkg:src/components/MList.vue:179-185).
-- Before 1.1.4 `@click` alone did not make a row interactive; it also needed `clickable` (source: lib@ed784d6:CHANGELOG.md:588).
+- Before 1.1.4 `@click` alone did not make a row interactive; it also needed `clickable` (source: lib@9f843a3:CHANGELOG.md:599).
 
 ## Demo
 

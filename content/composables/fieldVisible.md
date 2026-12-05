@@ -16,14 +16,14 @@ sources:
   - "pkg:src/components/MFormRenderer.vue:258"
   - "pkg:src/components/MFormBuilder.vue:12"
   - "pkg:src/index.ts:146"
-  - "lib@ed784d6:CHANGELOG.md:152"
+  - "lib@9f843a3:CHANGELOG.md:163"
   - "nuxt:dist/module.mjs:65-72"
 verified: { by: "loop-search-more", at: "2026-12-04", method: "source-read" }
 ---
 
 ## Summary
 
-The four helpers `MFormRenderer` uses on a `FormSchema`, exported for code that reads the same schema itself (a server that validates or stores the submitted values, a summary page, a custom renderer). `fieldVisible(field, values)` says whether a field shows for the current values (its `visibleWhen`); `isValueField(field)` whether it holds a value at all (headings and dividers don't); `emptyValue(field)` what it holds before anything is typed; `normalizeOptions(options)` turns a field's choices into `{ label, value }` objects (source: pkg:src/components/MFormRenderer.vue:82-114; pkg:src/index.ts:146). Added with `MFormRenderer` in 1.8.0 (source: lib@ed784d6:CHANGELOG.md:152).
+The four helpers `MFormRenderer` uses on a `FormSchema`, exported for code that reads the same schema itself (a server that validates or stores the submitted values, a summary page, a custom renderer). `fieldVisible(field, values)` says whether a field shows for the current values (its `visibleWhen`); `isValueField(field)` whether it holds a value at all (headings and dividers don't); `emptyValue(field)` what it holds before anything is typed; `normalizeOptions(options)` turns a field's choices into `{ label, value }` objects (source: pkg:src/components/MFormRenderer.vue:82-114; pkg:src/index.ts:146). Added with `MFormRenderer` in 1.8.0 (source: lib@9f843a3:CHANGELOG.md:163).
 
 ## Usage
 

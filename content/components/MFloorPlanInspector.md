@@ -17,10 +17,10 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@ed784d6:CHANGELOG.md:369-380"
-  - "lib@ed784d6:CHANGELOG.md:416"
-  - "lib@ed784d6:CHANGELOG.md:430"
-  - "docs@a6729cf:src/pages/components/floorplan/MFloorPlanInspector.vue"
+  - "lib@9f843a3:CHANGELOG.md:380-391"
+  - "lib@9f843a3:CHANGELOG.md:427"
+  - "lib@9f843a3:CHANGELOG.md:441"
+  - "docs@5c4de07:src/pages/components/floorplan/MFloorPlanInspector.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -35,7 +35,7 @@ verified:
 
 ### When to use
 
-- Layout-editing screens where users need numeric or text control over table labels, seat counts, zone colors, wall thickness, or custom `data` fields alongside direct canvas manipulation (source: pkg:src/components/MFloorPlanInspector.vue:82-182; docs@a6729cf:src/pages/components/floorplan/MFloorPlanInspector.vue).
+- Layout-editing screens where users need numeric or text control over table labels, seat counts, zone colors, wall thickness, or custom `data` fields alongside direct canvas manipulation (source: pkg:src/components/MFloorPlanInspector.vue:82-182; docs@5c4de07:src/pages/components/floorplan/MFloorPlanInspector.vue).
 - Can sit inside `MFloorPlan`'s overlay slot (`overlay`) (injecting `FLOOR_PLAN_KEY` automatically) or anywhere outside via `:plan="planRef"` (source: pkg:src/components/MFloorPlanInspector.vue:27-45).
 
 ### When not to use
@@ -60,7 +60,7 @@ verified:
 
 ## Styling
 
-- Root `.m3-floor-plan-inspector` is a vertical flex column (`flex flex-col gap-3`) with responsive `auto-fit` two-column grids (`minmax(9rem, 1fr)`) so paired inputs stack cleanly in narrow sidebars (source: pkg:src/components/MFloorPlanInspector.vue:80-97; lib@ed784d6:CHANGELOG.md:416).
+- Root `.m3-floor-plan-inspector` is a vertical flex column (`flex flex-col gap-3`) with responsive `auto-fit` two-column grids (`minmax(9rem, 1fr)`) so paired inputs stack cleanly in narrow sidebars (source: pkg:src/components/MFloorPlanInspector.vue:80-97; lib@9f843a3:CHANGELOG.md:427).
 
 ## Accessibility
 

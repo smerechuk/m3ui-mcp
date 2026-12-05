@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/games.test.ts:208-217"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:27"
-  - "docs@a6729cf:src/pages/components/games/MDice.vue"
+  - "lib@9f843a3:CHANGELOG.md:38"
+  - "docs@5c4de07:src/pages/components/games/MDice.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MDice` draws six-sided dice in 3D that tumble and land on their values. `roll([3, 5])` lands on those values (from your server, for anything that matters); `roll()` draws them with `crypto.getRandomValues`. The values are a `v-model`, tapping the dice rolls them (`rollOnClick`), and opposite faces add up to 7 like real dice (source: pkg:src/components/MDice.vue:2-9; lib@ed784d6:CHANGELOG.md:27). Not an M3 component.
+`MDice` draws six-sided dice in 3D that tumble and land on their values. `roll([3, 5])` lands on those values (from your server, for anything that matters); `roll()` draws them with `crypto.getRandomValues`. The values are a `v-model`, tapping the dice rolls them (`rollOnClick`), and opposite faces add up to 7 like real dice (source: pkg:src/components/MDice.vue:2-9; lib@9f843a3:CHANGELOG.md:38). Not an M3 component.
 
 ## Usage
 

@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MPhoneInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/inputs/MPhoneInput.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/inputs/MPhoneInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -43,7 +43,7 @@ Pure and synchronous; usable on the server to re-check a submitted number. Not a
 - Tests: `+541123456789` is valid, `+54112345678` (one digit short) is not, `+4930123456` is valid (Germany has no masks: 4 to 14 digits) (source: pkg:src/__tests__/MPhoneInput.test.ts:28-32).
 - Empty national digits are invalid (source: pkg:src/composables/phoneNumber.ts:111).
 - Italy, the Vatican and San Marino keep their leading 0 in the national digits, so the mask-free length rule counts it (source: pkg:src/composables/phoneNumber.ts:42-50).
-- `MPhoneInput` shows "Incomplete phone number" after blur for a number that fails this rule, unless `validate` is turned off (source: pkg:src/__tests__/MPhoneInput.test.ts:69-74; pkg:src/components/MPhoneInput.vue:114).
+- `MPhoneInput` shows "Incomplete phone number" after blur for a number that fails this rule, unless `validate` is turned off (source: pkg:src/__tests__/MPhoneInput.test.ts:69-74; pkg:src/components/MPhoneInput.vue:115).
 
 ## Examples
 
@@ -109,4 +109,4 @@ Use it to validate a contact phone number in a settings or profile form before s
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@ed784d6:CHANGELOG.md:279).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@9f843a3:CHANGELOG.md:290).

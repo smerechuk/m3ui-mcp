@@ -15,7 +15,7 @@ sources:
   - "pkg:src/components/MChart.vue:103-106"
   - "pkg:src/plugin.ts:152-163"
   - "nuxtrepo@3a11195:CHANGELOG.md:47-59"
-  - "docs@a6729cf:src/examples/dashboard/README.md:25-27"
+  - "docs@5c4de07:src/examples/dashboard/README.md:25-27"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -49,7 +49,7 @@ Entry points whose underlying package is optional are registered only when that 
 | `/pdf` | `pdfjs-dist` | `MPdfViewer` |
 | `/pdf-sign` | `pdf-lib` | `MPdfSigner` (also loads `pdfjs-dist`, which the module does not check) |
 
-The subpaths `/media`, `/flow`, `/gantt` and `/draw` have no peer package and are always registered. The module checks only the main package of each entry, while the library declares more optional peers: `MChart` also loads `vue-chartjs`, the rich text editor several `@tiptap/*` extensions, the code editor several `@codemirror/*` packages and the terminal `@xterm/addon-fit` (source: pkg:package.json:127-225; pkg:src/components/MChart.vue:103-106; docs@a6729cf:src/examples/dashboard/README.md:25-27). With only the main package installed the component is registered, and the missing import fails when the component loads (inferred from source: pkg:src/components/MChart.vue:103-106).
+The subpaths `/media`, `/flow`, `/gantt` and `/draw` have no peer package and are always registered. The module checks only the main package of each entry, while the library declares more optional peers: `MChart` also loads `vue-chartjs`, the rich text editor several `@tiptap/*` extensions, the code editor several `@codemirror/*` packages and the terminal `@xterm/addon-fit` (source: pkg:package.json:127-225; pkg:src/components/MChart.vue:103-106; docs@5c4de07:src/examples/dashboard/README.md:25-27). With only the main package installed the component is registered, and the missing import fails when the component loads (inferred from source: pkg:src/components/MChart.vue:103-106).
 
 ### Composables
 

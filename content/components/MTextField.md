@@ -21,12 +21,12 @@ sources:
   - "pkg:src/composables/useFieldBg.ts:52-101"
   - "pkg:src/composables/useDebounce.ts:1-24"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:490"
-  - "lib@ed784d6:CHANGELOG.md:527"
-  - "lib@ed784d6:CHANGELOG.md:991"
-  - "lib@ed784d6:CHANGELOG.md:1271"
-  - "lib@ed784d6:CHANGELOG.md:1326"
-  - "docs@a6729cf:src/pages/components/inputs/MTextField.vue"
+  - "lib@9f843a3:CHANGELOG.md:501"
+  - "lib@9f843a3:CHANGELOG.md:538"
+  - "lib@9f843a3:CHANGELOG.md:1002"
+  - "lib@9f843a3:CHANGELOG.md:1282"
+  - "lib@9f843a3:CHANGELOG.md:1337"
+  - "docs@5c4de07:src/pages/components/inputs/MTextField.vue"
   - "https://m3.material.io/components/text-fields/overview"
   - "pkg:src/composables/_useFieldValidation.ts:93-250"
   - "pkg:src/composables/_fieldLayout.ts:82-117"
@@ -84,13 +84,13 @@ text below, an optional leading icon, a clear button and a debounced change even
   If the `#trailing` slot is filled, it replaces the clear button (source: pkg:src/components/MTextField.vue:237-242).
 - **multiline**: renders a `<textarea>` with `rows` (default 3). Without `autoGrow` it has a vertical drag handle; with
   `autoGrow` it grows from `rows` up to `maxRows` (unlimited when unset) and then scrolls
-  (source: pkg:src/components/MTextField.vue:91-95; pkg:src/components/MTextField.vue:107; pkg:src/components/MTextField.vue:206-217; lib@ed784d6:CHANGELOG.md:527).
+  (source: pkg:src/components/MTextField.vue:91-95; pkg:src/components/MTextField.vue:107; pkg:src/components/MTextField.vue:206-217; lib@9f843a3:CHANGELOG.md:538).
 - **Native attributes** (since 1.11.0): `class`, `style` and `data-*` go on the field's box (the root `<div class="flex flex-col gap-1">`); every other attribute goes on the `<input>` / `<textarea>`: `maxlength`, `inputmode`, `enterkeyhint`, `pattern`, `readonly`, `autocapitalize`, `aria-*`, your `id` (the label's `for` follows it) and native listeners such as `@keydown` or `@paste`. The attributes the component sets itself are bound after yours and win: `type`, `name`, `disabled`, `required`, `autocomplete` (input only), `aria-invalid`, `placeholder`; your `aria-describedby` is merged with the message id (source: pkg:src/components/MTextField.vue:1-8; pkg:src/components/MTextField.vue:98-100; pkg:src/components/MTextField.vue:199; pkg:src/components/MTextField.vue:250-287; pkg:src/composables/_splitAttrs.ts:3-11).
 - **Validation**: `rules`, `validateOn` (default `blur`), `validateDebounce`, `name`, `required`, `error` (boolean or message string) and `errorLabel`. Rules run on mount and on change but the message only shows after blur, after `validate()`, or on every change with `validateOn="input"`. `error="text"` shows that text; `error` (true) shows `errorLabel`, else the rule message; with no `error` the rule or form-server message shows. `disabled` (or a disabled `MForm`) switches validation off (source: pkg:src/components/MTextField.vue:112-127; pkg:src/composables/_useFieldValidation.ts:93-250).
 - **Events**: `update:modelValue` (string), `debounced`, `blur` and `focus` (both with the `FocusEvent`; blur also triggers the validation display). Undeclared native listeners (`@keydown`, `@paste`, `@change`) are bound on the input itself since 1.11.0 (source: pkg:src/components/MTextField.vue:96; pkg:src/components/MTextField.vue:129-132; pkg:src/composables/_splitAttrs.ts:3-11).
 - **Overflow title**: a single-line `<input>` has `v-overflow-title`: on `pointerenter`, when the text is wider than the box, the input gets a `title` with the full value (source: pkg:src/components/MTextField.vue:283; pkg:src/composables/_fieldLayout.ts:82-117).
 - **Exposed methods**: `inputEl`, `focus()`, `blur()`, `select()`, `setSelectionRange()`; use them to focus the field in
-  a dialog or select a file name without its extension (source: pkg:src/components/MTextField.vue:163-174; lib@ed784d6:CHANGELOG.md:490).
+  a dialog or select a file name without its extension (source: pkg:src/components/MTextField.vue:163-174; lib@9f843a3:CHANGELOG.md:501).
 - **Outlined label cut-out**: `fieldBg` (or the background auto-detected from the nearest opaque ancestor) fills the
   label so it interrupts the border (source: pkg:src/composables/useFieldBg.ts:52-74).
 
@@ -105,7 +105,7 @@ text below, an optional leading icon, a clear button and a debounced change even
   CSS color or `var(--color-surface-container-low)` when the background is a gradient or image
   (source: pkg:src/composables/useFieldBg.ts:35-49; pkg:src/composables/useFieldBg.ts:72-101).
 - The disabled filled field uses on-surface at 4% for the container and 38% for text, label and border
-  (source: pkg:src/components/MTextField.vue:111; pkg:src/components/MTextField.vue:139; lib@ed784d6:CHANGELOG.md:991).
+  (source: pkg:src/components/MTextField.vue:111; pkg:src/components/MTextField.vue:139; lib@9f843a3:CHANGELOG.md:1002).
 - Layout contract: the root is a block-level flex column (`flex flex-col gap-1`) with no width, so it fills its parent (block flow) and the input is `w-full`; in a flex row give the field `class="flex-1 min-w-0"` or a width. The floating label is `absolute truncate`, so a long (translated) label is cut with an ellipsis rather than wrapped, and it is limited to the width of the field minus the clear/trailing inset (`end-12` when `clearable` or `#trailing`). The single-line input is fixed `h-14` (source: pkg:src/components/MTextField.vue:144-157; pkg:src/components/MTextField.vue:226-238; pkg:src/composables/_fieldLayout.ts:53-75).
 - The `#trailing` slot sits in an absolutely positioned box at `end-2`, vertically centred; the input reserves `pe-12` for it (clear button: `end-3`, 24px) (source: pkg:src/components/MTextField.vue:142; pkg:src/components/MTextField.vue:293-304).
 
@@ -250,7 +250,7 @@ function submit() {
 ## Pitfalls
 
 - `placeholder` is a prop since 1.11.0, shown only while the field is focused and empty (the label sits in the field otherwise); without it the input's placeholder is a single space used to float the label (source: pkg:src/components/MTextField.vue:37; pkg:src/components/MTextField.vue:149-150; pkg:src/components/MTextField.vue:262).
-- `maxlength`, `inputmode`, `pattern`, `readonly` and `enterkeyhint` reach the input since 1.11.0; with 1.10 or older they landed on the root `<div>`, and setting them through `inputEl` after mount is no longer needed. `data-*` still stays on the root, so a test selector `[data-testid=x] input` keeps working (source: pkg:src/composables/_splitAttrs.ts:3-11; lib@ed784d6:CHANGELOG.md:59).
+- `maxlength`, `inputmode`, `pattern`, `readonly` and `enterkeyhint` reach the input since 1.11.0; with 1.10 or older they landed on the root `<div>`, and setting them through `inputEl` after mount is no longer needed. `data-*` still stays on the root, so a test selector `[data-testid=x] input` keeps working (source: pkg:src/composables/_splitAttrs.ts:3-11; lib@9f843a3:CHANGELOG.md:70).
 - `type="number"` still emits strings; use `MNumberField` for numbers (source: pkg:src/components/MTextField.vue:157-161).
 - `errorLabel` is shown only when `error` is `true` and no `error` string is given; a rule message shows without `error` (source: pkg:src/composables/_useFieldValidation.ts:243-248).
 - `error` accepts `boolean | string` in the current version. The older `error` boolean + `errorLabel` pair still works (source: pkg:src/components/MTextField.vue:46-48).

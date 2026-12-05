@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:1490"
-  - "docs@a6729cf:src/pages/components/data-display/MEmoji.vue"
+  - "lib@9f843a3:CHANGELOG.md:1501"
+  - "docs@5c4de07:src/pages/components/data-display/MEmoji.vue"
   - "pkg:src/index.ts:247"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---

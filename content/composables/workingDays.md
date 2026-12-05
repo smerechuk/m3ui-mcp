@@ -13,8 +13,8 @@ sources:
   - "pkg:src/__tests__/ganttSchedule.test.ts"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:481"
-  - "docs@a6729cf:src/pages/components/gantt/MGantt.vue"
+  - "lib@9f843a3:CHANGELOG.md:492"
+  - "docs@5c4de07:src/pages/components/gantt/MGantt.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "test-read" }
 ---

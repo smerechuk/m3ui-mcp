@@ -15,10 +15,10 @@ sources:
   - "pkg:src/__tests__/MDrawCanvas.test.ts:95-109"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@ed784d6:CHANGELOG.md:485"
-  - "docs@a6729cf:src/pages/components/draw/MDrawToolbar.vue"
-  - "pkg:src/components/MMenu.vue:390"
-  - "pkg:src/components/MTooltip.vue:79"
+  - "lib@9f843a3:CHANGELOG.md:496"
+  - "docs@5c4de07:src/pages/components/draw/MDrawToolbar.vue"
+  - "pkg:src/components/MMenu.vue:391"
+  - "pkg:src/components/MTooltip.vue:80"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -33,7 +33,7 @@ verified:
 
 ### When to use
 
-- Standard drawing/annotation toolbars inside `MDrawCanvas`, optionally restricted to a subset of `tools`, custom `colors` swatches, or custom `sizes` with extra actions in `#default` and `#end` (source: pkg:src/components/MDrawToolbar.vue:20-37; docs@a6729cf:src/pages/components/draw/MDrawToolbar.vue).
+- Standard drawing/annotation toolbars inside `MDrawCanvas`, optionally restricted to a subset of `tools`, custom `colors` swatches, or custom `sizes` with extra actions in `#default` and `#end` (source: pkg:src/components/MDrawToolbar.vue:20-37; docs@5c4de07:src/pages/components/draw/MDrawToolbar.vue).
 
 ### When not to use
 
@@ -137,7 +137,7 @@ const items = ref([])
 - **It scrolls sideways with the scrollbar hidden on narrow canvases**: the pill is `max-w-[calc(100%-16px)] overflow-x-auto` with `[scrollbar-width:none]` and every item `shrink-0`; with the default 13 tools, 8 swatches, 4 sizes and history it is wider than a phone screen, and the cut-off items are reachable only by swiping. Trim `tools`, `colors` and `sizes` for small canvases (source: pkg:src/components/MDrawToolbar.vue:32-34; pkg:src/components/MDrawToolbar.vue:76).
 - **Swatch matching is by lower-cased string**: a color is "selected" only when `d.color` equals the swatch string ignoring case; `rgb()` or named colors never match and show on the custom button (source: pkg:src/components/MDrawToolbar.vue:72; pkg:src/components/MDrawToolbar.vue:119).
 - **Placement is absolute in `@layer base`** (`bottom: 16px; left: 50%; transform: translateX(-50%)`), so the parent (`MDrawCanvas`) must be positioned; to move it use utilities such as `top-4 bottom-auto`, and note that a Tailwind `-translate-x-1/2` class adds to, not replaces, the base `transform` (source: pkg:src/components/MDrawToolbar.vue:162-170).
-- **Group dropdowns and tooltips are teleported to `<body>`** (`MMenu`, `MTooltip`), so the pill's `overflow` does not clip them (source: pkg:src/components/MMenu.vue:390; pkg:src/components/MTooltip.vue:79).
+- **Group dropdowns and tooltips are teleported to `<body>`** (`MMenu`, `MTooltip`), so the pill's `overflow` does not clip them (source: pkg:src/components/MMenu.vue:391; pkg:src/components/MTooltip.vue:80).
 - Rendering `MDrawToolbar` outside `<MDrawCanvas>` throws `MDrawToolbar must be inside <MDrawCanvas>` (source: pkg:src/components/MDrawToolbar.vue:39-40).
 - If `MDrawCanvas` is `readonly`, `MDrawToolbar` still renders enabled tool/color buttons; hide the toolbar yourself when in read-only mode (inferred from source: pkg:src/components/MDrawToolbar.vue:76-159).
 

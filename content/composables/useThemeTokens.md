@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/_storageKeys.ts"
   - "pkg:src/components/MScheme.vue"
   - "pkg:src/__tests__/useThemeTokens.test.ts"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/useThemeTokens.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/useThemeTokens.vue"
   - "https://m3ui.dev/composables/usethemetokens.md"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
@@ -159,7 +159,7 @@ const series = computed(() => [
 </template>
 ```
 
-`MChart` already goes through `useThemeTokens` for its axes, legend and tooltips (source: lib@ed784d6:CHANGELOG.md:565), so use this composable only for colours you pass in yourself.
+`MChart` already goes through `useThemeTokens` for its axes, legend and tooltips (source: lib@9f843a3:CHANGELOG.md:576), so use this composable only for colours you pass in yourself.
 
 ## Pitfalls
 
@@ -167,10 +167,10 @@ const series = computed(() => [
 - Only colour tokens are read (`--color-<name>`); typescale, radius or other tokens cannot be requested (source: pkg:src/composables/useThemeTokens.ts:62).
 - An unknown token name yields an empty string, not an error (inferred from source: pkg:src/composables/useThemeTokens.ts:62).
 - A chart library that animates colour changes itself gets a double animation with `live: true`; the default is off for that reason (source: pkg:src/composables/useThemeTokens.ts:7-13).
-- It always reads `<html>`, so inside an `MScheme` subtree it reports the app's colours, not the subtree's scheme (inferred from source: pkg:src/composables/useThemeTokens.ts:61; pkg:src/components/MScheme.vue:1-40).
+- It always reads `<html>`, so inside an `MScheme` subtree it reports the app's colours, not the subtree's scheme (inferred from source: pkg:src/composables/useThemeTokens.ts:61; pkg:src/components/MScheme.vue:1-41).
 - `live` values in the middle of a Firefox switch are `rgba()` strings, not hex; do not parse them as `#rrggbb` (source: pkg:src/composables/useThemeTokens.ts:40-46).
 
 ## Demo
 
 - Docs: https://m3ui.dev/composables/usethemetokens.md
-- Source: docs@a6729cf:src/pages/composables/useThemeTokens.vue
+- Source: docs@5c4de07:src/pages/composables/useThemeTokens.vue

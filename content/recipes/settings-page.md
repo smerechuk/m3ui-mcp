@@ -19,7 +19,7 @@ sources:
   - "pkg:src/components/MSwitch.vue:248-251"
   - "pkg:src/components/MSegmentedButton.vue:11-31"
   - "pkg:src/components/MSegmentedButton.vue:53-83"
-  - "pkg:src/components/MSelect.vue:32-74"
+  - "pkg:src/components/MSelect.vue:33-75"
   - "pkg:src/components/MSection.vue:2-12"
 verified:
   by: "R2"

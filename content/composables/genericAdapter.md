@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/useMapLayers.ts"
   - "pkg:src/__tests__/MMapLayers.test.ts"
   - "pkg:src/map.ts"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/useMapLayers.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/useMapLayers.vue"
   - "https://m3ui.dev/composables/usemaplayers.md"
 verified: { by: "v04-map-media-pdf", at: "2026-11-28", method: "test-read" }
 ---

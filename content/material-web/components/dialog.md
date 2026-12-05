@@ -21,9 +21,9 @@ sources:
   - "material-web@875a8b6:tokens/versions/v0_192/_md-comp-dialog.scss"
   - "https://m3.material.io/components/dialogs"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MDialog.vue:41-68"
-  - "pkg:src/components/MDialog.vue:109-114"
-  - "pkg:src/components/MDialog.vue:158-177"
+  - "pkg:src/components/MDialog.vue:42-69"
+  - "pkg:src/components/MDialog.vue:110-115"
+  - "pkg:src/components/MDialog.vue:159-178"
   - "pkg:src/composables/_useEscapeStack.ts"
   - "pkg:src/composables/_useScrollLock.ts"
   - "pkg:src/composables/_useFocusTrap.ts"
@@ -79,13 +79,13 @@ the dialog is reported.
   `persistent`, `fullscreen`, `closable`, `closeLabel`, `bare`; slots `default`, `icon`, `title`, `actions`
   (source: pkg:dist/api.json). Root is `<Teleport to="body">`; the surface has `role="dialog"`, `aria-modal="true"`,
   `aria-labelledby` the title (or `aria-label` when `bare`)
-  (source: pkg:src/components/MDialog.vue:158-177).
+  (source: pkg:src/components/MDialog.vue:159-178).
 - `MConfirmDialog`: `v-model`, `title`, `message`, `confirmLabel`, `cancelLabel`, `danger`, `loading`; emits `confirm`
   (source: pkg:dist/api.json). This is the M3UI shape of `type="alert"`.
 - Escape goes through a shared stack so only the top surface closes; a `persistent` dialog on top swallows Escape
   (source: pkg:src/composables/_useEscapeStack.ts). Scroll lock is counted across stacked modals
   (source: pkg:src/composables/_useScrollLock.ts). Both are internal (not exported).
-- A divider above the actions shows only while content has more to scroll (source: pkg:src/components/MDialog.vue:109-114).
+- A divider above the actions shows only while content has more to scroll (source: pkg:src/components/MDialog.vue:110-115).
 
 ## Differences
 
@@ -93,7 +93,7 @@ the dialog is reported.
 |---|---|---|
 | Implementation | native `<dialog>` + `showModal()` | Teleport + `role="dialog"` `aria-modal` |
 | Focus trap | built in (sentinels), `no-focus-trap` | built in since 1.11.0 (shared `_useFocusTrap`; Tab cycles inside the top-most surface), no opt-out; the page behind is not `inert` (source: pkg:src/composables/_useFocusTrap.ts:3-12) |
-| Initial focus | first focusable, or `[autofocus]` | `[autofocus]`/`[data-autofocus]`, else the first control (the close button skipped), else the surface (source: pkg:src/components/MDialog.vue:116-126) |
+| Initial focus | first focusable, or `[autofocus]` | `[autofocus]`/`[data-autofocus]`, else the first control (the close button skipped), else the surface (source: pkg:src/components/MDialog.vue:117-127) |
 | Return focus on close | native `<dialog>` restores it | restored to the opener unless the user moved focus elsewhere (source: pkg:src/composables/_useFocusTrap.ts:84-135) |
 | Alert variant | `type="alert"` → `role="alertdialog"` | `MConfirmDialog` (still `role="dialog"`) |
 | Result | `returnValue` from `form method=dialog` buttons | `v-model` + your own button handlers; `confirm` event on `MConfirmDialog` |

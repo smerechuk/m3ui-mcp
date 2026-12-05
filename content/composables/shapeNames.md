@@ -16,8 +16,8 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
   - "pkg:src/__tests__/MShape.test.ts"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/layout/MShape.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/layout/MShape.vue"
   - "https://m3ui.dev/components/layout/mshape.md"
   - "https://m3.material.io/styles/shape/overview-principles"
   - "pkg:dist/index.d.ts"
@@ -30,8 +30,8 @@ The array of the 35 shape names `MShape` accepts (`'Circle'`, `'Cookie9Sided'`, 
 
 ## Usage
 
-- Use it to build a shape picker, to pick a shape by index or by hash, or to type your own mapping, instead of copying the names (source: docs@a6729cf:src/pages/components/layout/MShape.vue:23).
-- The same names are valid for `useConfetti`'s `shapes`, `v-sparkle`'s `shapes` and a firework burst's `shape`, so a list built from it works there too (source: pkg:src/composables/useConfetti.ts:12; pkg:src/directives/vSparkle.ts:17-18; lib@ed784d6:CHANGELOG.md:606).
+- Use it to build a shape picker, to pick a shape by index or by hash, or to type your own mapping, instead of copying the names (source: docs@5c4de07:src/pages/components/layout/MShape.vue:23).
+- The same names are valid for `useConfetti`'s `shapes`, `v-sparkle`'s `shapes` and a firework burst's `shape`, so a list built from it works there too (source: pkg:src/composables/useConfetti.ts:12; pkg:src/directives/vSparkle.ts:17-18; lib@9f843a3:CHANGELOG.md:617).
 - M3 principle behind it: the expanded shape family and morphing between shapes (https://m3.material.io/styles/shape/overview-principles). M3UI implements it as `MShape`; app-wide corner radii are a separate scale (`rounded-*` tokens), see `get_guideline` for shape.
 
 ### Names
@@ -45,7 +45,7 @@ A constant array of string literals. The element type is the union accepted by `
 ## Behavior
 
 - It is the same array `shape-morph` exports; nothing is added or filtered by M3UI (source: pkg:src/components/MShape.vue:1-3).
-- `shape-morph` is a hard runtime dependency (`^0.4.0`) of the main entry, a small port of androidx `graphics-shapes` (source: pkg:package.json:293; lib@ed784d6:CHANGELOG.md:980).
+- `shape-morph` is a hard runtime dependency (`^0.4.0`) of the main entry, a small port of androidx `graphics-shapes` (source: pkg:package.json:293; lib@9f843a3:CHANGELOG.md:991).
 - Changing `MShape`'s `shape` between two names spring-morphs between them; the list order has no meaning for morphing (source: pkg:src/components/MShape.vue:72-93).
 
 ## Examples
@@ -159,4 +159,4 @@ defineProps<{ zones: { code: string; shape: Name }[] }>()
 ## Demo
 
 - Docs: https://m3ui.dev/components/layout/mshape.md
-- Source: docs@a6729cf:src/pages/components/layout/MShape.vue
+- Source: docs@5c4de07:src/pages/components/layout/MShape.vue

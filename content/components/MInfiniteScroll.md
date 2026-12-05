@@ -14,7 +14,7 @@ sources:
   - "pkg:src/composables/useLocale.ts:141-142"
   - "pkg:src/composables/useLocale.ts:776-777"
   - "pkg:dist/api.json"
-  - "docs@a6729cf:src/pages/components/utility/MInfiniteScroll.vue"
+  - "docs@5c4de07:src/pages/components/utility/MInfiniteScroll.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

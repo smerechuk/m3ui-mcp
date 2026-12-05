@@ -107,13 +107,13 @@ sources:
   - "pkg:src/components/MButtonGroup.vue:90-94"
   - "pkg:src/components/MTopAppBar.vue:250-255"
   - "pkg:src/components/MCheckbox.vue:61-69"
-  - "pkg:src/components/MDialog.vue:105-115"
-  - "pkg:src/components/MDialog.vue:173-175"
+  - "pkg:src/components/MDialog.vue:106-116"
+  - "pkg:src/components/MDialog.vue:174-176"
   - "pkg:src/components/MMenu.vue"
   - "pkg:src/components/MAlert.vue:36-46"
   - "pkg:src/components/MChip.vue:41"
   - "pkg:src/composables/_useEscapeStack.ts:1-35"
-  - "pkg:src/components/MContainerTransform.vue:182-201"
+  - "pkg:src/components/MContainerTransform.vue:183-202"
   - "pkg:src/composables/useConfetti.ts:118"
   - "pkg:src/composables/useScrollReveal.ts:51"
   - "pkg:src/components/MAnimatedNumber.vue:139-213"
@@ -123,7 +123,7 @@ sources:
   - "pkg:src/components/MTransition.vue"
   - "pkg:src/components/MIconButton.vue:188-191"
   - "pkg:src/composables/_useFocusTrap.ts"
-  - "lib@ed784d6:CHANGELOG.md"
+  - "lib@9f843a3:CHANGELOG.md"
 verified:
   by: "A3"
   at: "2026-11-26"
@@ -143,7 +143,7 @@ target for small `MButton` and `MIconButton` on touch screens. Button groups, ch
 ### touch-target-48
 
 `MButton` is 32/40/56/96/136px high by tier (source: pkg:src/components/MButton.vue:152-156). Since 1.11.0 `MButton` and `MIconButton` add an
-invisible `::after` box of at least 48x48px on coarse pointers, so `xs` and `sm` are 48px targets on a phone while the drawn button keeps its size (source: pkg:src/components/MButton.vue:111-117; pkg:src/components/MIconButton.vue:188-191; lib@ed784d6:CHANGELOG.md:61).
+invisible `::after` box of at least 48x48px on coarse pointers, so `xs` and `sm` are 48px targets on a phone while the drawn button keeps its size (source: pkg:src/components/MButton.vue:111-117; pkg:src/components/MIconButton.vue:188-191; lib@9f843a3:CHANGELOG.md:72).
 `MCheckbox` keeps a 40px state layer around an 18px box (source: pkg:src/components/MCheckbox.vue:61-69), which is below
 48. Button groups: M3 asks 48x48 per button (source: https://m3.material.io/components/button-groups/accessibility);
 `MButtonGroup` heights are 32/40/56/64/80 (source: pkg:src/components/MButtonGroup.vue:90-94).
@@ -166,12 +166,12 @@ locale reads English labels.
 
 ### modal-focus-and-escape
 
-`MDialog` has `role="dialog"`, `aria-modal="true"` and `aria-labelledby` pointing at the title when there is one (source: pkg:src/components/MDialog.vue:173-175),
-scroll lock and an Escape stack where only the top surface closes (source: pkg:src/components/MDialog.vue:112-113;
+`MDialog` has `role="dialog"`, `aria-modal="true"` and `aria-labelledby` pointing at the title when there is one (source: pkg:src/components/MDialog.vue:174-176),
+scroll lock and an Escape stack where only the top surface closes (source: pkg:src/components/MDialog.vue:113-114;
 pkg:src/composables/_useEscapeStack.ts:1-35). Since 1.11.0 the modal surfaces share one focus trap: focus moves to an
 `autofocus` element or the first control on open, Tab stays inside the top-most surface, and focus goes back to the
-opener on close (source: pkg:src/composables/_useFocusTrap.ts:3-12; pkg:src/components/MDialog.vue:116-126).
-`MContainerTransform` does focus and return focus on its own (source: pkg:src/components/MContainerTransform.vue:182-201).
+opener on close (source: pkg:src/composables/_useFocusTrap.ts:3-12; pkg:src/components/MDialog.vue:117-127).
+`MContainerTransform` does focus and return focus on its own (source: pkg:src/components/MContainerTransform.vue:183-202).
 The page behind is not made `inert`; screen readers rely on `aria-modal`.
 
 ### reduce-motion

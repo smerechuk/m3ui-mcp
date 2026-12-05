@@ -206,7 +206,7 @@ const isFalse = (s: { present: boolean, value: string | null }) => !s.present ||
  */
 function checkHazards(run: Run, el: ElNode, c: ComponentRecord, tag: string, mode: 'nuxt' | 'vue') {
   // Grouped expressive menus re-render their VNodes through `<component :is="() => group">`: Nuxt SSR reports a hydration mismatch (MMenu card, Pitfalls).
-  // source: pkg:src/components/MMenu.vue:439; pkg:src/components/MContextMenu.vue:360
+  // source: pkg:src/components/MMenu.vue:440; pkg:src/components/MContextMenu.vue:361
   if ((c.name === 'MMenu' || c.name === 'MContextMenu') && mode === 'nuxt' && propState(el, 'variant').value === 'expressive') {
     const gapped = [...walkElements(el.children)].find(child => child.tagType === 1 && tagToPascal(child.tag) === 'MMenuDivider' && !isFalse(propState(child, 'gap')))
     if (gapped) {

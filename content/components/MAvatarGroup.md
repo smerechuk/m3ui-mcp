@@ -15,14 +15,14 @@ sources:
   - "pkg:src/__tests__/backlogComponents.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:104"
-  - "docs@a6729cf:src/pages/components/data-display/MAvatarGroup.vue"
+  - "lib@9f843a3:CHANGELOG.md:115"
+  - "docs@5c4de07:src/pages/components/data-display/MAvatarGroup.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MAvatarGroup` shows a stack of overlapping avatars for the people on something (a document's editors, a chat's members, who is here now), with an optional presence dot on each and a "+N" for the rest. Hovering or focusing the stack spreads it out, and each avatar names its person in a tooltip. (source: pkg:src/components/MAvatarGroup.vue:2-10; lib@ed784d6:CHANGELOG.md:104)
+`MAvatarGroup` shows a stack of overlapping avatars for the people on something (a document's editors, a chat's members, who is here now), with an optional presence dot on each and a "+N" for the rest. Hovering or focusing the stack spreads it out, and each avatar names its person in a tooltip. (source: pkg:src/components/MAvatarGroup.vue:2-10; lib@9f843a3:CHANGELOG.md:115)
 
 ## Usage
 
@@ -50,7 +50,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Accessibility
 
 - Each avatar is focusable (`tabindex="0"`) with `aria-label` set to the name; the container is `role="group"`. (source: pkg:src/components/MAvatarGroup.vue:76; pkg:src/components/MAvatarGroup.vue:85-86)
-- The "+N" button has an `aria-label` from locale key `avatarGroupMore` (`{count} more`) and a tooltip listing the hidden names. (source: pkg:src/components/MAvatarGroup.vue:69; pkg:src/components/MAvatarGroup.vue:108-112; pkg:src/composables/useLocale.ts:388; pkg:src/composables/useLocale.ts:1304)
+- The "+N" button has an `aria-label` from locale key `avatarGroupMore` (`{count} more`) and a tooltip listing the hidden names. (source: pkg:src/components/MAvatarGroup.vue:69; pkg:src/components/MAvatarGroup.vue:108-112; pkg:src/composables/useLocale.ts:388; pkg:src/composables/useLocale.ts:1326)
 - Presence dots are `aria-hidden`; the status is visual only (inferred from source: pkg:src/components/MAvatarGroup.vue:98-104).
 
 ## SSR / Nuxt

@@ -16,8 +16,8 @@ sources:
   - "pkg:src/plugin.ts"
   - "pkg:src/__tests__/useColorPalette.test.ts"
   - "pkg:src/__tests__/dynamicColor.test.ts"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/useColorPalette.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/useColorPalette.vue"
   - "https://m3ui.dev/composables/usecolorpalette.md"
   - "nuxt:dist/runtime/plugin.js:29-34"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -31,7 +31,7 @@ Runtime control of the colour palette (one of 40 built-in ones, a custom one, or
 
 - Use it for a palette picker, a "brand colour" setting, or an accessibility contrast control. Light/dark is separate: see `useTheme`.
 - For a fixed brand scheme in the whole app, prefer `createM3UI({ seed })` or `createM3UI({ palette, persistPalette: false })`; use `setSeed()` when the user supplies the colour at runtime (source: pkg:src/composables/useColorPalette.ts:372-376).
-- To give a single subtree its own scheme without touching the app's, use `MScheme` (it builds the scheme from a seed, an image or a palette) (source: pkg:src/components/MScheme.vue:84-86).
+- To give a single subtree its own scheme without touching the app's, use `MScheme` (it builds the scheme from a seed, an image or a palette) (source: pkg:src/components/MScheme.vue:85-87).
 - Build a picker from the returned `palettes` list; each item is `{ id, label, seed }`, and `seed` is the palette's key colour you can paint as a swatch (source: pkg:src/composables/useColorPalette.ts:7-15).
 
 ## Returns
@@ -204,5 +204,5 @@ const valid = () => /^#[0-9a-fA-F]{6}$/.test(brand.value)
 ## Demo
 
 - Docs page: https://m3ui.dev/composables/usecolorpalette.md
-- Palette generator demo: docs@a6729cf:src/pages/PalettesPage.vue
-- Source: docs@a6729cf:src/pages/composables/useColorPalette.vue
+- Palette generator demo: docs@5c4de07:src/pages/PalettesPage.vue
+- Source: docs@5c4de07:src/pages/composables/useColorPalette.vue

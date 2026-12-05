@@ -14,11 +14,11 @@ sources:
   - "pkg:src/__tests__/MKbd.test.ts:5-33"
   - "pkg:src/__tests__/ssr.test.ts:29"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:1170"
-  - "docs@a6729cf:src/pages/components/layout/MKbd.vue"
-  - "docs@a6729cf:src/examples/dashboard/components/TopBar.vue:32"
-  - "docs@a6729cf:src/examples/mail/components/ShortcutsDialog.vue:20"
-  - "docs@a6729cf:src/examples/photo/components/ShortcutsDialog.vue:32-38"
+  - "lib@9f843a3:CHANGELOG.md:1181"
+  - "docs@5c4de07:src/pages/components/layout/MKbd.vue"
+  - "docs@5c4de07:src/examples/dashboard/components/TopBar.vue:32"
+  - "docs@5c4de07:src/examples/mail/components/ShortcutsDialog.vue:20"
+  - "docs@5c4de07:src/examples/photo/components/ShortcutsDialog.vue:32-38"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -30,7 +30,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Displaying shortcut hints inside command palette triggers (`MCommandPalette`, `MSpotlightSearch`), tooltips (`MTooltip`), menus or keyboard-shortcut cheat sheets paired with `MHotkeys` (source: pkg:src/components/MKbd.vue:3-4; docs@a6729cf:src/examples/dashboard/components/TopBar.vue:32; docs@a6729cf:src/examples/mail/components/ShortcutsDialog.vue:20).
+- Displaying shortcut hints inside command palette triggers (`MCommandPalette`, `MSpotlightSearch`), tooltips (`MTooltip`), menus or keyboard-shortcut cheat sheets paired with `MHotkeys` (source: pkg:src/components/MKbd.vue:3-4; docs@5c4de07:src/examples/dashboard/components/TopBar.vue:32; docs@5c4de07:src/examples/mail/components/ShortcutsDialog.vue:20).
 
 ### When not to use
 

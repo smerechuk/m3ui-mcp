@@ -14,15 +14,15 @@ sources:
   - "pkg:src/__tests__/games.test.ts:219-228"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:18"
-  - "lib@ed784d6:CHANGELOG.md:27"
-  - "docs@a6729cf:src/pages/components/games/MCoinFlip.vue"
+  - "lib@9f843a3:CHANGELOG.md:29"
+  - "lib@9f843a3:CHANGELOG.md:38"
+  - "docs@5c4de07:src/pages/components/games/MCoinFlip.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MCoinFlip` is a coin tossed in 3D that lands heads or tails. `flip('tails')` lands on that side; `flip()` draws it with `crypto.getRandomValues`. The side showing is a `v-model`. The faces are an icon and a word by default, or anything through `#heads` / `#tails` (a logo, a crest, a photo) (source: pkg:src/components/MCoinFlip.vue:5-14; lib@ed784d6:CHANGELOG.md:27). Since 1.13.0 the coin has thickness: an edge shows while it turns (source: lib@ed784d6:CHANGELOG.md:18; pkg:src/components/MCoinFlip.vue:59-66). Not an M3 component.
+`MCoinFlip` is a coin tossed in 3D that lands heads or tails. `flip('tails')` lands on that side; `flip()` draws it with `crypto.getRandomValues`. The side showing is a `v-model`. The faces are an icon and a word by default, or anything through `#heads` / `#tails` (a logo, a crest, a photo) (source: pkg:src/components/MCoinFlip.vue:5-14; lib@9f843a3:CHANGELOG.md:38). Since 1.13.0 the coin has thickness: an edge shows while it turns (source: lib@9f843a3:CHANGELOG.md:29; pkg:src/components/MCoinFlip.vue:59-66). Not an M3 component.
 
 ## Usage
 

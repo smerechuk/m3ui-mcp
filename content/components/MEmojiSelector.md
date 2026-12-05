@@ -18,16 +18,16 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:752"
-  - "lib@ed784d6:CHANGELOG.md:800"
-  - "lib@ed784d6:CHANGELOG.md:809"
-  - "docs@a6729cf:src/pages/components/data-display/MEmojiSelector.vue"
+  - "lib@9f843a3:CHANGELOG.md:763"
+  - "lib@9f843a3:CHANGELOG.md:811"
+  - "lib@9f843a3:CHANGELOG.md:820"
+  - "docs@5c4de07:src/pages/components/data-display/MEmojiSelector.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-`MEmojiSelector` is an Android/Gboard-style Unicode Emoji 15.0 picker with a sticky category bar, localStorage-backed recently used emojis, lazy-loaded CLDR localized + English search, Fitzpatrick skin-tone variants, hovered/focused preview footer, and roving keyboard navigation (source: pkg:src/components/MEmojiSelector.vue:2-17; lib@ed784d6:CHANGELOG.md:809).
+`MEmojiSelector` is an Android/Gboard-style Unicode Emoji 15.0 picker with a sticky category bar, localStorage-backed recently used emojis, lazy-loaded CLDR localized + English search, Fitzpatrick skin-tone variants, hovered/focused preview footer, and roving keyboard navigation (source: pkg:src/components/MEmojiSelector.vue:2-17; lib@9f843a3:CHANGELOG.md:820).
 
 ## Usage
 

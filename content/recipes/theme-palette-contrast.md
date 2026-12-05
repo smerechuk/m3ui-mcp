@@ -11,13 +11,13 @@ sources:
   - "https://m3.material.io/styles/color/dynamic-color/overview"
   - "https://m3.material.io/foundations/designing/color-contrast"
   - "pkg:src/composables/useTheme.ts:6-81"
-  - "pkg:src/composables/_themeTransition.ts:41-47"
+  - "pkg:src/composables/_themeTransition.ts:45-51"
   - "pkg:src/composables/useColorPalette.ts:105-136"
   - "pkg:src/composables/useColorPalette.ts:217-242"
   - "pkg:src/composables/useColorPalette.ts:269-319"
   - "pkg:src/plugin.ts:41-71"
   - "pkg:src/components/MSegmentedButton.vue:53-83"
-  - "pkg:src/components/MColorPicker.vue:199"
+  - "pkg:src/components/MColorPicker.vue:200"
   - "pkg:package.json:100-101"
   - "nuxt:dist/module.d.mts:24-60"
   - "nuxt:dist/runtime/plugin.js:20-35"
@@ -39,7 +39,7 @@ Do not build it for a single on/off dark mode toggle in a top bar (`useTheme().c
 - `useTheme()` (Nuxt: `useM3Theme()`): `theme` (`'light' | 'dark' | 'system'`) and `cycle()`. It toggles the `dark` class on `<html>` and stores the choice in localStorage and a cookie (source: pkg:src/composables/useTheme.ts:23-32; pkg:src/composables/useTheme.ts:59-65).
 - `useColorPalette()` (Nuxt: `useM3ColorPalette()`): `palette`, `palettes` (a list of `{ id, label, seed }`), `set(id)`, `setSeed(hex, options?)`, `seed`, `contrast`, `activeContrast`, `setContrast(level)`, `persistPalette`, `setPersistPalette(on)` (source: pkg:src/composables/useColorPalette.ts:269-319).
 - `MSegmentedButton`: three to four options of one choice; used for the theme and for the contrast level (source: pkg:src/components/MSegmentedButton.vue:53-83).
-- `MColorPicker`: the brand color field; it emits on every move of the pointer while picking (source: pkg:src/components/MColorPicker.vue:199).
+- `MColorPicker`: the brand color field; it emits on every move of the pointer while picking (source: pkg:src/components/MColorPicker.vue:200).
 - `seedFromImage(file)`: a seed color from a logo, browser only. `useDebounce`: so a picker does not regenerate a scheme per pixel.
 - Module options in `nuxt.config.ts` (`m3ui`): `cookies` and `themeScript` (both default `true`), `palette`, `contrast`, `themeColor`, `persistPalette` (source: nuxt:dist/module.d.mts:24-60; pkg:src/plugin.ts:41-71).
 
@@ -253,7 +253,7 @@ One column, each group a heading and one control; the segmented buttons are 40 p
 
 ## Wide window
 
-The same page in a column of `max-w-2xl`, six swatches per row. Next to the form, a live preview of a card or a list row shows the effect; the screen itself already is the preview, because the theme change animates over 250 ms and applies at once (source: pkg:src/composables/_themeTransition.ts:41-47). In multi-user apps, keep workspace-wide brand color settings separate from personal theme and contrast preferences so an admin does not overwrite team branding while adjusting personal display settings.
+The same page in a column of `max-w-2xl`, six swatches per row. Next to the form, a live preview of a card or a list row shows the effect; the screen itself already is the preview, because the theme change animates over 250 ms and applies at once (source: pkg:src/composables/_themeTransition.ts:45-51). In multi-user apps, keep workspace-wide brand color settings separate from personal theme and contrast preferences so an admin does not overwrite team branding while adjusting personal display settings.
 
 ## Pitfalls
 

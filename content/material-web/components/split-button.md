@@ -16,8 +16,8 @@ sources:
   - "material-web@875a8b6:labs/README.md:3-6"
   - "https://m3.material.io/components/split-button"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MSplitButton.vue:16-31"
-  - "pkg:src/components/MSplitButton.vue:196-231"
+  - "pkg:src/components/MSplitButton.vue:17-32"
+  - "pkg:src/components/MSplitButton.vue:197-232"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -49,7 +49,7 @@ Give the leading button a text label and the trailing one `aria-label="More opti
   `sm` default), `disabled`, `items` (`SplitButtonItem[]`), `rippleColor`; event `click` (main action); slot `menu`
   (source: pkg:dist/api.json).
 - The toggle button has `aria-label` from the locale ("menu"), `aria-haspopup="menu"` and `aria-expanded`
-  (source: pkg:src/components/MSplitButton.vue:209). Shapes use asymmetric radii (outer `r`, inner `ri`) per size.
+  (source: pkg:src/components/MSplitButton.vue:210). Shapes use asymmetric radii (outer `r`, inner `ri`) per size.
 
 ## Differences
 

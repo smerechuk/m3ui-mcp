@@ -27,11 +27,11 @@ sources:
   - "pkg:src/composables/_useScrollLock.ts"
   - "pkg:src/composables/_useMenuNav.ts"
   - "pkg:src/composables/_tooltipTrigger.ts"
-  - "pkg:src/components/MDialog.vue:109-177"
-  - "pkg:src/components/MMenu.vue:294-388"
+  - "pkg:src/components/MDialog.vue:110-178"
+  - "pkg:src/components/MMenu.vue:295-389"
   - "pkg:src/components/MList.vue:64-236"
-  - "pkg:src/components/MSelect.vue:154-181"
-  - "pkg:src/components/MLightbox.vue:691-706"
+  - "pkg:src/components/MSelect.vue:155-182"
+  - "pkg:src/components/MLightbox.vue:692-707"
   - "pkg:src/composables/_useFocusTrap.ts"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
@@ -94,7 +94,7 @@ Material Web menus combine the list controller with:
   (source: material-web@875a8b6:menu/internal/menu.ts:273-322, material-web@875a8b6:menu/internal/menu.ts:545-625 and
   material-web@875a8b6:menu/internal/submenu/sub-menu.ts:340-410).
 
-M3UI's `MMenu` (source: pkg:src/components/MMenu.vue:294-388):
+M3UI's `MMenu` (source: pkg:src/components/MMenu.vue:295-389):
 
 - focuses the first item on open; **document-level** ArrowUp/ArrowDown move focus with wrap; outside `mousedown` and any
   scroll outside the menu close it; Escape closes through the stack (a pushed submenu first steps back);
@@ -116,14 +116,14 @@ focusable child, including when focus comes from outside the window; `aria-label
 M3UI `MDialog`:
 
 - `role="dialog"`, `aria-modal="true"`, `aria-labelledby` title; Teleport to `body`
-  (source: pkg:src/components/MDialog.vue:158-177).
+  (source: pkg:src/components/MDialog.vue:159-178).
 - `_useScrollLock`: counted `body { overflow: hidden }`, so stacked modals unlock only when the last closes.
 - `_useEscapeStack`: one document `keydown` listener, Escape goes to the **top** surface only and is
   `preventDefault`ed; a `persistent` dialog on top takes it and does nothing
   (source: pkg:src/composables/_useEscapeStack.ts). `MSelect` stops Escape propagation while its list is open so the
   dialog around it stays.
 - **Focus trap with initial and return focus** since 1.11.0, shared by `MDialog`, `MBottomSheet`, `MSideSheet`, the modal
-  `MNavigationDrawer` and `MNavigationRail`, `MCommandPalette` and `MSpotlightSearch`: focus goes to `[autofocus]` or the first control, Tab cycles inside the top-most surface, focus returns to the opener (source: pkg:src/composables/_useFocusTrap.ts:3-12). `MLightbox` has its own `trapFocus` (source: pkg:src/components/MLightbox.vue:691-706).
+  `MNavigationDrawer` and `MNavigationRail`, `MCommandPalette` and `MSpotlightSearch`: focus goes to `[autofocus]` or the first control, Tab cycles inside the top-most surface, focus returns to the opener (source: pkg:src/composables/_useFocusTrap.ts:3-12). `MLightbox` has its own `trapFocus` (source: pkg:src/components/MLightbox.vue:692-707).
 - `inert` appears on `MToolbar`, `MListDetail` and `MContainerTransform` (for hidden parts), not on the page behind a
   dialog.
 
@@ -136,7 +136,7 @@ Material Web `md-select`: `role="combobox"` field with `aria-expanded`, `aria-co
 `role="option"` items; Space/Enter/ArrowDown open, Home/End open on first/last; typeahead on a closed select;
 `aria-live="polite"` on the label while typing (source: material-web@875a8b6:select/internal/select.ts:390-410,
 :515-570). M3UI `MSelect` has the combobox/listbox attributes (including `aria-activedescendant`) but arrows **change
-the value immediately**, no Home/End or typeahead (source: pkg:src/components/MSelect.vue:154-181).
+the value immediately**, no Home/End or typeahead (source: pkg:src/components/MSelect.vue:155-182).
 
 ## 6. Tooltips
 

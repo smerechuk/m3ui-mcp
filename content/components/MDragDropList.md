@@ -15,11 +15,11 @@ sources:
   - "pkg:src/composables/useLocale.ts:203-207"
   - "pkg:src/composables/useLocale.ts:833-837"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:564"
-  - "lib@ed784d6:CHANGELOG.md:872-875"
-  - "lib@ed784d6:CHANGELOG.md:891"
-  - "lib@ed784d6:CHANGELOG.md:906-908"
-  - "docs@a6729cf:src/pages/components/utility/MDragDropList.vue"
+  - "lib@9f843a3:CHANGELOG.md:575"
+  - "lib@9f843a3:CHANGELOG.md:883-886"
+  - "lib@9f843a3:CHANGELOG.md:902"
+  - "lib@9f843a3:CHANGELOG.md:917-919"
+  - "docs@5c4de07:src/pages/components/utility/MDragDropList.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -55,11 +55,11 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - Interactive child exemption: `pointerdown` originating inside `input, textarea, select, button, a, label, [contenteditable]` never starts a drag unless the press originates from a drag handle (source: pkg:src/components/MDragDropList.vue:173-180; pkg:src/__tests__/MDragDropList.test.ts:75-87).
 - Spring physics & FLIP: sibling displacement and drop settling run a `requestAnimationFrame()` spring (`dampingRatio: 0.9`, `stiffness: 700`) directly writing `style.transform`; before-update and updated lifecycle hooks also FLIP-animate external or keyboard array updates (source: pkg:src/components/MDragDropList.vue:68-79; pkg:src/components/MDragDropList.vue:139-167; pkg:src/components/MDragDropList.vue:327-353).
 - Events: dropping at a new index emits both `update:modelValue` (new reordered array) and `reorder` (`{ from, to, items }`) (source: pkg:src/components/MDragDropList.vue:306-312).
-- Keyboard reordering: pressing `Space` or `Enter` on a focused row (or handle) grabs it; `ArrowUp`/`ArrowDown` moves it one slot (emitting `update:modelValue` and `reorder` immediately per step while preserving focus); `Space`/`Enter` drops it; `Escape` stops propagation (so parent dialogs stay open) and restores the original pre-grab order (source: pkg:src/components/MDragDropList.vue:372-419; pkg:src/__tests__/MDragDropList.test.ts:105-131; lib@ed784d6:CHANGELOG.md:564).
+- Keyboard reordering: pressing `Space` or `Enter` on a focused row (or handle) grabs it; `ArrowUp`/`ArrowDown` moves it one slot (emitting `update:modelValue` and `reorder` immediately per step while preserving focus); `Space`/`Enter` drops it; `Escape` stops propagation (so parent dialogs stay open) and restores the original pre-grab order (source: pkg:src/components/MDragDropList.vue:372-419; pkg:src/__tests__/MDragDropList.test.ts:105-131; lib@9f843a3:CHANGELOG.md:575).
 
 ## Styling
 
-- Put spacing classes such as `gap-2` on `<MDragDropList>` when using `bare`: the drag calculation measures element vertical offsets and heights between rows so gaps are included automatically in displacement math (source: pkg:src/components/MDragDropList.vue:211-213; lib@ed784d6:CHANGELOG.md:873).
+- Put spacing classes such as `gap-2` on `<MDragDropList>` when using `bare`: the drag calculation measures element vertical offsets and heights between rows so gaps are included automatically in displacement math (source: pkg:src/components/MDragDropList.vue:211-213; lib@9f843a3:CHANGELOG.md:884).
 - Use the `#default` slot's `dragging` boolean to apply custom visual emphasis on lifted `bare` cards (source: pkg:src/components/MDragDropList.vue:539-544; pkg:src/__tests__/MDragDropList.test.ts:168-186).
 
 ## Accessibility

@@ -11,8 +11,8 @@ sources:
   - "pkg:src/composables/dynamicColor.ts"
   - "pkg:src/components/MScheme.vue"
   - "pkg:src/__tests__/MScheme.test.ts"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/utility/MScheme.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/utility/MScheme.vue"
 verified: { by: "v01-theme-color-adaptive", at: "2026-11-27", method: "test-read" }
 ---
 
@@ -22,14 +22,14 @@ Browser-only: reads an image (URL, `<img>`, `ImageBitmap` or `Blob`/`File`) thro
 
 ## Usage
 
-- Use it for "colours from my logo/photo": a company logo upload, a product image, a cover picture. To theme a card or a section from an image without code, `MScheme` with its `image` prop does this for you (source: pkg:src/components/MScheme.vue:46-51; pkg:src/components/MScheme.vue:89-105).
+- Use it for "colours from my logo/photo": a company logo upload, a product image, a cover picture. To theme a card or a section from an image without code, `MScheme` with its `image` prop does this for you (source: pkg:src/components/MScheme.vue:47-52; pkg:src/components/MScheme.vue:90-106).
 - To theme the whole app: `await useColorPalette().setSeed(await seedFromImage(file))`.
 - The result for the same image is stable between calls (see `seedFromPixels`) (source: pkg:src/__tests__/MScheme.test.ts:22-34).
 
 ## Lifecycle and SSR
 
 - It uses `Image`, `document.createElement('canvas')` and `URL.createObjectURL`, so call it only in the browser (in an event handler or `onMounted`), never during server rendering (source: pkg:src/composables/dynamicColor.ts:145-166).
-- `MScheme` caches the in-flight seed per image URL and drops a failed entry, so a broken image is retried on the next use, and keeps the app's colours when the image is unreadable (source: pkg:src/components/MScheme.vue:24; pkg:src/components/MScheme.vue:93-106).
+- `MScheme` caches the in-flight seed per image URL and drops a failed entry, so a broken image is retried on the next use, and keeps the app's colours when the image is unreadable (source: pkg:src/components/MScheme.vue:24; pkg:src/components/MScheme.vue:94-107).
 
 ## Behavior
 
@@ -79,7 +79,7 @@ async function onPick(event: Event) {
 
 ### Advanced: scoped scheme from an image URL, showing the detected seed
 
-`MScheme` reads the image itself and emits `seed` once it is read (source: pkg:src/components/MScheme.vue:37; pkg:src/components/MScheme.vue:67).
+`MScheme` reads the image itself and emits `seed` once it is read (source: pkg:src/components/MScheme.vue:37; pkg:src/components/MScheme.vue:68).
 
 ```vue
 <script setup lang="ts">
@@ -119,8 +119,8 @@ async function fromLogo() {
 - Cross-origin images without CORS headers taint the canvas and the call rejects; serve the image from your own origin or with `Access-Control-Allow-Origin` (source: pkg:src/composables/dynamicColor.ts:135-138; pkg:src/composables/dynamicColor.ts:147).
 - Do not run it during SSR or in a Nuxt `useAsyncData` that executes on the server: it needs the DOM (source: pkg:src/composables/dynamicColor.ts:163-166).
 - A transparent logo on a transparent background has few opaque pixels; the seed then comes from the visible ink only, which may be a dark neutral. Check the result before applying it (inferred from source: pkg:src/composables/dynamicColor.ts:106-109).
-- Every call reads and quantizes the image again; cache the seed (as `MScheme` does per URL) if the same image is used often (source: pkg:src/components/MScheme.vue:93-97).
+- Every call reads and quantizes the image again; cache the seed (as `MScheme` does per URL) if the same image is used often (source: pkg:src/components/MScheme.vue:94-98).
 
 ## Demo
 
-- Image seeds in a scoped scheme: docs@a6729cf:src/pages/components/utility/MScheme.vue
+- Image seeds in a scoped scheme: docs@5c4de07:src/pages/components/utility/MScheme.vue

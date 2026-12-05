@@ -13,12 +13,12 @@ sources:
   - "pkg:src/components/MOdontogram.vue:1-462"
   - "pkg:src/__tests__/MOdontogram.test.ts:20-93"
   - "pkg:src/composables/useLocale.ts:616-632"
-  - "pkg:src/composables/useLocale.ts:1253-1269"
+  - "pkg:src/composables/useLocale.ts:1275-1291"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:58-62"
-  - "lib@ed784d6:CHANGELOG.md:317"
-  - "docs@a6729cf:src/pages/components/advanced/MOdontogram.vue"
+  - "lib@9f843a3:CHANGELOG.md:328"
+  - "docs@5c4de07:src/pages/components/advanced/MOdontogram.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -67,7 +67,7 @@ verified:
 - SVG uses `role="grid"`, two `role="row"` arch groups (`odontoUpper` / `odontoLower`), and `role="gridcell"` per tooth with roving `tabindex` (`0` on active tooth, `-1` on others) (source: pkg:src/components/MOdontogram.vue:329-345).
 - Each tooth computes a descriptive `aria-label` listing the tooth number plus every charted condition and surface (e.g. `"Tooth 18, Occlusal: Caries, Mesial: Caries"`) (source: pkg:src/components/MOdontogram.vue:281-287; pkg:src/__tests__/MOdontogram.test.ts:83).
 - Keyboard controls on a focused tooth: `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown` move focus between teeth, `M`/`D`/`B`/`V`/`L`/`P`/`O`/`I` chart the corresponding surface, `Enter`/`Space` toggles whole-tooth conditions, and `Delete`/`Backspace` clears the tooth (source: pkg:src/components/MOdontogram.vue:248-279; pkg:src/__tests__/MOdontogram.test.ts:77-86).
-- Uses locale keys `odontoTooth`..`odontoEraser` (source: pkg:src/composables/useLocale.ts:616-632; pkg:src/composables/useLocale.ts:1253-1269).
+- Uses locale keys `odontoTooth`..`odontoEraser` (source: pkg:src/composables/useLocale.ts:616-632; pkg:src/composables/useLocale.ts:1275-1291).
 
 ## SSR / Nuxt
 

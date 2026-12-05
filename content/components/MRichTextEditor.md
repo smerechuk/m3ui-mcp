@@ -24,13 +24,13 @@ sources:
   - "pkg:src/rich-text-editor.ts:1-2"
   - "pkg:src/__tests__/MRichTextEditor.test.ts:1-22"
   - "pkg:src/__tests__/ssr.test.ts:90"
-  - "lib@ed784d6:CHANGELOG.md:518"
-  - "lib@ed784d6:CHANGELOG.md:1496"
+  - "lib@9f843a3:CHANGELOG.md:529"
+  - "lib@9f843a3:CHANGELOG.md:1507"
   - "nuxt:dist/module.mjs:7-17"
   - "nuxt:dist/module.mjs:58-63"
-  - "docs@a6729cf:src/pages/components/editors/MRichTextEditor.vue"
-  - "docs@a6729cf:src/examples/mail/components/Composer.vue:135"
-  - "pkg:src/components/MDialog.vue:158"
+  - "docs@5c4de07:src/pages/components/editors/MRichTextEditor.vue"
+  - "docs@5c4de07:src/examples/mail/components/Composer.vue:135"
+  - "pkg:src/components/MDialog.vue:159"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -45,7 +45,7 @@ verified:
 
 ### When to use
 
-- Composing formatted HTML emails, product descriptions, internal announcements, or rich notes with visual toolbar controls (source: docs@a6729cf:src/examples/mail/components/Composer.vue:135).
+- Composing formatted HTML emails, product descriptions, internal announcements, or rich notes with visual toolbar controls (source: docs@5c4de07:src/examples/mail/components/Composer.vue:135).
 - Fixed-height composers where the toolbar must stay pinned at the top while the document scrolls inside (`fill` prop with a flex parent such as `class="flex-1"`) (source: pkg:src/components/MRichTextEditor.vue:74-79; pkg:src/__tests__/MRichTextEditor.test.ts:14-21).
 
 ### When not to use
@@ -182,7 +182,7 @@ const notes = ref('<p>Order notes</p>')
 - The formatting tool groups are built once on client mount, so changing `labels` dynamically after mount updates the heading dropdown, Link/Image buttons, and dialogs, but not the `title` tooltips on the formatting group buttons; `placeholder` is also read only once on mount (source: pkg:src/components/MRichTextEditor.vue:199; pkg:src/components/MRichTextEditor.vue:208-231).
 - **Cleanup hooks are registered after an `await`**: `onBeforeUnmount(() => editor.destroy())` and the two `watch` calls (`modelValue`, `disabled`) run inside the async `onMounted` callback after `await Promise.all(...)`, when Vue no longer has an active component instance. In development Vue warns that the hook has no active instance, the `destroy()` hook is not attached to the component, and the watchers are not stopped with it. Expect a Tiptap editor to stay alive after the component unmounts (for example a list of editors toggled with `v-if`); call `editor.destroy()` yourself if you hold a reference, and avoid mounting and unmounting it in a tight loop (inferred from Vue's lifecycle rules) (source: pkg:src/components/MRichTextEditor.vue:163-176; pkg:src/components/MRichTextEditor.vue:233-239).
 - **Link and image are minimal**: the toolbar has link and image buttons only, no unlink, no link editing, no code block or table button (the CSS styles `pre`, but nothing in the toolbar inserts it). Both dialogs take a plain URL (an empty value inserts nothing), the image has no upload path, and the URL is not validated by the component (source: pkg:src/components/MRichTextEditor.vue:263-281; pkg:src/components/MRichTextEditor.vue:343-360; pkg:src/components/MRichTextEditor.vue:372-387).
-- **Toolbar wraps, it does not scroll**: the toolbar is `flex flex-wrap`, so on a narrow container it grows to several rows; the heading dropdown and the dialogs are teleported (`MMenu`, `MDialog`) and are not clipped by the root's `overflow-hidden` (source: pkg:src/components/MRichTextEditor.vue:295; pkg:src/components/MRichTextEditor.vue:305; pkg:src/components/MDialog.vue:158).
+- **Toolbar wraps, it does not scroll**: the toolbar is `flex flex-wrap`, so on a narrow container it grows to several rows; the heading dropdown and the dialogs are teleported (`MMenu`, `MDialog`) and are not clipped by the root's `overflow-hidden` (source: pkg:src/components/MRichTextEditor.vue:295; pkg:src/components/MRichTextEditor.vue:305; pkg:src/components/MDialog.vue:159).
 - All 10 `@tiptap/*` packages in the package peer dependencies are imported on client mount (`Promise.all`); missing any of them prevents the editor from initializing (source: pkg:src/components/MRichTextEditor.vue:176-185).
 - Note that `modelValue` outputs HTML via `editor.getHTML()` without built-in sanitization when rendered elsewhere; sanitize untrusted HTML on the server before storing or displaying it with `v-html` (inferred from source: pkg:src/components/MRichTextEditor.vue:203).
 - **`fill` needs a sized parent**: `fill` only makes the editor stretch into a height you provide; without one the document keeps growing and `minHeight` is no longer applied (source: pkg:src/components/MRichTextEditor.vue:74-86; pkg:src/components/MRichTextEditor.vue:364-369).

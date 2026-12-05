@@ -13,13 +13,13 @@ sources:
   - "pkg:src/components/MQuiz.vue:1-534"
   - "pkg:src/__tests__/MQuiz.test.ts:8-104"
   - "pkg:src/composables/useLocale.ts:639-658"
-  - "pkg:src/composables/useLocale.ts:1274-1311"
+  - "pkg:src/composables/useLocale.ts:1296-1333"
   - "pkg:src/__tests__/ssr.test.ts:43"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:58-62"
-  - "lib@ed784d6:CHANGELOG.md:320"
-  - "docs@a6729cf:src/pages/components/advanced/MQuiz.vue"
+  - "lib@9f843a3:CHANGELOG.md:331"
+  - "docs@5c4de07:src/pages/components/advanced/MQuiz.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -71,7 +71,7 @@ verified:
 
 - Uses `role="progressbar"` (`aria-valuenow`, `aria-valuemin`, `aria-valuemax`), `role="timer"` with localized aria-label, `role="radiogroup"` / `role="radio"` (`single` and `truefalse`), `role="group"` / `role="checkbox"` (`multiple`) with `aria-checked`, `role="status"` on the immediate feedback box, and aria-label attributes on order move buttons and text input (source: pkg:src/components/MQuiz.vue:304-410).
 - Question images render with an empty alt attribute (purely decorative relative to the prompt heading) (source: pkg:src/components/MQuiz.vue:318).
-- Uses locale keys `quizCheck`..`quizReview` (source: pkg:src/composables/useLocale.ts:639-658; pkg:src/composables/useLocale.ts:1274-1311).
+- Uses locale keys `quizCheck`..`quizReview` (source: pkg:src/composables/useLocale.ts:639-658; pkg:src/composables/useLocale.ts:1296-1333).
 
 ## SSR / Nuxt
 

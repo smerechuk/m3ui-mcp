@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/_containerTransform.ts"
   - "pkg:src/__tests__/MContainerTransform.test.ts"
   - "pkg:src/index.ts"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/useContainerTransform.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/useContainerTransform.vue"
   - "https://m3.material.io/styles/motion/transitions/transition-patterns"
   - "https://m3ui.dev/composables/usecontainertransform.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -26,9 +26,9 @@ A small controller (`isOpen`, `item`, `source`, `open`, `close`) that connects m
 
 ## Usage
 
-- Use it when the elements that open the expanded view are not inside it in the template (a list or grid of cards, one detail). When there is a single trigger, skip the controller: put the trigger in the default slot of `MContainerTransform` and call the slot's `open()` (source: pkg:src/components/MContainerTransform.vue:65-66; pkg:src/components/MContainerTransform.vue:271-274).
+- Use it when the elements that open the expanded view are not inside it in the template (a list or grid of cards, one detail). When there is a single trigger, skip the controller: put the trigger in the default slot of `MContainerTransform` and call the slot's `open()` (source: pkg:src/components/MContainerTransform.vue:66-67; pkg:src/components/MContainerTransform.vue:272-275).
 - The pattern is Material's container transform: one container turns into another and keeps the user oriented (https://m3.material.io/styles/motion/transitions/transition-patterns). The component is described as a port of Android's `MaterialContainerTransform` (source: pkg:src/components/MContainerTransform.vue:3-10).
-- The expanded view is chosen with the `mode` prop of `MContainerTransform`: `fullscreen` (default), `dialog` (centred panel) or `custom` (placed by your classes) (source: pkg:src/components/MContainerTransform.vue:28-33).
+- The expanded view is chosen with the `mode` prop of `MContainerTransform`: `fullscreen` (default), `dialog` (centred panel) or `custom` (placed by your classes) (source: pkg:src/components/MContainerTransform.vue:29-34).
 
 ## Returns
 
@@ -45,17 +45,17 @@ A small controller (`isOpen`, `item`, `source`, `open`, `close`) that connects m
 ## Lifecycle and SSR
 
 - The composable only creates refs: no listeners, no lifecycle hooks, no DOM access, so it is safe on the server and can be created anywhere, not only in `setup`. Each call is an independent controller (source: pkg:src/composables/useContainerTransform.ts:42-58).
-- All work happens in `MContainerTransform`, which renders its panel through a `Teleport` to `body` only while open, so nothing is rendered on the server (source: pkg:src/components/MContainerTransform.vue:275-276).
+- All work happens in `MContainerTransform`, which renders its panel through a `Teleport` to `body` only while open, so nothing is rendered on the server (source: pkg:src/components/MContainerTransform.vue:276-277).
 - Nuxt: auto-imported as `useM3ContainerTransform`; `MContainerTransform` is auto-registered under its name.
 
 ## Behavior
 
-- `open` called with no usable origin keeps the previous `source` (`originElement(origin) ?? source.value`), so a keyboard shortcut can reopen from the last card; with none at all the view opens without a transform (source: pkg:src/composables/useContainerTransform.ts:51; pkg:src/components/MContainerTransform.vue:177-183; pkg:src/components/MContainerTransform.vue:186).
-- While open, the source element is hidden with `visibility: hidden`, and a clone of it takes part in the morph; closing restores it and returns focus to it (source: pkg:src/components/MContainerTransform.vue:112-116; pkg:src/components/MContainerTransform.vue:122-128).
+- `open` called with no usable origin keeps the previous `source` (`originElement(origin) ?? source.value`), so a keyboard shortcut can reopen from the last card; with none at all the view opens without a transform (source: pkg:src/composables/useContainerTransform.ts:51; pkg:src/components/MContainerTransform.vue:178-184; pkg:src/components/MContainerTransform.vue:187).
+- While open, the source element is hidden with `visibility: hidden`, and a clone of it takes part in the morph; closing restores it and returns focus to it (source: pkg:src/components/MContainerTransform.vue:113-117; pkg:src/components/MContainerTransform.vue:123-129).
 - The transform lasts 500 ms opening and 400 ms closing (source: pkg:src/composables/_containerTransform.ts:21-22).
-- It is skipped (the view just appears) under `prefers-reduced-motion`, when the source is no longer in the DOM, or when either box has no size (source: pkg:src/components/MContainerTransform.vue:183-186; pkg:src/components/MContainerTransform.vue:200-204).
-- Closing during the opening, or reopening during the closing, turns the running animation around instead of jumping (source: pkg:src/components/MContainerTransform.vue:171-176; pkg:src/components/MContainerTransform.vue:192-198; pkg:src/__tests__/MContainerTransform.test.ts:101-149).
-- Escape closes it (through the library's Escape stack), and so does Android's back where the browser has `CloseWatcher`, unless `closeOnBack` is `false`; with a scrim, a click on it closes it in `dialog` and `custom` modes unless `persistent` (source: pkg:src/components/MContainerTransform.vue:213-246; pkg:src/components/MContainerTransform.vue:282; pkg:src/__tests__/MContainerTransform.test.ts:151-171).
+- It is skipped (the view just appears) under `prefers-reduced-motion`, when the source is no longer in the DOM, or when either box has no size (source: pkg:src/components/MContainerTransform.vue:184-187; pkg:src/components/MContainerTransform.vue:201-205).
+- Closing during the opening, or reopening during the closing, turns the running animation around instead of jumping (source: pkg:src/components/MContainerTransform.vue:172-177; pkg:src/components/MContainerTransform.vue:193-199; pkg:src/__tests__/MContainerTransform.test.ts:101-149).
+- Escape closes it (through the library's Escape stack), and so does Android's back where the browser has `CloseWatcher`, unless `closeOnBack` is `false`; with a scrim, a click on it closes it in `dialog` and `custom` modes unless `persistent` (source: pkg:src/components/MContainerTransform.vue:214-247; pkg:src/components/MContainerTransform.vue:283; pkg:src/__tests__/MContainerTransform.test.ts:151-171).
 - The test exercises exactly this controller pattern: two buttons open the same panel with different `item`s, and the clicked button is the hidden one (source: pkg:src/__tests__/MContainerTransform.test.ts:262-279).
 
 ## Examples
@@ -212,14 +212,14 @@ const detail = useContainerTransform<OrderSummary>()
 ## Pitfalls
 
 - Create the controller inside `setup` (or a component-scoped composable), not at module level: it is plain state, so a module-level controller is shared by every server request in SSR, and its `isOpen` and `item` would leak between users (source: pkg:src/composables/useContainerTransform.ts:42-58).
-- `open()` on a controller that is already open only replaces `item` and `source`: the expanded view does not play a new transform, and the first source stays hidden until the view closes. Call `close()` before opening another element (inferred from source: pkg:src/components/MContainerTransform.vue:229-237; pkg:src/composables/useContainerTransform.ts:50-54).
+- `open()` on a controller that is already open only replaces `item` and `source`: the expanded view does not play a new transform, and the first source stays hidden until the view closes. Call `close()` before opening another element (inferred from source: pkg:src/components/MContainerTransform.vue:230-238; pkg:src/composables/useContainerTransform.ts:50-54).
 - The controller does not render anything; the `MContainerTransform` that reads it must be mounted, or `open` changes state with nothing to show.
-- One controller drives one `MContainerTransform`; use separate controllers for separate expanded views (inferred from source: pkg:src/components/MContainerTransform.vue:55-56).
+- One controller drives one `MContainerTransform`; use separate controllers for separate expanded views (inferred from source: pkg:src/components/MContainerTransform.vue:56-57).
 - The origin must be the element you want to grow: `open($event)` uses `currentTarget`, so for a wrapper component the click handler's target is the component root. In a nested handler use `open(el)` with the element explicitly (source: pkg:src/composables/useContainerTransform.ts:20-29).
-- The morph is not tied to the router: closing does not navigate, and the browser back button is not intercepted (Android back via `CloseWatcher` is) (source: pkg:src/components/MContainerTransform.vue:209-227).
-- The panel is teleported to `body`; styles scoped to a parent component do not reach it (source: pkg:src/components/MContainerTransform.vue:275).
-- Keep a stable source element: if its list re-renders and the element disappears while open, the close falls back to no transform (source: pkg:src/components/MContainerTransform.vue:200).
+- The morph is not tied to the router: closing does not navigate, and the browser back button is not intercepted (Android back via `CloseWatcher` is) (source: pkg:src/components/MContainerTransform.vue:210-228).
+- The panel is teleported to `body`; styles scoped to a parent component do not reach it (source: pkg:src/components/MContainerTransform.vue:276).
+- Keep a stable source element: if its list re-renders and the element disappears while open, the close falls back to no transform (source: pkg:src/components/MContainerTransform.vue:201).
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useContainerTransform.vue ; site: https://m3ui.dev/composables/usecontainertransform. Added in 1.1.4 (source: lib@ed784d6:CHANGELOG.md:578).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/composables/useContainerTransform.vue ; site: https://m3ui.dev/composables/usecontainertransform. Added in 1.1.4 (source: lib@9f843a3:CHANGELOG.md:589).

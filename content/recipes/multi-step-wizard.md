@@ -7,9 +7,10 @@ composables: [useToast]
 guidelines: [interaction-states, accessibility, layout-adaptive]
 keywords: [wizard, stepper, multi-step, steps, onboarding, linear, validation]
 sources:
+  - "lib@9f843a3:CHANGELOG.md:17"
   - "https://m3.material.io/foundations/usability/overview"
-  - "pkg:src/components/MStepper.vue:1-70"
-  - "pkg:src/components/MStepper.vue:71-173"
+  - "pkg:src/components/MStepper.vue:1-73"
+  - "pkg:src/components/MStepper.vue:74-176"
   - "pkg:dist/api.json"
 verified:
   by: "R2"
@@ -19,20 +20,20 @@ verified:
 
 ## When
 
-Use it when a task naturally splits into 2–5 sequential decisions where each step depends on the previous one (receiving shipment intake, courier manifest creation, warehouse zone setup) and jumping ahead without validation would produce invalid state (source: pkg:src/components/MStepper.vue:1-34).
+Use it when a task naturally splits into 2–5 sequential decisions where each step depends on the previous one (receiving shipment intake, courier manifest creation, warehouse zone setup) and jumping ahead without validation would produce invalid state (source: pkg:src/components/MStepper.vue:1-35).
 
 Do not use a stepper for 1–2 short fields (use `form-validation`) or independent settings sections (use `MTabs` or `settings-page`).
 
 ## Components
 
-- `MStepper`: renders `steps` (`StepItem[]` with `label`, `description?`, `icon?`, `optional?`, `error?`), tracks 0-based `v-model` index, supports `direction="horizontal" | "vertical"` and `linear` (when `true`, step headers are not clickable) (source: pkg:src/components/MStepper.vue:12-46).
+- `MStepper`: renders `steps` (`StepItem[]` with `label`, `description?`, `icon?`, `optional?`, `error?`), tracks 0-based `v-model` index, supports `direction="horizontal" | "vertical"` and `linear` (when `true`, step headers are not clickable) (source: pkg:src/components/MStepper.vue:13-49).
 - `MCard`: wraps the active step form body for clear separation on wider screens.
 - `MButton`: Back (`variant="outlined"`), Next / Submit (`variant="filled"`, `loading` on final save).
 - `MTextField`, `MSelect`, `MAlert`, `useToast`: per-step inputs, step error state, and final confirmation.
 
 ## M3 guideline
 
-Break complex tasks into clear sequential steps with visible progress, an explicit Back action, and immediate inline validation before advancing so users never lose entered work (source: https://m3.material.io/foundations/usability/overview). `MStepper` handles visual progress and completed/active/error states, while validation gating and step panel rendering remain in the host component (source: pkg:src/components/MStepper.vue:30-46).
+Break complex tasks into clear sequential steps with visible progress, an explicit Back action, and immediate inline validation before advancing so users never lose entered work (source: https://m3.material.io/foundations/usability/overview). `MStepper` handles visual progress and completed/active/error states, while validation gating and step panel rendering remain in the host component (source: pkg:src/components/MStepper.vue:31-49).
 
 ## Code
 
@@ -134,9 +135,9 @@ Keep `direction="horizontal"` inside a centered `max-w-2xl` container with `line
 
 ## Pitfalls
 
-- `MStepper` has no declared slots (`api.json` lists `slots: []`), but the vertical layout renders a dynamic slot named `step-<index>` (`step-0`, `step-1`, ...) under the label of the active step only; that name is not in the generated API table. In the horizontal layout there is no slot at all, so render the step content outside `MStepper`, driven by `v-model` (source: pkg:dist/api.json; pkg:src/components/MStepper.vue:165-168).
-- The word shown under a step with `optional: true` is hard-coded as "Opcional" (Spanish/Portuguese) in both layouts and does not follow the locale. In an app in another language put your own word (for example "(optional)") in `label` or `description` and leave `optional` unset (source: pkg:src/components/MStepper.vue:91-93; pkg:src/components/MStepper.vue:161-163).
-- `error: true` wins over `active` and `completed` in the circle, so a step in error shows `priority_high` instead of its number or check. Clear `error` as soon as the step validates, and note that later steps are not marked `completed` while an earlier one is in error (they follow the index, not the error) (source: pkg:src/components/MStepper.vue:34-39).
-- The stepper root has no `role`, `aria-current` or step count: a screen reader hears plain text labels. Add a visible "Step 2 of 3" heading or an `aria-live` text outside the stepper, and in the horizontal layout long labels wrap inside their column (`text-center`, no truncation) and narrow the connector lines (source: pkg:src/components/MStepper.vue:50-60; pkg:src/components/MStepper.vue:77-95).
-- `MStepper` renders step labels as clickable `<div>` elements without `button` semantics or keyboard handlers when `linear="false"`: keep `linear="true"` and rely on explicit `MButton` controls for keyboard navigation (source: pkg:src/components/MStepper.vue:54-60).
-- `StepItem.error` only paints the step circle red (`bg-error text-on-error`) — pair it with `MAlert` or field-level `error` props so screen readers receive the error message (source: pkg:src/components/MStepper.vue:36-41; pkg:src/components/MStepper.vue:63-69).
+- `MStepper` has no declared slots (`api.json` lists `slots: []`), but the vertical layout renders a dynamic slot named `step-<index>` (`step-0`, `step-1`, ...) under the label of the active step only; that name is not in the generated API table. In the horizontal layout there is no slot at all, so render the step content outside `MStepper`, driven by `v-model` (source: pkg:dist/api.json; pkg:src/components/MStepper.vue:168-171).
+- The word shown under a step with `optional: true` is the locale's `optional` ("Optional" in English, translated in the presets) in both layouts, since 1.13.1; before, it was a hard-coded Spanish "Opcional" (source: pkg:src/components/MStepper.vue:95; pkg:src/components/MStepper.vue:165; lib@9f843a3:CHANGELOG.md:17).
+- `error: true` wins over `active` and `completed` in the circle, so a step in error shows `priority_high` instead of its number or check. Clear `error` as soon as the step validates, and note that later steps are not marked `completed` while an earlier one is in error (they follow the index, not the error) (source: pkg:src/components/MStepper.vue:35-40).
+- The stepper root has no `role`, `aria-current` or step count: a screen reader hears plain text labels. Add a visible "Step 2 of 3" heading or an `aria-live` text outside the stepper, and in the horizontal layout long labels wrap inside their column (`text-center`, no truncation) and narrow the connector lines (source: pkg:src/components/MStepper.vue:53-63; pkg:src/components/MStepper.vue:80-98).
+- `MStepper` renders step labels as clickable `<div>` elements without `button` semantics or keyboard handlers when `linear="false"`: keep `linear="true"` and rely on explicit `MButton` controls for keyboard navigation (source: pkg:src/components/MStepper.vue:57-63).
+- `StepItem.error` only paints the step circle red (`bg-error text-on-error`) — pair it with `MAlert` or field-level `error` props so screen readers receive the error message (source: pkg:src/components/MStepper.vue:37-42; pkg:src/components/MStepper.vue:66-72).

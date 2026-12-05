@@ -11,8 +11,8 @@ related: [MWindow, MTopAppBar, MAppBar, MToolbar, MIconButton]
 keywords: [title bar, electron, frameless window, window controls, minimize maximize close, drag region, desktop app, app region]
 sources:
   - "pkg:src/components/MBar.vue"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/overlays/MBar.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/overlays/MBar.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -31,39 +31,39 @@ A draggable title bar for frameless Electron windows (`frame: false`). It only d
 
 - A web app or PWA running in a browser: the browser provides the window, so use `MTopAppBar` or `MAppBar` for the screen header.
 - A draggable, resizable window inside the page (a desktop-style panel): `MWindow`.
-- It is not an M3 component; there is no Material 3 spec page for it (the bar styling uses the `surface-container` role, source: pkg:src/components/MBar.vue:83).
+- It is not an M3 component; there is no Material 3 spec page for it (the bar styling uses the `surface-container` role, source: pkg:src/components/MBar.vue:86).
 
 ## Anatomy and variants
 
-- Left to right: an optional 78px spacer on `platform="macos"` (room for the native traffic lights), the icon (`icon` prop or `#icon` slot), the title, the default slot, the `#trailing` slot, and the drawn minimize, maximize and close buttons (source: pkg:src/components/MBar.vue:88-154).
-- `icon` takes a Material Symbol name or an image source; a value starting with `data:`, `http(s)://`, `/`, `./` or `../`, or ending in a common image extension, is treated as an image (16px, empty alt text) (source: pkg:src/components/MBar.vue:62-68).
-- `titleAlign`: `start` (default) puts the title inline; `center` floats it over the whole bar with `px-20` padding so it stays centred whatever the side content width (source: pkg:src/components/MBar.vue:102-116).
-- `height` is a number of pixels, default 36 (source: pkg:src/components/MBar.vue:55; pkg:src/components/MBar.vue:85).
-- Controls: `controls` toggles the whole group; it defaults to true except on `platform="macos"`, where the OS draws the real traffic lights. `minimizable`, `maximizable` and `closable` hide one button each (all default to shown) (source: pkg:src/components/MBar.vue:70-74).
-- `maximized` swaps the maximize button between `crop_square` ("Maximize") and `filter_none` ("Restore"); it is display state only (source: pkg:src/components/MBar.vue:136-144).
+- Left to right: an optional 78px spacer on `platform="macos"` (room for the native traffic lights), the icon (`icon` prop or `#icon` slot), the title, the default slot, the `#trailing` slot, and the drawn minimize, maximize and close buttons (source: pkg:src/components/MBar.vue:91-157).
+- `icon` takes a Material Symbol name or an image source; a value starting with `data:`, `http(s)://`, `/`, `./` or `../`, or ending in a common image extension, is treated as an image (16px, empty alt text) (source: pkg:src/components/MBar.vue:63-69).
+- `titleAlign`: `start` (default) puts the title inline; `center` floats it over the whole bar with `px-20` padding so it stays centred whatever the side content width (source: pkg:src/components/MBar.vue:105-119).
+- `height` is a number of pixels, default 36 (source: pkg:src/components/MBar.vue:56; pkg:src/components/MBar.vue:88).
+- Controls: `controls` toggles the whole group; it defaults to true except on `platform="macos"`, where the OS draws the real traffic lights. `minimizable`, `maximizable` and `closable` hide one button each (all default to shown) (source: pkg:src/components/MBar.vue:71-75).
+- `maximized` swaps the maximize button between `crop_square` ("Maximize") and `filter_none` ("Restore"); it is display state only (source: pkg:src/components/MBar.vue:139-147).
 
 ## Behavior
 
-- The component cannot read or change the real window. Feed `maximized` from the Electron main process and call `BrowserWindow.minimize()`, `maximize()`/`unmaximize()` and `close()` from the three events (source: pkg:src/components/MBar.vue:3-4; pkg:src/components/MBar.vue:35).
-- The root sets `-webkit-app-region: drag`; the icon, default slot, trailing slot and control group are `no-drag` so they stay clickable. The title area is draggable (source: pkg:src/components/MBar.vue:84; pkg:src/components/MBar.vue:94; pkg:src/components/MBar.vue:118-126).
-- `doubleClickMaximize` (default true): a `dblclick` anywhere on the root emits `maximize`, as a native title bar does. Double-clicks on no-drag areas bubble to the root too (inferred from source: pkg:src/components/MBar.vue:76-78; pkg:src/components/MBar.vue:86).
-- The three buttons are plain `<button type="button">`, 46px wide and as high as the bar. The close button turns `error` red on hover (source: pkg:src/components/MBar.vue:159-176).
+- The component cannot read or change the real window. Feed `maximized` from the Electron main process and call `BrowserWindow.minimize()`, `maximize()`/`unmaximize()` and `close()` from the three events (source: pkg:src/components/MBar.vue:3-4; pkg:src/components/MBar.vue:36).
+- The root sets `-webkit-app-region: drag`; the icon, default slot, trailing slot and control group are `no-drag` so they stay clickable. The title area is draggable (source: pkg:src/components/MBar.vue:87; pkg:src/components/MBar.vue:97; pkg:src/components/MBar.vue:121-129).
+- `doubleClickMaximize` (default true): a `dblclick` anywhere on the root emits `maximize`, as a native title bar does. Double-clicks on no-drag areas bubble to the root too (inferred from source: pkg:src/components/MBar.vue:77-79; pkg:src/components/MBar.vue:89).
+- The three buttons are plain `<button type="button">`, 46px wide and as high as the bar. The close button turns `error` red on hover (source: pkg:src/components/MBar.vue:162-179).
 
 ## Styling
 
-- Colours come from roles: `bg-surface-container`, `text-on-surface`, title `text-on-surface-variant` with `text-label-medium`; hover on the buttons uses `surface-container-highest`, close uses `error` and `on-error` (source: pkg:src/components/MBar.vue:83; pkg:src/components/MBar.vue:106; pkg:src/components/MBar.vue:169-176).
-- The `.m3-bar-btn` and `.m3-bar-btn-close` classes are global, unscoped styles; override them in your own CSS only if you must (source: pkg:src/components/MBar.vue:158-176).
-- Set the bar height through the `height` prop, not a class: it is an inline style (source: pkg:src/components/MBar.vue:85).
+- Colours come from roles: `bg-surface-container`, `text-on-surface`, title `text-on-surface-variant` with `text-label-medium`; hover on the buttons uses `surface-container-highest`, close uses `error` and `on-error` (source: pkg:src/components/MBar.vue:86; pkg:src/components/MBar.vue:109; pkg:src/components/MBar.vue:172-179).
+- The `.m3-bar-btn` and `.m3-bar-btn-close` classes are global, unscoped styles; override them in your own CSS only if you must (source: pkg:src/components/MBar.vue:161-179).
+- Set the bar height through the `height` prop, not a class: it is an inline style (source: pkg:src/components/MBar.vue:88).
 
 ## Accessibility
 
-- The control buttons have `aria-label` "Minimize", "Maximize" or "Restore", and "Close". The strings are fixed English text, not taken from `M3Locale` (searched the file for locale usage; the keys `windowMinimize`, `windowMaximize` and `windowRestore` belong to `MWindow`) (inferred from source: pkg:src/components/MBar.vue:127-153; lib@ed784d6:CHANGELOG.md:843).
-- Control buttons are 46 by 36 px by default, a pointer-oriented size, not a touch target (source: pkg:src/components/MBar.vue:159-165).
-- Do not put the bar's `title` in the only accessible name of the window: set `document.title` in the app (inferred from source: pkg:src/components/MBar.vue:88-154).
+- The control buttons are named from the locale: `windowMinimize`, `windowMaximize` or `windowRestore` (by `maximized`), and `close` (English "Minimize", "Maximize", "Restore", "Close"). Before 1.13.1 they were fixed English text (source: pkg:src/components/MBar.vue:134; pkg:src/components/MBar.vue:143; pkg:src/components/MBar.vue:152; lib@9f843a3:CHANGELOG.md:17).
+- Control buttons are 46 by 36 px by default, a pointer-oriented size, not a touch target (source: pkg:src/components/MBar.vue:162-168).
+- Do not put the bar's `title` in the only accessible name of the window: set `document.title` in the app (inferred from source: pkg:src/components/MBar.vue:91-157).
 
 ## SSR / Nuxt
 
-- Auto-imported as `<MBar>`. Plain markup with no browser-only code; it renders on the server. The drag region only has an effect inside an Electron renderer (inferred from source: pkg:src/components/MBar.vue:81-155).
+- Auto-imported as `<MBar>`. Plain markup with no browser-only code; it renders on the server. The drag region only has an effect inside an Electron renderer (inferred from source: pkg:src/components/MBar.vue:84-158).
 
 ## Examples
 
@@ -169,13 +169,13 @@ const maximized = ref(false)
 
 ## Pitfalls
 
-- Clicking the buttons does nothing to the OS window until you handle the events; `maximized` does not change by itself (source: pkg:src/components/MBar.vue:3-4; pkg:src/components/MBar.vue:35).
-- The `dblclick` handler on the root does not check the event target. A double-click on the minimize, maximize or any slotted button also emits `maximize` (on top of two `click` events), so a fast double-click on `minimize` emits `minimize` twice and then `maximize`. Set `:double-click-maximize="false"` and handle the title area's double-click yourself if that matters, or make your handlers idempotent (source: pkg:src/components/MBar.vue:76-78; pkg:src/components/MBar.vue:86; pkg:src/components/MBar.vue:126-153).
-- The title area is `flex ... truncate`: `overflow: hidden` and `white-space: nowrap` apply, but `text-overflow: ellipsis` does not render on a flex container's text, so a long title is cut off at the edge without an ellipsis (inferred from source: pkg:src/components/MBar.vue:104-109; pkg:src/components/MBar.vue:111-116).
-- The root has a fixed inline `height` (the `height` prop, 36px), so an `h-*` class on `<MBar>` loses to it; the root is also `w-full shrink-0` and sets `user-select: none` (`select-none`) for everything inside, including slotted text fields unless they re-enable selection (source: pkg:src/components/MBar.vue:82-86).
-- Content placed in the default or trailing slot is `no-drag`, but anything you add outside those slots is not; extra markup inside the title slot is draggable and may swallow clicks (inferred from source: pkg:src/components/MBar.vue:104-125).
-- With `titleAlign="center"` the title layer is `pointer-events-none`; interactive content there will not receive clicks, use the default slot instead (source: pkg:src/components/MBar.vue:113).
-- The props `controls`, `minimizable`, `maximizable` and `closable` are deliberately `undefined` by default: pass `:controls="false"` to hide the group, an omitted value falls back to the platform rule (source: pkg:src/components/MBar.vue:46-53).
+- Clicking the buttons does nothing to the OS window until you handle the events; `maximized` does not change by itself (source: pkg:src/components/MBar.vue:3-4; pkg:src/components/MBar.vue:36).
+- The `dblclick` handler on the root does not check the event target. A double-click on the minimize, maximize or any slotted button also emits `maximize` (on top of two `click` events), so a fast double-click on `minimize` emits `minimize` twice and then `maximize`. Set `:double-click-maximize="false"` and handle the title area's double-click yourself if that matters, or make your handlers idempotent (source: pkg:src/components/MBar.vue:77-79; pkg:src/components/MBar.vue:89; pkg:src/components/MBar.vue:129-156).
+- The title area is `flex ... truncate`: `overflow: hidden` and `white-space: nowrap` apply, but `text-overflow: ellipsis` does not render on a flex container's text, so a long title is cut off at the edge without an ellipsis (inferred from source: pkg:src/components/MBar.vue:107-112; pkg:src/components/MBar.vue:114-119).
+- The root has a fixed inline `height` (the `height` prop, 36px), so an `h-*` class on `<MBar>` loses to it; the root is also `w-full shrink-0` and sets `user-select: none` (`select-none`) for everything inside, including slotted text fields unless they re-enable selection (source: pkg:src/components/MBar.vue:85-89).
+- Content placed in the default or trailing slot is `no-drag`, but anything you add outside those slots is not; extra markup inside the title slot is draggable and may swallow clicks (inferred from source: pkg:src/components/MBar.vue:107-128).
+- With `titleAlign="center"` the title layer is `pointer-events-none`; interactive content there will not receive clicks, use the default slot instead (source: pkg:src/components/MBar.vue:116).
+- The props `controls`, `minimizable`, `maximizable` and `closable` are deliberately `undefined` by default: pass `:controls="false"` to hide the group, an omitted value falls back to the platform rule (source: pkg:src/components/MBar.vue:47-54).
 - With SSR (Nuxt, or an Electron renderer served by a Node server) do not read `window.electron` or `navigator` during setup: `window` does not exist on the server and a platform guessed there differs from the client. Read the bridge in the event handlers or in `onMounted`, as the examples do.
 - The frameless window itself (`frame: false`, and the macOS traffic-light placement) is configured in Electron's `BrowserWindow` options; the component does not set them (inferred from source: pkg:src/components/MBar.vue:2-4).
 

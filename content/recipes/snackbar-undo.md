@@ -7,7 +7,7 @@ composables: [useToast, useUndo]
 guidelines: [accessibility, motion]
 keywords: [snackbar, toast, undo, notification, feedback, action, loading toast]
 sources:
-  - "lib@ed784d6:CHANGELOG.md:105"
+  - "lib@9f843a3:CHANGELOG.md:116"
   - "pkg:src/composables/useUndo.ts"
   - "https://m3.material.io/components/snackbar/overview"
   - "https://m3.material.io/components/snackbar/guidelines"
@@ -26,7 +26,7 @@ sources:
   - "pkg:src/composables/useToast.ts:107-120"
   - "pkg:src/composables/useToast.ts:131-133"
   - "pkg:src/components/MSnackbar.vue:97"
-  - "pkg:src/composables/useLocale.ts:1854-1925"
+  - "pkg:src/composables/useLocale.ts:1886-1963"
 verified:
   by: "update-1.11.0"
   at: "2026-12-04"
@@ -45,7 +45,7 @@ Do not use it for an error the user must act on (a field error belongs under the
 - Options: `duration` (ms, `0` means until dismissed), `action: { label, onClick }`, `icon` (a Material Symbol, or `null` for none), `color`, `loading` (source: pkg:src/composables/useToast.ts:49-57).
 - Defaults: 4000 ms, 6000 ms for `error`; a `loading` toast stays until updated or dismissed (source: pkg:src/composables/useToast.ts:87).
 - Pressing the action runs `onClick` and then dismisses the toast (source: pkg:src/components/MSnackbar.vue:130-142).
-- Since 1.10.0 the library has this pattern built in: `useUndo()` runs an action, shows the "Undo" snackbar, keeps undo and redo history, binds Ctrl/Cmd+Z and has a `commit` step for the server call that must wait until Undo is no longer offered (see the `useUndo` card; with `MScaffold` pass `notify` so its FAB makes room). The `useUndoable` helper below shows how the same thing is built from `useToast` alone, which is enough for a single level of undo (source: pkg:src/composables/useUndo.ts:5-35; lib@ed784d6:CHANGELOG.md:105).
+- Since 1.10.0 the library has this pattern built in: `useUndo()` runs an action, shows the "Undo" snackbar, keeps undo and redo history, binds Ctrl/Cmd+Z and has a `commit` step for the server call that must wait until Undo is no longer offered (see the `useUndo` card; with `MScaffold` pass `notify` so its FAB makes room). The `useUndoable` helper below shows how the same thing is built from `useToast` alone, which is enough for a single level of undo (source: pkg:src/composables/useUndo.ts:5-35; lib@9f843a3:CHANGELOG.md:116).
 
 ## M3 guideline
 
@@ -243,4 +243,4 @@ On a wide window the default bottom-center position is fine, or use `bottom-left
 - `position` is one shared ref for all toasts, not per call (source: pkg:src/composables/useToast.ts:30).
 - Since 1.11.0 a toast can have a second line: `description` in the options makes the message read as a title; the icon is set or hidden with `icon` (`null` hides it) (source: pkg:src/composables/useToast.ts:9; pkg:src/composables/useToast.ts:49-57).
 - Every variant uses theme roles since 1.11.0 (`success-container`, `warning-container`, `error-container`, `secondary-container` for `info`), so all follow a custom palette and dark mode (source: pkg:src/components/MSnackbar.vue:50-87).
-- `useToast` creates a second Vue app for `MSnackbar`. The plugin stores the locale for it (source: pkg:src/composables/useLocale.ts:1318-1332); in a test without `createM3UI` the close button label stays in English (inferred from source: pkg:src/composables/useLocale.ts:1318-1332).
+- `useToast` creates a second Vue app for `MSnackbar`. The plugin stores the locale for it (source: pkg:src/composables/useLocale.ts:1340-1354); in a test without `createM3UI` the close button label stays in English (inferred from source: pkg:src/composables/useLocale.ts:1340-1354).

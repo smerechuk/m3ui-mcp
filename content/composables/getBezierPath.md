@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/flowLayout.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/flow/MFlow.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/flow/MFlow.vue"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/composables/useFlow.ts"
 verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
@@ -172,7 +172,7 @@ const d = getBezierPath({ sourceX: 0, sourceY: 0, targetX: 120, targetY: 80 }).p
 - Defaults are `bottom` to `top`; for a left-to-right layout forgetting `sourcePosition: 'right'` and `targetPosition: 'left'` draws a vertical S curve (source: pkg:src/composables/flowPaths.ts:64-65).
 - Coordinates are **flow coordinates** (the same space as `node.position`), not page pixels; inside an `MFlow` slot use the `sourceX`... props the slot gives you (source: pkg:src/composables/flowPaths.ts:1-3; pkg:src/components/MFlow.vue:42).
 - `curvature` has no visible effect when the target is in front of the source: the control points then are at half the distance (source: pkg:src/composables/flowPaths.ts:49-51).
-- In a `#edge-<type>` slot the edge's hit area follows `pathType` (default `bezier`), not whatever you draw; set `pathType` to match your shape or clicks will miss the line (source: pkg:src/composables/useFlow.ts:75-79; lib@ed784d6:CHANGELOG.md:474).
+- In a `#edge-<type>` slot the edge's hit area follows `pathType` (default `bezier`), not whatever you draw; set `pathType` to match your shape or clicks will miss the line (source: pkg:src/composables/useFlow.ts:75-79; lib@9f843a3:CHANGELOG.md:485).
 - Edges that touch a `circle` node are drawn center to center (a `straight` unless the edge has a type) and do not go through this function's side logic (source: pkg:src/components/MFlow.vue:660-686).
 
 ## Demo

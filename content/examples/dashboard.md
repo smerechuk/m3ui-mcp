@@ -8,12 +8,12 @@ patterns: [stat-cards-with-trend, data-table-search-sort-select, adaptive-naviga
 relevance: high
 source:
   path: "src/examples/dashboard"
-  github: "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/dashboard"
+  github: "https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/dashboard"
   site: "https://m3ui.dev/examples/dashboard"
 keywords: [dashboard, analytics, stat card, chart, data table, command palette]
 sources:
-  - "docs@a6729cf:src/examples/dashboard/README.md"
-  - "docs@a6729cf:src/examples/registry.ts:39-47"
+  - "docs@5c4de07:src/examples/dashboard/README.md"
+  - "docs@5c4de07:src/examples/registry.ts:39-47"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -24,20 +24,20 @@ verified:
 
 ## Summary
 
-Store analytics built only from M3UI parts: key numbers with trends, revenue over time against the previous period, sales by channel and country, and full order and customer tables. Navigation is an `MNavigationSuite`, and Ctrl/Cmd+K opens an `MCommandPalette`. (source: docs@a6729cf:src/examples/dashboard/README.md:22-33; docs@a6729cf:src/examples/registry.ts:39-47)
+Store analytics built only from M3UI parts: key numbers with trends, revenue over time against the previous period, sales by channel and country, and full order and customer tables. Navigation is an `MNavigationSuite`, and Ctrl/Cmd+K opens an `MCommandPalette`. (source: docs@5c4de07:src/examples/dashboard/README.md:22-33; docs@5c4de07:src/examples/registry.ts:39-47)
 
 ## What it shows
 
-- Every number derived from the orders in the selected range in one composable, with each `MStatCard` trend compared against the previous period of the same length; long ranges switch the chart to weekly buckets. (source: docs@a6729cf:src/examples/dashboard/README.md:22-33)
-- Charts from the optional `/chart` entry point (needs the `chart.js` and `vue-chartjs` peers). `MChart` styles axes, legend and tooltips from the theme and fills unset dataset colors from its `colors` prop, so charts follow light and dark, palette and contrast changes. (source: docs@a6729cf:src/examples/dashboard/README.md:22-33)
-- `MNavigationSuite` showing a bottom bar on phones and a rail on tablets, forced to the expanded rail on large windows with `useWindowSizeClass()` and `layout="rail-expanded"`. (source: docs@a6729cf:src/examples/dashboard/README.md:22-33)
-- An orders table with status filter chips, search, sorting, selection, expandable rows, a column toggle and an `MExportButton`; a command palette that jumps between views and changes period, theme or palette. (source: docs@a6729cf:src/examples/dashboard/README.md:6-21; docs@a6729cf:src/examples/dashboard/README.md:22-33)
+- Every number derived from the orders in the selected range in one composable, with each `MStatCard` trend compared against the previous period of the same length; long ranges switch the chart to weekly buckets. (source: docs@5c4de07:src/examples/dashboard/README.md:22-33)
+- Charts from the optional `/chart` entry point (needs the `chart.js` and `vue-chartjs` peers). `MChart` styles axes, legend and tooltips from the theme and fills unset dataset colors from its `colors` prop, so charts follow light and dark, palette and contrast changes. (source: docs@5c4de07:src/examples/dashboard/README.md:22-33)
+- `MNavigationSuite` showing a bottom bar on phones and a rail on tablets, forced to the expanded rail on large windows with `useWindowSizeClass()` and `layout="rail-expanded"`. (source: docs@5c4de07:src/examples/dashboard/README.md:22-33)
+- An orders table with status filter chips, search, sorting, selection, expandable rows, a column toggle and an `MExportButton`; a command palette that jumps between views and changes period, theme or palette. (source: docs@5c4de07:src/examples/dashboard/README.md:6-21; docs@5c4de07:src/examples/dashboard/README.md:22-33)
 
 ## Patterns worth reusing
 
-- Derive every dashboard figure from one filtered list and one date range, so cards, charts and tables cannot drift apart. (source: docs@a6729cf:src/examples/dashboard/README.md:22-33)
-- Compare a metric to the previous period of equal length to feed `MStatCard` trends. (source: docs@a6729cf:src/examples/dashboard/README.md:22-33)
-- Pass theme color roles to charts through the `colors` prop instead of hard-coding colors. (source: docs@a6729cf:src/examples/dashboard/README.md:22-33)
+- Derive every dashboard figure from one filtered list and one date range, so cards, charts and tables cannot drift apart. (source: docs@5c4de07:src/examples/dashboard/README.md:22-33)
+- Compare a metric to the previous period of equal length to feed `MStatCard` trends. (source: docs@5c4de07:src/examples/dashboard/README.md:22-33)
+- Pass theme color roles to charts through the `colors` prop instead of hard-coding colors. (source: docs@5c4de07:src/examples/dashboard/README.md:22-33)
 
 ## Use cases
 
@@ -45,6 +45,6 @@ Admin and analytics interfaces: stat cards with period-over-period trends, a dat
 
 ## Links
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/dashboard (docs@a6d865f, no license: read it there, do not copy it into this repository)
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/dashboard (docs@a6d865f, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/dashboard
 - Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/dashboard/README.md

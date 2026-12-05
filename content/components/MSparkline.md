@@ -18,8 +18,8 @@ sources:
   - "pkg:src/composables/useLocale.ts:855"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:607"
-  - "docs@a6729cf:src/pages/components/data-display/MSparkline.vue"
+  - "lib@9f843a3:CHANGELOG.md:618"
+  - "docs@5c4de07:src/pages/components/data-display/MSparkline.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -31,7 +31,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Compact trend indicators next to KPI values, inside `MStatCard.footer`, or in dense `MDataTable` rows (source: pkg:src/components/MSparkline.vue:3-4; docs@a6729cf:src/pages/components/data-display/MSparkline.vue).
+- Compact trend indicators next to KPI values, inside `MStatCard.footer`, or in dense `MDataTable` rows (source: pkg:src/components/MSparkline.vue:3-4; docs@5c4de07:src/pages/components/data-display/MSparkline.vue).
 - Line/area trajectories with optional target `baseline`, or compact bar comparisons (including negative values relative to zero) (source: pkg:src/components/MSparkline.vue:20-34; pkg:src/__tests__/MSparkline.test.ts:63-73).
 
 ### When not to use

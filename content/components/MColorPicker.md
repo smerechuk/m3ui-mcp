@@ -10,9 +10,9 @@ nuxt: { autoImport: true, name: MColorPicker }
 related: [MColorPickerModal, MTextField]
 keywords: [color picker, hex, rgb, hsl, alpha, opacity, eyedropper, swatches, presets, recent colors]
 sources:
-  - "pkg:src/components/MColorPicker.vue:17-50"
-  - "pkg:src/components/MColorPicker.vue:53-132"
-  - "pkg:src/components/MColorPicker.vue:135-222"
+  - "pkg:src/components/MColorPicker.vue:18-51"
+  - "pkg:src/components/MColorPicker.vue:54-133"
+  - "pkg:src/components/MColorPicker.vue:136-223"
   - "pkg:src/components/MColorPickerModal.vue:1-8"
   - "pkg:src/components/_MColorPanel.vue:16-238"
   - "pkg:src/components/_MColorPanel.vue:241-403"
@@ -23,23 +23,23 @@ sources:
   - "pkg:src/__tests__/MColorPicker.test.ts:40-109"
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:239"
-  - "lib@ed784d6:CHANGELOG.md:757"
-  - "lib@ed784d6:CHANGELOG.md:772-784"
-  - "docs@a6729cf:src/pages/components/inputs/MColorPicker.vue"
+  - "lib@9f843a3:CHANGELOG.md:250"
+  - "lib@9f843a3:CHANGELOG.md:768"
+  - "lib@9f843a3:CHANGELOG.md:783-795"
+  - "docs@5c4de07:src/pages/components/inputs/MColorPicker.vue"
 verified: { by: "B1", at: "2026-11-27", method: "source-read" }
 ---
 
 ## Summary
 
-An outlined 56px field with a color swatch preview that opens a teleported dropdown color picker featuring a 2D saturation/brightness area, hue and optional alpha sliders, browser `EyeDropper`, HEX/RGB/HSL inputs, shared recent colors in browser storage, and morphing preset swatches, updating `v-model` live while picking (source: pkg:src/components/MColorPicker.vue:1-8; pkg:src/components/MColorPicker.vue:135-204; pkg:src/components/_MColorPanel.vue:241-402).
+An outlined 56px field with a color swatch preview that opens a teleported dropdown color picker featuring a 2D saturation/brightness area, hue and optional alpha sliders, browser `EyeDropper`, HEX/RGB/HSL inputs, shared recent colors in browser storage, and morphing preset swatches, updating `v-model` live while picking (source: pkg:src/components/MColorPicker.vue:1-8; pkg:src/components/MColorPicker.vue:136-205; pkg:src/components/_MColorPanel.vue:241-402).
 
 ## Usage
 
 ### When to use
 
-- Form settings (brand accent, category tag color, label badge) where live updates while dragging or clicking a swatch are helpful and the hex value should stay visible in a field (source: pkg:src/components/MColorPicker.vue:1-8; pkg:src/components/MColorPicker.vue:155-166).
-- Picking translucent colors (`alpha`), switching between HEX/RGB/HSL numeric channels, or sampling pixels from the screen (`eyedropper`) in Chromium browsers (source: pkg:src/components/MColorPicker.vue:24-31; pkg:src/components/_MColorPanel.vue:133-224).
+- Form settings (brand accent, category tag color, label badge) where live updates while dragging or clicking a swatch are helpful and the hex value should stay visible in a field (source: pkg:src/components/MColorPicker.vue:1-8; pkg:src/components/MColorPicker.vue:156-167).
+- Picking translucent colors (`alpha`), switching between HEX/RGB/HSL numeric channels, or sampling pixels from the screen (`eyedropper`) in Chromium browsers (source: pkg:src/components/MColorPicker.vue:25-32; pkg:src/components/_MColorPanel.vue:133-224).
 
 ### When not to use
 
@@ -48,7 +48,7 @@ An outlined 56px field with a color swatch preview that opens a teleported dropd
 
 ## Anatomy and variants
 
-- Outlined trigger `<button>` (`h-14 rounded-xs`) showing a `24×24` circular checkerboard-backed swatch, monospace `modelValue` (`v-overflow-title`), trailing `palette` `MIcon`, and floating `<label>`, plus `errorLabel` or `hint` below (source: pkg:src/components/MColorPicker.vue:138-177).
+- Outlined trigger `<button>` (`h-14 rounded-xs`) showing a `24×24` circular checkerboard-backed swatch, monospace `modelValue` (`v-overflow-title`), trailing `palette` `MIcon`, and floating `<label>`, plus `errorLabel` or `hint` below (source: pkg:src/components/MColorPicker.vue:139-178).
 - Teleported dropdown (`role="dialog"`, `w-[312px] max-w-[calc(100vw-16px)] rounded-lg bg-surface-container p-4 shadow-elevation-2`):
   - `160px`-tall saturation/brightness canvas with circular thumb (`m3-cp-area-thumb`) (source: pkg:src/components/_MColorPanel.vue:243-265).
   - Thick `32px` hue slider (`0`–`360`) and optional opacity slider (`0`–`100` when `alpha` is true) with M3 Expressive vertical bar handles that narrow when pressed (source: pkg:src/components/_MColorPanel.vue:268-315; pkg:src/components/_MColorPanel.vue:440-455).
@@ -60,21 +60,21 @@ An outlined 56px field with a color swatch preview that opens a teleported dropd
 
 - **Live updates**: dragging the area/sliders, typing valid hex (with or without `#`, 3/4/6/8 digits) or RGB/HSL numbers, or clicking a swatch emits canonical lowercase 6-digit hex (or 8-digit hex with alpha when `alpha` is true and opacity is under 1) immediately via `update:modelValue` (source: pkg:src/components/_MColorPanel.vue:35-66; pkg:src/composables/_colorUtils.ts:12-31; pkg:src/__tests__/MColorPicker.test.ts:53-96).
 - **Hue preservation**: internal state keeps HSV so dragging to black (`v = 0`) or a gray (`s = 0`) preserves the last hue and saturation instead of jumping back to red (source: pkg:src/components/_MColorPanel.vue:39-46; pkg:src/__tests__/MColorPicker.test.ts:41-51).
-- **Recent colors**: `recent` (default `true`) reads shared reactive recent colors from browser storage (`m3-color-recent`, prefixed by the app storage prefix); on dropdown close, if the normalized color changed since open, it is prepended and capped at `recentLimit` (default `7`) (source: pkg:src/components/MColorPicker.vue:121-125; pkg:src/composables/_colorUtils.ts:81-102; pkg:src/__tests__/MColorPicker.test.ts:98-108).
-- **Positioning and dismissal**: measures panel height/width after open to stay within `8px` viewport margins and flips above the field if space below is smaller; closes on `Escape` (refocusing the trigger), focus leaving both trigger and panel (`focusout`), outside `mousedown`, or when the field scrolls out of the visible area of its scroll container (the panel follows the field on scroll and resize via `useFollowAnchor`; page scroll alone does not close it) (source: pkg:src/components/MColorPicker.vue:68-132).
-- Validation: `rules`, `required`, `validateOn` (default `blur`), `validateDebounce`, `name`, `error` (boolean or message), `errorLabel`, `validate()`, `resetValidation()`. `modelValue` is a required string (a hex color; any CSS color string is written straight into the swatch gradient and the label text). The trigger is a native `<button>` that gets the `disabled` attribute; `blur` has no payload and is emitted when focus leaves both trigger and panel (source: pkg:src/components/MColorPicker.vue:20-57; pkg:src/components/MColorPicker.vue:69-85; pkg:src/components/MColorPicker.vue:172-175; pkg:src/components/MColorPicker.vue:181-205).
-- `name` is not rendered in the DOM (no hidden input); it only registers the field in `MForm` (source: pkg:src/components/MColorPicker.vue:75; pkg:src/components/MColorPicker.vue:181-212).
+- **Recent colors**: `recent` (default `true`) reads shared reactive recent colors from browser storage (`m3-color-recent`, prefixed by the app storage prefix); on dropdown close, if the normalized color changed since open, it is prepended and capped at `recentLimit` (default `7`) (source: pkg:src/components/MColorPicker.vue:122-126; pkg:src/composables/_colorUtils.ts:81-102; pkg:src/__tests__/MColorPicker.test.ts:98-108).
+- **Positioning and dismissal**: measures panel height/width after open to stay within `8px` viewport margins and flips above the field if space below is smaller; closes on `Escape` (refocusing the trigger), focus leaving both trigger and panel (`focusout`), outside `mousedown`, or when the field scrolls out of the visible area of its scroll container (the panel follows the field on scroll and resize via `useFollowAnchor`; page scroll alone does not close it) (source: pkg:src/components/MColorPicker.vue:69-133).
+- Validation: `rules`, `required`, `validateOn` (default `blur`), `validateDebounce`, `name`, `error` (boolean or message), `errorLabel`, `validate()`, `resetValidation()`. `modelValue` is a required string (a hex color; any CSS color string is written straight into the swatch gradient and the label text). The trigger is a native `<button>` that gets the `disabled` attribute; `blur` has no payload and is emitted when focus leaves both trigger and panel (source: pkg:src/components/MColorPicker.vue:21-58; pkg:src/components/MColorPicker.vue:70-86; pkg:src/components/MColorPicker.vue:173-176; pkg:src/components/MColorPicker.vue:182-206).
+- `name` is not rendered in the DOM (no hidden input); it only registers the field in `MForm` (source: pkg:src/components/MColorPicker.vue:76; pkg:src/components/MColorPicker.vue:182-213).
 
 ## Styling
 
-- Uses M3 outlined field roles (`border-outline`, `border-primary`, `border-error`, `bg-surface-container`, `shadow-elevation-2`), with `useFieldBg` / `fieldBg` driving `--field-bg` for the floating label cut-out (source: pkg:src/components/MColorPicker.vue:59; pkg:src/components/MColorPicker.vue:144-186; pkg:src/composables/useFieldBg.ts:61-100).
-- Swatch hairlines, morph radius transitions, slider bar handles, and channel fields are scoped CSS inside the component and panel (source: pkg:src/components/MColorPicker.vue:207-222; pkg:src/components/_MColorPanel.vue:405-479).
-- Attributes and `class` fall through to the outer wrapper `<div>` (inferred from source: pkg:src/components/MColorPicker.vue:136).
-- Layout contract: root `div.flex.flex-col.gap-1` (gets `class`/`style`, fills a block parent), trigger `h-14 w-full` with a 24px swatch (checkerboard behind translucent colors), `truncate`d monospace value; panel `fixed z-500 w-[312px] max-w-[calc(100vw-16px)]`, positioned by measuring its real size after the first frame (it is placed twice: before and after `nextTick`) and clamped to 8px viewport margins (source: pkg:src/components/MColorPicker.vue:103-114; pkg:src/components/MColorPicker.vue:145-152; pkg:src/components/MColorPicker.vue:179-231).
+- Uses M3 outlined field roles (`border-outline`, `border-primary`, `border-error`, `bg-surface-container`, `shadow-elevation-2`), with `useFieldBg` / `fieldBg` driving `--field-bg` for the floating label cut-out (source: pkg:src/components/MColorPicker.vue:60; pkg:src/components/MColorPicker.vue:145-187; pkg:src/composables/useFieldBg.ts:61-100).
+- Swatch hairlines, morph radius transitions, slider bar handles, and channel fields are scoped CSS inside the component and panel (source: pkg:src/components/MColorPicker.vue:208-223; pkg:src/components/_MColorPanel.vue:405-479).
+- Attributes and `class` fall through to the outer wrapper `<div>` (inferred from source: pkg:src/components/MColorPicker.vue:137).
+- Layout contract: root `div.flex.flex-col.gap-1` (gets `class`/`style`, fills a block parent), trigger `h-14 w-full` with a 24px swatch (checkerboard behind translucent colors), `truncate`d monospace value; panel `fixed z-500 w-[312px] max-w-[calc(100vw-16px)]`, positioned by measuring its real size after the first frame (it is placed twice: before and after `nextTick`) and clamped to 8px viewport margins (source: pkg:src/components/MColorPicker.vue:104-115; pkg:src/components/MColorPicker.vue:146-153; pkg:src/components/MColorPicker.vue:180-232).
 
 ## Accessibility
 
-- Trigger `<button>` uses native `disabled`, `aria-haspopup="dialog"`, and `aria-expanded` attributes; the panel uses `role="dialog"` with `aria-label` from `label || selectColor`, focuses the saturation/brightness slider on open, and returns focus to the trigger on `Escape` (source: pkg:src/components/MColorPicker.vue:81-85; pkg:src/components/MColorPicker.vue:119; pkg:src/components/MColorPicker.vue:138-186).
+- Trigger `<button>` uses native `disabled`, `aria-haspopup="dialog"`, and `aria-expanded` attributes; the panel uses `role="dialog"` with `aria-label` from `label || selectColor`, focuses the saturation/brightness slider on open, and returns focus to the trigger on `Escape` (source: pkg:src/components/MColorPicker.vue:82-86; pkg:src/components/MColorPicker.vue:120; pkg:src/components/MColorPicker.vue:139-187).
 - Saturation/brightness, hue, and alpha controls expose `role="slider"`, `aria-valuenow`/`min`/`max`/`valuetext`, and keyboard navigation (`Arrow*` by 1, `Shift+Arrow*` by 10, `Home`/`End` on hue and alpha) (source: pkg:src/components/_MColorPanel.vue:110-131; pkg:src/components/_MColorPanel.vue:243-315).
 - Preset and recent swatches expose `aria-label`, `aria-pressed`, and contrast-checked checkmark ink (source: pkg:src/components/_MColorPanel.vue:386-398; pkg:src/__tests__/MColorPicker.test.ts:63-68).
 - Numeric channel inputs support `ArrowUp`/`ArrowDown` (`Shift` for step 10) and carry `aria-label` (`R`/`G`/`B`/`H`/`S`/`L`/`A` or `HEX`) (source: pkg:src/components/_MColorPanel.vue:216-224; pkg:src/components/_MColorPanel.vue:351-378).
@@ -173,10 +173,10 @@ const tagColor = ref('#3f51b5')
 
 ## Pitfalls
 
-- `modelValue` is a required `string`; there is no clear button or `null` support, and non-hex strings leave the panel at its initial red ("#ff0000") until a valid color is picked (source: pkg:src/components/MColorPicker.vue:19; pkg:src/components/_MColorPanel.vue:30-59).
+- `modelValue` is a required `string`; there is no clear button or `null` support, and non-hex strings leave the panel at its initial red ("#ff0000") until a valid color is picked (source: pkg:src/components/MColorPicker.vue:20; pkg:src/components/_MColorPanel.vue:30-59).
 - Recent colors are stored globally in browser storage (`m3-color-recent`) and shared across every `MColorPicker` and `MColorPickerModal` on the page; set `:recent="false"` when pickers should stay isolated (source: pkg:src/composables/_colorUtils.ts:81-102).
 - `eyedropper` only renders the dropper button in browsers that expose `window.EyeDropper` (Chromium-based browsers such as Chrome and Edge); on Firefox and Safari the button is omitted automatically (source: pkg:src/components/_MColorPanel.vue:133-135; pkg:src/components/_MColorPanel.vue:337).
-- With `alpha` enabled, opaque colors (`a === 1`) emit 6-digit "#rrggbb" hex, while translucent colors emit 8-digit "#rrggbbaa" hex; consumers expecting fixed 8-digit hex must pad `ff` themselves (source: pkg:src/components/MColorPicker.vue:19; pkg:src/composables/_colorUtils.ts:21-25).
+- With `alpha` enabled, opaque colors (`a === 1`) emit 6-digit "#rrggbb" hex, while translucent colors emit 8-digit "#rrggbbaa" hex; consumers expecting fixed 8-digit hex must pad `ff` themselves (source: pkg:src/components/MColorPicker.vue:20; pkg:src/composables/_colorUtils.ts:21-25).
 
 ## Demo
 

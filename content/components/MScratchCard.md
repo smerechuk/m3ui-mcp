@@ -14,14 +14,14 @@ sources:
   - "pkg:src/__tests__/games.test.ts:230-244"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:27"
-  - "docs@a6729cf:src/pages/components/games/MScratchCard.vue"
+  - "lib@9f843a3:CHANGELOG.md:38"
+  - "docs@5c4de07:src/pages/components/games/MScratchCard.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MScratchCard` is a scratch-off: the default slot's content sits under a cover that a finger or the mouse scratches away. Once `threshold` of it is gone the rest dissolves and `revealed` fires. The cover is a color (an M3 role by default) with a hint, an image, or both. Keyboard and screen-reader users get a reveal button instead of scratching (source: pkg:src/components/MScratchCard.vue:2-12; lib@ed784d6:CHANGELOG.md:27). Not an M3 component.
+`MScratchCard` is a scratch-off: the default slot's content sits under a cover that a finger or the mouse scratches away. Once `threshold` of it is gone the rest dissolves and `revealed` fires. The cover is a color (an M3 role by default) with a hint, an image, or both. Keyboard and screen-reader users get a reveal button instead of scratching (source: pkg:src/components/MScratchCard.vue:2-12; lib@9f843a3:CHANGELOG.md:38). Not an M3 component.
 
 ## Usage
 

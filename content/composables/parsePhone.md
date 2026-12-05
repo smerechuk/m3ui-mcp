@@ -14,8 +14,8 @@ sources:
   - "pkg:src/__tests__/MPhoneInput.test.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/inputs/MPhoneInput.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/inputs/MPhoneInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 ---
 
@@ -45,7 +45,7 @@ Pure and synchronous; the country table is built once when the module loads. Saf
 - The trunk `0` is dropped from the national part (`+44 07911 123456` gives `7911123456`) except for Italy, the Vatican and San Marino, where a leading 0 of landlines stays (`+39 06 1234 5678` gives `0612345678`) (source: pkg:src/composables/phoneNumber.ts:42-50; pkg:src/__tests__/MPhoneInput.test.ts:23-25).
 - The national part is cut to what fits in 15 digits in total with the calling code, per the E.164 limit (source: pkg:src/composables/phoneNumber.ts:49).
 - Tests: `'0034 612 34 56 78'` is Spain; `'+14165551234'` is `US` and `'CA'` with `prefer: 'CA'` (source: pkg:src/__tests__/MPhoneInput.test.ts:19-22).
-- `MPhoneInput` uses it for a number pasted in the field (the country switches) and for its initial `v-model` (source: pkg:src/components/MPhoneInput.vue:109; pkg:src/components/MPhoneInput.vue:162; pkg:src/__tests__/MPhoneInput.test.ts:52-57).
+- `MPhoneInput` uses it for a number pasted in the field (the country switches) and for its initial `v-model` (source: pkg:src/components/MPhoneInput.vue:110; pkg:src/components/MPhoneInput.vue:163; pkg:src/__tests__/MPhoneInput.test.ts:52-57).
 
 ## Examples
 
@@ -114,4 +114,4 @@ For a phone number kept in settings or user profiles, store E.164 (what `MPhoneI
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@ed784d6:CHANGELOG.md:279).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@9f843a3:CHANGELOG.md:290).

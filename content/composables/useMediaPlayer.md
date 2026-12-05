@@ -14,9 +14,9 @@ sources:
   - "pkg:src/__tests__/useMediaPlayer.test.ts"
   - "pkg:src/media.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/useMediaPlayer.vue"
-  - "docs@a6729cf:src/examples/files/README.md"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/useMediaPlayer.vue"
+  - "docs@5c4de07:src/examples/files/README.md"
   - "https://m3ui.dev/composables/usemediaplayer.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---

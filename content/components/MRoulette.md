@@ -16,14 +16,14 @@ sources:
   - "pkg:src/__tests__/games.test.ts:129-165"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:24"
-  - "docs@a6729cf:src/pages/components/games/MRoulette.vue"
+  - "lib@9f843a3:CHANGELOG.md:35"
+  - "docs@5c4de07:src/pages/components/games/MRoulette.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MRoulette` is a roulette wheel, European (37 pockets) or American (38), in the real pocket order. `spin(number)` turns the wheel one way and throws the ball the other; the ball drops from the track, bounces, lands in the pocket you asked for and rides it while the wheel slows down. Without a number it draws one with `crypto.getRandomValues`. Pair it with `MRouletteTable` for the bets and `settleRoulette()` for the payouts (source: pkg:src/components/MRoulette.vue:2-7; lib@ed784d6:CHANGELOG.md:24). Not an M3 component.
+`MRoulette` is a roulette wheel, European (37 pockets) or American (38), in the real pocket order. `spin(number)` turns the wheel one way and throws the ball the other; the ball drops from the track, bounces, lands in the pocket you asked for and rides it while the wheel slows down. Without a number it draws one with `crypto.getRandomValues`. Pair it with `MRouletteTable` for the bets and `settleRoulette()` for the payouts (source: pkg:src/components/MRoulette.vue:2-7; lib@9f843a3:CHANGELOG.md:35). Not an M3 component.
 
 ## Usage
 

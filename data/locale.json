@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "source": "pkg:src/composables/useLocale.ts:1005",
+ "source": "pkg:src/composables/useLocale.ts:1027",
  "keys": [
   {
    "key": "lang",
@@ -67,6 +67,7 @@
     "MTimeScroll",
     "MTimeline",
     "MTrackingTimeline",
+    "MVirtualTable",
     "MVitalsChart"
    ]
   },
@@ -122,6 +123,7 @@
     "MAddressField",
     "MAlert",
     "MAutocomplete",
+    "MBar",
     "MBottomSheet",
     "MChip",
     "MCommandPalette",
@@ -203,6 +205,7 @@
     "MMapSearch",
     "MMentionField",
     "MSearchBar",
+    "MShader",
     "MSpinner",
     "MSpotlightSearch",
     "MTable",
@@ -286,7 +289,8 @@
    "en": "{count, plural, one {# record} other {# records}}",
    "pl": null,
    "usedBy": [
-    "MDataTable"
+    "MDataTable",
+    "MVirtualTable"
    ]
   },
   {
@@ -330,6 +334,7 @@
     "MPosKeypad",
     "MSearchField",
     "MSelect",
+    "MShader",
     "MTagInput",
     "MTextField",
     "MTimePicker"
@@ -1156,6 +1161,7 @@
    "usedBy": [
     "MBeforeAfter",
     "MCertificate",
+    "MMarkdown",
     "MRichTextEditor"
    ]
   },
@@ -1552,6 +1558,7 @@
    "en": "Minimize",
    "pl": null,
    "usedBy": [
+    "MBar",
     "MWindow"
    ]
   },
@@ -1560,6 +1567,7 @@
    "en": "Maximize",
    "pl": null,
    "usedBy": [
+    "MBar",
     "MWindow"
    ]
   },
@@ -1568,6 +1576,7 @@
    "en": "Restore",
    "pl": null,
    "usedBy": [
+    "MBar",
     "MWindow"
    ]
   },
@@ -2343,7 +2352,8 @@
    "en": "Copy code",
    "pl": null,
    "usedBy": [
-    "MCodeEditor"
+    "MCodeEditor",
+    "MMarkdown"
    ]
   },
   {
@@ -6771,6 +6781,89 @@
    "pl": null,
    "usedBy": [
     "MPlayingCard"
+   ]
+  },
+  {
+   "key": "optional",
+   "en": "Optional",
+   "pl": null,
+   "usedBy": [
+    "MStepper"
+   ]
+  },
+  {
+   "key": "copy",
+   "en": "Copy",
+   "pl": null,
+   "usedBy": [
+    "MCopyButton",
+    "MMarkdown",
+    "MSpreadsheet"
+   ]
+  },
+  {
+   "key": "copied",
+   "en": "Copied",
+   "pl": null,
+   "usedBy": [
+    "MCodeEditor",
+    "MCopyButton"
+   ]
+  },
+  {
+   "key": "export",
+   "en": "Export",
+   "pl": null,
+   "usedBy": [
+    "MExportButton"
+   ]
+  },
+  {
+   "key": "breadcrumb",
+   "en": "Breadcrumb",
+   "pl": null,
+   "usedBy": [
+    "MBreadcrumbs"
+   ]
+  },
+  {
+   "key": "signaturePad",
+   "en": "Signature pad",
+   "pl": null,
+   "usedBy": [
+    "MSignaturePad"
+   ]
+  },
+  {
+   "key": "plainText",
+   "en": "Plain text",
+   "pl": null,
+   "usedBy": [
+    "MCodeEditor"
+   ]
+  },
+  {
+   "key": "shaderUnsupported",
+   "en": "Shaders are not supported in this browser.",
+   "pl": null,
+   "usedBy": [
+    "MShader"
+   ]
+  },
+  {
+   "key": "showingRange",
+   "en": "showing {start}–{end}",
+   "pl": null,
+   "usedBy": [
+    "MVirtualTable"
+   ]
+  },
+  {
+   "key": "flowRoleDescription",
+   "en": "flow diagram",
+   "pl": null,
+   "usedBy": [
+    "MFlow"
    ]
   }
  ],

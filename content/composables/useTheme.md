@@ -17,15 +17,15 @@ sources:
   - "pkg:src/styles/theme.css"
   - "pkg:src/__tests__/useTheme.test.ts"
   - "pkg:src/__tests__/ssr.test.ts"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/useTheme.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/useTheme.vue"
   - "https://m3ui.dev/composables/usetheme.md"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
 ---
 
 ## Summary
 
-Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'dark' | 'system'`, and the library applies it as the `dark` class on `<html>`; `isDark` (since 1.11.0) says which scheme is actually showing, and `cycle()` steps through the three values (source: pkg:src/composables/useTheme.ts:6; pkg:src/composables/useTheme.ts:24-39; pkg:src/composables/useTheme.ts:70-80; lib@ed784d6:CHANGELOG.md:55).
+Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'dark' | 'system'`, and the library applies it as the `dark` class on `<html>`; `isDark` (since 1.11.0) says which scheme is actually showing, and `cycle()` steps through the three values (source: pkg:src/composables/useTheme.ts:6; pkg:src/composables/useTheme.ts:24-39; pkg:src/composables/useTheme.ts:70-80; lib@9f843a3:CHANGELOG.md:66).
 
 ## Usage
 
@@ -53,7 +53,7 @@ Light, dark or system colour scheme as one shared ref: `theme` is `'light' | 'da
 ## Behavior
 
 - Changing `theme` to a value that flips light/dark runs the colour transition (250 ms). The first application and a switch that keeps the same result (`system` while the OS is already dark, for example) are applied without it (source: pkg:src/composables/useTheme.ts:32-39; pkg:src/composables/_themeTransition.ts:22-24).
-- With `prefers-reduced-motion: reduce` the transition is skipped and the class changes at once (source: pkg:src/composables/_themeTransition.ts:45-46).
+- With `prefers-reduced-motion: reduce` the transition is skipped and the class changes at once (source: pkg:src/composables/_themeTransition.ts:49-50).
 - `createM3UI({ storagePrefix })` makes the module re-read its stored value under the new key and re-apply it without animation (source: pkg:src/composables/useTheme.ts:44-50).
 - Blocked storage does not throw: reads and writes are wrapped in `try`/`catch` (source: pkg:src/composables/useTheme.ts:18; pkg:src/composables/useTheme.ts:62).
 
@@ -157,4 +157,4 @@ const { theme, cycle } = useTheme()
 ## Demo
 
 - Docs page: https://m3ui.dev/composables/usetheme.md
-- Source: docs@a6729cf:src/pages/composables/useTheme.vue
+- Source: docs@5c4de07:src/pages/composables/useTheme.vue

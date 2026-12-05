@@ -15,15 +15,15 @@ sources:
   - "pkg:src/__tests__/games.test.ts:69-127"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:11-17"
-  - "lib@ed784d6:CHANGELOG.md:23"
-  - "docs@a6729cf:src/pages/components/games/MSpinWheel.vue"
+  - "lib@9f843a3:CHANGELOG.md:22-28"
+  - "lib@9f843a3:CHANGELOG.md:34"
+  - "docs@5c4de07:src/pages/components/games/MSpinWheel.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MSpinWheel` is a prize wheel: slices with a label (and an icon) that spin and stop under the pointer on a result. The result comes from you (`spin(index)`, for example from your server) or, without one, is picked by slice `weight` with `crypto.getRandomValues`. The stop is a friction-like deceleration that lands somewhere inside the slice, and the pointer flaps at each slice it passes (source: pkg:src/components/MSpinWheel.vue:19-31; lib@ed784d6:CHANGELOG.md:23). 1.13.0 redesigned it: rounded slices with gaps, a rim with pegs, a centered hub, labels laid out upright or radially, and the other slices dimmed after a spin (source: lib@ed784d6:CHANGELOG.md:11-17). Not an M3 component.
+`MSpinWheel` is a prize wheel: slices with a label (and an icon) that spin and stop under the pointer on a result. The result comes from you (`spin(index)`, for example from your server) or, without one, is picked by slice `weight` with `crypto.getRandomValues`. The stop is a friction-like deceleration that lands somewhere inside the slice, and the pointer flaps at each slice it passes (source: pkg:src/components/MSpinWheel.vue:19-31; lib@9f843a3:CHANGELOG.md:34). 1.13.0 redesigned it: rounded slices with gaps, a rim with pegs, a centered hub, labels laid out upright or radially, and the other slices dimmed after a spin (source: lib@9f843a3:CHANGELOG.md:22-28). Not an M3 component.
 
 ## Usage
 

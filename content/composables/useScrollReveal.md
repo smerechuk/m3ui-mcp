@@ -13,8 +13,8 @@ sources:
   - "pkg:src/composables/motion.ts"
   - "pkg:src/__tests__/useScrollReveal.test.ts"
   - "pkg:src/index.ts"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/useScrollReveal.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/useScrollReveal.vue"
   - "https://m3.material.io/styles/motion/overview/how-it-works"
   - "https://m3ui.dev/composables/usescrollreveal.md"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
@@ -22,7 +22,7 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
 
 ## Summary
 
-Fades elements in (optionally sliding up, sideways or growing) as they scroll into view, on Material 3 springs played as compositor animations, cascading when several enter together; the composable form of the `v-reveal` directive (source: pkg:src/composables/useScrollReveal.ts:125-130; lib@ed784d6:CHANGELOG.md:532).
+Fades elements in (optionally sliding up, sideways or growing) as they scroll into view, on Material 3 springs played as compositor animations, cascading when several enter together; the composable form of the `v-reveal` directive (source: pkg:src/composables/useScrollReveal.ts:125-130; lib@9f843a3:CHANGELOG.md:543).
 
 ## Usage
 

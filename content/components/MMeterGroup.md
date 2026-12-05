@@ -17,8 +17,8 @@ sources:
   - "pkg:src/composables/useLocale.ts:706-707"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:278"
-  - "docs@a6729cf:src/pages/components/data-display/MMeterGroup.vue"
+  - "lib@9f843a3:CHANGELOG.md:289"
+  - "docs@5c4de07:src/pages/components/data-display/MMeterGroup.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

@@ -14,8 +14,8 @@ sources:
   - "pkg:src/components/MResourceTimeline.vue"
   - "pkg:src/gantt.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:481"
-  - "docs@a6729cf:src/pages/components/gantt/MGantt.vue"
+  - "lib@9f843a3:CHANGELOG.md:492"
+  - "docs@5c4de07:src/pages/components/gantt/MGantt.vue"
   - "https://m3ui.dev/components/gantt/mgantt.md"
 verified: { by: "v06-gantt", at: "2026-11-28", method: "source-read" }
 ---
@@ -26,7 +26,7 @@ Turns a task's `start`/`end`/`type` into `{ start, end, dateOnly }`, with times 
 
 ## Usage
 
-- Use it for your own arithmetic on tasks: durations, overlap tests, positioning something over the timeline. It is the normalisation `MGantt` itself uses for bars and `MResourceTimeline` for bookings (source: pkg:src/components/MGantt.vue:264-274; pkg:src/components/MResourceTimeline.vue:170-178).
+- Use it for your own arithmetic on tasks: durations, overlap tests, positioning something over the timeline. It is the normalisation `MGantt` itself uses for bars and `MResourceTimeline` for bookings (source: pkg:src/components/MGantt.vue:265-275; pkg:src/components/MResourceTimeline.vue:170-178).
 - The argument is `Pick<GanttTask, 'start' | 'end' | 'type'>`, so a booking `{ start, end }` works too (source: pkg:src/composables/ganttSchedule.ts:88).
 
 ## Returns

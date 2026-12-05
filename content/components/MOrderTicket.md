@@ -16,8 +16,8 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:301"
-  - "docs@a6729cf:src/pages/components/data-display/MOrderTicket.vue"
+  - "lib@9f843a3:CHANGELOG.md:312"
+  - "docs@5c4de07:src/pages/components/data-display/MOrderTicket.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -29,7 +29,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- Order-fulfillment boards, packing queue cards, KDS screens or batch-picking stations where operators need live SLA age cues and one-tap line completion (source: pkg:src/components/MOrderTicket.vue:38-41; docs@a6729cf:src/pages/components/data-display/MOrderTicket.vue).
+- Order-fulfillment boards, packing queue cards, KDS screens or batch-picking stations where operators need live SLA age cues and one-tap line completion (source: pkg:src/components/MOrderTicket.vue:38-41; docs@5c4de07:src/pages/components/data-display/MOrderTicket.vue).
 - Read-only historical tickets with frozen elapsed duration (`finishedAt` + `readonly`) (source: pkg:src/components/MOrderTicket.vue:62-75; pkg:src/__tests__/MOrderTicket.test.ts:38-42).
 
 ### When not to use

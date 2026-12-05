@@ -16,8 +16,8 @@ sources:
   - "pkg:src/components/MMaskField.vue:188-199"
   - "pkg:src/components/MMaskField.vue:203-253"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:490"
-  - "docs@a6729cf:src/pages/components/inputs/MMaskField.vue"
+  - "lib@9f843a3:CHANGELOG.md:501"
+  - "docs@5c4de07:src/pages/components/inputs/MMaskField.vue"
 verified: { by: "c01-inputs-fields", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -66,7 +66,7 @@ formatted text, literals included.
   frame, so a digit that the mask rejects does not linger (source: pkg:src/components/MMaskField.vue:121-123).
 - **debounce** and **clearable** work as in `MTextField`; the clear button also cancels a pending `debounced`
   (source: pkg:src/components/MMaskField.vue:81; pkg:src/components/MMaskField.vue:83; pkg:src/components/MMaskField.vue:240-247).
-- **Exposed**: `inputEl`, `focus()`, `blur()`, `select()`, `setSelectionRange()` (source: pkg:src/components/MMaskField.vue:188-199; lib@ed784d6:CHANGELOG.md:490).
+- **Exposed**: `inputEl`, `focus()`, `blur()`, `select()`, `setSelectionRange()` (source: pkg:src/components/MMaskField.vue:188-199; lib@9f843a3:CHANGELOG.md:501).
 - A `modelValue` set from outside is shown as it is and is not re-masked until the user types (inferred from source:
   pkg:src/components/MMaskField.vue:226).
 - `blur` has no payload and fires when focus leaves the root; `validate()`/`resetValidation()` plus `inputEl`, `focus()`, `blur()`, `select()` and `setSelectionRange()` are exposed. `name` is not rendered on the `<input>` (it only registers the field in `MForm`) and `required` sets the native attribute plus an asterisk (source: pkg:src/components/MMaskField.vue:105-108; pkg:src/components/MMaskField.vue:224-239; pkg:src/components/MMaskField.vue:261-272).

@@ -13,18 +13,18 @@ sources:
   - "pkg:src/data/emojis.ts"
   - "pkg:src/index.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/inputs/MPhoneInput.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/inputs/MPhoneInput.vue"
 verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 ---
 
 ## Summary
 
-`flagEmoji(iso2)` returns the flag emoji of a two-letter country code by turning each letter into a Unicode regional-indicator symbol: `flagEmoji('DE')` is the German flag. `MPhoneInput` uses it for its country button and list (source: pkg:src/composables/phoneNumber.ts:134-137; pkg:src/components/MPhoneInput.vue:402; pkg:src/components/MPhoneInput.vue:481).
+`flagEmoji(iso2)` returns the flag emoji of a two-letter country code by turning each letter into a Unicode regional-indicator symbol: `flagEmoji('DE')` is the German flag. `MPhoneInput` uses it for its country button and list (source: pkg:src/composables/phoneNumber.ts:134-137; pkg:src/components/MPhoneInput.vue:403; pkg:src/components/MPhoneInput.vue:482).
 
 ## Usage
 
-- Use it for decoration next to a country name; mark it `aria-hidden="true"`, as `MPhoneInput` does, because the name carries the meaning (source: pkg:src/components/MPhoneInput.vue:402).
+- Use it for decoration next to a country name; mark it `aria-hidden="true"`, as `MPhoneInput` does, because the name carries the meaning (source: pkg:src/components/MPhoneInput.vue:403).
 - Input is an ISO 3166-1 alpha-2 code in any case; it is upper-cased first (source: pkg:src/composables/phoneNumber.ts:136).
 - It is not tied to phones: any alpha-2 code works, the function just builds the emoji (inferred from source: pkg:src/composables/phoneNumber.ts:135-137).
 - For a full emoji picker with the flags category, see `MEmojiSelector` (flags are the last category of `emojiCategories`) (source: pkg:src/data/emojis.ts:12-24).
@@ -97,7 +97,7 @@ const flag = computed(() => (props.showFlag === false ? '' : flagEmoji(props.iso
 
 ### Scenario: practical usage
 
-Flags are decoration only; always keep the country name (or the code) as visible text alongside them, or disable flags when plain text is preferred. `MPhoneInput` has a `flags` prop to turn them off (source: pkg:src/components/MPhoneInput.vue:402).
+Flags are decoration only; always keep the country name (or the code) as visible text alongside them, or disable flags when plain text is preferred. `MPhoneInput` has a `flags` prop to turn them off (source: pkg:src/components/MPhoneInput.vue:403).
 
 ## Pitfalls
 
@@ -108,4 +108,4 @@ Flags are decoration only; always keep the country name (or the code) as visible
 
 ## Demo
 
-- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@ed784d6:CHANGELOG.md:279).
+- GitHub: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/pages/components/inputs/MPhoneInput.vue (the component the helper belongs to). Exported since 1.4.2 (source: lib@9f843a3:CHANGELOG.md:290).

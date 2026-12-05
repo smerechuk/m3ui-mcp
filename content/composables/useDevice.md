@@ -11,8 +11,8 @@ sources:
   - "pkg:src/composables/useDevice.ts"
   - "pkg:src/__tests__/ssr.test.ts"
   - "pkg:src/composables/useWindowSizeClass.ts"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/composables/useDevice.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/composables/useDevice.vue"
   - "https://m3ui.dev/composables/usedevice.md"
   - "nuxt:dist/runtime/plugin.js"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
@@ -20,12 +20,12 @@ verified: { by: "update-1.11.0", at: "2026-12-04", method: "test-read" }
 
 ## Summary
 
-Returns `{ isMobile }`, a shared ref that is true while `window.innerWidth` is below 768 px, backed by a single `resize` listener however many components call it. Since 1.11.0 it is right from the first render in the browser, and on the server it follows the viewport given to `createM3UI({ initialState })` (the Nuxt module's viewport cookie) (source: pkg:src/composables/useDevice.ts:5-48; lib@ed784d6:CHANGELOG.md:63).
+Returns `{ isMobile }`, a shared ref that is true while `window.innerWidth` is below 768 px, backed by a single `resize` listener however many components call it. Since 1.11.0 it is right from the first render in the browser, and on the server it follows the viewport given to `createM3UI({ initialState })` (the Nuxt module's viewport cookie) (source: pkg:src/composables/useDevice.ts:5-48; lib@9f843a3:CHANGELOG.md:74).
 
 ## Usage
 
-- A quick "is this a phone-width window" flag. It is a width test, not device detection: a desktop browser in a narrow window is `isMobile` too (source: pkg:src/composables/useDevice.ts:11; docs@a6729cf:src/pages/composables/useDevice.vue:25-26).
-- The breakpoint is fixed at 768 px and cannot be configured (source: pkg:src/composables/useDevice.ts:5; docs@a6729cf:src/pages/composables/useDevice.vue:61-63).
+- A quick "is this a phone-width window" flag. It is a width test, not device detection: a desktop browser in a narrow window is `isMobile` too (source: pkg:src/composables/useDevice.ts:11; docs@5c4de07:src/pages/composables/useDevice.vue:25-26).
+- The breakpoint is fixed at 768 px and cannot be configured (source: pkg:src/composables/useDevice.ts:5; docs@5c4de07:src/pages/composables/useDevice.vue:61-63).
 - For layouts that follow Material 3 (compact below 600, medium below 840, ...), prefer `useWindowSizeClass()`: it has real M3 classes, a height axis, element-size mode and server rendering with a known viewport. `useDevice` has none of those and does not match M3's 600 px compact boundary (source: pkg:src/composables/useWindowSizeClass.ts:13-19; pkg:src/composables/useDevice.ts:5).
 
 ## Returns
@@ -147,4 +147,4 @@ Use it for non-structural touches like this; for the layout itself use `useWindo
 ## Demo
 
 - Docs: https://m3ui.dev/composables/usedevice.md
-- Source: docs@a6729cf:src/pages/composables/useDevice.vue
+- Source: docs@5c4de07:src/pages/composables/useDevice.vue

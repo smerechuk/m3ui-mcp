@@ -17,8 +17,8 @@ sources:
   - "pkg:src/components/MDialog.vue"
   - "pkg:src/__tests__/MConfirmDialog.test.ts"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/feedback/MConfirmDialog.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/feedback/MConfirmDialog.vue"
   - "https://m3.material.io/components/dialogs/overview"
   - "https://nuxt.com/docs/4.x/api/components/teleports"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
@@ -51,25 +51,25 @@ A ready "are you sure?" dialog on top of `MDialog`: title, one message string, a
 
 - `v-model` open state; Cancel emits `update:modelValue` with `false` (source: pkg:src/components/MConfirmDialog.vue:55; pkg:src/__tests__/MConfirmDialog.test.ts:45-50).
 - Confirm emits only `confirm`; the dialog stays open until you set the model to `false` (the event description says so) (source: pkg:src/components/MConfirmDialog.vue:58; pkg:src/__tests__/MConfirmDialog.test.ts:37-43).
-- `loading` disables only Cancel. The X button, the scrim and Escape still emit `update:modelValue(false)` because `persistent` is not passed to `MDialog`; guard against closing during the request in your handler (inferred from source: pkg:src/components/MConfirmDialog.vue:46-52; pkg:src/components/MDialog.vue:91-94).
+- `loading` disables only Cancel. The X button, the scrim and Escape still emit `update:modelValue(false)` because `persistent` is not passed to `MDialog`; guard against closing during the request in your handler (inferred from source: pkg:src/components/MConfirmDialog.vue:46-52; pkg:src/components/MDialog.vue:92-95).
 - Everything else (Escape stack, scroll lock, scrim click, animation) is `MDialog` behavior (see that card).
 
 ## Styling
 
-- Appearance is fixed by `MDialog`'s surface. Attributes such as `class` fall through from `MConfirmDialog` to its root, the `MDialog`, and from there to the dialog surface (inferred from source: pkg:src/components/MConfirmDialog.vue:45-46; pkg:src/components/MDialog.vue:75-76).
+- Appearance is fixed by `MDialog`'s surface. Attributes such as `class` fall through from `MConfirmDialog` to its root, the `MDialog`, and from there to the dialog surface (inferred from source: pkg:src/components/MConfirmDialog.vue:45-46; pkg:src/components/MDialog.vue:76-77).
 - Tone: use `danger` for the error-coloured confirm button; there is no warning or success tone (source: pkg:src/components/MConfirmDialog.vue:58).
 
 ## Accessibility
 
-- Inherits `role="dialog"`, `aria-modal` and the title label from `MDialog`; the message is plain text inside the body (source: pkg:src/components/MDialog.vue:173-176).
+- Inherits `role="dialog"`, `aria-modal` and the title label from `MDialog`; the message is plain text inside the body (source: pkg:src/components/MDialog.vue:174-177).
 - Default labels come from `M3Locale` keys `cancel` and `confirm` (English "Cancel" / "Confirm"); pass explicit verb labels via `confirmLabel` and `cancelLabel` (e.g., "Delete", "Keep") or configure `M3Locale` so the button says what it does (source: pkg:src/components/MConfirmDialog.vue:56-59; pkg:src/__tests__/MConfirmDialog.test.ts:22-35).
-- Focus comes from `MDialog`: on open it lands on the first button, Cancel (the X is skipped), Tab stays inside, and closing returns focus to the opener. Confirm is the last button, so Enter on open cancels instead of confirming, which is the safe default for destructive actions (source: pkg:src/components/MConfirmDialog.vue:54-60; pkg:src/components/MDialog.vue:116-126).
+- Focus comes from `MDialog`: on open it lands on the first button, Cancel (the X is skipped), Tab stays inside, and closing returns focus to the opener. Confirm is the last button, so Enter on open cancels instead of confirming, which is the safe default for destructive actions (source: pkg:src/components/MConfirmDialog.vue:54-60; pkg:src/components/MDialog.vue:117-127).
 - Buttons are `MButton`, so touch targets follow that component (see its card).
 
 ## SSR / Nuxt
 
-- Same as `MDialog`: the root is `<Teleport to="body">`, and the library guards its client-only measuring so an open dialog does not throw on the server (source: pkg:src/components/MDialog.vue:128-133; pkg:src/components/MDialog.vue:158; lib@ed784d6:CHANGELOG.md:622).
-- In Nuxt, "does not throw" is not "hydrates cleanly": Nuxt supports SSR only for teleports whose target is its own teleport element (the Nuxt `<Teleport>` docs say so), and the library's teleport target is `body`, which the Nuxt module does not map (it has no teleport handling). A dialog that is already open at first render (`modelValue` true on load, for example from a query parameter) therefore has no server HTML and the client reports a Teleport hydration mismatch. Open it after mount (set the flag in `onMounted`, or in a click handler) or wrap it in `<ClientOnly>` (source: pkg:src/components/MDialog.vue:158-163; https://nuxt.com/docs/4.x/api/components/teleports).
+- Same as `MDialog`: the root is `<Teleport to="body">`, and the library guards its client-only measuring so an open dialog does not throw on the server (source: pkg:src/components/MDialog.vue:129-134; pkg:src/components/MDialog.vue:159; lib@9f843a3:CHANGELOG.md:633).
+- In Nuxt, "does not throw" is not "hydrates cleanly": Nuxt supports SSR only for teleports whose target is its own teleport element (the Nuxt `<Teleport>` docs say so), and the library's teleport target is `body`, which the Nuxt module does not map (it has no teleport handling). A dialog that is already open at first render (`modelValue` true on load, for example from a query parameter) therefore has no server HTML and the client reports a Teleport hydration mismatch. Open it after mount (set the flag in `onMounted`, or in a click handler) or wrap it in `<ClientOnly>` (source: pkg:src/components/MDialog.vue:159-164; https://nuxt.com/docs/4.x/api/components/teleports).
 - Auto-imported as `<MConfirmDialog>`.
 
 ## Examples

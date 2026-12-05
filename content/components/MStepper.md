@@ -11,14 +11,14 @@ related: [MTimeline, MTabs, MProgressBar, MButton, MDialog]
 keywords: [stepper, wizard, steps, multi-step, progress steps, step indicator, checkout]
 sources:
   - "pkg:src/components/MStepper.vue"
-  - "docs@a6729cf:src/pages/components/navigation/MStepper.vue"
-  - "lib@ed784d6:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/navigation/MStepper.vue"
+  - "lib@9f843a3:CHANGELOG.md"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
 ## Summary
 
-A step indicator for a multi-step flow: numbered circles joined by a connector, horizontal or vertical, with completed, active, error and inactive states. It shows where the user is; it does not hold the form data and has no Next/Back buttons (source: pkg:src/components/MStepper.vue:48-172).
+A step indicator for a multi-step flow: numbered circles joined by a connector, horizontal or vertical, with completed, active, error and inactive states. It shows where the user is; it does not hold the form data and has no Next/Back buttons (source: pkg:src/components/MStepper.vue:51-175).
 
 ## Usage
 
@@ -31,40 +31,40 @@ A step indicator for a multi-step flow: numbered circles joined by a connector, 
 
 - Peer views with no order: `MTabs`. A read-only history of events: `MTimeline`.
 - A single long form: `MProgressBar` or sections is lighter.
-- Phone screens with more than three or four steps: the horizontal layout puts all labels in one row; prefer vertical or a progress bar (inferred from source: pkg:src/components/MStepper.vue:50-95).
+- Phone screens with more than three or four steps: the horizontal layout puts all labels in one row; prefer vertical or a progress bar (inferred from source: pkg:src/components/MStepper.vue:53-98).
 - Material Design 3 has no stepper component; the look is the library's own.
 
 ## Anatomy and variants
 
-- `steps`: `StepItem[]` of `{ label, description?, icon?, optional?, error? }` (source: pkg:src/components/MStepper.vue:10-16).
-- A 36px circle per step: a check icon when completed, `priority_high` when in error, the step's `icon` when it has one, otherwise the 1-based number (source: pkg:src/components/MStepper.vue:62-74).
-- State per step (source: pkg:src/components/MStepper.vue:34-39):
+- `steps`: `StepItem[]` of `{ label, description?, icon?, optional?, error? }` (source: pkg:src/components/MStepper.vue:11-17).
+- A 36px circle per step: a check icon when completed, `priority_high` when in error, the step's `icon` when it has one, otherwise the 1-based number (source: pkg:src/components/MStepper.vue:65-77).
+- State per step (source: pkg:src/components/MStepper.vue:35-40):
   - `error` when the step has `error: true`, whatever its position;
   - `completed` when its index is lower than `modelValue`;
   - `active` when equal;
   - `inactive` otherwise.
-- Colours: active and completed `bg-primary text-on-primary`, error `bg-error text-on-error`, inactive `bg-surface-container-highest text-on-surface-variant`; the connector is `bg-primary` up to the active step, `bg-outline-variant` after it (source: pkg:src/components/MStepper.vue:64-68; pkg:src/components/MStepper.vue:102-105).
-- `direction="horizontal"` (default): circle, then label and description centred under it, connectors between steps (flex-1). `direction="vertical"`: circles in a left column with a vertical connector (min 24px), label, description and content on the right (source: pkg:src/components/MStepper.vue:50-108; pkg:src/components/MStepper.vue:111-172).
+- Colours: active and completed `bg-primary text-on-primary`, error `bg-error text-on-error`, inactive `bg-surface-container-highest text-on-surface-variant`; the connector is `bg-primary` up to the active step, `bg-outline-variant` after it (source: pkg:src/components/MStepper.vue:67-71; pkg:src/components/MStepper.vue:105-108).
+- `direction="horizontal"` (default): circle, then label and description centred under it, connectors between steps (flex-1). `direction="vertical"`: circles in a left column with a vertical connector (min 24px), label, description and content on the right (source: pkg:src/components/MStepper.vue:53-111; pkg:src/components/MStepper.vue:114-175).
 
 ## Behavior
 
-- `v-model` is the 0-based index of the active step. The component only changes it by click, and only when `linear` is `false` (source: pkg:src/components/MStepper.vue:41-45).
-- `linear` (default `true`): steps are not clickable, so only your code (Next/Back buttons) moves `modelValue`. `linear=false`: any step can be clicked and emits `update:modelValue` with its index, the active one included (it repeats the current value) (source: pkg:src/components/MStepper.vue:25-30; pkg:src/components/MStepper.vue:41-45).
-- Clickable area: the whole step in horizontal mode; in vertical mode the circle and the text column (source: pkg:src/components/MStepper.vue:56-60; pkg:src/components/MStepper.vue:126; pkg:src/components/MStepper.vue:143-147).
-- Vertical only: the slot `step-{i}` (`#step-0`, `#step-1`, ...) is rendered below the label of step `i` while that step is the active one, in a `mt-3` block. Horizontal mode ignores these slots (source: pkg:src/components/MStepper.vue:165-168). The slot does not appear in `api.json` (its `slots` list for `MStepper` is empty) because the name is dynamic; the demo documents it as `#step-{i}` (docs@a6729cf:src/pages/components/navigation/MStepper.vue).
+- `v-model` is the 0-based index of the active step. The component only changes it by click, and only when `linear` is `false` (source: pkg:src/components/MStepper.vue:42-46).
+- `linear` (default `true`): steps are not clickable, so only your code (Next/Back buttons) moves `modelValue`. `linear=false`: any step can be clicked and emits `update:modelValue` with its index, the active one included (it repeats the current value) (source: pkg:src/components/MStepper.vue:26-31; pkg:src/components/MStepper.vue:42-46).
+- Clickable area: the whole step in horizontal mode; in vertical mode the circle and the text column (source: pkg:src/components/MStepper.vue:59-63; pkg:src/components/MStepper.vue:129; pkg:src/components/MStepper.vue:146-150).
+- Vertical only: the slot `step-{i}` (`#step-0`, `#step-1`, ...) is rendered below the label of step `i` while that step is the active one, in a `mt-3` block. Horizontal mode ignores these slots (source: pkg:src/components/MStepper.vue:168-171). The slot does not appear in `api.json` (its `slots` list for `MStepper` is empty) because the name is dynamic; the demo documents it as `#step-{i}` (docs@5c4de07:src/pages/components/navigation/MStepper.vue).
 - Nothing validates a transition: do the validation in your Next handler and set `error: true` on the failing step yourself.
-- A `modelValue` at or beyond `steps.length` marks every step completed (inferred from source: pkg:src/components/MStepper.vue:34-39).
+- A `modelValue` at or beyond `steps.length` marks every step completed (inferred from source: pkg:src/components/MStepper.vue:35-40).
 
 ## Styling
 
-- Role colours and `label-large` / `body-small` type only; change appearance via the theme. The circle animates colour in 200ms and the connector in 300ms with CSS transitions (source: pkg:src/components/MStepper.vue:63; pkg:src/components/MStepper.vue:103).
-- Horizontal mode takes the full width (`w-full`); put it in a container sized to the page, not inside a shrink-wrapped flex item (source: pkg:src/components/MStepper.vue:52).
-- Layout through `class` on the root: each direction has a single root `<div>`, so attributes fall through (inferred from source: pkg:src/components/MStepper.vue:50; pkg:src/components/MStepper.vue:111).
+- Role colours and `label-large` / `body-small` type only; change appearance via the theme. The circle animates colour in 200ms and the connector in 300ms with CSS transitions (source: pkg:src/components/MStepper.vue:66; pkg:src/components/MStepper.vue:106).
+- Horizontal mode takes the full width (`w-full`); put it in a container sized to the page, not inside a shrink-wrapped flex item (source: pkg:src/components/MStepper.vue:55).
+- Layout through `class` on the root: each direction has a single root `<div>`, so attributes fall through (inferred from source: pkg:src/components/MStepper.vue:53; pkg:src/components/MStepper.vue:114).
 
 ## Accessibility
 
-- No `role`, `aria-current="step"`, `aria-label` or list markup. Steps are `<div>`s: with `linear=false` they have a click handler but no `tabindex`, so they are not reachable by keyboard (searched `role=`, `aria-`, `tabindex` in the file) (inferred from source: pkg:src/components/MStepper.vue:56-60).
-- State is conveyed by colour plus a distinct icon (check, `priority_high`), so it is not colour-only. The text "Opcional" is hardcoded Spanish (see Pitfalls).
+- No `role`, `aria-current="step"`, `aria-label` or list markup. Steps are `<div>`s: with `linear=false` they have a click handler but no `tabindex`, so they are not reachable by keyboard (searched `role=`, `aria-`, `tabindex` in the file) (inferred from source: pkg:src/components/MStepper.vue:59-63).
+- State is conveyed by colour plus a distinct icon (check, `priority_high`), so it is not colour-only. The "Optional" text under optional steps comes from the locale (see Pitfalls).
 - If keyboard movement matters, keep `linear` true and provide real Next/Back `MButton`s; do not rely on clicking steps.
 
 ## SSR / Nuxt
@@ -173,10 +173,10 @@ const steps = [
 
 ## Pitfalls
 
-- `optional: true` prints the literal text "Opcional" (Spanish) in both directions; it is hardcoded, not read from the locale. The demo page describes it as "Optional", which is not what the code does. Do not use `optional` in a UI in another language; put your own word (for example "Optional") in `description` instead (source: pkg:src/components/MStepper.vue:91-93; pkg:src/components/MStepper.vue:161-163; docs@a6729cf:src/pages/components/navigation/MStepper.vue).
+- `optional: true` prints the locale's `optional` word ("Optional" in English) in both directions. Before 1.13.1 it was a hardcoded Spanish "Opcional": on older versions put your own word in `description` instead (source: pkg:src/components/MStepper.vue:95; pkg:src/components/MStepper.vue:165; lib@9f843a3:CHANGELOG.md:17).
 - `linear` defaults to `true`: clicking a step does nothing. If a click handler "does not fire", this is why.
 - The `step-{i}` slots exist only for `direction="vertical"`; a horizontal stepper renders no content, so show the active step's body yourself under it.
-- Steps are keyed by index; reordering or inserting steps keeps old DOM for the same positions (source: pkg:src/components/MStepper.vue:54; pkg:src/components/MStepper.vue:112).
+- Steps are keyed by index; reordering or inserting steps keeps old DOM for the same positions (source: pkg:src/components/MStepper.vue:57; pkg:src/components/MStepper.vue:115).
 - Labels are not truncated: long ones wrap inside the centred column and can push step circles apart on a narrow phone.
 
 ## Demo

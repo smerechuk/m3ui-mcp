@@ -14,8 +14,8 @@ sources:
   - "pkg:src/components/MAbsolute.vue"
   - "pkg:src/components/MOverlay.vue"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/layout/MFixed.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/layout/MFixed.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 
@@ -28,7 +28,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ### When to use
 
 - Pinning a floating `MFab`, connection status pill, or bottom action bar to a viewport corner regardless of scroll position (source: pkg:src/components/MFixed.vue:3-4).
-- Anchoring a fixed top banner or offline alert centered horizontally with `placement="top-center"` and `offsetY` (source: docs@a6729cf:src/pages/components/layout/MFixed.vue:37-39).
+- Anchoring a fixed top banner or offline alert centered horizontally with `placement="top-center"` and `offsetY` (source: docs@5c4de07:src/pages/components/layout/MFixed.vue:37-39).
 
 ### When not to use
 
@@ -52,7 +52,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Styling
 
 - `MFixed` does not teleport to `<body>`: it stays in place in the DOM tree with inline `position: fixed` and `zIndex` (source: pkg:src/components/MFixed.vue:79-82).
-- Because default `zIndex` is `50`, `MFixed` shares the same z-index tier as `MOverlay` (`zIndex: 50`) and `MDialog`; adjust `zIndex` when a fixed bar must stay below or above modal surfaces (source: pkg:src/components/MFixed.vue:34; pkg:src/components/MOverlay.vue:35).
+- Because default `zIndex` is `50`, `MFixed` shares the same z-index tier as `MOverlay` (`zIndex: 50`) and `MDialog`; adjust `zIndex` when a fixed bar must stay below or above modal surfaces (source: pkg:src/components/MFixed.vue:34; pkg:src/components/MOverlay.vue:36).
 - Single-root component: `class`, `style`, and attributes fall through to the `<div>` (inferred from source: pkg:src/components/MFixed.vue:79-83).
 
 ## Accessibility
@@ -134,7 +134,7 @@ const emit = defineEmits<{ complete: [] }>()
 
 - If any ancestor has a CSS `transform`, `filter`, `perspective`, or `contain: paint`, the browser anchors `position: fixed` to that ancestor instead of the viewport; unlike `MOverlay`, `MFixed` does not `<Teleport to="body">` (source: pkg:src/components/MFixed.vue:79-82).
 - Leaving `placement` and all edge props unset produces `position: fixed` with no offsets, which keeps the element at its static layout coordinates while scrolled; always pass `placement`, `inset`, or at least one edge prop (source: pkg:src/components/MFixed.vue:68-75).
-- Default `zIndex: 50` puts `MFixed` at the same z-index as `MOverlay` and `MDialog`; lower `zIndex` (for example `:z-index="30"`) on persistent page chrome so modals stay above it (source: pkg:src/components/MFixed.vue:34; pkg:src/components/MOverlay.vue:35).
+- Default `zIndex: 50` puts `MFixed` at the same z-index as `MOverlay` and `MDialog`; lower `zIndex` (for example `:z-index="30"`) on persistent page chrome so modals stay above it (source: pkg:src/components/MFixed.vue:34; pkg:src/components/MOverlay.vue:36).
 - Precedence is `inset`, then `placement`, then manual `top`/`right`/`bottom`/`left`: when `placement` is set the manual edges are ignored, and when `inset` is true everything else except `zIndex` is ignored. A `placement` with a centred axis writes an inline `transform` (`translate(-50%, -50%)`, `translateX(-50%)` or `translateY(-50%)`), so a `-translate-*`, `scale-*` or `rotate-*` class on the same element is overridden, and an ancestor with `transform`/`filter` makes `fixed` relative to that ancestor instead of the viewport (source: pkg:src/components/MFixed.vue:42-76).
 
 ## Demo

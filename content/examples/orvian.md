@@ -8,12 +8,12 @@ patterns: [map-viewer, layer-manager, identify-on-click, hover-summary, measure-
 relevance: low
 source:
   path: "src/examples/orvian"
-  github: "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/orvian"
+  github: "https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/orvian"
   site: "https://m3ui.dev/examples/orvian"
 keywords: [map, maplibre, gis, layers, identify, base map, measure]
 sources:
-  - "docs@a6729cf:src/examples/orvian/README.md"
-  - "docs@a6729cf:src/examples/registry.ts:120-128"
+  - "docs@5c4de07:src/examples/orvian/README.md"
+  - "docs@5c4de07:src/examples/registry.ts:120-128"
 verified:
   by: "A5"
   at: "2026-11-26"
@@ -24,18 +24,18 @@ verified:
 
 ## Summary
 
-A public map viewer for the styles of an MVT Server, built on `MMap` and the map family; it is the showcase for `MMap`. Layer management, click-to-identify, hover info and measuring are components that read the style's metadata through the `orvianAdapter()`, over an invented town generated in the browser. (source: docs@a6729cf:src/examples/orvian/README.md:1-25; docs@a6729cf:src/examples/registry.ts:120-128)
+A public map viewer for the styles of an MVT Server, built on `MMap` and the map family; it is the showcase for `MMap`. Layer management, click-to-identify, hover info and measuring are components that read the style's metadata through the `orvianAdapter()`, over an invented town generated in the browser. (source: docs@5c4de07:src/examples/orvian/README.md:1-25; docs@5c4de07:src/examples/registry.ts:120-128)
 
 ## What it shows
 
-- The style's layers in groups with legends and opacity (`MMapLayers`), base maps (`MMapBaseLayers`), click for a lot's data (`MMapIdentify` with a feature-info window), hover summaries, place search, measuring and a remembered view. (source: docs@a6729cf:src/examples/orvian/README.md:1-25; docs@a6729cf:src/examples/registry.ts:120-128)
-- The data is made up (a seeded town of blocks, lots, streets, parks and schools) and shows the same metadata conventions a real deployment would load from an MVT Server; legends are SVG data URIs. (source: docs@a6729cf:src/examples/orvian/README.md:20-25)
-- Screen composition: a top app bar with the style name, FABs opening the layer window and the base map window, and `MWindow` for the info window. (source: docs@a6729cf:src/examples/orvian/README.md:10-25)
+- The style's layers in groups with legends and opacity (`MMapLayers`), base maps (`MMapBaseLayers`), click for a lot's data (`MMapIdentify` with a feature-info window), hover summaries, place search, measuring and a remembered view. (source: docs@5c4de07:src/examples/orvian/README.md:1-25; docs@5c4de07:src/examples/registry.ts:120-128)
+- The data is made up (a seeded town of blocks, lots, streets, parks and schools) and shows the same metadata conventions a real deployment would load from an MVT Server; legends are SVG data URIs. (source: docs@5c4de07:src/examples/orvian/README.md:20-25)
+- Screen composition: a top app bar with the style name, FABs opening the layer window and the base map window, and `MWindow` for the info window. (source: docs@5c4de07:src/examples/orvian/README.md:10-25)
 
 ## Patterns worth reusing
 
-- Open secondary map tools from FABs into floating windows instead of keeping a permanent side panel on small screens. (source: docs@a6729cf:src/examples/orvian/README.md:10-25)
-- Feed a family of map components from one adapter so layers, legends, identify and hover share the same metadata. (source: docs@a6729cf:src/examples/orvian/README.md:1-25)
+- Open secondary map tools from FABs into floating windows instead of keeping a permanent side panel on small screens. (source: docs@5c4de07:src/examples/orvian/README.md:10-25)
+- Feed a family of map components from one adapter so layers, legends, identify and hover share the same metadata. (source: docs@5c4de07:src/examples/orvian/README.md:1-25)
 
 ## Use cases
 
@@ -43,6 +43,6 @@ GIS viewers, location-aware apps, and interactive vector maps. The `/map` entry 
 
 ## Links
 
-- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/orvian (docs@a6d865f, no license: read it there, do not copy it into this repository)
+- Source: https://github.com/m3ui-vue/m3ui-vue-docs/tree/5c4de073918af4bead20f473912331222125ff80/src/examples/orvian (docs@a6d865f, no license: read it there, do not copy it into this repository)
 - Live: https://m3ui.dev/examples/orvian
 - Docs README: https://github.com/m3ui-vue/m3ui-vue-docs/blob/a6d865f2c4f235613d39352357f1f063cdc67640/src/examples/orvian/README.md

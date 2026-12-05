@@ -26,8 +26,8 @@ sources:
   - "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-fab-primary-container.scss"
   - "material-web@875a8b6:labs/gb/components/fab/fab.ts:14-52"
   - "pkg:dist/api.json"
-  - "pkg:src/components/MFab.vue:38-160"
-  - "pkg:src/components/MFab.vue:372-376"
+  - "pkg:src/components/MFab.vue:39-161"
+  - "pkg:src/components/MFab.vue:373-377"
 verified: { by: "material-web", at: "2026-11-26", method: "source-read" }
 ---
 
@@ -80,15 +80,15 @@ as the M3 Expressive FAB menu.
 
 | Topic | Material Web | M3UI |
 |---|---|---|
-| Default colour | `surface` | primary (`bg-primary-container text-on-primary-container`, pkg:src/components/MFab.vue:108) |
-| Colour model | stable: 4 variants on container roles; gb: `primary` vs `primary-container` | 4 colours, all on container roles (`surface` = `surface-container-high` + `text-primary`, pkg:src/components/MFab.vue:111); no filled-`primary` FAB |
-| Sizes | stable small/medium/large = 40/56/96 | `small` 40, `regular` 56, `medium` 80, `large` 96 (pkg:src/components/MFab.vue:120-155) |
-| Large icon | 36px | 32px (pkg:src/components/MFab.vue:144) |
-| Extended sizes | stable: one (56px) | `size` with `label`: regular 56 (label-large), small 56 (title-medium), medium 80 (title-large), large 96 (headline-small) (pkg:src/components/MFab.vue:120-123) |
+| Default colour | `surface` | primary (`bg-primary-container text-on-primary-container`, pkg:src/components/MFab.vue:109) |
+| Colour model | stable: 4 variants on container roles; gb: `primary` vs `primary-container` | 4 colours, all on container roles (`surface` = `surface-container-high` + `text-primary`, pkg:src/components/MFab.vue:112); no filled-`primary` FAB |
+| Sizes | stable small/medium/large = 40/56/96 | `small` 40, `regular` 56, `medium` 80, `large` 96 (pkg:src/components/MFab.vue:121-156) |
+| Large icon | 36px | 32px (pkg:src/components/MFab.vue:145) |
+| Extended sizes | stable: one (56px) | `size` with `label`: regular 56 (label-large), small 56 (title-medium), medium 80 (title-large), large 96 (headline-small) (pkg:src/components/MFab.vue:121-124) |
 | Lowered | `lowered` | none |
 | Speed dial / menu | none (gb has no FAB menu element; tokens `_md-comp-fab-menu-*` exist) | `items`, `#content`, `MFabMenu` |
-| Accessible name | `aria-label` or `label` | `aria-label` = `label` only while the label is hidden (collapsed or not extended) (pkg:src/components/MFab.vue:376) |
-| Type | form-associated button | `type="button"` (pkg:src/components/MFab.vue:372) |
+| Accessible name | `aria-label` or `label` | `aria-label` = `label` only while the label is hidden (collapsed or not extended) (pkg:src/components/MFab.vue:377) |
+| Type | form-associated button | `type="button"` (pkg:src/components/MFab.vue:373) |
 
 ## Practical notes
 

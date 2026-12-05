@@ -10,7 +10,7 @@ sources:
   - "nuxt:dist/module.mjs:90-111"
   - "nuxt:dist/runtime/plugin.js:35-40"
   - "nuxt:README.md:119-136"
-  - "pkg:src/composables/useLocale.ts:1318-1340"
+  - "pkg:src/composables/useLocale.ts:1340-1362"
   - "pkg:src/composables/useLocale.ts:3-5"
   - "pkg:src/composables/useLocale.ts:62"
   - "pkg:src/composables/useLocale.ts:271"
@@ -22,7 +22,7 @@ sources:
   - "pkg:src/locales/ar.ts:4-6"
   - "pkg:src/locales/de.ts:3-4"
   - "nuxtrepo@3a11195:CHANGELOG.md:21-25"
-  - "pkg:src/composables/useLocale.ts:1852"
+  - "pkg:src/composables/useLocale.ts:1884"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -56,7 +56,7 @@ With `'auto'` all nine presets (`es`, `fr`, `pt`, `de`, `ja`, `zh`, `ko`, `ar`, 
 
 ### How the strings are applied
 
-The library builds the locale object in `useLocale()` by assigning its English defaults first and then the provided object, so a partial object only overrides what it lists and the rest stays English (source: pkg:src/composables/useLocale.ts:1333-1340). The configured locale is also stored for components that mount outside the app: toasts and notifications create their host with an app of their own, where the plugin's provide does not reach (source: pkg:src/composables/useLocale.ts:1320-1331).
+The library builds the locale object in `useLocale()` by assigning its English defaults first and then the provided object, so a partial object only overrides what it lists and the rest stays English (source: pkg:src/composables/useLocale.ts:1355-1362). The configured locale is also stored for components that mount outside the app: toasts and notifications create their host with an app of their own, where the plugin's provide does not reach (source: pkg:src/composables/useLocale.ts:1342-1353).
 
 The `lang` key of the object is a BCP-47 tag used by components that format with `Intl`, such as `MRelativeTime`, so a custom locale should set it (source: pkg:src/composables/useLocale.ts:3-5) (inferred from source: pkg:src/components/MRelativeTime.vue:21).
 
@@ -68,7 +68,7 @@ A locale object given in `nuxt.config.ts` is serialized with `JSON.stringify` in
 
 ### Switching the language while the app runs
 
-Only through `'auto'`: a preset code or an object is fixed at build time, and the injection key the components read is not exported. A German and English app with `@nuxtjs/i18n` switches both (source: nuxt:dist/runtime/plugin.js:35-40; pkg:src/composables/useLocale.ts:1852).
+Only through `'auto'`: a preset code or an object is fixed at build time, and the injection key the components read is not exported. A German and English app with `@nuxtjs/i18n` switches both (source: nuxt:dist/runtime/plugin.js:35-40; pkg:src/composables/useLocale.ts:1884).
 
 ## Examples
 
@@ -102,5 +102,5 @@ export default defineNuxtConfig({
 - `'auto'` and a custom object are alternatives; you cannot combine your own changed strings with automatic switching through the module option (inferred from source: nuxt:dist/runtime/plugin.js:35-40).
 - A language without a preset silently shows English under `'auto'` (source: nuxt:dist/runtime/plugin.js:38).
 - Placeholders such as `{count}` or `{used}` inside a string must be kept in a translation; the library replaces them (source: pkg:src/composables/useLocale.ts:62; pkg:src/composables/useLocale.ts:271; pkg:src/composables/useLocale.ts:707).
-- New library versions add keys (775 in 1.11.0); an old custom object keeps working but the new strings appear in English until added (source: pkg:src/composables/useLocale.ts:1333-1340).
+- New library versions add keys (775 in 1.11.0); an old custom object keeps working but the new strings appear in English until added (source: pkg:src/composables/useLocale.ts:1355-1362).
 - `locale: 'ar'` does not make the page right-to-left. Set `dir: 'rtl'` in the module options (or `app.head.htmlAttrs.dir`) so the server renders the right direction; with `'auto'` the direction does not follow an i18n language switch, so set it from your own code when the language changes (source: pkg:src/locales/ar.ts:4-6; nuxt:dist/module.mjs:38-43).

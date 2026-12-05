@@ -23,9 +23,9 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@ed784d6:CHANGELOG.md:555"
-  - "lib@ed784d6:CHANGELOG.md:662"
-  - "docs@a6729cf:src/pages/components/map/MMapGeoJson.vue"
+  - "lib@9f843a3:CHANGELOG.md:566"
+  - "lib@9f843a3:CHANGELOG.md:673"
+  - "docs@5c4de07:src/pages/components/map/MMapGeoJson.vue"
 verified:
   by: "R2"
   at: "2026-12-02"

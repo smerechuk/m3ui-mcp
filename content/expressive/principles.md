@@ -94,7 +94,7 @@ sources:
   - "https://m3.material.io/blog/m3-expressive-motion-theming"
   - "https://m3.material.io/styles/shape/shape-morph"
   - "pkg:src/components/MButton.vue:141-156"
-  - "pkg:src/components/MFab.vue:38-41"
+  - "pkg:src/components/MFab.vue:39-42"
   - "pkg:src/components/MShape.vue:1-70"
   - "pkg:src/composables/motion.ts:9-31"
   - "pkg:src/directives/vSparkle.ts:97"

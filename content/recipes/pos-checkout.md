@@ -12,8 +12,8 @@ sources:
   - "pkg:src/components/MReceipt.vue:34"
   - "pkg:src/components/MReceipt.vue:87-96"
   - "pkg:src/components/MReceipt.vue:125-134"
-  - "pkg:src/composables/useLocale.ts:1687-1690"
-  - "pkg:src/composables/useLocale.ts:1696-1699"
+  - "pkg:src/composables/useLocale.ts:1709-1712"
+  - "pkg:src/composables/useLocale.ts:1718-1721"
 verified:
   by: "R3"
   at: "2026-12-04"
@@ -126,7 +126,7 @@ function newSale() {
 </template>
 ```
 
-The keypad's "Amount due", "Change", "Delete" and the receipt's "Total" come from the app locale: for another language add the `keypad*` and `receipt*` keys (every locale preset has them) and `lang`, or they stay English and amounts are formatted as `12.50` (source: pkg:src/composables/useLocale.ts:1687-1690; pkg:src/composables/useLocale.ts:1696-1699).
+The keypad's "Amount due", "Change", "Delete" and the receipt's "Total" come from the app locale: for another language add the `keypad*` and `receipt*` keys (every locale preset has them) and `lang`, or they stay English and amounts are formatted as `12.50` (source: pkg:src/composables/useLocale.ts:1709-1712; pkg:src/composables/useLocale.ts:1718-1721).
 
 ## Phone
 

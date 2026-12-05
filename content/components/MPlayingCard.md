@@ -14,14 +14,14 @@ sources:
   - "pkg:src/__tests__/games.test.ts:246-261"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md:28"
-  - "docs@a6729cf:src/pages/components/games/MPlayingCard.vue"
+  - "lib@9f843a3:CHANGELOG.md:39"
+  - "docs@5c4de07:src/pages/components/games/MPlayingCard.vue"
 verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 ---
 
 ## Summary
 
-`MPlayingCard` is a French-suited playing card: corner indices, pips laid out as on a real deck for 2–10, a big suit for the ace, a framed letter for the court cards and a joker. `faceDown` turns it over with a 3D flip; the back is a pattern in a role color, or yours through `#back`. Clickable cards are buttons, `selected` lifts one, and screen readers hear "Queen of hearts" in the app's language (source: pkg:src/components/MPlayingCard.vue:6-15; lib@ed784d6:CHANGELOG.md:28). Not an M3 component.
+`MPlayingCard` is a French-suited playing card: corner indices, pips laid out as on a real deck for 2–10, a big suit for the ace, a framed letter for the court cards and a joker. `faceDown` turns it over with a 3D flip; the back is a pattern in a role color, or yours through `#back`. Clickable cards are buttons, `selected` lifts one, and screen readers hear "Queen of hearts" in the app's language (source: pkg:src/components/MPlayingCard.vue:6-15; lib@9f843a3:CHANGELOG.md:39). Not an M3 component.
 
 ## Usage
 

@@ -19,9 +19,9 @@ sources:
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:15"
   - "nuxt:dist/module.mjs:58-63"
-  - "lib@ed784d6:CHANGELOG.md:652"
-  - "lib@ed784d6:CHANGELOG.md:662"
-  - "docs@a6729cf:src/pages/components/map/MMapMarker.vue"
+  - "lib@9f843a3:CHANGELOG.md:663"
+  - "lib@9f843a3:CHANGELOG.md:673"
+  - "docs@5c4de07:src/pages/components/map/MMapMarker.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -54,7 +54,7 @@ verified:
 ## Behavior
 
 - On `onReady`, `MMapMarker` constructs `ml.Marker`, calls `setLngLat(props.lngLat).addTo(map)`, attaches a native `click` listener that re-emits `click`, and listens for `dragend` to emit `update:lngLat` with `[lng, lat]` (source: pkg:src/components/MMapMarker.vue:54-79; pkg:src/__tests__/MMap.test.ts:209-217).
-- Pin tip placement: when `anchor` and `offset` are omitted on the default pin, MapLibre's own default placement (centered with `[0, -14]` offset) aligns the pin's tip directly on `lngLat` (source: pkg:src/components/MMapMarker.vue:29-33; pkg:src/components/MMapMarker.vue:59-61; pkg:src/composables/_mapPin.ts:1-12; lib@ed784d6:CHANGELOG.md:652).
+- Pin tip placement: when `anchor` and `offset` are omitted on the default pin, MapLibre's own default placement (centered with `[0, -14]` offset) aligns the pin's tip directly on `lngLat` (source: pkg:src/components/MMapMarker.vue:29-33; pkg:src/components/MMapMarker.vue:59-61; pkg:src/composables/_mapPin.ts:1-12; lib@9f843a3:CHANGELOG.md:663).
 - Reactive updates: `lngLat` (compared by `join(',')`), `draggable`, `rotation`, and `offset` (falling back to `[0, 0]` for custom elements or `PIN_OFFSET` `[0, -14]` for pins when cleared) update the existing `Marker` instance in place (source: pkg:src/components/MMapMarker.vue:81-85).
 - Cleanup: `onBeforeUnmount` removes the `click` listener, the attached popup, and the marker from the map (source: pkg:src/components/MMapMarker.vue:87-91).
 - Exposes `marker()` returning the underlying `Maplibre.Marker | undefined` (source: pkg:src/components/MMapMarker.vue:93-96). To open a marker's `#popup` from outside the map (a click in a list beside it), keep a template ref per marker and call MapLibre's `marker()?.togglePopup()`; the popup is attached with `setPopup`, so it is there once the map has loaded (source: pkg:src/components/MMapMarker.vue:71-74).

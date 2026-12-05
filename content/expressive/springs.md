@@ -118,7 +118,7 @@ The values (source: pkg:src/composables/motion.ts:14-31):
 Since 1.11.0 the scheme is an app option: `createM3UI({ motionScheme: 'expressive' })` or the Nuxt module's
 `motionScheme` sets `data-m3-motion-scheme` on `<html>`, and the library's springs read it through getters when an
 animation starts (source: pkg:src/plugin.ts:113-118; pkg:src/composables/_useSpring.ts:10-23). Components that follow it
-include the navigation drawer, sheets and menus (source: pkg:src/components/MNavigationDrawer.vue:349) and
+include the navigation drawer, sheets and menus (source: pkg:src/components/MNavigationDrawer.vue:350) and
 `MAnimatedNumber` (slow spatial of the scheme unless its `spring` prop is set; source:
 pkg:src/components/MAnimatedNumber.vue:182). `MToolbar` (Expressive fast spatial) and `MShape` (Expressive default
 spatial) keep their own (source: pkg:src/components/MToolbar.vue:129; pkg:src/components/MShape.vue:58-66). For your

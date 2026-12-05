@@ -13,8 +13,8 @@ sources:
   - "pkg:src/components/MRelative.vue"
   - "pkg:src/components/MAspectRatio.vue"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md"
-  - "docs@a6729cf:src/pages/components/layout/MRelative.vue"
+  - "lib@9f843a3:CHANGELOG.md"
+  - "docs@5c4de07:src/pages/components/layout/MRelative.vue"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
 

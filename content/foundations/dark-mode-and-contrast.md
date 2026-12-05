@@ -73,7 +73,7 @@ sources:
   - "pkg:src/composables/useColorPalette.ts:105-136"
   - "pkg:src/composables/useColorPalette.ts:296-316"
   - "pkg:src/composables/themeInitScript.ts:4-54"
-  - "pkg:src/composables/_themeTransition.ts:2-49"
+  - "pkg:src/composables/_themeTransition.ts:2-53"
   - "pkg:src/plugin.ts:51-68"
   - "pkg:src/__tests__/contrast.test.ts"
   - "pkg:src/__tests__/themeInitScript.test.ts"
@@ -94,7 +94,7 @@ high (7:1); high contrast applies to content in a card, not to the card containe
 https://m3.material.io/styles/color/system/how-the-system-works). In M3UI dark mode is the `dark` class on `<html>`
 (source: pkg:src/composables/useTheme.ts:23-32; pkg:src/styles/theme.css:282) and contrast is `data-contrast` on `<html>`
 (source: pkg:src/composables/useColorPalette.ts:133-137). The theme switch animates the colour tokens for 250ms, or just
-applies at once under reduced motion (source: pkg:src/composables/_themeTransition.ts:41-47).
+applies at once under reduced motion (source: pkg:src/composables/_themeTransition.ts:45-51).
 
 ## Principles
 

@@ -13,7 +13,7 @@ sources:
   - "pkg:src/components/MTextField.vue:208-227"
   - "pkg:src/components/MForm.vue:2-37"
   - "pkg:src/components/MTextField.vue:307-308"
-  - "pkg:src/components/MSelect.vue:270-275"
+  - "pkg:src/components/MSelect.vue:271-276"
   - "pkg:src/components/MButton.vue:207-210"
   - "pkg:src/components/MAlert.vue:58-70"
   - "pkg:src/components/MCheckbox.vue:37-45"
@@ -33,7 +33,7 @@ Do not use it for a single search box or a one-field filter (no submit, no error
 ## Components
 
 - `MTextField`: `label`, `type`, `name`, `required`, `hint`, `error` (red state; a string is also the message), `errorLabel` (the message, shown only while `error` is true), `rules`, `validateOn`, `autocomplete`. It emits `blur` and `focus`, and exposes `focus()`, `inputEl`, `validate()` and `resetValidation()` (source: pkg:src/components/MTextField.vue:45-65; pkg:src/components/MTextField.vue:96; pkg:src/components/MTextField.vue:208-227).
-- `MSelect`: same `error`/`errorLabel`/`hint`/`required`/`rules` props; it sets `aria-invalid` and `aria-describedby` on its combobox and renders the message in a `role="alert"` paragraph. It exposes only `validate()` and `resetValidation()`, no `focus()` (source: pkg:src/components/MSelect.vue:50-57; pkg:src/components/MSelect.vue:270-275; pkg:src/components/MSelect.vue:309-317; pkg:src/components/MSelect.vue:358). `mode="modal"` opens the options as a dialog, which suits a phone.
+- `MSelect`: same `error`/`errorLabel`/`hint`/`required`/`rules` props; it sets `aria-invalid` and `aria-describedby` on its combobox and renders the message in a `role="alert"` paragraph. It exposes only `validate()` and `resetValidation()`, no `focus()` (source: pkg:src/components/MSelect.vue:51-58; pkg:src/components/MSelect.vue:271-276; pkg:src/components/MSelect.vue:310-318; pkg:src/components/MSelect.vue:359). `mode="modal"` opens the options as a dialog, which suits a phone.
 - `MCheckbox`, `MSwitch`, `MRadioGroup`: have `error`, `errorLabel` and `rules` (since the validation work of 1.7.0), `aria-invalid`/`aria-describedby` and their own `role="alert"` message next to the label, so a separate paragraph is not needed. A required `MCheckbox` or `MSwitch` must be ticked or on, inside an `MForm` or with `rules` (source: pkg:src/components/MCheckbox.vue:37-45; pkg:src/components/MCheckbox.vue:152-153; pkg:src/components/MCheckbox.vue:210; pkg:src/components/MSwitch.vue:40-48; pkg:src/components/MSwitch.vue:278-279; pkg:src/components/MSwitch.vue:328).
 - `MButton`: `type="submit"` plus `loading`; while `loading` the native button is disabled, so a double tap cannot submit twice (source: pkg:src/components/MButton.vue:207-210).
 - `MAlert`: the error summary. It renders no `role="alert"` itself, so the wrapper adds it (inferred from source: pkg:src/components/MAlert.vue:58-70).

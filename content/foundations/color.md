@@ -264,7 +264,7 @@ sources:
   - "pkg:src/components/MChip.vue:20-107"
   - "pkg:src/components/MStatCard.vue:23-39"
   - "pkg:src/components/MScheme.vue:5-16"
-  - "pkg:src/composables/_themeTransition.ts:13-67"
+  - "pkg:src/composables/_themeTransition.ts:13-71"
   - "pkg:src/composables/useThemeTokens.ts:59-63"
   - "pkg:src/components/MCard.vue:80-104"
   - "pkg:src/components/MToolbar.vue:51-52"
@@ -355,7 +355,7 @@ Components paint statuses with these roles: `MAlert` (`warning-container`, `succ
 `info` stays `secondary-container`), `MChip` (`tone` `warning` is a named tone), `MStatCard` and `MKanban` columns
 (`color="warning"`) (source: pkg:src/components/MAlert.vue:34-55; pkg:src/components/MSnackbar.vue:50-87;
 pkg:src/components/MChip.vue:20; pkg:src/components/MChip.vue:102; pkg:src/components/MStatCard.vue:23;
-lib@ed784d6:CHANGELOG.md:60).
+lib@9f843a3:CHANGELOG.md:71).
 
 ```vue
 <script setup lang="ts">

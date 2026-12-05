@@ -11,14 +11,14 @@ related: [MSearchBar, MTopAppBar, MAppBar, MSearchField, MIconButton, MList]
 keywords: [app bar with search, search app bar, top search bar, search header, search in header, hide on scroll, transparent search, scroll behavior]
 sources:
   - "pkg:src/components/MAppBarWithSearch.vue:1-236"
-  - "pkg:src/components/MSearchBar.vue:77-89"
-  - "pkg:src/components/MSearchBar.vue:160-172"
+  - "pkg:src/components/MSearchBar.vue:78-90"
+  - "pkg:src/components/MSearchBar.vue:161-173"
   - "pkg:src/__tests__/MAppBarWithSearch.test.ts:60-108"
   - "pkg:src/composables/_searchAppBar.ts:1-9"
   - "pkg:dist/api.json"
-  - "lib@ed784d6:CHANGELOG.md:716"
-  - "docs@a6729cf:src/pages/components/navigation/MAppBarWithSearch.vue"
-  - "docs@a6729cf:src/examples/registry.ts"
+  - "lib@9f843a3:CHANGELOG.md:727"
+  - "docs@5c4de07:src/pages/components/navigation/MAppBarWithSearch.vue"
+  - "docs@5c4de07:src/examples/registry.ts"
   - "https://m3.material.io/components/app-bars/overview"
 verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ---
@@ -27,7 +27,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 A top app bar whose title is a search bar: a navigation icon, a centred search pill and actions in one 64px row, with the
 search opening full screen by default. It is Compose's `AppBarWithSearch`, and with `transparent` its `TopSearchBar`
-(source: pkg:src/components/MAppBarWithSearch.vue:2-5; lib@ed784d6:CHANGELOG.md:716).
+(source: pkg:src/components/MAppBarWithSearch.vue:2-5; lib@9f843a3:CHANGELOG.md:727).
 
 ## Usage
 
@@ -60,14 +60,14 @@ search opening full screen by default. It is Compose's `AppBarWithSearch`, and w
 - Scroll tracking exists only when `scrollBehavior` is set. Then, as soon as the scroll position is above 0, the header turns `surface` to `surface-container` (animated, 200 ms) and the pill `surface-container-high` to `surface-container-highest`. With `transparent` both keep their resting colours (source: pkg:src/components/MAppBarWithSearch.vue:112-117; pkg:src/components/MAppBarWithSearch.vue:163-171; pkg:src/__tests__/MAppBarWithSearch.test.ts:72-88).
 - `scrollBehavior="enter-always"` also hides the bar while the content scrolls down (the row slides up and the height shrinks by the scrolled delta) and brings it back on any scroll up; a bar left half-way snaps to the closer end after 150 ms. It is made `sticky top-0 z-10` with a growing bottom margin, so put it at the top of the scrolling element (source: pkg:src/__tests__/MAppBarWithSearch.test.ts:90-101; pkg:src/components/MAppBarWithSearch.vue:80-101; pkg:src/components/MAppBarWithSearch.vue:196).
 - The root `<header>` is `w-full` and gets `overflow-hidden` as soon as any `scrollBehavior` is set (also `pinned`), so anything of yours that overflows the 64px row (a badge, a shadow) is clipped. `class` and attributes fall through to this `<header>` (single root). The `#actions` wrapper is rendered only when that slot is given (source: pkg:src/components/MAppBarWithSearch.vue:190-198; pkg:src/components/MAppBarWithSearch.vue:231-233).
-- The expanded search panel is teleported to `<body>` by `MSearchBar`, so the header's `overflow-hidden` does not clip it; with `docked` it is `fixed` at the pill's rectangle measured when the input gets focus (source: pkg:src/components/MSearchBar.vue:96-107; pkg:src/components/MSearchBar.vue:205-215).
+- The expanded search panel is teleported to `<body>` by `MSearchBar`, so the header's `overflow-hidden` does not clip it; with `docked` it is `fixed` at the pill's rectangle measured when the input gets focus (source: pkg:src/components/MSearchBar.vue:97-108; pkg:src/components/MSearchBar.vue:206-216).
 - `pinned` only recolours; it does not make the bar sticky (inferred from source: pkg:src/components/MAppBarWithSearch.vue:196).
 - `scrollTarget` (an element or CSS selector, the window by default) is resolved when the bar mounts and again when `scrollBehavior`, `scrollTarget` or `transparent` change (source: pkg:src/components/MAppBarWithSearch.vue:156-186).
-- Not ported from Compose: the expand animation from the bar's bounds (the plain fade is used) and predictive back (source: lib@ed784d6:CHANGELOG.md:716).
+- Not ported from Compose: the expand animation from the bar's bounds (the plain fade is used) and predictive back (source: lib@9f843a3:CHANGELOG.md:727).
 
 ## Styling
 
-- Resting colours are `bg-surface` for the bar and `surface-container-high` for the pill; the pill gets its scrolled colour through an internal provide/inject between the two components, so a custom colour class on the header does not reach the pill (source: pkg:src/components/MAppBarWithSearch.vue:73-78; pkg:src/components/MSearchBar.vue:82; pkg:src/components/MSearchBar.vue:170).
+- Resting colours are `bg-surface` for the bar and `surface-container-high` for the pill; the pill gets its scrolled colour through an internal provide/inject between the two components, so a custom colour class on the header does not reach the pill (source: pkg:src/components/MAppBarWithSearch.vue:73-78; pkg:src/components/MSearchBar.vue:83; pkg:src/components/MSearchBar.vue:171).
 - The pill is limited to 720px and centred; to change this you must replace the component with your own `MSearchBar` layout (inferred from source: pkg:src/components/MAppBarWithSearch.vue:212-215).
 - No elevation: the pill is flat, as in Compose (source: pkg:src/__tests__/MAppBarWithSearch.test.ts:61-70).
 
@@ -80,7 +80,7 @@ search opening full screen by default. It is Compose's `AppBarWithSearch`, and w
 ## SSR / Nuxt
 
 The header renders on the server; scroll tracking starts after mount. If `v-model:expanded` is `true` on first render the
-search panel is teleported to `<body>` and is not placed by a Nuxt server render, so start collapsed (inferred from source: pkg:src/components/MAppBarWithSearch.vue:184; pkg:src/components/MSearchBar.vue:205). Auto-imported as `<MAppBarWithSearch>`.
+search panel is teleported to `<body>` and is not placed by a Nuxt server render, so start collapsed (inferred from source: pkg:src/components/MAppBarWithSearch.vue:184; pkg:src/components/MSearchBar.vue:206). Auto-imported as `<MAppBarWithSearch>`.
 
 ## Examples
 
@@ -202,11 +202,11 @@ const visible = computed(() => {
 ## Pitfalls
 
 - Colours do not change on scroll unless `scrollBehavior` is set; without it no scroll listener is attached (source: pkg:src/components/MAppBarWithSearch.vue:163-171).
-- `searchVariant` defaults to `fullscreen`; `docked` needs `searchVariant="docked"` and then inherits the docked panel's closing on scroll (source: pkg:src/components/MAppBarWithSearch.vue:56; pkg:src/components/MSearchBar.vue:141-145).
+- `searchVariant` defaults to `fullscreen`; `docked` needs `searchVariant="docked"` and then inherits the docked panel's closing on scroll (source: pkg:src/components/MAppBarWithSearch.vue:56; pkg:src/components/MSearchBar.vue:142-146).
 - `enter-always` hides the whole bar, search included, so a user scrolling down cannot reach it without scrolling up first; do not use it on a screen where search is the primary task (inferred from source: pkg:src/components/MAppBarWithSearch.vue:112-124).
 - As with `MTopAppBar`, a bar that is not the first child of its scrolling element leaves a gap or overlaps content under `enter-always` (source: pkg:src/components/MAppBarWithSearch.vue:80-82).
 - The header has no title: add an `<h1>` (visually hidden if needed) so the screen has a heading.
-- Choosing a result does not close the search; set `expanded` to `false` yourself, as in the typical example (source: pkg:src/components/MSearchBar.vue:109-112).
+- Choosing a result does not close the search; set `expanded` to `false` yourself, as in the typical example (source: pkg:src/components/MSearchBar.vue:110-113).
 
 ## Demo
 

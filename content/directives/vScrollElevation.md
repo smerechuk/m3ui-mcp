@@ -11,15 +11,15 @@ sources:
   - "pkg:src/plugin.ts:158"
   - "pkg:src/__tests__/vScrollElevation.test.ts:25-89"
   - "nuxt:dist/runtime/plugin.js:40"
-  - "lib@ed784d6:CHANGELOG.md:539"
-  - "docs@a6729cf:src/pages/directives/v-scroll-elevation.vue"
+  - "lib@9f843a3:CHANGELOG.md:550"
+  - "docs@5c4de07:src/pages/directives/v-scroll-elevation.vue"
   - "https://m3.material.io/components/top-app-bar/overview"
 verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 ---
 
 ## Summary
 
-`v-scroll-elevation` marks your own header or toolbar while the content under it has scrolled, as M3's top app bar does: it takes the scrolled container colour (`surface-container`) and a `data-scrolled` attribute for your own styles (source: pkg:src/directives/vScrollElevation.ts:80-87). Added in 1.2.0 (source: lib@ed784d6:CHANGELOG.md:539).
+`v-scroll-elevation` marks your own header or toolbar while the content under it has scrolled, as M3's top app bar does: it takes the scrolled container colour (`surface-container`) and a `data-scrolled` attribute for your own styles (source: pkg:src/directives/vScrollElevation.ts:80-87). Added in 1.2.0 (source: lib@9f843a3:CHANGELOG.md:550).
 
 ## Usage
 
@@ -142,12 +142,12 @@ const scrolled = ref(false)
 
 ## Pitfalls
 
-- M3 changes only the colour on scroll (no shadow); add a shadow yourself through `data-scrolled:` if your design wants it (source: docs@a6729cf:src/pages/directives/v-scroll-elevation.vue).
+- M3 changes only the colour on scroll (no shadow); add a shadow yourself through `data-scrolled:` if your design wants it (source: docs@5c4de07:src/pages/directives/v-scroll-elevation.vue).
 - The inline colour wins over the element's own `bg-*`; a transparent header becomes opaque while scrolled unless `color: false` (source: pkg:src/directives/vScrollElevation.ts:58-59).
 - Pass the scrolling element, not the header, as `target`; with the default it follows the window, so a header over an `overflow-y-auto` container never changes (inferred from source: pkg:src/directives/vScrollElevation.ts:44-46; pkg:src/directives/vScrollElevation.ts:94-96).
 - A selector that matches nothing at mount means no following until a later update re-resolves it (source: pkg:src/directives/vScrollElevation.ts:44-50; pkg:src/directives/vScrollElevation.ts:101-108).
-- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@a6729cf:src/pages/directives/v-scroll-elevation.vue).
+- On a component the directive lands on the component's root element, and Vue ignores it when the component has more than one root (source: docs@5c4de07:src/pages/directives/v-scroll-elevation.vue).
 
 ## Demo
 
-https://m3ui.dev/directives/v-scroll-elevation (source: docs@a6729cf:src/pages/directives/v-scroll-elevation.vue)
+https://m3ui.dev/directives/v-scroll-elevation (source: docs@5c4de07:src/pages/directives/v-scroll-elevation.vue)

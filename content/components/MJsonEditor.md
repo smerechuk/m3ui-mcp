@@ -31,11 +31,11 @@ sources:
   - "pkg:src/composables/useLocale.ts:171-174"
   - "pkg:src/composables/useLocale.ts:804-807"
   - "pkg:src/__tests__/ssr.test.ts:88"
-  - "lib@ed784d6:CHANGELOG.md:1056"
-  - "lib@ed784d6:CHANGELOG.md:1245-1246"
+  - "lib@9f843a3:CHANGELOG.md:1067"
+  - "lib@9f843a3:CHANGELOG.md:1256-1257"
   - "nuxt:dist/module.mjs:7-17"
   - "nuxt:dist/module.mjs:58-63"
-  - "docs@a6729cf:src/pages/components/editors/MJsonEditor.vue"
+  - "docs@5c4de07:src/pages/components/editors/MJsonEditor.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -69,7 +69,7 @@ verified:
 
 - On initialization, the internal editor text is created via `JSON.stringify(props.modelValue, null, 2)` (source: pkg:src/components/MJsonEditor.vue:54).
 - On every text edit, `JSON.parse()` runs: when parsing succeeds, the parse error clears and `update:modelValue` emits the parsed value; when parsing throws, the error message is captured and `update:modelValue` is NOT emitted (so the parent model stays at the last valid JSON value) (source: pkg:src/components/MJsonEditor.vue:74-83).
-- Watching `props.modelValue` compares `JSON.stringify(current) === JSON.stringify(val)` before re-serializing the editor text, preventing external updates from overwriting freshly formatted or minified whitespace on round-trip (source: pkg:src/components/MJsonEditor.vue:59-72; lib@ed784d6:CHANGELOG.md:1246).
+- Watching `props.modelValue` compares `JSON.stringify(current) === JSON.stringify(val)` before re-serializing the editor text, preventing external updates from overwriting freshly formatted or minified whitespace on round-trip (source: pkg:src/components/MJsonEditor.vue:59-72; lib@9f843a3:CHANGELOG.md:1257).
 - Clicking Format re-serializes valid text with 2-space indentation (`JSON.stringify(parsed, null, 2)`) and emits `update:modelValue`; clicking Minify serializes without whitespace (`JSON.stringify(parsed)`). Both are no-ops while the editor text has a syntax error (source: pkg:src/components/MJsonEditor.vue:85-105).
 
 ## Styling

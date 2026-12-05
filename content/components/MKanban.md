@@ -19,10 +19,10 @@ sources:
   - "pkg:src/__tests__/ssr.test.ts:65-77"
   - "pkg:dist/api.json"
   - "nuxt:dist/module.mjs:58-62"
-  - "lib@ed784d6:CHANGELOG.md:564"
-  - "lib@ed784d6:CHANGELOG.md:880-913"
-  - "lib@ed784d6:CHANGELOG.md:969"
-  - "docs@a6729cf:src/pages/components/advanced/MKanban.vue"
+  - "lib@9f843a3:CHANGELOG.md:575"
+  - "lib@9f843a3:CHANGELOG.md:891-924"
+  - "lib@9f843a3:CHANGELOG.md:980"
+  - "docs@5c4de07:src/pages/components/advanced/MKanban.vue"
 verified:
   by: "R2"
   at: "2026-12-02"
@@ -49,7 +49,7 @@ verified:
 
 - Horizontal scroll container (`overflow-x-auto snap-x snap-proximity`) holding `<section>` columns (`w-72 shrink-0 rounded-lg bg-surface-container`) (source: pkg:src/components/MKanban.vue:714-723).
 - Column header: optional color dot (`primary`, `secondary`, `tertiary`, `error`, `success`, `warning` since 1.11.0), truncated `<h3>` title, and pill counter (`count` or `count/limit`), replaced cleanly by `#column-header` (`{ column, count }`) (source: pkg:src/components/MKanban.vue:684-692; pkg:src/components/MKanban.vue:733-750).
-- Column body (`role="list"`): dashed insertion placeholder, `role="listitem"` cards (`bg-surface-container-low`, `p-4`, `rounded-md`), or an empty-column dashed box with `inbox` icon and `emptyText ?? locale.noItems` (source: pkg:src/components/MKanban.vue:753-806; lib@ed784d6:CHANGELOG.md:969).
+- Column body (`role="list"`): dashed insertion placeholder, `role="listitem"` cards (`bg-surface-container-low`, `p-4`, `rounded-md`), or an empty-column dashed box with `inbox` icon and `emptyText ?? locale.noItems` (source: pkg:src/components/MKanban.vue:753-806; lib@9f843a3:CHANGELOG.md:980).
 - Optional `#column-footer` (`{ column }`) rendered below the card list when provided (source: pkg:src/components/MKanban.vue:808-810).
 - `#card` slot receives `{ card, column, dragging }` where `dragging` is true while the card is lifted by pointer, settling, or grabbed by keyboard (source: pkg:src/components/MKanban.vue:693; pkg:src/components/MKanban.vue:789-791).
 
@@ -72,7 +72,7 @@ verified:
 ## Accessibility
 
 - Each column body has `role="list"` and an aria-label set to `column.title`; each card has `role="listitem"`, `tabindex="0"`, and aria-grabbed reflecting `grabbedId === card.id` (source: pkg:src/components/MKanban.vue:756-771).
-- Keyboard reordering: press `Space` to grab a card, `ArrowUp` / `ArrowDown` to move within the column, `ArrowLeft` / `ArrowRight` to move between adjacent columns, `Space` or `Enter` to drop, and `Escape` (with `stopPropagation()`) to cancel and restore the original board state (source: pkg:src/components/MKanban.vue:584-663; pkg:src/__tests__/MKanban.test.ts:88-99; lib@ed784d6:CHANGELOG.md:564).
+- Keyboard reordering: press `Space` to grab a card, `ArrowUp` / `ArrowDown` to move within the column, `ArrowLeft` / `ArrowRight` to move between adjacent columns, `Space` or `Enter` to drop, and `Escape` (with `stopPropagation()`) to cancel and restore the original board state (source: pkg:src/components/MKanban.vue:584-663; pkg:src/__tests__/MKanban.test.ts:88-99; lib@9f843a3:CHANGELOG.md:575).
 - Screen-reader announcements render in an `aria-live="assertive" aria-atomic="true"` region using locale keys `reorderGrabbed`, `reorderDropped`, `reorderCancelled`, and `kanbanMoved` (source: pkg:src/components/MKanban.vue:572-663; pkg:src/components/MKanban.vue:813; pkg:src/composables/useLocale.ts:204-214).
 
 ## SSR / Nuxt

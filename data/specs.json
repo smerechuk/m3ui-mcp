@@ -31,9 +31,9 @@
     "summary": "Material Web is the most complete public reference for M3 interaction accessibility: every interactive component has a\ntested keyboard model and native roles. M3UI implements the visuals and the common modal behaviours (Escape, scroll\nlock, outside click) and, in places, only a subset of the rest. This page lists the patterns, how Material Web does each,\nand what M3UI does, based on source. Where M3UI has no handling, add it in the app; do not assume it exists.\n\nThe internal composables named below (`_useEscapeStack`, `_useScrollLock`, `_useMenuNav`, `_tooltipTrigger`) are\n**not exported** from `@m3ui-vue/m3ui-vue`; they show how components behave, they cannot be imported.",
     "1-focus-ring-keyboard-only-indicator": "| | Material Web | M3UI |\n|---|---|---|\n| Mechanism | `md-focus-ring` element; shown on `focusin` when the control matches `:focus-visible`; hidden on `focusout` and `pointerdown` | `v-focus-ring` directive sets `data-m3-focus-ring`; a CSS rule draws the outline on `:focus-visible` |\n| Look | 3dp `secondary`, 2dp outward, animated through 8dp | 3dp `secondary`, 2dp offset (`inset` = −3dp), static |\n| Descendants | attach to another control | `within` shows it when a child has keyboard focus |\n| Components | built into each | mixed: `v-focus-ring`, or component-specific `ring-2 ring-secondary` classes |\n\nRule: never show the ring for mouse or touch focus; never remove it without an equal indicator. Details in\n`components/focus-ring.md`. A custom clickable `div` needs `tabindex=\"0\"`, a role, a key handler and `v-focus-ring`.",
     "2-roving-tabindex-one-tab-stop-arrows-inside": "Material Web composites keep exactly one `tabindex=0` item and the rest at `-1`; arrows move the stop, Tab leaves the\ngroup.\n\n- **List** (`ListController`): ArrowDown/ArrowRight next, ArrowUp/ArrowLeft previous (swapped in RTL), Home first, End\n  last, wrap by default; disabled and `text` items are skipped (source:\n  material-web@875a8b6:list/internal/list-controller.ts:160-200).\n- **Tabs**: ArrowLeft/Right with wrap, Home/End; focus moves first, selection follows on Enter/Space or\n  immediately with `auto-activate`; blur returns the stop to the selected tab\n  (source: material-web@875a8b6:tabs/internal/tabs.ts:229-300).\n- **Chip set**: ArrowLeft/Right, Home/End; chips with a trailing action are navigated action by action (source: material-web@875a8b6:chips/internal/chip-set.ts:30-90).\n- **Radio group**: native `input type=radio` semantics (arrows move and select inside a `name` group).\n\nM3UI:\n\n- `MList` with `selectable` is a real listbox with one Tab stop and ArrowUp/Down, Home, End (no wrap)\n  (source: pkg:src/components/MList.vue:64-236). Other lists have no roving.\n- `MTabs`, `MSegmentedButton` and `MButtonGroup` render ordinary buttons (the last two inside `role=\"group\"`, with\n  `aria-pressed`): **every** control is a Tab stop and arrow keys do nothing (inferred from source: no arrow handlers\n  in these templates).\n- `MRadioGroup`: see `components/radio.md`.",
-    "3-menu-and-list-navigation": "Material Web menus combine the list controller with:\n\n- `role=\"menu\"`, items `menuitem` / `option`; closed menu `aria-hidden`;\n- **typeahead** (buffer 200ms, Space is part of a query once typing began, Enter/Escape never), matching the item text or\n  `typeahead-text`;\n- focus **returned** to the previously focused element on close (`skip-restore-focus` opts out), and menu closes when\n  focus leaves (`stay-open-on-focusout` opts out);\n- sub-menus: ArrowRight opens (Left in RTL), ArrowLeft or Escape closes one level; hover opens after 400ms\n  (source: material-web@875a8b6:menu/internal/menu.ts:273-322, material-web@875a8b6:menu/internal/menu.ts:545-625 and\n  material-web@875a8b6:menu/internal/submenu/sub-menu.ts:340-410).\n\nM3UI's `MMenu` (source: pkg:src/components/MMenu.vue:294-388):\n\n- focuses the first item on open; **document-level** ArrowUp/ArrowDown move focus with wrap; outside `mousedown` and any\n  scroll outside the menu close it; Escape closes through the stack (a pushed submenu first steps back);\n- no `role=\"menu\"`, no typeahead, no Home/End, no focus return to the trigger, no arrow-key submenu opening (inferred\n  from source);\n- `submenuMode=\"push\"` uses a shared-axis slide and swipe-back on touch (`_useMenuNav`), height following the level on a\n  spring.\n\nTo add: `aria-haspopup` and `aria-expanded` on the trigger, focus back to the trigger on close.",
-    "4-dialog": "Material Web: native `<dialog>` + `showModal()` makes the rest of the page inert; first focusable child (or\n`[autofocus]`) gets focus; **two sentinel elements** wrap the content and redirect Tab/Shift+Tab to the last or first\nfocusable child, including when focus comes from outside the window; `aria-labelledby` the headline, `type=\"alert\"` →\n`role=\"alertdialog\"`; Escape and scrim click dispatch a cancelable `cancel`; focus returns to the opener (native)\n(source: material-web@875a8b6:dialog/internal/dialog.ts:176-252; material-web@875a8b6:dialog/internal/dialog.ts:279-330; material-web@875a8b6:dialog/internal/dialog.ts:405-425; material-web@875a8b6:dialog/internal/dialog.ts:513-560).\n\nM3UI `MDialog`:\n\n- `role=\"dialog\"`, `aria-modal=\"true\"`, `aria-labelledby` title; Teleport to `body`\n  (source: pkg:src/components/MDialog.vue:158-177).\n- `_useScrollLock`: counted `body { overflow: hidden }`, so stacked modals unlock only when the last closes.\n- `_useEscapeStack`: one document `keydown` listener, Escape goes to the **top** surface only and is\n  `preventDefault`ed; a `persistent` dialog on top takes it and does nothing\n  (source: pkg:src/composables/_useEscapeStack.ts). `MSelect` stops Escape propagation while its list is open so the\n  dialog around it stays.\n- **Focus trap with initial and return focus** since 1.11.0, shared by `MDialog`, `MBottomSheet`, `MSideSheet`, the modal\n  `MNavigationDrawer` and `MNavigationRail`, `MCommandPalette` and `MSpotlightSearch`: focus goes to `[autofocus]` or the first control, Tab cycles inside the top-most surface, focus returns to the opener (source: pkg:src/composables/_useFocusTrap.ts:3-12). `MLightbox` has its own `trapFocus` (source: pkg:src/components/MLightbox.vue:691-706).\n- `inert` appears on `MToolbar`, `MListDetail` and `MContainerTransform` (for hidden parts), not on the page behind a\n  dialog.\n\nWhat is still the app's job: the page behind is not made `inert` (screen readers rely on `aria-modal`), and an\n`autofocus` on the control that should take focus first (a scan field) is how you choose it.",
-    "5-select-and-combobox": "Material Web `md-select`: `role=\"combobox\"` field with `aria-expanded`, `aria-controls`, a `role=\"listbox\"` menu with\n`role=\"option\"` items; Space/Enter/ArrowDown open, Home/End open on first/last; typeahead on a closed select;\n`aria-live=\"polite\"` on the label while typing (source: material-web@875a8b6:select/internal/select.ts:390-410,\n:515-570). M3UI `MSelect` has the combobox/listbox attributes (including `aria-activedescendant`) but arrows **change\nthe value immediately**, no Home/End or typeahead (source: pkg:src/components/MSelect.vue:154-181).",
+    "3-menu-and-list-navigation": "Material Web menus combine the list controller with:\n\n- `role=\"menu\"`, items `menuitem` / `option`; closed menu `aria-hidden`;\n- **typeahead** (buffer 200ms, Space is part of a query once typing began, Enter/Escape never), matching the item text or\n  `typeahead-text`;\n- focus **returned** to the previously focused element on close (`skip-restore-focus` opts out), and menu closes when\n  focus leaves (`stay-open-on-focusout` opts out);\n- sub-menus: ArrowRight opens (Left in RTL), ArrowLeft or Escape closes one level; hover opens after 400ms\n  (source: material-web@875a8b6:menu/internal/menu.ts:273-322, material-web@875a8b6:menu/internal/menu.ts:545-625 and\n  material-web@875a8b6:menu/internal/submenu/sub-menu.ts:340-410).\n\nM3UI's `MMenu` (source: pkg:src/components/MMenu.vue:295-389):\n\n- focuses the first item on open; **document-level** ArrowUp/ArrowDown move focus with wrap; outside `mousedown` and any\n  scroll outside the menu close it; Escape closes through the stack (a pushed submenu first steps back);\n- no `role=\"menu\"`, no typeahead, no Home/End, no focus return to the trigger, no arrow-key submenu opening (inferred\n  from source);\n- `submenuMode=\"push\"` uses a shared-axis slide and swipe-back on touch (`_useMenuNav`), height following the level on a\n  spring.\n\nTo add: `aria-haspopup` and `aria-expanded` on the trigger, focus back to the trigger on close.",
+    "4-dialog": "Material Web: native `<dialog>` + `showModal()` makes the rest of the page inert; first focusable child (or\n`[autofocus]`) gets focus; **two sentinel elements** wrap the content and redirect Tab/Shift+Tab to the last or first\nfocusable child, including when focus comes from outside the window; `aria-labelledby` the headline, `type=\"alert\"` →\n`role=\"alertdialog\"`; Escape and scrim click dispatch a cancelable `cancel`; focus returns to the opener (native)\n(source: material-web@875a8b6:dialog/internal/dialog.ts:176-252; material-web@875a8b6:dialog/internal/dialog.ts:279-330; material-web@875a8b6:dialog/internal/dialog.ts:405-425; material-web@875a8b6:dialog/internal/dialog.ts:513-560).\n\nM3UI `MDialog`:\n\n- `role=\"dialog\"`, `aria-modal=\"true\"`, `aria-labelledby` title; Teleport to `body`\n  (source: pkg:src/components/MDialog.vue:159-178).\n- `_useScrollLock`: counted `body { overflow: hidden }`, so stacked modals unlock only when the last closes.\n- `_useEscapeStack`: one document `keydown` listener, Escape goes to the **top** surface only and is\n  `preventDefault`ed; a `persistent` dialog on top takes it and does nothing\n  (source: pkg:src/composables/_useEscapeStack.ts). `MSelect` stops Escape propagation while its list is open so the\n  dialog around it stays.\n- **Focus trap with initial and return focus** since 1.11.0, shared by `MDialog`, `MBottomSheet`, `MSideSheet`, the modal\n  `MNavigationDrawer` and `MNavigationRail`, `MCommandPalette` and `MSpotlightSearch`: focus goes to `[autofocus]` or the first control, Tab cycles inside the top-most surface, focus returns to the opener (source: pkg:src/composables/_useFocusTrap.ts:3-12). `MLightbox` has its own `trapFocus` (source: pkg:src/components/MLightbox.vue:692-707).\n- `inert` appears on `MToolbar`, `MListDetail` and `MContainerTransform` (for hidden parts), not on the page behind a\n  dialog.\n\nWhat is still the app's job: the page behind is not made `inert` (screen readers rely on `aria-modal`), and an\n`autofocus` on the control that should take focus first (a scan field) is how you choose it.",
+    "5-select-and-combobox": "Material Web `md-select`: `role=\"combobox\"` field with `aria-expanded`, `aria-controls`, a `role=\"listbox\"` menu with\n`role=\"option\"` items; Space/Enter/ArrowDown open, Home/End open on first/last; typeahead on a closed select;\n`aria-live=\"polite\"` on the label while typing (source: material-web@875a8b6:select/internal/select.ts:390-410,\n:515-570). M3UI `MSelect` has the combobox/listbox attributes (including `aria-activedescendant`) but arrows **change\nthe value immediately**, no Home/End or typeahead (source: pkg:src/components/MSelect.vue:155-182).",
     "6-tooltips": "M3UI's `_tooltipTrigger` (shared by `MTooltip` and `v-tooltip`): hover after `delay` (default 600ms), long press on\ntouch (500ms) that swallows the click, hide 1500ms after the finger lifts, **keyboard focus only** (`:focus-visible`),\nEscape hides (and stops propagation so a dialog stays), scroll hides; a rich tooltip closes 120ms after the pointer\nleaves (source: pkg:src/composables/_tooltipTrigger.ts). Material Web stable has no tooltip component. Tooltips must\nnot be the only carrier of a name: icon buttons need `aria-label`.",
     "7-forms-names-and-errors": "- Material Web form controls are **form associated** (`ElementInternals`): `name`, `value`, validity, `required`,\n  form reset and restore. M3UI controls are v-model only.\n- `aria-label` and friends are **delegated** from the host to the inner control in Material Web\n  (`mixinDelegatesAria`, source: material-web@875a8b6:internal/aria/delegate.ts); in M3UI, attributes usually land on\n  the root element, not the inner `<input>` (for example `MSwitch`: see `components/switch.md`).\n- Error text: Material Web fields render `role=\"alert\"` (re-announced on change); M3UI `MTextField` renders a plain\n  paragraph (see `components/field.md`).\n- Progress: `role=\"progressbar\"` with `aria-valuemin/max/now` in both (see `components/progress.md`).",
     "8-screen-accessibility-checklist": "1. Every icon-only control has `aria-label` (M3UI `MIconButton` takes a `label`).\n2. Custom interactive elements: role, `tabindex`, Enter/Space handler, `v-focus-ring`, `v-ripple`, `v-state-layer`.\n3. Dialogs: M3UI overlays trap and restore focus since 1.11.0; mark the field that should take focus with `autofocus`, and remember the page behind is not `inert`.\n4. Menus and selects: a visible trigger name, `aria-haspopup` / `aria-expanded` on the trigger.\n5. Tabs: wrap panels in `role=\"tabpanel\"` with a label if screen readers matter.\n6. Touch targets 48dp; test 600–1000px windows and keyboard-only use."
@@ -105,47 +105,47 @@
     },
     {
      "ref": "pkg:src/directives/vFocusRing.ts",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vFocusRing.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/directives/vFocusRing.ts"
     },
     {
      "ref": "pkg:src/composables/_useEscapeStack.ts",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useEscapeStack.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/composables/_useEscapeStack.ts"
     },
     {
      "ref": "pkg:src/composables/_useScrollLock.ts",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useScrollLock.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/composables/_useScrollLock.ts"
     },
     {
      "ref": "pkg:src/composables/_useMenuNav.ts",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useMenuNav.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/composables/_useMenuNav.ts"
     },
     {
      "ref": "pkg:src/composables/_tooltipTrigger.ts",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_tooltipTrigger.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/composables/_tooltipTrigger.ts"
     },
     {
-     "ref": "pkg:src/components/MDialog.vue:109-177",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MDialog.vue#L109-L177"
+     "ref": "pkg:src/components/MDialog.vue:110-178",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MDialog.vue#L110-L178"
     },
     {
-     "ref": "pkg:src/components/MMenu.vue:294-388",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MMenu.vue#L294-L388"
+     "ref": "pkg:src/components/MMenu.vue:295-389",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MMenu.vue#L295-L389"
     },
     {
      "ref": "pkg:src/components/MList.vue:64-236",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MList.vue#L64-L236"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MList.vue#L64-L236"
     },
     {
-     "ref": "pkg:src/components/MSelect.vue:154-181",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSelect.vue#L154-L181"
+     "ref": "pkg:src/components/MSelect.vue:155-182",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSelect.vue#L155-L182"
     },
     {
-     "ref": "pkg:src/components/MLightbox.vue:691-706",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MLightbox.vue#L691-L706"
+     "ref": "pkg:src/components/MLightbox.vue:692-707",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MLightbox.vue#L692-L707"
     },
     {
      "ref": "pkg:src/composables/_useFocusTrap.ts",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useFocusTrap.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/composables/_useFocusTrap.ts"
     }
    ],
    "verified": {
@@ -223,11 +223,11 @@
     },
     {
      "ref": "pkg:src/components/MTopAppBar.vue:60-120",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTopAppBar.vue#L60-L120"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MTopAppBar.vue#L60-L120"
     },
     {
      "ref": "pkg:src/components/MTopAppBar.vue:230-260",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTopAppBar.vue#L230-L260"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MTopAppBar.vue#L230-L260"
     }
    ],
    "verified": {
@@ -298,7 +298,7 @@
     },
     {
      "ref": "pkg:src/components/MBadge.vue:1-89",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MBadge.vue#L1-L89"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MBadge.vue#L1-L89"
     }
    ],
    "verified": {
@@ -418,11 +418,11 @@
     },
     {
      "ref": "pkg:src/components/MButton.vue:16-222",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButton.vue#L16-L222"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MButton.vue#L16-L222"
     },
     {
      "ref": "pkg:src/components/MToggleButton.vue:179-180",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MToggleButton.vue#L179-L180"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MToggleButton.vue#L179-L180"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-button-*.scss",
@@ -506,7 +506,7 @@
     },
     {
      "ref": "pkg:src/components/MButtonGroup.vue:200-240",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MButtonGroup.vue#L200-L240"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MButtonGroup.vue#L200-L240"
     }
    ],
    "verified": {
@@ -589,7 +589,7 @@
     },
     {
      "ref": "pkg:src/components/MCard.vue:81-147",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MCard.vue#L81-L147"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MCard.vue#L81-L147"
     }
    ],
    "verified": {
@@ -657,7 +657,7 @@
     },
     {
      "ref": "pkg:src/components/MCheckbox.vue:62-131",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MCheckbox.vue#L62-L131"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MCheckbox.vue#L62-L131"
     }
    ],
    "verified": {
@@ -757,7 +757,7 @@
     },
     {
      "ref": "pkg:src/components/MChip.vue:192-263",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MChip.vue#L192-L263"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MChip.vue#L192-L263"
     },
     {
      "ref": "material-web@875a8b6:docs/components/chip.md",
@@ -808,8 +808,8 @@
     "summary": "`md-dialog` wraps a native `<dialog>` opened with `showModal()`, adds M3 styling, enter and exit animations, a scrim and\na focus trap, and exposes the native `returnValue` / `form method=\"dialog\"` contract. M3UI's `MDialog` is a Vue\nTeleport modal with its own Escape stack and scroll lock; the two differ mostly in focus handling and how the result of\nthe dialog is reported.",
     "material-web-spec": "- **Size.** The host is `min-width: 280px`, `max-width: min(560px, 100% - 48px)`, `min-height: 140px`,\n  `max-height: min(560px, 100% - 48px)` (source: material-web@875a8b6:dialog/internal/_dialog.scss:39-42). Size and\n  position are controlled with `width`, `height` and `margin` on the element.\n- **Shape and surface.** `container-shape` = `corner-extra-large` (28dp), `container-color` =\n  `surface-container-high`, elevation `level3`, scrim = `scrim` colour at 32% opacity\n  (source: material-web@875a8b6:tokens/versions/v0_192/_md-comp-dialog.scss and\n  material-web@875a8b6:dialog/internal/_dialog.scss:78).\n- **Sections.** Optional `icon` slot (24dp, colour `secondary`, headline centred when present), `headline` slot\n  (headline-small, `on-surface`, padding `24px 24px 0`), `content` slot (body-medium, `on-surface-variant`, padding 24),\n  `actions` slot (label-large, `primary`, `gap: 8px`, right-aligned, padding `16px 24px 24px`)\n  (source: material-web@875a8b6:dialog/internal/_dialog.scss:218). Headline and actions get a divider only while the\n  content is scrolled away from that edge (IntersectionObserver on top and bottom anchors).\n- **Opening.** `open` attribute or `show()` / `close(returnValue)`; both return a Promise resolved after the animation.\n  Events: `open`, `opened`, `close`, `closed` (cancelable `open`/`close`), `cancel` (scrim click or Escape)\n  (source: material-web@875a8b6:docs/components/dialog.md:60-150). `quick` skips animations.\n- **Result.** A `<form method=\"dialog\">` inside the dialog closes it with the submitter's `value` as `returnValue`\n  (source: material-web@875a8b6:dialog/internal/dialog.ts:372).\n- **Initial focus.** The native dialog focuses the first focusable child; an element with `autofocus` overrides this\n  (source: material-web@875a8b6:dialog/internal/dialog.ts:199-208).",
     "keyboard-and-aria": "- **Labelling.** The `<dialog>` is `aria-labelledby` the headline when one exists; otherwise set `aria-label` on\n  `md-dialog`. `type=\"alert\"` adds `role=\"alertdialog\"` for messages that require an answer\n  (source: material-web@875a8b6:dialog/internal/dialog.ts:279-330).\n- **Escape** dispatches a cancelable `cancel`, then closes with animation. A Chrome 120 workaround re-dispatches\n  `cancel` when the browser only fires `close` (source: material-web@875a8b6:dialog/internal/dialog.ts:411).\n- **Scrim click** also cancels and closes (native dialogs do not); clicks inside the container are ignored\n  (source: material-web@875a8b6:dialog/internal/dialog.ts:348).\n- **Focus trap.** Two hidden sentinel `div`s (`tabindex=0`, `aria-hidden`) wrap the content and move focus to the first\n  or last real focusable child so Tab and Shift+Tab cycle inside; `no-focus-trap` removes them and lets focus leave\n  to the browser UI (source: material-web@875a8b6:dialog/internal/dialog.ts:513-540). Content outside is inert\n  because the dialog is modal (`showModal()`).",
-    "m3ui-counterpart": "- `MDialog`: `v-model`, `title`, `maxWidth` (default `max-w-[560px]`), `maxHeight` (default `max-h-[90vh]`),\n  `persistent`, `fullscreen`, `closable`, `closeLabel`, `bare`; slots `default`, `icon`, `title`, `actions`\n  (source: pkg:dist/api.json). Root is `<Teleport to=\"body\">`; the surface has `role=\"dialog\"`, `aria-modal=\"true\"`,\n  `aria-labelledby` the title (or `aria-label` when `bare`)\n  (source: pkg:src/components/MDialog.vue:158-177).\n- `MConfirmDialog`: `v-model`, `title`, `message`, `confirmLabel`, `cancelLabel`, `danger`, `loading`; emits `confirm`\n  (source: pkg:dist/api.json). This is the M3UI shape of `type=\"alert\"`.\n- Escape goes through a shared stack so only the top surface closes; a `persistent` dialog on top swallows Escape\n  (source: pkg:src/composables/_useEscapeStack.ts). Scroll lock is counted across stacked modals\n  (source: pkg:src/composables/_useScrollLock.ts). Both are internal (not exported).\n- A divider above the actions shows only while content has more to scroll (source: pkg:src/components/MDialog.vue:109-114).",
-    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Implementation | native `<dialog>` + `showModal()` | Teleport + `role=\"dialog\"` `aria-modal` |\n| Focus trap | built in (sentinels), `no-focus-trap` | built in since 1.11.0 (shared `_useFocusTrap`; Tab cycles inside the top-most surface), no opt-out; the page behind is not `inert` (source: pkg:src/composables/_useFocusTrap.ts:3-12) |\n| Initial focus | first focusable, or `[autofocus]` | `[autofocus]`/`[data-autofocus]`, else the first control (the close button skipped), else the surface (source: pkg:src/components/MDialog.vue:116-126) |\n| Return focus on close | native `<dialog>` restores it | restored to the opener unless the user moved focus elsewhere (source: pkg:src/composables/_useFocusTrap.ts:84-135) |\n| Alert variant | `type=\"alert\"` → `role=\"alertdialog\"` | `MConfirmDialog` (still `role=\"dialog\"`) |\n| Result | `returnValue` from `form method=dialog` buttons | `v-model` + your own button handlers; `confirm` event on `MConfirmDialog` |\n| Scrim click | cancels (cancelable `cancel`) | closes unless `persistent` |\n| Dismiss button | none | top-right close icon button unless `persistent` or `closable=false` |\n| Width | 280–560dp | `max-w-[560px]` default, no minimum |\n| Surface | `surface-container-high`, level3, 28dp | M3UI dialog surface and shadow tokens (see `tokens.md`) |\n| Animations | `quick` to disable | built-in transition; no `quick` |\n| Scroll lock | none (modal dialog blocks interaction) | counted `body` overflow lock |",
+    "m3ui-counterpart": "- `MDialog`: `v-model`, `title`, `maxWidth` (default `max-w-[560px]`), `maxHeight` (default `max-h-[90vh]`),\n  `persistent`, `fullscreen`, `closable`, `closeLabel`, `bare`; slots `default`, `icon`, `title`, `actions`\n  (source: pkg:dist/api.json). Root is `<Teleport to=\"body\">`; the surface has `role=\"dialog\"`, `aria-modal=\"true\"`,\n  `aria-labelledby` the title (or `aria-label` when `bare`)\n  (source: pkg:src/components/MDialog.vue:159-178).\n- `MConfirmDialog`: `v-model`, `title`, `message`, `confirmLabel`, `cancelLabel`, `danger`, `loading`; emits `confirm`\n  (source: pkg:dist/api.json). This is the M3UI shape of `type=\"alert\"`.\n- Escape goes through a shared stack so only the top surface closes; a `persistent` dialog on top swallows Escape\n  (source: pkg:src/composables/_useEscapeStack.ts). Scroll lock is counted across stacked modals\n  (source: pkg:src/composables/_useScrollLock.ts). Both are internal (not exported).\n- A divider above the actions shows only while content has more to scroll (source: pkg:src/components/MDialog.vue:110-115).",
+    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Implementation | native `<dialog>` + `showModal()` | Teleport + `role=\"dialog\"` `aria-modal` |\n| Focus trap | built in (sentinels), `no-focus-trap` | built in since 1.11.0 (shared `_useFocusTrap`; Tab cycles inside the top-most surface), no opt-out; the page behind is not `inert` (source: pkg:src/composables/_useFocusTrap.ts:3-12) |\n| Initial focus | first focusable, or `[autofocus]` | `[autofocus]`/`[data-autofocus]`, else the first control (the close button skipped), else the surface (source: pkg:src/components/MDialog.vue:117-127) |\n| Return focus on close | native `<dialog>` restores it | restored to the opener unless the user moved focus elsewhere (source: pkg:src/composables/_useFocusTrap.ts:84-135) |\n| Alert variant | `type=\"alert\"` → `role=\"alertdialog\"` | `MConfirmDialog` (still `role=\"dialog\"`) |\n| Result | `returnValue` from `form method=dialog` buttons | `v-model` + your own button handlers; `confirm` event on `MConfirmDialog` |\n| Scrim click | cancels (cancelable `cancel`) | closes unless `persistent` |\n| Dismiss button | none | top-right close icon button unless `persistent` or `closable=false` |\n| Width | 280–560dp | `max-w-[560px]` default, no minimum |\n| Surface | `surface-container-high`, level3, 28dp | M3UI dialog surface and shadow tokens (see `tokens.md`) |\n| Animations | `quick` to disable | built-in transition; no `quick` |\n| Scroll lock | none (modal dialog blocks interaction) | counted `body` overflow lock |",
     "practical-notes": "Confirmation dialogs in the warehouse flows (\"Finish picking?\") should use `MConfirmDialog` with `danger` for\ndestructive actions. `MDialog` traps focus since 1.11.0; give the control that should take focus first `autofocus`\n(otherwise the first control gets it) and keep the scanner input out of the page behind it; see\n`a11y-patterns.md` for the trap pattern. Never rely on a native `<dialog>` result code: read the answer from the\nbutton handlers."
    },
    "sources": [
@@ -858,28 +858,28 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MDialog.vue:41-68",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MDialog.vue#L41-L68"
+     "ref": "pkg:src/components/MDialog.vue:42-69",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MDialog.vue#L42-L69"
     },
     {
-     "ref": "pkg:src/components/MDialog.vue:109-114",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MDialog.vue#L109-L114"
+     "ref": "pkg:src/components/MDialog.vue:110-115",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MDialog.vue#L110-L115"
     },
     {
-     "ref": "pkg:src/components/MDialog.vue:158-177",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MDialog.vue#L158-L177"
+     "ref": "pkg:src/components/MDialog.vue:159-178",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MDialog.vue#L159-L178"
     },
     {
      "ref": "pkg:src/composables/_useEscapeStack.ts",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useEscapeStack.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/composables/_useEscapeStack.ts"
     },
     {
      "ref": "pkg:src/composables/_useScrollLock.ts",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useScrollLock.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/composables/_useScrollLock.ts"
     },
     {
      "ref": "pkg:src/composables/_useFocusTrap.ts",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useFocusTrap.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/composables/_useFocusTrap.ts"
     }
    ],
    "verified": {
@@ -952,7 +952,7 @@
     },
     {
      "ref": "pkg:src/components/MDivider.vue:1-32",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MDivider.vue#L1-L32"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MDivider.vue#L1-L32"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
@@ -1069,7 +1069,7 @@
     "material-web-spec": "**Stable `md-fab`** (v0_192): `variant` = `surface` (default) | `primary` | `secondary` | `tertiary`;\n`size` = `small` | `medium` (default) | `large`; `label` turns it into an extended FAB; `lowered` drops elevation\n(source: material-web@875a8b6:fab/internal/shared.ts:21-50; material-web@875a8b6:fab/internal/fab.ts:14-21).\n\n| Size | Container | Shape | Icon | Elevation (lowered) |\n|---|---|---|---|---|\n| small | 40px | corner-medium (12) | 24px | level3 (level1) |\n| medium | 56px | corner-large (16) | 24px | level3 (level1) |\n| large | 96px | corner-extra-large (28) | 36px | level3 (level1) |\n| extended | 56px high | corner-large | 24px | level3 (level1) |\n\nColours (v0_192): `primary` = `primary-container` / `on-primary-container`; `surface` = `surface-container-high` with\na `primary` icon (source: material-web@875a8b6:tokens/versions/v0_192/_md-comp-fab-primary.scss,\n_md-comp-fab-surface.scss). Small FABs may drop their touch target with `touch-target=\"none\"`\n(source: material-web@875a8b6:docs/components/fab.md:227-250).\n\n**Expressive (tokens latest, `md-gb-fab`)**: sizes `default` (56px, corner-large, icon 24), `md` (80px,\ncorner-large-increased, icon 28), `lg` (96px, corner-extra-large, icon 36); small (40px) remains as a token but is not a\ngb size. Colours split into **`primary` (filled `primary` / `on-primary`) and `primary-container`**, the same for\nsecondary and tertiary; there is no `surface` colour in `md-gb-fab`\n(source: material-web@875a8b6:tokens/versions/latest/sass/_md-comp-fab-*.scss;\nmaterial-web@875a8b6:labs/gb/components/fab/fab.ts:14-52).",
     "keyboard-and-aria": "Icon-only FABs need `aria-label`; otherwise the visible content is announced. With `label`, the label is the\naccessible name and the icon is hidden from assistive technology\n(source: material-web@875a8b6:docs/components/fab.md:129-150).",
     "m3ui-counterpart": "`MFab`: `icon` (required), `label` (extended), `expanded` (collapse an extended FAB to a plain one), `color`\n(`surface | primary | secondary | tertiary`, default primary; secondary inside `MBottomAppBar`), `size`\n(`small | regular | medium | large`, default `regular`), `items` (speed dial) with `direction`, `persistent`, `#content`\nslot with `align`, `scrim`, `contentTransition`, `to` (source: pkg:dist/api.json). `MFabMenu` wraps the `#content` slot\nas the M3 Expressive FAB menu.",
-    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Default colour | `surface` | primary (`bg-primary-container text-on-primary-container`, pkg:src/components/MFab.vue:108) |\n| Colour model | stable: 4 variants on container roles; gb: `primary` vs `primary-container` | 4 colours, all on container roles (`surface` = `surface-container-high` + `text-primary`, pkg:src/components/MFab.vue:111); no filled-`primary` FAB |\n| Sizes | stable small/medium/large = 40/56/96 | `small` 40, `regular` 56, `medium` 80, `large` 96 (pkg:src/components/MFab.vue:120-155) |\n| Large icon | 36px | 32px (pkg:src/components/MFab.vue:144) |\n| Extended sizes | stable: one (56px) | `size` with `label`: regular 56 (label-large), small 56 (title-medium), medium 80 (title-large), large 96 (headline-small) (pkg:src/components/MFab.vue:120-123) |\n| Lowered | `lowered` | none |\n| Speed dial / menu | none (gb has no FAB menu element; tokens `_md-comp-fab-menu-*` exist) | `items`, `#content`, `MFabMenu` |\n| Accessible name | `aria-label` or `label` | `aria-label` = `label` only while the label is hidden (collapsed or not extended) (pkg:src/components/MFab.vue:376) |\n| Type | form-associated button | `type=\"button\"` (pkg:src/components/MFab.vue:372) |",
+    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Default colour | `surface` | primary (`bg-primary-container text-on-primary-container`, pkg:src/components/MFab.vue:109) |\n| Colour model | stable: 4 variants on container roles; gb: `primary` vs `primary-container` | 4 colours, all on container roles (`surface` = `surface-container-high` + `text-primary`, pkg:src/components/MFab.vue:112); no filled-`primary` FAB |\n| Sizes | stable small/medium/large = 40/56/96 | `small` 40, `regular` 56, `medium` 80, `large` 96 (pkg:src/components/MFab.vue:121-156) |\n| Large icon | 36px | 32px (pkg:src/components/MFab.vue:145) |\n| Extended sizes | stable: one (56px) | `size` with `label`: regular 56 (label-large), small 56 (title-medium), medium 80 (title-large), large 96 (headline-small) (pkg:src/components/MFab.vue:121-124) |\n| Lowered | `lowered` | none |\n| Speed dial / menu | none (gb has no FAB menu element; tokens `_md-comp-fab-menu-*` exist) | `items`, `#content`, `MFabMenu` |\n| Accessible name | `aria-label` or `label` | `aria-label` = `label` only while the label is hidden (collapsed or not extended) (pkg:src/components/MFab.vue:377) |\n| Type | form-associated button | `type=\"button\"` (pkg:src/components/MFab.vue:373) |",
     "practical-notes": "A FAB suits a single creation action in the manager panel (new order, new location). On the warehouse phone the\nmain scan action is usually better as a large full-width `MButton` near the thumb than as a FAB over content."
    },
    "sources": [
@@ -1138,12 +1138,12 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MFab.vue:38-160",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MFab.vue#L38-L160"
+     "ref": "pkg:src/components/MFab.vue:39-161",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MFab.vue#L39-L161"
     },
     {
-     "ref": "pkg:src/components/MFab.vue:372-376",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MFab.vue#L372-L376"
+     "ref": "pkg:src/components/MFab.vue:373-377",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MFab.vue#L373-L377"
     }
    ],
    "verified": {
@@ -1223,7 +1223,7 @@
     },
     {
      "ref": "pkg:src/components/MTextField.vue:101-121",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTextField.vue#L101-L121"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MTextField.vue#L101-L121"
     }
    ],
    "verified": {
@@ -1295,11 +1295,11 @@
     },
     {
      "ref": "pkg:src/directives/vFocusRing.ts:1-50",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vFocusRing.ts#L1-L50"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/directives/vFocusRing.ts#L1-L50"
     },
     {
      "ref": "pkg:src/styles/theme.css:479-485",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L479-L485"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/styles/theme.css#L479-L485"
     }
    ],
    "verified": {
@@ -1371,7 +1371,7 @@
     },
     {
      "ref": "pkg:src/components/MIcon.vue:1-55",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIcon.vue#L1-L55"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MIcon.vue#L1-L55"
     }
    ],
    "verified": {
@@ -1473,11 +1473,11 @@
     },
     {
      "ref": "pkg:src/components/MIconButton.vue:104-134",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIconButton.vue#L104-L134"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MIconButton.vue#L104-L134"
     },
     {
      "ref": "pkg:src/components/MIconButton.vue:256-260",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MIconButton.vue#L256-L260"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MIconButton.vue#L256-L260"
     }
    ],
    "verified": {
@@ -1571,19 +1571,19 @@
     },
     {
      "ref": "pkg:src/components/MList.vue:64-236",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MList.vue#L64-L236"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MList.vue#L64-L236"
     },
     {
      "ref": "pkg:src/components/MListItem.vue:140-162",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MListItem.vue#L140-L162"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MListItem.vue#L140-L162"
     },
     {
      "ref": "pkg:src/components/MListItem.vue:210-219",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MListItem.vue#L210-L219"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MListItem.vue#L210-L219"
     },
     {
      "ref": "pkg:src/components/MListItem.vue:368-451",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MListItem.vue#L368-L451"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MListItem.vue#L368-L451"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
@@ -1640,7 +1640,7 @@
     "summary": "`md-menu` is a popup surface positioned against an anchor element. It is a real ARIA `menu`: items are in a roving\ntabindex, arrow keys wrap, typing jumps to a matching item, Escape and focus leaving close it, and focus returns to the\nelement that had it before opening. `md-sub-menu` nests menus. M3UI's `MMenu` covers positioning, submenus and Escape,\nbut has less keyboard and ARIA machinery.\n\nLabs gb adds `md-gb-menu`, `md-gb-menu-group` and `md-gb-menu-item` (the Expressive menu, comparable to M3UI's `variant=\"expressive\"`); they are not detailed here (source: material-web@875a8b6:labs/gb/components/all.ts).",
     "material-web-spec": "- **Surface.** `container-color` `surface-container`, elevation `level2`, shape `corner-extra-small` (4dp), min-width\n  112px (source: material-web@875a8b6:menu/internal/_menu.scss:44 and\n  material-web@875a8b6:tokens/versions/v0_192/_md-comp-menu.scss).\n- **Items.** `md-menu-item` takes its tokens from list-item: min-height 56px one-line (72px two-line), 12px top and\n  bottom padding, 16px leading and trailing space, 16px gap, label body-large (source:\n  material-web@875a8b6:menu/internal/menuitem/_menu-item.scss:84-114 and\n  material-web@875a8b6:tokens/_md-comp-menu-item.scss:75-97). Slots: `headline`, `supporting-text`,\n  `trailing-supporting-text`, `start`, `end`. Selected item (`selected`, shown while a submenu is open) uses\n  `secondary-container` / `on-secondary-container`.\n- **Attributes (menu).** `anchor` (id) or `anchorElement`, `positioning` (`absolute` default, `fixed`, `document`,\n  `popover`), `anchor-corner` (default `end-start`), `menu-corner` (default `start-start`), `x-offset`, `y-offset`,\n  `no-horizontal-flip`, `no-vertical-flip`, `quick`, `open`, `has-overflow`, `typeahead-delay` (200ms),\n  `stay-open-on-outside-click`, `stay-open-on-focusout`, `skip-restore-focus`, `default-focus`\n  (`first-item` default, `last-item`, `list-root`, `none`), `no-navigation-wrap`. Events: `opening`, `opened`, `closing`, `closed`.\n- **Attributes (item).** `type` (`menuitem` default, `option`, `button`, `link`), `href`, `target`, `disabled`,\n  `keep-open`, `selected`, `typeahead-text`. Event `close-menu` bubbles and composes.\n- **Sub-menu.** `md-sub-menu` wraps an `md-menu-item slot=\"item\"` and an `md-menu slot=\"menu\"`; `hover-open-delay`\n  and `hover-close-delay` default to 400ms; `anchor-corner` `start-end`\n  (source: material-web@875a8b6:menu/internal/submenu/sub-menu.ts:56).",
     "keyboard-and-aria": "- Host gets `role=\"menu\"`; items get `role=\"menuitem\"` (or `option` with `type=\"option\"`)\n  (source: material-web@875a8b6:menu/internal/menu.ts:366 and\n  material-web@875a8b6:menu/internal/controllers/menuItemController.ts:186). Closed menus are `aria-hidden`.\n  Non-item children must be `role=\"none\"`; dividers need `role=\"separator\"` and `tabindex=\"-1\"`.\n- **Arrow Up/Down** move between enabled items and **wrap** (`no-navigation-wrap` turns wrapping off); **Home/End** go to\n  the first or last item (source: material-web@875a8b6:menu/internal/menu.ts:273-322). **Typeahead** matches the item\n  text, `Space` is part of the query once typing started.\n- **Enter / Space** activate and close unless `keep-open`; **Escape** closes (one level for submenus).\n- **Sub-menus:** ArrowRight (ArrowLeft in RTL) opens and focuses the first item, ArrowLeft (ArrowRight in RTL) closes\n  and returns to the parent item (source: material-web@875a8b6:menu/internal/submenu/sub-menu.ts:386-408).\n- **Focus-out** closes the menu unless focus moved inside it or the anchor was clicked\n  (source: material-web@875a8b6:menu/internal/menu.ts:545-580). On close, focus **returns** to the previously focused\n  element (source: material-web@875a8b6:menu/internal/menu.ts:604). The trigger button is not managed: authors add\n  `aria-haspopup`, `aria-expanded` and the click or keyboard handler.",
-    "m3ui-counterpart": "- `MMenu`: `align` (`right` | `left`), `submenuMode` (`flyout` default | `push`), `variant` (`standard` |\n  `expressive`); slots `trigger` (slot prop `open`) and `default` (source: pkg:dist/api.json). The panel is Teleported\n  to `body` and positioned by the component.\n- `MMenuItem`: `icon`, `shortcut`, `to`, `disabled`, `danger`, `keepOpen`, `selected`, `checked` (model),\n  `selectedIcon`; events `click`, `update:checked`; slots `icon`, `default`, `children` (a submenu).\n  `MMenuDivider` has `gap`. `MContextMenu` is the same at the cursor (source: pkg:dist/api.json).\n- Keyboard: opening focuses the first item; document-level ArrowDown and ArrowUp move focus with wrap; Escape through\n  the stack (a pushed submenu steps back first); outside `mousedown` and scrolling outside close\n  (source: pkg:src/components/MMenu.vue:294-388).\n- ARIA: `role` only on selectable items (`menuitemradio`, or `menuitemcheckbox` when `checked`), `aria-checked`,\n  `aria-haspopup=\"menu\"` and `aria-expanded` on items with children\n  (source: pkg:src/components/MMenuItem.vue:247-268). The panel and plain items have **no** `role=\"menu\"` /\n  `menuitem` in the template (inferred from source).\n- Push mode: submenus replace the panel content with a shared-axis slide and swipe-back on touch\n  (source: pkg:src/composables/_useMenuNav.ts).",
+    "m3ui-counterpart": "- `MMenu`: `align` (`right` | `left`), `submenuMode` (`flyout` default | `push`), `variant` (`standard` |\n  `expressive`); slots `trigger` (slot prop `open`) and `default` (source: pkg:dist/api.json). The panel is Teleported\n  to `body` and positioned by the component.\n- `MMenuItem`: `icon`, `shortcut`, `to`, `disabled`, `danger`, `keepOpen`, `selected`, `checked` (model),\n  `selectedIcon`; events `click`, `update:checked`; slots `icon`, `default`, `children` (a submenu).\n  `MMenuDivider` has `gap`. `MContextMenu` is the same at the cursor (source: pkg:dist/api.json).\n- Keyboard: opening focuses the first item; document-level ArrowDown and ArrowUp move focus with wrap; Escape through\n  the stack (a pushed submenu steps back first); outside `mousedown` and scrolling outside close\n  (source: pkg:src/components/MMenu.vue:295-389).\n- ARIA: `role` only on selectable items (`menuitemradio`, or `menuitemcheckbox` when `checked`), `aria-checked`,\n  `aria-haspopup=\"menu\"` and `aria-expanded` on items with children\n  (source: pkg:src/components/MMenuItem.vue:248-269). The panel and plain items have **no** `role=\"menu\"` /\n  `menuitem` in the template (inferred from source).\n- Push mode: submenus replace the panel content with a shared-axis slide and swipe-back on touch\n  (source: pkg:src/composables/_useMenuNav.ts).",
     "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Roles | `menu` + `menuitem`/`option`, closed menu `aria-hidden` | none on the panel or plain items; `menuitemradio/checkbox` only for selectable items |\n| Tab stop | roving tabindex (`tabindex` 0 on the active item) | ordinary buttons, first item focused on open |\n| Arrows | Up/Down wrap, Home/End | Up/Down wrap; no Home/End |\n| Typeahead | yes (`typeahead-delay`) | none (`typeahead` appears in no component) |\n| Focus return | to previous element (`skip-restore-focus` opts out) | not handled by the menu (inferred from source) |\n| Focus-out | closes unless focus stays inside | closes on outside `mousedown` and scroll, not on Tab |\n| Submenu keys | ArrowRight/Left, hover delay 400ms | click or hover (flyout), back header (push); no arrow-key opening found |\n| Anchoring | `anchor`, 4 `positioning` modes, corners, offsets, flip | trigger slot, `align`; Teleport to body, flips above when needed |\n| Variant | one | `standard` and `expressive` (16dp corners, `MMenuDivider gap`) |\n| Selected item | `secondary-container` | `tertiary-container` / `on-tertiary-container` |\n| Link items | `href` / `target` | `to` (router link) |\n| Disabled | `disabled` | `disabled` + 38% opacity |",
     "practical-notes": "Warehouse actions menus (sorting, \"More\") can use `MMenu` with plain `MMenuItem`s; touch is the main input, so\nmissing typeahead and Home/End matter little. For keyboard users add `aria-haspopup=\"menu\"` and `aria-expanded` on the\ntrigger button yourself, because the trigger is a bare `div` wrapper with a click handler. Choose `submenuMode=\"push\"`\non phones so nested menus do not overflow the viewport."
    },
@@ -1706,20 +1706,20 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MMenu.vue:294-388",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MMenu.vue#L294-L388"
+     "ref": "pkg:src/components/MMenu.vue:295-389",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MMenu.vue#L295-L389"
     },
     {
-     "ref": "pkg:src/components/MMenuItem.vue:238-273",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MMenuItem.vue#L238-L273"
+     "ref": "pkg:src/components/MMenuItem.vue:239-274",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MMenuItem.vue#L239-L274"
     },
     {
      "ref": "pkg:src/composables/_useMenuNav.ts",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useMenuNav.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/composables/_useMenuNav.ts"
     },
     {
      "ref": "pkg:src/composables/_useEscapeStack.ts",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_useEscapeStack.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/composables/_useEscapeStack.ts"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
@@ -1768,7 +1768,7 @@
     "summary": "The rail holds three to seven destinations on medium and large screens. The Expressive rail can expand into a wider\ndrawer-like panel. Stable Material Web has no rail; `md-gb-nav-rail` is in labs gb.",
     "material-web-spec": "- Container width 96px; expanded width between 220px and 360px; item container height 64px, active indicator 56×32px,\n  expanded items have 20px leading and trailing space (source:\n  material-web@875a8b6:labs/gb/components/navrail/_nav-rail-tokens.scss).\n- `md-gb-nav-rail`: `expanded`, `collapsible` (adds a built-in menu button), `modal`, `alignment` (`top` | `center` |\n  `bottom`), `item-layout` (`vertical` | `horizontal`), `selected-index`; slots default (items) and `header` (menu button\n  or FAB); events `change`, `toggle` (source: material-web@875a8b6:labs/gb/components/navrail/nav-rail-element.ts:129-182).\n- `md-gb-nav-rail-item`: `label`, `badge`, `disabled`, `item-layout`, selected state (`aria-selected`).",
     "keyboard-and-aria": "The built-in toggle button has `aria-label` (expand/collapse) and `aria-expanded`; items are marked with\n`aria-selected` for styling (source: material-web@875a8b6:labs/gb/components/navrail/nav-rail-element.ts:248-253 and\nmaterial-web@875a8b6:labs/gb/components/navrail/nav-rail-item-element.ts:64-78). No role is set on the rail in the\ninspected lines; use a `<nav aria-label>` ancestor and links as items for page navigation.",
-    "m3ui-counterpart": "- `MNavigationRail`: `v-model`, `items` (`NavRailItem[]`), `alignment` (`top` default | `bottom` | `center`), `expanded`\n  (model), `modal`, `hideOnCollapse`; slot `fab`; events `update:modelValue`, `update:expanded` (source: pkg:dist/api.json).\n- Root `<nav>` (`w-20` = 80dp collapsed); items can be links (`to`) and take `badge` / `badgeDot` / `disabled`; the modal panel closes on scrim click,\n  Escape (through the Escape stack) or after picking an item (source: pkg:src/components/MNavigationRail.vue:48-49 and\n  :358-359).",
+    "m3ui-counterpart": "- `MNavigationRail`: `v-model`, `items` (`NavRailItem[]`), `alignment` (`top` default | `bottom` | `center`), `expanded`\n  (model), `modal`, `hideOnCollapse`; slot `fab`; events `update:modelValue`, `update:expanded` (source: pkg:dist/api.json).\n- Root `<nav>` (`w-20` = 80dp collapsed); items can be links (`to`) and take `badge` / `badgeDot` / `disabled`; the modal panel closes on scrim click,\n  Escape (through the Escape stack) or after picking an item (source: pkg:src/components/MNavigationRail.vue:49-50 and\n  :358-359).",
     "differences": "| Topic | Material Web (labs gb) | M3UI |\n|---|---|---|\n| Width | 96px collapsed | `w-20` (80dp) collapsed |\n| Items | `md-gb-nav-rail-item` children | `items` array |\n| Expand | `expanded`, `collapsible` button | `expanded` model, slot-driven toggle |\n| Modal | `modal` | `modal` + `hideOnCollapse`, Escape via stack |\n| FAB / header | `header` slot | `fab` slot |\n| Layout | `item-layout` vertical/horizontal | follows expanded state |\n| Roles | toggle `aria-expanded`; items `aria-selected` | `nav` element; see `navigation-bar.md` for item ARIA |\n| Status | labs | stable |",
     "practical-notes": "The admin layout (`/admin`) on tablets in landscape uses `MNavigationRail`; keep the destination count at seven or fewer\nand put the page-level action in the `fab` slot."
    },
@@ -1806,12 +1806,12 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MNavigationRail.vue:42-52",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationRail.vue#L42-L52"
+     "ref": "pkg:src/components/MNavigationRail.vue:43-53",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MNavigationRail.vue#L43-L53"
     },
     {
-     "ref": "pkg:src/components/MNavigationRail.vue:365-398",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationRail.vue#L365-L398"
+     "ref": "pkg:src/components/MNavigationRail.vue:366-399",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MNavigationRail.vue#L366-L399"
     }
    ],
    "verified": {
@@ -1893,7 +1893,7 @@
     },
     {
      "ref": "pkg:src/components/MNavigationBar.vue:1-64",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationBar.vue#L1-L64"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MNavigationBar.vue#L1-L64"
     }
    ],
    "verified": {
@@ -1936,8 +1936,8 @@
     "summary": "The drawer holds destinations for large or tablet layouts, or slides over the content as a modal on compact screens.\nIn Material Web labs it is only the container: you slot your own items (for example `md-list`).",
     "material-web-spec": "- Container width 360px, height 100%; modal container `surface-container-low` with elevation `level1`; standard\n  container `surface`, `level0`; shape `corner-large-end` (16dp on the far side), bottom variant `corner-large-top`\n  (source: material-web@875a8b6:tokens/versions/v0_192/_md-comp-navigation-drawer.scss).\n- Active item indicator 336px × 56px, `corner-full`, `secondary-container`; active icon and label\n  `on-secondary-container`, inactive `on-surface-variant`, headline `on-surface-variant`.\n- Elements: `md-navigation-drawer` (`opened`, `pivot` `start` | `end`) and `md-navigation-drawer-modal` (same plus scrim\n  and Escape).\n- The item component of the spec (`md-navigation-drawer-item`) is not part of the pinned labs; there is no item\n  element.",
     "keyboard-and-aria": "Both render `role=\"dialog\"` with `aria-expanded`, `aria-hidden`, `aria-label`, `aria-modal`. The modal version closes on\nEscape (`event.code === 'Escape'`) and on a scrim click, which toggles `opened`; there is no focus trap and no focus\nmanagement in the element (source: material-web@875a8b6:labs/navigationdrawer/internal/navigation-drawer-modal.ts:36-92\nand material-web@875a8b6:labs/navigationdrawer/internal/navigation-drawer.ts:34-42).",
-    "m3ui-counterpart": "- `MNavigationDrawer`: `v-model` (open), `selected`, `sections` (`DrawerSection[]` with grouped, nestable, badge-able\n  items), `title`, `modal` (default true), `collapsed`, `collapsedLabels`, `width` (default 22.5rem = 360px), `side`\n  (`left` default | `right` | `top` | `bottom`), `swipeEnabled`, `expandSelected`, `accordion`; events\n  `update:modelValue`, `select`; slots `header`, `default`, `toggle` (source: pkg:dist/api.json and\n  pkg:src/components/MNavigationDrawer.vue:66-82).\n- Modal: Teleported, scrim, swipe toward its edge to close, counted scroll lock (source:\n  pkg:src/components/MNavigationDrawer.vue:215-228). Collapsed width is 72px.\n- The file has no Escape handler. Since 1.11.0 the modal overlay is `role=\"dialog\"` with `aria-modal=\"true\"` (no label)\n  and traps focus with return focus on close (source: pkg:src/components/MNavigationDrawer.vue:225; pkg:src/components/MNavigationDrawer.vue:494-499).",
-    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Content | any slotted content | `sections` data + `header` slot |\n| Variants | standard and modal elements | `modal` prop, `collapsed` rail-like mode, 4 sides |\n| Width | 360px | 360px default, `width` prop, collapsed 72px |\n| Close with Escape | modal: yes | none found (inferred) |\n| Roles | `role=\"dialog\"`, `aria-modal` | modal: `role=\"dialog\"`, `aria-modal` since 1.11.0, no label (source: pkg:src/components/MNavigationDrawer.vue:494-499) |\n| Focus management | none | modal: focus trap with return focus since 1.11.0 (source: pkg:src/components/MNavigationDrawer.vue:225) |\n| Swipe to close | none | `swipeEnabled` |\n| Nested items | author builds | built in, `accordion`, `expandSelected` |\n| Status | labs | stable |",
+    "m3ui-counterpart": "- `MNavigationDrawer`: `v-model` (open), `selected`, `sections` (`DrawerSection[]` with grouped, nestable, badge-able\n  items), `title`, `modal` (default true), `collapsed`, `collapsedLabels`, `width` (default 22.5rem = 360px), `side`\n  (`left` default | `right` | `top` | `bottom`), `swipeEnabled`, `expandSelected`, `accordion`; events\n  `update:modelValue`, `select`; slots `header`, `default`, `toggle` (source: pkg:dist/api.json and\n  pkg:src/components/MNavigationDrawer.vue:67-83).\n- Modal: Teleported, scrim, swipe toward its edge to close, counted scroll lock (source:\n  pkg:src/components/MNavigationDrawer.vue:216-229). Collapsed width is 72px.\n- The file has no Escape handler. Since 1.11.0 the modal overlay is `role=\"dialog\"` with `aria-modal=\"true\"` (no label)\n  and traps focus with return focus on close (source: pkg:src/components/MNavigationDrawer.vue:226; pkg:src/components/MNavigationDrawer.vue:495-500).",
+    "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Content | any slotted content | `sections` data + `header` slot |\n| Variants | standard and modal elements | `modal` prop, `collapsed` rail-like mode, 4 sides |\n| Width | 360px | 360px default, `width` prop, collapsed 72px |\n| Close with Escape | modal: yes | none found (inferred) |\n| Roles | `role=\"dialog\"`, `aria-modal` | modal: `role=\"dialog\"`, `aria-modal` since 1.11.0, no label (source: pkg:src/components/MNavigationDrawer.vue:495-500) |\n| Focus management | none | modal: focus trap with return focus since 1.11.0 (source: pkg:src/components/MNavigationDrawer.vue:226) |\n| Swipe to close | none | `swipeEnabled` |\n| Nested items | author builds | built in, `accordion`, `expandSelected` |\n| Status | labs | stable |",
     "practical-notes": "The admin sidebar (`/admin`) is a permanent drawer or rail: use `MNavigationDrawer` with `:modal=\"false\"`. On phones\n`modal` drawers need an Escape alternative: the page cannot rely on keyboard dismissal."
    },
    "sources": [
@@ -1966,16 +1966,16 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MNavigationDrawer.vue:66-82",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationDrawer.vue#L66-L82"
+     "ref": "pkg:src/components/MNavigationDrawer.vue:67-83",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MNavigationDrawer.vue#L67-L83"
     },
     {
-     "ref": "pkg:src/components/MNavigationDrawer.vue:215-228",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationDrawer.vue#L215-L228"
+     "ref": "pkg:src/components/MNavigationDrawer.vue:216-229",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MNavigationDrawer.vue#L216-L229"
     },
     {
-     "ref": "pkg:src/components/MNavigationDrawer.vue:507-524",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MNavigationDrawer.vue#L507-L524"
+     "ref": "pkg:src/components/MNavigationDrawer.vue:508-525",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MNavigationDrawer.vue#L508-L525"
     }
    ],
    "verified": {
@@ -2159,23 +2159,23 @@
     },
     {
      "ref": "pkg:src/components/MProgressBar.vue:9-31",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MProgressBar.vue#L9-L31"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MProgressBar.vue#L9-L31"
     },
     {
      "ref": "pkg:src/components/MProgressBar.vue:362-407",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MProgressBar.vue#L362-L407"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MProgressBar.vue#L362-L407"
     },
     {
      "ref": "pkg:src/components/MCircleProgressBar.vue:12-45",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MCircleProgressBar.vue#L12-L45"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MCircleProgressBar.vue#L12-L45"
     },
     {
      "ref": "pkg:src/components/MCircleProgressBar.vue:306-316",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MCircleProgressBar.vue#L306-L316"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MCircleProgressBar.vue#L306-L316"
     },
     {
      "ref": "pkg:src/components/MLoadingIndicator.vue:186-196",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MLoadingIndicator.vue#L186-L196"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MLoadingIndicator.vue#L186-L196"
     }
    ],
    "verified": {
@@ -2248,11 +2248,11 @@
     },
     {
      "ref": "pkg:src/components/MRadio.vue:81-136",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MRadio.vue#L81-L136"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MRadio.vue#L81-L136"
     },
     {
      "ref": "pkg:src/components/MRadioGroup.vue:35-52",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MRadioGroup.vue#L35-L52"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MRadioGroup.vue#L35-L52"
     }
    ],
    "verified": {
@@ -2334,11 +2334,11 @@
     },
     {
      "ref": "pkg:src/directives/vRipple.ts:1-83",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vRipple.ts#L1-L83"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/directives/vRipple.ts#L1-L83"
     },
     {
      "ref": "pkg:src/directives/vStateLayer.ts:1-50",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/directives/vStateLayer.ts#L1-L50"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/directives/vStateLayer.ts#L1-L50"
     },
     {
      "ref": "material-web@875a8b6:ripple/internal/_ripple.scss",
@@ -2416,7 +2416,7 @@
     },
     {
      "ref": "pkg:src/components/MSegmentedButton.vue:1-91",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSegmentedButton.vue#L1-L91"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSegmentedButton.vue#L1-L91"
     }
    ],
    "verified": {
@@ -2464,7 +2464,7 @@
     "summary": "`md-filled-select` and `md-outlined-select` are text-field-looking controls that open an `md-menu` of\n`md-select-option` items. The select is form associated (`name`, `value`, `required`, validity) and exposes the ARIA\ncombobox pattern. M3UI's `MSelect` is the same visual idea driven by an `options` array.",
     "material-web-spec": "- **Field.** Same field as text fields: filled container `surface-container-highest` with `corner-extra-small-top`\n  corners, outlined container with `corner-extra-small` and 1px outline; label floats; leading icon via\n  `slot=\"leading-icon\"`, `has-leading-icon` for SSR; arrow icon `arrow_drop_down` (source:\n  material-web@875a8b6:tokens/versions/v0_192/_md-comp-outlined-select.scss).\n- **Menu.** Container `surface-container`, elevation `level2`, `corner-extra-small`; option height 48px; selected\n  option `surface-container-highest`; divider 1px `surface-variant`. `menu-positioning` defaults to `popover`;\n  `clamp-menu-width` limits the menu to the field width; `menu-align` `start` | `end`.\n- **API.** `value`, `selectedIndex`, `name`, `required`, `disabled`, `label`, `supporting-text`, `error`,\n  `error-text`, `no-asterisk`, `typeahead-delay`, `quick`, `options`, `selectedOptions`, methods `select(value)`,\n  `selectIndex(i)`, `reset()`, `showPicker()`, `checkValidity()`, `reportValidity()`, `setCustomValidity()`; events\n  `change`, `input`, `opening`, `opened`, `closing`, `closed`.\n- **Option.** `md-select-option`: `value`, `selected`, `disabled`, `display-text`, `typeahead-text`; slots `headline`,\n  `supporting-text`, `start`, `end`.",
     "keyboard-and-aria": "- The field has `role=\"combobox\"`, `aria-haspopup=\"listbox\"`, `aria-expanded`, `aria-controls=\"listbox\"`; the menu has\n  `role=\"listbox\"` and options `role=\"option\"`\n  (source: material-web@875a8b6:select/internal/select.ts:390-410 and\n  material-web@875a8b6:select/internal/select.ts:474).\n- **Space / Enter / ArrowDown** open the list with focus on the selected option, **ArrowUp** and **Home** open on the\n  first option, **End** on the last (source: material-web@875a8b6:select/internal/select.ts:515-556). Inside the open list the menu keys apply:\n  arrows wrap, Home/End, Enter/Space choose, Escape closes. **Typeahead** works on a closed select too and changes the\n  value; the label gets `aria-live=\"polite\"` while typing.\n- Give the select an accessible name with `label` or `aria-label`. Validation messages from `error-text` use\n  `role=\"alert\"`.",
-    "m3ui-counterpart": "- `MSelect`: `v-model` (any type), `options` (`{ label, value, disabled? }[]`), `label`, `placeholder`, `variant`\n  (`filled` | `outlined`), `mode` (`docked` | `modal`), `disabled`, `error`, `errorLabel`, `hint`, `required`,\n  `leadingIcon`, `clearable`, `fieldBg`, `noResultsText` (source: pkg:dist/api.json). Emits `update:modelValue`\n  (`null` when cleared).\n- Field: `role=\"combobox\"` with `aria-haspopup=\"listbox\"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`,\n  `aria-labelledby`, `aria-required`, `aria-invalid`, `aria-disabled`; list `role=\"listbox\"`, options `role=\"option\"`\n  with `aria-selected`; `tabindex` 0 (source: pkg:src/components/MSelect.vue:266-275 and\n  pkg:src/components/MSelect.vue:334-345).\n- Keys: Enter or Space toggle; while open **ArrowUp/ArrowDown change the selected value immediately** (wrapping,\n  skipping disabled options) rather than moving a highlight; Escape closes and stops propagation so a surrounding\n  `MDialog` stays open (source: pkg:src/components/MSelect.vue:154-177).\n- `mode=\"modal\"`: the list opens in a dialog (`role=\"dialog\"`, `aria-modal`) with radio-style rows, body scroll lock and\n  the Escape stack (source: pkg:src/components/MSelect.vue:374-404).",
+    "m3ui-counterpart": "- `MSelect`: `v-model` (any type), `options` (`{ label, value, disabled? }[]`), `label`, `placeholder`, `variant`\n  (`filled` | `outlined`), `mode` (`docked` | `modal`), `disabled`, `error`, `errorLabel`, `hint`, `required`,\n  `leadingIcon`, `clearable`, `fieldBg`, `noResultsText` (source: pkg:dist/api.json). Emits `update:modelValue`\n  (`null` when cleared).\n- Field: `role=\"combobox\"` with `aria-haspopup=\"listbox\"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`,\n  `aria-labelledby`, `aria-required`, `aria-invalid`, `aria-disabled`; list `role=\"listbox\"`, options `role=\"option\"`\n  with `aria-selected`; `tabindex` 0 (source: pkg:src/components/MSelect.vue:267-276 and\n  pkg:src/components/MSelect.vue:335-346).\n- Keys: Enter or Space toggle; while open **ArrowUp/ArrowDown change the selected value immediately** (wrapping,\n  skipping disabled options) rather than moving a highlight; Escape closes and stops propagation so a surrounding\n  `MDialog` stays open (source: pkg:src/components/MSelect.vue:155-178).\n- `mode=\"modal\"`: the list opens in a dialog (`role=\"dialog\"`, `aria-modal`) with radio-style rows, body scroll lock and\n  the Escape stack (source: pkg:src/components/MSelect.vue:375-405).",
     "differences": "| Topic | Material Web | M3UI |\n|---|---|---|\n| Authoring | child `md-select-option` elements | `options` array of `{ label, value, disabled }` |\n| Value type | string (form value) | any (compared with equality), `null` when cleared |\n| Form association | `name`, `required`, validity API, form reset | none: v-model only; `required` is visual and `aria-required` |\n| Highlight vs value | arrows move focus in the menu; value changes on Enter/Space | arrows **change the value** at once |\n| Home / End | yes (menu) | no |\n| Typeahead | yes | none found in `MSelect.vue` (inferred from source) |\n| Clear | no | `clearable` button (`aria-label` from locale) |\n| Modal presentation | none | `mode=\"modal\"` |\n| Option content | `headline`, `supporting-text`, `start`, `end` slots | label text, check icon on the selected option |\n| Error | `error`, `error-text` (`role=\"alert\"`) | `error`, `errorLabel`, `hint` |\n| Option height | 48px | list row of the select panel (see `MSelect.vue`) |",
     "practical-notes": "Use `MSelect` for short fixed lists (printer, packing station) and `mode=\"modal\"` on phones so the list is a full\ndialog with big touch rows. Remember that a select inside a form is not submitted natively: send `v-model` yourself.\nFor long lists with search use `MAutocomplete` instead."
    },
@@ -2506,24 +2506,24 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MSelect.vue:32-74",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSelect.vue#L32-L74"
+     "ref": "pkg:src/components/MSelect.vue:33-75",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSelect.vue#L33-L75"
     },
     {
-     "ref": "pkg:src/components/MSelect.vue:154-181",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSelect.vue#L154-L181"
+     "ref": "pkg:src/components/MSelect.vue:155-182",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSelect.vue#L155-L182"
     },
     {
-     "ref": "pkg:src/components/MSelect.vue:256-281",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSelect.vue#L256-L281"
+     "ref": "pkg:src/components/MSelect.vue:257-282",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSelect.vue#L257-L282"
     },
     {
-     "ref": "pkg:src/components/MSelect.vue:330-352",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSelect.vue#L330-L352"
+     "ref": "pkg:src/components/MSelect.vue:331-353",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSelect.vue#L331-L353"
     },
     {
-     "ref": "pkg:src/components/MSelect.vue:374-404",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSelect.vue#L374-L404"
+     "ref": "pkg:src/components/MSelect.vue:375-405",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSelect.vue#L375-L405"
     }
    ],
    "verified": {
@@ -2624,19 +2624,19 @@
     },
     {
      "ref": "pkg:src/components/MSlider.vue:184-189",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSlider.vue#L184-L189"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSlider.vue#L184-L189"
     },
     {
      "ref": "pkg:src/components/MSlider.vue:323-345",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSlider.vue#L323-L345"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSlider.vue#L323-L345"
     },
     {
      "ref": "pkg:src/components/MSlider.vue:576-583",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSlider.vue#L576-L583"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSlider.vue#L576-L583"
     },
     {
      "ref": "pkg:src/components/MSlider.vue:749-758",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSlider.vue#L749-L758"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSlider.vue#L749-L758"
     },
     {
      "ref": "material-web@875a8b6:tokens/versions/latest/sass/_md-comp-slider-*.scss",
@@ -2644,7 +2644,7 @@
     },
     {
      "ref": "pkg:src/components/MSlider.vue",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSlider.vue"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSlider.vue"
     }
    ],
    "verified": {
@@ -2719,11 +2719,11 @@
     },
     {
      "ref": "pkg:src/composables/useToast.ts:9-118",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useToast.ts#L9-L118"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/composables/useToast.ts#L9-L118"
     },
     {
      "ref": "pkg:src/components/MSnackbar.vue:41-163",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSnackbar.vue#L41-L163"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSnackbar.vue#L41-L163"
     }
    ],
    "verified": {
@@ -2809,7 +2809,7 @@
     "summary": "A split button pairs a primary action with a menu of alternatives. The labs gb element only lays out and styles two\nbuttons you provide; the menu is a native popover.",
     "material-web-spec": "- `color`: `filled` (default) | `elevated` | `tonal` | `outlined`; `size`: `xs` | `sm` (default) | `md` | `lg` | `xl`;\n  `selected` is set automatically while the trailing button's popover is open (the arrow rotates) (source:\n  material-web@875a8b6:labs/gb/components/splitbutton/split-button-element.ts:77-79 and :124-130).\n- Slots: `leading` (a `<button>` for the main action), `trailing` (a `<button>` for the menu, with `popovertarget`),\n  default (the popover menu, for example `md-gb-menu`). CSS parts `split-btn`, `leading-btn`, `trailing-btn`.\n- Geometry: 2px between the buttons (`--between-space`), outer corners fully round (container height / 2), inner corner\n  size per button size (`corner-xs`, `-sm`, `-md`); leading and trailing paddings per size\n  (for example 12/10px, 13/13px, 16/12px) (source: material-web@875a8b6:labs/gb/components/splitbutton/_split-button-tokens.scss).",
     "keyboard-and-aria": "Both buttons are native and so are Tab stops; the popover API handles open, Escape (light dismiss) and focus return.\nGive the leading button a text label and the trailing one `aria-label=\"More options\"`; the element does not add either\n(source: material-web@875a8b6:labs/gb/components/splitbutton/split-button-element.ts:22-40).",
-    "m3ui-counterpart": "- `MSplitButton`: `label`, `icon`, `variant` (`elevated` | `filled` | `outlined` | `tonal` default), `color`, `size` (xs–xl,\n  `sm` default), `disabled`, `items` (`SplitButtonItem[]`), `rippleColor`; event `click` (main action); slot `menu`\n  (source: pkg:dist/api.json).\n- The toggle button has `aria-label` from the locale (\"menu\"), `aria-haspopup=\"menu\"` and `aria-expanded`\n  (source: pkg:src/components/MSplitButton.vue:209). Shapes use asymmetric radii (outer `r`, inner `ri`) per size.",
+    "m3ui-counterpart": "- `MSplitButton`: `label`, `icon`, `variant` (`elevated` | `filled` | `outlined` | `tonal` default), `color`, `size` (xs–xl,\n  `sm` default), `disabled`, `items` (`SplitButtonItem[]`), `rippleColor`; event `click` (main action); slot `menu`\n  (source: pkg:dist/api.json).\n- The toggle button has `aria-label` from the locale (\"menu\"), `aria-haspopup=\"menu\"` and `aria-expanded`\n  (source: pkg:src/components/MSplitButton.vue:210). Shapes use asymmetric radii (outer `r`, inner `ri`) per size.",
     "differences": "| Topic | Material Web (labs gb) | M3UI |\n|---|---|---|\n| Authoring | two slotted native buttons + popover | `label` / `icon` + `items` (or `menu` slot) |\n| Default colour | `filled` | `tonal` |\n| Menu | native popover (`popovertarget`) | M3UI menu opened by the toggle |\n| Toggle ARIA | author supplies | `aria-label`, `aria-haspopup=\"menu\"`, `aria-expanded` built in |\n| Selected arrow | automatic from popover `toggle` | follows `open` |\n| Status | labs | stable |",
     "practical-notes": "`MSplitButton` fits \"Pack\" + alternatives (\"Pack and print\"). Pass the main action as `@click` and the others in\n`items`; the toggle already announces a menu to screen readers."
    },
@@ -2839,12 +2839,12 @@
      "url": null
     },
     {
-     "ref": "pkg:src/components/MSplitButton.vue:16-31",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSplitButton.vue#L16-L31"
+     "ref": "pkg:src/components/MSplitButton.vue:17-32",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSplitButton.vue#L17-L32"
     },
     {
-     "ref": "pkg:src/components/MSplitButton.vue:196-231",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSplitButton.vue#L196-L231"
+     "ref": "pkg:src/components/MSplitButton.vue:197-232",
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSplitButton.vue#L197-L232"
     }
    ],
    "verified": {
@@ -2910,7 +2910,7 @@
     },
     {
      "ref": "pkg:src/components/MSwitch.vue:141-239",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MSwitch.vue#L141-L239"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MSwitch.vue#L141-L239"
     }
    ],
    "verified": {
@@ -3004,15 +3004,15 @@
     },
     {
      "ref": "pkg:src/components/MTabs.vue:13-42",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTabs.vue#L13-L42"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MTabs.vue#L13-L42"
     },
     {
      "ref": "pkg:src/components/MTabs.vue:164-174",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTabs.vue#L164-L174"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MTabs.vue#L164-L174"
     },
     {
      "ref": "pkg:src/components/MTabs.vue:254-323",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTabs.vue#L254-L323"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MTabs.vue#L254-L323"
     },
     {
      "ref": "material-web@875a8b6:labs/gb/components/all.ts",
@@ -3117,11 +3117,11 @@
     },
     {
      "ref": "pkg:src/components/MTextField.vue:118-151",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTextField.vue#L118-L151"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MTextField.vue#L118-L151"
     },
     {
      "ref": "pkg:src/components/MTextField.vue:177-252",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MTextField.vue#L177-L252"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MTextField.vue#L177-L252"
     },
     {
      "ref": "material-web@875a8b6:textfield/internal/text-field.ts",
@@ -3129,7 +3129,7 @@
     },
     {
      "ref": "pkg:src/composables/_splitAttrs.ts",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/_splitAttrs.ts"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/composables/_splitAttrs.ts"
     }
    ],
    "verified": {
@@ -3251,31 +3251,31 @@
     },
     {
      "ref": "pkg:src/styles/theme.css:16-277",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L16-L277"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/styles/theme.css#L16-L277"
     },
     {
      "ref": "pkg:src/styles/theme.css:282-337",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L282-L337"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/styles/theme.css#L282-L337"
     },
     {
      "ref": "pkg:src/styles/theme.css:460-477",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L460-L477"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/styles/theme.css#L460-L477"
     },
     {
      "ref": "pkg:src/styles/theme.css:479-485",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/theme.css#L479-L485"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/styles/theme.css#L479-L485"
     },
     {
      "ref": "pkg:src/styles/palettes-contrast.css:1-10",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/styles/palettes-contrast.css#L1-L10"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/styles/palettes-contrast.css#L1-L10"
     },
     {
      "ref": "pkg:src/composables/motion.ts:14-79",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/motion.ts#L14-L79"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/composables/motion.ts#L14-L79"
     },
     {
      "ref": "pkg:src/composables/useWindowSizeClass.ts:7-17",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/composables/useWindowSizeClass.ts#L7-L17"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/composables/useWindowSizeClass.ts#L7-L17"
     }
    ],
    "verified": {
@@ -3350,11 +3350,11 @@
     },
     {
      "ref": "pkg:src/components/MToolbar.vue:250-320",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MToolbar.vue#L250-L320"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MToolbar.vue#L250-L320"
     },
     {
      "ref": "pkg:src/components/MToolbar.vue",
-     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/ed784d6475d4475a9ddab48da9f76a48c441993c/src/components/MToolbar.vue"
+     "url": "https://github.com/m3ui-vue/m3ui-vue/blob/9f843a36980517500a5eeed8b1f7f7bd3405b0b4/src/components/MToolbar.vue"
     }
    ],
    "verified": {

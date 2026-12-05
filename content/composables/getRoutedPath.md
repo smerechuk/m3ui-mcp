@@ -14,7 +14,7 @@ sources:
   - "pkg:src/__tests__/MFlow.test.ts"
   - "pkg:src/flow.ts"
   - "nuxt:dist/module.mjs"
-  - "lib@ed784d6:CHANGELOG.md"
+  - "lib@9f843a3:CHANGELOG.md"
   - "https://m3ui.dev/llms-full.txt"
   - "pkg:src/components/_MFlowEdge.vue"
 verified: { by: "v05-flow", at: "2026-11-28", method: "source-read" }
