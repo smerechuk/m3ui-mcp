@@ -99,8 +99,8 @@ import { MIconButton, MToolbar } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MToolbar variant="floating">
-    <MIconButton icon="format_bold" label="Pogrubienie" />
-    <MIconButton icon="format_italic" label="Kursywa" />
+    <MIconButton icon="format_bold" label="Bold" />
+    <MIconButton icon="format_italic" label="Italic" />
     <MIconButton icon="link" label="Link" />
   </MToolbar>
 </template>
@@ -119,11 +119,11 @@ const expanded = ref(true)
 <template>
   <div class="flex justify-center p-4">
     <MToolbar v-model:expanded="expanded" variant="floating" fab-position="end">
-      <MIconButton icon="content_cut" label="Wytnij" />
-      <MIconButton icon="content_copy" label="Kopiuj" />
-      <MIconButton icon="content_paste" label="Wklej" />
+      <MIconButton icon="content_cut" label="Cut" />
+      <MIconButton icon="content_copy" label="Copy" />
+      <MIconButton icon="content_paste" label="Paste" />
       <template #fab>
-        <MFab icon="edit" label="Edycja" @click="expanded = !expanded" />
+        <MFab icon="edit" label="Edit" @click="expanded = !expanded" />
       </template>
     </MToolbar>
   </div>
@@ -138,7 +138,7 @@ import { ref } from 'vue'
 import { MIconButton, MToolbar } from '@m3ui-vue/m3ui-vue'
 
 const expanded = ref(true)
-const rows = Array.from({ length: 60 }, (_, i) => `Wiersz ${i + 1}`)
+const rows = Array.from({ length: 60 }, (_, i) => `Row ${i + 1}`)
 </script>
 
 <template>
@@ -149,11 +149,11 @@ const rows = Array.from({ length: 60 }, (_, i) => `Wiersz ${i + 1}`)
     <div class="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
       <MToolbar v-model:expanded="expanded" class="pointer-events-auto" variant="floating" color="primary" collapse-on-scroll="#list">
         <template #leading>
-          <MIconButton icon="arrow_back" label="Wstecz" />
+          <MIconButton icon="arrow_back" label="Back" />
         </template>
-        <MIconButton icon="add" label="Dodaj" variant="filled" />
+        <MIconButton icon="add" label="Add" variant="filled" />
         <template #trailing>
-          <MIconButton icon="more_vert" label="Więcej" />
+          <MIconButton icon="more_vert" label="More" />
         </template>
       </MToolbar>
     </div>
@@ -180,12 +180,12 @@ const expanded = ref(true)
       fab-position="end"
       :collapse-on-scroll="true"
       role="toolbar"
-      aria-label="Akcje zbiórki"
+      aria-label="Picking actions"
     >
-      <MIconButton icon="skip_next" label="Pomiń pozycję" @click="emit('skip')" />
-      <MIconButton icon="done_all" label="Zakończ zbiórkę" @click="emit('finish')" />
+      <MIconButton icon="skip_next" label="Skip item" @click="emit('skip')" />
+      <MIconButton icon="done_all" label="Finish picking" @click="emit('finish')" />
       <template #fab>
-        <MFab icon="qr_code_scanner" label="Skanuj" @click="emit('scan')" />
+        <MFab icon="qr_code_scanner" label="Scan" @click="emit('scan')" />
       </template>
     </MToolbar>
   </div>

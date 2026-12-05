@@ -44,8 +44,7 @@ SOFTWARE.
 - Source: Google Fonts metadata, `https://fonts.google.com/metadata/icons?key=material_symbols`
   (cached at `.cache/downloads/material-symbols-metadata.json`, sha256 in `SOURCES.lock.json`).
 - License: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0), Google LLC.
-- Used in `data/icons.json`: icon names, categories and search tags (font files and graphics are not included).
-  Polish synonyms are original.
+- Used in `data/icons.json`: icon names, categories and search tags (font files and graphics are not included); synonyms are original.
 
 ## Unlicensed content (links and original summaries only)
 

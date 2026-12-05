@@ -75,7 +75,7 @@ import { MCommentThread } from '@m3ui-vue/m3ui-vue'
 import type { CommentItem } from '@m3ui-vue/m3ui-vue'
 
 const comments = ref<CommentItem[]>([
-  { id: 1, author: { name: 'Anna Kowalska' }, text: 'Paleta 12 jest gotowa do wysyłki.', createdAt: new Date(Date.now() - 5 * 60_000) },
+  { id: 1, author: { name: 'Anna Smith' }, text: 'Pallet 12 is ready to ship.', createdAt: new Date(Date.now() - 5 * 60_000) },
 ])
 </script>
 
@@ -92,14 +92,14 @@ import { ref } from 'vue'
 import { MCommentThread } from '@m3ui-vue/m3ui-vue'
 import type { CommentItem } from '@m3ui-vue/m3ui-vue'
 
-const me = { name: 'Marek Nowak' }
+const me = { name: 'Mark Brown' }
 const comments = ref<CommentItem[]>([
   {
     id: 1,
-    author: { name: 'Anna Kowalska' },
-    text: 'Sprawdź proszę komplet etykiet.',
+    author: { name: 'Anna Smith' },
+    text: 'Please check that all labels are there.',
     createdAt: new Date(Date.now() - 3_600_000),
-    replies: [{ id: 2, author: me, text: 'Sprawdzone.', createdAt: new Date(), mine: true }],
+    replies: [{ id: 2, author: me, text: 'Checked.', createdAt: new Date(), mine: true }],
   },
 ])
 let nextId = 3
@@ -143,8 +143,8 @@ const isAdmin = ref(true)
 const comments = ref<CommentItem[]>([
   {
     id: 'c1',
-    author: { name: 'Anna Kowalska' },
-    text: 'Dzięki @Marek, mamy komplet.',
+    author: { name: 'Anna Smith' },
+    text: 'Thanks @Mark, everything is there.',
     createdAt: new Date(Date.now() - 86_400_000),
     reactions: [{ emoji: '👍', count: 2, reacted: true }],
   },
@@ -161,7 +161,7 @@ function onReact(comment: CommentItem, reactions: Reaction[]) {
     :max-depth="2"
     :replies-shown="1"
     :can-edit="() => isAdmin"
-    :mention-sources="[{ trigger: '@', items: [{ id: 'marek', label: 'Marek' }] }]"
+    :mention-sources="[{ trigger: '@', items: [{ id: 'mark', label: 'Mark' }] }]"
     @react="onReact"
   />
 </template>

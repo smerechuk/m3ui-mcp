@@ -79,7 +79,7 @@ const { palette, set } = useColorPalette()
 </script>
 
 <template>
-  <MButton @click="set('teal')">Paleta: {{ palette }}</MButton>
+  <MButton @click="set('teal')">Palette: {{ palette }}</MButton>
 </template>
 ```
 
@@ -92,9 +92,9 @@ import { MSegmentedButton, useColorPalette } from '@m3ui-vue/m3ui-vue'
 const { palette, palettes, set, contrast, setContrast } = useColorPalette()
 
 const levels = [
-  { value: 'standard', label: 'Standardowy' },
-  { value: 'medium', label: 'Średni' },
-  { value: 'high', label: 'Wysoki' },
+  { value: 'standard', label: 'Standard' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'high', label: 'High' },
   { value: 'system', label: 'System' },
 ]
 </script>
@@ -150,11 +150,11 @@ async function onFile(event: Event) {
 
 <template>
   <label>
-    Logo firmy
+    Company logo
     <input type="file" accept="image/*" :disabled="busy" @change="onFile">
   </label>
-  <p v-if="failed" role="alert">Nie udało się odczytać obrazu.</p>
-  <MButton v-if="seed" variant="text" @click="set('purple')">Wróć do domyślnej palety</MButton>
+  <p v-if="failed" role="alert">Could not read the image.</p>
+  <MButton v-if="seed" variant="text" @click="set('purple')">Back to the default palette</MButton>
 </template>
 ```
 
@@ -167,7 +167,7 @@ const { palette, set, setContrast } = useM3ColorPalette()
 </script>
 
 <template>
-  <MButton @click="set('green'); setContrast('high')">Zielony, wysoki kontrast ({{ palette }})</MButton>
+  <MButton @click="set('green'); setContrast('high')">Green, high contrast ({{ palette }})</MButton>
 </template>
 ```
 
@@ -186,8 +186,8 @@ const valid = () => /^#[0-9a-fA-F]{6}$/.test(brand.value)
 </script>
 
 <template>
-  <MTextField v-model="brand" label="Kolor firmy (#rrggbb)" :error="!valid()" error-label="Podaj kolor w formacie #rrggbb" />
-  <MButton :disabled="!valid()" @click="setSeed(brand)">Zastosuj</MButton>
+  <MTextField v-model="brand" label="Brand colour (#rrggbb)" :error="!valid()" error-label="Enter a colour as #rrggbb" />
+  <MButton :disabled="!valid()" @click="setSeed(brand)">Apply</MButton>
 </template>
 ```
 

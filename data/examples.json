@@ -156,11 +156,7 @@
     "scratch card",
     "prize wheel",
     "playing cards",
-    "chips",
-    "kasyno",
-    "ruletka",
-    "gry",
-    "koło fortuny"
+    "chips"
    ],
    "sections": {
     "summary": "A play-chip casino, Fortuna, built around the games family of 1.12.0: blackjack on a felt table, European roulette with every bet on the layout, a slot machine whose paytable shows the real odds, dice, a coin toss, scratch tickets and a daily bonus wheel. Nothing is money and every result is drawn in the browser; the README points out that a real-money game draws on the server and passes the result in. (source: docs@a6729cf:src/examples/casino/README.md:1-7; docs@a6729cf:src/examples/registry.ts:228-236)",
@@ -421,11 +417,7 @@
     "stopwatch",
     "world clock",
     "scaffold",
-    "undo",
-    "zegar",
-    "budzik",
-    "minutnik",
-    "stoper"
+    "undo"
    ],
    "sections": {
     "summary": "A clock app, Chime, built only from M3UI parts: alarms with repeat days and Undo, a world clock with Pixel-style dials, a timer on scroll wheels with a wavy progress ring, and a stopwatch whose shape turns and morphs. It is phone first, with a navigation rail on wide screens, and rings with a chime made live. (source: docs@a6729cf:src/examples/clock/README.md:1-5; docs@a6729cf:src/examples/registry.ts:31-37)",

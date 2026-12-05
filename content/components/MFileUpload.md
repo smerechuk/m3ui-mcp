@@ -161,15 +161,15 @@ async function handleSelect(accepted: UploadEntry[]) {
     multiple
     accept="image/*"
     :max-size="10 * 1024 * 1024"
-    drop-text="Upuść zdjęcia szkody lub"
-    select-text="wybierz z urządzenia"
-    max-size-prefix="Maks."
-    remove-label="Usuń zdjęcie"
+    drop-text="Drop photos of the damage or"
+    select-text="choose from the device"
+    max-size-prefix="Max."
+    remove-label="Remove photo"
     @select="handleSelect"
   >
     <template #actions="{ files }">
       <MButton variant="outlined" @click="uploader?.clear()">
-        Wyczyść ({{ files.length }})
+        Clear ({{ files.length }})
       </MButton>
     </template>
   </MFileUpload>
@@ -188,8 +188,8 @@ const files = ref([])
   <MFileUpload
     v-model="files"
     accept=".csv"
-    drop-text="Przeciągnij plik CSV lub"
-    select-text="przeglądaj"
+    drop-text="Drag a CSV file or"
+    select-text="browse"
   />
 </template>
 ```

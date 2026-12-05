@@ -53,10 +53,10 @@ M3UI defines one global CSS token set (plus `MScheme` for subtree colors). Dense
 
 There is no global icon-name mapping object like `app.config.ts`: theming relies on CSS variables and `useColorPalette()`, and the loading indicator is `MSpinner` or `MLoadingIndicator`. (inferred from source: pkg:src/plugin.ts:150-172)
 
-<a id="polish-locale"></a>
+<a id="locale-presets"></a>
 ## Switching the language at run time in Nuxt
 
-Since 1.11.0 there is a Polish preset, `plLocale`, with plural forms, and the Nuxt module accepts `locale: 'pl'`. Switching the language while the app runs works in plain Vue (pass a ref to `createM3UI({ locale })`) and in Nuxt only through `locale: 'auto'` with `@nuxtjs/i18n`; a fixed module `locale` is serialized at build time. (source: pkg:src/locales/index.ts:9; nuxt:dist/module.d.mts:14-23; nuxt:dist/runtime/plugin.js:35-40)
+Since 1.11.0 the presets use plural forms, and the Nuxt module accepts every preset code. Switching the language while the app runs works in plain Vue (pass a ref to `createM3UI({ locale })`) and in Nuxt only through `locale: 'auto'` with `@nuxtjs/i18n`; a fixed module `locale` is serialized at build time. (source: pkg:src/locales/index.ts:9; nuxt:dist/module.d.mts:14-23; nuxt:dist/runtime/plugin.js:35-40)
 
 ## Minor differences
 
@@ -111,7 +111,7 @@ Each is a hydration or flash risk in Nuxt, none is fixed by the module:
 # Resolved in 1.11.1
 
 <a id="count-labels"></a>
-- **Count labels**: `MDataTable`'s selected-count pill and record counter, `MTable`'s selected-count pill and `MJsonViewer`'s collapsed nodes no longer append an English `s`. `selectedCount`, `recordCount`, `jsonElements` and `jsonFields` are templates with `{count}` and plural forms in every preset (`plLocale`: "25 rekordów"). A bare word passed to `selected-text`, `records-text` or `labels` is shown after the number unchanged, so pass a template there. (source: pkg:src/composables/_countLabel.ts:8-10; pkg:src/components/MDataTable.vue:479; pkg:src/components/MDataTable.vue:636; pkg:src/locales/pl.ts:22-23; lib@ed784d6:CHANGELOG.md:35)
+- **Count labels**: `MDataTable`'s selected-count pill and record counter, `MTable`'s selected-count pill and `MJsonViewer`'s collapsed nodes no longer append an English `s`. `selectedCount`, `recordCount`, `jsonElements` and `jsonFields` are templates with `{count}` and plural forms in every preset (`deLocale`: "25 Datensätze"). A bare word passed to `selected-text`, `records-text` or `labels` is shown after the number unchanged, so pass a template there. (source: pkg:src/composables/_countLabel.ts:8-10; pkg:src/components/MDataTable.vue:479; pkg:src/components/MDataTable.vue:636; pkg:src/locales/de.ts:22-23; lib@ed784d6:CHANGELOG.md:35)
 
 <a id="resolved-1-11-0"></a>
 # Resolved in 1.11.0
@@ -152,7 +152,7 @@ These limitations of 1.10.2 are gone; the anchors stay so older links resolve.
 <a id="icon-button-width"></a>
 - **Icon button width**: `MIconButton width="narrow" | "default" | "wide"`. (source: pkg:src/components/MIconButton.vue:114-124)
 <a id="locale-pl-and-plurals"></a>
-- **Polish locale and pluralisation**: `plLocale` and `formatMessage` with ICU-style plural blocks resolved by `Intl.PluralRules`. (source: pkg:src/locales/pl.ts:1-6; pkg:src/composables/useLocale.ts:1863-1888)
+- **Pluralisation**: plural forms in the presets and `formatMessage` with ICU-style plural blocks resolved by `Intl.PluralRules`. (source: pkg:src/locales/de.ts:22-23; pkg:src/composables/useLocale.ts:1863-1888)
 <a id="micon-axes"></a>
 - **Icon font axes**: `MIcon` props `weight`, `grade` and `opticalSize`. (source: pkg:src/components/MIcon.vue:25-41)
 - **First-render values**: `useDevice().isMobile` is right from the first render, and `useToast().show()` / `useNotification().show()` do nothing on the server. (source: pkg:src/composables/useDevice.ts:14-45; pkg:src/composables/useToast.ts:63-66; pkg:src/composables/useNotification.ts:60)

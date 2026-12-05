@@ -110,7 +110,7 @@ defineProps<{ percent: number }>()
     variant="circle"
     color="tertiary"
     :size="64"
-    label="Wypełnienie"
+    label="Fill level"
   />
 </template>
 ```
@@ -168,8 +168,8 @@ const percent = computed(() => (props.total ? (props.packed / props.total) * 100
 </script>
 
 <template>
-  <div role="group" aria-label="Spakowane zamówienia">
-    <MCircleProgressBar :value="percent" variant="circle" label="Spakowano" />
+  <div role="group" aria-label="Packed orders">
+    <MCircleProgressBar :value="percent" variant="circle" label="Packed" />
   </div>
 </template>
 ```

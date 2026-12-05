@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MScratchCard }
 related: [MSpinWheel, MSlotMachine, MCard, useConfetti]
-keywords: [scratch card, scratch off, reveal, lottery ticket, coupon reveal, promo code, prize, game, zdrapka, kupon, odkryj nagrodę]
+keywords: [scratch card, scratch off, reveal, lottery ticket, coupon reveal, promo code, prize, game]
 sources:
   - "pkg:src/components/MScratchCard.vue:1-242"
   - "pkg:src/__tests__/games.test.ts:230-244"
@@ -97,9 +97,9 @@ async function onRevealed() {
 </script>
 
 <template>
-  <MScratchCard class="h-44 w-80" cover-color="secondary" hint="Zdrap, aby odkryć kod" @revealed="onRevealed">
+  <MScratchCard class="h-44 w-80" cover-color="secondary" hint="Scratch to reveal the code" @revealed="onRevealed">
     <div class="flex h-full flex-col items-center justify-center gap-1 bg-surface-container text-on-surface">
-      <span class="text-label-large text-on-surface-variant">Twój kod</span>
+      <span class="text-label-large text-on-surface-variant">Your code</span>
       <span class="font-mono text-headline-small">{{ code ?? '…' }}</span>
     </div>
   </MScratchCard>
@@ -127,11 +127,11 @@ function again() {
     <MScratchCard ref="card" class="h-44" :threshold="0.4" :brush-size="44" @progress="share = $event">
       <div class="flex h-full items-center justify-center bg-primary-container text-display-small text-on-primary-container">🎁</div>
       <template #cover>
-        <div class="flex h-full items-end justify-center pb-3 text-label-large text-on-surface-variant">Bilet nr 0421</div>
+        <div class="flex h-full items-end justify-center pb-3 text-label-large text-on-surface-variant">Ticket no. 0421</div>
       </template>
     </MScratchCard>
     <MProgressBar :value="share * 100" />
-    <MButton variant="tonal" :disabled="!card?.revealed" @click="again">Nowy bilet</MButton>
+    <MButton variant="tonal" :disabled="!card?.revealed" @click="again">New ticket</MButton>
   </div>
 </template>
 ```

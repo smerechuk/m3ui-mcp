@@ -77,8 +77,8 @@ import { ref } from 'vue'
 import { MFlow, arrowPath, getBezierPath, type FlowEdge, type FlowNode, type FlowPosition } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'a', position: { x: 0, y: 0 }, data: { label: 'Magazyn A' } },
-  { id: 'b', position: { x: 360, y: 120 }, data: { label: 'Magazyn B' } },
+  { id: 'a', position: { x: 0, y: 0 }, data: { label: 'Warehouse A' } },
+  { id: 'b', position: { x: 360, y: 120 }, data: { label: 'Warehouse B' } },
 ])
 const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b', type: 'both', pathType: 'bezier' }])
 

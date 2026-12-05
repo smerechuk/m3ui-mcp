@@ -98,7 +98,7 @@ import { MListDetail, MList, MListItem } from '@m3ui-vue/m3ui-vue'
 
 const showDetail = ref(false)
 const selected = ref<string | null>(null)
-const names = ['Alfa', 'Beta', 'Gamma']
+const names = ['Alpha', 'Beta', 'Gamma']
 
 function open(name: string) {
   selected.value = name
@@ -115,8 +115,8 @@ function open(name: string) {
     </template>
     <template #detail="{ twoPane, back }">
       <div class="p-4">
-        <button v-if="!twoPane" type="button" @click="back">Wstecz</button>
-        <p>{{ selected ?? 'Wybierz pozycję' }}</p>
+        <button v-if="!twoPane" type="button" @click="back">Back</button>
+        <p>{{ selected ?? 'Pick an item' }}</p>
       </div>
     </template>
   </MListDetail>
@@ -132,8 +132,8 @@ import { MListDetail, MList, MListItem, MTopAppBar, MCard } from '@m3ui-vue/m3ui
 
 interface Row { id: number; title: string; note: string }
 const rows: Row[] = [
-  { id: 1, title: 'Pozycja pierwsza', note: 'Opis pierwszej pozycji' },
-  { id: 2, title: 'Pozycja druga', note: 'Opis drugiej pozycji' },
+  { id: 1, title: 'First item', note: 'Description of the first item' },
+  { id: 2, title: 'Second item', note: 'Description of the second item' },
 ]
 const selectedId = ref<number | null>(null)
 const showDetail = ref(false)
@@ -160,14 +160,14 @@ function open(id: number) {
     </template>
     <template #detail="{ twoPane, back }">
       <MTopAppBar
-        :title="selected?.title ?? 'Szczegóły'"
+        :title="selected?.title ?? 'Details'"
         variant="small"
         :navigation-icon="twoPane ? undefined : 'arrow_back'"
-        navigation-label="Wróć do listy"
+        navigation-label="Back to the list"
         @navigation="back"
       />
       <MCard v-if="selected" variant="outlined" class="m-4 p-4">{{ selected.note }}</MCard>
-      <p v-else class="p-4 text-on-surface-variant">Wybierz pozycję z listy.</p>
+      <p v-else class="p-4 text-on-surface-variant">Pick an item from the list.</p>
     </template>
   </MListDetail>
 </template>
@@ -184,7 +184,7 @@ const showDetail = ref(false)
 const showExtra = ref(false)
 
 function onResize(anchor: number | `${number}%`) {
-  console.log('lista ma szerokość', anchor)
+  console.log('list width', anchor)
 }
 </script>
 
@@ -206,13 +206,13 @@ function onResize(anchor: number | `${number}%`) {
     </template>
     <template #detail="{ twoPane, back }">
       <div class="p-4">
-        <MButton v-if="!twoPane" variant="text" @click="back">Wstecz</MButton>
-        <MButton variant="tonal" @click="showExtra = true">Notatki</MButton>
+        <MButton v-if="!twoPane" variant="text" @click="back">Back</MButton>
+        <MButton variant="tonal" @click="showExtra = true">Notes</MButton>
       </div>
     </template>
     <template #extra="{ close }">
       <div class="p-4">
-        <MButton variant="text" @click="close">Zamknij</MButton>
+        <MButton variant="text" @click="close">Close</MButton>
       </div>
     </template>
   </MListDetail>
@@ -237,18 +237,18 @@ function pick(name: string) {
 </script>
 
 <template>
-  <MDialog v-model="dialogOpen" title="Magazyny">
+  <MDialog v-model="dialogOpen" title="Warehouses">
     <!-- the dialog's width decides one or two panes; give a height so panes scroll -->
     <MListDetail v-model:show-detail="showDetail" class="h-80 w-[min(90vw,56rem)]">
       <template #list>
         <MList>
-          <MListItem v-for="n in ['Główny', 'Zwroty']" :key="n" :title="n" @click="pick(n)" />
+          <MListItem v-for="n in ['Main', 'Returns']" :key="n" :title="n" @click="pick(n)" />
         </MList>
       </template>
       <template #detail="{ twoPane, back }">
         <div class="p-4">
-          <button v-if="!twoPane" type="button" @click="back">Wróć</button>
-          <p>{{ current || 'Wybierz magazyn' }}</p>
+          <button v-if="!twoPane" type="button" @click="back">Back</button>
+          <p>{{ current || 'Pick a warehouse' }}</p>
         </div>
       </template>
     </MListDetail>

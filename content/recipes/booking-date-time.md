@@ -52,12 +52,12 @@ import type { SegmentedOption } from '@m3ui-vue/m3ui-vue'
 
 type Service = 'consult' | 'install' | 'service'
 const services: SegmentedOption<Service>[] = [
-  { value: 'consult', label: 'Konsultacja', icon: 'chat' },
-  { value: 'install', label: 'Montaż', icon: 'build' },
-  { value: 'service', label: 'Serwis', icon: 'handyman' },
+  { value: 'consult', label: 'Consultation', icon: 'chat' },
+  { value: 'install', label: 'Installation', icon: 'build' },
+  { value: 'service', label: 'Service', icon: 'handyman' },
 ]
 
-// YYYY-MM-DD in local time: toISOString() would give yesterday after midnight in Poland
+// YYYY-MM-DD in local time: toISOString() would give yesterday after midnight east of UTC
 function isoDay(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
@@ -91,9 +91,9 @@ watch(() => [form.date, form.service] as const, async ([date, service]) => {
 
 const summary = computed(() => {
   if (!form.date || !form.slot) return ''
-  const day = new Date(`${form.date}T12:00:00`).toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' })
+  const day = new Date(`${form.date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' })
   const what = services.find((s) => s.value === form.service)?.label
-  return `${what}, ${day}, godz. ${form.slot}`
+  return `${what}, ${day}, at ${form.slot}`
 })
 
 async function onSubmit() {
@@ -110,36 +110,36 @@ async function onSubmit() {
 
 <template>
   <main class="mx-auto flex max-w-lg flex-col gap-6 bg-surface p-4">
-    <h1 class="text-headline-small text-on-surface">Umów wizytę</h1>
+    <h1 class="text-headline-small text-on-surface">Book a visit</h1>
 
     <p v-if="done" role="status" class="rounded-lg bg-success-container p-4 text-body-large text-on-success-container">
-      Zarezerwowano: {{ summary }}. Potwierdzenie wyślemy SMS-em.
+      Booked: {{ summary }}. We will send a confirmation by text message.
     </p>
 
     <MForm v-else class="flex flex-col gap-6" @submit="onSubmit">
       <section class="flex flex-col gap-2">
-        <h2 class="text-title-medium text-on-surface">Usługa</h2>
+        <h2 class="text-title-medium text-on-surface">Service</h2>
         <MSegmentedButton v-model="form.service" :options="services" name="service" />
       </section>
 
       <section class="flex flex-col gap-2">
-        <h2 class="text-title-medium text-on-surface">Termin</h2>
+        <h2 class="text-title-medium text-on-surface">Date and time</h2>
         <MDatePicker
           v-model="form.date"
           name="date"
-          label="Dzień wizyty"
-          locale="pl-PL"
+          label="Visit day"
+          locale="en-US"
           :min="today"
           :max="lastDay"
-          hint="Do 60 dni naprzód"
+          hint="Up to 60 days ahead"
           required
-          :rules="[required('Wybierz dzień')]"
+          :rules="[required('Pick a day')]"
         />
-        <p v-if="loadingSlots" class="text-body-medium text-on-surface-variant">Sprawdzanie wolnych godzin…</p>
+        <p v-if="loadingSlots" class="text-body-medium text-on-surface-variant">Checking free slots…</p>
         <p v-else-if="form.date && !slots.length" class="text-body-medium text-on-surface-variant">
-          Tego dnia nie ma wolnych godzin. Wybierz inny dzień.
+          There are no free hours on this day. Pick another day.
         </p>
-        <div v-else-if="slots.length" role="group" aria-label="Wolne godziny" class="flex flex-wrap gap-2">
+        <div v-else-if="slots.length" role="group" aria-label="Free slots" class="flex flex-wrap gap-2">
           <MChip
             v-for="s in slots"
             :key="s"
@@ -153,13 +153,13 @@ async function onSubmit() {
       </section>
 
       <section class="flex flex-col gap-4">
-        <h2 class="text-title-medium text-on-surface">Dane kontaktowe</h2>
-        <MTextField v-model="form.name" name="name" label="Imię i nazwisko" autocomplete="name" required :rules="[required('Wpisz imię i nazwisko')]" />
-        <MTextField v-model="form.phone" name="phone" label="Telefon" type="tel" autocomplete="tel" required :rules="[required('Wpisz numer telefonu')]" />
+        <h2 class="text-title-medium text-on-surface">Contact details</h2>
+        <MTextField v-model="form.name" name="name" label="Full name" autocomplete="name" required :rules="[required('Enter your full name')]" />
+        <MTextField v-model="form.phone" name="phone" label="Phone" type="tel" autocomplete="tel" required :rules="[required('Enter a phone number')]" />
       </section>
 
-      <p class="text-body-large text-on-surface" aria-live="polite">{{ summary || 'Wybierz dzień i godzinę.' }}</p>
-      <MButton type="submit" :disabled="!form.slot" :loading="sending" class="w-full">Zarezerwuj</MButton>
+      <p class="text-body-large text-on-surface" aria-live="polite">{{ summary || 'Pick a day and an hour.' }}</p>
+      <MButton type="submit" :disabled="!form.slot" :loading="sending" class="w-full">Book</MButton>
     </MForm>
   </main>
 </template>
@@ -175,13 +175,13 @@ import { MButton, MDatePickerModal } from '@m3ui-vue/m3ui-vue'
 const date = ref<string | null>(null)
 const open = ref(false)
 const label = computed(() => (date.value
-  ? new Date(`${date.value}T12:00:00`).toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric', month: 'long' })
-  : 'Wybierz dzień'))
+  ? new Date(`${date.value}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'long' })
+  : 'Pick a day'))
 </script>
 
 <template>
   <MButton variant="outlined" icon="calendar_month" @click="open = true">{{ label }}</MButton>
-  <MDatePickerModal v-model="date" v-model:show="open" title="Dzień wizyty" locale="pl-PL" />
+  <MDatePickerModal v-model="date" v-model:show="open" title="Visit day" locale="en-US" />
 </template>
 ```
 
@@ -195,9 +195,9 @@ Keep one column (`max-w-lg`): a booking read top to bottom is faster than one sp
 
 ## Pitfalls
 
-- `min` and `max` are compared as `YYYY-MM-DD` strings: pass zero-padded local dates. `new Date().toISOString().slice(0, 10)` is the UTC date and is one day off around midnight in Poland (source: pkg:src/composables/_useCalendarMonth.ts:44-48).
+- `min` and `max` are compared as `YYYY-MM-DD` strings: pass zero-padded local dates. `new Date().toISOString().slice(0, 10)` is the UTC date and is one day off around midnight in time zones east of UTC (source: pkg:src/composables/_useCalendarMonth.ts:44-48).
 - `MDatePicker` can block only a range (`min` / `max`), not single days such as Sundays or full days: show the free hours per day as above and say when a day has none, or use `MAvailabilityCalendar` with `unavailable` for a calendar that greys out days.
 - Parse a `YYYY-MM-DD` value as local noon (``new Date(`${date}T12:00:00`)``) before formatting it; `new Date('2026-12-04')` is UTC midnight and shows the previous day west of Greenwich.
 - Reset the chosen hour when the day or the service changes, as the `watch` above does, or the summary shows an hour that was never offered for the new day.
-- The hours come from the server at the moment of display; another person can book the same hour in the meantime. Check again on submit and show a clear message ("Ta godzina właśnie została zajęta") with the hours reloaded.
-- Without `locale` the calendar uses the app locale; in a Polish app set `lang: 'pl'` in the app locale or pass `locale="pl-PL"` as above (source: pkg:src/components/MDatePicker.vue:59-63).
+- The hours come from the server at the moment of display; another person can book the same hour in the meantime. Check again on submit and show a clear message ("This hour has just been taken") with the hours reloaded.
+- Without `locale` the calendar uses the app locale; set `lang` in the app locale or pass `locale` as above (source: pkg:src/components/MDatePicker.vue:59-63).

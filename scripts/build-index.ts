@@ -1427,7 +1427,7 @@ export function build(paths: any, { allowMissingCache = false } = {}): any {
   }
   const sortedDocs = sortBy(docs, (d: any) => d.id)
   // Documents only: the server builds its MiniSearch index from them on the first search (with its own tokenizer and
-  // PL↔EN synonyms), so a serialized index would be 3 MB nobody reads.
+  // synonyms), so a serialized index would be 3 MB nobody reads.
   const searchIndex = { schemaVersion: SCHEMA_VERSION, engine: `minisearch@${MINISEARCH_VERSION}`, options: searchOptions, documents: sortedDocs }
 
   // ── files
@@ -1526,7 +1526,7 @@ export function parseArgs(argv: string[], spec: Record<string, 'string' | 'boole
     if (key === undefined) continue
     if (spec[key] === 'string') out[key] = inline ?? argv[++i]
     else if (spec[key] === 'boolean') out[key] = true
-    else throw new Error(`Nieznana opcja --${key}`)
+    else throw new Error(`Unknown option --${key}`)
   }
   return out
 }

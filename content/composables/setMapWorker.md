@@ -61,7 +61,7 @@ setMapWorker(workerUrl)
 </script>
 
 <template>
-  <MMap map-style="https://tiles.example.test/style.json" :center="[21.01, 52.23]" :zoom="10" class="h-80" />
+  <MMap map-style="https://tiles.example.test/style.json" :center="[13.4, 52.52]" :zoom="10" class="h-80" />
 </template>
 ```
 

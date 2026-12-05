@@ -132,7 +132,7 @@ const functions: Record<string, SpreadsheetFunction> = {
 }
 
 function format(value: SpreadsheetValue) {
-  return typeof value === 'number' ? value.toLocaleString('pl-PL', { style: 'currency', currency: 'PLN' }) : String(value ?? '')
+  return typeof value === 'number' ? value.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : String(value ?? '')
 }
 </script>
 

@@ -78,7 +78,7 @@ const info = computed(() => detectCardBrand(number.value))
 
 <template>
   <input v-model="number" inputmode="numeric" autocomplete="cc-number" />
-  <span>{{ info.name || 'Nieznana sieć' }}</span>
+  <span>{{ info.name || 'Unknown network' }}</span>
 </template>
 ```
 
@@ -101,8 +101,8 @@ function onInput(value: string | number) {
 <template>
   <MTextField
     :model-value="formatCardNumber(digits)"
-    label="Numer karty"
-    :hint="info.name ? `Sieć: ${info.name}, kod CVC: ${info.cvcLength} cyfry` : undefined"
+    label="Card number"
+    :hint="info.name ? `Network: ${info.name}, CVC: ${info.cvcLength} digits` : undefined"
     @update:model-value="onInput"
   />
 </template>
@@ -126,8 +126,8 @@ const complete = computed(() => isValidCardNumber(props.number))
 <template>
   <span class="inline-flex items-center gap-1 text-label-large">
     <MIcon :name="icon" />
-    {{ info.name || 'Karta' }}
-    <span v-if="complete" class="text-primary">poprawny numer</span>
+    {{ info.name || 'Card' }}
+    <span v-if="complete" class="text-primary">valid number</span>
   </span>
 </template>
 ```

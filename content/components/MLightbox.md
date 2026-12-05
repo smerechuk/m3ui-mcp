@@ -96,9 +96,9 @@ import { MLightbox } from '@m3ui-vue/m3ui-vue'
 <template>
   <MLightbox>
     <div class="grid grid-cols-3 gap-2">
-      <img src="/photos/damage-1.jpg" alt="Uszkodzony karton 1" class="aspect-square w-full rounded-md object-cover" />
-      <img src="/photos/damage-2.jpg" alt="Uszkodzony karton 2" class="aspect-square w-full rounded-md object-cover" />
-      <img src="/photos/label.jpg" alt="Etykieta przewozowa" class="aspect-square w-full rounded-md object-cover" />
+      <img src="/photos/damage-1.jpg" alt="Damaged box 1" class="aspect-square w-full rounded-md object-cover" />
+      <img src="/photos/damage-2.jpg" alt="Damaged box 2" class="aspect-square w-full rounded-md object-cover" />
+      <img src="/photos/label.jpg" alt="Shipping label" class="aspect-square w-full rounded-md object-cover" />
     </div>
   </MLightbox>
 </template>
@@ -115,9 +115,9 @@ const open = ref(false)
 const index = ref(0)
 
 const photos = [
-  { src: '/photos/pallet-a.jpg', alt: 'Paleta A', caption: 'Paleta A — folia nienaruszona' },
-  { src: '/photos/pallet-b.jpg', alt: 'Paleta B', caption: 'Paleta B — wgnieciony narożnik' },
-  { src: '/photos/pallet-c.jpg', alt: 'Paleta C', caption: 'Paleta C — plomba sprawdzona' },
+  { src: '/photos/pallet-a.jpg', alt: 'Pallet A', caption: 'Pallet A, wrap intact' },
+  { src: '/photos/pallet-b.jpg', alt: 'Pallet B', caption: 'Pallet B, dented corner' },
+  { src: '/photos/pallet-c.jpg', alt: 'Pallet C', caption: 'Pallet C, seal checked' },
 ]
 
 function showPhoto(i: number) {
@@ -148,8 +148,8 @@ interface PhotoItem { src: string; alt?: string; caption?: string }
 
 const lightbox = ref<{ open: (index?: number, sourceEl?: HTMLElement) => void } | null>(null)
 const items: PhotoItem[] = [
-  { src: '/photos/pod-1.jpg', alt: 'Dokument WZ 104', caption: 'Podpis odbiorcy' },
-  { src: '/photos/pod-2.jpg', alt: 'Dokument WZ 104 strona 2', caption: 'Załącznik reklamacyjny' },
+  { src: '/photos/pod-1.jpg', alt: 'Delivery note 104', caption: 'Recipient signature' },
+  { src: '/photos/pod-2.jpg', alt: 'Delivery note 104, page 2', caption: 'Complaint attachment' },
 ]
 
 function openFromThumb(i: number, e: MouseEvent) {
@@ -175,7 +175,7 @@ function download(item: PhotoItem) {
 
     <MLightbox ref="lightbox" :items="items" :max-zoom="5" :loop="false">
       <template #actions="{ item }">
-        <MIconButton icon="download" label="Pobierz zdjęcie" style="color: #fff" @click="download(item)" />
+        <MIconButton icon="download" label="Download photo" style="color: #fff" @click="download(item)" />
       </template>
     </MLightbox>
   </div>

@@ -83,7 +83,7 @@ choose one. The value is one option value; free text is never accepted as a valu
 - Empty results show `noResultsText`, default the locale key `noResults` (source: pkg:src/components/MAutocomplete.vue:139; pkg:src/components/MAutocomplete.vue:474-477).
 - `class`, `style` and other attributes are forwarded to the field `<div>` (source: pkg:src/components/MAutocomplete.vue:25; pkg:src/components/MAutocomplete.vue:344; lib@ed784d6:CHANGELOG.md:971).
 - The field is a real `<input type="text" role="combobox" autocomplete="off">` (unlike `MSelect`), but the model value is the option `value`, not the typed text: while closed the input shows the selected option label, while open it shows the typed `search`. Focusing the field clears `search` and opens the list; choosing an option blurs the input. `name` is not rendered on the input (it only registers the field in `MForm`), and the input has no native `placeholder` when a `label` exists (source: pkg:src/components/MAutocomplete.vue:225-228; pkg:src/components/MAutocomplete.vue:215-220; pkg:src/components/MAutocomplete.vue:317-320; pkg:src/components/MAutocomplete.vue:405-423).
-- Filtering is a case-insensitive `label.includes(query)` over `options`; there is no diacritics folding, so "zolw" does not match "Żółw" (source: pkg:src/components/MAutocomplete.vue:166-170).
+- Filtering is a case-insensitive `label.includes(query)` over `options`; there is no diacritics folding, so "zurich" does not match "Zürich" (source: pkg:src/components/MAutocomplete.vue:166-170).
 - Free text is never a value: typing without choosing an option leaves `modelValue` unchanged, and on blur the typed text is discarded (source: pkg:src/components/MAutocomplete.vue:205-213; pkg:src/components/MAutocomplete.vue:230-235).
 - Attributes: since 1.11.0 `class`, `style` and `data-*` go to the root `div.flex.flex-col.gap-1` (which also contains the hint/error `<p>`), everything else (`id`, `aria-*`, `inputmode`, `enterkeyhint`, native listeners) to the text `<input>`; `blur` is emitted without payload when focus leaves the root (skipped while the list is open) (source: pkg:src/components/MAutocomplete.vue:28; pkg:src/components/MAutocomplete.vue:112-117; pkg:src/components/MAutocomplete.vue:385-406; pkg:src/composables/_splitAttrs.ts:3-11).
 
@@ -124,15 +124,15 @@ import { ref } from 'vue'
 import { MAutocomplete } from '@m3ui-vue/m3ui-vue'
 
 const options = [
-  { label: 'Warszawa', value: 'waw' },
-  { label: 'Wrocław', value: 'wro' },
-  { label: 'Gdańsk', value: 'gdn' },
+  { label: 'Berlin', value: 'ber' },
+  { label: 'Hamburg', value: 'ham' },
+  { label: 'Munich', value: 'muc' },
 ]
 const city = ref<string | null>(null)
 </script>
 
 <template>
-  <MAutocomplete v-model="city" :options="options" label="Miasto" />
+  <MAutocomplete v-model="city" :options="options" label="City" />
 </template>
 ```
 
@@ -154,16 +154,16 @@ const options = computed(() => props.suppliers.map((s) => ({ label: s.name, valu
   <MAutocomplete
     v-model="supplier"
     :options="options"
-    label="Dostawca"
+    label="Supplier"
     variant="outlined"
     leading-icon="business"
     clearable
     required
-    no-results-text="Nie znaleziono dostawcy"
+    no-results-text="No supplier found"
     :error="submitted && supplier === null"
-    error-label="Wybierz dostawcę z listy"
+    error-label="Pick a supplier from the list"
   />
-  <button type="button" @click="submitted = true">Zapisz</button>
+  <button type="button" @click="submitted = true">Save</button>
 </template>
 ```
 
@@ -189,7 +189,7 @@ const picked = defineModel<string | null>({ default: null })
   <MAutocomplete
     v-model="picked"
     :options="results"
-    label="Produkt"
+    label="Product"
     :debounce="300"
     :mode="compact ? 'modal' : 'docked'"
     @debounced="emit('search', $event)"
@@ -210,7 +210,7 @@ const locationId = defineModel<string | null>({ default: null })
   <MAutocomplete
     v-model="locationId"
     :options="locations.map((l) => ({ label: l.code, value: l.id }))"
-    label="Lokalizacja docelowa"
+    label="Destination location"
     variant="outlined"
     leading-icon="warehouse"
     mode="modal"
@@ -221,8 +221,8 @@ const locationId = defineModel<string | null>({ default: null })
 
 ## Pitfalls
 
-- Only the label is searched, case-insensitively, as a "contains" test. Accents are not folded: "lodz" does not find
-  "Łódź" (source: pkg:src/components/MAutocomplete.vue:133-137).
+- Only the label is searched, case-insensitively, as a "contains" test. Accents are not folded: "zurich" does not find
+  "Zürich" (source: pkg:src/components/MAutocomplete.vue:133-137).
 - Server-side search needs `debounce` above 0: with 0, `debounced` is never emitted. The results you set are filtered
   again by label, so a result whose label does not contain the query is hidden (source: pkg:src/components/MAutocomplete.vue:100-107;
   pkg:src/components/MAutocomplete.vue:133-137).

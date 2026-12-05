@@ -82,5 +82,5 @@ describing what is loading; announcements of value changes depend on the screen 
 ## Practical notes
 
 For synchronisation and scan upload use `MProgressBar` with a real `value`; for "waiting for Base" use the indeterminate
-form. Pair either with a text status line ("Wysyłanie…") because the progressbar name is not set from `label`.
+form. Pair either with a text status line ("Uploading…") because the progressbar name is not set from `label`.
 Prefer `variant="linear"` in dense tables and the wavy forms in empty states.

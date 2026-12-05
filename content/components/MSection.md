@@ -75,8 +75,8 @@ import { MSection, MCard } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MSection title="Strefa kompletacji">
-    <MCard variant="outlined" class="p-4">Lista aktywnych stanowisk.</MCard>
+  <MSection title="Picking zone">
+    <MCard variant="outlined" class="p-4">List of active stations.</MCard>
   </MSection>
 </template>
 ```
@@ -90,16 +90,16 @@ import { MSection, MButton, MCard } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MSection
-    title="Drukarki etykiet"
-    subtitle="Przypisane do stanowiska pakowania #02"
+    title="Label printers"
+    subtitle="Assigned to packing station #02"
     divider
     gap="md"
-    aria-label="Drukarki etykiet"
+    aria-label="Label printers"
   >
     <template #actions>
       <div class="flex items-center gap-2">
-        <MButton variant="text" size="sm">Testuj wydruk</MButton>
-        <MButton size="sm" icon="add">Dodaj drukarkę</MButton>
+        <MButton variant="text" size="sm">Test print</MButton>
+        <MButton size="sm" icon="add">Add printer</MButton>
       </div>
     </template>
 
@@ -121,22 +121,22 @@ import { MSection, MText, MButton, MGrid, MBox } from '@m3ui-vue/m3ui-vue'
   <MSection gap="lg" divider aria-labelledby="pack-metrics-heading">
     <template #title>
       <MText id="pack-metrics-heading" variant="headline-small" tag="h2" weight="medium">
-        Wydajność zmiany
+        Shift throughput
       </MText>
     </template>
     <template #subtitle>
       <MText variant="body-small" color="on-surface-variant">
-        Ostatnia aktualizacja: przed chwilą
+        Last updated: just now
       </MText>
     </template>
     <template #actions>
-      <MButton variant="tonal" size="sm" icon="refresh">Odśwież</MButton>
+      <MButton variant="tonal" size="sm" icon="refresh">Refresh</MButton>
     </template>
 
     <MGrid :cols="1" :sm="3" gap="md">
-      <MBox surface="container" padding="md" rounded="md">Spakowane: 84</MBox>
-      <MBox surface="container" padding="md" rounded="md">Średni czas: 1m 42s</MBox>
-      <MBox surface="container" padding="md" rounded="md">Błędy skanu: 0</MBox>
+      <MBox surface="container" padding="md" rounded="md">Packed: 84</MBox>
+      <MBox surface="container" padding="md" rounded="md">Average time: 1m 42s</MBox>
+      <MBox surface="container" padding="md" rounded="md">Scan errors: 0</MBox>
     </MGrid>
   </MSection>
 </template>
@@ -147,9 +147,9 @@ import { MSection, MText, MButton, MGrid, MBox } from '@m3ui-vue/m3ui-vue'
 ```vue
 <!-- nuxt -->
 <template>
-  <MSection title="Ustawienia skanera" subtitle="Tryb pracy terminala" title-variant="title-medium" gap="sm">
+  <MSection title="Scanner settings" subtitle="Terminal work mode" title-variant="title-medium" gap="sm">
     <MBox surface="container-low" padding="md" rounded="lg">
-      Automatyczne zatwierdzanie po zeskanowaniu kodu EAN-13.
+      Automatic approval after scanning an EAN-13 code.
     </MBox>
   </MSection>
 </template>

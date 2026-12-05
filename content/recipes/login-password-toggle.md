@@ -35,7 +35,7 @@ For registration with rules on every field see the `form-validation` recipe; a s
 - `MForm`: renders `<form novalidate>`, checks the fields' `rules` on submit, focuses the first invalid field, emits `submit` with the values by field `name`, and shows server errors from its `errors` prop on the named field (source: pkg:src/components/MForm.vue:2-37).
 - `MTextField` with `type` bound to `'password'` or `'text'`; `type` goes straight to the `<input>` (source: pkg:src/components/MTextField.vue:38-39; pkg:src/components/MTextField.vue:273). The `#trailing` slot holds the eye button and replaces the clear button (source: pkg:src/components/MTextField.vue:2-14; pkg:src/components/MTextField.vue:293-294).
 - `MIconButton` with `v-model:checked` becomes a toggle with `aria-pressed`; `label` is its accessible name (`aria-label`) and `checkedIcon` the icon while pressed (source: pkg:src/components/MIconButton.vue:4-6; pkg:src/components/MIconButton.vue:17-18; pkg:src/components/MIconButton.vue:256-257).
-- `MCheckbox` for "Zapamiętaj mnie", `MButton type="submit"` with `loading`, which also disables it while the request runs (source: pkg:src/components/MButton.vue:207-218).
+- `MCheckbox` for "Remember me", `MButton type="submit"` with `loading`, which also disables it while the request runs (source: pkg:src/components/MButton.vue:207-218).
 - The rules `required()` and `email()` come from the package; import them in Nuxt too (functions are not auto-imported).
 
 ## M3 guideline
@@ -72,7 +72,7 @@ async function onSubmit(submitted: typeof values) {
   }
   catch {
     // Do not say which field was wrong: that tells an attacker which e-mails have accounts
-    serverErrors.value = { password: 'Nieprawidłowy e-mail lub hasło' }
+    serverErrors.value = { password: 'Wrong email or password' }
     values.password = ''
   }
   finally {
@@ -84,7 +84,7 @@ async function onSubmit(submitted: typeof values) {
 <template>
   <main class="flex min-h-dvh items-center justify-center bg-surface p-4">
     <MForm class="flex w-full max-w-sm flex-col gap-4" :errors="serverErrors" @submit="onSubmit">
-      <h1 class="text-headline-small text-on-surface">Zaloguj się</h1>
+      <h1 class="text-headline-small text-on-surface">Sign in</h1>
 
       <MTextField
         v-model="values.email"
@@ -93,34 +93,34 @@ async function onSubmit(submitted: typeof values) {
         type="email"
         autocomplete="username"
         required
-        :rules="[required('Wpisz adres e-mail'), email('Wpisz poprawny adres e-mail')]"
+        :rules="[required('Enter your email address'), email('Enter a valid email address')]"
       />
 
       <MTextField
         v-model="values.password"
         name="password"
-        label="Hasło"
+        label="Password"
         :type="showPassword ? 'text' : 'password'"
         autocomplete="current-password"
         required
-        :rules="[required('Wpisz hasło')]"
+        :rules="[required('Enter your password')]"
       >
         <template #trailing>
           <MIconButton
             v-model:checked="showPassword"
             icon="visibility"
             checked-icon="visibility_off"
-            :label="showPassword ? 'Ukryj hasło' : 'Pokaż hasło'"
+            :label="showPassword ? 'Hide password' : 'Show password'"
           />
         </template>
       </MTextField>
 
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <MCheckbox v-model="values.remember" name="remember" label="Zapamiętaj mnie" />
-        <a href="/reset-hasla" class="text-label-large text-primary hover:underline">Nie pamiętasz hasła?</a>
+        <MCheckbox v-model="values.remember" name="remember" label="Remember me" />
+        <a href="/reset-password" class="text-label-large text-primary hover:underline">Forgot your password?</a>
       </div>
 
-      <MButton type="submit" :loading="signingIn" class="w-full">Zaloguj się</MButton>
+      <MButton type="submit" :loading="signingIn" class="w-full">Sign in</MButton>
     </MForm>
   </main>
 </template>
@@ -142,19 +142,19 @@ const score = ref(-1)
     <MTextField
       v-model="password"
       name="password"
-      label="Nowe hasło"
+      label="New password"
       type="password"
       autocomplete="new-password"
-      hint="Co najmniej 10 znaków"
-      :rules="[minLength(10, 'Hasło musi mieć co najmniej 10 znaków')]"
+      hint="At least 10 characters"
+      :rules="[minLength(10, 'The password needs at least 10 characters')]"
     />
     <MPasswordMeter
       :value="password"
       :min-length="10"
-      :labels="['Bardzo słabe', 'Słabe', 'Średnie', 'Dobre', 'Silne']"
+      :labels="['Very weak', 'Weak', 'Fair', 'Good', 'Strong']"
       @score="score = $event"
     />
-    <p class="sr-only" aria-live="polite">{{ score >= 3 ? 'Hasło jest wystarczająco silne' : '' }}</p>
+    <p class="sr-only" aria-live="polite">{{ score >= 3 ? 'The password is strong enough' : '' }}</p>
   </div>
 </template>
 ```
@@ -170,8 +170,8 @@ Keep the form narrow even on a large screen: a 1200 px wide password field looks
 ## Pitfalls
 
 - `autocomplete="username"` on the login field and `current-password` on the password let password managers fill both; a new password takes `new-password`. Without them the browser may offer nothing.
-- The eye button must keep its accessible name in step with its state ("Pokaż hasło" / "Ukryj hasło") or use one constant name ("Pokaż hasło") with `aria-pressed`, which `v-model:checked` adds; an icon alone is not a name (source: pkg:src/components/MIconButton.vue:256-257).
+- The eye button must keep its accessible name in step with its state ("Show password" / "Hide password") or use one constant name ("Show password") with `aria-pressed`, which `v-model:checked` adds; an icon alone is not a name (source: pkg:src/components/MIconButton.vue:256-257).
 - The `#trailing` slot replaces the clear button: with the eye button there is no `clearable` on the password field (source: pkg:src/components/MTextField.vue:2-14).
 - After a failed login clear the password, not the e-mail, and keep the error on the password field. The error comes back from `MForm` until the person edits that field.
-- `MPasswordMeter` labels are English by default ("Very weak" … "Strong"); pass `labels` in Polish. It is five bars and a text with no live region, so announce a change yourself if it matters (source: pkg:src/components/MPasswordMeter.vue:2-6; pkg:src/components/MPasswordMeter.vue:50-61).
+- `MPasswordMeter` labels are English by default ("Very weak" … "Strong"); pass translated `labels`. It is five bars and a text with no live region, so announce a change yourself if it matters (source: pkg:src/components/MPasswordMeter.vue:2-6; pkg:src/components/MPasswordMeter.vue:50-61).
 - Never put the password in a URL, a log or local storage; "remember me" means a longer server session, not a stored password.

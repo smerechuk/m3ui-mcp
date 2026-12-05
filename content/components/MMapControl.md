@@ -87,7 +87,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { MIcon } from '@m3ui-vue/m3ui-vue'
 import { MMap, MMapControl } from '@m3ui-vue/m3ui-vue/map'
 
-function centerOnWarsaw() {
+function centerOnBerlin() {
   console.log('Reset view')
 }
 </script>
@@ -95,7 +95,7 @@ function centerOnWarsaw() {
 <template>
   <MMap map-style="https://demotiles.maplibre.org/style.json" class="h-96 w-full">
     <MMapControl position="top-left">
-      <button type="button" title="Wycentruj mapę" @click="centerOnWarsaw">
+      <button type="button" title="Centre the map" @click="centerOnBerlin">
         <MIcon name="center_focus_strong" :size="20" />
       </button>
     </MMapControl>
@@ -123,15 +123,15 @@ const expanded = ref(false)
   >
     <MMapControl v-model:expanded="expanded" position="top-left">
       <template #default="{ toggle }">
-        <button type="button" title="Warstwy" @click="toggle">
+        <button type="button" title="Layers" @click="toggle">
           <MIcon name="layers" :size="20" />
         </button>
       </template>
       <template #panel="{ close }">
         <div class="w-72 p-3">
           <div class="mb-2 flex items-center justify-between">
-            <span class="text-title-small">Warstwy mapy</span>
-            <MIconButton icon="close" label="Zamknij" size="sm" @click="close" />
+            <span class="text-title-small">Map layers</span>
+            <MIconButton icon="close" label="Close" size="sm" @click="close" />
           </div>
           <MMapLayers :search="false" class="max-h-64 overflow-y-auto" />
         </div>
@@ -158,14 +158,14 @@ const position = ref<'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'>(
 <template>
   <MMap
     map-style="https://demotiles.maplibre.org/style.json"
-    :center="[21.01, 52.23]"
+    :center="[13.4, 52.52]"
     :zoom="12"
     class="h-[460px] w-full rounded-2xl"
   >
     <MMapControl position="top-left">
       <button
         type="button"
-        title="Pokaż etykiety"
+        title="Show labels"
         :aria-pressed="showLabels"
         @click="showLabels = !showLabels"
       >
@@ -173,7 +173,7 @@ const position = ref<'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'>(
       </button>
       <button
         type="button"
-        title="Siatka sektorów"
+        title="Sector grid"
         :aria-pressed="showGrid"
         @click="showGrid = !showGrid"
       >
@@ -183,7 +183,7 @@ const position = ref<'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'>(
 
     <MMapControl :position="position" :group="false" :animate="false">
       <MCard variant="filled" class="px-3 py-1.5 text-label-medium">
-        Etykiety: {{ showLabels ? 'Wł.' : 'Wył.' }} · Siatka: {{ showGrid ? 'Wł.' : 'Wył.' }}
+        Labels: {{ showLabels ? 'On' : 'Off' }} · Grid: {{ showGrid ? 'On' : 'Off' }}
       </MCard>
     </MMapControl>
   </MMap>
@@ -204,14 +204,14 @@ const open = ref(false)
   <MMap map-style="https://demotiles.maplibre.org/style.json" class="h-96 w-full rounded-xl">
     <MMapControl v-model:expanded="open" position="top-left">
       <template #default="{ toggle }">
-        <button type="button" title="Legenda" @click="toggle">
+        <button type="button" title="Legend" @click="toggle">
           <MIcon name="info" :size="20" />
         </button>
       </template>
       <template #panel="{ close }">
         <div class="flex w-60 flex-col gap-2 p-3">
-          <p class="text-body-small">Strefy dostaw i punkty odbioru</p>
-          <MButton variant="tonal" size="sm" @click="close">Zamknij</MButton>
+          <p class="text-body-small">Delivery zones and pickup points</p>
+          <MButton variant="tonal" size="sm" @click="close">Close</MButton>
         </div>
       </template>
     </MMapControl>

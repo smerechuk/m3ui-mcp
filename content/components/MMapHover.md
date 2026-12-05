@@ -146,8 +146,8 @@ const customAdapter: MapAdapter = (style, ctx) => {
             ...layer,
             hover: {
               fields: [
-                { key: 'name', label: 'Strefa' },
-                { key: 'utilization', label: 'Zapełnienie', suffix: '%' },
+                { key: 'name', label: 'Zone' },
+                { key: 'utilization', label: 'Utilisation', suffix: '%' },
               ],
             },
           }
@@ -161,7 +161,7 @@ const customAdapter: MapAdapter = (style, ctx) => {
   <div class="flex flex-col gap-3">
     <label class="flex items-center gap-2 text-body-medium">
       <MSwitch v-model="hoverEnabled" />
-      <span>Podgląd stref pod kursorem</span>
+      <span>Zone preview under the cursor</span>
     </label>
     <MMap
       map-style="https://demotiles.maplibre.org/style.json"

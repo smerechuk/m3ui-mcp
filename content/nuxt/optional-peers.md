@@ -77,7 +77,7 @@ const values = computed(() => data.value?.map((d: { count: number }) => d.count)
 <template>
   <MChart
     type="bar"
-    :data="{ labels, datasets: [{ label: 'Zamówienia', data: values }] }"
+    :data="{ labels, datasets: [{ label: 'Orders', data: values }] }"
   />
 </template>
 ```

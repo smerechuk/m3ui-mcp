@@ -61,17 +61,17 @@ const saving = ref(false)
 const toast = useM3Toast()
 
 const roles = [
-  { label: 'Magazynier', value: 'picker' },
-  { label: 'Kierownik', value: 'manager' }
+  { label: 'Picker', value: 'picker' },
+  { label: 'Manager', value: 'manager' }
 ]
 
 // Single rules function: returns the first message per field (replace with a Zod schema + safeParse if you prefer).
 function validate(v: Values): Partial<Record<Field, string>> {
   const out: Partial<Record<Field, string>> = {}
-  if (v.name.trim().length < 2) out.name = 'Wpisz imię i nazwisko (min. 2 znaki)'
-  if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) out.email = 'Wpisz poprawny adres e-mail'
-  if (!v.role) out.role = 'Wybierz rolę'
-  if (!v.accept) out.accept = 'Zaakceptuj regulamin, aby kontynuować'
+  if (v.name.trim().length < 2) out.name = 'Enter your full name (at least 2 characters)'
+  if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) out.email = 'Enter a valid email address'
+  if (!v.role) out.role = 'Choose a role'
+  if (!v.accept) out.accept = 'Accept the terms to continue'
   return out
 }
 
@@ -98,13 +98,13 @@ async function submit() {
   saving.value = true
   try {
     await $fetch('/api/register', { method: 'POST', body: { ...values } })
-    toast.success('Konto zostało utworzone')
+    toast.success('Account created')
   }
   catch (e) {
     // Server responds e.g. { data: { field: 'email', message: '...' } }: the error maps back to the correct field.
     const data = (e as { data?: { field?: Field, message?: string } }).data
     if (data?.field && data.message) serverErrors.value = { [data.field]: data.message }
-    else toast.error('Nie udało się zapisać. Spróbuj ponownie.')
+    else toast.error('Could not save. Try again.')
   }
   finally {
     saving.value = false
@@ -116,7 +116,7 @@ async function submit() {
   <!-- novalidate: `required` sets the native attribute, so without this the browser shows its own bubble. -->
   <form class="mx-auto flex w-full max-w-md flex-col gap-4 p-4" novalidate @submit.prevent="submit">
     <div v-if="summary.length" role="alert">
-      <MAlert type="error" title="Popraw zaznaczone pola">
+      <MAlert type="error" title="Fix the marked fields">
         <ul class="list-disc pl-5">
           <li v-for="message in summary" :key="message">{{ message }}</li>
         </ul>
@@ -126,7 +126,7 @@ async function submit() {
     <MTextField
       ref="nameField"
       v-model="values.name"
-      label="Imię i nazwisko"
+      label="Full name"
       autocomplete="name"
       required
       :error="!!shown('name')"
@@ -136,18 +136,18 @@ async function submit() {
     <MTextField
       ref="emailField"
       v-model="values.email"
-      label="Adres e-mail"
+      label="Email address"
       type="email"
       autocomplete="email"
       required
-      hint="Na ten adres wyślemy potwierdzenie"
+      hint="We will send the confirmation to this address"
       :error="!!shown('email')"
       :error-label="shown('email')"
       @focusout="touched.email = true"
     />
     <MSelect
       v-model="values.role"
-      label="Rola"
+      label="Role"
       :options="roles"
       mode="modal"
       required
@@ -157,11 +157,11 @@ async function submit() {
     />
 
     <div>
-      <MCheckbox v-model="values.accept" label="Akceptuję regulamin" @update:model-value="touched.accept = true" />
+      <MCheckbox v-model="values.accept" label="I accept the terms" @update:model-value="touched.accept = true" />
       <p v-if="shown('accept')" class="px-4 text-body-small text-error">{{ shown('accept') }}</p>
     </div>
 
-    <MButton type="submit" size="md" :loading="saving">Utwórz konto</MButton>
+    <MButton type="submit" size="md" :loading="saving">Create account</MButton>
   </form>
 </template>
 ```
@@ -184,12 +184,12 @@ async function onSubmit(submitted: typeof values) {
   serverErrors.value = {}
   try {
     await $fetch('/api/register', { method: 'POST', body: submitted })
-    toast.success('Konto zostało utworzone')
+    toast.success('Account created')
   }
   catch (e) {
     const data = (e as { data?: { field?: string, message?: string } }).data
     if (data?.field && data.message) serverErrors.value = { [data.field]: data.message }
-    else toast.error('Nie udało się zapisać. Spróbuj ponownie.')
+    else toast.error('Could not save. Try again.')
   }
   finally {
     saving.value = false
@@ -203,28 +203,28 @@ async function onSubmit(submitted: typeof values) {
     <MTextField
       v-model="values.name"
       name="name"
-      label="Imię i nazwisko"
+      label="Full name"
       autocomplete="name"
       required
-      :rules="[minLength(2, 'Wpisz imię i nazwisko (min. 2 znaki)')]"
+      :rules="[minLength(2, 'Enter your full name (at least 2 characters)')]"
     />
     <MTextField
       v-model="values.email"
       name="email"
-      label="Adres e-mail"
+      label="Email address"
       type="email"
       autocomplete="email"
       required
-      :rules="[email('Wpisz poprawny adres e-mail')]"
+      :rules="[email('Enter a valid email address')]"
     />
     <MCheckbox
       v-model="values.accept"
       name="accept"
-      label="Akceptuję regulamin"
+      label="I accept the terms"
       required
-      :rules="[required('Zaakceptuj regulamin, aby kontynuować')]"
+      :rules="[required('Accept the terms to continue')]"
     />
-    <MButton type="submit" :loading="saving">Utwórz konto</MButton>
+    <MButton type="submit" :loading="saving">Create account</MButton>
   </MForm>
 </template>
 ```
@@ -240,12 +240,12 @@ import { MButton, MTextField, useToast } from '@m3ui-vue/m3ui-vue'
 const email = ref('')
 const touched = ref(false)
 const toast = useToast()
-const error = computed(() => (/^\S+@\S+\.\S+$/.test(email.value.trim()) ? '' : 'Wpisz poprawny adres e-mail'))
+const error = computed(() => (/^\S+@\S+\.\S+$/.test(email.value.trim()) ? '' : 'Enter a valid email address'))
 
 function submit() {
   touched.value = true
   if (error.value) return
-  toast.success('Zapisano')
+  toast.success('Saved')
 }
 </script>
 
@@ -253,13 +253,13 @@ function submit() {
   <form class="flex flex-col gap-4 p-4" novalidate @submit.prevent="submit">
     <MTextField
       v-model="email"
-      label="Adres e-mail"
+      label="Email address"
       type="email"
       :error="touched && !!error"
       :error-label="error"
       @focusout="touched = true"
     />
-    <MButton type="submit">Zapisz</MButton>
+    <MButton type="submit">Save</MButton>
   </form>
 </template>
 ```

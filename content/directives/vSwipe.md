@@ -79,7 +79,7 @@ function onSwipe(info: SwipeInfo) {
 </script>
 
 <template>
-  <div v-swipe="onSwipe" class="rounded-xl bg-surface-container p-8 text-on-surface">Przesuń palcem</div>
+  <div v-swipe="onSwipe" class="rounded-xl bg-surface-container p-8 text-on-surface">Swipe</div>
 </template>
 ```
 
@@ -105,8 +105,8 @@ const go = (step: number) => {
       {{ pages[index] }}
     </div>
     <div class="flex justify-between">
-      <MButton variant="text" :disabled="index === 0" @click="go(-1)">Poprzednia</MButton>
-      <MButton variant="text" :disabled="index === pages.length - 1" @click="go(1)">Następna</MButton>
+      <MButton variant="text" :disabled="index === 0" @click="go(-1)">Previous</MButton>
+      <MButton variant="text" :disabled="index === pages.length - 1" @click="go(1)">Next</MButton>
     </div>
   </div>
 </template>
@@ -173,7 +173,7 @@ Use swipe only as a secondary shortcut: keep visible tabs on screen and maintain
 import { ref } from 'vue'
 import { vSwipe } from '@m3ui-vue/m3ui-vue'
 
-const panels = ['Do zebrania', 'Zebrane'] as const
+const panels = ['To pick', 'Picked'] as const
 const active = ref(0)
 const move = (step: number) => {
   active.value = Math.min(panels.length - 1, Math.max(0, active.value + step))

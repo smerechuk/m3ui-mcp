@@ -67,7 +67,7 @@ on('click', (e) => {
 </script>
 
 <template>
-  <p v-if="!found.length">Kliknij obiekt na mapie.</p>
+  <p v-if="!found.length">Click a feature on the map.</p>
   <dl v-for="r in found" :key="r.layer.id">
     <dt class="font-medium">{{ r.layer.title }}</dt>
     <dd v-for="f in r.fields" :key="f.key">{{ f.label }}: {{ f.value }}</dd>
@@ -99,7 +99,7 @@ function onIdentify(found: MapIdentifyResult[]) {
   <MMap map-style="https://tiles.example.test/services/styles/public:city" :adapter="adapter" class="h-96">
     <MMapIdentify :popup="false" @identify="onIdentify" />
   </MMap>
-  <MSideSheet v-model="open" title="Obiekty">
+  <MSideSheet v-model="open" title="Features">
     <section v-for="r in results" :key="r.feature.id ?? r.layer.id" class="mb-4">
       <h3 class="font-medium">{{ r.layer.title }}</h3>
       <p v-for="f in r.fields" :key="f.key">{{ f.label }}: {{ f.value }}</p>
@@ -133,7 +133,7 @@ on('moveend', identifyCenter)
 </script>
 
 <template>
-  <MButton variant="tonal" @click="identifyCenter">Co jest na środku?</MButton>
+  <MButton variant="tonal" @click="identifyCenter">What is in the centre?</MButton>
   <ul>
     <li v-for="r in found" :key="r.layer.id">{{ r.layer.title }} ({{ r.fields.length }})</li>
   </ul>

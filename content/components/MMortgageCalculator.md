@@ -97,7 +97,7 @@ const loanInput = ref<MortgageInput>({
 </script>
 
 <template>
-  <MMortgageCalculator v-model="loanInput" currency="PLN" />
+  <MMortgageCalculator v-model="loanInput" currency="EUR" />
 </template>
 ```
 
@@ -153,13 +153,13 @@ const calcRef = ref<{ loan: number; monthly: number } | null>(null)
 
 <template>
   <div class="flex flex-col gap-3">
-    <MMortgageCalculator ref="calcRef" v-model="quote" currency="PLN" readonly schedule-open>
+    <MMortgageCalculator ref="calcRef" v-model="quote" currency="EUR" readonly schedule-open>
       <template #summary="{ loan, monthly, schedule }">
         <div class="flex flex-col gap-2">
-          <p class="text-label-large text-on-surface-variant">Rata miesięczna</p>
-          <p class="text-display-small text-primary tabular-nums">{{ monthly.toFixed(2) }} PLN</p>
+          <p class="text-label-large text-on-surface-variant">Monthly payment</p>
+          <p class="text-display-small text-primary tabular-nums">{{ monthly.toFixed(2) }} EUR</p>
           <p class="text-body-medium text-on-surface-variant">
-            Kwota kredytu: {{ loan.toLocaleString('pl-PL') }} PLN · Odsetki łącznie: {{ schedule.totalInterest.toLocaleString('pl-PL') }} PLN
+            Loan amount: {{ loan.toLocaleString('en-US') }} · Total interest: {{ schedule.totalInterest.toLocaleString('en-US') }}
           </p>
         </div>
       </template>

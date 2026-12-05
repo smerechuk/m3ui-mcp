@@ -87,7 +87,7 @@ verified:
 <script setup lang="ts">
 import { MTerminal } from '@m3ui-vue/m3ui-vue/terminal'
 
-const lines = ['$ app-cli sync --check', 'Connected to node WAW-1', 'All stations online']
+const lines = ['$ app-cli sync --check', 'Connected to node BER-1', 'All stations online']
 </script>
 
 <template>

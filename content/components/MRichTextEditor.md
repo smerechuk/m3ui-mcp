@@ -105,7 +105,7 @@ const html = ref('<p>Shipment instructions ready.</p>')
 </template>
 ```
 
-### Typical: placeholder, Polish labels, and HTML preview
+### Typical: placeholder, custom labels, and HTML preview
 
 ```vue
 <script setup lang="ts">
@@ -116,22 +116,22 @@ type RichTextEditorLabels = NonNullable<InstanceType<typeof MRichTextEditor>['$p
 
 const body = ref('')
 const labels: RichTextEditorLabels = {
-  bold: 'Pogrubienie',
-  italic: 'Kursywa',
-  underline: 'Podkreślenie',
-  bulletList: 'Lista punktowana',
-  orderedList: 'Lista numerowana',
-  link: 'Wstaw link',
-  insertLink: 'Wstaw link',
-  cancel: 'Anuluj',
-  insert: 'Wstaw',
+  bold: 'Bold',
+  italic: 'Italic',
+  underline: 'Underline',
+  bulletList: 'Bulleted list',
+  orderedList: 'Numbered list',
+  link: 'Insert link',
+  insertLink: 'Insert link',
+  cancel: 'Cancel',
+  insert: 'Insert',
 }
 </script>
 
 <template>
   <MRichTextEditor
     v-model="body"
-    placeholder="Wpisz treść wiadomości..."
+    placeholder="Type the message..."
     min-height="180px"
     :labels="labels"
   />
@@ -146,16 +146,16 @@ import { ref } from 'vue'
 import { MButton, MCard } from '@m3ui-vue/m3ui-vue'
 import { MRichTextEditor } from '@m3ui-vue/m3ui-vue/rich-text-editor'
 
-const message = ref('<p>Dzień dobry,</p><p>Przesyłka została spakowana.</p>')
+const message = ref('<p>Hello,</p><p>Your shipment has been packed.</p>')
 const locked = ref(false)
 </script>
 
 <template>
   <MCard variant="outlined" class="flex h-96 flex-col overflow-hidden p-4 gap-3">
     <div class="flex items-center justify-between">
-      <span class="text-title-medium">Powiadomienie dla klienta</span>
+      <span class="text-title-medium">Customer notification</span>
       <MButton variant="tonal" size="sm" @click="locked = !locked">
-        {{ locked ? 'Odblokuj' : 'Zablokuj' }}
+        {{ locked ? 'Unlock' : 'Lock' }}
       </MButton>
     </div>
     <MRichTextEditor v-model="message" :disabled="locked" fill class="min-h-0 flex-1" />
@@ -168,11 +168,11 @@ const locked = ref(false)
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-const notes = ref('<p>Uwagi do zamówienia</p>')
+const notes = ref('<p>Order notes</p>')
 </script>
 
 <template>
-  <MRichTextEditor v-model="notes" placeholder="Dodaj notatkę..." />
+  <MRichTextEditor v-model="notes" placeholder="Add a note..." />
 </template>
 ```
 

@@ -159,12 +159,12 @@ const records = computed(() =>
 
 - Only the first row's keys become columns: rows with extra keys lose them, rows missing a key get an empty cell (source: pkg:src/components/MExportButton.vue:48-56).
 - Values go through `String()`: arrays become `a,b` (and are then quoted), objects become `[object Object]`, dates the local `Date` string. Flatten before passing (source: pkg:src/components/MExportButton.vue:43-45).
-- The CSV uses a comma and has no byte order mark. Excel in locales that use a semicolon list separator (Polish, German) may show everything in one column and may mis-decode accents; there is no prop for a separator or BOM, so build such files yourself (inferred from source: pkg:src/components/MExportButton.vue:48-75).
+- The CSV uses a comma and has no byte order mark. Excel in locales that use a semicolon list separator (German, French) may show everything in one column and may mis-decode accents; there is no prop for a separator or BOM, so build such files yourself (inferred from source: pkg:src/components/MExportButton.vue:48-75).
 - `exported` carries the filename **with** its extension although the `filename` prop is given without one (source: pkg:src/components/MExportButton.vue:71; pkg:src/components/MExportButton.vue:77; pkg:src/__tests__/MExportButton.test.ts:45-49).
 - Clicking with empty `data` still downloads an empty file: disable the button yourself (source: pkg:src/components/MExportButton.vue:48-50; pkg:src/components/MExportButton.vue:68-81).
 - `click` is not a declared emit: a parent `@click` falls through to the `MButton` root and also runs on every click, even with empty `data`; listen to `@exported` / `@error` instead. Because `MButton` renders a plain button type it never submits a surrounding form (source: pkg:src/components/MExportButton.vue:41; pkg:src/components/MExportButton.vue:85-87).
 - CSV is not protected against spreadsheet formula injection: a cell whose text starts with `=`, `+`, `-` or `@` is written unchanged, and Excel will evaluate it. Sanitise user-entered values before exporting (source: pkg:src/components/MExportButton.vue:43-46).
-- The default `label` is the English "Export" and is not read from `M3Locale`; pass the slot or `label` in Polish (source: pkg:src/components/MExportButton.vue:33; pkg:src/components/MExportButton.vue:86).
+- The default `label` is the English "Export" and is not read from `M3Locale`; pass the slot or a translated `label` (source: pkg:src/components/MExportButton.vue:33; pkg:src/components/MExportButton.vue:86).
 - Layout is that of `MButton` (`inline-flex whitespace-nowrap`, fixed tier height, not full-width; since 1.11.0 a long label spills past the edge instead of being clipped) (source: pkg:src/components/MButton.vue:111-113).
 
 ## Demo

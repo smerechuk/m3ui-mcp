@@ -72,10 +72,10 @@ const cp = criticalPath(tasks)
 </script>
 
 <template>
-  <p>Koniec planu: {{ cp.finish }}</p>
+  <p>Plan end: {{ cp.finish }}</p>
   <ul>
     <li v-for="t in tasks" :key="t.id">
-      {{ t.name }}: {{ cp.tasks.includes(t.id) ? 'krytyczne' : `luz ${cp.slack[t.id]} dni` }}
+      {{ t.name }}: {{ cp.tasks.includes(t.id) ? 'critical' : `slack ${cp.slack[t.id]} days` }}
     </li>
   </ul>
 </template>
@@ -93,7 +93,7 @@ const plan = computed(() => criticalPath(tasks.value, { calendar: {} }))
 </script>
 
 <template>
-  <p v-if="plan.finish">Planowany koniec: {{ plan.finish }}</p>
+  <p v-if="plan.finish">Planned end: {{ plan.finish }}</p>
   <MGantt v-model:tasks="tasks" critical-path schedule="auto" :calendar="{}" class="h-96">
     <MGanttControls />
   </MGantt>
@@ -120,8 +120,8 @@ const firstLink = computed(() => plan.value.dependencies[0])
 </script>
 
 <template>
-  <p v-if="late" role="status">Plan kończy się po terminie ({{ plan.finish }} > {{ deadline }}). Zacznij od {{ firstLink }}.</p>
-  <MButton variant="text" @click="emit('replan', scheduleTasks(tasks, { mode: 'asap', calendar: {} }))">Przesuń najwcześniej</MButton>
+  <p v-if="late" role="status">The plan ends after the deadline ({{ plan.finish }} > {{ deadline }}). Start with {{ firstLink }}.</p>
+  <MButton variant="text" @click="emit('replan', scheduleTasks(tasks, { mode: 'asap', calendar: {} }))">Move as early as possible</MButton>
 </template>
 ```
 
@@ -157,7 +157,7 @@ const finish = computed(() => criticalPath(props.tasks, { calendar: {} }).finish
 </script>
 
 <template>
-  <MChip v-if="finish">Koniec: {{ finish }}</MChip>
+  <MChip v-if="finish">End: {{ finish }}</MChip>
 </template>
 ```
 

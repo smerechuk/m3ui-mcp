@@ -74,10 +74,10 @@ export function gradeRun(runDir: string, tasks: Task[]): Grade[] {
 
 export function reportMarkdown(grades: Grade[], threshold: number): string {
   const passed = grades.filter((g) => g.pass).length
-  const lines = [`# Etap 6: wynik ${passed}/${grades.length} (próg ${threshold}) — ${passed >= threshold ? 'zaliczone' : 'niezaliczone'}`, '', '| Zadanie | Wynik | Wywołań MCP | Ostrzeżenia | Problemy |', '|---|---|---|---|---|']
+  const lines = [`# Stage 6: score ${passed}/${grades.length} (threshold ${threshold}) — ${passed >= threshold ? 'passed' : 'failed'}`, '', '| Task | Result | MCP calls | Warnings | Problems |', '|---|---|---|---|---|']
   for (const g of grades) {
     const problems = g.problems.map((p) => `${p.kind}${p.line ? ` L${p.line}` : ''}: ${p.message}`.replace(/\|/g, '\\|')).join('<br>')
-    lines.push(`| ${g.id} (${g.framework}) | ${g.pass ? 'OK' : 'BŁĄD'} | ${g.calls ?? '–'} | ${g.warnings} | ${problems} |`)
+    lines.push(`| ${g.id} (${g.framework}) | ${g.pass ? 'OK' : 'FAIL'} | ${g.calls ?? '–'} | ${g.warnings} | ${problems} |`)
   }
   return `${lines.join('\n')}\n`
 }

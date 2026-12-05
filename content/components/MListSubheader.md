@@ -33,7 +33,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When to use
 
-- A light section label inside one list ("Dzisiaj", "Wcześniej") when the grouping is obvious from the visuals.
+- A light section label inside one list ("Today", "Earlier") when the grouping is obvious from the visuals.
 - A break in a `segmented` list: a subheader ends the current run, so the next rows start a new rounded block (source: pkg:src/__tests__/MListItemShape.test.ts:46-68; pkg:src/composables/_useSegmentRuns.ts:1-5).
 
 ### When not to use
@@ -80,9 +80,9 @@ import { MList, MListItem, MListSubheader } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MList aria-label="Zamówienia">
-    <MListSubheader>Dzisiaj</MListSubheader>
-    <MListItem title="Zamówienie 1043" icon="receipt_long" />
+  <MList aria-label="Orders">
+    <MListSubheader>Today</MListSubheader>
+    <MListItem title="Order 1043" icon="receipt_long" />
   </MList>
 </template>
 ```
@@ -95,12 +95,12 @@ import { MList, MListItem, MListSubheader } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MList aria-label="Pliki">
-    <MListSubheader inset>Etykiety</MListSubheader>
-    <MListItem title="Etykieta DPD" icon="local_shipping" trailing-text="2 KB" />
-    <MListItem title="Etykieta InPost" icon="local_shipping" trailing-text="3 KB" />
-    <MListSubheader inset>Dokumenty</MListSubheader>
-    <MListItem title="Faktura 2026/11/04" icon="description" trailing-text="41 KB" />
+  <MList aria-label="Files">
+    <MListSubheader inset>Labels</MListSubheader>
+    <MListItem title="DHL label" icon="local_shipping" trailing-text="2 KB" />
+    <MListItem title="UPS label" icon="local_shipping" trailing-text="3 KB" />
+    <MListSubheader inset>Documents</MListSubheader>
+    <MListItem title="Invoice 2026/11/04" icon="description" trailing-text="41 KB" />
   </MList>
 </template>
 ```
@@ -112,16 +112,16 @@ import { MList, MListItem, MListSubheader } from '@m3ui-vue/m3ui-vue'
 import { computed, ref } from 'vue'
 import { MList, MListItem, MListSubheader } from '@m3ui-vue/m3ui-vue'
 
-const open = ref(['Zbiórka 2041', 'Zbiórka 2042'])
-const done = ref(['Zbiórka 2040'])
+const open = ref(['Pick list 2041', 'Pick list 2042'])
+const done = ref(['Pick list 2040'])
 const openCount = computed(() => open.value.length)
 </script>
 
 <template>
-  <MList segmented aria-label="Zbiórki">
-    <MListSubheader>W toku ({{ openCount }})</MListSubheader>
+  <MList segmented aria-label="Pick lists">
+    <MListSubheader>In progress ({{ openCount }})</MListSubheader>
     <MListItem v-for="name in open" :key="name" :title="name" icon="shopping_basket" clickable />
-    <MListSubheader>Zakończone</MListSubheader>
+    <MListSubheader>Finished</MListSubheader>
     <MListItem v-for="name in done" :key="name" :title="name" icon="task_alt" clickable />
   </MList>
 </template>
@@ -136,8 +136,8 @@ defineProps<{ baskets: { id: string; name: string }[] }>()
 </script>
 
 <template>
-  <MList aria-label="Moje koszyki">
-    <MListSubheader>Do zebrania</MListSubheader>
+  <MList aria-label="My baskets">
+    <MListSubheader>To pick</MListSubheader>
     <MListItem v-for="b in baskets" :key="b.id" :title="b.name" icon="shopping_basket" clickable />
   </MList>
 </template>

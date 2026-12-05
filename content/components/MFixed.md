@@ -76,7 +76,7 @@ import { MFab, MFixed } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MFixed placement="bottom-right" :offset="24">
-    <MFab icon="add" label="Dodaj pozycję" />
+    <MFab icon="add" label="Add item" />
   </MFixed>
 </template>
 ```
@@ -92,13 +92,13 @@ const props = defineProps<{ offline: boolean }>()
 
 <template>
   <MFixed v-if="props.offline" placement="top-center" :offset-y="16" :z-index="60">
-    <MAlert type="warning" title="Tryb offline">
-      Zmiany zostaną wysłane po odzyskaniu połączenia.
+    <MAlert type="warning" title="Offline mode">
+      Changes will be sent when the connection is back.
     </MAlert>
   </MFixed>
 
   <MFixed placement="bottom-right" :offset-x="16" :offset-y="80" :z-index="40">
-    <MFab icon="qr_code_scanner" label="Skanuj" />
+    <MFab icon="qr_code_scanner" label="Scan" />
   </MFixed>
 </template>
 ```
@@ -120,10 +120,10 @@ const emit = defineEmits<{ complete: [] }>()
   <MFixed :bottom="0" :left="0" :right="0" :z-index="40">
     <MBox surface="container-high" padding="md" border class="flex items-center justify-between gap-3">
       <MText variant="title-small">
-        Zebrano {{ props.picked }} / {{ props.total }}
+        Picked {{ props.picked }} / {{ props.total }}
       </MText>
       <MButton icon="check" :disabled="!props.canComplete" @click="emit('complete')">
-        Zakończ zlecenie
+        Finish the job
       </MButton>
     </MBox>
   </MFixed>

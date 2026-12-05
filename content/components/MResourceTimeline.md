@@ -86,11 +86,11 @@ import { ref } from 'vue'
 import { MResourceTimeline, type TimelineEvent, type TimelineResource } from '@m3ui-vue/m3ui-vue/gantt'
 
 const resources = ref<TimelineResource[]>([
-  { id: 'r1', name: 'Rampa 1' },
-  { id: 'r2', name: 'Rampa 2' },
+  { id: 'r1', name: 'Dock 1' },
+  { id: 'r2', name: 'Dock 2' },
 ])
 const events = ref<TimelineEvent[]>([
-  { id: 'e1', resourceId: 'r1', start: '2026-12-01T08:00', end: '2026-12-01T10:30', title: 'Dostawa DHL' },
+  { id: 'e1', resourceId: 'r1', start: '2026-12-01T08:00', end: '2026-12-01T10:30', title: 'DHL delivery' },
 ])
 </script>
 
@@ -107,20 +107,20 @@ import { ref } from 'vue'
 import { MGanttControls, MResourceTimeline, type TimelineEvent, type TimelineResource } from '@m3ui-vue/m3ui-vue/gantt'
 
 const resources = ref<TimelineResource[]>([
-  { id: 'd1', name: 'Rampa A', subtitle: 'Chłodnia', group: 'Przyjęcia', icon: 'local_shipping' },
-  { id: 'd2', name: 'Rampa B', subtitle: 'Standard', group: 'Przyjęcia', icon: 'local_shipping', capacity: 2 },
-  { id: 'p1', name: 'Stół 1', group: 'Pakowanie', icon: 'package_2', color: 'tertiary' },
+  { id: 'd1', name: 'Dock A', subtitle: 'Cold store', group: 'Receiving', icon: 'local_shipping' },
+  { id: 'd2', name: 'Dock B', subtitle: 'Standard', group: 'Receiving', icon: 'local_shipping', capacity: 2 },
+  { id: 'p1', name: 'Table 1', group: 'Packing', icon: 'package_2', color: 'tertiary' },
 ])
 const events = ref<TimelineEvent[]>([
-  { id: 'b1', resourceId: 'd1', start: '2026-12-01T08:00', end: '2026-12-01T11:00', title: 'Palety EU' },
-  { id: 'b2', resourceId: 'd2', start: '2026-12-01T09:00', end: '2026-12-01T12:00', title: 'Karton S' },
-  { id: 'b3', resourceId: 'd2', start: '2026-12-01T10:00', end: '2026-12-01T13:00', title: 'Karton M' },
+  { id: 'b1', resourceId: 'd1', start: '2026-12-01T08:00', end: '2026-12-01T11:00', title: 'EUR pallets' },
+  { id: 'b2', resourceId: 'd2', start: '2026-12-01T09:00', end: '2026-12-01T12:00', title: 'Box S' },
+  { id: 'b3', resourceId: 'd2', start: '2026-12-01T10:00', end: '2026-12-01T13:00', title: 'Box M' },
 ])
 
 function onCreate(payload: { resourceId: string; start: string; end: string }) {
   events.value = [
     ...events.value,
-    { id: `b${events.value.length + 1}`, title: 'Nowe okno', ...payload },
+    { id: `b${events.value.length + 1}`, title: 'New slot', ...payload },
   ]
 }
 </script>
@@ -148,12 +148,12 @@ function onCreate(payload: { resourceId: string; start: string; end: string }) {
 <!-- nuxt -->
 <script setup lang="ts">
 const resources = ref([
-  { id: 'u1', name: 'Anna Nowak', subtitle: 'Kompletacja', group: 'Zmiana I', color: 'primary' as const },
-  { id: 'u2', name: 'Piotr Kowalski', subtitle: 'Wózki', group: 'Zmiana I', color: 'secondary' as const },
+  { id: 'u1', name: 'Anna Smith', subtitle: 'Picking', group: 'Shift 1', color: 'primary' as const },
+  { id: 'u2', name: 'Peter Smith', subtitle: 'Forklifts', group: 'Shift 1', color: 'secondary' as const },
 ])
 const events = ref([
-  { id: 's1', resourceId: 'u1', start: '2026-12-01T06:00', end: '2026-12-01T14:00', title: 'Strefa A' },
-  { id: 's2', resourceId: 'u2', start: '2026-12-01T08:00', end: '2026-12-01T16:00', title: 'Wysoki skład' },
+  { id: 's1', resourceId: 'u1', start: '2026-12-01T06:00', end: '2026-12-01T14:00', title: 'Zone A' },
+  { id: 's2', resourceId: 'u2', start: '2026-12-01T08:00', end: '2026-12-01T16:00', title: 'High-bay storage' },
 ])
 const conflictMsg = ref('')
 </script>
@@ -168,13 +168,13 @@ const conflictMsg = ref('')
       now="2026-12-01T10:00"
       overlap="prevent"
       class="h-80 border border-outline-variant"
-      @conflict="({ event }) => { conflictMsg = `Kolizja dla zmiany: ${event.title}` }"
+      @conflict="({ event }) => { conflictMsg = `Conflict for the shift: ${event.title}` }"
     >
       <MGanttControls :scales="['hour', 'day']" />
       <template #resource="{ resource, hours }">
         <div class="min-w-0 flex-1">
           <div class="truncate text-body-medium text-on-surface">{{ resource.name }}</div>
-          <div class="text-label-small text-on-surface-variant">{{ hours }} h zaplanowane</div>
+          <div class="text-label-small text-on-surface-variant">{{ hours }} h planned</div>
         </div>
       </template>
     </MResourceTimeline>

@@ -82,7 +82,7 @@ view, with your results in its default slot (source: pkg:src/components/MSearchB
 ## Accessibility
 
 - Both inputs are plain text inputs with `role="searchbox"`; the collapsed one carries `aria-expanded`. Neither has an `aria-label`, so the accessible name is the placeholder (default: the locale's `search`, "Search..."). Pass `placeholder` in the user's language (source: pkg:src/components/MSearchBar.vue:178-191; pkg:src/components/MSearchBar.vue:230-240).
-- The clear button is named with the locale's `clearSearch` key and the back button with `close` (source: pkg:src/components/MSearchBar.vue:193; pkg:src/components/MSearchBar.vue:225). There is no Polish preset: provide a Polish `M3Locale`.
+- The clear button is named with the locale's `clearSearch` key and the back button with `close` (source: pkg:src/components/MSearchBar.vue:193; pkg:src/components/MSearchBar.vue:225). Install a locale preset or your own `M3Locale` for other languages.
 - The expanded panel is a plain `div`: no `role="dialog"`, no `aria-modal`, no focus trap (searched the template: none). Focus is not returned to the collapsed input on close, because that input opens the search on focus (inferred from source: pkg:src/components/MSearchBar.vue:109-112; pkg:src/components/MSearchBar.vue:128-131).
 - The clear button handles `mousedown`, not `click`: pressing Enter or Space on it from the keyboard does nothing (inferred from source: pkg:src/components/MSearchBar.vue:197).
 - Touch targets: the clear button is 32px (`h-8 w-8`) and the back button is an `MIconButton`; check them against the touch-target size you need on the picker's device (source: pkg:src/components/MSearchBar.vue:196; pkg:src/components/MSearchBar.vue:223-229).
@@ -105,7 +105,7 @@ const query = ref('')
 </script>
 
 <template>
-  <MSearchBar v-model="query" placeholder="Szukaj produktu" class="max-w-xl" />
+  <MSearchBar v-model="query" placeholder="Search products" class="max-w-xl" />
 </template>
 ```
 
@@ -116,7 +116,7 @@ const query = ref('')
 import { computed, ref } from 'vue'
 import { MList, MListItem, MSearchBar } from '@m3ui-vue/m3ui-vue'
 
-const items = ['Karton 30x20x10', 'Karton 40x30x20', 'Taśma pakowa', 'Folia stretch']
+const items = ['Box 30x20x10', 'Box 40x30x20', 'Packing tape', 'Stretch film']
 const query = ref('')
 const open = ref(false)
 const results = computed(() => {
@@ -135,7 +135,7 @@ function pick(name: string) {
     v-model="query"
     v-model:expanded="open"
     variant="fullscreen"
-    placeholder="Szukaj w magazynie"
+    placeholder="Search the warehouse"
     @search="open = false"
   >
     <MList>
@@ -181,7 +181,7 @@ watch(open, (isOpen) => {
 
 <template>
   <div class="flex items-center gap-1">
-    <MIconButton icon="search" label="Szukaj" @click="open = true" />
+    <MIconButton icon="search" label="Search" @click="open = true" />
     <!-- the collapsed pill stays hidden; the fullscreen panel is teleported and still opens -->
     <MSearchBar
       v-model="query"
@@ -189,7 +189,7 @@ watch(open, (isOpen) => {
       class="hidden"
       variant="fullscreen-contained"
       :loading="loading"
-      placeholder="Nazwa lub kod produktu"
+      placeholder="Product name or code"
     >
       <MList>
         <MListItem v-for="h in hits" :key="h" :title="h" clickable @click="open = false" />
@@ -224,7 +224,7 @@ function onSearch(code: string) {
     v-model="query"
     v-model:expanded="open"
     variant="fullscreen"
-    placeholder="Skanuj lub wpisz kod"
+    placeholder="Scan or type a code"
     @search="onSearch"
   />
 </template>

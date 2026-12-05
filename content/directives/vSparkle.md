@@ -76,7 +76,7 @@ import { vSparkle } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <span v-sparkle class="inline-block rounded-full bg-primary-container px-3 py-1 text-label-large text-on-primary-container">Nowość</span>
+  <span v-sparkle class="inline-block rounded-full bg-primary-container px-3 py-1 text-label-large text-on-primary-container">New</span>
 </template>
 ```
 
@@ -89,7 +89,7 @@ import { MButton, vSparkle } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MButton v-sparkle="{ trigger: 'hover', color: ['var(--color-tertiary)', 'var(--color-secondary)'] }" variant="filled">
-    Odblokuj
+    Unlock
   </MButton>
 </template>
 ```
@@ -114,7 +114,7 @@ const sparkle = computed<SparkleOptions>(() => ({
 
 <template>
   <div v-sparkle="sparkle" class="rounded-3xl bg-tertiary-container p-8 text-on-tertiary-container">
-    <p class="text-headline-small">Gotowe!</p>
+    <p class="text-headline-small">Done!</p>
   </div>
 </template>
 ```
@@ -124,7 +124,7 @@ const sparkle = computed<SparkleOptions>(() => ({
 ```vue
 <!-- nuxt -->
 <template>
-  <MChip v-sparkle="'hover'">Nowa funkcja</MChip>
+  <MChip v-sparkle="'hover'">New feature</MChip>
 </template>
 ```
 
@@ -145,7 +145,7 @@ defineProps<{ isNew: boolean }>()
       v-sparkle="{ rate: 1.5, size: 10 }"
       class="rounded-full bg-tertiary-container px-2 py-0.5 text-label-small text-on-tertiary-container"
     >
-      Nowe
+      New
     </span>
   </span>
 </template>

@@ -96,6 +96,6 @@ Labs gb has `md-gb-tabs` and `md-gb-tab` on the latest tokens (source: material-
 
 ## Practical notes
 
-Use `MTabs` for station views (Zbieranie, Pakowanie). Because it does not expose tab roles, wrap the panel region with
+Use `MTabs` for station views (picking, packing). Because it does not expose tab roles, wrap the panel region with
 your own `role="tabpanel"` and `aria-label` if screen readers matter, and do not rely on arrow keys on desktop. On
 touch, `scrollable` keeps labels at full width instead of truncating them.

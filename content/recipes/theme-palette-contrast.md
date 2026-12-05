@@ -30,7 +30,7 @@ verified:
 
 ## When
 
-Use it for one "Wygląd" screen where a person picks light, dark or system theme, a palette (or a brand color) and a contrast level. Supporting both dark mode and higher contrast levels improves legibility across dim and bright lighting environments, while a custom seed color keeps brand identity consistent.
+Use it for one "Appearance" screen where a person picks light, dark or system theme, a palette (or a brand color) and a contrast level. Supporting both dark mode and higher contrast levels improves legibility across dim and bright lighting environments, while a custom seed color keeps brand identity consistent.
 
 Do not build it for a single on/off dark mode toggle in a top bar (`useTheme().cycle()` is enough), and do not repeat these controls on the other screens: put one link to this screen in the settings page (see `settings-page`).
 
@@ -76,21 +76,21 @@ export default defineNuxtConfig({
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-definePageMeta({ title: 'Wygląd' })
+definePageMeta({ title: 'Appearance' })
 
 const router = useRouter()
 const { theme } = useM3Theme()
 const { palette, palettes, set, setContrast, contrast, setSeed } = useM3ColorPalette()
 
 const themeOptions = [
-  { value: 'light', label: 'Jasny', icon: 'light_mode' },
-  { value: 'dark', label: 'Ciemny', icon: 'dark_mode' },
-  { value: 'system', label: 'Systemowy', icon: 'brightness_auto' }
+  { value: 'light', label: 'Light', icon: 'light_mode' },
+  { value: 'dark', label: 'Dark', icon: 'dark_mode' },
+  { value: 'system', label: 'System', icon: 'brightness_auto' }
 ]
 const contrastOptions = [
   { value: 'standard', label: 'Standard' },
-  { value: 'medium', label: 'Średni' },
-  { value: 'high', label: 'Wysoki' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'high', label: 'High' },
   { value: 'system', label: 'System' }
 ]
 
@@ -102,13 +102,13 @@ function pickTheme(value: string | number | (string | number)[]) {
 
 <template>
   <div class="mx-auto flex max-w-2xl flex-col gap-6 pb-8">
-    <MTopAppBar title="Wygląd" navigation-icon="arrow_back" navigation-label="Wstecz" @navigation="router.back()" />
+    <MTopAppBar title="Appearance" navigation-icon="arrow_back" navigation-label="Back" @navigation="router.back()" />
 
-    <MSection title="Motyw" class="px-4">
+    <MSection title="Theme" class="px-4">
       <MSegmentedButton :model-value="theme" :options="themeOptions" @update:model-value="pickTheme" />
     </MSection>
 
-    <MSection title="Kontrast" subtitle="Wyższy kontrast ułatwia czytanie w słabym i w ostrym świetle." class="px-4">
+    <MSection title="Contrast" subtitle="Higher contrast makes reading easier in dim and in bright light." class="px-4">
       <MSegmentedButton
         :model-value="contrast"
         :options="contrastOptions"
@@ -116,7 +116,7 @@ function pickTheme(value: string | number | (string | number)[]) {
       />
     </MSection>
 
-    <MSection title="Paleta" class="px-4">
+    <MSection title="Palette" class="px-4">
       <ul class="grid grid-cols-4 gap-3 sm:grid-cols-6">
         <li v-for="item in palettes" :key="item.id" class="flex flex-col items-center gap-1">
           <button
@@ -183,16 +183,16 @@ async function onLogo(event: Event) {
   <div class="flex flex-col gap-4">
     <MColorPicker
       :model-value="color"
-      label="Kolor firmy"
-      hint="Z tego koloru powstaje cały schemat: jasny, ciemny i kontrasty."
+      label="Brand colour"
+      hint="The whole scheme comes from this colour: light, dark and the contrast levels."
       @update:model-value="onPick"
     />
     <label class="flex flex-col gap-1 text-label-large text-on-surface">
-      Albo wybierz logo
+      Or pick a logo
       <input type="file" accept="image/*" class="text-body-medium" @change="onLogo">
     </label>
-    <p v-if="failed" role="alert" class="text-body-small text-error">Nie udało się odczytać koloru z tego pliku.</p>
-    <MButton :disabled="!color" @click="emit('save', color)">Zapisz dla firmy</MButton>
+    <p v-if="failed" role="alert" class="text-body-small text-error">Could not read a colour from this file.</p>
+    <MButton :disabled="!color" @click="emit('save', color)">Save for the company</MButton>
   </div>
 </template>
 ```
@@ -205,9 +205,9 @@ import { MSegmentedButton, useTheme } from '@m3ui-vue/m3ui-vue'
 
 const { theme } = useTheme()
 const options = [
-  { value: 'light', label: 'Jasny' },
-  { value: 'dark', label: 'Ciemny' },
-  { value: 'system', label: 'Systemowy' }
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+  { value: 'system', label: 'System' }
 ]
 </script>
 
@@ -241,7 +241,7 @@ function onPick(value: string) {
 </script>
 
 <template>
-  <MColorPicker :model-value="color" label="Kolor firmy" @update:model-value="onPick" />
+  <MColorPicker :model-value="color" label="Brand colour" @update:model-value="onPick" />
 </template>
 ```
 

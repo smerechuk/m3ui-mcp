@@ -90,7 +90,7 @@ import { MBeforeAfter } from '@m3ui-vue/m3ui-vue'
 </template>
 ```
 
-### Typical: controlled split, custom Polish labels and aspect ratio
+### Typical: controlled split, custom labels and aspect ratio
 
 ```vue
 <script setup lang="ts">
@@ -106,15 +106,15 @@ const split = ref(50)
       v-model="split"
       before="/img/rack-old.jpg"
       after="/img/rack-new.jpg"
-      before-alt="Regał przed reorganizacją"
-      after-alt="Regał po reorganizacji"
-      before-label="Przed"
-      after-label="Po"
+      before-alt="Rack before the reorganisation"
+      after-alt="Rack after the reorganisation"
+      before-label="Before"
+      after-label="After"
       aspect-ratio="4 / 3"
       :step="5"
       class="w-full rounded-xl"
     />
-    <p class="text-body-small text-on-surface-variant">Pozycja podziału: {{ Math.round(split) }}%</p>
+    <p class="text-body-small text-on-surface-variant">Split position: {{ Math.round(split) }}%</p>
   </div>
 </template>
 ```
@@ -138,12 +138,12 @@ const split = ref(45)
   >
     <template #before>
       <div class="flex size-full items-center justify-center bg-surface-container-low p-6">
-        <p class="text-title-large text-on-surface">Wersja robocza etykiety</p>
+        <p class="text-title-large text-on-surface">Draft label</p>
       </div>
     </template>
     <template #after>
       <div class="flex size-full items-center justify-center bg-primary-container p-6">
-        <p class="text-title-large text-on-primary-container">Wersja zatwierdzona</p>
+        <p class="text-title-large text-on-primary-container">Approved version</p>
       </div>
     </template>
     <template #handle="{ position, dragging }">

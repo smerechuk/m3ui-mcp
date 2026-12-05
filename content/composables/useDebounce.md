@@ -59,7 +59,7 @@ import { MTextField, useDebounce } from '@m3ui-vue/m3ui-vue'
 
 const query = ref('')
 const result = ref('')
-const { debounced } = useDebounce((q: string) => { result.value = `Szukam: ${q}` }, 300)
+const { debounced } = useDebounce((q: string) => { result.value = `Searching: ${q}` }, 300)
 
 function onInput(value: string) {
   query.value = value
@@ -68,7 +68,7 @@ function onInput(value: string) {
 </script>
 
 <template>
-  <MTextField :model-value="query" label="Szukaj" @update:model-value="onInput" />
+  <MTextField :model-value="query" label="Search" @update:model-value="onInput" />
   <p>{{ result }}</p>
 </template>
 ```
@@ -148,7 +148,7 @@ const { debounced } = useM3Debounce((v: string) => navigateTo({ query: { q: v } 
 </script>
 
 <template>
-  <MTextField v-model="text" label="Szukaj" @update:model-value="debounced" />
+  <MTextField v-model="text" label="Search" @update:model-value="debounced" />
 </template>
 ```
 

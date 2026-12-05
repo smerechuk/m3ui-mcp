@@ -70,7 +70,7 @@ async function useCanvasColor() {
 
 <template>
   <canvas ref="canvas" width="120" height="120" />
-  <MButton @click="useCanvasColor">Użyj koloru z rysunku</MButton>
+  <MButton @click="useCanvasColor">Use the colour from the drawing</MButton>
 </template>
 ```
 
@@ -85,7 +85,7 @@ export async function seedFromVideoFrame(video: HTMLVideoElement): Promise<strin
   canvas.width = Math.max(1, Math.round(video.videoWidth * scale))
   canvas.height = Math.max(1, Math.round(video.videoHeight * scale))
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
-  if (!ctx) throw new Error('Brak kontekstu 2D')
+  if (!ctx) throw new Error('No 2D context')
   ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
   return seedFromPixels(ctx.getImageData(0, 0, canvas.width, canvas.height).data)
 }

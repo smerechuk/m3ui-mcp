@@ -73,6 +73,6 @@ rather than tabs; treat the tablist role as a workaround of the labs version.
 
 ## Practical notes
 
-For the warehouse's main sections on phones use `MNavigationBar`; add `aria-label="Główna nawigacja"` on the `nav` via
+For the warehouse's main sections on phones use `MNavigationBar`; add `aria-label="Main navigation"` on the `nav` via
 attrs (they land on the root `nav`) and, if possible, mirror the active item in the page title since `aria-current` is
 missing.

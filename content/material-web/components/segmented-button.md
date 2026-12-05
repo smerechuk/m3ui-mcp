@@ -71,5 +71,5 @@ Space/Enter toggles; there are no arrow keys (no handler in the sources). Always
 
 ## Practical notes
 
-Use `MSegmentedButton` for view filters (Wszystkie / Do zebrania / Do spakowania). Because the semantics are
-`aria-pressed`, label the group ("Filtr zamówień") and do not rely on arrow keys.
+Use `MSegmentedButton` for view filters (All / To pick / To pack). Because the semantics are
+`aria-pressed`, label the group ("Order filter") and do not rely on arrow keys.

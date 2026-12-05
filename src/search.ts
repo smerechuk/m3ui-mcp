@@ -1,4 +1,4 @@
-// Search over data/search-index.json: MiniSearch (BM25 with prefix and fuzzy matching), PL↔EN synonyms,
+// Search over data/search-index.json: MiniSearch (BM25 with prefix and fuzzy matching), synonyms,
 // exact name always first. The index is built from `documents` on the first query (custom tokenizer
 // and diacritic normalization, independent of generator options), so server start does not read the index.
 import MiniSearch from 'minisearch'
@@ -225,8 +225,8 @@ export class SearchEngine {
 
   /**
    * Query expansions from synonym groups (phrases from groups that appear in the query). A group matched only by words
-   * that lie inside a longer phrase matched by another group is left out: "lista rozwijana" means a select, so the
-   * group of "lista" (list, rows) would only pull MList above MSelect.
+   * that lie inside a longer phrase matched by another group is left out: "dropdown list" means a select, so the
+   * group of "list" (list, rows) would only pull MList above MSelect.
    */
   expansions(query: string): string[] {
     const q = normalize(query)
@@ -328,7 +328,7 @@ export class SearchEngine {
       },
     }
     const hasMdTag = /\bmd-[a-z]/i.test(cleaned)
-    const hasTypeWord = words.some(w => /^(typ|type)$/i.test(w))
+    const hasTypeWord = words.some(w => /^types?$/i.test(w))
     const weigh = (doc: SearchDocument, s: number) => {
       if (options.kind) return s
       if (hasMdTag && doc.kind === 'spec') return s * 1.3
@@ -336,8 +336,8 @@ export class SearchEngine {
       return s * (KIND_WEIGHT[doc.kind] ?? 1)
     }
     if (cleaned) {
-      // A multi-word synonym phrase in the query ("lista rozwijana") is searched as a whole: with OR its single words
-      // win on their own ("lista" in MList's name outweighed MSelect, which has both words).
+      // A multi-word synonym phrase in the query ("dropdown list") is searched as a whole: with OR its single words
+      // win on their own ("list" in MList's name outweighed MSelect, which has both words).
       const qNorm = normalize(cleaned)
       const phrases = p.synonyms.flatMap((g) => g.norm).filter((ph) => ph.includes(' ') && containsPhrase(qNorm, ph))
       const inPhrase = (w: string) => phrases.some((ph) => ph.split(' ').some((pw) => w.startsWith(pw) && w.length - pw.length <= 3))
@@ -352,8 +352,8 @@ export class SearchEngine {
     }
     const extra = this.expansions(cleaned)
     if (extra.length) {
-      // A document counts only its best synonym phrase, and without the name boost: "lista rozwijana" expands to "lista
-      // wyboru" and "wybór z listy", and summing them with the ×5 weight of "list" in MList's name put MList above MSelect.
+      // A document counts only its best synonym phrase, and without the name boost: "dropdown list" expands to "pick
+      // list" and "choose from a list", and summing them with the ×5 weight of "list" in MList's name put MList above MSelect.
       const synonymOpts = { ...searchOpts, combineWith: 'AND' as const, boost: { ...searchOpts.boost, name: 1 } }
       const best = new Map<string, number>()
       for (const phrase of extra) {

@@ -81,7 +81,7 @@ import { ref } from 'vue'
 import { MStepper } from '@m3ui-vue/m3ui-vue'
 
 const step = ref(1)
-const steps = [{ label: 'Konto' }, { label: 'Profil' }, { label: 'Gotowe' }]
+const steps = [{ label: 'Account' }, { label: 'Profile' }, { label: 'Done' }]
 </script>
 
 <template>
@@ -98,9 +98,9 @@ import { MStepper, MButton } from '@m3ui-vue/m3ui-vue'
 
 const step = ref(0)
 const steps = [
-  { label: 'Skan', description: 'Zeskanuj kod', icon: 'qr_code_scanner' },
-  { label: 'Kontrola', description: 'Sprawdź pozycje', icon: 'fact_check' },
-  { label: 'Etykieta', description: 'Wydrukuj etykietę', icon: 'print' },
+  { label: 'Scan', description: 'Scan the code', icon: 'qr_code_scanner' },
+  { label: 'Check', description: 'Check the items', icon: 'fact_check' },
+  { label: 'Label', description: 'Print the label', icon: 'print' },
 ]
 const isLast = computed(() => step.value === steps.length - 1)
 </script>
@@ -108,8 +108,8 @@ const isLast = computed(() => step.value === steps.length - 1)
 <template>
   <MStepper v-model="step" :steps="steps" />
   <div class="mt-4 flex justify-between">
-    <MButton variant="text" :disabled="step === 0" @click="step--">Wstecz</MButton>
-    <MButton :disabled="isLast" @click="step++">Dalej</MButton>
+    <MButton variant="text" :disabled="step === 0" @click="step--">Back</MButton>
+    <MButton :disabled="isLast" @click="step++">Next</MButton>
   </div>
 </template>
 ```
@@ -126,9 +126,9 @@ const address = ref('')
 const addressInvalid = ref(false)
 
 const steps = computed(() => [
-  { label: 'Adres dostawy', description: 'Dokąd wysłać', error: addressInvalid.value },
-  { label: 'Płatność', description: 'Sposób zapłaty' },
-  { label: 'Podsumowanie' },
+  { label: 'Delivery address', description: 'Where to send it', error: addressInvalid.value },
+  { label: 'Payment', description: 'How to pay' },
+  { label: 'Summary' },
 ])
 
 function next() {
@@ -140,12 +140,12 @@ function next() {
 <template>
   <MStepper v-model="step" :steps="steps" direction="vertical" :linear="false">
     <template #step-0>
-      <MTextField v-model="address" label="Adres" />
-      <MButton class="mt-2" @click="next">Dalej</MButton>
+      <MTextField v-model="address" label="Address" />
+      <MButton class="mt-2" @click="next">Next</MButton>
     </template>
     <template #step-1>
-      <p>Wybierz płatność.</p>
-      <MButton class="mt-2" @click="next">Dalej</MButton>
+      <p>Choose a payment.</p>
+      <MButton class="mt-2" @click="next">Next</MButton>
     </template>
   </MStepper>
 </template>
@@ -156,13 +156,13 @@ function next() {
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-definePageMeta({ title: 'Połączenie z Base' })
+definePageMeta({ title: 'Server connection' })
 
 const step = ref(0)
 const steps = [
-  { label: 'Token', description: 'Wklej token API', icon: 'key' },
-  { label: 'Test połączenia', icon: 'wifi_tethering' },
-  { label: 'Pierwsza synchronizacja', icon: 'sync' },
+  { label: 'Token', description: 'Paste the API token', icon: 'key' },
+  { label: 'Connection test', icon: 'wifi_tethering' },
+  { label: 'First sync', icon: 'sync' },
 ]
 </script>
 
@@ -173,7 +173,7 @@ const steps = [
 
 ## Pitfalls
 
-- `optional: true` prints the literal text "Opcional" (Spanish) in both directions; it is hardcoded, not read from the locale. The demo page describes it as "Optional", which is not what the code does. Do not use `optional` in a Polish UI; put "opcjonalny" in `description` instead (source: pkg:src/components/MStepper.vue:91-93; pkg:src/components/MStepper.vue:161-163; docs@a6729cf:src/pages/components/navigation/MStepper.vue).
+- `optional: true` prints the literal text "Opcional" (Spanish) in both directions; it is hardcoded, not read from the locale. The demo page describes it as "Optional", which is not what the code does. Do not use `optional` in a UI in another language; put your own word (for example "Optional") in `description` instead (source: pkg:src/components/MStepper.vue:91-93; pkg:src/components/MStepper.vue:161-163; docs@a6729cf:src/pages/components/navigation/MStepper.vue).
 - `linear` defaults to `true`: clicking a step does nothing. If a click handler "does not fire", this is why.
 - The `step-{i}` slots exist only for `direction="vertical"`; a horizontal stepper renders no content, so show the active step's body yourself under it.
 - Steps are keyed by index; reordering or inserting steps keeps old DOM for the same positions (source: pkg:src/components/MStepper.vue:54; pkg:src/components/MStepper.vue:112).

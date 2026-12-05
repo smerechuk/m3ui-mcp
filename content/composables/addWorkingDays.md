@@ -53,7 +53,7 @@ const due = addWorkingDays('2026-03-06', 1) // Friday + 1 working day = '2026-03
 </script>
 
 <template>
-  <p>Termin: {{ due }}</p>
+  <p>Due: {{ due }}</p>
 </template>
 ```
 
@@ -69,7 +69,7 @@ const due = computed(() => addWorkingDays(props.orderedAt, props.leadDays, { hol
 </script>
 
 <template>
-  <span>Gotowe do: {{ due }}</span>
+  <span>Ready by: {{ due }}</span>
 </template>
 ```
 
@@ -132,7 +132,7 @@ const eta = computed(() => addWorkingDays(props.packedOn, props.transitDays, { h
 </script>
 
 <template>
-  <span>Dostawa do {{ eta }}</span>
+  <span>Delivery by {{ eta }}</span>
 </template>
 ```
 

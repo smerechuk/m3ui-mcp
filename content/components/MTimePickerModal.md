@@ -103,7 +103,7 @@ const time = ref<string | null>(null)
 </script>
 
 <template>
-  <MButton @click="show = true">{{ time ?? 'Wybierz godzinę' }}</MButton>
+  <MButton @click="show = true">{{ time ?? 'Pick a time' }}</MButton>
   <MTimePickerModal v-model="time" v-model:show="show" />
 </template>
 ```
@@ -121,12 +121,12 @@ const shiftStart = ref<string | null>('06:00')
 
 <template>
   <MButton variant="tonal" icon="schedule" @click="show = true">
-    Początek zmiany: {{ shiftStart }}
+    Shift start: {{ shiftStart }}
   </MButton>
   <MTimePickerModal
     v-model="shiftStart"
     v-model:show="show"
-    title="Godzina rozpoczęcia"
+    title="Start time"
     use24h
     :minute-step="15"
   />
@@ -150,8 +150,8 @@ const mode = ref<'dial' | 'scroll'>('scroll')
     <MSegmentedButton
       v-model="mode"
       :options="[
-        { value: 'scroll', label: 'Rolka' },
-        { value: 'dial', label: 'Tarcza' },
+        { value: 'scroll', label: 'Scroll' },
+        { value: 'dial', label: 'Dial' },
       ]"
     />
     <MButton variant="outlined" icon="alarm" @click="show = true">
@@ -161,7 +161,7 @@ const mode = ref<'dial' | 'scroll'>('scroll')
   <MTimePickerModal
     v-model="time"
     v-model:show="show"
-    title="Ustaw alarm"
+    title="Set an alarm"
     :mode="mode"
     use24h
     :minute-step="5"
@@ -180,12 +180,12 @@ const cutoff = ref<string | null>('15:30')
 
 <template>
   <MButton size="md" icon="local_shipping" @click="open = true">
-    Odcięcie kuriera: {{ cutoff }}
+    Courier cut-off: {{ cutoff }}
   </MButton>
   <MTimePickerModal
     v-model="cutoff"
     v-model:show="open"
-    title="Godzina odcięcia"
+    title="Cut-off time"
     mode="scroll"
     use24h
     :minute-step="5"

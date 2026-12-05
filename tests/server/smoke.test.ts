@@ -10,7 +10,7 @@ const argsByTool: Record<string, Record<string, unknown>> = {
   get_setup: { target: 'vue', topic: 'plugin' }, check_template: { code: '<MButton variant="filled">Save</MButton>' },
 }
 
-describe.each(datasets)('wykonanie każdego narzędzia na $label', ds => {
+describe.each(datasets)('running every tool on $label', ds => {
   const ctx = ctxFor(ds)
   const hasDocs = fs.existsSync(path.join(ds.cacheDir, 'm3ui-vue-docs', 'src', 'pages'))
   const byName = new Map(allTools.map(t => [t.name, t]))
@@ -27,7 +27,7 @@ describe.each(datasets)('wykonanie każdego narzędzia na $label', ds => {
   }
 
   for (const tool of allTools) {
-    it(`${tool.name}: tekst i dane`, () => {
+    it(`${tool.name}: text and data`, () => {
       const args: Record<string, unknown> = { ...argsByTool[tool.name] }
       if (tool.name === 'get_recipe') args.id = ctx.store.recipes().find(r => r.id === args.id)?.id ?? ctx.store.recipes()[0]!.id
       check(tool.name, args)
@@ -42,9 +42,9 @@ describe.each(datasets)('wykonanie każdego narzędzia na $label', ds => {
     ['get_api', { name: 'Placement' }], ['tokens', { intent: 'card background on a surface' }], ['tokens', {}], ['get_guideline', { group: 'foundations' }],
     ['get_recipe', {}], ['get_example', {}], ['get_setup', { topic: 'locale-keys', prefix: 'search' }],
   ]
-  it.each(variants)('%s %j: tekst i dane', (name, args) => check(name, args))
+  it.each(variants)('%s %j: text and data', (name, args) => check(name, args))
 
-  it('get_api sekcja demo-source: kod strony demo albo brak lokalnej kopii', () => {
+  it('get_api demo-source section: demo page code or no local copy', () => {
     const result = call(byName.get('get_api')!, { name: 'MButton', sections: ['demo-source'] }, ctx)
     if (!hasDocs) {
       expect(result.isError).toBe(true)

@@ -56,13 +56,13 @@ describe('list_components: ssr filter', () => {
   })
 })
 
-describe('check_template: wywołania w komentarzach i napisach', () => {
-  it('nie zgłasza braku importu dla use*() w napisie ani komentarzu', () => {
+describe('check_template: calls in comments and strings', () => {
+  it('does not report a missing import for use*() in a string or comment', () => {
     const src = '<script setup lang="ts">\n// later: useToast()\nconst props = [{ description: "defaults come from useLocale()" }]\nconst t = `${"x"} useTheme()`\n</script>\n<template><div /></template>'
     expect(codes(src, 'vue')).not.toContain('error:missing-import')
   })
 
-  it('dalej zgłasza prawdziwe wywołanie, także w ${…} i z poprawną linią', () => {
+  it('still reports a real call, also inside ${…} and with the correct line', () => {
     const r = checkTemplate('<script setup lang="ts">\nconst a = "x"\nconst b = `${useToast()}`\n</script>\n<template><div /></template>', ctx, 'vue')
     const issue = r.issues.find(i => i.code === 'missing-import')
     expect(issue?.message).toContain('useToast')

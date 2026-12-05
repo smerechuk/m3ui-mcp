@@ -267,7 +267,7 @@ export interface SearchIndexFile {
   options?: unknown
   documents: SearchDocument[]
   /**
-   * PL↔EN synonym groups (content/synonyms.json) bundled by the generator.
+   * Synonym groups (content/synonyms.json) bundled by the generator.
    * Two supported formats (see `Store.synonymGroups()`):
    *   - `string[][]` — old format (array of groups directly)
    *   - `{ groups: string[][] }` — new format (same shape as `SynonymsFile`)

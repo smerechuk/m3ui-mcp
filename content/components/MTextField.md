@@ -106,7 +106,7 @@ text below, an optional leading icon, a clear button and a debounced change even
   (source: pkg:src/composables/useFieldBg.ts:35-49; pkg:src/composables/useFieldBg.ts:72-101).
 - The disabled filled field uses on-surface at 4% for the container and 38% for text, label and border
   (source: pkg:src/components/MTextField.vue:111; pkg:src/components/MTextField.vue:139; lib@ed784d6:CHANGELOG.md:991).
-- Layout contract: the root is a block-level flex column (`flex flex-col gap-1`) with no width, so it fills its parent (block flow) and the input is `w-full`; in a flex row give the field `class="flex-1 min-w-0"` or a width. The floating label is `absolute truncate`, so a long (Polish) label is cut with an ellipsis rather than wrapped, and it is limited to the width of the field minus the clear/trailing inset (`end-12` when `clearable` or `#trailing`). The single-line input is fixed `h-14` (source: pkg:src/components/MTextField.vue:144-157; pkg:src/components/MTextField.vue:226-238; pkg:src/composables/_fieldLayout.ts:53-75).
+- Layout contract: the root is a block-level flex column (`flex flex-col gap-1`) with no width, so it fills its parent (block flow) and the input is `w-full`; in a flex row give the field `class="flex-1 min-w-0"` or a width. The floating label is `absolute truncate`, so a long (translated) label is cut with an ellipsis rather than wrapped, and it is limited to the width of the field minus the clear/trailing inset (`end-12` when `clearable` or `#trailing`). The single-line input is fixed `h-14` (source: pkg:src/components/MTextField.vue:144-157; pkg:src/components/MTextField.vue:226-238; pkg:src/composables/_fieldLayout.ts:53-75).
 - The `#trailing` slot sits in an absolutely positioned box at `end-2`, vertically centred; the input reserves `pe-12` for it (clear button: `end-3`, 24px) (source: pkg:src/components/MTextField.vue:142; pkg:src/components/MTextField.vue:293-304).
 
 ## Accessibility
@@ -141,7 +141,7 @@ const name = ref('')
 </script>
 
 <template>
-  <MTextField v-model="name" label="Nazwa" />
+  <MTextField v-model="name" label="Name" />
 </template>
 ```
 
@@ -167,9 +167,9 @@ const invalid = computed(() => touched.value && !/^\S+@\S+\.\S+$/.test(email.val
     autocomplete="email"
     clearable
     required
-    hint="Na ten adres wyślemy potwierdzenie"
+    hint="We will send the confirmation to this address"
     :error="invalid"
-    error-label="Podaj poprawny adres e-mail"
+    error-label="Enter a valid email address"
     @focusout="touched = true"
   />
 </template>
@@ -197,7 +197,7 @@ function clearAndFocus() {
   <MTextField
     ref="field"
     v-model="note"
-    label="Notatka"
+    label="Note"
     multiline
     auto-grow
     :rows="2"
@@ -206,7 +206,7 @@ function clearAndFocus() {
     @debounced="emit('save', $event)"
   >
     <template #trailing>
-      <MIconButton icon="backspace" label="Wyczyść i wpisz od nowa" @click="clearAndFocus" />
+      <MIconButton icon="backspace" label="Clear and type again" @click="clearAndFocus" />
     </template>
   </MTextField>
 </template>
@@ -238,7 +238,7 @@ function submit() {
   <MTextField
     ref="field"
     v-model="code"
-    label="Kod produktu lub lokalizacji"
+    label="Product or location code"
     variant="outlined"
     leading-icon="barcode_scanner"
     clearable

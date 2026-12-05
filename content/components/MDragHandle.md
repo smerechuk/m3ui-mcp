@@ -102,7 +102,7 @@ const dragging = ref(false)
   <div class="flex items-center gap-4 p-4">
     <MDragHandle :dragging="dragging" />
     <button type="button" @click="dragging = !dragging">
-      {{ dragging ? 'Puść' : 'Chwyć' }}
+      {{ dragging ? 'Release' : 'Grab' }}
     </button>
   </div>
 </template>
@@ -138,12 +138,12 @@ function key(e: KeyboardEvent) {
 
 <template>
   <div class="flex h-80">
-    <aside class="bg-surface-container p-4" :style="{ width: `${width}px` }">Panel boczny</aside>
+    <aside class="bg-surface-container p-4" :style="{ width: `${width}px` }">Side panel</aside>
     <div
       role="separator"
       tabindex="0"
       aria-orientation="vertical"
-      aria-label="Szerokość panelu bocznego"
+      aria-label="Side panel width"
       :aria-valuenow="width"
       aria-valuemin="200"
       aria-valuemax="480"
@@ -157,7 +157,7 @@ function key(e: KeyboardEvent) {
     >
       <MDragHandle :dragging="dragging" />
     </div>
-    <main class="min-w-0 flex-1 p-4">Treść</main>
+    <main class="min-w-0 flex-1 p-4">Content</main>
   </div>
 </template>
 ```

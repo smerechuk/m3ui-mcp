@@ -57,8 +57,8 @@ Pure function that moves tasks so that every dependency holds, keeping each task
 import { scheduleTasks, type GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
 
 const tasks: GanttTask[] = [
-  { id: 'a', name: 'Przyjęcie dostawy', start: '2026-03-02', end: '2026-03-04' },
-  { id: 'b', name: 'Rozmieszczenie', start: '2026-03-03', end: '2026-03-04', dependencies: ['a'] },
+  { id: 'a', name: 'Delivery receiving', start: '2026-03-02', end: '2026-03-04' },
+  { id: 'b', name: 'Put-away', start: '2026-03-03', end: '2026-03-04', dependencies: ['a'] },
 ]
 const planned = scheduleTasks(tasks)
 </script>
@@ -91,7 +91,7 @@ function pullIn() {
 </script>
 
 <template>
-  <MButton variant="tonal" icon="event_repeat" @click="pullIn">Przelicz od nowa</MButton>
+  <MButton variant="tonal" icon="event_repeat" @click="pullIn">Reschedule</MButton>
   <MGantt v-model:tasks="tasks" schedule="auto" :calendar="calendar" class="h-96">
     <MGanttControls />
   </MGantt>
@@ -115,17 +115,17 @@ const lastMoved = ref<string[]>([])
 function replan() {
   const next = scheduleTasks(tasks.value, { mode: 'push', calendar: {} })
   if (next === tasks.value) {
-    toast.info('Plan jest już spójny')
+    toast.info('The plan is already consistent')
     return
   }
   lastMoved.value = next.filter((t, i) => t !== tasks.value[i]).map((t) => t.name)
   tasks.value = next
-  toast.success(`Przesunięto: ${lastMoved.value.length}`)
+  toast.success(`Moved: ${lastMoved.value.length}`)
 }
 </script>
 
 <template>
-  <MButton icon="auto_fix_high" @click="replan">Sprawdź i popraw zależności</MButton>
+  <MButton icon="auto_fix_high" @click="replan">Check and fix dependencies</MButton>
   <p v-if="lastMoved.length">{{ lastMoved.join(', ') }}</p>
 </template>
 ```
@@ -172,7 +172,7 @@ const planned = computed(() => scheduleTasks(props.tasks, { calendar: calendar.v
     :tasks="planned"
     schedule="auto"
     :calendar="calendar"
-    label="Plan inwentaryzacji"
+    label="Stocktake plan"
     class="h-96"
     @update:tasks="emit('update:tasks', $event)"
   >

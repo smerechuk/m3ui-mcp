@@ -106,7 +106,7 @@ the dialog is reported.
 
 ## Practical notes
 
-Confirmation dialogs in the warehouse flows ("Zakończyć zbieranie?") should use `MConfirmDialog` with `danger` for
+Confirmation dialogs in the warehouse flows ("Finish picking?") should use `MConfirmDialog` with `danger` for
 destructive actions. `MDialog` traps focus since 1.11.0; give the control that should take focus first `autofocus`
 (otherwise the first control gets it) and keep the scanner input out of the page behind it; see
 `a11y-patterns.md` for the trap pattern. Never rely on a native `<dialog>` result code: read the answer from the

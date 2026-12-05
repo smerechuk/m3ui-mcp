@@ -86,8 +86,8 @@ import { MSplitter } from '@m3ui-vue/m3ui-vue'
 <template>
   <div class="h-80">
     <MSplitter>
-      <template #first><div class="p-4">Lewy panel</div></template>
-      <template #second><div class="p-4">Prawy panel</div></template>
+      <template #first><div class="p-4">Left panel</div></template>
+      <template #second><div class="p-4">Right panel</div></template>
     </MSplitter>
   </div>
 </template>
@@ -104,10 +104,10 @@ import { MSplitter } from '@m3ui-vue/m3ui-vue'
   <div class="h-[28rem] rounded-xl border border-outline-variant">
     <MSplitter :initial-split="25" :min="15" :max="45">
       <template #first>
-        <nav class="p-2" aria-label="Katalogi">Drzewo katalogów</nav>
+        <nav class="p-2" aria-label="Folders">Folder tree</nav>
       </template>
       <template #second>
-        <main class="bg-surface-container-low p-4">Zawartość wybranego katalogu</main>
+        <main class="bg-surface-container-low p-4">Contents of the selected folder</main>
       </template>
     </MSplitter>
   </div>
@@ -129,12 +129,12 @@ const wide = computed(() => widthClass.value !== 'compact' && widthClass.value !
 <template>
   <div class="h-dvh">
     <MSplitter v-if="wide" direction="vertical" :initial-split="60" :min="30" :max="80">
-      <template #first><section class="p-4">Edytor</section></template>
-      <template #second><section class="bg-surface-container p-4">Wynik</section></template>
+      <template #first><section class="p-4">Editor</section></template>
+      <template #second><section class="bg-surface-container p-4">Result</section></template>
     </MSplitter>
     <div v-else class="flex h-full flex-col">
-      <section class="min-h-0 flex-1 overflow-auto p-4">Edytor</section>
-      <section class="min-h-0 flex-1 overflow-auto bg-surface-container p-4">Wynik</section>
+      <section class="min-h-0 flex-1 overflow-auto p-4">Editor</section>
+      <section class="min-h-0 flex-1 overflow-auto bg-surface-container p-4">Result</section>
     </div>
   </div>
 </template>

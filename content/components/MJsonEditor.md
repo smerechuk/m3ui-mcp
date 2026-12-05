@@ -106,7 +106,7 @@ const config = ref({ enabled: true, retries: 3 })
 </template>
 ```
 
-### Typical: custom Polish labels and bounded height
+### Typical: custom labels and bounded height
 
 ```vue
 <script setup lang="ts">
@@ -115,12 +115,12 @@ import { MJsonEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 
 type JsonEditorLabels = NonNullable<InstanceType<typeof MJsonEditor>['$props']['labels']>
 
-const payload = ref({ warehouse: 'WAW-1', zones: ['A', 'B'] })
+const payload = ref({ warehouse: 'BER-1', zones: ['A', 'B'] })
 const labels: JsonEditorLabels = {
-  valid: 'Poprawny',
-  invalid: 'Błędny',
-  format: 'Formatuj',
-  minify: 'Minimalizuj',
+  valid: 'Valid',
+  invalid: 'Invalid',
+  format: 'Format',
+  minify: 'Minify',
 }
 </script>
 
@@ -143,7 +143,7 @@ import { MSelect } from '@m3ui-vue/m3ui-vue'
 import { MJsonEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 
 const presets: Record<string, unknown> = {
-  courier: { carrier: 'InPost', service: 'Paczkomat', maxWeightKg: 25 },
+  courier: { carrier: 'DHL', service: 'Parcel locker', maxWeightKg: 25 },
   pallet: { carrier: 'DHL Freight', service: 'EuroPallet', maxWeightKg: 800 },
 }
 

@@ -82,13 +82,13 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 import { MOrderTicket } from '@m3ui-vue/m3ui-vue'
 
 const items = [
-  { id: 1, name: 'Karton 30x20x15', quantity: 2 },
-  { id: 2, name: 'Folia bąbelkowa', quantity: 1, note: 'Owinąć podwójnie' },
+  { id: 1, name: 'Box 30x20x15', quantity: 2 },
+  { id: 2, name: 'Bubble wrap', quantity: 1, note: 'Wrap twice' },
 ]
 </script>
 
 <template>
-  <MOrderTicket number="ZAM-42" title="Stanowisko 3" :created-at="Date.now() - 180_000" :items="items" />
+  <MOrderTicket number="ORD-42" title="Station 3" :created-at="Date.now() - 180_000" :items="items" />
 </template>
 ```
 
@@ -102,14 +102,14 @@ import { MOrderTicket, MButton } from '@m3ui-vue/m3ui-vue'
 const items = [
   {
     id: 'sku-1',
-    name: 'Zestaw śrub M6',
+    name: 'M6 screw set',
     quantity: 3,
     modifiers: [
-      { label: 'Etykieta ostrzegawcza', kind: 'add' as const },
-      { label: 'Bez faktury papierowej', kind: 'remove' as const },
+      { label: 'Warning label', kind: 'add' as const },
+      { label: 'No paper invoice', kind: 'remove' as const },
     ],
   },
-  { id: 'sku-2', name: 'Wkrętak krzyżakowy', note: 'Sprawdź partię B' },
+  { id: 'sku-2', name: 'Phillips screwdriver', note: 'Check batch B' },
 ]
 
 const done = ref<(string | number)[]>(['sku-1'])
@@ -120,19 +120,19 @@ const completed = ref(false)
   <MOrderTicket
     v-model:done="done"
     number="A-17"
-    title="Kurier InPost"
+    title="DHL courier"
     icon="local_shipping"
     :created-at="Date.now() - 12 * 60_000"
     :items="items"
     :warn-after="10"
     :late-after="20"
-    note="Priorytet przed 15:00"
+    note="Priority before 3 pm"
     class="max-w-sm"
     @complete="completed = true"
   >
     <template #actions="{ allDone, elapsed }">
       <MButton variant="filled" :disabled="!allDone" class="w-full">
-        {{ allDone ? `Zamknij (${Math.floor(elapsed / 60)}m)` : 'Zaznacz wszystkie pozycje' }}
+        {{ allDone ? `Close (${Math.floor(elapsed / 60)}m)` : 'Check all items' }}
       </MButton>
     </template>
   </MOrderTicket>
@@ -146,10 +146,10 @@ const completed = ref(false)
 <script setup lang="ts">
 const activeDone = ref<(string | number)[]>([])
 const activeItems = [
-  { id: 101, name: 'Kubek termiczny 500ml', quantity: 2, modifiers: [{ label: 'Sektor A-04-02', kind: 'info' as const }] },
-  { id: 102, name: 'Bidon sportowy', quantity: 1, modifiers: [{ label: 'Sektor B-01-08', kind: 'info' as const }] },
+  { id: 101, name: 'Travel mug 500ml', quantity: 2, modifiers: [{ label: 'Sector A-04-02', kind: 'info' as const }] },
+  { id: 102, name: 'Sports bottle', quantity: 1, modifiers: [{ label: 'Sector B-01-08', kind: 'info' as const }] },
 ]
-const archivedItems = [{ id: 201, name: 'Termos stalowy 1L', quantity: 1 }]
+const archivedItems = [{ id: 201, name: 'Steel flask 1L', quantity: 1 }]
 </script>
 
 <template>
@@ -157,21 +157,21 @@ const archivedItems = [{ id: 201, name: 'Termos stalowy 1L', quantity: 1 }]
     <MOrderTicket
       v-model:done="activeDone"
       number="ORD-8841"
-      title="Koszyk K-02 · DPD"
+      title="Basket K-02 · DPD"
       icon="shopping_basket"
       :created-at="Date.now() - 22 * 60_000"
       :items="activeItems"
     >
       <template #header>
         <div class="mt-1 flex gap-1.5">
-          <MChip tone="tertiary">Ekspres</MChip>
+          <MChip tone="tertiary">Express</MChip>
         </div>
       </template>
     </MOrderTicket>
 
     <MOrderTicket
       number="ORD-8839"
-      title="Spakowane · DHL"
+      title="Packed · DHL"
       icon="check_circle"
       :created-at="Date.now() - 600_000"
       :finished-at="Date.now() - 420_000"

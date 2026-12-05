@@ -92,9 +92,9 @@ const open = ref(true)
 
 <template>
   <div class="relative h-96 overflow-hidden rounded-xl bg-surface-container">
-    <MButton class="m-3" @click="open = true">Otwórz okno</MButton>
-    <MWindow v-model="open" title="Notatki" icon="sticky_note_2">
-      <p class="p-4 text-body-large text-on-surface">Treść okna.</p>
+    <MButton class="m-3" @click="open = true">Open window</MButton>
+    <MWindow v-model="open" title="Notes" icon="sticky_note_2">
+      <p class="p-4 text-body-large text-on-surface">Window content.</p>
     </MWindow>
   </div>
 </template>
@@ -113,10 +113,10 @@ const plan = ref(true)
 
 <template>
   <div class="relative h-[32rem] overflow-hidden bg-surface-container-lowest">
-    <MWindow v-model="orders" title="Zamówienia" icon="receipt_long" :x="20" :y="20" width="420px" height="360px" snap reset-position>
-      <div class="p-4 text-body-large">Lista zamówień</div>
+    <MWindow v-model="orders" title="Orders" icon="receipt_long" :x="20" :y="20" width="420px" height="360px" snap reset-position>
+      <div class="p-4 text-body-large">Order list</div>
     </MWindow>
-    <MWindow v-model="plan" title="Plan magazynu" icon="map" :x="480" :y="60" width="460px" height="360px" snap :min-width="320">
+    <MWindow v-model="plan" title="Warehouse plan" icon="map" :x="480" :y="60" width="460px" height="360px" snap :min-width="320">
       <div class="p-4 text-body-large">Plan</div>
     </MWindow>
   </div>
@@ -137,11 +137,11 @@ const winB = ref<InstanceType<typeof MWindow> | null>(null)
 
 <template>
   <div class="relative h-[32rem] overflow-hidden">
-    <MWindow ref="winA" v-model="open.a" title="Okno A" offscreen @focus="console.log('A na wierzchu')">
-      <template #actions><MIconButton icon="push_pin" label="Przypnij" size="xs" /></template>
+    <MWindow ref="winA" v-model="open.a" title="Window A" offscreen @focus="console.log('A on top')">
+      <template #actions><MIconButton icon="push_pin" label="Pin" size="xs" /></template>
       A
     </MWindow>
-    <MWindow ref="winB" v-model="open.b" title="Okno B" :x="200" :y="120" @maximize="(m: boolean) => console.log(m)">B</MWindow>
+    <MWindow ref="winB" v-model="open.b" title="Window B" :x="200" :y="120" @maximize="(m: boolean) => console.log(m)">B</MWindow>
     <div class="absolute inset-x-0 bottom-0 z-50 flex gap-2 bg-surface-container p-2">
       <MButton variant="text" @click="open.a = true; winA?.focus()">A</MButton>
       <MButton variant="text" @click="open.b = true; winB?.focus()">B</MButton>
@@ -161,7 +161,7 @@ onMounted(() => (open.value = true))
 
 <template>
   <div class="relative h-96">
-    <MWindow v-model="open" title="Podgląd" width="360px" height="240px">Treść</MWindow>
+    <MWindow v-model="open" title="Preview" width="360px" height="240px">Content</MWindow>
   </div>
 </template>
 ```

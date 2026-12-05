@@ -100,7 +100,7 @@ import { MChip } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MChip tone="warning" icon="warning">Niski stan</MChip>
+  <MChip tone="warning" icon="warning">Low stock</MChip>
 </template>
 ```
 - Width: set `class="max-w-32"` on the chip to limit it; the typed label is `whitespace-nowrap` and does not truncate by itself (source: pkg:src/components/MChip.vue:225).
@@ -112,7 +112,7 @@ import { MChip } from '@m3ui-vue/m3ui-vue'
 - The remove buttons have the label `locale.remove` ("Remove" by default); provide a custom `M3Locale` to localise it (source: pkg:src/components/MChip.vue:233; pkg:src/components/MChip.vue:263; pkg:src/composables/useLocale.ts:696; pkg:src/__tests__/MChip.test.ts:17-19).
 - A generic non-clickable chip is a plain `span`: not focusable, not announced as a control (source: pkg:src/components/MChip.vue:242-246).
 - Focus: typed chips ring the whole container when the inner button is focus-visible (source: pkg:src/components/MChip.vue:199).
-- Status conveyed only by tone colour is not accessible: keep the text ("Zebrane", "Błąd") and optionally an `icon` (inferred from source: pkg:src/components/MChip.vue:257).
+- Status conveyed only by tone colour is not accessible: keep the text ("Picked", "Error") and optionally an `icon` (inferred from source: pkg:src/components/MChip.vue:257).
 - The check that slides in on a selected filter chip is `aria-hidden`; the state is exposed by `aria-pressed` (source: pkg:src/components/MChip.vue:222; pkg:src/__tests__/MChip.test.ts:42-43).
 
 ## SSR / Nuxt
@@ -130,7 +130,7 @@ import { MChip } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MChip tone="success" icon="check_circle">Spakowane</MChip>
+  <MChip tone="success" icon="check_circle">Packed</MChip>
 </template>
 ```
 
@@ -146,9 +146,9 @@ const mine = ref(true)
 </script>
 
 <template>
-  <div class="flex flex-wrap gap-2" role="group" aria-label="Filtry zamówień">
-    <MChip v-model:selected="urgent" type="filter" icon="priority_high">Pilne</MChip>
-    <MChip v-model:selected="mine" type="filter">Moje zbiórki</MChip>
+  <div class="flex flex-wrap gap-2" role="group" aria-label="Order filters">
+    <MChip v-model:selected="urgent" type="filter" icon="priority_high">Urgent</MChip>
+    <MChip v-model:selected="mine" type="filter">My pick lists</MChip>
   </div>
 </template>
 ```
@@ -160,7 +160,7 @@ const mine = ref(true)
 import { ref } from 'vue'
 import { MAvatar, MChip } from '@m3ui-vue/m3ui-vue'
 
-const people = ref(['Anna Nowak', 'Jan Kowalski'])
+const people = ref(['Anna Smith', 'John Miller'])
 const carrier = ref(false)
 
 function remove(name: string) {
@@ -174,7 +174,7 @@ function remove(name: string) {
       <template #avatar><MAvatar :name="p" :size="24" /></template>
       {{ p }}
     </MChip>
-    <MChip v-model:selected="carrier" type="filter" trailing-icon="arrow_drop_down">Kurier</MChip>
+    <MChip v-model:selected="carrier" type="filter" trailing-icon="arrow_drop_down">Courier</MChip>
   </div>
 </template>
 ```

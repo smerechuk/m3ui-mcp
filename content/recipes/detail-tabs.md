@@ -44,22 +44,22 @@ import { MAvatar, MButton, MCard, MChip, MList, MListItem, MTabs, MTopAppBar } f
 
 const tab = ref('overview')
 const tabs = [
-  { value: 'overview', label: 'Przegląd', icon: 'person' },
-  { value: 'orders', label: 'Zamówienia', icon: 'receipt_long' },
-  { value: 'notes', label: 'Notatki', icon: 'sticky_note_2' },
+  { value: 'overview', label: 'Overview', icon: 'person' },
+  { value: 'orders', label: 'Orders', icon: 'receipt_long' },
+  { value: 'notes', label: 'Notes', icon: 'sticky_note_2' },
 ]
 
-const customer = { name: 'Anna Kowalska', company: 'Sklep Północ', email: 'anna@example.com', phone: '+48 600 100 200' }
+const customer = { name: 'Anna Clark', company: 'North Store', email: 'anna@example.com', phone: '+1 202 555 0100' }
 const orders = [
-  { id: '1042', date: '2 gru 2026', total: '249,00 zł', status: 'Wysłane' },
-  { id: '1031', date: '28 lis 2026', total: '89,90 zł', status: 'Dostarczone' },
+  { id: '1042', date: 'Dec 2, 2026', total: '$249.00', status: 'Shipped' },
+  { id: '1031', date: 'Nov 28, 2026', total: '$89.90', status: 'Delivered' },
 ]
-const notes = ['Woli dostawę paczkomatem.', 'Faktura na firmę, NIP w profilu.']
+const notes = ['Prefers parcel locker delivery.', 'Invoice to the company; tax ID in the profile.']
 </script>
 
 <template>
   <div class="flex min-h-dvh flex-col bg-surface">
-    <MTopAppBar title="Klient" navigation-icon="arrow_back" navigation-label="Wróć" />
+    <MTopAppBar title="Customer" navigation-icon="arrow_back" navigation-label="Back" />
 
     <div class="mx-auto flex w-full max-w-3xl flex-col gap-4 p-4">
       <MCard>
@@ -69,11 +69,11 @@ const notes = ['Woli dostawę paczkomatem.', 'Faktura na firmę, NIP w profilu.'
             <h1 class="truncate text-title-large text-on-surface">{{ customer.name }}</h1>
             <p class="truncate text-body-medium text-on-surface-variant">{{ customer.company }}</p>
           </div>
-          <MChip>Stały klient</MChip>
+          <MChip>Regular customer</MChip>
         </div>
         <div class="mt-4 flex flex-wrap gap-2">
-          <MButton icon="call" variant="tonal">Zadzwoń</MButton>
-          <MButton icon="mail" variant="text">Napisz</MButton>
+          <MButton icon="call" variant="tonal">Call</MButton>
+          <MButton icon="mail" variant="text">Write</MButton>
         </div>
       </MCard>
 
@@ -81,14 +81,14 @@ const notes = ['Woli dostawę paczkomatem.', 'Faktura na firmę, NIP w profilu.'
 
       <MList v-if="tab === 'overview'">
         <MListItem title="E-mail" :subtitle="customer.email" icon="mail" />
-        <MListItem title="Telefon" :subtitle="customer.phone" icon="call" />
+        <MListItem title="Phone" :subtitle="customer.phone" icon="call" />
       </MList>
 
       <MList v-else-if="tab === 'orders'">
         <MListItem
           v-for="o in orders"
           :key="o.id"
-          :title="`Zamówienie ${o.id}`"
+          :title="`Order ${o.id}`"
           :subtitle="o.date"
           :trailing-text="o.total"
           :overline="o.status"
@@ -118,4 +118,4 @@ At 840 dp and wider a detail with two main sections often reads better as two co
 - No panels and no tab roles: `MTabs` renders plain buttons, without `role="tablist"`/`role="tab"`, arrow-key navigation or `aria-controls`. Give each section a heading so screen-reader users know where they are, or switch to `MSegmentedButton` for two or three views (source: pkg:src/components/MTabs.vue:260).
 - `v-if` destroys a section on every switch (its scroll position, a half-typed note); use `v-show` for sections with forms.
 - Tab `value`s must be unique: they are the keys and the match for `v-model`.
-- Fixed tabs share the width equally and long labels wrap inside a fixed-height tab; with long Polish labels or more than four tabs use `scrollable`.
+- Fixed tabs share the width equally and long labels wrap inside a fixed-height tab; with long translated labels or more than four tabs use `scrollable`.

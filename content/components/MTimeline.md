@@ -101,14 +101,14 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 import { MTimeline } from '@m3ui-vue/m3ui-vue'
 
 const events = [
-  { title: 'Zamówienie utworzone', date: '08:12' },
-  { title: 'Zbieranie rozpoczęte', date: '08:40' },
-  { title: 'Zamówienie spakowane', date: '09:05', color: 'success' as const },
+  { title: 'Order created', date: '08:12' },
+  { title: 'Picking started', date: '08:40' },
+  { title: 'Order packed', date: '09:05', color: 'success' as const },
 ]
 </script>
 
 <template>
-  <MTimeline :items="events" aria-label="Historia zamówienia" />
+  <MTimeline :items="events" aria-label="Order history" />
 </template>
 ```
 
@@ -120,18 +120,18 @@ import { ref } from 'vue'
 import { MTimeline, MButton } from '@m3ui-vue/m3ui-vue'
 
 const steps = [
-  { title: 'Przyjęte', icon: 'inbox' },
-  { title: 'Zbieranie', icon: 'shopping_basket' },
-  { title: 'Pakowanie', icon: 'package_2' },
-  { title: 'Wysłane', icon: 'local_shipping' },
+  { title: 'Received', icon: 'inbox' },
+  { title: 'Picking', icon: 'shopping_basket' },
+  { title: 'Packing', icon: 'package_2' },
+  { title: 'Shipped', icon: 'local_shipping' },
 ]
 const current = ref(1)
 </script>
 
 <template>
   <div>
-    <MTimeline :items="steps" :current="current" orientation="horizontal" aria-label="Etapy zamówienia" />
-    <MButton variant="tonal" :disabled="current >= steps.length" @click="current++">Następny etap</MButton>
+    <MTimeline :items="steps" :current="current" orientation="horizontal" aria-label="Order stages" />
+    <MButton variant="tonal" :disabled="current >= steps.length" @click="current++">Next stage</MButton>
   </div>
 </template>
 ```
@@ -155,16 +155,16 @@ interface Entry {
 }
 
 const entries: Entry[] = [
-  { key: 1, group: 'Dzisiaj', title: 'Zmiana statusu', description: 'Zebrane → Do pakowania', date: '10:02', icon: 'swap_horiz', user: 'Zmiana A' },
-  { key: 2, group: 'Dzisiaj', title: 'Zbiórka zakończona', date: '09:41', icon: 'check_circle', color: 'success', user: 'Zmiana A' },
-  { key: 3, group: 'Wczoraj', title: 'Brak towaru na lokalizacji', date: '16:20', icon: 'error', color: 'error', user: 'Zmiana B' },
-  { key: 4, group: 'Wczoraj', title: 'Zamówienie utworzone', date: '15:58', icon: 'add_circle', user: 'System' },
+  { key: 1, group: 'Today', title: 'Status change', description: 'Picked → To pack', date: '10:02', icon: 'swap_horiz', user: 'Shift A' },
+  { key: 2, group: 'Today', title: 'Picking finished', date: '09:41', icon: 'check_circle', color: 'success', user: 'Shift A' },
+  { key: 3, group: 'Yesterday', title: 'Out of stock at the location', date: '16:20', icon: 'error', color: 'error', user: 'Shift B' },
+  { key: 4, group: 'Yesterday', title: 'Order created', date: '15:58', icon: 'add_circle', user: 'System' },
 ]
 const expanded = ref(false)
 </script>
 
 <template>
-  <MTimeline v-model:expanded="expanded" :items="entries" :limit="3" aria-label="Historia zamówienia">
+  <MTimeline v-model:expanded="expanded" :items="entries" :limit="3" aria-label="Order history">
     <template #item="{ item }">
       <MChip icon="person">{{ item.user }}</MChip>
     </template>
@@ -193,7 +193,7 @@ const items = computed(() =>
 </script>
 
 <template>
-  <MTimeline :items="items" :limit="5" dense aria-label="Historia zamówienia" />
+  <MTimeline :items="items" :limit="5" dense aria-label="Order history" />
 </template>
 ```
 

@@ -62,11 +62,11 @@ const selected = ref<OrderRow[]>([])
 const toast = useM3Toast()
 
 const columns: Column[] = [
-  { key: 'number', label: 'Numer', sortable: true, width: '9rem' },
+  { key: 'number', label: 'Number', sortable: true, width: '9rem' },
   { key: 'status', label: 'Status', sortable: true },
-  { key: 'items', label: 'Pozycje', sortable: true, align: 'right' },
+  { key: 'items', label: 'Items', sortable: true, align: 'right' },
   // Date as ISO (YYYY-MM-DD): string sort gives the correct chronological order.
-  { key: 'created', label: 'Utworzone', sortable: true }
+  { key: 'created', label: 'Created', sortable: true }
 ]
 
 function open(row: Record<string, any>) {
@@ -76,7 +76,7 @@ function open(row: Record<string, any>) {
 async function archiveSelected() {
   const ids = selected.value.map(row => row.id)
   await $fetch('/api/orders/archive', { method: 'POST', body: { ids } })
-  toast.success(`Zarchiwizowano zamówień: ${ids.length}`)
+  toast.success(`Orders archived: ${ids.length}`)
   selected.value = []
 }
 </script>
@@ -90,22 +90,22 @@ async function archiveSelected() {
     selectable
     sticky-header
     :per-page="25"
-    search-placeholder="Szukaj w tabeli"
-    empty-text="Brak zamówień"
+    search-placeholder="Search the table"
+    empty-text="No orders"
     @row-click="open"
   >
     <template #toolbar>
       <MButton v-if="selected.length" variant="tonal" icon="archive" @click="archiveSelected">
-        Archiwizuj ({{ selected.length }})
+        Archive ({{ selected.length }})
       </MButton>
     </template>
 
     <template #cell-status="{ value }">
-      <MChip :tone="value === 'Anulowane' ? 'error' : 'neutral'">{{ value }}</MChip>
+      <MChip :tone="value === 'Cancelled' ? 'error' : 'neutral'">{{ value }}</MChip>
     </template>
 
     <template #row-actions="{ row }">
-      <MIconButton icon="open_in_new" label="Otwórz zamówienie" :to="`/admin/orders/${row.id}`" />
+      <MIconButton icon="open_in_new" label="Open order" :to="`/admin/orders/${row.id}`" />
     </template>
   </MDataTable>
 </template>
@@ -123,8 +123,8 @@ interface ProductRow { id: string, sku: string, name: string, stock: number }
 
 const columns: Column[] = [
   { key: 'sku', label: 'SKU', sortable: true },
-  { key: 'name', label: 'Nazwa', sortable: true },
-  { key: 'stock', label: 'Stan', sortable: true, align: 'right' }
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'stock', label: 'Stock', sortable: true, align: 'right' }
 ]
 
 const rows = ref<ProductRow[]>([])
@@ -183,9 +183,9 @@ const { widthClass } = useM3WindowSizeClass()
 const asTable = computed(() => widthClass.value !== 'compact' && widthClass.value !== 'medium')
 
 const columns: Column[] = [
-  { key: 'number', label: 'Numer', sortable: true },
+  { key: 'number', label: 'Number', sortable: true },
   { key: 'status', label: 'Status', sortable: true },
-  { key: 'items', label: 'Pozycje', sortable: true, align: 'right' }
+  { key: 'items', label: 'Items', sortable: true, align: 'right' }
 ]
 </script>
 
@@ -196,7 +196,7 @@ const columns: Column[] = [
       v-for="row in rows"
       :key="row.id"
       :title="row.number"
-      :subtitle="`${row.items} pozycji`"
+      :subtitle="`${row.items} items`"
       :trailing-text="row.status"
       :to="`/orders/${row.id}`"
     />
@@ -210,13 +210,13 @@ Do not render `MDataTable` below 840 px: the table scrolls horizontally inside i
 
 ## Wide window
 
-Use the table from 840 px up. Pin the identifying column with `pinned: 'left'` when there are more than five columns, set `stickyHeader` inside a scrolling container with a height, and use `dense` (36 px rows) only for expert views; the default rows are 48 px. Put bulk actions in the `toolbar` slot: the table itself shows "N zaznaczone" next to them (source: pkg:src/components/MDataTable.vue:461-509). For row details keep a click on the row (`rowClick`) and open a side sheet or a page.
+Use the table from 840 px up. Pin the identifying column with `pinned: 'left'` when there are more than five columns, set `stickyHeader` inside a scrolling container with a height, and use `dense` (36 px rows) only for expert views; the default rows are 48 px. Put bulk actions in the `toolbar` slot: the table itself shows "N selected" next to them (source: pkg:src/components/MDataTable.vue:461-509). For row details keep a click on the row (`rowClick`) and open a side sheet or a page.
 
 ## Pitfalls
 
 - Sorting is internal unless you bind `v-model:sort` (since 1.11.0, `{ key, dir }` or `null`): bind it to keep the sort in the URL or on the device, and `v-model:hidden-columns` for the column menu. Local sorting cycles ascending, descending, none, and compares `String(value)` with `localeCompare` and numeric collation, which is correct for numbers and ISO dates but not for formatted dates ("12.03.2026") (source: pkg:src/components/MDataTable.vue:67-80; pkg:src/components/MDataTable.vue:201-232; pkg:src/components/MDataTable.vue:240-259). With `serverSide` the sort also arrives in `fetch` as `sortKey` / `sortDir` (source: pkg:src/components/MDataTable.vue:281-307).
 - `searchable` is on by default and filters only the visible, non-hidden columns by substring of `String(value)`. If you have your own filter bar, set `:searchable="false"`.
-- Since 1.11.1 the footer counter and the selected-count pill use the locale's plural forms ("25 rekordów", "Zaznaczono: 3" with `plLocale`). `records-text` and `selected-text` take a template with `{count}` (plural blocks allowed); a bare word is shown after the number unchanged, so "pozycje" would read "1 pozycje" (source: pkg:src/components/MDataTable.vue:479; pkg:src/components/MDataTable.vue:636; pkg:src/composables/_countLabel.ts:8-10).
+- Since 1.11.1 the footer counter and the selected-count pill use the locale's plural forms ("25 Datensätze", "3 ausgewählt" with `deLocale`). `records-text` and `selected-text` take a template with `{count}` (plural blocks allowed); a bare word is shown after the number unchanged, so "entries" would read "1 entries" (source: pkg:src/components/MDataTable.vue:479; pkg:src/components/MDataTable.vue:636; pkg:src/composables/_countLabel.ts:8-10).
 - Selection compares rows by `rowKey` (default `id`), so it survives a refetch that returns new objects with the same ids; the selected array still holds the old objects, so read fresh data by id (source: pkg:src/components/MDataTable.vue:313-333). "Select all" selects only the rows on the current page.
 - A click on a row emits `rowClick` only when `selectOnRowClick` is off, and rows have no `tabindex` or key handler; sortable headers are clickable cells without `aria-sort` or keyboard handling (inferred from source: pkg:src/components/MDataTable.vue:584-618). Always add a real link or button in a cell or in `row-actions` for keyboard users.
 - The `row-actions` slot adds the trailing column only when it is passed; do not wrap it in `v-if` on the `<template>` unless the condition is stable (source: pkg:src/components/MDataTable.vue:186-199).

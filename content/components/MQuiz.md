@@ -176,16 +176,16 @@ const questions = [
   {
     id: 'z1',
     type: 'single' as const,
-    prompt: 'Który przycisk zatwierdza spakowanie zamówienia?',
-    options: ['Anuluj', 'Zakończ pakowanie', 'Wstrzymaj'],
+    prompt: 'Which button confirms that the order is packed?',
+    options: ['Cancel', 'Finish packing', 'Pause'],
     answer: 1,
-    explanation: 'Po zeskanowaniu wszystkich pozycji użyj "Zakończ pakowanie".',
+    explanation: 'After scanning all items, use "Finish packing".',
   },
   {
     id: 'z2',
     type: 'text' as const,
-    prompt: 'Wpisz prefiks lokalizacji w strefie A:',
-    answer: ['Strefa A', 'A'],
+    prompt: 'Enter the location prefix in zone A:',
+    answer: ['Zone A', 'A'],
   },
 ]
 </script>
@@ -203,17 +203,17 @@ const questions = [
       <template #result="{ result, retry }">
         <div class="flex flex-col items-center gap-3 rounded-lg bg-surface-container p-6 text-center">
           <p class="text-headline-small">
-            {{ result.passed ? 'Szkolenie zaliczone' : 'Wymagana powtórka' }}
+            {{ result.passed ? 'Training passed' : 'Retake required' }}
           </p>
           <p class="text-body-large text-on-surface-variant">
-            Wynik: {{ result.score }} / {{ result.total }} ({{ result.percent }}%)
+            Score: {{ result.score }} / {{ result.total }} ({{ result.percent }}%)
           </p>
-          <MButton variant="tonal" icon="replay" @click="retry">Rozpocznij ponownie</MButton>
+          <MButton variant="tonal" icon="replay" @click="retry">Start again</MButton>
         </div>
       </template>
     </MQuiz>
 
-    <MButton variant="text" class="self-start" @click="quizRef?.restart()">Resetuj test</MButton>
+    <MButton variant="text" class="self-start" @click="quizRef?.restart()">Reset the quiz</MButton>
   </div>
 </template>
 ```

@@ -72,7 +72,7 @@ import { vRipple } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <div v-ripple class="cursor-pointer rounded-xl bg-surface-container p-4 text-on-surface">
-    Dotknij mnie
+    Tap me
   </div>
 </template>
 ```
@@ -135,8 +135,8 @@ const ripple = computed(() => ({ disabled: props.busy, color: props.tone }))
 ```vue
 <!-- nuxt -->
 <template>
-  <NuxtLink v-ripple to="/zamowienia" class="block rounded-xl bg-surface-container p-4 text-on-surface">
-    Zamówienia
+  <NuxtLink v-ripple to="/orders" class="block rounded-xl bg-surface-container p-4 text-on-surface">
+    Orders
   </NuxtLink>
 </template>
 ```
@@ -165,7 +165,7 @@ defineEmits<{ select: [] }>()
     @keydown.enter="$emit('select')"
   >
     <span class="min-w-0 truncate text-body-large" :title="name">{{ name }}</span>
-    <span class="text-label-large text-on-surface-variant">{{ quantity }} szt.</span>
+    <span class="text-label-large text-on-surface-variant">{{ quantity }} pcs</span>
   </div>
 </template>
 ```

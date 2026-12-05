@@ -85,8 +85,8 @@ import { MMap, MMapMarker } from '@m3ui-vue/m3ui-vue/map'
 </script>
 
 <template>
-  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[21.01, 52.23]" :zoom="12" class="h-96 w-full">
-    <MMapMarker :lng-lat="[21.01, 52.23]" />
+  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[13.4, 52.52]" :zoom="12" class="h-96 w-full">
+    <MMapMarker :lng-lat="[13.4, 52.52]" />
   </MMap>
 </template>
 ```
@@ -99,7 +99,7 @@ import { ref } from 'vue'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { MMap, MMapMarker } from '@m3ui-vue/m3ui-vue/map'
 
-const coords = ref<[number, number]>([16.9252, 52.4064])
+const coords = ref<[number, number]>([12.3752, 51.3464])
 </script>
 
 <template>
@@ -107,14 +107,14 @@ const coords = ref<[number, number]>([16.9252, 52.4064])
     <MMap map-style="https://demotiles.maplibre.org/style.json" :center="coords" :zoom="13" class="h-96 w-full rounded-xl">
       <MMapMarker v-model:lng-lat="coords" draggable color="#006a6a">
         <template #popup>
-          <p class="font-medium">Punkt rozładunku</p>
+          <p class="font-medium">Unloading point</p>
           <p class="text-body-small text-on-surface-variant">
             {{ coords[0].toFixed(5) }}, {{ coords[1].toFixed(5) }}
           </p>
         </template>
       </MMapMarker>
     </MMap>
-    <p class="text-body-small">Przeciągnij pinezkę, aby skorygować punkt odbioru.</p>
+    <p class="text-body-small">Drag the pin to adjust the pickup point.</p>
   </div>
 </template>
 ```
@@ -136,14 +136,14 @@ interface Courier {
 }
 
 const couriers = ref<Courier[]>([
-  { id: 'c1', label: 'Kurier #1', lngLat: [19.93, 50.06], heading: 45 },
-  { id: 'c2', label: 'Kurier #2', lngLat: [19.96, 50.07], heading: 210 },
+  { id: 'c1', label: 'Courier #1', lngLat: [11.565, 48.137], heading: 45 },
+  { id: 'c2', label: 'Courier #2', lngLat: [11.595, 48.147], heading: 210 },
 ])
 const activeId = ref<string | null>(null)
 </script>
 
 <template>
-  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[19.945, 50.065]" :zoom="13" class="h-[420px] w-full rounded-2xl">
+  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[11.58, 48.142]" :zoom="13" class="h-[420px] w-full rounded-2xl">
     <MMapMarker
       v-for="courier in couriers"
       :key="courier.id"
@@ -162,7 +162,7 @@ const activeId = ref<string | null>(null)
       <template #popup>
         <div class="flex flex-col gap-1">
           <span class="text-label-large">{{ courier.label }}</span>
-          <span class="text-body-small text-on-surface-variant">Kurs: {{ courier.heading }}°</span>
+          <span class="text-body-small text-on-surface-variant">Heading: {{ courier.heading }}°</span>
         </div>
       </template>
     </MMapMarker>
@@ -177,14 +177,14 @@ const activeId = ref<string | null>(null)
 <script setup lang="ts">
 import 'maplibre-gl/dist/maplibre-gl.css'
 
-const dock = ref<[number, number]>([18.6466, 54.352])
+const dock = ref<[number, number]>([9.9866, 53.552])
 </script>
 
 <template>
   <MMap map-style="https://demotiles.maplibre.org/style.json" :center="dock" :zoom="13" class="h-96 w-full rounded-xl">
     <MMapMarker v-model:lng-lat="dock" draggable>
       <template #popup>
-        <span>Rampa 4 · Gdańsk</span>
+        <span>Dock 4 · Hamburg</span>
       </template>
     </MMapMarker>
   </MMap>

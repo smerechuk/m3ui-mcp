@@ -122,7 +122,7 @@ function nightlyPrice(date: string) {
     :first-day-of-week="1"
     :prices="nightlyPrice"
     :unavailable="booked"
-    currency="PLN"
+    currency="EUR"
     highlight-deals
   />
 </template>
@@ -140,7 +140,7 @@ const range = ref<[string | null, string | null]>(['2026-12-04', '2026-12-07'])
 const lastConfirmed = ref('')
 
 function onConfirm(payload: { start: string; end: string; nights: number; total: number }) {
-  lastConfirmed.value = `${payload.start} → ${payload.end} (${payload.nights} nocy, ${payload.total} PLN)`
+  lastConfirmed.value = `${payload.start} → ${payload.end} (${payload.nights} nights, ${payload.total} EUR)`
 }
 </script>
 
@@ -152,26 +152,26 @@ function onConfirm(payload: { start: string; end: string; nights: number; total:
     :first-day-of-week="1"
     :prices="(d) => (d.endsWith('-05') ? 280 : 220)"
     :unavailable="['2026-12-12']"
-    currency="PLN"
+    currency="EUR"
     @change="onConfirm"
   >
     <template #day="{ day, price, state }">
       <span class="font-medium">{{ day }}</span>
-      <span v-if="price && state !== 'booked'" class="text-[10px]">{{ price }} zł</span>
+      <span v-if="price && state !== 'booked'" class="text-[10px]">${{ price }}</span>
     </template>
     <template #footer="{ start, end, nights, total, clear }">
       <div class="flex w-full flex-wrap items-center justify-between gap-2">
         <span class="text-body-medium">
-          {{ start && end ? `${start} – ${end} · ${nights} nocy · ${total} PLN` : 'Wybierz termin najmu sprzętu' }}
+          {{ start && end ? `${start} – ${end} · ${nights} nights · $${total}` : 'Pick the equipment rental dates' }}
         </span>
         <div class="flex gap-2">
-          <MButton v-if="start" variant="text" @click="clear">Wyczyść</MButton>
+          <MButton v-if="start" variant="text" @click="clear">Clear</MButton>
         </div>
       </div>
     </template>
   </MAvailabilityCalendar>
   <p v-if="lastConfirmed" class="mt-2 text-body-small text-on-surface-variant">
-    Zatwierdzono: {{ lastConfirmed }}
+    Confirmed: {{ lastConfirmed }}
   </p>
 </template>
 ```
@@ -193,7 +193,7 @@ const closedNights = ['2026-12-25', '2026-12-26', '2027-01-01']
     :min-nights="1"
     :first-day-of-week="1"
     :unavailable="closedNights"
-    currency="PLN"
+    currency="EUR"
   />
 </template>
 ```

@@ -11,7 +11,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MTimePicker }
 related: [MTimePickerModal, MTimeScroll, MDatePicker, MScrollField]
-keywords: [time picker, hour minute, clock input, dropdown time, schedule, zegar]
+keywords: [time picker, hour minute, clock input, dropdown time, schedule]
 sources:
   - "pkg:src/components/MTimePicker.vue:14-47"
   - "pkg:src/components/MTimePicker.vue:49-149"
@@ -95,7 +95,7 @@ const time = ref<string | null>(null)
 </script>
 
 <template>
-  <MTimePicker v-model="time" label="Godzina" />
+  <MTimePicker v-model="time" label="Time" />
 </template>
 ```
 
@@ -114,11 +114,11 @@ const invalid = ref(false)
   <div class="w-64">
     <MTimePicker
       v-model="cutoff"
-      label="Godzina odcięcia"
+      label="Cut-off time"
       :minute-step="15"
       :error="invalid"
-      error-label="Podaj godzinę odcięcia"
-      hint="Przedziały co 15 minut"
+      error-label="Enter the cut-off time"
+      hint="15-minute steps"
     />
   </div>
 </template>
@@ -141,19 +141,19 @@ const isoTimestamp = computed(() => (date.value && time.value ? `${date.value}T$
     <div class="grid gap-4 sm:grid-cols-2">
       <MDatePicker
         v-model="date"
-        label="Data odbioru"
-        locale="pl-PL"
+        label="Pickup date"
+        locale="de-DE"
         field-bg="var(--color-surface-container-highest)"
       />
       <MTimePicker
         v-model="time"
-        label="Godzina odbioru"
+        label="Pickup time"
         :minute-step="10"
         field-bg="var(--color-surface-container-highest)"
       />
     </div>
     <p class="mt-3 text-body-small text-on-surface-variant">
-      Wybrano: {{ isoTimestamp ?? 'brak' }}
+      Selected: {{ isoTimestamp ?? 'none' }}
     </p>
   </MCard>
 </template>
@@ -170,8 +170,8 @@ const pickupEnd = ref<string | null>('17:00')
 
 <template>
   <div class="flex flex-wrap gap-3">
-    <MTimePicker v-model="pickupStart" label="Odbiór od" :minute-step="15" class="w-44" />
-    <MTimePicker v-model="pickupEnd" label="Odbiór do" :minute-step="15" class="w-44" />
+    <MTimePicker v-model="pickupStart" label="Pickup from" :minute-step="15" class="w-44" />
+    <MTimePicker v-model="pickupEnd" label="Pickup until" :minute-step="15" class="w-44" />
   </div>
 </template>
 ```

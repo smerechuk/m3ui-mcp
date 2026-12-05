@@ -68,7 +68,7 @@ gate a submit button on it. It displays and scores; it does not hold the passwor
   (inferred from source: pkg:src/components/MPasswordMeter.vue:51-62). Announce it yourself, for example by echoing the label into a polite live region or into the
   field's `aria-describedby` text.
 - The level is carried by color and by the label text, so it is not color-only (source: pkg:src/components/MPasswordMeter.vue:61).
-- It uses no `M3Locale` keys; pass Polish text in `labels` (source: pkg:src/components/MPasswordMeter.vue:20).
+- It uses no `M3Locale` keys; pass translated text in `labels` (source: pkg:src/components/MPasswordMeter.vue:20).
 
 ## SSR / Nuxt
 
@@ -90,13 +90,13 @@ const password = ref('')
 
 <template>
   <div class="flex max-w-sm flex-col gap-2">
-    <MTextField v-model="password" type="password" label="Hasło" />
+    <MTextField v-model="password" type="password" label="Password" />
     <MPasswordMeter :value="password" />
   </div>
 </template>
 ```
 
-### Typical: Polish labels and a gated button
+### Typical: custom labels and a gated button
 
 ```vue
 <script setup lang="ts">
@@ -105,15 +105,15 @@ import { MButton, MPasswordMeter, MTextField } from '@m3ui-vue/m3ui-vue'
 
 const password = ref('')
 const score = ref(-1)
-const labels = ['Bardzo słabe', 'Słabe', 'Średnie', 'Dobre', 'Silne']
+const labels = ['Very weak', 'Weak', 'Fair', 'Good', 'Strong']
 const canSubmit = computed(() => score.value >= 3)
 </script>
 
 <template>
   <form class="flex max-w-sm flex-col gap-3" @submit.prevent>
-    <MTextField v-model="password" type="password" label="Nowe hasło" />
+    <MTextField v-model="password" type="password" label="New password" />
     <MPasswordMeter :value="password" :labels="labels" :min-length="10" @score="score = $event" />
-    <MButton type="submit" :disabled="!canSubmit">Zmień hasło</MButton>
+    <MButton type="submit" :disabled="!canSubmit">Change password</MButton>
   </form>
 </template>
 ```
@@ -128,21 +128,21 @@ import { MPasswordMeter, MTextField } from '@m3ui-vue/m3ui-vue'
 const password = ref('')
 const confirm = ref('')
 const score = ref(-1)
-const labels = ['Bardzo słabe', 'Słabe', 'Średnie', 'Dobre', 'Silne']
+const labels = ['Very weak', 'Weak', 'Fair', 'Good', 'Strong']
 
-const spoken = computed(() => (score.value < 0 ? '' : `Siła hasła: ${labels[score.value]}`))
+const spoken = computed(() => (score.value < 0 ? '' : `Password strength: ${labels[score.value]}`))
 const matches = computed(() => password.value.length > 0 && password.value === confirm.value)
 const valid = computed(() => score.value >= 3 && matches.value && password.value.length >= 12)
 </script>
 
 <template>
   <div class="flex max-w-sm flex-col gap-3">
-    <MTextField v-model="password" type="password" label="Hasło" />
+    <MTextField v-model="password" type="password" label="Password" />
     <MPasswordMeter :value="password" :labels="labels" :min-length="12" @score="score = $event" />
     <p class="sr-only" aria-live="polite">{{ spoken }}</p>
-    <MTextField v-model="confirm" type="password" label="Powtórz hasło" />
-    <p v-if="confirm && !matches" class="text-body-small text-error">Hasła nie są takie same</p>
-    <p class="text-body-small text-on-surface-variant">{{ valid ? 'Gotowe' : 'Hasło musi mieć 12 znaków i być co najmniej dobre' }}</p>
+    <MTextField v-model="confirm" type="password" label="Repeat password" />
+    <p v-if="confirm && !matches" class="text-body-small text-error">The passwords do not match</p>
+    <p class="text-body-small text-on-surface-variant">{{ valid ? 'Done' : 'The password needs 12 characters and at least a good score' }}</p>
   </div>
 </template>
 ```
@@ -154,12 +154,12 @@ const valid = computed(() => score.value >= 3 && matches.value && password.value
 <script setup lang="ts">
 const password = defineModel<string>({ default: '' })
 const emit = defineEmits<{ strength: [score: number] }>()
-const labels = ['Bardzo słabe', 'Słabe', 'Średnie', 'Dobre', 'Silne']
+const labels = ['Very weak', 'Weak', 'Fair', 'Good', 'Strong']
 </script>
 
 <template>
   <div class="flex flex-col gap-2">
-    <MTextField v-model="password" type="password" label="Hasło" />
+    <MTextField v-model="password" type="password" label="Password" />
     <MPasswordMeter :value="password" :labels="labels" @score="emit('strength', $event)" />
   </div>
 </template>
@@ -167,9 +167,9 @@ const labels = ['Bardzo słabe', 'Słabe', 'Średnie', 'Dobre', 'Silne']
 
 ## Pitfalls
 
-- It is a heuristic: a 9-character `Haslo123!` scores 4 ("Strong") although it is a very common pattern. There is no dictionary, entropy or breach check
+- It is a heuristic: a 9-character `Passw0rd!` scores 4 ("Strong") although it is a very common pattern. There is no dictionary, entropy or breach check
   (source: pkg:src/components/MPasswordMeter.vue:27-35). Always enforce the policy on the server.
-- Characters outside ASCII letters and digits count as the special-character point, including Polish letters such as ł or ż; a lowercase word with diacritics earns that point
+- Characters outside ASCII letters and digits count as the special-character point, including letters with diacritics such as é or ñ; a lowercase word with diacritics earns that point
   (inferred from source: pkg:src/components/MPasswordMeter.vue:33).
 - The bar never shows zero segments for a non-empty value; the weakest password still fills one (source: pkg:src/components/MPasswordMeter.vue:39).
 - `@score` also fires on creation (with `-1` for an empty value); initialize your ref to `-1` to avoid a flash of "enabled" logic

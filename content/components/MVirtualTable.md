@@ -83,9 +83,9 @@ import { MVirtualTable } from '@m3ui-vue/m3ui-vue'
 
 const columns = [
   { key: 'id', label: '#', width: '5rem' },
-  { key: 'name', label: 'Nazwa' },
+  { key: 'name', label: 'Name' },
 ]
-const rows = Array.from({ length: 5000 }, (_, i) => ({ id: i + 1, name: `Pozycja ${i + 1}` }))
+const rows = Array.from({ length: 5000 }, (_, i) => ({ id: i + 1, name: `Item ${i + 1}` }))
 </script>
 
 <template>
@@ -106,8 +106,8 @@ const emit = defineEmits<{ open: [id: number] }>()
 
 const columns = [
   { key: 'sku', label: 'SKU', width: '9rem', sortable: true },
-  { key: 'name', label: 'Nazwa', sortable: true },
-  { key: 'qty', label: 'Stan', width: '6rem', align: 'right' as const, sortable: true },
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'qty', label: 'Stock', width: '6rem', align: 'right' as const, sortable: true },
 ]
 </script>
 
@@ -137,14 +137,14 @@ const filtered = computed(() => {
 })
 
 const columns = [
-  { key: 'name', label: 'Produkt', sortable: true },
-  { key: 'location', label: 'Lokalizacja', width: '12rem', sortable: true },
+  { key: 'name', label: 'Product', sortable: true },
+  { key: 'location', label: 'Location', width: '12rem', sortable: true },
 ]
 </script>
 
 <template>
   <div class="flex flex-col gap-3">
-    <MSearchField v-model="query" label="Szukaj w stanie" />
+    <MSearchField v-model="query" label="Search stock" />
     <MVirtualTable :columns="columns" :rows="filtered" :row-height="56" :overscan="12" max-height="70vh" />
   </div>
 </template>
@@ -160,9 +160,9 @@ const props = defineProps<{ rows: { id: string; name: string; location: string; 
 const emit = defineEmits<{ open: [id: string] }>()
 
 const columns = [
-  { key: 'name', label: 'Produkt', sortable: true },
-  { key: 'location', label: 'Lokalizacja', width: '10rem', sortable: true },
-  { key: 'qty', label: 'Stan', width: '6rem', align: 'right' as const, sortable: true },
+  { key: 'name', label: 'Product', sortable: true },
+  { key: 'location', label: 'Location', width: '10rem', sortable: true },
+  { key: 'qty', label: 'Stock', width: '6rem', align: 'right' as const, sortable: true },
 ]
 </script>
 
@@ -176,8 +176,8 @@ const columns = [
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-const columns = [{ key: 'name', label: 'Nazwa' }]
-const rows = Array.from({ length: 2000 }, (_, i) => ({ id: i, name: `Pozycja ${i}` }))
+const columns = [{ key: 'name', label: 'Name' }]
+const rows = Array.from({ length: 2000 }, (_, i) => ({ id: i, name: `Item ${i}` }))
 </script>
 
 <template>
@@ -187,7 +187,7 @@ const rows = Array.from({ length: 2000 }, (_, i) => ({ id: i, name: `Pozycja ${i
 
 ## Pitfalls
 
-- The footer text is hard-coded Spanish (`filas`, `mostrando`) and bypasses `M3Locale`, so a Polish interface shows Spanish under the table. There is no prop to change or hide it; cover it with your own layout (for example clip the footer from a wrapper) or choose `MTable` (source: pkg:src/components/MVirtualTable.vue:157-165).
+- The footer text is hard-coded Spanish (`filas`, `mostrando`) and bypasses `M3Locale`, so an interface in another language shows Spanish under the table. There is no prop to change or hide it; cover it with your own layout (for example clip the footer from a wrapper) or choose `MTable` (source: pkg:src/components/MVirtualTable.vue:157-165).
 - The default sort with a click goes through a locale-aware string comparison, so numbers sort numerically only when they look like plain digits; decimals with commas and dates in local formats sort as text (source: pkg:src/components/MVirtualTable.vue:58).
 - `rowHeight` must match the real content height. Cells are `overflow-hidden` and single line, so wrapped text or taller custom content is cut off (source: pkg:src/components/MVirtualTable.vue:139; pkg:src/components/MVirtualTable.vue:145).
 - `maxHeight` is a maximum: with few rows the body shrinks to `rows × rowHeight`; with many it scrolls inside the table, not the page. Use a viewport-relative value such as `60vh` for a full-screen list (source: pkg:src/components/MVirtualTable.vue:127-133).

@@ -108,9 +108,9 @@ import { MButton } from '@m3ui-vue/m3ui-vue'
 import { MFlow, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'root', position: { x: 0, y: 0 }, data: { label: 'Magazyn' } },
-  { id: 'a', position: { x: 0, y: 0 }, data: { label: 'Strefa A', subtitle: 'regały 1-12' } },
-  { id: 'b', position: { x: 0, y: 0 }, data: { label: 'Strefa B' } },
+  { id: 'root', position: { x: 0, y: 0 }, data: { label: 'Warehouse' } },
+  { id: 'a', position: { x: 0, y: 0 }, data: { label: 'Zone A', subtitle: 'racks 1-12' } },
+  { id: 'b', position: { x: 0, y: 0 }, data: { label: 'Zone B' } },
 ])
 const edges = ref<FlowEdge[]>([
   { id: 'e1', source: 'root', target: 'a' },
@@ -120,7 +120,7 @@ const flow = ref<InstanceType<typeof MFlow>>()
 
 function add() {
   const id = `n${nodes.value.length}`
-  nodes.value = [...nodes.value, { id, position: { x: 0, y: 0 }, data: { label: `Strefa ${id}` } }]
+  nodes.value = [...nodes.value, { id, position: { x: 0, y: 0 }, data: { label: `Zone ${id}` } }]
   edges.value = [...edges.value, { id: `r>${id}`, source: 'root', target: id }]
   // layout="tree" re-runs by itself when the shape changes; no history entry for that
 }
@@ -128,8 +128,8 @@ function add() {
 
 <template>
   <div class="flex gap-2">
-    <MButton variant="tonal" @click="add">Dodaj strefę</MButton>
-    <MButton variant="text" @click="flow?.layout('tree', { gap: 24 })">Uporządkuj (z cofnięciem)</MButton>
+    <MButton variant="tonal" @click="add">Add zone</MButton>
+    <MButton variant="text" @click="flow?.layout('tree', { gap: 24 })">Tidy up (undoable)</MButton>
   </div>
   <MFlow ref="flow" v-model:nodes="nodes" v-model:edges="edges" layout="tree" :layout-options="{ levelGap: 72 }" fit-view class="h-96" />
 </template>

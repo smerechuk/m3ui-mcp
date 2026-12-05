@@ -96,14 +96,14 @@ import { MRadioGroup } from '@m3ui-vue/m3ui-vue'
 
 const size = ref('md')
 const options = [
-  { label: 'Mały', value: 'sm' },
-  { label: 'Średni', value: 'md' },
-  { label: 'Duży', value: 'lg' },
+  { label: 'Small', value: 'sm' },
+  { label: 'Medium', value: 'md' },
+  { label: 'Large', value: 'lg' },
 ]
 </script>
 
 <template>
-  <MRadioGroup v-model="size" :options="options" label="Rozmiar" />
+  <MRadioGroup v-model="size" :options="options" label="Size" />
 </template>
 ```
 
@@ -116,10 +116,10 @@ import { MRadioGroup } from '@m3ui-vue/m3ui-vue'
 
 const priority = ref<'low' | 'normal' | 'high'>('normal')
 const options = [
-  { label: 'Niski', value: 'low' },
-  { label: 'Normalny', value: 'normal' },
-  { label: 'Pilny', value: 'high' },
-  { label: 'Natychmiast', value: 'now', disabled: true },
+  { label: 'Low', value: 'low' },
+  { label: 'Normal', value: 'normal' },
+  { label: 'Urgent', value: 'high' },
+  { label: 'Immediate', value: 'now', disabled: true },
 ]
 </script>
 
@@ -129,7 +129,7 @@ const options = [
     :options="options"
     direction="row"
     color="tertiary"
-    label="Priorytet"
+    label="Priority"
   />
 </template>
 ```
@@ -142,20 +142,20 @@ import { ref, watch } from 'vue'
 import { MRadioGroup } from '@m3ui-vue/m3ui-vue'
 
 const options = [
-  { label: 'Karton', value: 1 },
-  { label: 'Koperta', value: 2 },
-  { label: 'Paleta', value: 3 },
+  { label: 'Box', value: 1 },
+  { label: 'Envelope', value: 2 },
+  { label: 'Pallet', value: 3 },
 ]
 const packagingId = ref<number | null>(1)
 
 watch(packagingId, id => {
-  console.info('wybrano opakowanie', id)
+  console.info('packaging selected', id)
 })
 </script>
 
 <template>
   <div role="radiogroup" aria-labelledby="packaging-title" class="flex flex-col gap-2">
-    <h3 id="packaging-title" class="text-title-small">Opakowanie</h3>
+    <h3 id="packaging-title" class="text-title-small">Packaging</h3>
     <MRadioGroup v-model="packagingId" :options="options" />
   </div>
 </template>
@@ -175,7 +175,7 @@ const options = computed(() =>
 </script>
 
 <template>
-  <MRadioGroup v-model="methodId" :options="options" label="Sposób wysyłki" />
+  <MRadioGroup v-model="methodId" :options="options" label="Shipping method" />
 </template>
 ```
 

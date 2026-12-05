@@ -104,8 +104,8 @@ import { MDrawCanvas, MDrawLayers, MDrawToolbar, type DrawItem, type DrawLayer }
 const canvasRef = ref<{ exportSvg: () => string; exportPng: () => Promise<Blob> } | null>(null)
 const items = ref<DrawItem[]>([])
 const layers = ref<DrawLayer[]>([
-  { id: 'bg', name: 'Szkic', locked: false },
-  { id: 'notes', name: 'Adnotacje' },
+  { id: 'bg', name: 'Sketch', locked: false },
+  { id: 'notes', name: 'Annotations' },
 ])
 const pages = ref(2)
 
@@ -115,7 +115,7 @@ function downloadSvg() {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = 'protokol.svg'
+  a.download = 'report.svg'
   a.click()
   URL.revokeObjectURL(url)
 }
@@ -124,8 +124,8 @@ function downloadSvg() {
 <template>
   <div class="flex flex-col gap-3">
     <div class="flex gap-2">
-      <MButton variant="tonal" icon="note_add" @click="pages++">Dodaj stronę</MButton>
-      <MButton variant="outlined" icon="download" @click="downloadSvg">Zapisz SVG</MButton>
+      <MButton variant="tonal" icon="note_add" @click="pages++">Add page</MButton>
+      <MButton variant="outlined" icon="download" @click="downloadSvg">Save SVG</MButton>
     </div>
     <MDrawCanvas
       ref="canvasRef"

@@ -64,7 +64,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 - `strict` drops duplicate edges (undirected: `a -- b` and `b -- a` count as the same) (source: pkg:src/composables/flowFormats.ts:398; pkg:src/__tests__/flowFormats.test.ts:35-43).
 - A `graph` (undirected) gives edges with `markerEnd: 'none'` (source: pkg:src/composables/flowFormats.ts:246-257; pkg:src/__tests__/flowFormats.test.ts:35-43).
 - Attribute defaults of the scope (`node [shape=box]`) are copied into each node's `data.attrs`, so `data.attrs.shape` is `box` for all of them (source: pkg:src/composables/flowFormats.ts:315-323; pkg:src/__tests__/flowFormats.test.ts:7-33).
-- Run once: `digraph pick { rankdir=LR; a [label="Zbieranie"]; a -> b -> c [label="ok", style=dashed] }` gives nodes `a`, `b`, `c` at x 0, 256, 512 (y 0) and edges `e1`, `e2`, both labelled `ok` and `dashed` (the attribute list after a chain applies to every edge of it) (inferred from source: pkg:src/composables/flowFormats.ts:385-404).
+- Run once: `digraph pick { rankdir=LR; a [label="Picking"]; a -> b -> c [label="ok", style=dashed] }` gives nodes `a`, `b`, `c` at x 0, 256, 512 (y 0) and edges `e1`, `e2`, both labelled `ok` and `dashed` (the attribute list after a chain applies to every edge of it) (inferred from source: pkg:src/composables/flowFormats.ts:385-404).
 - Subgraph names that do not start with `cluster` are only scopes (they share defaults and operands), not groups (source: pkg:src/composables/flowFormats.ts:339-358).
 
 ## Examples
@@ -96,7 +96,7 @@ import { MFlow, parseDot, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vu
 const source = ref(`digraph build {
   rankdir=LR;
   node [shape=box];
-  fetch [label="Pobranie"];
+  fetch [label="Fetch"];
   fetch -> compile -> test [label="ok"];
   test -> deploy [style=dashed];
 }`)
@@ -136,8 +136,8 @@ import { MFlow, parseDot } from '@m3ui-vue/m3ui-vue/flow'
 
 const g = parseDot(
   `digraph {
-    subgraph cluster_a { label="Strefa A"; x; y }
-    x -> y [color="#2e7d32", penwidth=2, tooltip="przesunięcie"]
+    subgraph cluster_a { label="Zone A"; x; y }
+    x -> y [color="#2e7d32", penwidth=2, tooltip="transfer"]
     y -> z
   }`,
   // layout: false leaves positions at 0,0; MFlow then lays them out with measured sizes

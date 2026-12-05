@@ -87,8 +87,8 @@ onBeforeUnmount(() => src.value && URL.revokeObjectURL(src.value))
 </script>
 
 <template>
-  <MButton variant="tonal" @click="render">Podgląd PNG</MButton>
-  <img v-if="src" :src="src" alt="Eksport rysunku" class="mt-2 max-w-full">
+  <MButton variant="tonal" @click="render">PNG preview</MButton>
+  <img v-if="src" :src="src" alt="Drawing export" class="mt-2 max-w-full">
 </template>
 ```
 
@@ -109,7 +109,7 @@ async function share() {
   try {
     // 1x for a small file; transparent background becomes white for chat apps
     const blob = await svgToPng(toDrawSvg(props.items, { background: '#ffffff' }), 1)
-    const file = new File([blob], 'rysunek.png', { type: 'image/png' })
+    const file = new File([blob], 'drawing.png', { type: 'image/png' })
     if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] })
     else {
       const a = document.createElement('a')
@@ -119,7 +119,7 @@ async function share() {
       URL.revokeObjectURL(a.href)
     }
   } catch {
-    toast.error('Nie udało się wyeksportować obrazu')
+    toast.error('Could not export the image')
   } finally {
     busy.value = false
   }
@@ -127,7 +127,7 @@ async function share() {
 </script>
 
 <template>
-  <MButton :loading="busy" icon="ios_share" @click="share">Udostępnij</MButton>
+  <MButton :loading="busy" icon="ios_share" @click="share">Share</MButton>
 </template>
 ```
 

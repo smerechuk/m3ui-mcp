@@ -57,7 +57,7 @@ const { isMobile } = useDevice()
 </script>
 
 <template>
-  <p>{{ isMobile ? 'Wąskie okno' : 'Szerokie okno' }}</p>
+  <p>{{ isMobile ? 'Narrow window' : 'Wide window' }}</p>
 </template>
 ```
 
@@ -101,7 +101,7 @@ const asList = computed(() => widthClass.value === 'compact')
   <ul v-if="asList">
     <li v-for="row in rows" :key="row.id">{{ row.name }}</li>
   </ul>
-  <p v-else>{{ rows.length }} wierszy w tabeli</p>
+  <p v-else>{{ rows.length }} rows in the table</p>
 </template>
 ```
 
@@ -114,7 +114,7 @@ const { isMobile } = useM3Device()
 </script>
 
 <template>
-  <p>{{ isMobile ? 'Wąskie okno' : 'Szerokie okno' }}</p>
+  <p>{{ isMobile ? 'Narrow window' : 'Wide window' }}</p>
 </template>
 ```
 
@@ -130,7 +130,7 @@ const { isMobile } = useDevice()
 </script>
 
 <template>
-  <p v-if="isMobile" class="text-body-small text-on-surface-variant">Przytrzymaj telefon pionowo, aby zeskanować kod.</p>
+  <p v-if="isMobile" class="text-body-small text-on-surface-variant">Hold the phone upright to scan the code.</p>
 </template>
 ```
 

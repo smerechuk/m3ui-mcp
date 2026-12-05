@@ -116,11 +116,11 @@ const percent = computed(() => (props.total > 0 ? (props.done / props.total) * 1
 
 <template>
   <!-- the name goes on a wrapper: an aria-label on MProgressBar lands on its root div, which has no role -->
-  <div class="w-full max-w-sm" role="group" aria-label="Postęp zbierania">
+  <div class="w-full max-w-sm" role="group" aria-label="Picking progress">
     <MProgressBar
       :value="percent"
       color="secondary"
-      :label="`${done} z ${total} pozycji`"
+      :label="`${done} of ${total} items`"
     />
   </div>
 </template>
@@ -156,8 +156,8 @@ const bar = computed(() => ({
 
 <template>
   <div class="flex w-full max-w-md flex-col gap-3">
-    <MProgressBar v-if="running" v-bind="bar" label="Wysyłanie pliku" />
-    <MButton variant="filled" :disabled="running" @click="run(async () => {})">Wyślij</MButton>
+    <MProgressBar v-if="running" v-bind="bar" label="Uploading the file" />
+    <MButton variant="filled" :disabled="running" @click="run(async () => {})">Send</MButton>
   </div>
 </template>
 ```
@@ -184,8 +184,8 @@ const percent = computed(() => (props.total ? (props.collected / props.total) * 
 </script>
 
 <template>
-  <div role="group" aria-label="Postęp zbierania">
-    <MProgressBar :value="percent" :label="`Zebrano ${collected} z ${total}`" />
+  <div role="group" aria-label="Picking progress">
+    <MProgressBar :value="percent" :label="`Picked ${collected} of ${total}`" />
   </div>
 </template>
 ```

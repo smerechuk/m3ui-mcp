@@ -116,7 +116,7 @@ const columns = ref<KanbanColumn[]>([
     id: 'queue',
     title: 'Queue',
     color: 'secondary',
-    cards: [{ id: 'ORD-12', customer: 'Kowalski', items: 4, priority: 'Express' }],
+    cards: [{ id: 'ORD-12', customer: 'Miller', items: 4, priority: 'Express' }],
   },
   {
     id: 'packing',
@@ -124,8 +124,8 @@ const columns = ref<KanbanColumn[]>([
     color: 'primary',
     limit: 2,
     cards: [
-      { id: 'ORD-09', customer: 'Nowak', items: 2, priority: 'Standard' },
-      { id: 'ORD-10', customer: 'Zieliński', items: 7, priority: 'Express' },
+      { id: 'ORD-09', customer: 'Smith', items: 2, priority: 'Standard' },
+      { id: 'ORD-10', customer: 'Green', items: 7, priority: 'Express' },
     ],
   },
   { id: 'ready', title: 'Ready', color: 'success', cards: [] },
@@ -166,9 +166,9 @@ function archiveCard(id: string | number) {
 <!-- nuxt -->
 <script setup lang="ts">
 const columns = ref([
-  { id: 'new', title: 'Nowe zlecenia', color: 'secondary' as const, cards: [{ id: 'Z-201', zone: 'Strefa A' }] },
-  { id: 'pick', title: 'W kompletacji', color: 'primary' as const, limit: 3, cards: [{ id: 'Z-198', zone: 'Strefa B' }] },
-  { id: 'ship', title: 'Spakowane', color: 'success' as const, cards: [] as { id: string; zone: string }[] },
+  { id: 'new', title: 'New jobs', color: 'secondary' as const, cards: [{ id: 'Z-201', zone: 'Zone A' }] },
+  { id: 'pick', title: 'Picking', color: 'primary' as const, limit: 3, cards: [{ id: 'Z-198', zone: 'Zone B' }] },
+  { id: 'ship', title: 'Packed', color: 'success' as const, cards: [] as { id: string; zone: string }[] },
 ])
 
 const lastMove = ref('')
@@ -176,7 +176,7 @@ const lastMove = ref('')
 function addCard(columnId: string | number) {
   const col = columns.value.find((c) => c.id === columnId)
   if (!col) return
-  col.cards.push({ id: `Z-${Math.floor(200 + Math.random() * 99)}`, zone: 'Strefa A' })
+  col.cards.push({ id: `Z-${Math.floor(200 + Math.random() * 99)}`, zone: 'Zone A' })
 }
 </script>
 
@@ -184,13 +184,13 @@ function addCard(columnId: string | number) {
   <div class="flex flex-col gap-3">
     <MKanban
       v-model="columns"
-      empty-text="Brak zleceń"
+      empty-text="No jobs"
       @card-move="(e) => (lastMove = `${e.cardId}: ${e.fromColumn} → ${e.toColumn}`)"
     >
       <template #column-header="{ column, count }">
         <div class="flex w-full items-center justify-between">
           <span class="text-title-medium">{{ column.title }}</span>
-          <span class="text-label-medium text-on-surface-variant">{{ count }} szt.</span>
+          <span class="text-label-medium text-on-surface-variant">{{ count }} pcs</span>
         </div>
       </template>
 
@@ -203,12 +203,12 @@ function addCard(columnId: string | number) {
 
       <template #column-footer="{ column }">
         <MButton variant="text" icon="add" class="w-full" @click="addCard(column.id)">
-          Dodaj zlecenie
+          Add job
         </MButton>
       </template>
     </MKanban>
 
-    <p v-if="lastMove" class="text-body-small text-on-surface-variant">Ostatni ruch: {{ lastMove }}</p>
+    <p v-if="lastMove" class="text-body-small text-on-surface-variant">Last move: {{ lastMove }}</p>
   </div>
 </template>
 ```

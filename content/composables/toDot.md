@@ -45,12 +45,12 @@ A `string` ending with a newline. Ids and values that are not plain words are qu
 - Arrowheads: end `none` and start `none` gives `dir=none`; end `none` only gives `dir=back`; any start marker gives `dir=both`; an open arrow writes `arrowhead=vee` / `arrowtail=vee`. For an undirected graph no `dir` is written (source: pkg:src/composables/flowFormats.ts:585-594).
 - The `data.attrs` an import left are copied back except the ones the function writes itself (`label`, `pos`, `shape`, `style` for nodes; `label`, `color`, `penwidth`, `style`, `dir`, `arrowhead`, `arrowtail`, `id`, `tailport`, `headport` for edges); only string values are kept (source: pkg:src/composables/flowFormats.ts:501-507).
 - Test: the output for a nested graph contains `rankdir=LR;`, `subgraph cluster_g {`, `a [label="Say \"hi\""];` and `a -> b [label=go, color=red, penwidth=2, style=dashed];`; reading it back with `parseDot` and writing again gives the identical text (source: pkg:src/__tests__/flowFormats.test.ts:156-170).
-- Run once on a graph read from `digraph pick { rankdir=LR; node [shape=box]; a [label="Zbieranie"]; a -> b -> c [label="ok", style=dashed]; c [shape=doublecircle] }` with `{ name: 'pick', direction: 'LR' }`:
+- Run once on a graph read from `digraph pick { rankdir=LR; node [shape=box]; a [label="Picking"]; a -> b -> c [label="ok", style=dashed]; c [shape=doublecircle] }` with `{ name: 'pick', direction: 'LR' }`:
 
 ```text
 digraph pick {
   rankdir=LR;
-  a [label=Zbieranie, shape=box];
+  a [label=Picking, shape=box];
   b [shape=box];
   c [shape=doublecircle];
   a -> b [label=ok, style=dashed];
@@ -70,9 +70,9 @@ import { toDot, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes: FlowNode[] = [
   { id: 'a', position: { x: 0, y: 0 }, data: { label: 'Start' } },
-  { id: 'b', position: { x: 200, y: 0 }, data: { label: 'Koniec' } },
+  { id: 'b', position: { x: 200, y: 0 }, data: { label: 'End' } },
 ]
-const edges: FlowEdge[] = [{ id: 'e1', source: 'a', target: 'b', label: 'dalej' }]
+const edges: FlowEdge[] = [{ id: 'e1', source: 'a', target: 'b', label: 'next' }]
 
 const text = toDot(nodes, edges, { name: 'plan', direction: 'horizontal' })
 </script>
@@ -91,24 +91,24 @@ import { MButton } from '@m3ui-vue/m3ui-vue'
 import { MFlow, toDot, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'a', type: 'input', position: { x: 0, y: 0 }, data: { label: 'Przyjęcie' } },
-  { id: 'b', type: 'output', position: { x: 300, y: 0 }, data: { label: 'Wydanie' } },
+  { id: 'a', type: 'input', position: { x: 0, y: 0 }, data: { label: 'Receiving' } },
+  { id: 'b', type: 'output', position: { x: 300, y: 0 }, data: { label: 'Dispatch' } },
 ])
 const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b' }])
 
 function download() {
-  const blob = new Blob([toDot(nodes.value, edges.value, { direction: 'horizontal', name: 'proces' })], { type: 'text/vnd.graphviz' })
+  const blob = new Blob([toDot(nodes.value, edges.value, { direction: 'horizontal', name: 'process' })], { type: 'text/vnd.graphviz' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = 'proces.dot'
+  a.download = 'process.dot'
   a.click()
   URL.revokeObjectURL(url)
 }
 </script>
 
 <template>
-  <MButton variant="tonal" icon="download" @click="download">Eksportuj DOT</MButton>
+  <MButton variant="tonal" icon="download" @click="download">Export DOT</MButton>
   <MFlow v-model:nodes="nodes" v-model:edges="edges" fit-view class="h-72" />
 </template>
 ```
@@ -120,7 +120,7 @@ function download() {
 import { parseDot, toDot } from '@m3ui-vue/m3ui-vue/flow'
 
 const original = `digraph {
-  subgraph cluster_a { label="Strefa A"; x; y }
+  subgraph cluster_a { label="Zone A"; x; y }
   x -> y [color="#2e7d32"]
 }`
 
@@ -140,7 +140,7 @@ const same = toDot(back.nodes, back.edges) === text
 
 <template>
   <pre class="text-body-small">{{ fixed }}</pre>
-  <p class="text-label-medium">{{ same ? 'Odczyt i zapis dają ten sam tekst' : 'Tekst się różni' }}</p>
+  <p class="text-label-medium">{{ same ? 'Reading and writing give the same text' : 'The text differs' }}</p>
 </template>
 ```
 

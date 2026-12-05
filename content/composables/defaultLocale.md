@@ -28,7 +28,7 @@ The complete English `M3Locale` object the library falls back to: every built-in
 
 - Use it to build a full translation: spread it and override what you translate, or loop over its keys to list what is still English (source: docs@a6729cf:src/pages/composables/useLocale.vue:21-24).
 - For normal use you do not need it: pass a `Partial<M3Locale>` to `createM3UI({ locale })` and read strings with `useLocale()` (see those cards).
-- The packaged presets (`esLocale`, `frLocale`, `ptLocale`, `deLocale`, `jaLocale`, `zhLocale`, `koLocale`, `arLocale` and, since 1.11.0, `plLocale` from `@m3ui-vue/m3ui-vue/locales`) have exactly the keys of this object. For Polish use `plLocale` and override single keys on top of it instead of translating from this object (source: pkg:src/__tests__/localePresets.test.ts:26-40; pkg:src/locales/index.ts:1-10).
+- The packaged presets (`esLocale`, `frLocale`, `ptLocale`, `deLocale`, `jaLocale`, `zhLocale`, `koLocale`, `arLocale` and `plLocale` from `@m3ui-vue/m3ui-vue/locales`) have exactly the keys of this object. For a language with a preset use it and override single keys on top of it instead of translating from this object (source: pkg:src/__tests__/localePresets.test.ts:26-40; pkg:src/locales/index.ts:1-10).
 
 ## Returns
 
@@ -98,7 +98,7 @@ const total = Object.keys(defaultLocale).length
 </script>
 
 <template>
-  <p>Kluczy w lokalizacji: {{ total }}</p>
+  <p>Keys in the locale: {{ total }}</p>
 </template>
 ```
 
@@ -106,7 +106,7 @@ const total = Object.keys(defaultLocale).length
 
 ## Pitfalls
 
-- Mutating it (`defaultLocale.cancel = 'Anuluj'`) changes the English fallback for every `useLocale()` call; pass a locale to `createM3UI` instead (inferred from source: pkg:src/composables/useLocale.ts:1928-1934).
+- Mutating it (`defaultLocale.cancel = 'Abbrechen'`) changes the English fallback for every `useLocale()` call; pass a locale to `createM3UI` instead (inferred from source: pkg:src/composables/useLocale.ts:1928-1934).
 - A locale object built only from your keys is a `Partial<M3Locale>`; assigning it to `M3Locale` without spreading the defaults is a type error, which is the compiler asking for the missing keys (inferred from source: pkg:src/composables/useLocale.ts:3-5).
 - The `lang` field is a BCP-47 tag used for `Intl` formatting by locale-aware components; forgetting to change it from `'en'` in a locale of your own leaves dates formatted in English (source: pkg:src/composables/useLocale.ts:3-5; lib@ed784d6:CHANGELOG.md:1164).
 

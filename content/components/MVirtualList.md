@@ -65,7 +65,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 <script setup lang="ts">
 import { MVirtualList, MListItem } from '@m3ui-vue/m3ui-vue'
 
-const items = Array.from({ length: 10_000 }, (_, i) => ({ id: i, name: `Palety ${i}` }))
+const items = Array.from({ length: 10_000 }, (_, i) => ({ id: i, name: `Pallet ${i}` }))
 </script>
 
 <template>
@@ -84,7 +84,7 @@ const items = Array.from({ length: 10_000 }, (_, i) => ({ id: i, name: `Palety $
 import { ref } from 'vue'
 import { MVirtualList, MListItem, MButton } from '@m3ui-vue/m3ui-vue'
 
-const items = Array.from({ length: 5000 }, (_, i) => ({ id: i, name: `Klient ${i}`, note: `Zamowienie ${i * 3}` }))
+const items = Array.from({ length: 5000 }, (_, i) => ({ id: i, name: `Customer ${i}`, note: `Order ${i * 3}` }))
 // MVirtualList is generic, so InstanceType<typeof MVirtualList> does not work: type the exposed method by hand
 const list = ref<{ scrollToIndex: (index: number, align?: 'start' | 'center' | 'end' | 'auto', behavior?: ScrollBehavior) => void }>()
 const checked = ref<(string | number)[]>([])
@@ -92,8 +92,8 @@ const selecting = ref(false)
 </script>
 
 <template>
-  <MButton @click="list?.scrollToIndex(2500, 'center', 'smooth')">Skocz do 2500</MButton>
-  <p>Zaznaczono: {{ checked.length }}</p>
+  <MButton @click="list?.scrollToIndex(2500, 'center', 'smooth')">Jump to 2500</MButton>
+  <p>Selected: {{ checked.length }}</p>
   <MVirtualList
     ref="list"
     :items="items"
@@ -121,7 +121,7 @@ interface Row { id: number; title: string; text: string }
 function page(from: number): Row[] {
   return Array.from({ length: 30 }, (_, k) => {
     const id = from + k
-    return { id, title: `Zgloszenie ${id}`, text: id % 5 === 0 ? 'Dluzszy opis, ktory zajmuje kilka linii w wierszu listy.' : 'Krotki opis' }
+    return { id, title: `Ticket ${id}`, text: id % 5 === 0 ? 'A longer description that takes several lines in the list row.' : 'Short description' }
   })
 }
 

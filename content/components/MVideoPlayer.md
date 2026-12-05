@@ -105,7 +105,7 @@ const playing = ref(false)
 const currentClip = computed(() => clips[idx.value]!)
 
 const tracks: VideoTrack[] = [
-  { src: '/subs/training-pl.vtt', srclang: 'pl', label: 'Polski', default: true },
+  { src: '/subs/training-de.vtt', srclang: 'de', label: 'Deutsch', default: true },
   { src: '/subs/training-en.vtt', srclang: 'en', label: 'English' },
 ]
 

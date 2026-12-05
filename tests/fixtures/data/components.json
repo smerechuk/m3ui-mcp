@@ -169,9 +169,9 @@
     "button",
     "action",
     "cta",
-    "przycisk",
-    "akcja",
-    "zatwierdź"
+    "push button",
+    "press",
+    "submit"
    ],
    "api": {
     "props": [
@@ -998,9 +998,9 @@
    "keywords": [
     "table",
     "data table",
-    "tabela",
-    "sortowanie",
-    "paginacja"
+    "grid",
+    "sorting",
+    "pages"
    ],
    "api": {
     "props": [
@@ -1336,9 +1336,9 @@
    "keywords": [
     "dialog",
     "modal",
-    "okno dialogowe",
-    "okno",
-    "potwierdzenie"
+    "popup window",
+    "popup",
+    "confirmation"
    ],
    "api": {
     "props": [
@@ -1830,8 +1830,8 @@
    "related": [],
    "keywords": [
     "floor plan",
-    "plan pomieszczeń",
-    "magazyn"
+    "floor plan",
+    "warehouse"
    ],
    "api": {
     "props": [
@@ -3041,7 +3041,7 @@
     "mask",
     "phone mask",
     "maska",
-    "pole z maską"
+    "masked field"
    ],
    "api": {
     "props": [
@@ -3718,8 +3718,8 @@
    "keywords": [
     "snackbar",
     "toast",
-    "powiadomienie",
-    "komunikat"
+    "notification",
+    "message"
    ],
    "api": {
     "props": [
@@ -3904,9 +3904,9 @@
    "keywords": [
     "input",
     "text field",
-    "pole tekstowe",
-    "pole",
-    "formularz"
+    "text box",
+    "input box",
+    "form"
    ],
    "api": {
     "props": [

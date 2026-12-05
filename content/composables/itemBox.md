@@ -123,7 +123,7 @@ const markup = computed(() => props.items.map((i) => itemSvg(i)).join(''))
 <script setup lang="ts">
 import { itemBox, type DrawText } from '@m3ui-vue/m3ui-vue/draw'
 
-const note: DrawText = { id: 't1', type: 'text', at: [10, 10], text: 'Uwaga', size: 16, color: '#000000' }
+const note: DrawText = { id: 't1', type: 'text', at: [10, 10], text: 'Note', size: 16, color: '#000000' }
 const box = computed(() => itemBox(note))
 </script>
 

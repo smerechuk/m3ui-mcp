@@ -130,9 +130,9 @@ const categories: SeatCategory[] = [
       :occupied="['A1', 'A2', 'C4']"
       :blocked="['A5']"
       :max="4"
-      currency="PLN"
-      stage="Ekran"
-      @limit="warning = 'Maksymalnie 4 miejsca w jednym zamówieniu.'"
+      currency="EUR"
+      stage="Screen"
+      @limit="warning = 'At most 4 seats per order.'"
       @select="() => (warning = '')"
     />
     <p v-if="warning" class="text-body-medium text-error">{{ warning }}</p>
@@ -171,7 +171,7 @@ const categories = [
     naming="plane"
     :max="1"
     :seat-size="36"
-    stage="Kokpit"
+    stage="Cockpit"
     stage-position="bottom"
     currency="EUR"
   >

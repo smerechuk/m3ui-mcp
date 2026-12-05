@@ -74,7 +74,7 @@ A modal panel that slides in from the end edge over a scrim (the right edge, or 
 ## SSR / Nuxt
 
 - Auto-imported as `<MSideSheet>`. Teleported to `<body>`; with `modelValue` true on first render the server emits it into Vue's teleport buffer, so open it after mount (inferred from source: pkg:src/components/MSideSheet.vue:53-55).
-- The `close` label comes from `useLocale`; it is English unless a locale is installed; since 1.11.0 `locale: 'pl'` in the Nuxt module (or `plLocale` in `createM3UI`) gives the Polish preset (see the `polish-locale` recipe) (source: pkg:src/components/MSideSheet.vue:16-20; nuxt:dist/module.d.mts:4-23).
+- The `close` label comes from `useLocale`; it is English unless a locale is installed; a preset code in the Nuxt module (or a preset in `createM3UI`) gives the translated strings (see the `app-locale` recipe) (source: pkg:src/components/MSideSheet.vue:16-20; nuxt:dist/module.d.mts:4-23).
 
 ## Examples
 
@@ -89,9 +89,9 @@ const open = ref(false)
 </script>
 
 <template>
-  <MButton @click="open = true">Szczegóły</MButton>
-  <MSideSheet v-model="open" title="Szczegóły zamówienia">
-    <p class="text-body-large text-on-surface">Treść panelu.</p>
+  <MButton @click="open = true">Details</MButton>
+  <MSideSheet v-model="open" title="Order details">
+    <p class="text-body-large text-on-surface">Panel content.</p>
   </MSideSheet>
 </template>
 ```
@@ -113,13 +113,13 @@ function save() {
 </script>
 
 <template>
-  <MButton variant="tonal" @click="open = true">Edytuj</MButton>
-  <MSideSheet v-model="open" title="Edycja lokalizacji" width="w-96">
-    <MTextField v-model="name" label="Nazwa lokalizacji" />
+  <MButton variant="tonal" @click="open = true">Edit</MButton>
+  <MSideSheet v-model="open" title="Edit location" width="w-96">
+    <MTextField v-model="name" label="Location name" />
     <template #actions>
       <div class="flex justify-end gap-2">
-        <MButton variant="text" @click="open = false">Anuluj</MButton>
-        <MButton :disabled="!name" @click="save">Zapisz</MButton>
+        <MButton variant="text" @click="open = false">Cancel</MButton>
+        <MButton :disabled="!name" @click="save">Save</MButton>
       </div>
     </template>
   </MSideSheet>
@@ -134,8 +134,8 @@ import { computed, ref } from 'vue'
 import { MSideSheet, MIcon, MButton } from '@m3ui-vue/m3ui-vue'
 
 const rows = [
-  { id: 'A-12', status: 'Nowe' },
-  { id: 'B-07', status: 'Pilne' },
+  { id: 'A-12', status: 'New' },
+  { id: 'B-07', status: 'Urgent' },
 ]
 const selectedId = ref<string | null>(null)
 const selected = computed(() => rows.find((r) => r.id === selectedId.value))
@@ -159,7 +159,7 @@ const open = computed({
       </div>
     </template>
     <p class="text-body-large">Status: {{ selected?.status }}</p>
-    <template #actions><MButton @click="selectedId = null">Gotowe</MButton></template>
+    <template #actions><MButton @click="selectedId = null">Done</MButton></template>
   </MSideSheet>
 </template>
 ```
@@ -176,13 +176,13 @@ const emit = defineEmits<{ apply: []; reset: [] }>()
 </script>
 
 <template>
-  <MButton variant="outlined" icon="filter_list" @click="open = true">Filtry</MButton>
-  <MSideSheet v-model="open" title="Filtry">
+  <MButton variant="outlined" icon="filter_list" @click="open = true">Filters</MButton>
+  <MSideSheet v-model="open" title="Filters">
     <slot />
     <template #actions>
       <div class="flex justify-between">
-        <MButton variant="text" @click="emit('reset')">Wyczyść</MButton>
-        <MButton @click="emit('apply'); open = false">Zastosuj</MButton>
+        <MButton variant="text" @click="emit('reset')">Clear</MButton>
+        <MButton @click="emit('apply'); open = false">Apply</MButton>
       </div>
     </template>
   </MSideSheet>
@@ -199,7 +199,7 @@ const open = ref(false)
 
 <template>
   <MButton @click="open = true">Panel</MButton>
-  <MSideSheet v-model="open" title="Panel">Treść</MSideSheet>
+  <MSideSheet v-model="open" title="Panel">Content</MSideSheet>
 </template>
 ```
 

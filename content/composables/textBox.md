@@ -54,7 +54,7 @@ Pure, no Vue, no DOM; safe on the server. Not auto-imported in Nuxt: import from
 <script setup lang="ts">
 import { textBox } from '@m3ui-vue/m3ui-vue/draw'
 
-const box = textBox({ at: [10, 20], text: 'Regał A\nPółka 3', size: 16 })
+const box = textBox({ at: [10, 20], text: 'Rack A\nShelf 3', size: 16 })
 // { x: 10, y: 20, width: 7 * 16 * 0.56 = 62.72, height: 2 * 16 * 1.25 = 40 }
 </script>
 
@@ -70,7 +70,7 @@ const box = textBox({ at: [10, 20], text: 'Regał A\nPółka 3', size: 16 })
 import { computed } from 'vue'
 import { textBox, itemSvg, type DrawText } from '@m3ui-vue/m3ui-vue/draw'
 
-const note: DrawText = { id: 'n1', type: 'text', at: [20, 20], text: 'Sprawdź etykietę', size: 20, color: '#1d1b20' }
+const note: DrawText = { id: 'n1', type: 'text', at: [20, 20], text: 'Check the label', size: 20, color: '#1d1b20' }
 const box = computed(() => textBox(note))
 const markup = computed(() => itemSvg(note))
 </script>
@@ -90,7 +90,7 @@ const markup = computed(() => itemSvg(note))
 import { computed, ref } from 'vue'
 import { textBox } from '@m3ui-vue/m3ui-vue/draw'
 
-const draft = ref('Nowa notatka')
+const draft = ref('New note')
 const at: [number, number] = [40, 30]
 const size = 18
 const zoom = 1.5 // current canvas zoom

@@ -25,7 +25,7 @@ verified:
 
 ## When
 
-Use it above a document, a note or a canvas: a row of on/off formatting buttons (bold, italic, list), a one-of-several choice (alignment), and a "Więcej" menu for the rest. Every button has a tooltip with its name and shortcut, and the shortcuts work.
+Use it above a document, a note or a canvas: a row of on/off formatting buttons (bold, italic, list), a one-of-several choice (alignment), and a "More" menu for the rest. Every button has a tooltip with its name and shortcut, and the shortcuts work.
 
 For rich text itself use `MRichTextEditor`, which brings its own formatting toolbar. For two to five page-level actions use the top app bar's actions instead.
 
@@ -58,9 +58,9 @@ const italic = ref(false)
 const bullets = ref(false)
 const align = ref<Align>('left')
 const aligns: { value: Align, label: string, icon: string }[] = [
-  { value: 'left', label: 'Wyrównaj do lewej', icon: 'format_align_left' },
-  { value: 'center', label: 'Wyśrodkuj', icon: 'format_align_center' },
-  { value: 'right', label: 'Wyrównaj do prawej', icon: 'format_align_right' },
+  { value: 'left', label: 'Align left', icon: 'format_align_left' },
+  { value: 'center', label: 'Centre', icon: 'format_align_center' },
+  { value: 'right', label: 'Align right', icon: 'format_align_right' },
 ]
 
 function undo() { /* your editor's undo */ }
@@ -71,25 +71,25 @@ function clearFormatting() {
 }
 
 const hotkeys: HotkeyBinding[] = [
-  { keys: 'mod+b', label: 'Pogrubienie', handler: () => { bold.value = !bold.value } },
-  { keys: 'mod+i', label: 'Kursywa', handler: () => { italic.value = !italic.value } },
-  { keys: 'mod+z', label: 'Cofnij', handler: undo },
-  { keys: 'mod+shift+z', label: 'Ponów', handler: redo },
+  { keys: 'mod+b', label: 'Bold', handler: () => { bold.value = !bold.value } },
+  { keys: 'mod+i', label: 'Italic', handler: () => { italic.value = !italic.value } },
+  { keys: 'mod+z', label: 'Undo', handler: undo },
+  { keys: 'mod+shift+z', label: 'Redo', handler: redo },
 ]
 </script>
 
 <template>
   <MHotkeys :bindings="hotkeys" />
 
-  <MToolbar align="start" role="toolbar" aria-label="Formatowanie">
-    <MTooltip text="Pogrubienie (Ctrl+B)">
-      <MIconButton v-model:checked="bold" icon="format_bold" label="Pogrubienie" />
+  <MToolbar align="start" role="toolbar" aria-label="Formatting">
+    <MTooltip text="Bold (Ctrl+B)">
+      <MIconButton v-model:checked="bold" icon="format_bold" label="Bold" />
     </MTooltip>
-    <MTooltip text="Kursywa (Ctrl+I)">
-      <MIconButton v-model:checked="italic" icon="format_italic" label="Kursywa" />
+    <MTooltip text="Italic (Ctrl+I)">
+      <MIconButton v-model:checked="italic" icon="format_italic" label="Italic" />
     </MTooltip>
-    <MTooltip text="Lista punktowana">
-      <MIconButton v-model:checked="bullets" icon="format_list_bulleted" label="Lista punktowana" />
+    <MTooltip text="Bulleted list">
+      <MIconButton v-model:checked="bullets" icon="format_list_bulleted" label="Bulleted list" />
     </MTooltip>
 
     <MDivider vertical class="mx-1 h-6" />
@@ -102,14 +102,14 @@ const hotkeys: HotkeyBinding[] = [
 
     <MMenu align="end">
       <template #trigger>
-        <MTooltip text="Więcej">
-          <MIconButton icon="more_vert" label="Więcej" />
+        <MTooltip text="More">
+          <MIconButton icon="more_vert" label="More" />
         </MTooltip>
       </template>
-      <MMenuItem icon="undo" shortcut="Ctrl+Z" @click="undo">Cofnij</MMenuItem>
-      <MMenuItem icon="redo" shortcut="Ctrl+Shift+Z" @click="redo">Ponów</MMenuItem>
+      <MMenuItem icon="undo" shortcut="Ctrl+Z" @click="undo">Undo</MMenuItem>
+      <MMenuItem icon="redo" shortcut="Ctrl+Shift+Z" @click="redo">Redo</MMenuItem>
       <MMenuDivider />
-      <MMenuItem icon="format_clear" @click="clearFormatting">Wyczyść formatowanie</MMenuItem>
+      <MMenuItem icon="format_clear" @click="clearFormatting">Clear formatting</MMenuItem>
     </MMenu>
   </MToolbar>
 </template>
@@ -117,7 +117,7 @@ const hotkeys: HotkeyBinding[] = [
 
 ## Phone
 
-A text-formatting bar on a phone sits above the keyboard and holds only the few most used toggles; everything else goes into the "Więcej" menu. Tooltips need a long press there, so the label must also be clear from the icon or the menu text. Keep the buttons at least 48 dp apart from center to center.
+A text-formatting bar on a phone sits above the keyboard and holds only the few most used toggles; everything else goes into the "More" menu. Tooltips need a long press there, so the label must also be clear from the icon or the menu text. Keep the buttons at least 48 dp apart from center to center.
 
 ## Wide window
 

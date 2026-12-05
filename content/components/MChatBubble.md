@@ -84,8 +84,8 @@ import { MChatBubble } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <div class="space-y-2">
-    <MChatBubble text="Paleta 12 oczekuje na rampie." sender="Kierownik" time="10:32" />
-    <MChatBubble side="right" text="Przyjęte, jadę wózkiem." time="10:33" status="read" />
+    <MChatBubble text="Pallet 12 is waiting at the dock." sender="Manager" time="10:32" />
+    <MChatBubble side="right" text="Got it, on my way with the cart." time="10:33" status="read" />
   </div>
 </template>
 ```
@@ -100,27 +100,27 @@ import { MChatBubble } from '@m3ui-vue/m3ui-vue'
 <template>
   <div class="max-w-md space-y-2">
     <MChatBubble
-      avatar="Anna Kowalska"
+      avatar="Anna Smith"
       sender="Anna"
-      text="Sprawdź proszę czy karton #4 ma komplet etykiet."
+      text="Please check that box #4 has all its labels."
       time="09:14"
     />
     <MChatBubble
       side="right"
       color="secondary"
       :tail="false"
-      text="Tak, obie etykiety są naklejone."
+      text="Yes, both labels are on."
       time="09:15"
       status="delivered"
     />
     <MChatBubble
       side="right"
       color="secondary"
-      text="Przekazuję do strefy wysyłek."
+      text="Passing it to the shipping area."
       time="09:15"
       status="read"
     />
-    <MChatBubble avatar="Anna Kowalska" sender="Anna" typing="text" />
+    <MChatBubble avatar="Anna Smith" sender="Anna" typing="text" />
   </div>
 </template>
 ```
@@ -131,21 +131,21 @@ import { MChatBubble } from '@m3ui-vue/m3ui-vue'
 <!-- nuxt -->
 <script setup lang="ts">
 const previewOpen = ref(false)
-const photos = [{ src: '/img/damaged-box.jpg', alt: 'Uszkodzony karton', caption: 'Zgłoszenie z rampy 2' }]
+const photos = [{ src: '/img/damaged-box.jpg', alt: 'Damaged box', caption: 'Report from dock 2' }]
 </script>
 
 <template>
   <div class="max-w-lg space-y-3">
-    <MChatBubble avatar="Marek Nowak" sender="Marek" time="11:05" max-width="min(80%, 360px)" size="large">
+    <MChatBubble avatar="Mark Brown" sender="Mark" time="11:05" max-width="min(80%, 360px)" size="large">
       <div class="space-y-2">
         <button type="button" class="block overflow-hidden rounded-xl" @click="previewOpen = true">
-          <img src="/img/damaged-box.jpg" alt="Uszkodzony karton" class="max-h-48 w-full object-cover" />
+          <img src="/img/damaged-box.jpg" alt="Damaged box" class="max-h-48 w-full object-cover" />
         </button>
-        <p>Karton przyszedł rozdarty przy rogu — wymaga przepakowania.</p>
+        <p>The box arrived torn at the corner and needs repacking.</p>
       </div>
     </MChatBubble>
 
-    <MChatBubble avatar="Marek Nowak" sender="Marek" typing="audio" color="tertiary" />
+    <MChatBubble avatar="Mark Brown" sender="Mark" typing="audio" color="tertiary" />
     <MLightbox v-model="previewOpen" :items="photos" />
   </div>
 </template>

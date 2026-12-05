@@ -59,13 +59,13 @@ const provider = nominatimProvider()
 </script>
 
 <template>
-  <MMap map-style="https://tiles.example.test/style.json" :center="[19.94, 50.06]" :zoom="9" class="h-96">
-    <MMapSearch :provider="provider" position="top-left" placeholder="Szukaj adresu" />
+  <MMap map-style="https://tiles.example.test/style.json" :center="[11.575, 48.137]" :zoom="9" class="h-96">
+    <MMapSearch :provider="provider" position="top-left" placeholder="Search for an address" />
   </MMap>
 </template>
 ```
 
-### Typical: Poland only, Polish results, bounded to a region
+### Typical: one country, results in its language, bounded to a region
 
 ```vue
 <script setup lang="ts">
@@ -73,10 +73,10 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { MMap, MMapSearch, nominatimProvider } from '@m3ui-vue/m3ui-vue/map'
 
 const provider = nominatimProvider({
-  language: 'pl',
-  countryCodes: ['pl'],
+  language: 'de',
+  countryCodes: ['de'],
   limit: 8,
-  viewbox: [14.1, 49.0, 24.2, 54.9],
+  viewbox: [5.9, 47.3, 15.0, 55.1],
   bounded: true,
 })
 </script>
@@ -95,11 +95,11 @@ const provider = nominatimProvider({
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { MMap, MMapSearch, nominatimProvider, type MapSearchProvider } from '@m3ui-vue/m3ui-vue/map'
 
-const base = nominatimProvider({ url: 'https://geocode.example.test', language: 'pl' })
+const base = nominatimProvider({ url: 'https://geocode.example.test', language: 'de' })
 
 // Add the town you work in to every query, and drop results without an extent
 const provider: MapSearchProvider = async (query, signal) => {
-  const results = await base(`${query}, Kraków`, signal)
+  const results = await base(`${query}, Munich`, signal)
   return results.filter((r) => r.bbox)
 }
 </script>

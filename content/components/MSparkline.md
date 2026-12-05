@@ -113,7 +113,7 @@ const hoveredIdx = ref<number | null>(null)
       @hover="(idx) => (hoveredIdx = idx)"
     />
     <span class="text-body-small text-on-surface-variant tabular-nums">
-      {{ hoveredIdx !== null ? `Godzina ${hoveredIdx + 1}: ${hourlyOrders[hoveredIdx]}` : 'Najedź na wykres' }}
+      {{ hoveredIdx !== null ? `Hour ${hoveredIdx + 1}: ${hourlyOrders[hoveredIdx]}` : 'Hover over the chart' }}
     </span>
   </div>
 </template>
@@ -133,7 +133,7 @@ const props = defineProps<{
 <template>
   <div class="flex items-center justify-between gap-4 rounded-lg border border-outline-variant bg-surface-container-lowest p-4">
     <div>
-      <p class="text-label-medium text-on-surface-variant">Paczki w tym tygodniu</p>
+      <p class="text-label-medium text-on-surface-variant">Parcels this week</p>
       <p class="text-headline-small font-medium text-on-surface tabular-nums">{{ props.todayTotal }}</p>
     </div>
     <MSparkline
@@ -142,7 +142,7 @@ const props = defineProps<{
       color="success"
       :min="0"
       class="h-9 w-28"
-      label="Dzienna liczba spakowanych paczek w tym tygodniu"
+      label="Parcels packed per day this week"
     />
   </div>
 </template>

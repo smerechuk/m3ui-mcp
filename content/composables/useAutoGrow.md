@@ -96,10 +96,10 @@ function send() {
       ref="area"
       v-model="text"
       rows="1"
-      placeholder="Napisz wiadomość"
+      placeholder="Write a message"
       class="flex-1 resize-none rounded-md border border-outline bg-surface p-3 text-body-large"
     />
-    <MButton icon="send" @click="send">Wyślij</MButton>
+    <MButton icon="send" @click="send">Send</MButton>
   </div>
 </template>
 ```
@@ -120,16 +120,16 @@ const maxRows = computed(() => (expanded.value ? 12 : 4))
 const { resize } = useAutoGrow(area, { minRows: 2, maxRows })
 
 function insertTemplate() {
-  text.value += '\nUwagi: '
+  text.value += '\nNotes: '
   // `value` was not given, so tell it that the text changed
   nextTick(resize)
 }
 </script>
 
 <template>
-  <MSwitch v-model="expanded" label="Szeroki edytor" />
+  <MSwitch v-model="expanded" label="Wide editor" />
   <textarea ref="area" v-model="text" class="w-full resize-none rounded-md border border-outline p-3" />
-  <button type="button" @click="insertTemplate">Wstaw szablon</button>
+  <button type="button" @click="insertTemplate">Insert template</button>
 </template>
 ```
 
@@ -144,7 +144,7 @@ const note = ref('')
 </script>
 
 <template>
-  <MTextField v-model="note" label="Notatka" multiline auto-grow :rows="2" :max-rows="6" />
+  <MTextField v-model="note" label="Note" multiline auto-grow :rows="2" :max-rows="6" />
 </template>
 ```
 
@@ -174,7 +174,7 @@ const note = defineModel<string>({ default: '' })
 </script>
 
 <template>
-  <MTextField v-model="note" label="Uwagi do paczki" multiline auto-grow :rows="1" :max-rows="4" />
+  <MTextField v-model="note" label="Parcel notes" multiline auto-grow :rows="1" :max-rows="4" />
 </template>
 ```
 

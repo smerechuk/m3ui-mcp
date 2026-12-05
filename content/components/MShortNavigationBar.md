@@ -92,14 +92,14 @@ import { MShortNavigationBar } from '@m3ui-vue/m3ui-vue'
 
 const items = [
   { value: 'home', label: 'Start', icon: 'home' },
-  { value: 'orders', label: 'Zamówienia', icon: 'receipt_long' },
-  { value: 'tasks', label: 'Zadania', icon: 'task_alt' },
+  { value: 'orders', label: 'Orders', icon: 'receipt_long' },
+  { value: 'tasks', label: 'Tasks', icon: 'task_alt' },
 ]
 const active = ref('home')
 </script>
 
 <template>
-  <MShortNavigationBar v-model="active" :items="items" aria-label="Główna nawigacja" />
+  <MShortNavigationBar v-model="active" :items="items" aria-label="Main navigation" />
 </template>
 ```
 
@@ -115,10 +115,10 @@ const props = defineProps<{ openTasks: number; countingAllowed: boolean }>()
 const route = useRoute()
 
 const items = computed(() => [
-  { value: '/picking', label: 'Zbieranie', icon: 'shopping_basket', to: '/picking' },
-  { value: '/packing', label: 'Pakowanie', icon: 'package_2', to: '/packing' },
-  { value: '/tasks', label: 'Zadania', icon: 'task_alt', to: '/tasks', badge: props.openTasks || undefined },
-  { value: '/counting', label: 'Inwentaryzacja', icon: 'fact_check', to: '/counting', disabled: !props.countingAllowed },
+  { value: '/picking', label: 'Picking', icon: 'shopping_basket', to: '/picking' },
+  { value: '/packing', label: 'Packing', icon: 'package_2', to: '/packing' },
+  { value: '/tasks', label: 'Tasks', icon: 'task_alt', to: '/tasks', badge: props.openTasks || undefined },
+  { value: '/counting', label: 'Stocktake', icon: 'fact_check', to: '/counting', disabled: !props.countingAllowed },
 ])
 
 // the route decides which item is selected; clicks are real navigations
@@ -126,7 +126,7 @@ const active = computed(() => items.value.find((i) => route.path.startsWith(i.va
 </script>
 
 <template>
-  <MShortNavigationBar :model-value="active" :items="items" aria-label="Główna nawigacja" />
+  <MShortNavigationBar :model-value="active" :items="items" aria-label="Main navigation" />
 </template>
 ```
 
@@ -142,10 +142,10 @@ const { widthClass, heightClass } = useWindowSizeClass()
 const roomy = computed(() => widthClass.value !== 'compact' || heightClass.value === 'compact')
 
 const items = [
-  { value: 'scan', label: 'Skaner', icon: 'qr_code_scanner' },
-  { value: 'stock', label: 'Stany', icon: 'inventory' },
-  { value: 'history', label: 'Historia', icon: 'history', badgeDot: true },
-  { value: 'settings', label: 'Ustawienia', icon: 'settings' },
+  { value: 'scan', label: 'Scanner', icon: 'qr_code_scanner' },
+  { value: 'stock', label: 'Stock', icon: 'inventory' },
+  { value: 'history', label: 'History', icon: 'history', badgeDot: true },
+  { value: 'settings', label: 'Settings', icon: 'settings' },
 ]
 const active = ref('scan')
 </script>
@@ -156,7 +156,7 @@ const active = ref('scan')
     :items="items"
     :arrangement="roomy ? 'centered' : 'equal'"
     :icon-position="roomy ? 'start' : 'top'"
-    aria-label="Główna nawigacja"
+    aria-label="Main navigation"
   />
 </template>
 ```
@@ -170,10 +170,10 @@ const route = useRoute()
 const { widthClass } = useM3WindowSizeClass()
 
 const items = [
-  { value: '/picking', label: 'Zbieranie', icon: 'shopping_basket', to: '/picking' },
-  { value: '/packing', label: 'Pakowanie', icon: 'package_2', to: '/packing' },
-  { value: '/scanner', label: 'Skaner', icon: 'qr_code_scanner', to: '/scanner' },
-  { value: '/tasks', label: 'Zadania', icon: 'task_alt', to: '/tasks' },
+  { value: '/picking', label: 'Picking', icon: 'shopping_basket', to: '/picking' },
+  { value: '/packing', label: 'Packing', icon: 'package_2', to: '/packing' },
+  { value: '/scanner', label: 'Scanner', icon: 'qr_code_scanner', to: '/scanner' },
+  { value: '/tasks', label: 'Tasks', icon: 'task_alt', to: '/tasks' },
 ]
 const active = computed(() => items.find((i) => route.path.startsWith(i.value))?.value ?? '')
 </script>
@@ -184,7 +184,7 @@ const active = computed(() => items.find((i) => route.path.startsWith(i.value))?
     v-if="widthClass === 'compact'"
     :model-value="active"
     :items="items"
-    aria-label="Główna nawigacja"
+    aria-label="Main navigation"
   />
 </template>
 ```

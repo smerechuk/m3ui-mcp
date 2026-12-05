@@ -86,8 +86,8 @@ import { MTabs } from '@m3ui-vue/m3ui-vue'
 
 const active = ref<string | number>('items')
 const tabs = [
-  { value: 'items', label: 'Pozycje' },
-  { value: 'history', label: 'Historia' },
+  { value: 'items', label: 'Items' },
+  { value: 'history', label: 'History' },
 ]
 </script>
 
@@ -107,16 +107,16 @@ import { MTabs, MCard } from '@m3ui-vue/m3ui-vue'
 
 const active = ref<string | number>('active')
 const tabs = [
-  { value: 'active', label: 'Aktywne' },
-  { value: 'done', label: 'Zakończone' },
-  { value: 'archived', label: 'Archiwum', disabled: true },
+  { value: 'active', label: 'Active' },
+  { value: 'done', label: 'Finished' },
+  { value: 'archived', label: 'Archive', disabled: true },
 ]
 </script>
 
 <template>
   <MTabs v-model="active" :tabs="tabs" variant="secondary" />
-  <MCard v-show="active === 'active'">Lista aktywnych zadań</MCard>
-  <MCard v-show="active === 'done'">Lista zakończonych zadań</MCard>
+  <MCard v-show="active === 'active'">Active task list</MCard>
+  <MCard v-show="active === 'done'">Finished task list</MCard>
 </template>
 ```
 
@@ -127,9 +127,9 @@ const tabs = [
 import { computed, ref } from 'vue'
 import { MTabs } from '@m3ui-vue/m3ui-vue'
 
-const sections = ['Przyjęcia', 'Zbieranie', 'Pakowanie', 'Wysyłka', 'Zwroty', 'Inwentaryzacja']
+const sections = ['Receiving', 'Picking', 'Packing', 'Shipping', 'Returns', 'Stocktake']
 const icons = ['move_to_inbox', 'shopping_basket', 'inventory_2', 'local_shipping', 'assignment_return', 'fact_check']
-const active = ref<string | number>('Zbieranie')
+const active = ref<string | number>('Picking')
 
 // A computed array keeps a stable reference until `sections` changes
 const tabs = computed(() => sections.map((label, i) => ({ value: label, label, icon: icons[i] })))
@@ -149,9 +149,9 @@ const route = useRoute()
 const router = useRouter()
 
 const tabs = [
-  { value: 'items', label: 'Pozycje', icon: 'list_alt' },
-  { value: 'history', label: 'Historia', icon: 'history' },
-  { value: 'notes', label: 'Notatki', icon: 'sticky_note_2' },
+  { value: 'items', label: 'Items', icon: 'list_alt' },
+  { value: 'history', label: 'History', icon: 'history' },
+  { value: 'notes', label: 'Notes', icon: 'sticky_note_2' },
 ]
 
 const active = computed<string | number>({
@@ -170,7 +170,7 @@ const active = computed<string | number>({
 
 - `value`s must be unique: they are the `:key` and the match for `modelValue` (source: pkg:src/components/MTabs.vue:262; pkg:src/components/MTabs.vue:270).
 - A `modelValue` that matches no tab leaves the indicator where it was, because the target rectangle is `null` (inferred from source: pkg:src/components/MTabs.vue:129-132).
-- Fixed mode squeezes every tab into `flex-1 min-w-0`: with long Polish labels and more than 4-5 tabs use `scrollable` (source: pkg:src/components/MTabs.vue:267).
+- Fixed mode squeezes every tab into `flex-1 min-w-0`: with long translated labels and more than 4-5 tabs use `scrollable` (source: pkg:src/components/MTabs.vue:267).
 - There is no keyboard arrow navigation and no tab roles (see Accessibility); do not promise them in a spec.
 - The `tabs` prop is watched deeply; mutating one tab in place re-runs the indicator update for the active tab, which is a no-op when nothing moved (source: pkg:src/components/MTabs.vue:129-161; pkg:src/components/MTabs.vue:246).
 - In fixed mode (`scrollable` off) each tab is `flex-1 min-w-0` and its label `<span>` has no `truncate`/`whitespace-nowrap`, so a long label wraps inside the fixed 48px (64px with icon) tab and the overflow is clipped by the row (`overflow-hidden`); with `scrollable` tabs are `shrink-0` and the strip is `w-max min-w-full` (source: pkg:src/components/MTabs.vue:259-267; pkg:src/components/MTabs.vue:280).

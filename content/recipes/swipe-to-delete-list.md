@@ -24,7 +24,7 @@ verified:
 
 ## When
 
-Use it on a phone list where removing an item is frequent and easy to undo (tasks, notifications, messages): the user swipes a row sideways, it disappears at once, and a snackbar offers "Cofnij" for a few seconds. Pull down at the top to reload.
+Use it on a phone list where removing an item is frequent and easy to undo (tasks, notifications, messages): the user swipes a row sideways, it disappears at once, and a snackbar offers "Undo" for a few seconds. Pull down at the top to reload.
 
 Do not make a swipe the only way to delete: it is invisible and hard for some users. Keep a second way (a menu on the row or a selection mode), and use a confirmation dialog instead (`confirm-destructive-action` recipe) when the deletion cannot be undone.
 
@@ -33,7 +33,7 @@ Do not make a swipe the only way to delete: it is invisible and hard for some us
 - `MSwipeToDismiss` wraps one row: `v-model` (`'settled'`, `'start-to-end'`, `'end-to-start'`), `startToEnd` / `endToStart` to allow each direction, `threshold`, the `#background` slot (`{ direction, target, progress }`) for the layer revealed under the row, and `@dismiss` with the direction. It does not remove the item: you do that in `@dismiss` (source: pkg:src/components/MSwipeToDismiss.vue:5-6; pkg:src/components/MSwipeToDismiss.vue:96).
 - `useToast().info(message, { duration, icon, action: { label, onClick } })` for the undo snackbar; the action button calls `onClick` and closes the snackbar (source: pkg:src/composables/useToast.ts:49-57; pkg:src/components/MSnackbar.vue:131-143).
 - `MPullToRefresh` around the scrolling list: `refreshing` and `@refresh`. It needs a fixed height, because its own box is the scroller (source: pkg:src/components/MPullToRefresh.vue:291-311).
-- `MListItem` with an `MCheckbox` in `#leading` for "done", `MFab` for "Dodaj".
+- `MListItem` with an `MCheckbox` in `#leading` for "done", `MFab` for "Add".
 
 ## M3 guideline
 
@@ -52,9 +52,9 @@ import type { SwipeToDismissValue } from '@m3ui-vue/m3ui-vue'
 interface Task { id: number, title: string, note: string, done: boolean }
 
 const tasks = ref<Task[]>([
-  { id: 1, title: 'Spakować zamówienie 1042', note: 'Regał A3, 4 pozycje', done: false },
-  { id: 2, title: 'Przyjąć dostawę kartonów', note: 'Rampa 2, do 12:00', done: false },
-  { id: 3, title: 'Wydrukować etykiety', note: 'InPost i DPD', done: true },
+  { id: 1, title: 'Pack order 1042', note: 'Rack A3, 4 items', done: false },
+  { id: 2, title: 'Receive the box delivery', note: 'Dock 2, by 12:00', done: false },
+  { id: 3, title: 'Print labels', note: 'DHL and DPD', done: true },
 ])
 // The swipe state of each row, by task id (the row's v-model)
 const swipe = ref<Record<number, SwipeToDismissValue>>({})
@@ -67,10 +67,10 @@ function remove(task: Task) {
   if (index < 0) return
   tasks.value.splice(index, 1)
   swipe.value[task.id] = 'settled' // so the row comes back settled after undo
-  toast.info(`Usunięto: ${task.title}`, {
+  toast.info(`Deleted: ${task.title}`, {
     duration: 6000,
     icon: 'delete',
-    action: { label: 'Cofnij', onClick: () => tasks.value.splice(Math.min(index, tasks.value.length), 0, task) },
+    action: { label: 'Undo', onClick: () => tasks.value.splice(Math.min(index, tasks.value.length), 0, task) },
   })
 }
 
@@ -84,15 +84,15 @@ async function refresh() {
 }
 
 function add() {
-  tasks.value.unshift({ id: Date.now(), title: 'Nowe zadanie', note: '', done: false })
+  tasks.value.unshift({ id: Date.now(), title: 'New task', note: '', done: false })
 }
 </script>
 
 <template>
   <div class="flex h-dvh flex-col bg-surface">
     <header class="px-4 pb-2 pt-6">
-      <h1 class="text-headline-small text-on-surface">Zadania</h1>
-      <p class="text-body-medium text-on-surface-variant">Do zrobienia: {{ left }} z {{ tasks.length }}</p>
+      <h1 class="text-headline-small text-on-surface">Tasks</h1>
+      <p class="text-body-medium text-on-surface-variant">To do: {{ left }} of {{ tasks.length }}</p>
     </header>
 
     <MPullToRefresh class="min-h-0 flex-1" :refreshing="refreshing" @refresh="refresh">
@@ -112,14 +112,14 @@ function add() {
 
           <MListItem class="bg-surface" :title="task.title" :subtitle="task.note || undefined">
             <template #leading>
-              <MCheckbox v-model="task.done" :aria-label="`Zrobione: ${task.title}`" />
+              <MCheckbox v-model="task.done" :aria-label="`Done: ${task.title}`" />
             </template>
           </MListItem>
         </MSwipeToDismiss>
       </MList>
     </MPullToRefresh>
 
-    <MFab class="fixed bottom-4 right-4" icon="add" label="Dodaj" @click="add" />
+    <MFab class="fixed bottom-4 right-4" icon="add" label="Add" @click="add" />
   </div>
 </template>
 ```

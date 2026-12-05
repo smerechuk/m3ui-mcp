@@ -56,7 +56,7 @@ The feature-rich table: everything `MTable` does (sort, search, paging, checkbox
 - `stickyHeader` adds `sticky top-0` to the `<thead>` (source: pkg:src/components/MDataTable.vue:504).
 - `expandable` needs the `#row-expand` slot; it adds a first column with a chevron button and a second `<tr>` under every row (source: pkg:src/components/MDataTable.vue:197-198; pkg:src/components/MDataTable.vue:506; pkg:src/components/MDataTable.vue:589-626).
 - Slots: `#toolbar`, `#empty`, `#row-actions` (`{ row }`), `#row-expand` (`{ row }`), and per-column cell slots `cell-<key>` with `{ row, value, col }`; the last are dynamic names missing from the generated API table (source: pkg:src/components/MDataTable.vue:475; pkg:src/components/MDataTable.vue:566; pkg:src/components/MDataTable.vue:607-609; pkg:src/components/MDataTable.vue:612; pkg:src/components/MDataTable.vue:621).
-- Footer: the record counter on the left, `MPagination` on the right. The counter text is `recordsText ?? locale recordCount`: a text with `{count}` goes through `formatMessage` with the locale's plural rules ("25 rekordów" with `plLocale`), a bare word is shown after the number unchanged (source: pkg:src/components/MDataTable.vue:634-639; pkg:src/composables/_countLabel.ts:8-10).
+- Footer: the record counter on the left, `MPagination` on the right. The counter text is `recordsText ?? locale recordCount`: a text with `{count}` goes through `formatMessage` with the locale's plural rules ("25 Datensätze" with `deLocale`), a bare word is shown after the number unchanged (source: pkg:src/components/MDataTable.vue:634-639; pkg:src/composables/_countLabel.ts:8-10).
 
 ## Behavior
 
@@ -104,11 +104,11 @@ import { MDataTable } from '@m3ui-vue/m3ui-vue'
 
 const columns = [
   { key: 'sku', label: 'SKU' },
-  { key: 'name', label: 'Nazwa' },
+  { key: 'name', label: 'Name' },
 ]
 const rows = [
-  { id: 1, sku: 'A-100', name: 'Kubek' },
-  { id: 2, sku: 'B-200', name: 'Talerz' },
+  { id: 1, sku: 'A-100', name: 'Mug' },
+  { id: 2, sku: 'B-200', name: 'Plate' },
 ]
 </script>
 
@@ -129,9 +129,9 @@ interface Row { id: number; name: string; location: string; qty: number }
 const props = defineProps<{ rows: Row[] }>()
 
 const columns = [
-  { key: 'name', label: 'Produkt', sortable: true, minWidth: '12rem' },
-  { key: 'location', label: 'Lokalizacja', sortable: true },
-  { key: 'qty', label: 'Ilość', sortable: true, align: 'right' as const, resizable: true },
+  { key: 'name', label: 'Product', sortable: true, minWidth: '12rem' },
+  { key: 'location', label: 'Location', sortable: true },
+  { key: 'qty', label: 'Quantity', sortable: true, align: 'right' as const, resizable: true },
 ]
 const selected = ref<Row[]>([])
 </script>
@@ -146,11 +146,11 @@ const selected = ref<Row[]>([])
     column-toggle
     dense
     :per-page="25"
-    search-placeholder="Szukaj produktu"
+    search-placeholder="Search products"
     min-height="20rem"
   >
     <template #row-actions="{ row }">
-      <MIconButton icon="edit" label="Edytuj" @click="console.log(row)" />
+      <MIconButton icon="edit" label="Edit" @click="console.log(row)" />
     </template>
   </MDataTable>
 </template>
@@ -170,9 +170,9 @@ const props = defineProps<{
 }>()
 
 const columns = [
-  { key: 'number', label: 'Numer', sortable: true },
+  { key: 'number', label: 'Number', sortable: true },
   { key: 'status', label: 'Status' },
-  { key: 'lines', label: 'Pozycje', align: 'right' as const },
+  { key: 'lines', label: 'Lines', align: 'right' as const },
 ]
 const rows = ref<Record<string, any>[]>([])
 const total = ref(0)
@@ -219,7 +219,7 @@ async function onFetch(params: Fetch) {
     @fetch="onFetch"
   >
     <template #row-expand="{ row }">
-      <p class="text-body-medium text-on-surface-variant">Szczegóły zamówienia {{ row.number }}</p>
+      <p class="text-body-medium text-on-surface-variant">Order details {{ row.number }}</p>
     </template>
   </MDataTable>
 </template>
@@ -232,14 +232,14 @@ async function onFetch(params: Fetch) {
 import { computed, ref } from 'vue'
 import { MDataTable, MButton } from '@m3ui-vue/m3ui-vue'
 
-// Wiersze zmapowane na klucze kolumn z danych aplikacji.
+// Rows mapped to column keys from the app data.
 const props = defineProps<{ rows: { id: string; number: string; status: string; basket: string }[] }>()
 const emit = defineEmits<{ open: [id: string]; bulk: [ids: string[]] }>()
 
 const columns = [
-  { key: 'number', label: 'Numer', sortable: true },
+  { key: 'number', label: 'Number', sortable: true },
   { key: 'status', label: 'Status', sortable: true },
-  { key: 'basket', label: 'Koszyk' },
+  { key: 'basket', label: 'Basket' },
 ]
 const selected = ref<typeof props.rows>([])
 const ids = computed(() => selected.value.map(row => row.id))
@@ -252,12 +252,12 @@ const ids = computed(() => selected.value.map(row => row.id))
     :rows="props.rows"
     selectable
     :per-page="25"
-    search-placeholder="Szukaj zamówienia"
-    empty-text="Brak zamówień"
+    search-placeholder="Search orders"
+    empty-text="No orders"
     @row-click="(row) => emit('open', String(row.id))"
   >
     <template #toolbar>
-      <MButton v-if="ids.length" variant="tonal" @click="emit('bulk', ids)">Przekaż do pakowania</MButton>
+      <MButton v-if="ids.length" variant="tonal" @click="emit('bulk', ids)">Send to packing</MButton>
     </template>
     <template #cell-status="{ value }">
       <!-- The full status name in the tooltip; an ellipsis when there is no room. -->
@@ -278,11 +278,11 @@ const route = useRoute()
 const router = useRouter()
 
 const columns = [
-  { key: 'name', label: 'Nazwa', sortable: true },
-  { key: 'location', label: 'Lokalizacja', sortable: true },
-  { key: 'qty', label: 'Ilość', align: 'right' as const },
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'location', label: 'Location', sortable: true },
+  { key: 'qty', label: 'Quantity', align: 'right' as const },
 ]
-const rows = [{ id: 1, name: 'Kubek', location: 'A-01-02', qty: 12 }]
+const rows = [{ id: 1, name: 'Mug', location: 'A-01-02', qty: 12 }]
 
 const sort = computed({
   get: (): DataTableSort => {
@@ -308,7 +308,7 @@ const hidden = computed({
     v-model:hidden-columns="hidden"
     :columns="columns"
     :rows="rows"
-    caption="Produkty w magazynie"
+    caption="Products in stock"
     :row-class="(row) => (row.qty === 0 ? 'text-on-surface-variant' : undefined)"
     column-toggle
     striped
@@ -320,7 +320,7 @@ const hidden = computed({
 ## Pitfalls
 
 - `groupBy` does not produce visible groups in the installed source: the grouped map is computed from it but never used by the template, which renders only the current page of rows. The demo page describes group headers, so treat `groupBy` as unreliable and group rows yourself (searched the file; the grouped map appears only at its definition) (inferred from source: pkg:src/components/MDataTable.vue:265-274; pkg:src/components/MDataTable.vue:576-628).
-- Since 1.11.1 the selected-count pill and the record counter follow the locale's plural rules (`selectedCount` and `recordCount` are templates with `{count}`). A bare word passed to `selected-text` / `records-text` ("rekordy") is shown after the number as it is, for every count: give a template such as `records-text="{count, plural, one {# pozycja} few {# pozycje} many {# pozycji} other {# pozycji}}"` instead. The counter cannot be hidden (source: pkg:src/components/MDataTable.vue:479; pkg:src/components/MDataTable.vue:636; pkg:src/composables/_countLabel.ts:8-10; pkg:src/composables/useLocale.ts:1021-1022).
+- Since 1.11.1 the selected-count pill and the record counter follow the locale's plural rules (`selectedCount` and `recordCount` are templates with `{count}`). A bare word passed to `selected-text` / `records-text` ("records") is shown after the number as it is, for every count ("1 records"): give a template such as `records-text="{count, plural, one {# item} other {# items}}"` instead. The counter cannot be hidden (source: pkg:src/components/MDataTable.vue:479; pkg:src/components/MDataTable.vue:636; pkg:src/composables/_countLabel.ts:8-10; pkg:src/composables/useLocale.ts:1021-1022).
 - In server mode, a new search or sort does not change the page sent in `fetch` (it comes from the `page` prop), and each page change fires another `fetch`. Reset your `page` to 1 yourself when search or sort changed (see the advanced example) and cancel stale requests (source: pkg:src/components/MDataTable.vue:235-241; pkg:src/components/MDataTable.vue:303-312) (inferred from source: pkg:src/components/MDataTable.vue:303-312).
 - Server-side search emits `fetch` on every keystroke with no debounce (source: pkg:src/components/MDataTable.vue:303-307).
 - `exportable` downloads a file called `data.csv` with no BOM and incomplete quoting; disable or omit it when strict CSV formatting (e.g. Excel UTF-8 BOM) is required (source: pkg:src/components/MDataTable.vue:436-450).

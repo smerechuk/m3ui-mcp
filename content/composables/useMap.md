@@ -125,7 +125,7 @@ import PointsLayer from './PointsLayer.vue'
 </script>
 
 <template>
-  <MMap map-style="https://tiles.example.test/style.json" :center="[21.01, 52.23]" :zoom="11" class="h-96">
+  <MMap map-style="https://tiles.example.test/style.json" :center="[13.4, 52.52]" :zoom="11" class="h-96">
     <PointsLayer data-url="/points.geojson" />
   </MMap>
 </template>
@@ -164,9 +164,9 @@ function flyToPicked() {
 
 <template>
   <div class="flex flex-col gap-2 p-4">
-    <MButton variant="tonal" @click="start">Wskaż punkt na mapie</MButton>
-    <p v-if="picked">Wybrano: {{ picked[1].toFixed(5) }}, {{ picked[0].toFixed(5) }}</p>
-    <MButton variant="text" :disabled="!picked" @click="flyToPicked">Przybliż</MButton>
+    <MButton variant="tonal" @click="start">Pick a point on the map</MButton>
+    <p v-if="picked">Selected: {{ picked[1].toFixed(5) }}, {{ picked[0].toFixed(5) }}</p>
+    <MButton variant="text" :disabled="!picked" @click="flyToPicked">Zoom in</MButton>
   </div>
 </template>
 ```

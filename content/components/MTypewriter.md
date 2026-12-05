@@ -76,7 +76,7 @@ import { MTypewriter } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MTypewriter text="Gotowy do skanowania" />
+  <MTypewriter text="Ready to scan" />
 </template>
 ```
 
@@ -87,9 +87,9 @@ import { MTypewriter } from '@m3ui-vue/m3ui-vue'
 import { MTypewriter } from '@m3ui-vue/m3ui-vue'
 
 const phrases = [
-  'Skanuj szybciej',
-  'Skanuj dokładniej',
-  'Skanuj bez pomyłek',
+  'Scan faster',
+  'Scan more precisely',
+  'Scan without mistakes',
 ]
 </script>
 
@@ -126,7 +126,7 @@ function replay() {
     <MTypewriter
       ref="tw"
       tag="p"
-      :text="['Łączenie ze skanerem…', 'Synchronizacja stref…', 'System gotowy ✅']"
+      :text="['Connecting to the scanner…', 'Syncing zones…', 'System ready ✅']"
       :loop="false"
       :humanize="false"
       :start-on-visible="false"
@@ -141,7 +141,7 @@ function replay() {
 
     <div class="flex items-center gap-3">
       <MButton variant="tonal" size="xs" icon="replay" :disabled="!finished" @click="replay">
-        Powtórz ({{ currentStep }}/3)
+        Replay ({{ currentStep }}/3)
       </MButton>
     </div>
   </div>

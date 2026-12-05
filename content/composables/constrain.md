@@ -55,7 +55,7 @@ const end = constrain('rect', [0, 0], [120, 40]) // [120, 120]
 </script>
 
 <template>
-  <p>Kwadrat kończy się w {{ end.join(', ') }}</p>
+  <p>The square ends at {{ end.join(', ') }}</p>
 </template>
 ```
 
@@ -111,7 +111,7 @@ function drag(e: PointerEvent) {
 </script>
 
 <template>
-  <MSwitch v-model="aligned" label="Równo (kwadrat, 45°)" />
+  <MSwitch v-model="aligned" label="Even (square, 45°)" />
   <svg class="h-64 w-full touch-none bg-surface-container" @pointermove="drag">
     <path :d="path.d" fill="none" class="stroke-secondary" stroke-width="3" />
   </svg>

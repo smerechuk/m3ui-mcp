@@ -206,7 +206,7 @@ defineEmits<{ create: [] }>()
 <template>
   <!-- The label doubles as the accessible name: when collapsed it becomes the aria-label -->
   <div class="fixed bottom-4 right-4 z-40">
-    <MFab icon="add" label="Nowe zamówienie" :expanded="expanded" @click="$emit('create')" />
+    <MFab icon="add" label="New order" :expanded="expanded" @click="$emit('create')" />
   </div>
 </template>
 ```

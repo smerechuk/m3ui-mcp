@@ -52,8 +52,8 @@ const cycleProvider = osrmRouteProvider({
 import { osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'
 const provider = osrmRouteProvider()
 const stops = ref<{ lngLat: [number, number] }[]>([
-  { lngLat: [21.01, 52.23] },
-  { lngLat: [17.03, 51.11] },
+  { lngLat: [13.4, 52.52] },
+  { lngLat: [8.68, 50.11] },
 ])
 </script>
 <template>

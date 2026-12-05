@@ -22,9 +22,9 @@ verified:
 
 ## When
 
-Use it for the "Mój profil" screen: the person's photo (initials while there is none) with a "change photo" action that crops it to a circle, the name, e-mail, phone and a short bio, and one "Zapisz" that is enabled only when something changed.
+Use it for the "My profile" screen: the person's photo (initials while there is none) with a "change photo" action that crops it to a circle, the name, e-mail, phone and a short bio, and one "Save" that is enabled only when something changed.
 
-For app preferences (theme, notifications, language) see the `settings-page` recipe; they save at once and need no "Zapisz".
+For app preferences (theme, notifications, language) see the `settings-page` recipe; they save at once and need no "Save".
 
 ## Components
 
@@ -49,7 +49,7 @@ import { MAvatar, MButton, MDialog, MForm, MImageCropper, MTextField, email, req
 interface Profile { name: string, email: string, phone: string, bio: string }
 
 // What the server has: the form compares against it
-const saved = ref<Profile>({ name: 'Anna Kowalska', email: 'anna@firma.pl', phone: '', bio: '' })
+const saved = ref<Profile>({ name: 'Anna Smith', email: 'anna@example.com', phone: '', bio: '' })
 const form = reactive<Profile>({ ...saved.value })
 const photoUrl = ref<string | null>(null)
 const newPhoto = ref<Blob | null>(null)
@@ -87,9 +87,9 @@ async function onSubmit() {
     await new Promise((resolve) => setTimeout(resolve, 600)) // your PATCH with form + newPhoto (FormData)
     saved.value = { ...form }
     newPhoto.value = null
-    toast.success('Zapisano profil')
+    toast.success('Profile saved')
   } catch {
-    toast.error('Nie udało się zapisać profilu. Spróbuj ponownie.')
+    toast.error('Could not save the profile. Try again.')
   } finally {
     saving.value = false
   }
@@ -105,34 +105,34 @@ onBeforeUnmount(() => { if (photoUrl.value) URL.revokeObjectURL(photoUrl.value) 
 
 <template>
   <main class="mx-auto flex max-w-lg flex-col gap-6 bg-surface p-4">
-    <h1 class="text-headline-small text-on-surface">Mój profil</h1>
+    <h1 class="text-headline-small text-on-surface">My profile</h1>
 
     <section class="flex items-center gap-4">
       <MAvatar :src="photoUrl ?? undefined" :name="form.name" :size="80" />
       <div class="flex flex-col items-start gap-1">
-        <MButton variant="tonal" icon="photo_camera" @click="fileInput?.click()">Zmień zdjęcie</MButton>
-        <span class="text-body-small text-on-surface-variant">JPG lub PNG, przytniesz je do koła</span>
+        <MButton variant="tonal" icon="photo_camera" @click="fileInput?.click()">Change photo</MButton>
+        <span class="text-body-small text-on-surface-variant">JPG or PNG; you crop it to a circle</span>
       </div>
       <input ref="fileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" @change="onFile">
     </section>
 
     <MForm class="flex flex-col gap-4" @submit="onSubmit">
-      <MTextField v-model="form.name" name="name" label="Imię i nazwisko" autocomplete="name" required :rules="[required('Wpisz imię i nazwisko')]" />
-      <MTextField v-model="form.email" name="email" label="E-mail" type="email" autocomplete="email" required :rules="[email('Wpisz poprawny adres e-mail')]" />
-      <MTextField v-model="form.phone" name="phone" label="Telefon" type="tel" autocomplete="tel" hint="Opcjonalnie" />
-      <MTextField v-model="form.bio" name="bio" label="O mnie" multiline auto-grow :max-rows="6" hint="Kilka zdań widocznych dla zespołu" />
+      <MTextField v-model="form.name" name="name" label="Full name" autocomplete="name" required :rules="[required('Enter your full name')]" />
+      <MTextField v-model="form.email" name="email" label="E-mail" type="email" autocomplete="email" required :rules="[email('Enter a valid email address')]" />
+      <MTextField v-model="form.phone" name="phone" label="Phone" type="tel" autocomplete="tel" hint="Optional" />
+      <MTextField v-model="form.bio" name="bio" label="About me" multiline auto-grow :max-rows="6" hint="A few sentences visible to the team" />
 
       <div class="flex justify-end gap-2">
-        <MButton variant="text" :disabled="!dirty || saving" @click="cancel">Anuluj</MButton>
-        <MButton type="submit" :disabled="!dirty" :loading="saving">Zapisz</MButton>
+        <MButton variant="text" :disabled="!dirty || saving" @click="cancel">Cancel</MButton>
+        <MButton type="submit" :disabled="!dirty" :loading="saving">Save</MButton>
       </div>
     </MForm>
 
-    <MDialog v-model="cropOpen" title="Przytnij zdjęcie" max-width="max-w-md">
-      <MImageCropper v-if="picked" ref="cropper" :src="picked" shape="circle" :aspect="1" alt="Wybrane zdjęcie" class="h-80" />
+    <MDialog v-model="cropOpen" title="Crop photo" max-width="max-w-md">
+      <MImageCropper v-if="picked" ref="cropper" :src="picked" shape="circle" :aspect="1" alt="Selected photo" class="h-80" />
       <template #actions>
-        <MButton variant="text" @click="cropOpen = false">Anuluj</MButton>
-        <MButton @click="applyCrop">Użyj zdjęcia</MButton>
+        <MButton variant="text" @click="cropOpen = false">Cancel</MButton>
+        <MButton @click="applyCrop">Use photo</MButton>
       </template>
     </MDialog>
   </main>
@@ -141,11 +141,11 @@ onBeforeUnmount(() => { if (photoUrl.value) URL.revokeObjectURL(photoUrl.value) 
 
 ## Phone
 
-One column with the photo block on top; the cropper dialog takes most of the screen, and the frame is moved by dragging (with arrows on a keyboard). Keep "Anuluj" and "Zapisz" at the end of the form; on a long form a bottom bar with them saves scrolling.
+One column with the photo block on top; the cropper dialog takes most of the screen, and the frame is moved by dragging (with arrows on a keyboard). Keep "Cancel" and "Save" at the end of the form; on a long form a bottom bar with them saves scrolling.
 
 ## Wide window
 
-The same narrow column (`max-w-lg`), optionally with a side navigation of account sections (Profil, Bezpieczeństwo, Powiadomienia). Do not spread the fields into two columns: a profile is short, and one column reads faster.
+The same narrow column (`max-w-lg`), optionally with a side navigation of account sections (Profile, Security, Notifications). Do not spread the fields into two columns: a profile is short, and one column reads faster.
 
 ## Pitfalls
 

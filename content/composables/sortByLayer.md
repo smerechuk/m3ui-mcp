@@ -55,8 +55,8 @@ import { sortByLayer, type DrawItem } from '@m3ui-vue/m3ui-vue/draw'
 
 const base = { type: 'text', at: [0, 0] as [number, number], size: 12, color: '#000000' } as const
 const items: DrawItem[] = [
-  { ...base, id: 'a', text: 'górna', layer: 'top' },
-  { ...base, id: 'b', text: 'dolna', layer: 'bottom' },
+  { ...base, id: 'a', text: 'top', layer: 'top' },
+  { ...base, id: 'b', text: 'bottom', layer: 'bottom' },
 ]
 const ordered = sortByLayer(items, ['bottom', 'top']) // b, a
 </script>
@@ -126,7 +126,7 @@ function topAt(x: number, y: number): DrawItem | null {
 import { sortByLayer, type DrawItem } from '@m3ui-vue/m3ui-vue/draw'
 
 const props = defineProps<{ items: DrawItem[] }>()
-const ordered = computed(() => sortByLayer(props.items, ['tlo', 'uwagi']))
+const ordered = computed(() => sortByLayer(props.items, ['background', 'notes']))
 </script>
 
 <template>

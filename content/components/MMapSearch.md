@@ -85,13 +85,13 @@ import { MMap, MMapSearch } from '@m3ui-vue/m3ui-vue/map'
 </script>
 
 <template>
-  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[21.01, 52.23]" :zoom="11" class="h-96 w-full">
+  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[13.40, 52.52]" :zoom="11" class="h-96 w-full">
     <MMapSearch />
   </MMap>
 </template>
 ```
 
-### Typical: Polish Nominatim search restricted to Poland
+### Typical: Nominatim search restricted to one country
 
 ```vue
 <script setup lang="ts">
@@ -100,8 +100,8 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { MMap, MMapSearch, nominatimProvider, type MapSearchResult } from '@m3ui-vue/m3ui-vue/map'
 
 const provider = nominatimProvider({
-  countryCodes: ['pl'],
-  language: 'pl',
+  countryCodes: ['de'],
+  language: 'de',
   limit: 5,
 })
 const lastPicked = ref<MapSearchResult | null>(null)
@@ -109,16 +109,16 @@ const lastPicked = ref<MapSearchResult | null>(null)
 
 <template>
   <div class="flex flex-col gap-2">
-    <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[19.145, 51.919]" :zoom="6" class="h-[440px] w-full rounded-2xl">
+    <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[10.45, 51.17]" :zoom="6" class="h-[440px] w-full rounded-2xl">
       <MMapSearch
         :provider="provider"
-        placeholder="Szukaj adresu w Polsce"
+        placeholder="Search for an address in Germany"
         :zoom="15"
         @select="(place) => { lastPicked = place }"
       />
     </MMap>
     <p v-if="lastPicked" class="text-body-small text-on-surface-variant">
-      Wybrano: {{ lastPicked.label }}
+      Selected: {{ lastPicked.label }}
     </p>
   </div>
 </template>
@@ -133,9 +133,9 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { MMap, MMapSearch, type MapSearchProvider, type MapSearchResult } from '@m3ui-vue/m3ui-vue/map'
 
 const hubs: MapSearchResult[] = [
-  { label: 'Hub Warszawa Centralny', lngLat: [21.0122, 52.2297], type: 'building' },
-  { label: 'Hub Poznań Zachód', lngLat: [16.9252, 52.4064], type: 'building' },
-  { label: 'Port Gdańsk Terminal', lngLat: [18.6466, 54.352], type: 'administrative' },
+  { label: 'Hub Berlin Central', lngLat: [13.405, 52.52], type: 'building' },
+  { label: 'Hub Leipzig West', lngLat: [12.3731, 51.3397], type: 'building' },
+  { label: 'Port of Hamburg Terminal', lngLat: [9.9937, 53.5511], type: 'administrative' },
 ]
 
 const hubProvider: MapSearchProvider = async (query, signal) => {
@@ -148,11 +148,11 @@ const pickedName = ref('')
 </script>
 
 <template>
-  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[19.5, 52.5]" :zoom="6" class="h-[440px] w-full rounded-2xl">
+  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[10.45, 51.16]" :zoom="6" class="h-[440px] w-full rounded-2xl">
     <MMapSearch
       :provider="hubProvider"
       position="top-left"
-      placeholder="Szukaj magazynu lub portu"
+      placeholder="Search for a warehouse or port"
       instant
       :marker="true"
       @select="(r) => { pickedName = r.label }"
@@ -169,12 +169,12 @@ const pickedName = ref('')
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { nominatimProvider } from '@m3ui-vue/m3ui-vue/map'
 
-const plProvider = nominatimProvider({ countryCodes: ['pl'], language: 'pl' })
+const deProvider = nominatimProvider({ countryCodes: ['de'], language: 'de' })
 </script>
 
 <template>
-  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[21.01, 52.23]" :zoom="11" class="h-96 w-full rounded-2xl">
-    <MMapSearch :provider="plProvider" placeholder="Wpisz adres i naciśnij Enter" />
+  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[13.40, 52.52]" :zoom="11" class="h-96 w-full rounded-2xl">
+    <MMapSearch :provider="deProvider" placeholder="Type an address and press Enter" />
   </MMap>
 </template>
 ```

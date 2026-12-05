@@ -78,10 +78,10 @@ import { MMenu, MMenuItem, MMenuDivider, MButton } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MMenu>
-    <template #trigger><MButton>Plik</MButton></template>
-    <MMenuItem icon="save">Zapisz</MMenuItem>
+    <template #trigger><MButton>File</MButton></template>
+    <MMenuItem icon="save">Save</MMenuItem>
     <MMenuDivider />
-    <MMenuItem icon="logout" danger>Zamknij</MMenuItem>
+    <MMenuItem icon="logout" danger>Close</MMenuItem>
   </MMenu>
 </template>
 ```
@@ -96,12 +96,12 @@ import { MMenu, MMenuItem, MMenuDivider, MIconButton } from '@m3ui-vue/m3ui-vue'
 <template>
   <MMenu variant="expressive">
     <template #trigger><MIconButton icon="more_vert" label="Menu" /></template>
-    <MMenuItem icon="edit">Edytuj</MMenuItem>
-    <MMenuItem icon="content_copy">Duplikuj</MMenuItem>
+    <MMenuItem icon="edit">Edit</MMenuItem>
+    <MMenuItem icon="content_copy">Duplicate</MMenuItem>
     <MMenuDivider gap />
-    <MMenuItem icon="archive">Archiwizuj</MMenuItem>
+    <MMenuItem icon="archive">Archive</MMenuItem>
     <MMenuDivider gap />
-    <MMenuItem icon="delete" danger>Usuń</MMenuItem>
+    <MMenuItem icon="delete" danger>Delete</MMenuItem>
   </MMenu>
 </template>
 ```
@@ -113,15 +113,15 @@ import { MMenu, MMenuItem, MMenuDivider, MIconButton } from '@m3ui-vue/m3ui-vue'
 import { MMenu, MMenuItem, MMenuDivider, MButton } from '@m3ui-vue/m3ui-vue'
 
 const groups = [
-  [{ id: 'a', label: 'Otwórz' }, { id: 'b', label: 'Podgląd' }],
-  [{ id: 'c', label: 'Pobierz' }],
-  [{ id: 'd', label: 'Usuń' }],
+  [{ id: 'a', label: 'Open' }, { id: 'b', label: 'Preview' }],
+  [{ id: 'c', label: 'Download' }],
+  [{ id: 'd', label: 'Delete' }],
 ]
 </script>
 
 <template>
   <MMenu variant="expressive">
-    <template #trigger><MButton variant="tonal">Akcje</MButton></template>
+    <template #trigger><MButton variant="tonal">Actions</MButton></template>
     <template v-for="(group, gi) in groups" :key="gi">
       <MMenuDivider v-if="gi > 0" gap />
       <MMenuItem v-for="item in group" :key="item.id">{{ item.label }}</MMenuItem>
@@ -137,11 +137,11 @@ const groups = [
 <template>
   <MContextMenu variant="expressive">
     <template #trigger>
-      <div class="p-3">Wiersz zamówienia</div>
+      <div class="p-3">Order row</div>
     </template>
-    <MMenuItem icon="open_in_new">Otwórz</MMenuItem>
+    <MMenuItem icon="open_in_new">Open</MMenuItem>
     <MMenuDivider gap />
-    <MMenuItem icon="block" danger>Anuluj</MMenuItem>
+    <MMenuItem icon="block" danger>Cancel</MMenuItem>
   </MContextMenu>
 </template>
 ```

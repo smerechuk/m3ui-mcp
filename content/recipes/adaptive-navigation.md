@@ -60,9 +60,9 @@ Switch the navigation component by window width: a bottom navigation bar on comp
 const route = useRoute()
 
 const destinations = [
-  { value: '/', label: 'Praca', icon: 'task_alt' },
-  { value: '/baskets', label: 'Koszyki', icon: 'shopping_basket' },
-  { value: '/products', label: 'Produkty', icon: 'inventory_2' },
+  { value: '/', label: 'Work', icon: 'task_alt' },
+  { value: '/baskets', label: 'Baskets', icon: 'shopping_basket' },
+  { value: '/products', label: 'Products', icon: 'inventory_2' },
   { value: '/me', label: 'Ja', icon: 'person' }
 ].map(item => ({ ...item, to: item.value }))
 
@@ -82,7 +82,7 @@ const layout = computed(() => fullscreen.value ? 'none' : wide.value ? 'rail-exp
 <template>
   <MNavigationSuite :model-value="active" :items="destinations" :layout="layout" class="h-dvh">
     <template v-if="!fullscreen" #fab>
-      <MFab to="/scanner" icon="barcode_scanner" :label="widthClass === 'compact' ? 'Skanuj' : undefined" aria-label="Skanuj" color="secondary" />
+      <MFab to="/scanner" icon="barcode_scanner" :label="widthClass === 'compact' ? 'Scan' : undefined" aria-label="Scan" color="secondary" />
     </template>
     <slot />
   </MNavigationSuite>
@@ -105,16 +105,16 @@ const mode = computed<Mode>(() => widthClass.value === 'compact' ? 'modal' : wid
 const sections = [
   {
     items: [
-      { value: '/admin', label: 'Przegląd', icon: 'dashboard', to: '/admin' },
-      { value: '/admin/orders', label: 'Zamówienia', icon: 'receipt_long', to: '/admin/orders' },
-      { value: '/admin/products', label: 'Produkty', icon: 'inventory_2', to: '/admin/products' }
+      { value: '/admin', label: 'Overview', icon: 'dashboard', to: '/admin' },
+      { value: '/admin/orders', label: 'Orders', icon: 'receipt_long', to: '/admin/orders' },
+      { value: '/admin/products', label: 'Products', icon: 'inventory_2', to: '/admin/products' }
     ]
   },
   {
-    title: 'Ustawienia',
+    title: 'Settings',
     items: [
-      { value: '/admin/statuses', label: 'Statusy', icon: 'label', to: '/admin/statuses' },
-      { value: '/admin/team', label: 'Zespół', icon: 'group', to: '/admin/team' }
+      { value: '/admin/statuses', label: 'Statuses', icon: 'label', to: '/admin/statuses' },
+      { value: '/admin/team', label: 'Team', icon: 'group', to: '/admin/team' }
     ]
   }
 ]
@@ -140,7 +140,7 @@ watch(mode, () => { drawerOpen.value = false })
       <MTopAppBar
         :title="String(route.meta.title ?? 'My App')"
         :navigation-icon="mode === 'modal' ? 'menu' : undefined"
-        navigation-label="Otwórz menu"
+        navigation-label="Open menu"
         @navigation="drawerOpen = true"
       />
     </template>
@@ -161,15 +161,15 @@ import { MNavigationSuite } from '@m3ui-vue/m3ui-vue'
 
 const tab = ref<string | number>('work')
 const items = [
-  { value: 'work', label: 'Praca', icon: 'task_alt' },
-  { value: 'baskets', label: 'Koszyki', icon: 'shopping_basket', badge: 3 },
+  { value: 'work', label: 'Work', icon: 'task_alt' },
+  { value: 'baskets', label: 'Baskets', icon: 'shopping_basket', badge: 3 },
   { value: 'me', label: 'Ja', icon: 'person' }
 ]
 </script>
 
 <template>
   <MNavigationSuite v-model="tab" :items="items" class="h-dvh">
-    <p class="p-4 text-body-large text-on-surface">Ekran: {{ tab }}</p>
+    <p class="p-4 text-body-large text-on-surface">Screen: {{ tab }}</p>
   </MNavigationSuite>
 </template>
 ```
@@ -180,7 +180,7 @@ The suite shows the 64 px short bar at the bottom with three to five destination
 
 ## Wide window
 
-At 600 px and wider the suite shows a rail. From 840 px prefer `rail-expanded` (labels beside icons) when the labels are long, as the first example does; the rail alone is 80 px wide and truncates "Pakowanie" (see the rail label note in the Pitfalls). For an admin or back-office layout with more than six destinations or grouped ones, use the inline `MNavigationDrawer` from 840 px, with sections and a title, and a rail in the 600 to 839 px band. Keep the same order of destinations in all three components so muscle memory carries over.
+At 600 px and wider the suite shows a rail. From 840 px prefer `rail-expanded` (labels beside icons) when the labels are long, as the first example does; the rail alone is 80 px wide and truncates "Notifications" (see the rail label note in the Pitfalls). For an admin or back-office layout with more than six destinations or grouped ones, use the inline `MNavigationDrawer` from 840 px, with sections and a title, and a rail in the 600 to 839 px band. Keep the same order of destinations in all three components so muscle memory carries over.
 
 ## Pitfalls
 
@@ -190,6 +190,6 @@ At 600 px and wider the suite shows a rail. From 840 px prefer `rail-expanded` (
 - An inline `MNavigationDrawer` has width 0 while `modelValue` is false. For a persistent sidebar pass `:model-value="true"` (source: pkg:src/components/MNavigationDrawer.vue:649-665). Selecting an item closes only the modal variant (source: pkg:src/components/MNavigationDrawer.vue:155-165).
 - `MNavigationDrawer` takes `selected` as a separate prop and emits `select`; it is not a `v-model` selection like the bar and rail (`v-model` is its open state).
 - The `MTopAppBar` navigation button is labelled "Menu" by default; set `navigation-label` when the icon is a back arrow, and do not render the icon at all when the drawer is persistent.
-- Still true in 1.10.2: the collapsed rail (`w-20`, 80 px) draws each label in an absolutely positioned `w-14 truncate text-center` span (56 px), so a long label such as "Pakowanie" ends in an ellipsis; use `layout="rail-expanded"` (or `expanded` on `MNavigationRail`), which sizes the rail to the longest label between 220 and 360 px (source: pkg:src/components/MNavigationRail.vue:108-116; pkg:src/components/MNavigationRail.vue:394; pkg:src/components/MNavigationRail.vue:511-519). If you patch it in CSS, the label is a direct child of the item, which is a `<button>` without `to` and an `<a>` / `RouterLink` with it, so match `nav span.w-14.truncate`, not `nav a > ...` (source: pkg:src/composables/_useItemLink.ts:15-17). Test longer labels at 600 to 839 px.
+- Still true in 1.10.2: the collapsed rail (`w-20`, 80 px) draws each label in an absolutely positioned `w-14 truncate text-center` span (56 px), so a long label such as "Notifications" ends in an ellipsis; use `layout="rail-expanded"` (or `expanded` on `MNavigationRail`), which sizes the rail to the longest label between 220 and 360 px (source: pkg:src/components/MNavigationRail.vue:108-116; pkg:src/components/MNavigationRail.vue:394; pkg:src/components/MNavigationRail.vue:511-519). If you patch it in CSS, the label is a direct child of the item, which is a `<button>` without `to` and an `<a>` / `RouterLink` with it, so match `nav span.w-14.truncate`, not `nav a > ...` (source: pkg:src/composables/_useItemLink.ts:15-17). Test longer labels at 600 to 839 px.
 - `MNavigationSuite` root is `flex overflow-hidden`; the content sits in its own `overflow-auto` box, so window scrolling does not apply inside it and the root needs a height (source: pkg:src/components/MNavigationSuite.vue:73; pkg:src/components/MNavigationSuite.vue:87-90).
 - Do not use `useDevice().isMobile` to choose the navigation: it is a separate 768 px rule and disagrees with the size classes in the 600 to 840 px band.

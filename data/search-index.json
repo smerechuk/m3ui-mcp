@@ -359,8 +359,7 @@
     "svg",
     "scanner",
     "label",
-    "warehouse",
-    "skaner"
+    "warehouse"
    ],
    "text": "m barcode Renders a barcode as inline SVG. Available from the `/barcode` entry point. `MBarcode` renders a 1D barcode (`CODE128`, `EAN13`, `EAN8`, `UPC`, `CODE39`, `ITF14`, `MSI`, `pharmacode`, `codabar`) as an inline `<svg>` using `jsbarcode`, exported from the dedicated `@m3ui-vue/m3ui-vue/barcode` entry point . Advanced value format width height displayValue color background margin fontSize label error"
   },
@@ -399,10 +398,7 @@
     "chip rack",
     "stake",
     "denomination",
-    "game",
-    "żeton",
-    "żetony",
-    "stawka"
+    "game"
    ],
    "text": "m bet chip MBetChip — a casino chip with its value, colored by denomination (1 white, 5 red, 25 green, 100 black, 500 purple, 1000 orange, 5000 gray-blue, like most casinos) or by `color`. `stack` draws a pile; `selected` lifts it with a primary ring, for a chip rack where the player picks the value to bet. Clickable chips are buttons. `MBetChip` is a casino chip with its value, colored by denomination (1 white, 5 red, 25 green, 100 black, 500 purple, 1000 orange, 5000 gray-blue) or by `color`. Games value color size stack selected clickable disabled text"
   },
@@ -866,10 +862,7 @@
     "heads or tails",
     "3d coin",
     "random choice",
-    "game",
-    "rzut monetą",
-    "orzeł czy reszka",
-    "moneta"
+    "game"
    ],
    "text": "m coin flip MCoinFlip — a coin tossed in 3D that lands heads or tails. `flip('tails')` lands on that side; `flip()` draws it with `crypto.getRandomValues`. The side showing is a `v-model`. The faces are an icon and a word by default, or anything through `#heads` / `#tails` (a logo, a team's crest, a photo). `MCoinFlip` is a coin tossed in 3D that lands heads or tails. Games modelValue size color headsIcon tailsIcon duration flipOnClick disabled update:modelValue end flip-start heads tails"
   },
@@ -1075,9 +1068,7 @@
     "deadline",
     "days hours minutes seconds",
     "remaining time",
-    "rolling digits",
-    "minutnik",
-    "zegar"
+    "rolling digits"
    ],
    "text": "m countdown MCountdown — a countdown to a date: days, hours, minutes and seconds with rolling digits, in boxes or inline. Unit names come from `Intl` in the app's language. Units left out of `units` fold into the next larger one shown (no `days` → 50 hours). Ticks on the second boundary; every tick costs one timer, not one per digit. `MCountdown` counts down to a target `Date`, timestamp or date string using `MAnimatedNumber` rolling digits, rendered either in `boxes` or `inline` . Data display to units variant size labels hideEmpty animate locale finished tick finished default"
   },
@@ -1302,10 +1293,7 @@
     "3d dice",
     "board game",
     "random number",
-    "game",
-    "kości",
-    "kostka do gry",
-    "rzut kośćmi"
+    "game"
    ],
    "text": "m dice MDice — six-sided dice drawn in 3D that tumble and land on their values. `roll([3, 5])` lands on those (from your server, for anything that matters); `roll()` draws them with `crypto.getRandomValues`. The values are a `v-model`; tapping the dice rolls them (`rollOnClick`). Opposite faces add up to 7 like real dice. `MDice` draws six-sided dice in 3D that tumble and land on their values. Games modelValue count size color pipColor duration rollOnClick disabled update:modelValue end roll-start"
   },
@@ -2693,9 +2681,8 @@
     "time",
     "phone",
     "digits",
-    "nip",
-    "pesel",
-    "data"
+    "tax id",
+    "national id"
    ],
    "text": "m mask field A text field with a formatting mask — built-in presets or a custom pattern where `#` stands for a digit. Your `class`, `style` and `data-*` go on the field's box; every other attribute (`id`, `inputmode`, `enterkeyhint`, `maxlength`, `readonly`, `aria-*`, native listeners like `@keydown`) goes on the `<input>`. A text field that formats digits as they are typed through a mask: a built-in preset name (`credit-card`, `phone`, `date`, `time`, `cpf`, `cnpj`, `zip`) or your own pattern in which `#` stands for a digit. Inputs modelValue label mask variant error errorLabel rules validateOn validateDebounce name hint disabled required leadingIcon clearable fieldBg debounce blur update:modelValue debounced"
   },
@@ -2773,9 +2760,7 @@
     "application menu",
     "electron",
     "title bar menus",
-    "keyboard menus",
-    "pasek menu",
-    "menu aplikacji"
+    "keyboard menus"
    ],
    "text": "m menu bar MMenuBar — a desktop menu bar (File, Edit, View…): a row of menu titles that open M3 menus. Not an M3 spec component (M3 has none), built from MMenu the way desktop menu bars behave: once one menu is open, hovering another title opens that one instead; ←/→ move between menus (from the titles or from an open menu), ↑/↓ and Enter work inside it, Escape closes it. Items come as data, with submenus, dividers, checks and shortcut hints. Fits a title bar (`@m3ui-vue/electron`'s MTitleBar takes `menus`), an MWindow's `#actions` or a toolbar. `MMenuBar` is a desktop menu bar (File, Edit, View…): a row of menu titles that open M3 menus built from `MMenu`. Navigation menus height label select"
   },
@@ -3256,9 +3241,7 @@
     "suit",
     "rank",
     "joker",
-    "karta do gry",
-    "talia",
-    "karty"
+    "deck of cards"
    ],
    "text": "m playing card MPlayingCard — a French-suited playing card: corner indices, the pips laid out as on a real deck for 2–10, a big suit for the ace, a framed letter for the court cards (no copyrighted art) and a joker. `faceDown` turns it over with a 3D flip; the back is a pattern in a role color, or yours through `#back`. Clickable cards are buttons, and `selected` lifts one (to pick cards from a hand). Screen readers hear \"Queen of hearts\" in the app's language. `MPlayingCard` is a French-suited playing card: corner indices, pips laid out as on a real deck for 2–10, a big suit for the ace, a framed letter for the court cards and a joker. Games rank suit faceDown width backColor selected clickable disabled redColor blackColor face back"
   },
@@ -3359,8 +3342,7 @@
     "2d code",
     "scanner",
     "link",
-    "label",
-    "skaner"
+    "label"
    ],
    "text": "mqr code Renders a QR code as inline SVG — crisp at any size, no canvas or image assets. Available from the `/qrcode` entry point, so it never adds weight to the main bundle. `MQRCode` renders a crisp, inline SVG QR code using `qrcode-generator` from the dedicated `@m3ui-vue/m3ui-vue/qrcode` entry point, with configurable size, quiet-zone margin, error-correction level, outer corner rounding, and square or connected dot modules . Advanced value size margin errorCorrectionLevel color background label rounded moduleStyle error"
   },
@@ -3380,7 +3362,6 @@
     "barcodedetector",
     "camera",
     "reader",
-    "skaner",
     "ean"
    ],
    "text": "mqr scanner Reads QR codes (and barcodes) with the device's camera: a live preview with an M3 viewfinder, reading a few times a second. Uses the browser's `BarcodeDetector` where there is one (Chrome on Android and desktop, Edge, Samsung Internet; not Firefox or Safari on desktop); elsewhere, pass a `detector` of yours (jsQR, ZXing) that reads an `ImageData`, or it says the browser can't. Each code read is emitted once (`detect`) and is the v-model; the same code isn't repeated for 2 seconds. `once` stops the camera after the first. Needs a secure page (https or localhost). `MQRScanner` reads QR codes and barcodes with the device's camera: a live preview with an M3-styled viewfinder that flashes on each read. Media modelValue formats detector facing interval once autostart aspect error update:modelValue detect"
@@ -3474,9 +3455,7 @@
     "likes",
     "chips",
     "emoji picker",
-    "reakcje",
-    "emoji",
-    "polubienia"
+    "emoji"
    ],
    "text": "m reactions Emoji reactions under a message, a comment or a post: a chip per emoji with how many reacted, filled while you're one of them, and a button that opens the quick reactions plus the full `MEmojiSelector`. Pressing a chip or picking an emoji toggles your reaction. Use `v-model` and it counts for you, or listen to `react` and update your own data. Not an M3 spec component: chips and a menu from M3. `MReactions` shows emoji reactions under a message, comment or post: a chip per emoji with its count, filled while you are one of the reactors, and a button opening quick reactions plus the full `MEmojiSelector`. Data display modelValue addable quick readonly size update:modelValue react"
   },
@@ -3636,10 +3615,7 @@
     "ball",
     "casino",
     "game",
-    "spin",
-    "ruletka",
-    "kasyno",
-    "koło ruletki"
+    "spin"
    ],
    "text": "m roulette MRoulette — a roulette wheel, European (37 pockets) or American (38), in the real pocket order. `spin(number)` turns the wheel one way and sends the ball the other; the ball drops from the track, bounces, lands in the pocket you asked for and rides it while the wheel slows down. Without a number one is drawn with `crypto.getRandomValues`, but anything with money on it should pass the server's. Pair it with MRouletteTable and `settleRoulette()` for the bets. `MRoulette` is a roulette wheel, European (37 pockets) or American (38), in the real pocket order. Games variant size duration colors highlightResult label end spin-start center"
   },
@@ -3662,10 +3638,7 @@
     "dozen",
     "column",
     "casino",
-    "game",
-    "stół do ruletki",
-    "zakłady",
-    "żetony"
+    "game"
    ],
    "text": "m roulette table MRouletteTable — a roulette betting layout. Tapping a number, the line between two numbers (split), the corner of four, the bottom edge of a column (street) or between two of them (line), or an outside box puts a chip of `chipValue` there; bets live in `v-model` as `RouletteBet[]` (numbers covered and amount), which `settleRoulette(bets, number)` pays out. A secondary click (right click, long press) takes a chip back. With `highlight` the winning number and every bet that covers it light up. Horizontal, or vertical for phones. `MRouletteTable` is a roulette betting layout. Games modelValue variant chipValue maxBet insideBets highlight disabled orientation colors update:modelValue bet"
   },
@@ -3744,10 +3717,7 @@
     "coupon reveal",
     "promo code",
     "prize",
-    "game",
-    "zdrapka",
-    "kupon",
-    "odkryj nagrodę"
+    "game"
    ],
    "text": "m scratch card MScratchCard — a scratch-off: the slot's content sits under a cover that a finger or the mouse scratches away. Once `threshold` of it is gone the rest fades out and `revealed` fires. The cover is a color (an M3 role by default) with a hint, an image, or both. Keyboard and screen-reader users get a reveal button instead of scratching. Under the cover is ordinary markup: put the prize there (or fetch it when `revealed` fires). `MScratchCard` is a scratch-off: the default slot's content sits under a cover that a finger or the mouse scratches away. Games coverColor coverImage hint brushSize threshold disabled progress revealed default cover"
   },
@@ -4122,10 +4092,7 @@
     "jackpot",
     "fruit machine",
     "game",
-    "casino",
-    "automat",
-    "jednoręki bandyta",
-    "bębny"
+    "casino"
    ],
    "text": "m slot machine MSlotMachine — reels of symbols that spin and stop one after another, each with a small overshoot as it lands. `spin(['cherry', 'cherry', 'seven'])` stops the reels on those symbols (on the middle row); without them each reel picks by `weight` with `crypto.getRandomValues`. Whether that's a win is yours to decide: pass the winning reels to `highlight` to light them. Symbols are emoji/text, Material Symbols icons or images, or anything through `#symbol`. `MSlotMachine` shows reels of symbols that spin and stop one after another, each with a small overshoot as it lands. Games symbols reels rows symbolSize duration stagger highlight payline spinButton disabled label end spin-start reel-stop symbol"
   },
@@ -4203,11 +4170,7 @@
     "raffle",
     "giveaway",
     "reward",
-    "game",
-    "koło fortuny",
-    "koło nagród",
-    "losowanie",
-    "nagroda"
+    "game"
    ],
    "text": "m spin wheel MSpinWheel — a prize wheel: slices with a label (and icon) that spin and stop under the pointer on a result. The result comes from you (`spin(index)`, e.g. from your server, for anything that matters) or, without one, is picked by slice `weight` with `crypto.getRandomValues`. The stop is a friction-like deceleration played by the compositor, landing somewhere inside the slice rather than dead center; the pointer flaps at each slice it passes (`tick`, for a sound). Keyboard and screen readers: the center is a button, and the result is announced. `MSpinWheel` is a prize wheel: slices with a label (and an icon) that spin and stop under the pointer on a result. Games segments size duration turns pointer sizeByWeight centerButton landSpread disabled label labels highlightResult end tick spin-start pointer center"
   },
@@ -4618,8 +4581,7 @@
     "hour minute",
     "clock input",
     "dropdown time",
-    "schedule",
-    "zegar"
+    "schedule"
    ],
    "text": "m time picker An inline, dropdown-anchored hour/minute picker with 12h/24h format support. An outlined 56px field that opens a teleported dropdown grid to pick an `HH:MM` time in two steps (hours `00`–`23`, then minutes stepped by `minuteStep`), with live emission on hour selection, a clear button, and error/hint support . Inputs Time pickers modelValue label placeholder disabled error errorLabel required rules validateOn validateDebounce name hint minuteStep use24h fieldBg blur update:modelValue"
   },
@@ -5063,10 +5025,7 @@
     "red numbers",
     "pocket order",
     "bet key",
-    "outside bets",
-    "ruletka",
-    "wypłata",
-    "zakłady"
+    "outside bets"
    ],
    "text": "american wheel Pocket order clockwise from 0, as on a real double-zero wheel The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
   },
@@ -5088,10 +5047,7 @@
     "red numbers",
     "pocket order",
     "bet key",
-    "outside bets",
-    "ruletka",
-    "wypłata",
-    "zakłady"
+    "outside bets"
    ],
    "text": "european wheel Pocket order clockwise from 0, as on a real single-zero wheel The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
   },
@@ -5154,10 +5110,7 @@
     "red numbers",
     "pocket order",
     "bet key",
-    "outside bets",
-    "ruletka",
-    "wypłata",
-    "zakłady"
+    "outside bets"
    ],
    "text": "red numbers The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
   },
@@ -5946,8 +5899,7 @@
     "heart float",
     "live reaction",
     "thumbs up",
-    "favorite",
-    "reakcje"
+    "favorite"
    ],
    "text": "fire reaction Sends a reaction floating up from a point. Browser only. An emoji, short text or Material Symbol pops up at a point and floats away swaying, like reactions over a live stream."
   },
@@ -5956,7 +5908,7 @@
    "kind": "composable",
    "name": "flagEmoji",
    "title": "flagEmoji",
-   "summary": "`flagEmoji(iso2)` returns the flag emoji of a two-letter country code by turning each letter into a Unicode regional-indicator symbol: `flagEmoji('PL')` is the Polish flag.",
+   "summary": "`flagEmoji(iso2)` returns the flag emoji of a two-letter country code by turning each letter into a Unicode regional-indicator symbol: `flagEmoji('DE')` is the German flag.",
    "category": null,
    "entry": "@m3ui-vue/m3ui-vue",
    "keywords": [
@@ -5969,7 +5921,7 @@
     "emoji flag",
     "language flag"
    ],
-   "text": "flag emoji The flag emoji of an ISO 3166-1 alpha-2 code (regional indicator letters) `flagEmoji(iso2)` returns the flag emoji of a two-letter country code by turning each letter into a Unicode regional-indicator symbol: `flagEmoji('PL')` is the Polish flag."
+   "text": "flag emoji The flag emoji of an ISO 3166-1 alpha-2 code (regional indicator letters) `flagEmoji(iso2)` returns the flag emoji of a two-letter country code by turning each letter into a Unicode regional-indicator symbol: `flagEmoji('DE')` is the German flag."
   },
   {
    "id": "composable:floorDecorName",
@@ -6051,8 +6003,7 @@
     "strings",
     "labels",
     "language",
-    "polish",
-    "pllocale",
+    "presets",
     "built-in text",
     "ui text",
     "plural",
@@ -6991,10 +6942,7 @@
     "red numbers",
     "pocket order",
     "bet key",
-    "outside bets",
-    "ruletka",
-    "wypłata",
-    "zakłady"
+    "outside bets"
    ],
    "text": "outside numbers The numbers an outside bet covers (`index` 0–2 for a column or dozen; column 0 is 1, 4, 7…) The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
   },
@@ -7334,10 +7282,7 @@
     "red numbers",
     "pocket order",
     "bet key",
-    "outside bets",
-    "ruletka",
-    "wypłata",
-    "zakłady"
+    "outside bets"
    ],
    "text": "roulette bet key A key that is the same for two bets on the same spot (to merge chips) The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
   },
@@ -7359,10 +7304,7 @@
     "red numbers",
     "pocket order",
     "bet key",
-    "outside bets",
-    "ruletka",
-    "wypłata",
-    "zakłady"
+    "outside bets"
    ],
    "text": "roulette color The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
   },
@@ -7384,10 +7326,7 @@
     "red numbers",
     "pocket order",
     "bet key",
-    "outside bets",
-    "ruletka",
-    "wypłata",
-    "zakłady"
+    "outside bets"
    ],
    "text": "roulette payout rate What a winning bet pays per unit, not counting the stake back: 35 for a number, 17 a split, 11 a street, 8 a corner, 6 the American top line, 5 a line, 2 a column or dozen, 1 the even-money bets. The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
   },
@@ -7409,10 +7348,7 @@
     "red numbers",
     "pocket order",
     "bet key",
-    "outside bets",
-    "ruletka",
-    "wypłata",
-    "zakłady"
+    "outside bets"
    ],
    "text": "roulette wheel The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
   },
@@ -7626,10 +7562,7 @@
     "red numbers",
     "pocket order",
     "bet key",
-    "outside bets",
-    "ruletka",
-    "wypłata",
-    "zakłady"
+    "outside bets"
    ],
    "text": "settle roulette Settles `bets` against the pocket the ball landed in The roulette rules shared by `MRoulette` (the wheel) and `MRouletteTable` (the betting layout), exported as plain functions and constants with no Vue, so a server can run the same payout math as the client ."
   },
@@ -8516,8 +8449,7 @@
     "strings",
     "labels",
     "language",
-    "polish",
-    "pllocale",
+    "presets",
     "built-in text",
     "ui text",
     "plural",
@@ -8700,8 +8632,7 @@
     "heart float",
     "live reaction",
     "thumbs up",
-    "favorite",
-    "reakcje"
+    "favorite"
    ],
    "text": "use reactions useM3Reactions Floating reactions for a component: `react(event, '🎉')` from the pointer, `react(el, { icon: 'favorite' })` from an element, `react(el, '👏', { count: 5 })` for a handful. An emoji, short text or Material Symbol pops up at a point and floats away swaying, like reactions over a live stream."
   },
@@ -9239,11 +9170,7 @@
     "scratch card",
     "prize wheel",
     "playing cards",
-    "chips",
-    "kasyno",
-    "ruletka",
-    "gry",
-    "koło fortuny"
+    "chips"
    ],
    "text": "MPlayingCard MBetChip MRoulette MRouletteTable MSlotMachine MDice MCoinFlip MScratchCard MSpinWheel MScheme MAnimatedNumber useConfetti MAnimatedNumber MBetChip MButton MCoinFlip MDice MIcon MIconButton MNavigationRail MPlayingCard MRoulette MRouletteTable MScheme MScratchCard MSegmentedButton MShape MShortNavigationBar MSlotMachine MSpinWheel MTooltip server-drawn-results visible-odds scheme-seed-wrapper rail-or-bottom-bar payout-from-result"
   },
@@ -9298,11 +9225,7 @@
     "stopwatch",
     "world clock",
     "scaffold",
-    "undo",
-    "zegar",
-    "budzik",
-    "minutnik",
-    "stoper"
+    "undo"
    ],
    "text": "MScaffold MShape MScrollField MCircleProgressBar MToggleButton MButtonGroup MTimePickerModal MShortNavigationBar useUndo MBottomSheet MButton MButtonGroup MCard MCircleProgressBar MCollapse MFab MIcon MIconButton MListItem MNavigationRail MScaffold MScrollField MShape MShortNavigationBar MSwitch MTextField MTimePickerModal MToggleButton MTooltip MTransition scaffold-snackbar undo-delete single-frame-loop expressive-shapes wall-clock-timers"
   },
@@ -9825,7 +9748,7 @@
    "kind": "guideline",
    "name": "i18n",
    "title": "Internationalization: locale strings, dates, right-to-left",
-   "summary": "Material expects layouts to mirror for right-to-left languages and text to be translatable; M3UI keeps every built-in label in an M3Locale object (775 keys, English default, presets for es fr pt de ja zh ko ar and, since 1.11.0, pl with plural forms), takes dates and numbers from Intl with locale.lang, and mirrors its components when the page has dir=rtl (since 1.9.0).",
+   "summary": "Material expects layouts to mirror for right-to-left languages and text to be translatable; M3UI keeps every built-in label in an M3Locale object (775 keys, English default, presets for es fr pt de ja zh ko ar pl, with plural forms since 1.11.0), takes dates and numbers from Intl with locale.lang, and mirrors its components when the page has dir=rtl (since 1.9.0).",
    "category": "foundations",
    "entry": null,
    "keywords": [
@@ -9833,8 +9756,7 @@
     "locale",
     "localization",
     "translation",
-    "polish",
-    "pl",
+    "presets",
     "rtl",
     "right-to-left",
     "date format",
@@ -53567,7 +53489,7 @@
    "kind": "nuxt",
    "name": "i18n-auto",
    "title": "Built-in text and locale: 'auto' with @nuxtjs/i18n",
-   "summary": "How the module chooses the text built into components (pagination, pickers, dialogs): English by default, a preset code (Polish 'pl' since 0.8.0), your own strings, or 'auto' to follow @nuxtjs/i18n.",
+   "summary": "How the module chooses the text built into components (pagination, pickers, dialogs): English by default, a preset code ('de', 'fr', ...), your own strings, or 'auto' to follow @nuxtjs/i18n.",
    "category": null,
    "entry": null,
    "keywords": [
@@ -53577,9 +53499,7 @@
     "auto",
     "preset",
     "translation",
-    "polish",
-    "pl",
-    "pllocale",
+    "delocale",
     "m3locale",
     "language"
    ],
@@ -53969,6 +53889,31 @@
    "text": "MNavigationSuite MFab MAppLayout MTopAppBar MNavigationDrawer MNavigationRail useWindowSizeClass phone tablet desktop Use it for the shell of the whole app: the main destinations (3 to 6) that stay visible and switch the top-level screen."
   },
   {
+   "id": "recipe:app-locale",
+   "kind": "recipe",
+   "name": "app-locale",
+   "title": "App locale for M3UI (locale presets) and plural forms",
+   "summary": "Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale.",
+   "category": null,
+   "entry": null,
+   "keywords": [
+    "locale",
+    "i18n",
+    "translation",
+    "m3locale",
+    "preset",
+    "delocale",
+    "german",
+    "plural",
+    "plural forms",
+    "formatmessage",
+    "language",
+    "lang",
+    "aria labels"
+   ],
+   "text": "MDataTable MPagination MBottomSheet MDatePicker MSnackbar MConfirmDialog useLocale defaultLocale formatMessage phone tablet desktop Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale."
+  },
+  {
    "id": "recipe:booking-date-time",
    "kind": "recipe",
    "name": "booking-date-time",
@@ -54149,7 +54094,7 @@
    "kind": "recipe",
    "name": "editor-toolbar",
    "title": "Editor toolbar: toggle buttons with tooltips, an overflow menu and shortcuts",
-   "summary": "Use it above a document, a note or a canvas: a row of on/off formatting buttons (bold, italic, list), a one-of-several choice (alignment), and a \"Więcej\" menu for the rest.",
+   "summary": "Use it above a document, a note or a canvas: a row of on/off formatting buttons (bold, italic, list), a one-of-several choice (alignment), and a \"More\" menu for the rest.",
    "category": null,
    "entry": null,
    "keywords": [
@@ -54166,7 +54111,7 @@
     "keyboard shortcuts",
     "hotkeys"
    ],
-   "text": "MToolbar MIconButton MTooltip MDivider MMenu MMenuItem MMenuDivider MHotkeys desktop tablet Use it above a document, a note or a canvas: a row of on/off formatting buttons (bold, italic, list), a one-of-several choice (alignment), and a \"Więcej\" menu for the rest."
+   "text": "MToolbar MIconButton MTooltip MDivider MMenu MMenuItem MMenuDivider MHotkeys desktop tablet Use it above a document, a note or a canvas: a row of on/off formatting buttons (bold, italic, list), a one-of-several choice (alignment), and a \"More\" menu for the rest."
   },
   {
    "id": "recipe:electron-desktop-app",
@@ -54189,9 +54134,7 @@
     "m3ui-vue/electron",
     "taskbar progress",
     "badge",
-    "accent color",
-    "aplikacja desktopowa",
-    "pasek tytułu"
+    "accent color"
    ],
    "text": "MMenuBar MIconButton MSegmentedButton useTheme useColorPalette desktop Use it for a desktop app built with Electron that should look native: an M3 title bar with the app icon, menus (File, Edit, View…) and the window buttons, in the colors of your theme."
   },
@@ -54428,8 +54371,7 @@
     "gloves",
     "haptic",
     "hardware scanner",
-    "camera",
-    "skaner"
+    "camera"
    ],
    "text": "MTopAppBar MCard MIcon MProgressBar MTextField MButton MBottomSheet MQRScanner MList MListItem useWindowSizeClass phone tablet Use it for every step where a picker or packer confirms a thing by reading its code: a product at a location, a basket label, a parcel."
   },
@@ -54500,31 +54442,6 @@
    "text": "MPinInput MCountdown MButton phone tablet desktop Use it for a screen that asks for a short code sent by SMS or e-mail: phone verification, a second login step, an activation key."
   },
   {
-   "id": "recipe:polish-locale",
-   "kind": "recipe",
-   "name": "polish-locale",
-   "title": "Polish locale for M3UI (plLocale) and plural forms",
-   "summary": "Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale.",
-   "category": null,
-   "entry": null,
-   "keywords": [
-    "polish",
-    "locale",
-    "i18n",
-    "translation",
-    "m3locale",
-    "pl",
-    "pllocale",
-    "plural",
-    "plural forms",
-    "formatmessage",
-    "language",
-    "lang",
-    "aria labels"
-   ],
-   "text": "MDataTable MPagination MBottomSheet MDatePicker MSnackbar MConfirmDialog useLocale defaultLocale formatMessage phone tablet desktop Configure it once at app startup: all built-in texts of M3UI (button labels of pickers, table footers, aria labels, announcements for drag and drop) are English until you pass a locale."
-  },
-  {
    "id": "recipe:pos-checkout",
    "kind": "recipe",
    "name": "pos-checkout",
@@ -54580,7 +54497,7 @@
    "kind": "recipe",
    "name": "profile-edit",
    "title": "Edit profile: photo with a round crop, personal fields, save only what changed",
-   "summary": "Use it for the \"Mój profil\" screen: the person's photo (initials while there is none) with a \"change photo\" action that crops it to a circle, the name, e-mail, phone and a short bio, and one…",
+   "summary": "Use it for the \"My profile\" screen: the person's photo (initials while there is none) with a \"change photo\" action that crops it to a circle, the name, e-mail, phone and a short bio, and one \"Save\"…",
    "category": null,
    "entry": null,
    "keywords": [
@@ -54595,7 +54512,7 @@
     "personal data",
     "unsaved changes"
    ],
-   "text": "MAvatar MImageCropper MDialog MForm MTextField MButton MConfirmDialog useToast phone tablet desktop Use it for the \"Mój profil\" screen: the person's photo (initials while there is none) with a \"change photo\" action that crops it to a circle, the name, e-mail, phone and a short bio, and one \"Zapisz\" that is enabled only when something changed."
+   "text": "MAvatar MImageCropper MDialog MForm MTextField MButton MConfirmDialog useToast phone tablet desktop Use it for the \"My profile\" screen: the person's photo (initials while there is none) with a \"change photo\" action that crops it to a circle, the name, e-mail, phone and a short bio, and one \"Save\" that is enabled only when something changed."
   },
   {
    "id": "recipe:search-url-sync",
@@ -54618,7 +54535,7 @@
     "debounce search",
     "router query"
    ],
-   "text": "MSearchField MChip MSelect MList MListItem MPagination MEmptyState MLoadingIndicator MButton useDebounce phone tablet desktop Use it for a results page that people share, bookmark or return to with the Back button: the search text, the filters, the sort order and the page number live in the URL (`/szukaj?q=karton&kat=Taśmy&sort=price&page=2`)."
+   "text": "MSearchField MChip MSelect MList MListItem MPagination MEmptyState MLoadingIndicator MButton useDebounce phone tablet desktop Use it for a results page that people share, bookmark or return to with the Back button: the search text, the filters, the sort order and the page number live in the URL (`/search?q=box&cat=Tapes&sort=price&page=2`)."
   },
   {
    "id": "recipe:settings-page",
@@ -54645,7 +54562,7 @@
    "kind": "recipe",
    "name": "snackbar-undo",
    "title": "Snackbar (toast) with an Undo action",
-   "summary": "Use a snackbar for short feedback that does not block work: \"Zapisano\", \"Usunięto pozycję\" with \"Cofnij\", \"Brak połączenia, skan czeka w kolejce\".",
+   "summary": "Use a snackbar for short feedback that does not block work: \"Saved\", \"Item deleted\" with \"Undo\", \"No connection, the scan is queued\".",
    "category": null,
    "entry": null,
    "keywords": [
@@ -54657,7 +54574,7 @@
     "action",
     "loading toast"
    ],
-   "text": "MButton MListItem MList useToast useUndo phone tablet desktop Use a snackbar for short feedback that does not block work: \"Zapisano\", \"Usunięto pozycję\" with \"Cofnij\", \"Brak połączenia, skan czeka w kolejce\"."
+   "text": "MButton MListItem MList useToast useUndo phone tablet desktop Use a snackbar for short feedback that does not block work: \"Saved\", \"Item deleted\" with \"Undo\", \"No connection, the scan is queued\"."
   },
   {
    "id": "recipe:store-locator-map",
@@ -54687,7 +54604,7 @@
    "kind": "recipe",
    "name": "swipe-to-delete-list",
    "title": "Task list: swipe a row to delete, undo in a snackbar, pull to refresh",
-   "summary": "Use it on a phone list where removing an item is frequent and easy to undo (tasks, notifications, messages): the user swipes a row sideways, it disappears at once, and a snackbar offers \"Cofnij\" for…",
+   "summary": "Use it on a phone list where removing an item is frequent and easy to undo (tasks, notifications, messages): the user swipes a row sideways, it disappears at once, and a snackbar offers \"Undo\" for a…",
    "category": null,
    "entry": null,
    "keywords": [
@@ -54703,14 +54620,14 @@
     "mobile list",
     "gesture"
    ],
-   "text": "MSwipeToDismiss MList MListItem MCheckbox MIcon MPullToRefresh MFab useToast phone tablet Use it on a phone list where removing an item is frequent and easy to undo (tasks, notifications, messages): the user swipes a row sideways, it disappears at once, and a snackbar offers \"Cofnij\" for a few seconds."
+   "text": "MSwipeToDismiss MList MListItem MCheckbox MIcon MPullToRefresh MFab useToast phone tablet Use it on a phone list where removing an item is frequent and easy to undo (tasks, notifications, messages): the user swipes a row sideways, it disappears at once, and a snackbar offers \"Undo\" for a few seconds."
   },
   {
    "id": "recipe:theme-palette-contrast",
    "kind": "recipe",
    "name": "theme-palette-contrast",
    "title": "Theme, palette and contrast switch with persistence in the Nuxt module",
-   "summary": "Use it for one \"Wygląd\" screen where a person picks light, dark or system theme, a palette (or a brand color) and a contrast level.",
+   "summary": "Use it for one \"Appearance\" screen where a person picks light, dark or system theme, a palette (or a brand color) and a contrast level.",
    "category": null,
    "entry": null,
    "keywords": [
@@ -54726,7 +54643,7 @@
     "cookie",
     "theme switch"
    ],
-   "text": "MSegmentedButton MSection MColorPicker MButton MTopAppBar useTheme useColorPalette useDebounce seedFromImage phone tablet desktop Use it for one \"Wygląd\" screen where a person picks light, dark or system theme, a palette (or a brand color) and a contrast level."
+   "text": "MSegmentedButton MSection MColorPicker MButton MTopAppBar useTheme useColorPalette useDebounce seedFromImage phone tablet desktop Use it for one \"Appearance\" screen where a person picks light, dark or system theme, a palette (or a brand color) and a contrast level."
   },
   {
    "id": "recipe:top-app-bar-search",
@@ -54853,7 +54770,7 @@
     "labs gb",
     "segmented"
    ],
-   "text": "md-gb-button-group MButtonGroup MSegmentedButton MToggleButton MSplitButton Button groups labs-gb - `variant`: `standard` (buttons spaced) | `connected` (joined, inner corners squared by `--inner-corner-size`, outer corners fully round) . Children are separate buttons with `aria-pressed` when toggleable; each is a Tab stop and Space/Enter toggles. - `MButtonGroup`: `v-model`, `options` (`ButtonGroupOption[]`), `variant` (`standard` | `connected`), `size` (`xs`, `sm` default, `md`, `lg`, `xl`), `multiSelect`, `selectionRequired`, `color` (`primary` | `secondary` | `tertiary`),… | Topic | Material Web (labs gb) | M3UI | |---|---|---| | Authoring | slotted `md-gb-button`s | `options` array | | Selection | `none` / `single` / `multiple` | `v-model` + `multiSelect` (no explicit `none` flag: a non-bound group is… Use `MButtonGroup variant=\"connected\" size=\"lg\"` for mode switches on tablets (Zbieranie / Pakowanie) so the touch targets are large; label the group for screen readers through attrs."
+   "text": "md-gb-button-group MButtonGroup MSegmentedButton MToggleButton MSplitButton Button groups labs-gb - `variant`: `standard` (buttons spaced) | `connected` (joined, inner corners squared by `--inner-corner-size`, outer corners fully round) . Children are separate buttons with `aria-pressed` when toggleable; each is a Tab stop and Space/Enter toggles. - `MButtonGroup`: `v-model`, `options` (`ButtonGroupOption[]`), `variant` (`standard` | `connected`), `size` (`xs`, `sm` default, `md`, `lg`, `xl`), `multiSelect`, `selectionRequired`, `color` (`primary` | `secondary` | `tertiary`),… | Topic | Material Web (labs gb) | M3UI | |---|---|---| | Authoring | slotted `md-gb-button`s | `options` array | | Selection | `none` / `single` / `multiple` | `v-model` + `multiSelect` (no explicit `none` flag: a non-bound group is… Use `MButtonGroup variant=\"connected\" size=\"lg\"` for mode switches on tablets (picking / packing) so the touch targets are large; label the group for screen readers through attrs."
   },
   {
    "id": "spec:material-web-card",
@@ -54934,7 +54851,7 @@
     "form method dialog",
     "confirm"
    ],
-   "text": "md-dialog MDialog MConfirmDialog Dialogs stable - Size. - Labelling. - `MDialog`: `v-model`, `title`, `maxWidth` (default `max-w-[560px]`), `maxHeight` (default `max-h-[90vh]`), `persistent`, `fullscreen`, `closable`, `closeLabel`, `bare`; slots `default`, `icon`, `title`, `actions` . | Topic | Material Web | M3UI | |---|---|---| | Implementation | native `<dialog>` + `showModal()` | Teleport + `role=\"dialog\"` `aria-modal` | | Focus trap | built in (sentinels), `no-focus-trap` | built in since 1.11.0 (shared… Confirmation dialogs in the warehouse flows (\"Zakończyć zbieranie?\") should use `MConfirmDialog` with `danger` for destructive actions."
+   "text": "md-dialog MDialog MConfirmDialog Dialogs stable - Size. - Labelling. - `MDialog`: `v-model`, `title`, `maxWidth` (default `max-w-[560px]`), `maxHeight` (default `max-h-[90vh]`), `persistent`, `fullscreen`, `closable`, `closeLabel`, `bare`; slots `default`, `icon`, `title`, `actions` . | Topic | Material Web | M3UI | |---|---|---| | Implementation | native `<dialog>` + `showModal()` | Teleport + `role=\"dialog\"` `aria-modal` | | Focus trap | built in (sentinels), `no-focus-trap` | built in since 1.11.0 (shared… Confirmation dialogs in the warehouse flows (\"Finish picking?\") should use `MConfirmDialog` with `danger` for destructive actions."
   },
   {
    "id": "spec:material-web-divider",
@@ -55070,7 +54987,7 @@
     "aria-label",
     "selected icon"
    ],
-   "text": "md-icon-button md-filled-icon-button md-filled-tonal-icon-button md-outlined-icon-button md-gb-icon-button MIconButton Icon buttons stable - Styles: standard (`md-icon-button`), filled, filled tonal, outlined . Native button: Enter/Space activate. `MIconButton`: `icon` (required, Material Symbol name), `label` (becomes `aria-label`), `variant` (`standard | filled | outlined | tonal`), `color` (M3 role or CSS color), `contentColor`, `shape` (`rounded | squared`), `size` (`xs…xl` or… | Topic | Material Web | M3UI | |---|---|---| | Icon | slotted `<md-icon>` / SVG | `icon` prop (Material Symbols name) | | Accessible name | `aria-label` attribute | `label` prop → `aria-label` (pkg:src/components/MIconButton.vue:256) | |… Icon-only actions on the warehouse phone (scan, clear, back) should be `size=\"md\"` (56px) or have a 48px wrapper; always pass `label` in Polish (e.g."
+   "text": "md-icon-button md-filled-icon-button md-filled-tonal-icon-button md-outlined-icon-button md-gb-icon-button MIconButton Icon buttons stable - Styles: standard (`md-icon-button`), filled, filled tonal, outlined . Native button: Enter/Space activate. `MIconButton`: `icon` (required, Material Symbol name), `label` (becomes `aria-label`), `variant` (`standard | filled | outlined | tonal`), `color` (M3 role or CSS color), `contentColor`, `shape` (`rounded | squared`), `size` (`xs…xl` or… | Topic | Material Web | M3UI | |---|---|---| | Icon | slotted `<md-icon>` / SVG | `icon` prop (Material Symbols name) | | Accessible name | `aria-label` attribute | `label` prop → `aria-label` (pkg:src/components/MIconButton.vue:256) | |… Icon-only actions on the warehouse phone (scan, clear, back) should be `size=\"md\"` (56px) or have a 48px wrapper; always pass `label` in the app language (e.g."
   },
   {
    "id": "spec:material-web-list",
@@ -55118,7 +55035,7 @@
     "role menu",
     "menuitem"
    ],
-   "text": "md-menu md-menu-item md-sub-menu md-gb-menu md-gb-menu-group md-gb-menu-item MMenu MMenuItem MMenuDivider MContextMenu Menus stable - Surface. - Host gets `role=\"menu\"`; items get `role=\"menuitem\"` (or `option` with `type=\"option\"`) . - `MMenu`: `align` (`right` | `left`), `submenuMode` (`flyout` default | `push`), `variant` (`standard` | `expressive`); slots `trigger` (slot prop `open`) and `default` . | Topic | Material Web | M3UI | |---|---|---| | Roles | `menu` + `menuitem`/`option`, closed menu `aria-hidden` | none on the panel or plain items; `menuitemradio/checkbox` only for selectable items | | Tab stop | roving tabindex… Warehouse actions menus (sorting, \"Więcej\") can use `MMenu` with plain `MMenuItem`s; touch is the main input, so missing typeahead and Home/End matter little."
+   "text": "md-menu md-menu-item md-sub-menu md-gb-menu md-gb-menu-group md-gb-menu-item MMenu MMenuItem MMenuDivider MContextMenu Menus stable - Surface. - Host gets `role=\"menu\"`; items get `role=\"menuitem\"` (or `option` with `type=\"option\"`) . - `MMenu`: `align` (`right` | `left`), `submenuMode` (`flyout` default | `push`), `variant` (`standard` | `expressive`); slots `trigger` (slot prop `open`) and `default` . | Topic | Material Web | M3UI | |---|---|---| | Roles | `menu` + `menuitem`/`option`, closed menu `aria-hidden` | none on the panel or plain items; `menuitemradio/checkbox` only for selectable items | | Tab stop | roving tabindex… Warehouse actions menus (sorting, \"More\") can use `MMenu` with plain `MMenuItem`s; touch is the main input, so missing typeahead and Home/End matter little."
   },
   {
    "id": "spec:material-web-nav-rail",
@@ -55159,7 +55076,7 @@
     "badge",
     "labs"
    ],
-   "text": "md-navigation-bar md-navigation-tab md-gb-nav-bar md-gb-nav-bar-item MNavigationBar MShortNavigationBar MNavigationRail MNavigationSuite Navigation bar labs - Container height 80px, colour `surface-container`, elevation `level2`; active indicator 64×32px, `corner-full`, `secondary-container`; active icon `on-secondary-container`, active label `on-surface`, inactive icon and label… The bar renders `role=\"tablist\"` (+ `aria-label`), each tab `role=\"tab\"` with `aria-selected` and `tabindex` 0 on the active tab only; ArrowRight and ArrowLeft move focus (swapped in RTL) with wrap, End goes to the last tab . - `MNavigationBar`: `v-model`, `items` (`{ value, label, icon, badge?, badgeDot? | Topic | Material Web | M3UI | |---|---|---| | Structure | `md-navigation-bar` + `md-navigation-tab` children | `items` array | | Selection | `active-index` | `v-model` by value | | Roles | `tablist` / `tab`, `aria-selected` | `nav`… For the warehouse's main sections on phones use `MNavigationBar`; add `aria-label=\"Główna nawigacja\"` on the `nav` via attrs (they land on the root `nav`) and, if possible, mirror the active item in the page title since `aria-current` is…"
+   "text": "md-navigation-bar md-navigation-tab md-gb-nav-bar md-gb-nav-bar-item MNavigationBar MShortNavigationBar MNavigationRail MNavigationSuite Navigation bar labs - Container height 80px, colour `surface-container`, elevation `level2`; active indicator 64×32px, `corner-full`, `secondary-container`; active icon `on-secondary-container`, active label `on-surface`, inactive icon and label… The bar renders `role=\"tablist\"` (+ `aria-label`), each tab `role=\"tab\"` with `aria-selected` and `tabindex` 0 on the active tab only; ArrowRight and ArrowLeft move focus (swapped in RTL) with wrap, End goes to the last tab . - `MNavigationBar`: `v-model`, `items` (`{ value, label, icon, badge?, badgeDot? | Topic | Material Web | M3UI | |---|---|---| | Structure | `md-navigation-bar` + `md-navigation-tab` children | `items` array | | Selection | `active-index` | `v-model` by value | | Roles | `tablist` / `tab`, `aria-selected` | `nav`… For the warehouse's main sections on phones use `MNavigationBar`; add `aria-label=\"Main navigation\"` on the `nav` via attrs (they land on the root `nav`) and, if possible, mirror the active item in the page title since `aria-current` is…"
   },
   {
    "id": "spec:material-web-navigation-drawer",
@@ -55280,7 +55197,7 @@
     "aria-pressed",
     "labs"
    ],
-   "text": "md-outlined-segmented-button md-outlined-segmented-button-set MSegmentedButton MButtonGroup MToggleButton Segmented buttons labs - Container height 40px, shape `corner-full` on the set, 1px `outline` between segments; selected container `secondary-container` with `on-secondary-container` label and icon; unselected label `on-surface` . The set is `role=\"group\"` (+ `aria-label`); each segment is a button with `aria-pressed` = `selected` . - `MSegmentedButton`: `v-model` (value or array), `options` (`{ value, label, icon?, disabled? | Topic | Material Web | M3UI | |---|---|---| | Authoring | child elements + set | `options` array | | Selected colour | `secondary-container` | `primary-container` by default; `color` prop for secondary/tertiary | | Check mark | shown… Use `MSegmentedButton` for view filters (Wszystkie / Do zebrania / Do spakowania)."
+   "text": "md-outlined-segmented-button md-outlined-segmented-button-set MSegmentedButton MButtonGroup MToggleButton Segmented buttons labs - Container height 40px, shape `corner-full` on the set, 1px `outline` between segments; selected container `secondary-container` with `on-secondary-container` label and icon; unselected label `on-surface` . The set is `role=\"group\"` (+ `aria-label`); each segment is a button with `aria-pressed` = `selected` . - `MSegmentedButton`: `v-model` (value or array), `options` (`{ value, label, icon?, disabled? | Topic | Material Web | M3UI | |---|---|---| | Authoring | child elements + set | `options` array | | Selected colour | `secondary-container` | `primary-container` by default; `color` prop for secondary/tertiary | | Check mark | shown… Use `MSegmentedButton` for view filters (All / To pick / To pack)."
   },
   {
    "id": "spec:material-web-select",
@@ -55345,7 +55262,7 @@
     "labs gb",
     "region live"
    ],
-   "text": "md-gb-snackbar MSnackbar useToast Snackbar labs-gb - Surface `inverse-surface`, elevation level 3, shape `corner-xs`, min height 48px, width 344px to 672px . The message container has `role=\"status\"`, `aria-live=\"polite\"` and `aria-atomic=\"true\"`, so assistive technology announces new text; the close button has `aria-label` from `close-label`; Escape dismisses an open snackbar . - `useToast()` returns `toasts`, `position` (default `bottom-center`), and `show`, `success`, `error`, `warning`, `info`, `loading`, `update`, `dismiss`; options `duration`, `action` (`{ label, onClick }`), `icon`, `color`. | Topic | Material Web (labs gb) | M3UI | |---|---|---| | Authoring | element, `open` | `useToast().show(...)` anywhere | | Live region | `role=\"status\"`, `aria-live=\"polite\"` | none found | | Pause on hover/focus | yes | no | | Escape |… Scan feedback (\"Zeskanowano\", \"Błąd skanu\") is exactly what a live region is for: because `MSnackbar` is silent for assistive technology, mirror important results in an `aria-live=\"polite\"` element on the scanner screen."
+   "text": "md-gb-snackbar MSnackbar useToast Snackbar labs-gb - Surface `inverse-surface`, elevation level 3, shape `corner-xs`, min height 48px, width 344px to 672px . The message container has `role=\"status\"`, `aria-live=\"polite\"` and `aria-atomic=\"true\"`, so assistive technology announces new text; the close button has `aria-label` from `close-label`; Escape dismisses an open snackbar . - `useToast()` returns `toasts`, `position` (default `bottom-center`), and `show`, `success`, `error`, `warning`, `info`, `loading`, `update`, `dismiss`; options `duration`, `action` (`{ label, onClick }`), `icon`, `color`. | Topic | Material Web (labs gb) | M3UI | |---|---|---| | Authoring | element, `open` | `useToast().show(...)` anywhere | | Live region | `role=\"status\"`, `aria-live=\"polite\"` | none found | | Pause on hover/focus | yes | no | | Escape |… Scan feedback (\"Scanned\", \"Scan error\") is exactly what a live region is for: because `MSnackbar` is silent for assistive technology, mirror important results in an `aria-live=\"polite\"` element on the scanner screen."
   },
   {
    "id": "spec:material-web-source",
@@ -55382,7 +55299,7 @@
     "expressive",
     "labs gb"
    ],
-   "text": "md-gb-split-button MSplitButton MButtonGroup MMenu Split button labs-gb - `color`: `filled` (default) | `elevated` | `tonal` | `outlined`; `size`: `xs` | `sm` (default) | `md` | `lg` | `xl`; `selected` is set automatically while the trailing button's popover is open (the arrow rotates) . Both buttons are native and so are Tab stops; the popover API handles open, Escape (light dismiss) and focus return. - `MSplitButton`: `label`, `icon`, `variant` (`elevated` | `filled` | `outlined` | `tonal` default), `color`, `size` (xs–xl, `sm` default), `disabled`, `items` (`SplitButtonItem[]`), `rippleColor`; event `click` (main action); slot `menu` . | Topic | Material Web (labs gb) | M3UI | |---|---|---| | Authoring | two slotted native buttons + popover | `label` / `icon` + `items` (or `menu` slot) | | Default colour | `filled` | `tonal` | | Menu | native popover (`popovertarget`) |… `MSplitButton` fits \"Spakuj\" + alternatives (\"Spakuj i drukuj\")."
+   "text": "md-gb-split-button MSplitButton MButtonGroup MMenu Split button labs-gb - `color`: `filled` (default) | `elevated` | `tonal` | `outlined`; `size`: `xs` | `sm` (default) | `md` | `lg` | `xl`; `selected` is set automatically while the trailing button's popover is open (the arrow rotates) . Both buttons are native and so are Tab stops; the popover API handles open, Escape (light dismiss) and focus return. - `MSplitButton`: `label`, `icon`, `variant` (`elevated` | `filled` | `outlined` | `tonal` default), `color`, `size` (xs–xl, `sm` default), `disabled`, `items` (`SplitButtonItem[]`), `rippleColor`; event `click` (main action); slot `menu` . | Topic | Material Web (labs gb) | M3UI | |---|---|---| | Authoring | two slotted native buttons + popover | `label` / `icon` + `items` (or `menu` slot) | | Default colour | `filled` | `tonal` | | Menu | native popover (`popovertarget`) |… `MSplitButton` fits \"Pack\" + alternatives (\"Pack and print\")."
   },
   {
    "id": "spec:material-web-switch",
@@ -55399,7 +55316,7 @@
     "on off",
     "icons"
    ],
-   "text": "md-switch md-gb-switch MSwitch Switch stable - Track 52×32px, `corner-full`, outline 2px `outline` when unselected; unselected track `surface-container-highest`, selected track `primary` . Space toggles; the input has `role=\"switch\"` , so screen readers say \"switch, on/off\". `MSwitch`: `v-model`, `disabled`, `label`, `color` (`primary | secondary | tertiary | error`), `icon` (check in the handle while on, default `true`) . | Topic | Material Web | M3UI | |---|---|---| | Role | `role=\"switch\"` | plain checkbox (no `role`, pkg:src/components/MSwitch.vue:220-225): announced as \"checkbox, checked\" (inferred from source) | | Icons | `icons` (both),… Settings such as \"Dźwięk po skanie\" fit a switch."
+   "text": "md-switch md-gb-switch MSwitch Switch stable - Track 52×32px, `corner-full`, outline 2px `outline` when unselected; unselected track `surface-container-highest`, selected track `primary` . Space toggles; the input has `role=\"switch\"` , so screen readers say \"switch, on/off\". `MSwitch`: `v-model`, `disabled`, `label`, `color` (`primary | secondary | tertiary | error`), `icon` (check in the handle while on, default `true`) . | Topic | Material Web | M3UI | |---|---|---| | Role | `role=\"switch\"` | plain checkbox (no `role`, pkg:src/components/MSwitch.vue:220-225): announced as \"checkbox, checked\" (inferred from source) | | Icons | `icons` (both),… Settings such as \"Sound after a scan\" fit a switch."
   },
   {
    "id": "spec:material-web-tabs",
@@ -55421,7 +55338,7 @@
     "scrollable",
     "aria-controls"
    ],
-   "text": "md-tabs md-primary-tab md-secondary-tab md-gb-tabs md-gb-tab MTabs Tabs stable - Primary tab: container height 48px, 64px when icon and label are stacked (`with-icon-and-label-text-container-height`); active indicator 3px tall with `3px 3px 0 0` radius in `primary`; active label and icon `primary`, inactive… - `md-tabs` has `role=\"tablist\"`, each tab `role=\"tab\"` (`aria-selected` set from `active`, tab.ts:117) . - `MTabs`: `v-model`, `tabs` (`{ value, label, icon?, disabled? | Topic | Material Web | M3UI | |---|---|---| | Roles | `tablist` / `tab`, `aria-selected` | none: buttons in a `div` | | Tab stops | one (roving) | every enabled tab is a Tab stop | | Arrow keys, Home/End | yes, wrap | none | |… Use `MTabs` for station views (Zbieranie, Pakowanie)."
+   "text": "md-tabs md-primary-tab md-secondary-tab md-gb-tabs md-gb-tab MTabs Tabs stable - Primary tab: container height 48px, 64px when icon and label are stacked (`with-icon-and-label-text-container-height`); active indicator 3px tall with `3px 3px 0 0` radius in `primary`; active label and icon `primary`, inactive… - `md-tabs` has `role=\"tablist\"`, each tab `role=\"tab\"` (`aria-selected` set from `active`, tab.ts:117) . - `MTabs`: `v-model`, `tabs` (`{ value, label, icon?, disabled? | Topic | Material Web | M3UI | |---|---|---| | Roles | `tablist` / `tab`, `aria-selected` | none: buttons in a `div` | | Tab stops | one (roving) | every enabled tab is a Tab stop | | Arrow keys, Home/End | yes, wrap | none | |… Use `MTabs` for station views (picking, packing)."
   },
   {
    "id": "spec:material-web-text-field",

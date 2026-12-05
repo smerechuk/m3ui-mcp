@@ -85,7 +85,7 @@ const overlap = computed(() => {
 </script>
 
 <template>
-  <p>{{ overlap ? 'Nakładają się' : 'Rozłączne' }}</p>
+  <p>{{ overlap ? 'Overlapping' : 'Separate' }}</p>
 </template>
 ```
 
@@ -131,7 +131,7 @@ const days = computed(() => {
 </script>
 
 <template>
-  <span>{{ days }} dni</span>
+  <span>{{ days }} days</span>
 </template>
 ```
 

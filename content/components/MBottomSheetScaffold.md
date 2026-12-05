@@ -93,9 +93,9 @@ const state = ref<'hidden' | 'partial' | 'expanded'>('partial')
 <template>
   <div class="h-dvh">
     <MBottomSheetScaffold v-model="state">
-      <p class="p-4 text-body-large">Ekran główny.</p>
+      <p class="p-4 text-body-large">Main screen.</p>
       <template #sheet>
-        <p class="px-6 pb-6 text-body-large">Panel dolny.</p>
+        <p class="px-6 pb-6 text-body-large">Bottom panel.</p>
       </template>
     </MBottomSheetScaffold>
   </div>
@@ -115,11 +115,11 @@ const state = ref<'hidden' | 'partial' | 'expanded'>('partial')
 <template>
   <div class="h-dvh">
     <MBottomSheetScaffold v-model="state" :peek-height="120">
-      <template #top-bar><MTopAppBar title="Trasa zbiórki" /></template>
-      <div class="p-4">Plan magazynu</div>
+      <template #top-bar><MTopAppBar title="Picking route" /></template>
+      <div class="p-4">Warehouse plan</div>
       <template #sheet>
         <div class="px-6 pb-6">
-          <h2 class="text-title-medium text-on-surface">Następne lokalizacje</h2>
+          <h2 class="text-title-medium text-on-surface">Next locations</h2>
         </div>
       </template>
     </MBottomSheetScaffold>
@@ -141,10 +141,10 @@ const state = ref<'hidden' | 'partial' | 'expanded'>('hidden')
   <div class="h-dvh">
     <MBottomSheetScaffold v-model="state" :skip-hidden-state="false" :peek-height="96" :max-width="560">
       <div class="p-4">
-        <MButton @click="state = state === 'hidden' ? 'partial' : 'hidden'">Pokaż koszyk</MButton>
+        <MButton @click="state = state === 'hidden' ? 'partial' : 'hidden'">Show basket</MButton>
       </div>
       <template #sheet>
-        <div class="px-6 pb-6">Koszyk zbiórki</div>
+        <div class="px-6 pb-6">Picking basket</div>
       </template>
     </MBottomSheetScaffold>
   </div>
@@ -168,7 +168,7 @@ defineProps<{ collected: number; total: number }>()
       <slot name="scanner" />
       <template #sheet>
         <div class="px-6 pb-6">
-          <p class="text-title-medium text-on-surface">Zebrano {{ collected }} z {{ total }}</p>
+          <p class="text-title-medium text-on-surface">Picked {{ collected }} of {{ total }}</p>
           <slot name="basket" />
         </div>
       </template>
@@ -189,7 +189,7 @@ const state = ref<'hidden' | 'partial' | 'expanded'>('partial')
   <div class="h-dvh">
     <MBottomSheetScaffold v-model="state">
       <NuxtPage />
-      <template #sheet>Szczegóły</template>
+      <template #sheet>Details</template>
     </MBottomSheetScaffold>
   </div>
 </template>

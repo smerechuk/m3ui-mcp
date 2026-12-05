@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MPlayingCard }
 related: [MBetChip, MCard]
-keywords: [playing card, deck, poker, blackjack, solitaire, card game, suit, rank, joker, karta do gry, talia, karty]
+keywords: [playing card, deck, poker, blackjack, solitaire, card game, suit, rank, joker, deck of cards]
 sources:
   - "pkg:src/components/MPlayingCard.vue:1-190"
   - "pkg:src/__tests__/games.test.ts:246-261"
@@ -134,7 +134,7 @@ async function reveal() {
   <div class="flex items-end gap-2">
     <MPlayingCard rank="9" suit="clubs" back-color="tertiary" />
     <MPlayingCard :rank="hole?.rank ?? 'A'" :suit="hole?.suit ?? 'spades'" :face-down="hidden" back-color="tertiary" />
-    <MButton variant="tonal" :disabled="!hidden" @click="reveal">Odkryj</MButton>
+    <MButton variant="tonal" :disabled="!hidden" @click="reveal">Reveal</MButton>
   </div>
 </template>
 ```

@@ -81,9 +81,9 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 import { MSimpleCarousel } from '@m3ui-vue/m3ui-vue'
 
 const slides = [
-  { src: '/img/banner-1.jpg', alt: 'Nowa strefa kompletacji' },
-  { src: '/img/banner-2.jpg', alt: 'Przegląd ramp załadunkowych' },
-  { src: '/img/banner-3.jpg', alt: 'Szkolenie BHP' },
+  { src: '/img/banner-1.jpg', alt: 'New picking zone' },
+  { src: '/img/banner-2.jpg', alt: 'Loading dock overview' },
+  { src: '/img/banner-3.jpg', alt: 'Safety training' },
 ]
 </script>
 
@@ -103,18 +103,18 @@ const activeSlide = ref(0)
 const slides = [
   {
     src: '/img/pack-1.jpg',
-    label: 'Stanowisko pakowania A',
-    supportingText: 'Priorytetowe zamówienia kurierskie do 14:00',
+    label: 'Packing station A',
+    supportingText: 'Priority courier orders until 14:00',
   },
   {
     src: '/img/pack-2.jpg',
-    label: 'Strefa chłodnicza',
-    supportingText: 'Kontrola temperatury co 15 minut',
+    label: 'Cold zone',
+    supportingText: 'Temperature check every 15 minutes',
   },
   {
     src: '/img/pack-3.jpg',
-    label: 'Wysyłka paletowa',
-    supportingText: 'Nowe etykiety zbiorcze na rampie 4',
+    label: 'Pallet shipping',
+    supportingText: 'New bulk labels at dock 4',
   },
 ]
 </script>
@@ -129,7 +129,7 @@ const slides = [
       :interval="6000"
       @change="activeSlide = $event"
     />
-    <p class="text-body-small text-on-surface-variant">Slajd: {{ activeSlide + 1 }}</p>
+    <p class="text-body-small text-on-surface-variant">Slide: {{ activeSlide + 1 }}</p>
   </div>
 </template>
 ```
@@ -140,10 +140,10 @@ const slides = [
 <!-- nuxt -->
 <script setup lang="ts">
 const gallery = [
-  { src: '/img/wide.jpg', alt: 'Panorama hali', ratio: 1.6 },
-  { src: '/img/square.jpg', alt: 'Regał A12', ratio: 1 },
-  { src: '/img/tall.jpg', alt: 'Wózek wysokiego składowania', ratio: 0.75 },
-  { src: '/img/wide2.jpg', alt: 'Strefa przyjęć', ratio: 1.5 },
+  { src: '/img/wide.jpg', alt: 'Warehouse hall panorama', ratio: 1.6 },
+  { src: '/img/square.jpg', alt: 'Rack A12', ratio: 1 },
+  { src: '/img/tall.jpg', alt: 'Reach truck', ratio: 0.75 },
+  { src: '/img/wide2.jpg', alt: 'Receiving zone', ratio: 1.5 },
 ]
 
 const carouselRef = ref<{ prev: () => void; next: () => void; scrollToItem: (i: number) => void } | null>(null)
@@ -152,8 +152,8 @@ const carouselRef = ref<{ prev: () => void; next: () => void; scrollToItem: (i: 
 <template>
   <div class="space-y-3">
     <div class="flex items-center justify-end gap-2">
-      <MButton variant="outlined" size="xs" @click="carouselRef?.prev()">Poprzedni</MButton>
-      <MButton variant="tonal" size="xs" @click="carouselRef?.next()">Następny</MButton>
+      <MButton variant="outlined" size="xs" @click="carouselRef?.prev()">Previous</MButton>
+      <MButton variant="tonal" size="xs" @click="carouselRef?.next()">Next</MButton>
     </div>
     <MSimpleCarousel
       ref="carouselRef"

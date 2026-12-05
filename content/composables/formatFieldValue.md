@@ -54,7 +54,7 @@ const area = formatFieldValue(1234.5, { mask: '#,###.00', suffix: 'm²' })
 </script>
 
 <template>
-  <p>Powierzchnia: {{ area }}</p>
+  <p>Area: {{ area }}</p>
 </template>
 ```
 
@@ -67,9 +67,9 @@ import { fieldLabel, formatFieldValue, type MapFieldFormat } from '@m3ui-vue/m3u
 const props = defineProps<{ properties: Record<string, unknown> }>()
 
 const formats: Record<string, MapFieldFormat> = {
-  area: { label: 'Powierzchnia', mask: '#,###.0', suffix: 'm²' },
-  price: { label: 'Cena', mask: '#,###.00', suffix: 'zł' },
-  owner: { label: 'Właściciel' },
+  area: { label: 'Area', mask: '#,###.0', suffix: 'm²' },
+  price: { label: 'Price', mask: '#,###.00', suffix: 'USD' },
+  owner: { label: 'Owner' },
 }
 
 const rows = Object.entries(props.properties).map(([key, raw]) => ({

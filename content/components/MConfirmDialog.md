@@ -62,7 +62,7 @@ A ready "are you sure?" dialog on top of `MDialog`: title, one message string, a
 ## Accessibility
 
 - Inherits `role="dialog"`, `aria-modal` and the title label from `MDialog`; the message is plain text inside the body (source: pkg:src/components/MDialog.vue:173-176).
-- Default labels come from `M3Locale` keys `cancel` and `confirm` (English "Cancel" / "Confirm"); pass explicit verb labels via `confirmLabel` and `cancelLabel` (e.g., "Usuń", "Zostaw") or configure `M3Locale` so the button says what it does (source: pkg:src/components/MConfirmDialog.vue:56-59; pkg:src/__tests__/MConfirmDialog.test.ts:22-35).
+- Default labels come from `M3Locale` keys `cancel` and `confirm` (English "Cancel" / "Confirm"); pass explicit verb labels via `confirmLabel` and `cancelLabel` (e.g., "Delete", "Keep") or configure `M3Locale` so the button says what it does (source: pkg:src/components/MConfirmDialog.vue:56-59; pkg:src/__tests__/MConfirmDialog.test.ts:22-35).
 - Focus comes from `MDialog`: on open it lands on the first button, Cancel (the X is skipped), Tab stays inside, and closing returns focus to the opener. Confirm is the last button, so Enter on open cancels instead of confirming, which is the safe default for destructive actions (source: pkg:src/components/MConfirmDialog.vue:54-60; pkg:src/components/MDialog.vue:116-126).
 - Buttons are `MButton`, so touch targets follow that component (see its card).
 
@@ -85,13 +85,13 @@ const open = ref(false)
 </script>
 
 <template>
-  <MButton variant="outlined" @click="open = true">Usuń</MButton>
+  <MButton variant="outlined" @click="open = true">Delete</MButton>
   <MConfirmDialog
     v-model="open"
-    title="Usunąć pozycję?"
-    message="Tej operacji nie można cofnąć."
-    confirm-label="Usuń"
-    cancel-label="Anuluj"
+    title="Delete the item?"
+    message="This cannot be undone."
+    confirm-label="Delete"
+    cancel-label="Cancel"
     @confirm="open = false"
   />
 </template>
@@ -119,13 +119,13 @@ async function remove() {
 </script>
 
 <template>
-  <MButton color="error" @click="open = true">Usuń lokalizację</MButton>
+  <MButton color="error" @click="open = true">Delete location</MButton>
   <MConfirmDialog
     v-model="open"
-    title="Usunąć lokalizację A-12-03?"
-    message="Produkty przypisane do tej lokalizacji zostaną bez miejsca."
-    confirm-label="Usuń"
-    cancel-label="Zostaw"
+    title="Delete location A-12-03?"
+    message="Products assigned to this location will be left without a place."
+    confirm-label="Delete"
+    cancel-label="Keep"
     danger
     :loading="loading"
     @confirm="remove"
@@ -192,10 +192,10 @@ const emit = defineEmits<{ release: [] }>()
 <template>
   <MConfirmDialog
     v-model="open"
-    title="Zwolnić koszyk?"
-    message="Zebrane pozycje wrócą do puli i inna osoba będzie mogła je zbierać."
-    confirm-label="Zwolnij"
-    cancel-label="Wróć"
+    title="Release the basket?"
+    message="Picked items go back to the pool and someone else can pick them."
+    confirm-label="Release"
+    cancel-label="Back"
     danger
     :closable="false"
     @confirm="emit('release')"

@@ -70,7 +70,7 @@ import { vStateLayer } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <div v-state-layer tabindex="0" class="rounded-lg bg-surface-container px-4 py-3 text-on-surface">
-    Najedź lub użyj klawisza Tab
+    Hover or use the Tab key
   </div>
 </template>
 ```
@@ -120,7 +120,7 @@ const dragging = ref(false)
     @dragstart="dragging = true"
     @dragend="dragging = false"
   >
-    Przeciągnij mnie
+    Drag me
   </div>
 </template>
 ```
@@ -130,8 +130,8 @@ const dragging = ref(false)
 ```vue
 <!-- nuxt -->
 <template>
-  <NuxtLink v-state-layer to="/admin/zamowienia" class="block rounded-lg px-4 py-3 text-on-surface">
-    Zamówienia
+  <NuxtLink v-state-layer to="/admin/orders" class="block rounded-lg px-4 py-3 text-on-surface">
+    Orders
   </NuxtLink>
 </template>
 ```

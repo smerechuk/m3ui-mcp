@@ -69,7 +69,7 @@ const { theme, cycle } = useTheme()
 </script>
 
 <template>
-  <MButton variant="tonal" @click="cycle">Motyw: {{ theme }}</MButton>
+  <MButton variant="tonal" @click="cycle">Theme: {{ theme }}</MButton>
 </template>
 ```
 
@@ -82,8 +82,8 @@ import { MSegmentedButton, useTheme } from '@m3ui-vue/m3ui-vue'
 const { theme } = useTheme()
 
 const options: { value: 'light' | 'dark' | 'system'; label: string; icon: string }[] = [
-  { value: 'light', label: 'Jasny', icon: 'light_mode' },
-  { value: 'dark', label: 'Ciemny', icon: 'dark_mode' },
+  { value: 'light', label: 'Light', icon: 'light_mode' },
+  { value: 'dark', label: 'Dark', icon: 'dark_mode' },
   { value: 'system', label: 'System', icon: 'brightness_auto' },
 ]
 </script>
@@ -105,7 +105,7 @@ import { MIconButton, useTheme } from '@m3ui-vue/m3ui-vue'
 const { theme, isDark, cycle } = useTheme()
 
 const icon = computed(() => (theme.value === 'system' ? 'brightness_auto' : isDark.value ? 'dark_mode' : 'light_mode'))
-const label = computed(() => `Motyw: ${theme.value}${isDark.value ? ' (ciemny)' : ' (jasny)'}`)
+const label = computed(() => `Theme: ${theme.value}${isDark.value ? ' (dark)' : ' (light)'}`)
 </script>
 
 <template>
@@ -122,7 +122,7 @@ const { theme, cycle } = useM3Theme()
 </script>
 
 <template>
-  <MButton variant="text" @click="cycle">Motyw: {{ theme }}</MButton>
+  <MButton variant="text" @click="cycle">Theme: {{ theme }}</MButton>
 </template>
 ```
 
@@ -140,7 +140,7 @@ const { theme, cycle } = useTheme()
 <template>
   <MIconButton
     :icon="theme === 'dark' ? 'dark_mode' : theme === 'light' ? 'light_mode' : 'brightness_auto'"
-    :label="`Motyw: ${theme}`"
+    :label="`Theme: ${theme}`"
     @click="cycle"
   />
 </template>

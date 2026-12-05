@@ -74,7 +74,7 @@ import { MSubtitle } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MSubtitle>Ostatnia synchronizacja magazynu: 2 min temu</MSubtitle>
+  <MSubtitle>Last warehouse sync: 2 min ago</MSubtitle>
 </template>
 ```
 
@@ -88,13 +88,13 @@ import { MTitle, MSubtitle } from '@m3ui-vue/m3ui-vue'
 <template>
   <div class="space-y-4">
     <div>
-      <MTitle size="medium">Przyjęcia towaru</MTitle>
-      <MSubtitle size="large">Dostawy zaplanowane na dzisiejszą zmianę</MSubtitle>
+      <MTitle size="medium">Goods receiving</MTitle>
+      <MSubtitle size="large">Deliveries scheduled for today's shift</MSubtitle>
     </div>
 
     <div class="space-y-1">
-      <MSubtitle size="medium">Wersja robocza dokumentu PZ</MSubtitle>
-      <MSubtitle size="small" color="error">Brak przypisanej lokalizacji docelowej</MSubtitle>
+      <MSubtitle size="medium">Draft goods receipt</MSubtitle>
+      <MSubtitle size="small" color="error">No target location assigned</MSubtitle>
     </div>
   </div>
 </template>
@@ -127,7 +127,7 @@ const props = defineProps<{
 ```vue
 <!-- nuxt -->
 <template>
-  <MSubtitle size="small" align="center">Wersja aplikacji magazynowej 2.4</MSubtitle>
+  <MSubtitle size="small" align="center">Warehouse app version 2.4</MSubtitle>
 </template>
 ```
 

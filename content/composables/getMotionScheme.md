@@ -86,7 +86,7 @@ watch(reduce, (on) => {
 </script>
 
 <template>
-  <MSwitch v-model="reduce" label="Ogranicz animacje" />
+  <MSwitch v-model="reduce" label="Reduce motion" />
 </template>
 ```
 
@@ -117,9 +117,9 @@ function toggle() {
 </script>
 
 <template>
-  <MButton @click="toggle">Szczegóły</MButton>
+  <MButton @click="toggle">Details</MButton>
   <div class="overflow-hidden">
-    <div ref="panel" class="-translate-y-full p-4">Treść panelu</div>
+    <div ref="panel" class="-translate-y-full p-4">Panel content</div>
   </div>
 </template>
 ```

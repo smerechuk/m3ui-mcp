@@ -111,7 +111,7 @@ const adapter = orvianAdapter()
     </MMap>
     <aside class="overflow-y-auto rounded-2xl border border-outline-variant p-3">
       <MMapFeatureInfo v-if="results.length" :results="results" />
-      <MEmptyState v-else icon="touch_app" title="Wybierz obiekt" description="Kliknij element na mapie." />
+      <MEmptyState v-else icon="touch_app" title="Pick an object" description="Click an element on the map." />
     </aside>
   </div>
 </template>
@@ -146,7 +146,7 @@ const results = shallowRef<MapIdentifyResult[]>([])
               rel="noopener"
               class="text-primary underline"
             >
-              Otwórz dokumentację
+              Open the documentation
             </a>
             <MChip v-else-if="field.key === 'status'">
               {{ field.value }}
@@ -187,7 +187,7 @@ function onIdentify(found: MapIdentifyResult[]) {
     >
       <MMapIdentify :popup="false" @identify="onIdentify" />
     </MMap>
-    <MWindow v-model="open" title="Szczegóły obiektu" class="w-80">
+    <MWindow v-model="open" title="Object details" class="w-80">
       <MMapFeatureInfo :results="info" />
     </MWindow>
   </div>

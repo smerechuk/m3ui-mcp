@@ -77,10 +77,10 @@ const invalid = computed(() => touched.value && !isValidCardNumber(number.value)
 <template>
   <MTextField
     v-model="number"
-    label="Numer karty"
+    label="Card number"
     autocomplete="cc-number"
     :error="invalid"
-    error-label="Nieprawidłowy numer karty"
+    error-label="Invalid card number"
     @focusout="touched = true"
   />
 </template>

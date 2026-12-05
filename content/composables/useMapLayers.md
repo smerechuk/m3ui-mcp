@@ -75,7 +75,7 @@ const { isVisible, toggle } = useMapLayers()
 
 <template>
   <button type="button" @click="toggle('parcels-fill')">
-    {{ isVisible('parcels-fill') ? 'Ukryj działki' : 'Pokaż działki' }}
+    {{ isVisible('parcels-fill') ? 'Hide parcels' : 'Show parcels' }}
   </button>
 </template>
 ```
@@ -146,7 +146,7 @@ const baseOptions = computed(() => baseLayers.value.map((b) => ({ label: b.title
     <MRadioGroup
       :model-value="baseLayer"
       :options="baseOptions"
-      label="Mapa bazowa"
+      label="Base map"
       @update:model-value="(v) => setBaseLayer(v as string)"
     />
 
@@ -159,7 +159,7 @@ const baseOptions = computed(() => baseLayers.value.map((b) => ({ label: b.title
       />
     </section>
 
-    <MButton variant="text" @click="setBaseLayer(null)">Bez mapy bazowej</MButton>
+    <MButton variant="text" @click="setBaseLayer(null)">No base map</MButton>
   </div>
 </template>
 ```

@@ -55,7 +55,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Accessibility
 
 - **Semantic heading**: renders `title` in an `<h3>` (ensure parent context has an `<h1>`/`<h2>` hierarchy where appropriate); `MIcon` is decorative (`aria-hidden`) by default (source: pkg:src/components/MEmptyState.vue:30-37).
-- **Clear action copy**: keep button labels inside `#actions` specific (e.g. `"Wyczyść filtry"` instead of `"Reset"`) so screen reader and scanner users know what recovers the view (inferred from source: pkg:src/components/MEmptyState.vue:45-47).
+- **Clear action copy**: keep button labels inside `#actions` specific (e.g. `"Clear filters"` instead of `"Reset"`) so screen reader and scanner users know what recovers the view (inferred from source: pkg:src/components/MEmptyState.vue:45-47).
 
 ## SSR / Nuxt
 
@@ -72,7 +72,7 @@ import { MEmptyState } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MEmptyState title="Brak pozycji w koszyku" />
+  <MEmptyState title="No items in the basket" />
 </template>
 ```
 
@@ -94,11 +94,11 @@ function resetFilters() {
   <MEmptyState
     v-if="query"
     icon="search_off"
-    :title="`Brak wyników dla „${query}”`"
-    description="Sprawdź numer SKU lub wyczyść aktywne filtry."
+    :title="`No results for “${query}”`"
+    description="Check the SKU or clear the active filters."
   >
     <template #actions>
-      <MButton variant="tonal" icon="filter_alt_off" @click="resetFilters">Wyczyść filtry</MButton>
+      <MButton variant="tonal" icon="filter_alt_off" @click="resetFilters">Clear filters</MButton>
     </template>
   </MEmptyState>
 </template>
@@ -110,7 +110,7 @@ function resetFilters() {
 <!-- nuxt -->
 <script setup lang="ts">
 const columns = [
-  { key: 'number', label: 'Numer' },
+  { key: 'number', label: 'Number' },
   { key: 'status', label: 'Status' },
 ]
 const rows: { id: string; number: string; status: string }[] = []
@@ -128,11 +128,11 @@ function reload() {
       <MEmptyState
         compact
         icon="inventory_2"
-        title="Brak oczekujących paczek"
-        description="Wszystkie zamówienia w tej strefie zostały spakowane."
+        title="No parcels waiting"
+        description="All orders in this zone have been packed."
       >
         <template #actions>
-          <MButton variant="outlined" size="xs" icon="refresh" @click="reload">Odśwież</MButton>
+          <MButton variant="outlined" size="xs" icon="refresh" @click="reload">Refresh</MButton>
         </template>
       </MEmptyState>
     </template>

@@ -79,7 +79,7 @@ import { MFlow, MFlowControls, type FlowEdge, type FlowNode } from '@m3ui-vue/m3
 
 const nodes = ref<FlowNode[]>([
   { id: '1', type: 'input', position: { x: 20, y: 40 }, data: { label: 'Start' } },
-  { id: '2', type: 'output', position: { x: 260, y: 40 }, data: { label: 'Koniec' } },
+  { id: '2', type: 'output', position: { x: 260, y: 40 }, data: { label: 'End' } },
 ])
 const edges = ref<FlowEdge[]>([{ id: 'e1', source: '1', target: '2' }])
 </script>
@@ -101,8 +101,8 @@ import { MFlow, MFlowControls, type FlowEdge, type FlowNode } from '@m3ui-vue/m3
 
 const flowRef = ref<{ layout: (fn?: 'tree' | 'layered') => Promise<void> } | null>(null)
 const nodes = ref<FlowNode[]>([
-  { id: 'a', position: { x: 0, y: 0 }, data: { label: 'Skanowanie' } },
-  { id: 'b', position: { x: 240, y: 0 }, data: { label: 'Sortowanie' } },
+  { id: 'a', position: { x: 0, y: 0 }, data: { label: 'Scanning' } },
+  { id: 'b', position: { x: 240, y: 0 }, data: { label: 'Sorting' } },
 ])
 const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b' }])
 </script>
@@ -110,7 +110,7 @@ const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b' }])
 <template>
   <MFlow ref="flowRef" v-model:nodes="nodes" v-model:edges="edges" class="h-80 rounded-xl border border-outline-variant">
     <MFlowControls position="bottom-center" orientation="horizontal" history>
-      <MIconButton icon="account_tree" label="Ułóż automatycznie" @click="flowRef?.layout('layered')" />
+      <MIconButton icon="account_tree" label="Auto layout" @click="flowRef?.layout('layered')" />
     </MFlowControls>
   </MFlow>
 </template>
@@ -122,9 +122,9 @@ const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b' }])
 <!-- nuxt -->
 <script setup lang="ts">
 const nodes = ref([
-  { id: 'dock', type: 'input', position: { x: 20, y: 60 }, data: { label: 'Rampa 1' } },
-  { id: 'zone', position: { x: 260, y: 60 }, data: { label: 'Bufor przyjęć' } },
-  { id: 'rack', type: 'output', position: { x: 500, y: 60 }, data: { label: 'Regał A1' } },
+  { id: 'dock', type: 'input', position: { x: 20, y: 60 }, data: { label: 'Dock 1' } },
+  { id: 'zone', position: { x: 260, y: 60 }, data: { label: 'Receiving buffer' } },
+  { id: 'rack', type: 'output', position: { x: 500, y: 60 }, data: { label: 'Rack A1' } },
 ])
 const edges = ref([
   { id: 'e1', source: 'dock', target: 'zone' },

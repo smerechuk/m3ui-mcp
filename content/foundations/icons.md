@@ -147,7 +147,7 @@ and `sm` is 40px (source: pkg:src/components/MIconButton.vue:126-128).
 ## In M3UI
 
 - Pass names as strings: `icon="qr_code_scanner"` on `MButton`, `MIconButton`, `MFab`, list items, tabs.
-- Selected state: `<MIconButton icon="star" v-model:checked="starred" label="Obserwuj" />`.
+- Selected state: `<MIconButton icon="star" v-model:checked="starred" label="Follow" />`.
 - Search names with `search` (kind "icon"); the names come from Google Fonts metadata.
 - Load fonts once (README options A or B) and add `font-display: swap`; without the font the ligature text
   ("qr_code_scanner") flashes on screen.
@@ -155,10 +155,10 @@ and `sm` is 40px (source: pkg:src/components/MIconButton.vue:126-128).
 ## Application guide
 
 - **Warehouse phone**: icon-only controls (scan, flash, back, clear) use `MIconButton size="md"` (56px) or a larger
-  hit area; pair the primary action with text ("Skanuj"), because gloved hands and glare make glyph-only actions risky.
+  hit area; pair the primary action with text ("Scan"), because gloved hands and glare make glyph-only actions risky.
 - Self-host `material-symbols` and Roboto: warehouse Wi-Fi is unreliable and a CDN miss turns every icon into plain
   text on the scan screen.
-- **Admin panel**: dense tables may use 40px icon buttons with `MTooltip`; always give `label` (Polish).
+- **Admin panel**: dense tables may use 40px icon buttons with `MTooltip`; always give a translated `label`.
 
 ## Pitfalls
 

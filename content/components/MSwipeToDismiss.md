@@ -148,8 +148,8 @@ interface PickTask {
 }
 
 const tasks = ref<PickTask[]>([
-  { id: '1', sku: 'KUBEK-BIA-01', location: 'A-01-03' },
-  { id: '2', sku: 'TALERZ-CZ-02', location: 'B-04-01' },
+  { id: '1', sku: 'MUG-WHT-01', location: 'A-01-03' },
+  { id: '2', sku: 'PLATE-BLK-02', location: 'B-04-01' },
 ])
 const lastRemoved = ref<PickTask | null>(null)
 
@@ -170,8 +170,8 @@ function undoRemove() {
 <template>
   <div class="space-y-2">
     <div v-if="lastRemoved" class="flex items-center justify-between rounded-lg bg-surface-container p-3">
-      <span class="text-body-medium">Pominięto {{ lastRemoved.sku }}</span>
-      <MButton variant="text" size="sm" @click="undoRemove">Cofnij</MButton>
+      <span class="text-body-medium">Skipped {{ lastRemoved.sku }}</span>
+      <MButton variant="text" size="sm" @click="undoRemove">Undo</MButton>
     </div>
 
     <MSwipeToDismiss
@@ -186,13 +186,13 @@ function undoRemove() {
           :class="target === 'start-to-end' ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container-high'"
         >
           <MIcon name="skip_next" />
-          <span class="text-label-large">Pomiń</span>
+          <span class="text-label-large">Skip</span>
         </div>
       </template>
       <MListItem
         class="bg-surface"
         :title="task.sku"
-        :subtitle="`Lokalizacja: ${task.location}`"
+        :subtitle="`Location: ${task.location}`"
       />
     </MSwipeToDismiss>
   </div>
@@ -214,7 +214,7 @@ const status = ref<'settled' | 'start-to-end' | 'end-to-start'>('settled')
         <MIcon name="delete" />
       </div>
     </template>
-    <MListItem class="bg-surface" title="Powiadomienie magazynowe" />
+    <MListItem class="bg-surface" title="Warehouse notification" />
   </MSwipeToDismiss>
 </template>
 ```

@@ -73,8 +73,8 @@ import { MGrid, MBox } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MGrid :cols="2" gap="md">
-    <MBox surface="container" padding="md" rounded="md">Pozycja 1</MBox>
-    <MBox surface="container" padding="md" rounded="md">Pozycja 2</MBox>
+    <MBox surface="container" padding="md" rounded="md">Item 1</MBox>
+    <MBox surface="container" padding="md" rounded="md">Item 2</MBox>
   </MGrid>
 </template>
 ```
@@ -86,10 +86,10 @@ import { MGrid, MBox } from '@m3ui-vue/m3ui-vue'
 import { MGrid, MCard } from '@m3ui-vue/m3ui-vue'
 
 const stats = [
-  { label: 'Do zebrania', value: 42 },
-  { label: 'W pakowaniu', value: 18 },
-  { label: 'Spakowane dziś', value: 129 },
-  { label: 'Wstrzymane', value: 3 },
+  { label: 'To pick', value: 42 },
+  { label: 'Packing', value: 18 },
+  { label: 'Packed today', value: 129 },
+  { label: 'On hold', value: 3 },
 ]
 </script>
 
@@ -118,12 +118,12 @@ const note = ref('')
 <template>
   <form class="w-full" @submit.prevent>
     <MGrid :cols="1" :md="12" gap="md" align-items="center">
-      <MTextField v-model="sku" label="Kod SKU" class="md:col-span-6" />
-      <MTextField v-model="qty" label="Ilość" class="md:col-span-3" />
+      <MTextField v-model="sku" label="SKU code" class="md:col-span-6" />
+      <MTextField v-model="qty" label="Quantity" class="md:col-span-3" />
       <div class="md:col-span-3">
-        <MButton type="submit" class="w-full">Dodaj pozycję</MButton>
+        <MButton type="submit" class="w-full">Add item</MButton>
       </div>
-      <MTextField v-model="note" label="Uwagi dla magazynu" class="md:col-span-12" />
+      <MTextField v-model="note" label="Notes for the warehouse" class="md:col-span-12" />
     </MGrid>
   </form>
 </template>
@@ -136,7 +136,7 @@ const note = ref('')
 <template>
   <MGrid :cols="1" :sm="2" :xl="3" gap="lg">
     <MBox v-for="n in 6" :key="n" surface="container-low" padding="md" rounded="lg">
-      Strefa {{ n }}
+      Zone {{ n }}
     </MBox>
   </MGrid>
 </template>

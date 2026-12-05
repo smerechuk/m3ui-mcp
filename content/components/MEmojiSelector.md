@@ -51,7 +51,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ## Behavior
 
-- **Lazy CLDR names & bilingual search**: emoji names and search keywords are dynamically imported for the active locale (`en`, `es`, `fr`, `pt`, `de`, `ja`, `zh`, `ko`; falling back to `en` for others such as Polish `pl`) and English is also loaded when typing a search query. Matching ignores diacritics (`NFD` normalization) and ranks prefix name matches first (source: pkg:src/components/MEmojiSelector.vue:59-90; pkg:src/components/MEmojiSelector.vue:140-170; pkg:src/__tests__/MEmojiSelector.test.ts:47-67).
+- **Lazy CLDR names & bilingual search**: emoji names and search keywords are dynamically imported for the active locale (`en`, `es`, `fr`, `pt`, `de`, `ja`, `zh`, `ko`; falling back to `en` for others such as Arabic `ar`) and English is also loaded when typing a search query. Matching ignores diacritics (`NFD` normalization) and ranks prefix name matches first (source: pkg:src/components/MEmojiSelector.vue:59-90; pkg:src/components/MEmojiSelector.vue:140-170; pkg:src/__tests__/MEmojiSelector.test.ts:47-67).
 - **Recent emojis (`recent`, `recentLimit`)**: clicking an emoji emits `select` and prepends it to localStorage under `storageKey('m3-emoji-recent')` (respecting `storagePrefix`), capped at `recentLimit` (default `24`) and shown in a `"Recently used"` section at the top (source: pkg:src/components/MEmojiSelector.vue:94-122; pkg:src/components/MEmojiSelector.vue:175; pkg:src/__tests__/MEmojiSelector.test.ts:76-91).
 - **Skin tones (`skinTones`)**: right-click (`contextmenu`), touch long-press (`450` ms), `Shift+Enter`, or `ContextMenu` on a toneable emoji opens the 6-option tone bar; choosing a tone saves it to `storageKey('m3-emoji-tone')`, updates all toneable emojis in the grid, and emits `select` with the toned emoji (source: pkg:src/components/MEmojiSelector.vue:278-281; pkg:src/components/MEmojiSelector.vue:305-374; pkg:src/__tests__/MEmojiSelector.test.ts:93-115).
 - **Keyboard & exposed `focus()`**: `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`/`Home`/`End` navigate the grid with roving `tabindex`; `ArrowUp` from the top row returns focus to the search input; `ArrowDown` in search jumps to the first emoji; `Enter` in search selects the first result; `Escape` clears search or closes the tone picker without bubbling. Exposed `focus()` focuses the search input or first emoji (source: pkg:src/components/MEmojiSelector.vue:222-297; pkg:src/components/MEmojiSelector.vue:386; pkg:src/__tests__/MEmojiSelector.test.ts:117-132).
@@ -98,7 +98,7 @@ const reaction = ref('📦')
 <template>
   <div class="w-80 space-y-2">
     <MEmojiSelector :columns="8" :emoji-size="24" height="240px" @select="reaction = $event" />
-    <p class="text-body-small text-on-surface-variant">Wybrano: {{ reaction }}</p>
+    <p class="text-body-small text-on-surface-variant">Selected: {{ reaction }}</p>
   </div>
 </template>
 ```
@@ -120,9 +120,9 @@ function onPick(emoji: string) {
 
 <template>
   <div class="space-y-2">
-    <MButton variant="tonal" @click="open = true">Wybierz ikonę paczki ({{ chosen || 'brak' }})</MButton>
+    <MButton variant="tonal" @click="open = true">Pick a parcel icon ({{ chosen || 'none' }})</MButton>
 
-    <MDialog v-model="open" title="Wybierz symbol">
+    <MDialog v-model="open" title="Pick a symbol">
       <MEmojiSelector
         ref="selector"
         :categories="['objects', 'symbols', 'gestures']"
@@ -138,7 +138,7 @@ function onPick(emoji: string) {
 
 ## Pitfalls
 
-- **Non-bundled locales fall back to English CLDR names**: the lazy `loaders` map only includes `en`, `es`, `fr`, `pt`, `de`, `ja`, `zh`, and `ko`; if `useLocale().lang` is `'pl'` (as in a custom Polish locale), UI chrome uses your Polish `M3Locale` keys while emoji names/search load from English (`en`) (source: pkg:src/components/MEmojiSelector.vue:59-72).
+- **Non-bundled locales fall back to English CLDR names**: the lazy `loaders` map only includes `en`, `es`, `fr`, `pt`, `de`, `ja`, `zh`, and `ko`; if `useLocale().lang` is `'ar'` (as with `arLocale`), UI chrome uses the Arabic `M3Locale` keys while emoji names/search load from English (`en`) (source: pkg:src/components/MEmojiSelector.vue:59-72).
 - **Invalid `categories` IDs yield an empty grid**: valid category IDs are `'smileys'`, `'gestures'`, `'people'`, `'animals'`, `'nature'`, `'food'`, `'activities'`, `'travel'`, `'objects'`, `'symbols'`, and `'flags'` (source: pkg:src/components/MEmojiSelector.vue:134-136; pkg:src/data/emojis.ts:12-24).
 - **Hydration difference if localStorage has recents or a saved skin tone**: both `recents` and `tone` are read from localStorage during setup (`ref(read(...))`), so the server renders no `Recently used` section, the default tone on every toneable emoji and `✋` on the footer button, while the first client render uses the stored values. A returning user therefore gets a `Hydration node mismatch` or `text content mismatch` when the picker is part of the server-rendered page. Render it only on the client (`<ClientOnly>`, or `v-if` on a flag set in `onMounted`, or inside a dialog or menu that mounts closed), or set `:recent="false"` and `:skin-tones="false"` (source: pkg:src/components/MEmojiSelector.vue:94-110; pkg:src/components/MEmojiSelector.vue:172-176; pkg:src/components/MEmojiSelector.vue:463; pkg:src/components/MEmojiSelector.vue:500-504).
 - **`height` is the grid only**: the root is search (about 66 px) + category bar + grid (`height`, default `320px`) + a 56 px footer, so the whole panel is roughly 490 px tall by default. The grid has an explicit height, so the panel does not shrink inside a short flex parent; lower `height` instead (source: pkg:src/components/MEmojiSelector.vue:394-420; pkg:src/components/MEmojiSelector.vue:437-441; pkg:src/components/MEmojiSelector.vue:489-492).

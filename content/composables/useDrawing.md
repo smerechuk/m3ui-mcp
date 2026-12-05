@@ -29,7 +29,7 @@ Returns the state and actions of the enclosing `MDrawCanvas` (tool, color, size,
 
 - Call it in `<script setup>` of a component rendered **inside** `<MDrawCanvas>` (its default slot or any descendant). It is an `inject`, so the component that renders `MDrawCanvas` itself cannot use it (inferred from source: pkg:src/composables/useDrawing.ts:46-52; pkg:src/components/MDrawCanvas.vue:654).
 - Outside the canvas use a template ref instead: `MDrawCanvas` exposes `undo`, `redo`, `clear`, `deleteSelection`, `fitView`, `zoomIn`, `zoomOut`, `exportSvg`, `exportPng` and `toContent` (source: pkg:src/components/MDrawCanvas.vue:681).
-- Reach for your own panel when `MDrawToolbar` is too wide for the layout (a vertical rail, a bottom bar on a phone) or you need a single action (a "Zapisz" button). For the stock toolbar and layer list use `MDrawToolbar` and `MDrawLayers`.
+- Reach for your own panel when `MDrawToolbar` is too wide for the layout (a vertical rail, a bottom bar on a phone) or you need a single action (a "Save" button). For the stock toolbar and layer list use `MDrawToolbar` and `MDrawLayers`.
 - Import from the `draw` entry point, not from the main one: `@m3ui-vue/m3ui-vue/draw` (source: pkg:src/draw.ts:4-5).
 
 ## Returns
@@ -78,7 +78,7 @@ const draw = useDrawing()
 </script>
 
 <template>
-  <MIconButton icon="undo" label="Cofnij" :disabled="!draw.canUndo.value" @click="draw.undo()" />
+  <MIconButton icon="undo" label="Undo" :disabled="!draw.canUndo.value" @click="draw.undo()" />
 </template>
 ```
 
@@ -96,14 +96,14 @@ const draw = useDrawing()
 // [tool, icon, label]
 const choices: [DrawTool, string, string][] = [
   ['marker', 'edit', 'Marker'],
-  ['highlighter', 'ink_highlighter', 'Zakreślacz'],
-  ['line', 'horizontal_rule', 'Linia'],
-  ['select', 'highlight_alt', 'Zaznaczanie'],
+  ['highlighter', 'ink_highlighter', 'Highlighter'],
+  ['line', 'horizontal_rule', 'Line'],
+  ['select', 'highlight_alt', 'Select'],
 ]
 </script>
 
 <template>
-  <div role="toolbar" aria-label="Narzędzia rysowania" class="absolute inset-x-4 top-4 flex justify-center gap-1">
+  <div role="toolbar" aria-label="Drawing tools" class="absolute inset-x-4 top-4 flex justify-center gap-1">
     <MIconButton
       v-for="[tool, icon, label] in choices"
       :key="tool"
@@ -126,7 +126,7 @@ const items = ref<DrawItem[]>([])
 </script>
 
 <template>
-  <MDrawCanvas v-model="items" class="h-[70dvh]" label="Szkic">
+  <MDrawCanvas v-model="items" class="h-[70dvh]" label="Sketch">
     <DrawStrip />
   </MDrawCanvas>
 </template>
@@ -143,10 +143,10 @@ const draw = useDrawing()
 
 function initLayers() {
   draw.setLayers([
-    { id: 'tlo', name: 'Tło' },
-    { id: 'uwagi', name: 'Uwagi' },
+    { id: 'background', name: 'Background' },
+    { id: 'notes', name: 'Notes' },
   ])
-  draw.layer.value = 'uwagi'
+  draw.layer.value = 'notes'
 }
 
 function downloadSvg() {
@@ -155,7 +155,7 @@ function downloadSvg() {
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
   const a = document.createElement('a')
   a.href = url
-  a.download = 'szkic.svg'
+  a.download = 'sketch.svg'
   a.click()
   URL.revokeObjectURL(url)
 }
@@ -169,7 +169,7 @@ async function downloadPng() {
 
 <template>
   <div class="absolute right-4 bottom-4 flex gap-2">
-    <MButton variant="outlined" @click="initLayers">Warstwy</MButton>
+    <MButton variant="outlined" @click="initLayers">Layers</MButton>
     <MButton variant="tonal" @click="downloadSvg">SVG</MButton>
     <MButton @click="downloadPng">PNG</MButton>
   </div>
@@ -189,7 +189,7 @@ const canvas = ref<InstanceType<typeof MDrawCanvas> | null>(null)
 </script>
 
 <template>
-  <MButton variant="text" @click="canvas?.undo()">Cofnij</MButton>
+  <MButton variant="text" @click="canvas?.undo()">Undo</MButton>
   <MDrawCanvas ref="canvas" v-model="items" class="h-96" />
 </template>
 ```
@@ -203,7 +203,7 @@ const draw = useM3Drawing()
 </script>
 
 <template>
-  <MIconButton icon="redo" label="Ponów" :disabled="!draw.canRedo.value" @click="draw.redo()" />
+  <MIconButton icon="redo" label="Redo" :disabled="!draw.canRedo.value" @click="draw.redo()" />
 </template>
 ```
 
@@ -226,8 +226,8 @@ async function finish() {
 
 <template>
   <div class="absolute inset-x-0 bottom-0 flex items-center gap-2 p-3">
-    <MIconButton icon="undo" label="Cofnij" size="lg" variant="tonal" :disabled="!draw.canUndo.value" @click="draw.undo()" />
-    <MButton class="ml-auto" size="lg" icon="check" @click="finish">Gotowe</MButton>
+    <MIconButton icon="undo" label="Undo" size="lg" variant="tonal" :disabled="!draw.canUndo.value" @click="draw.undo()" />
+    <MButton class="ml-auto" size="lg" icon="check" @click="finish">Done</MButton>
   </div>
 </template>
 ```

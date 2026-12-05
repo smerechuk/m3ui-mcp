@@ -88,9 +88,9 @@ import { MBottomAppBar, MIconButton } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MBottomAppBar>
-    <MIconButton icon="edit" label="Edytuj" />
-    <MIconButton icon="delete" label="Usuń" />
-    <MIconButton icon="share" label="Udostępnij" />
+    <MIconButton icon="edit" label="Edit" />
+    <MIconButton icon="delete" label="Delete" />
+    <MIconButton icon="share" label="Share" />
   </MBottomAppBar>
 </template>
 ```
@@ -110,10 +110,10 @@ const emit = defineEmits<{ filter: []; sort: []; add: [] }>()
       <slot />
     </main>
     <MBottomAppBar>
-      <MIconButton icon="filter_list" label="Filtry" @click="emit('filter')" />
-      <MIconButton icon="sort" label="Sortuj" @click="emit('sort')" />
+      <MIconButton icon="filter_list" label="Filters" @click="emit('filter')" />
+      <MIconButton icon="sort" label="Sort" @click="emit('sort')" />
       <template #fab>
-        <MFab icon="add" label="Dodaj" :expanded="false" @click="emit('add')" />
+        <MFab icon="add" label="Add" :expanded="false" @click="emit('add')" />
       </template>
     </MBottomAppBar>
   </div>
@@ -126,7 +126,7 @@ const emit = defineEmits<{ filter: []; sort: []; add: [] }>()
 <script setup lang="ts">
 import { MBottomAppBar, MIconButton } from '@m3ui-vue/m3ui-vue'
 
-const rows = Array.from({ length: 60 }, (_, i) => `Wiersz ${i + 1}`)
+const rows = Array.from({ length: 60 }, (_, i) => `Row ${i + 1}`)
 </script>
 
 <template>
@@ -136,10 +136,10 @@ const rows = Array.from({ length: 60 }, (_, i) => `Wiersz ${i + 1}`)
     </main>
     <!-- 64px, actions spread evenly, hidden while the list scrolls down -->
     <MBottomAppBar flexible arrangement="evenly" color="tertiary" scroll-behavior="exit-always" scroll-target="#rows-scroll">
-      <MIconButton icon="inventory_2" label="Produkty" />
-      <MIconButton icon="local_shipping" label="Przesyłki" />
-      <MIconButton icon="print" label="Etykiety" />
-      <MIconButton icon="more_horiz" label="Więcej" />
+      <MIconButton icon="inventory_2" label="Products" />
+      <MIconButton icon="local_shipping" label="Shipments" />
+      <MIconButton icon="print" label="Labels" />
+      <MIconButton icon="more_horiz" label="More" />
     </MBottomAppBar>
   </div>
 </template>
@@ -157,10 +157,10 @@ const props = defineProps<{ canUndo: boolean }>()
 <template>
   <!-- thumb-reach actions on the picker's phone; the scan FAB is the one primary action -->
   <MBottomAppBar>
-    <MIconButton icon="undo" label="Cofnij" :disabled="!props.canUndo" @click="emit('undo')" />
-    <MIconButton icon="skip_next" label="Pomiń pozycję" @click="emit('skip')" />
+    <MIconButton icon="undo" label="Undo" :disabled="!props.canUndo" @click="emit('undo')" />
+    <MIconButton icon="skip_next" label="Skip item" @click="emit('skip')" />
     <template #fab>
-      <MFab icon="qr_code_scanner" label="Skanuj" :expanded="false" @click="emit('scan')" />
+      <MFab icon="qr_code_scanner" label="Scan" :expanded="false" @click="emit('scan')" />
     </template>
   </MBottomAppBar>
 </template>

@@ -148,8 +148,8 @@ function addSlot(payload: { date: string; hour: number }) {
 <script setup lang="ts">
 const date = ref('2026-11-27')
 const events = [
-  { id: 'r1', title: 'Rampa 1 · DPD', start: '2026-11-27T10:00', end: '2026-11-27T12:00', color: 'primary' as const },
-  { id: 'r2', title: 'Inwentaryzacja', start: '2026-11-26', end: '2026-11-28', allDay: true, color: 'tertiary' as const },
+  { id: 'r1', title: 'Dock 1 · DPD', start: '2026-11-27T10:00', end: '2026-11-27T12:00', color: 'primary' as const },
+  { id: 'r2', title: 'Stocktake', start: '2026-11-26', end: '2026-11-28', allDay: true, color: 'tertiary' as const },
 ]
 </script>
 
@@ -157,17 +157,17 @@ const events = [
   <MScheduler
     v-model:date="date"
     :events="events"
-    locale="pl-PL"
+    locale="de-DE"
     :hour-height="64"
-    today-label="Dziś"
-    day-view-label="Dzień"
-    week-view-label="Tydzień"
-    all-day-label="Cały dzień"
+    today-label="Today"
+    day-view-label="Day"
+    week-view-label="Week"
+    all-day-label="All day"
   >
     <template #event="{ event, allDay }">
       <div class="flex items-center gap-1 truncate text-label-small">
         <span class="font-semibold">{{ event.title }}</span>
-        <span v-if="allDay" class="opacity-70">(cały dzień)</span>
+        <span v-if="allDay" class="opacity-70">(all day)</span>
       </div>
     </template>
   </MScheduler>

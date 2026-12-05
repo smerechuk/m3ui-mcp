@@ -118,7 +118,7 @@ export function extractExampleBlocks(contentDir = path.join(TOOL_ROOT, 'content'
   }
 }
 
-// ─── 2. Sprawdzenie @vue/compiler-sfc + checkTemplate ─────────────────────────────────────────────
+// ─── 2. Check with @vue/compiler-sfc + checkTemplate ─────────────────────────────────────────────
 
 export function checkVueTemplates(vueBlocks: any[], {
   dataDir = path.join(TOOL_ROOT, 'data'),
@@ -165,7 +165,7 @@ export function checkVueTemplates(vueBlocks: any[], {
   }
 }
 
-// ─── 3. Generacja .cache/examples-tmp/ + typecheck (vue-tsc / tsc) ─────────────────────────────────
+// ─── 3. Generate .cache/examples-tmp/ + typecheck (vue-tsc / tsc) ─────────────────────────────────
 
 function namedFileHint(block: any): string | null {
   const first = block.code.split('\n')[0]?.trim() ?? ''
@@ -509,7 +509,7 @@ export function typecheckExamples(blocks: any[], {
   let idx = 0
   for (const [sourceFile, fileBlocks] of bySourceFile) {
     const slug = sourceFile.replace(/[^\w.-]/g, '_')
-    // Collect named helper files within the same document (e.g. <!-- FloorCount.vue -->, // player.ts, // app/locales/pl.ts)
+    // Collect named helper files within the same document (e.g. <!-- FloorCount.vue -->, // player.ts, // app/locales/de.ts)
     const siblingVue = fileBlocks.filter((b) => b.lang === 'vue' && namedFileHint(b))
     const siblingTs = fileBlocks.filter((b) => b.lang === 'ts' && namedFileHint(b))
 
@@ -569,17 +569,6 @@ export function typecheckExamples(blocks: any[], {
           fs.mkdirSync(path.dirname(sibAbs), { recursive: true })
           fs.writeFileSync(sibAbs, `${sib.code}\n`)
         }
-        // For tests using ../../app/locales/pl and main.ts with ./locales/pl in recipes/polish-locale.md:
-        if (!nuxtTs) {
-          const plSib = siblingTs.find((s) => namedFileHint(s) === 'app/locales/pl.ts')
-          if (plSib) {
-            for (const alias of ['app/locales/pl.ts', 'locales/pl.ts']) {
-              const aliasAbs = workspacePath(dirAbs, alias)
-              fs.mkdirSync(path.dirname(aliasAbs), { recursive: true })
-              fs.writeFileSync(aliasAbs, `${plSib.code}\n`)
-            }
-          }
-        }
 
         let code = b.code
         let lineShift = 0
@@ -588,7 +577,7 @@ export function typecheckExamples(blocks: any[], {
           code = `const _nuxtConfigExcerpt = {\n${code}\n}`
           lineShift = 1
         }
-        // 3-wierszowy wycinek ilustracyjny w foundations/dark-mode-and-contrast.md (## In M3UI)
+        // 3-line illustrative excerpt in foundations/dark-mode-and-contrast.md (## In M3UI)
         if (b.file === 'foundations/dark-mode-and-contrast.md' && !/\bimport\b/.test(code)) {
           code = `import { useTheme, useColorPalette } from '@m3ui-vue/m3ui-vue'\n${code}`
           lineShift = 1
@@ -662,7 +651,7 @@ export function typecheckExamples(blocks: any[], {
   }
 }
 
-// ─── 4. Renderowanie SSR (renderToString + createM3UI) ───────────────────────────────────────────
+// ─── 4. SSR rendering (renderToString + createM3UI) ───────────────────────────────────────────
 
 const SSR_COMPONENT_CANDIDATES = [
   'components/MAlert.md',

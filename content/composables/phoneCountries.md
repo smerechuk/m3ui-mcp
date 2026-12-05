@@ -35,8 +35,8 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 
 | Field | Meaning |
 |---|---|
-| `iso2` | ISO 3166-1 alpha-2, upper case (`PL`) |
-| `dial` | Calling code without `+` (`48`) |
+| `iso2` | ISO 3166-1 alpha-2, upper case (`GB`) |
+| `dial` | Calling code without `+` (`44`) |
 | `masks` | National number masks, `#` is a digit; empty for countries without masks |
 
 (source: pkg:src/composables/phoneNumber.ts:10-17; pkg:src/composables/phoneNumber.ts:28)
@@ -49,7 +49,7 @@ Pure and synchronous; the table is built when the module loads. Safe on the serv
 
 - Where several countries share a calling code (`+1`, `+7`, `+44`, `+61`), the first listed is the one a pasted number lands on in `parsePhone` (source: pkg:src/data/phone-countries.ts:1-6; pkg:src/composables/phoneNumber.ts:64).
 - At 1.6.0 the table lists about 240 countries and territories, a bit over 50 of them with masks (counted by running the data; may change in new versions) (inferred from source: pkg:src/data/phone-countries.ts:10-62).
-- Poland has the single mask `### ### ###` (source: pkg:src/data/phone-countries.ts:23).
+- The United Kingdom has the single mask `#### ######` (source: pkg:src/data/phone-countries.ts:22).
 - `MPhoneInput` sorts its list by localized name and pins `preferred` countries first (source: pkg:src/components/MPhoneInput.vue:238-243; pkg:src/__tests__/MPhoneInput.test.ts:76-82).
 
 ## Examples
@@ -64,7 +64,7 @@ const total = phoneCountries().length
 </script>
 
 <template>
-  <p>{{ total }} krajów</p>
+  <p>{{ total }} countries</p>
 </template>
 ```
 
@@ -75,7 +75,7 @@ const total = phoneCountries().length
 import { computed } from 'vue'
 import { phoneCountries, flagEmoji } from '@m3ui-vue/m3ui-vue'
 
-const lang = 'pl'
+const lang = 'de'
 const names = new Intl.DisplayNames([lang, 'en'], { type: 'region' })
 
 const countries = computed(() =>
@@ -102,14 +102,14 @@ import { ref } from 'vue'
 import { MPhoneInput, phoneCountries } from '@m3ui-vue/m3ui-vue'
 
 // Countries a warehouse ships to (ISO codes), kept only if the library knows them
-const shipTo = ['PL', 'DE', 'CZ', 'SK', 'LT'].filter((iso) => phoneCountries().some((c) => c.iso2 === iso))
+const shipTo = ['DE', 'AT', 'CH', 'NL', 'BE'].filter((iso) => phoneCountries().some((c) => c.iso2 === iso))
 
 const phone = ref<string | null>(null)
-const country = ref('PL')
+const country = ref('DE')
 </script>
 
 <template>
-  <MPhoneInput v-model="phone" v-model:country="country" label="Telefon" :countries="shipTo" :preferred="['PL']" />
+  <MPhoneInput v-model="phone" v-model:country="country" label="Phone" :countries="shipTo" :preferred="['DE']" />
 </template>
 ```
 

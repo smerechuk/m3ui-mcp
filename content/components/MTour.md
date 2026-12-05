@@ -111,24 +111,24 @@ const open = ref(false)
 const done = ref(false)
 
 const steps: StepItem[] = [
-  { target: '#btn-scan', title: 'Skaner', content: 'Uruchom skanowanie kodów kreskowych.', placement: 'bottom' },
-  { target: '#btn-print', title: 'Etykieta', content: 'Wydrukuj etykietę po spakowaniu.', placement: 'bottom' },
+  { target: '#btn-scan', title: 'Scanner', content: 'Start scanning barcodes.', placement: 'bottom' },
+  { target: '#btn-print', title: 'Label', content: 'Print the label after packing.', placement: 'bottom' },
 ]
 </script>
 
 <template>
   <div class="flex items-center gap-3">
-    <MButton id="btn-scan" icon="qr_code_scanner">Skanuj</MButton>
-    <MButton id="btn-print" variant="tonal" icon="print">Drukuj</MButton>
-    <MButton variant="text" @click="open = true">Pokaż przewodnik</MButton>
-    <MChip v-if="done">Ukończono</MChip>
+    <MButton id="btn-scan" icon="qr_code_scanner">Scan</MButton>
+    <MButton id="btn-print" variant="tonal" icon="print">Print</MButton>
+    <MButton variant="text" @click="open = true">Show the tour</MButton>
+    <MChip v-if="done">Completed</MChip>
   </div>
   <MTour
     v-model="open"
     :steps="steps"
-    prev-label="Wstecz"
-    next-label="Dalej"
-    finish-label="Gotowe"
+    prev-label="Back"
+    next-label="Next"
+    finish-label="Done"
     @finish="done = true"
   />
 </template>
@@ -151,14 +151,14 @@ const inputWrap = ref<HTMLElement | null>(null)
 const steps: StepItem[] = [
   {
     target: () => inputWrap.value,
-    title: 'Krok 1: Zeskanuj koszyk',
-    content: 'Wpisz kod koszyka, aby przejść dalej.',
+    title: 'Step 1: Scan the basket',
+    content: 'Enter the basket code to continue.',
     placement: 'bottom',
   },
   {
     target: '#confirm-pack',
-    title: 'Krok 2: Zatwierdź',
-    content: 'Kliknij przycisk potwierdzenia.',
+    title: 'Step 2: Approve',
+    content: 'Click the confirm button.',
     placement: 'top',
   },
 ]
@@ -173,22 +173,22 @@ function onBasketInput(val: string) {
 
 <template>
   <div class="space-y-4">
-    <MButton variant="tonal" @click="() => { step = 0; open = true }">Tryb interaktywny</MButton>
+    <MButton variant="tonal" @click="() => { step = 0; open = true }">Interactive mode</MButton>
     <div ref="inputWrap" class="max-w-xs">
       <MTextField
         :model-value="basketCode"
-        label="Kod koszyka"
+        label="Basket code"
         @update:model-value="onBasketInput"
       />
     </div>
-    <MButton id="confirm-pack" :disabled="!basketCode" @click="open = false">Zatwierdź</MButton>
+    <MButton id="confirm-pack" :disabled="!basketCode" @click="open = false">Approve</MButton>
   </div>
 
   <MTour v-model="open" v-model:step="step" :steps="steps" interactive>
     <template #actions="{ index, isLast, close, next }">
       <div class="flex justify-end gap-2">
-        <MButton variant="text" @click="close">Pomiń</MButton>
-        <MButton v-if="isLast || index > 0" @click="next">Zakończ</MButton>
+        <MButton variant="text" @click="close">Skip</MButton>
+        <MButton v-if="isLast || index > 0" @click="next">Finish</MButton>
       </div>
     </template>
   </MTour>
@@ -202,7 +202,7 @@ function onBasketInput(val: string) {
 <script setup lang="ts">
 const showTour = ref(false)
 const steps = [
-  { target: '#start-btn', title: 'Nowe zlecenie', content: 'Kliknij, aby rozpocząć przyjęcie.' },
+  { target: '#start-btn', title: 'New job', content: 'Click to start receiving.' },
 ]
 </script>
 

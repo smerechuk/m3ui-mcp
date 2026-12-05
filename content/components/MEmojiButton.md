@@ -91,9 +91,9 @@ const picked = ref('👍')
 
 <template>
   <div class="flex items-center gap-3">
-    <MEmojiButton emoji="😊" category="smileys" label="Losowa buźka" @click="picked = $event" />
-    <MEmojiButton emoji="👍" :random-on-hover="false" label="Kciuk w górę" @click="picked = $event" />
-    <span class="text-body-medium">Wybrano: {{ picked }}</span>
+    <MEmojiButton emoji="😊" category="smileys" label="Random face" @click="picked = $event" />
+    <MEmojiButton emoji="👍" :random-on-hover="false" label="Thumbs up" @click="picked = $event" />
+    <span class="text-body-medium">Selected: {{ picked }}</span>
   </div>
 </template>
 ```
@@ -115,8 +115,8 @@ function appendEmoji(emoji: string) {
 <template>
   <div class="space-y-3 max-w-sm">
     <div class="flex items-center gap-2">
-      <MTextField v-model="note" label="Notatka do paczki" class="flex-1" />
-      <MEmojiButton emoji="📦" :size="36" :random-on-hover="false" label="Wybierz emoji" @click="open = !open" />
+      <MTextField v-model="note" label="Parcel note" class="flex-1" />
+      <MEmojiButton emoji="📦" :size="36" :random-on-hover="false" label="Pick an emoji" @click="open = !open" />
     </div>
     <MEmojiSelector v-if="open" :columns="8" height="240px" @select="appendEmoji" />
   </div>

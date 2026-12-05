@@ -39,7 +39,7 @@ verified:
 
 ### When to use
 
-- A single on/off choice with a visible label: "Tylko pilne", "Pokaż zebrane", bold or italic in an editor (source: https://m3.material.io/components/buttons/guidelines).
+- A single on/off choice with a visible label: "Urgent only", "Show picked", bold or italic in an editor (source: https://m3.material.io/components/buttons/guidelines).
 - A filter or mode that stays on until switched off, shown as a button rather than a switch.
 - Several independent toggles side by side, each with its own `v-model:checked`.
 
@@ -170,7 +170,7 @@ const onlyUnpicked = defineModel<boolean>('onlyUnpicked', { default: false })
 
 <template>
   <MToggleButton v-model:checked="onlyUnpicked" icon="inventory_2" variant="tonal" size="md" class="w-full">
-    Tylko niezebrane
+    Only unpicked
   </MToggleButton>
 </template>
 ```

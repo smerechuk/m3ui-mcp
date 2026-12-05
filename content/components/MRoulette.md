@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MRoulette }
 related: [MRouletteTable, MBetChip, MSpinWheel, settleRoulette]
-keywords: [roulette, roulette wheel, european roulette, american roulette, ball, casino, game, spin, ruletka, kasyno, koło ruletki]
+keywords: [roulette, roulette wheel, european roulette, american roulette, ball, casino, game, spin]
 sources:
   - "pkg:src/components/MRoulette.vue:1-254"
   - "pkg:src/composables/roulette.ts:11-26"
@@ -87,8 +87,8 @@ async function play() {
 <template>
   <div class="flex flex-col items-center gap-4">
     <MRoulette ref="wheel" :size="280" />
-    <MButton :disabled="wheel?.spinning" @click="play">Losuj</MButton>
-    <p v-if="result !== null" class="text-title-medium">Wynik: {{ result }}</p>
+    <MButton :disabled="wheel?.spinning" @click="play">Spin</MButton>
+    <p v-if="result !== null" class="text-title-medium">Result: {{ result }}</p>
   </div>
 </template>
 ```
@@ -131,8 +131,8 @@ function onEnd(n: RouletteNumber) {
         <span class="rounded-full bg-surface px-2 text-label-large text-on-surface">{{ history[0] ?? '–' }}</span>
       </template>
     </MRoulette>
-    <MButton :disabled="wheel?.spinning" @click="wheel?.spin()">Zakręć</MButton>
-    <div class="flex flex-wrap gap-1" aria-label="Ostatnie wyniki">
+    <MButton :disabled="wheel?.spinning" @click="wheel?.spin()">Spin</MButton>
+    <div class="flex flex-wrap gap-1" aria-label="Recent results">
       <MChip v-for="(n, i) in history" :key="i" :tone="rouletteColor(n) === 'red' ? 'error' : rouletteColor(n) === 'green' ? 'success' : 'neutral'">{{ n }}</MChip>
     </div>
   </div>

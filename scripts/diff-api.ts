@@ -211,7 +211,7 @@ export function reviewList(diff: any, newModel: any, paths: any, oldModel: any =
   }
   if (diff.locale.keys.added.length || diff.locale.keys.removed.length || diff.locale.presets.added.length || diff.locale.presets.removed.length) {
     if (cardExists('foundations/i18n.md')) add('foundations/i18n.md', 'locale keys or presets changed')
-    if (cardExists('recipes/polish-locale.md')) add('recipes/polish-locale.md', 'locale keys changed')
+    if (cardExists('recipes/app-locale.md')) add('recipes/app-locale.md', 'locale keys changed')
   }
   return sortBy([...out.values()].map((r: any) => ({ ...r, reasons: uniqSorted(r.reasons) })), (r: any) => r.file)
 }

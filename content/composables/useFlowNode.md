@@ -96,8 +96,8 @@ import { MFlow, MFlowHandle, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui
 import NodeBadge from './NodeBadge.vue'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'a', type: 'task', position: { x: 0, y: 0 }, data: { label: 'Zadanie A' } },
-  { id: 'b', type: 'task', position: { x: 300, y: 40 }, data: { label: 'Zadanie B' } },
+  { id: 'a', type: 'task', position: { x: 0, y: 0 }, data: { label: 'Task A' } },
+  { id: 'b', type: 'task', position: { x: 300, y: 40 }, data: { label: 'Task B' } },
 ])
 const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b' }])
 </script>
@@ -132,9 +132,9 @@ const node = useFlowNode()
 const flow = useFlow()
 
 const text = computed(() => {
-  if (node) return node.dragging.value ? 'Przeciągany' : node.selected.value ? 'Zaznaczony' : ''
+  if (node) return node.dragging.value ? 'Dragging' : node.selected.value ? 'Selected' : ''
   const n = flow.selection.value.nodes.length
-  return n ? `Zaznaczone: ${n}` : ''
+  return n ? `Selected: ${n}` : ''
 })
 </script>
 
@@ -153,7 +153,7 @@ const node = useM3FlowNode()
 </script>
 
 <template>
-  <span v-if="node?.selected.value" class="text-label-small text-primary">wybrany</span>
+  <span v-if="node?.selected.value" class="text-label-small text-primary">selected</span>
 </template>
 ```
 

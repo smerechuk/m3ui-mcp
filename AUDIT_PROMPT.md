@@ -60,7 +60,7 @@ Use the version an item first appeared in for `since:`.
 ### 6. Final check and report
 
 - `npm run verify` must pass with 0 errors. It runs `build-index --check`, `check-coverage` and both typechecks, then
-  the tests: every code block in `content/` is typechecked with `vue-tsc`, and Polish comments or headings in cards are
+  the tests: every code block in `content/` is typechecked with `vue-tsc`, and non-English comments or headings in cards are
   errors.
 - Report: versions before → after; new component and composable cards; `covers:` entries added; gaps removed; recipes
   updated; claims fixed after `ref-drift`; anything you could not verify.

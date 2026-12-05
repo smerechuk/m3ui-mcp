@@ -78,8 +78,8 @@ const progress = ref(0)
 // Created once: a new provider function on every render would refetch the route each time `progress` changes
 const provider = osrmRouteProvider()
 const stops = [
-  { label: 'Warehouse', lngLat: [16.9, 52.4] as [number, number] },
-  { label: 'Customer', lngLat: [17.0, 52.5] as [number, number] },
+  { label: 'Warehouse', lngLat: [12.35, 51.34] as [number, number] },
+  { label: 'Customer', lngLat: [12.45, 51.44] as [number, number] },
 ]
 </script>
 
@@ -105,8 +105,8 @@ import { osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'
 
 const provider = osrmRouteProvider()
 const stops = ref<{ lngLat: [number, number] }[]>([
-  { lngLat: [21.01, 52.23] },
-  { lngLat: [17.03, 51.11] },
+  { lngLat: [13.4, 52.52] },
+  { lngLat: [8.68, 50.11] },
 ])
 </script>
 <template>
@@ -125,8 +125,8 @@ import { MMap, MMapRoute, osrmRouteProvider } from '@m3ui-vue/m3ui-vue/map'
 
 const cycleProvider = osrmRouteProvider({ profile: 'cycling' })
 const stops = ref<{ lngLat: [number, number] }[]>([
-  { lngLat: [21.01, 52.23] },
-  { lngLat: [21.05, 52.25] },
+  { lngLat: [13.4, 52.52] },
+  { lngLat: [13.44, 52.54] },
 ])
 </script>
 <template>

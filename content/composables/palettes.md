@@ -97,7 +97,7 @@ import { createM3UI, palettes } from '@m3ui-vue/m3ui-vue'
 import App from './App.vue'
 
 const app = createApp(App).use(createM3UI({
-  customPalettes: [{ id: 'brand', label: 'Firma', seed: '#0B6E4F' }],
+  customPalettes: [{ id: 'brand', label: 'Brand', seed: '#0B6E4F' }],
 }))
 
 console.assert(palettes.some((p) => p.id === 'brand'))

@@ -87,7 +87,7 @@ useSpring(
 
 <template>
   <div ref="el" class="size-12 rounded-full bg-primary" />
-  <button type="button" @click="on = !on">Przesuń</button>
+  <button type="button" @click="on = !on">Move</button>
 </template>
 ```
 
@@ -100,7 +100,7 @@ useSpring(
     type="button"
     class="rounded-full bg-primary px-6 py-3 text-on-primary transition-colors ease-standard duration-(--duration-short-3) hover:bg-primary/90"
   >
-    Dalej
+    Next
   </button>
 </template>
 
@@ -140,7 +140,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
 
 <template>
   <p class="text-display-small">{{ value }}</p>
-  <button type="button" @click="countTo(1000)">Licz</button>
+  <button type="button" @click="countTo(1000)">Count</button>
 </template>
 ```
 

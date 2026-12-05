@@ -98,7 +98,7 @@ import { MCard } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MCard title="Zbiórka 14" subtitle="12 zamówień, 38 pozycji" class="max-w-sm" />
+  <MCard title="Pick list 14" subtitle="12 orders, 38 items" class="max-w-sm" />
 </template>
 ```
 
@@ -112,11 +112,11 @@ const emit = defineEmits<{ open: []; cancel: [] }>()
 </script>
 
 <template>
-  <MCard variant="outlined" title="Wysyłka DPD" subtitle="Odbiór o 14:00" class="max-w-sm">
-    <p class="px-4 pb-2 text-body-medium text-on-surface-variant">Do spakowania: 7 paczek.</p>
+  <MCard variant="outlined" title="DPD shipment" subtitle="Pickup at 14:00" class="max-w-sm">
+    <p class="px-4 pb-2 text-body-medium text-on-surface-variant">To pack: 7 parcels.</p>
     <template #actions>
-      <MButton variant="text" @click="emit('cancel')">Anuluj</MButton>
-      <MButton variant="filled" @click="emit('open')">Otwórz</MButton>
+      <MButton variant="text" @click="emit('cancel')">Cancel</MButton>
+      <MButton variant="filled" @click="emit('open')">Open</MButton>
     </template>
   </MCard>
 </template>
@@ -140,7 +140,7 @@ const emit = defineEmits<{ select: [] }>()
     :image="photo"
     image-alt=""
     image-height="h-32"
-    :aria-label="`Produkt ${name}`"
+    :aria-label="`Product ${name}`"
     class="max-w-xs"
     @click="emit('select')"
   >
@@ -149,7 +149,7 @@ const emit = defineEmits<{ select: [] }>()
       <p class="text-body-small text-on-surface-variant">{{ location }}</p>
     </template>
     <div class="px-4 pb-4">
-      <MChip icon="inventory_2">{{ blocked ? 'Zablokowany' : 'Dostępny' }}</MChip>
+      <MChip icon="inventory_2">{{ blocked ? 'Blocked' : 'Available' }}</MChip>
     </div>
   </MCard>
 </template>
@@ -165,12 +165,12 @@ const emit = defineEmits<{ save: [] }>()
 </script>
 
 <template>
-  <MCard variant="outlined" title="Synchronizacja z API" subtitle="Częstotliwość zależy od limitu konta">
+  <MCard variant="outlined" title="API sync" subtitle="Frequency depends on the account limit">
     <div class="px-4 pb-2">
       <slot />
     </div>
     <template #actions>
-      <MButton variant="filled" :loading="saving" @click="emit('save')">Zapisz</MButton>
+      <MButton variant="filled" :loading="saving" @click="emit('save')">Save</MButton>
     </template>
   </MCard>
 </template>

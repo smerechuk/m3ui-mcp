@@ -100,12 +100,12 @@ import { MKbd } from '@m3ui-vue/m3ui-vue'
 import { ref } from 'vue'
 import { MHotkeys, MKbd, MCard } from '@m3ui-vue/m3ui-vue'
 
-const lastAction = ref('Brak akcji')
+const lastAction = ref('No action yet')
 
 const bindings = [
-  { keys: 'ctrl+k', label: 'Szukaj zamówienia', handler: () => { lastAction.value = 'Otwarto wyszukiwarkę' } },
-  { keys: 'f2', label: 'Potwierdź paczkę', handler: () => { lastAction.value = 'Zatwierdzono paczkę' } },
-  { keys: 'f4', label: 'Drukuj etykietę', handler: () => { lastAction.value = 'Wysłano do drukarki' } },
+  { keys: 'ctrl+k', label: 'Search orders', handler: () => { lastAction.value = 'Search opened' } },
+  { keys: 'f2', label: 'Confirm parcel', handler: () => { lastAction.value = 'Parcel confirmed' } },
+  { keys: 'f4', label: 'Print label', handler: () => { lastAction.value = 'Sent to the printer' } },
 ]
 
 function formatKeys(combo: string): string[] {
@@ -116,14 +116,14 @@ function formatKeys(combo: string): string[] {
 <template>
   <MHotkeys :bindings="bindings" />
   <MCard variant="outlined" class="max-w-sm space-y-3 p-4">
-    <p class="text-title-small">Skróty stanowiska pakowania</p>
+    <p class="text-title-small">Packing station shortcuts</p>
     <dl class="space-y-2">
       <div v-for="b in bindings" :key="b.keys" class="flex items-center justify-between gap-3">
         <dt class="text-body-medium text-on-surface">{{ b.label }}</dt>
         <dd><MKbd :keys="formatKeys(b.keys)" size="sm" /></dd>
       </div>
     </dl>
-    <p class="text-body-small text-on-surface-variant">Ostatnia akcja: {{ lastAction }}</p>
+    <p class="text-body-small text-on-surface-variant">Last action: {{ lastAction }}</p>
   </MCard>
 </template>
 ```
@@ -134,7 +134,7 @@ function formatKeys(combo: string): string[] {
 <!-- nuxt -->
 <template>
   <div class="inline-flex items-center gap-2">
-    <span class="text-body-medium">Zwiększ ilość</span>
+    <span class="text-body-medium">Increase quantity</span>
     <MKbd :keys="['Ctrl', '+']" size="sm" />
   </div>
 </template>

@@ -26,9 +26,9 @@ Use it for a till on a tablet or a phone: the cashier types the amount, takes ca
 
 ## Components
 
-- `MPosKeypad`: `v-model` is a string; `currency`, `entry="shift"` (digits fill from the cents, as on a till), `max`, `quickAmounts` (bank notes), `due` (the amount to pay: the display then shows "Do zapłaty" or "Reszta" from the locale), `actionLabel` / `actionIcon` / `actionDisabled` and `@submit`. With `due`, the action button stays disabled until the amount covers it (source: pkg:src/components/MPosKeypad.vue:205-224).
+- `MPosKeypad`: `v-model` is a string; `currency`, `entry="shift"` (digits fill from the cents, as on a till), `max`, `quickAmounts` (bank notes), `due` (the amount to pay: the display then shows "Amount due" or "Change" from the locale), `actionLabel` / `actionIcon` / `actionDisabled` and `@submit`. With `due`, the action button stays disabled until the amount covers it (source: pkg:src/components/MPosKeypad.vue:205-224).
 - `MReceipt`: `items` (`{ name, quantity?, price, note? }`), `adjustments` (discounts, taxes; `included: true` for VAT inside the price), `payments` (more than the total prints the change), `currency`, `number`, `date`, `paper`, `footer`, and the exposed `print()` that prints only the receipt (source: pkg:src/components/MReceipt.vue:3-27; pkg:src/components/MReceipt.vue:34; pkg:src/components/MReceipt.vue:125-134). `ReceiptItem`, `ReceiptAdjustment` and `ReceiptPayment` are exported from the package.
-- `MDialog` (`persistent`) shows the receipt after payment; `MButton` for "Gotówka", "Karta", "Drukuj", "Nowa sprzedaż".
+- `MDialog` (`persistent`) shows the receipt after payment; `MButton` for "Cash", "Card", "Print", "New sale".
 
 ## M3 guideline
 
@@ -52,14 +52,14 @@ const sale = ref<{ number: string, date: Date, items: ReceiptItem[], payments: R
 const receipt = useTemplateRef<InstanceType<typeof MReceipt>>('receipt')
 let nextNumber = 1042
 
-const vat: ReceiptAdjustment[] = [{ label: 'w tym VAT 23%', percent: 23, included: true }]
+const vat: ReceiptAdjustment[] = [{ label: 'incl. VAT 20%', percent: 20, included: true }]
 const due = computed(() => Number(amount.value || 0))
 
 function finish(method: string, paid: number) {
   sale.value = {
-    number: `PAR/${nextNumber++}`,
+    number: `RCP/${nextNumber++}`,
     date: new Date(),
-    items: [{ name: 'Sprzedaż', quantity: 1, price: due.value }],
+    items: [{ name: 'Sale', quantity: 1, price: due.value }],
     payments: [{ method, amount: paid }],
   }
   receiptOpen.value = true
@@ -67,7 +67,7 @@ function finish(method: string, paid: number) {
 
 function payCash(value: string) {
   // Enter on a hardware keyboard can submit before the amount covers the sale: check it here too.
-  if (Number(value || 0) >= due.value) finish('Gotówka', Number(value))
+  if (Number(value || 0) >= due.value) finish('Cash', Number(value))
 }
 
 function newSale() {
@@ -80,53 +80,53 @@ function newSale() {
 
 <template>
   <main class="mx-auto flex min-h-dvh max-w-sm flex-col gap-4 bg-surface p-4">
-    <h1 class="text-title-large text-on-surface">Kasa</h1>
+    <h1 class="text-title-large text-on-surface">Checkout</h1>
 
     <template v-if="step === 'amount'">
-      <MPosKeypad v-model="amount" currency="PLN" entry="shift" :max="99999.99" />
+      <MPosKeypad v-model="amount" currency="EUR" entry="shift" :max="99999.99" />
       <div class="grid grid-cols-2 gap-3">
-        <MButton variant="tonal" icon="payments" :disabled="!due" @click="step = 'cash'">Gotówka</MButton>
-        <MButton icon="credit_card" :disabled="!due" @click="finish('Karta', due)">Karta</MButton>
+        <MButton variant="tonal" icon="payments" :disabled="!due" @click="step = 'cash'">Cash</MButton>
+        <MButton icon="credit_card" :disabled="!due" @click="finish('Card', due)">Card</MButton>
       </div>
     </template>
 
     <template v-else>
       <MPosKeypad
         v-model="tendered"
-        currency="PLN"
+        currency="EUR"
         entry="shift"
         :due="due"
         :quick-amounts="[50, 100, 200]"
-        action-label="Przyjmij gotówkę"
+        action-label="Take cash"
         action-icon="payments"
         @submit="payCash"
       />
-      <MButton variant="text" icon="arrow_back" @click="step = 'amount'">Zmień kwotę</MButton>
+      <MButton variant="text" icon="arrow_back" @click="step = 'amount'">Change amount</MButton>
     </template>
 
-    <MDialog v-model="receiptOpen" title="Paragon" max-width="max-w-sm" persistent>
+    <MDialog v-model="receiptOpen" title="Receipt" max-width="max-w-sm" persistent>
       <div v-if="sale" class="flex justify-center bg-surface-container p-2">
         <MReceipt
           ref="receipt"
           :items="sale.items"
           :adjustments="vat"
           :payments="sale.payments"
-          currency="PLN"
+          currency="EUR"
           :number="sale.number"
           :date="sale.date"
-          footer="Dziękujemy za zakupy!"
+          footer="Thank you for shopping!"
         />
       </div>
       <template #actions>
-        <MButton variant="text" icon="print" @click="receipt?.print()">Drukuj</MButton>
-        <MButton icon="add" @click="newSale">Nowa sprzedaż</MButton>
+        <MButton variant="text" icon="print" @click="receipt?.print()">Print</MButton>
+        <MButton icon="add" @click="newSale">New sale</MButton>
       </template>
     </MDialog>
   </main>
 </template>
 ```
 
-The keypad's "Do zapłaty", "Reszta", "Usuń" and the receipt's "Razem" come from the app locale: add the `keypad*` and `receipt*` keys of the `polish-locale` recipe and `lang: 'pl'`, or they are English and amounts are formatted as `12.50` (source: pkg:src/composables/useLocale.ts:1687-1690; pkg:src/composables/useLocale.ts:1696-1699).
+The keypad's "Amount due", "Change", "Delete" and the receipt's "Total" come from the app locale: for another language add the `keypad*` and `receipt*` keys (every locale preset has them) and `lang`, or they stay English and amounts are formatted as `12.50` (source: pkg:src/composables/useLocale.ts:1687-1690; pkg:src/composables/useLocale.ts:1696-1699).
 
 ## Phone
 
@@ -143,4 +143,4 @@ On a tablet in landscape put the product list or the cart on the left and this c
 - `MReceipt` has no `locale` prop: its labels, money and date follow the app locale (see above).
 - Percentage adjustments apply one after another: a discount listed after the VAT line is computed on the amount with VAT (source: pkg:src/components/MReceipt.vue:87-96).
 - `print()` prints the receipt in its paper width (`paper`, default `80mm`); test it with the real printer driver, since browsers add their own margins.
-- A receipt shown on screen is not a fiscal receipt: in Poland a sale must also go through a fiscal printer or an online cash register.
+- A receipt shown on screen is not a fiscal receipt: in many countries a sale must also go through a fiscal printer or a certified cash register.

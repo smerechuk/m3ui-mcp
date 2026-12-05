@@ -50,7 +50,7 @@ Serialises tasks as the JSON envelope `{ "format": "m3ui-gantt", "version": 1, "
 <script setup lang="ts">
 import { toGanttJson, type GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
 
-const tasks: GanttTask[] = [{ id: 'a', name: 'Przyjęcie', start: '2026-03-02', end: '2026-03-03' }]
+const tasks: GanttTask[] = [{ id: 'a', name: 'Receiving', start: '2026-03-02', end: '2026-03-03' }]
 const json = toGanttJson(tasks)
 </script>
 
@@ -78,7 +78,7 @@ async function save() {
 </script>
 
 <template>
-  <MButton icon="save" @click="save">Zapisz plan</MButton>
+  <MButton icon="save" @click="save">Save plan</MButton>
 </template>
 ```
 
@@ -103,7 +103,7 @@ function download() {
 </script>
 
 <template>
-  <MButton variant="outlined" icon="download" @click="download">Pobierz JSON</MButton>
+  <MButton variant="outlined" icon="download" @click="download">Download JSON</MButton>
 </template>
 ```
 
@@ -122,7 +122,7 @@ async function save() {
 
 <template>
   <MGantt v-model:tasks="tasks" class="h-80" />
-  <MButton @click="save">Zapisz</MButton>
+  <MButton @click="save">Save</MButton>
 </template>
 ```
 

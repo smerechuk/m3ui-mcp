@@ -53,24 +53,24 @@ const form = reactive({
 })
 
 const docks = [
-  { label: 'Rampa A1', value: 'A1' },
-  { label: 'Rampa B2', value: 'B2' },
+  { label: 'Dock A1', value: 'A1' },
+  { label: 'Dock B2', value: 'B2' },
 ]
 
 const steps = computed(() => [
-  { label: 'Dostawca', description: 'Dane dostawy', error: step.value === 0 && !!stepError.value },
-  { label: 'Stanowisko', description: 'Wybór rampy', error: step.value === 1 && !!stepError.value },
-  { label: 'Podsumowanie', description: 'Zatwierdzenie' },
+  { label: 'Supplier', description: 'Delivery details', error: step.value === 0 && !!stepError.value },
+  { label: 'Station', description: 'Dock choice', error: step.value === 1 && !!stepError.value },
+  { label: 'Summary', description: 'Approval' },
 ])
 
 function next() {
   stepError.value = null
   if (step.value === 0 && !form.supplier.trim()) {
-    stepError.value = 'Podaj nazwę dostawcy'
+    stepError.value = 'Enter the supplier name'
     return
   }
   if (step.value === 1 && !form.dock) {
-    stepError.value = 'Wybierz rampę rozładunku'
+    stepError.value = 'Pick an unloading dock'
     return
   }
   if (step.value < steps.value.length - 1) step.value += 1
@@ -85,7 +85,7 @@ async function finish() {
   saving.value = true
   try {
     await $fetch('/api/intake', { method: 'POST', body: { ...form } })
-    toast.success('Przyjęcie zapisane')
+    toast.success('Receipt saved')
   } finally {
     saving.value = false
   }
@@ -100,25 +100,25 @@ async function finish() {
 
     <MCard variant="outlined" class="p-4">
       <div v-if="step === 0" class="flex flex-col gap-4">
-        <MTextField v-model="form.supplier" label="Dostawca" required />
-        <MTextField v-model="form.notes" label="Uwagi" multiline :rows="2" />
+        <MTextField v-model="form.supplier" label="Supplier" required />
+        <MTextField v-model="form.notes" label="Notes" multiline :rows="2" />
       </div>
 
       <div v-else-if="step === 1" class="flex flex-col gap-4">
-        <MSelect v-model="form.dock" :options="docks" label="Rampa" required />
+        <MSelect v-model="form.dock" :options="docks" label="Dock" required />
       </div>
 
       <div v-else class="flex flex-col gap-2 text-body-medium">
-        <p><strong>Dostawca:</strong> {{ form.supplier }}</p>
-        <p><strong>Rampa:</strong> {{ form.dock }}</p>
-        <p v-if="form.notes"><strong>Uwagi:</strong> {{ form.notes }}</p>
+        <p><strong>Supplier:</strong> {{ form.supplier }}</p>
+        <p><strong>Dock:</strong> {{ form.dock }}</p>
+        <p v-if="form.notes"><strong>Notes:</strong> {{ form.notes }}</p>
       </div>
     </MCard>
 
     <div class="flex items-center justify-between gap-3">
-      <MButton variant="outlined" :disabled="step === 0 || saving" @click="back">Wstecz</MButton>
-      <MButton v-if="step < steps.length - 1" variant="filled" @click="next">Dalej</MButton>
-      <MButton v-else variant="filled" :loading="saving" @click="finish">Zapisz przyjęcie</MButton>
+      <MButton variant="outlined" :disabled="step === 0 || saving" @click="back">Back</MButton>
+      <MButton v-if="step < steps.length - 1" variant="filled" @click="next">Next</MButton>
+      <MButton v-else variant="filled" :loading="saving" @click="finish">Save receipt</MButton>
     </div>
   </div>
 </template>
@@ -135,8 +135,8 @@ Keep `direction="horizontal"` inside a centered `max-w-2xl` container with `line
 ## Pitfalls
 
 - `MStepper` has no declared slots (`api.json` lists `slots: []`), but the vertical layout renders a dynamic slot named `step-<index>` (`step-0`, `step-1`, ...) under the label of the active step only; that name is not in the generated API table. In the horizontal layout there is no slot at all, so render the step content outside `MStepper`, driven by `v-model` (source: pkg:dist/api.json; pkg:src/components/MStepper.vue:165-168).
-- The word shown under a step with `optional: true` is hard-coded as "Opcional" (Spanish/Portuguese) in both layouts and does not follow the locale. In a Polish app put "(opcjonalnie)" in `label` or `description` and leave `optional` unset (source: pkg:src/components/MStepper.vue:91-93; pkg:src/components/MStepper.vue:161-163).
+- The word shown under a step with `optional: true` is hard-coded as "Opcional" (Spanish/Portuguese) in both layouts and does not follow the locale. In an app in another language put your own word (for example "(optional)") in `label` or `description` and leave `optional` unset (source: pkg:src/components/MStepper.vue:91-93; pkg:src/components/MStepper.vue:161-163).
 - `error: true` wins over `active` and `completed` in the circle, so a step in error shows `priority_high` instead of its number or check. Clear `error` as soon as the step validates, and note that later steps are not marked `completed` while an earlier one is in error (they follow the index, not the error) (source: pkg:src/components/MStepper.vue:34-39).
-- The stepper root has no `role`, `aria-current` or step count: a screen reader hears plain text labels. Add a visible "Krok 2 z 3" heading or an `aria-live` text outside the stepper, and in the horizontal layout long labels wrap inside their column (`text-center`, no truncation) and narrow the connector lines (source: pkg:src/components/MStepper.vue:50-60; pkg:src/components/MStepper.vue:77-95).
+- The stepper root has no `role`, `aria-current` or step count: a screen reader hears plain text labels. Add a visible "Step 2 of 3" heading or an `aria-live` text outside the stepper, and in the horizontal layout long labels wrap inside their column (`text-center`, no truncation) and narrow the connector lines (source: pkg:src/components/MStepper.vue:50-60; pkg:src/components/MStepper.vue:77-95).
 - `MStepper` renders step labels as clickable `<div>` elements without `button` semantics or keyboard handlers when `linear="false"`: keep `linear="true"` and rely on explicit `MButton` controls for keyboard navigation (source: pkg:src/components/MStepper.vue:54-60).
 - `StepItem.error` only paints the step circle red (`bg-error text-on-error`) — pair it with `MAlert` or field-level `error` props so screen readers receive the error message (source: pkg:src/components/MStepper.vue:36-41; pkg:src/components/MStepper.vue:63-69).

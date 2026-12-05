@@ -159,7 +159,7 @@ useSpring(
 
 <template>
   <div :style="{ transform: `translateY(${offset}px)` }">Panel</div>
-  <button type="button" @click="open = !open">Przełącz</button>
+  <button type="button" @click="open = !open">Toggle</button>
 </template>
 ```
 

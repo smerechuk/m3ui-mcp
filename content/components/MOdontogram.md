@@ -140,10 +140,10 @@ const chart = ref({
 const tool = ref('caries')
 
 const conditions = [
-  { key: 'caries', label: 'Próchnica', color: 'var(--color-error)', scope: 'surface' as const },
-  { key: 'composite', label: 'Wypełnienie', color: 'var(--color-primary)', scope: 'surface' as const },
-  { key: 'crown', label: 'Korona', color: 'var(--color-tertiary)', scope: 'tooth' as const },
-  { key: 'veneer', label: 'Licówka', color: '#00897b', scope: 'tooth' as const },
+  { key: 'caries', label: 'Caries', color: 'var(--color-error)', scope: 'surface' as const },
+  { key: 'composite', label: 'Filling', color: 'var(--color-primary)', scope: 'surface' as const },
+  { key: 'crown', label: 'Crown', color: 'var(--color-tertiary)', scope: 'tooth' as const },
+  { key: 'veneer', label: 'Veneer', color: '#00897b', scope: 'tooth' as const },
 ]
 </script>
 
@@ -166,7 +166,7 @@ const conditions = [
           icon="ink_eraser"
           @click="setTool('eraser')"
         >
-          Gumka
+          Eraser
         </MButton>
       </div>
     </template>

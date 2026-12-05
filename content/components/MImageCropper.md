@@ -166,10 +166,10 @@ async function savePhoto() {
       :src="file"
       :aspects="aspects"
       guides="always"
-      alt="Zdjęcie produktu"
+      alt="Product photo"
       class="h-96"
     />
-    <MButton v-if="file" icon="save" @click="savePhoto">Zapisz kadr</MButton>
+    <MButton v-if="file" icon="save" @click="savePhoto">Save crop</MButton>
   </div>
 </template>
 ```
@@ -184,7 +184,7 @@ const crop = ref(null)
 
 <template>
   <ClientOnly>
-    <MImageCropper v-model:crop="crop" src="/package.jpg" alt="Zdjęcie paczki" class="h-80" />
+    <MImageCropper v-model:crop="crop" src="/package.jpg" alt="Parcel photo" class="h-80" />
   </ClientOnly>
 </template>
 ```

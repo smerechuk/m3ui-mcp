@@ -74,7 +74,7 @@ import { MBox } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MBox surface="container" padding="md" rounded="lg">
-    Informacja o lokalizacji
+    Location details
   </MBox>
 </template>
 ```
@@ -88,9 +88,9 @@ import { MBox, MText } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MBox tag="section" surface="container-low" padding="lg" rounded="xl" border>
-    <MText variant="title-medium">Podsumowanie zmiany</MText>
+    <MText variant="title-medium">Shift summary</MText>
     <MBox surface="primary-container" padding="md" rounded="md" :elevation="1" class="mt-3">
-      <MText variant="body-medium">142 paczki gotowe do załadunku</MText>
+      <MText variant="body-medium">142 parcels ready for loading</MText>
     </MBox>
   </MBox>
 </template>
@@ -118,11 +118,11 @@ const props = defineProps<{
     </div>
 
     <MBox surface="default" padding="md" rounded="lg" :elevation="1">
-      <MText variant="body-medium">Aktywne stanowisko pakowania</MText>
+      <MText variant="body-medium">Active packing station</MText>
     </MBox>
 
     <MBox v-if="props.warningCount > 0" surface="tertiary-container" padding="sm" rounded="md" border>
-      <MText variant="label-medium">Rozbieżności do weryfikacji: {{ props.warningCount }}</MText>
+      <MText variant="label-medium">Discrepancies to check: {{ props.warningCount }}</MText>
     </MBox>
   </MBox>
 </template>

@@ -73,8 +73,8 @@ A horizontal trail of the current page's ancestors, each a button except the las
 import { MBreadcrumbs } from '@m3ui-vue/m3ui-vue'
 
 const items = [
-  { label: 'Ustawienia' },
-  { label: 'Integracje' },
+  { label: 'Settings' },
+  { label: 'Integrations' },
   { label: 'Webhooks' },
 ]
 </script>
@@ -94,12 +94,12 @@ type Crumb = { label: string, icon?: string, to?: string }
 
 const items: Crumb[] = [
   { label: 'Start', icon: 'home', to: '/' },
-  { label: 'Zamówienia', to: '/orders' },
-  { label: 'Zamówienie', icon: 'receipt_long' },
+  { label: 'Orders', to: '/orders' },
+  { label: 'Order', icon: 'receipt_long' },
 ]
 
 function onSelect(item: Crumb, index: number) {
-  console.log('Wybrano poziom', index, item.to)
+  console.log('Selected level', index, item.to)
 }
 </script>
 
@@ -140,12 +140,12 @@ function go(item: { to?: string }) {
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-definePageMeta({ title: 'Statusy' })
+definePageMeta({ title: 'Statuses' })
 
 const items = [
   { label: 'Panel', icon: 'dashboard', to: '/admin' },
-  { label: 'Ustawienia', to: '/admin/settings' },
-  { label: 'Statusy' },
+  { label: 'Settings', to: '/admin/settings' },
+  { label: 'Statuses' },
 ]
 </script>
 

@@ -76,7 +76,7 @@ useSpring(
 
 <template>
   <div ref="box" class="h-16 rounded-xl bg-primary-container" />
-  <MButton @click="open = !open">Zmień szerokość</MButton>
+  <MButton @click="open = !open">Change width</MButton>
 </template>
 ```
 
@@ -106,7 +106,7 @@ useSpring(
 
 <template>
   <div ref="card" class="bg-secondary-container" />
-  <MButton variant="tonal" @click="big = !big">Przełącz</MButton>
+  <MButton variant="tonal" @click="big = !big">Toggle</MButton>
 </template>
 ```
 
@@ -138,7 +138,7 @@ const total = ref(0)
 const label = ref<HTMLElement>()
 const { snap } = useSpring(
   () => [total.value],
-  ([v]) => { if (label.value) label.value.textContent = Math.round(v!).toLocaleString('pl-PL') },
+  ([v]) => { if (label.value) label.value.textContent = Math.round(v!).toLocaleString('en-US') },
   motionSprings.standard.slowEffects,
 )
 
@@ -154,7 +154,7 @@ function reset() {
   </div>
   <p ref="label" class="text-display-small">0</p>
   <MButton @click="total += 250">+250</MButton>
-  <MButton variant="text" @click="reset">Zeruj</MButton>
+  <MButton variant="text" @click="reset">Reset</MButton>
 </template>
 ```
 
@@ -176,7 +176,7 @@ useM3Spring(
 </script>
 
 <template>
-  <div ref="box" class="overflow-hidden rounded-xl bg-surface-container" @click="open = !open">Dotknij</div>
+  <div ref="box" class="overflow-hidden rounded-xl bg-surface-container" @click="open = !open">Tap</div>
 </template>
 ```
 

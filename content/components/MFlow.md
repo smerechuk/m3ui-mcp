@@ -99,8 +99,8 @@ import { ref } from 'vue'
 import { MFlow, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'start', type: 'input', position: { x: 40, y: 60 }, data: { label: 'Przyjęcie', icon: 'inventory_2' } },
-  { id: 'end', type: 'output', position: { x: 320, y: 60 }, data: { label: 'Wysyłka', icon: 'local_shipping' } },
+  { id: 'start', type: 'input', position: { x: 40, y: 60 }, data: { label: 'Receiving', icon: 'inventory_2' } },
+  { id: 'end', type: 'output', position: { x: 320, y: 60 }, data: { label: 'Shipping', icon: 'local_shipping' } },
 ])
 const edges = ref<FlowEdge[]>([
   { id: 'e1', source: 'start', target: 'end' },
@@ -120,9 +120,9 @@ import { ref } from 'vue'
 import { MFlow, MFlowControls, MFlowMinimap, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'recv', type: 'input', position: { x: 0, y: 0 }, data: { label: 'Rampa A', subtitle: 'Dostawa', icon: 'local_shipping' } },
-  { id: 'qc', position: { x: 0, y: 0 }, data: { label: 'Kontrola', subtitle: 'Stanowisko 2', icon: 'fact_check' } },
-  { id: 'rack', type: 'output', position: { x: 0, y: 0 }, data: { label: 'Regał B4', subtitle: 'Składowanie', icon: 'shelves' } },
+  { id: 'recv', type: 'input', position: { x: 0, y: 0 }, data: { label: 'Dock A', subtitle: 'Delivery', icon: 'local_shipping' } },
+  { id: 'qc', position: { x: 0, y: 0 }, data: { label: 'Inspection', subtitle: 'Station 2', icon: 'fact_check' } },
+  { id: 'rack', type: 'output', position: { x: 0, y: 0 }, data: { label: 'Rack B4', subtitle: 'Storage', icon: 'shelves' } },
 ])
 const edges = ref<FlowEdge[]>([
   { id: 'e1', source: 'recv', target: 'qc', type: 'smoothstep', animated: true },
@@ -152,9 +152,9 @@ const edges = ref<FlowEdge[]>([
 <!-- nuxt -->
 <script setup lang="ts">
 const nodes = ref([
-  { id: 'order', type: 'input', position: { x: 40, y: 80 }, data: { label: 'Nowe zamówienie', subtitle: 'Kolejka B2B', icon: 'receipt_long' } },
-  { id: 'pick', position: { x: 300, y: 20 }, data: { label: 'Kompletacja', subtitle: 'Strefa A', icon: 'shopping_basket' } },
-  { id: 'pack', type: 'output', position: { x: 580, y: 80 }, data: { label: 'Pakowanie', subtitle: 'Stół 4', icon: 'package_2' } },
+  { id: 'order', type: 'input', position: { x: 40, y: 80 }, data: { label: 'New order', subtitle: 'B2B queue', icon: 'receipt_long' } },
+  { id: 'pick', position: { x: 300, y: 20 }, data: { label: 'Picking', subtitle: 'Zone A', icon: 'shopping_basket' } },
+  { id: 'pack', type: 'output', position: { x: 580, y: 80 }, data: { label: 'Packing', subtitle: 'Table 4', icon: 'package_2' } },
 ])
 const edges = ref([
   { id: 'e1', source: 'order', target: 'pick', type: 'smoothstep' },
@@ -186,7 +186,7 @@ function guardDelete(items: { nodes: unknown[]; edges: unknown[] }) {
     <MFlowControls position="top-left" orientation="horizontal" history />
     <MFlowMinimap position="bottom-right" />
     <template #empty>
-      <p class="text-body-medium text-on-surface-variant">Dodaj pierwszy etap przepływu</p>
+      <p class="text-body-medium text-on-surface-variant">Add the first step of the flow</p>
     </template>
   </MFlow>
 </template>

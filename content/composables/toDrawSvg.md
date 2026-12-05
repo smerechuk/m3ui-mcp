@@ -89,14 +89,14 @@ function download() {
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
   const a = document.createElement('a')
   a.href = url
-  a.download = 'rysunek.svg'
+  a.download = 'drawing.svg'
   a.click()
   URL.revokeObjectURL(url)
 }
 </script>
 
 <template>
-  <MButton icon="download" @click="download">Pobierz SVG</MButton>
+  <MButton icon="download" @click="download">Download SVG</MButton>
 </template>
 ```
 

@@ -84,12 +84,12 @@ import { MCenter, MIcon, MText } from '@m3ui-vue/m3ui-vue'
     <MCenter inline class="size-10 rounded-full bg-primary-container text-on-primary-container">
       <MIcon name="inventory_2" :size="20" />
     </MCenter>
-    <MText variant="body-medium">Strefa buforowa</MText>
+    <MText variant="body-medium">Buffer zone</MText>
   </div>
 
   <MCenter class="mt-4 h-48 flex-col gap-2 rounded-xl border border-outline-variant">
     <MIcon name="inbox" :size="36" class="text-on-surface-variant" />
-    <MText variant="body-medium" color="on-surface-variant">Brak pozycji na liście</MText>
+    <MText variant="body-medium" color="on-surface-variant">No items in the list</MText>
   </MCenter>
 </template>
 ```
@@ -109,17 +109,17 @@ const props = defineProps<{
   <MBox surface="container-low" rounded="xl" border class="h-72">
     <MCenter v-if="props.loading" class="h-full flex-col gap-3">
       <MSpinner :size="36" />
-      <MText variant="body-medium" color="on-surface-variant">Wczytywanie zlecenia…</MText>
+      <MText variant="body-medium" color="on-surface-variant">Loading the order…</MText>
     </MCenter>
     <MCenter v-else-if="!props.orderNumber" class="h-full flex-col gap-2 px-6 text-center">
       <MIcon name="qr_code_scanner" :size="48" class="text-primary" />
-      <MText variant="title-medium">Zeskanuj kod koszyka</MText>
+      <MText variant="title-medium">Scan the basket code</MText>
       <MText variant="body-small" color="on-surface-variant">
-        Użyj czytnika lub wpisz numer ręcznie
+        Use the scanner or type the number
       </MText>
     </MCenter>
     <div v-else class="p-6">
-      <MText variant="title-large">Zlecenie {{ props.orderNumber }}</MText>
+      <MText variant="title-large">Order {{ props.orderNumber }}</MText>
     </div>
   </MBox>
 </template>

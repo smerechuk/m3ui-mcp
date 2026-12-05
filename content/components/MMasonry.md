@@ -75,9 +75,9 @@ import { MMasonry, MCard } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MMasonry :cols="2" gap="md">
-    <MCard variant="outlined" class="h-24 p-4">Krótka notatka</MCard>
-    <MCard variant="outlined" class="h-40 p-4">Dłuższa karta z opisem partii</MCard>
-    <MCard variant="outlined" class="h-28 p-4">Karta kontrolna</MCard>
+    <MCard variant="outlined" class="h-24 p-4">Short note</MCard>
+    <MCard variant="outlined" class="h-40 p-4">A longer card with a batch description</MCard>
+    <MCard variant="outlined" class="h-28 p-4">Checklist card</MCard>
   </MMasonry>
 </template>
 ```
@@ -89,10 +89,10 @@ import { MMasonry, MCard } from '@m3ui-vue/m3ui-vue'
 import { MMasonry, MCard, MAspectRatio } from '@m3ui-vue/m3ui-vue'
 
 const cards = [
-  { id: 1, title: 'Paleta P-104', ratio: 4 / 3, note: 'Gotowa do załadunku' },
-  { id: 2, title: 'Karton K-22', ratio: 3 / 4, note: 'Wymaga weryfikacji etykiety przed wydaniem' },
-  { id: 3, title: 'Regał R-09', ratio: 1, note: 'Inwentaryzacja' },
-  { id: 4, title: 'Strefa B', ratio: 16 / 9, note: 'Wolne miejsca' },
+  { id: 1, title: 'Pallet P-104', ratio: 4 / 3, note: 'Ready for loading' },
+  { id: 2, title: 'Box K-22', ratio: 3 / 4, note: 'The label needs checking before dispatch' },
+  { id: 3, title: 'Rack R-09', ratio: 1, note: 'Stocktake' },
+  { id: 4, title: 'Zone B', ratio: 16 / 9, note: 'Free slots' },
 ]
 </script>
 
@@ -123,24 +123,24 @@ interface NoteItem {
 }
 
 const items = ref<NoteItem[]>([
-  { id: 1, title: 'Raport zmiany A', body: 'Zakończono kompletację 45 zamówień.' },
-  { id: 2, title: 'Uwaga BHP', body: 'Wózek nr 3 w serwisie do godz. 14:00. Korzystaj z wózka rezerwowego w strefie C.' },
-  { id: 3, title: 'Dostawa', body: 'Rampa 2 wolna.' },
+  { id: 1, title: 'Shift A report', body: 'Picking of 45 orders finished.' },
+  { id: 2, title: 'Safety notice', body: 'Forklift 3 is in service until 14:00. Use the spare forklift in zone C.' },
+  { id: 3, title: 'Delivery', body: 'Dock 2 is free.' },
 ])
 
 let nextId = 4
 function addNote() {
   items.value.push({
     id: nextId++,
-    title: `Wpis #${nextId - 1}`,
-    body: nextId % 2 === 0 ? 'Krótka informacja operacyjna.' : 'Rozszerzona notatka ze skanowania palet i kontroli uszkodzeń.',
+    title: `Entry #${nextId - 1}`,
+    body: nextId % 2 === 0 ? 'A short operational note.' : 'An extended note from pallet scanning and the damage check.',
   })
 }
 </script>
 
 <template>
   <div class="space-y-4">
-    <MButton icon="add" @click="addNote">Dodaj notatkę</MButton>
+    <MButton icon="add" @click="addNote">Add note</MButton>
     <MMasonry :cols="1" :md-cols="2" :lg-cols="3" gap="sm">
       <MCard v-for="item in items" :key="item.id" variant="outlined" class="p-4">
         <p class="text-title-small">{{ item.title }}</p>
@@ -158,7 +158,7 @@ function addNote() {
 <template>
   <MMasonry :cols="2" :md-cols="3" gap="sm">
     <MBox v-for="i in 6" :key="i" surface="container" padding="md" rounded="lg" :class="i % 2 === 0 ? 'h-32' : 'h-20'">
-      Kafelek {{ i }}
+      Tile {{ i }}
     </MBox>
   </MMasonry>
 </template>

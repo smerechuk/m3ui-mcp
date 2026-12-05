@@ -89,10 +89,10 @@ import { ref } from 'vue'
 import { MFlow, getBezierPath, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'a', position: { x: 0, y: 0 }, data: { label: 'Przyjęcie' } },
-  { id: 'b', position: { x: 320, y: 120 }, data: { label: 'Wydanie' } },
+  { id: 'a', position: { x: 0, y: 0 }, data: { label: 'Receiving' } },
+  { id: 'b', position: { x: 320, y: 120 }, data: { label: 'Dispatch' } },
 ])
-const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b', type: 'loose', label: 'przesunięcie' }])
+const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b', type: 'loose', label: 'transfer' }])
 </script>
 
 <template>
@@ -141,8 +141,8 @@ const head = computed(() => arrowPath(ends.value.tx, ends.value.ty, edge.value.t
 
 <template>
   <div ref="box" class="relative flex h-40 items-center justify-between p-4">
-    <div ref="from" class="rounded-lg bg-surface-container p-3">Skąd</div>
-    <div ref="to" class="mt-16 rounded-lg bg-surface-container p-3">Dokąd</div>
+    <div ref="from" class="rounded-lg bg-surface-container p-3">From</div>
+    <div ref="to" class="mt-16 rounded-lg bg-surface-container p-3">To</div>
     <svg class="pointer-events-none absolute inset-0 size-full text-primary" aria-hidden="true">
       <path :d="edge.path" fill="none" stroke="currentColor" stroke-width="2" />
       <path :d="head" fill="currentColor" stroke="currentColor" stroke-linejoin="round" />

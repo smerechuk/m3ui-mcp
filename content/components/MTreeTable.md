@@ -83,15 +83,15 @@ A table for hierarchical data: a row may carry a `children` array, and the first
 import { MTreeTable } from '@m3ui-vue/m3ui-vue'
 
 const columns = [
-  { key: 'name', label: 'Nazwa' },
-  { key: 'type', label: 'Typ' },
+  { key: 'name', label: 'Name' },
+  { key: 'type', label: 'Type' },
 ]
 const rows = [
   {
     id: 1,
     name: 'src',
     type: 'folder',
-    children: [{ id: 2, name: 'App.vue', type: 'plik' }],
+    children: [{ id: 2, name: 'App.vue', type: 'file' }],
   },
 ]
 </script>
@@ -111,16 +111,16 @@ const props = defineProps<{ rows: Record<string, any>[] }>()
 const emit = defineEmits<{ select: [id: unknown] }>()
 
 const columns = [
-  { key: 'name', label: 'Lokalizacja' },
-  { key: 'count', label: 'Sztuk', align: 'right' as const, width: '8rem' },
-  { key: 'kind', label: 'Rodzaj', width: '10rem' },
+  { key: 'name', label: 'Location' },
+  { key: 'count', label: 'Pieces', align: 'right' as const, width: '8rem' },
+  { key: 'kind', label: 'Kind', width: '10rem' },
 ]
 </script>
 
 <template>
   <MTreeTable :columns="columns" :rows="props.rows" default-expanded dense @row-click="(row) => emit('select', row.id)">
     <template #cell-kind="{ value, depth }">
-      <MChip v-if="value">{{ value }} · poziom {{ depth + 1 }}</MChip>
+      <MChip v-if="value">{{ value }} · level {{ depth + 1 }}</MChip>
     </template>
   </MTreeTable>
 </template>
@@ -136,10 +136,10 @@ const props = defineProps<{ rows: Record<string, any>[]; columns: { key: string;
 </script>
 
 <template>
-  <MTreeTable :columns="props.columns" :rows="props.rows" :indent="20" empty-text="Brak lokalizacji">
+  <MTreeTable :columns="props.columns" :rows="props.rows" :indent="20" empty-text="No locations">
     <template #toolbar="{ expandAll, collapseAll }">
-      <MButton variant="text" icon="unfold_more" @click="expandAll()">Rozwiń wszystko</MButton>
-      <MButton variant="text" icon="unfold_less" @click="collapseAll()">Zwiń wszystko</MButton>
+      <MButton variant="text" icon="unfold_more" @click="expandAll()">Expand all</MButton>
+      <MButton variant="text" icon="unfold_less" @click="collapseAll()">Collapse all</MButton>
     </template>
   </MTreeTable>
 </template>
@@ -156,8 +156,8 @@ const props = defineProps<{ tree: Record<string, any>[] }>()
 const emit = defineEmits<{ open: [id: string] }>()
 
 const columns = [
-  { key: 'name', label: 'Lokalizacja' },
-  { key: 'items', label: 'Pozycje', align: 'right' as const, width: '8rem' },
+  { key: 'name', label: 'Location' },
+  { key: 'items', label: 'Items', align: 'right' as const, width: '8rem' },
 ]
 </script>
 
@@ -166,7 +166,7 @@ const columns = [
     :columns="columns"
     :rows="props.tree"
     default-expanded
-    empty-text="Brak lokalizacji"
+    empty-text="No locations"
     @row-click="(row) => emit('open', String(row.id))"
   />
 </template>
@@ -177,8 +177,8 @@ const columns = [
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-const columns = [{ key: 'name', label: 'Nazwa' }]
-const rows = [{ id: 1, name: 'Magazyn', children: [{ id: 2, name: 'Strefa A' }] }]
+const columns = [{ key: 'name', label: 'Name' }]
+const rows = [{ id: 1, name: 'Warehouse', children: [{ id: 2, name: 'Zone A' }] }]
 </script>
 
 <template>

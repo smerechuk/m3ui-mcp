@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MMaskField }
 related: [MTextField, MNumberField, MPhoneInput, MCreditCardInput, MPinInput]
-keywords: [mask field, input mask, masked input, pattern, format, postcode, zip code, date, time, phone, digits, nip, pesel, data]
+keywords: [mask field, input mask, masked input, pattern, format, postcode, zip code, date, time, phone, digits, tax id, national id]
 sources:
   - "pkg:src/components/MMaskField.vue:19-30"
   - "pkg:src/components/MMaskField.vue:32-70"
@@ -31,7 +31,7 @@ formatted text, literals included.
 
 ### When to use
 
-- Fixed-shape digit strings: a Polish postcode `##-###`, a phone `### ### ###`, a NIP `###-###-##-##`, a time `##:##`.
+- Fixed-shape digit strings: a postcode `#####`, a phone `#### ######`, a tax number `###/###/#####`, a time `##:##`.
 - Input that must look right while typing, with the separators added for the user.
 
 ### When not to use
@@ -107,11 +107,11 @@ const time = ref('')
 </script>
 
 <template>
-  <MMaskField v-model="time" label="Godzina" mask="time" />
+  <MMaskField v-model="time" label="Time" mask="time" />
 </template>
 ```
 
-### Typical: Polish postcode with completeness check
+### Typical: postcode with completeness check
 
 ```vue
 <script setup lang="ts">
@@ -126,14 +126,14 @@ const incomplete = computed(() => touched.value && postcode.value.length !== 6)
 <template>
   <MMaskField
     v-model="postcode"
-    label="Kod pocztowy"
+    label="Postcode"
     mask="##-###"
     variant="outlined"
     leading-icon="markunread_mailbox"
     clearable
     hint="Format 00-000"
     :error="incomplete"
-    error-label="Wpisz pięć cyfr"
+    error-label="Enter five digits"
     @focusout="touched = true"
   />
 </template>
@@ -179,18 +179,18 @@ const phone = defineModel<string>({ default: '' })
 <template>
   <MMaskField
     v-model="phone"
-    label="Telefon"
+    label="Phone"
     mask="### ### ###"
     variant="outlined"
     leading-icon="call"
-    hint="9 cyfr bez numeru kierunkowego"
+    hint="10 digits without the country code"
   />
 </template>
 ```
 
 ## Pitfalls
 
-- The `phone` and `zip` presets are American formats. For Poland use a custom pattern (`### ### ###`, `##-###`)
+- The `phone` and `zip` presets are American formats. For other countries use a custom pattern (`#### ######`, `#####`)
   (source: pkg:src/components/MMaskField.vue:22-30).
 - The model contains separators. Compare lengths against the mask length (`##-###` gives 6) or strip non-digits before
   sending to an API (source: pkg:src/components/MMaskField.vue:117-118).

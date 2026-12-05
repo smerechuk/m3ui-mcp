@@ -74,7 +74,7 @@ import { MTitle } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MTitle>Wydania magazynowe</MTitle>
+  <MTitle>Warehouse dispatches</MTitle>
 </template>
 ```
 
@@ -87,8 +87,8 @@ import { MTitle, MSubtitle } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <header class="space-y-1">
-    <MTitle size="large">Stanowisko pakowania #03</MTitle>
-    <MSubtitle size="medium">Zeskanuj koszyk lub numer zamówienia, aby rozpocząć.</MSubtitle>
+    <MTitle size="large">Packing station #03</MTitle>
+    <MSubtitle size="medium">Scan a basket or an order number to start.</MSubtitle>
   </header>
 </template>
 ```
@@ -103,14 +103,14 @@ import { MTitle, MSubtitle, MCard } from '@m3ui-vue/m3ui-vue'
 <template>
   <div class="max-w-lg space-y-6">
     <div>
-      <MTitle size="large">Raport dzienny</MTitle>
-      <MSubtitle size="large">Podsumowanie zmian z 27.11.2026</MSubtitle>
+      <MTitle size="large">Daily report</MTitle>
+      <MSubtitle size="large">Shift summary for 27.11.2026</MSubtitle>
     </div>
 
     <MCard variant="outlined" class="space-y-3 p-4">
-      <MTitle size="medium" color="primary">Zmiana poranna</MTitle>
+      <MTitle size="medium" color="primary">Morning shift</MTitle>
       <MTitle size="small" truncate>
-        Kolejka pilnych przesyłek kurierskich do odbioru przed 13:00
+        Queue of urgent courier shipments to collect before 13:00
       </MTitle>
     </MCard>
   </div>
@@ -122,7 +122,7 @@ import { MTitle, MSubtitle, MCard } from '@m3ui-vue/m3ui-vue'
 ```vue
 <!-- nuxt -->
 <template>
-  <MTitle size="medium" align="center">Lista kompletacji</MTitle>
+  <MTitle size="medium" align="center">Pick list</MTitle>
 </template>
 ```
 

@@ -97,7 +97,7 @@ const color = ref('#6750a4')
 </script>
 
 <template>
-  <MColorPicker v-model="color" label="Kolor" />
+  <MColorPicker v-model="color" label="Colour" />
 </template>
 ```
 
@@ -116,10 +116,10 @@ const zonePresets = ['#1976d2', '#2e7d32', '#ed6c02', '#d32f2f', '#6a1b9a', '#45
   <div class="w-72">
     <MColorPicker
       v-model="badgeColor"
-      label="Kolor etykiety strefy"
+      label="Zone label colour"
       alpha
       :presets="zonePresets"
-      hint="Obsługuje kanał alfa (#rrggbbaa)"
+      hint="Supports the alpha channel (#rrggbbaa)"
     />
   </div>
 </template>
@@ -139,7 +139,7 @@ const accent = ref('#00897b')
   <MCard variant="filled" class="max-w-sm space-y-4 p-5">
     <MColorPicker
       v-model="accent"
-      label="Kolor wiodący"
+      label="Accent colour"
       :recent="false"
       :eyedropper="false"
       field-bg="var(--color-surface-container-highest)"
@@ -148,7 +148,7 @@ const accent = ref('#00897b')
       class="flex h-12 items-center justify-center rounded-md text-label-large text-white"
       :style="{ backgroundColor: accent }"
     >
-      Podgląd etykiety ({{ accent }})
+      Label preview ({{ accent }})
     </div>
   </MCard>
 </template>
@@ -165,7 +165,7 @@ const tagColor = ref('#3f51b5')
 <template>
   <MColorPicker
     v-model="tagColor"
-    label="Kolor znacznika kuriera"
+    label="Courier marker colour"
     class="w-64"
   />
 </template>

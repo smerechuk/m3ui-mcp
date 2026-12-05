@@ -92,7 +92,7 @@ import { MMap, MMapIdentify, genericAdapter } from '@m3ui-vue/m3ui-vue/map'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { MMap, MMapLayers, genericAdapter, type MapAdapter } from '@m3ui-vue/m3ui-vue/map'
 
-const titles: Record<string, string> = { 'roads-major': 'Drogi główne', 'roads-minor': 'Drogi lokalne' }
+const titles: Record<string, string> = { 'roads-major': 'Main roads', 'roads-minor': 'Local roads' }
 
 // Start from the generic model, then adjust it
 const adapter: MapAdapter = (style, context) => {

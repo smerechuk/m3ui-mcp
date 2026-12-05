@@ -21,7 +21,7 @@ export interface Dataset {
   cacheDir: string
 }
 
-/** Fixtures zawsze; prawdziwe data/ tylko gdy istnieje (po `npm run build-index`). */
+/** Fixtures always; the real data/ only when it exists (after `npm run build-index`). */
 export const datasets: Dataset[] = [
   { label: 'fixtures', dataDir: FIXTURE_DATA, cacheDir: FIXTURE_CACHE },
   ...(hasRealData ? [{ label: 'real data', dataDir: REAL_DATA, cacheDir: path.join(ROOT, '.cache') }] : []),

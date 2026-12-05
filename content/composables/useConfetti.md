@@ -64,7 +64,7 @@ const { fire } = useConfetti()
 </script>
 
 <template>
-  <MButton @click="fire($event)">Gotowe</MButton>
+  <MButton @click="fire($event)">Done</MButton>
 </template>
 ```
 
@@ -80,16 +80,16 @@ const toast = useToast()
 async function finish(e: MouseEvent) {
   const res = await fetch('/api/finish', { method: 'POST' })
   if (!res.ok) {
-    toast.error('Nie udało się zakończyć')
+    toast.error('Could not finish')
     return
   }
-  toast.success('Zakończono')
+  toast.success('Finished')
   fire(e, { count: 60, spread: 90 })   // from the pointer; theme colours
 }
 </script>
 
 <template>
-  <MButton @click="finish">Zakończ</MButton>
+  <MButton @click="finish">Finish</MButton>
 </template>
 ```
 
@@ -125,7 +125,7 @@ onBeforeUnmount(end)   // an endless rain must not outlive the page
 </script>
 
 <template>
-  <MButton v-if="!raining" @click="start">Deszcz konfetti</MButton>
+  <MButton v-if="!raining" @click="start">Confetti rain</MButton>
   <MButton v-else variant="outlined" @click="end">Stop</MButton>
 </template>
 ```
@@ -139,7 +139,7 @@ const { fire } = useM3Confetti()
 </script>
 
 <template>
-  <MButton @click="fire($event)">Świętuj</MButton>
+  <MButton @click="fire($event)">Celebrate</MButton>
 </template>
 ```
 
@@ -159,7 +159,7 @@ function onBasketDone(e: MouseEvent) {
 </script>
 
 <template>
-  <MButton size="lg" icon="check" @click="onBasketDone">Koszyk zebrany</MButton>
+  <MButton size="lg" icon="check" @click="onBasketDone">Basket picked</MButton>
 </template>
 ```
 

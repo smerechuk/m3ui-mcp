@@ -28,7 +28,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Summary
 
 A phone number field with a country selector (flag, calling code, searchable list of countries named by `Intl`). The
-number is formatted with the country's mask while typed and bound as E.164 (`+48123456789`) or `null`, ready for an API
+number is formatted with the country's mask while typed and bound as E.164 (`+447911123456`) or `null`, ready for an API
 or an SMS provider. A full international number typed or pasted switches the country. It takes part in `MForm`
 validation like the other fields.
 
@@ -65,7 +65,7 @@ validation like the other fields.
 - `flags` false hides the flag emoji. The `#flag` slot (receives `iso2`) replaces them and is rendered both on the button
   and in every list row, so use a small inline element; useful on Windows, which has no flag emoji
   (source: pkg:src/components/MPhoneInput.vue:12-13; pkg:src/components/MPhoneInput.vue:436-438; pkg:src/components/MPhoneInput.vue:515-517).
-- Poland uses the mask `### ### ###` (9 digits) (source: pkg:src/data/phone-countries.ts:23).
+- The United Kingdom uses the mask `#### ######` (10 digits) (source: pkg:src/data/phone-countries.ts:22).
 
 ## Behavior
 
@@ -159,7 +159,7 @@ const phone = ref<string | null>(null)
 </script>
 
 <template>
-  <MPhoneInput v-model="phone" label="Telefon" country="PL" />
+  <MPhoneInput v-model="phone" label="Phone" country="GB" />
 </template>
 ```
 
@@ -171,7 +171,7 @@ import { ref } from 'vue'
 import { MPhoneInput } from '@m3ui-vue/m3ui-vue'
 
 const phone = ref<string | null>(null)
-const country = ref('PL')
+const country = ref('GB')
 const valid = ref(false)
 </script>
 
@@ -179,13 +179,13 @@ const valid = ref(false)
   <MPhoneInput
     v-model="phone"
     v-model:country="country"
-    label="Telefon kontaktowy"
+    label="Contact phone"
     variant="outlined"
     required
-    hint="Numer zapisujemy w formacie międzynarodowym"
+    hint="The number is saved in international format"
     @update:valid="valid = $event"
   />
-  <p class="text-body-small text-on-surface-variant">{{ phone ?? 'brak numeru' }} · {{ valid ? 'poprawny' : 'niepełny' }}</p>
+  <p class="text-body-small text-on-surface-variant">{{ phone ?? 'no number' }} · {{ valid ? 'valid' : 'incomplete' }}</p>
 </template>
 ```
 
@@ -197,16 +197,16 @@ import { ref } from 'vue'
 import { MPhoneInput } from '@m3ui-vue/m3ui-vue'
 
 const phone = ref<string | null>(null)
-const countries = ['PL', 'DE', 'CZ', 'SK', 'LT']
+const countries = ['DE', 'AT', 'CH', 'NL', 'BE']
 </script>
 
 <template>
   <MPhoneInput
     v-model="phone"
-    label="Telefon"
-    default-country="PL"
+    label="Phone"
+    default-country="DE"
     :countries="countries"
-    :preferred="['PL']"
+    :preferred="['DE']"
   >
     <template #flag="{ iso2 }">
       <span class="text-label-small font-medium">{{ iso2 }}</span>
@@ -227,10 +227,10 @@ const emit = defineEmits<{ valid: [ok: boolean] }>()
 <template>
   <MPhoneInput
     v-model="phone"
-    label="Telefon kontaktowy"
+    label="Contact phone"
     variant="outlined"
-    default-country="PL"
-    :preferred="['PL']"
+    default-country="DE"
+    :preferred="['DE']"
     @update:valid="emit('valid', $event)"
   />
 </template>
@@ -239,7 +239,7 @@ const emit = defineEmits<{ valid: [ok: boolean] }>()
 ## Pitfalls
 
 - The browser language does not choose the country. With the default `en` app locale the field starts on US for every
-  visitor; pass `country` or `defaultCountry` (or set the app locale to a regional tag such as `pl-PL`)
+  visitor; pass `country` or `defaultCountry` (or set the app locale to a regional tag such as `de-DE`)
   (source: pkg:src/components/MPhoneInput.vue:111-123; pkg:src/composables/useLocale.ts:1005-1006).
 - The bound value is E.164 with the country code, not what is shown: show it with `formatPhone` (it takes `prefer` for
   shared codes) (source: pkg:src/composables/phoneNumber.ts:121-126).
@@ -253,7 +253,7 @@ const emit = defineEmits<{ valid: [ok: boolean] }>()
 - Setting `country` to an unknown ISO code is ignored on later changes; at the start the field shows US data for it
   (source: pkg:src/components/MPhoneInput.vue:124; pkg:src/components/MPhoneInput.vue:143-145).
 - A national number typed without `+` or `00` is read as belonging to the selected country: leading zeros are removed
-  and only digits are kept, so pasting "0048 ..." is international but "048 ..." is not (source: pkg:src/components/MPhoneInput.vue:169-187;
+  and only digits are kept, so pasting "0044 ..." is international but "044 ..." is not (source: pkg:src/components/MPhoneInput.vue:169-187;
   pkg:src/composables/phoneNumber.ts:45-50).
 - A number longer than the country's masks is accepted up to 15 digits and shown after the longest mask, but it is
   reported as invalid (source: pkg:src/composables/phoneNumber.ts:91-114).

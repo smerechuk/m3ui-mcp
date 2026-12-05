@@ -95,7 +95,7 @@ const color = ref('#6750a4')
 </script>
 
 <template>
-  <MButton @click="show = true">Kolor: {{ color }}</MButton>
+  <MButton @click="show = true">Colour: {{ color }}</MButton>
   <MColorPickerModal v-model="color" v-model:show="show" />
 </template>
 ```
@@ -118,12 +118,12 @@ const overlayTint = ref('#006874b3')
     @click="show = true"
   >
     <span class="h-4 w-4 rounded-full" :style="{ backgroundColor: overlayTint }" />
-    Kolor nakładki ({{ overlayTint }})
+    Overlay colour ({{ overlayTint }})
   </button>
   <MColorPickerModal
     v-model="overlayTint"
     v-model:show="show"
-    title="Kolor nakładki"
+    title="Overlay colour"
     alpha
   />
 </template>
@@ -144,7 +144,7 @@ const warehouseSwatches = ['#2e7d32', '#1565c0', '#ef6c00', '#c62828', '#6a1b9a'
 <template>
   <div class="flex flex-wrap items-center gap-3">
     <MButton variant="tonal" icon="palette" @click="show = true">
-      Zmień kolor strefy
+      Change zone colour
     </MButton>
     <MChip
       v-for="swatch in warehouseSwatches.slice(0, 4)"
@@ -159,7 +159,7 @@ const warehouseSwatches = ['#2e7d32', '#1565c0', '#ef6c00', '#c62828', '#6a1b9a'
   <MColorPickerModal
     v-model="zoneColor"
     v-model:show="show"
-    title="Kolor strefy magazynu"
+    title="Warehouse zone colour"
     :presets="warehouseSwatches"
     :recent="false"
     :eyedropper="false"
@@ -178,12 +178,12 @@ const labelColor = ref('#1976d2')
 
 <template>
   <MButton size="md" variant="outlined" icon="color_lens" @click="open = true">
-    Kolor regału ({{ labelColor }})
+    Rack colour ({{ labelColor }})
   </MButton>
   <MColorPickerModal
     v-model="labelColor"
     v-model:show="open"
-    title="Kolor etykiety regału"
+    title="Rack label colour"
   />
 </template>
 ```

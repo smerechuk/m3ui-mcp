@@ -34,7 +34,7 @@ For a list with a search field whose search can find nothing see the `list-searc
 
 ## M3 guideline
 
-Every state says what is happening and what the user can do next: an error names the problem in plain words and has one clear action ("Spróbuj ponownie"), an empty state explains the screen and offers to create the first item. Keep the page frame (title, main action) the same in every state, so only the content area changes.
+Every state says what is happening and what the user can do next: an error names the problem in plain words and has one clear action ("Try again"), an empty state explains the screen and offers to create the first item. Keep the page frame (title, main action) the same in every state, so only the content area changes.
 
 ## Code
 
@@ -56,16 +56,16 @@ const state = computed(() => (loading.value ? 'loading' : failed.value ? 'error'
 
 // A region that is always in the page: screen readers announce a change of its text, not a newly inserted element.
 const announcement = computed(() => ({
-  loading: 'Wczytywanie projektów',
-  error: 'Nie udało się wczytać projektów',
-  empty: 'Brak projektów',
-  list: `Wczytano projekty: ${projects.value.length}`,
+  loading: 'Loading projects',
+  error: 'Could not load projects',
+  empty: 'No projects',
+  list: `Projects loaded: ${projects.value.length}`,
 })[state.value])
 
 // Replace with your API call.
 async function fetchProjects(): Promise<Project[]> {
   await new Promise((resolve) => setTimeout(resolve, 800))
-  return [{ id: 1, name: 'Magazyn Kraków', updated: 'wczoraj' }]
+  return [{ id: 1, name: 'Munich warehouse', updated: 'yesterday' }]
 }
 
 async function load() {
@@ -81,7 +81,7 @@ async function load() {
 }
 
 function createProject() {
-  projects.value = [...projects.value, { id: Date.now(), name: 'Nowy projekt', updated: 'teraz' }]
+  projects.value = [...projects.value, { id: Date.now(), name: 'New project', updated: 'now' }]
 }
 
 onMounted(load)
@@ -90,41 +90,41 @@ onMounted(load)
 <template>
   <main class="mx-auto flex min-h-dvh max-w-3xl flex-col gap-4 bg-surface p-4">
     <header class="flex flex-wrap items-center justify-between gap-4">
-      <h1 class="text-headline-small text-on-surface">Projekty</h1>
-      <MButton icon="add" :disabled="state === 'loading'" @click="createProject">Nowy projekt</MButton>
+      <h1 class="text-headline-small text-on-surface">Projects</h1>
+      <MButton icon="add" :disabled="state === 'loading'" @click="createProject">New project</MButton>
     </header>
 
     <p class="sr-only" aria-live="polite">{{ announcement }}</p>
 
     <div v-if="state === 'loading'" class="flex flex-1 flex-col items-center justify-center gap-4">
-      <MLoadingIndicator :size="64" label="Wczytywanie projektów" />
-      <p class="text-body-medium text-on-surface-variant">Wczytywanie projektów…</p>
+      <MLoadingIndicator :size="64" label="Loading projects" />
+      <p class="text-body-medium text-on-surface-variant">Loading projects…</p>
     </div>
 
     <MResult
       v-else-if="state === 'error'"
       status="error"
-      title="Brak połączenia"
-      description="Nie udało się wczytać projektów. Sprawdź połączenie z internetem i spróbuj ponownie."
+      title="No connection"
+      description="Could not load projects. Check your internet connection and try again."
     >
       <template #actions>
-        <MButton icon="refresh" @click="load">Spróbuj ponownie</MButton>
+        <MButton icon="refresh" @click="load">Try again</MButton>
       </template>
     </MResult>
 
     <MEmptyState
       v-else-if="state === 'empty'"
       icon="folder_open"
-      title="Nie masz jeszcze projektów"
-      description="Projekt zbiera zamówienia i zadania jednego klienta."
+      title="You have no projects yet"
+      description="A project groups the orders and tasks of one customer."
     >
       <template #actions>
-        <MButton icon="add" @click="createProject">Utwórz pierwszy projekt</MButton>
+        <MButton icon="add" @click="createProject">Create the first project</MButton>
       </template>
     </MEmptyState>
 
     <MList v-else dividers>
-      <MListItem v-for="p in projects" :key="p.id" :title="p.name" :subtitle="`Zmieniono ${p.updated}`" icon="folder" />
+      <MListItem v-for="p in projects" :key="p.id" :title="p.name" :subtitle="`Changed ${p.updated}`" icon="folder" />
     </MList>
   </main>
 </template>
@@ -145,19 +145,19 @@ const state = computed(() => (pending.value ? 'loading' : error.value ? 'error' 
 
 <template>
   <main class="mx-auto flex min-h-dvh max-w-3xl flex-col gap-4 bg-surface p-4">
-    <h1 class="text-headline-small text-on-surface">Projekty</h1>
+    <h1 class="text-headline-small text-on-surface">Projects</h1>
 
     <div v-if="state === 'loading'" class="flex flex-1 items-center justify-center">
-      <MLoadingIndicator :size="64" label="Wczytywanie projektów" />
+      <MLoadingIndicator :size="64" label="Loading projects" />
     </div>
-    <MResult v-else-if="state === 'error'" status="error" title="Brak połączenia" description="Nie udało się wczytać projektów.">
+    <MResult v-else-if="state === 'error'" status="error" title="No connection" description="Could not load projects.">
       <template #actions>
-        <MButton icon="refresh" @click="refresh()">Spróbuj ponownie</MButton>
+        <MButton icon="refresh" @click="refresh()">Try again</MButton>
       </template>
     </MResult>
-    <MEmptyState v-else-if="state === 'empty'" icon="folder_open" title="Nie masz jeszcze projektów" />
+    <MEmptyState v-else-if="state === 'empty'" icon="folder_open" title="You have no projects yet" />
     <MList v-else dividers>
-      <MListItem v-for="p in data" :key="p.id" :title="p.name" :subtitle="`Zmieniono ${p.updated}`" icon="folder" />
+      <MListItem v-for="p in data" :key="p.id" :title="p.name" :subtitle="`Changed ${p.updated}`" icon="folder" />
     </MList>
   </main>
 </template>

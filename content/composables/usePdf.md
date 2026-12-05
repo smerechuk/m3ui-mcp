@@ -77,9 +77,9 @@ const pdf = usePdf(() => props.src)
 </script>
 
 <template>
-  <p v-if="pdf.loading.value">Ładowanie… {{ Math.round(pdf.progress.value * 100) }}%</p>
-  <p v-else-if="pdf.error.value" role="alert">Nie udało się wczytać pliku.</p>
-  <p v-else-if="pdf.doc.value">{{ pdf.metadata.value.title ?? 'Dokument' }}: {{ pdf.numPages.value }} str.</p>
+  <p v-if="pdf.loading.value">Loading… {{ Math.round(pdf.progress.value * 100) }}%</p>
+  <p v-else-if="pdf.error.value" role="alert">Could not load the file.</p>
+  <p v-else-if="pdf.doc.value">{{ pdf.metadata.value.title ?? 'Document' }}: {{ pdf.numPages.value }} pages</p>
 </template>
 ```
 
@@ -104,13 +104,13 @@ watch(pdf.doc, async (doc) => {
 
 <template>
   <form v-if="pdf.needsPassword.value" class="flex flex-col gap-2" @submit.prevent="pdf.submitPassword(password)">
-    <MTextField v-model="password" type="password" label="Hasło do pliku" :error="pdf.wrongPassword.value" error-label="Nieprawidłowe hasło" />
-    <MButton type="submit">Otwórz</MButton>
+    <MTextField v-model="password" type="password" label="File password" :error="pdf.wrongPassword.value" error-label="Wrong password" />
+    <MButton type="submit">Open</MButton>
   </form>
   <div v-else-if="pdf.doc.value" class="flex items-center gap-3">
-    <img v-if="cover" :src="cover" alt="Pierwsza strona" class="h-32 rounded" />
-    <MButton variant="tonal" @click="pdf.download()">Pobierz</MButton>
-    <MButton variant="text" @click="pdf.print()">Drukuj</MButton>
+    <img v-if="cover" :src="cover" alt="First page" class="h-32 rounded" />
+    <MButton variant="tonal" @click="pdf.download()">Download</MButton>
+    <MButton variant="text" @click="pdf.print()">Print</MButton>
   </div>
 </template>
 ```
@@ -138,13 +138,13 @@ async function run(query: string) {
 </script>
 
 <template>
-  <MSearchField placeholder="Szukaj w dokumencie" @search="run" />
+  <MSearchField placeholder="Search the document" @search="run" />
   <MList>
     <MListItem
       v-for="m in hits"
       :key="`${m.page}-${m.index}`"
       :title="m.context"
-      :subtitle="`Strona ${m.page}`"
+      :subtitle="`Page ${m.page}`"
       clickable
       @click="emit('goto', m.page)"
     />
@@ -168,7 +168,7 @@ const pages = ref(0)
 
 <template>
   <section class="flex flex-col gap-2">
-    <h2 class="text-title-medium">Podgląd dokumentu <span v-if="pages">({{ pages }} str.)</span></h2>
+    <h2 class="text-title-medium">Document preview <span v-if="pages">({{ pages }} pp.)</span></h2>
     <MPdfViewer :src="url" class="h-[70vh]" @loaded="(doc) => (pages = doc.numPages)" />
   </section>
 </template>

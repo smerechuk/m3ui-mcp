@@ -105,7 +105,7 @@ import { MMap } from '@m3ui-vue/m3ui-vue/map'
 <template>
   <MMap
     map-style="https://demotiles.maplibre.org/style.json"
-    :center="[21.0122, 52.2297]"
+    :center="[13.4022, 52.5197]"
     :zoom="11"
     class="h-96 w-full rounded-xl"
   />
@@ -120,7 +120,7 @@ import { ref } from 'vue'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { MMap, MMapMarker } from '@m3ui-vue/m3ui-vue/map'
 
-const center = ref<[number, number]>([19.9449, 50.0647])
+const center = ref<[number, number]>([11.5799, 48.1417])
 const zoom = ref(12)
 </script>
 
@@ -135,16 +135,16 @@ const zoom = ref(12)
       persist="warehouse-map"
       class="h-[420px] w-full rounded-2xl border border-outline-variant"
     >
-      <MMapMarker :lng-lat="[19.9449, 50.0647]">
+      <MMapMarker :lng-lat="[11.5799, 48.1417]">
         <template #popup>
-          <p class="font-medium">Magazyn główny</p>
-          <p class="text-body-small text-on-surface-variant">Strefa A · Kraków</p>
+          <p class="font-medium">Main warehouse</p>
+          <p class="text-body-small text-on-surface-variant">Zone A · Munich</p>
         </template>
       </MMapMarker>
     </MMap>
 
     <p class="text-body-small text-on-surface-variant">
-      Widok: {{ center[0].toFixed(4) }}, {{ center[1].toFixed(4) }} (zoom {{ zoom.toFixed(1) }})
+      View: {{ center[0].toFixed(4) }}, {{ center[1].toFixed(4) }} (zoom {{ zoom.toFixed(1) }})
     </p>
   </div>
 </template>
@@ -181,9 +181,9 @@ const deliveryZones = {
       type: 'Feature' as const,
       geometry: {
         type: 'Polygon' as const,
-        coordinates: [[[20.98, 52.21], [21.05, 52.21], [21.05, 52.25], [20.98, 52.25], [20.98, 52.21]]],
+        coordinates: [[[13.37, 52.5], [13.44, 52.5], [13.44, 52.54], [13.37, 52.54], [13.37, 52.5]]],
       },
-      properties: { zone: 'Centralna' },
+      properties: { zone: 'Central' },
     },
   ],
 }
@@ -194,7 +194,7 @@ const deliveryZones = {
     :map-style="mapStyle"
     :adapter="genericAdapter"
     :keep-layers="true"
-    :center="[21.015, 52.23]"
+    :center="[13.405, 52.52]"
     :zoom="12"
     class="h-[480px] w-full rounded-2xl"
   >
@@ -202,7 +202,7 @@ const deliveryZones = {
     <MMapControl position="top-left">
       <button
         type="button"
-        title="Przełącz styl podkładu"
+        title="Switch base map style"
         :aria-pressed="darkBasemap"
         @click="darkBasemap = !darkBasemap"
       >

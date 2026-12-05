@@ -73,7 +73,7 @@ import { MIconButton, vTooltip } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MIconButton v-tooltip="'Zapisz'" icon="save" label="Zapisz" />
+  <MIconButton v-tooltip="'Save'" icon="save" label="Save" />
 </template>
 ```
 
@@ -87,7 +87,7 @@ import { MIconButton, vTooltip } from '@m3ui-vue/m3ui-vue'
 const props = defineProps<{ locked: boolean }>()
 
 const tip = computed(() => ({
-  text: props.locked ? 'Odblokuj edycję' : 'Zablokuj edycję',
+  text: props.locked ? 'Unlock editing' : 'Lock editing',
   placement: 'bottom' as const,
   delay: 300,
 }))
@@ -124,7 +124,7 @@ const truncated = () => !!el.value && el.value.scrollWidth > el.value.clientWidt
 ```vue
 <!-- nuxt -->
 <template>
-  <button v-tooltip="{ text: 'Drukuj etykietę', placement: 'left' }" type="button" aria-label="Drukuj etykietę" class="rounded-full p-2 text-on-surface-variant">
+  <button v-tooltip="{ text: 'Print label', placement: 'left' }" type="button" aria-label="Print label" class="rounded-full p-2 text-on-surface-variant">
     <MIcon name="print" />
   </button>
 </template>

@@ -223,7 +223,7 @@ const series: VitalSeriesItem[] = [
 const series = [
   {
     key: 'hr',
-    label: 'Tętno',
+    label: 'Heart rate',
     unit: 'bpm',
     normal: [60, 100] as [number, number],
     data: [

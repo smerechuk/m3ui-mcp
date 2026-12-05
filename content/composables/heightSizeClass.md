@@ -93,7 +93,7 @@ const sample = heightSizeClass(800)
 </script>
 
 <template>
-  <p>800 px wysokości to klasa {{ sample }}</p>
+  <p>A height of 800 px is class {{ sample }}</p>
 </template>
 ```
 

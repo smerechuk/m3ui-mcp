@@ -85,7 +85,7 @@ optionally M3 Expressive's flexible bars with a subtitle, and optionally reactin
 
 - The page title is an `<h1>` (small and center bars; the large row of medium and large bars), so a screen using this bar already has its heading: do not add a second `<h1>` (source: pkg:src/components/MTopAppBar.vue:274; pkg:src/components/MTopAppBar.vue:318).
 - Medium and large bars render the title twice: the small copy in the top row is `aria-hidden` until the bar is at least half collapsed, then the big one is hidden instead. At full collapse the title is a `<span>`, not a heading (inferred from source: pkg:src/components/MTopAppBar.vue:283-289; pkg:src/components/MTopAppBar.vue:317).
-- The navigation button's name is `navigationLabel`, defaulting to the locale's `menu` key ("Menu"). When the icon is a back arrow set `navigationLabel` to the back text, or the button is announced as "Menu" (source: pkg:src/components/MTopAppBar.vue:34-39; pkg:src/components/MTopAppBar.vue:262; lib@ed784d6:CHANGELOG.md:1100). There is no Polish preset: supply a Polish `M3Locale` or always pass `navigationLabel`.
+- The navigation button's name is `navigationLabel`, defaulting to the locale's `menu` key ("Menu"). When the icon is a back arrow set `navigationLabel` to the back text, or the button is announced as "Menu" (source: pkg:src/components/MTopAppBar.vue:34-39; pkg:src/components/MTopAppBar.vue:262; lib@ed784d6:CHANGELOG.md:1100). Install a locale preset or always pass `navigationLabel`.
 - Actions are your `MIconButton` elements: each needs `MIconButton.label`.
 - The root element is `<header>`; no `role` or `aria-` attribute is added by the component (searched the template).
 
@@ -104,7 +104,7 @@ import { MTopAppBar } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MTopAppBar title="Zamówienia" />
+  <MTopAppBar title="Orders" />
 </template>
 ```
 
@@ -122,12 +122,12 @@ const emit = defineEmits<{ back: []; filter: []; refresh: [] }>()
   <MTopAppBar
     :title="title"
     navigation-icon="arrow_back"
-    navigation-label="Wróć"
+    navigation-label="Back"
     @navigation="emit('back')"
   >
     <template #actions>
-      <MIconButton icon="filter_list" label="Filtry" @click="emit('filter')" />
-      <MIconButton icon="refresh" label="Odśwież" @click="emit('refresh')" />
+      <MIconButton icon="filter_list" label="Filters" @click="emit('filter')" />
+      <MIconButton icon="refresh" label="Refresh" @click="emit('refresh')" />
     </template>
   </MTopAppBar>
 </template>
@@ -139,7 +139,7 @@ const emit = defineEmits<{ back: []; filter: []; refresh: [] }>()
 <script setup lang="ts">
 import { MIconButton, MTopAppBar } from '@m3ui-vue/m3ui-vue'
 
-const orders = Array.from({ length: 40 }, (_, i) => ({ id: i + 1, label: `Zamówienie ${i + 1}` }))
+const orders = Array.from({ length: 40 }, (_, i) => ({ id: i + 1, label: `Order ${i + 1}` }))
 </script>
 
 <template>
@@ -148,14 +148,14 @@ const orders = Array.from({ length: 40 }, (_, i) => ({ id: i + 1, label: `Zamów
     <MTopAppBar
       variant="large"
       flexible
-      title="Zbiórka"
-      :subtitle="`${orders.length} zamówień do zebrania`"
+      title="Picking"
+      :subtitle="`${orders.length} orders to pick`"
       navigation-icon="menu"
       scroll-behavior="exit-until-collapsed"
       scroll-target="#orders-scroll"
     >
       <template #actions>
-        <MIconButton icon="qr_code_scanner" label="Skanuj" />
+        <MIconButton icon="qr_code_scanner" label="Scan" />
       </template>
     </MTopAppBar>
     <ul class="p-4">
@@ -189,7 +189,7 @@ function onNavigation() {
     <MTopAppBar
       :title="title"
       :navigation-icon="isRoot ? 'menu' : 'arrow_back'"
-      :navigation-label="isRoot ? 'Menu' : 'Wróć'"
+      :navigation-label="isRoot ? 'Menu' : 'Back'"
       scroll-behavior="pinned"
       scroll-target="#page-scroll"
       @navigation="onNavigation"

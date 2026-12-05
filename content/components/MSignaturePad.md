@@ -91,8 +91,8 @@ and `name` work (source: pkg:src/components/MSignaturePad.vue:2-12; pkg:src/comp
 - The canvas has `role="img"` and a fixed English `aria-label` "Signature pad", not taken from `M3Locale`; there is no keyboard way to draw (source: pkg:src/components/MSignaturePad.vue:207-208).
   Signing is a pointer-only task: offer an alternative (typing a name, a confirmation checkbox) where accessibility is required.
 - The error message is `role="alert"` and the canvas gets `aria-invalid` and `aria-describedby` (source: pkg:src/components/MSignaturePad.vue:209-210; pkg:src/components/MSignaturePad.vue:217).
-- Put buttons for "Wyczyść" and "Cofnij" (clear and undo) next to the pad, as native buttons; the component has none (source: pkg:src/components/MSignaturePad.vue:177-181).
-- Provide a visible label such as "Podpis odbiorcy" above the pad; the pad has no label or `hint` prop.
+- Put buttons for "Clear" and "Undo" next to the pad, as native buttons; the component has none (source: pkg:src/components/MSignaturePad.vue:177-181).
+- Provide a visible label such as "Recipient signature" above the pad; the pad has no label or `hint` prop.
 
 ## SSR / Nuxt
 
@@ -132,7 +132,7 @@ function onChange(dataUrl: string) {
 }
 
 function save() {
-  console.info('rozmiar podpisu', image.value.length)
+  console.info('signature size', image.value.length)
 }
 
 function clear() {
@@ -144,12 +144,12 @@ function clear() {
 
 <template>
   <div class="flex max-w-md flex-col gap-3">
-    <span class="text-label-large">Podpis odbiorcy</span>
+    <span class="text-label-large">Recipient signature</span>
     <MSignaturePad ref="pad" @change="onChange" />
     <div class="flex gap-2">
-      <MButton variant="outlined" @click="pad?.undo()">Cofnij</MButton>
-      <MButton variant="outlined" @click="clear">Wyczyść</MButton>
-      <MButton :disabled="!hasStrokes" @click="save">Zapisz</MButton>
+      <MButton variant="outlined" @click="pad?.undo()">Undo</MButton>
+      <MButton variant="outlined" @click="clear">Clear</MButton>
+      <MButton :disabled="!hasStrokes" @click="save">Save</MButton>
     </div>
   </div>
 </template>
@@ -220,12 +220,12 @@ function confirm() {
 </script>
 
 <template>
-  <section aria-label="Podpis przy odbiorze" class="flex flex-col gap-3">
-    <p class="text-title-small">Podpis przy odbiorze</p>
+  <section aria-label="Signature on delivery" class="flex flex-col gap-3">
+    <p class="text-title-small">Signature on delivery</p>
     <MSignaturePad ref="pad" :width="320" :height="160" @end="onEnd" />
     <div class="flex gap-2">
-      <MButton variant="outlined" @click="reset">Wyczyść</MButton>
-      <MButton :disabled="!signed" @click="confirm">Potwierdź odbiór</MButton>
+      <MButton variant="outlined" @click="reset">Clear</MButton>
+      <MButton :disabled="!signed" @click="confirm">Confirm receipt</MButton>
     </div>
   </section>
 </template>

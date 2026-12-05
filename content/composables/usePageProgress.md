@@ -77,7 +77,7 @@ async function load() {
 
 <template>
   <MPageProgress :auto="false" />
-  <MButton @click="load">Odśwież</MButton>
+  <MButton @click="load">Refresh</MButton>
 </template>
 ```
 
@@ -141,7 +141,7 @@ async function loadAll() {
 
 <template>
   <MPageProgress :auto="false" />
-  <button type="button" @click="loadAll">Wczytaj</button>
+  <button type="button" @click="loadAll">Load</button>
 </template>
 ```
 

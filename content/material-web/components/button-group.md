@@ -66,5 +66,5 @@ material-web@875a8b6:labs/README.md:3-6).
 
 ## Practical notes
 
-Use `MButtonGroup variant="connected" size="lg"` for mode switches on tablets (Zbieranie / Pakowanie) so the touch
+Use `MButtonGroup variant="connected" size="lg"` for mode switches on tablets (picking / packing) so the touch
 targets are large; label the group for screen readers through attrs.

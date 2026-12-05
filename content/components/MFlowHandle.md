@@ -85,8 +85,8 @@ import { ref } from 'vue'
 import { MFlow, MFlowHandle, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'a', type: 'box', position: { x: 40, y: 60 }, data: { label: 'Punkt A' } },
-  { id: 'b', type: 'box', position: { x: 300, y: 60 }, data: { label: 'Punkt B' } },
+  { id: 'a', type: 'box', position: { x: 40, y: 60 }, data: { label: 'Point A' } },
+  { id: 'b', type: 'box', position: { x: 300, y: 60 }, data: { label: 'Point B' } },
 ])
 const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b' }])
 </script>
@@ -112,9 +112,9 @@ import { ref } from 'vue'
 import { MFlow, MFlowHandle, type FlowConnection, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'gate', type: 'gate', position: { x: 40, y: 40 }, data: { label: 'Bramka 1' } },
-  { id: 'ok', type: 'output', position: { x: 320, y: 20 }, data: { label: 'Przyjęcie' } },
-  { id: 'hold', type: 'output', position: { x: 320, y: 120 }, data: { label: 'Kwarantanna' } },
+  { id: 'gate', type: 'gate', position: { x: 40, y: 40 }, data: { label: 'Gate 1' } },
+  { id: 'ok', type: 'output', position: { x: 320, y: 20 }, data: { label: 'Receiving' } },
+  { id: 'hold', type: 'output', position: { x: 320, y: 120 }, data: { label: 'Quarantine' } },
 ])
 const edges = ref<FlowEdge[]>([
   { id: 'e1', source: 'gate', sourceHandle: 'pass', target: 'ok', type: 'smoothstep' },
@@ -141,11 +141,11 @@ function onlySingleOutgoing(c: FlowConnection) {
         <header class="bg-tertiary-container px-3 py-2 text-label-large text-on-tertiary-container">{{ data.label }}</header>
         <ul class="divide-y divide-outline-variant">
           <li class="relative px-3 py-1.5 text-right text-body-medium">
-            Zgodne
+            Compatible
             <MFlowHandle id="pass" type="source" position="right" />
           </li>
           <li class="relative px-3 py-1.5 text-right text-body-medium">
-            Brak / Błąd
+            Missing / Error
             <MFlowHandle id="fail" type="source" position="right" />
           </li>
         </ul>
@@ -161,10 +161,10 @@ function onlySingleOutgoing(c: FlowConnection) {
 <!-- nuxt -->
 <script setup lang="ts">
 const nodes = ref([
-  { id: 'in', type: 'input', position: { x: 20, y: 80 }, data: { label: 'Strefa przyjęć' } },
+  { id: 'in', type: 'input', position: { x: 20, y: 80 }, data: { label: 'Receiving zone' } },
   { id: 'hub', type: 'junction', position: { x: 260, y: 92 }, data: {} },
-  { id: 'out1', type: 'output', position: { x: 440, y: 20 }, data: { label: 'Antresola' } },
-  { id: 'out2', type: 'output', position: { x: 440, y: 160 }, data: { label: 'Palety' } },
+  { id: 'out1', type: 'output', position: { x: 440, y: 20 }, data: { label: 'Mezzanine' } },
+  { id: 'out2', type: 'output', position: { x: 440, y: 160 }, data: { label: 'Pallets' } },
 ])
 const edges = ref([
   { id: 'e1', source: 'in', target: 'hub', type: 'step' },

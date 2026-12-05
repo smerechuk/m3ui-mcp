@@ -73,8 +73,8 @@ function reset() {
 </script>
 
 <template>
-  <button type="button" @click="onlyLarge">Duże działki</button>
-  <button type="button" @click="reset">Wszystkie</button>
+  <button type="button" @click="onlyLarge">Large parcels</button>
+  <button type="button" @click="reset">All</button>
 </template>
 ```
 
@@ -95,7 +95,7 @@ watch(range, ([min, max]) => {
 </script>
 
 <template>
-  <MSlider v-model="range" variant="range" label="Powierzchnia (m²)" :min="0" :max="5000" :step="50" show-value />
+  <MSlider v-model="range" variant="range" label="Area (m²)" :min="0" :max="5000" :step="50" show-value />
 </template>
 ```
 
@@ -133,7 +133,7 @@ function choose(value: string | number | null) {
     <MChip v-for="v in options" :key="v" type="filter" :selected="chosen === v" @click="choose(chosen === v ? null : v)">
       {{ v }}
     </MChip>
-    <MButton variant="text" @click="choose(null)">Wyczyść</MButton>
+    <MButton variant="text" @click="choose(null)">Clear</MButton>
   </div>
 </template>
 ```
@@ -150,7 +150,7 @@ function show(kind: string) {
 </script>
 
 <template>
-  <button type="button" @click="show('cafe')">Kawiarnie</button>
+  <button type="button" @click="show('cafe')">Cafes</button>
 </template>
 ```
 

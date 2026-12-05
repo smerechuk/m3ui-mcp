@@ -74,7 +74,7 @@ import { vScrollElevation } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <header v-scroll-elevation class="sticky top-0 z-10 bg-surface px-4 py-3 text-title-large text-on-surface transition-colors">
-    Zamówienia
+    Orders
   </header>
 </template>
 ```
@@ -97,7 +97,7 @@ const list = ref<HTMLElement>()
       v-scroll-elevation="{ target: list, threshold: 8 }"
       class="bg-surface px-4 py-3 text-title-large text-on-surface transition-colors"
     >
-      Lista
+      List
     </header>
     <div ref="list" class="flex-1 overflow-y-auto">
       <p v-for="row in rows" :key="row.id" class="px-4 py-3 text-body-large text-on-surface">{{ row.label }}</p>
@@ -123,8 +123,8 @@ const scrolled = ref(false)
     v-scroll-elevation="{ color: false, onChange: (v: boolean) => (scrolled = v) }"
     class="sticky top-0 z-10 bg-surface px-4 py-3 text-title-large text-on-surface transition-shadow data-scrolled:shadow-elevation-2"
   >
-    <span>Raporty</span>
-    <button v-if="scrolled" type="button" class="ml-4 text-label-large text-primary" @click="$emit('top')">Wróć na górę</button>
+    <span>Reports</span>
+    <button v-if="scrolled" type="button" class="ml-4 text-label-large text-primary" @click="$emit('top')">Back to top</button>
   </header>
 </template>
 ```

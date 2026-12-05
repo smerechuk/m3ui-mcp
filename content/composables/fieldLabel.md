@@ -48,7 +48,7 @@ Pure string function with no DOM access; safe on the server (source: pkg:src/com
 import { fieldLabel } from '@m3ui-vue/m3ui-vue/map'
 
 const label = fieldLabel('owner')              // "Owner"
-const custom = fieldLabel('owner', { label: 'Właściciel' })
+const custom = fieldLabel('owner', { label: 'Owner' })
 </script>
 
 <template>
@@ -63,8 +63,8 @@ const custom = fieldLabel('owner', { label: 'Właściciel' })
 import { fieldLabel, type MapFieldFormat } from '@m3ui-vue/m3ui-vue/map'
 
 const formats: Record<string, MapFieldFormat> = {
-  area: { label: 'Powierzchnia' },
-  zone: { label: 'Strefa' },
+  area: { label: 'Area' },
+  zone: { label: 'Zone' },
 }
 const keys = ['area', 'zone', 'status']
 </script>

@@ -89,10 +89,10 @@ import { MAppLayout, MTopAppBar } from '@m3ui-vue/m3ui-vue'
 <template>
   <MAppLayout>
     <template #header>
-      <MTopAppBar title="Zamówienia" />
+      <MTopAppBar title="Orders" />
     </template>
     <div class="p-4">
-      <p class="text-body-large">Treść, która przewija się w obszarze głównym.</p>
+      <p class="text-body-large">Content that scrolls in the main area.</p>
     </div>
   </MAppLayout>
 </template>
@@ -110,8 +110,8 @@ const collapsed = ref(false)
 const sections = [
   {
     items: [
-      { value: 'orders', label: 'Zamówienia', icon: 'receipt_long' },
-      { value: 'products', label: 'Produkty', icon: 'inventory_2' },
+      { value: 'orders', label: 'Orders', icon: 'receipt_long' },
+      { value: 'products', label: 'Products', icon: 'inventory_2' },
     ],
   },
 ]
@@ -131,20 +131,20 @@ const sections = [
     </template>
     <template #header>
       <MTopAppBar
-        title="Panel kierownika"
+        title="Manager panel"
         navigation-icon="menu"
-        navigation-label="Zwiń menu"
+        navigation-label="Collapse menu"
         scroll-behavior="pinned"
         scroll-target="main"
         @navigation="collapsed = !collapsed"
       />
     </template>
     <div class="p-4">
-      <p class="text-body-large">Wybrana pozycja: {{ selected }}</p>
+      <p class="text-body-large">Selected item: {{ selected }}</p>
     </div>
     <template #fab>
       <MAbsolute placement="bottom-right" :offset="16">
-        <MFab icon="add" label="Nowe zamówienie" />
+        <MFab icon="add" label="New order" />
       </MAbsolute>
     </template>
   </MAppLayout>
@@ -158,7 +158,7 @@ const sections = [
 import { MAppLayout, MNavigationDrawer, MTopAppBar, MCard } from '@m3ui-vue/m3ui-vue'
 
 const sections = [
-  { title: 'Szczegóły', items: [{ value: 'info', label: 'Informacje', icon: 'info' }, { value: 'log', label: 'Historia', icon: 'history' }] },
+  { title: 'Details', items: [{ value: 'info', label: 'Information', icon: 'info' }, { value: 'log', label: 'History', icon: 'history' }] },
 ]
 </script>
 
@@ -170,11 +170,11 @@ const sections = [
         <MNavigationDrawer :model-value="true" :modal="false" side="right" :sections="sections" selected="info" />
       </template>
       <template #header>
-        <MTopAppBar title="Podgląd zamówienia" variant="small" bordered />
+        <MTopAppBar title="Order preview" variant="small" bordered />
       </template>
-      <div class="p-4 text-body-medium">Zawartość przewijana</div>
+      <div class="p-4 text-body-medium">Scrolling content</div>
       <template #footer>
-        <div class="border-t border-outline-variant px-4 py-2 text-label-medium text-on-surface-variant">Stan zapisu: zapisano</div>
+        <div class="border-t border-outline-variant px-4 py-2 text-label-medium text-on-surface-variant">Save status: saved</div>
       </template>
     </MAppLayout>
   </MCard>
@@ -192,7 +192,7 @@ const sections = [
   {
     items: [
       { value: '/admin', label: 'Pulpit', icon: 'dashboard', to: '/admin' },
-      { value: '/admin/orders', label: 'Zamówienia', icon: 'receipt_long', to: '/admin/orders' },
+      { value: '/admin/orders', label: 'Orders', icon: 'receipt_long', to: '/admin/orders' },
     ],
   },
 ]

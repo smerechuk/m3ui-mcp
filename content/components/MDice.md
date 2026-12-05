@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MDice }
 related: [MCoinFlip, MSpinWheel, MSlotMachine]
-keywords: [dice, die, roll, d6, 3d dice, board game, random number, game, kości, kostka do gry, rzut kośćmi]
+keywords: [dice, die, roll, d6, 3d dice, board game, random number, game]
 sources:
   - "pkg:src/components/MDice.vue:1-193"
   - "pkg:src/composables/_gameMotion.ts:30-38"
@@ -77,7 +77,7 @@ const values = ref([1, 6])
 
 <template>
   <MDice v-model="values" />
-  <p class="text-body-large">Suma: {{ values[0]! + values[1]! }}</p>
+  <p class="text-body-large">Sum: {{ values[0]! + values[1]! }}</p>
 </template>
 ```
 
@@ -100,7 +100,7 @@ async function play() {
 <template>
   <div class="flex items-center gap-4">
     <MDice ref="dice" v-model="values" :roll-on-click="false" :size="56" />
-    <MButton :disabled="dice?.rolling" @click="play">Rzuć</MButton>
+    <MButton :disabled="dice?.rolling" @click="play">Roll</MButton>
   </div>
 </template>
 ```
@@ -116,13 +116,13 @@ const values = ref([2, 4, 6])
 const total = computed(() => values.value.reduce((s, v) => s + v, 0))
 
 function onEnd(v: number[]) {
-  console.log('wynik', v)
+  console.log('result', v)
 }
 </script>
 
 <template>
   <MDice v-model="values" color="primary" :size="48" @end="onEnd" />
-  <p class="text-title-medium">Razem: {{ total }}</p>
+  <p class="text-title-medium">Total: {{ total }}</p>
 </template>
 ```
 

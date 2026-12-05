@@ -76,8 +76,8 @@ import { ref } from 'vue'
 import { MFlow, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'a', type: 'input', position: { x: 0, y: 0 }, data: { label: 'Wejście' } },
-  { id: 'b', type: 'output', position: { x: 360, y: 120 }, data: { label: 'Wyjście' } },
+  { id: 'a', type: 'input', position: { x: 0, y: 0 }, data: { label: 'Input' } },
+  { id: 'b', type: 'output', position: { x: 360, y: 120 }, data: { label: 'Output' } },
 ])
 // `route` is the position of each segment after the first, alternately x then y (see routePoints)
 const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b', type: 'step', route: [220] }])

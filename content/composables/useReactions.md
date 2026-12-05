@@ -7,7 +7,7 @@ ssr: ok
 since: "1.2.2"
 covers: [fireReaction]
 related: [useConfetti, useFireworks, MIconButton, MEmojiSelector]
-keywords: [reaction, reactions, floating emoji, emoji pop, like animation, heart float, live reaction, thumbs up, favorite, reakcje]
+keywords: [reaction, reactions, floating emoji, emoji pop, like animation, heart float, live reaction, thumbs up, favorite]
 sources:
   - "pkg:src/composables/useReactions.ts"
   - "pkg:src/composables/_effectCanvas.ts"
@@ -61,7 +61,7 @@ const { react } = useReactions()
 </script>
 
 <template>
-  <MButton @click="react($event, '🎉')">Brawo</MButton>
+  <MButton @click="react($event, '🎉')">Bravo</MButton>
 </template>
 ```
 
@@ -83,7 +83,7 @@ function like(e: MouseEvent) {
 
 <template>
   <div class="flex items-center gap-2">
-    <MIconButton icon="favorite" label="Lubię to" @click="like" />
+    <MIconButton icon="favorite" label="Like" @click="like" />
     <span>{{ likes }}</span>
   </div>
 </template>
@@ -114,7 +114,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
 <template>
-  <MButton @click="cheerAt(160, 400)">Klaszcz</MButton>
+  <MButton @click="cheerAt(160, 400)">Clap</MButton>
 </template>
 ```
 
@@ -149,7 +149,7 @@ function markDone(e: MouseEvent) {
 </script>
 
 <template>
-  <MButton icon="check" @click="markDone">Gotowe</MButton>
+  <MButton icon="check" @click="markDone">Done</MButton>
 </template>
 ```
 

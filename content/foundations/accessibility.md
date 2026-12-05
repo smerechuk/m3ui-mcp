@@ -189,7 +189,7 @@ Use the icon or text slots of `MChip`, `MAlert` and list items; M3 contrast guid
 ## In M3UI
 
 - Pass `label` to every `MIconButton`; pass `label` to `MIcon` only when the icon stands alone.
-- Provide a Polish `locale` (see i18n) so built-in aria strings are not English.
+- Provide a `locale` for the app language (see i18n) so built-in aria strings are not English.
 - Keep text on `on-*` roles; test medium and high contrast with `useColorPalette().setContrast('high')`.
 
 ## Application guide

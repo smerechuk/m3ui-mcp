@@ -83,7 +83,7 @@ const seats = computed(() => plan.tables.value.reduce((sum, t) => sum + (t.seats
 
 <template>
   <div class="absolute top-2 left-2 rounded-full bg-surface-container-high px-3 py-1 text-label-large">
-    {{ plan.tables.value.length }} stołów · {{ seats }} miejsc
+    {{ plan.tables.value.length }} tables · {{ seats }} seats
   </div>
 </template>
 ```
@@ -117,10 +117,10 @@ const plan = useFloorPlan()
 <template>
   <div class="absolute bottom-2 left-2 flex items-center gap-1 rounded-full bg-surface-container-high px-2 py-1">
     <MButton size="sm" variant="tonal" icon="add" :disabled="!plan.editable.value" @click="plan.addTable({ shape: 'round', seats: 2 })">
-      Dwuosobowy
+      Two-seat
     </MButton>
-    <MIconButton icon="undo" label="Cofnij" :disabled="!plan.canUndo.value" @click="plan.undo()" />
-    <MIconButton icon="redo" label="Ponów" :disabled="!plan.canRedo.value" @click="plan.redo()" />
+    <MIconButton icon="undo" label="Undo" :disabled="!plan.canUndo.value" @click="plan.undo()" />
+    <MIconButton icon="redo" label="Redo" :disabled="!plan.canRedo.value" @click="plan.redo()" />
   </div>
 </template>
 ```
@@ -151,8 +151,8 @@ function nudgeSelected() {
 <template>
   <MFloorPlanToolbar :plan="plan" />
   <MFloorPlan ref="plan" v-model:tables="tables" editable />
-  <MButton :disabled="!plan?.context.selection.value.length" @click="nudgeSelected">Przesuń w prawo</MButton>
-  <p v-if="picked">Wybrano: {{ picked.kind }}</p>
+  <MButton :disabled="!plan?.context.selection.value.length" @click="nudgeSelected">Move right</MButton>
+  <p v-if="picked">Selected: {{ picked.kind }}</p>
 </template>
 ```
 
@@ -179,8 +179,8 @@ When drawing a floor or hall map with `MFloorPlan`, give each custom decor kind 
 import { MFloorPlan, MFloorPlanToolbar } from '@m3ui-vue/m3ui-vue'
 
 const decorKinds = {
-  dock: { label: 'Rampa', icon: 'local_shipping', width: 90, height: 30 },
-  packing: { label: 'Stół pakowania', icon: 'inventory_2', width: 70, height: 40 },
+  dock: { label: 'Dock', icon: 'local_shipping', width: 90, height: 30 },
+  packing: { label: 'Packing table', icon: 'inventory_2', width: 70, height: 40 },
 }
 </script>
 

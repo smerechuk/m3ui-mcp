@@ -87,7 +87,7 @@ function select(value: string | number | null, twoPane: boolean) {
           :key="order.id"
           :value="order.id"
           :title="order.number"
-          :subtitle="`${order.items.length} pozycji`"
+          :subtitle="`${order.items.length} items`"
           :trailing-text="order.status"
         />
       </MList>
@@ -99,26 +99,26 @@ function select(value: string | number | null, twoPane: boolean) {
           v-if="!twoPane"
           :title="current.number"
           navigation-icon="arrow_back"
-          navigation-label="Wróć do listy"
+          navigation-label="Back to the list"
           @navigation="back"
         />
         <div class="flex flex-col gap-4 p-4">
           <h2 v-if="twoPane" class="text-headline-small text-on-surface">{{ current.number }}</h2>
-          <MCard variant="outlined" title="Pozycje">
+          <MCard variant="outlined" title="Items">
             <MList :dividers="true">
               <MListItem
                 v-for="line in current.items"
                 :key="line.sku"
                 :title="line.name"
                 :subtitle="line.sku"
-                :trailing-text="`${line.quantity} szt.`"
+                :trailing-text="`${line.quantity} pcs`"
               />
             </MList>
           </MCard>
-          <MButton icon="print">Drukuj etykietę</MButton>
+          <MButton icon="print">Print label</MButton>
         </div>
       </template>
-      <MEmptyState v-else icon="receipt_long" title="Wybierz zamówienie" description="Szczegóły pojawią się tutaj." />
+      <MEmptyState v-else icon="receipt_long" title="Pick an order" description="The details appear here." />
     </template>
   </MListDetail>
 </template>
@@ -132,8 +132,8 @@ import { ref } from 'vue'
 import { MButton, MEmptyState, MList, MListDetail, MListItem, MTopAppBar } from '@m3ui-vue/m3ui-vue'
 
 const items = [
-  { id: '1', name: 'Regał A-01' },
-  { id: '2', name: 'Regał A-02' }
+  { id: '1', name: 'Rack A-01' },
+  { id: '2', name: 'Rack A-02' }
 ]
 const selected = ref<string | number | null>(null)
 const showDetail = ref(false)
@@ -152,11 +152,11 @@ function select(value: string | number | null) {
       </MList>
     </template>
     <template #detail="{ twoPane, back }">
-      <MTopAppBar v-if="!twoPane" title="Lokalizacja" navigation-icon="arrow_back" navigation-label="Wróć" @navigation="back" />
-      <MEmptyState v-if="selected === null" icon="warehouse" title="Wybierz lokalizację" />
+      <MTopAppBar v-if="!twoPane" title="Location" navigation-icon="arrow_back" navigation-label="Back" @navigation="back" />
+      <MEmptyState v-if="selected === null" icon="warehouse" title="Pick a location" />
       <div v-else class="p-4">
-        <p class="text-body-large text-on-surface">Wybrano: {{ selected }}</p>
-        <MButton variant="text" @click="select(null)">Odznacz</MButton>
+        <p class="text-body-large text-on-surface">Selected: {{ selected }}</p>
+        <MButton variant="text" @click="select(null)">Deselect</MButton>
       </div>
     </template>
   </MListDetail>

@@ -59,18 +59,18 @@ const toast = useM3Toast()
 const { data, refresh } = await useFetch('/api/orders', {
   onResponseError({ response }) {
     // This hook also runs on the server during the first render: only the browser shows toasts
-    if (import.meta.client) toast.error(`Nie udało się pobrać zamówień (${response.status})`)
+    if (import.meta.client) toast.error(`Could not load orders (${response.status})`)
   },
 })
 
 async function retry() {
   await refresh()
-  toast.success('Odświeżono')
+  toast.success('Refreshed')
 }
 </script>
 
 <template>
-  <MButton icon="refresh" @click="retry">Odśwież</MButton>
+  <MButton icon="refresh" @click="retry">Refresh</MButton>
   <pre>{{ data }}</pre>
 </template>
 ```

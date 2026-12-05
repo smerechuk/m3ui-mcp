@@ -232,14 +232,14 @@ import { MButtonGroup, MFab } from '@m3ui-vue/m3ui-vue'
 
 const view = ref('list')
 const options = [
-  { value: 'list', label: 'Lista', icon: 'list' },
-  { value: 'board', label: 'Tablica', icon: 'view_kanban' },
+  { value: 'list', label: 'List', icon: 'list' },
+  { value: 'board', label: 'Board', icon: 'view_kanban' },
 ]
 </script>
 
 <template>
   <MButtonGroup v-model="view" :options="options" variant="connected" selection-required />
-  <MFab icon="add" label="Nowe zamówienie" size="medium" />
+  <MFab icon="add" label="New order" size="medium" />
 </template>
 ```
 
@@ -248,8 +248,8 @@ Options are `{ value, label?, icon?, disabled? }` (source: pkg:src/components/MB
 ## Application guide
 
 - **Warehouse phone**: `MButton size="md"` or `lg` for the main step action; `MToggleButton` for yes/no states; `MFab`
-  (extended) for "Skanuj"; `MShortNavigationBar` via `MNavigationSuite`.
-- **Admin**: `MButtonGroup connected` for view/filter switches, `MSplitButton` for "Drukuj" with alternatives;
+  (extended) for "Scan"; `MShortNavigationBar` via `MNavigationSuite`.
+- **Admin**: `MButtonGroup connected` for view/filter switches, `MSplitButton` for "Print" with alternatives;
   skip `lg`/`xl`, wavy progress and FAB menu unless a screen needs them.
 
 ## Pitfalls

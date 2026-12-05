@@ -177,9 +177,9 @@ const open = ref(false)
 const results = ref<{ id: string; title: string; description?: string; icon?: string; category?: string }[]>([])
 
 const records = [
-  { id: 'ZAM-410', title: 'Zamówienie #410', description: 'Do spakowania · 5 pozycji', icon: 'receipt_long', category: 'Zamówienia' },
-  { id: 'KOSZ-03', title: 'Koszyk #03', description: 'Aktywny · 12 zamówień', icon: 'shopping_basket', category: 'Koszyki' },
-  { id: 'REG-B12', title: 'Regał B-12', description: 'Strefa szybka', icon: 'shelves', category: 'Lokalizacje' },
+  { id: 'ORD-410', title: 'Order #410', description: 'To pack · 5 items', icon: 'receipt_long', category: 'Orders' },
+  { id: 'BSK-03', title: 'Basket #03', description: 'Active · 12 orders', icon: 'shopping_basket', category: 'Baskets' },
+  { id: 'RCK-B12', title: 'Rack B-12', description: 'Fast zone', icon: 'shelves', category: 'Locations' },
 ]
 
 function handleSearch(query: string) {
@@ -195,11 +195,11 @@ function handleSearch(query: string) {
     v-model="open"
     :results="results"
     hotkey="t"
-    placeholder="Szukaj zamówienia, koszyka lub regału..."
-    no-results-text="Brak wyników"
-    navigate-hint="nawigacja"
-    open-hint="otwórz"
-    close-hint="zamknij"
+    placeholder="Search orders, baskets or racks..."
+    no-results-text="No results"
+    navigate-hint="navigate"
+    open-hint="open"
+    close-hint="close"
     @search="handleSearch"
     @select="(item) => console.log('Selected', item.id)"
   />

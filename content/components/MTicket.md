@@ -99,22 +99,22 @@ import { MQRCode } from '@m3ui-vue/m3ui-vue/qrcode'
 
 <template>
   <MTicket
-    title="Międzymagazynowy transfer"
-    subtitle="Kurs poranny"
+    title="Inter-warehouse transfer"
+    subtitle="Morning run"
     icon="local_shipping"
     color="tertiary"
     transport="local_shipping"
-    :from="{ code: 'WAW', name: 'Warszawa Hub', time: '06:30' }"
-    :to="{ code: 'KRK', name: 'Kraków Południe', time: '10:45' }"
+    :from="{ code: 'BER', name: 'Berlin Hub', time: '06:30' }"
+    :to="{ code: 'MUC', name: 'Munich South', time: '10:45' }"
     :fields="[
-      { label: 'Palety', value: 12 },
-      { label: 'Rampa', value: 'R-03', strong: true },
-      { label: 'Waga', value: '1 840 kg' },
+      { label: 'Pallets', value: 12 },
+      { label: 'Dock', value: 'R-03', strong: true },
+      { label: 'Weight', value: '1 840 kg' },
     ]"
     class="max-w-2xl"
   >
     <template #stub>
-      <MQRCode value="TRF-2026-8841" :size="96" label="Kod transferu TRF-2026-8841" />
+      <MQRCode value="TRF-2026-8841" :size="96" label="Transfer code TRF-2026-8841" />
       <span class="font-mono text-label-small text-on-surface-variant">TRF-2026-8841</span>
     </template>
   </MTicket>
@@ -136,16 +136,16 @@ const props = defineProps<{
 <template>
   <MTicket
     :title="props.courier"
-    subtitle="Przesyłka wychodząca"
+    subtitle="Outbound shipment"
     icon="package_2"
     orientation="vertical"
     :notch="10"
-    :from="{ code: 'MAG-1', name: 'Pakowanie' }"
-    :to="{ code: props.destinationCode, name: 'Odbiór' }"
+    :from="{ code: 'WH-1', name: 'Packing' }"
+    :to="{ code: props.destinationCode, name: 'Pickup' }"
     transport="arrow_forward"
     :fields="[
-      { label: 'Koszyk', value: 'K-14' },
-      { label: 'Priorytet', value: 'Next Day', strong: true },
+      { label: 'Basket', value: 'K-14' },
+      { label: 'Priority', value: 'Next Day', strong: true },
     ]"
     class="max-w-xs"
   >
@@ -156,7 +156,7 @@ const props = defineProps<{
       </div>
     </template>
     <template #stub>
-      <MBarcode :value="props.shipmentCode" :height="44" :width="1.5" label="Kod kreskowy przesyłki" />
+      <MBarcode :value="props.shipmentCode" :height="44" :width="1.5" label="Shipment barcode" />
     </template>
   </MTicket>
 </template>

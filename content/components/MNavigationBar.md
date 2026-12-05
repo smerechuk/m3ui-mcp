@@ -66,7 +66,7 @@ over a label, with count or dot badges, controlled by `v-model` (source: pkg:src
 
 ## Accessibility
 
-- A `<nav>` landmark, but without a name: pass `aria-label` through attributes ("Główna nawigacja") (source: pkg:src/components/MNavigationBar.vue:29).
+- A `<nav>` landmark, but without a name: pass `aria-label` through attributes ("Main navigation") (source: pkg:src/components/MNavigationBar.vue:29).
 - The items are `<button>` elements without `aria-current`, `aria-selected` or any role, so assistive technology does not learn which destination is active; reflect it in the page title or a visible heading (searched the template: none; inferred from source: pkg:src/components/MNavigationBar.vue:30-62).
 - Every item is a Tab stop and there is no arrow-key handling (inferred from source: pkg:src/components/MNavigationBar.vue:30-35).
 - The buttons set `focus-visible:outline-none` and the template adds no other focus ring, so keyboard focus is not visible on the item unless your CSS adds one (inferred from source: pkg:src/components/MNavigationBar.vue:34).
@@ -88,14 +88,14 @@ import { MNavigationBar } from '@m3ui-vue/m3ui-vue'
 
 const items = [
   { value: 'home', label: 'Start', icon: 'home' },
-  { value: 'orders', label: 'Zamówienia', icon: 'receipt_long' },
-  { value: 'tasks', label: 'Zadania', icon: 'task_alt' },
+  { value: 'orders', label: 'Orders', icon: 'receipt_long' },
+  { value: 'tasks', label: 'Tasks', icon: 'task_alt' },
 ]
 const active = ref('home')
 </script>
 
 <template>
-  <MNavigationBar v-model="active" :items="items" aria-label="Główna nawigacja" />
+  <MNavigationBar v-model="active" :items="items" aria-label="Main navigation" />
 </template>
 ```
 
@@ -112,9 +112,9 @@ const route = useRoute()
 const router = useRouter()
 
 const items = computed(() => [
-  { value: '/picking', label: 'Zbieranie', icon: 'shopping_basket', badge: props.pendingOrders || undefined },
-  { value: '/packing', label: 'Pakowanie', icon: 'inventory_2' },
-  { value: '/tasks', label: 'Zadania', icon: 'task_alt', badgeDot: props.hasAlerts },
+  { value: '/picking', label: 'Picking', icon: 'shopping_basket', badge: props.pendingOrders || undefined },
+  { value: '/packing', label: 'Packing', icon: 'inventory_2' },
+  { value: '/tasks', label: 'Tasks', icon: 'task_alt', badgeDot: props.hasAlerts },
 ])
 
 // the route is the source of truth; the bar only reports clicks
@@ -125,7 +125,7 @@ const active = computed(() => items.value.find((i) => route.path.startsWith(Stri
   <MNavigationBar
     :model-value="active"
     :items="items"
-    aria-label="Główna nawigacja"
+    aria-label="Main navigation"
     @update:model-value="router.push(String($event))"
   />
 </template>
@@ -139,10 +139,10 @@ import { ref } from 'vue'
 import { MNavigationBar } from '@m3ui-vue/m3ui-vue'
 
 const items = [
-  { value: 'scan', label: 'Skaner', icon: 'qr_code_scanner' },
-  { value: 'stock', label: 'Stany', icon: 'inventory' },
-  { value: 'history', label: 'Historia', icon: 'history', badge: 3 },
-  { value: 'settings', label: 'Ustawienia', icon: 'settings' },
+  { value: 'scan', label: 'Scanner', icon: 'qr_code_scanner' },
+  { value: 'stock', label: 'Stock', icon: 'inventory' },
+  { value: 'history', label: 'History', icon: 'history', badge: 3 },
+  { value: 'settings', label: 'Settings', icon: 'settings' },
 ]
 const active = ref('scan')
 </script>
@@ -150,11 +150,11 @@ const active = ref('scan')
 <template>
   <div class="flex h-dvh flex-col bg-surface">
     <main class="min-h-0 flex-1 overflow-y-auto p-4">
-      <p class="text-body-large text-on-surface">Ekran: {{ active }}</p>
+      <p class="text-body-large text-on-surface">Screen: {{ active }}</p>
     </main>
     <!-- the wrapper adds the home-indicator inset the bar does not handle itself -->
     <div class="bg-surface-container pb-[env(safe-area-inset-bottom)]">
-      <MNavigationBar v-model="active" :items="items" aria-label="Główna nawigacja" />
+      <MNavigationBar v-model="active" :items="items" aria-label="Main navigation" />
     </div>
   </div>
 </template>
@@ -167,10 +167,10 @@ const active = ref('scan')
 <script setup lang="ts">
 const route = useRoute()
 const items = [
-  { value: '/picking', label: 'Zbieranie', icon: 'shopping_basket' },
-  { value: '/packing', label: 'Pakowanie', icon: 'package_2' },
-  { value: '/scanner', label: 'Skaner', icon: 'qr_code_scanner' },
-  { value: '/tasks', label: 'Zadania', icon: 'task_alt' },
+  { value: '/picking', label: 'Picking', icon: 'shopping_basket' },
+  { value: '/packing', label: 'Packing', icon: 'package_2' },
+  { value: '/scanner', label: 'Scanner', icon: 'qr_code_scanner' },
+  { value: '/tasks', label: 'Tasks', icon: 'task_alt' },
 ]
 const active = computed(() => items.find((i) => route.path.startsWith(String(i.value)))?.value ?? '')
 </script>
@@ -179,7 +179,7 @@ const active = computed(() => items.find((i) => route.path.startsWith(String(i.v
   <MNavigationBar
     :model-value="active"
     :items="items"
-    aria-label="Główna nawigacja"
+    aria-label="Main navigation"
     @update:model-value="navigateTo(String($event))"
   />
 </template>

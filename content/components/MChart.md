@@ -167,8 +167,8 @@ const props = defineProps<{
 const data = computed(() => ({
   labels: props.days,
   datasets: [
-    { label: 'Zebrane pozycje', data: props.picked, borderRadius: 6 },
-    { label: 'Cel dzienny', data: props.target, type: 'line', tension: 0.2 },
+    { label: 'Picked items', data: props.picked, borderRadius: 6 },
+    { label: 'Daily target', data: props.target, type: 'line', tension: 0.2 },
   ],
 }))
 

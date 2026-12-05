@@ -1,8 +1,8 @@
 ---
 id: i18n-auto
 title: "Built-in text and locale: 'auto' with @nuxtjs/i18n"
-summary: "How the module chooses the text built into components (pagination, pickers, dialogs): English by default, a preset code (Polish 'pl' since 0.8.0), your own strings, or 'auto' to follow @nuxtjs/i18n."
-keywords: [locale, i18n, nuxtjs i18n, auto, preset, translation, polish, pl, pllocale, m3locale, language]
+summary: "How the module chooses the text built into components (pagination, pickers, dialogs): English by default, a preset code ('de', 'fr', ...), your own strings, or 'auto' to follow @nuxtjs/i18n."
+keywords: [locale, i18n, nuxtjs i18n, auto, preset, translation, delocale, m3locale, language]
 options: [locale]
 sources:
   - "nuxt:dist/module.d.mts:4-23"
@@ -20,7 +20,7 @@ sources:
   - "nuxtrepo@3a11195:CHANGELOG.md:77-84"
   - "issue:m3ui-vue/m3ui-vue#1"
   - "pkg:src/locales/ar.ts:4-6"
-  - "pkg:src/locales/pl.ts:1-6"
+  - "pkg:src/locales/de.ts:3-4"
   - "nuxtrepo@3a11195:CHANGELOG.md:21-25"
   - "pkg:src/composables/useLocale.ts:1852"
 verified:
@@ -33,7 +33,7 @@ verified:
 
 ## Summary
 
-Some components carry text of their own (a pagination "Next page", pickers, dialogs, search placeholders, heatmap legends). The module's `locale` option decides which language that text uses. It does not translate your own labels. The library ships presets for Spanish, French, Portuguese, German, Japanese, Chinese, Korean, Arabic and, since library 1.11.0 and module 0.8.0, Polish (`'pl'`, with plural forms); English is built in (source: nuxt:dist/module.d.mts:4-16; nuxt:dist/module.mjs:6; nuxtrepo@3a11195:CHANGELOG.md:21-25).
+Some components carry text of their own (a pagination "Next page", pickers, dialogs, search placeholders, heatmap legends). The module's `locale` option decides which language that text uses. It does not translate your own labels. The library ships presets for Spanish, French, Portuguese, German, Japanese, Chinese, Korean, Arabic and Polish (`'pl'`, since library 1.11.0 and module 0.8.0), with plural forms; English is built in (source: nuxt:dist/module.d.mts:4-16; nuxt:dist/module.mjs:6; nuxtrepo@3a11195:CHANGELOG.md:21-25).
 
 ## Details
 
@@ -50,7 +50,7 @@ Some components carry text of their own (a pagination "Next page", pickers, dial
 
 ### How `'auto'` resolves a language
 
-The plugin computes the strings from the i18n instance on every access: it takes the current locale's language tag (`localeProperties.value.language`, else the locale code), lower-cases it, keeps the part before the first `-`, and looks it up in the presets. Anything not found gives an empty object, which means English (source: nuxt:dist/runtime/plugin.js:35-39). So `es-AR` selects the Spanish preset and `pl-PL` the Polish one (since 0.8.0); a language without a preset shows English (source: nuxtrepo@3a11195:test/i18n.test.ts:15-17; nuxt:dist/module.d.mts:5-15).
+The plugin computes the strings from the i18n instance on every access: it takes the current locale's language tag (`localeProperties.value.language`, else the locale code), lower-cases it, keeps the part before the first `-`, and looks it up in the presets. Anything not found gives an empty object, which means English (source: nuxt:dist/runtime/plugin.js:35-39). So `es-AR` selects the Spanish preset and `de-DE` the German one; a language without a preset shows English (source: nuxtrepo@3a11195:test/i18n.test.ts:15-17; nuxt:dist/module.d.mts:5-15).
 
 With `'auto'` all nine presets (`es`, `fr`, `pt`, `de`, `ja`, `zh`, `ko`, `ar`, `pl`) are bundled (the README still quotes about 11 kB gzipped for the seven that existed before `ar`), because the language can change at any time. If `@nuxtjs/i18n` is not installed the module warns and uses English (source: nuxt:README.md:136; nuxt:dist/module.mjs:93-97).
 
@@ -62,23 +62,23 @@ The `lang` key of the object is a BCP-47 tag used by components that format with
 
 A locale object given in `nuxt.config.ts` is serialized with `JSON.stringify` into a generated file, so it must be plain data (source: nuxt:dist/module.mjs:103).
 
-### Polish
+### A preset code
 
-`m3ui: { locale: 'pl' }` gives the complete Polish preset, `plLocale`, with plural forms resolved by `formatMessage` (source: nuxt:dist/module.d.mts:14; pkg:src/locales/pl.ts:1-6). An object of your own still works and is the way to change single strings (untouched keys fall back to English, not to Polish, so copy the preset's values you need); if the file is imported by `nuxt.config.ts`, avoid importing from `@m3ui-vue/m3ui-vue` there so it loads before the app builds.
+`m3ui: { locale: 'de' }` gives the complete German preset, `deLocale`, with plural forms resolved by `formatMessage` (source: nuxt:dist/module.d.mts:14; pkg:src/locales/de.ts:22-23). An object of your own still works and is the way to change single strings (untouched keys fall back to English, not to the preset, so copy the preset's values you need); if the file is imported by `nuxt.config.ts`, avoid importing from `@m3ui-vue/m3ui-vue` there so it loads before the app builds.
 
 ### Switching the language while the app runs
 
-Only through `'auto'`: a preset code or an object is fixed at build time, and the injection key the components read is not exported. Since 0.8.0 `'auto'` covers Polish too, so a Polish and English app with `@nuxtjs/i18n` switches both (source: nuxt:dist/runtime/plugin.js:35-40; pkg:src/composables/useLocale.ts:1852).
+Only through `'auto'`: a preset code or an object is fixed at build time, and the injection key the components read is not exported. A German and English app with `@nuxtjs/i18n` switches both (source: nuxt:dist/runtime/plugin.js:35-40; pkg:src/composables/useLocale.ts:1852).
 
 ## Examples
 
-### The Polish preset
+### A preset
 
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
   modules: ['@m3ui-vue/nuxt'],
-  m3ui: { locale: 'pl' }
+  m3ui: { locale: 'de' }
 })
 ```
 
@@ -88,7 +88,7 @@ export default defineNuxtConfig({
 export default defineNuxtConfig({
   modules: ['@m3ui-vue/nuxt', '@nuxtjs/i18n'],
   i18n: {
-    locales: [{ code: 'en', language: 'en-US' }, { code: 'pl', language: 'pl-PL' }],
+    locales: [{ code: 'en', language: 'en-US' }, { code: 'de', language: 'de-DE' }],
     defaultLocale: 'en'
   },
   m3ui: { locale: 'auto' }

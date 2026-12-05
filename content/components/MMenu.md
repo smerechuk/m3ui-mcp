@@ -101,17 +101,17 @@ A dropdown menu opened by clicking a trigger you provide in the `trigger` slot. 
 import { MMenu, MMenuItem, MIconButton } from '@m3ui-vue/m3ui-vue'
 
 function edit() {
-  console.log('Edytuj')
+  console.log('Edit')
 }
 </script>
 
 <template>
   <MMenu>
     <template #trigger>
-      <MIconButton icon="more_vert" label="Więcej akcji" />
+      <MIconButton icon="more_vert" label="More actions" />
     </template>
-    <MMenuItem icon="edit" @click="edit">Edytuj</MMenuItem>
-    <MMenuItem icon="delete" danger>Usuń</MMenuItem>
+    <MMenuItem icon="edit" @click="edit">Edit</MMenuItem>
+    <MMenuItem icon="delete" danger>Delete</MMenuItem>
   </MMenu>
 </template>
 ```
@@ -130,13 +130,13 @@ const sort = ref('date')
 <template>
   <MMenu align="left">
     <template #trigger="{ open }">
-      <MButton variant="outlined" :icon="open ? 'expand_less' : 'expand_more'">Widok</MButton>
+      <MButton variant="outlined" :icon="open ? 'expand_less' : 'expand_more'">View</MButton>
     </template>
     <MMenuItem :selected="sort === 'date'" @click="sort = 'date'">Data</MMenuItem>
-    <MMenuItem :selected="sort === 'name'" @click="sort = 'name'">Nazwa</MMenuItem>
+    <MMenuItem :selected="sort === 'name'" @click="sort = 'name'">Name</MMenuItem>
     <MMenuDivider />
-    <MMenuItem v-model:checked="showArchived">Pokaż archiwalne</MMenuItem>
-    <MMenuItem icon="download" shortcut="Ctrl+E">Eksportuj</MMenuItem>
+    <MMenuItem v-model:checked="showArchived">Show archived</MMenuItem>
+    <MMenuItem icon="download" shortcut="Ctrl+E">Export</MMenuItem>
   </MMenu>
 </template>
 ```
@@ -151,10 +151,10 @@ import { MMenu, MMenuItem, MButton } from '@m3ui-vue/m3ui-vue'
 <template>
   <MMenu color="vibrant" align="start" :max-height="560">
     <template #trigger>
-      <MButton variant="tonal">Akcje</MButton>
+      <MButton variant="tonal">Actions</MButton>
     </template>
-    <MMenuItem icon="edit">Edytuj</MMenuItem>
-    <MMenuItem icon="share">Udostępnij</MMenuItem>
+    <MMenuItem icon="edit">Edit</MMenuItem>
+    <MMenuItem icon="share">Share</MMenuItem>
   </MMenu>
 </template>
 ```
@@ -167,7 +167,7 @@ import { ref } from 'vue'
 import { MMenu, MMenuItem, MMenuDivider, MButton } from '@m3ui-vue/m3ui-vue'
 
 const menu = ref<InstanceType<typeof MMenu> | null>(null)
-const language = ref('pl')
+const language = ref('de')
 
 function pick(code: string) {
   language.value = code
@@ -178,17 +178,17 @@ function pick(code: string) {
 <template>
   <MMenu ref="menu" variant="expressive" submenu-mode="push">
     <template #trigger>
-      <MButton variant="tonal">Opcje</MButton>
+      <MButton variant="tonal">Options</MButton>
     </template>
     <MMenuItem icon="language">
-      Język
+      Language
       <template #children>
-        <MMenuItem :selected="language === 'pl'" @click="pick('pl')">Polski</MMenuItem>
+        <MMenuItem :selected="language === 'de'" @click="pick('de')">Deutsch</MMenuItem>
         <MMenuItem :selected="language === 'en'" @click="pick('en')">English</MMenuItem>
       </template>
     </MMenuItem>
     <MMenuDivider gap />
-    <MMenuItem icon="logout" danger>Wyloguj</MMenuItem>
+    <MMenuItem icon="logout" danger>Sign out</MMenuItem>
   </MMenu>
 </template>
 ```
@@ -205,11 +205,11 @@ const emit = defineEmits<{ open: [id: string], cancel: [id: string] }>()
 <template>
   <MMenu>
     <template #trigger>
-      <MIconButton icon="more_vert" label="Akcje zamówienia" />
+      <MIconButton icon="more_vert" label="Order actions" />
     </template>
-    <MMenuItem icon="open_in_new" @click="emit('open', props.orderId)">Otwórz</MMenuItem>
+    <MMenuItem icon="open_in_new" @click="emit('open', props.orderId)">Open</MMenuItem>
     <MMenuDivider />
-    <MMenuItem icon="block" danger @click="emit('cancel', props.orderId)">Anuluj</MMenuItem>
+    <MMenuItem icon="block" danger @click="emit('cancel', props.orderId)">Cancel</MMenuItem>
   </MMenu>
 </template>
 ```

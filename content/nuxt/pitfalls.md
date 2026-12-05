@@ -68,7 +68,7 @@ The module is small and mostly mechanical, so most problems come from what it qu
 
 - Right-to-left needs two settings: `locale: 'ar'` for the strings and `dir: 'rtl'` (or `app.head.htmlAttrs.dir`) for the direction; the locale does not set `dir`, and without it the server renders left to right (source: nuxt:dist/module.mjs:38-43; nuxt:dist/module.d.mts:68-73; pkg:src/locales/ar.ts:4-6).
 - `ripple: false` in `nuxt.config.ts` is what puts `data-m3-ripple="off"` in the server HTML (source: nuxt:dist/module.mjs:39).
-- No built-in Polish preset exists; pass a `Partial<M3Locale>` object (see `i18n-auto`).
+- A language without a preset needs a `Partial<M3Locale>` object (see `i18n-auto`).
 - With a strict content security policy (`script-src`), the inline theme script (`themeScript: true`) needs `'unsafe-inline'`, a nonce/hash, or disabling (`themeScript: false`) (inferred from source: nuxt:dist/runtime/plugin.js:41-49).
 - Avoid naming local components with `M` + capital letters when Nuxt auto-imports them without a path prefix, so they don't collide with M3UI components (inferred from source: nuxt:dist/module.mjs:62).
 

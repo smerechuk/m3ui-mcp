@@ -79,13 +79,13 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 import { MReceipt } from '@m3ui-vue/m3ui-vue'
 
 const items = [
-  { name: 'Karton 40x30x20', quantity: 2, price: 4.5 },
-  { name: 'Taśma pakowa', price: 8.2 },
+  { name: 'Box 40x30x20', quantity: 2, price: 4.5 },
+  { name: 'Packing tape', price: 8.2 },
 ]
 </script>
 
 <template>
-  <MReceipt :items="items" currency="PLN" />
+  <MReceipt :items="items" currency="EUR" />
 </template>
 ```
 
@@ -98,32 +98,32 @@ import { MReceipt, MButton } from '@m3ui-vue/m3ui-vue'
 
 const receiptRef = ref<InstanceType<typeof MReceipt> | null>(null)
 const items = [
-  { name: 'Kubek ceramiczny', quantity: 2, price: 24.5, note: 'SKU: KUB-01' },
-  { name: 'Zestaw prezentowy', price: 79.0 },
+  { name: 'Ceramic mug', quantity: 2, price: 24.5, note: 'SKU: MUG-01' },
+  { name: 'Gift set', price: 79.0 },
 ]
 const adjustments = [
-  { label: 'Rabat stały', percent: -10 },
-  { label: 'VAT 23% (zawarty)', percent: 23, included: true },
+  { label: 'Loyalty discount', percent: -10 },
+  { label: 'VAT 20% (included)', percent: 20, included: true },
 ]
-const payments = [{ method: 'Gotówka', amount: 150 }]
+const payments = [{ method: 'Cash', amount: 150 }]
 </script>
 
 <template>
   <div class="flex flex-col items-start gap-4">
-    <MButton icon="print" @click="receiptRef?.print()">Drukuj paragon</MButton>
+    <MButton icon="print" @click="receiptRef?.print()">Print receipt</MButton>
     <MReceipt
       ref="receiptRef"
       :items="items"
       :adjustments="adjustments"
       :payments="payments"
-      currency="PLN"
-      number="PAR-2026-0815"
+      currency="EUR"
+      number="RCP-2026-0815"
       :date="new Date()"
-      footer="Dziękujemy za zakupy!"
+      footer="Thank you for shopping!"
     >
       <template #header>
-        <p class="font-bold">SKLEP DEMO</p>
-        <p class="text-body-small opacity-75">ul. Magazynowa 12, Warszawa</p>
+        <p class="font-bold">DEMO STORE</p>
+        <p class="text-body-small opacity-75">12 Warehouse St, Berlin</p>
       </template>
     </MReceipt>
   </div>
@@ -146,7 +146,7 @@ const slipRef = ref<{ print: () => void; totals: { total: number } } | null>(nul
 <template>
   <div class="flex flex-col items-start gap-3">
     <MButton variant="tonal" icon="receipt_long" @click="slipRef?.print()">
-      Drukuj specyfikację ({{ slipRef?.totals.total.toFixed(2) }})
+      Print packing slip ({{ slipRef?.totals.total.toFixed(2) }})
     </MButton>
     <MReceipt
       ref="slipRef"
@@ -154,10 +154,10 @@ const slipRef = ref<{ print: () => void; totals: { total: number } } | null>(nul
       :number="props.orderNumber"
       paper="58mm"
       edge="straight"
-      currency="PLN"
+      currency="EUR"
     >
       <template #header>
-        <p class="font-bold">SPECYFIKACJA WYSYŁKI</p>
+        <p class="font-bold">PACKING SLIP</p>
       </template>
       <template #item="{ item, amount }">
         <div class="flex justify-between gap-2">

@@ -64,7 +64,7 @@ const { launch } = useFireworks()
 </script>
 
 <template>
-  <MButton @click="launch()">Fajerwerki</MButton>
+  <MButton @click="launch()">Fireworks</MButton>
 </template>
 ```
 
@@ -82,7 +82,7 @@ function celebrate() {
 </script>
 
 <template>
-  <MButton variant="tonal" @click="celebrate">Dziękujemy</MButton>
+  <MButton variant="tonal" @click="celebrate">Thank you</MButton>
 </template>
 ```
 
@@ -113,8 +113,8 @@ onBeforeUnmount(() => stop?.())
 </script>
 
 <template>
-  <MButton :disabled="running" @click="startShow">Pokaz</MButton>
-  <MButton v-if="running" variant="text" @click="skip">Pomiń</MButton>
+  <MButton :disabled="running" @click="startShow">Show</MButton>
+  <MButton v-if="running" variant="text" @click="skip">Skip</MButton>
 </template>
 ```
 
@@ -127,7 +127,7 @@ const { launch } = useM3Fireworks()
 </script>
 
 <template>
-  <MButton @click="launch({ shapes: ['classic'] })">Pokaz</MButton>
+  <MButton @click="launch({ shapes: ['classic'] })">Show</MButton>
 </template>
 ```
 

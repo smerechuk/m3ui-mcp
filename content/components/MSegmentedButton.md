@@ -77,7 +77,7 @@ verified:
 - Colors come from roles; choose with `color`, and `density` for height. The outline uses `border-outline`, the dividers `border-outline` (12% when the option is disabled) (source: pkg:src/components/MSegmentedButton.vue:54; pkg:src/components/MSegmentedButton.vue:64).
 - Segments are not independently stylable; to change the look globally, change theme tokens rather than overriding classes.
 - `class` and other attributes fall through to the root `div`, so `w-full`, `aria-label` and `data-*` land on the group (inferred from source: pkg:src/components/MSegmentedButton.vue:52-56).
-- Layout contract: the root is `inline-flex overflow-hidden rounded-full border border-outline`, content-wide by default. Each segment is `inline-flex grow items-center justify-center` with a fixed height (`h-10`, or `h-8` for `density="compact"`) and horizontal padding (`px-6` default, `px-4` comfortable, `px-3` compact), and has **no** `whitespace-nowrap`, `shrink-0` or `truncate`. In a narrow parent the segments shrink and a long Polish label wraps to a second line that the fixed height and the root's `overflow-hidden` clip. Use short labels or `density="compact"` and let the group scroll or stack on phones (source: pkg:src/components/MSegmentedButton.vue:103-119).
+- Layout contract: the root is `inline-flex overflow-hidden rounded-full border border-outline`, content-wide by default. Each segment is `inline-flex grow items-center justify-center` with a fixed height (`h-10`, or `h-8` for `density="compact"`) and horizontal padding (`px-6` default, `px-4` comfortable, `px-3` compact), and has **no** `whitespace-nowrap`, `shrink-0` or `truncate`. In a narrow parent the segments shrink and a long translated label wraps to a second line that the fixed height and the root's `overflow-hidden` clip. Use short labels or `density="compact"` and let the group scroll or stack on phones (source: pkg:src/components/MSegmentedButton.vue:103-119).
 - The component renders a fragment: the group `div` plus, only while there is an error message, a `<p role="alert" class="mt-1 text-body-small text-error">` sibling directly after it. `inheritAttrs` is off and `$attrs` is bound to the `div`, so `class` goes to the group, not to a wrapper that would include the message (source: pkg:src/components/MSegmentedButton.vue:51; pkg:src/components/MSegmentedButton.vue:103-111; pkg:src/components/MSegmentedButton.vue:150).
 
 ## Accessibility
@@ -185,14 +185,14 @@ type Stage = 'all' | 'to-pick' | 'to-pack'
 const stage = defineModel<Stage>('stage', { default: 'all' })
 
 const options = [
-  { value: 'all', label: 'Wszystkie' },
-  { value: 'to-pick', label: 'Do zebrania' },
-  { value: 'to-pack', label: 'Do spakowania' },
+  { value: 'all', label: 'All' },
+  { value: 'to-pick', label: 'To pick' },
+  { value: 'to-pack', label: 'To pack' },
 ]
 </script>
 
 <template>
-  <MSegmentedButton v-model="stage" :options="options" class="w-full" aria-label="Filtr zamówień" />
+  <MSegmentedButton v-model="stage" :options="options" class="w-full" aria-label="Order filter" />
 </template>
 ```
 

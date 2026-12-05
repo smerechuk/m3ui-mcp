@@ -35,7 +35,7 @@ verified:
 
 ## When
 
-Use a snackbar for short feedback that does not block work: "Zapisano", "Usunięto pozycję" with "Cofnij", "Brak połączenia, skan czeka w kolejce". A destructive action that can be reversed should run at once and offer Undo, not ask first (see the `confirm-destructive-action` recipe for the irreversible case).
+Use a snackbar for short feedback that does not block work: "Saved", "Item deleted" with "Undo", "No connection, the scan is queued". A destructive action that can be reversed should run at once and offer Undo, not ask first (see the `confirm-destructive-action` recipe for the irreversible case).
 
 Do not use it for an error the user must act on (a field error belongs under the field, a blocking problem in an `MAlert` or a dialog), and not for long text: a toast is one line.
 
@@ -88,7 +88,7 @@ export function useUndoable() {
       }
       catch {
         options.revert()
-        toast.error('Nie udało się zapisać zmiany. Pozycja wróciła na listę.')
+        toast.error('Could not save the change. The item is back in the list.')
       }
     }
     waiting.add(finish)
@@ -97,7 +97,7 @@ export function useUndoable() {
       duration: UNDO_MS,
       icon: 'delete',
       action: {
-        label: 'Cofnij',
+        label: 'Undo',
         onClick: () => {
           if (done) return
           done = true
@@ -125,15 +125,15 @@ export function useUndoable() {
 interface Item { id: string, name: string, quantity: number }
 
 const items = ref<Item[]>([
-  { id: 'a', name: 'Karton 30x20x10', quantity: 12 },
-  { id: 'b', name: 'Taśma pakowa 48 mm', quantity: 40 }
+  { id: 'a', name: 'Box 30x20x10', quantity: 12 },
+  { id: 'b', name: 'Packing tape 48 mm', quantity: 40 }
 ])
 const { run } = useUndoable()
 
 function remove(item: Item) {
   const index = items.value.findIndex(entry => entry.id === item.id)
   run({
-    message: `Usunięto: ${item.name}`,
+    message: `Deleted: ${item.name}`,
     apply: () => items.value.splice(index, 1),
     revert: () => items.value.splice(Math.min(index, items.value.length), 0, item),
     commit: async () => { await $fetch(`/api/items/${item.id}`, { method: 'DELETE' }) }
@@ -147,10 +147,10 @@ function remove(item: Item) {
       v-for="item in items"
       :key="item.id"
       :title="item.name"
-      :trailing-text="`${item.quantity} szt.`"
+      :trailing-text="`${item.quantity} pcs`"
     >
       <template #trailing>
-        <MButton variant="text" color="error" icon="delete" @click="remove(item)">Usuń</MButton>
+        <MButton variant="text" color="error" icon="delete" @click="remove(item)">Delete</MButton>
       </template>
     </MListItem>
   </MList>
@@ -167,14 +167,14 @@ const sending = ref(false)
 
 async function sendParcel() {
   sending.value = true
-  const id = toast.loading('Wysyłam paczkę…')
+  const id = toast.loading('Sending the parcel…')
   try {
     await $fetch('/api/parcels/send', { method: 'POST' })
     // update() with loading: false starts the close timer (4000 ms, or the duration prop if set).
-    toast.update(id, { loading: false, variant: 'success', message: 'Paczka wysłana', icon: 'check_circle' })
+    toast.update(id, { loading: false, variant: 'success', message: 'Parcel sent', icon: 'check_circle' })
   }
   catch {
-    toast.update(id, { loading: false, variant: 'error', message: 'Nie udało się wysłać paczki', icon: 'error', duration: 6000 })
+    toast.update(id, { loading: false, variant: 'error', message: 'Could not send the parcel', icon: 'error', duration: 6000 })
   }
   finally {
     sending.value = false
@@ -183,7 +183,7 @@ async function sendParcel() {
 </script>
 
 <template>
-  <MButton :loading="sending" icon="local_shipping" @click="sendParcel">Wyślij paczkę</MButton>
+  <MButton :loading="sending" icon="local_shipping" @click="sendParcel">Send parcel</MButton>
 </template>
 ```
 
@@ -214,20 +214,20 @@ import { MButton, useToast } from '@m3ui-vue/m3ui-vue'
 const toast = useToast()
 
 function archive() {
-  toast.success('Zarchiwizowano zamówienie', {
-    action: { label: 'Cofnij', onClick: () => toast.info('Przywrócono zamówienie') }
+  toast.success('Order archived', {
+    action: { label: 'Undo', onClick: () => toast.info('Order restored') }
   })
 }
 </script>
 
 <template>
-  <MButton variant="tonal" @click="archive">Archiwizuj</MButton>
+  <MButton variant="tonal" @click="archive">Archive</MButton>
 </template>
 ```
 
 ## Phone
 
-The container is fixed at `bottom-4` and centered by default (`bottom-center`), each toast between 16 rem and 20 rem wide (`min-w-64 max-w-xs`) (source: pkg:src/components/MSnackbar.vue:23-39; pkg:src/components/MSnackbar.vue:97). On a phone it therefore sits over the bottom navigation bar and the FAB. When a screen has a bottom navigation bar or FAB, move toasts to the top with `position.value = 'top-center'`, or keep them at the bottom only on screens without a bottom bar. Keep the message under about 40 characters, in the imperative or the past tense ("Usunięto 3 pozycje").
+The container is fixed at `bottom-4` and centered by default (`bottom-center`), each toast between 16 rem and 20 rem wide (`min-w-64 max-w-xs`) (source: pkg:src/components/MSnackbar.vue:23-39; pkg:src/components/MSnackbar.vue:97). On a phone it therefore sits over the bottom navigation bar and the FAB. When a screen has a bottom navigation bar or FAB, move toasts to the top with `position.value = 'top-center'`, or keep them at the bottom only on screens without a bottom bar. Keep the message under about 40 characters, in the imperative or the past tense ("Deleted 3 items").
 
 ## Wide window
 
@@ -237,7 +237,7 @@ On a wide window the default bottom-center position is fine, or use `bottom-left
 
 - The toast has no live region: `MSnackbar` renders no `role="status"` or `aria-live` (inferred from source: pkg:src/components/MSnackbar.vue:94-143). Screen reader users hear nothing. Mirror the text into a visually hidden `aria-live` region as in the third example.
 - The timer of a toast and your own commit timer are independent. Keep both equal and cancel your own timer in `onClick`, otherwise Undo restores the item and a later commit still deletes it.
-- Identical toasts without an action and without `loading` are merged into one with a counter badge, which restarts the timer (source: pkg:src/composables/useToast.ts:71-84). Toasts with an action are never merged, so ten quick deletions give ten stacked toasts unless you set `max` (since 1.11.0: `useToast().max.value = 3` dismisses the oldest non-loading toast). Better still, collapse them yourself: dismiss the previous id and show "Usunięto 3 pozycje" (source: pkg:src/composables/useToast.ts:31-32; pkg:src/composables/useToast.ts:94-105).
+- Identical toasts without an action and without `loading` are merged into one with a counter badge, which restarts the timer (source: pkg:src/composables/useToast.ts:71-84). Toasts with an action are never merged, so ten quick deletions give ten stacked toasts unless you set `max` (since 1.11.0: `useToast().max.value = 3` dismisses the oldest non-loading toast). Better still, collapse them yourself: dismiss the previous id and show "Deleted 3 items" (source: pkg:src/composables/useToast.ts:31-32; pkg:src/composables/useToast.ts:94-105).
 - `update(id, { loading: false })` restarts the timer with `patch.duration ?? 4000`; set `duration` in the patch if the final message needs another time (source: pkg:src/composables/useToast.ts:107-120).
 - `toasts` and `position` are module-level refs. In Nuxt SSR, `position.value = 'top-center'` in a layout's `setup` runs on the server too and changes the value for every later request in that process, Since 1.11.0 a `toast.*()` call during server rendering does nothing and returns `-1`. Set the position in a client-only place (`onMounted`, a plugin with `.client`) and call the toast functions from event handlers or client code (source: pkg:src/composables/useToast.ts:25-41; pkg:src/composables/useToast.ts:63-66).
 - `position` is one shared ref for all toasts, not per call (source: pkg:src/composables/useToast.ts:30).

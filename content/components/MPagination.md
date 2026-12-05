@@ -16,7 +16,7 @@ sources:
   - "pkg:src/plugin.ts"
   - "lib@ed784d6:CHANGELOG.md"
   - "docs@a6729cf:src/pages/components/navigation/MPagination.vue"
-  - "pkg:src/locales/pl.ts"
+  - "pkg:src/locales/de.ts"
 verified: { by: "update-1.11.0", at: "2026-12-04", method: "source-read" }
 ---
 
@@ -68,7 +68,7 @@ A pager in two variants: `simple` (default), a range label ("11–20 of 25"), a 
 
 - Auto-imported as `<MPagination>`. Strings come from `useLocale()`, which reads the app locale provided by `createM3UI({ locale })` or the Nuxt module's `locale` option (source: pkg:src/composables/useLocale.ts:1923-1936; pkg:src/plugin.ts:206-208).
 - Without any locale the text is English: "1–10 of 25", "Page 1 of 3", "Previous page", "Next page". The texts are filled with `formatMessage` in the locale's `lang` (source: pkg:src/components/MPagination.vue:33-40; pkg:src/composables/useLocale.ts:1196-1199).
-- Since 1.11.0 the Polish preset covers all of them: `createM3UI({ locale: plLocale })`, or `m3ui: { locale: 'pl' }` in Nuxt (see the `polish-locale` recipe) (source: pkg:src/locales/pl.ts:197-198).
+- Since 1.11.0 every preset covers all of them: `createM3UI({ locale: deLocale })`, or `m3ui: { locale: 'de' }` in Nuxt (see the `app-locale` recipe) (source: pkg:src/locales/de.ts:203-204).
 
 ## Examples
 
@@ -94,7 +94,7 @@ const page = ref(1)
 import { computed, ref } from 'vue'
 import { MPagination, MList, MListItem } from '@m3ui-vue/m3ui-vue'
 
-const rows = Array.from({ length: 47 }, (_, i) => `Pozycja ${i + 1}`)
+const rows = Array.from({ length: 47 }, (_, i) => `Item ${i + 1}`)
 const page = ref(1)
 const perPage = 10
 
@@ -124,7 +124,7 @@ const rows = ref<string[]>([])
 
 async function load() {
   // Replace with a real request; return the slice and the total count
-  const all = Array.from({ length: 120 }, (_, i) => `Zamówienie ${i + 1}`).filter((r) => r.includes(query.value))
+  const all = Array.from({ length: 120 }, (_, i) => `Order ${i + 1}`).filter((r) => r.includes(query.value))
   total.value = all.length
   rows.value = all.slice((page.value - 1) * perPage.value, page.value * perPage.value)
 }
@@ -143,9 +143,9 @@ watch([query, page, perPage], load, { immediate: true })
 </template>
 ```
 
-### Scenario: page numbers in the admin table footer (Nuxt, Polish)
+### Scenario: page numbers in the admin table footer (Nuxt, German)
 
-With `m3ui: { locale: 'pl' }` in `nuxt.config.ts` the texts are Polish ("1–25 z 240", "Strona 3").
+With `m3ui: { locale: 'de' }` in `nuxt.config.ts` the texts are German ("1–25 von 240", "Seite 3").
 
 ```vue
 <!-- nuxt -->
@@ -164,7 +164,7 @@ const total = computed(() => data.value?.total ?? 0)
 
 ## Pitfalls
 
-- Without a locale the texts are English; install `plLocale` (see SSR / Nuxt).
+- Without a locale the texts are English; install a locale preset (see SSR / Nuxt).
 - `variant="pages"` with `siblings` 1 and both first/last buttons is about 11 buttons of 40 px; on a phone use the `simple` variant (inferred from source: pkg:src/components/MPagination.vue:52-66; pkg:src/components/MPagination.vue:100-131).
 - Changing the filter without resetting `page` can leave you past the last page (see Behavior); reset it in a watcher (Examples, "Advanced: server-side paging that resets on a filter change").
 - `perPage` of 0 gives `Infinity` pages (`NaN` when `total` is also 0) in the page label and a range label like "1–0 of 25": never pass 0 (inferred from source: pkg:src/components/MPagination.vue:32-40).

@@ -79,7 +79,7 @@ import { MFlow, MFlowMinimap, type FlowEdge, type FlowNode } from '@m3ui-vue/m3u
 
 const nodes = ref<FlowNode[]>([
   { id: '1', position: { x: 0, y: 0 }, data: { label: 'Start' } },
-  { id: '2', position: { x: 500, y: 200 }, data: { label: 'Koniec' } },
+  { id: '2', position: { x: 500, y: 200 }, data: { label: 'End' } },
 ])
 const edges = ref<FlowEdge[]>([{ id: 'e1', source: '1', target: '2' }])
 </script>
@@ -100,8 +100,8 @@ import { MFlow, MFlowMinimap, type FlowEdge, type FlowNode } from '@m3ui-vue/m3u
 
 const nodes = ref<FlowNode[]>([
   { id: 'n1', position: { x: 0, y: 40 }, data: { label: 'Import', state: 'ok' } },
-  { id: 'n2', position: { x: 280, y: 40 }, data: { label: 'Walidacja', state: 'warn' } },
-  { id: 'n3', position: { x: 560, y: 40 }, data: { label: 'Błąd etykiety', state: 'error' } },
+  { id: 'n2', position: { x: 280, y: 40 }, data: { label: 'Validation', state: 'warn' } },
+  { id: 'n3', position: { x: 560, y: 40 }, data: { label: 'Label error', state: 'error' } },
 ])
 const edges = ref<FlowEdge[]>([
   { id: 'e1', source: 'n1', target: 'n2' },
@@ -129,10 +129,10 @@ function colorByState(node: FlowNode) {
 <!-- nuxt -->
 <script setup lang="ts">
 const nodes = ref([
-  { id: 'g1', type: 'group', position: { x: 0, y: 0 }, width: 460, height: 180, data: { label: 'Strefa A' } },
-  { id: 'a1', parentId: 'g1', position: { x: 24, y: 56 }, data: { label: 'Regał A1' } },
-  { id: 'a2', parentId: 'g1', position: { x: 240, y: 56 }, data: { label: 'Regał A2' } },
-  { id: 'pack', position: { x: 540, y: 60 }, data: { label: 'Pakowanie' } },
+  { id: 'g1', type: 'group', position: { x: 0, y: 0 }, width: 460, height: 180, data: { label: 'Zone A' } },
+  { id: 'a1', parentId: 'g1', position: { x: 24, y: 56 }, data: { label: 'Rack A1' } },
+  { id: 'a2', parentId: 'g1', position: { x: 240, y: 56 }, data: { label: 'Rack A2' } },
+  { id: 'pack', position: { x: 540, y: 60 }, data: { label: 'Packing' } },
 ])
 const edges = ref([
   { id: 'e1', source: 'a1', target: 'a2' },

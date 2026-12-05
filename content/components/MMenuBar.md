@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MMenuBar }
 related: [MMenu, MMenuItem, MMenuDivider, MWindow, MToolbar, MTopAppBar, MHotkeys]
-keywords: [menu bar, menubar, desktop menu, file edit view, application menu, electron, title bar menus, keyboard menus, pasek menu, menu aplikacji]
+keywords: [menu bar, menubar, desktop menu, file edit view, application menu, electron, title bar menus, keyboard menus]
 sources:
   - "pkg:src/components/MMenuBar.vue:1-189"
   - "pkg:src/components/_MMenuBarItems.vue:1-43"
@@ -75,8 +75,8 @@ verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 import { MMenuBar, type MenuBarMenu } from '@m3ui-vue/m3ui-vue'
 
 const menus: MenuBarMenu[] = [
-  { label: 'Plik', items: [{ label: 'Nowy', icon: 'add', shortcut: 'Ctrl+N' }, { label: 'Otwórz…', icon: 'folder_open' }] },
-  { label: 'Edycja', items: [{ label: 'Cofnij', icon: 'undo', shortcut: 'Ctrl+Z' }] },
+  { label: 'File', items: [{ label: 'New', icon: 'add', shortcut: 'Ctrl+N' }, { label: 'Open…', icon: 'folder_open' }] },
+  { label: 'Edit', items: [{ label: 'Undo', icon: 'undo', shortcut: 'Ctrl+Z' }] },
 ]
 </script>
 
@@ -97,18 +97,18 @@ const zoom = ref(100)
 
 const menus = computed<MenuBarMenu[]>(() => [
   {
-    label: 'Plik',
+    label: 'File',
     items: [
-      { label: 'Nowy', icon: 'add', shortcut: 'Ctrl+N', id: 'new' },
-      { label: 'Ostatnie', icon: 'history', children: [{ label: 'notatki.md', id: 'recent-1' }, { label: 'lista.txt', id: 'recent-2' }] },
+      { label: 'New', icon: 'add', shortcut: 'Ctrl+N', id: 'new' },
+      { label: 'Recent', icon: 'history', children: [{ label: 'notes.md', id: 'recent-1' }, { label: 'list.txt', id: 'recent-2' }] },
       { divider: true },
-      { label: 'Zakończ', icon: 'logout', danger: true, id: 'quit' },
+      { label: 'Quit', icon: 'logout', danger: true, id: 'quit' },
     ],
   },
   {
-    label: 'Widok',
+    label: 'View',
     items: [
-      { label: 'Zawijaj wiersze', checked: wrap.value, onSelect: () => (wrap.value = !wrap.value) },
+      { label: 'Wrap lines', checked: wrap.value, onSelect: () => (wrap.value = !wrap.value) },
       { divider: true },
       ...[75, 100, 125].map((z) => ({ label: `${z}%`, selected: zoom.value === z, onSelect: () => (zoom.value = z) })),
     ],
@@ -134,18 +134,18 @@ function onSelect(item: { id?: string | number }) {
 import { MHotkeys, MMenuBar, type MenuBarMenu } from '@m3ui-vue/m3ui-vue'
 
 function save() {
-  console.log('zapisano')
+  console.log('saved')
 }
 
 const menus: MenuBarMenu[] = [
-  { label: 'Menu aplikacji', icon: 'menu', items: [{ label: 'Ustawienia', icon: 'settings' }, { label: 'O programie', icon: 'info' }] },
-  { label: 'Plik', items: [{ label: 'Zapisz', icon: 'save', shortcut: 'Ctrl+S', onSelect: save }] },
+  { label: 'App menu', icon: 'menu', items: [{ label: 'Settings', icon: 'settings' }, { label: 'About', icon: 'info' }] },
+  { label: 'File', items: [{ label: 'Save', icon: 'save', shortcut: 'Ctrl+S', onSelect: save }] },
 ]
 </script>
 
 <template>
-  <MHotkeys :bindings="[{ keys: 'mod+s', label: 'Zapisz', handler: save }]" />
-  <MMenuBar :menus="menus" :height="36" label="Menu główne" />
+  <MHotkeys :bindings="[{ keys: 'mod+s', label: 'Save', handler: save }]" />
+  <MMenuBar :menus="menus" :height="36" label="Main menu" />
 </template>
 ```
 

@@ -53,7 +53,7 @@ const n = workingDays('2026-03-06', '2026-03-09') // 2: Friday and Monday
 </script>
 
 <template>
-  <p>{{ n }} dni robocze</p>
+  <p>{{ n }} working days</p>
 </template>
 ```
 
@@ -72,7 +72,7 @@ const days = computed(() => workingDays(props.from, props.to, calendar.value))
 </script>
 
 <template>
-  <span>{{ days }} dni pracy</span>
+  <span>{{ days }} work days</span>
 </template>
 ```
 
@@ -87,10 +87,10 @@ import { MGantt, workingDays, type GanttColumn, type GanttTask } from '@m3ui-vue
 
 const tasks = ref<GanttTask[]>([])
 const columns: GanttColumn[] = [
-  { key: 'name', label: 'Zadanie' },
+  { key: 'name', label: 'Task' },
   {
     key: 'work',
-    label: 'Dni rob.',
+    label: 'Work days',
     width: 90,
     align: 'end',
     format: (t) => (t.end ? String(workingDays(t.start, t.end)) : ''),
@@ -134,7 +134,7 @@ const left = computed(() => Math.max(0, workingDays(props.today, props.deadline,
 </script>
 
 <template>
-  <span>{{ left }} dni roboczych do terminu</span>
+  <span>{{ left }} working days to the deadline</span>
 </template>
 ```
 

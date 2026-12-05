@@ -100,12 +100,12 @@ const date = ref<string | null>(null)
 </script>
 
 <template>
-  <MButton @click="show = true">{{ date ?? 'Wybierz datę' }}</MButton>
+  <MButton @click="show = true">{{ date ?? 'Pick a date' }}</MButton>
   <MDatePickerModal v-model="date" v-model:show="show" />
 </template>
 ```
 
-### Typical: bounded range and Polish locale
+### Typical: bounded range and a German locale
 
 ```vue
 <script setup lang="ts">
@@ -118,15 +118,15 @@ const deliveryDate = ref<string | null>('2026-11-28')
 
 <template>
   <MButton variant="tonal" icon="calendar_today" @click="show = true">
-    Dostawa: {{ deliveryDate ?? 'brak' }}
+    Delivery: {{ deliveryDate ?? 'none' }}
   </MButton>
   <MDatePickerModal
     v-model="deliveryDate"
     v-model:show="show"
-    title="Planowana data dostawy"
+    title="Planned delivery date"
     min="2026-11-27"
     max="2027-03-31"
-    locale="pl-PL"
+    locale="de-DE"
   />
 </template>
 ```
@@ -145,7 +145,7 @@ const birthDate = ref<string | null>(null)
 <template>
   <div class="flex flex-wrap items-center gap-2">
     <MButton variant="outlined" @click="show = true">
-      {{ birthDate ? `Urodzony: ${birthDate}` : 'Ustaw datę urodzenia' }}
+      {{ birthDate ? `Born: ${birthDate}` : 'Set the date of birth' }}
     </MButton>
     <MChip v-if="birthDate" removable @remove="birthDate = null">
       {{ birthDate }}
@@ -154,11 +154,11 @@ const birthDate = ref<string | null>(null)
   <MDatePickerModal
     v-model="birthDate"
     v-model:show="show"
-    title="Data urodzenia"
+    title="Date of birth"
     min="1940-01-01"
     max="2008-12-31"
     :year-range="[1940, 2008]"
-    locale="pl-PL"
+    locale="de-DE"
   />
 </template>
 ```
@@ -174,14 +174,14 @@ const waveDate = ref<string | null>('2026-11-28')
 
 <template>
   <MButton size="md" icon="event" @click="open = true">
-    Zmień datę fali ({{ waveDate }})
+    Change wave date ({{ waveDate }})
   </MButton>
   <MDatePickerModal
     v-model="waveDate"
     v-model:show="open"
-    title="Nowa data wydania"
+    title="New dispatch date"
     min="2026-11-27"
-    locale="pl-PL"
+    locale="de-DE"
   />
 </template>
 ```

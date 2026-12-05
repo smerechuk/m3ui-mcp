@@ -60,7 +60,7 @@ const colors = useThemeTokens(['primary'] as const)
 </script>
 
 <template>
-  <p>Kolor główny: {{ colors.primary }}</p>
+  <p>Primary colour: {{ colors.primary }}</p>
 </template>
 ```
 
@@ -90,7 +90,7 @@ watch(colors, draw)
 </script>
 
 <template>
-  <canvas ref="canvas" width="200" height="60" aria-label="Pasek postępu" role="img" />
+  <canvas ref="canvas" width="200" height="60" aria-label="Progress bar" role="img" />
 </template>
 ```
 
@@ -131,7 +131,7 @@ const colors = useM3ThemeTokens(['primary', 'tertiary'] as const)
 
 <template>
   <ClientOnly>
-    <p :style="{ color: colors.primary }">Kolor z motywu</p>
+    <p :style="{ color: colors.primary }">Colour from the theme</p>
   </ClientOnly>
 </template>
 ```
@@ -147,8 +147,8 @@ const props = defineProps<{ picked: number[]; packed: number[] }>()
 const colors = useThemeTokens(['primary', 'secondary'] as const)
 
 const series = computed(() => [
-  { label: 'Zebrane', data: props.picked, color: colors.value.primary },
-  { label: 'Spakowane', data: props.packed, color: colors.value.secondary },
+  { label: 'Picked', data: props.picked, color: colors.value.primary },
+  { label: 'Packed', data: props.packed, color: colors.value.secondary },
 ])
 </script>
 

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MBetChip }
 related: [MRouletteTable, MPlayingCard, MChip]
-keywords: [bet chip, casino chip, poker chip, token, chip rack, stake, denomination, game, żeton, żetony, stawka]
+keywords: [bet chip, casino chip, poker chip, token, chip rack, stake, denomination, game]
 sources:
   - "pkg:src/components/MBetChip.vue:1-121"
   - "pkg:src/composables/_gameMotion.ts:83-91"
@@ -92,7 +92,7 @@ const balance = ref(120)
 </script>
 
 <template>
-  <div class="flex gap-2 pt-1" role="group" aria-label="Wartość żetonu">
+  <div class="flex gap-2 pt-1" role="group" aria-label="Chip value">
     <MBetChip
       v-for="v in values"
       :key="v"

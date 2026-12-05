@@ -29,7 +29,7 @@ Do not use it for a log of system events (use a list or `MTimeline`) or for comm
 ## Components
 
 - `MChatBubble`: one message. `text` or the default slot for custom content, `side` (`left` received, `right` sent), `sender` and `avatar` (initials, left side only), `time` (a plain string such as "10:32"), `status` (`sent`, `delivered`, `read`; right side only), `tail`, `color`, `maxWidth`, and `typing` (`text` or `audio`) for the "is typing" bubble (source: pkg:src/components/MChatBubble.vue:14-42).
-- `MRelativeTime`: a `<time>` element with "5 minut temu" that updates itself, formatted by `Intl.RelativeTimeFormat` in the app's language or `locale`; hovering shows the full date (source: pkg:src/components/MRelativeTime.vue:1-6; pkg:src/components/MRelativeTime.vue:73). Use it for the separators between groups of messages; the bubble's own `time` stays a short clock time.
+- `MRelativeTime`: a `<time>` element with "5 minutes ago" that updates itself, formatted by `Intl.RelativeTimeFormat` in the app's language or `locale`; hovering shows the full date (source: pkg:src/components/MRelativeTime.vue:1-6; pkg:src/components/MRelativeTime.vue:73). Use it for the separators between groups of messages; the bubble's own `time` stays a short clock time.
 - `MTextField` with `multiline`, `autoGrow`, `rows: 1` and `maxRows` as the composer; it exposes `inputEl`, `focus` and `setSelectionRange`, which inserting an emoji at the caret needs (source: pkg:src/components/MTextField.vue:23-76).
 - `MEmojiSelector` emits `select` with the emoji; it renders inline, so open it in a panel above the composer (source: pkg:src/components/MEmojiSelector.vue:117).
 - `MIconButton` for the emoji and send buttons, `MTopAppBar` for the other person's name.
@@ -52,17 +52,17 @@ interface Message { id: number, mine: boolean, text: string, at: number, status?
 const MIN = 60_000
 const start = Date.now()
 const messages = ref<Message[]>([
-  { id: 1, mine: false, text: 'Paleta 12 czeka na rampie 2.', at: start - 95 * MIN },
-  { id: 2, mine: false, text: 'Dasz radę ją przyjąć przed 14:00?', at: start - 94 * MIN },
-  { id: 3, mine: true, text: 'Tak, już jadę.', at: start - 90 * MIN, status: 'read' },
-  { id: 4, mine: false, text: 'Dzięki! Karton 4 ma uszkodzony róg.', at: start - 3 * MIN },
+  { id: 1, mine: false, text: 'Pallet 12 is waiting at dock 2.', at: start - 95 * MIN },
+  { id: 2, mine: false, text: 'Can you receive it before 14:00?', at: start - 94 * MIN },
+  { id: 3, mine: true, text: 'Yes, on my way.', at: start - 90 * MIN, status: 'read' },
+  { id: 4, mine: false, text: 'Thanks! Box 4 has a damaged corner.', at: start - 3 * MIN },
 ])
 
 const draft = ref('')
 const emojiOpen = ref(false)
 const list = useTemplateRef<HTMLElement>('list')
 const composer = useTemplateRef<InstanceType<typeof MTextField>>('composer')
-const clock = new Intl.DateTimeFormat('pl-PL', { hour: '2-digit', minute: '2-digit' })
+const clock = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit' })
 
 // A separator with the relative time before the first message and after a pause of 10 minutes or more
 const startsGroup = (i: number) => i === 0 || messages.value[i]!.at - messages.value[i - 1]!.at >= 10 * MIN
@@ -106,9 +106,9 @@ onMounted(() => scrollToLatest(false))
 
 <template>
   <div class="flex h-dvh flex-col bg-surface">
-    <MTopAppBar title="Anna Kowalska" navigation-icon="arrow_back" navigation-label="Wróć" />
+    <MTopAppBar title="Anna Smith" navigation-icon="arrow_back" navigation-label="Back" />
 
-    <div ref="list" class="flex-1 overflow-y-auto px-3 py-4" role="log" aria-label="Wiadomości">
+    <div ref="list" class="flex-1 overflow-y-auto px-3 py-4" role="log" aria-label="Messages">
       <template v-for="(m, i) in messages" :key="m.id">
         <p v-if="startsGroup(i)" class="my-3 text-center text-label-medium text-on-surface-variant">
           <MRelativeTime :value="m.at" />
@@ -116,7 +116,7 @@ onMounted(() => scrollToLatest(false))
         <MChatBubble
           :text="m.text"
           :side="m.mine ? 'right' : 'left'"
-          :avatar="!m.mine && endsRun(i) ? 'Anna Kowalska' : undefined"
+          :avatar="!m.mine && endsRun(i) ? 'Anna Smith' : undefined"
           :time="clock.format(m.at)"
           :status="m.status"
           :tail="endsRun(i)"
@@ -133,13 +133,13 @@ onMounted(() => scrollToLatest(false))
     <div class="flex items-end gap-2 border-t border-outline-variant bg-surface-container p-2">
       <MIconButton
         :icon="emojiOpen ? 'keyboard' : 'mood'"
-        :label="emojiOpen ? 'Ukryj emoji' : 'Wstaw emoji'"
+        :label="emojiOpen ? 'Hide emoji' : 'Insert emoji'"
         @click="emojiOpen = !emojiOpen"
       />
       <MTextField
         ref="composer"
         v-model="draft"
-        label="Wiadomość"
+        label="Message"
         multiline
         auto-grow
         :rows="1"
@@ -147,7 +147,7 @@ onMounted(() => scrollToLatest(false))
         class="min-w-0 flex-1"
         @keydown="onKeydown"
       />
-      <MIconButton icon="send" label="Wyślij" variant="filled" :disabled="!draft.trim()" @click="send" />
+      <MIconButton icon="send" label="Send" variant="filled" :disabled="!draft.trim()" @click="send" />
     </div>
   </div>
 </template>
@@ -159,13 +159,13 @@ Use `h-dvh` for the outer column, not `h-screen`: when the keyboard opens, the d
 
 ## Wide window
 
-Keep the conversation column at a reading width (`max-w-3xl` centered) or in the detail pane of a list-detail layout (`list-detail-adaptive` recipe) with the list of conversations on the left. Enter to send matters most here; say "Shift+Enter: nowa linia" in a hint if your users type long messages.
+Keep the conversation column at a reading width (`max-w-3xl` centered) or in the detail pane of a list-detail layout (`list-detail-adaptive` recipe) with the list of conversations on the left. Enter to send matters most here; say "Shift+Enter: new line" in a hint if your users type long messages.
 
 ## Pitfalls
 
 - `MChatBubble.time` is a plain string: the bubble does not format or update it. Pass a short clock time and put relative times in separators, as above (source: pkg:src/components/MChatBubble.vue:14-42).
-- `MRelativeTime` reads `Date.now()` during setup, so a server-rendered page can say "5 minut temu" while the client says "6 minut temu" and Vue reports a hydration text mismatch. In Nuxt render the conversation on the client (`<ClientOnly>`) or pass a time that is the same on both sides (source: pkg:src/components/MRelativeTime.vue:24).
-- `MRelativeTime` uses the long `Intl` style ("2 minuty temu"); there is no short style prop.
+- `MRelativeTime` reads `Date.now()` during setup, so a server-rendered page can say "5 minutes ago" while the client says "6 minutes ago" and Vue reports a hydration text mismatch. In Nuxt render the conversation on the client (`<ClientOnly>`) or pass a time that is the same on both sides (source: pkg:src/components/MRelativeTime.vue:24).
+- `MRelativeTime` uses the long `Intl` style ("2 minutes ago"); there is no short style prop.
 - `role="log"` on the list makes screen readers announce new messages without the whole history; do not also put `aria-live` on a parent that re-renders all bubbles.
 - `MEmojiSelector` keeps recent emoji and the skin tone in `localStorage` and reads them at setup: mount it only when opened (`v-if`, as above) to avoid a hydration mismatch in Nuxt.
 - Scroll with `nextTick` after the message is in the list; scrolling in the same tick as `push` stops one message short.

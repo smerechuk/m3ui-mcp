@@ -93,7 +93,7 @@ import { MMap, MMapMeasure } from '@m3ui-vue/m3ui-vue/map'
 </script>
 
 <template>
-  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[21.01, 52.23]" :zoom="13" class="h-96 w-full">
+  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[13.4, 52.52]" :zoom="13" class="h-96 w-full">
     <MMapMeasure />
   </MMap>
 </template>
@@ -108,17 +108,17 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { MMap, MMapIdentify, MMapMeasure, genericAdapter } from '@m3ui-vue/m3ui-vue/map'
 
 const mode = ref<'distance' | 'area' | null>(null)
-const summary = ref('Brak pomiarów')
+const summary = ref('No measurements')
 
 function onMeasureChange(items: Array<{ mode: 'distance' | 'area'; length: number; area?: number }>) {
   if (!items.length) {
-    summary.value = 'Brak pomiarów'
+    summary.value = 'No measurements'
     return
   }
   const last = items[items.length - 1]!
   summary.value = last.area
-    ? `Pomiary: ${items.length} · ostatnia powierzchnia: ${Math.round(last.area)} m²`
-    : `Pomiary: ${items.length} · ostatnia długość: ${Math.round(last.length)} m`
+    ? `Measurements: ${items.length} · last area: ${Math.round(last.area)} m²`
+    : `Measurements: ${items.length} · last length: ${Math.round(last.length)} m`
 }
 </script>
 
@@ -127,7 +127,7 @@ function onMeasureChange(items: Array<{ mode: 'distance' | 'area'; length: numbe
     <MMap
       map-style="https://demotiles.maplibre.org/style.json"
       :adapter="genericAdapter"
-      :center="[19.94, 50.06]"
+      :center="[11.575, 48.137]"
       :zoom="13"
       class="h-[420px] w-full rounded-2xl"
     >
@@ -166,7 +166,7 @@ const mode = ref<'distance' | 'area' | null>(null)
         icon="straighten"
         @click="measureRef?.start('distance')"
       >
-        Zmierz trasę
+        Measure a route
       </MButton>
       <MButton
         size="sm"
@@ -174,15 +174,15 @@ const mode = ref<'distance' | 'area' | null>(null)
         icon="pentagon"
         @click="measureRef?.start('area')"
       >
-        Zmierz strefę
+        Measure an area
       </MButton>
       <MButton v-if="mode" size="sm" variant="outlined" @click="measureRef?.finish()">
-        Zakończ
+        Finish
       </MButton>
-      <MButton size="sm" variant="text" @click="measureRef?.clear()">Wyczyść</MButton>
+      <MButton size="sm" variant="text" @click="measureRef?.clear()">Clear</MButton>
     </div>
 
-    <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[16.92, 52.4]" :zoom="13" class="h-[420px] w-full rounded-2xl">
+    <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[12.37, 51.34]" :zoom="13" class="h-[420px] w-full rounded-2xl">
       <MMapMeasure ref="measureRef" v-model="mode" :control="false" />
     </MMap>
   </div>
@@ -200,7 +200,7 @@ const activeMode = ref<'distance' | 'area' | null>(null)
 </script>
 
 <template>
-  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[21.01, 52.23]" :zoom="13" class="h-96 w-full rounded-2xl">
+  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[13.4, 52.52]" :zoom="13" class="h-96 w-full rounded-2xl">
     <MMapMeasure v-model="activeMode" />
   </MMap>
 </template>

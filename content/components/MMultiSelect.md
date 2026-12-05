@@ -123,15 +123,15 @@ import { ref } from 'vue'
 import { MMultiSelect } from '@m3ui-vue/m3ui-vue'
 
 const options = [
-  { label: 'Nowe', value: 'new' },
-  { label: 'W realizacji', value: 'open' },
-  { label: 'Zamknięte', value: 'closed' },
+  { label: 'New', value: 'new' },
+  { label: 'In progress', value: 'open' },
+  { label: 'Closed', value: 'closed' },
 ]
 const selected = ref<string[]>([])
 </script>
 
 <template>
-  <MMultiSelect v-model="selected" :options="options" label="Statusy" />
+  <MMultiSelect v-model="selected" :options="options" label="Statuses" />
 </template>
 ```
 
@@ -143,10 +143,10 @@ import { ref } from 'vue'
 import { MMultiSelect } from '@m3ui-vue/m3ui-vue'
 
 const options = [
-  { label: 'Paczkomat', value: 'locker' },
-  { label: 'Kurier', value: 'courier' },
-  { label: 'Poczta', value: 'post' },
-  { label: 'Odbiór osobisty', value: 'pickup', disabled: true },
+  { label: 'Parcel locker', value: 'locker' },
+  { label: 'Courier', value: 'courier' },
+  { label: 'Post office', value: 'post' },
+  { label: 'In-person pickup', value: 'pickup', disabled: true },
 ]
 const carriers = ref<string[]>(['courier'])
 </script>
@@ -155,13 +155,13 @@ const carriers = ref<string[]>(['courier'])
   <MMultiSelect
     v-model="carriers"
     :options="options"
-    label="Przewoźnicy"
+    label="Carriers"
     variant="outlined"
     leading-icon="local_shipping"
     :searchable="false"
     :max-chips="2"
     clearable
-    hint="Pokazujemy zamówienia tych przewoźników"
+    hint="Showing orders of these carriers"
     class="w-80"
   />
 </template>
@@ -186,12 +186,12 @@ const options = computed(() => props.zones.map((zone) => ({ label: `${zone.code}
   <MMultiSelect
     v-model="picked"
     :options="options"
-    label="Strefy"
-    search-placeholder="Szukaj strefy"
+    label="Zones"
+    search-placeholder="Search zones"
     hide-selected
   >
     <template #no-results>
-      <p class="px-4 py-3 text-body-medium text-on-surface-variant">Brak stref pasujących do wyszukiwania</p>
+      <p class="px-4 py-3 text-body-medium text-on-surface-variant">No zones match the search</p>
     </template>
   </MMultiSelect>
 </template>
@@ -210,7 +210,7 @@ const statusIds = defineModel<number[]>({ default: () => [] })
   <MMultiSelect
     v-model="statusIds"
     :options="statuses.map((s) => ({ label: s.name, value: s.id }))"
-    label="Statusy zamówień"
+    label="Order statuses"
     mode="modal"
     :max-chips="2"
     clearable

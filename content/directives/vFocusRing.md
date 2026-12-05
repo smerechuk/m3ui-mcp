@@ -73,7 +73,7 @@ import { vFocusRing } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <div v-focus-ring tabindex="0" class="rounded-lg bg-surface-container p-4 text-on-surface">
-    Naciśnij Tab, aby zobaczyć pierścień
+    Press Tab to see the ring
   </div>
 </template>
 ```
@@ -126,8 +126,8 @@ defineProps<{ title: string, href: string }>()
 ```vue
 <!-- nuxt -->
 <template>
-  <NuxtLink v-focus-ring to="/ustawienia" class="inline-block rounded-md px-3 py-2 text-primary outline-none">
-    Ustawienia
+  <NuxtLink v-focus-ring to="/settings" class="inline-block rounded-md px-3 py-2 text-primary outline-none">
+    Settings
   </NuxtLink>
 </template>
 ```

@@ -1,4 +1,4 @@
-// rebase-refs: przesuwanie numerów linii w odwołaniach po zmianie pliku i lista twierdzeń do przejrzenia.
+// rebase-refs: shifting line numbers in references after a file change, and a list of claims to review.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -9,13 +9,13 @@ import { linesFingerprint } from '../../scripts/coverage/context.ts'
 import { carryPins, makeResolver, mapLine, mapRange, parseHunks, rewriteText } from '../../scripts/rebase-refs.ts'
 import type { Hunk } from '../../scripts/rebase-refs.ts'
 
-// Stary plik: 10 linii. Nowy: 2 linie wstawione po linii 2, linia 6 zmieniona, linia 9 usunięta.
+// Old file: 10 lines. New: 2 lines inserted after line 2, line 6 changed, line 9 removed.
 const DIFF = '@@ -2,0 +3,2 @@\n+a\n+b\n@@ -6 +8 @@\n-x\n+y\n@@ -9 +10,0 @@\n-z\n'
 
-describe('rebase-refs: mapowanie linii', () => {
+describe('rebase-refs: line mapping', () => {
   const hunks: Hunk[] = parseHunks(DIFF)
 
-  it('czyta nagłówki hunków git diff -U0', () => {
+  it('reads git diff -U0 hunk headers', () => {
     expect(hunks).toEqual([
       { oldStart: 2, oldCount: 0, newStart: 3, newCount: 2 },
       { oldStart: 6, oldCount: 1, newStart: 8, newCount: 1 },
@@ -23,7 +23,7 @@ describe('rebase-refs: mapowanie linii', () => {
     ])
   })
 
-  it('linie bez zmian przesuwają się o wstawki, zmienione są oznaczone', () => {
+  it('unchanged lines shift by the insertions, changed ones are marked', () => {
     expect(mapLine(hunks, 1)).toEqual({ line: 1, changed: false })
     expect(mapLine(hunks, 2)).toEqual({ line: 2, changed: false })
     expect(mapLine(hunks, 3)).toEqual({ line: 5, changed: false })
@@ -33,7 +33,7 @@ describe('rebase-refs: mapowanie linii', () => {
     expect(mapLine(hunks, 10)).toEqual({ line: 11, changed: false })
   })
 
-  it('zakres: wstawka w środku albo zmieniona linia to zmiana; cały plik zostaje całym plikiem', () => {
+  it('range: an insertion inside or a changed line is a change; a whole file stays a whole file', () => {
     expect(mapRange(hunks, 3, 5, 10, 11)).toEqual({ from: 5, to: 7, changed: false })
     expect(mapRange(hunks, 1, 4, 10, 11)).toEqual({ from: 1, to: 6, changed: true })
     expect(mapRange(hunks, 5, 7, 10, 11)).toEqual({ from: 7, to: 9, changed: true })
@@ -41,16 +41,16 @@ describe('rebase-refs: mapowanie linii', () => {
   })
 })
 
-describe('rebase-refs: przepisywanie tekstu', () => {
+describe('rebase-refs: rewriting text', () => {
   const hunks = parseHunks(DIFF)
   const sources = [
     { id: 'pkg', newPrefix: 'pkg', old: { read: (f: string) => (f === 'src/A.vue' ? 'old' : null) }, now: { read: (f: string) => (f === 'src/A.vue' || f === 'src/New.vue' ? 'new' : null) }, changedFiles: () => [] },
     { id: 'lib@1111111', newPrefix: 'lib@2222222', old: { read: () => 'old' }, now: { read: () => 'old' }, changedFiles: () => [] },
   ]
-  // Podstawiony diff: plik A ma hunki z DIFF i 10 → 11 linii
+  // Stubbed diff: file A has the hunks from DIFF and 10 → 11 lines
   const resolve = makeResolver(sources as never, '')
 
-  it('przesuwa linie, podmienia hash i zgłasza zmienione, usunięte i nieznane', () => {
+  it('shifts lines, swaps the hash and reports changed, removed and unknown', () => {
     const lookup = (use: { prefix: string; file: string; lines: string | null }) => {
       if (use.prefix === 'pkg' && use.file === 'src/A.vue') {
         const ranges = use.lines!.split(',').map((r) => r.split('-').map(Number))
@@ -73,21 +73,21 @@ describe('rebase-refs: przepisywanie tekstu', () => {
   })
 })
 
-describe('refs.lock.json: odciski cytowanych linii', () => {
-  it('odcisk zależy tylko od wskazanych linii (bez spacji na końcu i CRLF)', () => {
+describe('refs.lock.json: fingerprints of cited lines', () => {
+  it('the fingerprint depends only on the referenced lines (ignoring trailing spaces and CRLF)', () => {
     const a = 'one\ntwo\nthree\nfour\n'
     expect(linesFingerprint(a, '2-3')).toBe(linesFingerprint('one\r\ntwo  \r\nthree\r\nFOUR\r\n', '2-3'))
     expect(linesFingerprint(a, '2-3')).not.toBe(linesFingerprint('one\ntwo\nTHREE\nfour\n', '2-3'))
     expect(linesFingerprint(a, '1,4')).toBe(linesFingerprint('one\nX\nY\nfour\n', '1,4'))
   })
 
-  it('carryPins przenosi odcisk na nowy zapis odwołania i nie nadpisuje istniejącego', () => {
+  it('carryPins moves the fingerprint to the new reference form and does not overwrite an existing one', () => {
     const pins = { 'pkg:src/A.vue:3-5': 'aaa', 'pkg:src/B.vue:1': 'bbb', 'pkg:src/C.vue:2': 'ccc' }
     const out = carryPins(pins, new Map([['pkg:src/A.vue:3-5', 'pkg:src/A.vue:5-7'], ['pkg:src/B.vue:1', 'pkg:src/C.vue:2']]))
     expect(out).toEqual({ 'pkg:src/A.vue:5-7': 'aaa', 'pkg:src/C.vue:2': 'ccc' })
   })
 
-  it('check-coverage zgłasza ref-drift, gdy kod pod odwołaniem jest inny niż przy sprawdzeniu', () => {
+  it('check-coverage reports ref-drift when the code under a reference differs from when it was checked', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pins-'))
     try {
       const paths = defaultPaths()

@@ -10,7 +10,7 @@ source:
   path: "src/examples/casino"
   github: "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/casino"
   site: "https://m3ui.dev/examples/casino"
-keywords: [casino, games, roulette, blackjack, slot machine, dice, coin flip, scratch card, prize wheel, playing cards, chips, kasyno, ruletka, gry, koło fortuny]
+keywords: [casino, games, roulette, blackjack, slot machine, dice, coin flip, scratch card, prize wheel, playing cards, chips]
 sources:
   - "docs@a6729cf:src/examples/casino/README.md"
   - "docs@a6729cf:src/examples/registry.ts:228-236"

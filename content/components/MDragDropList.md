@@ -149,9 +149,9 @@ interface BasketTask extends DragItem {
 }
 
 const queue = ref<BasketTask[]>([
-  { id: 'b1', code: 'Koszyk #104', zone: 'Strefa A' },
-  { id: 'b2', code: 'Koszyk #108', zone: 'Strefa B' },
-  { id: 'b3', code: 'Koszyk #112', zone: 'Strefa C' },
+  { id: 'b1', code: 'Basket #104', zone: 'Zone A' },
+  { id: 'b2', code: 'Basket #108', zone: 'Zone B' },
+  { id: 'b3', code: 'Basket #112', zone: 'Zone C' },
 ])
 </script>
 
@@ -185,9 +185,9 @@ const queue = ref<BasketTask[]>([
 <!-- nuxt -->
 <script setup lang="ts">
 const steps = ref([
-  { id: 'receive', title: 'Przyjęcie' },
-  { id: 'pick', title: 'Kompletacja' },
-  { id: 'pack', title: 'Pakowanie' },
+  { id: 'receive', title: 'Receiving' },
+  { id: 'pick', title: 'Picking' },
+  { id: 'pack', title: 'Packing' },
 ])
 </script>
 

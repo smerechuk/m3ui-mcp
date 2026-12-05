@@ -99,7 +99,7 @@ decimal string.
 ## SSR / Nuxt
 
 - Pure render from the props; the global key listener and vibration are only attached on the client (source: pkg:src/components/MPosKeypad.vue:287-300).
-- Number formatting uses `Intl` with the locale `lang` (default `en`); set the Polish locale so the display uses `12,50` and the right currency format. Server and client must use the same
+- Number formatting uses `Intl` with the locale `lang` (default `en`); set a locale such as German so the display uses `12,50` and the right currency format. Server and client must use the same
   locale to avoid a hydration mismatch (source: pkg:src/components/MPosKeypad.vue:171-193; pkg:src/composables/useLocale.ts:1006).
 - Nuxt: auto-registered as `<MPosKeypad>`.
 
@@ -139,12 +139,12 @@ function confirm(value: string) {
 </script>
 
 <template>
-  <div role="group" aria-label="Ilość do wpisania" class="mx-auto max-w-xs">
+  <div role="group" aria-label="Quantity to enter" class="mx-auto max-w-xs">
     <MPosKeypad
       v-model="quantity"
       mode="integer"
       :max-length="4"
-      action-label="Zatwierdź"
+      action-label="Approve"
       haptics
       @submit="confirm"
     />
@@ -163,19 +163,19 @@ const due = 47.5
 const tendered = ref('')
 
 function pay(value: string) {
-  console.info('przyjęto', value)
+  console.info('received', value)
 }
 </script>
 
 <template>
   <MPosKeypad
     v-model="tendered"
-    currency="PLN"
+    currency="EUR"
     entry="shift"
     :due="due"
     :quick-amounts="[50, 100, 200]"
     quick-mode="set"
-    action-label="Przyjmij płatność"
+    action-label="Take payment"
     action-icon="payments"
     keyboard="global"
     class="max-w-sm"
@@ -183,7 +183,7 @@ function pay(value: string) {
   >
     <template #display="{ formatted, amount }">
       <div class="flex w-full flex-col items-end">
-        <span class="text-label-large text-on-surface-variant">Wpłacono</span>
+        <span class="text-label-large text-on-surface-variant">Paid</span>
         <span class="text-display-small tabular-nums" :class="amount >= due ? 'text-primary' : 'text-on-surface'">{{ formatted }}</span>
       </div>
     </template>
@@ -210,13 +210,13 @@ function submit(value: string) {
 </script>
 
 <template>
-  <section :aria-label="`Ilość: ${props.itemName}`" class="mx-auto flex max-w-xs flex-col gap-2">
+  <section :aria-label="`Quantity: ${props.itemName}`" class="mx-auto flex max-w-xs flex-col gap-2">
     <p class="text-title-medium">{{ props.itemName }}</p>
     <MPosKeypad
       v-model="entered"
       mode="integer"
       :max="props.remaining"
-      action-label="Potwierdź"
+      action-label="Confirm"
       haptics
       @submit="submit"
     >
@@ -242,7 +242,7 @@ function submit(value: string) {
 - In pin mode the model holds the real PIN, only the display hides it; do not log it, and clear it after `submit` (source: pkg:src/components/MPosKeypad.vue:196; pkg:src/components/MPosKeypad.vue:319-326).
 - `keyboard="global"` binds a window listener for as long as the keypad is mounted; two global keypads on one page both react to the same keys. Keep one (source: pkg:src/components/MPosKeypad.vue:279-296).
 - A quick amount in `set` mode replaces what was typed and is capped to `max`; in `add` mode it adds (source: pkg:src/components/MPosKeypad.vue:226-232).
-- The English default strings (`Delete`, `Clear`, `Change`, `Remaining`) and `lang` need a Polish `M3Locale`; otherwise the keypad shows English labels and `12.50` formatting
+- The English default strings (`Delete`, `Clear`, `Change`, `Remaining`) and `lang` need a translated `M3Locale`; otherwise the keypad shows English labels and `12.50` formatting
   (source: pkg:src/composables/useLocale.ts:1687-1690; pkg:src/composables/useLocale.ts:1006).
 - Unscoped global CSS: the `.m3-pos-key` and `.m3-pos-keypad` rules apply to anything with those classes (source: pkg:src/components/MPosKeypad.vue:391-406).
 

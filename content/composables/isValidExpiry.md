@@ -81,10 +81,10 @@ const invalid = computed(() => touched.value && !isValidExpiry(expiry.value))
 <template>
   <MTextField
     :model-value="expiry"
-    label="Ważna do (MM/RR)"
+    label="Valid until (MM/YY)"
     autocomplete="cc-exp"
     :error="invalid"
-    error-label="Nieprawidłowa lub minięta data"
+    error-label="Invalid or past date"
     @update:model-value="onInput"
     @focusout="touched = true"
   />
@@ -97,11 +97,11 @@ const invalid = computed(() => touched.value && !isValidExpiry(expiry.value))
 import { isValidExpiry } from '@m3ui-vue/m3ui-vue'
 
 export function expiryError(expiry: string, now: Date = new Date()): string | null {
-  if (!/^\d{2}\/\d{2}$/.test(expiry.trim())) return 'Wpisz datę jako MM/RR'
-  return isValidExpiry(expiry, now) ? null : 'Karta wygasła lub data jest błędna'
+  if (!/^\d{2}\/\d{2}$/.test(expiry.trim())) return 'Enter the date as MM/YY'
+  return isValidExpiry(expiry, now) ? null : 'The card has expired or the date is wrong'
 }
 
-// In a unit test: expiryError('10/26', new Date(2026, 10, 17)) === 'Karta wygasła lub data jest błędna'
+// In a unit test: expiryError('10/26', new Date(2026, 10, 17)) === 'The card has expired or the date is wrong'
 ```
 
 ## Pitfalls

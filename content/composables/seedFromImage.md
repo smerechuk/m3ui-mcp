@@ -66,7 +66,7 @@ async function onPick(event: Event) {
   try {
     await setSeed(await seedFromImage(file), { variant: 'content' })
   } catch {
-    error.value = 'Nie udało się odczytać obrazu.'
+    error.value = 'Could not read the image.'
   }
 }
 </script>
@@ -91,7 +91,7 @@ const detected = ref<string>()
 
 <template>
   <MScheme image="/product.jpg" variant="content" @seed="detected = $event">
-    <MCard variant="filled" title="Produkt" :subtitle="detected ? `Kolor: ${detected}` : 'Odczyt koloru…'" />
+    <MCard variant="filled" title="Product" :subtitle="detected ? `Colour: ${detected}` : 'Reading the colour…'" />
   </MScheme>
 </template>
 ```
@@ -110,7 +110,7 @@ async function fromLogo() {
 </script>
 
 <template>
-  <MButton @click="fromLogo">Kolory z logo</MButton>
+  <MButton @click="fromLogo">Colors from logo</MButton>
 </template>
 ```
 

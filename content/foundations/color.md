@@ -365,7 +365,7 @@ import { MIcon } from '@m3ui-vue/m3ui-vue'
 <template>
   <div class="flex items-start gap-3 rounded-md bg-warning-container p-4 text-on-warning-container" role="status">
     <MIcon name="warning" class="text-warning" />
-    <p class="text-body-medium">Zapas poniżej minimum: zamów dostawę.</p>
+    <p class="text-body-medium">Stock below minimum: order a delivery.</p>
   </div>
 </template>
 ```

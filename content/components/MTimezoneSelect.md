@@ -20,7 +20,7 @@ verified:
 
 ## Summary
 
-`MTimezoneSelect` is a searchable time zone picker: every IANA time zone the browser knows (`Intl.supportedValuesOf('timeZone')`), labelled with its current UTC offset and city name ("UTC−03:00 · Buenos Aires"), sorted by offset. The `v-model` is the IANA name (`'Europe/Warsaw'`). `detect` auto-fills the user's own zone. Built on `MAutocomplete` (source: pkg:dist/api.json).
+`MTimezoneSelect` is a searchable time zone picker: every IANA time zone the browser knows (`Intl.supportedValuesOf('timeZone')`), labelled with its current UTC offset and city name ("UTC−03:00 · Buenos Aires"), sorted by offset. The `v-model` is the IANA name (`'Europe/Berlin'`). `detect` auto-fills the user's own zone. Built on `MAutocomplete` (source: pkg:dist/api.json).
 
 ## Usage
 
@@ -49,7 +49,7 @@ Offsets shown are today's — they move with daylight saving time.
 
 ## SSR / Nuxt
 
-- `options` is a `computed` that calls `new Date()` and `Intl.supportedValuesOf('timeZone')` during render, and the closed field shows the selected zone's label ("UTC+01:00 · Warsaw") in the server HTML. Server and browser can differ in time zone data (zone names, offsets near a DST change), so the label can mismatch on hydration; use `<ClientOnly>` if you see it. `detect` runs in `onMounted` only, so the server HTML never contains a detected zone (source: pkg:src/components/MTimezoneSelect.vue:58-106).
+- `options` is a `computed` that calls `new Date()` and `Intl.supportedValuesOf('timeZone')` during render, and the closed field shows the selected zone's label ("UTC+01:00 · Berlin") in the server HTML. Server and browser can differ in time zone data (zone names, offsets near a DST change), so the label can mismatch on hydration; use `<ClientOnly>` if you see it. `detect` runs in `onMounted` only, so the server HTML never contains a detected zone (source: pkg:src/components/MTimezoneSelect.vue:58-106).
 - It is a thin wrapper over `MAutocomplete` (with the `schedule` leading icon): layout, keyboard and docked/modal behavior are those of `MAutocomplete`; `blur` has no payload; `required`, `rules`, `validateOn`, `name`, `error`, `errorLabel` are forwarded (source: pkg:src/components/MTimezoneSelect.vue:109-129).
 
 ## Examples
@@ -79,7 +79,7 @@ const tz = ref<string | null>(null)
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-const tz = ref('Europe/Warsaw')
+const tz = ref('Europe/Berlin')
 </script>
 <template>
   <MTimezoneSelect v-model="tz" label="Timezone" />
@@ -104,7 +104,7 @@ const timezone = ref('UTC')
 ```
 
 ## Pitfalls
-- The displayed label ("UTC+01:00 · Warsaw") reflects the offset at the current moment, so DST transitions are shown correctly.
+- The displayed label ("UTC+01:00 · Berlin") reflects the offset at the current moment, so DST transitions are shown correctly.
 - Store the IANA name, not the displayed offset — offsets change twice a year.
 - Pairs with `MCountrySelect` and date/time pickers in international scheduling forms.
 

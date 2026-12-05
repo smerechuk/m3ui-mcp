@@ -124,9 +124,9 @@ function mirrorHorizontally() {
 
 <template>
   <div class="flex gap-2">
-    <MButton variant="tonal" @click="scaleSelection(1.25)">Powiększ</MButton>
-    <MButton variant="tonal" @click="scaleSelection(0.8)">Pomniejsz</MButton>
-    <MButton variant="outlined" @click="mirrorHorizontally">Odbij</MButton>
+    <MButton variant="tonal" @click="scaleSelection(1.25)">Enlarge</MButton>
+    <MButton variant="tonal" @click="scaleSelection(0.8)">Shrink</MButton>
+    <MButton variant="outlined" @click="mirrorHorizontally">Mirror</MButton>
   </div>
 </template>
 ```
@@ -138,7 +138,7 @@ function mirrorHorizontally() {
 <script setup lang="ts">
 import { transformItem, type DrawText } from '@m3ui-vue/m3ui-vue/draw'
 
-const note: DrawText = { id: 't', type: 'text', at: [10, 10], text: 'Uwaga', size: 12, color: '#000000' }
+const note: DrawText = { id: 't', type: 'text', at: [10, 10], text: 'Note', size: 12, color: '#000000' }
 const bigger = computed(() => transformItem(note, { sx: 2, sy: 2 }))
 </script>
 

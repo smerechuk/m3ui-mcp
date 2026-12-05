@@ -80,41 +80,41 @@ export function useMySettings() {
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-definePageMeta({ title: 'Ustawienia' })
+definePageMeta({ title: 'Settings' })
 
 const { settings, set } = useMySettings()
 const router = useRouter()
 const startOptions = [
-  { value: 'work', label: 'Praca', icon: 'task_alt' },
-  { value: 'baskets', label: 'Koszyki', icon: 'shopping_basket' }
+  { value: 'work', label: 'Work', icon: 'task_alt' },
+  { value: 'baskets', label: 'Baskets', icon: 'shopping_basket' }
 ]
 </script>
 
 <template>
   <div class="mx-auto flex max-w-2xl flex-col gap-6 pb-8">
-    <MTopAppBar title="Ustawienia" navigation-icon="arrow_back" navigation-label="Wstecz" @navigation="router.back()" />
+    <MTopAppBar title="Settings" navigation-icon="arrow_back" navigation-label="Back" @navigation="router.back()" />
 
-    <MSection title="Skaner" class="px-4">
+    <MSection title="Scanner" class="px-4">
       <MList :segmented="true">
         <MListItem
           icon="vibration"
-          title="Wibracja po skanie"
-          subtitle="Krótkie drgnięcie przy poprawnym kodzie"
+          title="Vibrate after a scan"
+          subtitle="A short vibration on a valid code"
           trailing="switch"
           :trailing-value="settings.vibrate"
           @update:trailing-value="set('vibrate', $event)"
         />
         <MListItem
           icon="volume_up"
-          title="Dźwięk po skanie"
+          title="Sound after a scan"
           trailing="switch"
           :trailing-value="settings.sound"
           @update:trailing-value="set('sound', $event)"
         />
         <MListItem
           icon="brightness_high"
-          title="Nie wygaszaj ekranu"
-          subtitle="Podczas pracy na stanowisku"
+          title="Keep the screen on"
+          subtitle="While working at the station"
           trailing="switch"
           :trailing-value="settings.keepAwake"
           @update:trailing-value="set('keepAwake', $event)"
@@ -122,7 +122,7 @@ const startOptions = [
       </MList>
     </MSection>
 
-    <MSection title="Ekran startowy" class="px-4">
+    <MSection title="Start screen" class="px-4">
       <MSegmentedButton
         :model-value="settings.startScreen"
         :options="startOptions"
@@ -130,15 +130,15 @@ const startOptions = [
       />
     </MSection>
 
-    <MSection title="Wygląd" class="px-4">
+    <MSection title="Appearance" class="px-4">
       <MList :segmented="true">
-        <MListItem icon="palette" title="Motyw, paleta i kontrast" to="/settings/appearance" trailing="icon" trailing-icon="chevron_right" />
+        <MListItem icon="palette" title="Theme, palette and contrast" to="/settings/appearance" trailing="icon" trailing-icon="chevron_right" />
       </MList>
     </MSection>
 
     <div class="px-4">
       <MDivider class="mb-4" />
-      <MButton variant="outlined" color="error" icon="logout" @click="navigateTo('/logout')">Wyloguj</MButton>
+      <MButton variant="outlined" color="error" icon="logout" @click="navigateTo('/logout')">Sign out</MButton>
     </div>
   </div>
 </template>
@@ -155,8 +155,8 @@ const { settings, set } = useMySettings()
 <template>
   <div class="flex flex-col gap-2 p-4">
     <!-- label on MSwitch gives the switch an accessible name and extends the click target to the label text -->
-    <MSwitch :model-value="settings.vibrate" label="Wibracja po skanie" @update:model-value="set('vibrate', $event)" />
-    <MSwitch :model-value="settings.sound" label="Dźwięk po skanie" @update:model-value="set('sound', $event)" />
+    <MSwitch :model-value="settings.vibrate" label="Vibrate after a scan" @update:model-value="set('vibrate', $event)" />
+    <MSwitch :model-value="settings.sound" label="Sound after a scan" @update:model-value="set('sound', $event)" />
   </div>
 </template>
 ```
@@ -171,17 +171,17 @@ import { MList, MListItem, MSelect } from '@m3ui-vue/m3ui-vue'
 const sound = ref(true)
 const printer = ref<string | null>('zebra-1')
 const printers = [
-  { label: 'Zebra ZD421 (pakowalnia)', value: 'zebra-1' },
-  { label: 'Zebra ZD421 (magazyn)', value: 'zebra-2' }
+  { label: 'Zebra ZD421 (packing room)', value: 'zebra-1' },
+  { label: 'Zebra ZD421 (warehouse)', value: 'zebra-2' }
 ]
 </script>
 
 <template>
   <MList>
-    <MListItem title="Dźwięk" trailing="switch" :trailing-value="sound" @update:trailing-value="sound = $event" />
+    <MListItem title="Sound" trailing="switch" :trailing-value="sound" @update:trailing-value="sound = $event" />
   </MList>
   <div class="p-4">
-    <MSelect v-model="printer" label="Drukarka etykiet" :options="printers" mode="modal" />
+    <MSelect v-model="printer" label="Label printer" :options="printers" mode="modal" />
   </div>
 </template>
 ```

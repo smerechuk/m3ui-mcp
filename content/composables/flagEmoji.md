@@ -20,7 +20,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "source-read" }
 
 ## Summary
 
-`flagEmoji(iso2)` returns the flag emoji of a two-letter country code by turning each letter into a Unicode regional-indicator symbol: `flagEmoji('PL')` is the Polish flag. `MPhoneInput` uses it for its country button and list (source: pkg:src/composables/phoneNumber.ts:134-137; pkg:src/components/MPhoneInput.vue:402; pkg:src/components/MPhoneInput.vue:481).
+`flagEmoji(iso2)` returns the flag emoji of a two-letter country code by turning each letter into a Unicode regional-indicator symbol: `flagEmoji('DE')` is the German flag. `MPhoneInput` uses it for its country button and list (source: pkg:src/composables/phoneNumber.ts:134-137; pkg:src/components/MPhoneInput.vue:402; pkg:src/components/MPhoneInput.vue:481).
 
 ## Usage
 
@@ -53,7 +53,7 @@ import { flagEmoji } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <span aria-hidden="true">{{ flagEmoji('pl') }}</span> Polska
+  <span aria-hidden="true">{{ flagEmoji('de') }}</span> Germany
 </template>
 ```
 

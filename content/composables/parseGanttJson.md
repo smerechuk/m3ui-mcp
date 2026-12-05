@@ -52,8 +52,8 @@ Reads tasks from JSON text: what `toGanttJson` writes, a bare array of tasks, or
 <script setup lang="ts">
 import { parseGanttJson } from '@m3ui-vue/m3ui-vue/gantt'
 
-const tasks = parseGanttJson('[{"name":"Przyjęcie","start":"2026-03-02"}]')
-// [{ name: 'Przyjęcie', start: '2026-03-02', id: 't1' }]
+const tasks = parseGanttJson('[{"name":"Receiving","start":"2026-03-02"}]')
+// [{ name: 'Receiving', start: '2026-03-02', id: 't1' }]
 </script>
 
 <template>
@@ -77,14 +77,14 @@ function load() {
   try {
     tasks.value = parseGanttJson(text.value)
   } catch (e) {
-    toast.error(e instanceof SyntaxError ? e.message : 'Nieznany błąd odczytu')
+    toast.error(e instanceof SyntaxError ? e.message : 'Unknown read error')
   }
 }
 </script>
 
 <template>
   <textarea v-model="text" rows="4" aria-label="Plan w JSON" />
-  <button type="button" @click="load">Wczytaj</button>
+  <button type="button" @click="load">Load</button>
   <MGantt v-model:tasks="tasks" class="h-96" />
 </template>
 ```

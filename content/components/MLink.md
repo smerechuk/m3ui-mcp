@@ -27,7 +27,7 @@ A text link that stays inline with the text around it. With `to` it is a vue-rou
 
 ### When to use
 
-- A link inside running text, a "Pomoc" or "Regulamin" link, a link to an order in a table cell, a file to download.
+- A link inside running text, a "Help" or "Terms" link, a link to an order in a table cell, a file to download.
 - A link to another site that should open safely in a new tab without wiring `rel` and `target` yourself (source: pkg:src/components/MLink.vue:78-90).
 
 ### When not to use
@@ -78,7 +78,7 @@ import { MLink } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <p class="text-body-medium">
-    Zapoznaj się z <MLink href="/regulamin">regulaminem</MLink> przed wysyłką.
+    Read the <MLink href="/terms">terms</MLink> before shipping.
   </p>
 </template>
 ```
@@ -92,10 +92,10 @@ import { MLink } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <ul class="flex flex-col gap-2 text-body-medium">
-    <li><MLink to="/orders/1042" icon="receipt_long">Zamówienie 1042</MLink></li>
-    <li><MLink href="https://example.com/sledzenie">Śledzenie przesyłki</MLink></li>
-    <li><MLink href="/files/etykieta-1042.pdf" download="etykieta-1042.pdf">Etykieta</MLink></li>
-    <li><MLink href="/archiwum" disabled>Archiwum</MLink></li>
+    <li><MLink to="/orders/1042" icon="receipt_long">Order 1042</MLink></li>
+    <li><MLink href="https://example.com/tracking">Shipment tracking</MLink></li>
+    <li><MLink href="/files/label-1042.pdf" download="label-1042.pdf">Label</MLink></li>
+    <li><MLink href="/archive" disabled>Archive</MLink></li>
   </ul>
 </template>
 ```
@@ -121,7 +121,7 @@ defineProps<{ orderId: number }>()
 - An absolute URL to your own site is "external" during server rendering (see SSR / Nuxt); prefer relative paths (inferred from source: pkg:src/components/MLink.vue:62-69).
 - `to` with an object location needs vue-router; without it only a string `to` becomes an `href` (source: pkg:src/components/MLink.vue:58-59).
 - `underline="none"` in running text leaves colour as the only cue, which fails for colour-blind users; keep the default there (source: pkg:src/components/MLink.vue:36-39).
-- Without a locale the screen-reader note is English; install `plLocale` (source: pkg:src/components/MLink.vue:134).
+- Without a locale the screen-reader note is English; install a locale preset (source: pkg:src/components/MLink.vue:134).
 
 ## Demo
 

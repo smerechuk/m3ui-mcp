@@ -79,7 +79,7 @@ const tone = ref(0)   // 0 = no tone, 1-5 = light to dark
       v-for="t in 6"
       :key="t"
       :selected="tone === t - 1"
-      :aria-label="t === 1 ? 'Bez odcienia' : `Odcień ${t - 1}`"
+      :aria-label="t === 1 ? 'No tone' : `Tone ${t - 1}`"
       @click="tone = t - 1"
     >
       {{ withSkinTone('✋', t - 1) }}
@@ -104,7 +104,7 @@ const toneable = gestures.filter((e) => toneableEmojis.has(e)).length
 </script>
 
 <template>
-  <p>{{ toneable }} z {{ gestures.length }} gestów przyjmuje odcień</p>
+  <p>{{ toneable }} of {{ gestures.length }} gestures accept a tone</p>
   <span v-for="e in shown" :key="e">{{ e }}</span>
 </template>
 ```

@@ -46,20 +46,20 @@ A `string` ending with a newline: the header line, the nodes (groups as `subgrap
 - A label is written `|"text"|` after the link (not for hidden edges) (source: pkg:src/composables/flowFormats.ts:913).
 - Colours, `animated`, `route`, handles and labelTone have no Mermaid equivalent and are not written (inferred from source: pkg:src/composables/flowFormats.ts:900-915).
 - Test: output starts with `flowchart LR`, a node called `end` is not written as `end[`, and reading it back gives the same group, circle, labels, `dashed` and `markerEnd: 'none'` (source: pkg:src/__tests__/flowFormats.test.ts:172-184).
-- Run once on the graph read from `flowchart LR / A[Start] --> B{Ok?} / B -- tak --> C((Koniec)) / B -.-> D@{ shape: hexagon, label: "Inny" } / subgraph S[Grupa] / E --> F / end / A ==> E`:
+- Run once on the graph read from `flowchart LR / A[Start] --> B{Ok?} / B -- yes --> C((End)) / B -.-> D@{ shape: hexagon, label: "Other" } / subgraph S[Group] / E --> F / end / A ==> E`:
 
 ```text
 flowchart LR
   A["Start"]
   B{"Ok?"}
-  C(("Koniec"))
-  D{{"Inny"}}
-  subgraph S["Grupa"]
+  C(("End"))
+  D{{"Other"}}
+  subgraph S["Group"]
     E
     F
   end
   A --> B
-  B -->|"tak"| C
+  B -->|"yes"| C
   B -.-> D
   E --> F
   A ==> E
@@ -77,9 +77,9 @@ import { toMermaid, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow
 
 const nodes: FlowNode[] = [
   { id: 'a', position: { x: 0, y: 0 }, data: { label: 'Start' } },
-  { id: 'b', position: { x: 200, y: 0 }, data: { label: 'Koniec' } },
+  { id: 'b', position: { x: 200, y: 0 }, data: { label: 'End' } },
 ]
-const edges: FlowEdge[] = [{ id: 'e1', source: 'a', target: 'b', label: 'dalej' }]
+const edges: FlowEdge[] = [{ id: 'e1', source: 'a', target: 'b', label: 'next' }]
 
 const text = toMermaid(nodes, edges, { direction: 'LR' })
 </script>
@@ -98,8 +98,8 @@ import { MButton } from '@m3ui-vue/m3ui-vue'
 import { MFlow, toMermaid, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'a', type: 'input', position: { x: 0, y: 0 }, data: { label: 'Przyjęcie' } },
-  { id: 'b', position: { x: 260, y: 0 }, data: { label: 'Kontrola' } },
+  { id: 'a', type: 'input', position: { x: 0, y: 0 }, data: { label: 'Receiving' } },
+  { id: 'b', position: { x: 260, y: 0 }, data: { label: 'Inspection' } },
 ])
 const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b' }])
 const copied = ref(false)
@@ -111,7 +111,7 @@ async function copy() {
 </script>
 
 <template>
-  <MButton variant="tonal" icon="content_copy" @click="copy">{{ copied ? 'Skopiowano' : 'Kopiuj jako Mermaid' }}</MButton>
+  <MButton variant="tonal" icon="content_copy" @click="copy">{{ copied ? 'Copied' : 'Copy as Mermaid' }}</MButton>
   <MFlow v-model:nodes="nodes" v-model:edges="edges" fit-view class="h-64" />
 </template>
 ```
@@ -124,13 +124,13 @@ import { computed } from 'vue'
 import { toMermaid, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes: FlowNode[] = [
-  { id: 'strefa A', type: 'group', position: { x: 0, y: 0 }, data: { label: 'Strefa A' } },
-  { id: 'end', position: { x: 24, y: 36 }, parentId: 'strefa A', data: { label: 'Koniec' } },
+  { id: 'zone A', type: 'group', position: { x: 0, y: 0 }, data: { label: 'Zone A' } },
+  { id: 'end', position: { x: 24, y: 36 }, parentId: 'zone A', data: { label: 'End' } },
   { id: 'ok', type: 'circle', position: { x: 300, y: 0 }, data: { label: 'OK', ring: 'primary' } },
 ]
-const edges: FlowEdge[] = [{ id: 'e1', source: 'end', target: 'ok', dashed: true, label: 'po kontroli' }]
+const edges: FlowEdge[] = [{ id: 'e1', source: 'end', target: 'ok', dashed: true, label: 'after inspection' }]
 
-// 'strefa A' and 'end' are not valid Mermaid ids: they come out as n1 and n2
+// 'zone A' and 'end' are not valid Mermaid ids: they come out as n1 and n2
 const markdown = computed(() => '```mermaid\n' + toMermaid(nodes, edges, { direction: 'LR' }) + '```\n')
 </script>
 

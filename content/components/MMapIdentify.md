@@ -132,11 +132,11 @@ function clearSelection() {
     </MMap>
     <aside class="flex flex-col gap-3 overflow-y-auto rounded-2xl border border-outline-variant p-3">
       <div v-if="results.length" class="flex items-center justify-between">
-        <span class="text-title-small">Obiekty ({{ results.length }})</span>
-        <MButton size="xs" variant="text" @click="clearSelection">Wyczyść</MButton>
+        <span class="text-title-small">Features ({{ results.length }})</span>
+        <MButton size="xs" variant="text" @click="clearSelection">Clear</MButton>
       </div>
       <MMapFeatureInfo v-if="results.length" :results="results" />
-      <MEmptyState v-else icon="ads_click" title="Brak wyboru" description="Kliknij warstwę na mapie." />
+      <MEmptyState v-else icon="ads_click" title="Nothing selected" description="Click a layer on the map." />
     </aside>
   </div>
 </template>
@@ -158,7 +158,7 @@ const identifyEnabled = ref(true)
   <div class="flex flex-col gap-3">
     <label class="flex items-center gap-2 text-body-medium">
       <MSwitch v-model="identifyEnabled" />
-      <span>Inspekcja kliknięciem</span>
+      <span>Click to inspect</span>
     </label>
     <MMap
       map-style="https://demotiles.maplibre.org/style.json"
@@ -173,7 +173,7 @@ const identifyEnabled = ref(true)
               {{ lngLat[0].toFixed(4) }}, {{ lngLat[1].toFixed(4) }}
             </p>
             <MMapFeatureInfo :results="results" />
-            <MButton size="xs" variant="tonal" @click="close">Zamknij</MButton>
+            <MButton size="xs" variant="tonal" @click="close">Close</MButton>
           </div>
         </template>
       </MMapIdentify>
@@ -209,7 +209,7 @@ function onIdentify(found: MapIdentifyResult[]) {
     >
       <MMapIdentify :popup="false" @identify="onIdentify" />
     </MMap>
-    <MWindow v-model="showInfo" title="Informacje o obiekcie" class="w-80">
+    <MWindow v-model="showInfo" title="Feature details" class="w-80">
       <MMapFeatureInfo :results="results" />
     </MWindow>
   </div>

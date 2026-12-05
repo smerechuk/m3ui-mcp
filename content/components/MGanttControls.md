@@ -81,7 +81,7 @@ import { ref } from 'vue'
 import { MGantt, MGanttControls, type GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
 
 const tasks = ref<GanttTask[]>([
-  { id: '1', name: 'Przyjęcie dostawy', start: '2026-12-01', end: '2026-12-03' },
+  { id: '1', name: 'Delivery receiving', start: '2026-12-01', end: '2026-12-03' },
 ])
 </script>
 
@@ -101,8 +101,8 @@ import { MButton } from '@m3ui-vue/m3ui-vue'
 import { MGanttControls, MResourceTimeline, type TimelineEvent, type TimelineResource } from '@m3ui-vue/m3ui-vue/gantt'
 
 const resources = ref<TimelineResource[]>([
-  { id: 'd1', name: 'Rampa 1', group: 'Przyjęcia' },
-  { id: 'd2', name: 'Rampa 2', group: 'Przyjęcia' },
+  { id: 'd1', name: 'Dock 1', group: 'Receiving' },
+  { id: 'd2', name: 'Dock 2', group: 'Receiving' },
 ])
 const events = ref<TimelineEvent[]>([
   { id: 'e1', resourceId: 'd1', start: '2026-12-01T08:00', end: '2026-12-01T11:00', title: 'Transport A' },
@@ -111,7 +111,7 @@ const events = ref<TimelineEvent[]>([
 function addBooking() {
   events.value = [
     ...events.value,
-    { id: `e${events.value.length + 1}`, resourceId: 'd2', start: '2026-12-01T12:00', end: '2026-12-01T14:00', title: 'Nowa awizacja' },
+    { id: `e${events.value.length + 1}`, resourceId: 'd2', start: '2026-12-01T12:00', end: '2026-12-01T14:00', title: 'New booking' },
   ]
 }
 </script>
@@ -120,7 +120,7 @@ function addBooking() {
   <MResourceTimeline v-model:events="events" :resources="resources" start="2026-12-01T06:00" class="h-80 border border-outline-variant">
     <MGanttControls :scales="['hour', 'day', 'week']">
       <template #end>
-        <MButton variant="tonal" size="sm" icon="add" @click="addBooking">Dodaj awizację</MButton>
+        <MButton variant="tonal" size="sm" icon="add" @click="addBooking">Add booking</MButton>
       </template>
     </MGanttControls>
   </MResourceTimeline>
@@ -133,9 +133,9 @@ function addBooking() {
 <!-- nuxt -->
 <script setup lang="ts">
 const tasks = ref([
-  { id: 'p1', name: 'Inwentaryzacja roczna', start: '2026-12-10', end: '2026-12-14' },
-  { id: 't1', parentId: 'p1', name: 'Sektor A', start: '2026-12-10', end: '2026-12-12' },
-  { id: 't2', parentId: 'p1', name: 'Sektor B', start: '2026-12-12', end: '2026-12-14' },
+  { id: 'p1', name: 'Annual stocktake', start: '2026-12-10', end: '2026-12-14' },
+  { id: 't1', parentId: 'p1', name: 'Sector A', start: '2026-12-10', end: '2026-12-12' },
+  { id: 't2', parentId: 'p1', name: 'Sector B', start: '2026-12-12', end: '2026-12-14' },
 ])
 </script>
 

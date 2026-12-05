@@ -85,7 +85,7 @@ import { MText } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MText variant="body-large">Zeskanuj kod kreskowy produktu, aby kontynuować.</MText>
+  <MText variant="body-large">Scan the product barcode to continue.</MText>
 </template>
 ```
 
@@ -99,13 +99,13 @@ import { MText } from '@m3ui-vue/m3ui-vue'
 <template>
   <div class="max-w-xs space-y-2 rounded-lg bg-surface-container p-4">
     <MText variant="title-medium" tag="h2" weight="medium">
-      Zamówienie #PL-90412
+      Order #US-90412
     </MText>
     <MText variant="body-medium" color="on-surface-variant" truncate>
-      Bardzo długa nazwa produktu z wieloma wariantami magazynowymi
+      A very long product name with many stock variants
     </MText>
     <MText variant="label-small-emphasized" color="error">
-      Wymagana kontrola wagi
+      Weight check required
     </MText>
   </div>
 </template>
@@ -122,10 +122,10 @@ const samples: {
   tag?: string
   label: string
 }[] = [
-  { variant: 'display-small', tag: 'p', label: '142 paczki' },
-  { variant: 'headline-small', tag: 'h2', label: 'Strefa wysyłki B' },
-  { variant: 'title-medium', tag: 'h3', label: 'Priorytet ekspresowy' },
-  { variant: 'label-large', label: 'INPOST-PACZKOMAT' },
+  { variant: 'display-small', tag: 'p', label: '142 parcels' },
+  { variant: 'headline-small', tag: 'h2', label: 'Shipping zone B' },
+  { variant: 'title-medium', tag: 'h3', label: 'Express priority' },
+  { variant: 'label-large', label: 'DHL-LOCKER' },
 ]
 </script>
 
@@ -135,7 +135,7 @@ const samples: {
       <MText :variant="item.variant" :tag="item.tag">{{ item.label }}</MText>
     </div>
     <MText variant="body-small" color="on-surface-variant" :lines="2">
-      Instrukcja pakowania: umieść wkład chłodzący na dnie kartonu, owiń szkło folią bąbelkową i naklej etykietę ostrzegawczą na górnej klapie.
+      Packing instructions: put the cooling pack at the bottom of the box, wrap the glass in bubble wrap and stick the warning label on the top flap.
     </MText>
   </div>
 </template>
@@ -147,9 +147,9 @@ const samples: {
 <!-- nuxt -->
 <template>
   <div class="space-y-1">
-    <MText variant="headline-medium" tag="h1" weight="medium">Panel magazynu</MText>
+    <MText variant="headline-medium" tag="h1" weight="medium">Warehouse panel</MText>
     <MText variant="body-medium" color="on-surface-variant" align="left">
-      Zmiana poranna: 06:00–14:00
+      Morning shift: 06:00–14:00
     </MText>
   </div>
 </template>

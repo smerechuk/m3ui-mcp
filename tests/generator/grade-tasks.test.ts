@@ -1,5 +1,5 @@
-// Ocena etapu 6: poprawny plik przechodzi, a błędny jest łapany przez check_template, vue-tsc i listę oczekiwanych
-// komponentów (vue-tsc na Windows zwraca CRLF: diagnostyki muszą trafić do właściwego pliku i linii).
+// Stage 6 grading: a valid file passes, and an invalid one is caught by check_template, vue-tsc and the expected
+// component list (vue-tsc on Windows returns CRLF: diagnostics must land on the right file and line).
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 import { gradeRun, loadTasks } from '../../scripts/grade-tasks.ts'
 
 describe('grade-tasks', () => {
-  it('ocenia plik poprawny, błędny i brakujący', () => {
+  it('grades a valid, an invalid and a missing file', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'm3ui-grade-'))
     fs.writeFileSync(path.join(dir, 'pin-verify.vue'), `<script setup lang="ts">
 import { ref } from 'vue'
@@ -24,7 +24,7 @@ const deadline = Date.now() + 60_000
 `)
     fs.writeFileSync(path.join(dir, 'login-form.vue'), `<template>
   <MTextField v-model="email" label="E-mail" variant="solid" />
-  <MButton>Zaloguj</MButton>
+  <MButton>Sign in</MButton>
 </template>
 `)
     const tasks = loadTasks().tasks.filter((t) => ['pin-verify', 'login-form', 'orders-table'].includes(t.id))
@@ -37,7 +37,7 @@ const deadline = Date.now() + 60_000
     expect(grades.get('orders-table')!.problems.map((p) => p.kind)).toEqual(['missing'])
   }, 120_000)
 
-  it('zadania: 30 unikalnych, każde z oczekiwanymi komponentami, które istnieją', () => {
+  it('tasks: 30 unique, each with expected components that exist', () => {
     const { tasks, threshold } = loadTasks()
     expect(tasks).toHaveLength(30)
     expect(new Set(tasks.map((t) => t.id)).size).toBe(30)

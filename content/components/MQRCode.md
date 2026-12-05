@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: ["qrcode-generator"]
 nuxt: { autoImport: true, name: MQRCode }
 related: [MBarcode, MCopyButton, MCard]
-keywords: [qr code, qrcode, matrix barcode, svg, 2d code, scanner, link, label, skaner]
+keywords: [qr code, qrcode, matrix barcode, svg, 2d code, scanner, link, label]
 sources:
   - "pkg:src/qrcode.ts"
   - "pkg:src/components/MQRCode.vue"
@@ -165,12 +165,12 @@ const props = defineProps<{
 
 <template>
   <div class="flex flex-col items-center gap-3 rounded-xl bg-surface-container-low p-6">
-    <p class="text-title-medium text-on-surface">Sparuj stanowisko {{ props.stationName }}</p>
+    <p class="text-title-medium text-on-surface">Pair station {{ props.stationName }}</p>
     <MQRCode
       :value="props.pairingUrl"
       :size="200"
       module-style="dots"
-      :label="`Kod parowania dla ${props.stationName}`"
+      :label="`Pairing code for ${props.stationName}`"
     />
   </div>
 </template>

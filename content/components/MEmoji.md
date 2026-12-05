@@ -53,7 +53,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Accessibility
 
 - **Decorative vs informative**: when `label` is omitted, no `role` or `aria-label` is added; pass `label` whenever the emoji conveys meaning not already in surrounding text, which sets `role="img"` and `aria-label` (source: pkg:src/components/MEmoji.vue:22-23).
-- **No `aria-hidden` by default**: if the emoji is purely decorative alongside visible text (e.g. `"📦 Zamówienie"`), add `aria-hidden="true"` via attribute fallthrough so screen readers do not announce it redundantly (inferred from source: pkg:src/components/MEmoji.vue:19-24).
+- **No `aria-hidden` by default**: if the emoji is purely decorative alongside visible text (e.g. `"📦 Order"`), add `aria-hidden="true"` via attribute fallthrough so screen readers do not announce it redundantly (inferred from source: pkg:src/components/MEmoji.vue:19-24).
 
 ## SSR / Nuxt
 
@@ -83,8 +83,8 @@ import { MEmoji } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <div class="flex items-center gap-2">
-    <MEmoji emoji="✅" :size="20" label="Spakowano" />
-    <span class="text-body-medium text-on-surface">Paczka gotowa do wydania</span>
+    <MEmoji emoji="✅" :size="20" label="Packed" />
+    <span class="text-body-medium text-on-surface">Parcel ready for dispatch</span>
   </div>
 </template>
 ```
@@ -97,9 +97,9 @@ import { MEmoji } from '@m3ui-vue/m3ui-vue'
 import { flagEmoji } from '@m3ui-vue/m3ui-vue'
 
 const shipments = [
-  { id: 'SH-101', country: 'PL', label: 'Polska' },
-  { id: 'SH-102', country: 'DE', label: 'Niemcy' },
-  { id: 'SH-103', country: 'CZ', label: 'Czechy' },
+  { id: 'SH-101', country: 'DE', label: 'Germany' },
+  { id: 'SH-102', country: 'FR', label: 'France' },
+  { id: 'SH-103', country: 'CZ', label: 'Czechia' },
 ]
 </script>
 

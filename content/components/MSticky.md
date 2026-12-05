@@ -71,11 +71,11 @@ import { MBox, MScrollable, MSticky } from '@m3ui-vue/m3ui-vue'
   <MScrollable max-height="240px">
     <MSticky>
       <MBox surface="container-high" padding="sm" border>
-        Sekcja A
+        Section A
       </MBox>
     </MSticky>
     <div class="space-y-2 p-4">
-      <p v-for="i in 20" :key="i">Pozycja {{ i }}</p>
+      <p v-for="i in 20" :key="i">Item {{ i }}</p>
     </div>
   </MScrollable>
 </template>
@@ -125,8 +125,8 @@ const props = defineProps<{
     <div v-for="group in props.zones" :key="group.zone">
       <MSticky :top="0" :z-index="10">
         <MBox surface="container-high" padding="sm" class="flex items-center justify-between border-b border-outline-variant">
-          <MText variant="title-small" weight="medium">Alejka {{ group.zone }}</MText>
-          <MText variant="label-medium" color="on-surface-variant">{{ group.count }} lokalizacji</MText>
+          <MText variant="title-small" weight="medium">Aisle {{ group.zone }}</MText>
+          <MText variant="label-medium" color="on-surface-variant">{{ group.count }} locations</MText>
         </MBox>
       </MSticky>
       <div class="divide-y divide-outline-variant">

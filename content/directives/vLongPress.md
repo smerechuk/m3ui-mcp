@@ -68,12 +68,12 @@ A handler `(event: PointerEvent) => void`, or `{ handler?, duration?, tolerance?
 import { vLongPress } from '@m3ui-vue/m3ui-vue'
 
 function onHold() {
-  console.info('przytrzymano')
+  console.info('held')
 }
 </script>
 
 <template>
-  <div v-long-press="onHold" class="rounded-xl bg-surface-container p-4 text-on-surface">Przytrzymaj</div>
+  <div v-long-press="onHold" class="rounded-xl bg-surface-container p-4 text-on-surface">Hold</div>
 </template>
 ```
 
@@ -89,7 +89,7 @@ const emit = defineEmits<{ toggle: [] }>()
 
 <template>
   <div class="flex items-center gap-3 rounded-lg bg-surface-container px-4 py-3 text-on-surface">
-    <input type="checkbox" :checked="selected" :aria-label="`Zaznacz ${title}`" @change="emit('toggle')">
+    <input type="checkbox" :checked="selected" :aria-label="`Select ${title}`" @change="emit('toggle')">
     <!-- long press is only a shortcut for the checkbox -->
     <span v-long-press="() => emit('toggle')" class="flex-1 select-none text-body-large">{{ title }}</span>
   </div>
@@ -138,7 +138,7 @@ async function copy(text: string) {
 
 <template>
   <button v-long-press="() => copy('SKU-123')" type="button" class="text-body-large text-on-surface">
-    SKU-123 <span v-if="copied" class="text-label-small text-primary">Skopiowano</span>
+    SKU-123 <span v-if="copied" class="text-label-small text-primary">Copied</span>
   </button>
 </template>
 ```
@@ -161,7 +161,7 @@ async function copySku() {
 <template>
   <div class="flex items-center gap-2">
     <span v-long-press="copySku" class="min-w-0 flex-1 truncate text-body-large text-on-surface" :title="name">{{ name }}</span>
-    <MIconButton icon="content_copy" label="Kopiuj SKU" @click="copySku" />
+    <MIconButton icon="content_copy" label="Copy SKU" @click="copySku" />
   </div>
 </template>
 ```

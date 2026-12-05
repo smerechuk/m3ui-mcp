@@ -40,7 +40,7 @@ verified: { by: "d01-directives", at: "2026-11-27", method: "test-read" }
 ## Behavior
 
 - While loading the host gets `data-m3-skeleton="<animation>"` and `aria-busy="true"`; the look comes from `theme.css`, unlayered so it beats the element's own `bg-*`, `text-*`, `border-*` and `shadow-*` utilities: background `on-surface` at 10%, transparent border and text colour, no shadow, `pointer-events: none`, `user-select: none` (source: pkg:src/directives/vSkeleton.ts:28-32; pkg:src/styles/theme.css:487-496).
-- Direct children keep their layout but become `visibility: hidden`: the content still sizes the placeholder. An empty element has no size, so give it stand-in text such as `{{ user?.name ?? 'Ładowanie' }}` or a size (source: pkg:src/styles/theme.css:497; pkg:src/__tests__/vSkeleton.test.ts:43-48; docs@a6729cf:src/pages/directives/v-skeleton.vue).
+- Direct children keep their layout but become `visibility: hidden`: the content still sizes the placeholder. An empty element has no size, so give it stand-in text such as `{{ user?.name ?? 'Loading' }}` or a size (source: pkg:src/styles/theme.css:497; pkg:src/__tests__/vSkeleton.test.ts:43-48; docs@a6729cf:src/pages/directives/v-skeleton.vue).
 - `pulse` fades opacity to 50% and back over 2 s, `wave` adds a `.m3-skeleton-shimmer` span (appended as the last child) with a 1.8 s sweep, `none` is static (source: pkg:src/styles/theme.css:498-518; pkg:src/directives/vSkeleton.ts:33-46).
 - `wave` makes a statically positioned host `position: relative` (only if it was not already positioned) and restores that when loading ends (source: pkg:src/directives/vSkeleton.ts:34-38; pkg:src/directives/vSkeleton.ts:53-56; pkg:src/__tests__/vSkeleton.test.ts:26-41).
 - Corners come from the element: `rounded-full` on a line of text gives the pill of `MSkeleton`'s text variant (source: docs@a6729cf:src/pages/directives/v-skeleton.vue).
@@ -71,7 +71,7 @@ const loading = ref(true)
 </script>
 
 <template>
-  <p v-skeleton="loading" class="w-48 rounded-full text-body-large text-on-surface">Ładowanie nazwy użytkownika</p>
+  <p v-skeleton="loading" class="w-48 rounded-full text-body-large text-on-surface">Loading the user name</p>
 </template>
 ```
 
@@ -86,8 +86,8 @@ defineProps<{ loading: boolean, title?: string, detail?: string }>()
 
 <template>
   <article class="flex flex-col gap-2 rounded-xl bg-surface-container p-4">
-    <h3 v-skeleton="loading" class="w-2/3 rounded-full text-title-medium text-on-surface">{{ title ?? 'Tytuł zamówienia' }}</h3>
-    <p v-skeleton="loading" class="w-full rounded-full text-body-medium text-on-surface-variant">{{ detail ?? 'Szczegóły zamówienia' }}</p>
+    <h3 v-skeleton="loading" class="w-2/3 rounded-full text-title-medium text-on-surface">{{ title ?? 'Order title' }}</h3>
+    <p v-skeleton="loading" class="w-full rounded-full text-body-medium text-on-surface-variant">{{ detail ?? 'Order details' }}</p>
   </article>
 </template>
 ```
@@ -121,7 +121,7 @@ const { data: report, status } = await useFetch<{ title: string }>('/api/report'
 
 <template>
   <h2 v-skeleton="status === 'pending'" class="w-64 rounded-full text-headline-small text-on-surface">
-    {{ report?.title ?? 'Ładowanie raportu' }}
+    {{ report?.title ?? 'Loading the report' }}
   </h2>
 </template>
 ```
@@ -137,7 +137,7 @@ defineProps<{ loading: boolean, number?: string, status?: string }>()
 
 <template>
   <div class="flex items-center justify-between gap-3 rounded-lg bg-surface-container px-4 py-3">
-    <span v-skeleton="loading" class="w-32 rounded-full text-body-large text-on-surface">{{ number ?? 'Numer zamówienia' }}</span>
+    <span v-skeleton="loading" class="w-32 rounded-full text-body-large text-on-surface">{{ number ?? 'Order number' }}</span>
     <span v-skeleton="loading" class="max-w-40 truncate rounded-full text-label-large text-on-surface-variant" :title="status">{{ status ?? 'Status w Base' }}</span>
   </div>
 </template>

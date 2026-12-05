@@ -105,12 +105,12 @@ const emit = defineEmits<{ back: []; search: []; more: [] }>()
 <template>
   <MAppBar bordered>
     <template #leading>
-      <MIconButton icon="arrow_back" label="Wróć" @click="emit('back')" />
+      <MIconButton icon="arrow_back" label="Back" @click="emit('back')" />
     </template>
     <h2 class="truncate text-title-large">{{ title }}</h2>
     <template #trailing>
-      <MIconButton icon="search" label="Szukaj" @click="emit('search')" />
-      <MIconButton icon="more_vert" label="Więcej" @click="emit('more')" />
+      <MIconButton icon="search" label="Search" @click="emit('search')" />
+      <MIconButton icon="more_vert" label="More" @click="emit('more')" />
     </template>
   </MAppBar>
 </template>
@@ -130,14 +130,14 @@ const selected = ref(3)
   <MCard variant="outlined" class="overflow-hidden">
     <MAppBar color="secondary" dense>
       <template #leading>
-        <MIconButton icon="close" label="Wyczyść zaznaczenie" content-color="on-secondary" @click="selected = 0" />
+        <MIconButton icon="close" label="Clear selection" content-color="on-secondary" @click="selected = 0" />
       </template>
-      <span class="text-title-medium">Zaznaczono: {{ selected }}</span>
+      <span class="text-title-medium">Selected: {{ selected }}</span>
       <template #trailing>
-        <MIconButton icon="print" label="Drukuj etykiety" content-color="on-secondary" />
+        <MIconButton icon="print" label="Print labels" content-color="on-secondary" />
       </template>
     </MAppBar>
-    <div class="p-4 text-body-medium">Lista zamówień</div>
+    <div class="p-4 text-body-medium">Order list</div>
   </MCard>
 </template>
 ```
@@ -153,9 +153,9 @@ const open = defineModel<boolean>('open', { default: false })
 <template>
   <MAppBar dense bordered>
     <template #leading>
-      <MIconButton icon="close" label="Zamknij panel" @click="open = false" />
+      <MIconButton icon="close" label="Close the panel" @click="open = false" />
     </template>
-    <span class="truncate text-title-medium">Szczegóły zamówienia</span>
+    <span class="truncate text-title-medium">Order details</span>
   </MAppBar>
 </template>
 ```

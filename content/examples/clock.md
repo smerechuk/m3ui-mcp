@@ -10,7 +10,7 @@ source:
   path: "src/examples/clock"
   github: "https://github.com/m3ui-vue/m3ui-vue-docs/tree/a6729cff7fbc593f6aa7b004e353adb0e874ac86/src/examples/clock"
   site: "https://m3ui.dev/examples/clock"
-keywords: [clock, alarm, timer, stopwatch, world clock, scaffold, undo, zegar, budzik, minutnik, stoper]
+keywords: [clock, alarm, timer, stopwatch, world clock, scaffold, undo]
 sources:
   - "docs@a6729cf:src/examples/clock/README.md"
   - "docs@a6729cf:src/examples/registry.ts:31-37"

@@ -99,10 +99,10 @@ import { MAbsolute, MIconButton, MRelative, MText } from '@m3ui-vue/m3ui-vue'
 <template>
   <MRelative class="h-44 w-72 overflow-hidden rounded-xl bg-surface-container-high">
     <MAbsolute inset class="flex items-end bg-linear-to-t from-scrim/60 to-transparent p-4">
-      <MText variant="title-medium" class="text-white">Paleta #402</MText>
+      <MText variant="title-medium" class="text-white">Pallet #402</MText>
     </MAbsolute>
     <MAbsolute placement="top-right" :offset="8" :z-index="10">
-      <MIconButton icon="zoom_in" variant="filled" label="Powiększ" />
+      <MIconButton icon="zoom_in" variant="filled" label="Zoom in" />
     </MAbsolute>
   </MRelative>
 </template>
@@ -122,12 +122,12 @@ const props = defineProps<{
 <template>
   <MRelative class="h-64 w-full overflow-hidden rounded-xl bg-inverse-surface">
     <MCenter class="h-full text-inverse-on-surface">
-      <span class="text-body-medium">Podgląd skanera</span>
+      <span class="text-body-medium">Scanner preview</span>
     </MCenter>
 
     <MAbsolute placement="top-center" :offset-y="12" :z-index="10">
       <MBox surface="inverse" padding="xs" rounded="full" class="px-3 text-label-medium">
-        Zeskanowano: {{ props.scannedCount }}
+        Scanned: {{ props.scannedCount }}
       </MBox>
     </MAbsolute>
 

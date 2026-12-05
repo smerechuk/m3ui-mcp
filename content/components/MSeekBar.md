@@ -94,7 +94,7 @@ total (or remaining) time and a time preview under the pointer; it keeps moving 
   from the locale template `seekBarValue` ("position of duration"); the name is `label` or the locale `seekBar` (source: pkg:src/components/MSeekBar.vue:501-508; pkg:src/components/MSeekBar.vue:155-157).
 - The end-time button is labelled with the locale keys `seekBarShowRemaining` and `seekBarShowDuration` (source: pkg:src/components/MSeekBar.vue:579-584).
 - Focusable (`tabindex` 0) unless disabled or without a duration, when it drops to -1 and sets `aria-disabled` (source: pkg:src/components/MSeekBar.vue:502; pkg:src/components/MSeekBar.vue:508).
-- Provide the Polish strings through your `M3Locale` (`seekBar`, `seekBarValue`, `seekBarShowRemaining`, `seekBarShowDuration`); the default is English
+- Provide translated strings through your `M3Locale` (`seekBar`, `seekBarValue`, `seekBarShowRemaining`, `seekBarShowDuration`); the default is English
   (source: pkg:src/composables/useLocale.ts:81-84; pkg:src/composables/useLocale.ts:722).
 - Touch: the hit height is 32, 40 or 46px by size; `touch-pan-y` keeps vertical page scrolling working (source: pkg:src/components/MSeekBar.vue:96-101; pkg:src/components/MSeekBar.vue:509).
 
@@ -169,9 +169,9 @@ import { MSeekBar } from '@m3ui-vue/m3ui-vue'
 const position = ref(95)
 const showRemaining = ref(false)
 const chapters: { start: number; title?: string }[] = [
-  { start: 0, title: 'Wstęp' },
-  { start: 60, title: 'Główna część' },
-  { start: 240, title: 'Podsumowanie' },
+  { start: 0, title: 'Intro' },
+  { start: 60, title: 'Main part' },
+  { start: 240, title: 'Summary' },
 ]
 const buffered: [number, number][] = [[0, 130], [200, 260]]
 </script>
@@ -187,11 +187,11 @@ const buffered: [number, number][] = [[0, 130], [200, 260]]
     variant="wavy"
     time="sides"
     :key-step="10"
-    label="Postęp nagrania"
+    label="Recording progress"
   >
     <template #preview="{ formatted, chapter }">
       <div class="rounded-full bg-inverse-surface px-3 py-1 text-label-medium text-inverse-on-surface">
-        {{ chapter?.title ?? 'Początek' }} · {{ formatted }}
+        {{ chapter?.title ?? 'Start' }} · {{ formatted }}
       </div>
     </template>
   </MSeekBar>

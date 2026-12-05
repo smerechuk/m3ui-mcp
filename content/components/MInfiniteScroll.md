@@ -186,8 +186,8 @@ async function loadNext() {
   <MInfiniteScroll
     :loading="loading"
     :ended="ended"
-    loading-text="Ładowanie ruchów..."
-    end-text="Brak starszych wpisów"
+    loading-text="Loading movements..."
+    end-text="No older entries"
     @load="loadNext"
   >
     <MList>
@@ -213,7 +213,7 @@ const ended = ref(true)
 </script>
 
 <template>
-  <MInfiniteScroll :loading="loading" :ended="ended" end-text="Koniec listy">
+  <MInfiniteScroll :loading="loading" :ended="ended" end-text="End of list">
     <MList>
       <MListItem v-for="code in items" :key="code" :title="code" />
     </MList>

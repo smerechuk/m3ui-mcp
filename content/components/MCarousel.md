@@ -75,7 +75,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 - **Background and padding**: item wrappers use `bg-surface-container-highest`; `contentPadding` adds scroll-axis padding at both ends under which items scroll (source: pkg:src/components/MCarousel.vue:75; pkg:src/components/MCarousel.vue:598).
 - **Sizing**: the root is a block-level `div.m3-carousel` (`relative overflow-hidden`), so it fills the parent width. Pass `height` as a CSS length string (e.g. `"280px"`): it is written as an inline `style="height: ..."`, and for a horizontal non-`full-screen` carousel an inline `205px` is applied even when `height` is omitted, so a Tailwind `h-*` class on `<MCarousel>` loses to it. Height classes only work for `orientation="vertical"` and `variant="full-screen"`, where no inline height is set. `class` and other attrs fall through to the root (source: pkg:src/components/MCarousel.vue:154-156; pkg:src/components/MCarousel.vue:580-584).
 - **Item box**: every item wrapper is `absolute left-0 top-0 overflow-hidden` with an inline `width` (horizontal) or `height` (vertical) equal to the full unmasked item size, so content in `#item` is laid out at the full size and only revealed through the `clip-path` mask; content that depends on viewport width (centred text, right-aligned badges) sits outside the visible slice while the item is masked. Use `--m3-carousel-mask-start` / `--m3-carousel-mask-size` to stay inside it (source: pkg:src/components/MCarousel.vue:216-226; pkg:src/components/MCarousel.vue:596-604).
-- **Default label is single-line**: the label span is `whitespace-nowrap` with no `truncate`, positioned 16 px from the mask start, so a long (for example Polish) label is cut by the mask and not ellipsised. Keep `label` short or render your own `#item` (source: pkg:src/components/MCarousel.vue:614-619).
+- **Default label is single-line**: the label span is `whitespace-nowrap` with no `truncate`, positioned 16 px from the mask start, so a long (for example translated) label is cut by the mask and not ellipsised. Keep `label` short or render your own `#item` (source: pkg:src/components/MCarousel.vue:614-619).
 
 ## Accessibility
 
@@ -97,15 +97,15 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 import { MCarousel } from '@m3ui-vue/m3ui-vue'
 
 const items = [
-  { src: '/photos/zone-a.jpg', alt: 'Strefa A', label: 'Strefa A' },
-  { src: '/photos/zone-b.jpg', alt: 'Strefa B', label: 'Strefa B' },
-  { src: '/photos/zone-c.jpg', alt: 'Strefa C', label: 'Strefa C' },
-  { src: '/photos/zone-d.jpg', alt: 'Strefa D', label: 'Strefa D' },
+  { src: '/photos/zone-a.jpg', alt: 'Zone A', label: 'Zone A' },
+  { src: '/photos/zone-b.jpg', alt: 'Zone B', label: 'Zone B' },
+  { src: '/photos/zone-c.jpg', alt: 'Zone C', label: 'Zone C' },
+  { src: '/photos/zone-d.jpg', alt: 'Zone D', label: 'Zone D' },
 ]
 </script>
 
 <template>
-  <MCarousel :items="items" label="Strefy magazynu" />
+  <MCarousel :items="items" label="Warehouse zones" />
 </template>
 ```
 
@@ -120,9 +120,9 @@ interface Slide { src: string; alt?: string; label?: string }
 
 const current = ref(0)
 const items: Slide[] = [
-  { src: '/img/dock-1.jpg', alt: 'Rampa 1', label: 'Rampa 1' },
-  { src: '/img/dock-2.jpg', alt: 'Rampa 2', label: 'Rampa 2' },
-  { src: '/img/dock-3.jpg', alt: 'Rampa 3', label: 'Rampa 3' },
+  { src: '/img/dock-1.jpg', alt: 'Dock 1', label: 'Dock 1' },
+  { src: '/img/dock-2.jpg', alt: 'Dock 2', label: 'Dock 2' },
+  { src: '/img/dock-3.jpg', alt: 'Dock 3', label: 'Dock 3' },
 ]
 
 function onPick(item: Slide, index: number) {
@@ -138,10 +138,10 @@ function onPick(item: Slide, index: number) {
       variant="hero"
       height="280px"
       :content-padding="16"
-      label="Stanowiska załadunku"
+      label="Loading stations"
       @item-click="onPick"
     />
-    <p class="text-body-small text-on-surface-variant">Aktywne stanowisko: {{ current + 1 }} / {{ items.length }}</p>
+    <p class="text-body-small text-on-surface-variant">Active station: {{ current + 1 }} / {{ items.length }}</p>
   </div>
 </template>
 ```
@@ -159,10 +159,10 @@ interface DockSlide {
 }
 
 const slides: DockSlide[] = [
-  { id: 'D1', title: 'Brama 1', pallets: 14, src: '/img/gate-1.jpg' },
-  { id: 'D2', title: 'Brama 2', pallets: 8, src: '/img/gate-2.jpg' },
-  { id: 'D3', title: 'Brama 3', pallets: 22, src: '/img/gate-3.jpg' },
-  { id: 'D4', title: 'Brama 4', pallets: 5, src: '/img/gate-4.jpg' },
+  { id: 'D1', title: 'Gate 1', pallets: 14, src: '/img/gate-1.jpg' },
+  { id: 'D2', title: 'Gate 2', pallets: 8, src: '/img/gate-2.jpg' },
+  { id: 'D3', title: 'Gate 3', pallets: 22, src: '/img/gate-3.jpg' },
+  { id: 'D4', title: 'Gate 4', pallets: 5, src: '/img/gate-4.jpg' },
 ]
 
 const active = ref(0)
@@ -177,7 +177,7 @@ const active = ref(0)
     height="220px"
     :content-padding="16"
     fling-behavior="multi-browse"
-    label="Bramy wysyłkowe"
+    label="Shipping gates"
   >
     <template #item="{ item }">
       <div class="relative size-full">
@@ -187,7 +187,7 @@ const active = ref(0)
           style="inset-inline-start: calc(var(--m3-carousel-mask-start, 0px) + 12px)"
         >
           <p class="text-title-small">{{ item.title }}</p>
-          <p class="text-body-small opacity-85">{{ item.pallets }} palet</p>
+          <p class="text-body-small opacity-85">{{ item.pallets }} pallets</p>
         </div>
       </div>
     </template>

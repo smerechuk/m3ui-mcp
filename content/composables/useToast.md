@@ -86,7 +86,7 @@ const toast = useToast()
 </script>
 
 <template>
-  <MButton @click="toast.success('Zapisano zmiany')">Zapisz</MButton>
+  <MButton @click="toast.success('Changes saved')">Save</MButton>
 </template>
 ```
 
@@ -101,19 +101,19 @@ const toast = useToast()
 async function save() {
   try {
     await fetch('/api/save', { method: 'POST' })
-    toast.success('Zapisano')
+    toast.success('Saved')
   } catch {
     // an action prevents merging with an identical toast and the click dismisses it
-    toast.error('Nie udało się zapisać', {
+    toast.error('Could not save', {
       duration: 0,
-      action: { label: 'Ponów', onClick: save },
+      action: { label: 'Retry', onClick: save },
     })
   }
 }
 </script>
 
 <template>
-  <MButton @click="save">Zapisz</MButton>
+  <MButton @click="save">Save</MButton>
 </template>
 ```
 
@@ -129,24 +129,24 @@ const toast = useToast()
 toast.position.value = 'top-center'
 
 async function archive(id: string) {
-  const t = toast.loading('Archiwizuję…')
+  const t = toast.loading('Archiving…')
   try {
     await fetch(`/api/items/${id}/archive`, { method: 'POST' })
     toast.update(t, {
       loading: false,
       variant: 'success',
-      message: 'Zarchiwizowano',
+      message: 'Archived',
       duration: 8000,
-      action: { label: 'Cofnij', onClick: () => fetch(`/api/items/${id}/restore`, { method: 'POST' }) },
+      action: { label: 'Undo', onClick: () => fetch(`/api/items/${id}/restore`, { method: 'POST' }) },
     })
   } catch {
-    toast.update(t, { loading: false, variant: 'error', message: 'Nie udało się zarchiwizować', duration: 6000 })
+    toast.update(t, { loading: false, variant: 'error', message: 'Could not archive', duration: 6000 })
   }
 }
 </script>
 
 <template>
-  <MButton variant="outlined" @click="archive('a1')">Archiwizuj</MButton>
+  <MButton variant="outlined" @click="archive('a1')">Archive</MButton>
 </template>
 ```
 
@@ -159,13 +159,13 @@ const toast = useM3Toast()
 </script>
 
 <template>
-  <MButton @click="toast.info('Skopiowano numer')">Kopiuj</MButton>
+  <MButton @click="toast.info('Number copied')">Copy</MButton>
 </template>
 ```
 
 ### Scenario: scan feedback on the warehouse phone
 
-One short message per scan; an unknown code stays until the picker acts. Texts in Polish; no sample data beyond the scanned code the caller passes in.
+One short message per scan; an unknown code stays until the picker acts. Short texts; no sample data beyond the scanned code the caller passes in.
 
 ```vue
 <script setup lang="ts">
@@ -176,12 +176,12 @@ toast.position.value = 'top-center' // keep the bottom edge free for the primary
 
 function onScanned(code: string, found: boolean, rescan: () => void) {
   if (found) {
-    toast.success(`Zeskanowano ${code}`, { duration: 1500 })
+    toast.success(`Scanned ${code}`, { duration: 1500 })
     return
   }
-  toast.error(`Nie znaleziono kodu ${code}`, {
+  toast.error(`Code ${code} not found`, {
     duration: 0,
-    action: { label: 'Skanuj ponownie', onClick: rescan },
+    action: { label: 'Scan again', onClick: rescan },
   })
 }
 

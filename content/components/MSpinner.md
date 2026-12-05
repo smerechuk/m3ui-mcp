@@ -38,7 +38,7 @@ A small, indeterminate loading ring that takes the current text colour: a plain 
 - A page or panel loading for more than a moment: `MLoadingIndicator` (M3 Expressive's replacement for indeterminate circles) or a skeleton (`MSkeleton`).
 - Known progress: `MProgressBar` or `MCircleProgressBar`.
 - Blocking the whole screen: `MLoadingOverlay`.
-- Do not spin a tiny ring and also write "Ładowanie…" twice; the component already carries an accessible label.
+- Do not spin a tiny ring and also write "Loading…" twice; the component already carries an accessible label.
 
 ## Anatomy and variants
 
@@ -62,8 +62,8 @@ A small, indeterminate loading ring that takes the current text colour: a plain 
 ## Accessibility
 
 - `role="status"` with `aria-label` from `label`, falling back to locale key `loading` (English "Loading") (source: pkg:src/components/MSpinner.vue:72-73; pkg:src/__tests__/MSpinner.test.ts:18-26).
-- `role="status"` is an implicit polite live region, but the label is an attribute, not text content, so most screen readers do not announce it on insertion; if the user must hear "ładowanie", add a visible or visually hidden text next to it (inferred from source: pkg:src/components/MSpinner.vue:68-74).
-- Several spinners on one screen produce several "Loading" statuses; give each a distinct `label` in Polish ("Ładowanie koszyka").
+- `role="status"` is an implicit polite live region, but the label is an attribute, not text content, so most screen readers do not announce it on insertion; if the user must hear "loading", add a visible or visually hidden text next to it (inferred from source: pkg:src/components/MSpinner.vue:68-74).
+- Several spinners on one screen produce several "Loading" statuses; give each a distinct `label` ("Loading the basket").
 
 ## SSR / Nuxt
 
@@ -93,8 +93,8 @@ import { MSpinner } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <p class="flex items-center gap-2 text-body-medium text-on-surface-variant">
-    <MSpinner :size="18" label="Wczytywanie zamówień" class="text-primary" />
-    Wczytywanie zamówień…
+    <MSpinner :size="18" label="Loading orders" class="text-primary" />
+    Loading orders…
   </p>
 </template>
 ```
@@ -117,8 +117,8 @@ async function run() {
 
 <template>
   <div class="flex items-center gap-3">
-    <MButton :disabled="state === 'busy'" @click="run">Pobierz etykietę</MButton>
-    <MSpinner v-if="state === 'busy'" wavy :size="28" label="Pobieranie etykiety" class="text-tertiary" />
+    <MButton :disabled="state === 'busy'" @click="run">Download label</MButton>
+    <MSpinner v-if="state === 'busy'" wavy :size="28" label="Downloading the label" class="text-tertiary" />
     <MIcon v-else-if="state === 'done'" name="check_circle" class="text-success" />
   </div>
 </template>
@@ -133,7 +133,7 @@ defineProps<{ syncing: boolean }>()
 </script>
 
 <template>
-  <MSpinner v-if="syncing" :size="16" label="Synchronizacja" class="text-on-surface-variant" />
+  <MSpinner v-if="syncing" :size="16" label="Syncing" class="text-on-surface-variant" />
 </template>
 ```
 
@@ -142,7 +142,7 @@ defineProps<{ syncing: boolean }>()
 - No `color` prop: forgetting a text colour on a dark surface leaves it the inherited colour, which can be low-contrast (source: pkg:src/components/MSpinner.vue:78; pkg:dist/api.json).
 - `size` below about 12 makes the wavy radius tiny and the stroke (3px fixed) dominate; use the plain ring for small sizes (inferred from source: pkg:src/components/MSpinner.vue:26-32).
 - It is indeterminate only; a looped spinner for a task with known progress hides information, use `MProgressBar` (source: pkg:dist/api.json).
-- Without a Polish locale the status label is English "Loading" (source: pkg:src/__tests__/MSpinner.test.ts:18-21).
+- Without a locale the status label is English "Loading" (source: pkg:src/__tests__/MSpinner.test.ts:18-21).
 
 ## Demo
 

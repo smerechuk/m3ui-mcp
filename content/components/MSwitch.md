@@ -34,7 +34,7 @@ an optional check icon in the thumb.
 
 ### When to use
 
-- A setting or preference that takes effect immediately and is either on or off ("Dźwięk po skanie").
+- A setting or preference that takes effect immediately and is either on or off ("Sound after a scan").
 - A trailing control in a list row of settings (`MListItem`); since 1.4.2 pressing it no longer presses the whole row
   (source: lib@ed784d6:CHANGELOG.md:284).
 
@@ -100,7 +100,7 @@ const sound = ref(true)
 </script>
 
 <template>
-  <MSwitch v-model="sound" label="Dźwięk po skanie" />
+  <MSwitch v-model="sound" label="Sound after a scan" />
 </template>
 ```
 
@@ -121,10 +121,10 @@ const settings = reactive({
 
 <template>
   <div class="flex flex-col gap-1">
-    <MSwitch v-model="settings.sound" label="Dźwięk po skanie" />
-    <MSwitch v-model="settings.vibration" label="Wibracja" icon />
-    <MSwitch v-model="settings.autoNext" :icon="false" label="Następna pozycja automatycznie" />
-    <MSwitch v-model="settings.lowStockAlert" color="error" label="Alert o niskim stanie" />
+    <MSwitch v-model="settings.sound" label="Sound after a scan" />
+    <MSwitch v-model="settings.vibration" label="Vibration" icon />
+    <MSwitch v-model="settings.autoNext" :icon="false" label="Go to the next item automatically" />
+    <MSwitch v-model="settings.lowStockAlert" color="error" label="Low stock alert" />
   </div>
 </template>
 ```
@@ -153,7 +153,7 @@ async function save(value: boolean) {
 </script>
 
 <template>
-  <MListItem title="Powiadomienia e-mail" description="Podsumowanie dnia na skrzynkę">
+  <MListItem title="Email notifications" description="A daily summary in your inbox">
     <template #trailing>
       <MSwitch :model-value="emailAlerts" :disabled="saving" :icon="false" @update:model-value="save" />
     </template>

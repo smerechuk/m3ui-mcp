@@ -113,9 +113,9 @@ const size = ref('m')
 
 <template>
   <div class="flex flex-col gap-2">
-    <MRadio v-model="size" value="s" label="Mały" />
-    <MRadio v-model="size" value="m" label="Średni" />
-    <MRadio v-model="size" value="l" label="Duży" />
+    <MRadio v-model="size" value="s" label="Small" />
+    <MRadio v-model="size" value="m" label="Medium" />
+    <MRadio v-model="size" value="l" label="Large" />
   </div>
 </template>
 ```
@@ -132,10 +132,10 @@ const delivery = ref<'courier' | 'locker' | 'pickup'>('courier')
 
 <template>
   <div role="radiogroup" aria-labelledby="delivery-heading" class="flex flex-col gap-2">
-    <h3 id="delivery-heading" class="text-label-large text-on-surface-variant">Dostawa</h3>
-    <MRadio v-model="delivery" value="courier" label="Kurier" />
-    <MRadio v-model="delivery" value="locker" label="Paczkomat" color="secondary" />
-    <MRadio v-model="delivery" value="pickup" label="Odbiór osobisty" disabled />
+    <h3 id="delivery-heading" class="text-label-large text-on-surface-variant">Delivery</h3>
+    <MRadio v-model="delivery" value="courier" label="Courier" />
+    <MRadio v-model="delivery" value="locker" label="Parcel locker" color="secondary" />
+    <MRadio v-model="delivery" value="pickup" label="In-person pickup" disabled />
   </div>
 </template>
 ```
@@ -153,8 +153,8 @@ import { MCard, MRadio } from '@m3ui-vue/m3ui-vue'
 interface Plan { id: string; name: string; description: string }
 
 const plans: Plan[] = [
-  { id: 'basic', name: 'Podstawowy', description: 'Jedno stanowisko' },
-  { id: 'team', name: 'Zespołowy', description: 'Do dziesięciu stanowisk' },
+  { id: 'basic', name: 'Basic', description: 'One station' },
+  { id: 'team', name: 'Team', description: 'Up to ten stations' },
 ]
 const selected = ref<string>(plans[0].id)
 </script>
@@ -179,7 +179,7 @@ const carrierId = defineModel<string | null>({ default: null })
 
 <template>
   <div role="radiogroup" aria-labelledby="carrier-heading" class="flex flex-col gap-1">
-    <h3 id="carrier-heading" class="text-label-large text-on-surface-variant">Przewoźnik</h3>
+    <h3 id="carrier-heading" class="text-label-large text-on-surface-variant">Carrier</h3>
     <MRadio
       v-for="carrier in props.carriers"
       :key="carrier.id"

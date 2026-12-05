@@ -32,7 +32,7 @@ Wraps one trigger element and shows a floating label on mouse hover, keyboard fo
 ### When to use
 
 - Name an icon-only control (an `MIconButton`) or explain an abbreviation. It supplements, it must not carry required information, because touch users need a long press to see it (source: pkg:src/composables/_tooltipTrigger.ts:4-6).
-- Rich variant: a short explanation with an action ("Dowiedz się więcej") anchored to a control (source: pkg:src/components/MTooltip.vue:99-118).
+- Rich variant: a short explanation with an action ("Learn more") anchored to a control (source: pkg:src/components/MTooltip.vue:99-118).
 - To tooltip an element without adding a wrapper, use the `v-tooltip` directive (`vTooltip`) instead; same plain tooltip input (source: pkg:dist/api.json).
 
 ### When not to use
@@ -89,8 +89,8 @@ import { MIconButton, MTooltip } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MTooltip text="Drukuj etykietę">
-    <MIconButton icon="print" label="Drukuj etykietę" />
+  <MTooltip text="Print label">
+    <MIconButton icon="print" label="Print label" />
   </MTooltip>
 </template>
 ```
@@ -103,8 +103,8 @@ import { MIconButton, MTooltip } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MTooltip text="Skanuj kod" placement="left" :delay="300">
-    <MIconButton icon="qr_code_scanner" label="Skanuj kod" />
+  <MTooltip text="Scan code" placement="left" :delay="300">
+    <MIconButton icon="qr_code_scanner" label="Scan code" />
   </MTooltip>
 </template>
 ```
@@ -123,13 +123,13 @@ function openHelp() {
 </script>
 
 <template>
-  <MTooltip rich text="Stan magazynowy" placement="bottom">
+  <MTooltip rich text="Stock level" placement="bottom">
     <MIcon name="info" />
     <template #content>
-      Liczba sztuk dostępnych do zebrania, bez rezerwacji innych zamówień.
+      Units available to pick, excluding those reserved by other orders.
     </template>
     <template #actions>
-      <MButton variant="text" @click="openHelp">Dowiedz się więcej</MButton>
+      <MButton variant="text" @click="openHelp">Learn more</MButton>
     </template>
   </MTooltip>
 </template>
@@ -143,7 +143,7 @@ import { vTooltip, MIconButton } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MIconButton v-tooltip="'Zapisz'" icon="save" label="Zapisz" />
+  <MIconButton v-tooltip="'Save'" icon="save" label="Save" />
 </template>
 ```
 
@@ -152,8 +152,8 @@ import { vTooltip, MIconButton } from '@m3ui-vue/m3ui-vue'
 ```vue
 <!-- nuxt -->
 <template>
-  <MTooltip text="Odśwież dane" placement="bottom">
-    <MIconButton icon="sync" label="Odśwież dane" />
+  <MTooltip text="Refresh data" placement="bottom">
+    <MIconButton icon="sync" label="Refresh data" />
   </MTooltip>
 </template>
 ```

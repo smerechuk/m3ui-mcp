@@ -38,9 +38,9 @@
     "button",
     "action",
     "cta",
-    "przycisk",
-    "akcja",
-    "zatwierdź"
+    "push button",
+    "press",
+    "submit"
    ],
    "text": "variant color type disabled loading icon iconFilled iconPos size shape to rippleColor contentColor"
   },
@@ -110,9 +110,9 @@
    "keywords": [
     "table",
     "data table",
-    "tabela",
-    "sortowanie",
-    "paginacja"
+    "grid",
+    "sorting",
+    "pages"
    ],
    "text": "columns rows loading emptyText rowKey selectable selectOnRowClick modelValue perPage searchable expandable striped dense stickyHeader groupBy columnToggle exportable serverSide total page searchPlaceholder selectedText recordsText expandLabel columnsLabel exportLabel noGroupText minHeight"
   },
@@ -127,9 +127,9 @@
    "keywords": [
     "dialog",
     "modal",
-    "okno dialogowe",
-    "okno",
-    "potwierdzenie"
+    "popup window",
+    "popup",
+    "confirmation"
    ],
    "text": "modelValue title maxWidth maxHeight persistent fullscreen closeLabel closable bare"
   },
@@ -165,8 +165,8 @@
    "entry": "@m3ui-vue/m3ui-vue",
    "keywords": [
     "floor plan",
-    "plan pomieszczeń",
-    "magazyn"
+    "floor plan",
+    "warehouse"
    ],
    "text": "width height statuses editable grid showGrid tableSnap subgrid chairs measure seatNumbers decorKinds rotatable cellSize zoomable maxZoom zoomControls backgroundImage backgroundBox backgroundOpacity tableOrigin overlap resizeSnap resizable dragMerged selectable transferable canTransfer canMerge label tables merges selection areas walls decor tool picked zoom"
   },
@@ -215,7 +215,7 @@
     "mask",
     "phone mask",
     "maska",
-    "pole z maską"
+    "masked field"
    ],
    "text": "modelValue label mask variant error errorLabel hint disabled required leadingIcon clearable fieldBg debounce"
   },
@@ -274,8 +274,8 @@
    "keywords": [
     "snackbar",
     "toast",
-    "powiadomienie",
-    "komunikat"
+    "notification",
+    "message"
    ],
    "text": "closeAriaLabel"
   },
@@ -301,9 +301,9 @@
    "keywords": [
     "input",
     "text field",
-    "pole tekstowe",
-    "pole",
-    "formularz"
+    "text box",
+    "input box",
+    "form"
    ],
    "text": "modelValue label type variant error errorLabel hint disabled required multiline rows autoGrow maxRows autocomplete leadingIcon clearable fieldBg debounce"
   },
@@ -395,7 +395,7 @@
    "keywords": [
     "toast",
     "snackbar",
-    "powiadomienie"
+    "notification"
    ],
    "text": ""
   },
@@ -420,7 +420,7 @@
    "entry": "@m3ui-vue/m3ui-vue",
    "keywords": [
     "ripple",
-    "fala"
+    "wave"
    ],
    "text": ""
   },
@@ -446,7 +446,7 @@
    "keywords": [
     "dashboard",
     "panel",
-    "statystyki"
+    "statistics"
    ],
    "text": "MButton MCard"
   },
@@ -460,10 +460,10 @@
    "entry": null,
    "keywords": [
     "color",
-    "kolor",
+    "colour",
     "surface",
-    "tło",
-    "Role kolorów"
+    "backdrop",
+    "Color roles"
    ],
    "text": "Fixture: use surface container roles for depth."
   },
@@ -478,10 +478,10 @@
    "keywords": [
     "motion",
     "spring",
-    "ruch",
-    "animacja",
-    "sprężyna",
-    "Ruch sprężynowy"
+    "movement",
+    "animation",
+    "spring",
+    "Spring motion"
    ],
    "text": "Fixture: spatial springs move, effects springs fade."
   },
@@ -600,8 +600,8 @@
     "remove item",
     "trash",
     "waste",
-    "usuń",
-    "kosz"
+    "delete",
+    "trash"
    ],
    "text": ""
   },
@@ -706,9 +706,9 @@
     "supply",
     "three dimensional",
     "warehouse",
-    "magazyn",
-    "paczka",
-    "karton"
+    "storage",
+    "parcel",
+    "box"
    ],
    "text": ""
   },
@@ -758,9 +758,9 @@
     "url",
     "urls",
     "website",
-    "skaner",
-    "skanuj",
-    "kod kreskowy"
+    "reader",
+    "scan",
+    "bar code"
    ],
    "text": ""
   },
@@ -805,8 +805,8 @@
     "tool",
     "view",
     "zoom",
-    "szukaj",
-    "wyszukaj"
+    "search",
+    "look up"
    ],
    "text": ""
   },
@@ -867,7 +867,7 @@
    "category": null,
    "entry": null,
    "keywords": [
-    "Opcje modułu"
+    "Module options"
    ],
    "text": "cookies themeScript"
   },
@@ -876,14 +876,14 @@
    "kind": "recipe",
    "name": "confirm-destructive-action",
    "title": "Confirm a destructive action",
-   "summary": "Potwierdzenie destrukcyjnej akcji",
+   "summary": "Confirm a destructive action",
    "category": null,
    "entry": null,
    "keywords": [
     "confirm",
     "delete",
-    "potwierdzenie",
-    "usuń"
+    "confirmation",
+    "delete"
    ],
    "text": "MDialog MButton"
   },
@@ -1157,7 +1157,7 @@
    "entry": null,
    "keywords": [
     "color",
-    "Tekst pomocniczy, drugorzędny"
+    "Supporting, secondary text"
    ],
    "text": "bg-on-surface-variant text-on-surface-variant border-on-surface-variant"
   },
@@ -1431,7 +1431,7 @@
    "entry": null,
    "keywords": [
     "color",
-    "Tło karty lub arkusza na powierzchni"
+    "Card or sheet background on a surface"
    ],
    "text": "bg-surface-container text-surface-container border-surface-container"
   },

@@ -80,8 +80,8 @@ const selected = computed(() => gantt.tasks.value.find((t) => t.id === gantt.sel
 
 <template>
   <p class="px-4 py-2 text-body-medium">
-    Koniec planu: {{ gantt.criticalPath.value.finish || '–' }}
-    <span v-if="selected"> · {{ selected.name }}: luz {{ gantt.criticalPath.value.slack[selected.id] }} dni</span>
+    Plan end: {{ gantt.criticalPath.value.finish || '–' }}
+    <span v-if="selected"> · {{ selected.name }}: slack {{ gantt.criticalPath.value.slack[selected.id] }} days</span>
   </p>
 </template>
 ```
@@ -118,7 +118,7 @@ const gantt = useGantt()
 
 function addAfterSelection() {
   const id = crypto.randomUUID()
-  gantt.addTasks({ id, name: 'Nowe zadanie', start: props.today, end: props.today }, { after: gantt.selection.value[0] })
+  gantt.addTasks({ id, name: 'New task', start: props.today, end: props.today }, { after: gantt.selection.value[0] })
   gantt.setSelection([id])
   gantt.scrollToTask(id)
 }
@@ -126,9 +126,9 @@ function addAfterSelection() {
 
 <template>
   <div class="flex flex-wrap gap-2 px-4 py-2">
-    <MButton variant="tonal" icon="add" :disabled="gantt.readonly.value" @click="addAfterSelection">Dodaj zadanie</MButton>
-    <MButton variant="text" icon="event_repeat" :disabled="gantt.readonly.value" @click="gantt.schedule({ mode: 'asap' })">Przelicz</MButton>
-    <MButton variant="text" icon="undo" :disabled="!gantt.canUndo.value" @click="gantt.undo()">Cofnij</MButton>
+    <MButton variant="tonal" icon="add" :disabled="gantt.readonly.value" @click="addAfterSelection">Add task</MButton>
+    <MButton variant="text" icon="event_repeat" :disabled="gantt.readonly.value" @click="gantt.schedule({ mode: 'asap' })">Reschedule</MButton>
+    <MButton variant="text" icon="undo" :disabled="!gantt.canUndo.value" @click="gantt.undo()">Undo</MButton>
   </div>
 </template>
 ```
@@ -155,7 +155,7 @@ function showBottleneck() {
 </script>
 
 <template>
-  <MButton variant="outlined" icon="priority_high" @click="showBottleneck">Pokaż wąskie gardło</MButton>
+  <MButton variant="outlined" icon="priority_high" @click="showBottleneck">Show the bottleneck</MButton>
   <MGantt ref="chart" v-model:tasks="tasks" critical-path class="h-96" />
 </template>
 ```
@@ -174,7 +174,7 @@ const tasks = ref<GanttTask[]>([])
 <template>
   <MGantt v-slot="{ gantt }" v-model:tasks="tasks" class="h-96">
     <MGanttControls />
-    <MButton variant="text" icon="fit_screen" @click="gantt.fit()">Dopasuj</MButton>
+    <MButton variant="text" icon="fit_screen" @click="gantt.fit()">Fit</MButton>
   </MGantt>
 </template>
 ```
@@ -192,7 +192,7 @@ const done = computed(() => gantt.tasks.value.filter((t) => (t.progress ?? 0) >=
 </script>
 
 <template>
-  <p>Zakończone: {{ done }} z {{ gantt.tasks.value.length }}</p>
+  <p>Finished: {{ done }} of {{ gantt.tasks.value.length }}</p>
 </template>
 ```
 
@@ -212,7 +212,7 @@ const slack = computed(() => (zone.value ? gantt.criticalPath.value.slack[zone.v
 
 <template>
   <p v-if="zone" role="status">
-    {{ zone.name }}: {{ slack === 0 ? 'na ścieżce krytycznej' : `zapas ${slack} dni` }}
+    {{ zone.name }}: {{ slack === 0 ? 'on the critical path' : `${slack} days of slack` }}
   </p>
 </template>
 ```

@@ -106,7 +106,7 @@ import { MShape } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MShape shape="Flower" class="h-32 w-32">
-    <img src="/images/sample.jpg" alt="Przykładowe zdjęcie" class="h-full w-full object-cover" />
+    <img src="/images/sample.jpg" alt="Sample photo" class="h-full w-full object-cover" />
   </MShape>
 </template>
 ```
@@ -140,7 +140,7 @@ const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-redu
         <MIcon :name="done ? 'check' : 'hourglass_top'" :size="40" />
       </span>
     </div>
-    <MButton variant="tonal" @click="done = !done">{{ done ? 'Cofnij' : 'Zakończ' }}</MButton>
+    <MButton variant="tonal" @click="done = !done">{{ done ? 'Undo' : 'Finish' }}</MButton>
   </div>
 </template>
 ```
@@ -161,7 +161,7 @@ const options = shapeNames.map((s) => ({ label: s, value: s }))
 <template>
   <div class="flex items-center gap-6">
     <MShape :shape="current" class="h-20 w-20 text-tertiary" />
-    <MSelect v-model="current" :options="options" label="Kształt" />
+    <MSelect v-model="current" :options="options" label="Shape" />
   </div>
 </template>
 ```
@@ -178,7 +178,7 @@ const options = shapeNames.map((s) => ({ label: s, value: s }))
         <MIcon name="inventory_2" :size="40" />
       </span>
     </div>
-    <p class="text-title-medium">Brak zamówień do zebrania</p>
+    <p class="text-title-medium">No orders to pick</p>
   </div>
 </template>
 ```

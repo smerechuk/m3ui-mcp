@@ -22,7 +22,7 @@ principles:
     mechanisms:
       - kind: prop
         ref: "MButton.variant"
-        note: "e.g. <MButton variant='filled'>Zatwierdź</MButton> next to <MButton variant='text'>Anuluj</MButton>."
+        note: "e.g. <MButton variant='filled'>Approve</MButton> next to <MButton variant='text'>Cancel</MButton>."
       - kind: component
         ref: "MConfirmDialog"
         note: "Confirmation dialog with confirm and cancel already arranged."
@@ -161,8 +161,8 @@ import { MButton } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <div class="flex flex-col gap-3">
-    <MButton size="md" icon="check" class="w-full">Zatwierdź</MButton>
-    <MButton variant="text">Pomiń</MButton>
+    <MButton size="md" icon="check" class="w-full">Approve</MButton>
+    <MButton variant="text">Skip</MButton>
   </div>
 </template>
 ```
@@ -171,10 +171,10 @@ Spacing between groups: use Tailwind `gap-*` or `MStack`; `MSection` for titled 
 
 ## Application guide
 
-- **Warehouse phone**: one `filled` `md` (or larger) button at the bottom per step ("Potwierdź", "Następna pozycja"); the
+- **Warehouse phone**: one `filled` `md` (or larger) button at the bottom per step ("Confirm", "Next item"); the
   quantity or location shown in `text-display-small-emphasized`; supporting info in `on-surface-variant`, no extra boxes.
 - Destructive actions (cancel the pick) are `outlined` or `text` with `color="error"`, never the dominant fill.
-- **Admin**: the page's single primary action (e.g. "Przypisz") is `filled sm`; row actions `text` or `MIconButton`;
+- **Admin**: the page's single primary action (e.g. "Assign") is `filled sm`; row actions `text` or `MIconButton`;
   avoid `elevated` in tables. Status via `MChip`, not by large fills.
 
 ## Pitfalls

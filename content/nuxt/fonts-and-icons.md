@@ -88,7 +88,7 @@ npm i material-symbols @fontsource/roboto @fontsource/roboto-mono
 <!-- nuxt -->
 <template>
   <MIcon name="inventory_2" />
-  <MButton icon="barcode_scanner">Skanuj</MButton>
+  <MButton icon="barcode_scanner">Scan</MButton>
 </template>
 ```
 

@@ -55,8 +55,8 @@ function call(tool: string, args: Record<string, unknown>, depth: number, proble
   if (next && depth < 2) call(next.tool, next.args, depth + 1, problems, kind)
 }
 
-describe('stronicowanie odpowiedzi wszystkich narzędzi', () => {
-  it('strony mieszczą się w PAGE_CHARS, dane zgadzają się z outputSchema, a Next działa', () => {
+describe('pagination of all tool responses', () => {
+  it('pages fit in PAGE_CHARS, data matches outputSchema, and Next works', () => {
     const problems: string[] = []
     for (const [tool, args] of cases) call(tool, args, 0, problems)
     expect(problems).toEqual([])

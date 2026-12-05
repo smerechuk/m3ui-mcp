@@ -96,10 +96,10 @@ import { ref } from 'vue'
 import { MFlow, arrowPath, getStraightPath, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'a', position: { x: 0, y: 0 }, data: { label: 'Magazyn' } },
-  { id: 'b', position: { x: 360, y: 140 }, data: { label: 'Klient' } },
+  { id: 'a', position: { x: 0, y: 0 }, data: { label: 'Warehouse' } },
+  { id: 'b', position: { x: 360, y: 140 }, data: { label: 'Customer' } },
 ])
-const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b', type: 'line', pathType: 'straight', label: '2 dni' }])
+const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b', type: 'line', pathType: 'straight', label: '2 days' }])
 </script>
 
 <template>

@@ -146,15 +146,15 @@ function onEventClick(event: EventItem) {
 <!-- nuxt -->
 <script setup lang="ts">
 const events = ref<{ id: number; title: string; date: string; color: 'primary' | 'secondary' | 'tertiary' | 'error' | 'success'; icon: string }[]>([
-  { id: 1, title: 'Dostawa InPost', date: '2026-11-27', color: 'primary', icon: 'local_shipping' },
-  { id: 2, title: 'Inwentaryzacja strefy B', date: '2026-11-27', color: 'secondary', icon: 'inventory' },
-  { id: 3, title: 'Przegląd wózków', date: '2026-11-27', color: 'error', icon: 'warning' },
+  { id: 1, title: 'DHL delivery', date: '2026-11-27', color: 'primary', icon: 'local_shipping' },
+  { id: 2, title: 'Zone B stocktake', date: '2026-11-27', color: 'secondary', icon: 'inventory' },
+  { id: 3, title: 'Forklift inspection', date: '2026-11-27', color: 'error', icon: 'warning' },
 ])
 
 function addNote(date: string) {
   events.value.push({
     id: Date.now(),
-    title: 'Nowe zadanie',
+    title: 'New task',
     date,
     color: 'tertiary',
     icon: 'event',
@@ -165,10 +165,10 @@ function addNote(date: string) {
 <template>
   <MCalendar
     :events="events"
-    locale="pl-PL"
-    today-label="Dziś"
-    prev-month-label="Poprzedni miesiąc"
-    next-month-label="Następny miesiąc"
+    locale="de-DE"
+    today-label="Today"
+    prev-month-label="Previous month"
+    next-month-label="Next month"
     @date-click="addNote"
   />
 </template>

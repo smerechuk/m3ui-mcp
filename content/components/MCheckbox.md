@@ -90,7 +90,7 @@ built on a native `<input type="checkbox">` hidden inside a wrapping `<label>`.
   input made the browser scroll a distant ancestor to the extreme on click (source: pkg:src/components/MCheckbox.vue:73-88; lib@ed784d6:CHANGELOG.md:1008).
 - Indeterminate is not exposed to assistive technology: the input receives neither `indeterminate` nor `aria-checked="mixed"`,
   so a screen reader reads "not checked" (inferred from source: pkg:src/components/MCheckbox.vue:89-95). Add a text
-  summary ("3 z 10 zaznaczonych") next to a select-all box.
+  summary ("3 of 10 selected") next to a select-all box.
 - Touch target is the 40px circle plus the label text; M3 asks for 48px (source: pkg:src/components/MCheckbox.vue:71). For
   phone lists make the whole row the target (`MListItem` with the checkbox in a slot).
 - No `M3Locale` keys are used by this component (inferred from source: pkg:src/components/MCheckbox.vue:1-141).
@@ -113,7 +113,7 @@ const accepted = ref(false)
 </script>
 
 <template>
-  <MCheckbox v-model="accepted" label="Akceptuję regulamin" />
+  <MCheckbox v-model="accepted" label="I accept the terms" />
 </template>
 ```
 
@@ -131,12 +131,12 @@ const destructive = ref(false)
 
 <template>
   <div class="flex flex-col gap-3">
-    <MCheckbox v-model="notifyEmail" label="Powiadomienia e-mail" />
-    <MCheckbox v-model="notifySms" color="tertiary" label="Powiadomienia SMS" />
+    <MCheckbox v-model="notifyEmail" label="Email notifications" />
+    <MCheckbox v-model="notifySms" color="tertiary" label="Text message notifications" />
     <MCheckbox v-model="destructive" color="error">
-      Usuń także historię <strong>bezpowrotnie</strong>
+      Also delete the history <strong>permanently</strong>
     </MCheckbox>
-    <MCheckbox :model-value="false" disabled label="Niedostępne w tym planie" />
+    <MCheckbox :model-value="false" disabled label="Not available on this plan" />
   </div>
 </template>
 ```
@@ -151,9 +151,9 @@ import { computed, ref } from 'vue'
 import { MCheckbox } from '@m3ui-vue/m3ui-vue'
 
 const items = [
-  { id: 'a', label: 'Pozycja A' },
-  { id: 'b', label: 'Pozycja B' },
-  { id: 'c', label: 'Pozycja C' },
+  { id: 'a', label: 'Item A' },
+  { id: 'b', label: 'Item B' },
+  { id: 'c', label: 'Item C' },
 ]
 const selected = ref<string[]>([])
 
@@ -173,10 +173,10 @@ function toggleOne(id: string, value: boolean) {
     <MCheckbox
       :model-value="allSelected"
       :indeterminate="someSelected"
-      label="Zaznacz wszystkie"
+      label="Select all"
       @update:model-value="toggleAll"
     />
-    <p class="text-body-small text-on-surface-variant">Zaznaczono {{ selected.length }} z {{ items.length }}</p>
+    <p class="text-body-small text-on-surface-variant">Selected {{ selected.length }} of {{ items.length }}</p>
     <MCheckbox
       v-for="item in items"
       :key="item.id"
@@ -198,7 +198,7 @@ const picked = defineModel<boolean>({ default: false })
 </script>
 
 <template>
-  <MCheckbox v-model="picked" :aria-label="`Zaznacz: ${rowLabel}`" />
+  <MCheckbox v-model="picked" :aria-label="`Select: ${rowLabel}`" />
 </template>
 ```
 

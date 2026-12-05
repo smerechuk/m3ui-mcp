@@ -1,4 +1,4 @@
-# Kopie robocze źródeł P2 (m3ui-vue-docs bez licencji: nigdy do gita), pobrane pliki, pliki tymczasowe walidacji
+# Working copies of P2 sources (m3ui-vue-docs has no license: never commit it), downloaded files, temporary validation files
 .cache/
 node_modules/
 dist/

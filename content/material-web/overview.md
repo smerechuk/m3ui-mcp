@@ -32,7 +32,7 @@ Material Web (MWC, npm `@material/web` 2.5.0) is Google's open-source implementa
 components (`<md-filled-button>`, `<md-outlined-text-field>`…). In this knowledge base it is a **P3 source**: it tells
 you what M3 specifies (token names and values, sizes, states, keyboard and ARIA behaviour), written as code. It is
 **not** a source for the M3UI API: M3UI is a separate Vue library with its own props and behaviour, and a Material Web
-attribute never implies an M3UI prop (P1 rule in `docs/prompts/m3ui-mcp-biblioteka.md`).
+attribute never implies an M3UI prop.
 
 ## Project status
 

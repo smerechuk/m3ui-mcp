@@ -84,7 +84,7 @@ import { MCertificate } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MCertificate
-    recipient="Jan Kowalski"
+    recipient="John Miller"
     description="has completed Safety & Scanner Onboarding"
     class="max-w-2xl"
   />
@@ -100,8 +100,8 @@ import { MCertificate, MButton } from '@m3ui-vue/m3ui-vue'
 
 const certRef = ref<InstanceType<typeof MCertificate> | null>(null)
 const signatures = [
-  { name: 'Anna Nowak', role: 'Kierownik magazynu' },
-  { name: 'Piotr Zieliński', role: 'BHP' },
+  { name: 'Anna Smith', role: 'Warehouse manager' },
+  { name: 'Peter Green', role: 'Safety officer' },
 ]
 </script>
 
@@ -110,11 +110,11 @@ const signatures = [
     <MButton icon="print" @click="certRef?.print()">Print A4 certificate</MButton>
     <MCertificate
       ref="certRef"
-      recipient="Marek Wiśniewski"
+      recipient="Mark Wilson"
       issuer="Warehouse App"
-      title="Certyfikat operatora"
-      presented-to="Zaświadcza się, że"
-      description="ukończył szkolenie obsługi wózka wysokiego składowania (24 godziny)"
+      title="Operator certificate"
+      presented-to="This certifies that"
+      description="has completed reach truck operator training (24 hours)"
       :date="new Date(2026, 10, 27)"
       code="PK-2026-0412"
       variant="modern"
@@ -142,9 +142,9 @@ const props = defineProps<{
   <MCertificate
     :recipient="props.operatorName"
     issuer="App Academy"
-    title="Certyfikat jakości pakowania"
-    presented-to="Niniejszym potwierdzamy, że"
-    description="uzyskał wynik 99.8% bezbłędnych wysyłek w kwartale Q4 2026"
+    title="Packing quality certificate"
+    presented-to="We hereby confirm that"
+    description="achieved 99.8% error-free shipments in Q4 2026"
     :date="new Date(2026, 10, 27)"
     :code="props.certCode"
     variant="minimal"
@@ -153,7 +153,7 @@ const props = defineProps<{
     class="max-w-lg"
   >
     <div class="mt-2 flex flex-col items-center gap-1">
-      <MQRCode :value="props.verifyUrl" :size="64" label="Kod weryfikacji certyfikatu" />
+      <MQRCode :value="props.verifyUrl" :size="64" label="Certificate verification code" />
     </div>
   </MCertificate>
 </template>

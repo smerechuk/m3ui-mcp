@@ -75,7 +75,7 @@ const picked = ref('🐶')
 
 <template>
   <span class="text-5xl" aria-live="polite">{{ picked }}</span>
-  <MButton variant="tonal" icon="shuffle" @click="picked = randomEmoji(animals)">Losuj zwierzaka</MButton>
+  <MButton variant="tonal" icon="shuffle" @click="picked = randomEmoji(animals)">Random animal</MButton>
 </template>
 ```
 
@@ -98,7 +98,7 @@ function next() {
 </script>
 
 <template>
-  <MButton @click="next">Dalej {{ last }}</MButton>
+  <MButton @click="next">Next {{ last }}</MButton>
 </template>
 ```
 

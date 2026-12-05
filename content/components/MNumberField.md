@@ -85,7 +85,7 @@ stepping. The bound value is a number, or `null` when the field is empty.
 
 - The label is tied to the input with `for`; a native number input is exposed as a spinbutton, with `min`, `max` and `step`
   (inferred from source: pkg:src/components/MNumberField.vue:201-218).
-- The two buttons are `MIconButton`s named from the locale keys `decrease` and `increase` since 1.11.0 (English "Decrease" / "Increase" by default; `plLocale` translates them) (source: pkg:src/components/MNumberField.vue:267-268; lib@ed784d6:CHANGELOG.md:70).
+- The two buttons are `MIconButton`s named from the locale keys `decrease` and `increase` since 1.11.0 (English "Decrease" / "Increase" by default; the locale presets translate them) (source: pkg:src/components/MNumberField.vue:267-268; lib@ed784d6:CHANGELOG.md:70).
 - The input has `aria-invalid` while an error is shown and `aria-describedby` pointing to the error/hint `<p>`; the error `<p>` is `role="alert"` (source: pkg:src/components/MNumberField.vue:241-245; pkg:src/components/MNumberField.vue:272-273).
 
 ## SSR / Nuxt
@@ -107,7 +107,7 @@ const quantity = ref<number | null>(1)
 </script>
 
 <template>
-  <MNumberField v-model="quantity" label="Ilość" :min="0" />
+  <MNumberField v-model="quantity" label="Quantity" :min="0" />
 </template>
 ```
 
@@ -125,16 +125,16 @@ const missing = computed(() => weight.value === null)
 <template>
   <MNumberField
     v-model="weight"
-    label="Waga (kg)"
+    label="Weight (kg)"
     variant="outlined"
     leading-icon="scale"
     :min="0"
     :max="1000"
     :step="0.5"
     required
-    hint="Od 0 do 1000 kg"
+    hint="From 0 to 1000 kg"
     :error="missing"
-    error-label="Podaj wagę"
+    error-label="Enter the weight"
   />
 </template>
 ```
@@ -160,7 +160,7 @@ function bump(delta: number) {
     <MIconButton icon="keyboard_double_arrow_down" label="Minus 10" @click="bump(-10)" />
     <MNumberField
       v-model="level"
-      label="Stan minimalny"
+      label="Minimum stock"
       :min="0"
       :debounce="500"
       @debounced="emit('commit', $event)"
@@ -186,12 +186,12 @@ const short = computed(() => picked.value !== null && picked.value < props.expec
 <template>
   <MNumberField
     v-model="picked"
-    label="Zebrano (szt.)"
+    label="Picked (pcs)"
     variant="outlined"
     :min="0"
-    :hint="`Do zebrania: ${expected}`"
+    :hint="`To pick: ${expected}`"
     :error="short"
-    error-label="Mniej niż zamówiono"
+    error-label="Less than ordered"
   />
 </template>
 ```

@@ -31,7 +31,7 @@ For one address on a contact page a single `MMap` with one `MMapMarker` is enoug
 - `MMap` from `@m3ui-vue/m3ui-vue/map`: `map-style` (a style URL such as OpenFreeMap's), `v-model:center` (`[lng, lat]`) and `v-model:zoom`. It needs `maplibre-gl` installed, its CSS imported and a height; with maplibre-gl 6 call `setMapWorker()` once at startup or the map stays blank. On the server it renders an empty box (source: pkg:src/components/MMap.vue:2-10). The template ref exposes `map`, the MapLibre map, for animated moves (`flyTo`) (source: pkg:src/components/MMap.vue:374-378).
 - `MMapMarker` (`lng-lat`, `#popup` slot, `@click`): a pin in the theme's primary color; its popup opens on click. The template ref's `marker()` is the MapLibre marker, whose `togglePopup()` opens the popup from code (source: pkg:src/components/MMapMarker.vue:3-8; pkg:src/components/MMapMarker.vue:71-74; pkg:src/components/MMapMarker.vue:93-96).
 - `MList selectable` with `v-model:selected` and `MListItem :value`: the places, one selected.
-- `MSegmentedButton`: "Lista" / "Mapa" on a phone.
+- `MSegmentedButton`: "List" / "Map" on a phone.
 - In Nuxt the module registers the worker itself (`m3ui.mapWorker`, default on) (source: nuxt:dist/module.mjs:73-88).
 
 ## M3 guideline
@@ -56,18 +56,18 @@ setMapWorker(workerUrl)
 interface Place { id: string, name: string, address: string, hours: string, lngLat: [number, number] }
 
 const places = ref<Place[]>([
-  { id: 'centrum', name: 'Sklep Centrum', address: 'ul. Marszałkowska 104, Warszawa', hours: 'pn–sb 9–21', lngLat: [21.0118, 52.2319] },
-  { id: 'mokotow', name: 'Sklep Mokotów', address: 'ul. Puławska 145, Warszawa', hours: 'pn–pt 8–20', lngLat: [21.0189, 52.1934] },
-  { id: 'praga', name: 'Sklep Praga', address: 'ul. Targowa 72, Warszawa', hours: 'pn–sb 10–20', lngLat: [21.0398, 52.2511] },
+  { id: 'mitte', name: 'Mitte store', address: '45 Friedrichstrasse, Berlin', hours: 'Mon–Sat 9–21', lngLat: [13.3889, 52.5170] },
+  { id: 'kreuzberg', name: 'Kreuzberg store', address: '12 Oranienstrasse, Berlin', hours: 'Mon–Fri 8–20', lngLat: [13.4180, 52.5010] },
+  { id: 'prenzlauer', name: 'Prenzlauer Berg store', address: '8 Kastanienallee, Berlin', hours: 'Mon–Sat 10–20', lngLat: [13.4105, 52.5380] },
 ])
 
-const center = ref<[number, number]>([21.02, 52.23])
+const center = ref<[number, number]>([13.41, 52.52])
 const zoom = ref(11)
 const selected = ref<string | number | null>(null)
 const view = ref<'list' | 'map'>('list')
 const views = [
-  { value: 'list' as const, label: 'Lista', icon: 'list' },
-  { value: 'map' as const, label: 'Mapa', icon: 'map' },
+  { value: 'list' as const, label: 'List', icon: 'list' },
+  { value: 'map' as const, label: 'Map', icon: 'map' },
 ]
 
 const mapRef = ref<InstanceType<typeof MMap> | null>(null)
@@ -93,7 +93,7 @@ function showOnMap(place: Place) {
     <MSegmentedButton v-model="view" :options="views" class="md:hidden" />
 
     <aside class="min-h-0 flex-1 overflow-y-auto rounded-xl bg-surface-container-low md:w-80 md:flex-none" :class="{ 'max-md:hidden': view !== 'list' }">
-      <h1 class="px-4 pb-1 pt-4 text-title-large text-on-surface">Nasze sklepy</h1>
+      <h1 class="px-4 pb-1 pt-4 text-title-large text-on-surface">Our stores</h1>
       <MList v-model:selected="selected" selectable>
         <MListItem
           v-for="p in places"
@@ -149,6 +149,6 @@ From `md` the list is a fixed 320 px column on the left and the map takes the re
 - Changing `center` / `zoom` through `v-model` jumps without animation; for a smooth move use the exposed `map`'s `flyTo` or `easeTo` (source: pkg:src/components/MMap.vue:345-359; pkg:src/components/MMap.vue:374-378).
 - `togglePopup()` closes an open popup: check `getPopup()?.isOpen()` first, as above (source: pkg:src/components/MMapMarker.vue:93-96).
 - The demo style `demotiles.maplibre.org` shows only countries. Use a real style (OpenFreeMap, MapTiler with a key, or your own tile server) and keep its attribution visible.
-- Coordinates are `[lng, lat]` (longitude first), as in GeoJSON; Google Maps links give `lat, lng`. Swapped values put Warsaw in Somalia.
+- Coordinates are `[lng, lat]` (longitude first), as in GeoJSON; Google Maps links give `lat, lng`. Swapped values put Berlin in the Arabian Sea.
 - Keep the places in a `ref` (as above), not in a plain typed `const places: Place[] = [...]`: with vue-tsc 3.3 a plain array used as `{{ places.length }}` in a template that also has an `https://` attribute (the `map-style`) gets a false `.value` and fails with TS2551. It is a type-checker bug; the page itself works.
 - A screen reader cannot use the map: the list must carry all the information (address, hours), and the map stays an addition.

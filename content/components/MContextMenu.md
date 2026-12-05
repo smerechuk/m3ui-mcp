@@ -85,10 +85,10 @@ import { MContextMenu, MMenuItem } from '@m3ui-vue/m3ui-vue'
 <template>
   <MContextMenu>
     <template #trigger>
-      <div class="rounded-lg bg-surface-container p-6">Kliknij prawym przyciskiem</div>
+      <div class="rounded-lg bg-surface-container p-6">Right-click here</div>
     </template>
-    <MMenuItem icon="content_copy">Kopiuj</MMenuItem>
-    <MMenuItem icon="delete" danger>Usuń</MMenuItem>
+    <MMenuItem icon="content_copy">Copy</MMenuItem>
+    <MMenuItem icon="delete" danger>Delete</MMenuItem>
   </MContextMenu>
 </template>
 ```
@@ -105,11 +105,11 @@ const emit = defineEmits<{ open: [], remove: [] }>()
 <template>
   <MContextMenu>
     <template #trigger>
-      <div class="flex items-center gap-3 p-3">Plik raport.pdf</div>
+      <div class="flex items-center gap-3 p-3">File report.pdf</div>
     </template>
-    <MMenuItem icon="open_in_new" shortcut="Enter" @click="emit('open')">Otwórz</MMenuItem>
+    <MMenuItem icon="open_in_new" shortcut="Enter" @click="emit('open')">Open</MMenuItem>
     <MMenuDivider />
-    <MMenuItem icon="delete" danger @click="emit('remove')">Usuń</MMenuItem>
+    <MMenuItem icon="delete" danger @click="emit('remove')">Delete</MMenuItem>
   </MContextMenu>
 </template>
 ```
@@ -133,12 +133,12 @@ function openFromButton(e: MouseEvent) {
   <MContextMenu ref="menu" variant="expressive" submenu-mode="push">
     <template #trigger>
       <div class="flex items-center justify-between p-3">
-        Karta zadania
-        <MIconButton icon="more_vert" label="Akcje" @click.stop="openFromButton" />
+        Task card
+        <MIconButton icon="more_vert" label="Actions" @click.stop="openFromButton" />
       </div>
     </template>
-    <MMenuItem icon="edit">Edytuj</MMenuItem>
-    <MMenuItem icon="share">Udostępnij</MMenuItem>
+    <MMenuItem icon="edit">Edit</MMenuItem>
+    <MMenuItem icon="share">Share</MMenuItem>
   </MContextMenu>
 </template>
 ```
@@ -153,10 +153,10 @@ import { MContextMenu, MMenuItem } from '@m3ui-vue/m3ui-vue'
 <template>
   <MContextMenu color="vibrant" variant="expressive">
     <template #trigger>
-      <div class="rounded-lg bg-surface-container p-6">Kliknij prawym przyciskiem</div>
+      <div class="rounded-lg bg-surface-container p-6">Right-click here</div>
     </template>
-    <MMenuItem icon="content_copy">Kopiuj</MMenuItem>
-    <MMenuItem icon="delete" danger>Usuń</MMenuItem>
+    <MMenuItem icon="content_copy">Copy</MMenuItem>
+    <MMenuItem icon="delete" danger>Delete</MMenuItem>
   </MContextMenu>
 </template>
 ```
@@ -175,8 +175,8 @@ const emit = defineEmits<{ open: [], copyNumber: [] }>()
     <template #trigger>
       <slot />
     </template>
-    <MMenuItem icon="open_in_new" @click="emit('open')">Otwórz zamówienie</MMenuItem>
-    <MMenuItem icon="content_copy" @click="emit('copyNumber')">Kopiuj numer</MMenuItem>
+    <MMenuItem icon="open_in_new" @click="emit('open')">Open order</MMenuItem>
+    <MMenuItem icon="content_copy" @click="emit('copyNumber')">Copy number</MMenuItem>
   </MContextMenu>
 </template>
 ```

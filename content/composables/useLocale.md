@@ -7,13 +7,13 @@ ssr: ok
 since: "0.1.0"
 covers: [formatMessage]
 related: [defaultLocale, createM3UI, MConfirmDialog, MRelativeTime, useToast]
-keywords: [locale, i18n, translation, internationalization, strings, labels, language, polish, pllocale, built-in text, ui text, plural, pluralization, formatmessage, icu message]
+keywords: [locale, i18n, translation, internationalization, strings, labels, language, presets, built-in text, ui text, plural, pluralization, formatmessage, icu message]
 sources:
   - "pkg:src/composables/useLocale.ts"
   - "pkg:src/plugin.ts"
   - "pkg:src/locales/index.ts"
   - "pkg:src/locales/es.ts"
-  - "pkg:src/locales/pl.ts"
+  - "pkg:src/locales/de.ts"
   - "pkg:src/components/MPagination.vue"
   - "pkg:src/__tests__/useLocale.test.ts"
   - "pkg:src/__tests__/localePresets.test.ts"
@@ -40,12 +40,12 @@ Returns the library's built-in strings (`cancel`, `confirm`, `noResults`, ...) i
 - Use it in your own components so a button you write says the same as the one inside `MConfirmDialog` (source: docs@a6729cf:src/pages/composables/useLocale.vue:32-35).
 - The language itself is set once with `createM3UI({ locale })` (Vue) or the `m3ui.locale` module option (Nuxt); `useLocale()` only reads it (source: pkg:src/plugin.ts:206-209; nuxt:dist/module.d.mts:17-22).
 - The object has a `lang` BCP-47 tag you can pass to `Intl.*` formatters; components such as `MRelativeTime` and the date pickers already do the same (source: pkg:src/composables/useLocale.ts:3-6; lib@ed784d6:CHANGELOG.md:1164).
-- Presets in `@m3ui-vue/m3ui-vue/locales`: `es`, `fr`, `pt`, `de`, `ja`, `zh`, `ko`, the right-to-left `ar` (since 1.9.0) and `pl` (`plLocale`, since 1.11.0, with plural forms); in Nuxt `locale: 'pl'` (source: pkg:src/locales/index.ts:1-10; nuxt:dist/module.d.mts:5-23). A partial object of your own also works: missing keys stay English (source: pkg:src/composables/useLocale.ts:1931-1933; pkg:src/__tests__/useLocale.test.ts:32-41).
-- `formatMessage(template, vars, lang)` (also covered here) fills a locale string: `{name}` from `vars`, and plural blocks `{count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}` by `Intl.PluralRules` for `lang` (`zero`, `one`, `two`, `few`, `many`, `other`, or an exact `=0`), with `#` as the number. The components use it since 1.11.0; use it for your own strings in the same syntax (source: pkg:src/composables/useLocale.ts:1863-1924; pkg:src/components/MPagination.vue:38-40).
+- Presets in `@m3ui-vue/m3ui-vue/locales`: `es`, `fr`, `pt`, `de`, `ja`, `zh`, `ko`, the right-to-left `ar` (since 1.9.0) and `pl` (since 1.11.0), all with plural forms; in Nuxt a preset code such as `locale: 'de'` (source: pkg:src/locales/index.ts:1-10; nuxt:dist/module.d.mts:5-23). A partial object of your own also works: missing keys stay English (source: pkg:src/composables/useLocale.ts:1931-1933; pkg:src/__tests__/useLocale.test.ts:32-41).
+- `formatMessage(template, vars, lang)` (also covered here) fills a locale string: `{name}` from `vars`, and plural blocks `{count, plural, one {# file} other {# files}}` by `Intl.PluralRules` for `lang` (`zero`, `one`, `two`, `few`, `many`, `other`, or an exact `=0`), with `#` as the number. The components use it since 1.11.0; use it for your own strings in the same syntax (source: pkg:src/composables/useLocale.ts:1863-1924; pkg:src/components/MPagination.vue:38-40).
 
 ## Returns
 
-`M3Locale`: a plain reactive object with `lang` and one string per built-in label, 775 keys in 1.11.0 (see `get_setup` (topic "locale-keys") for the list). Some strings hold placeholders, for example `meterUsedOf: '{used} of {max}'`, and in `plLocale` plural blocks (source: pkg:src/composables/useLocale.ts:63; pkg:src/composables/useLocale.ts:1048; pkg:src/locales/pl.ts:3-6).
+`M3Locale`: a plain reactive object with `lang` and one string per built-in label, 775 keys in 1.11.0 (see `get_setup` (topic "locale-keys") for the list). Some strings hold placeholders, for example `meterUsedOf: '{used} of {max}'`, and in the presets plural blocks (source: pkg:src/composables/useLocale.ts:63; pkg:src/composables/useLocale.ts:1048; pkg:src/locales/de.ts:22-23).
 
 `formatMessage(template: string, vars?: Record<string, string | number>, lang = 'en'): string`: a placeholder without a matching var stays as written; an unknown plural category falls back to `other` (source: pkg:src/composables/useLocale.ts:1869-1888; pkg:src/composables/useLocale.ts:1920).
 
@@ -53,7 +53,7 @@ Returns the library's built-in strings (`cancel`, `confirm`, `noResults`, ...) i
 
 - Right-to-left: the locale only supplies strings. Mirroring comes from `dir="rtl"` on the page (or `createM3UI({ dir })` / the Nuxt `dir` option for server rendering), so `arLocale` alone does not flip a layout; pass both (source: pkg:src/plugin.ts:99-106; lib@ed784d6:CHANGELOG.md:128-132).
 - Each call builds its own `reactive` copy and a `watchEffect` that re-merges `defaultLocale` with the provided locale; a locale passed as a `ref` updates the object live (source: pkg:src/composables/useLocale.ts:1928-1935; pkg:src/__tests__/useLocale.test.ts:43-57).
-- Which locale it merges: the one provided to the current app (an internal injection key: it is not exported, so an app cannot provide its own), otherwise an app-wide fallback registered by `createM3UI`, otherwise nothing (English) (source: pkg:src/composables/useLocale.ts:1928; pkg:src/composables/useLocale.ts:1932). To switch languages at runtime pass a ref to `createM3UI({ locale })`; in Nuxt see recipe `polish-locale`, section "Switching the language in Nuxt".
+- Which locale it merges: the one provided to the current app (an internal injection key: it is not exported, so an app cannot provide its own), otherwise an app-wide fallback registered by `createM3UI`, otherwise nothing (English) (source: pkg:src/composables/useLocale.ts:1928; pkg:src/composables/useLocale.ts:1932). To switch languages at runtime pass a ref to `createM3UI({ locale })`; in Nuxt see recipe `app-locale`, section "Switching the language in Nuxt".
 - The app-wide fallback exists for `useToast()` and `useNotification()`, whose hosts are mounted in an app of their own where the plugin's `provide` does not reach (source: pkg:src/composables/useLocale.ts:1854-1925; lib@ed784d6:CHANGELOG.md:793).
 - Works in `setup` on the server; renders English when no locale was installed (source: pkg:src/__tests__/ssr.test.ts:202-212).
 - Call it in `setup`: it uses `inject`, so outside a component only the app-wide fallback can apply (inferred from source: pkg:src/composables/useLocale.ts:1928-1932).
@@ -107,19 +107,19 @@ import { createApp, h, ref } from 'vue'
 import { createM3UI, type M3Locale } from '@m3ui-vue/m3ui-vue'
 import { deLocale } from '@m3ui-vue/m3ui-vue/locales'
 
-const pl: Partial<M3Locale> = {
-  lang: 'pl', cancel: 'Anuluj', confirm: 'Potwierdź', close: 'Zamknij',
-  search: 'Szukaj...', noResults: 'Brak wyników', loading: 'Ładowanie',
+const fr: Partial<M3Locale> = {
+  lang: 'fr', cancel: 'Annuler', confirm: 'Confirmer', close: 'Fermer',
+  search: 'Rechercher...', noResults: 'Aucun résultat', loading: 'Chargement',
 }
 
 // A ref: every component reading the locale updates when it changes
-export const currentLocale = ref<Partial<M3Locale>>(pl)
+export const currentLocale = ref<Partial<M3Locale>>(fr)
 
 export function setGerman() {
   currentLocale.value = deLocale
 }
 
-createApp({ render: () => h('div', 'Magazyn') }).use(createM3UI({ locale: currentLocale })).mount('#app')
+createApp({ render: () => h('div', 'Warehouse') }).use(createM3UI({ locale: currentLocale })).mount('#app')
 ```
 
 ### Plural forms for your own text
@@ -127,18 +127,18 @@ createApp({ render: () => h('div', 'Magazyn') }).use(createM3UI({ locale: curren
 ```ts
 import { formatMessage } from '@m3ui-vue/m3ui-vue'
 
-const template = '{n, plural, one {# paczka} few {# paczki} many {# paczek} other {# paczki}} do wysłania'
-// one, few and many forms of the Polish noun
-console.log(formatMessage(template, { n: 1 }, 'pl'))
-console.log(formatMessage(template, { n: 3 }, 'pl'))
-console.log(formatMessage(template, { n: 12 }, 'pl'))
+const template = '{n, plural, =0 {No parcels} one {# parcel} other {# parcels}} to ship'
+// an exact =0 form, then one and other
+console.log(formatMessage(template, { n: 0 }, 'en'))
+console.log(formatMessage(template, { n: 1 }, 'en'))
+console.log(formatMessage(template, { n: 12 }, 'en'))
 ```
 
 ### Nuxt
 
 ```vue
 <!-- nuxt -->
-<!-- nuxt.config.ts: export default defineNuxtConfig({ modules: ['@m3ui-vue/nuxt'], m3ui: { locale: 'pl' } }) -->
+<!-- nuxt.config.ts: export default defineNuxtConfig({ modules: ['@m3ui-vue/nuxt'], m3ui: { locale: 'de' } }) -->
 <script setup lang="ts">
 const locale = useM3Locale()
 </script>
@@ -148,9 +148,9 @@ const locale = useM3Locale()
 </template>
 ```
 
-### Scenario: a Polish locale for the whole app
+### Scenario: one locale for the whole app
 
-The strings your own screens need beside the library's labels live in the same object, so keep one `pl` object and pass it to the module (see also the `polish-locale` recipe).
+The strings your own screens need beside the library's labels live in the same object, so keep one locale object and pass it to the module (see also the `app-locale` recipe).
 
 ```vue
 <script setup lang="ts">
@@ -175,7 +175,7 @@ defineEmits<{ cancel: []; accept: [] }>()
 - Mutating the returned object does not change the app's locale; the next re-merge overwrites it. Change the ref you gave `createM3UI` (inferred from source: pkg:src/composables/useLocale.ts:1929-1934).
 - The `locale` prop of date components and `MRelativeTime` overrides `lang` per instance; without it they follow the app locale (source: lib@ed784d6:CHANGELOG.md:967).
 - Placeholders such as `{used}` and `{max}` are replaced by the component using the string; keep them when translating (source: pkg:src/composables/useLocale.ts:63). A few components still fill their strings with `String.replace` (`MBodyMap`, `MDashboardGrid`), where a plural block would show as written (source: pkg:src/components/MBodyMap.vue:109-110; pkg:src/components/MDashboardGrid.vue:260).
-- `formatMessage` without `lang` uses English plural rules: `formatMessage(t, vars)` picks `other` for every number but 1, so Polish gets "5 paczki". Pass `locale.lang` (source: pkg:src/composables/useLocale.ts:1869).
+- `formatMessage` without `lang` uses English plural rules: `formatMessage(t, vars)` picks `other` for every number but 1, which is wrong for languages with more plural forms. Pass `locale.lang` (source: pkg:src/composables/useLocale.ts:1869).
 - In Nuxt the auto-import name is `useM3Locale` (prefix `M3` by default, configurable); a bare `useLocale` is not auto-imported (source: nuxt:dist/module.mjs:68-69).
 
 ## Demo

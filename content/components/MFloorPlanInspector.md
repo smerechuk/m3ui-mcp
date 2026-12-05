@@ -103,8 +103,8 @@ import { MFloorPlan, MFloorPlanInspector, MSwitch } from '@m3ui-vue/m3ui-vue'
 
 const planRef = ref<InstanceType<typeof MFloorPlan> | null>(null)
 const tables = ref([
-  { id: 1, label: 'Stół 1', x: 200, y: 180, shape: 'square' as const, seats: 4, data: { accessible: true } },
-  { id: 2, label: 'Stół 2', x: 360, y: 180, shape: 'square' as const, seats: 4 },
+  { id: 1, label: 'Table 1', x: 200, y: 180, shape: 'square' as const, seats: 4, data: { accessible: true } },
+  { id: 2, label: 'Table 2', x: 360, y: 180, shape: 'square' as const, seats: 4 },
 ])
 const areas = ref([
   { id: 'z1', label: 'VIP', x: 80, y: 80, width: 380, height: 220, color: 'primary' },
@@ -122,12 +122,12 @@ const areas = ref([
       <template #table="{ table, update }">
         <MSwitch
           :model-value="!!table.data?.accessible"
-          label="Dostęp bez barier"
+          label="Step-free access"
           @update:model-value="update({ data: { ...table.data, accessible: $event } })"
         />
       </template>
       <template #empty>
-        <p class="text-body-small text-on-surface-variant">Kliknij obiekt na planie, aby go edytować.</p>
+        <p class="text-body-small text-on-surface-variant">Click an object on the plan to edit it.</p>
       </template>
     </MFloorPlanInspector>
   </div>
@@ -140,7 +140,7 @@ const areas = ref([
 <!-- nuxt -->
 <script setup lang="ts">
 const tables = ref([
-  { id: 's1', label: 'Stanowisko A', x: 240, y: 200, shape: 'rect' as const, seats: 0, width: 120, height: 60 },
+  { id: 's1', label: 'Station A', x: 240, y: 200, shape: 'rect' as const, seats: 0, width: 120, height: 60 },
 ])
 </script>
 

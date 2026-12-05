@@ -54,10 +54,10 @@ Writes tasks as a Microsoft Project XML (MSPDI) string: outline levels for summa
 import { toMsProjectXml, type GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
 
 const tasks: GanttTask[] = [
-  { id: 'a', name: 'Projekt', start: '2026-03-02', end: '2026-03-06' },
-  { id: 'b', name: 'Budowa', start: '2026-03-09', end: '2026-03-13', dependencies: ['a'] },
+  { id: 'a', name: 'Project', start: '2026-03-02', end: '2026-03-06' },
+  { id: 'b', name: 'Build', start: '2026-03-09', end: '2026-03-13', dependencies: ['a'] },
 ]
-const xml = toMsProjectXml(tasks, { name: 'Plan wdrożenia' })
+const xml = toMsProjectXml(tasks, { name: 'Rollout plan' })
 </script>
 
 <template>
@@ -84,7 +84,7 @@ function download() {
 </script>
 
 <template>
-  <MButton variant="outlined" icon="download" @click="download">Pobierz plik projektu</MButton>
+  <MButton variant="outlined" icon="download" @click="download">Download the project file</MButton>
 </template>
 ```
 
@@ -105,7 +105,7 @@ const xml = computed(() =>
 </script>
 
 <template>
-  <textarea :value="xml" readonly rows="8" aria-label="Plan w formacie Microsoft Project" />
+  <textarea :value="xml" readonly rows="8" aria-label="Plan in Microsoft Project format" />
 </template>
 ```
 
@@ -122,7 +122,7 @@ const xml = computed(() => toMsProjectXml(tasks.value, { name: 'Plan' }))
 
 <template>
   <MGantt v-model:tasks="tasks" class="h-80" />
-  <pre>{{ xml.length }} znaków</pre>
+  <pre>{{ xml.length }} characters</pre>
 </template>
 ```
 

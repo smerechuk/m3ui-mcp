@@ -68,7 +68,7 @@ export const listRecipes = defineTool({
   name: 'list_recipes',
   title: 'List screen recipes',
   description:
-    'Screen patterns built with M3UI (form with validation, destructive confirmation dialog, snackbar with undo, list with search and empty state, data table, adaptive list-detail and navigation, bottom sheet, FAB menu, loading states, settings, theme/palette switcher, Polish locale, phone scanning screen, wizard, filter chips, dashboard stat card…). Filter by `device`.',
+    'Screen patterns built with M3UI (form with validation, destructive confirmation dialog, snackbar with undo, list with search and empty state, data table, adaptive list-detail and navigation, bottom sheet, FAB menu, loading states, settings, theme/palette switcher, app locale, phone scanning screen, wizard, filter chips, dashboard stat card…). Filter by `device`.',
   shape: {
     device: z.enum(['phone', 'tablet', 'desktop']).optional(),
   },

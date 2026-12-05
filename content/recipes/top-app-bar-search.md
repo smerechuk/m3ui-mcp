@@ -92,9 +92,9 @@ function pick(product: Product) {
   <MAppBarWithSearch
     v-model="query"
     v-model:expanded="expanded"
-    placeholder="Szukaj produktu lub lokalizacji"
+    placeholder="Search products or locations"
     navigation-icon="menu"
-    navigation-label="Otwórz menu"
+    navigation-label="Open menu"
     :loading="loading"
     scroll-behavior="enter-always"
     @search="debounced(query)"
@@ -113,10 +113,10 @@ function pick(product: Product) {
       v-else-if="query.trim().length >= 2 && !loading"
       compact
       icon="search_off"
-      title="Brak wyników"
-      description="Spróbuj kodu EAN, SKU albo fragmentu nazwy."
+      title="No results"
+      description="Try an EAN, a SKU or part of the name."
     />
-    <p v-else class="px-6 py-4 text-body-medium text-on-surface-variant">Wpisz co najmniej dwa znaki.</p>
+    <p v-else class="px-6 py-4 text-body-medium text-on-surface-variant">Type at least two characters.</p>
   </MAppBarWithSearch>
 </template>
 ```
@@ -141,18 +141,18 @@ function back() {
     :title="props.title"
     :subtitle="props.subtitle"
     navigation-icon="arrow_back"
-    navigation-label="Wstecz"
+    navigation-label="Back"
     scroll-behavior="pinned"
     @navigation="back"
   >
     <template #actions>
-      <MIconButton icon="refresh" label="Odśwież" @click="emit('refresh')" />
+      <MIconButton icon="refresh" label="Refresh" @click="emit('refresh')" />
       <MMenu>
         <template #trigger>
-          <MIconButton icon="more_vert" label="Więcej" />
+          <MIconButton icon="more_vert" label="More" />
         </template>
-        <MMenuItem icon="print">Drukuj</MMenuItem>
-        <MMenuItem icon="delete" danger>Usuń</MMenuItem>
+        <MMenuItem icon="print">Print</MMenuItem>
+        <MMenuItem icon="delete" danger>Delete</MMenuItem>
       </MMenu>
     </template>
   </MTopAppBar>
@@ -167,7 +167,7 @@ import { ref } from 'vue'
 import { MAppBarWithSearch, MList, MListItem } from '@m3ui-vue/m3ui-vue'
 
 const query = ref('')
-const names = ['Karton mały', 'Karton duży', 'Taśma pakowa']
+const names = ['Small box', 'Large box', 'Packing tape']
 </script>
 
 <template>
@@ -190,7 +190,7 @@ Switch to `search-variant="docked"`: the bar stays in place and the results open
 ## Pitfalls
 
 - The library does not debounce, filter or limit results; the default slot shows whatever you render. Handle loading (the `loading` prop swaps the clear button for a spinner), "no results" and "too short" yourself.
-- Always guard against out-of-order responses (the `latest` ticket above), or a slow response for "ka" overwrites the answer for "karton".
+- Always guard against out-of-order responses (the `latest` ticket above), or a slow response for "bo" overwrites the answer for "box".
 - `update:expanded` is also emitted by the library on Escape, so a controlled `expanded` must accept `false` or the bar cannot close (source: pkg:src/components/MSearchBar.vue:105-155).
 - The docked variant closes on every page scroll that does not start inside its panel; do not use it on a screen where the list under it keeps auto-scrolling.
 - `navigationLabel` defaults to the locale's "Menu". Set it when the icon is `arrow_back` (source: pkg:src/components/MTopAppBar.vue:34-60).

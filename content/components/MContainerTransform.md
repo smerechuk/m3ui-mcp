@@ -162,16 +162,16 @@ const detail = useContainerTransform<Order>()
       @click="detail.open($event, order)"
     >
       <p class="text-title-medium">{{ order.number }}</p>
-      <p class="text-body-small text-on-surface-variant">{{ order.items }} pozycji</p>
+      <p class="text-body-small text-on-surface-variant">{{ order.items }} items</p>
     </MCard>
   </div>
 
-  <MContainerTransform :controller="detail" mode="dialog" label="Podgląd zamówienia">
+  <MContainerTransform :controller="detail" mode="dialog" label="Order preview">
     <template #expanded="{ close, item }">
       <div class="p-6">
         <h2 class="text-headline-small">{{ item?.number }}</h2>
-        <p class="mt-2 text-body-medium">Pozycje: {{ item?.items }}</p>
-        <MButton class="mt-6" @click="close">Zamknij</MButton>
+        <p class="mt-2 text-body-medium">Items: {{ item?.items }}</p>
+        <MButton class="mt-6" @click="close">Close</MButton>
       </div>
     </template>
   </MContainerTransform>
@@ -191,16 +191,16 @@ const open = ref(false)
     v-model:open="open"
     mode="custom"
     :scrim="false"
-    label="Szybka pomoc"
+    label="Quick help"
     class="end-4 bottom-4 h-72 w-80 rounded-xl bg-surface-container-high p-4 shadow-elevation-3"
   >
     <template #default="{ open: expand }">
-      <MButton variant="tonal" icon="help" @click="expand">Pomoc</MButton>
+      <MButton variant="tonal" icon="help" @click="expand">Help</MButton>
     </template>
     <template #expanded="{ close }">
       <div class="flex h-full flex-col justify-between">
-        <p class="text-title-medium">Skróty skanera</p>
-        <MButton variant="text" @click="close">Zamknij</MButton>
+        <p class="text-title-medium">Scanner shortcuts</p>
+        <MButton variant="text" @click="close">Close</MButton>
       </div>
     </template>
   </MContainerTransform>

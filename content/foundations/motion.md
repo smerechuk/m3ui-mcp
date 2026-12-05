@@ -257,7 +257,7 @@ pkg:src/composables/motion.ts:50-58; pkg:src/plugin.ts:119-123). The public `use
 - **Warehouse phone**: the scan → result feedback must be instant: color and icon change on fast effects (no
   bounce), the counter (`MAnimatedNumber`) may tick, but never delay the next scan for an animation. Moving from the
   picking list to product detail and back: `MTransition type="shared-axis"` with `reverse` on back; switching bottom
-  navigation tabs (Praca, Zamówienia, Skaner…): `fade-through`.
+  navigation tabs (Work, Orders, Scanner…): `fade-through`.
 - `MContainerTransform` from a product card into its detail is acceptable on the phone (shallow: list → one item), but
   not for the admin's deep table navigation.
 - **Admin panel**: keep motion standard and short (200-300ms): menus, side sheets, row expansion; no reveal-on-scroll

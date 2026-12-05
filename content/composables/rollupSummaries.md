@@ -52,7 +52,7 @@ Pure function that gives every summary task (one that has children through `pare
 import { rollupSummaries, type GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
 
 const tasks: GanttTask[] = [
-  { id: 'phase', name: 'Faza 1', start: '2026-01-01', end: '2026-01-01' },
+  { id: 'phase', name: 'Phase 1', start: '2026-01-01', end: '2026-01-01' },
   { id: 'a', name: 'A', start: '2026-01-05', end: '2026-01-06', parentId: 'phase', progress: 100 },
   { id: 'b', name: 'B', start: '2026-01-07', end: '2026-01-12', parentId: 'phase', progress: 0 },
 ]

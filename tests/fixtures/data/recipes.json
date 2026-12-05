@@ -19,14 +19,14 @@
    "keywords": [
     "confirm",
     "delete",
-    "potwierdzenie",
-    "usuń"
+    "confirmation",
+    "delete"
    ],
    "sections": {
     "when": "Fixture when.",
     "components": "MDialog, MButton",
     "guideline": "Fixture guideline.",
-    "code": "### Dialog\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDialog, MButton } from '@m3ui-vue/m3ui-vue'\nconst open = ref(false)\n</script>\n\n<template>\n  <MButton @click=\"open = true\">Usuń</MButton>\n  <MDialog v-model=\"open\" />\n</template>\n```",
+    "code": "### Dialog\n\n```vue\n<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { MDialog, MButton } from '@m3ui-vue/m3ui-vue'\nconst open = ref(false)\n</script>\n\n<template>\n  <MButton @click=\"open = true\">Delete</MButton>\n  <MDialog v-model=\"open\" />\n</template>\n```",
     "phone": "Fixture phone.",
     "wide": null,
     "pitfalls": null

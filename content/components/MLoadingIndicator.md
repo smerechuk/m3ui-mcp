@@ -101,14 +101,14 @@ const orders = ref<string[]>([])
 
 onMounted(async () => {
   await new Promise((resolve) => setTimeout(resolve, 1000)) // your request
-  orders.value = ['ZAM-001', 'ZAM-002']
+  orders.value = ['ORD-001', 'ORD-002']
   loading.value = false
 })
 </script>
 
 <template>
   <div v-if="loading" class="flex justify-center py-10">
-    <MLoadingIndicator label="Wczytywanie zamówień" />
+    <MLoadingIndicator label="Loading orders" />
   </div>
   <ul v-else>
     <li v-for="order in orders" :key="order">{{ order }}</li>
@@ -141,7 +141,7 @@ watch(
 </script>
 
 <template>
-  <MLoadingIndicator v-if="visible" contained color="tertiary" :size="64" label="Generowanie etykiety" />
+  <MLoadingIndicator v-if="visible" contained color="tertiary" :size="64" label="Generating the label" />
 </template>
 ```
 
@@ -155,7 +155,7 @@ defineProps<{ loading: boolean }>()
 
 <template>
   <div v-if="loading" class="flex min-h-64 items-center justify-center">
-    <MLoadingIndicator contained :size="72" label="Wczytywanie zbiórki" />
+    <MLoadingIndicator contained :size="72" label="Loading the pick list" />
   </div>
   <slot v-else />
 </template>

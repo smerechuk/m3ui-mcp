@@ -55,7 +55,7 @@ const count = allEmojis.length
 </script>
 
 <template>
-  <p>{{ count }} emoji w bibliotece</p>
+  <p>{{ count }} emoji in the library</p>
 </template>
 ```
 
@@ -72,7 +72,7 @@ const known = computed(() => allEmojis.includes(model.value))
 
 <template>
   <MEmoji :emoji="known ? model : '🙂'" :size="40" />
-  <p v-if="!known" class="text-error">To nie jest emoji z listy.</p>
+  <p v-if="!known" class="text-error">This is not an emoji from the list.</p>
 </template>
 ```
 

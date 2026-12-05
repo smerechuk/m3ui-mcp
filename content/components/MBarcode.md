@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: ["jsbarcode"]
 nuxt: { autoImport: true, name: MBarcode }
 related: [MQRCode, MCopyButton, MTextField]
-keywords: [barcode, ean13, code128, code39, upc, svg, scanner, label, warehouse, skaner]
+keywords: [barcode, ean13, code128, code39, upc, svg, scanner, label, warehouse]
 sources:
   - "pkg:src/barcode.ts"
   - "pkg:src/components/MBarcode.vue"
@@ -97,7 +97,7 @@ import { MBarcode } from '@m3ui-vue/m3ui-vue/barcode'
   <MBarcode
     value="5901234123457"
     format="EAN13"
-    label="Kod EAN-13 produktu 5901234123457"
+    label="Product EAN-13 code 4006381333931"
     :width="2"
     :height="64"
     :margin="12"
@@ -157,13 +157,13 @@ const props = defineProps<{
     <MBarcode
       :value="props.locationCode"
       format="CODE128"
-      :label="`Lokalizacja ${props.locationCode}`"
+      :label="`Location ${props.locationCode}`"
       :height="56"
       :margin="8"
       :font-size="14"
     >
       <template #error>
-        <span class="text-body-small text-error">Nieprawidłowy kod lokalizacji</span>
+        <span class="text-body-small text-error">Invalid location code</span>
       </template>
     </MBarcode>
   </div>

@@ -178,7 +178,7 @@ export class Store {
   }
 
   /**
-   * PL↔EN synonym groups. Source priority: `search-index.json` (field `synonyms`), then `data/synonyms.json`.
+   * Synonym groups. Source priority: `search-index.json` (field `synonyms`), then `data/synonyms.json`.
    * If neither is present, query expansion is disabled (search still works).
    */
   synonymGroups(): string[][] {

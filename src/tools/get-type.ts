@@ -20,7 +20,7 @@ export default defineTool({
       t = store.types().find((x) => x.name.toLowerCase() === lower)
     }
     if (!t) {
-      // Typ opisany tylko przy komponencie (api.types komponentu), bez wpisu w types.json.
+// A type described only on its component (the component's api.types), with no entry in types.json.
       for (const c of store.components()) {
         const local = c.api.types?.find((x) => x.name === name)
         if (local) {

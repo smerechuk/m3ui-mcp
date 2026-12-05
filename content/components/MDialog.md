@@ -99,11 +99,11 @@ const open = ref(false)
 </script>
 
 <template>
-  <MButton @click="open = true">Szczegóły</MButton>
-  <MDialog v-model="open" title="Szczegóły zamówienia">
-    Zamówienie czeka na pakowanie.
+  <MButton @click="open = true">Details</MButton>
+  <MDialog v-model="open" title="Order details">
+    The order is waiting to be packed.
     <template #actions>
-      <MButton variant="text" @click="open = false">Zamknij</MButton>
+      <MButton variant="text" @click="open = false">Close</MButton>
     </template>
   </MDialog>
 </template>
@@ -134,13 +134,13 @@ async function save() {
 </script>
 
 <template>
-  <MButton @click="open = true">Nowa lokalizacja</MButton>
-  <MDialog v-model="open" title="Nowa lokalizacja" :closable="false" :persistent="saving" max-width="max-w-md">
+  <MButton @click="open = true">New location</MButton>
+  <MDialog v-model="open" title="New location" :closable="false" :persistent="saving" max-width="max-w-md">
     <template #icon><MIcon name="location_on" /></template>
-    <MTextField v-model="name" label="Kod lokalizacji" />
+    <MTextField v-model="name" label="Location code" />
     <template #actions>
-      <MButton variant="text" :disabled="saving" @click="open = false">Anuluj</MButton>
-      <MButton :loading="saving" :disabled="!name" @click="save">Zapisz</MButton>
+      <MButton variant="text" :disabled="saving" @click="open = false">Cancel</MButton>
+      <MButton :loading="saving" :disabled="!name" @click="save">Save</MButton>
     </template>
   </MDialog>
 </template>
@@ -161,11 +161,11 @@ const isPhone = useMediaQuery('(max-width: 599px)')
 </script>
 
 <template>
-  <MButton @click="open = true">Edytuj pozycję</MButton>
-  <MDialog v-model="open" title="Edycja pozycji" :fullscreen="isPhone" max-width="560px" max-height="80dvh">
-    <p>Formularz edycji…</p>
+  <MButton @click="open = true">Edit item</MButton>
+  <MDialog v-model="open" title="Edit item" :fullscreen="isPhone" max-width="560px" max-height="80dvh">
+    <p>Edit form…</p>
     <template #actions>
-      <MButton @click="open = false">Gotowe</MButton>
+      <MButton @click="open = false">Done</MButton>
     </template>
   </MDialog>
 </template>
@@ -182,7 +182,7 @@ const open = ref(true)
 </script>
 
 <template>
-  <MDialog v-model="open" bare title="Podgląd etykiety" max-width="360px">
+  <MDialog v-model="open" bare title="Label preview" max-width="360px">
     <img alt="" src="/label-preview.png" class="block w-full" />
   </MDialog>
 </template>
@@ -200,11 +200,11 @@ defineProps<{ code: string }>()
 </script>
 
 <template>
-  <MDialog v-model="open" title="Nieznany kod" persistent>
+  <MDialog v-model="open" title="Unknown code" persistent>
     <template #icon><MIcon name="error" /></template>
-    Kod {{ code }} nie pasuje do żadnego produktu w tym koszyku.
+    Code {{ code }} does not match any product in this basket.
     <template #actions>
-      <MButton @click="open = false">Rozumiem</MButton>
+      <MButton @click="open = false">Got it</MButton>
     </template>
   </MDialog>
 </template>

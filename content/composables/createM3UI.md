@@ -87,9 +87,9 @@ import App from './App.vue'
 createApp(App).use(createM3UI()).mount('#app')
 ```
 
-### Typical: palette, contrast, theme-color and a Polish locale
+### Typical: palette, contrast, theme-color and a locale
 
-`lang` drives `Intl` formatting in locale-aware components (source: pkg:src/composables/useLocale.ts:4-5). There is no bundled Polish preset (only es, fr, pt, de, ja, zh, ko, ar), so pass your own partial object; unspecified keys stay English (source: pkg:src/locales/index.ts:1-8; pkg:src/composables/useLocale.ts:1927-1936).
+`lang` drives `Intl` formatting in locale-aware components (source: pkg:src/composables/useLocale.ts:4-5). Presets ship in `@m3ui-vue/m3ui-vue/locales`; a partial object of your own works too, and unspecified keys stay English (source: pkg:src/locales/index.ts:1-10; pkg:src/composables/useLocale.ts:1927-1936).
 
 ```ts
 // main.ts
@@ -100,7 +100,7 @@ const plugin = createM3UI({
   palette: 'teal',
   contrast: 'system',
   themeColor: 'surface',
-  locale: { lang: 'pl', search: 'Szukaj', close: 'Zamknij', cancel: 'Anuluj', confirm: 'Potwierdź', loading: 'Ładowanie…' },
+  locale: { lang: 'de', search: 'Suchen', close: 'Schließen', cancel: 'Abbrechen', confirm: 'Bestätigen', loading: 'Wird geladen…' },
 })
 createApp({ render: () => h('div', 'My App') }).use(plugin).mount('#app')
 ```
@@ -119,7 +119,7 @@ createApp({ render: () => h('div', 'Admin') })
     storagePrefix: 'admin',
     palette: 'brand',
     persistPalette: false, // brand palette always wins, picker changes are session-only
-    customPalettes: [{ id: 'brand', label: 'Firma', seed: '#0B6E4F' }],
+    customPalettes: [{ id: 'brand', label: 'Brand', seed: '#0B6E4F' }],
     cookies: true,
   }))
   .mount('#app')
@@ -145,14 +145,14 @@ createApp({ render: () => h('div', 'مرحبا') })
 
 ```vue
 <!-- nuxt -->
-<!-- nuxt.config.ts: export default defineNuxtConfig({ modules: ['@m3ui-vue/nuxt'], m3ui: { palette: 'teal', contrast: 'system', storagePrefix: 'admin', locale: { lang: 'pl' } } }) -->
+<!-- nuxt.config.ts: export default defineNuxtConfig({ modules: ['@m3ui-vue/nuxt'], m3ui: { palette: 'teal', contrast: 'system', storagePrefix: 'admin', locale: 'de' } }) -->
 <!-- for a right-to-left Nuxt app: m3ui: { dir: 'rtl', locale: 'ar' }; ripple: false turns the press ripple off -->
 <script setup lang="ts">
 const { palette } = useM3ColorPalette()
 </script>
 
 <template>
-  <p>Paleta: {{ palette }}</p>
+  <p>Palette: {{ palette }}</p>
 </template>
 ```
 

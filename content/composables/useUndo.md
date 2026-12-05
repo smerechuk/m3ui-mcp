@@ -61,13 +61,13 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 import { ref } from 'vue'
 import { MButton, useUndo } from '@m3ui-vue/m3ui-vue'
 
-const items = ref(['Paleta 1', 'Paleta 2', 'Paleta 3'])
+const items = ref(['Pallet 1', 'Pallet 2', 'Pallet 3'])
 const { run, undo, redo, canUndo, canRedo } = useUndo()
 
 function remove(index: number) {
   const item = items.value[index]!
   run({
-    label: `Usunieto ${item}`,
+    label: `Deleted ${item}`,
     do: () => { items.value.splice(index, 1) },
     undo: () => { items.value.splice(index, 0, item) },
   })
@@ -77,11 +77,11 @@ function remove(index: number) {
 <template>
   <ul>
     <li v-for="(item, i) in items" :key="item">
-      {{ item }} <MButton variant="text" @click="remove(i)">Usun</MButton>
+      {{ item }} <MButton variant="text" @click="remove(i)">Delete</MButton>
     </li>
   </ul>
-  <MButton :disabled="!canUndo" @click="undo()">Cofnij</MButton>
-  <MButton :disabled="!canRedo" @click="redo()">Ponow</MButton>
+  <MButton :disabled="!canUndo" @click="undo()">Undo</MButton>
+  <MButton :disabled="!canRedo" @click="redo()">Redo</MButton>
 </template>
 ```
 
@@ -93,13 +93,13 @@ import { ref } from 'vue'
 import { MButton, useUndo } from '@m3ui-vue/m3ui-vue'
 
 interface Task { id: number; text: string }
-const tasks = ref<Task[]>([{ id: 1, text: 'Przyjac dostawe' }, { id: 2, text: 'Policzyc zapas' }])
+const tasks = ref<Task[]>([{ id: 1, text: 'Receive delivery' }, { id: 2, text: 'Count stock' }])
 const { run } = useUndo({ duration: 8000 })
 
 function remove(task: Task) {
   const index = tasks.value.indexOf(task)
   run({
-    label: `Usunieto "${task.text}"`,
+    label: `Deleted "${task.text}"`,
     do: () => { tasks.value.splice(tasks.value.indexOf(task), 1) },
     undo: () => { tasks.value.splice(index, 0, task) },
     // Runs only once Undo is no longer offered, never after an undo
@@ -110,7 +110,7 @@ function remove(task: Task) {
 
 <template>
   <div v-for="t in tasks" :key="t.id">
-    {{ t.text }} <MButton variant="text" @click="remove(t)">Usun</MButton>
+    {{ t.text }} <MButton variant="text" @click="remove(t)">Delete</MButton>
   </div>
 </template>
 ```
@@ -124,7 +124,7 @@ import { MScaffold, MListItem, useUndo } from '@m3ui-vue/m3ui-vue'
 
 const scaffold = ref<InstanceType<typeof MScaffold>>()
 const panel = ref<HTMLElement | null>(null)
-const rows = ref(['Zwrot 7', 'Zwrot 8'])
+const rows = ref(['Return 7', 'Return 8'])
 
 const { run } = useUndo({
   keyboard: panel,
@@ -137,7 +137,7 @@ const { run } = useUndo({
 function archive(index: number) {
   const row = rows.value[index]!
   run({
-    label: `Zarchiwizowano ${row}`,
+    label: `Archived ${row}`,
     do: () => { rows.value.splice(index, 1) },
     undo: () => { rows.value.splice(index, 0, row) },
   })

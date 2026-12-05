@@ -77,7 +77,7 @@ const current = computed(() => shape.value)
 </script>
 
 <template>
-  <MSelect v-model="shape" label="Kształt" :options="options" />
+  <MSelect v-model="shape" label="Shape" :options="options" />
   <MShape :shape="current" class="size-24 text-tertiary" />
 </template>
 ```
@@ -118,7 +118,7 @@ const total = shapeNames.length
 </script>
 
 <template>
-  <p>Dostępnych kształtów: {{ total }}</p>
+  <p>Shapes available: {{ total }}</p>
   <MShape shape="Heart" class="size-8 text-error" />
 </template>
 ```

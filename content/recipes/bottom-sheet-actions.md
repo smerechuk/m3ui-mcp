@@ -60,7 +60,7 @@ const sheetOpen = ref(false)
 async function print() {
   sheetOpen.value = false
   await $fetch(`/api/orders/${props.orderId}/label`, { method: 'POST' })
-  toast.success(`Wysłano etykietę ${props.orderNumber} do druku`)
+  toast.success(`Label ${props.orderNumber} sent to print`)
 }
 
 function remove() {
@@ -72,16 +72,16 @@ function remove() {
 
 <template>
   <template v-if="asSheet">
-    <MIconButton icon="more_vert" label="Akcje zamówienia" @click="sheetOpen = true" />
-    <MBottomSheet v-model="sheetOpen" :title="`Zamówienie ${orderNumber}`">
+    <MIconButton icon="more_vert" label="Order actions" @click="sheetOpen = true" />
+    <MBottomSheet v-model="sheetOpen" :title="`Order ${orderNumber}`">
       <MList>
-        <MListItem icon="open_in_new" title="Otwórz" @click="sheetOpen = false; emit('open')" />
-        <MListItem icon="print" title="Drukuj etykietę" @click="print" />
+        <MListItem icon="open_in_new" title="Open" @click="sheetOpen = false; emit('open')" />
+        <MListItem icon="print" title="Print label" @click="print" />
         <MListItem
           leading="icon-container"
           icon="delete"
           icon-container-color="error"
-          title="Usuń zamówienie"
+          title="Delete order"
           @click="remove"
         />
       </MList>
@@ -90,11 +90,11 @@ function remove() {
 
   <MMenu v-else>
     <template #trigger>
-      <MIconButton icon="more_vert" label="Akcje zamówienia" />
+      <MIconButton icon="more_vert" label="Order actions" />
     </template>
-    <MMenuItem icon="open_in_new" @click="emit('open')">Otwórz</MMenuItem>
-    <MMenuItem icon="print" @click="print">Drukuj etykietę</MMenuItem>
-    <MMenuItem icon="delete" danger @click="remove">Usuń zamówienie</MMenuItem>
+    <MMenuItem icon="open_in_new" @click="emit('open')">Open</MMenuItem>
+    <MMenuItem icon="print" @click="print">Print label</MMenuItem>
+    <MMenuItem icon="delete" danger @click="remove">Delete order</MMenuItem>
   </MMenu>
 </template>
 ```
@@ -108,7 +108,7 @@ const open = defineModel<boolean>({ required: true })
 const props = defineProps<{ orderNumber: string }>()
 const emit = defineEmits<{ report: [reason: string] }>()
 
-const reasons = ['Brak towaru', 'Uszkodzony towar', 'Błędny adres']
+const reasons = ['Out of stock', 'Damaged goods', 'Wrong address']
 const reason = ref<string | null>(null)
 watch(open, (value) => {
   if (value) reason.value = null
@@ -122,14 +122,14 @@ function submit() {
 </script>
 
 <template>
-  <MBottomSheet v-model="open" :title="`Zgłoś problem: ${props.orderNumber}`">
+  <MBottomSheet v-model="open" :title="`Report a problem: ${props.orderNumber}`">
     <MList :selectable="true" :selected="reason" @update:selected="reason = String($event)">
       <MListItem v-for="item in reasons" :key="item" :value="item" :title="item" />
     </MList>
     <template #actions>
       <div class="flex justify-end gap-2">
-        <MButton variant="text" @click="open = false">Anuluj</MButton>
-        <MButton :disabled="!reason" @click="submit">Zgłoś</MButton>
+        <MButton variant="text" @click="open = false">Cancel</MButton>
+        <MButton :disabled="!reason" @click="submit">Report</MButton>
       </div>
     </template>
   </MBottomSheet>
@@ -146,11 +146,11 @@ const note = ref('')
 </script>
 
 <template>
-  <MSideSheet v-model="open" title="Notatka do zamówienia" width="w-96">
-    <MTextField v-model="note" label="Notatka" multiline :rows="4" />
+  <MSideSheet v-model="open" title="Order note" width="w-96">
+    <MTextField v-model="note" label="Note" multiline :rows="4" />
     <template #actions>
-      <MButton variant="text" @click="open = false">Anuluj</MButton>
-      <MButton @click="open = false">Zapisz</MButton>
+      <MButton variant="text" @click="open = false">Cancel</MButton>
+      <MButton @click="open = false">Save</MButton>
     </template>
   </MSideSheet>
 </template>
@@ -167,11 +167,11 @@ const open = ref(false)
 </script>
 
 <template>
-  <MButton variant="tonal" @click="open = true">Sortuj</MButton>
-  <MBottomSheet v-model="open" title="Sortuj według">
+  <MButton variant="tonal" @click="open = true">Sort</MButton>
+  <MBottomSheet v-model="open" title="Sort by">
     <MList>
-      <MListItem title="Najnowsze" icon="schedule" @click="open = false" />
-      <MListItem title="Priorytet" icon="priority_high" @click="open = false" />
+      <MListItem title="Newest" icon="schedule" @click="open = false" />
+      <MListItem title="Priority" icon="priority_high" @click="open = false" />
     </MList>
   </MBottomSheet>
 </template>

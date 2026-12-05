@@ -98,30 +98,30 @@ import { MFooter, MIconButton } from '@m3ui-vue/m3ui-vue'
 <template>
   <MFooter surface="container-low">
     <template #brand>
-      <p class="text-title-medium">Nazwa firmy</p>
-      <p class="text-body-small text-on-surface-variant">Krótki opis firmy.</p>
+      <p class="text-title-medium">Company name</p>
+      <p class="text-body-small text-on-surface-variant">A short company description.</p>
     </template>
 
     <div class="grid grid-cols-2 gap-6 sm:grid-cols-3">
-      <nav aria-label="Pomoc" class="flex flex-col gap-2 text-body-medium">
-        <a href="/help">Centrum pomocy</a>
-        <a href="/contact">Kontakt</a>
+      <nav aria-label="Help" class="flex flex-col gap-2 text-body-medium">
+        <a href="/help">Help center</a>
+        <a href="/contact">Contact</a>
       </nav>
-      <nav aria-label="Informacje" class="flex flex-col gap-2 text-body-medium">
-        <a href="/about">O nas</a>
-        <a href="/terms">Regulamin</a>
+      <nav aria-label="Information" class="flex flex-col gap-2 text-body-medium">
+        <a href="/about">About us</a>
+        <a href="/terms">Terms</a>
       </nav>
     </div>
 
     <template #social>
-      <MIconButton icon="mail" label="Napisz do nas" />
-      <MIconButton icon="call" label="Zadzwoń" />
+      <MIconButton icon="mail" label="Write to us" />
+      <MIconButton icon="call" label="Call" />
     </template>
 
     <template #bottom>
       <div class="flex flex-wrap items-center justify-between gap-2 text-label-medium text-on-surface-variant">
-        <span>© Nazwa firmy</span>
-        <a href="/privacy">Polityka prywatności</a>
+        <span>© Company name</span>
+        <a href="/privacy">Privacy policy</a>
       </div>
     </template>
   </MFooter>
@@ -138,14 +138,14 @@ import { MAppLayout, MFooter, MTopAppBar } from '@m3ui-vue/m3ui-vue'
 <template>
   <MAppLayout>
     <template #header>
-      <MTopAppBar title="Pomoc" scroll-target="main" />
+      <MTopAppBar title="Help" scroll-target="main" />
     </template>
-    <article class="p-4">Treść artykułu…</article>
+    <article class="p-4">Article content…</article>
     <template #footer>
       <!-- the footer slot sits outside the scrolling area, so it stays visible -->
       <MFooter surface="inverse">
         <template #bottom>
-          <p class="text-label-medium">Wersja dokumentu 1.0 · wszystkie prawa zastrzeżone</p>
+          <p class="text-label-medium">Document version 1.0 · all rights reserved</p>
         </template>
       </MFooter>
     </template>

@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MCoinFlip }
 related: [MDice, MSpinWheel, MToggleButton]
-keywords: [coin flip, coin toss, heads or tails, 3d coin, random choice, game, rzut monetą, orzeł czy reszka, moneta]
+keywords: [coin flip, coin toss, heads or tails, 3d coin, random choice, game]
 sources:
   - "pkg:src/components/MCoinFlip.vue:1-182"
   - "pkg:src/__tests__/games.test.ts:219-228"
@@ -97,7 +97,7 @@ async function toss() {
 <template>
   <div class="flex flex-col items-center gap-3">
     <MCoinFlip ref="coin" v-model="side" :flip-on-click="false" color="secondary" />
-    <MButton :disabled="coin?.flipping" @click="toss">Rzuć monetą</MButton>
+    <MButton :disabled="coin?.flipping" @click="toss">Flip the coin</MButton>
   </div>
 </template>
 ```
@@ -109,7 +109,7 @@ async function toss() {
 import { MCoinFlip } from '@m3ui-vue/m3ui-vue'
 
 function onEnd(side: 'heads' | 'tails') {
-  console.log(side === 'heads' ? 'Gospodarze zaczynają' : 'Goście zaczynają')
+  console.log(side === 'heads' ? 'Home team starts' : 'Away team starts')
 }
 </script>
 

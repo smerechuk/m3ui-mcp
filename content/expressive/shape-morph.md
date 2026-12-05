@@ -146,7 +146,7 @@ Image crop: put an `<img class="size-full object-cover">` in the default slot. F
 ## Application guide
 
 - **Warehouse phone**: use `MLoadingIndicator` for waits longer than a moment (printing a label, syncing with Base)
-  instead of a spinner if you want the Expressive look; `MToggleButton` for binary states ("Pilne", "Zebrane") where
+  instead of a spinner if you want the Expressive look; `MToggleButton` for binary states ("Urgent", "Picked") where
   the shape change confirms the tap.
 - A completed-order moment can use one `MShape` behind a check icon (a hero moment, once per order).
 - **Admin**: skip decorative shapes; avatars and status badges stay circles. A `MButtonGroup variant="connected"` for

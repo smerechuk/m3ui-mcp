@@ -46,7 +46,7 @@ verified:
 - `data` (required): array of `Candle` objects (`{ time, open, high, low, close, volume? }`), ordered oldest first (source: pkg:src/components/MCandlestickChart.vue:3-11; pkg:src/components/MCandlestickChart.vue:33).
 - `height`: numeric height in px (default `320`) (source: pkg:src/components/MCandlestickChart.vue:35; pkg:src/components/MCandlestickChart.vue:54).
 - `volume`: boolean (default `true`); draws volume bars in the lower 20% of the plot when any candle provides `volume` (source: pkg:src/components/MCandlestickChart.vue:37; pkg:src/components/MCandlestickChart.vue:55; pkg:src/components/MCandlestickChart.vue:87-89).
-- `movingAverages`: array of period lengths (default `[]`), e.g. `[20, 50]`, drawn with `tertiary`, `primary`, and `secondary` tokens in order (source: pkg:src/components/MCandlestickChart.vue:39; pkg:src/components/MCandlestickChart.vue:56; pkg:src/components/MCandlestickChart.vue:70; pkg:src/components/MCandlestickChart.vue:174-186).
+- `movingAverages`: array of period lengths (default `[]`), e.g. `[11.635, 48.077]`, drawn with `tertiary`, `primary`, and `secondary` tokens in order (source: pkg:src/components/MCandlestickChart.vue:39; pkg:src/components/MCandlestickChart.vue:56; pkg:src/components/MCandlestickChart.vue:70; pkg:src/components/MCandlestickChart.vue:174-186).
 - `visible`: initial number of candle slots shown (default `60`, minimum `5`) (source: pkg:src/components/MCandlestickChart.vue:41; pkg:src/components/MCandlestickChart.vue:57; pkg:src/components/MCandlestickChart.vue:93-96).
 - `upColor` / `downColor`: CSS colors for bullish (`close >= open`) and bearish candles, defaulting to `'var(--color-success)'` and `'var(--color-error)'` (source: pkg:src/components/MCandlestickChart.vue:43-45; pkg:src/components/MCandlestickChart.vue:58-59; pkg:src/components/MCandlestickChart.vue:162-163).
 - `decimals` (`2`) and `currency` (optional ISO 4217 code): control `Intl.NumberFormat` formatting for prices on the axis, crosshair badge, and legend (source: pkg:src/components/MCandlestickChart.vue:47-49; pkg:src/components/MCandlestickChart.vue:60; pkg:src/components/MCandlestickChart.vue:204-212).
@@ -217,7 +217,7 @@ const candles = [
 </script>
 
 <template>
-  <MCandlestickChart :data="candles" currency="PLN" :volume="true" />
+  <MCandlestickChart :data="candles" currency="EUR" :volume="true" />
 </template>
 ```
 

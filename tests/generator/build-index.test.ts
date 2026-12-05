@@ -24,8 +24,8 @@ beforeAll(() => {
 })
 afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }))
 
-describe('bezpieczne literały źródeł', () => {
-  it('czyta literały bez wykonywania kodu', () => {
+describe('safe source literals', () => {
+  it('reads literals without executing code', () => {
     expect(parseLiteral('{ enabled: true, retries: -2, labels: ["a", \'b\'], nested: { value: null } }')).toEqual({ enabled: true, retries: -2, labels: ['a', 'b'], nested: { value: null } })
     expect(() => parseLiteral('{ answer: globalThis.process.exit(1) }')).toThrow(/Unsupported/)
     expect(() => parseLiteral('{ answer: 1 + 2 }')).toThrow(/Unsupported/)
@@ -36,14 +36,14 @@ describe('bezpieczne literały źródeł', () => {
   })
 })
 
-describe('determinizm', () => {
-  it('dwa przebiegi dają identyczne bajty', () => {
+describe('determinism', () => {
+  it('two runs produce identical bytes', () => {
     const second = build(paths, { allowMissingCache: !hasCache })
     expect([...second.files.keys()]).toEqual([...result.files.keys()])
     for (const [name, text] of result.files) expect(second.files.get(name), name).toBe(text)
   })
 
-  it('zapis do katalogu jest idempotentny, a --check widzi zgodność', () => {
+  it('writing to the directory is idempotent, and --check sees a match', () => {
     const out = path.join(tmp, 'out')
     const first = writeFiles(out, result.files)
     expect(first.changed.length).toBe(result.files.size)
@@ -55,23 +55,23 @@ describe('determinizm', () => {
     expect(diffFiles(out, result.files)).toEqual(['stale.json', 'types.json'])
   })
 
-  it('data/ nie zawiera znaczników budowania, ścieżek bezwzględnych ani znaków CR', () => {
+  it('data/ contains no build markers, absolute paths or CR characters', () => {
     for (const [name, text] of result.files) {
-      expect(text.includes(TOOL_ROOT), `${name}: ścieżka narzędzia`).toBe(false)
+      expect(text.includes(TOOL_ROOT), `${name}: tool path`).toBe(false)
       expect(text.includes('\r'), `${name}: CR`).toBe(false)
-      expect(text.endsWith('}\n'), `${name}: kończy się nową linią`).toBe(true)
-      expect(/"(generated|built|created|updated)(At|On)":|"timestamp":/i.test(text), `${name}: znacznik czasu budowania`).toBe(false)
+      expect(text.endsWith('}\n'), `${name}: ends with a newline`).toBe(true)
+      expect(/"(generated|built|created|updated)(At|On)":|"timestamp":/i.test(text), `${name}: build timestamp`).toBe(false)
     }
   })
 
-  it('manifest zawiera sumy sha256 wszystkich pozostałych plików', () => {
+  it('the manifest contains sha256 sums of all other files', () => {
     const manifest = JSON.parse(result.files.get('manifest.json'))
     const others = [...result.files.keys()].filter((n) => n !== 'manifest.json')
     expect(Object.keys(manifest.files)).toEqual([...others].sort())
     for (const n of others) expect(manifest.files[n]).toBe(sha256(result.files.get(n)))
   })
 
-  it('wejście w innej kolejności katalogów nie zmienia wyniku (kopia content/)', () => {
+  it('input in a different directory order does not change the output (copy of content/)', () => {
     const copy = path.join(tmp, 'content-copy')
     fs.cpSync(paths.content, copy, { recursive: true })
     const other = build({ ...paths, content: copy }, { allowMissingCache: !hasCache })
@@ -79,14 +79,14 @@ describe('determinizm', () => {
   })
 })
 
-describe.skipIf(!hasCache)('data/ na dysku', () => {
-  it('jest aktualne względem świeżego budowania (uruchom npm run build-index)', () => {
+describe.skipIf(!hasCache)('data/ on disk', () => {
+  it('is up to date with a fresh build (run npm run build-index)', () => {
     expect(diffFiles(paths.out, result.files)).toEqual([])
   })
 })
 
-describe('zgodność z api.json', () => {
-  it('components.json: te same komponenty, propy, zdarzenia, sloty i exposed w kolejności z api.json', () => {
+describe('consistency with api.json', () => {
+  it('components.json: the same components, props, events, slots and exposed in api.json order', () => {
     const items = dataFile('components.json').items
     expect(items.map((c) => c.name)).toEqual(api.components.map((c) => c.name).sort())
     const byName = new Map(items.map((c) => [c.name, c]))
@@ -104,7 +104,7 @@ describe('zgodność z api.json', () => {
     }
   })
 
-  it('każdy komponent ma kategorię ze słownika, a przy działającym .cache żaden nie jest "undocumented" (poza nowymi bez demo)', () => {
+  it('every component has a category from the dictionary, and with a working .cache none is "undocumented" (except new ones without a demo)', () => {
     const items = dataFile('components.json').items
     const ids = new Set(['buttons', 'inputs', 'feedback', 'data-display', 'navigation', 'layout', 'overlays', 'tables', 'utility', 'editors', 'advanced', 'map', 'media', 'pdf', 'flow', 'gantt', 'draw', 'floorplan', 'games', 'undocumented'])
     for (const c of items) expect(ids.has(c.category), c.name).toBe(true)
@@ -118,7 +118,7 @@ describe('zgodność z api.json', () => {
     }
   })
 
-  it('values.json: wszystkie wartości, rodzaje i nazwy Nuxt', () => {
+  it('values.json: all values, kinds and Nuxt names', () => {
     const items = dataFile('values.json').items
     expect(items.map((v) => v.name)).toEqual(api.values.map((v) => v.name).sort())
     for (const v of items) {
@@ -129,7 +129,7 @@ describe('zgodność z api.json', () => {
     expect(items.filter((v) => v.kind === 'directive').length).toBe(api.values.filter((v) => /^v[A-Z]/.test(v.name) && /Directive</.test(v.signature)).length)
   })
 
-  it('types.json: wszystkie typy z usedBy posortowanym', () => {
+  it('types.json: all types with sorted usedBy', () => {
     const items = dataFile('types.json').items
     expect(items.map((t) => t.name)).toEqual(api.types.map((t) => t.name).sort())
     for (const t of items) {
@@ -138,7 +138,7 @@ describe('zgodność z api.json', () => {
     }
   })
 
-  it('tokens.json: liczby tokenów zgodne z api.theme, w kolejności api.json', () => {
+  it('tokens.json: token counts match api.theme, in api.json order', () => {
     const g = dataFile('tokens.json').groups
     expect(g.color.map((t) => t.name)).toEqual(api.theme.colors)
     expect(g.typescale.map((t) => t.name)).toEqual(api.theme.text)
@@ -151,14 +151,14 @@ describe('zgodność z api.json', () => {
     expect(g.color.filter((t) => t.value === null).map((t) => t.name)).toEqual([])
   })
 
-  it('locale.json: wszystkie klucze M3Locale i presety', () => {
+  it('locale.json: all M3Locale keys and presets', () => {
     const l = dataFile('locale.json')
     expect(l.keys.map((k) => k.key)).toEqual(api.locale.keys)
     expect(l.presets.map((p) => p.name)).toEqual(api.locale.presets)
     expect(l.keys.filter((k) => k.en === null).length).toBeLessThan(l.keys.length / 10)
   })
 
-  it('manifest: liczby zgodne z plikami i wersje pakietów', () => {
+  it('manifest: counts match the files and package versions', () => {
     const m = dataFile('manifest.json')
     expect(m.packages['@m3ui-vue/m3ui-vue']).toBe(api.version)
     expect(m.counts.components).toBe(api.components.length)
@@ -167,11 +167,11 @@ describe('zgodność z api.json', () => {
     expect(m.counts.localeKeys).toBe(api.locale.keys.length)
   })
 
-  it('tabele API pochodzą wyłącznie z api.json: treść kuratorowana ich nie nadpisuje', () => {
+  it('API tables come only from api.json: curated content does not override them', () => {
     const dir = fs.mkdtempSync(path.join(tmp, 'c-'))
     fs.mkdirSync(path.join(dir, 'components'))
     fs.writeFileSync(path.join(dir, 'components', 'MButton.md'), [
-      '---', 'name: MButton', 'entry: "@wrong/entry"', 'category: wrong', 'since: "1.0.0"', 'ssr: ok', 'keywords: [button, przycisk]',
+      '---', 'name: MButton', 'entry: "@wrong/entry"', 'category: wrong', 'since: "1.0.0"', 'ssr: ok', 'keywords: [button, push button]',
       'sources: ["pkg:dist/api.json"]', 'verified: { by: "t", at: "2026-11-26", method: source-read }', '---', '', '## Summary', '', 'A button. Second sentence.', '',
       '## Examples', '', '### Minimal', '', '```vue', '<script setup lang="ts">', '</script>', '<template><MButton /></template>', '```', '',
     ].join('\n'))
@@ -191,11 +191,11 @@ describe('zgodność z api.json', () => {
   })
 })
 
-describe('Material Web jako rodzaj "spec"', () => {
+describe('Material Web as the "spec" kind', () => {
   const mwDir = path.join(paths.content, 'material-web')
   const hasMw = fs.existsSync(mwDir)
 
-  it.skipIf(!hasMw)('specs.json zawiera każdy plik .md z content/material-web z sekcjami według nagłówków', () => {
+  it.skipIf(!hasMw)('specs.json contains every .md file from content/material-web with sections by heading', () => {
     const files = []
     const visit = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.isDirectory()) visit(path.join(d, e.name)); else if (e.name.endsWith('.md')) files.push(path.join(d, e.name)) } }
     visit(mwDir)
@@ -207,7 +207,7 @@ describe('Material Web jako rodzaj "spec"', () => {
     expect(Object.keys(specs.items.find((s) => s.id === 'material-web-tokens').sections)).toContain('typescale')
   })
 
-  it.skipIf(!hasMw)('mapa md-* → M* i byComponent wskazują istniejące komponenty', () => {
+  it.skipIf(!hasMw)('the md-* → M* map and byComponent point to existing components', () => {
     const specs = dataFile('specs.json')
     const known = new Set([...api.components.map((c) => c.name), ...api.values.map((v) => v.name)])
     const filled = specs.mapping.find((m) => m.md === 'md-filled-button')
@@ -218,13 +218,13 @@ describe('Material Web jako rodzaj "spec"', () => {
     expect(specs.mapping.map((m) => m.md)).toEqual([...specs.mapping.map((m) => m.md)].sort())
   })
 
-  it.skipIf(!hasMw)('md-tokens.json jest kopią tokens.json z content/material-web (przypięty SHA)', () => {
+  it.skipIf(!hasMw)('md-tokens.json is a copy of tokens.json from content/material-web (pinned SHA)', () => {
     const t = dataFile('md-tokens.json')
     expect(t.source.sha).toMatch(/^[0-9a-f]{40}$/)
     expect(dataFile('manifest.json').repositories['material-web']).toBe(t.source.sha)
   })
 
-  it.skipIf(!hasMw)('indeks wyszukiwania zwraca specyfikację po nazwie elementu md-* i po opisie', () => {
+  it.skipIf(!hasMw)('the search index returns a spec by md-* element name and by description', () => {
     const si = dataFile('search-index.json')
     const docs = new Map(si.documents.map((d) => [d.id, d]))
     expect(docs.get('spec:material-web-button').kind).toBe('spec')
@@ -236,7 +236,7 @@ describe('Material Web jako rodzaj "spec"', () => {
     expect(hit('button touch target')).toContain('spec:material-web-button')
   })
 
-  it('własny katalog treści z kartą spec trafia do specs.json i do indeksu', () => {
+  it('a custom content directory with a spec card goes into specs.json and the index', () => {
     const dir = fs.mkdtempSync(path.join(tmp, 'mw-'))
     fs.mkdirSync(path.join(dir, 'material-web', 'components'), { recursive: true })
     fs.writeFileSync(path.join(dir, 'material-web', 'components', 'demo.md'), [
@@ -257,8 +257,8 @@ describe('Material Web jako rodzaj "spec"', () => {
   })
 })
 
-describe('odnośniki do źródeł', () => {
-  it('parseRef rozpoznaje wszystkie obsługiwane prefiksy odnośników', () => {
+describe('source references', () => {
+  it('parseRef recognises all supported reference prefixes', () => {
     expect(parseRef('pkg:src/components/MButton.vue:120-134')).toMatchObject({ kind: 'pkg', path: 'src/components/MButton.vue', from: 120, to: 134, max: 134, bad: false })
     expect(parseRef('pkg:dist/api.json')).toMatchObject({ kind: 'pkg', from: null, to: null })
     expect(parseRef('nuxt:dist/runtime/plugin.js:12')).toMatchObject({ kind: 'nuxt', from: 12, to: 12 })
@@ -270,18 +270,18 @@ describe('odnośniki do źródeł', () => {
     expect(parseRef('https://m3.material.io/styles/color/roles')).toMatchObject({ kind: 'url' })
   })
 
-  it('kilka zakresów wierszy: kotwica = pierwszy zakres, kontrola = najdalszy wiersz', () => {
+  it('several line ranges: anchor = first range, check = furthest line', () => {
     expect(parseRef('material-web@875a8b6:a/b.ts:13,81-110')).toMatchObject({ from: 13, to: 13, max: 110, bad: false })
     expect(parseRef('pkg:src/x.vue:566-573,739-746')).toMatchObject({ from: 566, to: 573, max: 746 })
   })
 
-  it('odrzuca niepoprawne odnośniki i zakresy odwrócone', () => {
+  it('rejects invalid references and reversed ranges', () => {
     for (const bad of ['no such ref', 'pkg:', 'same file', 'docs@xyz:file.ts', 'material-web@875a8b6:<path>:<line>', '', null]) expect(parseRef(bad), String(bad)).toBeNull()
     expect(parseRef('pkg:src/a.ts:20-10').bad).toBe(true)
     expect(parseRef('pkg:src/a.ts:0').bad).toBe(true)
   })
 
-  it('expandRef buduje adresy GitHub z SHA z locka (bez dist/)', () => {
+  it('expandRef builds GitHub URLs with the SHA from the lock (without dist/)', () => {
     const lock = { repositories: { 'm3ui-vue': { sha: 'a'.repeat(40) }, 'm3ui-vue-docs': { sha: 'b'.repeat(40) }, 'material-web': { sha: 'c'.repeat(40) } } }
     expect(expandRef('pkg:src/components/MButton.vue:10-12', lock).url).toBe(`https://github.com/m3ui-vue/m3ui-vue/blob/${'a'.repeat(40)}/src/components/MButton.vue#L10-L12`)
     expect(expandRef('pkg:dist/api.json', lock).url).toBeNull()
@@ -290,24 +290,24 @@ describe('odnośniki do źródeł', () => {
     expect(expandRef('pkg:src/a.vue:1', null).url).toBeNull()
   })
 
-  it('extractTextRefs pomija bloki kodu i rozdziela wiele źródeł', () => {
+  it('extractTextRefs skips code blocks and splits multiple sources', () => {
     const body = ['Text (source: pkg:a.ts:1; pkg:b.ts:2).', '```', '(source: pkg:skip.ts:1)', '```', 'More (inferred from source: pkg:c.ts:3).'].join('\n')
     const refs = extractTextRefs(body, 10)
     expect(refs.map((r) => [r.ref, r.line, r.inferred])).toEqual([['pkg:a.ts:1', 10, false], ['pkg:b.ts:2', 10, false], ['pkg:c.ts:3', 14, true]])
   })
 })
 
-describe('parser treści', () => {
+describe('content parser', () => {
   const card = ['---', 'name: MX', 'keywords: [a, b]', '---', '', '# MX', '', '## Summary', '', 'One.', '', '## Examples', '', '### First', '', '```vue', '<!-- nuxt -->', '<template><MX /></template>', '```', '', '### Second', '', '```ts', 'const a = 1', '```', '', '## Demo', '', 'Link.'].join('\n')
 
-  it('splitFrontmatter: poprawny, brakujący i niedomknięty', () => {
+  it('splitFrontmatter: valid, missing and unterminated', () => {
     expect(splitFrontmatter(card).frontmatter).toEqual({ name: 'MX', keywords: ['a', 'b'] })
-    expect(splitFrontmatter('# bez').error).toMatch(/missing frontmatter/)
+    expect(splitFrontmatter('# none').error).toMatch(/missing frontmatter/)
     expect(splitFrontmatter('---\nname: x\n').error).toMatch(/unterminated/)
     expect(splitFrontmatter('---\na: [\n---\n').error).toMatch(/invalid YAML/)
   })
 
-  it('parseContentFile: sekcje, przykłady (nuxt, język, tytuł) i numery wierszy', () => {
+  it('parseContentFile: sections, examples (nuxt, language, title) and line numbers', () => {
     const f = parseContentFile(card, 'component', 'content/components/MX.md')
     expect(f.sectionValues.summary).toBe('One.')
     expect(f.sectionValues.demo).toBe('Link.')
@@ -316,12 +316,12 @@ describe('parser treści', () => {
     expect(f.sections.find((s) => s.key === 'examples').line).toBe(12)
   })
 
-  it('nagłówek ## wewnątrz bloku kodu nie dzieli sekcji', () => {
+  it('a ## heading inside a code block does not split sections', () => {
     const f = parseContentFile('---\nname: MX\n---\n\n## Summary\n\nA\n\n```md\n## Not a section\n```\n\n## Demo\n\nB', 'component', 'x')
     expect(f.sections.map((s) => s.heading)).toEqual(['Summary', 'Demo'])
   })
 
-  it('headingKey i valueKind', () => {
+  it('headingKey and valueKind', () => {
     expect(headingKey('Keyboard and ARIA')).toBe('keyboard-and-aria')
     expect(headingKey('Color')).toBe('color')
     expect(valueKind({ name: 'vRipple', signature: 'Directive<HTMLElement>' })).toBe('directive')
@@ -331,12 +331,12 @@ describe('parser treści', () => {
     expect(uniqSorted(['b', 'a', 'b'])).toEqual(['a', 'b'])
   })
 
-  it('parseCss ignoruje wieloliniowe komentarze z nawiasami klamrowymi', () => {
+  it('parseCss ignores multi-line comments with curly braces', () => {
     const css = [
-      '/* komentarz z {',
+      '/* comment with {',
       '   --ignored: 123;',
       '   @utility fake-util',
-      '   i zamknięciem } */',
+      '   and closing } */',
       ':root {',
       '  --real-var: 8px;',
       '}',

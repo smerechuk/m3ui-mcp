@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MSpinWheel }
 related: [MRoulette, MSlotMachine, MScratchCard, useConfetti]
-keywords: [spin wheel, prize wheel, wheel of fortune, lucky wheel, raffle, giveaway, reward, game, koło fortuny, koło nagród, losowanie, nagroda]
+keywords: [spin wheel, prize wheel, wheel of fortune, lucky wheel, raffle, giveaway, reward, game]
 sources:
   - "pkg:src/components/MSpinWheel.vue:1-430"
   - "pkg:src/composables/_gameMotion.ts:1-91"
@@ -78,10 +78,10 @@ verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 import { MSpinWheel, type SpinWheelSegment } from '@m3ui-vue/m3ui-vue'
 
 const segments: SpinWheelSegment[] = [
-  { label: '5% rabatu' },
-  { label: 'Darmowa dostawa', icon: 'local_shipping' },
-  { label: '10% rabatu' },
-  { label: 'Spróbuj jutro' },
+  { label: '5% off' },
+  { label: 'Free shipping', icon: 'local_shipping' },
+  { label: '10% off' },
+  { label: 'Try tomorrow' },
 ]
 </script>
 
@@ -98,10 +98,10 @@ import { ref } from 'vue'
 import { MButton, MSpinWheel, useConfetti, useToast, type SpinWheelSegment } from '@m3ui-vue/m3ui-vue'
 
 const segments: SpinWheelSegment[] = [
-  { label: '50 pkt', icon: 'stars' },
-  { label: '100 pkt', icon: 'stars' },
-  { label: 'Kupon 20 zł', icon: 'redeem', color: 'tertiary-container' },
-  { label: 'Nic', icon: 'sentiment_neutral', color: 'surface-container-highest' },
+  { label: '50 pts', icon: 'stars' },
+  { label: '100 pts', icon: 'stars' },
+  { label: '$20 coupon', icon: 'redeem', color: 'tertiary-container' },
+  { label: 'Nothing', icon: 'sentiment_neutral', color: 'surface-container-highest' },
 ]
 const wheel = ref<InstanceType<typeof MSpinWheel> | null>(null)
 const used = ref(false)
@@ -112,14 +112,14 @@ async function play() {
   used.value = true
   const { index }: { index: number } = await fetch('/api/bonus/spin', { method: 'POST' }).then((r) => r.json())
   const won = await wheel.value!.spin(index)
-  if (segments[won]!.label !== 'Nic') fire()
-  toast.info(`Wynik: ${segments[won]!.label}`)
+  if (segments[won]!.label !== 'Nothing') fire()
+  toast.info(`Result: ${segments[won]!.label}`)
 }
 </script>
 
 <template>
   <MSpinWheel ref="wheel" :segments="segments" :center-button="false" :disabled="used" />
-  <MButton class="mt-4" :disabled="used" @click="play">Zakręć raz dziennie</MButton>
+  <MButton class="mt-4" :disabled="used" @click="play">Spin once a day</MButton>
 </template>
 ```
 
@@ -130,10 +130,10 @@ async function play() {
 import { MSpinWheel, type SpinWheelSegment } from '@m3ui-vue/m3ui-vue'
 
 const segments: SpinWheelSegment[] = [
-  { label: '10 żetonów', weight: 50 },
-  { label: '25 żetonów', weight: 30 },
-  { label: '100 żetonów', weight: 15, color: 'secondary' },
-  { label: '1000 żetonów', weight: 5, color: 'tertiary', icon: 'diamond' },
+  { label: '10 tokens', weight: 50 },
+  { label: '25 tokens', weight: 30 },
+  { label: '100 tokens', weight: 15, color: 'secondary' },
+  { label: '1000 tokens', weight: 5, color: 'tertiary', icon: 'diamond' },
 ]
 const click = typeof Audio === 'undefined' ? null : new Audio('/sounds/tick.mp3')
 

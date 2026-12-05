@@ -95,7 +95,7 @@ import FlowZoom from './FlowZoom.vue'
 
 const nodes = ref<FlowNode[]>([
   { id: 'a', type: 'input', position: { x: 0, y: 40 }, data: { label: 'Start' } },
-  { id: 'b', type: 'output', position: { x: 280, y: 40 }, data: { label: 'Koniec' } },
+  { id: 'b', type: 'output', position: { x: 280, y: 40 }, data: { label: 'End' } },
 ])
 const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b' }])
 </script>
@@ -126,10 +126,10 @@ async function tidy() {
 
 <template>
   <div class="absolute left-3 top-3 flex items-center gap-1 rounded-xl bg-surface-container p-1">
-    <MButton variant="text" icon="account_tree" @click="tidy">Uporządkuj</MButton>
-    <MIconButton icon="fit_screen" label="Dopasuj widok" @click="flow.fitView()" />
-    <MIconButton icon="undo" label="Cofnij" :disabled="!flow.canUndo.value" @click="flow.undo()" />
-    <MIconButton icon="redo" label="Ponów" :disabled="!flow.canRedo.value" @click="flow.redo()" />
+    <MButton variant="text" icon="account_tree" @click="tidy">Tidy up</MButton>
+    <MIconButton icon="fit_screen" label="Fit view" @click="flow.fitView()" />
+    <MIconButton icon="undo" label="Undo" :disabled="!flow.canUndo.value" @click="flow.undo()" />
+    <MIconButton icon="redo" label="Redo" :disabled="!flow.canRedo.value" @click="flow.redo()" />
   </div>
 </template>
 ```
@@ -153,7 +153,7 @@ function logZoom() {
 </script>
 
 <template>
-  <MButton @click="flow?.fitView()">Dopasuj</MButton>
+  <MButton @click="flow?.fitView()">Fit</MButton>
   <MButton @click="logZoom">Zoom</MButton>
   <MFlow ref="flow" v-model:nodes="nodes" v-model:edges="edges" class="h-96" />
 </template>
@@ -168,8 +168,8 @@ import { useFlow } from '@m3ui-vue/m3ui-vue/flow'
 
 const flow = useFlow()
 const kinds = [
-  { type: 'default', label: 'Krok', icon: 'check_box' },
-  { type: 'circle', label: 'Punkt', icon: 'circle' },
+  { type: 'default', label: 'Step', icon: 'check_box' },
+  { type: 'circle', label: 'Point', icon: 'circle' },
 ] as const
 
 let seq = 0

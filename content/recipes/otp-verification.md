@@ -34,7 +34,7 @@ Do not use it for a password (use `MTextField` with `type="password"`) or for a 
 
 - `MPinInput`: one box per character, `v-model` with the code as a string, `length` (default 6), `type="numeric"` (default) or `"alphanumeric"`, `error` (a message or `true`), `hint`, `label`, `autoFocus`, `disabled`. It emits `complete` once with the full code when every box is filled: the place to submit (source: pkg:src/components/MPinInput.vue:1-10; pkg:src/components/MPinInput.vue:134-140). The boxes use `autocomplete="one-time-code"`, so phones offer the code from the SMS above the keyboard (source: pkg:src/components/MPinInput.vue:251).
 - `MCountdown`: counts down to a moment (`to`: a `Date`, a timestamp or a date string) and emits `finished` once when it reaches zero. `units: ['seconds']` shows only seconds (a minute folds into 60 s); the default slot replaces its rendering and receives `{ minutes, seconds, total, finished }`, so the text is yours (source: pkg:src/components/MCountdown.vue:16-26; pkg:src/components/MCountdown.vue:143; pkg:src/components/MCountdown.vue:169-171).
-- `MButton` for "Potwierdź" and the text button "Wyślij kod ponownie".
+- `MButton` for "Confirm" and the text button "Resend code".
 
 ## M3 guideline
 
@@ -83,7 +83,7 @@ async function verify(value = code.value) {
     done.value = true
     return
   }
-  error.value = 'Nieprawidłowy kod. Sprawdź SMS i wpisz go ponownie.'
+  error.value = 'Wrong code. Check the text message and enter it again.'
   code.value = ''
   focusFirstBox()
 }
@@ -101,34 +101,34 @@ function resend() {
 <template>
   <main class="mx-auto flex max-w-md flex-col gap-6 p-4">
     <div class="flex flex-col gap-2">
-      <h1 class="text-headline-small text-on-surface">Wpisz kod z SMS</h1>
-      <p class="text-body-large text-on-surface-variant">Wysłaliśmy 6-cyfrowy kod na numer +48 600 *** 123.</p>
+      <h1 class="text-headline-small text-on-surface">Enter the code from the text message</h1>
+      <p class="text-body-large text-on-surface-variant">We sent a 6-digit code to +1 202 *** 0100.</p>
     </div>
 
     <p v-if="done" role="status" class="rounded-md bg-primary-container p-4 text-body-large text-on-primary-container">
-      Numer został zweryfikowany.
+      The number is verified.
     </p>
 
     <template v-else>
       <div ref="pinBox" class="flex justify-center">
         <MPinInput
           v-model="code"
-          label="Kod weryfikacyjny"
+          label="Verification code"
           :error="error"
-          hint="Kod jest ważny 10 minut"
+          hint="The code is valid for 10 minutes"
           :disabled="checking"
           auto-focus
           @complete="verify"
         />
       </div>
 
-      <MButton :loading="checking" :disabled="!complete" class="w-full" @click="verify()">Potwierdź</MButton>
+      <MButton :loading="checking" :disabled="!complete" class="w-full" @click="verify()">Confirm</MButton>
 
       <div class="flex justify-center">
-        <MButton v-if="canResend" variant="text" icon="refresh" @click="resend">Wyślij kod ponownie</MButton>
+        <MButton v-if="canResend" variant="text" icon="refresh" @click="resend">Resend code</MButton>
         <MCountdown v-else :to="resendAt" :units="['seconds']" @finished="canResend = true">
           <template #default="{ seconds }">
-            <span class="text-body-medium text-on-surface-variant">Nowy kod możesz wysłać za {{ seconds }} s</span>
+            <span class="text-body-medium text-on-surface-variant">You can send a new code in {{ seconds }} s</span>
           </template>
         </MCountdown>
       </div>
@@ -139,11 +139,11 @@ function resend() {
 
 ## Phone
 
-Keep the boxes, the button and the resend line in the upper half of the screen: the keyboard covers the lower half. `type="numeric"` opens the numeric keyboard and `autocomplete="one-time-code"` lets iOS and Android offer the code from the SMS, so most users never type it (source: pkg:src/components/MPinInput.vue:251). Auto-submit on `complete` saves a tap; keep the "Potwierdź" button anyway, for a code pasted with a gap or a failed request.
+Keep the boxes, the button and the resend line in the upper half of the screen: the keyboard covers the lower half. `type="numeric"` opens the numeric keyboard and `autocomplete="one-time-code"` lets iOS and Android offer the code from the SMS, so most users never type it (source: pkg:src/components/MPinInput.vue:251). Auto-submit on `complete` saves a tap; keep the "Confirm" button anyway, for a code pasted with a gap or a failed request.
 
 ## Wide window
 
-Center a narrow column (`max-w-md`); the boxes do not grow with the window. On a login page the code step replaces the password step in the same card, with a "Wróć" text button to change the phone number.
+Center a narrow column (`max-w-md`); the boxes do not grow with the window. On a login page the code step replaces the password step in the same card, with a "Back" text button to change the phone number.
 
 ## Pitfalls
 

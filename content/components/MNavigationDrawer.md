@@ -74,7 +74,7 @@ A drawer of grouped, nestable navigation items with badges. As a modal it slides
 - `class`, `style` and `aria-*` go to the `<nav>` (inheritance is turned off and the attributes are bound on it), in both variants (source: pkg:src/components/MNavigationDrawer.vue:507-511; pkg:src/components/MNavigationDrawer.vue:652-653; lib@ed784d6:CHANGELOG.md:820).
 - Width by the `width` prop (any CSS length), not a class: the modal also has `max-w-[85vw]` (source: pkg:src/components/MNavigationDrawer.vue:74; pkg:src/components/MNavigationDrawer.vue:510-520).
 - The inline `<nav>` is `h-full shrink-0 flex-col` with `overflow: hidden` and an animated `width`; `h-full` needs a parent with a definite height (such as `h-screen` or a flex row). Its direct children carry `min-width: var(--nd-width)`, which is set only from the `width` prop (default `22.5rem`). A `w-*` class passed through `class` therefore narrows the nav but not its content, which is clipped; use `width` (source: pkg:src/components/MNavigationDrawer.vue:652-665; pkg:src/components/MNavigationDrawer.vue:859-871).
-- Long labels do not truncate. In the modal drawer the label `<span>` is `flex-1` with normal wrapping, so a long (for example Polish) label wraps and the row grows taller than 56px. In the inline drawer and in nested rows the row is `whitespace-nowrap overflow-hidden` and the label is `min-w-0 flex-1` without `truncate`: the text is clipped at the row edge with no ellipsis and can run under the chevron or badge. Shorten labels or widen the drawer with `width` (source: pkg:src/components/MNavigationDrawer.vue:605-607; pkg:src/components/MNavigationDrawer.vue:738; pkg:src/components/MNavigationDrawer.vue:771-775; pkg:src/components/_MDrawerItemList.vue:84; pkg:src/components/_MDrawerItemList.vue:104).
+- Long labels do not truncate. In the modal drawer the label `<span>` is `flex-1` with normal wrapping, so a long (for example translated) label wraps and the row grows taller than 56px. In the inline drawer and in nested rows the row is `whitespace-nowrap overflow-hidden` and the label is `min-w-0 flex-1` without `truncate`: the text is clipped at the row edge with no ellipsis and can run under the chevron or badge. Shorten labels or widen the drawer with `width` (source: pkg:src/components/MNavigationDrawer.vue:605-607; pkg:src/components/MNavigationDrawer.vue:738; pkg:src/components/MNavigationDrawer.vue:771-775; pkg:src/components/_MDrawerItemList.vue:84; pkg:src/components/_MDrawerItemList.vue:104).
 - The collapsed `collapsedLabels` caption is `w-14 truncate` (56px), so it is the only label that ellipsizes: about 8 characters fit (source: pkg:src/components/MNavigationDrawer.vue:788-792; pkg:src/components/_MDrawerItemList.vue:111-115).
 
 ## Accessibility
@@ -105,8 +105,8 @@ const selected = ref('orders')
 const sections = [
   {
     items: [
-      { value: 'orders', label: 'Zamówienia', icon: 'receipt_long' },
-      { value: 'products', label: 'Produkty', icon: 'inventory_2' },
+      { value: 'orders', label: 'Orders', icon: 'receipt_long' },
+      { value: 'products', label: 'Products', icon: 'inventory_2' },
     ],
   },
 ]
@@ -131,12 +131,12 @@ const sections = [
   {
     items: [
       { value: 'dashboard', label: 'Pulpit', icon: 'dashboard' },
-      { value: 'orders', label: 'Zamówienia', icon: 'receipt_long', badge: 12 },
+      { value: 'orders', label: 'Orders', icon: 'receipt_long', badge: 12 },
     ],
   },
   {
-    title: 'Ustawienia',
-    items: [{ value: 'users', label: 'Użytkownicy', icon: 'group' }],
+    title: 'Settings',
+    items: [{ value: 'users', label: 'Users', icon: 'group' }],
   },
 ]
 </script>
@@ -153,10 +153,10 @@ const sections = [
       @select="(v) => (selected = String(v))"
     >
       <template #toggle>
-        <MIconButton :icon="collapsed ? 'menu' : 'menu_open'" label="Zwiń menu" @click="collapsed = !collapsed" />
+        <MIconButton :icon="collapsed ? 'menu' : 'menu_open'" label="Collapse menu" @click="collapsed = !collapsed" />
       </template>
     </MNavigationDrawer>
-    <main class="flex-1 p-4">Treść</main>
+    <main class="flex-1 p-4">Content</main>
   </div>
 </template>
 ```
@@ -172,32 +172,32 @@ const open = ref(false)
 const selected = ref('statuses')
 const sections = [
   {
-    title: 'Konfiguracja',
+    title: 'Configuration',
     collapsible: true,
     items: [
       {
         value: 'integrations',
-        label: 'Integracje',
+        label: 'Integrations',
         icon: 'hub',
         children: [
-          { value: 'webhooks', label: 'Webhooki' },
-          { value: 'statuses', label: 'Statusy' },
+          { value: 'webhooks', label: 'Webhooks' },
+          { value: 'statuses', label: 'Statuses' },
         ],
       },
-      { value: 'labels', label: 'Etykiety', icon: 'label', disabled: true },
+      { value: 'labels', label: 'Labels', icon: 'label', disabled: true },
     ],
   },
 ]
 </script>
 
 <template>
-  <MButton @click="open = true">Nawigacja</MButton>
+  <MButton @click="open = true">Navigation</MButton>
   <MNavigationDrawer v-model="open" side="bottom" accordion :sections="sections" :selected="selected" @select="(v) => (selected = String(v))">
     <template #header>
-      <div class="px-5 pt-6 pb-2 text-title-small">Konfiguracja aplikacji</div>
+      <div class="px-5 pt-6 pb-2 text-title-small">App configuration</div>
     </template>
     <template #default>
-      <p class="px-3 py-2 text-body-small text-on-surface-variant">Wersja aplikacji w stopce</p>
+      <p class="px-3 py-2 text-body-small text-on-surface-variant">App version in the footer</p>
     </template>
   </MNavigationDrawer>
 </template>
@@ -214,7 +214,7 @@ const sections = [
   {
     items: [
       { value: '/admin', label: 'Pulpit', icon: 'dashboard', to: '/admin' },
-      { value: '/admin/orders', label: 'Zamówienia', icon: 'receipt_long', to: '/admin/orders' },
+      { value: '/admin/orders', label: 'Orders', icon: 'receipt_long', to: '/admin/orders' },
     ],
   },
 ]

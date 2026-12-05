@@ -73,7 +73,7 @@ const typo = computed(() => complete.value && detectCardBrand(digits.value).luhn
 </script>
 
 <template>
-  <MTextField v-model="value" label="Numer karty" :error="typo" error-label="Sprawdź numer: wygląda na literówkę" />
+  <MTextField v-model="value" label="Card number" :error="typo" error-label="Check the number: it looks like a typo" />
 </template>
 ```
 
@@ -91,7 +91,7 @@ const valid = computed(() => /^\d{15}$/.test(props.code) && luhnCheck(props.code
 </script>
 
 <template>
-  <span :class="valid ? 'text-primary' : 'text-error'">{{ valid ? 'OK' : 'Błędny numer' }}</span>
+  <span :class="valid ? 'text-primary' : 'text-error'">{{ valid ? 'OK' : 'Invalid number' }}</span>
 </template>
 ```
 

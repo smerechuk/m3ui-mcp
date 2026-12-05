@@ -105,11 +105,11 @@ async function closeAll() {
         </div>
       </div>
       <MList v-else :dividers="true" :lines="2">
-        <MListItem v-for="basket in baskets" :key="basket.id" :title="basket.name" :subtitle="`${basket.items} pozycji`" />
+        <MListItem v-for="basket in baskets" :key="basket.id" :title="basket.name" :subtitle="`${basket.items} items`" />
       </MList>
     </MPullToRefresh>
     <div class="p-4">
-      <MButton class="w-full" size="md" :loading="closing" @click="closeAll">Zamknij wszystkie koszyki</MButton>
+      <MButton class="w-full" size="md" :loading="closing" @click="closeAll">Close all baskets</MButton>
     </div>
   </div>
 </template>
@@ -143,10 +143,10 @@ async function importAll(ids: string[]) {
 
 <template>
   <div v-if="running" class="flex flex-col gap-2 p-4">
-    <MProgressBar :value="percent" variant="wavy" :label="`Importuję: ${done} z ${total}`" />
-    <MButton variant="text" @click="cancelled = true">Przerwij</MButton>
+    <MProgressBar :value="percent" variant="wavy" :label="`Importing: ${done} of ${total}`" />
+    <MButton variant="text" @click="cancelled = true">Stop</MButton>
   </div>
-  <MButton v-else icon="download" @click="importAll(['a', 'b', 'c'])">Importuj</MButton>
+  <MButton v-else icon="download" @click="importAll(['a', 'b', 'c'])">Import</MButton>
 </template>
 ```
 
@@ -174,11 +174,11 @@ async function save() {
 
 <template>
   <MPageProgress :auto="false" />
-  <MLoadingOverlay :visible="saving" text="Zapisuję ustawienia…">
+  <MLoadingOverlay :visible="saving" text="Saving settings…">
     <template #content>
       <form class="flex flex-col gap-4 p-4" @submit.prevent="save">
-        <MTextField v-model="name" label="Nazwa firmy" />
-        <MButton type="submit">Zapisz</MButton>
+        <MTextField v-model="name" label="Company name" />
+        <MButton type="submit">Save</MButton>
       </form>
     </template>
   </MLoadingOverlay>
@@ -201,14 +201,14 @@ function run() {
 </script>
 
 <template>
-  <MButton :loading="busy" @click="run">Wyślij</MButton>
-  <MLoadingIndicator v-if="busy" label="Wysyłanie" />
+  <MButton :loading="busy" @click="run">Send</MButton>
+  <MLoadingIndicator v-if="busy" label="Sending" />
 </template>
 ```
 
 ## Phone
 
-Use skeletons for the first paint of lists and cards, pull to refresh for a manual refresh, and `loading` on the button that caused the wait. A skeleton row of two lines matches a 72 px `MListItem`. Do not block the whole screen with a fullscreen overlay: a worker may need to scan during a sync. Keep the progress text short and above the bar ("Wysyłam 3 z 12").
+Use skeletons for the first paint of lists and cards, pull to refresh for a manual refresh, and `loading` on the button that caused the wait. A skeleton row of two lines matches a 72 px `MListItem`. Do not block the whole screen with a fullscreen overlay: a worker may need to scan during a sync. Keep the progress text short and above the bar ("Sending 3 of 12").
 
 ## Wide window
 

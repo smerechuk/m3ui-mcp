@@ -86,7 +86,7 @@ import { MResponsive } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MResponsive tag="span" show="md-up">Pełna nazwa zamówienia</MResponsive>
+  <MResponsive tag="span" show="md-up">Full order name</MResponsive>
 </template>
 ```
 
@@ -101,10 +101,10 @@ import { MResponsive, MButton, MIconButton } from '@m3ui-vue/m3ui-vue'
   <div class="flex items-center gap-2">
     <!-- up to 767px an icon button, from 768px a labelled button -->
     <MResponsive show="md-down" tag="span">
-      <MIconButton icon="print" label="Drukuj" />
+      <MIconButton icon="print" label="Print" />
     </MResponsive>
     <MResponsive show="md-up" tag="span">
-      <MButton variant="tonal" icon="print">Drukuj</MButton>
+      <MButton variant="tonal" icon="print">Print</MButton>
     </MResponsive>
   </div>
 </template>
@@ -117,8 +117,8 @@ import { MResponsive, MButton, MIconButton } from '@m3ui-vue/m3ui-vue'
 import { MResponsive, MCard } from '@m3ui-vue/m3ui-vue'
 
 const rows = [
-  { id: 1, name: 'Pozycja A', note: 'Uwagi A' },
-  { id: 2, name: 'Pozycja B', note: 'Uwagi B' },
+  { id: 1, name: 'Item A', note: 'Notes A' },
+  { id: 2, name: 'Item B', note: 'Notes B' },
 ]
 </script>
 
@@ -146,7 +146,7 @@ const rows = [
 <template>
   <div>
     <MResponsive show="lg-up" tag="p" class="text-body-small text-on-surface-variant">
-      Przeciągnij nagłówek kolumny, aby zmienić jej kolejność.
+      Drag a column header to reorder it.
     </MResponsive>
   </div>
 </template>

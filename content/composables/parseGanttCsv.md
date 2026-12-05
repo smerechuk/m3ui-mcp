@@ -82,10 +82,10 @@ async function onFile(e: Event) {
   if (!file) return
   try {
     tasks.value = parseGanttCsv(await file.text())
-    toast.success(`Wczytano zadań: ${tasks.value.length}`)
+    toast.success(`Tasks loaded: ${tasks.value.length}`)
   } catch (err) {
     // a SyntaxError says what is missing (name and start columns)
-    toast.error(err instanceof Error ? err.message : 'Nie udało się wczytać pliku')
+    toast.error(err instanceof Error ? err.message : 'Could not read the file')
   }
 }
 </script>
@@ -119,8 +119,8 @@ function read() {
 </script>
 
 <template>
-  <button type="button" @click="read">Wczytaj</button>
-  <p v-if="skipped" role="status">Pominięto wierszy bez daty startu: {{ skipped }}</p>
+  <button type="button" @click="read">Load</button>
+  <p v-if="skipped" role="status">Rows skipped without a start date: {{ skipped }}</p>
 </template>
 ```
 

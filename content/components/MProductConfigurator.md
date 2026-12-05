@@ -86,7 +86,7 @@ import { MProductConfigurator } from '@m3ui-vue/m3ui-vue'
 const groups = [
   {
     key: 'size',
-    label: 'Rozmiar',
+    label: 'Size',
     required: true,
     display: 'chips' as const,
     options: [
@@ -101,7 +101,7 @@ const quantity = ref(1)
 </script>
 
 <template>
-  <MProductConfigurator v-model="selection" v-model:quantity="quantity" :groups="groups" :base-price="49" currency="PLN" action-label="Dodaj" />
+  <MProductConfigurator v-model="selection" v-model:quantity="quantity" :groups="groups" :base-price="49" currency="EUR" action-label="Add" />
 </template>
 ```
 
@@ -117,17 +117,17 @@ type Selection = Record<string, string | string[] | Record<string, number> | und
 const groups = [
   {
     key: 'color',
-    label: 'Kolor',
+    label: 'Colour',
     required: true,
     display: 'swatches' as const,
     options: [
-      { value: 'black', label: 'Czarny', color: '#212121' },
-      { value: 'blue', label: 'Granatowy', color: '#1e3a8a' },
+      { value: 'black', label: 'Black', color: '#212121' },
+      { value: 'blue', label: 'Navy', color: '#1e3a8a' },
     ],
   },
   {
     key: 'size',
-    label: 'Rozmiar',
+    label: 'Size',
     required: true,
     display: 'chips' as const,
     options: [
@@ -138,12 +138,12 @@ const groups = [
   },
   {
     key: 'addons',
-    label: 'Usługi dodatkowe',
+    label: 'Extra services',
     type: 'multiple' as const,
     max: 2,
     options: [
-      { value: 'pack', label: 'Pakowanie prezentowe', price: 12, description: 'Pudełko zbiorcze z etykietą' },
-      { value: 'insert', label: 'Wkładka ochronna', price: 5 },
+      { value: 'pack', label: 'Gift wrapping', price: 12, description: 'Shared box with a label' },
+      { value: 'insert', label: 'Protective insert', price: 5 },
     ],
   },
 ]
@@ -162,9 +162,9 @@ function isAvailable(group: { key: string }, option: { value: string }, sel: Sel
     v-model:quantity="quantity"
     :groups="groups"
     :base-price="89"
-    currency="PLN"
+    currency="EUR"
     :is-available="isAvailable"
-    action-label="Dodaj do zamówienia"
+    action-label="Add to order"
     class="max-w-md"
   />
 </template>
@@ -186,28 +186,28 @@ const quantity = ref(2)
 const groups = [
   {
     key: 'box',
-    label: 'Typ kartonu',
+    label: 'Box type',
     required: true,
     options: [
-      { value: 'standard', label: 'Karton 3-warstwowy', description: 'Do 10 kg' },
-      { value: 'heavy', label: 'Karton 5-warstwowy', price: 8, description: 'Do 25 kg' },
+      { value: 'standard', label: '3-ply box', description: 'Up to 10 kg' },
+      { value: 'heavy', label: '5-ply box', price: 8, description: 'Up to 25 kg' },
     ],
   },
   {
     key: 'inserts',
-    label: 'Wypełniacze',
+    label: 'Fillers',
     type: 'quantity' as const,
     min: 1,
     max: 4,
     options: [
-      { value: 'foam', label: 'Narożnik piankowy', price: 2.5 },
-      { value: 'divider', label: 'Przekładka tekturowa', price: 1.5 },
+      { value: 'foam', label: 'Foam corner', price: 2.5 },
+      { value: 'divider', label: 'Cardboard divider', price: 1.5 },
     ],
   },
 ]
 
 function onAdd(payload: { selection: Selection; quantity: number; unitPrice: number; total: number }) {
-  console.log('Dodano zestaw:', payload)
+  console.log('Kit added:', payload)
 }
 </script>
 
@@ -219,15 +219,15 @@ function onAdd(payload: { selection: Selection; quantity: number; unitPrice: num
       v-model:quantity="quantity"
       :groups="groups"
       :base-price="24"
-      currency="PLN"
+      currency="EUR"
       @add="onAdd"
     >
       <template #header>
-        <p class="text-title-large font-medium">Zestaw wysyłkowy</p>
+        <p class="text-title-large font-medium">Shipping kit</p>
       </template>
       <template #action="{ valid, total, add }">
         <MButton class="flex-1" :disabled="!valid" @click="add">
-          Zapisz zestaw ({{ total.toFixed(2) }} PLN)
+          Save kit ({{ total.toFixed(2) }} EUR)
         </MButton>
       </template>
     </MProductConfigurator>
@@ -243,12 +243,12 @@ function onAdd(payload: { selection: Selection; quantity: number; unitPrice: num
 const groups = [
   {
     key: 'tape',
-    label: 'Taśma pakowa',
+    label: 'Packing tape',
     required: true,
     display: 'chips' as const,
     options: [
-      { value: 'acrylic', label: 'Akrylowa' },
-      { value: 'paper', label: 'Papierowa', price: 4 },
+      { value: 'acrylic', label: 'Acrylic' },
+      { value: 'paper', label: 'Paper', price: 4 },
     ],
   },
 ]
@@ -263,8 +263,8 @@ const selection = ref<Record<string, string | string[] | Record<string, number> 
     :groups="groups"
     :base-price="15"
     :quantity="null"
-    currency="PLN"
-    action-label="Zatwierdź kompletację"
+    currency="EUR"
+    action-label="Approve picking"
     class="max-w-sm"
   />
 </template>

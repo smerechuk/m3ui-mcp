@@ -68,14 +68,14 @@ const tone = ref(0)
 </script>
 
 <template>
-  <div role="radiogroup" aria-label="Odcień skóry" class="flex gap-1">
+  <div role="radiogroup" aria-label="Skin tone" class="flex gap-1">
     <button
       v-for="(_, i) in [0, ...skinTones]"
       :key="i"
       type="button"
       role="radio"
       :aria-checked="tone === i"
-      :aria-label="i === 0 ? 'Domyślny' : `Odcień ${i}`"
+      :aria-label="i === 0 ? 'Default' : `Tone ${i}`"
       class="h-10 w-10 text-2xl"
       @click="tone = i"
     >
@@ -90,7 +90,7 @@ const tone = ref(0)
 ```ts
 import { skinTones } from '@m3ui-vue/m3ui-vue'
 
-export const TONE_NAMES_PL = ['jasny', 'średnio jasny', 'średni', 'średnio ciemny', 'ciemny'] as const
+export const TONE_NAMES = ['light', 'medium-light', 'medium', 'medium-dark', 'dark'] as const
 
 /** 0 when the emoji has no modifier, else 1-5. */
 export function toneOf(emoji: string): number {

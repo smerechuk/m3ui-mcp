@@ -79,8 +79,8 @@ import { ref } from 'vue'
 import { MFlow, getSmoothStepPath, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'a', position: { x: 0, y: 0 }, data: { label: 'Zbieranie' } },
-  { id: 'b', position: { x: 320, y: 140 }, data: { label: 'Pakowanie' } },
+  { id: 'a', position: { x: 0, y: 0 }, data: { label: 'Picking' } },
+  { id: 'b', position: { x: 320, y: 140 }, data: { label: 'Packing' } },
 ])
 const edges = ref<FlowEdge[]>([
   // pathType makes the click target follow the same orthogonal route

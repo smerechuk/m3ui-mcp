@@ -105,7 +105,7 @@ const items = ref<DrawItem[]>([])
       :custom-color="false"
     >
       <template #end>
-        <MIconButton icon="fit_screen" label="Dopasuj widok" @click="canvasRef?.fitView()" />
+        <MIconButton icon="fit_screen" label="Fit view" @click="canvasRef?.fitView()" />
       </template>
     </MDrawToolbar>
   </MDrawCanvas>

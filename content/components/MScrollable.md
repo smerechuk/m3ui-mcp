@@ -88,7 +88,7 @@ import { MScrollable } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MScrollable max-height="160px" class="rounded-lg border border-outline-variant p-3">
-    <p v-for="i in 15" :key="i" class="py-1 text-body-small">Wiersz dziennika #{{ i }}</p>
+    <p v-for="i in 15" :key="i" class="py-1 text-body-small">Log line #{{ i }}</p>
   </MScrollable>
 </template>
 ```
@@ -105,14 +105,14 @@ import { MScrollable, MBox } from '@m3ui-vue/m3ui-vue'
     <MScrollable direction="horizontal" scrollbar="indicator" :scrollbar-fade="false" class="pb-2">
       <div class="flex w-max gap-2">
         <MBox v-for="i in 12" :key="i" surface="container-high" padding="sm" rounded="md" class="shrink-0">
-          Lokacja A-{{ i }}
+          Location A-{{ i }}
         </MBox>
       </div>
     </MScrollable>
 
     <MScrollable height="180px" scrollbar="interactive" class="rounded-lg bg-surface-container-low p-3">
       <div class="space-y-2">
-        <p v-for="i in 20" :key="i" class="text-body-medium">Pozycja #{{ i }} — szczegóły skanowania</p>
+        <p v-for="i in 20" :key="i" class="text-body-medium">Item #{{ i }}: scan details</p>
       </div>
     </MScrollable>
   </div>
@@ -136,23 +136,23 @@ const picks = Array.from({ length: 18 }, (_, i) => ({
 <template>
   <MCard variant="outlined" class="flex h-80 flex-col overflow-hidden">
     <div class="border-b border-outline-variant px-4 py-3">
-      <p class="text-title-medium">Lista pobrań ({{ picks.length }})</p>
+      <p class="text-title-medium">Pick list ({{ picks.length }})</p>
     </div>
     <MScrollable
       scrollbar="indicator"
       :scrollbar-fade="false"
       tabindex="0"
       role="region"
-      aria-label="Lista pobrań"
+      aria-label="Pick list"
       class="min-h-0 flex-1 focus-visible:outline-2 focus-visible:outline-primary"
     >
       <div class="divide-y divide-outline-variant">
         <div v-for="pick in picks" :key="pick.id" class="flex items-center justify-between px-4 py-2.5">
           <div>
             <p class="text-body-medium font-medium">{{ pick.sku }}</p>
-            <p class="text-body-small text-on-surface-variant">Półka {{ pick.bin }}</p>
+            <p class="text-body-small text-on-surface-variant">Shelf {{ pick.bin }}</p>
           </div>
-          <span class="text-label-large text-primary">{{ pick.qty }} szt.</span>
+          <span class="text-label-large text-primary">{{ pick.qty }} pcs</span>
         </div>
       </div>
     </MScrollable>
@@ -166,7 +166,7 @@ const picks = Array.from({ length: 18 }, (_, i) => ({
 <!-- nuxt -->
 <template>
   <MScrollable max-height="12rem" scrollbar="none" class="rounded-md bg-surface-container p-3">
-    <p v-for="n in 16" :key="n" class="text-body-small">Zdarzenie #{{ n }}</p>
+    <p v-for="n in 16" :key="n" class="text-body-small">Event #{{ n }}</p>
   </MScrollable>
 </template>
 ```

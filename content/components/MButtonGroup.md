@@ -47,7 +47,7 @@ verified:
 
 ### When to use
 
-- A mode or view switch that should be big and obvious on a tablet: Zbieranie / Pakowanie, list / grid (source: https://m3.material.io/components/button-groups/overview).
+- A mode or view switch that should be big and obvious on a tablet: picking / packing, list / grid (source: https://m3.material.io/components/button-groups/overview).
 - Multi-select filters made of a few short options (`multiSelect`, optionally `selectionRequired`).
 - When you want the option to be deselectable (single mode emits `null` on clicking the selected option) (source: pkg:src/components/MButtonGroup.vue:76-82).
 - Values that are numbers, booleans or enums, not only strings (source: pkg:src/components/MButtonGroup.vue:1-8; pkg:src/components/MButtonGroup.vue:52-62).
@@ -82,7 +82,7 @@ verified:
 - Shape, color and size are props. Corner radii are written inline by the spring, so classes like `rounded-*` on the options do not apply (inferred from source: pkg:src/components/MButtonGroup.vue:148-156).
 - Gap and widths during a press are computed from the measured natural widths, so avoid fixed widths on the group that fight the layout (source: pkg:src/components/MButtonGroup.vue:167-170).
 - `class` and other attributes fall through to the root `div` (inferred from source: pkg:src/components/MButtonGroup.vue:214-219).
-- Layout contract: the root `div` is `inline-flex` with a `gap-3` (standard) or `gap-0.5` (connected). Every option is `shrink-0 whitespace-nowrap overflow-hidden` with a fixed tier height and horizontal padding, so the group is as wide as its labels and never wraps or shrinks. In a narrow container (phone, 360px) with several long Polish labels it overflows its parent: put it in an `overflow-x-auto` wrapper or use shorter labels or `size="xs"`. `w-full` on the root widens only the flex box, the buttons do not stretch (source: pkg:src/components/MButtonGroup.vue:214-231).
+- Layout contract: the root `div` is `inline-flex` with a `gap-3` (standard) or `gap-0.5` (connected). Every option is `shrink-0 whitespace-nowrap overflow-hidden` with a fixed tier height and horizontal padding, so the group is as wide as its labels and never wraps or shrinks. In a narrow container (phone, 360px) with several long translated labels it overflows its parent: put it in an `overflow-x-auto` wrapper or use shorter labels or `size="xs"`. `w-full` on the root widens only the flex box, the buttons do not stretch (source: pkg:src/components/MButtonGroup.vue:214-231).
 
 ## Accessibility
 
@@ -197,8 +197,8 @@ type WorkMode = 'pick' | 'pack'
 const mode = defineModel<WorkMode>('mode', { default: 'pick' })
 
 const options = [
-  { value: 'pick', label: 'Zbieranie', icon: 'inventory_2' },
-  { value: 'pack', label: 'Pakowanie', icon: 'package_2' },
+  { value: 'pick', label: 'Picking', icon: 'inventory_2' },
+  { value: 'pack', label: 'Packing', icon: 'package_2' },
 ]
 </script>
 
@@ -209,7 +209,7 @@ const options = [
     variant="connected"
     size="lg"
     selection-required
-    aria-label="Stanowisko pracy"
+    aria-label="Workstation"
   />
 </template>
 ```

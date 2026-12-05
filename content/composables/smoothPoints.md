@@ -64,7 +64,7 @@ const smooth = smoothPoints(raw, 0.5, 4)
 </script>
 
 <template>
-  <p>{{ raw.length }} → {{ smooth.length }} punktów</p>
+  <p>{{ raw.length }} → {{ smooth.length }} points</p>
 </template>
 ```
 
@@ -127,7 +127,7 @@ const stroke = computed<Pick<DrawStroke, 'points' | 'size' | 'pen'>>(() => {
 </script>
 
 <template>
-  <MSlider v-model="smoothing" :min="0" :max="1" :step="0.05" label="Wygładzanie" />
+  <MSlider v-model="smoothing" :min="0" :max="1" :step="0.05" label="Smoothing" />
   <svg viewBox="0 0 240 120" class="w-full">
     <path :d="strokePath(stroke)" class="fill-on-surface" />
   </svg>

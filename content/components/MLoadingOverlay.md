@@ -81,8 +81,8 @@ const busy = ref(false)
 </script>
 
 <template>
-  <MButton @click="busy = !busy">Przełącz</MButton>
-  <MLoadingOverlay :visible="busy" fullscreen text="Ładowanie…" />
+  <MButton @click="busy = !busy">Toggle</MButton>
+  <MLoadingOverlay :visible="busy" fullscreen text="Loading…" />
 </template>
 ```
 
@@ -98,9 +98,9 @@ setTimeout(() => (loading.value = false), 1500)
 </script>
 
 <template>
-  <MLoadingOverlay :visible="loading" text="Pobieranie zamówień" class="h-64 rounded-xl bg-surface-container">
+  <MLoadingOverlay :visible="loading" text="Fetching orders" class="h-64 rounded-xl bg-surface-container">
     <template #content>
-      <div class="p-6 text-body-large text-on-surface">Lista zamówień</div>
+      <div class="p-6 text-body-large text-on-surface">Order list</div>
     </template>
   </MLoadingOverlay>
 </template>
@@ -128,9 +128,9 @@ async function sync() {
 </script>
 
 <template>
-  <MButton @click="sync">Synchronizuj</MButton>
-  <MLoadingOverlay :visible="syncing" fullscreen opaque :spinner-size="56" text="Synchronizacja z Base" aria-live="polite">
-    <MButton variant="text" @click="controller?.abort()">Anuluj</MButton>
+  <MButton @click="sync">Sync</MButton>
+  <MLoadingOverlay :visible="syncing" fullscreen opaque :spinner-size="56" text="Syncing with the shop" aria-live="polite">
+    <MButton variant="text" @click="controller?.abort()">Cancel</MButton>
   </MLoadingOverlay>
 </template>
 ```
@@ -158,7 +158,7 @@ const { status } = await useFetch('/api/orders')
 </script>
 
 <template>
-  <MLoadingOverlay :visible="status === 'pending'" text="Ładowanie…" class="min-h-48">
+  <MLoadingOverlay :visible="status === 'pending'" text="Loading…" class="min-h-48">
     <template #content><OrdersList /></template>
   </MLoadingOverlay>
 </template>

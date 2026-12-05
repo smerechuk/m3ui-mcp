@@ -103,15 +103,15 @@ import { MNavigationRail } from '@m3ui-vue/m3ui-vue'
 
 const items = [
   { value: 'home', label: 'Start', icon: 'home' },
-  { value: 'orders', label: 'Zamówienia', icon: 'receipt_long' },
-  { value: 'settings', label: 'Ustawienia', icon: 'settings' },
+  { value: 'orders', label: 'Orders', icon: 'receipt_long' },
+  { value: 'settings', label: 'Settings', icon: 'settings' },
 ]
 const active = ref('home')
 </script>
 
 <template>
   <div class="h-dvh">
-    <MNavigationRail v-model="active" :items="items" aria-label="Główna nawigacja" />
+    <MNavigationRail v-model="active" :items="items" aria-label="Main navigation" />
   </div>
 </template>
 ```
@@ -128,18 +128,18 @@ const props = defineProps<{ openOrders: number }>()
 const active = ref('orders')
 const wide = ref(false)
 const items = computed(() => [
-  { value: 'orders', label: 'Zamówienia', icon: 'receipt_long', badge: props.openOrders || undefined },
-  { value: 'products', label: 'Produkty', icon: 'inventory_2' },
-  { value: 'locations', label: 'Lokalizacje', icon: 'warehouse' },
-  { value: 'reports', label: 'Raporty', icon: 'monitoring', disabled: true },
+  { value: 'orders', label: 'Orders', icon: 'receipt_long', badge: props.openOrders || undefined },
+  { value: 'products', label: 'Products', icon: 'inventory_2' },
+  { value: 'locations', label: 'Locations', icon: 'warehouse' },
+  { value: 'reports', label: 'Reports', icon: 'monitoring', disabled: true },
 ])
 </script>
 
 <template>
   <div class="flex h-dvh">
-    <MNavigationRail v-model="active" v-model:expanded="wide" :items="items" aria-label="Panel kierownika">
+    <MNavigationRail v-model="active" v-model:expanded="wide" :items="items" aria-label="Manager panel">
       <template #fab>
-        <MIconButton icon="menu" :label="wide ? 'Zwiń menu' : 'Rozwiń menu'" @click="wide = !wide" />
+        <MIconButton icon="menu" :label="wide ? 'Collapse menu' : 'Expand menu'" @click="wide = !wide" />
       </template>
     </MNavigationRail>
     <main class="min-w-0 flex-1 overflow-y-auto p-6 text-body-large text-on-surface">{{ active }}</main>
@@ -157,15 +157,15 @@ import { ref } from 'vue'
 const open = ref(false)
 const active = ref('picking')
 const items = [
-  { value: 'picking', label: 'Zbieranie', icon: 'shopping_basket' },
-  { value: 'packing', label: 'Pakowanie', icon: 'package_2' },
-  { value: 'tasks', label: 'Zadania', icon: 'task_alt' },
+  { value: 'picking', label: 'Picking', icon: 'shopping_basket' },
+  { value: 'packing', label: 'Packing', icon: 'package_2' },
+  { value: 'tasks', label: 'Tasks', icon: 'task_alt' },
 ]
 </script>
 
 <template>
   <!-- no rail on screen; the top bar's menu button opens it, a scrim click, Escape, a swipe or a pick closes it -->
-  <MTopAppBar title="Magazyn" navigation-icon="menu" navigation-label="Otwórz menu" @navigation="open = true" />
+  <MTopAppBar title="Warehouse" navigation-icon="menu" navigation-label="Open menu" @navigation="open = true" />
   <MNavigationRail
     v-model="active"
     v-model:expanded="open"
@@ -174,7 +174,7 @@ const items = [
     :items="items"
   >
     <template #fab>
-      <MFab icon="add" label="Nowe zadanie" />
+      <MFab icon="add" label="New task" />
     </template>
   </MNavigationRail>
 </template>
@@ -190,9 +190,9 @@ const { widthClass } = useM3WindowSizeClass()
 const wide = ref(false)
 
 const items = [
-  { value: '/admin/orders', label: 'Zamówienia', icon: 'receipt_long', to: '/admin/orders' },
-  { value: '/admin/products', label: 'Produkty', icon: 'inventory_2', to: '/admin/products' },
-  { value: '/admin/locations', label: 'Lokalizacje', icon: 'warehouse', to: '/admin/locations' },
+  { value: '/admin/orders', label: 'Orders', icon: 'receipt_long', to: '/admin/orders' },
+  { value: '/admin/products', label: 'Products', icon: 'inventory_2', to: '/admin/products' },
+  { value: '/admin/locations', label: 'Locations', icon: 'warehouse', to: '/admin/locations' },
 ]
 const active = computed(() => items.find((i) => route.path.startsWith(i.value))?.value ?? '')
 </script>
@@ -204,10 +204,10 @@ const active = computed(() => items.find((i) => route.path.startsWith(i.value))?
       :model-value="active"
       v-model:expanded="wide"
       :items="items"
-      aria-label="Panel kierownika"
+      aria-label="Manager panel"
     >
       <template #fab>
-        <MIconButton icon="menu" :label="wide ? 'Zwiń menu' : 'Rozwiń menu'" @click="wide = !wide" />
+        <MIconButton icon="menu" :label="wide ? 'Collapse menu' : 'Expand menu'" @click="wide = !wide" />
       </template>
     </MNavigationRail>
     <main class="min-w-0 flex-1 overflow-y-auto"><slot /></main>
@@ -224,7 +224,7 @@ const active = computed(() => items.find((i) => route.path.startsWith(i.value))?
 - Without a height on the parent the rail collapses to its content height (source: pkg:src/components/MNavigationRail.vue:393).
 - Item `badge: 0` hides the badge and any badgeDot on that item: `badge` is checked first (source: pkg:src/components/MNavigationRail.vue:471-476; pkg:src/components/MBadge.vue:37).
 - Labels longer than the 360px rail minus the item chrome (272px of text) are cut with an ellipsis; keep labels short (source: pkg:src/components/MNavigationRail.vue:108-116).
-- Collapsed rail (80px): the label under the icon is a separate single-line caption fixed at `w-14` (56px), `truncate text-center text-label-medium`, at `top-[42px]` of the 64px row. It never wraps and does not widen the rail, so a long (for example Polish) label such as "Zamowienia klientow" is cut with an ellipsis to roughly 7-8 characters; there is no tooltip. Use short labels, or expand the rail (`expanded`) where the full label (at most 272px, `whitespace-nowrap text-ellipsis`) is shown. The collapsed and expanded labels are two separate elements cross-faded by `railExpanded` (source: pkg:src/components/MNavigationRail.vue:495-519; pkg:src/components/MNavigationRail.vue:108-114).
+- Collapsed rail (80px): the label under the icon is a separate single-line caption fixed at `w-14` (56px), `truncate text-center text-label-medium`, at `top-[42px]` of the 64px row. It never wraps and does not widen the rail, so a long (for example translated) label such as "Kundenbestellungen" is cut with an ellipsis to roughly 7-8 characters; there is no tooltip. Use short labels, or expand the rail (`expanded`) where the full label (at most 272px, `whitespace-nowrap text-ellipsis`) is shown. The collapsed and expanded labels are two separate elements cross-faded by `railExpanded` (source: pkg:src/components/MNavigationRail.vue:495-519; pkg:src/components/MNavigationRail.vue:108-114).
 - The expanded width is the longest label's measured width plus 88px chrome, clamped to 220-360px, and the rail grows with a `transition-[width]`; the item pill hugs its content (not full row width) and is anchored at the start edge, so short labels leave empty space inside the rail (source: pkg:src/components/MNavigationRail.vue:113-116; pkg:src/components/MNavigationRail.vue:461-469).
 - Item rows are fixed `h-16` (64px) in both states and the item list is a `flex-1` column (`gap-1 px-3 py-3`) that does not scroll by itself: with many items on a short screen the nav overflows its `h-full` box; give the rail a parent with a height and keep to about 3-7 destinations (source: pkg:src/components/MNavigationRail.vue:414-427).
 - The `#fab` header slot is wrapped in a `min-h-10 min-w-14` box in a `px-3 pt-3 pb-2` column; a large or extended FAB grows the wrapper instead of overflowing (source: pkg:src/components/MNavigationRail.vue:407-411).

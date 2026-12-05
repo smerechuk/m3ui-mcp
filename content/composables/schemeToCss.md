@@ -60,7 +60,7 @@ async function copy() {
 </script>
 
 <template>
-  <MButton icon="content_copy" @click="copy">{{ copied ? 'Skopiowano' : 'Kopiuj CSS palety' }}</MButton>
+  <MButton icon="content_copy" @click="copy">{{ copied ? 'Copied' : 'Copy the palette CSS' }}</MButton>
 </template>
 ```
 
@@ -82,7 +82,7 @@ document.head.appendChild(style)
 createApp(App)
   .use(createM3UI({
     palette: 'brand',
-    customPalettes: [{ id: 'brand', label: 'Firma', seed: '#0B6E4F' }],
+    customPalettes: [{ id: 'brand', label: 'Brand', seed: '#0B6E4F' }],
   }))
   .mount('#app')
 ```

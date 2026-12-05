@@ -66,7 +66,7 @@ function onScroll() {
     <MFab
       class="absolute right-4 bottom-4"
       icon="add"
-      label="Nowa lokalizacja"
+      label="New location"
       :expanded="expanded"
       @click="navigateTo('/locations/new')"
     />
@@ -80,9 +80,9 @@ function onScroll() {
 <!-- nuxt -->
 <script setup lang="ts">
 const items = [
-  { icon: 'inventory_2', label: 'Dodaj produkt', to: '/products/new' },
-  { icon: 'warehouse', label: 'Dodaj lokalizację', to: '/locations/new' },
-  { icon: 'upload_file', label: 'Importuj z pliku', onClick: () => navigateTo('/import') }
+  { icon: 'inventory_2', label: 'Add product', to: '/products/new' },
+  { icon: 'warehouse', label: 'Add location', to: '/locations/new' },
+  { icon: 'upload_file', label: 'Import from file', onClick: () => navigateTo('/import') }
 ]
 </script>
 
@@ -90,7 +90,7 @@ const items = [
   <div class="relative h-dvh">
     <slot />
     <div class="absolute right-4 bottom-4">
-      <MFabMenu icon="add" label="Dodaj" :items="items" color="primary" />
+      <MFabMenu icon="add" label="Add" :items="items" color="primary" />
     </div>
   </div>
 </template>
@@ -104,8 +104,8 @@ const items = [
 const route = useRoute()
 const { widthClass } = useM3WindowSizeClass()
 const items = [
-  { value: '/', label: 'Praca', icon: 'task_alt', to: '/' },
-  { value: '/baskets', label: 'Koszyki', icon: 'shopping_basket', to: '/baskets' }
+  { value: '/', label: 'Work', icon: 'task_alt', to: '/' },
+  { value: '/baskets', label: 'Baskets', icon: 'shopping_basket', to: '/baskets' }
 ]
 const active = computed(() => (route.path.startsWith('/baskets') ? '/baskets' : '/'))
 const withLabel = computed(() => widthClass.value === 'compact')
@@ -115,7 +115,7 @@ const withLabel = computed(() => widthClass.value === 'compact')
   <MNavigationSuite :model-value="active" :items="items" class="h-dvh">
     <template #fab>
       <!-- Always pass label: only then does the button get aria-label; expanded=false hides the text when there is no room. -->
-      <MFab to="/scanner" icon="barcode_scanner" label="Skanuj" :expanded="withLabel" color="secondary" />
+      <MFab to="/scanner" icon="barcode_scanner" label="Scan" :expanded="withLabel" color="secondary" />
     </template>
     <slot />
   </MNavigationSuite>
@@ -135,7 +135,7 @@ function add() {
 
 <template>
   <div class="relative h-64">
-    <MFab class="absolute right-4 bottom-4" icon="add" label="Dodaj" @click="add" />
+    <MFab class="absolute right-4 bottom-4" icon="add" label="Add" @click="add" />
   </div>
 </template>
 ```
@@ -157,7 +157,7 @@ In a rail the FAB sits in the rail's header, above the destinations, and the rai
 - The menu's trigger icon is rotated 45 degrees on open; a non-symmetric icon (`edit`) looks broken (source: pkg:src/components/MFabMenu.vue:2-50).
 - The menu and the speed dial are not keyboard-operable as shipped: `MFab` has no `keydown`/Escape handler, no focus move into the opened panel and no `aria-expanded` or `aria-haspopup` on the trigger. The panel is teleported to `<body>`, so after the trigger the Tab key goes to the next element of the page, not to the menu rows. Speed-dial items act on `pointerdown`, not `click`, so they cannot be activated with Enter or Space. For flows that must work from the keyboard, use `MMenu` or plain buttons, or offer the same actions elsewhere (source: pkg:src/components/MFab.vue:276-280; pkg:src/components/MFab.vue:350-352; pkg:src/components/MFab.vue:398-422; pkg:src/components/MFab.vue:442-449).
 - Any `scroll` event, in the capture phase from any element, closes an open FAB, even with `persistent`: the listener sits on `window` and does not check the prop. A menu that is open while a list behind it keeps scrolling (live data, auto-scroll) closes itself (source: pkg:src/components/MFab.vue:276-279; pkg:src/components/MFab.vue:351).
-- `MFabMenu` sizes are `small`, `regular` and `large` for both `size` and `itemSize`; `medium` belongs to `MFab` only. Item rows are `whitespace-nowrap` pills (`px-6 py-4` at `large`, the default) without truncation, so a long Polish label widens its row (source: pkg:src/components/MFabMenu.vue:34-37; pkg:src/components/MFabMenu.vue:92-96; pkg:src/components/MFabMenu.vue:139).
+- `MFabMenu` sizes are `small`, `regular` and `large` for both `size` and `itemSize`; `medium` belongs to `MFab` only. Item rows are `whitespace-nowrap` pills (`px-6 py-4` at `large`, the default) without truncation, so a long translated label widens its row (source: pkg:src/components/MFabMenu.vue:34-37; pkg:src/components/MFabMenu.vue:92-96; pkg:src/components/MFabMenu.vue:139).
 - Speed-dial `items` are rendered inside a `<Teleport to="body">` on the first render, invisible (`opacity: 0`, `pointer-events: none`, `position: fixed`). On the server that teleport content is not part of the page HTML in Nuxt (only `#teleports` targets are collected), so an `MFab` with `items` can trigger a hydration warning; `MFabMenu` and `#content` panels render nothing until opened, and are not affected. Wrap a speed-dial FAB in `<ClientOnly>` or prefer `MFabMenu` (inferred from source: pkg:src/components/MFab.vue:398-425; pkg:src/components/MFab.vue:442).
 - `to` renders a `RouterLink` by name, so it needs `vue-router` (Nuxt has it); in a plain Vue app without a router the link does not resolve (source: pkg:src/components/MFab.vue:87; pkg:src/components/MFab.vue:369-371).
 - Only one primary action: do not combine a FAB with a bottom app bar button of the same meaning. Inside `MBottomAppBar` the FAB takes the `secondary` color by default.

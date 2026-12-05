@@ -82,10 +82,10 @@ const open = ref(false)
 </script>
 
 <template>
-  <MButton @click="open = true">Pokaż nakładkę</MButton>
+  <MButton @click="open = true">Show overlay</MButton>
   <MOverlay v-model="open" close-on-escape>
     <MCenter class="h-full">
-      <MButton variant="filled" @click="open = false">Zamknij</MButton>
+      <MButton variant="filled" @click="open = false">Close</MButton>
     </MCenter>
   </MOverlay>
 </template>
@@ -102,15 +102,15 @@ const open = ref(false)
 </script>
 
 <template>
-  <MButton variant="tonal" @click="open = true">Podgląd etykiety</MButton>
+  <MButton variant="tonal" @click="open = true">Label preview</MButton>
   <MOverlay v-model="open" close-on-escape lock-scroll class="pointer-events-none">
     <MCenter class="h-full p-4">
-      <MCard class="pointer-events-auto max-w-sm p-6" role="dialog" aria-modal="true" aria-label="Etykieta">
-        <MText variant="title-medium">Etykieta kurierska</MText>
+      <MCard class="pointer-events-auto max-w-sm p-6" role="dialog" aria-modal="true" aria-label="Label">
+        <MText variant="title-medium">Courier label</MText>
         <MText variant="body-medium" color="on-surface-variant" class="mt-2">
-          Naciśnij Esc lub kliknij poza kartą, aby zamknąć.
+          Press Esc or click outside the card to close.
         </MText>
-        <MButton class="mt-4" @click="open = false">Zamknij</MButton>
+        <MButton class="mt-4" @click="open = false">Close</MButton>
       </MCard>
     </MCenter>
   </MOverlay>
@@ -128,7 +128,7 @@ const code = ref('5901234567890')
 </script>
 
 <template>
-  <MButton icon="qr_code_2" @click="open = true">Pokaż kod na pełnym ekranie</MButton>
+  <MButton icon="qr_code_2" @click="open = true">Show the code full screen</MButton>
 
   <MOverlay
     v-model="open"
@@ -138,13 +138,13 @@ const code = ref('5901234567890')
     class="flex flex-col bg-inverse-surface text-inverse-on-surface"
     role="dialog"
     aria-modal="true"
-    aria-label="Podgląd kodu kreskowego"
+    aria-label="Barcode preview"
   >
     <header class="flex items-center justify-between p-4">
       <MText variant="title-medium">{{ code }}</MText>
       <div class="flex gap-2">
-        <MIconButton icon="refresh" label="Nowy kod" @click="confirmReset = true" />
-        <MIconButton icon="close" label="Zamknij" @click="open = false" />
+        <MIconButton icon="refresh" label="New code" @click="confirmReset = true" />
+        <MIconButton icon="close" label="Close" @click="open = false" />
       </div>
     </header>
     <MCenter class="flex-1 p-6">
@@ -154,11 +154,11 @@ const code = ref('5901234567890')
     </MCenter>
   </MOverlay>
 
-  <MDialog v-model="confirmReset" title="Wygenerować nowy kod?">
-    Poprzednia etykieta przestanie być aktywna.
+  <MDialog v-model="confirmReset" title="Generate a new code?">
+    The previous label will stop working.
     <template #actions>
-      <MButton variant="text" @click="confirmReset = false">Anuluj</MButton>
-      <MButton @click="confirmReset = false">Potwierdź</MButton>
+      <MButton variant="text" @click="confirmReset = false">Cancel</MButton>
+      <MButton @click="confirmReset = false">Confirm</MButton>
     </template>
   </MDialog>
 </template>

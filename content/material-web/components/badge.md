@@ -64,4 +64,4 @@ Not interactive and has no role or label. A numeric badge must be exposed to ass
 ## Practical notes
 
 Use `MBadge` for open-order counts on navigation items; put the count in the parent's accessible name too, because the
-badge adds no text for screen readers. Strings such as "Pilne" do not fit `count`; use a `MChip` for text status.
+badge adds no text for screen readers. Strings such as "Urgent" do not fit `count`; use a `MChip` for text status.

@@ -66,7 +66,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 <script setup lang="ts">
 import { MAvatarGroup } from '@m3ui-vue/m3ui-vue'
 
-const team = [{ name: 'Anna Kowalska' }, { name: 'Marek Nowak' }, { name: 'Ewa Lis' }]
+const team = [{ name: 'Anna Smith' }, { name: 'Mark Brown' }, { name: 'Eva Fox' }]
 </script>
 
 <template>
@@ -83,19 +83,19 @@ import { MAvatarGroup } from '@m3ui-vue/m3ui-vue'
 import type { AvatarGroupItem } from '@m3ui-vue/m3ui-vue'
 
 const people: AvatarGroupItem[] = [
-  { name: 'Anna Kowalska', status: 'online' },
-  { name: 'Marek Nowak', status: 'away' },
-  { name: 'Ewa Lis', status: 'busy' },
-  { name: 'Piotr Zieliński', status: 'offline' },
-  { name: 'Jan Wójcik' },
-  { name: 'Ola Mazur' },
+  { name: 'Anna Smith', status: 'online' },
+  { name: 'Mark Brown', status: 'away' },
+  { name: 'Eva Fox', status: 'busy' },
+  { name: 'Peter Green', status: 'offline' },
+  { name: 'John White' },
+  { name: 'Olivia Moore' },
 ]
 const hidden = ref<AvatarGroupItem[]>([])
 </script>
 
 <template>
   <MAvatarGroup :items="people" :max="4" :size="32" @more="hidden = $event" />
-  <p v-if="hidden.length">Ukryci: {{ hidden.map((p) => p.name).join(', ') }}</p>
+  <p v-if="hidden.length">Hidden: {{ hidden.map((p) => p.name).join(', ') }}</p>
 </template>
 ```
 
@@ -106,8 +106,8 @@ const hidden = ref<AvatarGroupItem[]>([])
 import { MAvatarGroup } from '@m3ui-vue/m3ui-vue'
 
 const people = [
-  { name: 'Anna Kowalska', src: '/img/anna.jpg' },
-  { name: 'Marek Nowak', color: 'tertiary' as const },
+  { name: 'Anna Smith', src: '/img/anna.jpg' },
+  { name: 'Mark Brown', color: 'tertiary' as const },
 ]
 </script>
 

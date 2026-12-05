@@ -132,9 +132,9 @@ import { MTransition, MTabs } from '@m3ui-vue/m3ui-vue'
 
 const section = ref('pick')
 const tabs = [
-  { value: 'pick', label: 'Kompletacja' },
-  { value: 'pack', label: 'Pakowanie' },
-  { value: 'ship', label: 'Wysyłka' },
+  { value: 'pick', label: 'Picking' },
+  { value: 'pack', label: 'Packing' },
+  { value: 'ship', label: 'Shipping' },
 ]
 </script>
 
@@ -143,13 +143,13 @@ const tabs = [
     <MTabs v-model="section" :tabs="tabs" />
     <MTransition type="fade-through">
       <section v-if="section === 'pick'" key="pick" class="rounded-lg bg-surface-container-low p-4">
-        Lista pozycji do zebrania z regałów.
+        List of items to pick from the racks.
       </section>
       <section v-else-if="section === 'pack'" key="pack" class="rounded-lg bg-surface-container-low p-4">
-        Stanowisko ważenia i drukowania etykiet.
+        Weighing and label printing station.
       </section>
       <section v-else key="ship" class="rounded-lg bg-surface-container-low p-4">
-        Harmonogram odbiorów kurierskich.
+        Courier pickup schedule.
       </section>
     </MTransition>
   </div>
@@ -168,7 +168,7 @@ const mode = ref<'list' | 'detail'>('list')
   <MTransition type="shared-axis" :reverse="mode === 'list'">
     <div :key="mode" class="rounded-lg bg-surface-container p-4">
       <MButton variant="tonal" @click="mode = mode === 'list' ? 'detail' : 'list'">
-        {{ mode === 'list' ? 'Pokaż szczegóły' : 'Wróć do listy' }}
+        {{ mode === 'list' ? 'Show details' : 'Back to the list' }}
       </MButton>
     </div>
   </MTransition>

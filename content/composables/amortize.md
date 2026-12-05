@@ -60,7 +60,7 @@ const loan = amortize({ principal: 12000, rate: 6, years: 1 })
 </script>
 
 <template>
-  <p>Rata: {{ loan.firstPayment.toFixed(2) }}, odsetki razem: {{ loan.totalInterest.toFixed(2) }}</p>
+  <p>Payment: {{ loan.firstPayment.toFixed(2) }}, total interest: {{ loan.totalInterest.toFixed(2) }}</p>
 </template>
 ```
 
@@ -73,15 +73,15 @@ import { amortize } from '@m3ui-vue/m3ui-vue'
 
 const system = ref<'french' | 'german'>('french')
 const schedule = computed(() => amortize({ principal: 200_000, rate: 6.5, years: 20, system: system.value }))
-const money = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' })
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 const firstYear = computed(() => schedule.value.payments.slice(0, 12))
 </script>
 
 <template>
-  <label><input v-model="system" type="radio" value="french" /> Raty równe</label>
-  <label><input v-model="system" type="radio" value="german" /> Raty malejące</label>
+  <label><input v-model="system" type="radio" value="french" /> Equal instalments</label>
+  <label><input v-model="system" type="radio" value="german" /> Decreasing instalments</label>
   <table>
-    <thead><tr><th>Nr</th><th>Rata</th><th>Kapitał</th><th>Odsetki</th><th>Saldo</th></tr></thead>
+    <thead><tr><th>No.</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead>
     <tbody>
       <tr v-for="p in firstYear" :key="p.n">
         <td>{{ p.n }}</td>
@@ -92,7 +92,7 @@ const firstYear = computed(() => schedule.value.payments.slice(0, 12))
       </tr>
     </tbody>
   </table>
-  <p>Odsetki razem: {{ money.format(schedule.totalInterest) }}</p>
+  <p>Total interest: {{ money.format(schedule.totalInterest) }}</p>
 </template>
 ```
 
@@ -122,7 +122,7 @@ const byYear = computed(() => {
 
 <template>
   <ul>
-    <li v-for="r in byYear" :key="r.year">Rok {{ r.year }}: kapitał {{ r.principal.toFixed(2) }}, odsetki {{ r.interest.toFixed(2) }}, saldo {{ r.balance.toFixed(2) }}</li>
+    <li v-for="r in byYear" :key="r.year">Year {{ r.year }}: principal {{ r.principal.toFixed(2) }}, interest {{ r.interest.toFixed(2) }}, balance {{ r.balance.toFixed(2) }}</li>
   </ul>
 </template>
 ```
@@ -134,7 +134,7 @@ For an instalment plan or lease breakdown in a billing or admin panel, `amortize
 ## Pitfalls
 
 - Rate is in **percent** per year (6.5 means 6.5 %); a fraction like `0.065` gives almost no interest (source: pkg:src/composables/mortgage.ts:14-15; pkg:src/composables/mortgage.ts:44).
-- The nominal rate is divided by the number of periods; it is not an effective annual rate (APR/RRSO): a real offer's RRSO will differ (source: pkg:src/composables/mortgage.ts:44).
+- The nominal rate is divided by the number of periods; it is not an effective annual rate (APR): a real offer's APR will differ (source: pkg:src/composables/mortgage.ts:44).
 - Floating terms: `years: 1.5` with `periodsPerYear: 12` gives 18 payments, but `years: 0.04` rounds to 0 payments and returns an empty schedule (source: pkg:src/composables/mortgage.ts:43; pkg:src/composables/mortgage.ts:46).
 - No input checks: a negative rate or `NaN` produces odd results rather than an error (inferred from source: pkg:src/composables/mortgage.ts:42-62).
 - The result's `payments` is an array of 360 objects for a 30-year loan; slice or fold it before rendering if the table must stay short (source: pkg:src/__tests__/mortgage.test.ts:5-8).

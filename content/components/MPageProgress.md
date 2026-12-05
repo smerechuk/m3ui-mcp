@@ -128,7 +128,7 @@ async function sync(chunks: Array<() => Promise<void>>) {
 <template>
   <!-- auto = false: ignore router navigation -->
   <MPageProgress :auto="false" />
-  <MButton variant="filled" @click="sync([])">Synchronizuj</MButton>
+  <MButton variant="filled" @click="sync([])">Sync</MButton>
 </template>
 ```
 
@@ -153,7 +153,7 @@ async function refresh(load: () => Promise<void>) {
 
 <template>
   <MPageProgress />
-  <MButton variant="text" @click="refresh(async () => { /* fetch orders */ })">Odśwież</MButton>
+  <MButton variant="text" @click="refresh(async () => { /* fetch orders */ })">Refresh</MButton>
 </template>
 ```
 

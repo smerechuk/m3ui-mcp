@@ -74,9 +74,9 @@ import { MScaffold, MTopAppBar, MListItem } from '@m3ui-vue/m3ui-vue'
 <template>
   <MScaffold class="h-dvh">
     <template #topBar="{ scrollTarget }">
-      <MTopAppBar title="Przyjecia" scroll-behavior="pinned" :scroll-target="scrollTarget" />
+      <MTopAppBar title="Receiving" scroll-behavior="pinned" :scroll-target="scrollTarget" />
     </template>
-    <MListItem v-for="n in 30" :key="n" :title="`Dostawa ${n}`" />
+    <MListItem v-for="n in 30" :key="n" :title="`Delivery ${n}`" />
   </MScaffold>
 </template>
 ```
@@ -91,15 +91,15 @@ import { MScaffold, MTopAppBar, MNavigationBar, MFab, MListItem } from '@m3ui-vu
 const scaffold = ref<InstanceType<typeof MScaffold>>()
 const tab = ref('inbox')
 const items = ref([
-  { value: 'inbox', label: 'Odebrane', icon: 'inbox' },
-  { value: 'sent', label: 'Wyslane', icon: 'send' },
+  { value: 'inbox', label: 'Received', icon: 'inbox' },
+  { value: 'sent', label: 'Sent', icon: 'send' },
 ])
-const mails = ref([{ id: 1, title: 'Dostawa 14' }, { id: 2, title: 'Zwrot 7' }])
+const mails = ref([{ id: 1, title: 'Delivery 14' }, { id: 2, title: 'Return 7' }])
 
 async function archive(id: number) {
   const index = mails.value.findIndex((m) => m.id === id)
   const [mail] = mails.value.splice(index, 1)
-  const result = await scaffold.value!.showSnackbar('Zarchiwizowano', { actionLabel: 'Cofnij' })
+  const result = await scaffold.value!.showSnackbar('Archived', { actionLabel: 'Undo' })
   if (result === 'action' && mail) mails.value.splice(index, 0, mail)
 }
 </script>
@@ -107,14 +107,14 @@ async function archive(id: number) {
 <template>
   <MScaffold ref="scaffold" class="h-dvh" fab-position="end">
     <template #topBar="{ scrollTarget }">
-      <MTopAppBar title="Poczta" :scroll-target="scrollTarget" />
+      <MTopAppBar title="Mail" :scroll-target="scrollTarget" />
     </template>
     <MListItem v-for="m in mails" :key="m.id" :title="m.title" clickable @click="archive(m.id)" />
     <template #bottomBar>
       <MNavigationBar v-model="tab" :items="items" />
     </template>
     <template #fab>
-      <MFab icon="edit" label="Nowa" />
+      <MFab icon="edit" label="New" />
     </template>
   </MScaffold>
 </template>
@@ -132,19 +132,19 @@ const scaffold = ref<InstanceType<typeof MScaffold>>()
 const last = ref<ScaffoldSnackbarResult | null>(null)
 const tab = ref('a')
 const items = [
-  { value: 'a', label: 'Lista', icon: 'list' },
-  { value: 'b', label: 'Mapa', icon: 'map' },
+  { value: 'a', label: 'List', icon: 'list' },
+  { value: 'b', label: 'Map', icon: 'map' },
 ]
 
 function save() {
-  scaffold.value?.showSnackbar('Zapisano zmiany', { withDismissAction: true, duration: 'long' })
+  scaffold.value?.showSnackbar('Changes saved', { withDismissAction: true, duration: 'long' })
 }
 </script>
 
 <template>
   <MScaffold ref="scaffold" class="h-dvh" fab-position="end-overlay" @snackbar="last = $event">
-    <MButton @click="save">Zapisz</MButton>
-    <p>Ostatni wynik: {{ last }}</p>
+    <MButton @click="save">Save</MButton>
+    <p>Last result: {{ last }}</p>
     <template #bottomBar>
       <MNavigationBar v-model="tab" :items="items" />
     </template>

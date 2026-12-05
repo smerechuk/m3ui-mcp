@@ -70,13 +70,13 @@ const detail = useContainerTransform()
 </script>
 
 <template>
-  <MButton @click="detail.open($event)">Otwórz</MButton>
+  <MButton @click="detail.open($event)">Open</MButton>
 
-  <MContainerTransform :controller="detail" label="Szczegóły" mode="dialog">
+  <MContainerTransform :controller="detail" label="Details" mode="dialog">
     <template #expanded="{ close }">
       <div class="p-6">
-        <p>Widok rozwinięty</p>
-        <MButton variant="text" @click="close">Zamknij</MButton>
+        <p>Expanded view</p>
+        <MButton variant="text" @click="close">Close</MButton>
       </div>
     </template>
   </MContainerTransform>
@@ -108,12 +108,12 @@ const detail = useContainerTransform<Recipe>()
     />
   </div>
 
-  <MContainerTransform :controller="detail" label="Przepis">
+  <MContainerTransform :controller="detail" label="Recipe">
     <template #expanded="{ item, close }">
       <article v-if="item" class="p-6">
         <h2 class="text-headline-small">{{ item.title }}</h2>
         <p>{{ item.text }}</p>
-        <MButton @click="close">Wróć</MButton>
+        <MButton @click="close">Back</MButton>
       </article>
     </template>
   </MContainerTransform>
@@ -138,7 +138,7 @@ function openFromFab() {
 </script>
 
 <template>
-  <button ref="fab" type="button" class="rounded-full bg-primary-container p-4" @click="openFromFab">Szczegóły</button>
+  <button ref="fab" type="button" class="rounded-full bg-primary-container p-4" @click="openFromFab">Details</button>
 
   <MContainerTransform
     :controller="detail"
@@ -146,12 +146,12 @@ function openFromFab() {
     :scrim="false"
     close-on-back
     class="inset-y-0 right-0 w-96 max-w-full"
-    label="Panel szczegółów"
+    label="Details panel"
   >
     <template #expanded="{ item, close }">
       <div v-if="item" class="flex h-full flex-col gap-3 p-4">
-        <p class="text-title-medium">Lokalizacja {{ item.code }}</p>
-        <MButton variant="text" @click="close">Zamknij</MButton>
+        <p class="text-title-medium">Location {{ item.code }}</p>
+        <MButton variant="text" @click="close">Close</MButton>
       </div>
     </template>
   </MContainerTransform>
@@ -167,10 +167,10 @@ const detail = useM3ContainerTransform<{ title: string }>()
 </script>
 
 <template>
-  <MCard title="Pozycja" clickable @click="detail.open($event, { title: 'Pozycja' })" />
-  <MContainerTransform :controller="detail" label="Pozycja">
+  <MCard title="Item" clickable @click="detail.open($event, { title: 'Item' })" />
+  <MContainerTransform :controller="detail" label="Item">
     <template #expanded="{ item, close }">
-      <div class="p-6">{{ item?.title }} <MButton @click="close">Zamknij</MButton></div>
+      <div class="p-6">{{ item?.title }} <MButton @click="close">Close</MButton></div>
     </template>
   </MContainerTransform>
 </template>
@@ -198,10 +198,10 @@ const detail = useContainerTransform<OrderSummary>()
     </li>
   </ul>
 
-  <MContainerTransform :controller="detail" label="Szczegóły zamówienia">
+  <MContainerTransform :controller="detail" label="Order details">
     <template #expanded="{ item, close }">
       <section v-if="item" class="p-4">
-        <button type="button" class="mb-3" @click="close">Wróć do listy</button>
+        <button type="button" class="mb-3" @click="close">Back to the list</button>
         <h2 class="text-headline-small">{{ item.number }}</h2>
       </section>
     </template>

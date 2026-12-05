@@ -133,14 +133,14 @@ import { ref } from 'vue'
 import { MSelect } from '@m3ui-vue/m3ui-vue'
 
 const options = [
-  { label: 'Sztuki', value: 'pcs' },
-  { label: 'Kartony', value: 'box' },
+  { label: 'Pieces', value: 'pcs' },
+  { label: 'Boxes', value: 'box' },
 ]
 const unit = ref<string | null>(null)
 </script>
 
 <template>
-  <MSelect v-model="unit" :options="options" label="Jednostka" />
+  <MSelect v-model="unit" :options="options" label="Unit" />
 </template>
 ```
 
@@ -152,9 +152,9 @@ import { computed, ref } from 'vue'
 import { MSelect } from '@m3ui-vue/m3ui-vue'
 
 const options = [
-  { label: 'Kurier', value: 'courier' },
-  { label: 'Paczkomat', value: 'locker' },
-  { label: 'Odbiór własny', value: 'pickup', disabled: true },
+  { label: 'Courier', value: 'courier' },
+  { label: 'Parcel locker', value: 'locker' },
+  { label: 'Self pickup', value: 'pickup', disabled: true },
 ]
 const carrier = ref<string | null>(null)
 const submitted = ref(false)
@@ -165,16 +165,16 @@ const missing = computed(() => submitted.value && carrier.value === null)
   <MSelect
     v-model="carrier"
     :options="options"
-    label="Sposób dostawy"
+    label="Delivery method"
     variant="outlined"
     leading-icon="local_shipping"
     clearable
     required
     :error="missing"
-    error-label="Wybierz sposób dostawy"
+    error-label="Pick a delivery method"
     class="w-72"
   />
-  <button type="button" @click="submitted = true">Zapisz</button>
+  <button type="button" @click="submitted = true">Save</button>
 </template>
 ```
 
@@ -198,9 +198,9 @@ const options = computed(() => props.warehouses.map((w) => ({ label: w.name, val
   <MSelect
     v-model="selected"
     :options="options"
-    label="Magazyn"
+    label="Warehouse"
     :mode="compact ? 'modal' : 'docked'"
-    no-results-text="Brak magazynów"
+    no-results-text="No warehouses"
     clearable
   />
 </template>
@@ -219,7 +219,7 @@ const statusId = defineModel<number | null>({ default: null })
   <MSelect
     v-model="statusId"
     :options="statuses.map((s) => ({ label: s.name, value: s.id }))"
-    label="Status zamówienia"
+    label="Order status"
     mode="modal"
     clearable
   />

@@ -105,7 +105,7 @@ const preview = widthSizeClass(768)
 </script>
 
 <template>
-  <p>768 px to klasa {{ preview }}</p>
+  <p>768 px is class {{ preview }}</p>
 </template>
 ```
 

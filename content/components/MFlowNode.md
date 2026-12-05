@@ -79,8 +79,8 @@ import { ref } from 'vue'
 import { MFlow, MFlowNode, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: '1', type: 'card', position: { x: 40, y: 60 }, data: { label: 'Przyjęcie', icon: 'inventory_2' } },
-  { id: '2', type: 'card', position: { x: 320, y: 60 }, data: { label: 'Wysyłka', icon: 'local_shipping' } },
+  { id: '1', type: 'card', position: { x: 40, y: 60 }, data: { label: 'Receiving', icon: 'inventory_2' } },
+  { id: '2', type: 'card', position: { x: 320, y: 60 }, data: { label: 'Shipping', icon: 'local_shipping' } },
 ])
 const edges = ref<FlowEdge[]>([{ id: 'e1', source: '1', target: '2' }])
 </script>
@@ -103,8 +103,8 @@ import { MChip } from '@m3ui-vue/m3ui-vue'
 import { MFlow, MFlowNode, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'a', type: 'step', position: { x: 20, y: 40 }, data: { label: 'Skanowanie', subtitle: 'Terminal 1', icon: 'qr_code_scanner', color: 'primary', variant: 'outlined', status: 'Gotowe' } },
-  { id: 'b', type: 'step', position: { x: 300, y: 40 }, data: { label: 'Ważenie', subtitle: 'Waga B', icon: 'scale', color: 'tertiary', variant: 'filled', status: 'W toku' } },
+  { id: 'a', type: 'step', position: { x: 20, y: 40 }, data: { label: 'Scanning', subtitle: 'Terminal 1', icon: 'qr_code_scanner', color: 'primary', variant: 'outlined', status: 'Done' } },
+  { id: 'b', type: 'step', position: { x: 300, y: 40 }, data: { label: 'Weighing', subtitle: 'Scale B', icon: 'scale', color: 'tertiary', variant: 'filled', status: 'In progress' } },
 ])
 const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b' }])
 </script>
@@ -130,8 +130,8 @@ const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b' }])
 import type { FlowEdge, FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'pick', type: 'input', position: { x: 20, y: 60 }, data: { label: 'Zbiórka strefa A', icon: 'shopping_basket' } },
-  { id: 'pack', type: 'station', position: { x: 300, y: 40 }, data: { label: 'Stanowisko 3', subtitle: 'Kurier DPD', active: true } },
+  { id: 'pick', type: 'input', position: { x: 20, y: 60 }, data: { label: 'Picking zone A', icon: 'shopping_basket' } },
+  { id: 'pack', type: 'station', position: { x: 300, y: 40 }, data: { label: 'Station 3', subtitle: 'DPD courier', active: true } },
 ])
 const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'pick', target: 'pack', animated: true }])
 
@@ -155,13 +155,13 @@ function toggleStation(id: string) {
         <template #trailing>
           <MIconButton
             :icon="data.active ? 'pause' : 'play_arrow'"
-            :label="data.active ? 'Wstrzymaj' : 'Wznów'"
+            :label="data.active ? 'Pause' : 'Resume'"
             size="xs"
             @click="toggleStation(node.id)"
           />
         </template>
         <div class="text-body-small text-on-surface-variant">
-          {{ data.active ? 'Aktywne stanowisko pakowania' : 'Wstrzymane' }}
+          {{ data.active ? 'Active packing station' : 'Paused' }}
         </div>
       </MFlowNode>
     </template>
@@ -174,7 +174,7 @@ function toggleStation(id: string) {
 - `MFlow` only propagates `data.label`, `data.subtitle`, and `data.icon` to built-in `default`/`input`/`output` nodes; `variant` and `color` from `node.data` are ignored unless you render `<MFlowNode>` inside a custom `node-<type>` slot and bind those props explicitly (source: pkg:src/components/_MFlowNodeShell.vue:109; pkg:src/components/MFlowNode.vue:16-32).
 - Interactive elements placed in `#default` (unlike `#trailing`) do not get an automatic `data-flow-nodrag` wrapper; native controls (`button`, `input`, `select`, `textarea`, `a`, `label`) are skipped automatically, while custom interactive `div`s need `data-flow-nodrag` (source: pkg:src/components/MFlowNode.vue:77-83; pkg:src/components/MFlow.vue:1081).
 - Handles are omitted if `<MFlowNode>` is rendered outside `MFlow` (no `FLOW_NODE_KEY` provider) (source: pkg:src/components/MFlowNode.vue:84-85).
-- **Long labels are cut, not wrapped**: `label` and `subtitle` are `truncate` (one line, ellipsis) inside `min-w-0 flex-1`, and the card is at most `18rem` wide, so a long Polish label such as "Weryfikacja zgodności zamówienia" is clipped. Widen the card with `class="w-80 max-w-none"` on `<MFlowNode>` (single root, `class` falls through; the `@layer base` defaults lose to utilities) or put the full text in the `#default` slot, which wraps normally (source: pkg:src/components/MFlowNode.vue:59-60; pkg:src/components/MFlowNode.vue:73-76; pkg:src/components/MFlowNode.vue:89-97).
+- **Long labels are cut, not wrapped**: `label` and `subtitle` are `truncate` (one line, ellipsis) inside `min-w-0 flex-1`, and the card is at most `18rem` wide, so a long label such as "Order compliance verification in progress" is clipped. Widen the card with `class="w-80 max-w-none"` on `<MFlowNode>` (single root, `class` falls through; the `@layer base` defaults lose to utilities) or put the full text in the `#default` slot, which wraps normally (source: pkg:src/components/MFlowNode.vue:59-60; pkg:src/components/MFlowNode.vue:73-76; pkg:src/components/MFlowNode.vue:89-97).
 - **Node `width`/`height` do not stretch the card**: the shell sets `style="width:<n>px"` on the absolutely positioned wrapper only when `node.width`/`node.height` exist, and the card inside is a block capped by `max-width: 18rem`. A `width: 400` node therefore shows an 18rem card in a 400px wrapper (handles sit on the card, not the wrapper) unless you add `max-w-none` (source: pkg:src/components/_MFlowNodeShell.vue:27-31; pkg:src/components/_MFlowNodeShell.vue:65-74; pkg:src/components/MFlowNode.vue:92-96).
 - **Handle sides follow `MFlow`'s `direction`**: with no `sourcePosition`/`targetPosition` the sides come from `flow.sidePositions(node)` (right/left horizontally, bottom/top vertically); outside `MFlow` they default to right (source) and left (target) (source: pkg:src/components/MFlowNode.vue:38-42).
 - **`group` and `circle` node types are not drawn by `MFlowNode`**: the shell renders its own box for `type: 'group'` and a round node for `type: 'circle'` (circle: `data.size`, `color`, `badge`, `ring`, one source handle at the right). Only other types fall back to `MFlowNode`, which receives just `label`, `subtitle` and `icon`; input nodes get only a source handle, output nodes only a target (source: pkg:src/components/_MFlowNodeShell.vue:32-43; pkg:src/components/_MFlowNodeShell.vue:84-109).

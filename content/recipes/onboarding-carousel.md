@@ -32,11 +32,11 @@ Do not use it to explain the interface piece by piece (point at the real control
 - `MCarousel` with `variant="full-screen"`: one item fills the carousel, swiping or the arrow keys move to the next and it snaps one item at a time. `v-model` is the current index: it follows the user's swipes, and setting it scrolls to that item with the carousel's spring (source: pkg:src/components/MCarousel.vue:8; pkg:src/components/MCarousel.vue:330-335; pkg:src/components/MCarousel.vue:539-544).
 - The `#item` slot (`{ item, index }`) draws each slide; `label` names the carousel for screen readers (source: pkg:src/components/MCarousel.vue:84-87).
 - The library has no page-indicator (dots) component: draw the dots as buttons, as below. `MSimpleCarousel` has dots but is built for images, with arrows that appear on hover.
-- `MButton` for "Pomiń" (text) and "Dalej" / "Zaczynamy" (filled), `MIcon` for the picture.
+- `MButton` for "Skip" (text) and "Next" / "Get started" (filled), `MIcon` for the picture.
 
 ## M3 guideline
 
-One primary action per screen: "Dalej", and "Zaczynamy" on the last slide. "Pomiń" is a text button, always visible except on the last slide. Do not add autoplay: it takes control away and is hard to read.
+One primary action per screen: "Next", and "Get started" on the last slide. "Skip" is a text button, always visible except on the last slide. Do not add autoplay: it takes control away and is hard to read.
 
 ## Code
 
@@ -50,9 +50,9 @@ import { MButton, MCarousel, MIcon } from '@m3ui-vue/m3ui-vue'
 interface Slide { icon: string, title: string, text: string }
 
 const slides: Slide[] = [
-  { icon: 'qr_code_scanner', title: 'Skanuj i zbieraj', text: 'Zeskanuj lokalizację i produkt, a aplikacja poprowadzi Cię przez listę.' },
-  { icon: 'inventory_2', title: 'Pakuj bez pomyłek', text: 'Każda paczka jest sprawdzana pozycja po pozycji.' },
-  { icon: 'local_shipping', title: 'Wysyłaj na czas', text: 'Etykiety i statusy zamówień aktualizują się same.' },
+  { icon: 'qr_code_scanner', title: 'Scan and pick', text: 'Scan the location and the product, and the app guides you through the list.' },
+  { icon: 'inventory_2', title: 'Pack without mistakes', text: 'Every parcel is checked item by item.' },
+  { icon: 'local_shipping', title: 'Ship on time', text: 'Labels and order statuses update themselves.' },
 ]
 
 const emit = defineEmits<{ done: [] }>()
@@ -68,14 +68,14 @@ function next() {
 <template>
   <main class="flex h-dvh flex-col bg-surface">
     <div class="flex h-14 items-center justify-end px-2">
-      <MButton v-if="!last" variant="text" @click="emit('done')">Pomiń</MButton>
+      <MButton v-if="!last" variant="text" @click="emit('done')">Skip</MButton>
     </div>
 
-    <MCarousel v-model="current" :items="slides" variant="full-screen" label="Wprowadzenie" class="min-h-0 flex-1">
+    <MCarousel v-model="current" :items="slides" variant="full-screen" label="Introduction" class="min-h-0 flex-1">
       <template #item="{ item, index }">
         <section
           class="flex h-full flex-col items-center justify-center gap-8 bg-surface px-8 text-center"
-          :aria-label="`Krok ${index + 1} z ${slides.length}`"
+          :aria-label="`Step ${index + 1} of ${slides.length}`"
         >
           <div class="flex size-40 items-center justify-center rounded-full bg-primary-container text-on-primary-container">
             <MIcon :name="item.icon" :size="80" />
@@ -95,7 +95,7 @@ function next() {
           :key="slide.title"
           type="button"
           class="flex size-6 items-center justify-center"
-          :aria-label="`Krok ${i + 1}`"
+          :aria-label="`Step ${i + 1}`"
           :aria-current="i === current ? 'step' : undefined"
           @click="current = i"
         >
@@ -103,7 +103,7 @@ function next() {
         </button>
       </div>
       <MButton class="w-full max-w-sm" :icon="last ? undefined : 'arrow_forward'" icon-pos="trailing" @click="next">
-        {{ last ? 'Zaczynamy' : 'Dalej' }}
+        {{ last ? 'Get started' : 'Next' }}
       </MButton>
     </div>
   </main>
@@ -114,7 +114,7 @@ Remember that onboarding was seen (a cookie or your storage) and skip it on the 
 
 ## Phone
 
-Give the carousel the free height with `class="min-h-0 flex-1"` inside a `h-dvh` column: a full-screen carousel has no default height (only the other variants default to 205 px), so without it the slides collapse (source: pkg:src/components/MCarousel.vue:155). The dots are small, so each sits in a 24 px button; the "Dalej" button is the main target, full width at the bottom, above the gesture bar (`env(safe-area-inset-bottom)`).
+Give the carousel the free height with `class="min-h-0 flex-1"` inside a `h-dvh` column: a full-screen carousel has no default height (only the other variants default to 205 px), so without it the slides collapse (source: pkg:src/components/MCarousel.vue:155). The dots are small, so each sits in a 24 px button; the "Next" button is the main target, full width at the bottom, above the gesture bar (`env(safe-area-inset-bottom)`).
 
 ## Wide window
 

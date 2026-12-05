@@ -57,7 +57,7 @@ const props = defineProps<{ loading: boolean, metrics: KpiMetric[] }>()
 </script>
 
 <template>
-  <MSection title="Zmiana dzienna" subtitle="Podsumowanie kompletacji na żywo">
+  <MSection title="Day shift" subtitle="Live picking summary">
     <MGrid :cols="1" :sm="2" :lg="4" gap="md">
       <MStatCard
         v-for="item in props.metrics"
@@ -99,7 +99,7 @@ Lay out 3 to 4 KPI cards in one row (`:lg="4"`) above the main table or chart se
 
 - `loading` replaces only `value` with a skeleton bar while keeping `title`, `icon`, and the `#footer` row visible; guard `#footer` content with `!loading` if it depends on loaded data (source: pkg:src/components/MStatCard.vue:53-62).
 - `MStatCard` has no `to` or `clickable` prop: wrap or pair with explicit navigation actions outside the card if a KPI drills down to a list (source: pkg:dist/api.json).
-- `title` and `value` use `truncate`, so very long polish labels clip with an ellipsis on narrow cards (source: pkg:src/components/MStatCard.vue:51-55).
+- `title` and `value` use `truncate`, so very long translated labels clip with an ellipsis on narrow cards (source: pkg:src/components/MStatCard.vue:51-55).
 - `trend` is a percentage and always rendered as `+N%` or `-N%`; positive is green (`text-success`) and negative red (`text-error`), whatever the metric means. A rising error rate or backlog therefore shows green. There is no prop to invert it: leave `trend` out and put your own coloured text in `trendLabel` or `#footer` for such metrics (source: pkg:src/components/MStatCard.vue:37-44; pkg:src/components/MStatCard.vue:62-65).
 - `color` accepts only `primary`, `secondary`, `tertiary`, `error`, `success` and (since 1.11.0) `warning`, the theme's amber role (`--color-warning*`); a hex string or another role name is not accepted (source: pkg:src/components/MStatCard.vue:23; pkg:src/components/MStatCard.vue:28-35; pkg:src/styles/theme.css:65-68).
 - `MSparkline` uses the `label` prop as its whole accessible name. Passing the card title (as above) replaces the generated summary of first, last, lowest and highest value that screen readers would otherwise hear; omit `label` unless you write a sentence with the numbers (source: pkg:src/components/MSparkline.vue:175-184).

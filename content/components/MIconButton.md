@@ -91,7 +91,7 @@ verified:
 
 - `label` becomes `aria-label`. Always set it: the glyph is rendered by `MIcon`, which is `aria-hidden`, so a button without `label` has no accessible name (source: pkg:src/components/MIconButton.vue:256; pkg:src/components/MIcon.vue:47-54).
 - `label` does not create a visible tooltip (it never sets `title`); wrap the button in `MTooltip` to show one (source: lib@ed784d6:CHANGELOG.md:676).
-- A toggle exposes `aria-pressed` with the current boolean; a plain button has no `aria-pressed` (source: pkg:src/components/MIconButton.vue:257; pkg:src/__tests__/MIconButton.test.ts:6-19). One `label` serves both states: do not word it as an action that flips ("Włącz latarkę"), prefer a noun ("Latarka").
+- A toggle exposes `aria-pressed` with the current boolean; a plain button has no `aria-pressed` (source: pkg:src/components/MIconButton.vue:257; pkg:src/__tests__/MIconButton.test.ts:6-19). One `label` serves both states: do not word it as an action that flips ("Turn on the torch"), prefer a noun ("Torch").
 - Touch target: on a touch screen (`pointer: coarse`) an invisible `::after` box of at least 48 by 48px centred on the button takes the tap, so `xs` and `sm` meet M3's 48dp there; with a mouse the box is exactly the tier size. Neighbouring small buttons in a dense toolbar share the overlapping area, so keep some gap between them (source: pkg:src/components/MIconButton.vue:184-190; lib@ed784d6:CHANGELOG.md:61; https://m3.material.io/components/icon-buttons/guidelines).
 - No focus classes: keyboard focus shows the browser's default outline unless you add `v-focus-ring` (inferred from source: pkg:src/components/MIconButton.vue:188-194).
 
@@ -179,11 +179,11 @@ const torch = defineModel<boolean>('torch', { default: false })
 
 <template>
   <div class="flex items-center justify-between">
-    <MIconButton icon="arrow_back" label="Wróć" size="md" to="/" />
+    <MIconButton icon="arrow_back" label="Back" size="md" to="/" />
     <MIconButton
       icon="flashlight_off"
       checked-icon="flashlight_on"
-      label="Latarka"
+      label="Torch"
       variant="tonal"
       size="md"
       v-model:checked="torch"

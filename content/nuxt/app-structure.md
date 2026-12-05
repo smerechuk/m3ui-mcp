@@ -64,9 +64,9 @@ Derive the selected item from `useRoute()` and pass it as `:model-value`; let `t
 const route = useRoute()
 
 const items = [
-  { value: '/orders', label: 'Zamówienia', icon: 'receipt_long', to: '/orders' },
-  { value: '/pick', label: 'Zbieranie', icon: 'shopping_basket', to: '/pick' },
-  { value: '/settings', label: 'Ustawienia', icon: 'settings', to: '/settings' },
+  { value: '/orders', label: 'Orders', icon: 'receipt_long', to: '/orders' },
+  { value: '/pick', label: 'Picking', icon: 'shopping_basket', to: '/pick' },
+  { value: '/settings', label: 'Settings', icon: 'settings', to: '/settings' },
 ]
 
 // The route decides the selected destination; `to` navigates
@@ -91,10 +91,10 @@ definePageMeta({ layout: 'default' })
 <template>
   <MScaffold class="h-full">
     <template #topBar="{ scrollTarget }">
-      <MTopAppBar title="Zamówienia" scroll-behavior="enter-always" :scroll-target="scrollTarget" />
+      <MTopAppBar title="Orders" scroll-behavior="enter-always" :scroll-target="scrollTarget" />
     </template>
     <div class="p-4">
-      <p class="text-body-large">Lista zamówień</p>
+      <p class="text-body-large">Order list</p>
     </div>
   </MScaffold>
 </template>

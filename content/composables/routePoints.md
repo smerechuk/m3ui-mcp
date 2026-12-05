@@ -84,7 +84,7 @@ import { MFlow, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
   { id: 'a', type: 'input', position: { x: 0, y: 0 }, data: { label: 'Start' } },
-  { id: 'b', type: 'output', position: { x: 420, y: 160 }, data: { label: 'Koniec' } },
+  { id: 'b', type: 'output', position: { x: 420, y: 160 }, data: { label: 'End' } },
 ])
 const edges = ref<FlowEdge[]>([{ id: 'e1', source: 'a', target: 'b', type: 'smoothstep', route: [260] }])
 
@@ -146,7 +146,7 @@ const corners = routePoints({ sourceX: 0, sourceY: 0, sourcePosition: 'right', t
 </script>
 
 <template>
-  <code>{{ corners.length }} narożników</code>
+  <code>{{ corners.length }} corners</code>
 </template>
 ```
 

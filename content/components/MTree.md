@@ -73,7 +73,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 - Container `role="tree"`; each node `role="treeitem"` with `aria-selected`, and `aria-expanded` only on nodes that have children (source: pkg:src/components/MTree.vue:157; pkg:src/components/_MTreeNode.vue:78).
 - Not implemented from the WAI-ARIA tree pattern (inferred from source: pkg:src/components/_MTreeNode.vue:78-147): rows have no `tabindex` and no key handlers, so leaves cannot be reached with the keyboard; only chevron buttons and checkboxes take focus. There is no arrow-key navigation, no `role="group"` around children and no `aria-multiselectable`. Do not rely on `MTree` as the only way to pick an item for keyboard users.
-- The chevron button is labelled from the locale (`expand` / `collapse`); provide a Polish locale to avoid English labels (source: pkg:src/components/_MTreeNode.vue:98).
+- The chevron button is labelled from the locale (`expand` / `collapse`); provide a locale to avoid English labels in other languages (source: pkg:src/components/_MTreeNode.vue:98).
 - Selection and expansion state are exposed through ARIA; a checkbox's checked state is in the native `MCheckbox` (source: pkg:src/components/_MTreeNode.vue:112-117).
 - Keep a visible text label for every node; icons are decorative (source: pkg:src/components/_MTreeNode.vue:121-127).
 
@@ -93,8 +93,8 @@ import { MTree } from '@m3ui-vue/m3ui-vue'
 type TreeNode = { id: string | number; label: string; icon?: string; children?: TreeNode[]; disabled?: boolean }
 
 const nodes: TreeNode[] = [
-  { id: 'a', label: 'Hala A', icon: 'warehouse', children: [{ id: 'a1', label: 'Regał A1' }, { id: 'a2', label: 'Regał A2' }] },
-  { id: 'b', label: 'Hala B', icon: 'warehouse' },
+  { id: 'a', label: 'Hall A', icon: 'warehouse', children: [{ id: 'a1', label: 'Rack A1' }, { id: 'a2', label: 'Rack A2' }] },
+  { id: 'b', label: 'Hall B', icon: 'warehouse' },
 ]
 </script>
 
@@ -114,25 +114,25 @@ type TreeNode = { id: string | number; label: string; icon?: string; children?: 
 
 const nodes: TreeNode[] = [
   {
-    id: 'hala-a',
-    label: 'Hala A',
+    id: 'hall-a',
+    label: 'Hall A',
     icon: 'warehouse',
     children: [
-      { id: 'a-1', label: 'Regał A1', icon: 'shelves' },
-      { id: 'a-2', label: 'Regał A2', icon: 'shelves', disabled: true },
+      { id: 'a-1', label: 'Rack A1', icon: 'shelves' },
+      { id: 'a-2', label: 'Rack A2', icon: 'shelves', disabled: true },
     ],
   },
 ]
 const selected = ref<string | number | null>(null)
 
 function onNodeClick(node: TreeNode) {
-  console.info('Kliknięto węzeł', node.id)
+  console.info('Node clicked', node.id)
 }
 </script>
 
 <template>
   <MTree v-model:selected="selected" :nodes="nodes" default-expanded="all" @node-click="onNodeClick" />
-  <p v-if="selected !== null">Wybrano: {{ selected }}</p>
+  <p v-if="selected !== null">Selected: {{ selected }}</p>
 </template>
 ```
 
@@ -147,26 +147,26 @@ type TreeNode = { id: string | number; label: string; icon?: string; children?: 
 
 const nodes: TreeNode[] = [
   {
-    id: 'kat-1',
-    label: 'Elektronika',
+    id: 'cat-1',
+    label: 'Electronics',
     children: [
-      { id: 'kat-1-1', label: 'Kable' },
-      { id: 'kat-1-2', label: 'Ładowarki' },
+      { id: 'cat-1-1', label: 'Cables' },
+      { id: 'cat-1-2', label: 'Chargers' },
     ],
   },
-  { id: 'kat-2', label: 'Dom', children: [{ id: 'kat-2-1', label: 'Oświetlenie' }] },
+  { id: 'cat-2', label: 'Home', children: [{ id: 'cat-2-1', label: 'Lighting' }] },
 ]
-const checked = ref<(string | number)[]>(['kat-1-1'])
+const checked = ref<(string | number)[]>(['cat-1-1'])
 const tree = useTemplateRef('tree')
 </script>
 
 <template>
   <div class="flex gap-2">
-    <MButton variant="text" @click="tree?.expandAll()">Rozwiń wszystko</MButton>
-    <MButton variant="text" @click="tree?.collapseAll()">Zwiń wszystko</MButton>
+    <MButton variant="text" @click="tree?.expandAll()">Expand all</MButton>
+    <MButton variant="text" @click="tree?.collapseAll()">Collapse all</MButton>
   </div>
-  <MTree ref="tree" v-model:checked="checked" :nodes="nodes" checkable empty-text="Brak kategorii" />
-  <p>Zaznaczone liście: {{ checked.join(', ') }}</p>
+  <MTree ref="tree" v-model:checked="checked" :nodes="nodes" checkable empty-text="No categories" />
+  <p>Checked leaves: {{ checked.join(', ') }}</p>
 </template>
 ```
 
@@ -186,9 +186,9 @@ const location = defineModel<string | number | null>('location', { default: null
     v-model:selected="location"
     :nodes="props.zones"
     default-expanded="none"
-    empty-text="Brak zdefiniowanych lokalizacji"
+    empty-text="No locations defined"
     class="max-h-96 overflow-y-auto"
-    aria-label="Lokalizacje magazynowe"
+    aria-label="Warehouse locations"
   />
 </template>
 ```

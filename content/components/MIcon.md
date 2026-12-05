@@ -108,7 +108,7 @@ import { MIcon } from '@m3ui-vue/m3ui-vue'
 <template>
   <p class="flex items-center gap-2 text-body-large text-on-surface">
     <MIcon name="warning" :size="20" class="text-error" />
-    Brakuje towaru na lokalizacji
+    Item missing at the location
   </p>
 </template>
 ```
@@ -125,10 +125,10 @@ const starred = ref(false)
 
 <template>
   <div class="flex items-center gap-4">
-    <button type="button" :aria-pressed="starred" aria-label="Oznacz jako ważne" @click="starred = !starred">
+    <button type="button" :aria-pressed="starred" aria-label="Mark as important" @click="starred = !starred">
       <MIcon name="star" :filled="starred" :class="starred ? 'text-primary' : 'text-on-surface-variant'" />
     </button>
-    <MIcon name="cloud_off" label="Brak połączenia z Base" class="text-error" />
+    <MIcon name="cloud_off" label="No connection to the server" class="text-error" />
     <!-- Bolder stroke for a status icon; a lower grade for a light icon on a dark surface -->
     <MIcon name="warning" :weight="600" :grade="200" class="text-warning" />
     <span class="rounded-full bg-inverse-surface p-1">
@@ -169,7 +169,7 @@ defineProps<{ ok: boolean }>()
   <h2 class="flex items-center gap-2 text-title-large text-on-surface">
     <MIcon
       :name="ok ? 'cloud_done' : 'cloud_off'"
-      :label="ok ? 'Synchronizacja działa' : 'Synchronizacja wstrzymana'"
+      :label="ok ? 'Sync is running' : 'Sync is paused'"
       :class="ok ? 'text-primary' : 'text-error'"
     />
     Base

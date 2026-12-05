@@ -128,9 +128,9 @@ const selected = ref<string | null>(null)
 <!-- nuxt -->
 <script setup lang="ts">
 const bins = [
-  { label: 'Strefa A (szybkorotujące)', value: 320, color: 'primary' },
-  { label: 'Strefa B (standardowe)', value: 410, color: 'tertiary' },
-  { label: 'Strefa C (gabaryty)', value: 120, color: 'secondary' },
+  { label: 'Zone A (fast movers)', value: 320, color: 'primary' },
+  { label: 'Zone B (standard)', value: 410, color: 'tertiary' },
+  { label: 'Zone C (oversize)', value: 120, color: 'secondary' },
 ]
 </script>
 
@@ -140,15 +140,15 @@ const bins = [
       :items="bins"
       :max="1000"
       percent
-      locale="pl-PL"
-      remaining-label="Wolne miejsca"
-      :format="(v) => `${v} lok.`"
+      locale="de-DE"
+      remaining-label="Free slots"
+      :format="(v) => `${v} loc.`"
     >
       <template #label>
-        <span class="text-title-medium text-on-surface">Zapełnienie magazynu</span>
+        <span class="text-title-medium text-on-surface">Warehouse utilisation</span>
       </template>
       <template #summary="{ used, max }">
-        <span class="font-medium text-primary">{{ used }}</span> / {{ max }} lokalizacji
+        <span class="font-medium text-primary">{{ used }}</span> / {{ max }} locations
       </template>
       <template #legend-item="{ item, formatted, color }">
         <span class="size-2.5 shrink-0 rounded-full" :style="{ backgroundColor: color }" />

@@ -122,41 +122,41 @@ import { MHotkeys } from '@m3ui-vue/m3ui-vue'
 type Binding = InstanceType<typeof MHotkeys>['$props']['bindings'][number]
 
 const canPack = ref(true)
-const lastAction = ref('Brak')
+const lastAction = ref('None')
 
 const bindings = computed<Binding[]>(() => [
   {
     keys: 'enter',
-    label: 'Zatwierdź paczkę',
-    group: 'Pakowanie',
+    label: 'Approve parcel',
+    group: 'Packing',
     disabled: !canPack.value,
     handler: () => {
-      lastAction.value = 'Zatwierdzono paczkę'
+      lastAction.value = 'Parcel approved'
     },
   },
   {
     keys: 'mod+p',
-    label: 'Drukuj etykietę',
-    group: 'Pakowanie',
+    label: 'Print label',
+    group: 'Packing',
     handler: () => {
-      lastAction.value = 'Wysłano do druku'
+      lastAction.value = 'Sent to print'
     },
   },
   {
     // A sequence: G, then Z within a second (does not fire while typing in a field)
     keys: 'g z',
-    label: 'Przejdź do zamówień',
-    group: 'Nawigacja',
+    label: 'Go to orders',
+    group: 'Navigation',
     handler: () => {
-      lastAction.value = 'Lista zamówień'
+      lastAction.value = 'Order list'
     },
   },
   {
     keys: 'escape',
-    label: 'Anuluj ważenie',
-    group: 'Nawigacja',
+    label: 'Cancel weighing',
+    group: 'Navigation',
     handler: () => {
-      lastAction.value = 'Anulowano'
+      lastAction.value = 'Cancelled'
     },
   },
 ])
@@ -164,7 +164,7 @@ const bindings = computed<Binding[]>(() => [
 
 <template>
   <div class="space-y-4">
-    <p class="text-body-medium">Ostatnia akcja: {{ lastAction }}</p>
+    <p class="text-body-medium">Last action: {{ lastAction }}</p>
     <MHotkeys :bindings="bindings" show-overlay />
   </div>
 </template>
@@ -177,7 +177,7 @@ const bindings = computed<Binding[]>(() => [
 <script setup lang="ts">
 const count = ref(0)
 const bindings = [
-  { keys: 'mod+k', label: 'Zwiększ licznik', handler: () => count.value++ },
+  { keys: 'mod+k', label: 'Increase counter', handler: () => count.value++ },
 ]
 </script>
 

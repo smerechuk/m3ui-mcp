@@ -75,8 +75,8 @@ import { MFlex, MButton } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MFlex gap="sm" align="center">
-    <MButton>Zapisz</MButton>
-    <MButton variant="outlined">Anuluj</MButton>
+    <MButton>Save</MButton>
+    <MButton variant="outlined">Cancel</MButton>
   </MFlex>
 </template>
 ```
@@ -91,12 +91,12 @@ import { MFlex, MButton, MChip } from '@m3ui-vue/m3ui-vue'
 <template>
   <MFlex justify="between" align="center" gap="md" class="w-full rounded-lg bg-surface-container p-4">
     <MFlex align="center" gap="sm" wrap>
-      <span class="text-title-medium text-on-surface">Zamówienia do spakowania</span>
-      <MChip type="assist">Priorytet</MChip>
+      <span class="text-title-medium text-on-surface">Orders to pack</span>
+      <MChip type="assist">Priority</MChip>
     </MFlex>
     <MFlex gap="sm" inline>
-      <MButton variant="tonal">Odśwież</MButton>
-      <MButton icon="add">Nowe</MButton>
+      <MButton variant="tonal">Refresh</MButton>
+      <MButton icon="add">New</MButton>
     </MFlex>
   </MFlex>
 </template>
@@ -109,8 +109,8 @@ import { MFlex, MButton, MChip } from '@m3ui-vue/m3ui-vue'
 import { ref } from 'vue'
 import { MFlex, MButton, MChip, MSpacer } from '@m3ui-vue/m3ui-vue'
 
-const zones = ['Strefa A', 'Strefa B', 'Chłodnia', 'Palety']
-const activeZone = ref('Strefa A')
+const zones = ['Zone A', 'Zone B', 'Cold store', 'Pallets']
+const activeZone = ref('Zone A')
 </script>
 
 <template>
@@ -126,12 +126,12 @@ const activeZone = ref('Strefa A')
         {{ zone }}
       </MChip>
       <MSpacer />
-      <span class="text-label-medium text-on-surface-variant">Aktywna: {{ activeZone }}</span>
+      <span class="text-label-medium text-on-surface-variant">Active: {{ activeZone }}</span>
     </MFlex>
 
     <MFlex justify="end" align="center" gap="sm">
-      <MButton variant="text">Pomiń</MButton>
-      <MButton icon="inventory_2">Rozpocznij kompletację</MButton>
+      <MButton variant="text">Skip</MButton>
+      <MButton icon="inventory_2">Start picking</MButton>
     </MFlex>
   </MFlex>
 </template>
@@ -143,8 +143,8 @@ const activeZone = ref('Strefa A')
 <!-- nuxt -->
 <template>
   <MFlex justify="between" align="center" gap="md" wrap>
-    <span class="text-title-small">Stanowisko #04</span>
-    <MButton size="sm" variant="tonal">Zmień</MButton>
+    <span class="text-title-small">Station #04</span>
+    <MButton size="sm" variant="tonal">Change</MButton>
   </MFlex>
 </template>
 ```

@@ -43,7 +43,7 @@ const { palette } = useColorPalette()
 </script>
 
 <template>
-  <p>{{ palette === SEED_PALETTE ? 'Kolor wygenerowany z koloru źródłowego' : `Paleta: ${palette}` }}</p>
+  <p>{{ palette === SEED_PALETTE ? 'Colour generated from the seed colour' : `Palette: ${palette}` }}</p>
 </template>
 ```
 
@@ -59,7 +59,7 @@ const usingSeed = computed(() => palette.value === SEED_PALETTE)
 </script>
 
 <template>
-  <MButton v-if="usingSeed" variant="text" @click="set('purple')">Wróć do palety wbudowanej</MButton>
+  <MButton v-if="usingSeed" variant="text" @click="set('purple')">Back to the built-in palette</MButton>
 </template>
 ```
 

@@ -91,10 +91,10 @@ import { MMenu, MMenuItem, MButton } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MMenu>
-    <template #trigger><MButton>Akcje</MButton></template>
-    <MMenuItem icon="content_copy" shortcut="Ctrl+C">Kopiuj</MMenuItem>
-    <MMenuItem icon="delete" danger>Usuń</MMenuItem>
-    <MMenuItem icon="lock" disabled>Zablokowane</MMenuItem>
+    <template #trigger><MButton>Actions</MButton></template>
+    <MMenuItem icon="content_copy" shortcut="Ctrl+C">Copy</MMenuItem>
+    <MMenuItem icon="delete" danger>Delete</MMenuItem>
+    <MMenuItem icon="lock" disabled>Locked</MMenuItem>
   </MMenu>
 </template>
 ```
@@ -112,11 +112,11 @@ const showImages = ref(true)
 
 <template>
   <MMenu>
-    <template #trigger><MIconButton icon="tune" label="Widok" /></template>
-    <MMenuItem :selected="density === 'compact'" @click="density = 'compact'">Zwarty</MMenuItem>
-    <MMenuItem :selected="density === 'comfortable'" @click="density = 'comfortable'">Wygodny</MMenuItem>
+    <template #trigger><MIconButton icon="tune" label="View" /></template>
+    <MMenuItem :selected="density === 'compact'" @click="density = 'compact'">Compact</MMenuItem>
+    <MMenuItem :selected="density === 'comfortable'" @click="density = 'comfortable'">Comfortable</MMenuItem>
     <MMenuDivider />
-    <MMenuItem v-model:checked="showImages">Pokaż zdjęcia</MMenuItem>
+    <MMenuItem v-model:checked="showImages">Show photos</MMenuItem>
   </MMenu>
 </template>
 ```
@@ -129,8 +129,8 @@ import { ref } from 'vue'
 import { MMenu, MMenuItem, MButton } from '@m3ui-vue/m3ui-vue'
 
 const colors = [
-  { id: 'red', label: 'Czerwony', css: 'bg-error' },
-  { id: 'green', label: 'Zielony', css: 'bg-tertiary' },
+  { id: 'red', label: 'Red', css: 'bg-error' },
+  { id: 'green', label: 'Green', css: 'bg-tertiary' },
 ]
 const color = ref('red')
 const selected = ref<string[]>([])
@@ -141,9 +141,9 @@ function toggle(id: string) {
 
 <template>
   <MMenu submenu-mode="push">
-    <template #trigger><MButton>Oznacz</MButton></template>
+    <template #trigger><MButton>Mark</MButton></template>
     <MMenuItem icon="palette">
-      Kolor
+      Colour
       <template #children>
         <MMenuItem v-for="c in colors" :key="c.id" :selected="color === c.id" @click="color = c.id">
           <template #icon><span class="size-4 rounded-full" :class="c.css" /></template>
@@ -151,7 +151,7 @@ function toggle(id: string) {
         </MMenuItem>
       </template>
     </MMenuItem>
-    <MMenuItem icon="label" keep-open @click="toggle('a')">Etykieta A ({{ selected.includes('a') ? 'tak' : 'nie' }})</MMenuItem>
+    <MMenuItem icon="label" keep-open @click="toggle('a')">Label A ({{ selected.includes('a') ? 'yes' : 'no' }})</MMenuItem>
   </MMenu>
 </template>
 ```
@@ -167,10 +167,10 @@ const sort = defineModel<'oldest' | 'newest'>({ default: 'oldest' })
 <template>
   <MMenu submenu-mode="push">
     <template #trigger="{ open }">
-      <MButton variant="outlined" icon="sort">{{ open ? 'Sortowanie' : 'Sortuj' }}</MButton>
+      <MButton variant="outlined" icon="sort">{{ open ? 'Sorting' : 'Sort' }}</MButton>
     </template>
-    <MMenuItem :selected="sort === 'oldest'" @click="sort = 'oldest'">Najstarsze</MMenuItem>
-    <MMenuItem :selected="sort === 'newest'" @click="sort = 'newest'">Najnowsze</MMenuItem>
+    <MMenuItem :selected="sort === 'oldest'" @click="sort = 'oldest'">Oldest</MMenuItem>
+    <MMenuItem :selected="sort === 'newest'" @click="sort = 'newest'">Newest</MMenuItem>
   </MMenu>
 </template>
 ```

@@ -1,4 +1,4 @@
-Szablon zadania dla agenta w etapie 6 (pola `{…}` wypełnia prowadzący pomiar z `tasks/tasks.json`).
+Task template for the stage 6 agent (the person running the measurement fills the `{…}` fields from `tasks/tasks.json`).
 
 ---
 

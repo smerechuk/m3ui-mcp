@@ -86,15 +86,15 @@ import { ref } from 'vue'
 import { MFlow, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const nodes = ref<FlowNode[]>([
-  { id: 'a', type: 'input', position: { x: 0, y: 0 }, data: { label: 'Przyjęcie' } },
-  { id: 'b', position: { x: 0, y: 0 }, data: { label: 'Kontrola' } },
-  { id: 'c', position: { x: 0, y: 0 }, data: { label: 'Magazynowanie' } },
-  { id: 'd', type: 'output', position: { x: 0, y: 0 }, data: { label: 'Wydanie' } },
+  { id: 'a', type: 'input', position: { x: 0, y: 0 }, data: { label: 'Receiving' } },
+  { id: 'b', position: { x: 0, y: 0 }, data: { label: 'Inspection' } },
+  { id: 'c', position: { x: 0, y: 0 }, data: { label: 'Storage' } },
+  { id: 'd', type: 'output', position: { x: 0, y: 0 }, data: { label: 'Dispatch' } },
 ])
 const edges = ref<FlowEdge[]>([
   { id: 'e1', source: 'a', target: 'b' },
   { id: 'e2', source: 'b', target: 'c' },
-  { id: 'e3', source: 'b', target: 'd', label: 'pilne' },
+  { id: 'e3', source: 'b', target: 'd', label: 'urgent' },
   { id: 'e4', source: 'c', target: 'd' },
 ])
 </script>

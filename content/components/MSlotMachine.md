@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MSlotMachine }
 related: [MSpinWheel, MScratchCard, MRoulette, useConfetti]
-keywords: [slot machine, slots, reels, payline, jackpot, fruit machine, game, casino, automat, jednoręki bandyta, bębny]
+keywords: [slot machine, slots, reels, payline, jackpot, fruit machine, game, casino]
 sources:
   - "pkg:src/components/MSlotMachine.vue:1-216"
   - "pkg:src/composables/_gameMotion.ts:15-50"
@@ -73,9 +73,9 @@ verified: { by: "update-1.13.0", at: "2026-12-05", method: "source-read" }
 import { MSlotMachine, type SlotSymbol } from '@m3ui-vue/m3ui-vue'
 
 const symbols: SlotSymbol[] = [
-  { id: 'cherry', text: '🍒', label: 'Wiśnia' },
-  { id: 'lemon', text: '🍋', label: 'Cytryna' },
-  { id: 'seven', text: '7️⃣', label: 'Siódemka' },
+  { id: 'cherry', text: '🍒', label: 'Cherry' },
+  { id: 'lemon', text: '🍋', label: 'Lemon' },
+  { id: 'seven', text: '7️⃣', label: 'Seven' },
 ]
 </script>
 
@@ -92,9 +92,9 @@ import { ref } from 'vue'
 import { MButton, MSlotMachine, type SlotSymbol } from '@m3ui-vue/m3ui-vue'
 
 const symbols: SlotSymbol[] = [
-  { id: 'star', icon: 'star', color: 'tertiary', label: 'Gwiazda' },
-  { id: 'heart', icon: 'favorite', color: 'error', label: 'Serce' },
-  { id: 'bolt', icon: 'bolt', color: 'primary', label: 'Błyskawica' },
+  { id: 'star', icon: 'star', color: 'tertiary', label: 'Star' },
+  { id: 'heart', icon: 'favorite', color: 'error', label: 'Heart' },
+  { id: 'bolt', icon: 'bolt', color: 'primary', label: 'Lightning' },
 ]
 const machine = ref<InstanceType<typeof MSlotMachine> | null>(null)
 const lit = ref<number[]>([])
@@ -109,7 +109,7 @@ async function play() {
 
 <template>
   <MSlotMachine ref="machine" :symbols="symbols" :spin-button="false" :highlight="lit" />
-  <MButton class="mt-3" :disabled="machine?.spinning" @click="play">Graj</MButton>
+  <MButton class="mt-3" :disabled="machine?.spinning" @click="play">Play</MButton>
 </template>
 ```
 

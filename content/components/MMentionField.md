@@ -177,7 +177,7 @@ const sources: MentionSource[] = [{ trigger: '@', search: findUsers, limit: 6 }]
 </script>
 
 <template>
-  <MMentionField v-model="text" :sources="sources" label="Komentarz" :debounce="300">
+  <MMentionField v-model="text" :sources="sources" label="Comment" :debounce="300">
     <template #item="{ item }">
       <span class="truncate">{{ item.label }} <small class="text-on-surface-variant">{{ item.description }}</small></span>
     </template>

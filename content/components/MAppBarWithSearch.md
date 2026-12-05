@@ -95,7 +95,7 @@ const query = ref('')
 </script>
 
 <template>
-  <MAppBarWithSearch v-model="query" placeholder="Szukaj" navigation-icon="menu" />
+  <MAppBarWithSearch v-model="query" placeholder="Search" navigation-icon="menu" />
 </template>
 ```
 
@@ -126,12 +126,12 @@ function choose(id: string) {
   <MAppBarWithSearch
     v-model="query"
     v-model:expanded="open"
-    placeholder="Numer zamówienia"
+    placeholder="Order number"
     navigation-icon="menu"
     @navigation="emit('menu')"
   >
     <template #actions>
-      <MIconButton icon="qr_code_scanner" label="Skanuj" @click="emit('scan')" />
+      <MIconButton icon="qr_code_scanner" label="Scan" @click="emit('scan')" />
     </template>
     <MList>
       <MListItem v-for="o in matches" :key="o.id" :title="o.number" clickable @click="choose(o.id)" />
@@ -148,7 +148,7 @@ import { ref } from 'vue'
 import { MAppBarWithSearch, MCard } from '@m3ui-vue/m3ui-vue'
 
 const query = ref('')
-const rows = Array.from({ length: 50 }, (_, i) => `Pozycja ${i + 1}`)
+const rows = Array.from({ length: 50 }, (_, i) => `Item ${i + 1}`)
 </script>
 
 <template>
@@ -159,7 +159,7 @@ const rows = Array.from({ length: 50 }, (_, i) => `Pozycja ${i + 1}`)
       scroll-behavior="enter-always"
       scroll-target="#list-scroll"
       navigation-icon="menu"
-      placeholder="Szukaj pozycji"
+      placeholder="Search items"
     />
     <div class="grid gap-3 p-4">
       <MCard v-for="r in rows" :key="r" variant="outlined" class="p-4">{{ r }}</MCard>
@@ -190,7 +190,7 @@ const visible = computed(() => {
       search-variant="fullscreen-contained"
       scroll-behavior="enter-always"
       scroll-target="#orders-scroll"
-      placeholder="Numer zamówienia"
+      placeholder="Order number"
     />
     <ul class="p-4">
       <li v-for="o in visible" :key="o.id" class="py-2 text-body-large">{{ o.number }}</li>

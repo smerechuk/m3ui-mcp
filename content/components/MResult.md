@@ -96,14 +96,14 @@ const emit = defineEmits<{ nextOrder: []; printLabel: [] }>()
 <template>
   <MResult
     status="success"
-    title="Zamówienie #BL-48210 spakowane"
-    description="Etykieta kurierska została przypisana i paczka jest gotowa do odbioru."
+    title="Order #BL-48210 packed"
+    description="The courier label is assigned and the parcel is ready for pickup."
   >
     <template #actions>
-      <MButton variant="filled" icon="qr_code_scanner" @click="emit('nextOrder')">Następne zamówienie</MButton>
-      <MButton variant="outlined" icon="print" @click="emit('printLabel')">Drukuj ponownie</MButton>
+      <MButton variant="filled" icon="qr_code_scanner" @click="emit('nextOrder')">Next order</MButton>
+      <MButton variant="outlined" icon="print" @click="emit('printLabel')">Print again</MButton>
     </template>
-    <p class="text-body-small text-on-surface-variant">Stanowisko pakowania 03 · Kurier DPD</p>
+    <p class="text-body-small text-on-surface-variant">Packing station 03 · DPD courier</p>
   </MResult>
 </template>
 ```
@@ -117,17 +117,17 @@ const props = defineProps<{ code: '404' | '403' | '500' }>()
 const router = useRouter()
 
 const titles: Record<'404' | '403' | '500', string> = {
-  '404': 'Nie znaleziono zbiórki',
-  '403': 'Brak uprawnień do panelu kierownika',
-  '500': 'Błąd połączenia z bazą magazynu',
+  '404': 'Pick list not found',
+  '403': 'No access to the manager panel',
+  '500': 'Could not connect to the warehouse database',
 }
 </script>
 
 <template>
   <MResult :status="props.code" :title="titles[props.code]" class="min-h-[60vh]">
     <template #actions>
-      <MButton variant="tonal" icon="arrow_back" @click="router.back()">Wróć</MButton>
-      <MButton to="/admin" variant="filled">Panel główny</MButton>
+      <MButton variant="tonal" icon="arrow_back" @click="router.back()">Back</MButton>
+      <MButton to="/admin" variant="filled">Dashboard</MButton>
     </template>
   </MResult>
 </template>
@@ -138,7 +138,7 @@ const titles: Record<'404' | '403' | '500', string> = {
 - **`info` has no role of its own**: `status="info"` paints `primary-container` (same as `MAlert`), while `success`, `warning` and `error` use their own roles. `403` and `500` use the same red `error-container` as `error`, and `404` is neutral `surface-container-high` (source: pkg:src/components/MResult.vue:28-36).
 - **Heading and live region**: the title is a fixed `<h2>` and the root has no `role` or `aria-live`, so a result swapped in after an action is not announced; move focus to it or add `role="status"` yourself (source: pkg:src/components/MResult.vue:55; pkg:src/components/MResult.vue:67-69).
 - **No custom `icon` prop**: unlike `MEmptyState`, `MResult` always picks the icon from `status` (`check_circle`, `error`, `warning`, `info`, `search_off`, `lock`, `cloud_off`) and cannot be overridden via a prop or slot (source: pkg:src/components/MResult.vue:28-36; pkg:dist/api.json).
-- **Default English copy without a custom locale**: without passing a Polish `M3Locale` to `createM3UI({ locale })` (or `@m3ui-vue/nuxt` locale configuration), omitting `title` or `description` renders English defaults (source: pkg:src/components/MResult.vue:4-5; pkg:src/composables/useLocale.ts:813-826; lib@ed784d6:CHANGELOG.md:890).
+- **Default English copy without a custom locale**: without passing a translated `M3Locale` to `createM3UI({ locale })` (or `@m3ui-vue/nuxt` locale configuration), omitting `title` or `description` renders English defaults (source: pkg:src/components/MResult.vue:4-5; pkg:src/composables/useLocale.ts:813-826; lib@ed784d6:CHANGELOG.md:890).
 - **Empty string `""` hides description, not `undefined`**: passing `description=""` evaluates `description ?? config.defaultDesc` to `""` (falsy in `v-if`), hiding the `<p>`, whereas omitting it shows the locale default (inferred from source: pkg:src/components/MResult.vue:72).
 
 ## Demo

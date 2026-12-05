@@ -107,10 +107,10 @@ import { MList, MListItem } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MList aria-label="Skróty">
-    <MListItem title="Zamówienia" icon="receipt_long" trailing-text="12" />
-    <MListItem title="Zbiórki" icon="shopping_basket" />
-    <MListItem title="Pakowanie" icon="package_2" />
+  <MList aria-label="Shortcuts">
+    <MListItem title="Orders" icon="receipt_long" trailing-text="12" />
+    <MListItem title="Pick lists" icon="shopping_basket" />
+    <MListItem title="Packing" icon="package_2" />
   </MList>
 </template>
 ```
@@ -123,15 +123,15 @@ import { ref } from 'vue'
 import { MList, MListItem } from '@m3ui-vue/m3ui-vue'
 
 const stations = [
-  { id: 'pack-1', name: 'Stanowisko 1', note: 'Drukarka etykiet A' },
-  { id: 'pack-2', name: 'Stanowisko 2', note: 'Drukarka etykiet B' },
-  { id: 'pack-3', name: 'Stanowisko 3', note: 'Zajęte', busy: true },
+  { id: 'pack-1', name: 'Station 1', note: 'Label printer A' },
+  { id: 'pack-2', name: 'Station 2', note: 'Label printer B' },
+  { id: 'pack-3', name: 'Station 3', note: 'Busy', busy: true },
 ]
 const selected = ref<string | null>('pack-1')
 </script>
 
 <template>
-  <MList v-model:selected="selected" selectable :lines="2" aria-label="Wybór stanowiska">
+  <MList v-model:selected="selected" selectable :lines="2" aria-label="Station choice">
     <MListItem
       v-for="s in stations"
       :key="s.id"
@@ -153,17 +153,17 @@ import { ref } from 'vue'
 import { MList, MListItem } from '@m3ui-vue/m3ui-vue'
 
 const messages = [
-  { id: 1, from: 'Anna Nowak', subject: 'Zamówienie 1042' },
-  { id: 2, from: 'Jan Kowalski', subject: 'Reklamacja' },
-  { id: 3, from: 'Ewa Lis', subject: 'Faktura' },
+  { id: 1, from: 'Anna Smith', subject: 'Order 1042' },
+  { id: 2, from: 'John Miller', subject: 'Complaint' },
+  { id: 3, from: 'Eva Fox', subject: 'Invoice' },
 ]
 const checked = ref<(string | number)[]>([])
 const selecting = ref(false)
 </script>
 
 <template>
-  <p v-if="selecting">Zaznaczono: {{ checked.length }}</p>
-  <MList v-model:checked="checked" v-model:selection-mode="selecting" multi-select :lines="2" aria-label="Wiadomości">
+  <p v-if="selecting">Selected: {{ checked.length }}</p>
+  <MList v-model:checked="checked" v-model:selection-mode="selecting" multi-select :lines="2" aria-label="Messages">
     <MListItem
       v-for="m in messages"
       :key="m.id"
@@ -190,28 +190,28 @@ const expanded = ref(false)
 </script>
 
 <template>
-  <MList segmented aria-label="Ustawienia skanera">
-    <MListGroup title="Informacja zwrotna">
+  <MList segmented aria-label="Scanner settings">
+    <MListGroup title="Feedback">
       <MListItem
-        title="Dźwięk po skanie"
+        title="Sound after a scan"
         icon="volume_up"
         trailing="switch"
         :trailing-value="sound"
         @update:trailing-value="sound = $event"
       />
       <MListItem
-        title="Wibracja"
+        title="Vibration"
         icon="vibration"
         trailing="switch"
         :trailing-value="vibration"
         @update:trailing-value="vibration = $event"
       />
     </MListGroup>
-    <MListGroup title="Skaner">
-      <MListItem v-model:expanded="expanded" title="Zaawansowane" icon="tune" expandable :indent="12">
+    <MListGroup title="Scanner">
+      <MListItem v-model:expanded="expanded" title="Advanced" icon="tune" expandable :indent="12">
         <template #children>
-          <MListItem title="Czułość" subtitle="Średnia" clickable />
-          <MListItem title="Latarka" subtitle="Automatyczna" clickable />
+          <MListItem title="Sensitivity" subtitle="Medium" clickable />
+          <MListItem title="Torch" subtitle="Automatic" clickable />
         </template>
       </MListItem>
     </MListGroup>
@@ -231,14 +231,14 @@ const emit = defineEmits<{ open: [id: string] }>()
 </script>
 
 <template>
-  <MList :lines="2" dividers="inset" aria-label="Zamówienia do zebrania">
+  <MList :lines="2" dividers="inset" aria-label="Orders to pick">
     <MListItem
       v-for="order in orders"
       :key="order.id"
       icon="receipt_long"
       :title="order.number"
       :subtitle="order.statusName"
-      :trailing-text="`${order.lines} poz.`"
+      :trailing-text="`${order.lines} lines`"
       @click="emit('open', order.id)"
     />
   </MList>
@@ -255,7 +255,7 @@ const emit = defineEmits<{ open: [id: string] }>()
 - Putting `MDivider` or other non-item elements between rows breaks segmented runs and is invalid HTML (`ul > div`); use `dividers` or `MListSubheader` / `MListGroup` (source: pkg:src/composables/_useSegmentRuns.ts:20-23).
 - Segmented corners come from run measuring after mount: when the list is only rendered to a string (SSR, no mount) it looks flat (inferred from source: pkg:src/composables/_useSegmentRuns.ts:29).
 - `multiSelect` rows need a `value`: a row without one cannot be checked (inferred from source: pkg:src/components/MList.vue:140-144).
-- **Row text never wraps except the supporting text of a 3-line row**: `title` and `overline` are `truncate` (single line, ellipsis) at every `lines` value, `subtitle` is `truncate` for `lines` 2 and wraps only at 3, and `description` is clamped to 2 lines at 3. A long Polish title in a narrow container is therefore cut, so give the row enough width (`min-w-0` on flex parents) or put the full text in a custom default slot (source: pkg:src/components/MListItem.vue:522-529).
+- **Row text never wraps except the supporting text of a 3-line row**: `title` and `overline` are `truncate` (single line, ellipsis) at every `lines` value, `subtitle` is `truncate` for `lines` 2 and wraps only at 3, and `description` is clamped to 2 lines at 3. A long translated title in a narrow container is therefore cut, so give the row enough width (`min-w-0` on flex parents) or put the full text in a custom default slot (source: pkg:src/components/MListItem.vue:522-529).
 - **Long-press listeners live on `window`**: with `multiSelect`, a pointer press on a row starts a 400 ms timer and adds `pointermove`/`pointerup`/`pointercancel` listeners on `window` (removed on release, when `multiSelect` turns off and on unmount); a long press also sets `document.body.style.userSelect = 'none'` until it ends, and the list adds a non-passive `touchmove` listener on the `ul` in `onMounted` (source: pkg:src/components/MList.vue:129-186; pkg:src/components/MList.vue:179-185).
 - Before 1.1.4 `@click` alone did not make a row interactive; it also needed `clickable` (source: lib@ed784d6:CHANGELOG.md:588).
 

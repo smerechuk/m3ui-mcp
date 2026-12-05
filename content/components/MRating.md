@@ -82,7 +82,7 @@ fractions such as an average of 4.3. It is not an M3 spec component; it is built
   name of its own; attributes you pass (`aria-label`, `aria-labelledby`) land on the root and name it (inferred from source: pkg:src/components/MRating.vue:166-177).
 - Read-only: `role="img"` with `aria-label` of the same "value / max" text, not focusable (source: pkg:src/components/MRating.vue:170-172).
 - The text format is fixed to "value / max" and is not localized (inferred from source: pkg:src/components/MRating.vue:162). For other
-  wording set your own `aria-label` and put a visible text next to the stars (for example "4,3 (128 opinii)").
+  wording set your own `aria-label` and put a visible text next to the stars (for example "4.3 (128 reviews)").
 - Touch: each item is `size + 4` px (32px at the default); use `size` of 36 or more for phone-first forms (source: pkg:src/components/MRating.vue:190).
 - `touch-pan-y` keeps vertical scrolling over the stars; horizontal drag rates (source: pkg:src/components/MRating.vue:169).
 
@@ -106,7 +106,7 @@ const score = ref(0)
 </script>
 
 <template>
-  <MRating v-model="score" aria-label="Twoja ocena" />
+  <MRating v-model="score" aria-label="Your rating" />
 </template>
 ```
 
@@ -123,8 +123,8 @@ const love = ref(4)
 
 <template>
   <div class="flex flex-col gap-4">
-    <MRating v-model="quality" half-increments aria-label="Jakość" />
-    <MRating v-model="love" icon="favorite" color="error" :size="36" :max="5" aria-label="Polubienie" />
+    <MRating v-model="quality" half-increments aria-label="Quality" />
+    <MRating v-model="love" icon="favorite" color="error" :size="36" :max="5" aria-label="Like" />
   </div>
 </template>
 ```
@@ -149,8 +149,8 @@ const averageLabel = computed(() => `${props.average.toFixed(1)} (${props.votes}
       <MRating :model-value="average" readonly :size="20" />
       <span class="text-body-medium text-on-surface-variant">{{ averageLabel }}</span>
     </div>
-    <MRating v-model="mine" half-increments aria-label="Twoja ocena" />
-    <MButton :disabled="mine === 0" @click="emit('submit', mine)">Wyślij ocenę</MButton>
+    <MRating v-model="mine" half-increments aria-label="Your rating" />
+    <MButton :disabled="mine === 0" @click="emit('submit', mine)">Submit rating</MButton>
   </div>
 </template>
 ```
@@ -175,7 +175,7 @@ const value = defineModel<number>({ default: 0 })
 ## Pitfalls
 
 - An interactive rating has no accessible name; always pass `aria-label` or `aria-labelledby` (see Accessibility).
-- There is no way to clear a rating by clicking the same star (by design); offer a "Wyczyść" action or tell users to drag left, which is not
+- There is no way to clear a rating by clicking the same star (by design); offer a "Clear" action or tell users to drag left, which is not
   discoverable (source: pkg:src/components/MRating.vue:77-80; pkg:src/__tests__/MRating.test.ts:33-43).
 - `halfIncrements` changes only input; to display fractions you do not need it. A stored 4.3 shows 30% of the fifth star with `readonly`
   (source: pkg:src/components/MRating.vue:67-71; pkg:src/__tests__/MRating.test.ts:28-31).

@@ -1,5 +1,5 @@
 // @ts-nocheck: script tests (without strict type checking)
-// fetch-sources: dokumentacja z chwili wydania biblioteki i kopie plików z wydań GitHub (podstawiony fetch).
+// fetch-sources: docs as of the library release and file copies from GitHub releases (stubbed fetch).
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { nextReleaseTime, snapshotFromReleases } from '../../scripts/fetch-sources.ts'
@@ -18,11 +18,11 @@ describe('nextReleaseTime', () => {
     '1.11.1': '2026-12-05T01:38:15Z',
     '1.12.0': '2026-12-05T02:25:38Z',
   }
-  it('zwraca czas pierwszego późniejszego wydania (bez wersji przedpremierowych)', () => {
+  it('returns the time of the first later release (no prereleases)', () => {
     expect(nextReleaseTime(times, '1.11.0')).toBe('2026-12-05T01:38:15Z')
     expect(nextReleaseTime(times, '1.11.1')).toBe('2026-12-05T02:25:38Z')
   })
-  it('null dla najnowszej wersji (wtedy HEAD) i dla nieznanej', () => {
+  it('null for the latest version (then HEAD) and for an unknown one', () => {
     expect(nextReleaseTime(times, '1.12.0')).toBeNull()
     expect(nextReleaseTime(times, '9.9.9')).toBeNull()
   })
@@ -36,20 +36,20 @@ describe('snapshotFromReleases', () => {
   ]
   const fake = (files) => async (url) => (url.includes('/releases?') ? json(releases) : files[url] ? body(files[url]) : { ok: false })
 
-  it('bierze kopię, której sha256 zgadza się z lockiem, nawet ze starszego wydania', async () => {
-    const buf = await snapshotFromReleases('llms.txt', sha('stara treść'), fake({ 'u/new': 'nowa treść', 'u/old': 'stara treść' }), 'o/r')
-    expect(buf?.toString()).toBe('stara treść')
+  it('takes the copy whose sha256 matches the lock, even from an older release', async () => {
+    const buf = await snapshotFromReleases('llms.txt', sha('old content'), fake({ 'u/new': 'new content', 'u/old': 'old content' }), 'o/r')
+    expect(buf?.toString()).toBe('old content')
   })
-  it('null, gdy żadna kopia nie pasuje albo API nie odpowiada', async () => {
-    expect(await snapshotFromReleases('llms.txt', sha('inna'), fake({ 'u/new': 'nowa treść', 'u/old': 'stara treść' }), 'o/r')).toBeNull()
+  it('null when no copy matches or the API does not respond', async () => {
+    expect(await snapshotFromReleases('llms.txt', sha('other'), fake({ 'u/new': 'new content', 'u/old': 'old content' }), 'o/r')).toBeNull()
     expect(await snapshotFromReleases('llms.txt', sha('x'), async () => ({ ok: false }), 'o/r')).toBeNull()
   })
 })
 
 describe('release-assets', () => {
-  it('nie publikuje plików niezgodnych z lockiem ani brakujących', () => {
+  it('does not publish files that mismatch the lock or are missing', () => {
     const downloads = { a: { sha256: sha('A'), cachePath: 'a' }, b: { sha256: sha('B'), cachePath: 'b' }, c: { sha256: sha('C'), cachePath: 'c' } }
-    const files = { a: Buffer.from('A'), b: Buffer.from('zmienione') }
+    const files = { a: Buffer.from('A'), b: Buffer.from('changed') }
     expect(mismatched(downloads, (p) => files[p] ?? null)).toEqual(['b', 'c'])
   })
 })

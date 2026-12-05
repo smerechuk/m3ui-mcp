@@ -20,7 +20,7 @@ verified:
 
 ## Summary
 
-`MCountrySelect` is a searchable country picker: every ISO 3166-1 country, named in the app's language using the browser's `Intl.DisplayNames`, with its flag emoji. The `v-model` is the ISO alpha-2 code (`'PL'`, `'DE'`, `'US'`). Built on `MAutocomplete`, sharing its look and keyboard behaviour. The same country list as `MPhoneInput` (source: pkg:dist/api.json).
+`MCountrySelect` is a searchable country picker: every ISO 3166-1 country, named in the app's language using the browser's `Intl.DisplayNames`, with its flag emoji. The `v-model` is the ISO alpha-2 code (`'DE'`, `'FR'`, `'US'`). Built on `MAutocomplete`, sharing its look and keyboard behaviour. The same country list as `MPhoneInput` (source: pkg:dist/api.json).
 
 ## Usage
 
@@ -70,7 +70,7 @@ const country = ref<string | null>(null)
   <MCountrySelect
     v-model="country"
     label="Country"
-    :preferred="['PL', 'DE', 'GB', 'US']"
+    :preferred="['DE', 'FR', 'GB', 'US']"
     variant="outlined"
   />
 </template>
@@ -81,7 +81,7 @@ const country = ref<string | null>(null)
 ```vue
 <!-- nuxt -->
 <script setup lang="ts">
-const country = ref('PL')
+const country = ref('DE')
 </script>
 <template>
   <MCountrySelect v-model="country" label="Country" />

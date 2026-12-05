@@ -113,7 +113,7 @@ const date = ref<string | null>(null)
 </template>
 ```
 
-### Typical: bounded delivery window and Polish locale
+### Typical: bounded delivery window and a German locale
 
 ```vue
 <script setup lang="ts">
@@ -128,13 +128,13 @@ const submitted = ref(false)
   <div class="w-80">
     <MDatePicker
       v-model="shipDate"
-      label="Data wysyłki"
+      label="Ship date"
       min="2026-11-27"
       max="2026-12-31"
-      locale="pl-PL"
+      locale="de-DE"
       :error="submitted && !shipDate"
-      error-label="Wybierz datę wysyłki"
-      hint="Dni robocze do końca roku"
+      error-label="Pick a ship date"
+      hint="Working days until the end of the year"
     />
   </div>
 </template>
@@ -154,14 +154,14 @@ const birthDate = ref<string | null>(null)
   <MCard variant="filled" class="max-w-sm p-4">
     <MDatePicker
       v-model="birthDate"
-      label="Data urodzenia"
-      placeholder="Wybierz rok z nagłówka"
+      label="Date of birth"
+      placeholder="Pick a year from the header"
       min="1940-01-01"
       max="2008-12-31"
       :year-range="[1940, 2008]"
       field-bg="var(--color-surface-container-highest)"
-      prev-month-label="Poprzedni miesiąc"
-      next-month-label="Następny miesiąc"
+      prev-month-label="Previous month"
+      next-month-label="Next month"
     />
   </MCard>
 </template>
@@ -178,8 +178,8 @@ const deadline = ref<string | null>(null)
 <template>
   <MDatePicker
     v-model="deadline"
-    label="Termin realizacji do"
-    locale="pl-PL"
+    label="Due by"
+    locale="de-DE"
     class="w-64"
   />
 </template>

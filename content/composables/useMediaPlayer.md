@@ -79,7 +79,7 @@ const player = useMediaPlayer({ media: audio })
 <template>
   <audio ref="audio" src="/sounds/ding.mp3" preload="auto" />
   <button type="button" @click="player.toggle()">
-    {{ player.playing.value ? 'Pauza' : 'Odtwórz' }}
+    {{ player.playing.value ? 'Pause' : 'Play' }}
   </button>
 </template>
 ```
@@ -109,7 +109,7 @@ function fmt(s: number) {
 <template>
   <div class="flex items-center gap-3 p-3">
     <audio ref="audio" :src="src" preload="metadata" />
-    <MIconButton :icon="player.playing.value ? 'pause' : 'play_arrow'" :label="player.playing.value ? 'Pauza' : 'Odtwórz'" variant="filled" @click="player.toggle()" />
+    <MIconButton :icon="player.playing.value ? 'pause' : 'play_arrow'" :label="player.playing.value ? 'Pause' : 'Play'" variant="filled" @click="player.toggle()" />
     <MSlider
       class="flex-1"
       :model-value="player.currentTime.value"
@@ -119,7 +119,7 @@ function fmt(s: number) {
       @update:model-value="(v) => player.seek(Array.isArray(v) ? v[0]! : v)"
     />
     <span class="tabular-nums">{{ fmt(player.currentTime.value) }} / {{ fmt(player.duration.value) }}</span>
-    <p v-if="player.blocked.value" role="status">Naciśnij odtwórz, przeglądarka zablokowała autoodtwarzanie.</p>
+    <p v-if="player.blocked.value" role="status">Press play: the browser blocked autoplay.</p>
   </div>
 </template>
 ```
@@ -147,12 +147,12 @@ export const player = scope.run(() =>
 import { MAudioPlayer } from '@m3ui-vue/m3ui-vue/media'
 import { player, current } from './player'
 
-current.value = { title: 'Dźwięk testowy', src: '' }
+current.value = { title: 'Test sound', src: '' }
 </script>
 
 <template>
   <!-- The component reads `player` once and drives it; it keeps playing when this page is left and another shows the bar -->
-  <MAudioPlayer variant="mini" :player="player" title="Dźwięk testowy" />
+  <MAudioPlayer variant="mini" :player="player" title="Test sound" />
 </template>
 ```
 
@@ -167,7 +167,7 @@ const player = useM3MediaPlayer({ media: audio })
 
 <template>
   <audio ref="audio" src="/sounds/ding.mp3" />
-  <button type="button" @click="player.toggle()">Odtwórz</button>
+  <button type="button" @click="player.toggle()">Play</button>
 </template>
 ```
 

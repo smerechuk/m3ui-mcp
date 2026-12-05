@@ -125,7 +125,7 @@ const minute = ref(0)
 </script>
 
 <template>
-  <MScrollField v-model="minute" :count="60" label="Minuty" />
+  <MScrollField v-model="minute" :count="60" label="Minutes" />
 </template>
 ```
 
@@ -143,9 +143,9 @@ const time = computed(() => `${String(hour.value).padStart(2, '0')}:${String(min
 
 <template>
   <div class="flex items-center gap-2">
-    <MScrollField v-model="hour" :count="24" label="Godziny" :height="150" />
+    <MScrollField v-model="hour" :count="24" label="Hours" :height="150" />
     <span class="text-display-small text-on-surface" aria-hidden="true">:</span>
-    <MScrollField v-model="minute" :count="60" label="Minuty" :height="150" />
+    <MScrollField v-model="minute" :count="60" label="Minutes" :height="150" />
     <span class="sr-only" aria-live="polite">{{ time }}</span>
   </div>
 </template>
@@ -163,7 +163,7 @@ const minute = ref(0)
 
 <template>
   <!-- the pre-1.10.0 look: 200px tall, items 200 / 3 px apart -->
-  <MScrollField v-model="minute" :count="60" label="Minuty" :height="200" :item-height="200 / 3" />
+  <MScrollField v-model="minute" :count="60" label="Minutes" :height="200" :item-height="200 / 3" />
 </template>
 ```
 
@@ -183,7 +183,7 @@ const size = ref(1)
     v-model="size"
     :count="sizes.length"
     :format="(index) => sizes[index] ?? ''"
-    label="Rozmiar opakowania"
+    label="Packaging size"
   >
     <template #item="{ index, selected }">
       <span :class="selected ? 'text-primary text-display-medium' : 'text-on-surface-variant text-headline-medium'">
@@ -208,8 +208,8 @@ const total = computed(() => copies.value + 1)
 
 <template>
   <div class="flex items-center gap-4">
-    <MScrollField v-model="copies" :count="20" :format="(i) => String(i + 1)" label="Liczba etykiet, od 1 do 20" />
-    <p class="text-body-large text-on-surface">Do wydruku: {{ total }}</p>
+    <MScrollField v-model="copies" :count="20" :format="(i) => String(i + 1)" label="Number of labels, 1 to 20" />
+    <p class="text-body-large text-on-surface">To print: {{ total }}</p>
   </div>
 </template>
 ```

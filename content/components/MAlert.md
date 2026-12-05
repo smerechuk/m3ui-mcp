@@ -32,7 +32,7 @@ An inline banner for contextual status messages in four tones (info, success, wa
 
 ### When not to use
 
-- A short, transient confirmation ("Zapisano", "Cofnij"): `MSnackbar` through `useToast`.
+- A short, transient confirmation ("Saved", "Undo"): `MSnackbar` through `useToast`.
 - A decision that blocks work: `MDialog` or `MConfirmDialog`.
 - An empty list or a finished flow: `MEmptyState` or `MResult`.
 - Material 3 has no alert/banner component in the current spec, so there is no M3 rule to cite; the library's own tone roles are the contract (inferred from source: pkg:src/components/MAlert.vue:34-55).
@@ -69,9 +69,9 @@ An inline banner for contextual status messages in four tones (info, success, wa
 ## Accessibility
 
 - No `role="alert"`, `role="status"` or `aria-live` anywhere in the template: an alert inserted after load is not read out by a screen reader. If the message must be announced (a scan error), wrap it in your own live region, for example `<div role="status">` that stays mounted, or pass `role="alert"` as an attribute: `<MAlert role="alert">` (inferred from source: pkg:src/components/MAlert.vue:58-85).
-- Close button: `aria-label` is `closeAriaLabel`, else the locale key `close` (`M3Locale.close`, English "Close") (source: pkg:src/components/MAlert.vue:79; pkg:src/__tests__/MAlert.test.ts:52-58). Provide a localized `M3Locale` or pass `close-aria-label` (e.g., `close-aria-label="Zamknij"`).
+- Close button: `aria-label` is `closeAriaLabel`, else the locale key `close` (`M3Locale.close`, English "Close") (source: pkg:src/components/MAlert.vue:79; pkg:src/__tests__/MAlert.test.ts:52-58). Provide a localized `M3Locale` or pass `close-aria-label` (e.g., `close-aria-label="Schließen"`).
 - The close button is 32x32 px (`h-8 w-8`), below the 48 px touch-target guidance; on a phone prefer a persistent alert with an action button (`MButton`) over `closeable` (source: pkg:src/components/MAlert.vue:78).
-- The icon is decorative; meaning is carried by colour plus icon plus your text, which is enough for non-colour cues. Do not rely on the tone alone: write "Błąd:" or a title (inferred from source).
+- The icon is decorative; meaning is carried by colour plus icon plus your text, which is enough for non-colour cues. Do not rely on the tone alone: write "Error:" or a title (inferred from source).
 
 ## SSR / Nuxt
 
@@ -88,8 +88,8 @@ import { MAlert } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MAlert type="warning" title="Brak połączenia">
-    Zmiany zapiszą się po odzyskaniu sieci.
+  <MAlert type="warning" title="No connection">
+    Changes will be saved when the network is back.
   </MAlert>
 </template>
 ```
@@ -110,12 +110,12 @@ const visible = ref(true)
   <MAlert
     v-if="visible"
     type="success"
-    title="Wysłano"
+    title="Sent"
     closeable
-    close-aria-label="Zamknij komunikat"
+    close-aria-label="Close the message"
     @close="visible = false"
   >
-    Etykieta została wygenerowana i czeka w kolejce wydruku.
+    The label has been generated and is waiting in the print queue.
   </MAlert>
 </template>
 ```
@@ -129,7 +129,7 @@ const visible = ref(true)
 import { ref } from 'vue'
 import { MAlert, MButton } from '@m3ui-vue/m3ui-vue'
 
-const error = ref<string | null>('Nie udało się pobrać zamówień z API.')
+const error = ref<string | null>('Could not load orders from the API.')
 const retrying = ref(false)
 
 async function retry() {
@@ -144,10 +144,10 @@ async function retry() {
 </script>
 
 <template>
-  <MAlert v-if="error" type="error" title="Synchronizacja nie powiodła się" role="alert">
+  <MAlert v-if="error" type="error" title="Sync failed" role="alert">
     {{ error }}
     <template #actions>
-      <MButton variant="text" :loading="retrying" @click="retry">Spróbuj ponownie</MButton>
+      <MButton variant="text" :loading="retrying" @click="retry">Try again</MButton>
     </template>
   </MAlert>
 </template>
@@ -162,8 +162,8 @@ const props = defineProps<{ offline: boolean; pendingScans: number }>()
 </script>
 
 <template>
-  <MAlert v-if="props.offline" type="warning" title="Tryb offline">
-    {{ props.pendingScans }} skanów czeka na wysłanie. Pracuj dalej, zsynchronizujemy po powrocie sieci.
+  <MAlert v-if="props.offline" type="warning" title="Offline mode">
+    {{ props.pendingScans }} scans are waiting to be sent. Keep working; they will sync when the network is back.
   </MAlert>
 </template>
 ```

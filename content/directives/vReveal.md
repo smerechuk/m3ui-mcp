@@ -82,7 +82,7 @@ import { vReveal } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <section v-reveal class="rounded-xl bg-surface-container p-6">
-    <h2 class="text-headline-small text-on-surface">Raport miesięczny</h2>
+    <h2 class="text-headline-small text-on-surface">Monthly report</h2>
   </section>
 </template>
 ```
@@ -122,7 +122,7 @@ const hero: ScrollRevealOptions = { effect: 'scale', scheme: 'expressive', speed
 
 <template>
   <div v-reveal="hero" class="rounded-3xl bg-primary-container p-10 text-on-primary-container">
-    <p class="text-display-small">Wszystko spakowane</p>
+    <p class="text-display-small">All packed</p>
   </div>
 </template>
 ```

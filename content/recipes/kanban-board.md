@@ -51,14 +51,14 @@ import type { KanbanColumn } from '@m3ui-vue/m3ui-vue'
 interface Task { id: string, title: string, note: string }
 
 const columns = ref<KanbanColumn[]>([
-  { id: 'todo', title: 'Do zrobienia', color: 'secondary', cards: [
-    { id: 't1', title: 'Etykiety do zamówień z poniedziałku', note: '' },
-    { id: 't2', title: 'Inwentaryzacja regału B', note: 'Strefa chłodna' },
+  { id: 'todo', title: 'To do', color: 'secondary', cards: [
+    { id: 't1', title: 'Labels for Monday orders', note: '' },
+    { id: 't2', title: 'Stocktake of rack B', note: 'Cold zone' },
   ] },
-  { id: 'doing', title: 'W toku', color: 'primary', limit: 3, cards: [
-    { id: 't3', title: 'Pakowanie zamówienia 1042', note: '4 pozycje' },
+  { id: 'doing', title: 'In progress', color: 'primary', limit: 3, cards: [
+    { id: 't3', title: 'Pack order 1042', note: '4 items' },
   ] },
-  { id: 'done', title: 'Gotowe', color: 'success', cards: [] },
+  { id: 'done', title: 'Done', color: 'success', cards: [] },
 ])
 
 const open = ref(false)
@@ -78,7 +78,7 @@ function startAdding(columnId: string | number) {
 
 function add() {
   if (!title.value.trim()) {
-    titleError.value = 'Podaj tytuł'
+    titleError.value = 'Enter a title'
     return
   }
   const card: Task = { id: crypto.randomUUID(), title: title.value.trim(), note: note.value.trim() }
@@ -88,12 +88,12 @@ function add() {
 
 function onMove(move: { cardId: string | number, fromColumn: string | number, toColumn: string | number, toIndex: number }) {
   // Save the new stage on the server here; v-model already holds the new order
-  console.info('przeniesiono', move)
+  console.info('moved', move)
 }
 </script>
 
 <template>
-  <MKanban v-model="columns" empty-text="Brak zadań" @card-move="onMove">
+  <MKanban v-model="columns" empty-text="No tasks" @card-move="onMove">
     <template #card="{ card }">
       <div class="flex flex-col gap-1">
         <span class="text-title-small text-on-surface">{{ card.title }}</span>
@@ -101,19 +101,19 @@ function onMove(move: { cardId: string | number, fromColumn: string | number, to
       </div>
     </template>
     <template #column-footer="{ column }">
-      <MButton variant="text" icon="add" @click="startAdding(column.id)">Dodaj zadanie</MButton>
+      <MButton variant="text" icon="add" @click="startAdding(column.id)">Add task</MButton>
     </template>
   </MKanban>
 
-  <MDialog v-model="open" title="Nowe zadanie" max-width="480px">
+  <MDialog v-model="open" title="New task" max-width="480px">
     <div class="flex flex-col gap-4">
-      <MTextField v-model="title" label="Tytuł" :error="titleError" @update:model-value="titleError = false" />
-      <MTextField v-model="note" label="Notatka" multiline auto-grow :rows="2" :max-rows="5" />
-      <MSelect v-model="target" :options="columnOptions" label="Kolumna" />
+      <MTextField v-model="title" label="Title" :error="titleError" @update:model-value="titleError = false" />
+      <MTextField v-model="note" label="Note" multiline auto-grow :rows="2" :max-rows="5" />
+      <MSelect v-model="target" :options="columnOptions" label="Column" />
     </div>
     <template #actions>
-      <MButton variant="text" @click="open = false">Anuluj</MButton>
-      <MButton @click="add">Dodaj</MButton>
+      <MButton variant="text" @click="open = false">Cancel</MButton>
+      <MButton @click="add">Add</MButton>
     </template>
   </MDialog>
 </template>

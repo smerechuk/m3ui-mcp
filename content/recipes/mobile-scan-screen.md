@@ -5,7 +5,7 @@ devices: [phone, tablet]
 components: [MTopAppBar, MCard, MIcon, MProgressBar, MTextField, MButton, MBottomSheet, MQRScanner, MList, MListItem]
 composables: [useWindowSizeClass]
 guidelines: [accessibility, interaction-states, layout-adaptive]
-keywords: [scanner, barcode, warehouse, picking, touch targets, gloves, haptic, hardware scanner, camera, skaner]
+keywords: [scanner, barcode, warehouse, picking, touch targets, gloves, haptic, hardware scanner, camera]
 sources:
   - "https://m3.material.io/foundations/designing/structure"
   - "https://m3.material.io/foundations/accessible-design/accessibility-basics"
@@ -99,11 +99,11 @@ function handle(raw: string) {
   if (!value || props.blocked) return
   const line = props.lines.find(item => item.ean === value)
   if (!line) {
-    outcome.value = { kind: 'wrong', message: 'Tego kodu nie ma na tej liście' }
+    outcome.value = { kind: 'wrong', message: 'This code is not on this list' }
     vibrate([80, 60, 80])
   }
   else if (line.scanned >= line.needed) {
-    outcome.value = { kind: 'duplicate', message: `${line.name}: komplet, nic więcej nie trzeba` }
+    outcome.value = { kind: 'duplicate', message: `${line.name}: complete, nothing more needed` }
     vibrate(120)
   }
   else {
@@ -127,17 +127,17 @@ onMounted(() => field.value?.focus())
 
 <template>
   <div class="mx-auto flex min-h-dvh max-w-xl flex-col">
-    <MTopAppBar title="Zbieranie" navigation-icon="arrow_back" navigation-label="Wstecz" @navigation="emit('close')" />
+    <MTopAppBar title="Picking" navigation-icon="arrow_back" navigation-label="Back" @navigation="emit('close')" />
 
     <div class="flex flex-1 flex-col gap-4 p-4">
-      <MProgressBar :value="percent" :label="`Zebrano ${done} z ${total}`" />
+      <MProgressBar :value="percent" :label="`Picked ${done} of ${total}`" />
 
       <MCard v-if="next" variant="filled" class="p-4">
-        <p class="text-label-large text-on-surface-variant">Zeskanuj teraz</p>
+        <p class="text-label-large text-on-surface-variant">Scan now</p>
         <p class="text-headline-small text-on-surface">{{ next.name }}</p>
-        <p class="text-title-medium text-on-surface-variant">{{ next.location }} · brakuje {{ next.needed - next.scanned }} szt.</p>
+        <p class="text-title-medium text-on-surface-variant">{{ next.location }} · {{ next.needed - next.scanned }} pcs missing</p>
       </MCard>
-      <p v-else class="text-title-large text-on-surface">Wszystko zebrane</p>
+      <p v-else class="text-title-large text-on-surface">All picked</p>
 
       <!-- Last scan result: icon and sentence, not color alone. Errors use role="alert", others role="status". -->
       <div
@@ -165,18 +165,18 @@ onMounted(() => field.value?.focus())
       <MTextField
         ref="field"
         v-model="code"
-        label="Kod z czytnika lub wpisany"
+        label="Code from the scanner or typed"
         variant="outlined"
         :disabled="blocked"
         autocomplete="off"
         @keydown.enter="handle(code)"
       />
       <MButton size="md" icon="photo_camera" class="w-full" :disabled="blocked" @click="cameraOpen = true">
-        Skanuj aparatem
+        Scan with the camera
       </MButton>
     </div>
 
-    <MBottomSheet v-model="cameraOpen" title="Skanuj aparatem" max-height="92vh">
+    <MBottomSheet v-model="cameraOpen" title="Scan with the camera" max-height="92vh">
       <MQRScanner v-if="cameraOpen" autostart once :formats="['ean_13', 'ean_8', 'code_128', 'qr_code']" @detect="onCamera($event.rawValue)" />
     </MBottomSheet>
   </div>
@@ -206,17 +206,17 @@ function typeByHand() {
     <MTextField
       ref="field"
       v-model="code"
-      label="Kod"
+      label="Code"
       variant="outlined"
       autocomplete="off"
       :inputmode="manual ? 'text' : 'none'"
       autocapitalize="off"
       autocorrect="off"
       enterkeyhint="go"
-      aria-label="Kod z czytnika lub wpisany"
+      aria-label="Code from the scanner or typed"
       class="min-w-0 flex-1"
     />
-    <MIconButton icon="keyboard" label="Wpisz ręcznie" size="md" variant="tonal" @click="typeByHand" />
+    <MIconButton icon="keyboard" label="Type manually" size="md" variant="tonal" @click="typeByHand" />
   </div>
 </template>
 ```
@@ -240,8 +240,8 @@ function submit() {
 
 <template>
   <div class="flex flex-col gap-3 p-4">
-    <MTextField v-model="code" label="Kod" variant="outlined" @keydown.enter="submit" />
-    <MButton size="md" class="w-full" @click="submit">Zatwierdź</MButton>
+    <MTextField v-model="code" label="Code" variant="outlined" @keydown.enter="submit" />
+    <MButton size="md" class="w-full" @click="submit">Approve</MButton>
   </div>
 </template>
 ```
@@ -252,7 +252,7 @@ Put what to do next at the top (card with the item and the place), the answer in
 
 ## Wide window
 
-On a tablet (600 px and up) put the list of lines in a second column and keep the scan block in the first, as `list-detail-adaptive` does; the scan column must keep the same bottom action. Do not enlarge the buttons beyond `md`: `lg` and `xl` (96 and 136 px) are for hero actions, not for an app used all day. For a hardware reader on a desktop or a docked tablet, the field with focus is the whole interface; a visible line "Czeka na skan" tells the person the screen is ready.
+On a tablet (600 px and up) put the list of lines in a second column and keep the scan block in the first, as `list-detail-adaptive` does; the scan column must keep the same bottom action. Do not enlarge the buttons beyond `md`: `lg` and `xl` (96 and 136 px) are for hero actions, not for an app used all day. For a hardware reader on a desktop or a docked tablet, the field with focus is the whole interface; a visible line "Waiting for a scan" tells the person the screen is ready.
 
 ## Pitfalls
 

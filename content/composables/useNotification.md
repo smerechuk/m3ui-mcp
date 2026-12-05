@@ -87,7 +87,7 @@ const notify = useNotification()
 </script>
 
 <template>
-  <MButton @click="notify.success('Eksport zakończony')">Eksportuj</MButton>
+  <MButton @click="notify.success('Export finished')">Export</MButton>
 </template>
 ```
 
@@ -102,12 +102,12 @@ const notify = useNotification()
 notify.position.value = 'bottom-right'
 
 function warn() {
-  notify.warning('Zapas poniżej minimum', { duration: 6000 })
+  notify.warning('Stock below minimum', { duration: 6000 })
 }
 </script>
 
 <template>
-  <MButton variant="tonal" @click="warn">Sprawdź zapas</MButton>
+  <MButton variant="tonal" @click="warn">Check stock</MButton>
 </template>
 ```
 
@@ -122,25 +122,25 @@ import { MButton, useNotification } from '@m3ui-vue/m3ui-vue'
 const notify = useNotification()
 
 async function sync() {
-  const id = notify.loading('Synchronizuję…')
+  const id = notify.loading('Syncing…')
   try {
     await fetch('/api/sync', { method: 'POST' })
-    notify.update(id, { loading: false, variant: 'success', message: 'Zsynchronizowano', closable: true, duration: 4000 })
+    notify.update(id, { loading: false, variant: 'success', message: 'Synced', closable: true, duration: 4000 })
   } catch {
     notify.update(id, {
       loading: false,
       variant: 'error',
-      message: 'Synchronizacja nie powiodła się',
+      message: 'Sync failed',
       closable: true,
       duration: 0,
-      action: { label: 'Ponów', onClick: sync },
+      action: { label: 'Retry', onClick: sync },
     })
   }
 }
 </script>
 
 <template>
-  <MButton @click="sync">Synchronizuj</MButton>
+  <MButton @click="sync">Sync</MButton>
 </template>
 ```
 
@@ -153,7 +153,7 @@ const notify = useM3Notification()
 </script>
 
 <template>
-  <MButton @click="notify.info('Dane odświeżone')">Odśwież</MButton>
+  <MButton @click="notify.info('Data refreshed')">Refresh</MButton>
 </template>
 ```
 
@@ -168,7 +168,7 @@ import { useNotification } from '@m3ui-vue/m3ui-vue'
 const notify = useNotification()
 
 function onSynced(count: number) {
-  notify.success(`Pobrano zamówień: ${count}`)
+  notify.success(`Orders fetched: ${count}`)
 }
 
 defineExpose({ onSynced })

@@ -36,7 +36,7 @@ For a dense list of products with many columns (stock, SKU, supplier) use a tabl
 - `MChip type="filter"` with `v-model:selected`: one chip per category; it has `aria-pressed` (source: pkg:src/components/MChip.vue:124; pkg:src/components/MChip.vue:210).
 - `MSelect` (`options` of `{ label, value }`) for the sort order.
 - `MRating readonly`: stars as an image whose accessible name is the value, e.g. "4.5 / 5" (source: pkg:src/components/MRating.vue:26-27; pkg:src/components/MRating.vue:205; pkg:src/components/MRating.vue:221-223).
-- `MButton` for "Do koszyka", `MEmptyState` when the filters leave nothing, `useToast` to confirm the cart.
+- `MButton` for "Add to cart", `MEmptyState` when the filters leave nothing, `useToast` to confirm the cart.
 
 ## M3 guideline
 
@@ -55,22 +55,22 @@ import type { SelectOption } from '@m3ui-vue/m3ui-vue'
 interface Product { id: number, name: string, category: string, price: number, rating: number, reviews: number, image: string }
 
 const products = ref<Product[]>([
-  { id: 1, name: 'Karton 30×20×15', category: 'Kartony', price: 2.49, rating: 4.6, reviews: 128, image: '/img/karton.jpg' },
-  { id: 2, name: 'Taśma pakowa brązowa', category: 'Taśmy', price: 6.9, rating: 4.2, reviews: 54, image: '/img/tasma.jpg' },
-  { id: 3, name: 'Folia bąbelkowa 50 m', category: 'Wypełniacze', price: 39, rating: 4.8, reviews: 211, image: '/img/folia.jpg' },
-  { id: 4, name: 'Koperta bąbelkowa C5', category: 'Koperty', price: 0.89, rating: 3.9, reviews: 17, image: '/img/koperta.jpg' },
+  { id: 1, name: 'Box 30×20×15', category: 'Boxes', price: 2.49, rating: 4.6, reviews: 128, image: '/img/box.jpg' },
+  { id: 2, name: 'Brown packing tape', category: 'Tapes', price: 6.9, rating: 4.2, reviews: 54, image: '/img/tape.jpg' },
+  { id: 3, name: 'Bubble wrap 50 m', category: 'Fillers', price: 39, rating: 4.8, reviews: 211, image: '/img/bubble-wrap.jpg' },
+  { id: 4, name: 'Padded envelope C5', category: 'Envelopes', price: 0.89, rating: 3.9, reviews: 17, image: '/img/envelope.jpg' },
 ])
 
 const categories = computed(() => [...new Set(products.value.map((p) => p.category))])
 const chosen = ref<string[]>([])
 const sort = ref<'popular' | 'price-asc' | 'price-desc'>('popular')
 const sortOptions: SelectOption[] = [
-  { label: 'Najpopularniejsze', value: 'popular' },
-  { label: 'Cena: od najniższej', value: 'price-asc' },
-  { label: 'Cena: od najwyższej', value: 'price-desc' },
+  { label: 'Most popular', value: 'popular' },
+  { label: 'Price: low to high', value: 'price-asc' },
+  { label: 'Price: high to low', value: 'price-desc' },
 ]
 
-const price = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' })
+const price = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 const toast = useToast()
 
 const shown = computed(() => {
@@ -85,18 +85,18 @@ function toggle(category: string, on: boolean) {
 }
 
 function addToCart(product: Product) {
-  toast.success(`Dodano do koszyka: ${product.name}`)
+  toast.success(`Added to cart: ${product.name}`)
 }
 </script>
 
 <template>
   <main class="mx-auto flex max-w-6xl flex-col gap-4 bg-surface p-4">
     <header class="flex flex-wrap items-end justify-between gap-4">
-      <h1 class="text-headline-small text-on-surface">Materiały do pakowania</h1>
-      <MSelect v-model="sort" :options="sortOptions" label="Sortuj" variant="outlined" class="w-56" />
+      <h1 class="text-headline-small text-on-surface">Packing materials</h1>
+      <MSelect v-model="sort" :options="sortOptions" label="Sort" variant="outlined" class="w-56" />
     </header>
 
-    <div class="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Kategorie">
+    <div class="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Categories">
       <MChip
         v-for="c in categories"
         :key="c"
@@ -108,25 +108,25 @@ function addToCart(product: Product) {
       </MChip>
     </div>
 
-    <p class="text-body-medium text-on-surface-variant" aria-live="polite">Produkty: {{ shown.length }}</p>
+    <p class="text-body-medium text-on-surface-variant" aria-live="polite">Products: {{ shown.length }}</p>
 
     <ul v-if="shown.length" class="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4">
       <li v-for="p in shown" :key="p.id" class="flex">
         <MCard variant="outlined" class="flex w-full flex-col" :image="p.image" :image-alt="p.name" image-height="h-40">
           <template #header>
             <h2 class="text-title-medium text-on-surface">
-              <a :href="`/produkt/${p.id}`" class="hover:underline">{{ p.name }}</a>
+              <a :href="`/product/${p.id}`" class="hover:underline">{{ p.name }}</a>
             </h2>
           </template>
           <div class="flex flex-1 flex-col gap-1 px-4">
             <p class="text-title-large text-on-surface">{{ price.format(p.price) }}</p>
             <div class="flex items-center gap-2">
               <MRating :model-value="p.rating" readonly half-increments :size="18" />
-              <span class="text-body-small text-on-surface-variant">{{ p.rating.toLocaleString('pl-PL') }} ({{ p.reviews }})</span>
+              <span class="text-body-small text-on-surface-variant">{{ p.rating.toLocaleString('en-US') }} ({{ p.reviews }})</span>
             </div>
           </div>
           <template #actions>
-            <MButton variant="tonal" icon="add_shopping_cart" class="w-full" @click="addToCart(p)">Do koszyka</MButton>
+            <MButton variant="tonal" icon="add_shopping_cart" class="w-full" @click="addToCart(p)">Add to cart</MButton>
           </template>
         </MCard>
       </li>
@@ -135,11 +135,11 @@ function addToCart(product: Product) {
     <MEmptyState
       v-else
       icon="filter_alt_off"
-      title="Brak produktów w tych kategoriach"
-      description="Odznacz część filtrów, aby zobaczyć więcej."
+      title="No products in these categories"
+      description="Clear some filters to see more."
     >
       <template #actions>
-        <MButton variant="text" @click="chosen = []">Wyczyść filtry</MButton>
+        <MButton variant="text" @click="chosen = []">Clear filters</MButton>
       </template>
     </MEmptyState>
   </main>
@@ -161,4 +161,4 @@ Keep the grid at a readable width (`max-w-6xl`): four or five columns are enough
 - `imageAlt` defaults to an empty string, so without it the picture is decorative. That is right only when the name next to it says everything; for a product photo the name is usually enough (source: pkg:src/components/MCard.vue:148-156).
 - The rating's accessible name is the plain value ("4.5 / 5", with a dot) whatever the app language; keep the visible number and the review count next to the stars (source: pkg:src/components/MRating.vue:205).
 - Cards of one row stretch to the same height only if the card fills its cell: `class="flex"` on the `<li>` and `w-full flex-col` on the card, with `flex-1` on the middle part so the button stays at the bottom.
-- Format prices with `Intl.NumberFormat` and the right currency; never build "2.49 zł" by hand.
+- Format prices with `Intl.NumberFormat` and the right currency; never build "$2.49" by hand.

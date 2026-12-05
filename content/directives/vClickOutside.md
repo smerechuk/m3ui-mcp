@@ -71,7 +71,7 @@ const open = ref(true)
 
 <template>
   <div v-if="open" v-click-outside="() => (open = false)" class="rounded-xl bg-surface-container-high p-4 text-on-surface">
-    Kliknij poza panelem, aby go zamknąć
+    Click outside the panel to close it
   </div>
 </template>
 ```
@@ -89,7 +89,7 @@ const close = () => { open.value = false }
 
 <template>
   <div class="relative">
-    <MButton id="filters-toggle" variant="tonal" icon="filter_list" @click="open = !open">Filtry</MButton>
+    <MButton id="filters-toggle" variant="tonal" icon="filter_list" @click="open = !open">Filters</MButton>
     <!-- the toggle counts as inside, so pressing it toggles instead of closing and reopening -->
     <div
       v-if="open"
@@ -123,7 +123,7 @@ const options = {
 
 <template>
   <div v-if="editing" v-click-outside="options" class="max-w-sm">
-    <MTextField v-model="title" label="Tytuł" />
+    <MTextField v-model="title" label="Title" />
   </div>
   <button v-else type="button" class="text-headline-small text-on-surface" @click="editing = true">{{ title }}</button>
 </template>
@@ -139,9 +139,9 @@ const open = ref(false)
 
 <template>
   <div>
-    <button type="button" @click="open = true">Pokaż</button>
+    <button type="button" @click="open = true">Show</button>
     <p v-if="open" v-click-outside="() => (open = false)" class="rounded-lg bg-surface-container p-3 text-on-surface">
-      Zamknie się po kliknięciu poza.
+      It closes when you click outside.
     </p>
   </div>
 </template>

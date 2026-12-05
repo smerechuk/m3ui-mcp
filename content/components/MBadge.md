@@ -37,7 +37,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 
 ### When not to use
 
-- A text status next to a record ("Spakowane"): `MChip`.
+- A text status next to a record ("Packed"): `MChip`.
 - The count shown on a navigation destination: `MNavigationBar` items take their own `badge` (count) and `badgeDot` fields and render this component themselves, so do not wrap them (source: pkg:src/components/MNavigationBar.vue:14-15; pkg:src/components/MNavigationBar.vue:46).
 - Counts that are not attention markers (stock levels, quantities): plain text or `MStatCard`.
 
@@ -67,7 +67,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Accessibility
 
 - The badge has no role, label or live region. A number is read after the wrapped element's text as a bare digit; a dot is not announced at all (inferred from source: pkg:src/components/MBadge.vue:80-90).
-- Put the meaning on the control: `MIconButton label="Powiadomienia, 5 nowych"` (the count in the accessible name), and keep it in sync with `count` (source: pkg:src/components/MBadge.vue:80-90).
+- Put the meaning on the control: `MIconButton label="Notifications, 5 new"` (the count in the accessible name), and keep it in sync with `count` (source: pkg:src/components/MBadge.vue:80-90).
 - Colour alone (`error` red) is not the only cue: the number or the dot's presence also conveys it.
 - The 6 px dot and 16 px pill are not tap targets: the wrapped control keeps its own 48 px target (source: pkg:src/components/MBadge.vue:85).
 
@@ -87,7 +87,7 @@ import { MBadge, MIconButton } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MBadge :count="5">
-    <MIconButton icon="notifications" label="Powiadomienia, 5 nowych" variant="tonal" />
+    <MIconButton icon="notifications" label="Notifications, 5 new" variant="tonal" />
   </MBadge>
 </template>
 ```
@@ -102,10 +102,10 @@ import { MBadge, MIconButton } from '@m3ui-vue/m3ui-vue'
 <template>
   <div class="flex items-center gap-6">
     <MBadge :count="128" :max="99" color="primary">
-      <MIconButton icon="mail" label="Poczta, ponad 99 wiadomości" />
+      <MIconButton icon="mail" label="Mail, over 99 messages" />
     </MBadge>
     <MBadge dot color="tertiary">
-      <MIconButton icon="chat" label="Czat, są nowe wiadomości" />
+      <MIconButton icon="chat" label="Chat, new messages" />
     </MBadge>
   </div>
 </template>
@@ -119,14 +119,14 @@ import { computed, ref } from 'vue'
 import { MAvatar, MBadge } from '@m3ui-vue/m3ui-vue'
 
 const unread = ref(0)
-const label = computed(() => (unread.value > 0 ? `Konto, ${unread.value} nowych` : 'Konto'))
+const label = computed(() => (unread.value > 0 ? `Account, ${unread.value} new` : 'Account'))
 </script>
 
 <template>
   <MBadge :count="unread" position="bottom-end" overlap="inside" color="secondary" role="img" :aria-label="label">
-    <MAvatar name="Anna Nowak" :size="48" aria-hidden="true" />
+    <MAvatar name="Anna Smith" :size="48" aria-hidden="true" />
   </MBadge>
-  <button type="button" @click="unread++">Dodaj</button>
+  <button type="button" @click="unread++">Add</button>
 </template>
 ```
 
@@ -137,7 +137,7 @@ const label = computed(() => (unread.value > 0 ? `Konto, ${unread.value} nowych`
 <script setup lang="ts">
 const props = defineProps<{ problems: number }>()
 const emit = defineEmits<{ open: [] }>()
-const label = computed(() => (props.problems ? `Problemy z zamówieniami: ${props.problems}` : 'Problemy z zamówieniami'))
+const label = computed(() => (props.problems ? `Order problems: ${props.problems}` : 'Order problems'))
 </script>
 
 <template>

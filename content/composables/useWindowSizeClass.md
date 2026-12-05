@@ -124,7 +124,7 @@ const showRail = computed(() => widthClass.value !== 'compact')
 
 <template>
   <div ref="host" :data-dense="dense" :data-height="height">
-    <nav v-if="showRail" aria-label="Główna nawigacja"><slot name="rail" /></nav>
+    <nav v-if="showRail" aria-label="Main navigation"><slot name="rail" /></nav>
     <slot />
   </div>
 </template>
@@ -139,7 +139,7 @@ const { widthClass } = useM3WindowSizeClass()
 </script>
 
 <template>
-  <p>Układ: {{ widthClass === 'compact' ? 'jedna kolumna' : 'dwie kolumny' }}</p>
+  <p>Layout: {{ widthClass === 'compact' ? 'one column' : 'two columns' }}</p>
 </template>
 ```
 
@@ -162,8 +162,8 @@ const emit = defineEmits<{ scan: [] }>()
 
 <template>
   <div class="flex gap-4" :class="twoColumns ? 'flex-row' : 'flex-col'">
-    <div class="rounded-xl bg-surface-container" :class="lowPreview ? 'h-40' : 'h-72'" role="img" aria-label="Podgląd skanera" />
-    <MButton size="lg" @click="emit('scan')">Skanuj</MButton>
+    <div class="rounded-xl bg-surface-container" :class="lowPreview ? 'h-40' : 'h-72'" role="img" aria-label="Scanner preview" />
+    <MButton size="lg" @click="emit('scan')">Scan</MButton>
   </div>
 </template>
 ```

@@ -91,8 +91,8 @@ import { MExpansionPanel } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MExpansionPanel title="Uwagi do zamówienia">
-    Klient prosi o dodatkowe zabezpieczenie szkła.
+  <MExpansionPanel title="Order notes">
+    The customer asks for extra protection for the glass.
   </MExpansionPanel>
 </template>
 ```
@@ -110,11 +110,11 @@ const notifications = ref(false)
 
 <template>
   <div class="flex flex-col gap-2">
-    <MExpansionPanel v-model="general" title="Ogólne" subtitle="Język i jednostki" icon="settings">
-      Ustawienia aplikacji.
+    <MExpansionPanel v-model="general" title="General" subtitle="Language and units" icon="settings">
+      App settings.
     </MExpansionPanel>
-    <MExpansionPanel v-model="notifications" title="Powiadomienia" icon="notifications" variant="filled">
-      Wybierz, o czym chcesz być informowany.
+    <MExpansionPanel v-model="notifications" title="Notifications" icon="notifications" variant="filled">
+      Choose what you want to be notified about.
     </MExpansionPanel>
   </div>
 </template>
@@ -130,9 +130,9 @@ import { ref } from 'vue'
 import { MExpansionPanel } from '@m3ui-vue/m3ui-vue'
 
 const sections = [
-  { id: 'items', title: 'Pozycje', icon: 'list' },
-  { id: 'shipping', title: 'Przesyłka', icon: 'local_shipping' },
-  { id: 'notes', title: 'Notatki', icon: 'notes' },
+  { id: 'items', title: 'Items', icon: 'list' },
+  { id: 'shipping', title: 'Shipment', icon: 'local_shipping' },
+  { id: 'notes', title: 'Notes', icon: 'notes' },
 ]
 const openId = ref<string | null>('items')
 
@@ -152,7 +152,7 @@ function setOpen(id: string, value: boolean) {
       variant="elevated"
       @update:model-value="setOpen(s.id, $event)"
     >
-      Zawartość sekcji „{{ s.title }}”.
+      Content of the “{{ s.title }}” section.
     </MExpansionPanel>
   </div>
 </template>
@@ -167,8 +167,8 @@ defineProps<{ notes: string }>()
 </script>
 
 <template>
-  <MExpansionPanel title="Notatki" subtitle="Widoczne dla zespołu" icon="notes">
-    <p class="text-body-medium">{{ notes || 'Brak notatek.' }}</p>
+  <MExpansionPanel title="Notes" subtitle="Visible to the team" icon="notes">
+    <p class="text-body-medium">{{ notes || 'No notes.' }}</p>
   </MExpansionPanel>
 </template>
 ```

@@ -91,25 +91,25 @@ const adapter = orvianAdapter()
 
 const style: StyleSpecification = {
   version: 8,
-  name: 'Mapa',
-  metadata: { groups: [{ name: 'land', alias: 'Użytkowanie terenu' }] },
+  name: 'Map',
+  metadata: { groups: [{ name: 'land', alias: 'Land use' }] },
   sources: {
     osm: { type: 'raster', tiles: ['https://tiles.example.test/{z}/{x}/{y}.png'], tileSize: 256 },
     parcels: { type: 'geojson', data: '/parcels.geojson' },
   },
   layers: [
-    { id: 'osm', type: 'raster', source: 'osm', metadata: { isbaselayer: true, alias: 'Mapa podstawowa', image: '/thumbs/osm.png' } },
+    { id: 'osm', type: 'raster', source: 'osm', metadata: { isbaselayer: true, alias: 'Base map', image: '/thumbs/osm.png' } },
     {
       id: 'parcels',
       type: 'fill',
       source: 'parcels',
       paint: { 'fill-color': '#3b82f6', 'fill-opacity': 0.4 },
       metadata: {
-        alias: 'Działki',
+        alias: 'Parcels',
         group: 'land',
         identify: true,
         fields: {
-          area: { alias: 'Powierzchnia', suffix: 'm²', mask: '#,###.00' },
+          area: { alias: 'Area', suffix: 'm²', mask: '#,###.00' },
           internal_id: { show: false },
           exclude: ['gid'],
         },

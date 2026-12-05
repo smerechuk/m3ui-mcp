@@ -71,7 +71,7 @@ const name = ref('')
 <template>
   <!-- outlined label cutout on a custom coloured panel -->
   <div class="rounded-lg p-4" style="background: var(--color-primary-container)">
-    <MTextField v-model="name" label="Nazwa" variant="outlined" field-bg="var(--color-primary-container)" />
+    <MTextField v-model="name" label="Name" variant="outlined" field-bg="var(--color-primary-container)" />
   </div>
 </template>
 ```
@@ -91,7 +91,7 @@ const { resolvedFieldBg } = useFieldBg(wrapper, () => undefined)
 <template>
   <div ref="wrapper" class="relative mt-2" :style="{ '--field-bg': resolvedFieldBg }">
     <label class="absolute -top-2.5 left-3 bg-[var(--field-bg)] px-1 text-label-small text-on-surface-variant">
-      Lokalizacja
+      Location
     </label>
     <input
       v-model="value"
@@ -117,10 +117,10 @@ const { resolvedFieldBg } = useFieldBg(wrapper, () => override.value)
 </script>
 
 <template>
-  <MSwitch v-model="onDark" label="Ciemne tło" />
+  <MSwitch v-model="onDark" label="Dark background" />
   <div :class="onDark ? 'bg-inverse-surface' : 'bg-surface-container'" class="rounded-lg p-4">
     <div ref="wrapper" class="relative mt-2" :style="{ '--field-bg': resolvedFieldBg }">
-      <label class="absolute -top-2.5 left-3 bg-[var(--field-bg)] px-1 text-label-small">Kod</label>
+      <label class="absolute -top-2.5 left-3 bg-[var(--field-bg)] px-1 text-label-small">Code</label>
       <input class="h-14 w-full rounded-xs border border-outline bg-transparent px-4" />
     </div>
   </div>

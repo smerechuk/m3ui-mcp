@@ -53,8 +53,8 @@ Pure and synchronous; usable on the server to re-check a submitted number. Not a
 <script setup lang="ts">
 import { isValidPhone } from '@m3ui-vue/m3ui-vue'
 
-const full = isValidPhone('+48123456789')   // true: nine digits, Poland's mask
-const short = isValidPhone('+4812345678')   // false: eight digits
+const full = isValidPhone('+447911123456')   // true: ten digits, the UK mask
+const short = isValidPhone('+44791112345')   // false: nine digits
 </script>
 
 <template>
@@ -70,13 +70,13 @@ import { ref, computed } from 'vue'
 import { MButton, MPhoneInput, isValidPhone } from '@m3ui-vue/m3ui-vue'
 
 const phone = ref<string | null>(null)
-const country = ref('PL')
+const country = ref('GB')
 const canSave = computed(() => !!phone.value && isValidPhone(phone.value, country.value))
 </script>
 
 <template>
-  <MPhoneInput v-model="phone" v-model:country="country" label="Telefon kontaktowy" :preferred="['PL']" />
-  <MButton :disabled="!canSave">Zapisz</MButton>
+  <MPhoneInput v-model="phone" v-model:country="country" label="Contact phone" :preferred="['GB']" />
+  <MButton :disabled="!canSave">Save</MButton>
 </template>
 ```
 
@@ -101,7 +101,7 @@ Use it to validate a contact phone number in a settings or profile form before s
 
 ## Pitfalls
 
-- `true` is "right length for the country", not "reachable": a mobile and a landline of the same length both pass, and a made-up `+48111111111` passes too (inferred from source: pkg:src/composables/phoneNumber.ts:108-114).
+- `true` is "right length for the country", not "reachable": a mobile and a landline of the same length both pass, and a made-up `+441111111111` passes too (inferred from source: pkg:src/composables/phoneNumber.ts:108-114).
 - Countries with masks reject any other length; countries without masks accept 4 to 14 national digits (within 15 digits in total), so validation is looser there (source: pkg:src/composables/phoneNumber.ts:112-113).
 - Without `prefer`, every `+1` number is parsed as a US number and judged by the US mask (source: pkg:src/composables/phoneNumber.ts:64; pkg:src/data/phone-countries.ts:11-12).
 - National numbers and numbers with a different international prefix (`011`) return `false` (source: pkg:src/composables/phoneNumber.ts:58-59).

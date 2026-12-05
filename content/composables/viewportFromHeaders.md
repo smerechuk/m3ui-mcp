@@ -83,7 +83,7 @@ import { createM3UI, MNavigationSuite, viewportFromHeaders } from '@m3ui-vue/m3u
 export async function render(request: Request): Promise<string> {
   const viewport = viewportFromHeaders(request.headers)
   const app = createSSRApp({
-    render: () => h(MNavigationSuite, { modelValue: 'orders', items: [{ value: 'orders', label: 'Zamówienia', icon: 'inventory_2' }] }),
+    render: () => h(MNavigationSuite, { modelValue: 'orders', items: [{ value: 'orders', label: 'Orders', icon: 'inventory_2' }] }),
   })
   app.use(createM3UI({ cookies: true, initialState: { viewport } }))
   return renderToString(app)
@@ -122,7 +122,7 @@ const { widthClass } = useM3WindowSizeClass()
 </script>
 
 <template>
-  <p>Klasa szerokości: {{ widthClass }}</p>
+  <p>Width class: {{ widthClass }}</p>
 </template>
 ```
 

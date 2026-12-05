@@ -93,8 +93,8 @@ const items = ref<DrawItem[]>([
   { id: 'box', type: 'shape', shape: 'rect', from: [40, 40], to: [260, 160], color: '#1e88e5', size: 2, fill: null, layer: 'plan' },
 ])
 const layers = ref<DrawLayer[]>([
-  { id: 'plan', name: 'Podkład', locked: true },
-  { id: 'notes', name: 'Uwagi' },
+  { id: 'plan', name: 'Base plan', locked: true },
+  { id: 'notes', name: 'Notes' },
 ])
 const activeLayer = ref('notes')
 </script>
@@ -114,8 +114,8 @@ const activeLayer = ref('notes')
 <script setup lang="ts">
 const items = ref([])
 const layers = ref([
-  { id: 'photo', name: 'Szkic bazowy', locked: true },
-  { id: 'damage', name: 'Uszkodzenia' },
+  { id: 'photo', name: 'Base sketch', locked: true },
+  { id: 'damage', name: 'Damage' },
 ])
 </script>
 

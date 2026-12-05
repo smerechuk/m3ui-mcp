@@ -118,8 +118,8 @@ function refresh() {
   <div class="flex flex-col gap-3">
     <MAnimatedNumber
       :value="revenue"
-      locale="pl-PL"
-      :format="{ style: 'currency', currency: 'PLN' }"
+      locale="de-DE"
+      :format="{ style: 'currency', currency: 'EUR' }"
       class="text-headline-medium text-primary"
     />
     <MAnimatedNumber
@@ -179,7 +179,7 @@ const totalLines = 42
     <span class="text-title-medium text-on-surface">
       <MAnimatedNumber :value="pickedLines" /> / {{ totalLines }}
     </span>
-    <span class="text-body-medium text-on-surface-variant">zebranych pozycji</span>
+    <span class="text-body-medium text-on-surface-variant">items picked</span>
   </div>
 </template>
 ```

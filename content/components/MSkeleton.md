@@ -118,8 +118,8 @@ const orders = ref<OrderRow[]>([])
 onMounted(() => {
   setTimeout(() => {
     orders.value = [
-      { id: '1', number: 'ZAM-1042', zone: 'Strefa A' },
-      { id: '2', number: 'ZAM-1043', zone: 'Strefa B' },
+      { id: '1', number: 'ORD-1042', zone: 'Zone A' },
+      { id: '2', number: 'ORD-1043', zone: 'Zone B' },
     ]
     loading.value = false
   }, 500)

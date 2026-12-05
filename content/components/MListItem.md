@@ -112,8 +112,8 @@ import { MList, MListItem } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MList aria-label="Zbiórki">
-    <MListItem title="Zbiórka 2041" subtitle="12 pozycji" icon="shopping_basket" />
+  <MList aria-label="Pick lists">
+    <MListItem title="Pick list 2041" subtitle="12 items" icon="shopping_basket" />
   </MList>
 </template>
 ```
@@ -126,18 +126,18 @@ import { MList, MListItem } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MList aria-label="Zespół">
-    <MListItem title="Anna Nowak" subtitle="Pakowanie" leading="avatar" avatar-name="Anna Nowak" trailing-text="aktywna" />
+  <MList aria-label="Team">
+    <MListItem title="Anna Smith" subtitle="Packing" leading="avatar" avatar-name="Anna Smith" trailing-text="active" />
     <MListItem
-      title="Uprawnienia"
-      subtitle="Role w firmie"
+      title="Permissions"
+      subtitle="Company roles"
       icon="admin_panel_settings"
       leading="icon-container"
       icon-container-color="tertiary"
       trailing-icon="chevron_right"
       href="/admin/team"
     />
-    <MListItem overline="PILNE" title="Zamówienie 1043" subtitle="Brak towaru na półce" description="Kierownik został powiadomiony." icon="error" />
+    <MListItem overline="URGENT" title="Order 1043" subtitle="Out of stock on the shelf" description="The manager has been notified." icon="error" />
   </MList>
 </template>
 ```
@@ -155,8 +155,8 @@ const pushOn = ref(false)
 </script>
 
 <template>
-  <MList aria-label="Powiadomienia">
-    <MListItem v-model:expanded="open" title="Powiadomienia" icon="notifications" expandable :indent="12">
+  <MList aria-label="Notifications">
+    <MListItem v-model:expanded="open" title="Notifications" icon="notifications" expandable :indent="12">
       <template #children>
         <MListItem
           title="E-mail"
@@ -165,7 +165,7 @@ const pushOn = ref(false)
           @update:trailing-value="emailOn = $event"
         />
         <MListItem
-          title="Powiadomienia w telefonie"
+          title="Phone notifications"
           trailing="switch"
           :trailing-value="pushOn"
           @update:trailing-value="pushOn = $event"
@@ -188,13 +188,13 @@ const emit = defineEmits<{ open: [id: string] }>()
 </script>
 
 <template>
-  <MList :lines="2" :dividers="true" aria-label="Koszyki do pakowania">
+  <MList :lines="2" :dividers="true" aria-label="Baskets to pack">
     <MListItem
       v-for="basket in baskets"
       :key="basket.id"
       icon="shopping_basket"
       :title="basket.name"
-      :subtitle="`${basket.orders} zamówień`"
+      :subtitle="`${basket.orders} orders`"
       @click="emit('open', basket.id)"
     >
       <template #trailing>

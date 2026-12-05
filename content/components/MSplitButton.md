@@ -44,7 +44,7 @@ verified:
 
 ### When to use
 
-- One action is by far the most common and a few related ones exist: "Spakuj" with "Spakuj i wydrukuj etykietę", "Save" with "Save as" (source: https://m3.material.io/components/split-button/overview).
+- One action is by far the most common and a few related ones exist: "Pack" with "Pack and print label", "Save" with "Save as" (source: https://m3.material.io/components/split-button/overview).
 - When the alternatives are variants of the same action, not unrelated commands.
 
 ### When not to use
@@ -82,7 +82,7 @@ verified:
 
 ## Accessibility
 
-- The toggle has an accessible name from the locale (the locale key `menu`, "Menu" in English; source: pkg:src/composables/useLocale.ts:672), `aria-haspopup="menu"` and `aria-expanded` (source: pkg:src/components/MSplitButton.vue:209; pkg:src/composables/useLocale.ts:14; pkg:src/__tests__/iconButtonNames.test.ts:39-60). In a Polish UI provide the locale `menu` key (see `M3Locale` and the `polish-locale` recipe).
+- The toggle has an accessible name from the locale (the locale key `menu`, "Menu" in English; source: pkg:src/composables/useLocale.ts:672), `aria-haspopup="menu"` and `aria-expanded` (source: pkg:src/components/MSplitButton.vue:209; pkg:src/composables/useLocale.ts:14; pkg:src/__tests__/iconButtonNames.test.ts:39-60). In a non-English UI provide the locale `menu` key (see `M3Locale` and the `app-locale` recipe).
 - The popup panel has no `role="menu"` and items have no `role="menuitem"`, although the toggle announces a menu: items are plain buttons you reach with Tab (inferred from source: pkg:src/components/MSplitButton.vue:240-258).
 - Focus is not moved into the menu on open nor returned on close, and Escape does nothing (inferred from source: pkg:src/components/MSplitButton.vue:151-184).
 - The main button's name is its label text; the toggle is a 40px-wide square at `sm`, below the 48dp touch target, so use `md` for primary phone use (inferred from source: pkg:src/components/MSplitButton.vue:94-98).
@@ -194,12 +194,12 @@ const props = defineProps<{
 }>()
 
 const items = [
-  { label: 'Spakuj i wydrukuj etykietę', icon: 'print', onClick: props.onPackAndPrint },
+  { label: 'Pack and print label', icon: 'print', onClick: props.onPackAndPrint },
 ]
 </script>
 
 <template>
-  <MSplitButton label="Spakuj" icon="package_2" variant="filled" size="md" :items="items" @click="onPack" />
+  <MSplitButton label="Pack" icon="package_2" variant="filled" size="md" :items="items" @click="onPack" />
 </template>
 ```
 
@@ -209,7 +209,7 @@ const items = [
 - If you pass both `items` and the `menu` slot, the slot is ignored (source: pkg:src/components/MSplitButton.vue:241; pkg:src/components/MSplitButton.vue:270).
 - Attributes land on the wrapper, not on the main button: `type`, `aria-label` or `data-testid` meant for the button must be handled differently (source: pkg:src/components/MSplitButton.vue:24; pkg:src/components/MSplitButton.vue:188).
 - Any scroll outside the menu closes it, including a scroll of the page itself (inferred from source: pkg:src/components/MSplitButton.vue:171-175).
-- The toggle name `menu` is "Menu" until you provide a localized `M3Locale`; screen readers in a Polish app will read an English name (source: pkg:src/composables/useLocale.ts:14).
+- The toggle name `menu` is "Menu" until you provide a localized `M3Locale`; screen readers in a non-English app will read an English name (source: pkg:src/composables/useLocale.ts:14).
 - The main button and the toggle always have the same container and cannot be disabled separately (source: pkg:src/components/MSplitButton.vue:37-38; pkg:src/components/MSplitButton.vue:199; pkg:src/components/MSplitButton.vue:218).
 - There is no `to`, `loading` or `type` prop on the main button (source: pkg:dist/api.json).
 - Because the component is a fragment with `inheritAttrs: false`, `class` or `style` land only on the wrapper `div` (`$attrs` is bound on it); a `w-full` there widens the wrapper but the buttons keep their content width (source: pkg:src/components/MSplitButton.vue:24; pkg:src/components/MSplitButton.vue:188).

@@ -76,7 +76,7 @@ A modal sheet that slides up from the bottom over a scrim, with a drag handle, a
 ## SSR / Nuxt
 
 - Auto-imported as `<MBottomSheet>`. It is Teleported to `<body>` and uses `window`, `ResizeObserver` and Web Animations only in hooks or handlers; with `modelValue` initially true the server emits it into Vue's teleport buffer, so open it after mount (in an event handler) (inferred from source: pkg:src/components/MBottomSheet.vue:135-139; pkg:src/components/MBottomSheet.vue:224-226).
-- Locale strings (`close`, `sheetExpand`, `sheetCollapse`) come from `useLocale`; they are English unless a locale is installed; since 1.11.0 `locale: 'pl'` in the Nuxt module (or `plLocale` in `createM3UI`) gives the Polish preset (see the `polish-locale` recipe) (source: nuxt:dist/module.d.mts:4-23).
+- Locale strings (`close`, `sheetExpand`, `sheetCollapse`) come from `useLocale`; they are English unless a locale is installed; a preset code in the Nuxt module (or a preset in `createM3UI`) gives the translated strings (see the `app-locale` recipe) (source: nuxt:dist/module.d.mts:4-23).
 
 ## Examples
 
@@ -91,9 +91,9 @@ const open = ref(false)
 </script>
 
 <template>
-  <MButton @click="open = true">Szczegóły</MButton>
-  <MBottomSheet v-model="open" title="Szczegóły pozycji">
-    <p class="text-body-large text-on-surface">Treść arkusza.</p>
+  <MButton @click="open = true">Details</MButton>
+  <MBottomSheet v-model="open" title="Item details">
+    <p class="text-body-large text-on-surface">Sheet content.</p>
   </MBottomSheet>
 </template>
 ```
@@ -110,14 +110,14 @@ const reason = ref('')
 </script>
 
 <template>
-  <MButton variant="tonal" @click="open = true">Zgłoś brak</MButton>
-  <MBottomSheet v-model="open" title="Zgłoś brak towaru" max-height="70dvh">
-    <label class="block text-label-large text-on-surface-variant" for="reason">Powód</label>
+  <MButton variant="tonal" @click="open = true">Report missing</MButton>
+  <MBottomSheet v-model="open" title="Report missing stock" max-height="70dvh">
+    <label class="block text-label-large text-on-surface-variant" for="reason">Reason</label>
     <textarea id="reason" v-model="reason" class="mt-2 w-full rounded-lg border border-outline bg-surface p-3 text-body-large" rows="3" />
     <template #actions>
       <div class="flex justify-end gap-2">
-        <MButton variant="text" @click="open = false">Anuluj</MButton>
-        <MButton :disabled="!reason" @click="open = false">Zgłoś</MButton>
+        <MButton variant="text" @click="open = false">Cancel</MButton>
+        <MButton :disabled="!reason" @click="open = false">Report</MButton>
       </div>
     </template>
   </MBottomSheet>
@@ -133,11 +133,11 @@ import { MBottomSheet, MList, MListItem } from '@m3ui-vue/m3ui-vue'
 
 const open = ref(true)
 const expanded = ref(false)
-const lines = Array.from({ length: 30 }, (_, i) => ({ id: i, name: `Pozycja ${i + 1}` }))
+const lines = Array.from({ length: 30 }, (_, i) => ({ id: i, name: `Item ${i + 1}` }))
 </script>
 
 <template>
-  <MBottomSheet v-model="open" v-model:expanded="expanded" title="Do zebrania" :partial="0.4" square-corners-when-full>
+  <MBottomSheet v-model="open" v-model:expanded="expanded" title="To pick" :partial="0.4" square-corners-when-full>
     <MList>
       <MListItem v-for="line in lines" :key="line.id" :title="line.name" />
     </MList>
@@ -163,12 +163,12 @@ defineExpose({ onScan })
 </script>
 
 <template>
-  <MBottomSheet v-model="open" title="Zeskanowano" max-height="50dvh">
+  <MBottomSheet v-model="open" title="Scanned" max-height="50dvh">
     <p class="text-headline-small text-on-surface">{{ scanned?.sku }}</p>
     <template #actions>
       <div class="flex gap-3">
-        <MButton class="flex-1" size="lg" @click="open = false">Zbierz</MButton>
-        <MButton class="flex-1" size="lg" variant="outlined" @click="open = false">Pomiń</MButton>
+        <MButton class="flex-1" size="lg" @click="open = false">Pick</MButton>
+        <MButton class="flex-1" size="lg" variant="outlined" @click="open = false">Skip</MButton>
       </div>
     </template>
   </MBottomSheet>
@@ -184,9 +184,9 @@ const open = ref(false)
 </script>
 
 <template>
-  <MButton @click="open = true">Filtry</MButton>
-  <MBottomSheet v-model="open" title="Filtry" partial>
-    <MChip type="filter" v-for="s in ['Nowe', 'Pilne']" :key="s">{{ s }}</MChip>
+  <MButton @click="open = true">Filters</MButton>
+  <MBottomSheet v-model="open" title="Filters" partial>
+    <MChip type="filter" v-for="s in ['New', 'Urgent']" :key="s">{{ s }}</MChip>
   </MBottomSheet>
 </template>
 ```

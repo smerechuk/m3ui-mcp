@@ -98,7 +98,7 @@ const range = ref<{ start: string | null; end: string | null }>({ start: null, e
 </script>
 
 <template>
-  <MButton @click="show = true">Wybierz okres</MButton>
+  <MButton @click="show = true">Pick a period</MButton>
   <MDateRangePickerModal v-model="range" v-model:show="show" />
 </template>
 ```
@@ -116,7 +116,7 @@ const range = ref<{ start: string | null; end: string | null }>({
   end: '2026-11-27',
 })
 const label = computed(() =>
-  range.value.start && range.value.end ? `${range.value.start} → ${range.value.end}` : 'Okres',
+  range.value.start && range.value.end ? `${range.value.start} → ${range.value.end}` : 'Period',
 )
 </script>
 
@@ -132,10 +132,10 @@ const label = computed(() =>
   <MDateRangePickerModal
     v-model="range"
     v-model:show="show"
-    title="Okres zestawienia"
+    title="Summary period"
     min="2026-01-01"
     max="2026-12-31"
-    locale="pl-PL"
+    locale="de-DE"
   />
 </template>
 ```
@@ -158,17 +158,17 @@ function reset() {
 <template>
   <div class="flex items-center gap-2">
     <MButton variant="tonal" icon="inventory_2" @click="show = true">
-      {{ stocktake.start ? `${stocktake.start} – ${stocktake.end}` : 'Zaplanuj inwentaryzację' }}
+      {{ stocktake.start ? `${stocktake.start} – ${stocktake.end}` : 'Schedule a stocktake' }}
     </MButton>
-    <MButton v-if="stocktake.start" variant="text" @click="reset">Wyczyść</MButton>
+    <MButton v-if="stocktake.start" variant="text" @click="reset">Clear</MButton>
   </div>
   <MDateRangePickerModal
     v-model="stocktake"
     v-model:show="show"
-    title="Termin inwentaryzacji"
+    title="Stocktake dates"
     min="2026-11-27"
     :year-range="[2026, 2028]"
-    locale="pl-PL"
+    locale="de-DE"
   />
 </template>
 ```
@@ -187,13 +187,13 @@ const range = ref<{ start: string | null; end: string | null }>({
 
 <template>
   <MButton size="md" variant="outlined" icon="date_range" @click="open = true">
-    {{ range.start && range.end ? `${range.start} → ${range.end}` : 'Wybierz zakres' }}
+    {{ range.start && range.end ? `${range.start} → ${range.end}` : 'Pick a range' }}
   </MButton>
   <MDateRangePickerModal
     v-model="range"
     v-model:show="open"
-    title="Zakres raportu zmian"
-    locale="pl-PL"
+    title="Shift report range"
+    locale="de-DE"
   />
 </template>
 ```

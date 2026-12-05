@@ -20,7 +20,7 @@ verified:
 
 ## When
 
-Use it for a results page that people share, bookmark or return to with the Back button: the search text, the filters, the sort order and the page number live in the URL (`/szukaj?q=karton&kat=Taśmy&sort=price&page=2`). Opening that link shows the same results, and Back goes to the previous search, not to the previous site.
+Use it for a results page that people share, bookmark or return to with the Back button: the search text, the filters, the sort order and the page number live in the URL (`/search?q=box&cat=Tapes&sort=price&page=2`). Opening that link shows the same results, and Back goes to the previous search, not to the previous site.
 
 For a small list filtered in memory with nothing to share see `list-search-empty-state`; this recipe asks the server for every change.
 
@@ -49,11 +49,11 @@ interface Result { id: number, name: string, category: string, price: number }
 interface Page { items: Result[], total: number }
 
 const PER_PAGE = 20
-const CATEGORIES = ['Kartony', 'Taśmy', 'Koperty', 'Wypełniacze']
+const CATEGORIES = ['Boxes', 'Tapes', 'Envelopes', 'Fillers']
 const sortOptions: SelectOption[] = [
-  { label: 'Trafność', value: 'relevance' },
-  { label: 'Cena rosnąco', value: 'price' },
-  { label: 'Nazwa A–Z', value: 'name' },
+  { label: 'Relevance', value: 'relevance' },
+  { label: 'Price ascending', value: 'price' },
+  { label: 'Name A–Z', value: 'name' },
 ]
 
 const route = useRoute()
@@ -63,7 +63,7 @@ const router = useRouter()
 const first = (v: unknown) => (Array.isArray(v) ? v[0] : v)
 const query = computed(() => ({
   q: String(first(route.query.q) ?? ''),
-  kat: ([] as unknown[]).concat(route.query.kat ?? []).map(String).filter((c) => CATEGORIES.includes(c)),
+  cat: ([] as unknown[]).concat(route.query.cat ?? []).map(String).filter((c) => CATEGORIES.includes(c)),
   sort: ['relevance', 'price', 'name'].includes(String(first(route.query.sort))) ? String(first(route.query.sort)) : 'relevance',
   page: Math.max(1, Number(first(route.query.page)) || 1),
 }))
@@ -73,7 +73,7 @@ function update(patch: Partial<typeof query.value>, replace = false) {
   const next = { ...query.value, page: 1, ...patch }
   const params: Record<string, string | string[]> = {}
   if (next.q) params.q = next.q
-  if (next.kat.length) params.kat = next.kat
+  if (next.cat.length) params.cat = next.cat
   if (next.sort !== 'relevance') params.sort = next.sort
   if (next.page > 1) params.page = String(next.page)
   void (replace ? router.replace({ query: params }) : router.push({ query: params }))
@@ -85,7 +85,7 @@ watch(() => query.value.q, (q) => { if (q !== text.value) text.value = q }) // B
 const { debounced: typed } = useM3Debounce((value: string) => update({ q: value.trim() }, true), 400)
 
 function toggleCategory(c: string, on: boolean) {
-  update({ kat: on ? [...query.value.kat, c] : query.value.kat.filter((x) => x !== c) })
+  update({ cat: on ? [...query.value.cat, c] : query.value.cat.filter((x) => x !== c) })
 }
 
 // Re-fetched whenever the URL changes, on the server for the first render too
@@ -94,28 +94,28 @@ const { data, pending, error, refresh } = await useFetch<Page>('/api/search', {
   default: () => ({ items: [], total: 0 }),
 })
 
-const price = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' })
+const price = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 </script>
 
 <template>
   <main class="mx-auto flex max-w-3xl flex-col gap-4 bg-surface p-4">
-    <h1 class="sr-only">Wyszukiwarka produktów</h1>
+    <h1 class="sr-only">Product search</h1>
 
     <MSearchField
       v-model="text"
-      label="Szukaj produktów"
+      label="Search products"
       @update:model-value="typed"
       @search="update({ q: $event.trim() })"
       @clear="update({ q: '' })"
     />
 
     <div class="flex flex-wrap items-center gap-2">
-      <div role="group" aria-label="Kategorie" class="flex flex-wrap gap-2">
+      <div role="group" aria-label="Categories" class="flex flex-wrap gap-2">
         <MChip
           v-for="c in CATEGORIES"
           :key="c"
           type="filter"
-          :selected="query.kat.includes(c)"
+          :selected="query.cat.includes(c)"
           @update:selected="toggleCategory(c, $event)"
         >
           {{ c }}
@@ -124,7 +124,7 @@ const price = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN
       <MSelect
         :model-value="query.sort"
         :options="sortOptions"
-        label="Sortuj"
+        label="Sort"
         variant="outlined"
         class="ms-auto w-48"
         @update:model-value="update({ sort: String($event) })"
@@ -132,25 +132,25 @@ const price = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN
     </div>
 
     <p class="text-body-medium text-on-surface-variant" aria-live="polite">
-      {{ pending ? 'Wyszukiwanie…' : `Wyniki: ${data.total}` }}
+      {{ pending ? 'Searching…' : `Results: ${data.total}` }}
     </p>
 
     <div v-if="pending && !data.items.length" class="flex justify-center py-12">
-      <MLoadingIndicator label="Wyszukiwanie" />
+      <MLoadingIndicator label="Searching" />
     </div>
-    <MEmptyState v-else-if="error" icon="cloud_off" title="Nie udało się wyszukać" description="Sprawdź połączenie i spróbuj ponownie.">
+    <MEmptyState v-else-if="error" icon="cloud_off" title="Search failed" description="Check the connection and try again.">
       <template #actions>
-        <MButton icon="refresh" @click="refresh()">Spróbuj ponownie</MButton>
+        <MButton icon="refresh" @click="refresh()">Try again</MButton>
       </template>
     </MEmptyState>
     <MEmptyState
       v-else-if="!data.items.length"
       icon="search_off"
-      :title="query.q ? `Brak wyników dla „${query.q}”` : 'Brak wyników'"
-      description="Zmień słowa albo odznacz filtry."
+      :title="query.q ? `No results for “${query.q}”` : 'No results'"
+      description="Change the words or clear the filters."
     >
       <template #actions>
-        <MButton variant="text" @click="update({ q: '', kat: [] })">Wyczyść wyszukiwanie</MButton>
+        <MButton variant="text" @click="update({ q: '', cat: [] })">Clear search</MButton>
       </template>
     </MEmptyState>
     <template v-else>
@@ -160,7 +160,7 @@ const price = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN
           :key="r.id"
           :title="r.name"
           :subtitle="`${r.category} · ${price.format(r.price)}`"
-          :to="`/produkt/${r.id}`"
+          :to="`/product/${r.id}`"
         />
       </MList>
       <MPagination
@@ -189,7 +189,7 @@ Put the filters in a left column (more than categories: price range, availabilit
 
 - Every state change goes through the URL, never into a second copy: read from `route.query` in a computed and write with `router.push` / `replace`. Two sources (a ref and the URL) drift apart on Back.
 - `route.query` values are strings or arrays of strings, chosen by whoever wrote the link: validate them (known categories, a positive page number) before use, as the computed above does.
-- Typing with `push` adds one history entry per letter, and Back walks through "k", "ka", "kar"…: write the typed text with `replace` and the debounce, and use `push` for deliberate changes (Enter, a chip, a page).
+- Typing with `push` adds one history entry per letter, and Back walks through "b", "bo", "box"…: write the typed text with `replace` and the debounce, and use `push` for deliberate changes (Enter, a chip, a page).
 - Reset `page` to 1 whenever the query, a filter or the sort changes, or the new search opens on page 7 of nothing; `update()` does it by default.
 - `MPagination` needs `perPage` above 0; with 0 it shows "Infinity" pages (source: pkg:src/components/MPagination.vue:32-40).
 - `MSearchField` sends `search` only on Enter; the debounced `update:modelValue` handles typing. Do not also fetch on every keystroke.

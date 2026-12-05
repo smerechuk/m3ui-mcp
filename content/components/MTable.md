@@ -101,12 +101,12 @@ interface Column { key: string; label: string; sortable?: boolean; width?: strin
 
 const columns: Column[] = [
   { key: 'sku', label: 'SKU' },
-  { key: 'name', label: 'Nazwa' },
-  { key: 'qty', label: 'Ilość', align: 'right' },
+  { key: 'name', label: 'Name' },
+  { key: 'qty', label: 'Quantity', align: 'right' },
 ]
 const rows = [
-  { id: 1, sku: 'A-100', name: 'Kubek', qty: 12 },
-  { id: 2, sku: 'B-200', name: 'Talerz', qty: 4 },
+  { id: 1, sku: 'A-100', name: 'Mug', qty: 12 },
+  { id: 2, sku: 'B-200', name: 'Plate', qty: 4 },
 ]
 </script>
 
@@ -127,15 +127,15 @@ interface Row { id: number; name: string; location: string; qty: number }
 interface Column { key: string; label: string; sortable?: boolean; width?: string; align?: 'left' | 'center' | 'right' }
 
 const columns: Column[] = [
-  { key: 'name', label: 'Produkt', sortable: true },
-  { key: 'location', label: 'Lokalizacja', sortable: true },
-  { key: 'qty', label: 'Ilość', sortable: true, align: 'right', width: '120px' },
+  { key: 'name', label: 'Product', sortable: true },
+  { key: 'location', label: 'Location', sortable: true },
+  { key: 'qty', label: 'Quantity', sortable: true, align: 'right', width: '120px' },
 ]
 const props = defineProps<{ rows: Row[] }>()
 const selected = ref<Row[]>([])
 
 function open(row: Row) {
-  console.log('otwórz', row.id)
+  console.log('open', row.id)
 }
 </script>
 
@@ -147,17 +147,17 @@ function open(row: Row) {
     selectable
     checkboxes="hover"
     :per-page="25"
-    search-placeholder="Szukaj produktu"
+    search-placeholder="Search products"
     @row-click="(row) => open(row as Row)"
   >
     <template #cell-qty="{ value }">
       <span class="tabular-nums">{{ value }}</span>
     </template>
     <template #row-actions="{ row }">
-      <MIconButton icon="edit" label="Edytuj" @click="open(row as Row)" />
+      <MIconButton icon="edit" label="Edit" @click="open(row as Row)" />
     </template>
     <template #empty>
-      <p class="text-body-medium text-on-surface-variant">Brak produktów do pokazania.</p>
+      <p class="text-body-medium text-on-surface-variant">No products to show.</p>
     </template>
   </MTable>
 </template>
@@ -179,9 +179,9 @@ const props = defineProps<{
 interface Column { key: string; label: string; sortable?: boolean; width?: string; align?: 'left' | 'center' | 'right' }
 
 const columns: Column[] = [
-  { key: 'number', label: 'Numer', sortable: true },
+  { key: 'number', label: 'Number', sortable: true },
   { key: 'status', label: 'Status' },
-  { key: 'createdAt', label: 'Utworzono', sortable: true },
+  { key: 'createdAt', label: 'Created', sortable: true },
 ]
 const rows = ref<Record<string, unknown>[]>([])
 const total = ref(0)
@@ -241,9 +241,9 @@ const emit = defineEmits<{ open: [id: string] }>()
 interface Column { key: string; label: string; sortable?: boolean; width?: string; align?: 'left' | 'center' | 'right' }
 
 const columns: Column[] = [
-  { key: 'number', label: 'Numer', sortable: true },
+  { key: 'number', label: 'Number', sortable: true },
   { key: 'status', label: 'Status', sortable: true },
-  { key: 'basket', label: 'Koszyk' },
+  { key: 'basket', label: 'Basket' },
 ]
 </script>
 
@@ -252,15 +252,15 @@ const columns: Column[] = [
     :columns="columns"
     :rows="props.rows"
     :per-page="25"
-    search-placeholder="Szukaj zamówienia"
-    empty-text="Brak zamówień"
+    search-placeholder="Search orders"
+    empty-text="No orders"
     @row-click="(row) => emit('open', String(row.id))"
   >
     <template #cell-status="{ value }">
       <span class="block max-w-64 truncate" :title="String(value)">{{ value }}</span>
     </template>
     <template #row-actions="{ row }">
-      <MButton variant="text" @click="emit('open', String(row.id))">Szczegóły</MButton>
+      <MButton variant="text" @click="emit('open', String(row.id))">Details</MButton>
     </template>
   </MTable>
 </template>
@@ -272,10 +272,10 @@ const columns: Column[] = [
 <!-- nuxt -->
 <script setup lang="ts">
 const columns = [
-  { key: 'name', label: 'Nazwa', sortable: true },
-  { key: 'qty', label: 'Ilość', align: 'right' as const },
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'qty', label: 'Quantity', align: 'right' as const },
 ]
-const rows = [{ id: 1, name: 'Kubek', qty: 12 }]
+const rows = [{ id: 1, name: 'Mug', qty: 12 }]
 </script>
 
 <template>
@@ -285,7 +285,7 @@ const rows = [{ id: 1, name: 'Kubek', qty: 12 }]
 
 ## Pitfalls
 
-- Since 1.11.1 the count pill follows the locale's plural rules: `selectedCount` is a template with `{count}` ("Zaznaczono: 3" with `plLocale`). A bare word passed to `selected-text` is shown after the number unchanged, for every count, so pass a template (`selected-text="Wybrano: {count}"` or a plural block) rather than a single word. The pill cannot be hidden while `selectable` is on (source: pkg:src/components/MTable.vue:310; pkg:src/composables/_countLabel.ts:8-10; pkg:src/composables/useLocale.ts:1021).
+- Since 1.11.1 the count pill follows the locale's plural rules: `selectedCount` is a template with `{count}` ("3 ausgewählt" with `deLocale`). A bare word passed to `selected-text` is shown after the number unchanged, for every count, so pass a template (`selected-text="Selected: {count}"` or a plural block) rather than a single word. The pill cannot be hidden while `selectable` is on (source: pkg:src/components/MTable.vue:310; pkg:src/composables/_countLabel.ts:8-10; pkg:src/composables/useLocale.ts:1021).
 - In server mode, a new search or sort resets only an internal page counter, but the page sent in `fetch` comes from the `page` prop. If you are on page 3 and type a query, `fetch` still carries `page: 3`; reset your own `page` to 1 when search or sort changed, and treat the handler as idempotent because a page change triggers another `fetch` (source: pkg:src/components/MTable.vue:132-138; pkg:src/components/MTable.vue:203-212).
 - Server-side search emits `fetch` on every keystroke, with no debounce. Debounce and cancel in your handler (source: pkg:src/components/MTable.vue:203-207).
 - `page` and `update:page` do nothing in client mode (source: pkg:src/components/MTable.vue:132-138).

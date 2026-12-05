@@ -95,7 +95,7 @@ function freeze() {
 </script>
 
 <template>
-  <MButton variant="tonal" @click="freeze">Zapisz trasę</MButton>
+  <MButton variant="tonal" @click="freeze">Save route</MButton>
   <MFlow v-model:nodes="nodes" v-model:edges="edges" edges-reroutable fit-view class="h-80" />
 </template>
 ```

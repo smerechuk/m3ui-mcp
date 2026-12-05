@@ -58,9 +58,9 @@ const { data: orders, status, refresh } = await useFetch<Order[]>('/api/orders',
 const pending = computed(() => status.value === 'pending')
 const query = ref('')
 
-// Case-insensitive search with Polish diacritics folded. NFD does not decompose 'ł', so it is replaced manually.
+// Case-insensitive search with diacritics folded: NFD splits an accented letter into the base letter and a mark.
 function fold(value: string): string {
-  return value.normalize('NFD').replace(/\p{M}/gu, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').toLowerCase()
+  return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 }
 
 const visible = computed(() => {
@@ -75,14 +75,14 @@ const visible = computed(() => {
     <div class="p-4">
       <MSearchField
         v-model="query"
-        placeholder="Szukaj zamówienia"
+        placeholder="Search orders"
         inputmode="search"
         enterkeyhint="search"
       />
     </div>
 
     <!-- Result count for the screen reader: the list changes while typing. -->
-    <p class="sr-only" role="status">{{ query ? `Wyników: ${visible.length}` : '' }}</p>
+    <p class="sr-only" role="status">{{ query ? `Results: ${visible.length}` : '' }}</p>
 
     <div class="min-h-0 flex-1 overflow-auto" :aria-busy="pending">
       <div v-if="pending && !orders.length" class="flex flex-col gap-4 px-4">
@@ -98,22 +98,22 @@ const visible = computed(() => {
       <MEmptyState
         v-else-if="!orders.length"
         icon="inbox"
-        title="Brak zamówień"
-        description="Nowe zamówienia pojawią się tu po synchronizacji."
+        title="No orders"
+        description="New orders appear here after a sync."
       >
         <template #actions>
-          <MButton variant="tonal" icon="refresh" @click="refresh()">Odśwież</MButton>
+          <MButton variant="tonal" icon="refresh" @click="refresh()">Refresh</MButton>
         </template>
       </MEmptyState>
 
       <MEmptyState
         v-else-if="!visible.length"
         icon="search_off"
-        :title="`Brak wyników dla „${query}”`"
-        description="Sprawdź pisownię albo wpisz mniej znaków."
+        :title="`No results for “${query}”`"
+        description="Check the spelling or type fewer characters."
       >
         <template #actions>
-          <MButton variant="text" @click="query = ''">Wyczyść wyszukiwanie</MButton>
+          <MButton variant="text" @click="query = ''">Clear search</MButton>
         </template>
       </MEmptyState>
 
@@ -122,7 +122,7 @@ const visible = computed(() => {
           v-for="order in visible"
           :key="order.id"
           :title="order.number"
-          :subtitle="`${order.items} pozycji`"
+          :subtitle="`${order.items} items`"
           :trailing-text="order.status"
           :to="`/orders/${order.id}`"
         />
@@ -156,11 +156,11 @@ function submit(value: string) {
 </script>
 
 <template>
-  <MSearchField v-model="query" placeholder="Szukaj produktu" @search="submit" @clear="submit('')" />
+  <MSearchField v-model="query" placeholder="Search products" @search="submit" @clear="submit('')" />
   <MList>
     <MListItem v-for="product in data" :key="product.id" :title="product.name" />
   </MList>
-  <p v-if="status === 'pending'" class="px-4 py-2 text-body-small text-on-surface-variant">Szukam…</p>
+  <p v-if="status === 'pending'" class="px-4 py-2 text-body-small text-on-surface-variant">Searching…</p>
 </template>
 ```
 
@@ -171,14 +171,14 @@ function submit(value: string) {
 import { computed, ref } from 'vue'
 import { MEmptyState, MList, MListItem, MSearchField } from '@m3ui-vue/m3ui-vue'
 
-const items = ref(['Karton mały', 'Karton duży', 'Taśma pakowa'])
+const items = ref(['Small box', 'Large box', 'Packing tape'])
 const query = ref('')
 const visible = computed(() => items.value.filter(name => name.toLowerCase().includes(query.value.toLowerCase())))
 </script>
 
 <template>
   <MSearchField v-model="query" />
-  <MEmptyState v-if="!visible.length" icon="search_off" title="Brak wyników" />
+  <MEmptyState v-if="!visible.length" icon="search_off" title="No results" />
   <MList v-else>
     <MListItem v-for="name in visible" :key="name" :title="name" />
   </MList>
@@ -200,10 +200,10 @@ Cap the field at about 28 rem (`max-w-md`) next to filters instead of stretching
 
 - `MSearchField` has `clearable` and Escape-to-clear on by default; Escape on an empty field is passed on, so it still closes a dialog around the field (source: pkg:src/components/MSearchField.vue:27-44).
 - `MSearchField` and `MTextField` treat attributes differently: the first forwards them to the input, the second to its outer `div`. Do not copy attribute handling between them.
-- Do not filter with `toLowerCase()` alone for Polish text. "Łódź" typed as "lodz" matches only if you fold diacritics, and `normalize('NFD')` leaves "ł" unchanged, hence the explicit replacement.
+- Do not filter with `toLowerCase()` alone for accented text. "Zürich" typed as "zurich" matches only if you fold diacritics. A few letters (such as "ø" or "ß") do not decompose under `normalize('NFD')`; map them yourself if your data has them.
 - A skeleton has no accessibility semantics of its own (inferred from source: pkg:src/components/MSkeleton.vue:7-23). Mark the container `aria-busy` and keep a text status for screen readers.
 - Show the skeleton only for the first load (`pending && !orders.length`). On a refresh keep the old rows and show a small progress indicator, or the list flickers.
-- Both empty states need an action. "Brak wyników" without "Wyczyść wyszukiwanie" leaves a user on a gloved phone with a small clear icon inside the field.
+- Both empty states need an action. "No results" without "Clear search" leaves a user on a gloved phone with a small clear icon inside the field.
 - `MSearchField` renders a `<label>` as its root (`class` and `style` go there, every other attribute and listener goes to the `<input type="search">`), so a click anywhere on the pill focuses the input, and the `search` event fires on Enter only. `enterkeyhint="search"` is already set on the input; `inputmode` and `name` come from your attributes. The pill is `display: flex` with no width of its own, so it fills its parent: cap it with `max-w-*` (source: pkg:src/components/MSearchField.vue:20; pkg:src/components/MSearchField.vue:50-56; pkg:src/components/MSearchField.vue:94-115).
 - `MSkeleton` has `lines` (a multi-line text block whose last line is 60 % wide), `animation` (`pulse`, `wave`, `none`) and `radius`, and its base-layer size rule lets `w-*`, `h-*`, `aspect-*` and `rounded-*` classes win. It renders plain `<div>`s with no `aria-hidden`, which is harmless but means a screen reader gets no loading text: keep the `aria-busy` container or a visible status line (source: pkg:src/components/MSkeleton.vue:7-23; pkg:src/components/MSkeleton.vue:62-69).
 - `useDebounce` registers `onBeforeUnmount(cancel)` itself and fixes `ms` at creation, so call it once in `setup`, never inside a handler or watcher (source: pkg:src/composables/useDebounce.ts:3-24).

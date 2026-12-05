@@ -175,20 +175,27 @@ export function checkCoverage(ctx: CoverageContext, report: Report, sel: BatchSe
   return coverage
 }
 
-const POLISH = /[ąęóśźżćńłĄĘÓŚŹŻĆŃŁ]/
+/** A letter outside A–Z: accented Latin, Cyrillic, Arabic, CJK… (symbols such as → or emoji are not letters). */
+const NON_ASCII_LETTER = /(?![A-Za-z])\p{L}/u
+
+/** Cards whose examples show another language on purpose (locale presets, plural rules, right-to-left, accent folding). */
+const LOCALE_DEMOS = new Set(['recipes/app-locale.md', 'composables/useLocale.md', 'composables/defaultLocale.md', 'composables/createM3UI.md', 'composables/floorDecorName.md', 'foundations/i18n.md'])
 
 /**
- * The cards are written in English; Polish belongs only in UI strings of the examples (labels, messages). Headings and
- * `//` comments in code blocks with Polish letters outside quotes are errors (this was a grep in every audit).
+ * The cards are written in English, examples included. Headings and `//` comments with letters outside A–Z are errors,
+ * and so is such a letter anywhere in a code block, except UI strings in the locale demos listed in LOCALE_DEMOS.
  */
 export function checkLanguage(report: { error(code: string, file: string | null, line: number | null, message: string): void }, file: string, body: string, bodyLine: number): void {
+  const posix = file.replace(/\\/g, '/')
+  const localeDemo = [...LOCALE_DEMOS].some((d) => posix.endsWith(d))
   let code = false
   body.split('\n').forEach((l, i) => {
     if (/^\s*(```|~~~)/.test(l)) code = !code
     else if (code) {
       const comment = /(?:^|\s)\/\/(.*)$/.exec(l.replace(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`/g, '""'))?.[1]
-      if (comment && POLISH.test(comment)) report.error('language', file, bodyLine + i, `Polish in a code comment (write comments in English; Polish only in UI strings): ${l.trim().slice(0, 80)}`)
-    } else if (/^#{1,6} /.test(l) && POLISH.test(l)) report.error('language', file, bodyLine + i, `Polish in a heading: ${l.trim().slice(0, 80)}`)
+      if (comment && NON_ASCII_LETTER.test(comment)) report.error('language', file, bodyLine + i, `non-English code comment (write comments in English): ${l.trim().slice(0, 80)}`)
+      else if (!localeDemo && NON_ASCII_LETTER.test(l)) report.error('language', file, bodyLine + i, `non-English text in an example (UI strings are English too, except locale demos): ${l.trim().slice(0, 80)}`)
+    } else if (/^#{1,6} /.test(l) && NON_ASCII_LETTER.test(l)) report.error('language', file, bodyLine + i, `non-English heading: ${l.trim().slice(0, 80)}`)
   })
 }
 

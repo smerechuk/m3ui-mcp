@@ -7,7 +7,7 @@ ssr: ok
 since: "1.12.0"
 covers: [EUROPEAN_WHEEL, AMERICAN_WHEEL, RED_NUMBERS, rouletteWheel, rouletteColor, outsideNumbers, roulettePayoutRate, rouletteBetKey]
 related: [MRouletteTable, MRoulette, MBetChip]
-keywords: [roulette, roulette rules, payout, settle bets, european wheel, american wheel, red numbers, pocket order, bet key, outside bets, ruletka, wypłata, zakłady]
+keywords: [roulette, roulette rules, payout, settle bets, european wheel, american wheel, red numbers, pocket order, bet key, outside bets]
 sources:
   - "pkg:src/composables/roulette.ts:1-89"
   - "pkg:src/index.ts:281-286"
@@ -67,7 +67,7 @@ async function spin() {
   <MRoulette ref="wheel" />
   <p v-if="last !== null" class="text-title-medium">{{ last }} ({{ rouletteColor(last) }})</p>
   <MRouletteTable v-model="bets" :chip-value="10" :highlight="last" :disabled="wheel?.spinning" />
-  <MButton :disabled="!bets.length" @click="spin">Zakręć</MButton>
+  <MButton :disabled="!bets.length" @click="spin">Spin</MButton>
 </template>
 ```
 

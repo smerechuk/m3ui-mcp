@@ -161,7 +161,7 @@ const injuries = ref<Record<string, number>>({})
   <MBodyMap
     v-model="injuries"
     :levels="3"
-    :level-labels="['Lekki', 'Średni', 'Silny']"
+    :level-labels="['Mild', 'Moderate', 'Severe']"
   />
 </template>
 ```

@@ -63,7 +63,7 @@ const { theme, cycle } = useM3Theme()
 </script>
 
 <template>
-  <MButton @click="cycle()">Motyw: {{ theme }}</MButton>
+  <MButton @click="cycle()">Theme: {{ theme }}</MButton>
 </template>
 ```
 
@@ -118,7 +118,7 @@ const { theme } = useM3Theme()
 </script>
 
 <template>
-  <p>Aktualny motyw: {{ theme }}</p>
+  <p>Current theme: {{ theme }}</p>
 </template>
 ```
 

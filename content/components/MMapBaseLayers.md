@@ -144,7 +144,7 @@ const adapter = orvianAdapter()
   <div class="grid h-[480px] grid-cols-[18rem_1fr] gap-4">
     <aside class="flex flex-col gap-4 overflow-y-auto rounded-2xl border border-outline-variant p-3">
       <div>
-        <p class="mb-2 text-label-large">Podkład mapy</p>
+        <p class="mb-2 text-label-large">Base map</p>
         <MMapBaseLayers :map="mapRef" image-base="/basemaps/" />
       </div>
       <MMapLayers :map="mapRef" />

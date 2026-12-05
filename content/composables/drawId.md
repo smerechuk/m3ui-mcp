@@ -72,12 +72,12 @@ import { drawId, type DrawItem } from '@m3ui-vue/m3ui-vue/draw'
 const items = defineModel<DrawItem[]>({ required: true })
 
 function addLabel() {
-  items.value = [...items.value, { id: drawId(), type: 'text', at: [40, 40], text: 'Uszkodzenie', size: 20, color: '#b3261e' }]
+  items.value = [...items.value, { id: drawId(), type: 'text', at: [40, 40], text: 'Damage', size: 20, color: '#b3261e' }]
 }
 </script>
 
 <template>
-  <MButton variant="tonal" icon="title" @click="addLabel">Dodaj opis</MButton>
+  <MButton variant="tonal" icon="title" @click="addLabel">Add label</MButton>
 </template>
 ```
 
@@ -101,7 +101,7 @@ function duplicate() {
 </script>
 
 <template>
-  <MButton variant="text" icon="content_copy" :disabled="!selection.length" @click="duplicate">Duplikuj</MButton>
+  <MButton variant="text" icon="content_copy" :disabled="!selection.length" @click="duplicate">Duplicate</MButton>
 </template>
 ```
 

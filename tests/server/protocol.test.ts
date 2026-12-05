@@ -8,7 +8,7 @@ import { FIXTURE_CACHE, FIXTURE_DATA, ROOT } from './helpers.ts'
 
 const text = (r: unknown) => ((r as { content: { text: string }[] }).content ?? []).map(c => c.text).join('\n')
 
-describe('serwer MCP przez InMemoryTransport', async () => {
+describe('MCP server over InMemoryTransport', async () => {
   const { server } = createServer({ dataDir: FIXTURE_DATA, cacheDir: FIXTURE_CACHE })
   const client = new Client({ name: 'test', version: '0' })
   const [a, b] = InMemoryTransport.createLinkedPair()
@@ -17,7 +17,7 @@ describe('serwer MCP przez InMemoryTransport', async () => {
     await client.close()
   })
 
-  it('tools/list zwraca wszystkie narzędzia ze schematami i adnotacją tylko-do-odczytu', async () => {
+  it('tools/list returns all tools with schemas and the read-only annotation', async () => {
     const { tools } = await client.listTools()
     expect(tools.map(t => t.name).sort()).toEqual(allTools.map(t => t.name).sort())
     for (const t of tools) {
@@ -30,11 +30,11 @@ describe('serwer MCP przez InMemoryTransport', async () => {
     expect(tools.filter(t => t.outputSchema).map(t => t.name).sort()).toEqual(['check_template', 'get_api', 'search', 'tokens'])
   })
 
-  it('tools/call: wynik, błąd danych wejściowych i błąd walidacji argumentów', async () => {
+  it('tools/call: result, input error and argument validation error', async () => {
     const ok = await client.callTool({ name: 'get_api', arguments: { name: 'MButton', sections: ['api'] } })
     expect(ok.isError).toBeFalsy()
     expect(text(ok)).toContain('variant')
-    const miss = await client.callTool({ name: 'get_api', arguments: { name: 'MNieMa' } })
+    const miss = await client.callTool({ name: 'get_api', arguments: { name: 'MMissing' } })
     expect(miss.isError).toBe(true)
     const bad = await client.callTool({ name: 'get_api', arguments: { sections: ['nonsense'] } })
     expect(bad.isError).toBe(true)
@@ -44,7 +44,7 @@ describe('serwer MCP przez InMemoryTransport', async () => {
     expect(text(wrongSection)).toMatch(/sections/)
   })
 
-  it('zasoby: lista, odczyt komponentu i zasady, nieznany zasób', async () => {
+  it('resources: list, reading a component and the rules, unknown resource', async () => {
     const all = await client.listResources()
     expect(all.resources.some(r => r.uri === 'm3ui://component/MButton')).toBe(true)
     expect(all.resources.some(r => r.uri === 'm3ui://guideline/color')).toBe(true)
@@ -55,22 +55,22 @@ describe('serwer MCP przez InMemoryTransport', async () => {
     expect(String((g.contents[0] as { text: string }).text).toLowerCase()).toContain('color')
     const slugged = await client.readResource({ uri: 'm3ui://component/m-button' })
     expect(String((slugged.contents[0] as { text: string }).text)).toContain('# MButton')
-    await expect(client.readResource({ uri: 'm3ui://component/MNieMa' })).rejects.toThrow(/Unknown component/)
+    await expect(client.readResource({ uri: 'm3ui://component/MMissing' })).rejects.toThrow(/Unknown component/)
   })
 
-  it('prompt m3ui_build_screen prowadzi: zasady, komponenty, przepis, check_template', async () => {
+  it('the m3ui_build_screen prompt guides: rules, components, recipe, check_template', async () => {
     const list = await client.listPrompts()
     expect(list.prompts.map(p => p.name)).toContain('m3ui_build_screen')
-    const p = await client.getPrompt({ name: 'm3ui_build_screen', arguments: { description: 'ekran skanowania towaru', device: 'phone' } })
+    const p = await client.getPrompt({ name: 'm3ui_build_screen', arguments: { description: 'product scanning screen', device: 'phone' } })
     const body = (p.messages[0]!.content as { text: string }).text
-    for (const must of ['ekran skanowania towaru', 'get_guideline', 'get_recipe', 'get_api', 'check_template', '48dp']) expect(body).toContain(must)
-    const tablet = await client.getPrompt({ name: 'm3ui_build_screen', arguments: { description: 'lista', device: 'tablet' } })
+    for (const must of ['product scanning screen', 'get_guideline', 'get_recipe', 'get_api', 'check_template', '48dp']) expect(body).toContain(must)
+    const tablet = await client.getPrompt({ name: 'm3ui_build_screen', arguments: { description: 'order list', device: 'tablet' } })
     expect((tablet.messages[0]!.content as { text: string }).text).toContain('Navigation rail')
   })
 })
 
-describe('serwer MCP przez stdio (proces potomny)', () => {
-  it('startuje poniżej 2 s, odpowiada na initialize, tools/list i tools/call', async () => {
+describe('MCP server over stdio (child process)', () => {
+  it('starts in under 2 s, answers initialize, tools/list and tools/call', async () => {
     const started = Date.now()
     const transport = new StdioClientTransport({
       command: process.execPath,

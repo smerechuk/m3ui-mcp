@@ -106,7 +106,7 @@ const shiftStart = ref<string | null>('06:00')
 <template>
   <div class="flex flex-col items-start gap-3">
     <MTimeScroll v-model="shiftStart" use24h :minute-step="5" />
-    <p class="text-body-medium text-on-surface-variant">Wybrana godzina: {{ shiftStart }}</p>
+    <p class="text-body-medium text-on-surface-variant">Selected time: {{ shiftStart }}</p>
   </div>
 </template>
 ```
@@ -131,8 +131,8 @@ function apply() {
   <MCard variant="outlined" class="inline-flex flex-col items-center gap-4 p-5">
     <MTimeScroll v-model="draft" use24h :minute-step="15" :disabled="locked" />
     <div class="flex w-full items-center justify-between gap-4">
-      <MSwitch v-model="locked" label="Zablokuj" />
-      <MButton :disabled="locked" @click="apply">Zapisz ({{ saved }})</MButton>
+      <MSwitch v-model="locked" label="Lock" />
+      <MButton :disabled="locked" @click="apply">Save ({{ saved }})</MButton>
     </div>
   </MCard>
 </template>
@@ -149,7 +149,7 @@ const alarmTime = ref<string | null>('16:00')
 <template>
   <div class="flex flex-col items-center gap-2">
     <MTimeScroll v-model="alarmTime" use24h :minute-step="5" />
-    <span class="text-label-large text-on-surface-variant">Wysyłka kuriera: {{ alarmTime }}</span>
+    <span class="text-label-large text-on-surface-variant">Courier dispatch: {{ alarmTime }}</span>
   </div>
 </template>
 ```

@@ -161,7 +161,7 @@ const points = smoothStepPoints({ sourceX: 0, sourceY: 0, targetX: 100, targetY:
 </script>
 
 <template>
-  <code>{{ points.length }} punktów</code>
+  <code>{{ points.length }} points</code>
 </template>
 ```
 

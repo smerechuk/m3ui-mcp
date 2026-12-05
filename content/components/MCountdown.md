@@ -8,7 +8,7 @@ ssr: caveats
 peerDependencies: []
 nuxt: { autoImport: true, name: MCountdown }
 related: [MAnimatedNumber, MRelativeTime, MOrderTicket, MProgressBar]
-keywords: [countdown, timer, deadline, days hours minutes seconds, remaining time, rolling digits, minutnik, zegar]
+keywords: [countdown, timer, deadline, days hours minutes seconds, remaining time, rolling digits]
 sources:
   - "pkg:src/components/MCountdown.vue:1-200"
   - "pkg:src/__tests__/MCountdown.test.ts:16-75"
@@ -126,7 +126,7 @@ const urgent = ref(false)
 
 <template>
   <div class="flex items-center gap-3 rounded-lg border border-outline-variant bg-surface-container-low px-4 py-3">
-    <span class="text-label-large text-on-surface-variant">Odjazd kuriera za:</span>
+    <span class="text-label-large text-on-surface-variant">Courier leaves in:</span>
     <MCountdown
       :to="courierPickup"
       :units="['hours', 'minutes', 'seconds']"
@@ -137,7 +137,7 @@ const urgent = ref(false)
           class="font-mono text-title-medium tabular-nums"
           :class="urgent ? 'text-error' : 'text-on-surface'"
         >
-          {{ finished ? 'Kurier powinien już odebrać paczki' : `${hours}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s` }}
+          {{ finished ? 'The courier should have collected the parcels' : `${hours}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s` }}
         </span>
       </template>
     </MCountdown>

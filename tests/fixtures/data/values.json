@@ -305,7 +305,7 @@
    "keywords": [
     "toast",
     "snackbar",
-    "powiadomienie"
+    "notification"
    ],
    "sections": {
     "summary": "Fixture summary for useToast.",
@@ -390,7 +390,7 @@
    "related": [],
    "keywords": [
     "ripple",
-    "fala"
+    "wave"
    ],
    "sections": {
     "summary": "Fixture summary for vRipple.",

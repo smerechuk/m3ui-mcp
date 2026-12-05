@@ -1,5 +1,5 @@
-// check-demos: po aktualizacji biblioteki nowe znaleziska check_template w demach upstream są widoczne w testach,
-// a nie dopiero przy ręcznym porównaniu z poprzednim uruchomieniem.
+// check-demos: after a library update, new check_template findings in upstream demos show up in tests,
+// not only when manually compared with the previous run.
 import fs from 'node:fs'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -8,9 +8,9 @@ import { TOOL_ROOT } from '../../scripts/build-index.ts'
 
 const hasDocs = fs.existsSync(path.join(TOOL_ROOT, '.cache', 'm3ui-vue-docs', 'src', 'pages'))
 
-describe.skipIf(!hasDocs)('check-demos: zgodność z zapisanym wynikiem', () => {
+describe.skipIf(!hasDocs)('check-demos: matches the saved result', () => {
   for (const target of ['vue', 'nuxt']) {
-    it(`target ${target}: brak nowych znalezisk względem scripts/check-demos.baseline.json`, () => {
+    it(`target ${target}: no new findings compared with scripts/check-demos.baseline.json`, () => {
       const run = spawnSync(process.execPath, ['scripts/check-demos.ts', '--target', target], { cwd: TOOL_ROOT, encoding: 'utf8' })
       expect(run.stdout.split('\n').filter((l) => l.startsWith('  + '))).toEqual([])
       expect(run.status).toBe(0)

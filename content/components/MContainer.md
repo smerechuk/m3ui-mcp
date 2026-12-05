@@ -73,7 +73,7 @@ import { MContainer } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MContainer>
-    <h1>Panel magazynu</h1>
+    <h1>Warehouse panel</h1>
   </MContainer>
 </template>
 ```
@@ -88,13 +88,13 @@ import { MBox, MContainer, MText } from '@m3ui-vue/m3ui-vue'
 <template>
   <MContainer fluid class="py-4">
     <MBox surface="container-low" padding="md" rounded="lg">
-      <MText variant="title-medium">Szeroka tabela zamówień</MText>
+      <MText variant="title-medium">Wide order table</MText>
     </MBox>
   </MContainer>
 
   <MContainer max-width="md" class="py-6">
     <MBox surface="container" padding="lg" rounded="xl" border>
-      <MText variant="title-medium">Ustawienia drukarki etykiet</MText>
+      <MText variant="title-medium">Label printer settings</MText>
     </MBox>
   </MContainer>
 </template>

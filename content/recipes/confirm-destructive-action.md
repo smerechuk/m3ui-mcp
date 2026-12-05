@@ -33,7 +33,7 @@ verified:
 
 Use a confirmation dialog for an action the user cannot take back and may trigger by accident: deleting an order, emptying a basket, ending a shift with unsent scans, resetting a company. M3 says an alert dialog interrupts the task and needs a decision, so keep it for the few actions that justify it (source: https://m3.material.io/components/dialogs/overview).
 
-If the action can be reversed, prefer doing it at once and offering "Cofnij" in a snackbar: see the `snackbar-undo` recipe. A dialog on every delete trains users to press confirm without reading.
+If the action can be reversed, prefer doing it at once and offering "Undo" in a snackbar: see the `snackbar-undo` recipe. A dialog on every delete trains users to press confirm without reading.
 
 ## Components
 
@@ -45,7 +45,7 @@ If the action can be reversed, prefer doing it at once and offering "Cofnij" in 
 
 ## M3 guideline
 
-Label the confirm button with the verb it performs ("Usuń zamówienie"), not "OK" or "Tak". Put the cancel action first and the destructive one last. Focus must move into the dialog and come back to the trigger afterwards (source: https://m3.material.io/components/dialogs/accessibility). M3UI colors the confirm button with `danger` and closes on Escape for the top-most dialog only (source: pkg:src/components/MDialog.vue:111-113), and since 1.11.0 it manages focus: focus moves to the first focusable element in the dialog (Cancel in `MConfirmDialog`), Tab stays inside, and focus returns to the trigger on close (source: pkg:src/components/MDialog.vue:116-126; pkg:src/composables/_useFocusTrap.ts:3-12).
+Label the confirm button with the verb it performs ("Delete order"), not "OK" or "Yes". Put the cancel action first and the destructive one last. Focus must move into the dialog and come back to the trigger afterwards (source: https://m3.material.io/components/dialogs/accessibility). M3UI colors the confirm button with `danger` and closes on Escape for the top-most dialog only (source: pkg:src/components/MDialog.vue:111-113), and since 1.11.0 it manages focus: focus moves to the first focusable element in the dialog (Cancel in `MConfirmDialog`), Tab stays inside, and focus returns to the trigger on close (source: pkg:src/components/MDialog.vue:116-126; pkg:src/composables/_useFocusTrap.ts:3-12).
 
 ## Code
 
@@ -76,12 +76,12 @@ async function remove() {
   try {
     await $fetch(`/api/orders/${props.orderId}`, { method: 'DELETE' })
     open.value = false
-    toast.success(`Usunięto zamówienie ${props.orderNumber}`)
+    toast.success(`Order ${props.orderNumber} deleted`)
     emit('deleted')
   }
   catch {
     // The dialog stays open so the user can try again.
-    toast.error('Nie udało się usunąć zamówienia')
+    toast.error('Could not delete the order')
   }
   finally {
     deleting.value = false
@@ -90,14 +90,14 @@ async function remove() {
 </script>
 
 <template>
-  <MButton variant="text" color="error" icon="delete" @click="open = true">Usuń</MButton>
+  <MButton variant="text" color="error" icon="delete" @click="open = true">Delete</MButton>
 
   <MConfirmDialog
     v-model="dialogOpen"
-    title="Usunąć zamówienie?"
-    :message="`Zamówienie ${orderNumber} zostanie usunięte razem z historią zbierania. Tej operacji nie można cofnąć.`"
-    confirm-label="Usuń zamówienie"
-    cancel-label="Anuluj"
+    title="Delete the order?"
+    :message="`Order ${orderNumber} will be deleted with its picking history. This cannot be undone.`"
+    confirm-label="Delete order"
+    cancel-label="Cancel"
     danger
     :closable="false"
     :loading="deleting"
@@ -119,28 +119,28 @@ const toast = useM3Toast()
 
 async function emptyBasket(basketId: string) {
   const emptied = await confirm({
-    title: 'Opróżnić koszyk?',
-    message: 'Wszystkie zebrane pozycje wrócą do puli zamówień.',
-    confirmLabel: 'Opróżnij koszyk',
-    cancelLabel: 'Anuluj',
+    title: 'Empty the basket?',
+    message: 'All picked items go back to the order pool.',
+    confirmLabel: 'Empty basket',
+    cancelLabel: 'Cancel',
     danger: true,
     onConfirm: async () => {
       try {
         await $fetch(`/api/baskets/${basketId}/empty`, { method: 'POST' })
       }
       catch (error) {
-        toast.error('Nie udało się opróżnić koszyka')
+        toast.error('Could not empty the basket')
         throw error // keeps the dialog open
       }
     }
   })
-  if (emptied) toast.success('Koszyk jest pusty')
+  if (emptied) toast.success('The basket is empty')
 }
 </script>
 
 <template>
   <MButton variant="outlined" color="error" icon="remove_shopping_cart" @click="emptyBasket('b-1')">
-    Opróżnij koszyk
+    Empty basket
   </MButton>
 </template>
 ```
@@ -162,14 +162,14 @@ watch(open, (value) => {
 </script>
 
 <template>
-  <MDialog v-model="open" title="Wyczyścić dane firmy?">
+  <MDialog v-model="open" title="Clear the company data?">
     <p class="mb-4 text-body-medium text-on-surface-variant">
-      Aby potwierdzić, wpisz nazwę firmy: <strong class="text-on-surface">{{ companyName }}</strong>.
+      To confirm, type the company name: <strong class="text-on-surface">{{ companyName }}</strong>.
     </p>
-    <MTextField v-model="typed" label="Nazwa firmy" autocomplete="off" />
+    <MTextField v-model="typed" label="Company name" autocomplete="off" />
     <template #actions>
-      <MButton variant="text" @click="open = false">Anuluj</MButton>
-      <MButton color="error" :disabled="!matches" @click="emit('confirm')">Wyczyść dane</MButton>
+      <MButton variant="text" @click="open = false">Cancel</MButton>
+      <MButton color="error" :disabled="!matches" @click="emit('confirm')">Clear data</MButton>
     </template>
   </MDialog>
 </template>

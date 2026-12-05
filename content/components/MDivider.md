@@ -32,7 +32,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ### When to use
 
 - Separating groups of content in a card, a form or a panel (source: pkg:src/components/MDivider.vue:16-25).
-- A labelled break such as "lub" or a date between blocks (`label`) (source: pkg:src/components/MDivider.vue:23-24).
+- A labelled break such as "or" or a date between blocks (`label`) (source: pkg:src/components/MDivider.vue:23-24).
 - A vertical line between items of a toolbar row (`vertical`) (source: pkg:src/components/MDivider.vue:27-31).
 
 ### When not to use
@@ -67,7 +67,7 @@ verified: { by: "R2", at: "2026-12-02", method: "source-read" }
 ## Accessibility
 
 - Both orientations have `role="separator"`; the vertical one has no `aria-orientation="vertical"`, so assistive technology treats it as horizontal (inferred from source: pkg:src/components/MDivider.vue:20; pkg:src/components/MDivider.vue:30).
-- The label is plain text inside the `role="separator"` element. ARIA treats the children of a separator as presentational, so some screen readers may skip the text: if the label carries meaning ("lub"), do not rely on it being announced (inferred from source: pkg:src/components/MDivider.vue:20-23).
+- The label is plain text inside the `role="separator"` element. ARIA treats the children of a separator as presentational, so some screen readers may skip the text: if the label carries meaning ("or"), do not rely on it being announced (inferred from source: pkg:src/components/MDivider.vue:20-23).
 - Purely decorative dividers can be hidden with `aria-hidden="true"` (attributes fall through to the root) (inferred from source: pkg:src/components/MDivider.vue:16-31).
 
 ## SSR / Nuxt
@@ -86,9 +86,9 @@ import { MDivider } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <div>
-    <p>Dane zamówienia</p>
+    <p>Order details</p>
     <MDivider class="my-4" />
-    <p>Pozycje</p>
+    <p>Items</p>
   </div>
 </template>
 ```
@@ -102,9 +102,9 @@ import { MButton, MDivider } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <div class="flex max-w-sm flex-col gap-4">
-    <MButton variant="filled">Zaloguj e-mailem</MButton>
-    <MDivider label="lub" />
-    <MButton variant="outlined">Użyj kodu z aplikacji</MButton>
+    <MButton variant="filled">Sign in with email</MButton>
+    <MDivider label="or" />
+    <MButton variant="outlined">Use a code from the app</MButton>
   </div>
 </template>
 ```
@@ -117,11 +117,11 @@ import { MDivider, MIconButton } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <div class="flex h-10 items-center gap-2" role="toolbar" aria-label="Formatowanie">
-    <MIconButton icon="format_bold" label="Pogrubienie" />
-    <MIconButton icon="format_italic" label="Kursywa" />
+  <div class="flex h-10 items-center gap-2" role="toolbar" aria-label="Formatting">
+    <MIconButton icon="format_bold" label="Bold" />
+    <MIconButton icon="format_italic" label="Italic" />
     <MDivider vertical aria-hidden="true" />
-    <MIconButton icon="format_list_bulleted" label="Lista" />
+    <MIconButton icon="format_list_bulleted" label="List" />
   </div>
 </template>
 ```
@@ -131,7 +131,7 @@ import { MDivider, MIconButton } from '@m3ui-vue/m3ui-vue'
 ```vue
 <!-- nuxt -->
 <template>
-  <MCard variant="outlined" title="Pakowanie">
+  <MCard variant="outlined" title="Packing">
     <div class="p-4"><slot name="summary" /></div>
     <MDivider />
     <div class="p-4"><slot name="details" /></div>

@@ -56,7 +56,7 @@ Reads a Microsoft Project XML file (MSPDI) and returns `{ name?, tasks }`: summa
 import { parseMsProjectXml } from '@m3ui-vue/m3ui-vue/gantt'
 
 const xml = `<Project xmlns="http://schemas.microsoft.com/project"><Name>Plan</Name><Tasks>
-  <Task><UID>1</UID><Name>Projekt</Name><OutlineLevel>1</OutlineLevel><Start>2026-03-02T08:00:00</Start><Finish>2026-03-06T17:00:00</Finish></Task>
+  <Task><UID>1</UID><Name>Project</Name><OutlineLevel>1</OutlineLevel><Start>2026-03-02T08:00:00</Start><Finish>2026-03-06T17:00:00</Finish></Task>
 </Tasks></Project>`
 const { name, tasks } = parseMsProjectXml(xml)
 </script>
@@ -86,7 +86,7 @@ async function onFile(e: Event) {
     tasks.value = result.tasks
     projectName.value = result.name ?? file.name
   } catch (err) {
-    toast.error(err instanceof SyntaxError ? err.message : 'Nie udało się wczytać pliku')
+    toast.error(err instanceof SyntaxError ? err.message : 'Could not read the file')
   }
 }
 </script>

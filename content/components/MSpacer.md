@@ -65,9 +65,9 @@ import { MFlex, MIconButton, MSpacer, MText } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MFlex direction="row" align="center" gap="sm">
-    <MText variant="title-medium">Koszyk #12</MText>
+    <MText variant="title-medium">Basket #12</MText>
     <MSpacer />
-    <MIconButton icon="print" label="Drukuj etykietę" />
+    <MIconButton icon="print" label="Print label" />
   </MFlex>
 </template>
 ```
@@ -82,11 +82,11 @@ import { MBox, MButton, MFlex, MIconButton, MSpacer, MText } from '@m3ui-vue/m3u
 <template>
   <MBox surface="container" padding="sm" rounded="lg">
     <MFlex direction="row" align="center" gap="sm">
-      <MIconButton icon="arrow_back" label="Wróć" />
-      <MText variant="title-small">Przyjęcie PZ-204</MText>
+      <MIconButton icon="arrow_back" label="Back" />
+      <MText variant="title-small">Receipt GR-204</MText>
       <MSpacer class="min-w-4" />
-      <MButton variant="outlined" size="sm">Wstrzymaj</MButton>
-      <MButton variant="filled" size="sm">Zatwierdź</MButton>
+      <MButton variant="outlined" size="sm">Pause</MButton>
+      <MButton variant="filled" size="sm">Approve</MButton>
     </MFlex>
   </MBox>
 </template>
@@ -110,11 +110,11 @@ const emit = defineEmits<{ start: [] }>()
     <MFlex direction="column" gap="sm" class="h-full">
       <MText variant="title-medium">{{ props.orderNo }}</MText>
       <MText variant="body-medium" color="on-surface-variant">{{ props.destination }}</MText>
-      <MText variant="label-medium">{{ props.itemsCount }} pozycji do pobrania</MText>
+      <MText variant="label-medium">{{ props.itemsCount }} items to pick</MText>
       <MSpacer />
       <MFlex direction="row" align="center" gap="sm">
         <MSpacer />
-        <MButton icon="play_arrow" @click="emit('start')">Rozpocznij</MButton>
+        <MButton icon="play_arrow" @click="emit('start')">Start</MButton>
       </MFlex>
     </MFlex>
   </MBox>

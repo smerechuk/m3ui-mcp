@@ -40,7 +40,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 | `<-->` | `markerStart: 'arrow-closed'` |
 | `--o`, `--x` | an open `'arrow'` marker (the `o` / `x` end) |
 | `---` | `markerEnd: 'none'` |
-| the link as written | `edge.data.link` (for example `"-- tak -->"`) |
+| the link as written | `edge.data.link` (for example `"-- yes -->"`) |
 
 (source: pkg:src/composables/flowFormats.ts:629-640; pkg:src/composables/flowFormats.ts:688-709; pkg:src/composables/flowFormats.ts:841-857).
 - Options (`FlowImportOptions`): `layout` (`'layered'` default, `'tree'`, `false` to leave everything at 0,0 for `MFlow`'s `layout` prop), `layoutOptions`, `nodeType`, `edgeType` (source: pkg:src/composables/flowFormats.ts:25-34).
@@ -59,7 +59,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 ## Behavior
 
 - Test: shapes, chains, `&` and every kind of link are read in one flowchart; subgraphs become groups; `graph TD` on one line works; `@{ shape, label }` and quoted labels with brackets are handled (source: pkg:src/__tests__/flowFormats.test.ts:85-137).
-- Run once for `flowchart LR / A[Start] --> B{Ok?} / B -- tak --> C((Koniec)) / B -.-> D@{ shape: hexagon, label: "Inny" } / subgraph S[Grupa] / E --> F / end / A ==> E`: `A` shape `rect`, `B` `diamond`, `C` a `circle` node, `D` `hexagon`, group `S` with `E` and `F` inside; edges `e1` A-B, `e2` B-C labelled `tak`, `e3` B-D `dashed`, `e4` E-F, `e5` A-E `width 4` (inferred from source: pkg:src/composables/flowFormats.ts:688-820).
+- Run once for `flowchart LR / A[Start] --> B{Ok?} / B -- yes --> C((End)) / B -.-> D@{ shape: hexagon, label: "Other" } / subgraph S[Group] / E --> F / end / A ==> E`: `A` shape `rect`, `B` `diamond`, `C` a `circle` node, `D` `hexagon`, group `S` with `E` and `F` inside; edges `e1` A-B, `e2` B-C labelled `yes`, `e3` B-D `dashed`, `e4` E-F, `e5` A-E `width 4` (inferred from source: pkg:src/composables/flowFormats.ts:688-820).
 - A node named again inside a subgraph moves into it, as in Mermaid (source: pkg:src/composables/flowFormats.ts:695-699).
 - Sizes for the layout are estimated from the labels, like `parseDot`; groups are laid out from the inside out (source: pkg:src/composables/flowFormats.ts:66-139).
 - `end` closes a subgraph: a statement that is only `end` is never read as a node (a node named `end` can still appear inside a link, `end --> b`, run once, but not alone on a line) (source: pkg:src/composables/flowFormats.ts:716-719).
@@ -75,7 +75,7 @@ verified: { by: "v05-flow", at: "2026-11-28", method: "test-read" }
 import { ref } from 'vue'
 import { MFlow, parseMermaid } from '@m3ui-vue/m3ui-vue/flow'
 
-const g = parseMermaid('flowchart LR\n  A[Start] --> B[Krok] --> C((Koniec))')
+const g = parseMermaid('flowchart LR\n  A[Start] --> B[Step] --> C((End))')
 const nodes = ref(g.nodes)
 const edges = ref(g.edges)
 </script>
@@ -93,9 +93,9 @@ import { ref, watchEffect } from 'vue'
 import { MFlow, parseMermaid, type FlowEdge, type FlowNode } from '@m3ui-vue/m3ui-vue/flow'
 
 const text = ref(`flowchart TD
-  start((Przyjęcie)) --> check{Kompletne?}
-  check -- tak --> pack[Pakowanie]
-  check -- nie --> hold[Wstrzymane]
+  start((Receiving)) --> check{Complete?}
+  check -- yes --> pack[Packing]
+  check -- no --> hold[On hold]
   hold -.-> check`)
 const nodes = ref<FlowNode[]>([])
 const edges = ref<FlowEdge[]>([])
@@ -131,9 +131,9 @@ import { MFlow, MFlowHandle, parseMermaid } from '@m3ui-vue/m3ui-vue/flow'
 
 const g = parseMermaid(
   `flowchart LR
-    A[Zamówienie] --> B{Płatne?}
-    B -->|tak| C[Wysyłka]
-    B -->|nie| D[Anulowanie]`,
+    A[Order] --> B{Paid?}
+    B -->|yes| C[Shipping]
+    B -->|no| D[Cancellation]`,
   // positions stay at 0,0; MFlow's layout prop places the measured nodes
   { layout: false, nodeType: 'step', edgeType: 'smoothstep' },
 )

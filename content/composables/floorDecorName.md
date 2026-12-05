@@ -91,14 +91,14 @@ import { floorDecorName, useLocale } from '@m3ui-vue/m3ui-vue'
 
 const locale = useLocale()
 const kinds = {
-  door: { label: 'Wejście', width: 60, height: 14, shape: 'door' as const },   // renamed: its label wins
+  door: { label: 'Entrance', width: 60, height: 14, shape: 'door' as const },   // renamed: its label wins
   window: { label: 'Window', width: 80, height: 10, shape: 'window' as const }, // default label: translated
-  dock: { label: 'Rampa', icon: 'local_shipping', width: 90, height: 30 },
+  dock: { label: 'Dock', icon: 'local_shipping', width: 90, height: 30 },
   pallet: { width: 40, height: 40 },                                   // no label: the key
 }
 
 const names = Object.keys(kinds).map((k) => floorDecorName(k, kinds, locale))
-// ['Wejście', locale.floorDecorWindow, 'Rampa', 'pallet']
+// ['Entrance', locale.floorDecorWindow, 'Dock', 'pallet']
 </script>
 
 <template>
@@ -106,9 +106,9 @@ const names = Object.keys(kinds).map((k) => floorDecorName(k, kinds, locale))
 </template>
 ```
 
-### Scenario: Polish names for floor plan decor
+### Scenario: translated names for floor plan decor
 
-In a Polish app, `M3Locale` must define the nine `floorDecor*` keys, otherwise built-in kinds fall back to the English default; custom kinds with Polish `label`s need no locale keys (source: pkg:src/composables/useLocale.ts:1927-1936; pkg:src/composables/useFloorPlan.ts:73-76).
+In an app in another language, `M3Locale` must define the nine `floorDecor*` keys, otherwise built-in kinds fall back to the English default; custom kinds with translated `label`s need no locale keys (source: pkg:src/composables/useLocale.ts:1927-1936; pkg:src/composables/useFloorPlan.ts:73-76).
 
 ## Pitfalls
 

@@ -46,14 +46,14 @@ type Period = 3 | 6 | 12
 
 const period = ref<Period>(6)
 const periods = [
-  { value: 3 as const, label: '3 mies.' },
-  { value: 6 as const, label: '6 mies.' },
-  { value: 12 as const, label: '12 mies.' },
+  { value: 3 as const, label: '3 mo.' },
+  { value: 6 as const, label: '6 mo.' },
+  { value: 12 as const, label: '12 mo.' },
 ]
 
 // From your API; fixed sample data here. Do not build it with Date.now() or Math.random() during setup:
 // the server and the browser would render different numbers (hydration mismatch).
-const months = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru']
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const orders = [380, 402, 455, 431, 470, 498, 512, 468, 431, 509, 556, 603]
 const returns = [21, 19, 24, 18, 22, 25, 17, 22, 15, 27, 24, 19]
 
@@ -63,8 +63,8 @@ const sum = (list: number[]) => list.slice(range.value.from, range.value.to).red
 const chartData = computed(() => ({
   labels: months.slice(range.value.from, range.value.to),
   datasets: [
-    { label: 'Zamówienia', data: orders.slice(range.value.from, range.value.to) },
-    { label: 'Zwroty', data: returns.slice(range.value.from, range.value.to) },
+    { label: 'Orders', data: orders.slice(range.value.from, range.value.to) },
+    { label: 'Returns', data: returns.slice(range.value.from, range.value.to) },
   ],
 }))
 const chartOptions = { plugins: { legend: { position: 'bottom' } } }
@@ -73,18 +73,18 @@ const chartOptions = { plugins: { legend: { position: 'bottom' } } }
 <template>
   <main class="mx-auto flex max-w-5xl flex-col gap-6 p-4">
     <div class="flex flex-wrap items-center justify-between gap-4">
-      <h1 class="text-headline-small text-on-surface">Sprzedaż</h1>
+      <h1 class="text-headline-small text-on-surface">Sales</h1>
       <MSegmentedButton v-model="period" :options="periods" />
     </div>
 
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-      <MStatCard title="Zamówienia" :value="sum(orders)" icon="receipt_long" />
-      <MStatCard title="Zwroty" :value="sum(returns)" icon="assignment_return" color="tertiary" />
-      <MStatCard title="Zwroty w %" :value="`${((sum(returns) / sum(orders)) * 100).toFixed(1)}%`" icon="percent" color="secondary" />
+      <MStatCard title="Orders" :value="sum(orders)" icon="receipt_long" />
+      <MStatCard title="Returns" :value="sum(returns)" icon="assignment_return" color="tertiary" />
+      <MStatCard title="Returns in %" :value="`${((sum(returns) / sum(orders)) * 100).toFixed(1)}%`" icon="percent" color="secondary" />
     </div>
 
     <section aria-labelledby="chart-title" class="flex flex-col gap-2">
-      <h2 id="chart-title" class="text-title-medium text-on-surface">Zamówienia i zwroty w miesiącach</h2>
+      <h2 id="chart-title" class="text-title-medium text-on-surface">Orders and returns by month</h2>
       <MChart type="bar" :data="chartData" :options="chartOptions" :colors="['primary', 'tertiary']" height="320px" />
     </section>
   </main>

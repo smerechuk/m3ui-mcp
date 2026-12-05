@@ -52,8 +52,8 @@ Writes tasks as CSV text, one row per task with a header row of `id,name,start,e
 import { toGanttCsv, type GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
 
 const tasks: GanttTask[] = [
-  { id: 'a', name: 'Projekt', start: '2026-03-02', end: '2026-03-06', progress: 100 },
-  { id: 'b', name: 'Budowa, etap 1', start: '2026-03-09', end: '2026-03-13', dependencies: ['a'] },
+  { id: 'a', name: 'Project', start: '2026-03-02', end: '2026-03-06', progress: 100 },
+  { id: 'b', name: 'Build, stage 1', start: '2026-03-09', end: '2026-03-13', dependencies: ['a'] },
 ]
 const csv = toGanttCsv(tasks)
 </script>
@@ -86,7 +86,7 @@ function download() {
 </script>
 
 <template>
-  <MButton variant="outlined" icon="download" @click="download">Pobierz CSV</MButton>
+  <MButton variant="outlined" icon="download" @click="download">Download CSV</MButton>
 </template>
 ```
 
@@ -107,7 +107,7 @@ async function copyCsv() {
 </script>
 
 <template>
-  <MButton variant="text" icon="content_copy" @click="copyCsv">Kopiuj jako CSV</MButton>
+  <MButton variant="text" icon="content_copy" @click="copyCsv">Copy as CSV</MButton>
 </template>
 ```
 
@@ -133,7 +133,7 @@ const csv = computed(() => toGanttCsv(tasks.value))
 - Time-less and timed tasks are written as they are (`2026-03-02` or `2026-03-02T08:00`); the file does not carry a time zone (source: pkg:src/composables/ganttFormats.ts:47).
 - `end` of a date-only task is the last day, inclusive, in the file too: other tools may read an end date as exclusive (inferred from source: pkg:src/composables/ganttSchedule.ts:20-21).
 - Dependency ids that contain `;` or `,` make the dependency cell ambiguous when read back (inferred from source: pkg:src/composables/ganttFormats.ts:13-15).
-- No BOM is written; a spreadsheet may need a `﻿` prefix to open UTF-8 text (such as Polish letters) correctly. Add it yourself if you target one (inferred from source: pkg:src/composables/ganttFormats.ts:44-52).
+- No BOM is written; a spreadsheet may need a `﻿` prefix to open UTF-8 text (such as accented letters) correctly. Add it yourself if you target one (inferred from source: pkg:src/composables/ganttFormats.ts:44-52).
 - Custom data lives in `task.data` and is dropped: use `toGanttJson` when you need it back (source: pkg:src/composables/ganttFormats.ts:157-160).
 
 ## Demo

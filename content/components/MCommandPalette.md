@@ -157,23 +157,23 @@ const darkMode = ref(false)
 const items = computed(() => [
   {
     id: 'orders',
-    label: 'Przejdź do zamówień',
-    group: 'Nawigacja',
+    label: 'Go to orders',
+    group: 'Navigation',
     icon: 'list_alt',
     shortcut: 'G O',
     onSelect: () => console.log('/orders'),
   },
   {
     id: 'baskets',
-    label: 'Podgląd koszyków',
-    group: 'Nawigacja',
+    label: 'Basket overview',
+    group: 'Navigation',
     icon: 'shopping_basket',
     onSelect: () => console.log('/baskets'),
   },
   {
     id: 'theme',
-    label: darkMode.value ? 'Przełącz na tryb jasny' : 'Przełącz na tryb ciemny',
-    group: 'Wygląd',
+    label: darkMode.value ? 'Switch to light mode' : 'Switch to dark mode',
+    group: 'Appearance',
     icon: 'contrast',
     onSelect: () => {
       darkMode.value = !darkMode.value
@@ -187,11 +187,11 @@ const items = computed(() => [
     v-model="open"
     :items="items"
     hotkey="p"
-    placeholder="Wpisz polecenie..."
-    no-results-text="Brak pasujących poleceń"
-    navigate-hint="nawigacja"
-    select-hint="wybierz"
-    close-hint="zamknij"
+    placeholder="Type a command..."
+    no-results-text="No matching commands"
+    navigate-hint="navigate"
+    select-hint="select"
+    close-hint="close"
   />
 </template>
 ```

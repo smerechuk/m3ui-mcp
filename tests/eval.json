@@ -194,9 +194,9 @@
   },
   {
    "id": "q24",
-   "query": "polish translation of component texts",
+   "query": "translate component texts to German",
    "expected": [
-    "recipe:polish-locale",
+    "recipe:app-locale",
     "composable:useLocale",
     "guideline:i18n"
    ]

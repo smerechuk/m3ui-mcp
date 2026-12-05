@@ -135,13 +135,13 @@ const extractedSeed = ref<string>()
     <template #default="{ seed, ready }">
       <MCard class="space-y-3 bg-surface-container-low p-5">
         <div class="flex items-center justify-between">
-          <h3 class="text-title-medium">Strefa pakowania VIP</h3>
+          <h3 class="text-title-medium">VIP packing zone</h3>
           <MChip v-if="ready && seed">{{ seed }}</MChip>
         </div>
         <p class="text-body-medium text-on-surface-variant">
-          Wykryty kolor przewodni: {{ extractedSeed ?? 'ładowanie...' }}
+          Detected seed colour: {{ extractedSeed ?? 'loading...' }}
         </p>
-        <MButton icon="local_shipping">Generuj list przewozowy</MButton>
+        <MButton icon="local_shipping">Generate waybill</MButton>
       </MCard>
     </template>
   </MScheme>
@@ -154,7 +154,7 @@ const extractedSeed = ref<string>()
 <!-- nuxt -->
 <template>
   <MScheme seed="#b82000" variant="vibrant" class="rounded-xl bg-surface-container p-4">
-    <MButton icon="priority_high">Pilne wydanie</MButton>
+    <MButton icon="priority_high">Urgent dispatch</MButton>
   </MScheme>
 </template>
 ```

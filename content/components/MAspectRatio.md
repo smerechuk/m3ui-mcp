@@ -68,7 +68,7 @@ import { MAspectRatio } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MAspectRatio ratio="16/9" class="rounded-lg bg-surface-container">
-    <img src="/pallet-photo.jpg" alt="Zdjęcie palety" class="h-full w-full object-cover" />
+    <img src="/pallet-photo.jpg" alt="Pallet photo" class="h-full w-full object-cover" />
   </MAspectRatio>
 </template>
 ```
@@ -89,7 +89,7 @@ const props = defineProps<{
     <MAspectRatio v-for="item in props.items" :key="item.sku" :ratio="1" class="rounded-xl bg-surface-container">
       <img :src="item.image" :alt="item.sku" class="h-full w-full object-cover" />
       <MAbsolute v-if="item.damaged" placement="top-right" :offset="8">
-        <span class="rounded-full bg-error px-2 py-0.5 text-label-small text-on-error">Uszkodzone</span>
+        <span class="rounded-full bg-error px-2 py-0.5 text-label-small text-on-error">Damaged</span>
       </MAbsolute>
       <MAbsolute placement="bottom-left" :offset="8">
         <MText variant="label-small" class="rounded bg-scrim/70 px-1.5 py-0.5 text-white">
@@ -123,7 +123,7 @@ const props = defineProps<{
       />
       <MCenter v-else class="h-full flex-col gap-2">
         <MIcon name="videocam_off" :size="32" class="text-on-surface-variant" />
-        <MText variant="body-small" color="on-surface-variant">Brak obrazu ze stanowiska</MText>
+        <MText variant="body-small" color="on-surface-variant">No image from the station</MText>
       </MCenter>
       <MAbsolute placement="top-left" :offset="8">
         <MBox surface="inverse" padding="xs" rounded="md" class="px-2 text-label-small">

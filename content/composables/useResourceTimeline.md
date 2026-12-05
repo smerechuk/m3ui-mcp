@@ -73,7 +73,7 @@ const timeline = useResourceTimeline()
 
 <template>
   <p class="px-4 py-2 text-body-medium" role="status">
-    {{ timeline.conflicts.value.size ? `Konflikty: ${timeline.conflicts.value.size}` : 'Brak konfliktów' }}
+    {{ timeline.conflicts.value.size ? `Conflicts: ${timeline.conflicts.value.size}` : 'No conflicts' }}
   </p>
 </template>
 ```
@@ -121,7 +121,7 @@ function next() {
 </script>
 
 <template>
-  <MButton variant="text" icon="warning" :disabled="!timeline.conflicts.value.size" @click="next">Następny konflikt</MButton>
+  <MButton variant="text" icon="warning" :disabled="!timeline.conflicts.value.size" @click="next">Next conflict</MButton>
 </template>
 ```
 
@@ -174,7 +174,7 @@ const timeline = useM3ResourceTimeline()
 </script>
 
 <template>
-  <p>Rezerwacji: {{ timeline.events.value.length }}</p>
+  <p>Bookings: {{ timeline.events.value.length }}</p>
 </template>
 ```
 
@@ -194,7 +194,7 @@ const count = computed(() => timeline.conflicts.value.size)
 </script>
 
 <template>
-  <MChip v-if="count" tone="error" icon="warning">Nakładające się zmiany: {{ count }}</MChip>
+  <MChip v-if="count" tone="error" icon="warning">Overlapping shifts: {{ count }}</MChip>
 </template>
 ```
 

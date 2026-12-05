@@ -62,7 +62,7 @@ verified:
 
 ## Accessibility
 
-- The accessible name is `label` ("Copy") and becomes `copiedLabel` ("Copied") during the success state. These strings are plain props with English defaults, not `M3Locale` keys: always pass Polish text in a Polish interface (source: pkg:src/components/MCopyButton.vue:37-38; pkg:src/components/MCopyButton.vue:71).
+- The accessible name is `label` ("Copy") and becomes `copiedLabel` ("Copied") during the success state. These strings are plain props with English defaults, not `M3Locale` keys: always pass translated text in a non-English interface (source: pkg:src/components/MCopyButton.vue:37-38; pkg:src/components/MCopyButton.vue:71).
 - There is no live region: a screen reader may not announce the change to "Copied". For important copies also show a visible message or a snackbar from the `copied` handler (inferred from source: pkg:src/components/MCopyButton.vue:68-77).
 - Same touch-target caveat as `MIconButton`: `sm` is 40px; use `size="md"` or a pixel number of 48 or more for touch (inferred from source: pkg:src/components/MIconButton.vue:126-139).
 
@@ -155,8 +155,8 @@ defineProps<{ orderNumber: string }>()
     <MCopyButton
       :value="orderNumber"
       size="md"
-      label="Kopiuj numer zamówienia"
-      copied-label="Skopiowano"
+      label="Copy order number"
+      copied-label="Kopiert"
     />
   </div>
 </template>
@@ -169,7 +169,7 @@ defineProps<{ orderNumber: string }>()
 - On insecure origins (HTTP on a LAN address for a warehouse tablet, for example) the Clipboard API is unavailable and every click emits `error`: handle that event (inferred from source: pkg:src/components/MCopyButton.vue:55; pkg:src/components/MCopyButton.vue:60-62).
 - Not forwarded: `color`, `contentColor`, `iconSize`, `to`, `checked`; the success state is shown only by the icon and the accessible name (source: pkg:src/components/MCopyButton.vue:68-77).
 - `click` is not a declared emit, so a parent `@click` on `MCopyButton` falls through to the inner `MIconButton` root and runs in addition to the copy handler (it fires even while `disabled` is false but before the async copy has finished, and regardless of whether the copy succeeds). Use `@copied` / `@error` for logic that depends on the result. `class` and other attributes also fall through to the `<button>` (source: pkg:src/components/MCopyButton.vue:47; pkg:src/components/MCopyButton.vue:68-77).
-- The accessible name is `label` ("Copy") or `copiedLabel` ("Copied") in English by default; they are not taken from `M3Locale`, so pass Polish strings (`label="Kopiuj"`, `copied-label="Skopiowano"`) (source: pkg:src/components/MCopyButton.vue:37-38; pkg:src/components/MCopyButton.vue:71).
+- The accessible name is `label` ("Copy") or `copiedLabel` ("Copied") in English by default; they are not taken from `M3Locale`, so pass translated strings (`label="Kopieren"`, `copied-label="Kopiert"` for German) (source: pkg:src/components/MCopyButton.vue:37-38; pkg:src/components/MCopyButton.vue:71).
 - Layout is that of `MIconButton`: an inline-flex `shrink-0` square with inline `width`/`height` from `size`; `w-*` classes do not resize it (source: pkg:src/components/MIconButton.vue:188-191; pkg:src/components/MIconButton.vue:260).
 
 ## Demo

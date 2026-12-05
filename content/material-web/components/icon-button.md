@@ -94,4 +94,4 @@ radii per tier match the Expressive tokens (source: pkg:src/components/MIconButt
 ## Practical notes
 
 Icon-only actions on the warehouse phone (scan, clear, back) should be `size="md"` (56px) or have a 48px wrapper;
-always pass `label` in Polish (e.g. `label="Skanuj"`).
+always pass `label` in the app language (e.g. `label="Scan"`).

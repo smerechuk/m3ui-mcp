@@ -5,7 +5,7 @@ devices: [desktop]
 components: [MMenuBar, MIconButton, MSegmentedButton]
 composables: [useTheme, useColorPalette]
 guidelines: [layout-adaptive, dark-mode-and-contrast]
-keywords: [electron, desktop app, title bar, titlebar, window controls, frameless window, menu bar, mtitlebar, useelectronwindow, m3ui-vue/electron, taskbar progress, badge, accent color, aplikacja desktopowa, pasek tytułu]
+keywords: [electron, desktop app, title bar, titlebar, window controls, frameless window, menu bar, mtitlebar, useelectronwindow, m3ui-vue/electron, taskbar progress, badge, accent color]
 sources:
   - "docs@a6729cf:src/pages/integrations/ElectronPage.vue:9-96"
   - "docs@a6729cf:src/pages/integrations/ElectronPage.vue:111-147"
@@ -84,16 +84,16 @@ const win = useElectronWindow()
 const wrap = ref(true)
 
 const menus = computed<MenuBarMenu[]>(() => [
-  { label: 'Plik', items: [{ label: 'Nowy', icon: 'add', shortcut: 'Ctrl+N', id: 'new' }, { divider: true }, { label: 'Zakończ', icon: 'logout', danger: true, onSelect: () => win.close() }] },
-  { label: 'Widok', items: [{ label: 'Zawijaj wiersze', checked: wrap.value, onSelect: () => (wrap.value = !wrap.value) }] },
+  { label: 'File', items: [{ label: 'New', icon: 'add', shortcut: 'Ctrl+N', id: 'new' }, { divider: true }, { label: 'Quit', icon: 'logout', danger: true, onSelect: () => win.close() }] },
+  { label: 'View', items: [{ label: 'Wrap lines', checked: wrap.value, onSelect: () => (wrap.value = !wrap.value) }] },
 ])
 </script>
 
 <template>
   <div class="flex h-full flex-col bg-surface text-on-surface">
-    <MTitleBar title="Notatki" :icon="icon" color="surface-container" :menus="menus">
+    <MTitleBar title="Notes" :icon="icon" color="surface-container" :menus="menus">
       <template #end>
-        <MIconButton :icon="isDark ? 'light_mode' : 'dark_mode'" label="Motyw" @click="cycle()" />
+        <MIconButton :icon="isDark ? 'light_mode' : 'dark_mode'" label="Theme" @click="cycle()" />
       </template>
     </MTitleBar>
     <main class="min-h-0 flex-1 overflow-auto">…</main>

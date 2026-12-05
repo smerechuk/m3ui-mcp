@@ -113,7 +113,7 @@ onMounted(async () => {
 
 <template>
   <MBar
-    title="Stanowisko pakowania"
+    title="Packing station"
     icon="/logo.svg"
     title-align="center"
     :maximized="maximized"
@@ -145,10 +145,10 @@ function closeWindow() {
 <template>
   <MBar :platform="platform" :height="40" :minimizable="false" @close="closeWindow()">
     <template #icon><img src="/logo.svg" alt="" class="h-5 w-5" /></template>
-    <template #title>Magazyn</template>
-    <button type="button" class="px-3 text-label-large" :aria-pressed="tab === 'orders'" @click="tab = 'orders'">Zamówienia</button>
+    <template #title>Warehouse</template>
+    <button type="button" class="px-3 text-label-large" :aria-pressed="tab === 'orders'" @click="tab = 'orders'">Orders</button>
     <template #trailing>
-      <MIconButton icon="settings" label="Ustawienia" />
+      <MIconButton icon="settings" label="Settings" />
     </template>
   </MBar>
 </template>

@@ -55,13 +55,13 @@ Pure and synchronous; the country table is built once when the module loads. Saf
 <script setup lang="ts">
 import { parsePhone } from '@m3ui-vue/m3ui-vue'
 
-const p = parsePhone('+48 123 456 789')
-// p?.country.iso2 === 'PL', p?.national === '123456789'
+const p = parsePhone('+44 7911 123456')
+// p?.country.iso2 === 'GB', p?.national === '7911123456'
 </script>
 
 <template>
   <p v-if="p">{{ p.country.iso2 }}: {{ p.national }}</p>
-  <p v-else>Nie jest numerem międzynarodowym</p>
+  <p v-else>Not an international number</p>
 </template>
 ```
 
@@ -91,7 +91,7 @@ const parsed = computed(() => parsePhone(props.phone, props.homeCountry))
 ```ts
 import { parsePhone, isValidPhone } from '@m3ui-vue/m3ui-vue'
 
-/** '0048 123-456-789' or '+48 (123) 456 789' becomes '+48123456789'; anything else is null. */
+/** '0044 7911-123-456' or '+44 (7911) 123 456' becomes '+447911123456'; anything else is null. */
 export function toE164(raw: string, prefer?: string): string | null {
   const p = parsePhone(raw, prefer)
   if (!p) return null

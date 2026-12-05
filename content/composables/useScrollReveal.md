@@ -69,7 +69,7 @@ useScrollReveal(box)
 </script>
 
 <template>
-  <section ref="box" class="rounded-lg bg-surface-container p-6">Pojawiam się przy przewijaniu</section>
+  <section ref="box" class="rounded-lg bg-surface-container p-6">I appear on scroll</section>
 </template>
 ```
 
@@ -81,7 +81,7 @@ import { ref } from 'vue'
 import { MCard, useScrollReveal } from '@m3ui-vue/m3ui-vue'
 
 const items = ref<HTMLElement[]>([])
-const orders = ['Zamówienie A', 'Zamówienie B', 'Zamówienie C', 'Zamówienie D']
+const orders = ['Order A', 'Order B', 'Order C', 'Order D']
 
 // the array filled by the v-for refs is watched, so rows added later are observed too;
 // null (not an empty array) until the rows exist keeps server rendering safe
@@ -121,7 +121,7 @@ const { stop } = useScrollReveal(() => (root.value ? [...root.value.children] : 
   <div ref="root" class="grid grid-cols-2 gap-4">
     <div v-for="n in 6" :key="n" class="h-40 rounded-xl bg-primary-container" />
   </div>
-  <button type="button" @click="stop">Wyłącz animację</button>
+  <button type="button" @click="stop">Turn off the animation</button>
 </template>
 ```
 

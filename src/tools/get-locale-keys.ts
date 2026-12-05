@@ -7,7 +7,7 @@ export default defineTool({
   name: 'get_locale_keys',
   title: 'List M3Locale keys (built-in texts)',
   description:
-    'Keys of the `M3Locale` object (the library\'s built-in texts: "Search...", "No results", "Close", dialog buttons, date and table labels) with the English default and the components that use each key, plus the shipped presets (es, fr, pt, de, ja, zh, ko; there is no Polish preset: write a `Partial<M3Locale>` and pass it to `createM3UI({ locale })` or the Nuxt option `m3ui.locale`; see the recipe polish-locale). Filter by `prefix` (key start, case-insensitive), `component` (keys used by one component) or `query` (substring of key or English text).',
+    'Keys of the `M3Locale` object (the library\'s built-in texts: "Search...", "No results", "Close", dialog buttons, date and table labels) with the English default and the components that use each key, plus the shipped presets (listed in the answer; start from one and override single keys, or write a `Partial<M3Locale>` for a language without a preset, and pass it to `createM3UI({ locale })` or the Nuxt option `m3ui.locale`; see the recipe app-locale). Filter by `prefix` (key start, case-insensitive), `component` (keys used by one component) or `query` (substring of key or English text).',
   shape: {
     prefix: z.string().optional().describe('Key prefix, e.g. "date", "table", "pagination".'),
     component: z.string().optional().describe('Component name, e.g. "MDataTable": keys it uses.'),
@@ -25,11 +25,11 @@ export default defineTool({
       return true
     })
     const keys = allKeys
-    const polishNote
-      = 'No Polish preset ships with the library: copy the keys you need into a `Partial<M3Locale>` (missing keys fall back to English).'
+    const customNote
+      = 'For a language without a preset, copy the keys you need into a `Partial<M3Locale>` (missing keys fall back to English).'
     const filters = [prefix && `prefix=${prefix}`, component && `component=${args.component}`, query && `query=${args.query}`].filter(Boolean).join(', ')
     const lines = [`# M3Locale keys${filters ? ` (${filters})` : ''}: ${keys.length} of ${file.keys.length}`, '']
-    lines.push(`Presets: ${file.presets.map(p => `${code(p.name)} (${p.lang})`).join(', ') || '—'} from ${code(file.presets[0]?.entry ?? '@m3ui-vue/m3ui-vue/locales')}; English is built in. ${polishNote}`)
+    lines.push(`Presets: ${file.presets.map(p => `${code(p.name)} (${p.lang})`).join(', ') || '—'} from ${code(file.presets[0]?.entry ?? '@m3ui-vue/m3ui-vue/locales')}; English is built in. ${customNote}`)
     lines.push('')
     if (!keys.length) {
       lines.push('No keys match. Call without filters, or try a shorter prefix.')

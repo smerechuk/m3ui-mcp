@@ -86,7 +86,7 @@ const data = { id: 42, status: 'packed', items: ['SKU-1', 'SKU-2'] }
 </template>
 ```
 
-### Typical: collapsed by default with Polish labels
+### Typical: collapsed by default with custom labels
 
 ```vue
 <script setup lang="ts">
@@ -104,15 +104,15 @@ const orderPayload = {
 }
 
 const labels: JsonViewerLabels = {
-  elements: '{count, plural, one {# pozycja} few {# pozycje} many {# pozycji} other {# pozycji}}',
-  fields: '{count, plural, one {# pole} few {# pola} many {# pól} other {# pola}}',
+  elements: '{count, plural, one {# item} other {# items}}',
+  fields: '{count, plural, one {# field} other {# fields}}',
 }
 </script>
 
 <template>
   <MJsonViewer
     :data="orderPayload"
-    root-name="zamowienie"
+    root-name="order"
     :expand-depth="1"
     :labels="labels"
   />

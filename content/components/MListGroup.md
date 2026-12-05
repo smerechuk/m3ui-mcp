@@ -85,10 +85,10 @@ import { MList, MListGroup, MListItem } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MList aria-label="Konto">
-    <MListGroup title="Profil">
-      <MListItem title="Imię i nazwisko" icon="person" />
-      <MListItem title="Adres e-mail" icon="mail" />
+  <MList aria-label="Account">
+    <MListGroup title="Profile">
+      <MListItem title="Full name" icon="person" />
+      <MListItem title="Email address" icon="mail" />
     </MListGroup>
   </MList>
 </template>
@@ -102,14 +102,14 @@ import { MList, MListGroup, MListItem } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MList segmented aria-label="Ustawienia">
-    <MListGroup title="Skaner">
-      <MListItem title="Dźwięk" subtitle="Sygnał po każdym skanie" icon="volume_up" clickable />
-      <MListItem title="Latarka" subtitle="Włączana automatycznie" icon="flashlight_on" clickable />
+  <MList segmented aria-label="Settings">
+    <MListGroup title="Scanner">
+      <MListItem title="Sound" subtitle="A beep after each scan" icon="volume_up" clickable />
+      <MListItem title="Torch" subtitle="Turned on automatically" icon="flashlight_on" clickable />
     </MListGroup>
-    <MListGroup title="Konto">
-      <MListItem title="Zmień hasło" icon="lock" clickable />
-      <MListItem title="Wyloguj" icon="logout" clickable />
+    <MListGroup title="Account">
+      <MListItem title="Change password" icon="lock" clickable />
+      <MListItem title="Sign out" icon="logout" clickable />
     </MListGroup>
   </MList>
 </template>
@@ -123,18 +123,18 @@ import { ref } from 'vue'
 import { MList, MListGroup, MListItem } from '@m3ui-vue/m3ui-vue'
 
 const selected = ref<string | null>('2041')
-const urgent = [{ id: '2041', name: 'Zbiórka 2041' }]
-const normal = [{ id: '2042', name: 'Zbiórka 2042' }, { id: '2043', name: 'Zbiórka 2043' }]
+const urgent = [{ id: '2041', name: 'Pick list 2041' }]
+const normal = [{ id: '2042', name: 'Pick list 2042' }, { id: '2043', name: 'Pick list 2043' }]
 </script>
 
 <template>
-  <MList v-model:selected="selected" selectable aria-label="Zbiórki do wykonania">
+  <MList v-model:selected="selected" selectable aria-label="Pick lists to do">
     <MListGroup inset>
-      <template #title>Pilne ({{ urgent.length }})</template>
+      <template #title>Urgent ({{ urgent.length }})</template>
       <MListItem v-for="c in urgent" :key="c.id" :value="c.id" :title="c.name" icon="priority_high" />
     </MListGroup>
     <MListGroup inset>
-      <template #title>Pozostałe ({{ normal.length }})</template>
+      <template #title>Other ({{ normal.length }})</template>
       <MListItem v-for="c in normal" :key="c.id" :value="c.id" :title="c.name" icon="shopping_basket" />
     </MListGroup>
   </MList>
@@ -152,12 +152,12 @@ defineProps<{ today: Collection[]; earlier: Collection[] }>()
 </script>
 
 <template>
-  <MList :lines="2" aria-label="Zbiórki">
-    <MListGroup title="Dzisiaj">
-      <MListItem v-for="c in today" :key="c.id" :title="c.name" :subtitle="`${c.orders} zamówień`" icon="shopping_basket" />
+  <MList :lines="2" aria-label="Pick lists">
+    <MListGroup title="Today">
+      <MListItem v-for="c in today" :key="c.id" :title="c.name" :subtitle="`${c.orders} orders`" icon="shopping_basket" />
     </MListGroup>
-    <MListGroup v-if="earlier.length" title="Wcześniej">
-      <MListItem v-for="c in earlier" :key="c.id" :title="c.name" :subtitle="`${c.orders} zamówień`" icon="history" />
+    <MListGroup v-if="earlier.length" title="Earlier">
+      <MListItem v-for="c in earlier" :key="c.id" :title="c.name" :subtitle="`${c.orders} orders`" icon="history" />
     </MListGroup>
   </MList>
 </template>

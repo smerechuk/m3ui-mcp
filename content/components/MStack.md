@@ -73,8 +73,8 @@ import { MStack, MBox } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MStack gap="sm">
-    <MBox surface="container" padding="sm" rounded="md">Krok 1: Zeskanuj koszyk</MBox>
-    <MBox surface="container" padding="sm" rounded="md">Krok 2: Zeskanuj produkt</MBox>
+    <MBox surface="container" padding="sm" rounded="md">Step 1: Scan the basket</MBox>
+    <MBox surface="container" padding="sm" rounded="md">Step 2: Scan the product</MBox>
   </MStack>
 </template>
 ```
@@ -89,14 +89,14 @@ import { MStack, MButton, MCard } from '@m3ui-vue/m3ui-vue'
 <template>
   <MStack gap="lg" class="max-w-md">
     <MCard variant="outlined" class="p-4">
-      <p class="text-title-medium">Zamówienie #4821</p>
-      <p class="mt-1 text-body-medium text-on-surface-variant">3 pozycje gotowe do pakowania</p>
+      <p class="text-title-medium">Order #4821</p>
+      <p class="mt-1 text-body-medium text-on-surface-variant">3 items ready to pack</p>
     </MCard>
 
     <MStack direction="row" gap="sm" justify="end" align="center">
-      <MButton variant="text">Anuluj</MButton>
-      <MButton variant="tonal">Drukuj etykietę</MButton>
-      <MButton>Zatwierdź</MButton>
+      <MButton variant="text">Cancel</MButton>
+      <MButton variant="tonal">Print label</MButton>
+      <MButton>Approve</MButton>
     </MStack>
   </MStack>
 </template>
@@ -122,9 +122,9 @@ const props = defineProps<{
     align="center"
     class="w-fit rounded-lg border border-outline-variant bg-surface-container-low py-2 text-body-medium"
   >
-    <span class="px-3">Kurier: <strong>{{ props.courier }}</strong></span>
-    <span class="px-3">Waga: <strong>{{ props.weightKg.toFixed(1) }} kg</strong></span>
-    <span class="px-3">Paczki: <strong>{{ props.packagesCount }}</strong></span>
+    <span class="px-3">Courier: <strong>{{ props.courier }}</strong></span>
+    <span class="px-3">Weight: <strong>{{ props.weightKg.toFixed(1) }} kg</strong></span>
+    <span class="px-3">Parcels: <strong>{{ props.packagesCount }}</strong></span>
   </MStack>
 </template>
 ```
@@ -135,9 +135,9 @@ const props = defineProps<{
 <!-- nuxt -->
 <template>
   <MStack divider class="rounded-lg border border-outline-variant bg-surface">
-    <div class="p-3">Magazyn główny (A1–A12)</div>
-    <div class="p-3">Strefa pakowania (P1–P4)</div>
-    <div class="p-3">Rampa wysyłkowa (R1–R2)</div>
+    <div class="p-3">Main warehouse (A1–A12)</div>
+    <div class="p-3">Packing zone (P1–P4)</div>
+    <div class="p-3">Shipping dock (R1–R2)</div>
   </MStack>
 </template>
 ```

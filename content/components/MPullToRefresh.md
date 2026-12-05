@@ -89,7 +89,7 @@ import { MPullToRefresh } from '@m3ui-vue/m3ui-vue'
 <template>
   <!-- a bounded height is required -->
   <MPullToRefresh class="h-80" @refresh="() => {}">
-    <p class="p-4">Treść do przewijania</p>
+    <p class="p-4">Scrollable content</p>
   </MPullToRefresh>
 </template>
 ```
@@ -146,7 +146,7 @@ async function onRefresh() {
 <template>
   <div class="flex h-96 flex-col gap-2">
     <MButton variant="text" @click="editing = !editing">
-      {{ editing ? 'Zakończ edycję' : 'Edytuj' }}
+      {{ editing ? 'Finish editing' : 'Edit' }}
     </MButton>
     <MPullToRefresh
       ref="pane"
@@ -158,7 +158,7 @@ async function onRefresh() {
       :refreshing="refreshing"
       @refresh="onRefresh"
     >
-      <div class="p-4">Zawartość</div>
+      <div class="p-4">Content</div>
     </MPullToRefresh>
   </div>
 </template>

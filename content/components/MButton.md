@@ -45,7 +45,7 @@ verified:
 
 ### When to use
 
-- The visible, labelled action of a form, dialog, card or screen: "Zapisz", "Potwierdź", "Anuluj" (source: https://m3.material.io/components/buttons/guidelines).
+- The visible, labelled action of a form, dialog, card or screen: "Save", "Confirm", "Cancel" (source: https://m3.material.io/components/buttons/guidelines).
 - Emphasis comes from the variant: `filled` for the one primary action, `tonal` for a secondary one, `outlined` and `text` for lower-priority ones, `elevated` when a button must stand out from a patterned surface (source: https://m3.material.io/components/buttons/guidelines).
 - Navigation that should look like a button: pass `to` and it renders a `RouterLink` (source: pkg:src/components/MButton.vue:75).
 
@@ -84,7 +84,7 @@ verified:
 - A CSS `color` therefore changes every variant: `filled`, `text` and `elevated` through `primary`, `tonal` through the tinted `secondary-container`, and the label of `outlined` (its border stays `outline-variant`) (source: pkg:src/components/MButton.vue:81-95; pkg:src/components/MButton.vue:172-199).
 - Do not add `rounded-*`, `h-*` or `px-*` classes to resize or reshape; use `size` and `shape` (they carry matching padding and icon sizes).
 - `class` and other attributes fall through to the root element (single-root component), which is how you add `w-full` (inferred from source: pkg:src/components/MButton.vue:202-222).
-- Layout contract: the root is `inline-flex` with `items-center justify-center`, a fixed tier height (`h-8`, `h-10`, `h-14`, `h-24`, `h-[136px]`) and `whitespace-nowrap`. Since 1.11.0 it no longer has `overflow-hidden` (the state layer rounds itself and the ripple clips in its own layer). It is content-wide (not full-width) and has no `shrink-0`, `min-w-0` or `truncate`: a long label (for example Polish "Potwierdź zebranie wszystkich pozycji") never wraps, so inside a narrow flex or grid cell it spills past the pill edge without an ellipsis. Shorten the label or give the button `w-full` and a smaller `size` (source: pkg:src/components/MButton.vue:106-117; pkg:src/components/MButton.vue:151-160).
+- Layout contract: the root is `inline-flex` with `items-center justify-center`, a fixed tier height (`h-8`, `h-10`, `h-14`, `h-24`, `h-[136px]`) and `whitespace-nowrap`. Since 1.11.0 it no longer has `overflow-hidden` (the state layer rounds itself and the ripple clips in its own layer). It is content-wide (not full-width) and has no `shrink-0`, `min-w-0` or `truncate`: a long label (for example "Confirm that all items were picked") never wraps, so inside a narrow flex or grid cell it spills past the pill edge without an ellipsis. Shorten the label or give the button `w-full` and a smaller `size` (source: pkg:src/components/MButton.vue:106-117; pkg:src/components/MButton.vue:151-160).
 
 ## Accessibility
 
@@ -197,10 +197,10 @@ async function confirm() {
 <template>
   <div class="flex flex-col gap-3">
     <MButton size="md" class="w-full" icon="check" :loading="busy" @click="confirm">
-      Potwierdź zebranie
+      Confirm picking
     </MButton>
     <MButton size="md" class="w-full" variant="outlined" :disabled="busy">
-      Pomiń pozycję
+      Skip item
     </MButton>
   </div>
 </template>

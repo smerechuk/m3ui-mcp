@@ -85,9 +85,9 @@ import { MMap, MMapPopup } from '@m3ui-vue/m3ui-vue/map'
 </script>
 
 <template>
-  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[21.01, 52.23]" :zoom="12" class="h-96 w-full">
-    <MMapPopup :lng-lat="[21.01, 52.23]">
-      <p class="font-medium">Centrum dystrybucji</p>
+  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[13.4, 52.52]" :zoom="12" class="h-96 w-full">
+    <MMapPopup :lng-lat="[13.4, 52.52]">
+      <p class="font-medium">Distribution center</p>
     </MMapPopup>
   </MMap>
 </template>
@@ -102,7 +102,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { MMap, MMapPopup } from '@m3ui-vue/m3ui-vue/map'
 
 const open = ref(false)
-const clicked = ref<[number, number]>([21.01, 52.23])
+const clicked = ref<[number, number]>([13.4, 52.52])
 
 function onMapClick(e: { lngLat: { lng: number; lat: number } }) {
   clicked.value = [e.lngLat.lng, e.lngLat.lat]
@@ -113,14 +113,14 @@ function onMapClick(e: { lngLat: { lng: number; lat: number } }) {
 <template>
   <MMap
     map-style="https://demotiles.maplibre.org/style.json"
-    :center="[21.01, 52.23]"
+    :center="[13.4, 52.52]"
     :zoom="12"
     class="h-96 w-full rounded-xl"
     @click="onMapClick"
   >
     <MMapPopup v-model:open="open" :lng-lat="clicked">
       <div class="flex flex-col gap-1">
-        <span class="text-label-large">Wybrany punkt</span>
+        <span class="text-label-large">Selected point</span>
         <span class="text-body-small text-on-surface-variant">
           {{ clicked[0].toFixed(4) }}, {{ clicked[1].toFixed(4) }}
         </span>
@@ -140,7 +140,7 @@ import { MButton } from '@m3ui-vue/m3ui-vue'
 import { MMap, MMapGeoJson, MMapPopup } from '@m3ui-vue/m3ui-vue/map'
 
 const open = ref(false)
-const popupPos = ref<[number, number]>([19.94, 50.06])
+const popupPos = ref<[number, number]>([11.575, 48.137])
 const selectedGate = ref('')
 
 const gates = {
@@ -148,8 +148,8 @@ const gates = {
   features: [
     {
       type: 'Feature' as const,
-      geometry: { type: 'Point' as const, coordinates: [19.94, 50.06] },
-      properties: { name: 'Brama Północna' },
+      geometry: { type: 'Point' as const, coordinates: [11.575, 48.137] },
+      properties: { name: 'North Gate' },
     },
   ],
 }
@@ -164,7 +164,7 @@ function onFeatureClick(e: { lngLat: { lng: number; lat: number }; features?: Ar
 </script>
 
 <template>
-  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[19.94, 50.06]" :zoom="13" class="h-[420px] w-full rounded-2xl">
+  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[11.575, 48.137]" :zoom="13" class="h-[420px] w-full rounded-2xl">
     <MMapGeoJson :data="gates" interactive @click="onFeatureClick" />
     <MMapPopup
       v-model:open="open"
@@ -175,7 +175,7 @@ function onFeatureClick(e: { lngLat: { lng: number; lat: number }; features?: Ar
     >
       <div class="flex flex-col gap-2">
         <span class="text-title-small">{{ selectedGate }}</span>
-        <MButton size="xs" variant="tonal" @click="open = false">Zamknij</MButton>
+        <MButton size="xs" variant="tonal" @click="open = false">Close</MButton>
       </div>
     </MMapPopup>
   </MMap>
@@ -193,9 +193,9 @@ const open = ref(true)
 </script>
 
 <template>
-  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[16.92, 52.4]" :zoom="12" class="h-96 w-full rounded-xl">
-    <MMapPopup v-model:open="open" :lng-lat="[16.92, 52.4]" max-width="280px">
-      <p class="text-body-medium">Terminal logistyczny · Poznań</p>
+  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[12.37, 51.34]" :zoom="12" class="h-96 w-full rounded-xl">
+    <MMapPopup v-model:open="open" :lng-lat="[12.37, 51.34]" max-width="280px">
+      <p class="text-body-medium">Logistics terminal · Leipzig</p>
     </MMapPopup>
   </MMap>
 </template>

@@ -113,14 +113,14 @@ import { MNavigationSuite } from '@m3ui-vue/m3ui-vue'
 const current = ref<string | number>('home')
 const items = [
   { value: 'home', label: 'Start', icon: 'home' },
-  { value: 'search', label: 'Szukaj', icon: 'search' },
-  { value: 'settings', label: 'Ustawienia', icon: 'settings' },
+  { value: 'search', label: 'Search', icon: 'search' },
+  { value: 'settings', label: 'Settings', icon: 'settings' },
 ]
 </script>
 
 <template>
   <MNavigationSuite v-model="current" :items="items" class="h-dvh">
-    <p class="p-4 text-body-large">Widok: {{ current }}</p>
+    <p class="p-4 text-body-large">View: {{ current }}</p>
   </MNavigationSuite>
 </template>
 ```
@@ -134,10 +134,10 @@ import { MNavigationSuite } from '@m3ui-vue/m3ui-vue'
 
 const current = ref<string | number>('pick')
 const items = [
-  { value: 'pick', label: 'Zbieranie', icon: 'shopping_basket', badge: 3 },
-  { value: 'pack', label: 'Pakowanie', icon: 'package_2', badgeDot: true },
-  { value: 'scan', label: 'Skaner', icon: 'barcode_scanner' },
-  { value: 'reports', label: 'Raporty', icon: 'monitoring', disabled: true },
+  { value: 'pick', label: 'Picking', icon: 'shopping_basket', badge: 3 },
+  { value: 'pack', label: 'Packing', icon: 'package_2', badgeDot: true },
+  { value: 'scan', label: 'Scanner', icon: 'barcode_scanner' },
+  { value: 'reports', label: 'Reports', icon: 'monitoring', disabled: true },
 ]
 </script>
 
@@ -146,7 +146,7 @@ const items = [
     <template #default="{ layout }">
       <div class="p-4">
         <h1 class="text-title-large">{{ items.find((i) => i.value === current)?.label }}</h1>
-        <p class="text-body-medium text-on-surface-variant">Nawigacja: {{ layout }}</p>
+        <p class="text-body-medium text-on-surface-variant">Navigation: {{ layout }}</p>
       </div>
     </template>
   </MNavigationSuite>
@@ -167,17 +167,17 @@ const compactMode = ref(false)
 const layout = computed(() => (compactMode.value ? 'bar' : forced.value))
 
 const items = [
-  { value: 'inbox', label: 'Skrzynka', icon: 'inbox', to: '/inbox' },
-  { value: 'sent', label: 'Wysłane', icon: 'send', to: '/sent' },
+  { value: 'inbox', label: 'Inbox', icon: 'inbox', to: '/inbox' },
+  { value: 'sent', label: 'Sent', icon: 'send', to: '/sent' },
 ]
 </script>
 
 <template>
   <MNavigationSuite v-model="current" :items="items" :layout="layout" class="h-dvh">
     <template #fab>
-      <MFab icon="edit" label="Nowa wiadomość" />
+      <MFab icon="edit" label="New message" />
     </template>
-    <div class="p-4">Treść zachowuje stan przy zmianie nawigacji.</div>
+    <div class="p-4">The content keeps its state when the navigation changes.</div>
   </MNavigationSuite>
 </template>
 ```
@@ -190,9 +190,9 @@ const items = [
 const route = useRoute()
 
 const items = [
-  { value: '/pick', label: 'Zbieranie', icon: 'shopping_basket', to: '/pick' },
-  { value: '/pack', label: 'Pakowanie', icon: 'package_2', to: '/pack' },
-  { value: '/scan', label: 'Skaner', icon: 'barcode_scanner', to: '/scan' },
+  { value: '/pick', label: 'Picking', icon: 'shopping_basket', to: '/pick' },
+  { value: '/pack', label: 'Packing', icon: 'package_2', to: '/pack' },
+  { value: '/scan', label: 'Scanner', icon: 'barcode_scanner', to: '/scan' },
 ]
 
 // The route is the single source of truth; `to` navigates, v-model only reports

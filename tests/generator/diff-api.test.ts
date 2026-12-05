@@ -38,13 +38,13 @@ const changedApi = () => {
 }
 
 describe('diff-api', () => {
-  it('model z data/ i z api.json są równoważne: brak zmian', () => {
+  it('the models from data/ and from api.json are equivalent: no changes', () => {
     const d = diffModels(modelFromData(dataDir), modelFromApi(api))
     expect(hasChanges(d)).toBe(false)
     expect(d.versions.from).toBe(api.version)
   })
 
-  it('wykrywa dodane, usunięte i zmienione elementy API', () => {
+  it('detects added, removed and changed API items', () => {
     const d = diffModels(modelFromApi(api), modelFromApi(changedApi()))
     expect(hasChanges(d)).toBe(true)
     expect(d.versions).toEqual({ from: api.version, to: '9.9.9' })
@@ -60,7 +60,7 @@ describe('diff-api', () => {
     expect(d.locale.keys.removed).toEqual([api.locale.keys[0]])
   })
 
-  it('lista kart do przejrzenia wskazuje właściwe pliki z powodami', () => {
+  it('the list of cards to review points to the right files with reasons', () => {
     const newer = modelFromApi(changedApi())
     const d = diffModels(modelFromApi(api), newer)
     const review = reviewList(d, newer, paths)
@@ -73,7 +73,7 @@ describe('diff-api', () => {
     expect(formatMarkdown(d, review)).toContain('## Cards to review')
   })
 
-  it('zmiana typu wskazuje karty komponentów, które go używają', () => {
+  it('a type change points to the component cards that use it', () => {
     const a = clone()
     const t = a.types.find((x) => x.name === 'ActiveSeed') ?? a.types.find((x) => x.source.length > 20)
     t.source += '\n// changed'
@@ -84,7 +84,7 @@ describe('diff-api', () => {
     expect(Array.isArray(review)).toBe(true)
   })
 
-  it('wykrywa zmiany opisów i wskazuje użycia usuwanego typu ze starego modelu', () => {
+  it('detects description changes and points to uses of a removed type from the old model', () => {
     const a = clone()
     const button = a.components.find(c => c.name === 'MButton')
     button.description = 'Changed component description'
@@ -106,7 +106,7 @@ describe('diff-api', () => {
     expect(reviewList(diff, newModel, paths, oldModel).some(r => r.file === `content/components/${owner.name}.md`)).toBe(true)
   })
 
-  it('wiersz poleceń: --new z plikiem api.json, --json, --exit-code', () => {
+  it('command line: --new with an api.json file, --json, --exit-code', () => {
     const file = path.join(tmp, 'api-new.json')
     fs.writeFileSync(file, JSON.stringify(changedApi()))
     const cli = (args) => spawnSync(process.execPath, [path.join(TOOL_ROOT, 'scripts', 'diff-api.ts'), ...args], { encoding: 'utf8' })
@@ -119,6 +119,6 @@ describe('diff-api', () => {
     expect(out.changed).toBe(true)
     expect(out.diff.components.removed).toEqual(['MBadge'])
     expect(out.review.some((r) => r.file === 'content/components/MButton.md')).toBe(true)
-    expect(cli(['--old', path.join(tmp, 'nie-ma')]).status).toBe(2)
+    expect(cli(['--old', path.join(tmp, 'missing')]).status).toBe(2)
   })
 })

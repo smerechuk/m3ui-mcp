@@ -18,7 +18,7 @@ sources:
   - "pkg:src/index.ts:146"
   - "lib@ed784d6:CHANGELOG.md:152"
   - "nuxt:dist/module.mjs:65-72"
-verified: { by: "loop-szukaj-dalej", at: "2026-12-04", method: "source-read" }
+verified: { by: "loop-search-more", at: "2026-12-04", method: "source-read" }
 ---
 
 ## Summary
@@ -59,7 +59,7 @@ Pure functions over plain JSON: no DOM, no reactivity, safe on the server and in
 import { emptyValue, fieldVisible, isValueField, normalizeOptions } from '@m3ui-vue/m3ui-vue'
 import type { FormFieldSchema } from '@m3ui-vue/m3ui-vue'
 
-const company: FormFieldSchema = { type: 'text', name: 'company', label: 'Firma', visibleWhen: { field: 'invoice', equals: true } }
+const company: FormFieldSchema = { type: 'text', name: 'company', label: 'Company', visibleWhen: { field: 'invoice', equals: true } }
 
 fieldVisible(company, { invoice: false }) // false
 isValueField({ type: 'divider' }) // false
@@ -133,7 +133,7 @@ const initial = computed(() => Object.fromEntries((schema.value?.fields ?? []).f
 - They are not filter helpers: `createFilter` and `filterRows` work on `MFilterBuilder`'s `FilterGroup`, these on `MFormRenderer`'s `FormSchema` (source: pkg:src/index.ts:146; pkg:src/index.ts:376).
 - `fieldVisible` does not check that `c.field` exists: a typo in `visibleWhen.field` reads `undefined`, so `equals` never matches and the field stays hidden.
 - `emptyValue` returns the schema's `default` object itself, not a copy: mutating the value you get changes the schema (source: pkg:src/components/MFormRenderer.vue:90).
-- `normalizeOptions` keeps option objects as they are: `{ label: 'Tak', value: 'true' }` stores the string `'true'`, not `true`.
+- `normalizeOptions` keeps option objects as they are: `{ label: 'Yes', value: 'true' }` stores the string `'true'`, not `true`.
 
 ## Demo
 

@@ -103,7 +103,7 @@ import { MFloorPlan, MFloorPlanToolbar, MIconButton } from '@m3ui-vue/m3ui-vue'
 
 const planRef = ref<InstanceType<typeof MFloorPlan> | null>(null)
 const tables = ref([
-  { id: 't1', label: 'Stół 1', x: 220, y: 200, shape: 'rect' as const, seats: 0, width: 120, height: 60 },
+  { id: 't1', label: 'Table 1', x: 220, y: 200, shape: 'rect' as const, seats: 0, width: 120, height: 60 },
 ])
 const decor = ref([
   { id: 'd1', kind: 'door', x: 500, y: 580 },
@@ -115,8 +115,8 @@ const decor = ref([
     <MFloorPlanToolbar
       :plan="planRef"
       :tables="[
-        { name: 'Stół pakowania', shape: 'rect', seats: 0, width: 120, height: 60 },
-        { name: 'Wózek', shape: 'square', seats: 0, width: 60, height: 60 },
+        { name: 'Packing table', shape: 'rect', seats: 0, width: 120, height: 60 },
+        { name: 'Cart', shape: 'square', seats: 0, width: 60, height: 60 },
       ]"
       :decor="['door', 'window', 'column', 'label']"
       class="self-start"
@@ -124,7 +124,7 @@ const decor = ref([
       <template #end>
         <MIconButton
           icon="deselect"
-          label="Odznacz wszystko"
+          label="Deselect all"
           @click="planRef && (planRef.context.selection.value = [], planRef.context.picked.value = null)"
         />
       </template>
@@ -140,7 +140,7 @@ const decor = ref([
 <!-- nuxt -->
 <script setup lang="ts">
 const tables = ref([
-  { id: 's1', label: 'Strefa A', x: 200, y: 200, shape: 'square' as const, seats: 0, width: 80, height: 80 },
+  { id: 's1', label: 'Zone A', x: 200, y: 200, shape: 'square' as const, seats: 0, width: 80, height: 80 },
 ])
 const walls = ref([
   { id: 'w1', points: [[40, 40], [960, 40], [960, 560]] as [number, number][] },

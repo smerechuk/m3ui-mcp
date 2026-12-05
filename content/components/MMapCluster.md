@@ -108,9 +108,9 @@ const data = {
 const data = ref({
   type: 'FeatureCollection',
   features: [
-    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.01, 52.23] }, properties: {} },
-    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.02, 52.22] }, properties: {} },
-    { type: 'Feature', geometry: { type: 'Point', coordinates: [21.03, 52.24] }, properties: {} },
+    { type: 'Feature', geometry: { type: 'Point', coordinates: [13.4, 52.52] }, properties: {} },
+    { type: 'Feature', geometry: { type: 'Point', coordinates: [13.41, 52.51] }, properties: {} },
+    { type: 'Feature', geometry: { type: 'Point', coordinates: [13.42, 52.53] }, properties: {} },
   ],
 })
 </script>
@@ -131,8 +131,8 @@ import { MMap, MMapCluster } from '@m3ui-vue/m3ui-vue/map'
 const data = ref({
   type: 'FeatureCollection' as const,
   features: [
-    { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [18.65, 54.35] }, properties: { label: 'Gdańsk' } },
-    { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [21.01, 52.23] }, properties: { label: 'Warsaw' } },
+    { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [9.99, 53.55] }, properties: { label: 'Hamburg' } },
+    { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [13.4, 52.52] }, properties: { label: 'Berlin' } },
   ],
 })
 </script>

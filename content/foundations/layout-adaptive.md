@@ -185,8 +185,8 @@ job, not `MAppLayout`'s (inferred from source: pkg:dist/api.json).
 <script setup lang="ts">
 const tab = ref('tasks')
 const items = [
-  { value: 'tasks', label: 'Zadania', icon: 'task_alt' },
-  { value: 'history', label: 'Historia', icon: 'history' },
+  { value: 'tasks', label: 'Tasks', icon: 'task_alt' },
+  { value: 'history', label: 'History', icon: 'history' },
 ]
 const open = ref(false)
 </script>

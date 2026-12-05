@@ -139,9 +139,9 @@ interface ZoneItem {
 }
 
 const zones: ZoneItem[] = [
-  { value: 'A1', label: 'Regał A1', description: 'Drobnica', capacity: 80 },
-  { value: 'B2', label: 'Regał B2', description: 'Gabaryty', capacity: 35 },
-  { value: 'C1', label: 'Regał C1', description: 'Chłodnia', capacity: 60 },
+  { value: 'A1', label: 'Rack A1', description: 'Small parts', capacity: 80 },
+  { value: 'B2', label: 'Rack B2', description: 'Oversize', capacity: 35 },
+  { value: 'C1', label: 'Rack C1', description: 'Cold store', capacity: 60 },
 ]
 const activeZones = ref<Array<string | number>>(['A1'])
 </script>
@@ -152,9 +152,9 @@ const activeZones = ref<Array<string | number>>(['A1'])
     :items="zones"
     bare
     filterable
-    source-title="Wszystkie strefy"
-    target-title="Aktywne dla pracownika"
-    search-placeholder="Szukaj strefy"
+    source-title="All zones"
+    target-title="Active for the employee"
+    search-placeholder="Search zones"
   >
     <template #item="{ item, checked, side, move }">
       <MCard
@@ -169,7 +169,7 @@ const activeZones = ref<Array<string | number>>(['A1'])
           <MChip>{{ item.capacity }}%</MChip>
           <MIconButton
             :icon="side === 'source' ? 'arrow_forward' : 'arrow_back'"
-            :label="side === 'source' ? 'Dodaj' : 'Usuń'"
+            :label="side === 'source' ? 'Add' : 'Remove'"
             size="sm"
             @click="move"
           />
@@ -177,7 +177,7 @@ const activeZones = ref<Array<string | number>>(['A1'])
       </MCard>
     </template>
     <template #target-empty>
-      <p class="text-body-small text-on-surface-variant">Brak przypisanych stref</p>
+      <p class="text-body-small text-on-surface-variant">No zones assigned</p>
     </template>
   </MTransferList>
 </template>
@@ -189,9 +189,9 @@ const activeZones = ref<Array<string | number>>(['A1'])
 <!-- nuxt -->
 <script setup lang="ts">
 const roles = [
-  { value: 'pick', label: 'Kompletacja' },
-  { value: 'pack', label: 'Pakowanie' },
-  { value: 'admin', label: 'Kierownik' },
+  { value: 'pick', label: 'Picking' },
+  { value: 'pack', label: 'Packing' },
+  { value: 'admin', label: 'Manager' },
 ]
 const granted = ref<Array<string | number>>(['pick'])
 </script>
@@ -200,8 +200,8 @@ const granted = ref<Array<string | number>>(['pick'])
   <MTransferList
     v-model="granted"
     :items="roles"
-    source-title="Dostępne role"
-    target-title="Nadane role"
+    source-title="Available roles"
+    target-title="Granted roles"
   />
 </template>
 ```

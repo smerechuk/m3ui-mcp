@@ -173,7 +173,7 @@ function submit() {
 <template>
   <form class="flex flex-col gap-4" @submit.prevent="submit">
     <MCreditCardInput ref="form" v-model="card" show-name variant="outlined" />
-    <MButton type="submit">Zapłać</MButton>
+    <MButton type="submit">Pay</MButton>
   </form>
 </template>
 ```
@@ -208,7 +208,7 @@ defineExpose({ declined })
     @update:model-value="errors = {}"
     @complete="emit('complete', $event)"
   />
-  <p class="text-body-small text-on-surface-variant">Sieć: {{ brand }}</p>
+  <p class="text-body-small text-on-surface-variant">Network: {{ brand }}</p>
 </template>
 ```
 

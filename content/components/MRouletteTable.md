@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MRouletteTable }
 related: [MRoulette, MBetChip, settleRoulette]
-keywords: [roulette table, betting layout, bets, chips, split, corner, street, dozen, column, casino, game, stół do ruletki, zakłady, żetony]
+keywords: [roulette table, betting layout, bets, chips, split, corner, street, dozen, column, casino, game]
 sources:
   - "pkg:src/components/MRouletteTable.vue:1-243"
   - "pkg:src/composables/roulette.ts:28-63"
@@ -98,7 +98,7 @@ const staked = computed(() => bets.value.reduce((s, b) => s + b.amount, 0))
 
 <template>
   <div class="flex flex-col gap-3">
-    <div class="flex gap-2" role="group" aria-label="Wartość żetonu">
+    <div class="flex gap-2" role="group" aria-label="Chip value">
       <MBetChip v-for="v in values" :key="v" :value="v" :selected="chip === v" @click="chip = v" />
     </div>
     <MRouletteTable
@@ -109,8 +109,8 @@ const staked = computed(() => bets.value.reduce((s, b) => s + b.amount, 0))
       :orientation="widthClass === 'compact' ? 'vertical' : 'horizontal'"
     />
     <div class="flex items-center gap-3">
-      <span class="text-body-large">Postawiono: {{ staked }}</span>
-      <MButton variant="text" :disabled="!bets.length" @click="table?.clear()">Wyczyść</MButton>
+      <span class="text-body-large">Staked: {{ staked }}</span>
+      <MButton variant="text" :disabled="!bets.length" @click="table?.clear()">Clear</MButton>
     </div>
   </div>
 </template>
@@ -147,11 +147,11 @@ function newRound() {
   <div class="flex flex-col gap-3">
     <MRoulette ref="wheel" :size="240" class="self-center" />
     <MRouletteTable v-model="bets" :highlight="result" :disabled="wheel?.spinning || result !== null" />
-    <p v-if="result !== null" class="text-title-medium">{{ net >= 0 ? `Wygrana: ${net}` : `Przegrana: ${-net}` }}</p>
+    <p v-if="result !== null" class="text-title-medium">{{ net >= 0 ? `Won: ${net}` : `Lost: ${-net}` }}</p>
     <div class="flex gap-2">
-      <MButton :disabled="!bets.length || wheel?.spinning || result !== null" @click="spin">Zakręć</MButton>
-      <MButton variant="outlined" :disabled="result === null" @click="newRound">Nowa runda</MButton>
-      <MButton variant="text" :disabled="!lastBets.length || result === null" @click="result = null; bets = lastBets">Powtórz zakład</MButton>
+      <MButton :disabled="!bets.length || wheel?.spinning || result !== null" @click="spin">Spin</MButton>
+      <MButton variant="outlined" :disabled="result === null" @click="newRound">New round</MButton>
+      <MButton variant="text" :disabled="!lastBets.length || result === null" @click="result = null; bets = lastBets">Repeat bet</MButton>
     </div>
   </div>
 </template>

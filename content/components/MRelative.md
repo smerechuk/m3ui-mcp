@@ -67,9 +67,9 @@ import { MAbsolute, MBox, MRelative } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <MRelative>
-    <MBox surface="container" padding="md" rounded="md">Regał B-02</MBox>
+    <MBox surface="container" padding="md" rounded="md">Rack B-02</MBox>
     <MAbsolute placement="top-right" :offset="6">
-      <span class="rounded bg-error px-1.5 py-0.5 text-label-small text-on-error">Brak</span>
+      <span class="rounded bg-error px-1.5 py-0.5 text-label-small text-on-error">Missing</span>
     </MAbsolute>
   </MRelative>
 </template>
@@ -85,15 +85,15 @@ import { MAbsolute, MBox, MRelative, MText } from '@m3ui-vue/m3ui-vue'
 <template>
   <MRelative class="w-64 overflow-hidden rounded-xl border border-outline-variant">
     <MBox surface="container-low" padding="lg" class="h-36">
-      <MText variant="title-small">Strefa przyjęć</MText>
+      <MText variant="title-small">Receiving zone</MText>
     </MBox>
     <MAbsolute placement="top-right" :offset="8">
       <span class="rounded-full bg-primary-container px-2 py-0.5 text-label-small text-on-primary-container">
-        Aktywna
+        Active
       </span>
     </MAbsolute>
     <MAbsolute placement="bottom-left" :offset="12">
-      <MText variant="body-small" color="on-surface-variant">12 palet</MText>
+      <MText variant="body-small" color="on-surface-variant">12 pallets</MText>
     </MAbsolute>
   </MRelative>
 </template>
@@ -116,11 +116,11 @@ const emit = defineEmits<{ inspect: [] }>()
     <MBox surface="container" padding="lg" rounded="lg" border>
       <MText variant="title-medium">{{ props.stationName }}</MText>
       <MText variant="body-medium" color="on-surface-variant" class="mt-1">
-        Zamówienie: {{ props.activeOrder }}
+        Order: {{ props.activeOrder }}
       </MText>
     </MBox>
     <MAbsolute placement="top-right" :offset="8">
-      <MIconButton icon="open_in_new" label="Podgląd stanowiska" @click="emit('inspect')" />
+      <MIconButton icon="open_in_new" label="Station preview" @click="emit('inspect')" />
     </MAbsolute>
   </MRelative>
 </template>

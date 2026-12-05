@@ -111,11 +111,11 @@ import { MFloorPlan, MFloorPlanInspector, MFloorPlanToolbar } from '@m3ui-vue/m3
 
 const planRef = ref<InstanceType<typeof MFloorPlan> | null>(null)
 const tables = ref([
-  { id: 'p1', label: 'Pak-1', x: 240, y: 220, shape: 'rect' as const, seats: 0, width: 120, height: 60 },
-  { id: 'p2', label: 'Pak-2', x: 420, y: 220, shape: 'rect' as const, seats: 0, width: 120, height: 60 },
+  { id: 'p1', label: 'Pack-1', x: 240, y: 220, shape: 'rect' as const, seats: 0, width: 120, height: 60 },
+  { id: 'p2', label: 'Pack-2', x: 420, y: 220, shape: 'rect' as const, seats: 0, width: 120, height: 60 },
 ])
 const areas = ref([
-  { id: 'z1', label: 'Strefa pakowania', x: 100, y: 100, width: 500, height: 260, color: 'secondary' },
+  { id: 'z1', label: 'Packing zone', x: 100, y: 100, width: 500, height: 260, color: 'secondary' },
 ])
 const walls = ref([
   { id: 'w1', points: [[40, 40], [960, 40], [960, 560], [40, 560], [40, 40]] as [number, number][] },
@@ -127,7 +127,7 @@ const decor = ref([
 
 <template>
   <div class="flex flex-col gap-3">
-    <MFloorPlanToolbar :plan="planRef" :tables="[{ name: 'Stół pakowania', shape: 'rect', seats: 0, width: 120, height: 60 }]" />
+    <MFloorPlanToolbar :plan="planRef" :tables="[{ name: 'Packing table', shape: 'rect', seats: 0, width: 120, height: 60 }]" />
     <div class="grid gap-4 lg:grid-cols-[1fr_18rem]">
       <MFloorPlan
         ref="planRef"
@@ -165,12 +165,12 @@ interface Station {
 }
 
 const stations = ref<Station[]>([
-  { id: 'b1', label: 'Rampa 1', x: 180, y: 160, shape: 'rect' as const, seats: 0, width: 140, height: 70, status: 'busy', badge: '12 pal.' },
-  { id: 'b2', label: 'Rampa 2', x: 420, y: 160, shape: 'rect' as const, seats: 0, width: 140, height: 70, status: 'free' },
+  { id: 'b1', label: 'Dock 1', x: 180, y: 160, shape: 'rect' as const, seats: 0, width: 140, height: 70, status: 'busy', badge: '12 pal' },
+  { id: 'b2', label: 'Dock 2', x: 420, y: 160, shape: 'rect' as const, seats: 0, width: 140, height: 70, status: 'free' },
 ])
 const statuses = {
-  free: { label: 'Wolna', color: 'surface' },
-  busy: { label: 'Rozładunek', color: 'primary', icon: 'local_shipping' },
+  free: { label: 'Free', color: 'surface' },
+  busy: { label: 'Unloading', color: 'primary', icon: 'local_shipping' },
 }
 const lastTransfer = ref('')
 
@@ -180,7 +180,7 @@ function moveShipment(from: { id: string | number; label: string; badge?: string
     if (s.id === from.id) return { ...s, status: 'free', badge: undefined }
     return s
   })
-  lastTransfer.value = `Przeniesiono ${from.label} → ${to.label}`
+  lastTransfer.value = `Moved ${from.label} → ${to.label}`
 }
 </script>
 
@@ -193,7 +193,7 @@ function moveShipment(from: { id: string | number; label: string; badge?: string
       :chairs="false"
       zoomable
       transferable
-      :can-transfer="(_from, to) => to.status === 'free' || 'Rampa zajęta'"
+      :can-transfer="(_from, to) => to.status === 'free' || 'Dock busy'"
       @transfer="moveShipment"
     />
   </div>

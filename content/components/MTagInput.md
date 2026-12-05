@@ -120,7 +120,7 @@ const tags = ref<string[]>([])
 </script>
 
 <template>
-  <MTagInput v-model="tags" label="Tagi" />
+  <MTagInput v-model="tags" label="Tags" />
 </template>
 ```
 
@@ -138,13 +138,13 @@ const tooMany = computed(() => keywords.value.length >= 5)
 <template>
   <MTagInput
     v-model="keywords"
-    label="Słowa kluczowe"
-    placeholder="Wpisz i naciśnij Enter"
+    label="Keywords"
+    placeholder="Type and press Enter"
     variant="outlined"
     leading-icon="sell"
     :max-tags="5"
     clearable
-    :hint="tooMany ? 'Osiągnięto limit pięciu tagów' : 'Enter lub przecinek dodaje tag'"
+    :hint="tooMany ? 'The limit of five tags is reached' : 'Enter or a comma adds a tag'"
   />
 </template>
 ```
@@ -165,12 +165,12 @@ const bad = computed(() => emails.value.filter((e) => !/^\S+@\S+\.\S+$/.test(e))
 <template>
   <MTagInput
     v-model="emails"
-    label="Odbiorcy"
+    label="Recipients"
     variant="outlined"
     leading-icon="group"
     :debounce="500"
     :error="bad.length > 0"
-    :error-label="`Niepoprawne adresy: ${bad.join(', ')}`"
+    :error-label="`Invalid addresses: ${bad.join(', ')}`"
     @debounced="emit('recipients', $event)"
   />
 </template>
@@ -187,12 +187,12 @@ const codes = defineModel<string[]>({ default: () => [] })
 <template>
   <MTagInput
     v-model="codes"
-    label="Kody EAN lub SKU"
-    placeholder="Zeskanuj kod"
+    label="EAN or SKU codes"
+    placeholder="Scan a code"
     variant="outlined"
     leading-icon="barcode_scanner"
     clearable
-    hint="Skaner kończy kod klawiszem Enter: każdy kod staje się osobnym tagiem"
+    hint="The scanner ends each code with Enter, so every code becomes its own tag"
   />
 </template>
 ```

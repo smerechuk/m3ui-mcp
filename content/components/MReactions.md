@@ -8,7 +8,7 @@ ssr: ok
 peerDependencies: []
 nuxt: { autoImport: true, name: MReactions }
 related: [MCommentThread, MChatBubble, MChip, MEmojiSelector, MMenu]
-keywords: [reactions, emoji reactions, likes, chips, emoji picker, reakcje, emoji, polubienia]
+keywords: [reactions, emoji reactions, likes, chips, emoji picker, emoji]
 sources:
   - "pkg:src/components/MReactions.vue"
   - "pkg:src/composables/useLocale.ts"
@@ -86,7 +86,7 @@ import { MReactions } from '@m3ui-vue/m3ui-vue'
 import type { Reaction } from '@m3ui-vue/m3ui-vue'
 
 const reactions = ref<Reaction[]>([
-  { emoji: '👍', count: 12, label: 'Anna, Marek i 10 innych' },
+  { emoji: '👍', count: 12, label: 'Anna, Mark and 10 others' },
   { emoji: '🎉', count: 1, reacted: true, label: 'Ty' },
 ])
 

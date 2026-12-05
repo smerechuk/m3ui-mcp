@@ -143,7 +143,7 @@ const volume = ref(40)
 </script>
 
 <template>
-  <MSlider v-model="volume" label="Głośność" show-value />
+  <MSlider v-model="volume" label="Volume" show-value />
 </template>
 ```
 
@@ -162,7 +162,7 @@ const brightness = ref(70)
   <div class="flex max-w-md flex-col gap-6">
     <MSlider
       v-model="quality"
-      label="Jakość"
+      label="Quality"
       :min="1"
       :max="5"
       :step="1"
@@ -172,7 +172,7 @@ const brightness = ref(70)
     />
     <MSlider
       v-model="brightness"
-      label="Jasność ekranu"
+      label="Screen brightness"
       icon="brightness_6"
       show-tooltip
       color="tertiary"
@@ -192,7 +192,7 @@ import { MSlider } from '@m3ui-vue/m3ui-vue'
 
 const price = ref<[number, number]>([200, 800])
 const offset = ref(0)
-const summary = computed(() => `${price.value[0]} do ${price.value[1]} zł`)
+const summary = computed(() => `$${price.value[0]} to $${price.value[1]}`)
 </script>
 
 <template>
@@ -201,7 +201,7 @@ const summary = computed(() => `${price.value[0]} do ${price.value[1]} zł`)
       <MSlider
         v-model="price"
         variant="range"
-        label="Przedział cen"
+        label="Price range"
         :min="0"
         :max="1000"
         :step="50"
@@ -214,7 +214,7 @@ const summary = computed(() => `${price.value[0]} do ${price.value[1]} zł`)
     <MSlider
       v-model="offset"
       variant="centered"
-      label="Korekta"
+      label="Adjustment"
       :min="-50"
       :max="50"
       show-value
@@ -255,7 +255,7 @@ const darkness = defineModel<number>({ default: 10 })
 <template>
   <MSlider
     v-model="darkness"
-    label="Ciemność wydruku etykiety"
+    label="Label print darkness"
     :min="1"
     :max="15"
     stops

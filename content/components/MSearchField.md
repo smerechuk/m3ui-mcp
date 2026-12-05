@@ -143,7 +143,7 @@ const visible = computed(() => {
 
 <template>
   <div class="flex flex-col gap-3">
-    <MSearchField v-model="query" placeholder="Szukaj produktu" size="md" />
+    <MSearchField v-model="query" placeholder="Search products" size="md" />
     <ul>
       <li v-for="item in visible" :key="item.id">{{ item.name }}</li>
     </ul>
@@ -166,8 +166,8 @@ const query = ref('')
 <template>
   <MSearchField
     v-model="query"
-    placeholder="Szukaj w katalogu"
-    label="Szukaj w katalogu"
+    placeholder="Search the catalogue"
+    label="Search the catalogue"
     @search="emit('search', $event)"
     @clear="emit('search', '')"
   >
@@ -175,7 +175,7 @@ const query = ref('')
       <MIconButton icon="menu" label="Menu" @click="emit('menu')" />
     </template>
     <template #trailing>
-      <MIconButton icon="tune" label="Filtry" @click="emit('filter')" />
+      <MIconButton icon="tune" label="Filters" @click="emit('filter')" />
     </template>
   </MSearchField>
 </template>
@@ -194,7 +194,7 @@ const query = defineModel<string>({ default: '' })
 <template>
   <MSearchField
     v-model="query"
-    placeholder="Szukaj po nazwie, SKU lub EAN"
+    placeholder="Search by name, SKU or EAN"
     class="w-full max-w-xl"
     size="md"
   />

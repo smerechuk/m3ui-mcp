@@ -123,7 +123,7 @@ function end() {
 
 <template>
   <div class="h-48 touch-none rounded-lg bg-surface-container" @pointerdown="collected = []" @pointermove="sample" @pointerup="end">
-    {{ finished.length }} punktów
+    {{ finished.length }} points
   </div>
 </template>
 ```

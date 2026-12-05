@@ -103,11 +103,11 @@ const range = ref<{ start: string | null; end: string | null }>({ start: null, e
 </script>
 
 <template>
-  <MDateRangePicker v-model="range" label="Zakres dat" />
+  <MDateRangePicker v-model="range" label="Date range" />
 </template>
 ```
 
-### Typical: bounded period with Polish labels
+### Typical: bounded period with German labels
 
 ```vue
 <script setup lang="ts">
@@ -124,13 +124,13 @@ const range = ref<{ start: string | null; end: string | null }>({
   <div class="w-80">
     <MDateRangePicker
       v-model="range"
-      label="Okres raportu"
+      label="Report period"
       min="2026-01-01"
       max="2026-12-31"
-      locale="pl-PL"
-      pick-start-text="Wybierz początek"
-      pick-end-text="Wybierz koniec"
-      hint="Maksymalnie bieżący rok"
+      locale="de-DE"
+      pick-start-text="Pick the start"
+      pick-end-text="Pick the end"
+      hint="Up to the current year"
     />
   </div>
 </template>
@@ -148,7 +148,7 @@ const incomplete = computed(() => Boolean(range.value.start && !range.value.end)
 
 function applyFilter() {
   if (!range.value.start || !range.value.end) return
-  console.log('Filtr:', range.value.start, range.value.end)
+  console.log('Filter:', range.value.start, range.value.end)
 }
 </script>
 
@@ -156,15 +156,15 @@ function applyFilter() {
   <div class="flex flex-wrap items-start gap-3">
     <MDateRangePicker
       v-model="range"
-      label="Przedział wysyłek"
-      locale="pl-PL"
+      label="Shipping period"
+      locale="de-DE"
       :year-range="[2024, 2028]"
       :error="incomplete"
-      error-label="Wybierz również datę końcową"
+      error-label="Pick the end date too"
       class="w-72"
     />
     <MButton class="mt-2" :disabled="!range.start || !range.end" @click="applyFilter">
-      Zastosuj
+      Apply
     </MButton>
   </div>
 </template>
@@ -184,8 +184,8 @@ const period = ref<{ start: string | null; end: string | null }>({
 <template>
   <MDateRangePicker
     v-model="period"
-    label="Data wydania"
-    locale="pl-PL"
+    label="Dispatch date"
+    locale="de-DE"
     class="w-72"
   />
 </template>

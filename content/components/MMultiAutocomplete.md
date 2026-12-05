@@ -122,15 +122,15 @@ import { ref } from 'vue'
 import { MMultiAutocomplete } from '@m3ui-vue/m3ui-vue'
 
 const options = [
-  { label: 'Elektronika', value: 'electronics' },
-  { label: 'Odzież', value: 'clothes' },
-  { label: 'Dom i ogród', value: 'home' },
+  { label: 'Electronics', value: 'electronics' },
+  { label: 'Clothing', value: 'clothes' },
+  { label: 'Home and garden', value: 'home' },
 ]
 const picked = ref<string[]>([])
 </script>
 
 <template>
-  <MMultiAutocomplete v-model="picked" :options="options" label="Kategorie" />
+  <MMultiAutocomplete v-model="picked" :options="options" label="Categories" />
 </template>
 ```
 
@@ -151,14 +151,14 @@ const options = computed(() => props.people.map((p) => ({ label: p.name, value: 
   <MMultiAutocomplete
     v-model="recipients"
     :options="options"
-    label="Odbiorcy"
+    label="Recipients"
     variant="outlined"
     leading-icon="group"
     :max-chips="2"
     hide-selected
     clearable
-    no-results-text="Nikogo nie znaleziono"
-    hint="Wpisz imię i naciśnij Enter"
+    no-results-text="Nobody found"
+    hint="Type a name and press Enter"
   />
 </template>
 ```
@@ -184,7 +184,7 @@ const selected = defineModel<string[]>({ default: () => [] })
   <MMultiAutocomplete
     v-model="selected"
     :options="results"
-    label="Produkty"
+    label="Products"
     :debounce="300"
     :mode="compact ? 'modal' : 'docked'"
     :max-chips="3"
@@ -206,7 +206,7 @@ const locationIds = defineModel<string[]>({ default: () => [] })
   <MMultiAutocomplete
     v-model="locationIds"
     :options="locations.map((l) => ({ label: l.code, value: l.id }))"
-    label="Lokalizacje"
+    label="Locations"
     variant="outlined"
     leading-icon="warehouse"
     mode="modal"
@@ -226,7 +226,7 @@ const locationIds = defineModel<string[]>({ default: () => [] })
   again by label (source: pkg:src/components/MMultiAutocomplete.vue:100-113; pkg:src/components/MMultiAutocomplete.vue:139-141).
 - Chosen values that are missing from the current `options` show their raw value (`String(value)`) as the chip text; keep
   chosen items in the list or map labels yourself (source: pkg:src/components/MMultiAutocomplete.vue:146-162).
-- Accents are not folded in the filter ("lodz" does not match "Łódź") (source: pkg:src/components/MMultiAutocomplete.vue:139-141).
+- Accents are not folded in the filter ("zurich" does not match "Zürich") (source: pkg:src/components/MMultiAutocomplete.vue:139-141).
 - Unlike `MMultiSelect`, there is no slot for a custom empty text and no `searchable`/`searchPlaceholder` props: the search is the
   input itself, and the modal search placeholder is the locale key `search` (source: pkg:dist/api.json;
   pkg:src/components/MMultiAutocomplete.vue:571).

@@ -78,9 +78,9 @@ empty box goes back, and pasting a full code fills every box. The value is a pla
 
 ## Accessibility
 
-- The row is `role="group"` named by `label`; always set `label` (for example "Kod weryfikacyjny") (source: pkg:src/components/MPinInput.vue:198).
+- The row is `role="group"` named by `label`; always set `label` (for example "Verification code") (source: pkg:src/components/MPinInput.vue:198).
 - Each box has the English `aria-label` "Digit N of M", fixed in the template and not taken from `M3Locale` (source: pkg:src/components/MPinInput.vue:208).
-  It cannot be replaced from outside; for Polish screen reader users this is a gap in the library; report it to the maintainers or wrap the boxes with your own labelled group.
+  It cannot be replaced from outside; for screen reader users in other languages this is a gap in the library; report it to the maintainers or wrap the boxes with your own labelled group.
 - Numeric type sets `inputmode="numeric"` so phones show a number pad (source: pkg:src/components/MPinInput.vue:204).
 - `error` colors the boxes but the message is not linked with `aria-describedby`; the text under the row is plain
   (inferred from source: pkg:src/components/MPinInput.vue:200-224).
@@ -105,7 +105,7 @@ const code = ref('')
 </script>
 
 <template>
-  <MPinInput v-model="code" label="Kod weryfikacyjny" />
+  <MPinInput v-model="code" label="Verification code" />
 </template>
 ```
 
@@ -131,9 +131,9 @@ function check(code: string) {
     masked
     variant="outlined"
     :error="wrong"
-    error-label="Nieprawidłowy kod"
-    hint="Wpisz czterocyfrowy kod"
-    label="Kod PIN"
+    error-label="Invalid code"
+    hint="Enter the four-digit code"
+    label="PIN code"
     @complete="check"
   />
 </template>
@@ -157,10 +157,10 @@ const complete = computed(() => key.value.length === 12 && !key.value.includes('
       :groups="[4, 4, 4]"
       separator="-"
       type="alphanumeric"
-      label="Klucz aktywacyjny"
-      hint="Litery i cyfry z wiadomości e-mail"
+      label="Activation key"
+      hint="Letters and digits from the email"
     />
-    <p class="text-body-small text-on-surface-variant">{{ complete ? 'Komplet' : 'Uzupełnij wszystkie pola' }}</p>
+    <p class="text-body-small text-on-surface-variant">{{ complete ? 'Complete' : 'Fill in all fields' }}</p>
   </div>
 </template>
 ```
@@ -196,8 +196,8 @@ async function verify(value: string) {
     v-model="code"
     :disabled="busy"
     :error="failed"
-    error-label="Kod jest nieprawidłowy lub wygasł"
-    label="Kod jednorazowy"
+    error-label="The code is invalid or has expired"
+    label="One-time code"
     auto-focus
     @complete="verify"
   />

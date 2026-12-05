@@ -98,16 +98,16 @@ const routeData = {
       type: 'Feature' as const,
       geometry: {
         type: 'LineString' as const,
-        coordinates: [[20.99, 52.22], [21.02, 52.23], [21.04, 52.25]],
+        coordinates: [[13.38, 52.51], [13.41, 52.52], [13.43, 52.54]],
       },
-      properties: { name: 'Trasa #12' },
+      properties: { name: 'Route #12' },
     },
   ],
 }
 </script>
 
 <template>
-  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[21.01, 52.23]" :zoom="12" class="h-96 w-full">
+  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[13.4, 52.52]" :zoom="12" class="h-96 w-full">
     <MMapGeoJson :data="routeData" />
   </MMap>
 </template>
@@ -128,15 +128,15 @@ const sectors = {
       type: 'Feature' as const,
       geometry: {
         type: 'Polygon' as const,
-        coordinates: [[[19.92, 50.05], [19.95, 50.05], [19.95, 50.07], [19.92, 50.07], [19.92, 50.05]]],
+        coordinates: [[[11.555, 48.127], [11.585, 48.127], [11.585, 48.147], [11.555, 48.147], [11.555, 48.127]]],
       },
-      properties: { sector: 'Sektor A', capacity: 120 },
+      properties: { sector: 'Sector A', capacity: 120 },
     },
   ],
 }
 
 const selected = ref<{ sector: string; capacity: number } | null>(null)
-const popupPos = ref<[number, number]>([19.935, 50.06])
+const popupPos = ref<[number, number]>([11.57, 48.137])
 
 function onSectorClick(e: { lngLat: { lng: number; lat: number }; features?: Array<{ properties?: Record<string, unknown> }> }) {
   const props = e.features?.[0]?.properties
@@ -147,11 +147,11 @@ function onSectorClick(e: { lngLat: { lng: number; lat: number }; features?: Arr
 </script>
 
 <template>
-  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[19.935, 50.06]" :zoom="13" class="h-96 w-full rounded-xl">
+  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[11.57, 48.137]" :zoom="13" class="h-96 w-full rounded-xl">
     <MMapGeoJson id="sectors" :data="sectors" interactive @click="onSectorClick" />
     <MMapPopup v-if="selected" :open="true" :lng-lat="popupPos" @update:open="selected = null">
       <p class="font-medium">{{ selected.sector }}</p>
-      <p class="text-body-small text-on-surface-variant">Pojemność: {{ selected.capacity }} palet</p>
+      <p class="text-body-small text-on-surface-variant">Capacity: {{ selected.capacity }} pallets</p>
     </MMapPopup>
   </MMap>
 </template>
@@ -172,8 +172,8 @@ type CustomLayers = NonNullable<InstanceType<typeof MMapGeoJson>['$props']['laye
 const points = ref({
   type: 'FeatureCollection' as const,
   features: [
-    { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [21.0, 52.23] }, properties: { status: 'ready' } },
-    { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [21.02, 52.24] }, properties: { status: 'delayed' } },
+    { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [13.39, 52.52] }, properties: { status: 'ready' } },
+    { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [13.41, 52.53] }, properties: { status: 'delayed' } },
   ],
 })
 
@@ -203,7 +203,7 @@ function addStop() {
     type: 'FeatureCollection',
     features: [
       ...points.value.features,
-      { type: 'Feature', geometry: { type: 'Point', coordinates: [21.04, 52.22] }, properties: { status: 'ready' } },
+      { type: 'Feature', geometry: { type: 'Point', coordinates: [13.43, 52.51] }, properties: { status: 'ready' } },
     ],
   }
 }
@@ -212,9 +212,9 @@ function addStop() {
 <template>
   <div class="flex flex-col gap-3">
     <div>
-      <MButton size="sm" variant="tonal" @click="addStop">Dodaj punkt dostawy</MButton>
+      <MButton size="sm" variant="tonal" @click="addStop">Add a delivery point</MButton>
     </div>
-    <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[21.02, 52.23]" :zoom="12" class="h-[420px] w-full rounded-2xl">
+    <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[13.41, 52.52]" :zoom="12" class="h-[420px] w-full rounded-2xl">
       <MMapGeoJson
         id="shipments"
         :data="points"
@@ -238,7 +238,7 @@ const geojsonUrl = '/api/warehouse-zones.geojson'
 </script>
 
 <template>
-  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[19.94, 50.06]" :zoom="12" class="h-96 w-full rounded-xl">
+  <MMap map-style="https://demotiles.maplibre.org/style.json" :center="[11.575, 48.137]" :zoom="12" class="h-96 w-full rounded-xl">
     <MMapGeoJson id="zones" :data="geojsonUrl" interactive />
   </MMap>
 </template>

@@ -72,14 +72,14 @@ import { MButton, useConfirm } from '@m3ui-vue/m3ui-vue'
 const { confirm } = useConfirm()
 
 async function remove() {
-  if (await confirm({ title: 'Usunąć lokalizację?', message: 'Tej operacji nie można cofnąć.', confirmLabel: 'Usuń', danger: true })) {
-    console.log('usunięto')
+  if (await confirm({ title: 'Delete the location?', message: 'This cannot be undone.', confirmLabel: 'Delete', danger: true })) {
+    console.log('deleted')
   }
 }
 </script>
 
 <template>
-  <MButton color="error" variant="tonal" @click="remove">Usuń</MButton>
+  <MButton color="error" variant="tonal" @click="remove">Delete</MButton>
 </template>
 ```
 
@@ -94,25 +94,25 @@ const toast = useToast()
 
 async function releaseBasket(id: string) {
   const ok = await confirm({
-    title: 'Zwolnić koszyk?',
-    message: 'Zebrane pozycje wrócą do puli.',
-    confirmLabel: 'Zwolnij',
-    cancelLabel: 'Wróć',
+    title: 'Release the basket?',
+    message: 'Picked items go back to the pool.',
+    confirmLabel: 'Release',
+    cancelLabel: 'Back',
     danger: true,
     onConfirm: async () => {
       const res = await fetch(`/api/baskets/${id}/release`, { method: 'POST' })
       if (!res.ok) {
-        toast.error('Nie udało się zwolnić koszyka')
+        toast.error('Could not release the basket')
         throw new Error(String(res.status)) // keeps the dialog open
       }
     },
   })
-  if (ok) toast.success('Koszyk zwolniony')
+  if (ok) toast.success('Basket released')
 }
 </script>
 
 <template>
-  <MButton variant="outlined" @click="releaseBasket('K-12')">Zwolnij koszyk</MButton>
+  <MButton variant="outlined" @click="releaseBasket('K-12')">Release basket</MButton>
 </template>
 ```
 
@@ -124,14 +124,14 @@ async function releaseBasket(id: string) {
 const { confirm } = useM3Confirm()
 
 async function leave() {
-  if (await confirm({ title: 'Przerwać pakowanie?', message: 'Niezapisane pozycje zostaną utracone.', confirmLabel: 'Przerwij' })) {
+  if (await confirm({ title: 'Stop packing?', message: 'Unsaved items will be lost.', confirmLabel: 'Stop' })) {
     await navigateTo('/')
   }
 }
 </script>
 
 <template>
-  <MButton variant="text" @click="leave">Wyjdź</MButton>
+  <MButton variant="text" @click="leave">Leave</MButton>
 </template>
 ```
 
@@ -140,7 +140,7 @@ async function leave() {
 - `message` is plain text: no HTML, and line breaks collapse (see `MConfirmDialog`).
 - The dialog is `MDialog` at `z-50`, under open bottom and side sheets (`z-200`); confirm after closing the sheet, not from inside it (source: pkg:src/components/MDialog.vue:164; pkg:src/components/MBottomSheet.vue:226).
 - An error thrown from `onConfirm` never reaches the caller: the promise stays pending until the user confirms again or cancels (source: pkg:src/composables/useConfirm.ts:86-98).
-- Without a locale the default buttons are English "Cancel" / "Confirm"; pass labels or install `plLocale` (source: pkg:src/components/MConfirmDialog.vue:56-59).
+- Without a locale the default buttons are English "Cancel" / "Confirm"; pass labels or install a locale preset (source: pkg:src/components/MConfirmDialog.vue:56-59).
 
 ## Demo
 

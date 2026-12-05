@@ -92,8 +92,8 @@ import { ref } from 'vue'
 import { MGantt, type GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
 
 const tasks = ref<GanttTask[]>([
-  { id: '1', name: 'Przygotowanie strefy', start: '2026-12-01', end: '2026-12-03', progress: 100 },
-  { id: '2', name: 'Rozładunek kontenera', start: '2026-12-04', end: '2026-12-06', dependencies: ['1'] },
+  { id: '1', name: 'Zone setup', start: '2026-12-01', end: '2026-12-03', progress: 100 },
+  { id: '2', name: 'Container unloading', start: '2026-12-04', end: '2026-12-06', dependencies: ['1'] },
 ])
 </script>
 
@@ -111,19 +111,19 @@ import { MGantt, MGanttControls, type GanttScale, type GanttTask } from '@m3ui-v
 
 const scale = ref<GanttScale>('day')
 const tasks = ref<GanttTask[]>([
-  { id: 'p1', name: 'Fala poranna', start: '2026-12-01', end: '2026-12-05' },
+  { id: 'p1', name: 'Morning wave', start: '2026-12-01', end: '2026-12-05' },
   {
     id: 't1',
     parentId: 'p1',
-    name: 'Kompletacja palet',
+    name: 'Pallet picking',
     start: '2026-12-01',
     end: '2026-12-03',
     baselineStart: '2026-12-01',
     baselineEnd: '2026-12-02',
     progress: 75,
   },
-  { id: 't2', parentId: 'p1', name: 'Foliowanie i etykiety', start: '2026-12-04', end: '2026-12-05', dependencies: ['t1'] },
-  { id: 'm1', name: 'Odjazd kuriera', start: '2026-12-06', type: 'milestone', dependencies: ['t2'] },
+  { id: 't2', parentId: 'p1', name: 'Wrapping and labels', start: '2026-12-04', end: '2026-12-05', dependencies: ['t1'] },
+  { id: 'm1', name: 'Courier departure', start: '2026-12-06', type: 'milestone', dependencies: ['t2'] },
 ])
 </script>
 
@@ -151,13 +151,13 @@ import type { GanttTask } from '@m3ui-vue/m3ui-vue/gantt'
 
 const gridCollapsed = ref(false)
 const tasks = ref<GanttTask[]>([
-  { id: 'w1', name: 'Fala #104', start: '2026-12-02T08:00', end: '2026-12-02T12:00', progress: 60, data: { dock: 'Rampa 2' } },
-  { id: 'w2', name: 'Fala #105', start: '2026-12-02T12:30', end: '2026-12-02T16:00', dependencies: ['w1'], color: 'tertiary', data: { dock: 'Rampa 4' } },
+  { id: 'w1', name: 'Wave #104', start: '2026-12-02T08:00', end: '2026-12-02T12:00', progress: 60, data: { dock: 'Dock 2' } },
+  { id: 'w2', name: 'Wave #105', start: '2026-12-02T12:30', end: '2026-12-02T16:00', dependencies: ['w1'], color: 'tertiary', data: { dock: 'Dock 4' } },
 ])
 const columns = [
-  { key: 'name', label: 'Zadanie' },
-  { key: 'dock', label: 'Rampa', width: 96, hideBelow: 600 },
-  { key: 'progress', label: 'Postęp', width: 72, align: 'end' as const },
+  { key: 'name', label: 'Task' },
+  { key: 'dock', label: 'Dock', width: 96, hideBelow: 600 },
+  { key: 'progress', label: 'Progress', width: 72, align: 'end' as const },
 ]
 </script>
 

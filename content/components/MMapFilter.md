@@ -93,7 +93,7 @@ import { MMap, MMapControl, MMapFilter } from '@m3ui-vue/m3ui-vue/map'
 </template>
 ```
 
-### Typical: bound `v-model` with Polish labels and GeoJSON layer
+### Typical: bound `v-model` with custom labels and GeoJSON layer
 
 ```vue
 <script setup lang="ts">
@@ -107,8 +107,8 @@ const selectedStatuses = ref<(string | number)[]>([])
 const shipments = {
   type: 'FeatureCollection' as const,
   features: [
-    { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [21.0, 52.23] }, properties: { status: 'ready' } },
-    { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [21.03, 52.24] }, properties: { status: 'delayed' } },
+    { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [13.39, 52.52] }, properties: { status: 'ready' } },
+    { type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: [13.42, 52.53] }, properties: { status: 'delayed' } },
   ],
 }
 </script>
@@ -121,9 +121,9 @@ const shipments = {
       layer="shipments-circle"
       property="status"
       :values="['ready', 'delayed']"
-      :labels="{ ready: 'Gotowe', delayed: 'Opóźnione' }"
+      :labels="{ ready: 'Ready', delayed: 'Delayed' }"
     />
-    <MMap ref="mapRef" map-style="https://demotiles.maplibre.org/style.json" :center="[21.01, 52.235]" :zoom="12" class="h-96 w-full rounded-xl">
+    <MMap ref="mapRef" map-style="https://demotiles.maplibre.org/style.json" :center="[13.4, 52.525]" :zoom="12" class="h-96 w-full rounded-xl">
       <MMapGeoJson id="shipments" :data="shipments" />
     </MMap>
   </div>
@@ -147,9 +147,9 @@ const activeZones = ref<(string | number)[]>([])
   <div class="grid h-[460px] grid-cols-[18rem_1fr] gap-4">
     <aside class="flex flex-col gap-3 rounded-2xl border border-outline-variant p-4">
       <div class="flex items-center justify-between">
-        <span class="text-title-small">Strefy</span>
+        <span class="text-title-small">Zones</span>
         <MButton v-if="activeZones.length" size="xs" variant="text" @click="activeZones = []">
-          Wyczyść
+          Clear
         </MButton>
       </div>
       <MMapFilter v-model="activeZones" :map="mapRef" layer="zones-fill" property="zone_type" />
@@ -182,7 +182,7 @@ const selected = ref<(string | number)[]>(['dock'])
       layer="docks-circle"
       property="kind"
       :values="['dock', 'gate', 'parking']"
-      :labels="{ dock: 'Rampa', gate: 'Brama', parking: 'Parking' }"
+      :labels="{ dock: 'Dock', gate: 'Gate', parking: 'Parking' }"
     />
     <MMap ref="mapRef" map-style="https://demotiles.maplibre.org/style.json" class="h-96 w-full rounded-2xl" />
   </div>

@@ -101,7 +101,7 @@ import { MMap, MMapControl, MMapLayers, genericAdapter } from '@m3ui-vue/m3ui-vu
   >
     <MMapControl position="top-left">
       <template #default="{ toggle }">
-        <button type="button" title="Warstwy" @click="toggle">L</button>
+        <button type="button" title="Layers" @click="toggle">L</button>
       </template>
       <template #panel>
         <MMapLayers class="max-h-72 w-72 overflow-y-auto p-3" />
@@ -151,7 +151,7 @@ const mapRef = ref()
 const adapter = orvianAdapter()
 
 function inspectLayer(layerId: string, visible: boolean) {
-  console.log('Wybrano warstwę:', layerId, 'widoczna:', visible)
+  console.log('Layer selected:', layerId, 'visible:', visible)
 }
 </script>
 
@@ -166,7 +166,7 @@ function inspectLayer(layerId: string, visible: boolean) {
             :disabled="!visible"
             @click="inspectLayer(layer.id, visible)"
           >
-            Szczegóły
+            Details
           </MButton>
         </template>
       </MMapLayers>
@@ -201,7 +201,7 @@ const drawerOpen = ref(true)
       :adapter="genericAdapter"
       class="h-full w-full rounded-2xl"
     />
-    <MWindow v-model="drawerOpen" title="Warstwy" class="w-80">
+    <MWindow v-model="drawerOpen" title="Layers" class="w-80">
       <MMapLayers :map="mapRef" />
     </MWindow>
   </div>

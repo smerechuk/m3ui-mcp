@@ -118,7 +118,7 @@ Labs gb adds `md-gb-menu`, `md-gb-menu-group` and `md-gb-menu-item` (the Express
 
 ## Practical notes
 
-Warehouse actions menus (sorting, "Więcej") can use `MMenu` with plain `MMenuItem`s; touch is the main input, so
+Warehouse actions menus (sorting, "More") can use `MMenu` with plain `MMenuItem`s; touch is the main input, so
 missing typeahead and Home/End matter little. For keyboard users add `aria-haspopup="menu"` and `aria-expanded` on the
 trigger button yourself, because the trigger is a bare `div` wrapper with a click handler. Choose `submenuMode="push"`
 on phones so nested menus do not overflow the viewport.

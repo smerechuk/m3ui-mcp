@@ -76,7 +76,7 @@ function update(value: string | number) {
 </script>
 
 <template>
-  <MTextField :model-value="shown" label="Numer karty" autocomplete="cc-number" @update:model-value="update" />
+  <MTextField :model-value="shown" label="Card number" autocomplete="cc-number" @update:model-value="update" />
 </template>
 ```
 
@@ -95,7 +95,7 @@ const brand = computed(() => detectCardBrand(props.number).name)
 </script>
 
 <template>
-  <div class="flex items-center gap-2 tabular-nums" :aria-label="`Karta ${brand}`">
+  <div class="flex items-center gap-2 tabular-nums" :aria-label="`Card ${brand}`">
     <span v-for="(g, i) in groups" :key="i" :class="i < groups.length - 1 ? 'opacity-40' : ''">
       {{ i < groups.length - 1 ? '•'.repeat(g.length) : g }}
     </span>

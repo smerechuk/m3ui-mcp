@@ -70,7 +70,7 @@ const parts = eraseAt(line, 50, 0, 3) // two strokes: left and right of x = 50
 </script>
 
 <template>
-  <p>{{ parts.length }} części</p>
+  <p>{{ parts.length }} parts</p>
 </template>
 ```
 

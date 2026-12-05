@@ -76,7 +76,7 @@ M3's supporting pane layout: the main content plus a narrower pane that supports
 
 ## Accessibility
 
-- The component adds no landmarks or labels. Mark the supporting area yourself, for example `<aside aria-label="Podsumowanie">` inside the slot (inferred from source: pkg:src/components/MSupportingPane.vue:107-169).
+- The component adds no landmarks or labels. Mark the supporting area yourself, for example `<aside aria-label="Summary">` inside the slot (inferred from source: pkg:src/components/MSupportingPane.vue:107-169).
 - In sheet mode the supporting content is inside an `MBottomSheet`; `sheetTitle` becomes its visible `<h2>` heading and gives the close button a header to sit in. Since 1.11.0 the sheet panel is a `role="dialog"` with `aria-modal`, named by that heading through `aria-labelledby`, so set `sheetTitle` for screen readers as well (source: pkg:src/components/MSupportingPane.vue:36-37; pkg:src/components/MSupportingPane.vue:153; pkg:src/components/MBottomSheet.vue:230-268).
 - The button that opens the sheet must say what it opens (`aria-expanded` can mirror `open`); the pane never adds one for you (inferred from source: pkg:src/components/MSupportingPane.vue:34-35).
 - Resize handle: `role="separator"`, `tabindex="0"`, `aria-orientation="vertical"`, `aria-valuenow` (the handle position, 0-100), `aria-valuemin` 0, `aria-valuemax` 100 and the `paneResize` locale string as its label; translate that key (source: pkg:src/components/MSupportingPane.vue:121-134).
@@ -101,12 +101,12 @@ import { MSupportingPane } from '@m3ui-vue/m3ui-vue'
   <MSupportingPane class="h-96">
     <template #main>
       <div class="p-4">
-        <h2 class="text-title-large">Treść główna</h2>
-        <p class="text-body-medium">Obok na szerokim oknie, pod spodem na wąskim.</p>
+        <h2 class="text-title-large">Main content</h2>
+        <p class="text-body-medium">Beside it in a wide window, below it in a narrow one.</p>
       </div>
     </template>
     <template #supporting>
-      <aside class="p-4" aria-label="Podsumowanie">Podsumowanie</aside>
+      <aside class="p-4" aria-label="Summary">Summary</aside>
     </template>
   </MSupportingPane>
 </template>
@@ -122,14 +122,14 @@ import { MSupportingPane, MCard } from '@m3ui-vue/m3ui-vue'
 <template>
   <MSupportingPane supporting-width="300px" class="h-dvh p-4">
     <template #main="{ twoPane }">
-      <h1 class="text-headline-small">Zamówienie</h1>
+      <h1 class="text-headline-small">Order</h1>
       <p class="text-body-medium text-on-surface-variant">
-        {{ twoPane ? 'Podsumowanie po prawej' : 'Podsumowanie poniżej' }}
+        {{ twoPane ? 'Summary on the right' : 'Summary below' }}
       </p>
     </template>
     <template #supporting>
-      <MCard variant="filled" title="Podsumowanie" class="p-4">
-        <p class="text-body-medium">Pozycje, kwoty, uwagi.</p>
+      <MCard variant="filled" title="Summary" class="p-4">
+        <p class="text-body-medium">Items, amounts, notes.</p>
       </MCard>
     </template>
   </MSupportingPane>
@@ -145,7 +145,7 @@ import { MSupportingPane, MButton, MChip } from '@m3ui-vue/m3ui-vue'
 
 const filtersOpen = ref(false)
 const active = ref<string[]>([])
-const options = ['Pilne', 'Do wysyłki', 'Zwroty']
+const options = ['Urgent', 'To ship', 'Returns']
 
 function toggle(o: string) {
   active.value = active.value.includes(o) ? active.value.filter((x) => x !== o) : [...active.value, o]
@@ -156,15 +156,15 @@ function toggle(o: string) {
   <MSupportingPane
     v-model:open="filtersOpen"
     single-pane="sheet"
-    sheet-title="Filtry"
+    sheet-title="Filters"
     supporting-width="260px"
     class="h-dvh"
   >
     <template #main="{ twoPane }">
       <div class="p-4">
         <!-- the opener is only needed while the filters are hidden in the sheet -->
-        <MButton v-if="!twoPane" variant="tonal" icon="filter_list" @click="filtersOpen = true">Filtry</MButton>
-        <p class="mt-4 text-body-medium">Aktywne: {{ active.join(', ') || 'brak' }}</p>
+        <MButton v-if="!twoPane" variant="tonal" icon="filter_list" @click="filtersOpen = true">Filters</MButton>
+        <p class="mt-4 text-body-medium">Active: {{ active.join(', ') || 'none' }}</p>
       </div>
     </template>
     <template #supporting>
@@ -191,8 +191,8 @@ function toggle(o: string) {
 <script setup lang="ts">
 const contentsOpen = ref(false)
 const lines = [
-  { id: '1', name: 'Kubek ceramiczny', meta: '2 szt. · SKU: KUB-01' },
-  { id: '2', name: 'Zestaw prezentowy', meta: '1 szt. · SKU: ZES-04' },
+  { id: '1', name: 'Ceramic mug', meta: '2 pcs · SKU: MUG-01' },
+  { id: '2', name: 'Gift set', meta: '1 pc · SKU: SET-04' },
 ]
 </script>
 
@@ -200,17 +200,17 @@ const lines = [
   <MSupportingPane
     v-model:open="contentsOpen"
     single-pane="sheet"
-    sheet-title="Zawartość zamówienia"
+    sheet-title="Order contents"
     class="h-full"
   >
     <template #main="{ twoPane }">
       <div class="space-y-4 p-4">
         <MCard variant="outlined" class="p-4">
-          <p class="text-title-medium">Skaner stanowiska</p>
-          <p class="text-body-small text-on-surface-variant">Zeskanuj kod kreskowy produktu.</p>
+          <p class="text-title-medium">Station scanner</p>
+          <p class="text-body-small text-on-surface-variant">Scan the product barcode.</p>
         </MCard>
         <MButton v-if="!twoPane" variant="outlined" icon="list" @click="contentsOpen = true">
-          Zawartość zamówienia
+          Order contents
         </MButton>
       </div>
     </template>
@@ -251,15 +251,15 @@ const showExtra = ref(false)
   >
     <template #main>
       <div class="p-4">
-        <MButton variant="tonal" @click="showExtra = true">Historia zmian</MButton>
+        <MButton variant="tonal" @click="showExtra = true">Change history</MButton>
       </div>
     </template>
     <template #supporting>
-      <div class="p-4">Komentarze</div>
+      <div class="p-4">Comments</div>
     </template>
     <template #extra="{ close }">
       <div class="p-4">
-        <MButton variant="text" @click="close">Zamknij</MButton>
+        <MButton variant="text" @click="close">Close</MButton>
       </div>
     </template>
   </MSupportingPane>

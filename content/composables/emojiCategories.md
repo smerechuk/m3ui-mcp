@@ -79,7 +79,7 @@ const active = computed(() => categories.find((c) => c.id === activeId.value)!)
 </script>
 
 <template>
-  <div role="group" aria-label="Wybór emoji">
+  <div role="group" aria-label="Emoji picker">
     <MIconButton
       v-for="c in categories"
       :key="c.id"
@@ -110,7 +110,7 @@ const category = computed(() => index.get(props.emoji) ?? null)
 </script>
 
 <template>
-  <span>{{ emoji }} · {{ category ?? 'spoza listy' }}</span>
+  <span>{{ emoji }} · {{ category ?? 'not listed' }}</span>
 </template>
 ```
 

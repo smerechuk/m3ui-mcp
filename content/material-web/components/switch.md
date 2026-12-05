@@ -61,6 +61,6 @@ handle while on, default `true`) (source: pkg:dist/api.json). Track `h-8 w-[52px
 
 ## Practical notes
 
-Settings such as "Dźwięk po skanie" fit a switch. The internal input cannot be given `role="switch"` from outside
+Settings such as "Sound after a scan" fit a switch. The internal input cannot be given `role="switch"` from outside
 (attributes on `MSwitch` land on the root `<label>`, inferred from source: pkg:src/components/MSwitch.vue:141); keep
 the label self-explanatory so the checkbox announcement is still clear.

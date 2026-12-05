@@ -155,12 +155,12 @@ const props = defineProps<{
 
 <template>
   <MStatCard
-    title="Spakowane dzisiaj"
+    title="Packed today"
     :value="props.packedCount"
     icon="package_2"
     color="primary"
     :trend="9"
-    trend-label="względem wczoraj"
+    trend-label="vs yesterday"
     :loading="props.pendingLoad"
   >
     <template #footer>
@@ -169,7 +169,7 @@ const props = defineProps<{
         type="area"
         color="primary"
         class="ms-auto h-6 w-24"
-        label="Godzinowe tempo pakowania"
+        label="Hourly packing rate"
       />
     </template>
   </MStatCard>

@@ -81,7 +81,7 @@ import { MAvatar } from '@m3ui-vue/m3ui-vue'
 </script>
 
 <template>
-  <MAvatar name="Anna Nowak" />
+  <MAvatar name="Anna Smith" />
 </template>
 ```
 
@@ -94,9 +94,9 @@ import { MAvatar } from '@m3ui-vue/m3ui-vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <MAvatar src="/avatars/anna.jpg" name="Anna Nowak" :size="48" />
-    <MAvatar src="/avatars/missing.jpg" name="Jan Kowalski" :size="48" />
-    <MAvatar icon="group" alt="Zespół pakowania" :size="48" />
+    <MAvatar src="/avatars/anna.jpg" name="Anna Smith" :size="48" />
+    <MAvatar src="/avatars/missing.jpg" name="John Miller" :size="48" />
+    <MAvatar icon="group" alt="Packing team" :size="48" />
     <MAvatar fallback="ZM" :size="48" />
   </div>
 </template>
@@ -115,7 +115,7 @@ const rest = computed(() => props.people.length - visible.value.length)
 </script>
 
 <template>
-  <div class="flex items-center" role="group" :aria-label="`Osoby: ${people.map((p) => p.name).join(', ')}`">
+  <div class="flex items-center" role="group" :aria-label="`People: ${people.map((p) => p.name).join(', ')}`">
     <MAvatar
       v-for="p in visible"
       :key="p.name"

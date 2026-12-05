@@ -26,19 +26,19 @@ const DATA_DIR = path.join(ROOT, 'data')
 const TOP1_THRESHOLD = 0.7
 const TOP3_THRESHOLD = 0.9
 
-describe('ewaluacja wyszukiwania (tests/eval.json)', () => {
+describe('search evaluation (tests/eval.json)', () => {
   const evalFile = JSON.parse(fs.readFileSync(EVAL_PATH, 'utf8')) as EvalFile
   const questions = evalFile.questions
 
-  it('zestaw ewaluacyjny spełnia wymagania ilościowe (bez zapytań o migrację Nuxt UI)', () => {
+  it('the evaluation set meets the quantity requirements (no Nuxt UI migration queries)', () => {
     expect(questions.length).toBeGreaterThanOrEqual(64)
     for (const q of questions) {
-      expect(q.expected.length, `pytanie ${q.id} musi mieć oczekiwane trafienia`).toBeGreaterThan(0)
-      expect(q.query, `pytanie ${q.id} nie może dotyczyć migracji z U* Nuxt UI`).not.toMatch(/\bU[A-Z]\w*\b/)
+      expect(q.expected.length, `question ${q.id} must have expected hits`).toBeGreaterThan(0)
+      expect(q.query, `question ${q.id} must not be about migrating from Nuxt UI U*`).not.toMatch(/\bU[A-Z]\w*\b/)
     }
   })
 
-  it('osiąga progi top-1 >= 70% i top-3 >= 90% na prawdziwym indeksie data/', () => {
+  it('reaches top-1 >= 70% and top-3 >= 90% on the real data/ index', () => {
     const engine = new SearchEngine(new Store({ dataDir: DATA_DIR }))
     let top1Hits = 0
     let top3Hits = 0

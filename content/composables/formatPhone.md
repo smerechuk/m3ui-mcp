@@ -33,7 +33,7 @@ verified: { by: "v03-domain-helpers", at: "2026-11-28", method: "test-read" }
 
 `string`: `+<dial> <national formatted>`, or the unchanged input when `parsePhone` finds no country (source: pkg:src/composables/phoneNumber.ts:122-126).
 
-The national part is formatted with the country's masks (for example `### ### ###` for Poland, `(###) ###-####` for the US); countries without masks get groups of three digits with the last four together, and a lone leftover digit joins the previous group (source: pkg:src/composables/phoneNumber.ts:86-107; pkg:src/data/phone-countries.ts:23).
+The national part is formatted with the country's masks (for example `#### ######` for the United Kingdom, `(###) ###-####` for the US); countries without masks get groups of three digits with the last four together, and a lone leftover digit joins the previous group (source: pkg:src/composables/phoneNumber.ts:86-107; pkg:src/data/phone-countries.ts:22).
 
 ## Lifecycle and SSR
 
@@ -43,7 +43,7 @@ Pure and synchronous; no browser APIs, so server and client render the same text
 
 - Tests: `+541123456789` gives `+54 11 2345-6789`; `+5491123456789` gives `+54 9 11 2345-6789` (the Argentine mobile mask starts with 9); `+12125551234` gives `+1 (212) 555-1234`; `+5511987654321` gives `+55 (11) 98765-4321`; `+4930123456` (Germany, no mask) gives `+49 3012 3456`; `'not a number'` comes back as is (source: pkg:src/__tests__/MPhoneInput.test.ts:10-17).
 - Among a country's masks, the one whose leading digits match is chosen, else the shortest that holds all the digits; digits past every mask are appended after a space (source: pkg:src/composables/phoneNumber.ts:86-101).
-- A partial number is formatted as far as it goes (`+48123` gives `+48 123`) (source: pkg:src/composables/phoneNumber.ts:75-84; pkg:src/composables/phoneNumber.ts:91-100).
+- A partial number is formatted as far as it goes (`+447911` gives `+44 7911`) (source: pkg:src/composables/phoneNumber.ts:75-84; pkg:src/composables/phoneNumber.ts:91-100).
 - It does not check validity: use `isValidPhone` (source: pkg:src/composables/phoneNumber.ts:128-132).
 
 ## Examples
@@ -54,11 +54,11 @@ Pure and synchronous; no browser APIs, so server and client render the same text
 <script setup lang="ts">
 import { formatPhone } from '@m3ui-vue/m3ui-vue'
 
-const shown = formatPhone('+48123456789')   // '+48 123 456 789'
+const shown = formatPhone('+447911123456')   // '+44 7911 123456'
 </script>
 
 <template>
-  <a :href="'tel:+48123456789'">{{ shown }}</a>
+  <a :href="'tel:+447911123456'">{{ shown }}</a>
 </template>
 ```
 
@@ -77,7 +77,7 @@ defineProps<{ contacts: { id: string; name: string; phone: string }[] }>()
       v-for="c in contacts"
       :key="c.id"
       :title="c.name"
-      :subtitle="isValidPhone(c.phone) ? formatPhone(c.phone) : `${c.phone} (niepełny numer)`"
+      :subtitle="isValidPhone(c.phone) ? formatPhone(c.phone) : `${c.phone} (incomplete number)`"
       icon="call"
     />
   </MList>

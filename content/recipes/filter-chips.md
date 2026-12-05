@@ -79,11 +79,11 @@ function clearAll() {
 
 <template>
   <div class="flex flex-col gap-3">
-    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtry zamówień">
-      <MChip v-model:selected="filters.urgent" type="filter">Pilne</MChip>
-      <MChip v-model:selected="filters.unassigned" type="filter">Nieprzypisane</MChip>
-      <MChip v-model:selected="filters.problem" type="filter">Z uwagami</MChip>
-      <MButton v-if="hasActiveFilter" variant="text" size="sm" @click="clearAll">Wyczyść</MButton>
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Order filters">
+      <MChip v-model:selected="filters.urgent" type="filter">Urgent</MChip>
+      <MChip v-model:selected="filters.unassigned" type="filter">Unassigned</MChip>
+      <MChip v-model:selected="filters.problem" type="filter">With notes</MChip>
+      <MButton v-if="hasActiveFilter" variant="text" size="sm" @click="clearAll">Clear</MButton>
     </div>
 
     <MList v-if="filtered.length" :dividers="true">
@@ -98,11 +98,11 @@ function clearAll() {
     <MEmptyState
       v-else
       icon="filter_alt_off"
-      title="Brak pasujących zamówień"
-      description="Zmień lub wyczyść aktywne filtry."
+      title="No matching orders"
+      description="Change or clear the active filters."
     >
       <template #actions>
-        <MButton variant="tonal" @click="clearAll">Resetuj filtry</MButton>
+        <MButton variant="tonal" @click="clearAll">Reset filters</MButton>
       </template>
     </MEmptyState>
   </div>

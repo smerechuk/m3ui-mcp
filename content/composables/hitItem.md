@@ -127,7 +127,7 @@ function eraseAt(x: number, y: number) {
 <script setup lang="ts">
 import { hitItem, type DrawText } from '@m3ui-vue/m3ui-vue/draw'
 
-const label: DrawText = { id: 't', type: 'text', at: [10, 10], text: 'Paleta 12', size: 16, color: '#000000' }
+const label: DrawText = { id: 't', type: 'text', at: [10, 10], text: 'Pallet 12', size: 16, color: '#000000' }
 const hit = computed(() => hitItem(label, 20, 20))
 </script>
 

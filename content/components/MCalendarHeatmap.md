@@ -122,12 +122,12 @@ const selectedCell = ref<{ date: string; value: number; level: number } | null>(
       end="2026-11-27"
       color="tertiary"
       :max="40"
-      :format-tooltip="(cell) => `${cell.value} paczek (${cell.date})`"
-      label="Spakowane paczki dziennie"
+      :format-tooltip="(cell) => `${cell.value} parcels (${cell.date})`"
+      label="Parcels packed per day"
       @select="(cell) => (selectedCell = cell)"
     />
     <p v-if="selectedCell" class="text-body-small text-on-surface-variant">
-      Wybrano {{ selectedCell.date }}: {{ selectedCell.value }} (poziom {{ selectedCell.level }})
+      Selected {{ selectedCell.date }}: {{ selectedCell.value }} (level {{ selectedCell.level }})
     </p>
   </div>
 </template>
@@ -156,11 +156,11 @@ const pickedDay = ref<string | null>(null)
       :cell-size="14"
       :gap="4"
       color="success"
-      locale="pl-PL"
-      label="Historia wysyłek magazynowych"
+      locale="de-DE"
+      label="Warehouse shipping history"
     >
       <template #tooltip="{ date, value }">
-        <span class="font-medium">{{ value }}</span> wysłanych zamówień · {{ date }}
+        <span class="font-medium">{{ value }}</span> orders shipped · {{ date }}
       </template>
     </MCalendarHeatmap>
   </div>

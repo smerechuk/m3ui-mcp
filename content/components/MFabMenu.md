@@ -181,15 +181,15 @@ const props = defineProps<{
 }>()
 
 const items = [
-  { icon: 'receipt_long', label: 'Nowe zamówienie', onClick: props.onNewOrder },
-  { icon: 'location_on', label: 'Nowa lokalizacja', onClick: props.onNewLocation },
+  { icon: 'receipt_long', label: 'New order', onClick: props.onNewOrder },
+  { icon: 'location_on', label: 'New location', onClick: props.onNewLocation },
 ]
 </script>
 
 <template>
   <!-- Extended trigger: the visible label is its accessible name -->
   <div class="fixed bottom-4 right-4 z-40">
-    <MFabMenu icon="add" label="Dodaj" :items="items" />
+    <MFabMenu icon="add" label="Add" :items="items" />
   </div>
 </template>
 ```
@@ -203,7 +203,7 @@ const items = [
 - `direction` is `up` or `down` only; `left`, `right` and `radial` belong to `MFab`'s speed dial (source: pkg:src/components/MFabMenu.vue:40).
 - Rows have no `value` or event; every action is an onClick callback or a `to` (source: pkg:src/components/MFabMenu.vue:12-20).
 
-- Row labels are `whitespace-nowrap` with no truncation and the list has no `max-width`; it is anchored by `right` (align `end`) or `left` (align `start`) from the trigger's rect, so a long Polish label near the opposite viewport edge can run off-screen (inferred from source: pkg:src/components/MFabMenu.vue:133; pkg:src/components/MFab.vue:288-300).
+- Row labels are `whitespace-nowrap` with no truncation and the list has no `max-width`; it is anchored by `right` (align `end`) or `left` (align `start`) from the trigger's rect, so a long translated label near the opposite viewport edge can run off-screen (inferred from source: pkg:src/components/MFabMenu.vue:133; pkg:src/components/MFab.vue:288-300).
 - The scrim (when `scrim`, the default) sits at `z-index: 999` and the list at `1000`, both fixed and above an `MDialog` (`z-50`), so a menu opened from inside a dialog shows over it (source: pkg:src/components/MFab.vue:288; pkg:src/components/MFab.vue:434).
 - The list is a `div` of plain buttons: no `role="menu"`, no `aria-expanded` on the trigger and no focus handling; each row closes the menu with `close()` before its `onClick` runs, so a row that navigates programmatically does it after the close (source: pkg:src/components/MFabMenu.vue:93-97; pkg:src/components/MFabMenu.vue:113-138).
 - Items are keyed by index (`:key="i"`): reordering or filtering `items` while the menu is open re-uses row elements and replays no enter animation for moved rows (source: pkg:src/components/MFabMenu.vue:121-124).
