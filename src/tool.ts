@@ -21,7 +21,7 @@ export interface ToolDefinition<S extends z.core.$ZodShape = z.core.$ZodShape> {
   title: string
   description: string
   shape: S
-  /** Schema of structuredContent (loose: extra fields allowed); a tool with it returns structuredContent on every successful call. */
+  /** Schema of the tool's internal data (loose: extra fields allowed), checked by the tests; it is not sent to clients (see createServer). */
   outputSchema?: z.ZodObject
   handler: (args: z.infer<z.ZodObject<S>>, ctx: Context) => ToolResult
 }

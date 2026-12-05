@@ -83,8 +83,9 @@ index are loaded on first use, the `@vue/compiler-sfc` parser on first `check_te
 
 Every tool answers in Markdown and accepts `page`. An answer longer than 8000 characters is split into pages (before a
 heading where possible, code blocks closed and reopened) and ends with `Page n of m. Next: …`, the same call with the
-next page. `search`, `get_api`, `tokens` and `check_template` also return `structuredContent` described by an
-`outputSchema` (results, the component API, tokens, issues) with the same `pagination`; the data is never cut. Errors
+next page. Answers are text only, with no `structuredContent` or `outputSchema`: a client that receives structured
+data shows the model that instead of the text (Claude Code does), and the data held only the API, not the card's
+usage, pitfalls and examples. Errors
 return `isError` with a "Did you mean" suggestion and the code (`not_found`, `invalid_input`, `cache_missing`,
 `internal_error`) in `_meta.errorCode`.
 

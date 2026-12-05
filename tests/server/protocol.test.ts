@@ -26,14 +26,15 @@ describe('MCP server over InMemoryTransport', async () => {
     }
     const check = tools.find(t => t.name === 'check_template')
     expect(Object.keys(check?.inputSchema.properties ?? {})).toEqual(['code', 'target', 'page'])
-    // Tools with structured answers declare their schema; the rest return text only
-    expect(tools.filter(t => t.outputSchema).map(t => t.name).sort()).toEqual(['check_template', 'get_api', 'search', 'tokens'])
+    // Text only on the wire: a client with structuredContent would show the model the data instead of the card
+    expect(tools.filter(t => t.outputSchema).map(t => t.name)).toEqual([])
   })
 
   it('tools/call: result, input error and argument validation error', async () => {
     const ok = await client.callTool({ name: 'get_api', arguments: { name: 'MButton', sections: ['api'] } })
     expect(ok.isError).toBeFalsy()
     expect(text(ok)).toContain('variant')
+    expect(ok.structuredContent).toBeUndefined()
     const miss = await client.callTool({ name: 'get_api', arguments: { name: 'MMissing' } })
     expect(miss.isError).toBe(true)
     const bad = await client.callTool({ name: 'get_api', arguments: { sections: ['nonsense'] } })

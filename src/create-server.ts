@@ -8,6 +8,7 @@ import type { StoreOptions } from './data.ts'
 import { DataError, Store } from './data.ts'
 import { SearchEngine } from './search.ts'
 import type { Context } from './tool.ts'
+import type { ToolResult } from './format.ts'
 import { findComponent, runTool } from './tool.ts'
 import getComponent from './tools/get-component.ts'
 import getGuideline, { findGuideline } from './tools/get-guideline.ts'
@@ -91,6 +92,12 @@ export function buildScreenPrompt(description: string, device?: string, framewor
   ].join('\n')
 }
 
+/** The answer without structuredContent (see createServer). */
+function textOnly(result: ToolResult): ToolResult {
+  const { structuredContent: _, ...rest } = result
+  return rest
+}
+
 export function createServer(options: CreateServerOptions = {}): { server: McpServer, ctx: Context } {
   const ctx = createContext(options)
   const server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION }, { instructions: SERVER_INSTRUCTIONS })
@@ -98,9 +105,12 @@ export function createServer(options: CreateServerOptions = {}): { server: McpSe
   for (const def of allTools) {
     server.registerTool(
       def.name,
-      { title: def.title, description: def.description, inputSchema: def.shape, ...(def.outputSchema ? { outputSchema: def.outputSchema } : {}), annotations: { title: def.title, ...READ_ONLY } },
+      // No outputSchema and no structuredContent on the wire: a client that has structured data shows the model that
+      // instead of the text (Claude Code does), and the data holds only the API, not the card's usage, pitfalls and
+      // examples. The tools keep building it (the tests read it); the model gets the Markdown answer.
+      { title: def.title, description: def.description, inputSchema: def.shape, annotations: { title: def.title, ...READ_ONLY } },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (args: any) => runTool(def, args, ctx)
+      (args: any) => textOnly(runTool(def, args, ctx))
     )
   }
 

@@ -1,4 +1,4 @@
-// Tool responses: one Markdown text for the model, optional structuredContent for clients, one way of paging.
+// Tool responses: one Markdown text for the model, optional structured data (kept internal, see createServer), one way of paging.
 
 /** Characters per page of a long answer (about 2 000 tokens). */
 export const PAGE_CHARS = 8000
