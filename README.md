@@ -23,6 +23,21 @@ Optionally, to populate `.cache/` for the `demo-source` section of `get_api` and
 node scripts/fetch-sources.ts --skip-issues
 ```
 
+### Working on the project on a new computer
+
+```bash
+git clone https://github.com/smerechuk/m3ui-mcp.git
+cd m3ui-mcp
+npm ci --ignore-scripts
+npm run setup
+```
+
+`npm run setup` restores `.cache/` exactly as `SOURCES.lock.json` describes it and runs `npm run verify`; when it passes,
+the clone is ready for work. It never changes the lock. The libraries' repositories come at the locked commits; the
+three downloaded files (`llms.txt`, `llms-full.txt`, the Material Symbols metadata) come from the web, and when the web
+version has moved on since the lock, from the copy attached to a GitHub release of this repository (`npm run
+release-assets`). Issues need a logged-in `gh`; without it they are skipped.
+
 If `data/` is empty or stale:
 
 ```bash
@@ -109,7 +124,7 @@ The mechanical part is one command; what is left is reading the short lists it p
    npm run update
    ```
    `scripts/update.ts` runs, in order:
-   - `fetch-sources --update`: new tags and docs in `.cache/`, new `SOURCES.lock.json`;
+   - `fetch-sources --update`: new tags, the docs of the installed release (see below) and new downloads in `.cache/`, new `SOURCES.lock.json`;
    - `rebase-refs`: every line reference (`pkg:src/x.vue:74-82`, `lib@<sha>:CHANGELOG.md:1198`, …) in `content/` and `src/` is moved to the same code in the new version, with the new commit hash. The old version comes from `npm pack` and `git fetch` of the old commit;
    - `diff-api`: API changes against `data/`;
    - `build-index`, `check-coverage` and `check-demos` for both targets.
@@ -122,7 +137,11 @@ The mechanical part is one command; what is left is reading the short lists it p
    - `content/gaps.md` and the recipes: limitations the new version may have removed.
 3. Raise the package version: `npm version minor --no-git-tag-version` (a new library release is a new minor version; content-only fixes between releases take a patch version, `npm version patch --no-git-tag-version`).
 4. `npm run verify`. Version numbers in this README and in the `content/gaps.md` heading are checked by the tests, and `scripts/check-version.ts` fails when the library versions changed since the last `v*` tag but the package version did not.
-5. Commit, then tag the release: `git tag v<version>` (pushed with `git push origin main v<version>`). Nothing is published to npm.
+5. Commit, then tag the release: `git tag v<version>` (pushed with `git push origin main v<version>`).
+6. Create the GitHub release (`gh release create v<version>`) and attach the locked downloads with `npm run release-assets`, so a clone on another computer can restore them after the live files change.
+7. Publish to npm: `npm publish` (needs two-factor authentication on the npm account; the build runs in `prepack`).
+
+`fetch-sources --update` pins the docs (`m3ui-vue-docs`) to the last commit before the next library release after the installed one, or to HEAD when the installed version is the newest, so pages of later releases do not enter the knowledge base early. Override it with `--docs-sha=<sha>`.
 
 Rules written from the library source, in cards or in the server code, carry a `(source: …)` reference. That keeps them inside steps 1–2: they are moved, fingerprinted and flagged like every other claim.
 

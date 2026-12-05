@@ -2,10 +2,15 @@
 // Fetches P2 sources into .cache/ (outside git) and records them in SOURCES.lock.json.
 //
 // Usage (from the m3ui-mcp root):
-//   node scripts/fetch-sources.ts            restores state from SOURCES.lock.json (repositories at the pinned SHA);
-//                                             downloaded files (llms*.txt, icons) are compared to sha256 in the lock
-//   node scripts/fetch-sources.ts --update   pins new SHAs (tag matching the installed package version,
-//                                             HEAD for docs) and records new sha256 of downloaded files
+//   node scripts/fetch-sources.ts            restores the state of SOURCES.lock.json and does not change the lock:
+//                                             repositories at the pinned SHA; a downloaded file (llms*.txt, icons)
+//                                             whose live content no longer matches the lock's sha256 is taken from a
+//                                             copy attached to a GitHub release of this repository (npm run
+//                                             release-assets), checked against the same sha256
+//   node scripts/fetch-sources.ts --update   pins new SHAs (tag matching the installed package version; for the docs,
+//                                             the last commit before the next library release, or HEAD when the
+//                                             installed version is the newest) and records new sha256 of the downloads
+//   --docs-sha=<sha>                          with --update: pin the docs to this commit instead
 //   --skip-issues                             skip fetching issues via `gh` (e.g. without login)
 //
 // Network is used exclusively here (quality rule 8). Downloaded files are data: nothing from them is executed.
@@ -15,7 +20,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const TOOL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const CACHE = path.join(TOOL_ROOT, '.cache')
@@ -24,12 +29,18 @@ const LOCK_PATH = path.join(TOOL_ROOT, 'SOURCES.lock.json')
 const args = new Set(process.argv.slice(2))
 const UPDATE = args.has('--update')
 const SKIP_ISSUES = args.has('--skip-issues')
+const DOCS_SHA = process.argv.slice(2).find((a) => a.startsWith('--docs-sha='))?.slice('--docs-sha='.length)
+/** The repository whose releases carry copies of the downloads (npm run release-assets) */
+const SNAPSHOT_REPO = 'smerechuk/m3ui-mcp'
 
 interface Repo {
   id: string
   url: string
-  /** head: newest commit; pkg: the tag of the installed version; sha: a fixed commit the content was written against */
-  pin: 'head' | { pkg: string } | { sha: string; version: string }
+  /**
+   * docs: the docs as they were for the installed library version (see docsCommit); pkg: the tag of the installed
+   * version; sha: a fixed commit the content was written against
+   */
+  pin: { docs: string; api: string } | { pkg: string } | { sha: string; version: string }
   license: string
 }
 
@@ -42,7 +53,7 @@ interface Download {
 }
 
 const REPOS: Repo[] = [
-  { id: 'm3ui-vue-docs', url: 'https://github.com/SrWither/m3ui-vue-docs.git', pin: 'head', license: 'none' },
+  { id: 'm3ui-vue-docs', url: 'https://github.com/SrWither/m3ui-vue-docs.git', pin: { docs: '@m3ui-vue/m3ui-vue', api: 'https://api.github.com/repos/m3ui-vue/m3ui-vue-docs' }, license: 'none' },
   { id: 'm3ui-vue', url: 'https://github.com/SrWither/m3ui-vue.git', pin: { pkg: '@m3ui-vue/m3ui-vue' }, license: 'MIT' },
   { id: 'm3ui-vue-nuxt', url: 'https://github.com/SrWither/m3ui-vue-nuxt.git', pin: { pkg: '@m3ui-vue/nuxt' }, license: 'MIT' },
   // content/material-web cites this commit (also in content/material-web/tokens.json); moving it means re-checking those cards
@@ -96,11 +107,44 @@ function installedVersion(name: string): string {
   return JSON.parse(readFileSync(path.join(pkgDir(name), 'package.json'), 'utf8')).version
 }
 
-function resolveRemote(repo: Repo): { ref: string; sha: string; version?: string } {
-  if (repo.pin === 'head') {
+type Fetch = (url: string, init?: RequestInit) => Promise<Response>
+const UA = { 'user-agent': 'm3ui-mcp-fetch-sources' }
+
+/**
+ * Publish time of the first version released after `version` (npm's `time` map), or null when `version` is the
+ * newest. The docs written for `version` are the commits before that moment; later ones document the next release.
+ */
+export function nextReleaseTime(times: Record<string, string>, version: string): string | null {
+  const own = times[version]
+  if (!own) return null
+  const later = Object.entries(times)
+    .filter(([v, t]) => v !== 'created' && v !== 'modified' && !v.includes('-') && t > own)
+    .map(([, t]) => t)
+    .sort()
+  return later[0] ?? null
+}
+
+/** The docs commit for the installed library version: --docs-sha, else the last commit before the next release, else HEAD. */
+async function docsCommit(repo: Repo, pin: { docs: string; api: string }, fetchImpl: Fetch = fetch): Promise<{ ref: string; sha: string }> {
+  if (DOCS_SHA) return { ref: DOCS_SHA, sha: DOCS_SHA }
+  const version = installedVersion(pin.docs)
+  const res = await fetchImpl(`https://registry.npmjs.org/${pin.docs.replace('/', '%2F')}`, { headers: UA })
+  if (!res.ok) throw new Error(`${repo.id}: npm registry HTTP ${res.status} for ${pin.docs}`)
+  const until = nextReleaseTime((await res.json() as any).time ?? {}, version)
+  if (!until) {
     const out = execFileSync('git', ['ls-remote', repo.url, 'HEAD'], { encoding: 'utf8' })
     return { ref: 'HEAD', sha: out.split(/\s+/)[0]! }
   }
+  const commits = await fetchImpl(`${pin.api}/commits?until=${encodeURIComponent(until)}&per_page=1`, { headers: UA, redirect: 'follow' })
+  if (!commits.ok) throw new Error(`${repo.id}: GitHub HTTP ${commits.status} (pin by hand with --docs-sha=<sha>)`)
+  const sha = (await commits.json() as any)[0]?.sha
+  if (!sha) throw new Error(`${repo.id}: no commit before ${until} (pin by hand with --docs-sha=<sha>)`)
+  console.log(`  ${repo.id}: ${pin.docs}@${version} is followed by a release at ${until}: docs before it`)
+  return { ref: `before ${until}`, sha }
+}
+
+async function resolveRemote(repo: Repo): Promise<{ ref: string; sha: string; version?: string }> {
+  if ('docs' in repo.pin) return docsCommit(repo, repo.pin)
   if ('sha' in repo.pin) return { ref: repo.pin.sha, sha: repo.pin.sha, version: repo.pin.version }
   const version = installedVersion(repo.pin.pkg)
   const tag = `v${version}`
@@ -135,12 +179,30 @@ function checkoutAt(repo: Repo, sha: string): string {
   return dir
 }
 
-async function download(entry: Download): Promise<Buffer> {
-  const res = await fetch(entry.url, { headers: { 'user-agent': 'm3ui-mcp-fetch-sources' } })
+async function download(entry: Download, fetchImpl: Fetch = fetch): Promise<Buffer> {
+  const res = await fetchImpl(entry.url, { headers: UA })
   if (!res.ok) throw new Error(`${entry.id}: HTTP ${res.status} dla ${entry.url}`)
   let buf = Buffer.from(await res.arrayBuffer()) as Buffer
   if (entry.transform) buf = entry.transform(buf)
   return buf
+}
+
+/**
+ * A copy of a download with the given sha256 from the releases of SNAPSHOT_REPO (newest first), or null. The live file
+ * changes whenever the site or Google does; the copies keep the content a lock was written against reachable.
+ */
+export async function snapshotFromReleases(fileName: string, wanted: string, fetchImpl: Fetch = fetch, repo = SNAPSHOT_REPO): Promise<Buffer | null> {
+  const res = await fetchImpl(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers: UA })
+  if (!res.ok) return null
+  for (const release of (await res.json()) as any[]) {
+    const asset = (release.assets ?? []).find((a: any) => a.name === fileName)
+    if (!asset) continue
+    const file = await fetchImpl(asset.browser_download_url, { headers: UA, redirect: 'follow' })
+    if (!file.ok) continue
+    const buf = Buffer.from(await file.arrayBuffer()) as Buffer
+    if (sha256(buf) === wanted) return buf
+  }
+  return null
 }
 
 function fetchIssues(repo: string): Buffer {
@@ -150,7 +212,8 @@ function fetchIssues(repo: string): Buffer {
     { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
   )
   const issues = JSON.parse(out)
-    .map((i: any) => ({ ...i, labels: i.labels.map((l: any) => l.name).sort() }))
+    // Line endings as GitHub stores them differ by how an issue was written: one form, so the hash means the content
+    .map((i: any) => ({ ...i, body: String(i.body ?? '').replace(/\r\n?/g, '\n'), labels: i.labels.map((l: any) => l.name).sort() }))
     .sort((a: any, b: any) => a.number - b.number)
   return Buffer.from(`${JSON.stringify(issues, null, 2)}\n`, 'utf8')
 }
@@ -182,16 +245,20 @@ async function main(): Promise<void> {
       if (existsSync(p)) entry.files[f] = sha256(readFileSync(p))
     }
     lock.packages[name] = entry
-    console.log(`  ${name}@${entry.version}`)
+    const old = prev?.packages?.[name]
+    if (!update && old && JSON.stringify(old) !== JSON.stringify(entry)) {
+      console.warn(`  UWAGA ${name}@${entry.version}: inne pliki niż w locku (${old.version}); npm ci albo --update.`)
+      drift = true
+    } else console.log(`  ${name}@${entry.version}`)
   }
 
   console.log('Repozytoria (P2, .cache/):')
   for (const repo of REPOS) {
     const old = prev?.repositories?.[repo.id]
     let pin: { ref: string; sha: string; version?: string }
-    if (update || !old) pin = resolveRemote(repo)
+    if (update || !old) pin = await resolveRemote(repo)
     else pin = { ref: old.ref, sha: old.sha, version: old.version }
-    if (!update && old && repo.pin !== 'head' && 'pkg' in repo.pin) {
+    if (!update && old && 'pkg' in repo.pin) {
       const v = installedVersion(repo.pin.pkg)
       if (old.version !== v) {
         console.warn(`  UWAGA ${repo.id}: lock przypina ${old.version}, zainstalowano ${v}. Uruchom z --update.`)
@@ -214,30 +281,39 @@ async function main(): Promise<void> {
 
   console.log('Pliki z sieci (.cache/downloads/):')
   for (const d of DOWNLOADS) {
-    const buf = await download(d)
-    const hash = sha256(buf)
     const old = prev?.downloads?.[d.id]
     const target = path.join(CACHE, ...d.file.split('/'))
-    if (!update && old && old.sha256 !== hash) {
-      console.warn(`  UWAGA ${d.id}: treść zmieniła się od ${old.fetchedAt} (lock ${old.sha256.slice(0, 12)}, teraz ${hash.slice(0, 12)}).`)
-      console.warn('    Nowa wersja zapisana obok jako *.new; przyjmij ją przez --update.')
-      writeFileSync(`${target}.new`, buf)
+    // Already the locked content: nothing to fetch
+    if (!update && old && existsSync(target) && sha256(readFileSync(target)) === old.sha256) {
       lock.downloads[d.id] = old
-      drift = true
+      console.log(`  ${d.id}: zgodny z lockiem`)
       continue
+    }
+    let buf = await download(d)
+    let hash = sha256(buf)
+    let from = 'z sieci'
+    if (!update && old && old.sha256 !== hash) {
+      const copy = await snapshotFromReleases(path.basename(d.file), old.sha256)
+      if (copy) {
+        buf = copy
+        hash = old.sha256
+        from = `z wydania ${SNAPSHOT_REPO} (w sieci jest już nowsza treść; przyjmiesz ją przez --update)`
+      } else {
+        console.warn(`  UWAGA ${d.id}: treść zmieniła się od ${old.fetchedAt} (lock ${old.sha256.slice(0, 12)}, teraz ${hash.slice(0, 12)}), a żadne wydanie ${SNAPSHOT_REPO} nie ma kopii z locka.`)
+        console.warn('    Nowa wersja zapisana obok jako *.new; przyjmij ją przez --update (albo dołącz kopię: npm run release-assets).')
+        writeFileSync(`${target}.new`, buf)
+        lock.downloads[d.id] = old
+        drift = true
+        continue
+      }
     }
     const tmp = `${target}.tmp`
     writeFileSync(tmp, buf)
     renameSync(tmp, target)
-    lock.downloads[d.id] = {
-      url: d.url,
-      sha256: hash,
-      bytes: buf.length,
-      fetchedAt: update || !old ? today : old.fetchedAt,
-      license: d.license,
-      cachePath: `.cache/${d.file}`,
-    }
-    console.log(`  ${d.id}: ${buf.length} B, sha256 ${hash.slice(0, 12)}`)
+    lock.downloads[d.id] = update || !old
+      ? { url: d.url, sha256: hash, bytes: buf.length, fetchedAt: today, license: d.license, cachePath: `.cache/${d.file}` }
+      : old
+    console.log(`  ${d.id}: ${buf.length} B, sha256 ${hash.slice(0, 12)}, ${from}`)
   }
 
   if (SKIP_ISSUES) {
@@ -251,8 +327,10 @@ async function main(): Promise<void> {
         const buf = fetchIssues(repo)
         writeFileSync(path.join(CACHE, ...file.split('/')), buf)
         const count = JSON.parse(buf.toString('utf8')).length
-        // Issues change constantly: record the state, but do not treat changes as drift.
-        lock.issues[repo] = { count, sha256: sha256(buf), fetchedAt: today, cachePath: `.cache/${file}` }
+        // Issues change constantly: recorded on --update only, and never treated as drift
+        lock.issues[repo] = update || !prev?.issues?.[repo]
+          ? { count, sha256: sha256(buf), fetchedAt: today, cachePath: `.cache/${file}` }
+          : prev.issues[repo]
         console.log(`  ${repo}: ${count}`)
       } catch (err) {
         console.warn(`  UWAGA ${repo}: nie pobrano issues (${(err as Error).message.split('\n')[0]}).`)
@@ -261,15 +339,20 @@ async function main(): Promise<void> {
     }
   }
 
-  writeFileSync(LOCK_PATH, `${JSON.stringify(lock, null, 2)}\n`)
-  console.log(`Zapisano ${path.relative(TOOL_ROOT, LOCK_PATH)}`)
+  // Without --update the lock is the input, not an output: restoring the sources never changes it
+  if (update) {
+    writeFileSync(LOCK_PATH, `${JSON.stringify(lock, null, 2)}\n`)
+    console.log(`Zapisano ${path.relative(TOOL_ROOT, LOCK_PATH)}`)
+  }
   if (drift) {
     console.error('Źródła rozjechały się z lockiem (szczegóły wyżej).')
     process.exitCode = 2
   }
 }
 
-main().catch((err: unknown) => {
-  console.error(err)
-  process.exitCode = 1
-})
+if (import.meta.url === pathToFileURL(path.resolve(process.argv[1] ?? '')).href) {
+  main().catch((err: unknown) => {
+    console.error(err)
+    process.exitCode = 1
+  })
+}
